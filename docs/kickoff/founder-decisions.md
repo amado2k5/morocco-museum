@@ -55,10 +55,6 @@ engineering docs, and keeps it reversible.
 
 ## Still open (the builder asks once, in plain words, when the answer is needed)
 
-- **Secrets of `amado2k5/morocco-museum`.** The Cloudflare and R2 secrets (`CLOUDFLARE_ACCOUNT_ID`,
-  `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`), `MOROCCO_INDEXNOW_KEY` and the four Neo4j
-  secrets. The founder adds them. The workflows `cloudflare-check.yml` and `neo4j-check.yml` check, by name only,
-  that they work.
 - **The WebMCP script** that Cloudflare's islam.museum zone puts on every page (Egypt open point 2): keep or remove.
 - **islam.museum's R2 clean-up script** does not protect `egypt/` (Egypt open point 3), and it will not protect
   `morocco/` either until it is fixed in islam.museum.
