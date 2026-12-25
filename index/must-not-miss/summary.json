@@ -1,0 +1,10 @@
+{
+ "states_and_dynasties": 123,
+ "state_keys_with_rulers": 48,
+ "ruler_rows": 1331,
+ "people-top-1500.json": 1500,
+ "places-top-1000.json": 1000,
+ "buildings-and-sites-top-800.json": 800,
+ "events-top-800.json": 523,
+ "works-top-500.json": 361
+}

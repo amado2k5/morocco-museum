@@ -109,7 +109,7 @@ LICENSE_CLASSES = [   # one vocabulary for every licence string (the Egypt manif
     ("official", r"official (text|document)|excluded from protection|Law 2-00|Art\. ?8"),
     ("pd", r"public domain|\bPD\b|before 1931|pd-old|PD-"),
     ("cc-by-sa", r"CC[ -]BY[ -]SA|by-sa"),
-    ("cc-by", r"CC[ -]BY|by-4|Attribution"),
+    ("cc-by", r"CC[ -]BY|by-4|Attribution|Licence Ouverte|Etalab"),
     ("odbl", r"ODbL|Open Database License"),
     ("ofl", r"Open Font License|\bOFL\b"),
     ("unicode", r"Unicode Terms"),
