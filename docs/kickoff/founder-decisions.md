@@ -20,7 +20,12 @@ engineering docs, and keeps it reversible.
    repository's rules apply).
 3. **Graph database: a new Neo4j AuraDB Free instance in a new Aura account.** Done on 25 December 2026: Aura account
    morocco@islam.museum (the founder entered the verification code; Claude Code filled the rest at the founder's
-   request), instance `morocco-islam-museum`, id `e2acaa1c`, Free tier. The credentials file is on the founder's Mac
+   request), instance `morocco-islam-museum`, id `e2acaa1c`, Free tier. The founder set the four `NEO4J_*` secrets the same
+   evening, and `neo4j-check.yml` passed (run 51857726074: connected, 0 nodes).
+   The five Cloudflare and IndexNow secrets were set the same evening, and `cloudflare-check.yml` passed (run
+   51858203809): the API token is active and sees Workers, Pages and the R2 buckets; the R2 keys (an account token
+   limited to `islam-museum-search` and `islam-museum-uat`, Object Read & Write) list both buckets. All nine secrets
+   are in place before Fable starts. The credentials file is on the founder's Mac
    (`~/Downloads/Neo4j-e2acaa1c-Created-2026-12-25.txt`), never in git. Originally planned as: created by the founder (Aura allows
    one free instance per account, and Egypt's instance is at 85% of its relationship limit). The founder sets the
    password and adds the secrets `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE` to
