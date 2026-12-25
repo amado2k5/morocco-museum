@@ -1,0 +1,2263 @@
+[
+ [
+  "periodo",
+  "d.json",
+  "https://data.perio.do/d.json",
+  "periods/periodo/periodo-dataset.json",
+  "CC0 1.0 (PeriodO)"
+ ],
+ [
+  "pleiades",
+  "places-csv",
+  "https://atlantides.org/downloads/pleiades/dumps/pleiades-places-latest.csv.gz",
+  "places/pleiades/pleiades-places-latest.csv.gz",
+  "CC BY 3.0 (Pleiades)"
+ ],
+ [
+  "pleiades",
+  "places-json",
+  "https://atlantides.org/downloads/pleiades/json/pleiades-places-latest.json.gz",
+  "places/pleiades/pleiades-places-latest.json.gz",
+  "CC BY 3.0 (Pleiades)"
+ ],
+ [
+  "pleiades",
+  "names-csv",
+  "https://atlantides.org/downloads/pleiades/dumps/pleiades-names-latest.csv.gz",
+  "places/pleiades/pleiades-names-latest.csv.gz",
+  "CC BY 3.0 (Pleiades)"
+ ],
+ [
+  "pleiades",
+  "locations-csv",
+  "https://atlantides.org/downloads/pleiades/dumps/pleiades-locations-latest.csv.gz",
+  "places/pleiades/pleiades-locations-latest.csv.gz",
+  "CC BY 3.0 (Pleiades)"
+ ],
+ [
+  "geofabrik-osm",
+  "morocco-latest",
+  "https://download.geofabrik.de/africa/morocco-latest.osm.pbf",
+  "places/osm/morocco-latest.osm.pbf",
+  "ODbL 1.0 (OpenStreetMap contributors)"
+ ],
+ [
+  "geonames",
+  "MA",
+  "https://download.geonames.org/export/dump/MA.zip",
+  "places/geonames/MA.zip",
+  "CC BY 4.0 (GeoNames)"
+ ],
+ [
+  "geonames",
+  "EH",
+  "https://download.geonames.org/export/dump/EH.zip",
+  "places/geonames/EH.zip",
+  "CC BY 4.0 (GeoNames)"
+ ],
+ [
+  "geonames",
+  "alternateNamesV2-MA",
+  "https://download.geonames.org/export/dump/alternatenames/MA.zip",
+  "places/geonames/alternatenames-MA.zip",
+  "CC BY 4.0 (GeoNames)"
+ ],
+ [
+  "natural-earth",
+  "admin0",
+  "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
+  "places/natural-earth/ne_10m_admin_0_countries.zip",
+  "Public domain (Natural Earth)"
+ ],
+ [
+  "natural-earth",
+  "admin0-disputed",
+  "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_disputed_areas.zip",
+  "places/natural-earth/ne_10m_admin_0_disputed_areas.zip",
+  "Public domain (Natural Earth)"
+ ],
+ [
+  "natural-earth",
+  "admin1",
+  "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_1_states_provinces.zip",
+  "places/natural-earth/ne_10m_admin_1_states_provinces.zip",
+  "Public domain (Natural Earth)"
+ ],
+ [
+  "natural-earth",
+  "rivers",
+  "https://naciscdn.org/naturalearth/10m/physical/ne_10m_rivers_lake_centerlines.zip",
+  "places/natural-earth/ne_10m_rivers_lake_centerlines.zip",
+  "Public domain (Natural Earth)"
+ ],
+ [
+  "natural-earth",
+  "populated",
+  "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_populated_places.zip",
+  "places/natural-earth/ne_10m_populated_places.zip",
+  "Public domain (Natural Earth)"
+ ],
+ [
+  "natural-earth",
+  "coast",
+  "https://naciscdn.org/naturalearth/10m/physical/ne_10m_coastline.zip",
+  "places/natural-earth/ne_10m_coastline.zip",
+  "Public domain (Natural Earth)"
+ ],
+ [
+  "al-thurayya",
+  "master",
+  "https://codeload.github.com/althurayya/althurayya.github.io/tar.gz/refs/heads/master",
+  "places/al-thurayya/althurayya-master.tar.gz",
+  "CC BY 4.0 (al-Thurayya, Masoumeh Seydi and Maxim Romanov)"
+ ],
+ [
+  "awmc",
+  "geodata",
+  "https://codeload.github.com/AWMC/geodata/tar.gz/refs/heads/master",
+  "places/awmc/awmc-geodata-master.tar.gz",
+  "ODbL 1.0 (Ancient World Mapping Center)"
+ ],
+ [
+  "geoboundaries",
+  "MAR-ADM1",
+  "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/MAR/ADM1/geoBoundaries-MAR-ADM1-all.zip",
+  "places/admin-divisions/geoBoundaries-MAR-ADM1-all.zip",
+  "CC BY 4.0 (geoBoundaries)"
+ ],
+ [
+  "geoboundaries",
+  "MAR-ADM2",
+  "https://github.com/wmgeolab/geoBoundaries/raw/main/releaseData/gbOpen/MAR/ADM2/geoBoundaries-MAR-ADM2-all.zip",
+  "places/admin-divisions/geoBoundaries-MAR-ADM2-all.zip",
+  "CC BY 4.0 (geoBoundaries)"
+ ],
+ [
+  "unicode",
+  "U2D30",
+  "https://www.unicode.org/charts/PDF/U2D30.pdf",
+  "scripts-and-languages/unicode/U2D30-tifinagh.pdf",
+  "Unicode Terms of Use"
+ ],
+ [
+  "unicode",
+  "UnicodeData",
+  "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt",
+  "scripts-and-languages/unicode/UnicodeData.txt",
+  "Unicode Terms of Use"
+ ],
+ [
+  "unicode",
+  "ScriptExtensions",
+  "https://www.unicode.org/Public/UCD/latest/ucd/ScriptExtensions.txt",
+  "scripts-and-languages/unicode/ScriptExtensions.txt",
+  "Unicode Terms of Use"
+ ],
+ [
+  "google-fonts",
+  "notosanstifinagh-NotoSansTifinagh-Regular.ttf",
+  "https://github.com/google/fonts/raw/main/ofl/notosanstifinagh/NotoSansTifinagh-Regular.ttf",
+  "scripts-and-languages/fonts/NotoSansTifinagh-Regular.ttf",
+  "SIL Open Font License 1.1"
+ ],
+ [
+  "google-fonts",
+  "notosanstifinagh-OFL.txt",
+  "https://github.com/google/fonts/raw/main/ofl/notosanstifinagh/OFL.txt",
+  "scripts-and-languages/fonts/OFL-NotoSansTifinagh.txt",
+  "SIL Open Font License 1.1"
+ ],
+ [
+  "world-bank",
+  "wdi-MAR",
+  "https://api.worldbank.org/v2/en/country/MAR?downloadformat=csv",
+  "modern/world-bank/wdi-morocco-all-indicators.zip",
+  "CC BY 4.0 (World Bank)"
+ ],
+ [
+  "openfootball",
+  "world",
+  "https://codeload.github.com/openfootball/world/tar.gz/refs/heads/master",
+  "modern/sport/openfootball-world-master.tar.gz",
+  "CC0 1.0 (openfootball)"
+ ],
+ [
+  "historyatstate",
+  "visits",
+  "https://codeload.github.com/HistoryAtState/visits/tar.gz/refs/heads/master",
+  "modern/historyatstate/visits-master.tar.gz",
+  "CC0 1.0 (Office of the Historian)"
+ ],
+ [
+  "historyatstate",
+  "travels",
+  "https://codeload.github.com/HistoryAtState/travels/tar.gz/refs/heads/master",
+  "modern/historyatstate/travels-master.tar.gz",
+  "CC0 1.0 (Office of the Historian)"
+ ],
+ [
+  "penn-museum",
+  "collections-csv",
+  "https://collections.penn.museum/collections/assets/data/Penn_Museum_Collections_Data.csv",
+  "museums/penn/Penn_Museum_Collections_Data.csv",
+  "CC BY 4.0 (Penn Museum)"
+ ],
+ [
+  "frus",
+  "frus1904",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1904.xml",
+  "modern/frus/frus1904.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1905",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1905.xml",
+  "modern/frus/frus1905.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1906p2",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1906p2.xml",
+  "modern/frus/frus1906p2.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1907p2",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1907p2.xml",
+  "modern/frus/frus1907p2.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1911",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1911.xml",
+  "modern/frus/frus1911.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1912",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1912.xml",
+  "modern/frus/frus1912.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1942v04",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1942v04.xml",
+  "modern/frus/frus1942v04.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1943v04",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943v04.xml",
+  "modern/frus/frus1943v04.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1943CairoTehran",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1943CairoTehran.xml",
+  "modern/frus/frus1943CairoTehran.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1944v05",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1944v05.xml",
+  "modern/frus/frus1944v05.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1945v08",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1945v08.xml",
+  "modern/frus/frus1945v08.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1946v07",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1946v07.xml",
+  "modern/frus/frus1946v07.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1947v05",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1947v05.xml",
+  "modern/frus/frus1947v05.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1950v05",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1950v05.xml",
+  "modern/frus/frus1950v05.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1951v05",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1951v05.xml",
+  "modern/frus/frus1951v05.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1952-54v11p1",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1952-54v11p1.xml",
+  "modern/frus/frus1952-54v11p1.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1955-57v18",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1955-57v18.xml",
+  "modern/frus/frus1955-57v18.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1958-60v13",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1958-60v13.xml",
+  "modern/frus/frus1958-60v13.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1961-63v21",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1961-63v21.xml",
+  "modern/frus/frus1961-63v21.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1964-68v24",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1964-68v24.xml",
+  "modern/frus/frus1964-68v24.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1969-76ve05p2",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76ve05p2.xml",
+  "modern/frus/frus1969-76ve05p2.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1969-76v26",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1969-76v26.xml",
+  "modern/frus/frus1969-76v26.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "frus",
+  "frus1977-80v17p3",
+  "https://raw.githubusercontent.com/HistoryAtState/frus/master/volumes/frus1977-80v17p3.xml",
+  "modern/frus/frus1977-80v17p3.xml",
+  "Public domain (US government work, Office of the Historian)"
+ ],
+ [
+  "pcl",
+  "index_map.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/index_map.jpg",
+  "maps/pcl/ams/morocco_200k/index_map.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-abadla-67.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-abadla-67.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-abadla-67.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-agadir-69.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-agadir-69.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-agadir-69.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-agadir-tissint-81.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-agadir-tissint-81.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-agadir-tissint-81.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ain-sefra-33a-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ain-sefra-33a-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ain-sefra-33a-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ain-sefra-33a-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ain-sefra-33a-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ain-sefra-33a-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-akka-93.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-akka-93.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-akka-93.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-alhucemas-5.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-alhucemas-5.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-alhucemas-5.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-alougoum-72.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-alougoum-72.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-alougoum-72.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ameskhoud-61.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ameskhoud-61.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ameskhoud-61.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-anoual-40-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-anoual-40-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-anoual-40-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-anoual-40-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-anoual-40-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-anoual-40-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-assa-92.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-assa-92.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-assa-92.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-azrou-22.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-azrou-22.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-azrou-22.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-benahmed-28.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-benahmed-28.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-benahmed-28.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-beni-abbes-77.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-beni-abbes-77.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-beni-abbes-77.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-berguent-18.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-berguent-18.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-berguent-18.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-bou-anane-49.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-bou-anane-49.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-bou-anane-49.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-bou-denib-48-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-bou-denib-48-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-bou-denib-48-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-bou-denib-48-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-bou-denib-48-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-bou-denib-48-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-bou-haiara-74.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-bou-haiara-74.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-bou-haiara-74.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-boujad-29.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-boujad-29.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-boujad-29.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-boured-10.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-boured-10.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-boured-10.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-cap-draa-90.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-cap-draa-90.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-cap-draa-90.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-casablanca-20.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-casablanca-20.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-casablanca-20.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-chechaouene-4.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-chechaouene-4.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-chechaouene-4.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-chichaoua-52.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-chichaoua-52.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-chichaoua-52.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-chott-rharbi-25.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-chott-rharbi-25.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-chott-rharbi-25.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-chott-tigri-33.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-chott-tigri-33.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-chott-tigri-33.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-colomb-bechar-59.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-colomb-bechar-59.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-colomb-bechar-59.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-coude-du-dra-82.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-coude-du-dra-82.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-coude-du-dra-82.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-da-nefouikha-24.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-da-nefouikha-24.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-da-nefouikha-24.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-dades-55-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-dades-55-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-dades-55-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-dades-55-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-dades-55-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-dades-55-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-debdou-17.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-debdou-17.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-debdou-17.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-demnat-45.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-demnat-45.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-demnat-45.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-el-atimine-105.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-el-atimine-105.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-el-atimine-105.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-el-borouj-36-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-el-borouj-36-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-el-borouj-36-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-el-borouj-36-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-el-borouj-36-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-el-borouj-36-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-el-guebairat-68-b-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-el-guebairat-68-b-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-el-guebairat-68-b-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-feguiguira-85.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-feguiguira-85.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-feguiguira-85.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-fes-15.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-fes-15.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-fes-15.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-figuig-50-a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-figuig-50-a.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-figuig-50-a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-goulimine-88.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-goulimine-88.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-goulimine-88.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hammada-du-dra-95.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hammada-du-dra-95.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hammada-du-dra-95.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hasi-bel-gaa-86-a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-bel-gaa-86-a.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-bel-gaa-86-a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hasi-brick-86-b-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-brick-86-b-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-brick-86-b-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hasi-chaamba-97.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-chaamba-97.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-chaamba-97.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hasi-el-hameida-75.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-el-hameida-75.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-el-hameida-75.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hasi-el-hamri-99.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-el-hamri-99.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-el-hamri-99.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hasi-fokra-77-a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-fokra-77-a.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-fokra-77-a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hasi-mdakane-106.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-mdakane-106.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-mdakane-106.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hasi-mezou-59-a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-mezou-59-a.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-mezou-59-a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hasi-ouskir-68-a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-ouskir-68-a.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hasi-ouskir-68-a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-hi-bou-krelala-77-b-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-hi-bou-krelala-77-b-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-hi-bou-krelala-77-b-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ich-41-a-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ich-41-a-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ich-41-a-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-icht-89.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-icht-89.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-icht-89.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-itzer-30.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-itzer-30.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-itzer-30.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-j-reboub-76.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-j-reboub-76.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-j-reboub-76.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ka-oualidia-26.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ka-oualidia-26.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ka-oualidia-26.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ka-tadla-37-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ka-tadla-37-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ka-tadla-37-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ka-tadla-37-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ka-tadla-37-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ka-tadla-37-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-kerdous-79-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-kerdous-79-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-kerdous-79-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-kerdous-79-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-kerdous-79-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-kerdous-79-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-kerzaz-99-a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-kerzaz-99-a.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-kerzaz-99-a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ksabi-31.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ksabi-31.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ksabi-31.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-larache-3.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-larache-3.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-larache-3.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-maider-65.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-maider-65.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-maider-65.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-marrakech-nord-44.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-marrakech-nord-44.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-marrakech-nord-44.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-marrakech-sud-53-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-marrakech-sud-53-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-marrakech-sud-53-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-marrakech-sud-53-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-marrakech-sud-53-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-marrakech-sud-53-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-matarka-32.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-matarka-32.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-matarka-32.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-may-bou-chta-9.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-may-bou-chta-9.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-may-bou-chta-9.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-mazagan-19.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-mazagan-19.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-mazagan-19.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-meknes-14.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-meknes-14.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-meknes-14.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-melilla-6.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-melilla-6.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-melilla-6.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-meremdha-96.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-meremdha-96.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-meremdha-96.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-midelt-38-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-midelt-38-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-midelt-38-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-midelt-38-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-midelt-38-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-midelt-38-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-mogador-51.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-mogador-51.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-mogador-51.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-mra-benabbou-35.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-mra-benabbou-35.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-mra-benabbou-35.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-nemours-7.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-nemours-7.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-nemours-7.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-o-en-namous-59-b-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-o-en-namous-59-b-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-o-en-namous-59-b-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ouaouizarht-46-eas.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ouaouizarht-46-eas.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ouaouizarht-46-eas.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ouaouizarht-46-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ouaouizarht-46-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ouaouizarht-46-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-oued-chebika-108.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-chebika-108.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-chebika-108.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-oued-messaoud-106-a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-messaoud-106-a.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-messaoud-106-a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-oued-tensift-43.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-tensift-43.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-tensift-43.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-oued-tigzert-109.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-tigzert-109.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-tigzert-109.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-oued-zemoul-94.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-zemoul-94.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-oued-zemoul-94.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-ouezzane-8.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-ouezzane-8.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-ouezzane-8.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-oujda-12.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-oujda-12.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-oujda-12.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-oulmes-21.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-oulmes-21.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-oulmes-21.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-plage-blanche-87.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-plage-blanche-87.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-plage-blanche-87.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-rabat-13.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-rabat-13.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-rabat-13.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-reggou-23-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-reggou-23-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-reggou-23-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-reggou-23-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-reggou-23-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-reggou-23-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-rheris-47-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-rheris-47-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-rheris-47-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-rheris-47-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-rheris-47-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-rheris-47-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-rich-39-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-rich-39-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-rich-39-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-rich-39-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-rich-39-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-rich-39-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-safi-34.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-safi-34.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-safi-34.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-sebkha-ed-daoura-84.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-sebkha-ed-daoura-84.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-sebkha-ed-daoura-84.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-settat-27.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-settat-27.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-settat-27.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tabelbala-98.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tabelbala-98.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tabelbala-98.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tafagount-100.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tafagount-100.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tafagount-100.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tafilalet-57-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tafilalet-57-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tafilalet-57-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tafilalet-57-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tafilalet-57-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tafilalet-57-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-taghit-68.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-taghit-68.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-taghit-68.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-taidalt-91.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-taidalt-91.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-taidalt-91.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-talaat-n-yakoub-62-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-talaat-n-yakoub-62-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-talaat-n-yakoub-62-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-talaat-n-yakoub-62-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-talaat-n-yakoub-62-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-talaat-n-yakoub-62-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-talzaza-50.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-talzaza-50.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-talzaza-50.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tamanar-60-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tamanar-60-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tamanar-60-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tamgrout-73.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tamgrout-73.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tamgrout-73.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tamlelt-41-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tamlelt-41-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tamlelt-41-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tamlelt-41-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tamlelt-41-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tamlelt-41-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-taourirt-11.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-taourirt-11.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-taourirt-11.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-taouz-66.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-taouz-66.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-taouz-66.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-taroudant-70-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-taroudant-70-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-taroudant-70-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-taroudant-70-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-taroudant-70-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-taroudant-70-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tata-80.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tata-80.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tata-80.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-taza-16.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-taza-16.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-taza-16.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tazoult-71-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tazoult-71-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tazoult-71-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tazoult-71-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tazoult-71-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tazoult-71-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-telouet-54-east.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-telouet-54-east.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-telouet-54-east.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-telouet-54-west.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-telouet-54-west.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-telouet-54-west.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tiberbatine-58.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tiberbatine-58.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tiberbatine-58.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tikirt-63.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tikirt-63.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tikirt-63.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-timidert-64.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-timidert-64.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-timidert-64.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-tiznit-78.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-tiznit-78.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-tiznit-78.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-todra-56.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-todra-56.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-todra-56.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-yeddou-110.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-yeddou-110.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-yeddou-110.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-zaouia-guerzime-86.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-zaouia-guerzime-86.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-zaouia-guerzime-86.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-pclmaps-oclc-6546785-zegdou-83.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_200k/txu-pclmaps-oclc-6546785-zegdou-83.jpg",
+  "maps/pcl/ams/morocco_200k/txu-pclmaps-oclc-6546785-zegdou-83.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-10-2b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-10-2b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-10-2b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-10-2c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-10-2c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-10-2c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-10-2d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-10-2d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-10-2d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-1a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-1a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-1a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-1b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-1b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-1b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-1d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-1d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-1d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-2a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-2a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-2a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-2c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-2c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-2c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-3a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-3a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-3a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-3b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-3b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-3b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-4a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-4a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-4a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-4b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-4b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-4b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-11-4d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-11-4d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-11-4d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-12-3a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-12-3a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-12-3a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-12-3b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-12-3b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-12-3b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-12-3d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-12-3d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-12-3d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-12-4a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-12-4a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-12-4a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-12-4c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-12-4c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-12-4c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-12-4d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-12-4d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-12-4d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-1b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-1b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-1b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-1d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-1d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-1d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-2a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-2a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-2a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-2b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-2b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-2b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-2c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-2c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-2c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-2d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-2d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-2d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-4a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-4a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-4a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-4b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-4b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-4b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-4c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-4c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-4c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-18-4d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-18-4d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-18-4d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-4-1b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-4-1b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-4-1b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-4-2a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-4-2a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-4-2a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-5-4c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-5-4c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-5-4c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-5-4d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-5-4d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-5-4d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-6-1c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-6-1c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-6-1c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-6-1d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-6-1d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-6-1d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-6-3a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-6-3a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-6-3a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-6-3b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-6-3b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-6-3b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-6-3c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-6-3c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-6-3c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-29-6-3d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-29-6-3d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-29-6-3d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-1a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-1a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-1a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-1b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-1b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-1b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-1c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-1c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-1c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-1d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-1d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-1d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-2a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-2a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-2a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-2b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-2b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-2b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-2c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-2c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-2c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-2d.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-2d.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-2d.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-3a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-3a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-3a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-3b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-3b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-3b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-13-3c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-13-3c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-13-3c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-14-1a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-14-1a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-14-1a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-14-1c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-14-1c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-14-1c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-16-4b.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-16-4b.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-16-4b.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-17-3a.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-17-3a.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-17-3a.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6589697-30-17-3c.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_50k/txu-oclc-6589697-30-17-3c.jpg",
+  "maps/pcl/ams/morocco_50k/txu-oclc-6589697-30-17-3c.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-17643651.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-17643651.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-17643651.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6543294.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6543294.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6543294.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6543348.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6543348.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6543348.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-65434366.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-65434366.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-65434366.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6543508.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6543508.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6543508.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6543584.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6543584.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6543584.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6543682.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6543682.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6543682.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6543797.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6543797.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6543797.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6543871.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6543871.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6543871.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6543942.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6543942.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6543942.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6547932.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6547932.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6547932.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6547943.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6547943.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6547943.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6550773.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6550773.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6550773.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6550793.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6550793.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6550793.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6550881.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6550881.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6550881.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6550899.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6550899.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6550899.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6550921.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6550921.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6550921.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6550936.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6550936.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6550936.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6550945.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6550945.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6550945.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6565844.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6565844.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6565844.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6565893.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6565893.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6565893.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6565919.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6565919.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6565919.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6568044.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6568044.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6568044.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6570374.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/morocco_city_plans/txu-oclc-6570374.jpg",
+  "maps/pcl/ams/morocco_city_plans/txu-oclc-6570374.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-01.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-01.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-01.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-02.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-02.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-02.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-03.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-03.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-03.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-04.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-04.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-04.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-05.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-05.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-05.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-06.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-06.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-06.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-07.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-07.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-07.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-08.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-08.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-08.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-09.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-09.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-09.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-10.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-10.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-10.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-11.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-11.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-11.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-12.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-12.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-12.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-13.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-13.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-13.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-15.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-15.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-15.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-16.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-16.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-16.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-17.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-17.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-17.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-18.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-18.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-18.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-19.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-19.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-19.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-20.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-20.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-20.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-21.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-21.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-21.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-22.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-22.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-22.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-23.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-23.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-23.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-24.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-24.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-24.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-29.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-29.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-29.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-30.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-30.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-30.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-31.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-31.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-31.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-32.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-32.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-32.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-33.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-33.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-33.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-34.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-34.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-34.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-35.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-35.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-35.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-36.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-36.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-36.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-37.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-37.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-37.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-38.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-38.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-38.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-42.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-42.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-42.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-43.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-43.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-43.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-44.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-44.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-44.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-45.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-45.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-45.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-46.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-46.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-46.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-49.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-49.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-49.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-53.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-53.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-53.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-54.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-54.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-54.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-55.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-55.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-55.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-56.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-56.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-56.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-57.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-57.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-57.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-58.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-58.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-58.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-63.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-63.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-63.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-64.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-64.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-64.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-65.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-65.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-65.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "txu-oclc-6596235-sheet-66.jpg",
+  "https://maps.lib.utexas.edu/maps/ams/southern_morocco/txu-oclc-6596235-sheet-66.jpg",
+  "maps/pcl/ams/southern_morocco/txu-oclc-6596235-sheet-66.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "casablanca_1969.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/casablanca_1969.jpg",
+  "maps/pcl/africa/casablanca_1969.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "casablanca_scale_1969.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/casablanca_scale_1969.jpg",
+  "maps/pcl/africa/casablanca_scale_1969.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "morocco_econ_1973.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/morocco_econ_1973.jpg",
+  "maps/pcl/africa/morocco_econ_1973.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "morocco_ethno_1973.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/morocco_ethno_1973.jpg",
+  "maps/pcl/africa/morocco_ethno_1973.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "morocco_pop_1973.jpg",
+  "https://maps.lib.utexas.edu/maps/africa/morocco_pop_1973.jpg",
+  "maps/pcl/africa/morocco_pop_1973.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "morocco_rel_1979.pdf",
+  "https://maps.lib.utexas.edu/maps/africa/morocco_rel_1979.pdf",
+  "maps/pcl/africa/morocco_rel_1979.pdf",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "marokko_1865.jpg",
+  "https://maps.lib.utexas.edu/maps/historical/marokko_1865.jpg",
+  "maps/pcl/historical/marokko_1865.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ],
+ [
+  "pcl",
+  "morocco_1830.jpg",
+  "https://maps.lib.utexas.edu/maps/historical/morocco_1830.jpg",
+  "maps/pcl/historical/morocco_1830.jpg",
+  "US government work (Army Map Service) or published before 1931; University of Texas Libraries, Perry-Castañeda Library Map Collection"
+ ]
+]

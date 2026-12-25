@@ -1,0 +1,220 @@
+{
+ "country": "morocco",
+ "note": "Settings for the Morocco harvest (25 December 2026). Western Sahara (Q6250) is added as an extra area so its history is collected; how the museum presents the territory is a scope decision for the architect and the founder, not of this list.",
+ "wikidata": {
+  "country": "Q1028",
+  "civilisations": [
+   "Q309272"
+  ],
+  "extra_areas": [
+   "Q6250"
+  ],
+  "religions": [],
+  "states_query": "states (subclass of Q3024240 historical country) whose capital lies in Q1028",
+  "states_exclude": [],
+  "positions": [
+   "Q14566713",
+   "Q14566719"
+  ],
+  "subjects": [
+   "Q472658",
+   "Q45315",
+   "Q16152214"
+  ],
+  "place_name": "Morocco"
+ },
+ "pleiades_bbox": [
+  -17.2,
+  20.7,
+  -0.9,
+  36.0
+ ],
+ "osm_extract": "https://download.geofabrik.de/africa/morocco-latest.osm.pbf",
+ "gazetteer": {
+  "wikidata_country": "Q1028",
+  "geonames": "places/geonames/MA.zip",
+  "geonames_member": "MA.txt",
+  "osm": "places/osm/morocco-latest.osm.pbf"
+ },
+ "museum_filters": {
+  "met_search": [
+   {
+    "q": "Morocco",
+    "hasImages": "true"
+   },
+   {
+    "geoLocation": "Morocco",
+    "q": "*",
+    "hasImages": "true"
+   },
+   {
+    "q": "Moroccan",
+    "hasImages": "true"
+   },
+   {
+    "q": "Fez",
+    "hasImages": "true"
+   },
+   {
+    "q": "Marrakesh",
+    "hasImages": "true"
+   },
+   {
+    "q": "Berber",
+    "hasImages": "true"
+   },
+   {
+    "q": "Almohad",
+    "hasImages": "true"
+   },
+   {
+    "q": "Almoravid",
+    "hasImages": "true"
+   },
+   {
+    "q": "Marinid",
+    "hasImages": "true"
+   },
+   {
+    "q": "Saadian",
+    "hasImages": "true"
+   },
+   {
+    "q": "Tangier",
+    "hasImages": "true"
+   },
+   {
+    "q": "Tetouan",
+    "hasImages": "true"
+   },
+   {
+    "q": "Rabat",
+    "hasImages": "true"
+   },
+   {
+    "q": "Maghrib",
+    "hasImages": "true"
+   },
+   {
+    "q": "Amazigh",
+    "hasImages": "true"
+   }
+  ],
+  "cleveland_search": [
+   "Morocco",
+   "Moroccan",
+   "Fez",
+   "Marrakesh",
+   "Berber",
+   "Almohad",
+   "Marinid",
+   "Tangier",
+   "Maghreb"
+  ],
+  "culture_words": [
+   "morocc",
+   "moroccan",
+   "maroc",
+   "marruecos",
+   "maghrib",
+   "maghreb",
+   "fez",
+   "fes, ",
+   "fès",
+   "marrakesh",
+   "marrakech",
+   "rabat",
+   "meknes",
+   "meknès",
+   "tangier",
+   "tanger",
+   "tetouan",
+   "tétouan",
+   "mogador",
+   "essaouira",
+   "safi",
+   "salé",
+   "sale, morocco",
+   "chefchaouen",
+   "ouarzazate",
+   "tafilalt",
+   "tafilalet",
+   "sijilmasa",
+   "volubilis",
+   "berber",
+   "amazigh",
+   "kabyle",
+   "almoravid",
+   "almohad",
+   "marinid",
+   "merinid",
+   "wattasid",
+   "saadian",
+   "sa'did",
+   "alaouite",
+   "alawite",
+   "idrisid",
+   "rif ",
+   "riffian",
+   "atlas mountains",
+   "sous, ",
+   "draa",
+   "agadir",
+   "casablanca",
+   "larache",
+   "azemmour",
+   "taroudant",
+   "figuig",
+   "oujda",
+   "tinmel"
+  ],
+  "text_words": [
+   "morocc\\w*",
+   "maroc\\w*",
+   "maghr[ie]b\\w*",
+   "marrakes?ch",
+   "marrakesh",
+   "fez",
+   "fès",
+   "rabat",
+   "meknes",
+   "tangier",
+   "tanger",
+   "tetouan",
+   "mogador",
+   "essaouira",
+   "volubilis",
+   "berber\\w*",
+   "amazigh\\w*",
+   "almoravid\\w*",
+   "almohad\\w*",
+   "marinid\\w*",
+   "saadian",
+   "alaouite",
+   "idrisid\\w*",
+   "chefchaouen",
+   "ouarzazate",
+   "tafilal[e]?t",
+   "sijilmasa",
+   "casablanca",
+   "agadir",
+   "riffian"
+  ],
+  "wellcome_queries": [
+   "morocco",
+   "moroccan",
+   "maroc",
+   "fez",
+   "marrakesh",
+   "marrakech",
+   "tangier",
+   "tetouan",
+   "mogador",
+   "rabat",
+   "casablanca",
+   "berber",
+   "atlas mountains",
+   "maghreb"
+  ]
+ }
+}
