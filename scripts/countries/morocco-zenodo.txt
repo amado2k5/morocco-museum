@@ -1,0 +1,7 @@
+# Zenodo records for the Morocco groundwork (chatgpt-1 source list). "<record id> <folder name>"
+# Skipped: 22964153 SAR Morocco Flood Dataset (one 3.1 GB zip, over the 2 GB limit).
+3689716 medafricarbon
+1053765 irhoud-11-mandible-3d
+1299215 arab-andalusian-metadata
+3757894 eastern-rif-medieval-archaeology
+15755570 times-mage-energy-scenarios

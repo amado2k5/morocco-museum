@@ -1,0 +1,1801 @@
+[
+[
+"copernicus-dem",
+"N20_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W001_00_DEM/Copernicus_DSM_COG_10_N20_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W002_00_DEM/Copernicus_DSM_COG_10_N20_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W003_00_DEM/Copernicus_DSM_COG_10_N20_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W004_00_DEM/Copernicus_DSM_COG_10_N20_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W005_00_DEM/Copernicus_DSM_COG_10_N20_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W006_00_DEM/Copernicus_DSM_COG_10_N20_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W007_00_DEM/Copernicus_DSM_COG_10_N20_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W008_00_DEM/Copernicus_DSM_COG_10_N20_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W009_00_DEM/Copernicus_DSM_COG_10_N20_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W010_00_DEM/Copernicus_DSM_COG_10_N20_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W011_00_DEM/Copernicus_DSM_COG_10_N20_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W012_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W012_00_DEM/Copernicus_DSM_COG_10_N20_00_W012_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W012_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W013_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W013_00_DEM/Copernicus_DSM_COG_10_N20_00_W013_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W013_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W014_00_DEM/Copernicus_DSM_COG_10_N20_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W015_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W015_00_DEM/Copernicus_DSM_COG_10_N20_00_W015_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W015_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W016_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W016_00_DEM/Copernicus_DSM_COG_10_N20_00_W016_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W016_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W017_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W017_00_DEM/Copernicus_DSM_COG_10_N20_00_W017_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W017_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N20_00_W018_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N20_00_W018_00_DEM/Copernicus_DSM_COG_10_N20_00_W018_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N20_00_W018_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W001_00_DEM/Copernicus_DSM_COG_10_N21_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W002_00_DEM/Copernicus_DSM_COG_10_N21_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W003_00_DEM/Copernicus_DSM_COG_10_N21_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W004_00_DEM/Copernicus_DSM_COG_10_N21_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W005_00_DEM/Copernicus_DSM_COG_10_N21_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W006_00_DEM/Copernicus_DSM_COG_10_N21_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W007_00_DEM/Copernicus_DSM_COG_10_N21_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W008_00_DEM/Copernicus_DSM_COG_10_N21_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W009_00_DEM/Copernicus_DSM_COG_10_N21_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W010_00_DEM/Copernicus_DSM_COG_10_N21_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W011_00_DEM/Copernicus_DSM_COG_10_N21_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W012_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W012_00_DEM/Copernicus_DSM_COG_10_N21_00_W012_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W012_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W013_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W013_00_DEM/Copernicus_DSM_COG_10_N21_00_W013_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W013_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W014_00_DEM/Copernicus_DSM_COG_10_N21_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W015_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W015_00_DEM/Copernicus_DSM_COG_10_N21_00_W015_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W015_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W016_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W016_00_DEM/Copernicus_DSM_COG_10_N21_00_W016_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W016_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W017_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W017_00_DEM/Copernicus_DSM_COG_10_N21_00_W017_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W017_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N21_00_W018_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N21_00_W018_00_DEM/Copernicus_DSM_COG_10_N21_00_W018_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N21_00_W018_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W001_00_DEM/Copernicus_DSM_COG_10_N22_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W002_00_DEM/Copernicus_DSM_COG_10_N22_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W003_00_DEM/Copernicus_DSM_COG_10_N22_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W004_00_DEM/Copernicus_DSM_COG_10_N22_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W005_00_DEM/Copernicus_DSM_COG_10_N22_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W006_00_DEM/Copernicus_DSM_COG_10_N22_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W007_00_DEM/Copernicus_DSM_COG_10_N22_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W008_00_DEM/Copernicus_DSM_COG_10_N22_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W009_00_DEM/Copernicus_DSM_COG_10_N22_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W010_00_DEM/Copernicus_DSM_COG_10_N22_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W011_00_DEM/Copernicus_DSM_COG_10_N22_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W012_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W012_00_DEM/Copernicus_DSM_COG_10_N22_00_W012_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W012_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W013_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W013_00_DEM/Copernicus_DSM_COG_10_N22_00_W013_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W013_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W014_00_DEM/Copernicus_DSM_COG_10_N22_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W015_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W015_00_DEM/Copernicus_DSM_COG_10_N22_00_W015_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W015_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W016_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W016_00_DEM/Copernicus_DSM_COG_10_N22_00_W016_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W016_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N22_00_W017_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N22_00_W017_00_DEM/Copernicus_DSM_COG_10_N22_00_W017_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N22_00_W017_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W001_00_DEM/Copernicus_DSM_COG_10_N23_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W002_00_DEM/Copernicus_DSM_COG_10_N23_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W003_00_DEM/Copernicus_DSM_COG_10_N23_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W004_00_DEM/Copernicus_DSM_COG_10_N23_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W005_00_DEM/Copernicus_DSM_COG_10_N23_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W006_00_DEM/Copernicus_DSM_COG_10_N23_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W007_00_DEM/Copernicus_DSM_COG_10_N23_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W008_00_DEM/Copernicus_DSM_COG_10_N23_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W009_00_DEM/Copernicus_DSM_COG_10_N23_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W010_00_DEM/Copernicus_DSM_COG_10_N23_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W011_00_DEM/Copernicus_DSM_COG_10_N23_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W012_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W012_00_DEM/Copernicus_DSM_COG_10_N23_00_W012_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W012_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W013_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W013_00_DEM/Copernicus_DSM_COG_10_N23_00_W013_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W013_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W014_00_DEM/Copernicus_DSM_COG_10_N23_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W015_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W015_00_DEM/Copernicus_DSM_COG_10_N23_00_W015_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W015_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W016_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W016_00_DEM/Copernicus_DSM_COG_10_N23_00_W016_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W016_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N23_00_W017_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N23_00_W017_00_DEM/Copernicus_DSM_COG_10_N23_00_W017_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N23_00_W017_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W001_00_DEM/Copernicus_DSM_COG_10_N24_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W002_00_DEM/Copernicus_DSM_COG_10_N24_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W003_00_DEM/Copernicus_DSM_COG_10_N24_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W004_00_DEM/Copernicus_DSM_COG_10_N24_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W005_00_DEM/Copernicus_DSM_COG_10_N24_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W006_00_DEM/Copernicus_DSM_COG_10_N24_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W007_00_DEM/Copernicus_DSM_COG_10_N24_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W008_00_DEM/Copernicus_DSM_COG_10_N24_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W009_00_DEM/Copernicus_DSM_COG_10_N24_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W010_00_DEM/Copernicus_DSM_COG_10_N24_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W011_00_DEM/Copernicus_DSM_COG_10_N24_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W012_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W012_00_DEM/Copernicus_DSM_COG_10_N24_00_W012_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W012_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W013_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W013_00_DEM/Copernicus_DSM_COG_10_N24_00_W013_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W013_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W014_00_DEM/Copernicus_DSM_COG_10_N24_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W015_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W015_00_DEM/Copernicus_DSM_COG_10_N24_00_W015_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W015_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N24_00_W016_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N24_00_W016_00_DEM/Copernicus_DSM_COG_10_N24_00_W016_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N24_00_W016_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W001_00_DEM/Copernicus_DSM_COG_10_N25_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W002_00_DEM/Copernicus_DSM_COG_10_N25_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W003_00_DEM/Copernicus_DSM_COG_10_N25_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W004_00_DEM/Copernicus_DSM_COG_10_N25_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W005_00_DEM/Copernicus_DSM_COG_10_N25_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W006_00_DEM/Copernicus_DSM_COG_10_N25_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W007_00_DEM/Copernicus_DSM_COG_10_N25_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W008_00_DEM/Copernicus_DSM_COG_10_N25_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W009_00_DEM/Copernicus_DSM_COG_10_N25_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W010_00_DEM/Copernicus_DSM_COG_10_N25_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W011_00_DEM/Copernicus_DSM_COG_10_N25_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W012_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W012_00_DEM/Copernicus_DSM_COG_10_N25_00_W012_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W012_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W013_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W013_00_DEM/Copernicus_DSM_COG_10_N25_00_W013_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W013_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W014_00_DEM/Copernicus_DSM_COG_10_N25_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N25_00_W015_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N25_00_W015_00_DEM/Copernicus_DSM_COG_10_N25_00_W015_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N25_00_W015_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W001_00_DEM/Copernicus_DSM_COG_10_N26_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W002_00_DEM/Copernicus_DSM_COG_10_N26_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W003_00_DEM/Copernicus_DSM_COG_10_N26_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W004_00_DEM/Copernicus_DSM_COG_10_N26_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W005_00_DEM/Copernicus_DSM_COG_10_N26_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W006_00_DEM/Copernicus_DSM_COG_10_N26_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W007_00_DEM/Copernicus_DSM_COG_10_N26_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W008_00_DEM/Copernicus_DSM_COG_10_N26_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W009_00_DEM/Copernicus_DSM_COG_10_N26_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W010_00_DEM/Copernicus_DSM_COG_10_N26_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W011_00_DEM/Copernicus_DSM_COG_10_N26_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W012_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W012_00_DEM/Copernicus_DSM_COG_10_N26_00_W012_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W012_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W013_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W013_00_DEM/Copernicus_DSM_COG_10_N26_00_W013_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W013_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W014_00_DEM/Copernicus_DSM_COG_10_N26_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N26_00_W015_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N26_00_W015_00_DEM/Copernicus_DSM_COG_10_N26_00_W015_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N26_00_W015_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W001_00_DEM/Copernicus_DSM_COG_10_N27_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W002_00_DEM/Copernicus_DSM_COG_10_N27_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W003_00_DEM/Copernicus_DSM_COG_10_N27_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W004_00_DEM/Copernicus_DSM_COG_10_N27_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W005_00_DEM/Copernicus_DSM_COG_10_N27_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W006_00_DEM/Copernicus_DSM_COG_10_N27_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W007_00_DEM/Copernicus_DSM_COG_10_N27_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W008_00_DEM/Copernicus_DSM_COG_10_N27_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W009_00_DEM/Copernicus_DSM_COG_10_N27_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W010_00_DEM/Copernicus_DSM_COG_10_N27_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W011_00_DEM/Copernicus_DSM_COG_10_N27_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W012_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W012_00_DEM/Copernicus_DSM_COG_10_N27_00_W012_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W012_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W013_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W013_00_DEM/Copernicus_DSM_COG_10_N27_00_W013_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W013_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W014_00_DEM/Copernicus_DSM_COG_10_N27_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W016_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W016_00_DEM/Copernicus_DSM_COG_10_N27_00_W016_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W016_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W017_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W017_00_DEM/Copernicus_DSM_COG_10_N27_00_W017_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W017_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N27_00_W018_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N27_00_W018_00_DEM/Copernicus_DSM_COG_10_N27_00_W018_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N27_00_W018_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W001_00_DEM/Copernicus_DSM_COG_10_N28_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W002_00_DEM/Copernicus_DSM_COG_10_N28_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W003_00_DEM/Copernicus_DSM_COG_10_N28_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W004_00_DEM/Copernicus_DSM_COG_10_N28_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W005_00_DEM/Copernicus_DSM_COG_10_N28_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W006_00_DEM/Copernicus_DSM_COG_10_N28_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W007_00_DEM/Copernicus_DSM_COG_10_N28_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W008_00_DEM/Copernicus_DSM_COG_10_N28_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W009_00_DEM/Copernicus_DSM_COG_10_N28_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W010_00_DEM/Copernicus_DSM_COG_10_N28_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W011_00_DEM/Copernicus_DSM_COG_10_N28_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W012_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W012_00_DEM/Copernicus_DSM_COG_10_N28_00_W012_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W012_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W013_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W013_00_DEM/Copernicus_DSM_COG_10_N28_00_W013_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W013_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W014_00_DEM/Copernicus_DSM_COG_10_N28_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W015_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W015_00_DEM/Copernicus_DSM_COG_10_N28_00_W015_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W015_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W016_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W016_00_DEM/Copernicus_DSM_COG_10_N28_00_W016_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W016_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W017_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W017_00_DEM/Copernicus_DSM_COG_10_N28_00_W017_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W017_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N28_00_W018_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N28_00_W018_00_DEM/Copernicus_DSM_COG_10_N28_00_W018_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N28_00_W018_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W001_00_DEM/Copernicus_DSM_COG_10_N29_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W002_00_DEM/Copernicus_DSM_COG_10_N29_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W003_00_DEM/Copernicus_DSM_COG_10_N29_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W004_00_DEM/Copernicus_DSM_COG_10_N29_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W005_00_DEM/Copernicus_DSM_COG_10_N29_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W006_00_DEM/Copernicus_DSM_COG_10_N29_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W007_00_DEM/Copernicus_DSM_COG_10_N29_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W008_00_DEM/Copernicus_DSM_COG_10_N29_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W009_00_DEM/Copernicus_DSM_COG_10_N29_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W010_00_DEM/Copernicus_DSM_COG_10_N29_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W011_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W011_00_DEM/Copernicus_DSM_COG_10_N29_00_W011_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W011_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N29_00_W014_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N29_00_W014_00_DEM/Copernicus_DSM_COG_10_N29_00_W014_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N29_00_W014_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W001_00_DEM/Copernicus_DSM_COG_10_N30_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W002_00_DEM/Copernicus_DSM_COG_10_N30_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W003_00_DEM/Copernicus_DSM_COG_10_N30_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W004_00_DEM/Copernicus_DSM_COG_10_N30_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W005_00_DEM/Copernicus_DSM_COG_10_N30_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W006_00_DEM/Copernicus_DSM_COG_10_N30_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W007_00_DEM/Copernicus_DSM_COG_10_N30_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W008_00_DEM/Copernicus_DSM_COG_10_N30_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W009_00_DEM/Copernicus_DSM_COG_10_N30_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W010_00_DEM/Copernicus_DSM_COG_10_N30_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W016_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W016_00_DEM/Copernicus_DSM_COG_10_N30_00_W016_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W016_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N30_00_W017_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N30_00_W017_00_DEM/Copernicus_DSM_COG_10_N30_00_W017_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N30_00_W017_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W001_00_DEM/Copernicus_DSM_COG_10_N31_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W002_00_DEM/Copernicus_DSM_COG_10_N31_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W003_00_DEM/Copernicus_DSM_COG_10_N31_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W004_00_DEM/Copernicus_DSM_COG_10_N31_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W005_00_DEM/Copernicus_DSM_COG_10_N31_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W006_00_DEM/Copernicus_DSM_COG_10_N31_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W007_00_DEM/Copernicus_DSM_COG_10_N31_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W008_00_DEM/Copernicus_DSM_COG_10_N31_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W009_00_DEM/Copernicus_DSM_COG_10_N31_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N31_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N31_00_W010_00_DEM/Copernicus_DSM_COG_10_N31_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N31_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W001_00_DEM/Copernicus_DSM_COG_10_N32_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W002_00_DEM/Copernicus_DSM_COG_10_N32_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W003_00_DEM/Copernicus_DSM_COG_10_N32_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W004_00_DEM/Copernicus_DSM_COG_10_N32_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W005_00_DEM/Copernicus_DSM_COG_10_N32_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W006_00_DEM/Copernicus_DSM_COG_10_N32_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W007_00_DEM/Copernicus_DSM_COG_10_N32_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W008_00_DEM/Copernicus_DSM_COG_10_N32_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W009_00_DEM/Copernicus_DSM_COG_10_N32_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W010_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W010_00_DEM/Copernicus_DSM_COG_10_N32_00_W010_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W010_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W017_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W017_00_DEM/Copernicus_DSM_COG_10_N32_00_W017_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W017_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N32_00_W018_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N32_00_W018_00_DEM/Copernicus_DSM_COG_10_N32_00_W018_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N32_00_W018_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W001_00_DEM/Copernicus_DSM_COG_10_N33_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W002_00_DEM/Copernicus_DSM_COG_10_N33_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W003_00_DEM/Copernicus_DSM_COG_10_N33_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W004_00_DEM/Copernicus_DSM_COG_10_N33_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W005_00_DEM/Copernicus_DSM_COG_10_N33_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W006_00_DEM/Copernicus_DSM_COG_10_N33_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W007_00_DEM/Copernicus_DSM_COG_10_N33_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W008_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W008_00_DEM/Copernicus_DSM_COG_10_N33_00_W008_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W008_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W009_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W009_00_DEM/Copernicus_DSM_COG_10_N33_00_W009_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W009_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N33_00_W017_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N33_00_W017_00_DEM/Copernicus_DSM_COG_10_N33_00_W017_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N33_00_W017_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N34_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N34_00_W001_00_DEM/Copernicus_DSM_COG_10_N34_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N34_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N34_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N34_00_W002_00_DEM/Copernicus_DSM_COG_10_N34_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N34_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N34_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N34_00_W003_00_DEM/Copernicus_DSM_COG_10_N34_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N34_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N34_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N34_00_W004_00_DEM/Copernicus_DSM_COG_10_N34_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N34_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N34_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N34_00_W005_00_DEM/Copernicus_DSM_COG_10_N34_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N34_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N34_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N34_00_W006_00_DEM/Copernicus_DSM_COG_10_N34_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N34_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N34_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N34_00_W007_00_DEM/Copernicus_DSM_COG_10_N34_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N34_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N35_00_W001_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W001_00_DEM/Copernicus_DSM_COG_10_N35_00_W001_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N35_00_W001_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N35_00_W002_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W002_00_DEM/Copernicus_DSM_COG_10_N35_00_W002_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N35_00_W002_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N35_00_W003_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W003_00_DEM/Copernicus_DSM_COG_10_N35_00_W003_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N35_00_W003_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N35_00_W004_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W004_00_DEM/Copernicus_DSM_COG_10_N35_00_W004_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N35_00_W004_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N35_00_W005_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W005_00_DEM/Copernicus_DSM_COG_10_N35_00_W005_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N35_00_W005_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N35_00_W006_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W006_00_DEM/Copernicus_DSM_COG_10_N35_00_W006_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N35_00_W006_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"copernicus-dem",
+"N35_00_W007_00",
+"https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N35_00_W007_00_DEM/Copernicus_DSM_COG_10_N35_00_W007_00_DEM.tif",
+"datasets/elevation/copernicus-dem-glo30/Copernicus_DSM_COG_10_N35_00_W007_00_DEM.tif",
+"Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)"
+],
+[
+"esa-worldcover",
+"N18W018",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18W018_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N18W018_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N18W015",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18W015_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N18W015_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N18W012",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18W012_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N18W012_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N18W009",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18W009_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N18W009_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N18W006",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18W006_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N18W006_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N18W003",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N18W003_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N18W003_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N21W018",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21W018_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N21W018_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N21W015",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21W015_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N21W015_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N21W012",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21W012_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N21W012_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N21W009",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21W009_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N21W009_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N21W006",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21W006_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N21W006_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N21W003",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N21W003_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N21W003_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N24W018",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W018_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N24W018_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N24W015",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W015_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N24W015_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N24W012",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W012_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N24W012_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N24W009",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W009_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N24W009_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N24W006",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W006_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N24W006_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N24W003",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N24W003_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N24W003_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N27W018",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W018_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N27W018_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N27W015",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W015_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N27W015_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N27W012",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W012_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N27W012_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N27W009",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W009_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N27W009_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N27W006",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W006_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N27W006_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N27W003",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N27W003_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N27W003_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N30W018",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W018_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N30W018_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N30W015",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W015_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N30W015_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N30W012",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W012_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N30W012_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N30W009",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W009_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N30W009_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N30W006",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W006_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N30W006_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N30W003",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N30W003_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N30W003_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N33W018",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W018_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N33W018_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N33W015",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W015_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N33W015_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N33W012",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W012_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N33W012_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N33W009",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W009_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N33W009_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N33W006",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W006_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N33W006_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+],
+[
+"esa-worldcover",
+"N33W003",
+"https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N33W003_Map.tif",
+"datasets/landcover/esa-worldcover-2021/ESA_WorldCover_10m_2021_v200_N33W003_Map.tif",
+"CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)"
+]
+]

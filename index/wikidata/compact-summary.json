@@ -1,0 +1,23 @@
+{
+ "items": 176504,
+ "labels_by_language": {
+  "ar": 112935,
+  "en": 111757,
+  "fr": 67652,
+  "es": 20532,
+  "de": 14881,
+  "ary": 10300,
+  "id": 6850,
+  "tr": 3598,
+  "he": 3099,
+  "shi": 2893,
+  "zgh": 2836,
+  "ur": 2596,
+  "kab": 655,
+  "rif": 18,
+  "tzm": 12
+ },
+ "source": "Wikidata (CC0), fetched by scripts/wikidata.py",
+ "file": "index/wikidata/compact.jsonl.gz",
+ "dates": "Wikidata time values kept as given, with precision and calendar (julian or gregorian)"
+}

@@ -1,0 +1,16 @@
+# Mendeley Data datasets for the Morocco groundwork (chatgpt-1 source list). "<id> <version> <folder name>"
+pc9n5j9h6f 1 hassani-folktale-asmaimee-enda
+2y42v4nbv5 1 western-high-atlas-paleomaps
+8hj76bpzpv 1 casablanca-traffic
+btgv7xsfz8 1 morocco-unit-labour-costs
+rg4yb8m5sf 1 souss-massa-agrometeorology
+tvhh83r3hj 1 avo-airdb-uav
+5jcg5vfx58 3 moroccan-video-its
+ngc8cc2hgn 1 oasis-household-survey-2026
+rmfgc8gmf6 1 casablanca-real-estate-heritage-survey
+j3htgdk4pn 3 northern-morocco-students-sport
+kms75dhc2c 1 moroccan-seismic-activity
+tmrdgf6hb4 1 arekmane-shoreline-1984-2024
+xgk2p5ttzn 1 morocco-processed-food-nutrition
+j84ssttmp8 1 morocco-regional-indicators
+zpfy9f5yg3 1 morocco-equity-risk-2015-2024
