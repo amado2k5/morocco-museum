@@ -1,0 +1,9459 @@
+[
+ {
+  "id": "Q189022",
+  "en": "Imperial College London",
+  "ar": "كلية لندن الإمبراطورية",
+  "fr": "Imperial College London",
+  "desc": "public research university located in London, United Kingdom",
+  "sitelinks": 65,
+  "wiki_en": "Imperial College London",
+  "kind": [
+   "Q62078547",
+   "Q5341295",
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 51.498308,
+   "lon": -0.176882
+  }
+ },
+ {
+  "id": "Q41346",
+  "en": "Hassan II Mosque",
+  "ar": "مسجد الحسن الثاني",
+  "fr": "mosquée Hassan-II",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 54,
+  "wiki_en": "Hassan II Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.60734166666667,
+   "lon": -7.632561111111111
+  }
+ },
+ {
+  "id": "Q500367",
+  "en": "Qal'at Bani Hammad",
+  "ar": "قلعة بني حماد",
+  "fr": "Kalâa des Béni Hammad",
+  "desc": "fortified palatine city in Algeria",
+  "sitelinks": 51,
+  "wiki_en": "Qal'at Bani Hammad",
+  "kind": [
+   "Q486972",
+   "Q839954",
+   "Q7265965"
+  ],
+  "coord": {
+   "lat": 35.813888888889,
+   "lon": 4.7933333333333
+  }
+ },
+ {
+  "id": "Q1137533",
+  "en": "Koutoubia Mosque",
+  "ar": "جامع الكتبية",
+  "fr": "mosquée Koutoubia",
+  "zgh": "ⵜⵉⵎⵣⴳⵉⴷⴰ ⵏ ⴽⵓⵜⵓⴱⵉⵢⴰ",
+  "desc": "mosque in Marrakesh, Morocco",
+  "sitelinks": 43,
+  "wiki_en": "Kutubiyya Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.624124,
+   "lon": -7.993541
+  }
+ },
+ {
+  "id": "Q273593",
+  "en": "Beaux-Arts de Paris",
+  "ar": "المدرسة الوطنية للفنون الجميلة",
+  "fr": "École nationale supérieure des beaux-arts",
+  "desc": "national school of fine arts in France",
+  "sitelinks": 42,
+  "wiki_en": "Beaux-Arts de Paris",
+  "kind": [
+   "Q383092",
+   "Q847027",
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 48.85680555555555,
+   "lon": 2.333277777777778
+  }
+ },
+ {
+  "id": "Q1232180",
+  "en": "University of Granada",
+  "ar": "جامعة غرناطة",
+  "fr": "Université de Grenade",
+  "desc": "Spanish university",
+  "sitelinks": 38,
+  "wiki_en": "University of Granada",
+  "kind": [
+   "Q875538",
+   "Q45400320",
+   "Q43229"
+  ],
+  "coord": {
+   "lat": 37.18488888888889,
+   "lon": -3.6009444444444445
+  }
+ },
+ {
+  "id": "Q1752043",
+  "en": "King Saud University",
+  "ar": "جامعة الملك سعود",
+  "fr": "université du Roi-Saoud",
+  "desc": "University in Saudi Arabia",
+  "sitelinks": 36,
+  "wiki_en": "King Saud University",
+  "kind": [
+   "Q3918",
+   "Q41176",
+   "Q31855"
+  ],
+  "coord": {
+   "lat": 24.722,
+   "lon": 46.627
+  }
+ },
+ {
+  "id": "Q846913",
+  "en": "Jebel Irhoud",
+  "ar": "جبل إيغود",
+  "fr": "Djebel Irhoud",
+  "desc": "archaeological site in Morocco",
+  "sitelinks": 33,
+  "wiki_en": "Jebel Irhoud",
+  "kind": [
+   "Q35509",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 31.854980555556,
+   "lon": -8.8725055555556
+  }
+ },
+ {
+  "id": "Q1334331",
+  "en": "Sijilmasa",
+  "ar": "سجلماسة",
+  "fr": "Sijilmassa",
+  "zgh": "ⴰⴳⵍⵎⵓⵙ",
+  "desc": "Medieval Moroccan city, previously the center of Tafilalt (also known from it as Sijilmasa during this period)",
+  "sitelinks": 29,
+  "wiki_en": "Sijilmasa",
+  "kind": [
+   "Q486972",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 31.28,
+   "lon": -4.28
+  }
+ },
+ {
+  "id": "Q1322403",
+  "en": "Royal Academy of Fine Arts of San Fernando",
+  "ar": "الأكاديمية الملكية للفنون الجميلة في سان فرناندو",
+  "fr": "Académie royale des beaux-arts Saint-Ferdinand",
+  "desc": "Spanish art school, museum and gallery in Madrid, Spain",
+  "sitelinks": 28,
+  "wiki_en": "Royal Academy of Fine Arts of San Fernando",
+  "kind": [
+   "Q383092",
+   "Q33506",
+   "Q1966910"
+  ],
+  "coord": {
+   "lat": 40.4178,
+   "lon": -3.7007
+  }
+ },
+ {
+  "id": "Q414110",
+  "en": "Academy of Arts, Berlin",
+  "ar": "أكاديمية الفنون في برلين",
+  "fr": "Académie des arts de Berlin",
+  "desc": "national German academic institution for the advancement of the arts; created in 1993 through the merger of the West and East German academies",
+  "sitelinks": 25,
+  "wiki_en": "Academy of Arts, Berlin",
+  "kind": [
+   "Q162633",
+   "Q3152824",
+   "Q15090615"
+  ],
+  "coord": {
+   "lat": 52.515,
+   "lon": 13.379444444444
+  }
+ },
+ {
+  "id": "Q2314811",
+  "en": "Chellah",
+  "ar": "شالة",
+  "fr": "Chellah",
+  "zgh": "ⵛⴰⵍⴰ",
+  "desc": "medieval fortified necropolis located in the metro area of Rabat",
+  "sitelinks": 24,
+  "wiki_en": "Chellah",
+  "kind": [
+   "Q200141",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 34.00666667,
+   "lon": -6.82027778
+  }
+ },
+ {
+  "id": "Q734774",
+  "en": "Saint Louis University",
+  "ar": "جامعة سانت لويس",
+  "fr": "Université de Saint-Louis",
+  "desc": "private research university with campuses in St. Louis, Missouri, and Madrid, Spain",
+  "sitelinks": 21,
+  "wiki_en": "Saint Louis University",
+  "kind": [
+   "Q3918",
+   "Q41176",
+   "Q23002054"
+  ],
+  "coord": {
+   "lat": 38.63638888888889,
+   "lon": -90.23416666666667
+  }
+ },
+ {
+  "id": "Q2415786",
+  "en": "The Great Mosque of Salé",
+  "ar": "المسجد الأعظم بسلا",
+  "fr": "Grande Mosquée de Salé",
+  "desc": "mosque in Salé, Morocco",
+  "sitelinks": 20,
+  "wiki_en": "Great Mosque of Salé",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.04,
+   "lon": -6.8275
+  }
+ },
+ {
+  "id": "Q167862",
+  "en": "Taforalt Cave",
+  "ar": "مغارة تافوغالت، مغارة الحمام",
+  "fr": "grotte des Pigeons",
+  "desc": "cave and archaeological site in Morocco",
+  "sitelinks": 18,
+  "wiki_en": "Taforalt",
+  "kind": [
+   "Q35509",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 34.810555555556,
+   "lon": -2.4083333333333
+  }
+ },
+ {
+  "id": "Q797526",
+  "en": "Bab El-Baradeiyin Mosque",
+  "ar": "مسجد باب البرادعيين",
+  "fr": "Bab Berdieyinne Mosquée",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 18,
+  "wiki_en": "Bab Berdieyinne Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.89972,
+   "lon": -5.5675
+  }
+ },
+ {
+  "id": "Q2465115",
+  "en": "Bahia Palace",
+  "ar": "قصر الباهية",
+  "fr": "palais El Bahia",
+  "desc": "palace and museum in Marrakesh, Morocco",
+  "sitelinks": 18,
+  "wiki_en": "Bahia Palace",
+  "kind": [
+   "Q53536964",
+   "Q16560",
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.62159167,
+   "lon": -7.98223056
+  }
+ },
+ {
+  "id": "Q1548305",
+  "en": "The Great Mosque of Taza",
+  "ar": "المسجد الأعظم بتازة",
+  "fr": "Grande Mosquée de Taza",
+  "desc": "mosque in Taza, Morocco",
+  "sitelinks": 17,
+  "wiki_en": "Great Mosque of Taza",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.2125,
+   "lon": -4.018888888888889
+  }
+ },
+ {
+  "id": "Q2826842",
+  "en": "Aghmat",
+  "ar": "أغمات",
+  "fr": "Aghmat",
+  "desc": "archeological site in Morocco",
+  "sitelinks": 17,
+  "wiki_en": "Aghmat",
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 31.4225,
+   "lon": -7.8011111111111
+  }
+ },
+ {
+  "id": "Q2504988",
+  "en": "Yellow Palace",
+  "fr": "palais Jaune",
+  "desc": "building in Copenhagen Municipality, Denmark",
+  "sitelinks": 17,
+  "wiki_en": "Yellow Palace, Copenhagen",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 55.68301,
+   "lon": 12.59272
+  }
+ },
+ {
+  "id": "Q3090631",
+  "en": "Marrakech Museum",
+  "ar": "متحف مراكش",
+  "fr": "musée de Marrakech",
+  "desc": "art museum in Marrakesh, Morocco",
+  "sitelinks": 16,
+  "wiki_en": "Marrakech Museum",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.631214,
+   "lon": -7.986771
+  }
+ },
+ {
+  "id": "Q4886745",
+  "en": "Ibn Yusuf Mosque",
+  "ar": "مسجد ابن يوسف",
+  "fr": "Mosquée Ben Youssef",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 16,
+  "wiki_en": "Ben Youssef Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.631925,
+   "lon": -7.98716111
+  }
+ },
+ {
+  "id": "Q12192954",
+  "en": "Great Mosque of Tinmal",
+  "ar": "المسجد الأعظم بتينمل",
+  "fr": "grande mosquée de Tinmel",
+  "desc": "mosque in Tinmel, Morocco",
+  "sitelinks": 16,
+  "wiki_en": "Tinmal Mosque",
+  "kind": [
+   "Q32815",
+   "Q2434238"
+  ],
+  "coord": {
+   "lat": 30.984851,
+   "lon": -8.228336
+  }
+ },
+ {
+  "id": "Q593909",
+  "en": "Museum of Moroccan Judaism",
+  "ar": "المتحف اليهودي المغربي",
+  "fr": "Musée du Judaïsme marocain",
+  "desc": "Museum for Jewish cultures in Casablanca, Morocco",
+  "sitelinks": 15,
+  "wiki_en": "Museum of Moroccan Judaism",
+  "kind": [
+   "Q33506",
+   "Q1307560"
+  ],
+  "coord": {
+   "lat": 33.5556748,
+   "lon": -7.6423557
+  }
+ },
+ {
+  "id": "Q1948938",
+  "en": "Al-Mansour Mosque",
+  "ar": "مسجد المنصور",
+  "fr": "mosquée de la Kasbah",
+  "desc": "mosque in Marrakesh, Morocco",
+  "sitelinks": 15,
+  "wiki_en": "Kasbah Mosque, Marrakesh",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.61761111,
+   "lon": -7.98888889
+  }
+ },
+ {
+  "id": "Q3324925",
+  "en": "Andalusian Mosque",
+  "ar": "جامع الأندلس",
+  "fr": "mosquée Andalous",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 15,
+  "wiki_en": "Mosque of the Andalusians",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.0632,
+   "lon": -4.96814
+  }
+ },
+ {
+  "id": "Q17605947",
+  "en": "Meknes Grand Mosque",
+  "ar": "مسجد مكناس الكبير",
+  "fr": "Grande Mosquée de Meknes",
+  "desc": "mosque in Meknes, Morocco",
+  "sitelinks": 15,
+  "wiki_en": "Grand Mosque of Meknes",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.895278,
+   "lon": -5.565833
+  }
+ },
+ {
+  "id": "Q733798",
+  "en": "Iulia Valentia Banasa",
+  "ar": "سيدي علي بوجنون",
+  "fr": "Banasa",
+  "zgh": "ⴱⴰⵏⴰⵚⴰ",
+  "desc": "human settlement",
+  "sitelinks": 14,
+  "wiki_en": "Iulia Valentia Banasa",
+  "kind": [
+   "Q486972",
+   "Q839954",
+   "Q15661340"
+  ],
+  "coord": {
+   "lat": 34.601667,
+   "lon": -6.115556
+  }
+ },
+ {
+  "id": "Q2422252",
+  "en": "Cemetery 117",
+  "ar": "جبل الصحابة",
+  "desc": "Prehistoric cemetery site in the Nile Valley",
+  "sitelinks": 14,
+  "wiki_en": "Jebel Sahaba",
+  "kind": [
+   "Q39614",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 21.98333333,
+   "lon": 31.33333333
+  }
+ },
+ {
+  "id": "Q1324164",
+  "en": "El Gour",
+  "ar": "الكور",
+  "fr": "El Gour",
+  "desc": "human settlement",
+  "sitelinks": 12,
+  "wiki_en": "El Gour, Morocco",
+  "kind": [
+   "Q486972",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 33.85027778,
+   "lon": -5.31
+  }
+ },
+ {
+  "id": "Q3330322",
+  "en": "Dar Batha",
+  "ar": "متحف البطحاء",
+  "fr": "musée du Batha",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 12,
+  "wiki_en": "Dar Batha",
+  "kind": [
+   "Q33506",
+   "Q16560"
+  ],
+  "coord": {
+   "lat": 34.060583333333334,
+   "lon": -4.982722222222222
+  }
+ },
+ {
+  "id": "Q7682971",
+  "en": "The Great Mosque of Tangier",
+  "ar": "المسجد الأعظم بطنجة",
+  "fr": "Grande Mosquée de Tanger",
+  "desc": "mosque in Tangier, Morocco",
+  "sitelinks": 12,
+  "wiki_en": "Grand Mosque of Tangier",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.7662,
+   "lon": -5.82365
+  }
+ },
+ {
+  "id": "Q12192955",
+  "en": "The Great Mosque of Chefchaouen",
+  "ar": "المسجد الأعظم بشفشاون",
+  "desc": "mosque in Chefchaouen, Morocco",
+  "sitelinks": 12,
+  "wiki_en": "Grand Mosque of Chefchaouen",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.16843055555555,
+   "lon": -5.262333333333333
+  }
+ },
+ {
+  "id": "Q48815822",
+  "en": "Ahl Fez Mosque",
+  "ar": "مسجد أهل فاس",
+  "fr": "mosquée Ahl Fas",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 12,
+  "wiki_en": "Ahl Fas Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.007662,
+   "lon": -6.83486
+  }
+ },
+ {
+  "id": "Q116814371",
+  "en": "Lalla Abla Mosque",
+  "ar": "مسجد للا عبلة",
+  "fr": "mosquée Lalla-Abla",
+  "desc": "mosque in Tangier, Morocco",
+  "sitelinks": 12,
+  "wiki_en": "Lalla Abla Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.78946,
+   "lon": -5.807
+  }
+ },
+ {
+  "id": "Q2608946",
+  "en": "Eleutheropolis",
+  "ar": "إليوثيروبوليس",
+  "fr": "Beth Guvrin",
+  "desc": "archaeological site in Palestine",
+  "sitelinks": 12,
+  "wiki_en": "Eleutheropolis",
+  "kind": [
+   "Q486972",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 31.613097,
+   "lon": 34.898297
+  }
+ },
+ {
+  "id": "Q3324857",
+  "en": "Al-Shorafaa Mosque",
+  "ar": "مسجد الشرفاء",
+  "fr": "mosquée El Mouassine",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Mouassine Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.6296,
+   "lon": -7.98949
+  }
+ },
+ {
+  "id": "Q3329122",
+  "en": "Dar Si Said Museum",
+  "ar": "متحف دار السي سعيد",
+  "fr": "musée Dar Si Said",
+  "desc": "museum in Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Dar Si Said",
+  "kind": [
+   "Q33506",
+   "Q16560"
+  ],
+  "coord": {
+   "lat": 31.623333333333,
+   "lon": -7.9836111111111
+  }
+ },
+ {
+  "id": "Q3519548",
+  "en": "Thamusida",
+  "ar": "تاموسيدا",
+  "fr": "Thamusida",
+  "zgh": "ⵜⴰⵎⵓⵙⵉⴷⴰ",
+  "desc": "human settlement in Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Thamusida",
+  "kind": [
+   "Q486972",
+   "Q839954",
+   "Q15661340"
+  ],
+  "coord": {
+   "lat": 34.33564,
+   "lon": -6.489573
+  }
+ },
+ {
+  "id": "Q15845487",
+  "en": "Al-Wad School Mosque",
+  "ar": "مسجد مدرسة الواد",
+  "fr": "mosquée El-Oued",
+  "desc": "mosque in Fez, Morocco",
+  "sitelinks": 11,
+  "wiki_en": "El-Oued Mosque",
+  "kind": [
+   "Q32815",
+   "Q4989906"
+  ],
+  "coord": {
+   "lat": 34.062666666666665,
+   "lon": -4.969361111111112
+  }
+ },
+ {
+  "id": "Q15958582",
+  "en": "Ibn Salah Mosque",
+  "ar": "مسجد ابن صلاح",
+  "fr": "mosquée Ben Salah",
+  "desc": "mosque in Marrakesh, Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Ben Salah Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.6296,
+   "lon": -7.98259
+  }
+ },
+ {
+  "id": "Q48852373",
+  "en": "Bab Al-Kissa Mosque",
+  "ar": "مسجد باب الكيسة",
+  "fr": "mosquée Bab Guissa",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Bab Guissa Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.06847222222222,
+   "lon": -4.975833333333333
+  }
+ },
+ {
+  "id": "Q60572928",
+  "en": "Al-Quds Mosque",
+  "ar": "مسجد القدس",
+  "fr": "mosquée Al Qods (Casablanca)",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Al-Quds Mosque (Casablanca)",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.59938889,
+   "lon": -7.58338889
+  }
+ },
+ {
+  "id": "Q65034641",
+  "en": "Bab Doukkala Grand Mosque",
+  "ar": "مسجد باب دكالة الكبير",
+  "fr": "mosquée Bab Doukkala",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Bab Doukkala Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.631698,
+   "lon": -7.995917
+  }
+ },
+ {
+  "id": "Q85757201",
+  "en": "Al-Diwan Mosque",
+  "ar": "مسجد الديوان",
+  "fr": "mosquée Ed-Diwan",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Diwan Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.065583333333336,
+   "lon": -4.973944444444444
+  }
+ },
+ {
+  "id": "Q117188267",
+  "en": "Mohammadi Mosque",
+  "ar": "المسجد المحمدي",
+  "fr": "mosquée Al-Mohammedi",
+  "desc": "mosque in Casablanca, Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Al-Mohammadi Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.57630555555556,
+   "lon": -7.606055555555556
+  }
+ },
+ {
+  "id": "Q1140859",
+  "en": "Msoura Stone Circle",
+  "ar": "مزورة (المغرب)",
+  "fr": "Cromlech de M'zora",
+  "desc": "historic site in M'soura",
+  "sitelinks": 10,
+  "wiki_en": "Msoura",
+  "kind": [
+   "Q1935728",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 35.404,
+   "lon": -5.944
+  }
+ },
+ {
+  "id": "Q2942285",
+  "en": "Notre-Dame-de-Lourdes Church",
+  "ar": "كاتدرائية سيدة لورد",
+  "fr": "église Notre-Dame de Lourdes de Casablanca",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 10,
+  "wiki_en": "Notre-Dame de Lourdes Church (Casablanca)",
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 33.582676,
+   "lon": -7.615759
+  }
+ },
+ {
+  "id": "Q3360852",
+  "en": "Dar Jamaï palace",
+  "ar": "قصر دار جامع",
+  "fr": "palais Dar Jamai",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 10,
+  "wiki_en": "Dar Jamai Museum",
+  "kind": [
+   "Q16560",
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 33.893767,
+   "lon": -5.566557
+  }
+ },
+ {
+  "id": "Q7508673",
+  "en": "Sidi Bou Abid Mosque",
+  "ar": "مسجد سيدي بو عبيد",
+  "fr": "mosquée Sidi Bouabid",
+  "desc": "Mosque in Tangier, Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Sidi Bou Abid Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.78417019961794,
+   "lon": -5.81383669877747
+  }
+ },
+ {
+  "id": "Q12204282",
+  "en": "Al-Qarawiyyin Mosque",
+  "ar": "جامع القرويين",
+  "fr": "mosquée Quaraouyine",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Al-Qarawiyyin Mosque (Morocco)",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.065,
+   "lon": -4.97361111111
+  }
+ },
+ {
+  "id": "Q12238602",
+  "en": "Museum of History and Civilizations in Rabat",
+  "ar": "متحف التاريخ والحضارات بالرباط",
+  "fr": "musée de l'histoire et des civilisations de Rabat",
+  "desc": "archaeological museum in Rabat, Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Museum of History and Civilizations",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 34.01361111,
+   "lon": -6.83138889
+  }
+ },
+ {
+  "id": "Q85740372",
+  "en": "Alhamra Mosque",
+  "ar": "مسجد الحمراء",
+  "fr": "mosquée Al-Hamra",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Al-Hamra Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.05530556,
+   "lon": -4.98997222
+  }
+ },
+ {
+  "id": "Q85748417",
+  "en": "Bou Jeloud Mosque",
+  "ar": "مسجد بوجلود",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Bou Jeloud Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.061055555555555,
+   "lon": -4.984583333333333
+  }
+ },
+ {
+  "id": "Q91923851",
+  "en": "The Great Mosque of Oujda",
+  "ar": "المسجد الأعظم بوجدة",
+  "fr": "Grande mosquée d'Oujda",
+  "desc": "Mosque in Oujda, Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Grand Mosque of Oujda",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.67916666666667,
+   "lon": -1.9130555555555555
+  }
+ },
+ {
+  "id": "Q92071098",
+  "en": "Moulay Slimane Mosque",
+  "ar": "مسجد مولاي سليمان",
+  "fr": "mosquée Moulay Slimane",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Moulay Slimane Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.023484,
+   "lon": -6.837322
+  }
+ },
+ {
+  "id": "Q94462710",
+  "en": "Sunnah Mosque",
+  "ar": "مسجد السنة",
+  "fr": "mosquée Assouna",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Assunna Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.561738582741064,
+   "lon": -7.6093530216282215
+  }
+ },
+ {
+  "id": "Q555360",
+  "en": "Mazagan",
+  "ar": "مازاغان",
+  "fr": "Mazagan",
+  "desc": "former Portuguese possession in Africa, Moroccan cultural heritage site",
+  "sitelinks": 9,
+  "kind": [
+   "Q1128906",
+   "Q57831",
+   "Q210272"
+  ],
+  "coord": {
+   "lat": 33.25656111,
+   "lon": -8.502475
+  }
+ },
+ {
+  "id": "Q609167",
+  "en": "Funduq al-Najjariyyin",
+  "ar": "فندق النجارين",
+  "fr": "Fondouk al-Najjariyyin",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 9,
+  "wiki_en": "Funduq al-Najjarin",
+  "kind": [
+   "Q14517494",
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 34.064861111111114,
+   "lon": -4.9758611111111115
+  }
+ },
+ {
+  "id": "Q2743636",
+  "en": "Casablanca Twin Center",
+  "ar": "برجا الدار البيضاء",
+  "fr": "Twin Center",
+  "desc": "Skyscraper in Casablanca",
+  "sitelinks": 9,
+  "wiki_en": "Casablanca Twin Center",
+  "kind": [
+   "Q1497364"
+  ],
+  "coord": {
+   "lat": 33.586111111111,
+   "lon": -7.6319444444444
+  }
+ },
+ {
+  "id": "Q4898811",
+  "en": "Church of Saint Andrew",
+  "ar": "كنيسة القديس أندرو، طنجة",
+  "desc": "building in Morocco",
+  "sitelinks": 9,
+  "wiki_en": "St Andrew's Church, Tangier",
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.78472222,
+   "lon": -5.82305556
+  }
+ },
+ {
+  "id": "Q25452628",
+  "en": "Mohammed VI Tower",
+  "ar": "برج محمد السادس",
+  "fr": "Tour Mohammed VI",
+  "desc": "skyscraper in Sale, Morocco",
+  "sitelinks": 9,
+  "wiki_en": "Mohammed VI Tower",
+  "kind": [
+   "Q11303"
+  ],
+  "coord": {
+   "lat": 34.019018,
+   "lon": -6.80513
+  }
+ },
+ {
+  "id": "Q30727522",
+  "en": "Yves Saint Laurent Museum in Marrakesh",
+  "ar": "متحف إيف سان لوران في مراكش",
+  "fr": "musée Yves-Saint-Laurent de Marrakech",
+  "desc": "museum dedicated to the fashion designer Yves Saint Laurent",
+  "sitelinks": 9,
+  "wiki_en": "Yves Saint Laurent Museum in Marrakesh",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.642788,
+   "lon": -8.003141
+  }
+ },
+ {
+  "id": "Q48816742",
+  "en": "Al-Sharabliyyin Mosque",
+  "ar": "مسجد الشرابليين",
+  "fr": "mosquée Chrabliyine",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 9,
+  "wiki_en": "Sharabliyyin Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.064861111111114,
+   "lon": -4.977805555555555
+  }
+ },
+ {
+  "id": "Q85786488",
+  "en": "Moulay Abdullah Mosque",
+  "ar": "مسجد مولاي عبد الله",
+  "fr": "Moulay Abdallah Mosquée",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 9,
+  "wiki_en": "Moulay Abdallah Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.056916666666666,
+   "lon": -4.994055555555556
+  }
+ },
+ {
+  "id": "Q90432220",
+  "en": "Sunnah Mosque",
+  "ar": "مسجد السنة",
+  "fr": "mosquée as-Sounna",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 9,
+  "wiki_en": "As-Sunna Mosque (Rabat)",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.01336,
+   "lon": -6.833051
+  }
+ },
+ {
+  "id": "Q92070974",
+  "en": "The Great Mosque of Rabat",
+  "ar": "المسجد الأعظم بالرباط",
+  "fr": "grande mosquée de Rabat",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 9,
+  "wiki_en": "Great Mosque, Rabat",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.025762,
+   "lon": -6.833598
+  }
+ },
+ {
+  "id": "Q96371644",
+  "en": "Al-Bayda Mosque",
+  "ar": "مسجد البيضاء",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 9,
+  "wiki_en": "Al-Beida Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.05597222222222,
+   "lon": -4.99025
+  }
+ },
+ {
+  "id": "Q105229424",
+  "en": "The Great Mosque of Asilah",
+  "ar": "المسجد الأعظم بأصيلة",
+  "desc": "mosque in Asilah, Morocco",
+  "sitelinks": 9,
+  "wiki_en": "Great Mosque of Asilah",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.46549578458524,
+   "lon": -6.036499099986368
+  }
+ },
+ {
+  "id": "Q116763716",
+  "en": "Mohammed V Mosque",
+  "ar": "مسجد محمد الخامس",
+  "desc": "Mosque in Tangier, Morocco",
+  "sitelinks": 9,
+  "wiki_en": "Mohammed V Mosque, Tangier",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.781,
+   "lon": -5.8197
+  }
+ },
+ {
+  "id": "Q117012077",
+  "en": "Ould Al Hamra Mosque",
+  "ar": "مسجد ولد الحمراء",
+  "desc": "mosque in Casablanca, Morocco",
+  "sitelinks": 9,
+  "wiki_en": "Ould el-Hamra Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.6015,
+   "lon": -7.61834
+  }
+ },
+ {
+  "id": "Q470839",
+  "en": "Nuceria",
+  "fr": "Nuceria",
+  "desc": "ancient city in Italy",
+  "sitelinks": 9,
+  "wiki_en": "Nuceria Alfaterna",
+  "kind": [
+   "Q15661340",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 40.743128,
+   "lon": 14.673929
+  }
+ },
+ {
+  "id": "Q2280309",
+  "en": "Basra",
+  "ar": "البصرة",
+  "fr": "Basra",
+  "desc": "Archaeological site in Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Basra, Morocco",
+  "kind": [
+   "Q109607",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 34.805277777778,
+   "lon": -5.8697222222222
+  }
+ },
+ {
+  "id": "Q16335733",
+  "en": "Archaeological Museum of Tétouan",
+  "ar": "متحف تطوان الأثري",
+  "fr": "musée Archéologique de Tétouan",
+  "desc": "Tétouan, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Tetouan Archaeological Museum",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 35.57055556,
+   "lon": -5.37027778
+  }
+ },
+ {
+  "id": "Q20726223",
+  "en": "Mohammed VI Museum of Modern and Contemporary Art",
+  "ar": "متحف محمد السادس للفن الحديث والمعاصر",
+  "fr": "musée Mohammed VI d’art moderne et contemporain",
+  "desc": "contemporary and modern art museum in Rabat, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Mohammed VI Museum of Modern and Contemporary Art",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 34.01527778,
+   "lon": -6.83277778
+  }
+ },
+ {
+  "id": "Q20971131",
+  "en": "Antoine de Saint-Exupery Museum",
+  "ar": "متحف أنطوان دو سانت إكزوبيري",
+  "fr": "musée Antoine-de-Saint-Exupéry",
+  "sitelinks": 8,
+  "wiki_en": "Antoine de Saint-Exupery Museum",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 27.943896,
+   "lon": -12.924882
+  }
+ },
+ {
+  "id": "Q48816370",
+  "en": "Al Raseef Mosque",
+  "ar": "مسجد الرصيف",
+  "fr": "mosquée Errasif",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "R'cif Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.06254166666667,
+   "lon": -4.973305555555555
+  }
+ },
+ {
+  "id": "Q85739519",
+  "en": "Abu Al-Hassan Al-Marini Mosque",
+  "ar": "مسجد أبو الحسن المريني",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Abu al-Hasan Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.062,
+   "lon": -4.982277777777778
+  }
+ },
+ {
+  "id": "Q85761747",
+  "en": "Fortifications of Fez",
+  "ar": "تحصينات فاس",
+  "fr": "enceintes et fortifications de Fès",
+  "desc": "Historical landmark in Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Fortifications of Fez",
+  "kind": [
+   "Q57821"
+  ]
+ },
+ {
+  "id": "Q91895465",
+  "en": "Ain Al Khail Mosque",
+  "ar": "مسجد عين الخيل",
+  "fr": "mosquée Ain El Khail",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Ain al-Kheil Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.06558333,
+   "lon": -4.97638889
+  }
+ },
+ {
+  "id": "Q92061407",
+  "en": "Buraima Mosque",
+  "ar": "مسجد بريمة",
+  "fr": "mosquée Berrima",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Barrima Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.616416666666666,
+   "lon": -7.982694444444444
+  }
+ },
+ {
+  "id": "Q96386830",
+  "en": "Lalla Jemaa El-Zehar Mosque",
+  "ar": "مسجد لالة جامع الزهر",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Lalla ez-Zhar Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.05519444444444,
+   "lon": -4.991416666666667
+  }
+ },
+ {
+  "id": "Q96394004",
+  "en": "Mouassine Museum",
+  "ar": "متحف المواسين",
+  "fr": "Musée de Mouassine",
+  "desc": "museum and historic house in Marrakesh, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Mouassine Museum",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.629305555555554,
+   "lon": -7.988833333333333
+  }
+ },
+ {
+  "id": "Q102401443",
+  "en": "Bayt Dakira",
+  "ar": "بيت الذاكرة",
+  "fr": "Bayt Dakira",
+  "desc": "Moroccan Jewish museum in Essaouira, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Bayt Dakira",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.51345180647219,
+   "lon": -9.771117673389046
+  }
+ },
+ {
+  "id": "Q105734918",
+  "en": "Lalla Al-Shahba Mosque",
+  "ar": "مسجد لالة الشهباء",
+  "fr": "mosquée Lalla Chahba",
+  "desc": "mosque in Salé, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Lalla Chahba Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.037011,
+   "lon": -6.821815083333333
+  }
+ },
+ {
+  "id": "Q117075309",
+  "en": "Al-Qita Mosque",
+  "ar": "مسجد القطة",
+  "desc": "mosque in Marrakesh, Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Mosque of the Cat",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.627861111111113,
+   "lon": -7.989694444444445
+  }
+ },
+ {
+  "id": "Q400337",
+  "en": "Ahl al Oughlam",
+  "ar": "أهل الأغلام",
+  "fr": "Ahl al Oughlam",
+  "desc": "Archaeological and palaeontological site in Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Ahl al Oughlam",
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 33.568211,
+   "lon": -7.511869
+  }
+ },
+ {
+  "id": "Q3330137",
+  "en": "Oudaya museum",
+  "ar": "متحف الوداية",
+  "fr": "musée des Oudayas",
+  "desc": "public museum in Rabat, Morocco",
+  "sitelinks": 7,
+  "wiki_en": "National Jewellery Museum (Morocco)",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 34.03051750632782,
+   "lon": -6.835693163365396
+  }
+ },
+ {
+  "id": "Q5035968",
+  "en": "Capitoline Temple",
+  "ar": "معبد كابيتولين",
+  "fr": "Capitole",
+  "desc": "temple in Kingdom of Mauretania, Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Capitoline Temple",
+  "kind": [
+   "Q44539",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 34.07111111,
+   "lon": -5.55361111
+  }
+ },
+ {
+  "id": "Q5221946",
+  "en": "dar al-muwaqqit",
+  "ar": "دار المؤقت",
+  "fr": "dar al-muwaqqit",
+  "desc": "type of structure attached to a mosque",
+  "sitelinks": 7,
+  "wiki_en": "Dar al-Muwaqqit",
+  "kind": [
+   "Q41176"
+  ]
+ },
+ {
+  "id": "Q6865798",
+  "en": "Thomas Quarry",
+  "ar": "مقالع طوما",
+  "fr": "Carrière Thomas",
+  "desc": "paleolithic site in Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Thomas Quarry I",
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 33.56666666666667,
+   "lon": -7.7
+  }
+ },
+ {
+  "id": "Q7419452",
+  "en": "Santa Cruz de la Mar Pequeña",
+  "ar": "سانتا كروز دي لا مار بيكينيا",
+  "desc": "former Spanish North African colony",
+  "sitelinks": 7,
+  "wiki_en": "Santa Cruz de la Mar Pequeña",
+  "kind": [
+   "Q839954",
+   "Q1785071"
+  ],
+  "coord": {
+   "lat": 28.037969444444,
+   "lon": -12.223844444444
+  }
+ },
+ {
+  "id": "Q20857116",
+  "en": "Arch of Caracalla",
+  "fr": "arc de Caracalla",
+  "desc": "triumphal arch in the ancient Roman city of Volubilis, Morocco",
+  "sitelinks": 7,
+  "kind": [
+   "Q143912",
+   "Q4989906",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 34.074,
+   "lon": -5.5554
+  }
+ },
+ {
+  "id": "Q25206259",
+  "en": "Church of the Immaculate Conception",
+  "ar": "كنيسة الحبل بلا دنس",
+  "fr": "église espagnole",
+  "desc": "church in Tangier",
+  "sitelinks": 7,
+  "wiki_en": "Church of the Immaculate Conception (Tangier)",
+  "kind": [
+   "Q2434238",
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.78528,
+   "lon": -5.81137
+  }
+ },
+ {
+  "id": "Q28087475",
+  "en": "Maroc Telecom HQ",
+  "ar": "برج اتصالات المغرب",
+  "fr": "Maroc Telecom HQ",
+  "desc": "building in Africa",
+  "sitelinks": 7,
+  "wiki_en": "Maroc Telecom HQ",
+  "kind": [
+   "Q11303"
+  ],
+  "coord": {
+   "lat": 33.958312,
+   "lon": -6.870667
+  }
+ },
+ {
+  "id": "Q58974038",
+  "en": "Church of the Assumption",
+  "ar": "كاتدرائية سيدة الإنتقال بالجديدة",
+  "fr": "église Notre-Dame-de-l'Assomption",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 7,
+  "wiki_en": "Church of the Assumption (El Jadida)",
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 33.256398,
+   "lon": -8.502907
+  }
+ },
+ {
+  "id": "Q59956159",
+  "en": "Dar el Bacha",
+  "ar": "دار الباشا",
+  "fr": "Dar el Bacha",
+  "desc": "historic house museum in Marrakech, Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Dar el Bacha",
+  "kind": [
+   "Q16560",
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.631586,
+   "lon": -7.992193
+  }
+ },
+ {
+  "id": "Q60851364",
+  "en": "Casablanca Finance City Tower",
+  "ar": "برج القطب المالي للدار البيضاء",
+  "fr": "Tour CFC first",
+  "desc": "28-story office building in Casablanca, Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Casablanca Finance City Tower",
+  "kind": [
+   "Q11303"
+  ],
+  "coord": {
+   "lat": 33.56355,
+   "lon": -7.661
+  }
+ },
+ {
+  "id": "Q85764284",
+  "en": "The Great Mosque of New Fez",
+  "ar": "المسجد الأعظم بفاس الجديد",
+  "fr": "Grande Mosquée de Fes el-Jdid",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Great Mosque of Fes el-Jdid",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.05748333333333,
+   "lon": -4.9916277777777776
+  }
+ },
+ {
+  "id": "Q91923911",
+  "en": "Lalla Aouda Mosque",
+  "ar": "مسجد لالة عودة",
+  "fr": "mosquée Lalla Aouda",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Lalla Aouda Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.893055555555556,
+   "lon": -5.561416666666666
+  }
+ },
+ {
+  "id": "Q120436097",
+  "en": "Al Noor Mosque",
+  "ar": "مسجد النور",
+  "desc": "mosque in Azrou, Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Al-Nour Mosque (Morocco)",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.43646972222222,
+   "lon": -5.221728055555555
+  }
+ },
+ {
+  "id": "Q670077",
+  "en": "Royal Academy of Fine Arts of Saint Isabel of Hungary",
+  "fr": "Académie royale des beaux-arts de Sainte-Isabelle de Hongrie",
+  "desc": "academia in Seville, Spain",
+  "sitelinks": 7,
+  "wiki_en": "Real Academia de Bellas Artes de Santa Isabel de Hungría",
+  "kind": [
+   "Q33506",
+   "Q162633"
+  ],
+  "coord": {
+   "lat": 37.3877,
+   "lon": -5.99106
+  }
+ },
+ {
+  "id": "Q3578152",
+  "en": "Géodata Paris",
+  "fr": "Géodata Paris",
+  "desc": "French engineering college",
+  "sitelinks": 7,
+  "wiki_en": "École nationale des sciences géographiques",
+  "kind": [
+   "Q3592627",
+   "Q2385804",
+   "Q847027"
+  ],
+  "coord": {
+   "lat": 48.841277,
+   "lon": 2.587187
+  }
+ },
+ {
+  "id": "Q1709745",
+  "en": "Tioumliline",
+  "ar": "دير تومليلين",
+  "fr": "Tioumliline",
+  "desc": "former monastery in Morocco",
+  "sitelinks": 6,
+  "wiki_en": "Monastery of Toumliline",
+  "kind": [
+   "Q44613",
+   "Q817056"
+  ],
+  "coord": {
+   "lat": 33.42065,
+   "lon": -5.208876
+  }
+ },
+ {
+  "id": "Q80897158",
+  "en": "Kasbah Mosque in Tangier",
+  "ar": "مسجد القصبة بطنجة",
+  "desc": "Mosque in Tangier, Morocco",
+  "sitelinks": 6,
+  "wiki_en": "Kasbah Mosque, Tangier",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.78816666666667,
+   "lon": -5.812597222222222
+  }
+ },
+ {
+  "id": "Q85755687",
+  "en": "Dar al-Makina",
+  "ar": "باب المكينة",
+  "fr": "Dar al-Makina",
+  "desc": "historic building in Morocco",
+  "sitelinks": 6,
+  "wiki_en": "Dar al-Makina",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 34.05944443,
+   "lon": -4.99166679
+  }
+ },
+ {
+  "id": "Q98099015",
+  "en": "Kasbah of Moulay Ismail",
+  "ar": "قصبة مولاي إسماعيل",
+  "desc": "historic palace complex in Meknes, Morocco",
+  "sitelinks": 6,
+  "wiki_en": "Kasbah of Moulay Ismail",
+  "kind": [
+   "Q1081138"
+  ]
+ },
+ {
+  "id": "Q103843205",
+  "en": "medersa loukach",
+  "ar": "مدرسة لوقاش",
+  "fr": "Medersa Loukach",
+  "desc": "museum in Tetouan, Morocco",
+  "sitelinks": 6,
+  "wiki_en": "Medersa Loukach",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 35.57145,
+   "lon": -5.367656
+  }
+ },
+ {
+  "id": "Q108266902",
+  "ar": "موضع ظهر المؤذن الأثري",
+  "fr": "Site protohistorique de Kach Kouch",
+  "desc": "archaeological site in Morocco",
+  "sitelinks": 6,
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 35.3853,
+   "lon": -5.1632
+  }
+ },
+ {
+  "id": "Q116788613",
+  "en": "French Church of Tangier",
+  "fr": "église Notre-Dame-de-l'Assomption et Sainte-Jeanne-d'Arc",
+  "desc": "church in Tangier, Morocco",
+  "sitelinks": 6,
+  "wiki_en": "French Church of Tangier",
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.7747,
+   "lon": -5.8071
+  }
+ },
+ {
+  "id": "Q3064277",
+  "en": "Paris Medical Faculty",
+  "ar": "كلية الطب في باريس",
+  "fr": "faculté de médecine de Paris",
+  "desc": "French medical school (1808–1970)",
+  "sitelinks": 6,
+  "wiki_en": "University of Paris Faculty of Medicine",
+  "kind": [
+   "Q494230",
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 48.85175,
+   "lon": 2.348444
+  }
+ },
+ {
+  "id": "Q3268638",
+  "en": "Lycée Pierre-Corneille",
+  "fr": "lycée Pierre-Corneille de Rouen",
+  "desc": "public school in Rouen, France",
+  "sitelinks": 6,
+  "wiki_en": "Lycée Pierre-Corneille",
+  "kind": [
+   "Q41176",
+   "Q20860083"
+  ],
+  "coord": {
+   "lat": 49.445311,
+   "lon": 1.100213
+  }
+ },
+ {
+  "id": "Q3329029",
+  "en": "Abderrahman Slaoui Museum",
+  "ar": "متحف عبد الرحمن السلاوي",
+  "fr": "musée Abderrahman Slaoui",
+  "desc": "art museum in Casablanca",
+  "sitelinks": 5,
+  "wiki_en": "Abderrahman Slaoui Museum",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 33.592387,
+   "lon": -7.622583
+  }
+ },
+ {
+  "id": "Q3329095",
+  "en": "Tiskiwin Museum",
+  "ar": "متحف تيسكيوين",
+  "fr": "musée Tiskiwin",
+  "sitelinks": 5,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.6222,
+   "lon": -7.98394
+  }
+ },
+ {
+  "id": "Q3855723",
+  "en": "Sidi Mohammed ben Abdallah Museum",
+  "ar": "متحف سيدي محمد بن عبدالله",
+  "fr": "musée Sidi-Mohammed-ben-Abdellah",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 5,
+  "wiki_en": "Sidi Mohammed ben Abdallah Museum",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.51388056,
+   "lon": -9.77145
+  }
+ },
+ {
+  "id": "Q16849065",
+  "en": "Iulia Campestris Babba",
+  "desc": "archaeological site",
+  "sitelinks": 5,
+  "wiki_en": "Iulia Campestris Babba",
+  "kind": [
+   "Q486972",
+   "Q839954"
+  ]
+ },
+ {
+  "id": "Q18578018",
+  "en": "Al Maaden Museum of Contemporary African Art",
+  "ar": "متحف المعادن للفن الأفريقي المعاصر",
+  "fr": "musée d'art contemporain africain Al-Maaden",
+  "desc": "museum in Morocco",
+  "sitelinks": 5,
+  "wiki_en": "Museum of African Contemporary Art Al Maaden",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.600248,
+   "lon": -7.949915
+  }
+ },
+ {
+  "id": "Q55322116",
+  "en": "Sea Castle",
+  "ar": "قصر البحر",
+  "fr": "château de mer",
+  "desc": "building in Morocco",
+  "sitelinks": 5,
+  "wiki_en": "Sea Castle (Safi)",
+  "kind": [
+   "Q23413",
+   "Q2434238"
+  ],
+  "coord": {
+   "lat": 32.297435,
+   "lon": -9.244221
+  }
+ },
+ {
+  "id": "Q85740348",
+  "en": "Al Anwar Hanging Mosque",
+  "ar": "مسجد الأنوار المعلق",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 5,
+  "wiki_en": "Al-Anouar Mosque",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.064333,
+   "lon": -4.967556
+  }
+ },
+ {
+  "id": "Q106238350",
+  "en": "Central Post Office",
+  "ar": "مكتب البريد المركزي (الدار البيضاء)",
+  "fr": "Poste centrale",
+  "desc": "building",
+  "sitelinks": 5,
+  "wiki_en": "Central Post Office (Casablanca)",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 33.59274688131752,
+   "lon": -7.618985330985145
+  }
+ },
+ {
+  "id": "Q107695881",
+  "en": "Church of Our Lady of Victory",
+  "fr": "église Notre-Dame-de-la-Victoire",
+  "desc": "catholic church in Tétouan, Morocco",
+  "sitelinks": 5,
+  "kind": [
+   "Q1088552",
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.570012,
+   "lon": -5.374981
+  }
+ },
+ {
+  "id": "Q116763740",
+  "en": "Beit Yehuda Synagogue",
+  "ar": "كنيس الصياغ",
+  "desc": "museum in a former synagogue in Tangier, Morocco",
+  "sitelinks": 5,
+  "wiki_en": "Beit Yehuda Synagogue",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 35.78550555555555,
+   "lon": -5.811341666666666
+  }
+ },
+ {
+  "id": "Q122217548",
+  "en": "Princess Lalla Latifa Mosque",
+  "ar": "مسجد الأميرة لالة لطيفة",
+  "fr": "mosquée Lalla Latifa",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 5,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.04336222222222,
+   "lon": -6.791890277777778
+  }
+ },
+ {
+  "id": "Q138866616",
+  "en": "Dar Al-Thaqafa",
+  "ar": "دار الثقافة",
+  "fr": "Dar Al-Thaqafa de Berkane",
+  "desc": "Cultural center in Berkane, Morocco",
+  "sitelinks": 5,
+  "kind": [
+   "Q1329623",
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 34.916666666666664,
+   "lon": -2.3166666666666664
+  }
+ },
+ {
+  "id": "Q1392902",
+  "en": "Hawikuh Ruins",
+  "fr": "Háwikuh",
+  "desc": "archaeological site",
+  "sitelinks": 5,
+  "wiki_en": "Hawikuh Ruins",
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 34.932222,
+   "lon": -108.984556
+  }
+ },
+ {
+  "id": "Q3330628",
+  "en": "Kasbah Museum",
+  "ar": "متحف القصبة",
+  "fr": "musée la Kasbah",
+  "desc": "Museum in Tangier, Morocco",
+  "sitelinks": 4,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 35.7882006,
+   "lon": -5.8123369
+  }
+ },
+ {
+  "id": "Q5591646",
+  "en": "Graciosa Fortress",
+  "ar": "حصن غراسيوسا",
+  "desc": "building in Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Graciosa fortress",
+  "kind": [
+   "Q23413"
+  ],
+  "coord": {
+   "lat": 35.16194444,
+   "lon": -6.07027778
+  }
+ },
+ {
+  "id": "Q6832875",
+  "en": "Tazouda Castle",
+  "ar": "قلعة تازوضا",
+  "fr": "château de Tazouda",
+  "desc": "Castle in Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Tazouda Castle",
+  "kind": [
+   "Q23413"
+  ],
+  "coord": {
+   "lat": 35.20049804260234,
+   "lon": -3.012726275969474
+  }
+ },
+ {
+  "id": "Q6940815",
+  "en": "Museum of Contemporary Art, Tangier",
+  "ar": "رواق الفن المعاصر",
+  "fr": "galerie d'Art contemporain Mohamed-Drissi",
+  "desc": "Morocco, officially le Galerie d'Art Contemporain Mohamed Drissi",
+  "sitelinks": 4,
+  "wiki_en": "Museum of Contemporary Art (Tangier)",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 35.78222222,
+   "lon": -5.815
+  }
+ },
+ {
+  "id": "Q6943589",
+  "en": "Musée de Carmen-Macein",
+  "ar": "متحف كارمن ماسين",
+  "fr": "Musée de Carmen-Macein",
+  "desc": "museum in Tangier, Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Musée de Carmen-Macein",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 35.787896,
+   "lon": -5.811783
+  }
+ },
+ {
+  "id": "Q17621072",
+  "en": "Al Mazamma",
+  "ar": "المزامة",
+  "fr": "Al Mazamma",
+  "desc": "archaeological site in Al Hoceïma Province, Morocco",
+  "sitelinks": 4,
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 35.2052,
+   "lon": -3.89849
+  }
+ },
+ {
+  "id": "Q20127588",
+  "en": "Kasbah Mosque",
+  "ar": "مسجد القصبة",
+  "fr": "mosquée de la Kasbah",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 4,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.512638888889,
+   "lon": -9.7715277777778
+  }
+ },
+ {
+  "id": "Q21619234",
+  "en": "Sqala of the port",
+  "ar": "سقالة الميناء",
+  "fr": "Sqala du port",
+  "desc": "building in Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Sqala of the Port",
+  "kind": [
+   "Q57821"
+  ],
+  "coord": {
+   "lat": 31.50997,
+   "lon": -9.774382
+  }
+ },
+ {
+  "id": "Q30281767",
+  "en": "Institut Pasteur du Maroc",
+  "ar": "معهد باستير بالمغرب",
+  "fr": "Institut Pasteur Maroc",
+  "desc": "biomedical research institute, national public health institute in Casablanca, Morocco",
+  "sitelinks": 4,
+  "kind": [
+   "Q13226383",
+   "Q6979657",
+   "Q31855"
+  ],
+  "coord": {
+   "lat": 33.57381,
+   "lon": -7.624452
+  }
+ },
+ {
+  "id": "Q42332132",
+  "en": "Dar ul-Aala",
+  "ar": "دار الآلة",
+  "desc": "Moroccan classical music museum",
+  "sitelinks": 4,
+  "wiki_en": "Dar ul-Aala",
+  "kind": [
+   "Q33506"
+  ]
+ },
+ {
+  "id": "Q55620283",
+  "en": "The Great Mosque of Taroudant",
+  "ar": "المسجد الأعظم بتارودانت",
+  "fr": "Grande Mosquée de Taroudant",
+  "desc": "Mosque in Taroudant, Morocco",
+  "sitelinks": 4,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q83143101",
+  "en": "Borj Neffara",
+  "ar": "برج النفارة",
+  "desc": "tower in Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Borj Neffara",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 34.06480556,
+   "lon": -4.97388889
+  }
+ },
+ {
+  "id": "Q83544800",
+  "en": "Meknes Pottery Museum",
+  "ar": "متحف الخزف بمكناس",
+  "fr": "Musée de la poterie de Meknès",
+  "desc": "monument in Meknes, Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Borj Belkari",
+  "kind": [
+   "Q33506",
+   "Q1785071"
+  ],
+  "coord": {
+   "lat": 33.88750078591496,
+   "lon": -5.567562519800122
+  }
+ },
+ {
+  "id": "Q93361271",
+  "en": "Wilaya Building",
+  "ar": "مقر ولاية الدار البيضاء الكبرى‎",
+  "desc": "administrative building in Casablanca, Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Wilaya Building",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 33.5903,
+   "lon": -7.619
+  }
+ },
+ {
+  "id": "Q96375951",
+  "en": "Dar Adiyel",
+  "ar": "دار عديل",
+  "fr": "Dar Adiyel",
+  "desc": "historic house in Fes, Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Dar Adiyel",
+  "kind": [
+   "Q2434238",
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 34.062562,
+   "lon": -4.976045
+  }
+ },
+ {
+  "id": "Q96386828",
+  "en": "Lalla Ghariba Mosque",
+  "ar": "مسجد لالة غريبة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Lalla Ghriba Mosque, Fez",
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.0565,
+   "lon": -4.971055555555556
+  }
+ },
+ {
+  "id": "Q104870488",
+  "en": "Ancient Cotta",
+  "ar": "كوطا",
+  "fr": "Cotta",
+  "desc": "Ancient Roman town in Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Ancient Cotta",
+  "kind": [
+   "Q486972",
+   "Q839954",
+   "Q15661340"
+  ],
+  "coord": {
+   "lat": 35.75507293121814,
+   "lon": -5.935953046894971
+  }
+ },
+ {
+  "id": "Q108744729",
+  "en": "Bizmoune Cave",
+  "ar": "كهف بيزمون",
+  "desc": "Cave in Morocco",
+  "sitelinks": 4,
+  "kind": [
+   "Q35509",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 31.676666666666666,
+   "lon": -9.569166666666666
+  }
+ },
+ {
+  "id": "Q117455448",
+  "en": "Kouass",
+  "ar": "أقواس",
+  "fr": "Kouass",
+  "desc": "archaeological site",
+  "sitelinks": 4,
+  "wiki_en": "Kouass",
+  "kind": [
+   "Q839954",
+   "Q486972"
+  ],
+  "coord": {
+   "lat": 35.5315,
+   "lon": -5.995972
+  }
+ },
+ {
+  "id": "Q122233856",
+  "en": "Al Salam Mosque",
+  "ar": "مسجد السلام",
+  "fr": "mosquée Assalam",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 4,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.046726666666665,
+   "lon": -6.787905
+  }
+ },
+ {
+  "id": "Q2826691",
+  "en": "Agency for the development of the Bouregreg valley",
+  "ar": "وكالة تهيئة وادي أبي رقراق",
+  "fr": "Agence pour l'aménagement de la vallée du Bouregreg",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 3,
+  "kind": [
+   "Q358",
+   "Q41176",
+   "Moroccan public institution"
+  ],
+  "coord": {
+   "lat": 34.017667,
+   "lon": -6.830948
+  }
+ },
+ {
+  "id": "Q3276084",
+  "en": "Madinat Al Gharbia",
+  "fr": "Madinat Al Gharbia",
+  "desc": "archaeological site in Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 32.5993,
+   "lon": -8.89206
+  }
+ },
+ {
+  "id": "Q3279792",
+  "en": "House of photography",
+  "ar": "بيت التصوير مراكش",
+  "fr": "maison de la photographie de Marrakech",
+  "desc": "museum in Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q33506",
+   "Q667276"
+  ],
+  "coord": {
+   "lat": 31.632,
+   "lon": -7.98446
+  }
+ },
+ {
+  "id": "Q3330559",
+  "en": "Museum dar belghazi",
+  "ar": "متحف دار بلغازي",
+  "fr": "musée Belghazi",
+  "desc": "museum in Sidi Bouknadel, Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 34.1391,
+   "lon": -6.72511
+  }
+ },
+ {
+  "id": "Q3433082",
+  "en": "Rirha",
+  "ar": "ريغا (موقع أثري)",
+  "fr": "Rirha",
+  "desc": "archaeological site in Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q839954",
+   "Q486972"
+  ],
+  "coord": {
+   "lat": 34.1835,
+   "lon": -5.555
+  }
+ },
+ {
+  "id": "Q4745970",
+  "en": "Ameziane Museum",
+  "ar": "متحف أمزيان",
+  "fr": "Musée Ameziane",
+  "desc": "museum in Nador, Morocco",
+  "sitelinks": 3,
+  "wiki_en": "Ameziane Museum",
+  "kind": [
+   "Q33506",
+   "Q1030034"
+  ]
+ },
+ {
+  "id": "Q12238590",
+  "en": "Agadir Amazigh Culture Museum",
+  "ar": "متحف التراث الأمازيغي بأكادير",
+  "fr": "Musée de la culture amazighe d'Agadir",
+  "sitelinks": 3,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 30.416055,
+   "lon": -9.596989
+  }
+ },
+ {
+  "id": "Q16144502",
+  "en": "Castle Souira Qedima",
+  "desc": "building in Africa",
+  "sitelinks": 3,
+  "kind": [
+   "Q23413"
+  ],
+  "coord": {
+   "lat": 32.05055556,
+   "lon": -9.34111111
+  }
+ },
+ {
+  "id": "Q16508167",
+  "en": "Site of Aït Ouaazik",
+  "ar": "نقوش آيت واعزيق الصخرية",
+  "fr": "gravures rupestres de la préhistoire d'Aït Ouaazik au Maroc",
+  "desc": "archaeological site in Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q839954",
+   "Q42195"
+  ],
+  "coord": {
+   "lat": 30.4132,
+   "lon": -5.38421
+  }
+ },
+ {
+  "id": "Q20127587",
+  "en": "Ben Youssef Mosque in Essaouira",
+  "ar": "مسجد بن يوسف بالصويرة",
+  "fr": "mosquée Ben Youssef",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.512666666667,
+   "lon": -9.7694166666667
+  }
+ },
+ {
+  "id": "Q28715808",
+  "en": "Mohammed V Mosque of Agadir",
+  "ar": "مسجد محمد الخامس لأكادير",
+  "desc": "Mosque in Agadir, Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 30.422155716417386,
+   "lon": -9.592533048175458
+  }
+ },
+ {
+  "id": "Q43282103",
+  "en": "El Jadida Museum",
+  "ar": "متحف الجديدة",
+  "fr": "musée de la Résistance",
+  "sitelinks": 3,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 33.251582,
+   "lon": -8.500982
+  }
+ },
+ {
+  "id": "Q51123550",
+  "en": "Tetouan Modern Art Center",
+  "ar": "مركز تطوان للفن الحديث",
+  "fr": "Centre d'art moderne de Tétouan",
+  "sitelinks": 3,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 35.566409,
+   "lon": -5.366957
+  }
+ },
+ {
+  "id": "Q58897362",
+  "en": "Borj El Kébir",
+  "ar": "البرج الكبير",
+  "fr": "Borj El kébir",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 3,
+  "kind": [
+   "Q2434238",
+   "Q12518"
+  ],
+  "coord": {
+   "lat": 34.04663645779535,
+   "lon": -6.828596285401682
+  }
+ },
+ {
+  "id": "Q58973866",
+  "en": "church of Nuestra Señora del Pilar",
+  "ar": "كنيسة سينيورا ديل بيلار",
+  "fr": "église de Nuestra Señora del Pilar",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 3,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.19545668493153,
+   "lon": -6.151479378000586
+  }
+ },
+ {
+  "id": "Q59956029",
+  "en": "Old Spanish Consulate, Sidi Ifni",
+  "ar": "القنصلية الأسبانية القديمة ، سيدي إفني",
+  "fr": "ancien consulat d'Espagne à Sidi Ifni",
+  "desc": "building in Morocco",
+  "sitelinks": 3,
+  "wiki_en": "Sidi Ifni Military Treasury",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 29.381487,
+   "lon": -10.175958
+  }
+ },
+ {
+  "id": "Q61043439",
+  "en": "Cinema Rialto",
+  "ar": "سينما ريالطو",
+  "desc": "theater and cinema in Casablanca, Morocco",
+  "sitelinks": 3,
+  "wiki_en": "Cinema Rialto",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 33.5941,
+   "lon": -7.6144
+  }
+ },
+ {
+  "id": "Q65118011",
+  "en": "Carrières Centrales",
+  "ar": "كريان سنطرال",
+  "desc": "building in Hay Mohammadi Casablanca Morocco",
+  "sitelinks": 3,
+  "wiki_en": "Carrières Centrales",
+  "kind": [
+   "Q41176",
+   "Q123705"
+  ],
+  "coord": {
+   "lat": 33.583,
+   "lon": -7.564
+  }
+ },
+ {
+  "id": "Q71459887",
+  "en": "Agadir Catholic Church",
+  "ar": "كنيسة القديسة آن",
+  "fr": "église Sainte Anne d'Agadir",
+  "desc": "church in Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 30.414286,
+   "lon": -9.587964
+  }
+ },
+ {
+  "id": "Q76771570",
+  "en": "L’Uzine",
+  "ar": "لوزين",
+  "sitelinks": 3,
+  "wiki_en": "L'Uzine",
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 33.6048,
+   "lon": -7.5467
+  }
+ },
+ {
+  "id": "Q83544157",
+  "en": "National Post Museum of Morocco",
+  "ar": "متحف بريد المغرب",
+  "fr": "Musée national de la Poste du Maroc",
+  "desc": "Museum in Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 34.018933,
+   "lon": -6.83678
+  }
+ },
+ {
+  "id": "Q86724614",
+  "en": "Water Museum of Marrakesh",
+  "ar": "متحف الماء في مراكش",
+  "fr": "musée Aman",
+  "desc": "museum in Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.68543888888889,
+   "lon": -7.994263888888889
+  }
+ },
+ {
+  "id": "Q96419625",
+  "en": "Vincent Timsit Workshop",
+  "ar": "ورشة فنسنت تيمسيت",
+  "fr": "Ateliers Vincent Timsit",
+  "desc": "building in Casablanca, Morocco",
+  "sitelinks": 3,
+  "wiki_en": "Vincent Timsit Workshop",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 33.598218,
+   "lon": -7.578473
+  }
+ },
+ {
+  "id": "Q107072094",
+  "en": "Madrasa of Fes el-Jdid",
+  "ar": "مدرسة فاس الجديد",
+  "desc": "madrasa in Fes, Morocco",
+  "sitelinks": 3,
+  "wiki_en": "Madrasa of Fes el-Jdid",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 34.05683333333333,
+   "lon": -4.991194444444445
+  }
+ },
+ {
+  "id": "Q111944608",
+  "en": "Moroccan Debt Administration",
+  "ar": "إدارة الديون المغربية",
+  "desc": "entity established in 1904 to manage Morocco's sovereign debt",
+  "sitelinks": 3,
+  "wiki_en": "Moroccan Debt Administration",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 35.78057606235315,
+   "lon": -5.810983708310542
+  }
+ },
+ {
+  "id": "Q116290790",
+  "en": "Dar Es Salam Palace, Rabat",
+  "ar": "قصر دار السلام",
+  "desc": "residence of the King of Morocco",
+  "sitelinks": 3,
+  "wiki_en": "Dar Es Salam Palace, Rabat",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 33.927077,
+   "lon": -6.828189
+  }
+ },
+ {
+  "id": "Q121541457",
+  "ar": "المركز الثقافي أزرو",
+  "sitelinks": 3,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 33.43373972222222,
+   "lon": -5.222878888888889
+  }
+ },
+ {
+  "id": "Q122260650",
+  "en": "Sudan Mosque",
+  "ar": "مسجد السودان",
+  "fr": "mosquée Sudan",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 3,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.04646777777778,
+   "lon": -6.796739722222222
+  }
+ },
+ {
+  "id": "Q131466429",
+  "en": "BCP Tower",
+  "ar": "برج البنك الشعبي المركزي",
+  "desc": "skyscraper in Casablanca, Morocco",
+  "sitelinks": 3,
+  "wiki_en": "BCP Tower",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 33.56125,
+   "lon": -7.66027
+  }
+ },
+ {
+  "id": "Q48790749",
+  "en": "Ifri n'Amr or Moussa",
+  "ar": "إفري نعمرو وموسى",
+  "desc": "Archaeological Site in Morocco",
+  "sitelinks": 3,
+  "wiki_en": "Ifri N'Amr Ou Moussa",
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 33.88061388888889,
+   "lon": -5.9317722222222224
+  }
+ },
+ {
+  "id": "Q3330306",
+  "en": "Marrakech Telecommunication Museum",
+  "ar": "متحف الإتصالات بمراكش",
+  "fr": "musée des télécommunications de Marrakech",
+  "desc": "museum in Marrakech, Morocco",
+  "sitelinks": 2,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.626594,
+   "lon": -7.996615
+  }
+ },
+ {
+  "id": "Q3578594",
+  "en": "Berber ecomuseum of Ourika Valley",
+  "ar": "المتحف البيئي الأمازيغي لوادي أوريكة",
+  "fr": "écomusée berbère de la vallée de l'Ourika",
+  "sitelinks": 2,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.358064,
+   "lon": -7.777683
+  }
+ },
+ {
+  "id": "Q6130237",
+  "en": "Islamic Village Settlement of Siyâsa",
+  "fr": "Siyâsa",
+  "sitelinks": 2,
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 38.225716853424245,
+   "lon": -1.4225334023678498
+  }
+ },
+ {
+  "id": "Q12238653",
+  "en": "Chefchaouen Ethnographic Museum",
+  "ar": "متحف شفشاون الإثنوغرافي",
+  "fr": "musée ethnographique de Chefchaouen",
+  "sitelinks": 2,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 35.168824,
+   "lon": -5.261743
+  }
+ },
+ {
+  "id": "Q20424965",
+  "en": "Syrians Mosque",
+  "ar": "مسجد السوريين",
+  "desc": "Mosque in Tangier, Morocco",
+  "sitelinks": 2,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q30744513",
+  "ar": "المتحف الجامعي للنيازك",
+  "fr": "musée universitaire de météorites",
+  "sitelinks": 2,
+  "kind": [
+   "Q33506"
+  ]
+ },
+ {
+  "id": "Q35584895",
+  "en": "The ancient mosque of Tarfaya",
+  "ar": "المسجد العتيق طرفاية",
+  "desc": "Mosque in Tarfaya, Morocco",
+  "sitelinks": 2,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 27.942024,
+   "lon": -12.929058
+  }
+ },
+ {
+  "id": "Q55188883",
+  "en": "Tour Al Qamra",
+  "ar": "برج القمرة",
+  "fr": "Tour Al Qamra",
+  "sitelinks": 2,
+  "kind": [
+   "Q12518"
+  ],
+  "coord": {
+   "lat": 35.466277777778,
+   "lon": -6.0377777777778
+  }
+ },
+ {
+  "id": "Q56825648",
+  "en": "Sidi Ahmed Mosque",
+  "ar": "مسجد سيدي أحمد",
+  "fr": "mosquée Sidi Ahmed",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 2,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.513944444444,
+   "lon": -9.7683055555556
+  }
+ },
+ {
+  "id": "Q62126886",
+  "en": "Dar Bouazza Kasbah",
+  "ar": "قصبة دار بوعزة",
+  "fr": "Kasbah de Dar-Bouazza",
+  "desc": "Historical citadel in Dar Bouazza, Morocco",
+  "sitelinks": 2,
+  "kind": [
+   "Q1081138"
+  ],
+  "coord": {
+   "lat": 33.520772,
+   "lon": -7.83304
+  }
+ },
+ {
+  "id": "Q104903027",
+  "en": "Ifri N'Ammar",
+  "ar": "إفري نعمار",
+  "desc": "neolithic archaeological site in Morocco",
+  "sitelinks": 2,
+  "wiki_en": "Ifri n'Ammar",
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 34.78440555555556,
+   "lon": -3.09235
+  }
+ },
+ {
+  "id": "Q105979124",
+  "en": "Mausoleum of Allal al-Qairawani",
+  "ar": "ضريح السيد علال القيرواني",
+  "desc": "building",
+  "sitelinks": 2,
+  "wiki_en": "Mausoleum of Allal al-Qairawani",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 33.60344231392995,
+   "lon": -7.619626248032276
+  }
+ },
+ {
+  "id": "Q108756217",
+  "en": "Smugglers' Cave",
+  "desc": "archaeological site in Morocco",
+  "sitelinks": 2,
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 33.92157777777778,
+   "lon": -6.961591666666667
+  }
+ },
+ {
+  "id": "Q111944671",
+  "en": "Mendoubia",
+  "ar": "المندوبية",
+  "fr": "Mendoubia",
+  "desc": "former residence of the Mendoub",
+  "sitelinks": 2,
+  "wiki_en": "Mendoubia",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 35.78493081070348,
+   "lon": -5.8137861933839865
+  }
+ },
+ {
+  "id": "Q111951505",
+  "en": "Villa Taylor",
+  "ar": "فيلا تايلور",
+  "desc": "historic house in Marrakesh",
+  "sitelinks": 2,
+  "wiki_en": "Villa Taylor",
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 31.63861111111111,
+   "lon": -7.988888888888889
+  }
+ },
+ {
+  "id": "Q115810943",
+  "en": "Igiliz",
+  "ar": "إكيليز",
+  "fr": "Igiliz",
+  "desc": "archeological site, birthplace of Ibn Tumart",
+  "sitelinks": 2,
+  "wiki_en": "Igiliz",
+  "kind": [
+   "Q839954"
+  ]
+ },
+ {
+  "id": "Q121599450",
+  "en": "Laboratoire Public d'Essais et d'Etudes",
+  "ar": "المختبر العمومي للتجارب والدراسات",
+  "fr": "Laboratoire public d'essais et d'études",
+  "desc": "facility in Casablanca, Morocco",
+  "sitelinks": 2,
+  "kind": [
+   "Q13226383"
+  ]
+ },
+ {
+  "id": "Q131372431",
+  "en": "Kelaat Arbaa Taourirt",
+  "ar": "قلعة اربعاء تاوريرت",
+  "fr": "Forteresse d'Arbaâ Taourirt",
+  "sitelinks": 2,
+  "kind": [
+   "Q23413"
+  ],
+  "coord": {
+   "lat": 34.9372521070101,
+   "lon": -3.830108661363535
+  }
+ },
+ {
+  "id": "Q131620982",
+  "en": "Bank Al-Maghrib Museum",
+  "ar": "متحف بنك المغرب",
+  "fr": "Musée Bank Al-Maghrib",
+  "desc": "museum in Rabat",
+  "sitelinks": 2,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 34.01942548275834,
+   "lon": -6.835073877310598
+  }
+ },
+ {
+  "id": "Q135224363",
+  "ar": "خزانة ابن يوسف",
+  "sitelinks": 2,
+  "kind": [
+   "Q7075",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 31.632294127584114,
+   "lon": -7.986845093525282
+  }
+ },
+ {
+  "id": "Q137380177",
+  "sitelinks": 2,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.18084416918386,
+   "lon": -2.9271984179167347
+  }
+ },
+ {
+  "id": "Q137948460",
+  "sitelinks": 2,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q139592877",
+  "ar": "مسجد عين الشق",
+  "fr": "Mosquée d’Aïn Chock",
+  "sitelinks": 2,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.55324367154774,
+   "lon": -7.599916658417247
+  }
+ },
+ {
+  "id": "Q141818663",
+  "en": "Rouazi-Skhirat necropolis",
+  "ar": "مقبرة الروازي-الصخيرات",
+  "desc": "Neolithic burial site near Skhirat, Morocco",
+  "sitelinks": 2,
+  "wiki_en": "Rouazi-Skhirat necropolis",
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 33.833,
+   "lon": -7.119
+  }
+ },
+ {
+  "id": "Q3329712",
+  "en": "musée de Cire de Waterloo",
+  "fr": "musée de Cire de Waterloo",
+  "sitelinks": 2,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 50.6798,
+   "lon": 4.40539
+  }
+ },
+ {
+  "id": "Q3329633",
+  "en": "Museum of Islamic Art of Marrakech",
+  "ar": "متحف الفن الإسلامي بمراكش",
+  "fr": "musée d'Art islamique de Marrakech",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.641929,
+   "lon": -8.003066
+  }
+ },
+ {
+  "id": "Q3329934",
+  "en": "Museum of the Palmeraie",
+  "ar": "متحف النخيل بمراكش",
+  "fr": "musée de la Palmeraie",
+  "desc": "museum in Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.65005,
+   "lon": -7.946714
+  }
+ },
+ {
+  "id": "Q5116915",
+  "en": "Church of Iulia Constantia Zilil",
+  "desc": "early Christian church in Morocco",
+  "sitelinks": 1,
+  "wiki_en": "Church of Iulia Constantia Zilil",
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q5870511",
+  "desc": "building in Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 27.026388888889,
+   "lon": -13.0525
+  }
+ },
+ {
+  "id": "Q6831865",
+  "ar": "قصبة سلوان",
+  "sitelinks": 1,
+  "kind": [
+   "Q57821",
+   "Q839954"
+  ]
+ },
+ {
+  "id": "Q6916439",
+  "en": "Mausoleum of Moulay Idriss",
+  "ar": "ضريح مولاي إدريس",
+  "fr": "mosquée de Moulay Idris",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 1,
+  "wiki_en": "Mosque of Mulai Idris",
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q11916617",
+  "en": "Dar el-Ma",
+  "ar": "دار الماء",
+  "fr": "Dar el-Ma",
+  "desc": "building in Meknes, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q41176"
+  ]
+ },
+ {
+  "id": "Q17635489",
+  "en": "Moroccan museum of securities values",
+  "ar": "متحف الأوراق المالية المغربي",
+  "fr": "musée marocain des valeurs mobilières",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ]
+ },
+ {
+  "id": "Q22689267",
+  "ar": "قلعة شالة",
+  "sitelinks": 1,
+  "kind": [
+   "Q23413"
+  ]
+ },
+ {
+  "id": "Q30081497",
+  "en": "Berber Museum",
+  "ar": "متحف الأمازيغ",
+  "fr": "musée Berbère",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.641896,
+   "lon": -8.002919
+  }
+ },
+ {
+  "id": "Q30082432",
+  "en": "The Great Mosque of Tetouan",
+  "ar": "المسجد الأعظم بتطوان",
+  "fr": "La Grande Mosquée de Tetouan",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.571954411323574,
+   "lon": -5.365335355655148
+  }
+ },
+ {
+  "id": "Q30622184",
+  "en": "Sidi Said, Morocco",
+  "desc": "archaeological site",
+  "sitelinks": 1,
+  "wiki_en": "Sidi Said, Morocco",
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 34.07111111,
+   "lon": -5.56944444
+  }
+ },
+ {
+  "id": "Q30692860",
+  "en": "Aïn Schkor",
+  "desc": "hamlet in Morocco and site of Ancient Roman fortress",
+  "sitelinks": 1,
+  "wiki_en": "Aïn Schkor",
+  "kind": [
+   "Q839954",
+   "Q12433046",
+   "Q5084"
+  ],
+  "coord": {
+   "lat": 34.1040838,
+   "lon": -5.550345
+  }
+ },
+ {
+  "id": "Q30744111",
+  "en": "Ouarzazate dinosaur museum",
+  "fr": "musée des dinosaures de Ouarzazate",
+  "desc": "museum in Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ]
+ },
+ {
+  "id": "Q35588230",
+  "ar": "متحف أرفود للأحفوريات",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ]
+ },
+ {
+  "id": "Q55322509",
+  "en": "Land Castle",
+  "desc": "building in Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q23413"
+  ],
+  "coord": {
+   "lat": 32.2992,
+   "lon": -9.237197
+  }
+ },
+ {
+  "id": "Q58330240",
+  "en": "Lalla Tabernost Mosque",
+  "ar": "مسجد لالة تبرنوست",
+  "fr": "mosquée Lalla Tabernoust",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.025533,
+   "lon": -6.837368
+  }
+ },
+ {
+  "id": "Q58973821",
+  "en": "Chefchaouen Church",
+  "ar": "كنيسة شفشاون",
+  "fr": "église de Chefchaouen",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.16936,
+   "lon": -5.268507
+  }
+ },
+ {
+  "id": "Q58973843",
+  "en": "Saint-Joseph church",
+  "ar": "المركب الثقافي المهدي ابن بركة",
+  "fr": "ancienne église de l'Océan",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970",
+   "Q1329623"
+  ],
+  "coord": {
+   "lat": 34.022314,
+   "lon": -6.849421
+  }
+ },
+ {
+  "id": "Q58973871",
+  "en": "Salé church",
+  "ar": "كنيسة سلا",
+  "fr": "église de Salé",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 34.032546,
+   "lon": -6.825858
+  }
+ },
+ {
+  "id": "Q59955932",
+  "en": "Oujda Cathedral",
+  "ar": "كنيسة القديس لويس أنجو",
+  "fr": "cathédrale d'Oujda",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 34.679585,
+   "lon": -1.917319
+  }
+ },
+ {
+  "id": "Q67181614",
+  "en": "Al-Atiq Mosque",
+  "ar": "المسجد العتيق",
+  "fr": "La mosquée Laatiq",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 1,
+  "kind": [
+   "Q2434238",
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.03194,
+   "lon": -6.835809
+  }
+ },
+ {
+  "id": "Q80079820",
+  "en": "Russian Orthodox Church in Khouribga",
+  "fr": "église orthodoxe russe de Khouribga",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 32.875972222222224,
+   "lon": -6.912527777777778
+  }
+ },
+ {
+  "id": "Q91896895",
+  "en": "Portuguese Church of Essaouira",
+  "ar": "الكنيسة البرتغالية في الصورة",
+  "fr": "église portugaise d'Essaouira",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q92070999",
+  "en": "Moulay El-Mekki Mosque",
+  "ar": "مسجد مولاي المكي",
+  "fr": "mosquée Moulay Al Makki",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.025651,
+   "lon": -6.838917
+  }
+ },
+ {
+  "id": "Q92076440",
+  "en": "Diniya Mosque",
+  "ar": "مسجد دينية",
+  "fr": "Dinia Mosquée",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.026952,
+   "lon": -6.838022
+  }
+ },
+ {
+  "id": "Q92118496",
+  "en": "Kasbah Mosque",
+  "ar": "مسجد القصبة",
+  "fr": "mosquée Al Kasbah",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.57122762130089,
+   "lon": -5.367199264851207
+  }
+ },
+ {
+  "id": "Q92118500",
+  "en": "El-Rebta Mosque",
+  "ar": "مسجد الربطة",
+  "fr": "mosquée Rabta",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.572589813519585,
+   "lon": -5.366848840002191
+  }
+ },
+ {
+  "id": "Q92213973",
+  "en": "Al-Zaytouna Mosque",
+  "ar": "مسجد الزيتونة",
+  "fr": "mosquée Zitouna",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q99658573",
+  "en": "Al-Wusta Mosque",
+  "ar": "مسجد الوسطى",
+  "fr": "mosquée al Ouasta",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.631452777777778,
+   "lon": -7.985041666666667
+  }
+ },
+ {
+  "id": "Q100515555",
+  "en": "Great Zaouia of Tijaniya in Fez",
+  "ar": "الزاوية التيجانية الكبرى بفاس",
+  "fr": "Zaouia Tijaniya El Koubra de Fès",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815",
+   "Q385378"
+  ]
+ },
+ {
+  "id": "Q100724915",
+  "en": "Dar al-Makhzen",
+  "desc": "royal palace of Mohammed VI of Morocco in Marrakech",
+  "sitelinks": 1,
+  "kind": [
+   "Q41176"
+  ]
+ },
+ {
+  "id": "Q103826502",
+  "en": "Bet Knesset Synagogue",
+  "fr": "synagogue Bet Knesset",
+  "desc": "former synagogue in Ouarzazate",
+  "sitelinks": 1,
+  "kind": [
+   "Q34627",
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 30.91949325,
+   "lon": -6.8979697
+  }
+ },
+ {
+  "id": "Q109424481",
+  "en": "Tangier Tech City",
+  "ar": "طنجة تيك",
+  "sitelinks": 1,
+  "kind": [
+   "Q13226383"
+  ]
+ },
+ {
+  "id": "Q115799354",
+  "en": "Kudia Tahar",
+  "sitelinks": 1,
+  "kind": [
+   "Q57821"
+  ],
+  "coord": {
+   "lat": 35.49686645421935,
+   "lon": -5.389067740285958
+  }
+ },
+ {
+  "id": "Q115908290",
+  "sitelinks": 1,
+  "kind": [
+   "Q839954",
+   "Q1785071"
+  ]
+ },
+ {
+  "id": "Q120750112",
+  "en": "Space of Historical Memory of Resistance and Liberation at Imouzzar Mamrmoucha",
+  "ar": "فضاء الذاكرة التاريخية للمقاومة والتحرير إيموزار مرموشة",
+  "fr": "Espace de la Mémoire Historique de la Résistance et de la Libération à Imouzzar Marmoucha",
+  "desc": "Museum in Imouzzar Marmoucha, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ]
+ },
+ {
+  "id": "Q121338522",
+  "en": "Niger Mosque",
+  "ar": "مسجد النيجر",
+  "desc": "Mosque in Ifran, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.523846666666664,
+   "lon": -5.116178888888889
+  }
+ },
+ {
+  "id": "Q121505249",
+  "en": "Hassan I Mosque in Azrou",
+  "ar": "مسجد الحسن الأول بأزرو",
+  "desc": "Mosque in Azrou, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.43530805555555,
+   "lon": -5.221606111111111
+  }
+ },
+ {
+  "id": "Q121540294",
+  "ar": "فضاء الذاكرة التاريخية للمقاومة والتحرير أمير الأطلس",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 33.43373972222222,
+   "lon": -5.219895277777778
+  }
+ },
+ {
+  "id": "Q124131609",
+  "en": "Pavilion of Moulay Ismail‎",
+  "sitelinks": 1,
+  "kind": [
+   "Q41176"
+  ]
+ },
+ {
+  "id": "Q124416561",
+  "en": "Fnideq City Mosque",
+  "ar": "مسجد مدينة الفنيدق",
+  "desc": "Mosque in Fnideq, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.8471014,
+   "lon": -5.3564609
+  }
+ },
+ {
+  "id": "Q125576629",
+  "fr": "site archéologique d'El Brayech",
+  "sitelinks": 1,
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 35.589472,
+   "lon": -5.985194
+  }
+ },
+ {
+  "id": "Q129236080",
+  "ar": "المعرض والمتحف الدولي للسيرة النبوية",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 33.97367282843749,
+   "lon": -6.875914982170072
+  }
+ },
+ {
+  "id": "Q131137188",
+  "en": "Al-Atiq Mosque",
+  "ar": "المسجد العتيق",
+  "desc": "Mosque in El Jadida, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.2566527246724,
+   "lon": -8.503187680857359
+  }
+ },
+ {
+  "id": "Q131137286",
+  "en": "Kuwait Mosque",
+  "ar": "مسجد الكويت",
+  "desc": "Mosque in Larache, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.196267938822004,
+   "lon": -6.149216895840233
+  }
+ },
+ {
+  "id": "Q131137287",
+  "en": "Great Mosque of Larache",
+  "ar": "المسجد الأعظم بالعرائش",
+  "desc": "Mosque in Larache, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.19719871361084,
+   "lon": -6.150687982348713
+  }
+ },
+ {
+  "id": "Q131137288",
+  "en": "Naciria Mosque",
+  "ar": "مسجد الناصرية",
+  "fr": "mosquée de la Zaouia Naciria",
+  "desc": "Mosque in Larache, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815",
+   "Q2001465"
+  ],
+  "coord": {
+   "lat": 35.198231,
+   "lon": -6.14887
+  }
+ },
+ {
+  "id": "Q131137289",
+  "en": "Masbahia Mosque",
+  "ar": "مسجد المصباحية",
+  "fr": "mosquée Masbahia",
+  "desc": "Mosque in Larache, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.198410617962686,
+   "lon": -6.151559915332836
+  }
+ },
+ {
+  "id": "Q131137291",
+  "en": "The Great Mosque of Ksar Kbir",
+  "ar": "المسجد الأعظم بالقصر الكبير",
+  "fr": "Grande Mosquée de Ksar El Kébir",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137326",
+  "en": "Mosaimedi Mosque",
+  "ar": "مسجد المصيمدي",
+  "desc": "Mosque in Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.57243361672788,
+   "lon": -5.370372816408803
+  }
+ },
+ {
+  "id": "Q131137337",
+  "en": "Souq Al-Faqi Mosque",
+  "ar": "مسجد السوق الفوقي",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.5725365620421,
+   "lon": -5.36871088326317
+  }
+ },
+ {
+  "id": "Q131137342",
+  "en": "Al-Saqia Al-Foqia Mosque",
+  "ar": "مسجد الساقية الفوقية",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.57044487366028,
+   "lon": -5.365905292613596
+  }
+ },
+ {
+  "id": "Q131137345",
+  "en": "Al-Andalus Mosque",
+  "ar": "مسجد الأندلس",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.5689773456222,
+   "lon": -5.367636914630906
+  }
+ },
+ {
+  "id": "Q131155257",
+  "en": "Sidi Talha Mosque",
+  "ar": "مسجد سيدي طلحة",
+  "desc": "mosque in Tetouan, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.57622692796765,
+   "lon": -5.381084214871938
+  }
+ },
+ {
+  "id": "Q131155721",
+  "en": "Zaouia Qadiria",
+  "ar": "الزاوية القادرية",
+  "desc": "Zawiya and mosque in Tetouan, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q2001465",
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.57029667277108,
+   "lon": -5.370288374042107
+  }
+ },
+ {
+  "id": "Q131161311",
+  "en": "Agattas Tower",
+  "ar": "برج أغطاس",
+  "desc": "borj in Tetouan",
+  "sitelinks": 1,
+  "kind": [
+   "Q12518"
+  ],
+  "coord": {
+   "lat": 35.57175716139702,
+   "lon": -5.374245979132813
+  }
+ },
+ {
+  "id": "Q131201890",
+  "en": "Zawiya Issawia",
+  "ar": "الزاوية العيساوية",
+  "fr": "Zaouia Issaouia",
+  "desc": "Zawiya and mosque in Medina of Tetouan",
+  "sitelinks": 1,
+  "kind": [
+   "Q2001465",
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.570328472630756,
+   "lon": -5.3696147761775945
+  }
+ },
+ {
+  "id": "Q131304980",
+  "en": "Badr Mosque",
+  "ar": "مسجد بدر",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.000495796823216,
+   "lon": -6.85038271739592
+  }
+ },
+ {
+  "id": "Q131578309",
+  "en": "Cinema Museum of Ouarzazate",
+  "desc": "museum in Ouarzazate, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 30.9213,
+   "lon": -6.8996
+  }
+ },
+ {
+  "id": "Q131628969",
+  "en": "Museum of Lixus",
+  "ar": "مركز التعريف بالتراث ليكسوس",
+  "fr": "Centre d'Interprétation du Patrimoine",
+  "zgh": "ⴰⵎⵎⴰⵔ ⵏ ⵓⵙⵢⵉⵙⵙⵏ ⵙ ⵡⴰⵙⵉⵜ ⴰⴷⵔⵉⵣ ⵍⵉⴽⵙⵓⵙ",
+  "sitelinks": 1,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 35.19869329622368,
+   "lon": -6.112790793393796
+  }
+ },
+ {
+  "id": "Q133205913",
+  "sitelinks": 1,
+  "kind": [
+   "Q839954"
+  ]
+ },
+ {
+  "id": "Q136668337",
+  "en": "Mosque Sidi R'bat",
+  "desc": "A mosque in Souss-Massa region of Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q137366947",
+  "en": "Church of Saint Therese",
+  "desc": "church in Ourzazate",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 30.919129669482004,
+   "lon": -6.919348585488543
+  }
+ },
+ {
+  "id": "Q137412163",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.46699651478246,
+   "lon": -6.032499947029256
+  }
+ },
+ {
+  "id": "Q137757280",
+  "en": "Lalla Khadija Mosque, Rabat",
+  "desc": "A mosque in Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.945723,
+   "lon": -6.869958
+  }
+ },
+ {
+  "id": "Q137886619",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q138209584",
+  "en": "Mosque Lala Khadija",
+  "desc": "Mosque in Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.6755044,
+   "lon": -7.3948439
+  }
+ },
+ {
+  "id": "Q138235284",
+  "en": "La grande mosquée d'Agadir",
+  "desc": "Mosque in Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 30.4028767,
+   "lon": -9.5566344
+  }
+ },
+ {
+  "id": "Q138566175",
+  "en": "Sheker Mosque, Douar Chiker",
+  "desc": "A mosque in Taza province, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.100809,
+   "lon": -4.07306
+  }
+ },
+ {
+  "id": "Q138597721",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q138597723",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q138597728",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141636099",
+  "en": "Oued Beht archaeological site",
+  "ar": "موقع وادي بهت الأثري",
+  "desc": "prehistoric archaeological site in Khémisset Province, Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 33.885,
+   "lon": -5.934
+  }
+ },
+ {
+  "id": "Q141812982",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812983",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812984",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812985",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812986",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812987",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812988",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812989",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812990",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812991",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812992",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812993",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812994",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141812995",
+  "sitelinks": 1,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q141814080",
+  "en": "Oued Beht",
+  "ar": "موقع وادي بهت الأثري",
+  "desc": "agricultural Complex in Khémisset Province, Morocco",
+  "sitelinks": 1,
+  "wiki_en": "Oued Beht (archaeological site)",
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 33.8837,
+   "lon": -5.93388
+  }
+ },
+ {
+  "id": "Q22343223",
+  "en": "Sidi Ali Oussaid Mosque",
+  "ar": "مسجد سيدي علي أوسعيد",
+  "fr": "mosquée Sidi Ali Oussaïd",
+  "desc": "Mosque in Tafoughalt, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.8177142,
+   "lon": -2.4258971
+  }
+ },
+ {
+  "id": "Q30255699",
+  "en": "Centre Regional Africain des Sciences et Technologies de l'Espace",
+  "fr": "Centre Régional Africain des Sciences et Technologies de l’Espace en Langue",
+  "desc": "facility in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383"
+  ],
+  "coord": {
+   "lat": 34.000731,
+   "lon": -6.851928
+  }
+ },
+ {
+  "id": "Q30261699",
+  "en": "Centre Marocain des Techniques du Cuir",
+  "desc": "facility in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383"
+  ],
+  "coord": {
+   "lat": 33.523131,
+   "lon": -7.646986
+  }
+ },
+ {
+  "id": "Q30261843",
+  "en": "Institut of Research in Solar Energy and New Energies",
+  "fr": "Institut de Recherche en Energie Solaire et Energies Nouvelles",
+  "desc": "facility in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383"
+  ],
+  "coord": {
+   "lat": 33.994441,
+   "lon": -6.857314
+  }
+ },
+ {
+  "id": "Q30262010",
+  "en": "Observatoire National des Droits de l'Enfant",
+  "desc": "facility in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383"
+  ],
+  "coord": {
+   "lat": 33.973039,
+   "lon": -6.850408
+  }
+ },
+ {
+  "id": "Q30264852",
+  "en": "Centre Jacques Berque pour le Développement des Sciences Humaines et Sociales",
+  "fr": "Centre Jacques Berque pour les Études en Sciences Humaines et Sociales",
+  "desc": "facility in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383",
+   "Q483242"
+  ],
+  "coord": {
+   "lat": 34.016664,
+   "lon": -6.822864
+  }
+ },
+ {
+  "id": "Q30266881",
+  "en": "Laboratoire de Recherche et d’Analyses Médicales de la Fraternelle de la Gendarmerie Royale",
+  "desc": "facility in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383"
+  ],
+  "coord": {
+   "lat": 33.99481,
+   "lon": -6.851421
+  }
+ },
+ {
+  "id": "Q30282193",
+  "en": "Institut National d'Oncologie",
+  "desc": "facility in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383"
+  ],
+  "coord": {
+   "lat": 33.972987,
+   "lon": -6.872337
+  }
+ },
+ {
+  "id": "Q50362982",
+  "en": "International Center for Agricultural Research in the Dry Areas",
+  "desc": "facility in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383"
+  ],
+  "coord": {
+   "lat": 33.97272,
+   "lon": -6.852052
+  }
+ },
+ {
+  "id": "Q56302084",
+  "en": "Church of Saint-Bernard",
+  "ar": "(كنيسة سانت بيرنارد (الجديدة",
+  "fr": "église Saint-Bernard d'El Jadida",
+  "desc": "church in El Jadida, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 33.246646,
+   "lon": -8.507306
+  }
+ },
+ {
+  "id": "Q57337427",
+  "en": "Ksar Imassine",
+  "ar": "قصر إماسين",
+  "fr": "Ksar Imassine",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q2434238",
+   "Q23413"
+  ],
+  "coord": {
+   "lat": 31.123972,
+   "lon": -6.349175
+  }
+ },
+ {
+  "id": "Q58330183",
+  "en": "Al-Tuta Mosque",
+  "ar": "مسجد التوتة",
+  "fr": "Msid Touta",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q2434238",
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.895632,
+   "lon": -5.56686
+  }
+ },
+ {
+  "id": "Q58330434",
+  "en": "Borj Souk El-Hout",
+  "ar": "برج سوق الحوت",
+  "fr": "Borj Souk El-Hout",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q2434238",
+   "Q12518"
+  ]
+ },
+ {
+  "id": "Q58331733",
+  "en": "Al-Shabanat Mosque",
+  "ar": "مسجد الشبانات",
+  "fr": "mosquée Chbanate",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q2434238",
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 31.51327951714655,
+   "lon": -9.765235346527106
+  }
+ },
+ {
+  "id": "Q58392360",
+  "en": "Martil church",
+  "ar": "كنيسة مارتيل",
+  "fr": "église de Martil",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q2434238",
+   "Q16970",
+   "Q1329623"
+  ],
+  "coord": {
+   "lat": 35.616095,
+   "lon": -5.274033
+  }
+ },
+ {
+  "id": "Q58540547",
+  "en": "Hara Al-Soura Mosque",
+  "ar": "مسجد حارة الصورة",
+  "fr": "mosquée Hart Essoura",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q58897368",
+  "en": "Sarrazine tower",
+  "ar": "برد الميلود",
+  "fr": "Tour Sarrazine",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q2434238",
+   "Q12518"
+  ],
+  "coord": {
+   "lat": 34.208085,
+   "lon": -4.022447
+  }
+ },
+ {
+  "id": "Q58973813",
+  "en": "Saint-Pie-X church of Rabat",
+  "ar": "كنيسة سان بي",
+  "fr": "église Saint-Pie-X de Rabat",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 33.989114,
+   "lon": -6.84791
+  }
+ },
+ {
+  "id": "Q58973827",
+  "fr": "église de Khénifra",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q2434238",
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q58973845",
+  "fr": "église Sainte-Barbe de Khouribga",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q58973851",
+  "fr": "église Saint-François de M'diq",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.68303,
+   "lon": -5.320313
+  }
+ },
+ {
+  "id": "Q58973883",
+  "en": "Church of Skhirat",
+  "ar": "كنيسة الصخيرات",
+  "fr": "église de Skhirat",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 33.853642,
+   "lon": -7.037391
+  }
+ },
+ {
+  "id": "Q58973937",
+  "en": "Saint-Jacques-le-Majeur church",
+  "ar": "كنيسة القديس يعقوب الكبرى",
+  "fr": "église paroissiale Saint-Jacques-le-Majeur",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q16970"
+  ],
+  "coord": {
+   "lat": 35.180736,
+   "lon": -2.927134
+  }
+ },
+ {
+  "id": "Q58974035",
+  "en": "Church of Our Lady of Light",
+  "ar": "كنيسة سيدة النور",
+  "fr": "église Notre-Dame-de-la-Lumière",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q58974059",
+  "en": "Portuguese church, Safi",
+  "ar": "الكنيسة البرتغالية بٱسفي",
+  "fr": "église portugaise de l'impasse Sidi Abdelkrim",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q16970"
+  ]
+ },
+ {
+  "id": "Q60536341",
+  "en": "Molina Mosque",
+  "ar": "مسجد مولينا",
+  "fr": "mosquée Moulina",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.020748,
+   "lon": -6.834703
+  }
+ },
+ {
+  "id": "Q60536409",
+  "en": "Hassan Mosque",
+  "ar": "مسجد حسان",
+  "fr": "mosquée Hassan",
+  "desc": "Moroccan cultural heritage site",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.022458,
+   "lon": -6.821928
+  }
+ },
+ {
+  "id": "Q61931252",
+  "en": "Laboratoire National de Référence",
+  "desc": "facility in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383"
+  ],
+  "coord": {
+   "lat": 33.57549,
+   "lon": -7.670495
+  }
+ },
+ {
+  "id": "Q62607172",
+  "desc": "archaeological site in Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q839954"
+  ]
+ },
+ {
+  "id": "Q63774452",
+  "en": "Ahmed Bennani Mosque",
+  "ar": "مسجد أحمد بناني",
+  "fr": "mosquée Bennani",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.026114,
+   "lon": -6.836683
+  }
+ },
+ {
+  "id": "Q83544167",
+  "en": "Museum of Arms of Borj Nord",
+  "ar": "متحف الأسلحة (برج الشمال)",
+  "fr": "musée des armes du Borj Nord",
+  "desc": "museum in Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 34.067238,
+   "lon": -4.985019
+  }
+ },
+ {
+  "id": "Q83544178",
+  "en": "National Museum of Ceramics (Safi)",
+  "ar": "المتحف الوطني للخزف بأسفي",
+  "fr": "muséenational de la Céramique",
+  "desc": "museum in Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 32.296969,
+   "lon": -9.237094
+  }
+ },
+ {
+  "id": "Q83544180",
+  "en": "Regional Museum of Ceramics of Salé",
+  "ar": "المتحف الإقليمي للخزف بسلا",
+  "fr": "Musée Régional de la Céramique de Salé",
+  "desc": "museum in Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506"
+  ]
+ },
+ {
+  "id": "Q84995844",
+  "en": "Memory Agadir Museum",
+  "ar": "متحف ذاكرة أكادير",
+  "fr": "musée mémoire Agadir",
+  "desc": "museum in Agadir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 30.424814,
+   "lon": -9.598428
+  }
+ },
+ {
+  "id": "Q85610473",
+  "en": "Maroc Telecom Museum",
+  "ar": "متحف اتصالات المغرب",
+  "fr": "Musée Maroc Telecom",
+  "desc": "museum in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 33.958036,
+   "lon": -6.871091
+  }
+ },
+ {
+  "id": "Q85611643",
+  "en": "Museum of the Living Bee",
+  "ar": "متحف النحلة الحية",
+  "fr": "Musée de l'abeille vivante",
+  "desc": "museum in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 34.020273,
+   "lon": -6.799845
+  }
+ },
+ {
+  "id": "Q92061465",
+  "en": "Islamic Art Museum",
+  "ar": "متحف الفن الإسلامي (مراكش)",
+  "fr": "musée de l'art islamique (Marrakech)",
+  "desc": "museum in Medina of Marrakesh",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506"
+  ]
+ },
+ {
+  "id": "Q92067897",
+  "en": "Omar Al-Saqqaf Mosque",
+  "ar": "مسجد عمر السقاف",
+  "fr": "mosquée Omar Saqqaf",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.01382592606588,
+   "lon": -6.847729666271115
+  }
+ },
+ {
+  "id": "Q92067901",
+  "en": "Al-Qoba Mosque",
+  "ar": "مسجد القبة",
+  "fr": "mosquée Al Qubba",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.026733151889474,
+   "lon": -6.839023608166006
+  }
+ },
+ {
+  "id": "Q92071120",
+  "en": "Al-Nakhla Mosque",
+  "ar": "مسجد النخلة",
+  "fr": "mosquée Al-Nakhla",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 34.026753191797326,
+   "lon": -6.8357440945363654
+  }
+ },
+ {
+  "id": "Q92118504",
+  "en": "Lugash mosque and school",
+  "ar": "مسجد ومدرسة لوقاش",
+  "fr": "mosquée et médersa Lucas",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.57156388467116,
+   "lon": -5.367978050002652
+  }
+ },
+ {
+  "id": "Q96912118",
+  "en": "Casablanca Twin Center (Tour 1)",
+  "desc": "building in Africa",
+  "sitelinks": 0,
+  "kind": [
+   "Q41176"
+  ]
+ },
+ {
+  "id": "Q96912119",
+  "en": "Casablanca Twin Center (Tour 2)",
+  "desc": "building in Africa",
+  "sitelinks": 0,
+  "kind": [
+   "Q41176"
+  ]
+ },
+ {
+  "id": "Q106466233",
+  "en": "Castelo",
+  "desc": "fortification in Portuguese Ceuta (1415)",
+  "sitelinks": 0,
+  "kind": [
+   "Q57821"
+  ],
+  "coord": {
+   "lat": 35.888146088554315,
+   "lon": -5.31754739438172
+  }
+ },
+ {
+  "id": "Q106512590",
+  "en": "Mesquita do 1.º Vale",
+  "desc": "mosque in Ceuta (1418)",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q106519909",
+  "en": "Capitolium of Volubilis",
+  "fr": "capitole de Volubilis",
+  "desc": "a Roman temple",
+  "sitelinks": 0,
+  "kind": [
+   "Q44539",
+   "Q839954",
+   "Q867143"
+  ],
+  "coord": {
+   "lat": 34.072613,
+   "lon": -5.554492
+  }
+ },
+ {
+  "id": "Q106576849",
+  "en": "Torre de Bulhões",
+  "desc": "tower in the valley of Belyounech (1419)",
+  "sitelinks": 0,
+  "kind": [
+   "Q12518"
+  ],
+  "coord": {
+   "lat": 35.9083635172695,
+   "lon": -5.389775292272843
+  }
+ },
+ {
+  "id": "Q108757527",
+  "en": "unnamed ancient site",
+  "fr": "Sans titre",
+  "desc": "ancient settlement SW of Zilil/Zilis, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 35.507,
+   "lon": -5.956
+  }
+ },
+ {
+  "id": "Q113623674",
+  "en": "Alcácer o Velho",
+  "desc": "former Moorish castle in Alcácer Ceguer (1505)",
+  "sitelinks": 0,
+  "kind": [
+   "Q23413",
+   "Q109607"
+  ],
+  "coord": {
+   "lat": 35.849829706219076,
+   "lon": -5.542955222026847
+  }
+ },
+ {
+  "id": "Q113623739",
+  "en": "Fort Al Kabibat",
+  "desc": "castle in Larache, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q23413"
+  ],
+  "coord": {
+   "lat": 35.19939468278109,
+   "lon": -6.1527031660079965
+  }
+ },
+ {
+  "id": "Q113629012",
+  "en": "Torre de Anifee",
+  "desc": "former tower in Anfa, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q12518"
+  ],
+  "coord": {
+   "lat": 33.59973269649532,
+   "lon": -7.616888880729676
+  }
+ },
+ {
+  "id": "Q121599434",
+  "en": "Laboratoire National de Métrologie",
+  "desc": "facility in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q13226383"
+  ]
+ },
+ {
+  "id": "Q123262808",
+  "en": "Dar Bellarj",
+  "desc": "museum in Marrakech",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.63209,
+   "lon": -7.9865
+  }
+ },
+ {
+  "id": "Q123262882",
+  "en": "Foundation Montresso - Jardin Rouge",
+  "fr": "Fondation Montresso - Jardin Rouge",
+  "desc": "museum in Marrakech",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.64782,
+   "lon": -7.90474
+  }
+ },
+ {
+  "id": "Q123419592",
+  "en": "Villa des Arts de Casablanca",
+  "fr": "Villa des Arts de Casablanca",
+  "desc": "museum in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506",
+   "Q1329623"
+  ],
+  "coord": {
+   "lat": 33.58627,
+   "lon": -7.62929
+  }
+ },
+ {
+  "id": "Q124454126",
+  "sitelinks": 0,
+  "kind": [
+   "Q124419408",
+   "Q33506"
+  ],
+  "coord": {
+   "lat": 31.04662,
+   "lon": -7.12911
+  }
+ },
+ {
+  "id": "Q126825071",
+  "sitelinks": 0,
+  "kind": [
+   "Q23413"
+  ],
+  "coord": {
+   "lat": 30.675027777778,
+   "lon": -6.3885388888889
+  }
+ },
+ {
+  "id": "Q128799374",
+  "en": "Musée de l'Art de Vivre",
+  "fr": "Musée de l'Art de Vivre",
+  "desc": "museum in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q33506",
+   "Q41176"
+  ],
+  "coord": {
+   "lat": 31.63397,
+   "lon": -7.98823
+  }
+ },
+ {
+  "id": "Q130629903",
+  "en": "House of Flavius Germanus",
+  "sitelinks": 0,
+  "kind": [
+   "Q782970",
+   "Q839954"
+  ],
+  "coord": {
+   "lat": 34.0750773,
+   "lon": -5.5543848
+  }
+ },
+ {
+  "id": "Q130717601",
+  "en": "Khizānah al-Ḥasanīyah",
+  "ar": "الخزانة الحسنية",
+  "zgh": "ⵅⵉⵣⴰⵏⴰ ⴰⵍ ⵀⴰⵙⴰⵏⵢⴰ",
+  "desc": "Library",
+  "sitelinks": 0,
+  "kind": [
+   "Q41176"
+  ]
+ },
+ {
+  "id": "Q131136914",
+  "en": "The Great Mosque of Asfi",
+  "ar": "المسجد الأعظم بأسفي",
+  "desc": "Mosque in Safe, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131136943",
+  "en": "Sheikh Mohammed Saleh Mosque",
+  "ar": "مسجد الشيخ محمد صالح",
+  "desc": "Mosque in Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131136946",
+  "en": "El-Foqi Mosque",
+  "ar": "مسجد الفوقي",
+  "desc": "Mosque in Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131136947",
+  "en": "Kasbah Mosque",
+  "ar": "مسجد القصبة",
+  "desc": "Mosque in Safe, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137165",
+  "en": "Al-Zawiya Mosque",
+  "ar": "مسجد الزاوية",
+  "desc": "Mosque in Ouazzane, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137166",
+  "en": "Asma bint Abi Bakr Al-Siddiq Mosque",
+  "ar": "مسجد أسماء بنت أبي بكر الصديق",
+  "desc": "Mosque in Ouazzane, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137178",
+  "en": "Lalla Saida Mosque (Bab El Bahr)",
+  "ar": "مسجد للا سعيدة (باب البحر)",
+  "desc": "Mosque in Asilah, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137179",
+  "en": "Al-Zakuri Mosque",
+  "ar": "مسجد الزكوري",
+  "desc": "Mosque in Asilah, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137180",
+  "en": "Sidi Mubarak Mosque",
+  "ar": "مسجد سيدي مبارك",
+  "desc": "Mosque in Asilah, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137181",
+  "en": "Ben Ayyad Mosque",
+  "ar": "مسجد بن عياد",
+  "desc": "Mosque in Asilah, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137182",
+  "en": "Sidi Ben Issa Mosque",
+  "ar": "مسجد سيدي بن عيسى",
+  "desc": "Mosque in Asilah, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137184",
+  "en": "Moulay Slimane Mosque",
+  "ar": "مسجد مولاي اسليمان",
+  "desc": "Mosque in Bejaâd, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137185",
+  "en": "Sheikh Mosque",
+  "ar": "مسجد الشيخ",
+  "desc": "Mosque in Bejaâd, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137187",
+  "en": "The Great Mosque of Azemour",
+  "ar": "المسجد الأعظم بأزمور",
+  "desc": "Mosque in Azemmour, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137189",
+  "en": "Balmahadonia Mosque",
+  "ar": "مسجد بلمحدونية",
+  "fr": "mosquée Belhamdounia",
+  "desc": "Mosque in El Jadida, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 33.2555950452781,
+   "lon": -8.506129991634953
+  }
+ },
+ {
+  "id": "Q131137190",
+  "en": "Al-Atiq Mosque",
+  "ar": "مسجد العتيق",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137191",
+  "en": "Al-Shalouh Mosque",
+  "ar": "مسجد الشلوح",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137192",
+  "en": "El-Souq Mosque",
+  "ar": "مسجد السوق",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137193",
+  "en": "Al-Sawma'a Mosque Al-Mukarjah",
+  "ar": "مسجد الصومعة المكرجة",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137194",
+  "en": "Al-Zawia Al-Qadiriyya Mosque",
+  "ar": "مسجد الزاوية القادرية",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137195",
+  "en": "Al-Zawiya Al-Nasiriyah Mosque",
+  "ar": "مسجد الزاوية الناصرية",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137196",
+  "en": "Al-Zawiya Al-Harraki Al-Darqawiya Mosque",
+  "ar": "مسجد الزاوية الحراقية الدرقاوية",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137197",
+  "en": "Sidi Fatih Mosque",
+  "ar": "مسجد سيدي فاتح",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137198",
+  "en": "Abi Al-Layouth Mosque",
+  "ar": "مسجد أبي الليوث",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137199",
+  "en": "Sidi Allal Kairouani Mosque",
+  "ar": "مسجد سيدي علال القيرواني",
+  "desc": "Mosque in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137201",
+  "en": "Moulay Ali Sharif Mosque",
+  "ar": "مسجد مولاي علي الشريف",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137202",
+  "en": "Sousou Mosque",
+  "ar": "مسجد صوصو",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137203",
+  "en": "Abu Aam Mosque",
+  "ar": "مسجد أبو عام",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137204",
+  "en": "Al-Hadab Al-Gharbiyya Mosque",
+  "ar": "مسجد الحدب الغربية",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137205",
+  "en": "Kasbah Sidi Malouk Mosque",
+  "ar": "مسجد قصبة سيدي ملوك",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137206",
+  "en": "Central Mosque",
+  "ar": "مسجد المركزي",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137208",
+  "en": "Mazgida Mosque",
+  "ar": "مسجد مزكيدة",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137209",
+  "en": "Moulay Abdullah Doqak Mosque",
+  "ar": "مسجد مولاي عبد الله الدقاق",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137210",
+  "en": "Tbouesmat Mosque",
+  "ar": "مسجد تبوعصامت",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137211",
+  "en": "Tabukart Mosque",
+  "ar": "مسجد تبوبكارت",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137212",
+  "en": "Tazgazout Mosque",
+  "ar": "مسجد تزكزوت",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137213",
+  "en": "Qassabi Moulay Cherif Mosque",
+  "ar": "مسجد قصابي مولاي الشريف",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137214",
+  "en": "Casablanca Mosque",
+  "ar": "مسجد الدار البيضاء",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137215",
+  "en": "Abar Al Makhzen Mosque",
+  "ar": "مسجد أبار المخزن",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137217",
+  "en": "Oulad Abdel Halim Mosque",
+  "ar": "مسجد أولاد عبد الحليم",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137218",
+  "en": "Al-Faydah Mosque",
+  "ar": "مسجد الفيضة",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137219",
+  "en": "Golden Kasbah Mosque",
+  "ar": "مسجد القصبة الذهبية",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137220",
+  "en": "Oulad Acha Mosque",
+  "ar": "مسجد أولاد عاشة",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137221",
+  "en": "Moulay Talib Palace Mosque",
+  "ar": "مسجد قصر مولاي الطالب",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137222",
+  "en": "Lugarsha Palace Mosque",
+  "ar": "مسجد قصر لوجارشة",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137223",
+  "en": "Esrgin Palace Mosque",
+  "ar": "مسجد قصر اسرغين",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137224",
+  "en": "Emsifi Palace Mosque",
+  "ar": "مسجد قصر امسيفي",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137225",
+  "en": "Sidi Omar Palace Mosque",
+  "ar": "مسجد قصر سيدي عمر",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137226",
+  "en": "Kasbah Moulay Embarek Mosque",
+  "ar": "مسجد قصبة مولاي امبارك",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137227",
+  "en": "New Palace Rissani Mosque",
+  "ar": "مسجد قصر الجديد الريصاني",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137228",
+  "en": "Jubail Mosque",
+  "ar": "مسجد الجبيل",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137229",
+  "en": "Al-Maqaber Mosque",
+  "ar": "مسجد المكابر",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137230",
+  "en": "Qasiba Al-Qaid Mosque",
+  "ar": "مسجد قصيبة القايد",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137231",
+  "en": "Ait Farah Mosque",
+  "ar": "مسجد أيت فرح",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137232",
+  "en": "Azrou Mosque",
+  "ar": "مسجد أزرو",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137233",
+  "en": "Ait Lekhlef Mosque",
+  "ar": "مسجد ايت الخلف",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137234",
+  "en": "Al-Batahah Al-Dakhlaniya Mosque",
+  "ar": "مسجد البطاطحة الدخلانية",
+  "desc": "Mosque in Errachidia, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137235",
+  "en": "Sidi Ghamari Mosque",
+  "ar": "مسجد سيدي الغماري",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137236",
+  "en": "Ashkelant Mosque",
+  "ar": "مسجد اشكلانط",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137237",
+  "en": "Abu Al Anwar Mosque",
+  "ar": "مسجد أبي الانوار",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137238",
+  "en": "Mausoleum Mosque of Mohammed V",
+  "ar": "مسجد ضريح محمد الخامس",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137239",
+  "en": "Martyrs Mosque",
+  "ar": "مسجد الشهداء",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137240",
+  "en": "Al-Attarin Mosque",
+  "ar": "مسجد العطارين",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137242",
+  "en": "Al-Darb Mosque",
+  "ar": "مسجد الدرب",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137243",
+  "en": "Sidi El Ghandour Mosque",
+  "ar": "مسجد سيدي الغندور",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137245",
+  "en": "Atiya Mosque",
+  "ar": "مسجد عطية",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137246",
+  "en": "Pasha Mosque",
+  "ar": "مسجد الباشا",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137247",
+  "en": "Qoriya Mosque",
+  "ar": "مسجد قورية",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137248",
+  "en": "Lala Case Mosque",
+  "ar": "مسجد للا قضية",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137249",
+  "en": "Al Falah Mosque",
+  "ar": "مسجد الفلاح",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137250",
+  "en": "Moulay Ibrahim Mosque",
+  "ar": "مسجد مولاي أبراهيم",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137251",
+  "en": "Moreno Mosque",
+  "ar": "مسجد مورينو",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137252",
+  "en": "Sidi Abdullah Al-Huwaishi Mosque",
+  "ar": "مسجد سيدي عبد الله الحويشي",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137253",
+  "en": "Al-Kharazin Mosque",
+  "ar": "مسجد الخرازين",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137254",
+  "en": "Al-Sarairi Mosque",
+  "ar": "مسجد السرايري",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137255",
+  "en": "Al-Dak Mosque",
+  "ar": "مسجد الدك",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137256",
+  "en": "Al-Jaza Mosque",
+  "ar": "مسجد الجزاء",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137259",
+  "en": "Moulay Mekki Ben Abdelkader Mosque",
+  "ar": "مسجد مولاي المكي بن عبد القادر",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137260",
+  "en": "Lobera Mosque",
+  "ar": "مسجد لوبيرا",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137261",
+  "en": "Moulay Mekki Ben Mohammed Mosque",
+  "ar": "مسجد مولاي المكي بن محمد",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137262",
+  "en": "Sidi Sayeh Mosque",
+  "ar": "مسجد سيدي السايح",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137263",
+  "en": "Sidi Mohamed El Dawy Mosque",
+  "ar": "مسجد سيدي محمد الضاوي",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137264",
+  "en": "Lalla Umm al-Kanabish Mosque",
+  "ar": "مسجد للا أم الكنابيش",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137265",
+  "en": "Sidi Lahcen Mosque Mosque",
+  "ar": "مسجد سيدي لحسن المسكيني",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137266",
+  "en": "Blameno Mosque",
+  "ar": "مسجد بلامينو",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137267",
+  "en": "Farran El Zenaki Mosque",
+  "ar": "مسجد فران الزناقي",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137268",
+  "en": "Sidi Lahcen Bensaid Mosque",
+  "ar": "مسجد سيدي لحسن بنسعيد",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137269",
+  "en": "Sidi Chadli Mosque",
+  "ar": "مسجد سيدي الشاذلي",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137270",
+  "en": "Sidi Ihsain Mosque",
+  "ar": "مسجد سيدي احساين",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137271",
+  "en": "Chellah Mosque",
+  "ar": "مسجد شالة",
+  "desc": "Mosque in Rabat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137272",
+  "en": "Sidi Youssef Mosque",
+  "ar": "مسجد سيدي يوسف",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137273",
+  "en": "Boaters Mosque",
+  "ar": "مسجد البواخر",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137274",
+  "en": "Al-Shizmi Mosque",
+  "ar": "مسجد الشيظمي",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137275",
+  "en": "Al-Sharadi Mosque",
+  "ar": "مسجد الشرادي",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137276",
+  "en": "Sidi Lahcen and Hussein Mosque",
+  "ar": "مسجد سيدي لحسن و الحسين",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137277",
+  "en": "Sidi Ali Ben Daoud Mosque",
+  "ar": "مسجد سيدي علي بن داوود",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137279",
+  "en": "Ajbala Mosque",
+  "ar": "مسجد اجبالة",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137281",
+  "en": "Sidi Ali bin Abdullah Mosque",
+  "ar": "مسجد سيدي علي بن عبد الله",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137282",
+  "en": "Al-Rahala Mosque",
+  "ar": "مسجد الرحالة",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137283",
+  "en": "Ahl Agadir Mosque",
+  "ar": "مسجد أهل أكادير",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137284",
+  "en": "Haha Mosque",
+  "ar": "مسجد حاحا",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137285",
+  "en": "Amskina Mosque",
+  "ar": "مسجد امسكينة",
+  "desc": "Mosque in Essaouira, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137290",
+  "en": "El jadida Mosque in Laayoune",
+  "ar": "مسجد الجديدة بالعيون",
+  "desc": "Mosque in The eyes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137292",
+  "en": "Sidi Abdel Jalil Al-Qasri Mosque",
+  "ar": "مسجد سيدي عبد الجليل القصري",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137293",
+  "en": "Al-Jami Al-Saeed Mosque",
+  "ar": "المسجد السعيد",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137294",
+  "en": "Sidi Al-Hamiri Mosque",
+  "ar": "مسجد سيدي الهزميري",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137295",
+  "en": "Girls Silo Mosque",
+  "ar": "مسجد صومعة البنات",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137296",
+  "en": "Sidi Yacoub Mosque",
+  "ar": "مسجد سيدي يعقوب",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137299",
+  "en": "Al-Zalij Mosque",
+  "ar": "مسجد الزليج",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137300",
+  "en": "Sidi Ali Ibn Al-Arabi Charitable Mosque",
+  "ar": "مسجد سيدي علي ابن العربي الخيري",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137301",
+  "en": "Al-Najjarin Mosque",
+  "ar": "مسجد النجارين",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137302",
+  "en": "Al-Hari Mosque",
+  "ar": "مسجد الهري",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137303",
+  "en": "Andalusia Mosque",
+  "ar": "مسجد الأندلسية",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137304",
+  "en": "Al-Suwaiqa Mosque",
+  "ar": "مسجد السويقة",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137307",
+  "en": "Ibn Rahmoun Mosque",
+  "ar": "مسجد ابن رحمون",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137308",
+  "en": "Sidi Khatib Mosque",
+  "ar": "مسجد سيدي الخطيب",
+  "desc": "Mosque in Ksar el-Kebir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137310",
+  "en": "Sidi and Sidi Mosque",
+  "ar": "مسجد سيدي و سيدي",
+  "desc": "Mosque in Taroudant, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137312",
+  "en": "Virgin Mosque",
+  "ar": "مسجد عذراء",
+  "desc": "Mosque in Taza, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137313",
+  "en": "Sidi Ben Attia Mosque",
+  "ar": "مسجد سيدي بن عطية",
+  "desc": "Mosque in Taza, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137314",
+  "en": "Sidi Belfatouh Mosque",
+  "ar": "مسجد سيدي بلفتوح",
+  "desc": "Mosque in Taza, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137316",
+  "en": "Sidi M'hamed Belgash Mosque",
+  "ar": "مسجد سيدي امحمد بلجش",
+  "desc": "Mosque in Taza, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137317",
+  "en": "Sidi Azouz Mosque",
+  "ar": "مسجد سيدي عزوز",
+  "desc": "Mosque in Taza, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137318",
+  "en": "The Great Mosque of Taourirt",
+  "ar": "المسجد الأعظم بتاوريرت",
+  "desc": "Mosque in Temara, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137320",
+  "en": "Hjar Lmtahen Mosque",
+  "ar": "مسجد حجر المطاحن",
+  "desc": "Mosque in Taounate, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137322",
+  "en": "El-Qalaa Mosque",
+  "ar": "مسجد القلعة",
+  "desc": "Mosque in Taounate, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137323",
+  "en": "The Great Mosque of Tiznit",
+  "ar": "المسجد الأعظم بتزنيت",
+  "desc": "Mosque in Tiznit, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 29.699551298341337,
+   "lon": -9.726262033232889
+  }
+ },
+ {
+  "id": "Q131137324",
+  "en": "Bel Abbas Mosque",
+  "ar": "مسجد بلعباس",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137327",
+  "en": "Benslimane Mosque",
+  "ar": "مسجد بنسليمان",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137329",
+  "en": "Al-Saniya Mosque",
+  "ar": "مسجد السانية",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137330",
+  "en": "Al-Ruzini Mosque",
+  "ar": "مسجد الرزيني",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137332",
+  "en": "Al-Khadra Mosque",
+  "ar": "مسجد الخضراء",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137334",
+  "en": "Karish Mosque",
+  "ar": "مسجد كريش",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137335",
+  "en": "Al-Oyoun Mosque",
+  "ar": "مسجد العيون",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137336",
+  "en": "Maamoura Mosque",
+  "ar": "مسجد المعمورة",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137338",
+  "en": "Sidi Boujida Mosque",
+  "ar": "مسجد سيدي بوجيدة",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137340",
+  "en": "Al-jadid Mosque in Rabd",
+  "ar": "مسجد الجديد بالربض",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137343",
+  "en": "Ben Saleh Mosque",
+  "ar": "مسجد بن صالح",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ],
+  "coord": {
+   "lat": 35.57194096819419,
+   "lon": -5.366732754101559
+  }
+ },
+ {
+  "id": "Q131137344",
+  "en": "Ghilan Mosque",
+  "ar": "مسجد غيلان",
+  "desc": "Mosque in Tetouan, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137346",
+  "en": "Al-Khayala School Mosque in Temara Center",
+  "ar": "مسجد مدرسة الخيالة بمركز تمارة",
+  "desc": "Mosque in Temara, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137347",
+  "en": "Sidi Ismail Mosque",
+  "ar": "مسجد سيدي إسماعيل",
+  "desc": "Mosque in Tinghir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137348",
+  "en": "Ait Haj Ali Mosque",
+  "ar": "مسجد آيت الحاج علي",
+  "desc": "Mosque in Tinghir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137349",
+  "en": "Haret Almoravid Mosque",
+  "ar": "مسجد حارة المرابطين",
+  "desc": "Mosque in Tinghir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137350",
+  "en": "Al-Atiq Mosque in Petski Amzauru",
+  "ar": "مسجد العتيق بتسكى أمزاورو",
+  "desc": "Mosque in Tinghir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137351",
+  "en": "Taghazout Al-Sharqia Mosque",
+  "ar": "مسجد تغزوت الشرقية",
+  "desc": "Mosque in Tinghir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137352",
+  "en": "Todghi Al Olaya Mosque",
+  "ar": "مسجد تودغى العليا",
+  "desc": "Mosque in Tinghir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137353",
+  "en": "Assol Mosque",
+  "ar": "مسجد أسول",
+  "desc": "Mosque in Tinghir, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137356",
+  "en": "Welcome mosque",
+  "ar": "مسجد ارحبي",
+  "desc": "Mosque in Demnat, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137359",
+  "en": "Zawiyat Al Baraka Mosque",
+  "ar": "مسجد زاوية البركة",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137360",
+  "en": "Old Beni Semkin Mosque",
+  "ar": "مسجد بني سمكين القديم",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137363",
+  "en": "Sons Ahmed Mosque",
+  "ar": "مسجد أولاد أحمد",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137364",
+  "en": "Bono Mosque",
+  "ar": "مسجد بونو",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137365",
+  "en": "Tamsala Mosque",
+  "ar": "مسجد تمسلا",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137368",
+  "en": "Ait Hammou Asaid Mosque",
+  "ar": "مسجد ايت حمو اسعيد",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137369",
+  "en": "Old Amzru Mosque",
+  "ar": "مسجد أمزرو القديم",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137371",
+  "en": "Grand Jami Mosque",
+  "ar": "المسجد الكبير",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137372",
+  "en": "Sidi Amr Mosque",
+  "ar": "مسجد سيدي عمرو",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137373",
+  "en": "Old Tazerout Mosque",
+  "ar": "مسجد تازروت القديم",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137374",
+  "en": "Old Tsarkat Mosque",
+  "ar": "مسجد تسركات القديم",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137375",
+  "en": "Old Beni Khalouf Mosque",
+  "ar": "مسجد بني خلوف القديم",
+  "desc": "Mosque in Zagora, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137377",
+  "en": "Sidi Ahmed Hajji Mosque",
+  "ar": "مسجد سيدي أحمد حجي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137378",
+  "en": "White Wall Mosque",
+  "ar": "مسجد الحائط الأبيض",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137379",
+  "en": "Abi Al-Anwar Mosque",
+  "ar": "مسجد أبي الأنوار",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137380",
+  "en": "Sidi Lahcen Al-Aidi Mosque",
+  "ar": "مسجد سيدي لحسن العيدي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137381",
+  "en": "Sidi Al-Mughith Mosque",
+  "ar": "مسجد سيدي المغيث",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137382",
+  "en": "Abi Al-Azm Mosque",
+  "ar": "مسجد أبي العزم",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137383",
+  "en": "Al-Harrain Mosque",
+  "ar": "مسجد الحرارين",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137384",
+  "en": "Sidi Sheikh Mosque",
+  "ar": "مسجد سيدي الشيخ",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137385",
+  "en": "Al-Qassariya Mosque",
+  "ar": "مسجد القسارية",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137388",
+  "en": "Sidi Bouhali Mosque",
+  "ar": "مسجد سيدي البوهالي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137389",
+  "en": "Sidi El Makhfi Mosque",
+  "ar": "مسجد سيدي المخفي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137390",
+  "en": "Abi Haja Mosque",
+  "ar": "مسجد أبي حاجة",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137391",
+  "en": "Sidi Zeytoun Mosque",
+  "ar": "مسجد سيدي زيتون",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137392",
+  "en": "Derb Maana Mosque",
+  "ar": "مسجد درب معانة",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137393",
+  "en": "Souq Lghazal Mosque",
+  "ar": "مسجد سوق لغزل",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137394",
+  "en": "Al-Subaihi Mosque",
+  "ar": "مسجد الصبيحي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137396",
+  "en": "Sidi Ali Al-Gharnati Mosque",
+  "ar": "مسجد سيدي علي الغرناطي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137399",
+  "en": "Abi Al-Barakat Mosque",
+  "ar": "مسجد أبي البركات",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137400",
+  "en": "Ibn Al-Ashqar Mosque",
+  "ar": "مسجد ابن الأشقر",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137401",
+  "en": "Ibn Al-Zahra Mosque",
+  "ar": "مسجد ابن الزهراء",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137402",
+  "en": "Bouhdou Mosque",
+  "ar": "مسجد بوحدو",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137403",
+  "en": "Ibn Abbad Mosque",
+  "ar": "مسجد ابن عباد",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137404",
+  "en": "Abi Khanouba Mosque",
+  "ar": "مسجد أبي خنوبة",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137405",
+  "en": "Sidi Zeytoun Saf Mosque",
+  "ar": "مسجد سيدي زيتون الصف",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137406",
+  "en": "Ibrahim Ben Nomran Mosque",
+  "ar": "مسجد إبراهيم بنعمران",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137407",
+  "en": "Al-Hadrami Mosque",
+  "ar": "مسجد الحضرمي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137408",
+  "en": "Sidi Al Khadar Mosque",
+  "ar": "مسجد سيدي الخضار",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137409",
+  "en": "Sidi Moussa Derb Benchaabane Mosque",
+  "ar": "مسجد سيدي موسى درب بنشعبان",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137410",
+  "en": "Lamrini Mosque",
+  "ar": "مسجد لمريني",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137411",
+  "en": "Al-Hijameen Mosque",
+  "ar": "مسجد الحجامين",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137413",
+  "en": "Sidi Al Sahel Mosque",
+  "ar": "مسجد سيدي الساحلي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137414",
+  "en": "Al-Mititi Mosque",
+  "ar": "مسجد المتيطي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137415",
+  "en": "Hajj Abdullah Mosque",
+  "ar": "مسجد الحاج عبد الله",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137416",
+  "en": "Derb Al-Akhair Mosque",
+  "ar": "مسجد درب الاخيار",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137417",
+  "en": "Sidi Gharib Mosque",
+  "ar": "مسجد سيدي غريب",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137418",
+  "en": "Lalla Al-Ghafla Mosque",
+  "ar": "مسجد للا الغفلة",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137419",
+  "en": "Burmada Mosque",
+  "ar": "مسجد بورمادة",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137420",
+  "en": "Derb Benchaabane Mosque",
+  "ar": "مسجد درب بنشعبان",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137421",
+  "en": "Sidi Belkhdar Mosque",
+  "ar": "مسجد سيدي بلخضر",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137422",
+  "en": "Abi Al-Jabr Mosque",
+  "ar": "مسجد أبي الجبر",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137423",
+  "en": "Al-Tadli Mosque",
+  "ar": "مسجد التادلي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137424",
+  "en": "Sidi Bernoussi Mosque",
+  "ar": "مسجد سيدي البرنوصي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137425",
+  "en": "Al-Najjara Mosque",
+  "ar": "مسجد النجاجرة",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137426",
+  "en": "Maanino Mosque",
+  "ar": "مسجد معنينو",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137427",
+  "en": "Ras Al-Mawqif Mosque",
+  "ar": "مسجد راس الموقف",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137428",
+  "en": "Sidi Mishish Mosque",
+  "ar": "مسجد سيدي مشيش",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137429",
+  "en": "Ibn Harzhom Mosque",
+  "ar": "مسجد ابن حرزهم",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137430",
+  "en": "Zawia Ben Abdou Mosque",
+  "ar": "مسجد زاوية بنعبود",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137435",
+  "en": "Mausoleum of Sidi Al-Samahi Al-Harthi",
+  "ar": "ضريح سيدي السماحي الحراثي",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137436",
+  "en": "Zawiya El Kataniya Mosque",
+  "ar": "مسجد الزاوية الكتانية",
+  "desc": "Mosque in Salé, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137438",
+  "en": "Old Zawia Mosque",
+  "ar": "مسجد الزاوية العتيق",
+  "desc": "Mosque in Sidi Kacem, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137439",
+  "en": "The Great Mosque of Sidi Kacem",
+  "ar": "المسجد الأعظم بسيجي قاسم",
+  "desc": "Mosque in Sidi Kacem, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137440",
+  "en": "Abu Khansha Mosque",
+  "ar": "مسجد أبي خنشة",
+  "desc": "Mosque in Chefchaouen, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137441",
+  "en": "Rif Al-Andalus Mosque",
+  "ar": "مسجد ريف الأندلس",
+  "desc": "Mosque in Chefchaouen, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137442",
+  "en": "Al-Sabbanin Mosque",
+  "ar": "مسجد الصبانين",
+  "desc": "Mosque in Chefchaouen, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137443",
+  "en": "Element Mosque",
+  "ar": "مسجد العنصر",
+  "desc": "Mosque in Chefchaouen, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137444",
+  "en": "Al-Aqil Mosque",
+  "ar": "مسجد العاقل",
+  "desc": "Mosque in Chefchaouen, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137445",
+  "en": "Bin Yalon Mosque",
+  "ar": "مسجد بن يلون",
+  "desc": "Mosque in Chefchaouen, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137448",
+  "en": "The Great Mosque of Sefrou",
+  "ar": "المسجد الأعظم بصفرو",
+  "desc": "Mosque in Sefrou, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137449",
+  "en": "Al Anwar Mosque",
+  "ar": "مسجد الأنوار",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137450",
+  "en": "Al-Zawiya Al-Darqawiya Mosque",
+  "ar": "مسجد الزاوية الدرقاوية",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137452",
+  "en": "Al-Mukalqa Mosque",
+  "ar": "مسجد المقلقة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137453",
+  "en": "Aqiba Al-Sabaa Mosque",
+  "ar": "مسجد عقيبة السبع",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137455",
+  "en": "Sidi Hamama Mosque",
+  "ar": "مسجد سيدي حمامة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137456",
+  "en": "Zawiya Al Tijaniya Mosque, Bensalem Street",
+  "ar": "مسجد الزاوية التيجانية درب بنسالم",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137457",
+  "en": "Al-Zawiya Al-Ghaziyeh Mosque",
+  "ar": "مسجد الزاوية الغازية",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137458",
+  "en": "Al-Ghazil Mosque",
+  "ar": "مسجد الغزيل",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137459",
+  "en": "Machan Mosque",
+  "ar": "مسجد ماشان",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137460",
+  "en": "Al-Zawia Al-Jazouli Mosque",
+  "ar": "مسجد الزاوية الجزولية",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137462",
+  "en": "Ibn Qwaider Mosque",
+  "ar": "مسجد ابن قويدر",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137463",
+  "en": "Al-Khalwa Mosque",
+  "ar": "مسجد الخلوة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137464",
+  "en": "Grand Nawal Mosque",
+  "ar": "مسجد النواول الكبرى",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137465",
+  "en": "Sidi Bounafa Mosque",
+  "ar": "مسجد سيدي بونافع",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137466",
+  "en": "Saqayat Al-Abbasid Mosque",
+  "ar": "مسجد سقاية العباسيين",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137467",
+  "en": "Al-Batata Mosque",
+  "ar": "مسجد البطاطحة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137468",
+  "en": "Bab Al-Samarin Mosque",
+  "ar": "مسجد باب السمارين",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137469",
+  "en": "Al-Sarraf Mosque",
+  "ar": "مسجد الصرف",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137470",
+  "en": "Sidi Moussa Mosque",
+  "ar": "مسجد سيدي موسى",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137471",
+  "en": "Al-Dar Al-Alia Mosque in God",
+  "ar": "مسجد الدار العالية بالله",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137472",
+  "en": "Riad Al-Saboua Mosque",
+  "ar": "مسجد رياض السبوعة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137473",
+  "en": "Dome of Victory Mosque",
+  "ar": "مسجد قبة النصر",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137474",
+  "en": "Al-Hadari Mosque",
+  "ar": "مسجد الحضري",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137475",
+  "en": "Jadah Mosque",
+  "ar": "مسجد جعدة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137479",
+  "en": "Madin Mosque",
+  "ar": "مسجد مدين",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137480",
+  "en": "Al Shatta Mosque",
+  "ar": "مسجد الشطة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137481",
+  "en": "Sidi Ahmed Al Shawi Mosque",
+  "ar": "مسجد سيدي أحمد الشاوي",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137483",
+  "en": "Bin Imran Mosque",
+  "ar": "مسجد بن عمران",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137484",
+  "en": "Al-Qafsi Mosque",
+  "ar": "مسجد القفصي",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137485",
+  "en": "Aqiba Al-Zarqa Mosque",
+  "ar": "مسجد عقيبة الزرقاء",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137486",
+  "en": "Beni Adas Mosque",
+  "ar": "مسجد بني عدس",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137489",
+  "en": "Bin Shaloush Mosque",
+  "ar": "مسجد بن شلوش",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137490",
+  "en": "Sidi Mohammed Ben Brahim Mosque",
+  "ar": "مسجد سيدي محمد بن براهيم",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137494",
+  "en": "Bin Ateeq Mosque",
+  "ar": "مسجد بن عتيق",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137495",
+  "en": "Sidi Mohamed Belfqih Mosque",
+  "ar": "مسجد سيدي محمد بلفقيه",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137497",
+  "en": "Al-Taoudi Mosque, Bensouda",
+  "ar": "مسجد التاودي بنسودة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137498",
+  "en": "Al-Jadida Mosque",
+  "ar": "مسجد الجديدة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137499",
+  "en": "Darb Al-Gharabli Mosque",
+  "ar": "مسجد درب الغرابلي",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137500",
+  "en": "Darb Al-Qalili Mosque with arches",
+  "ar": "مسجد درب القليلي الأقواس",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137502",
+  "en": "Sidi Anwar Mosque",
+  "ar": "مسجد سيدي أنوار",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137503",
+  "en": "Al-Abadsa Mosque",
+  "ar": "مسجد العبادسة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137505",
+  "en": "Naranja El Kadan Mosque",
+  "ar": "مسجد نارنجة الكدان",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137506",
+  "en": "Darb Al Saud Mosque",
+  "ar": "مسجد درب السعود",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137507",
+  "en": "Bin Abbad Mosque",
+  "ar": "مسجد بن عباد",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137508",
+  "en": "Sidi Mughith Mosque",
+  "ar": "مسجد سيدي مغيث",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137509",
+  "en": "Al-Hajjaj Masmouda Mosque",
+  "ar": "مسجد الحجاج مصمودة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137510",
+  "en": "Jazaa Bin Amer Mosque",
+  "ar": "مسجد جزاء بن عامر",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137511",
+  "en": "Tharbisht Mosque",
+  "ar": "مسجد تخربيشت",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137512",
+  "en": "Al-Abhari Mosque",
+  "ar": "مسجد الأبهاري",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137513",
+  "en": "Boqtout Mosque",
+  "ar": "مسجد بوقطوط",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137514",
+  "en": "Sibus Mosque",
+  "ar": "مسجد السيبوس",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137515",
+  "en": "Ibn Yahya Mosque",
+  "ar": "مسجد ابن يحيى",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137516",
+  "en": "Al-Nabareen Mosque",
+  "ar": "مسجد النبارين",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137517",
+  "en": "Darb Jinyara Mosque",
+  "ar": "مسجد درب جنيارة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137518",
+  "en": "Al-Jiyad Mosque",
+  "ar": "مسجد الجياد",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137519",
+  "en": "Naranja Mosque, Blida",
+  "ar": "مسجد نارنجة البليدة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137520",
+  "en": "Qadi Ayyad Mosque",
+  "ar": "مسجد القاضي عياض",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137521",
+  "en": "Darb Al Mitr Mosque",
+  "ar": "مسجد درب الميتر",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137522",
+  "en": "Aglen Mosque",
+  "ar": "مسجد اغلن",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137523",
+  "en": "Sidi Al-Makudi Mosque",
+  "ar": "مسجد سيدي المكودي",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137525",
+  "en": "Al-Masali Mosque",
+  "ar": "مسجد المصالي",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137526",
+  "en": "Badr al-Din al-Hamoumi Mosque",
+  "ar": "مسجد بدر الدين الحمومي",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137527",
+  "en": "Wadi Al-Zhouul Mosque",
+  "ar": "مسجد واد الزحول",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137529",
+  "en": "Sidi Masoud Mosque, Blida",
+  "ar": "مسجد سيدي مسعود البليدة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137530",
+  "en": "Bab Ajisa Mosque",
+  "ar": "مسجد باب عجيسة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137531",
+  "en": "Darb Al Bishara Mosque",
+  "ar": "مسجد درب البشارة",
+  "desc": "Mosque in Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137532",
+  "en": "Belghazi Sons Mosque",
+  "ar": "مسجد أولاد بلغازي",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137533",
+  "en": "Darb Bouhaj Mosque",
+  "ar": "مسجد درب بوحاج",
+  "desc": "Mosque in Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137534",
+  "en": "Al-Hamra Mosque in Sharshour",
+  "ar": "مسجد الحمراء بالشرشور",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137535",
+  "en": "Sidi Akhiar Mosque",
+  "ar": "مسجد سيدي اخيار",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137538",
+  "en": "Al-Qafsin Mosque",
+  "ar": "مسجد القفاصين",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137539",
+  "en": "Mosque in Mehsud",
+  "ar": "مسجد بالمحسود",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137540",
+  "en": "Darb Qatana Mosque",
+  "ar": "مسجد درب قتانة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137541",
+  "en": "Sidi Faraj Mosque",
+  "ar": "مسجد سيدي فرج",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137544",
+  "en": "Ananya Mosque",
+  "ar": "مسجد العنانية",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137545",
+  "en": "Abi al-Junad Mosque",
+  "ar": "مسجد أبي الجنود",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137547",
+  "en": "Al-Habti Mosque",
+  "ar": "مسجد الهبطي",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137548",
+  "en": "Furn Al Shatta Mosque",
+  "ar": "مسجد فرن الشطة",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137550",
+  "en": "Sidi Safi Mosque",
+  "ar": "مسجد سيدي صافي",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137551",
+  "en": "Al-Shaarani Mosque",
+  "ar": "مسجد الشعراني",
+  "desc": "Mosque in Fez, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137554",
+  "en": "Tashraft Mosque",
+  "ar": "مسجد تاشرافت",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137555",
+  "en": "Badr Mosque",
+  "ar": "مسجد بدر",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137556",
+  "en": "Baghdad Mosque",
+  "ar": "مسجد بغداد",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137557",
+  "en": "Grand Mosque",
+  "ar": "مسجد الكبير",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137558",
+  "en": "Sidi Hajj Mohamed Afzal Mosque",
+  "ar": "مسجد سيدي الحاج محمد افضل",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137559",
+  "en": "Sidi Abdul Jabbar Mosque",
+  "ar": "مسجد سيدي عبد الجبار",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137560",
+  "en": "Al-Wadarna Mosque",
+  "ar": "مسجد الودارنة",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137562",
+  "en": "Al-Jadeed Mosque, Al-Hammam Al-Tahtani",
+  "ar": "مسجد الجديد الحمام التحتاني",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137563",
+  "en": "Sidi Ahmed Ben Moussa Mosque",
+  "ar": "مسجد سيدي أحمد بن موسى",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137564",
+  "en": "Ali Ibn Abi Talib Mosque",
+  "ar": "مسجد عليأبنأبي طالب",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137567",
+  "en": "Makhlouf Sons Mosque",
+  "ar": "مسجد أولاد مخلوف",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137568",
+  "en": "Al-Sharafa Mosque",
+  "ar": "مسجد الشرافة",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137569",
+  "en": "Oulad Sidi Abdel Wafi Mosque",
+  "ar": "مسجد أولاد سيدي عبد الوافي",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137570",
+  "en": "Grand Mosque 2",
+  "ar": "مسجد الكبير 2",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137571",
+  "en": "Beni Jamal Mosque",
+  "ar": "مسجد بني جمال",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137572",
+  "en": "Beni Harun Mosque",
+  "ar": "مسجد بني هارون",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137573",
+  "en": "Administrative District Mosque",
+  "ar": "مسجد الحي الإداري",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137574",
+  "en": "Grand Mosque 3 Al Obaidat",
+  "ar": "مسجد الكبير 3 العبيدات",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137575",
+  "en": "Al-Atiq Mosque 3",
+  "ar": "مسجد العتيق 3",
+  "desc": "Mosque in Figuig, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137576",
+  "en": "Kasbah Ismailia Mosque",
+  "ar": "مسجد القصبة الإسماعلية",
+  "desc": "Mosque in Kasba Tadla, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137577",
+  "en": "Moulay Ahmed Dahabi Mosque",
+  "ar": "مسجد مولاي أحمد الذهبي",
+  "desc": "Mosque in Kasba Tadla, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137578",
+  "en": "The Great Mosque of Kesba Tadla",
+  "ar": "المسجد الأعظم بقصبة تادلة",
+  "desc": "Mosque in Kasba Tadla, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137579",
+  "en": "Sidi Abdel Rahman Mosque (Kharbouch)",
+  "ar": "مسجد سيدي عبد الرحمان (خربوش)",
+  "desc": "Mosque in El Kelaa des Sraghna, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137583",
+  "en": "Al-Kutubiyin Mosque",
+  "ar": "مسجد الكتبيين",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137585",
+  "en": "Al-Zakandari Mosque",
+  "ar": "مسجد الزكندري",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137586",
+  "en": "The Great Qanaria Mosque",
+  "ar": "مسجد القنارية الكبير",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137587",
+  "en": "Mouassine Grand Mosque",
+  "ar": "مسجد المواسين الكبير",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137588",
+  "en": "Sidi Ishak Grand Mosque",
+  "ar": "مسجد سيدي إسحاق الكبير",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137590",
+  "en": "Seven Men Mosque",
+  "ar": "مسجد سبعة رجال",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137591",
+  "en": "Sidi Said Mosque",
+  "ar": "مسجد سيدي سعيد",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137592",
+  "en": "Darb Chaqroun Mosque",
+  "ar": "مسجد درب شقرون",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137593",
+  "en": "Darb Al-Qadi Mosque",
+  "ar": "مسجد درب القاضي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137594",
+  "en": "Qashish Mosque",
+  "ar": "مسجد قشيش",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137595",
+  "en": "Abu Harba Mosque",
+  "ar": "مسجد أبي حربة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137596",
+  "en": "Sidi Ahmed Al-Zawia Mosque",
+  "ar": "مسجد سيدي أحمد الزاوية",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137597",
+  "en": "Shrine Bin Saleh Mosque",
+  "ar": "مسجد ضريح بن صالح",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137598",
+  "en": "Bin Saleh Grand Mosque",
+  "ar": "مسجد بن صالح الكبير",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137599",
+  "en": "Muhammad bin Al-Arabi Mosque",
+  "ar": "مسجد محمد بن العربي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137601",
+  "en": "Al-Jazouli Grand Mosque",
+  "ar": "مسجد الجزولي الكبير",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137602",
+  "en": "Sidi Ghanem Mosque",
+  "ar": "مسجد سيدي غانم",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137603",
+  "en": "Ait Adrar Mosque",
+  "ar": "مسجد ايت ادرار",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137604",
+  "en": "Qayed Mansour Mosque",
+  "ar": "مسجد قايد منصور",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137606",
+  "en": "Al Faraji Mosque",
+  "ar": "مسجد الفرجي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137607",
+  "en": "Arsat Ozal Mosque",
+  "ar": "مسجد عرصة اوزال",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137609",
+  "en": "Sidi Ayoub Mosque",
+  "ar": "مسجد سيدي ايوب",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137610",
+  "en": "Qaa Al Mushara Mosque",
+  "ar": "مسجد قاع المشرع",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137611",
+  "en": "Amenzat Mosque",
+  "ar": "مسجد امنزات",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137612",
+  "en": "New Darb Mosque",
+  "ar": "مسجد درب الجديد",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137613",
+  "en": "Asul Mosque",
+  "ar": "مسجد أسول",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137614",
+  "en": "Sidi Moussa Al Zahaf Mosque",
+  "ar": "مسجد سيدي موسى الزحاف",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137615",
+  "en": "Sidi Abdel Aziz Mosque",
+  "ar": "مسجد سيدي عبد العزيز",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137617",
+  "en": "Al-Abbasi Grand Mosque",
+  "ar": "مسجد العباسي الكبير",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137618",
+  "en": "Qaa Al Khaleej Mosque",
+  "ar": "مسجد قاع اخليج",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137619",
+  "en": "Arsat Al-Masfiwi Mosque",
+  "ar": "مسجد عرصة المسفيوي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137620",
+  "en": "Jnan Benshkara Mosque",
+  "ar": "مسجد جنان بنشكرة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137621",
+  "en": "Helena Grand Mosque",
+  "ar": "مسجد هيلانة الكبير",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137622",
+  "en": "Sidi Masoud Mosque",
+  "ar": "مسجد سيدي مسعود",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137623",
+  "en": "Darb Al-Farran Mosque",
+  "ar": "مسجد درب الفران",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137624",
+  "en": "Been Al-Arasi Mosque",
+  "ar": "مسجد بين العراصي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137625",
+  "en": "Darb Al-Hamam Mosque",
+  "ar": "مسجد درب الحمام",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137626",
+  "en": "Al-Tayeb Mosque",
+  "ar": "مسجد الطيب",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137627",
+  "en": "Sidi Daoud Mosque",
+  "ar": "مسجد سيدي داوود",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137628",
+  "en": "Mausoleum Mosque of Sidi Ben Slimane Al Jazouli",
+  "ar": "مسجد ضريح سيدي بن سليمان الجزولي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137629",
+  "en": "Abu Annan Mosque",
+  "ar": "مسجد أبي عنان",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137630",
+  "en": "Arsat Al-Houta Mosque",
+  "ar": "مسجد عرصة الحوتة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137631",
+  "en": "Bab Al-Khamis Mosque",
+  "ar": "مسجد باب الخميس",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137632",
+  "en": "Istibatian Mosque",
+  "ar": "مسجد اسبتيين",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137633",
+  "en": "Al-Zawia Mokhtaria Mosque",
+  "ar": "مسجد الزاوية المختارية",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137634",
+  "en": "Al Salam District Grand Mosque",
+  "ar": "مسجد حي السلام الكبير",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137636",
+  "en": "Qaa Al Houma Mosque",
+  "ar": "مسجد قاع الحومة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137638",
+  "en": "Dhabshi Grand Mosque",
+  "ar": "مسجد ضبشي الكبير",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137639",
+  "en": "Sidi Ahmed Soussi Mosque",
+  "ar": "مسجد سيدي أحمد السوسي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137640",
+  "en": "Tuwark Buraimah Mosque",
+  "ar": "مسجد توارك بريمة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137641",
+  "en": "Sidi Bouamr Mosque",
+  "ar": "مسجد سيدي بوعمرو",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137642",
+  "en": "Çanbasht Inner Mosque",
+  "ar": "مسجد تشنباشت الداخلي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137643",
+  "en": "Masjid Derb Moulay Abdallah Ben Ahcine Mosque",
+  "ar": "مسجد مسسجد درب مولاي عبد الله بن احساين",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137644",
+  "en": "Souq Al-Henna Mosque",
+  "ar": "مسجد سوق الحناء",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137645",
+  "en": "Çanbasht Exterior Mosque",
+  "ar": "مسجد تشنباشت الخارجي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137646",
+  "en": "Darb Al-Halaqawi Mosque",
+  "ar": "مسجد درب الحلقاوي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137647",
+  "en": "Darb Asnan Al Mouassine Mosque",
+  "ar": "مسجد درب اسنان المواسين",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137650",
+  "en": "Al-Qassabin Mosque",
+  "ar": "مسجد القصابين",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137652",
+  "en": "Sidi Mimoun Mosque",
+  "ar": "مسجد سيدي ميمون",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137653",
+  "en": "Sultani Mosque",
+  "ar": "مسجد السلطاني",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137657",
+  "en": "Obaidullah Mosque",
+  "ar": "مسجد عبيد الله",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137658",
+  "en": "Al-Arifa Mosque",
+  "ar": "مسجد العريفة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137659",
+  "en": "Riad Al-Zaytoun New Mosque",
+  "ar": "مسجد رياض الزيتون الجديد",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137660",
+  "en": "Darb Bzou Mosque",
+  "ar": "مسجد درب بزو",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137661",
+  "en": "Gnawa Cistern Mosque",
+  "ar": "مسجد صهريج كناوة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137662",
+  "en": "Darb al-Baghala Mosque",
+  "ar": "مسجد درب البغالة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137664",
+  "en": "Darb Al Rahhal Mosque",
+  "ar": "مسجد درب الرحالة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137666",
+  "en": "Sidi Amara Mosque",
+  "ar": "مسجد سيدي اعمارة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137669",
+  "en": "Al-Munbahi Mosque",
+  "ar": "مسجد المنبهي",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137670",
+  "en": "Dar Al-Badi Mosque",
+  "ar": "مسجد دار البديع",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137671",
+  "en": "Bab Ahmar Al-Fawqani Mosque",
+  "ar": "مسجد باب أحمر الفوقاني",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137672",
+  "en": "Darb Harbil Mosque",
+  "ar": "مسجد درب حربيل",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137673",
+  "en": "Bab Ahmar Wastani Mosque",
+  "ar": "مسجد باب أحمر الوسطاني",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137674",
+  "en": "Bunwala Mosque",
+  "ar": "مسجد بونوالة",
+  "desc": "Mosque in Marrakesh, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137675",
+  "en": "Sidi Ahmed Ben Khadra Mosque",
+  "ar": "مسجد سيدي أحمد بن خضراء",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137676",
+  "en": "Haj Qudwa Mosque",
+  "ar": "مسجد الحاج قدوة",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137677",
+  "en": "Al-Tabbalin Mosque",
+  "ar": "مسجد الطبالين",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137678",
+  "en": "Zarqa Mosque",
+  "ar": "مسجد الزرقاء",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137679",
+  "en": "Tizimi Mosque",
+  "ar": "مسجد تيزيمي",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137680",
+  "en": "Ben Azzwa Mosque",
+  "ar": "مسجد بن عزوا",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137681",
+  "en": "Sidi Ahmed Benkhadra Mosque",
+  "ar": "مسجد وسعة سيدي أحمد بنخضراء",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137682",
+  "en": "Sheikh Al Kamel Mosque",
+  "ar": "مسجد الشيخ الكامل",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137683",
+  "en": "Darb Al-Fyan Mosque",
+  "ar": "مسجد درب الفتيان",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137684",
+  "en": "Al-Hashayin Mosque",
+  "ar": "مسجد الحشايين",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137685",
+  "en": "Sidi Lahcen Mosque",
+  "ar": "مسجد سيدي لحسن",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137687",
+  "en": "Sayed Al-Najjar Mosque",
+  "ar": "مسجد سيد النجار",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137688",
+  "en": "Sidi Zarrouk Mosque",
+  "ar": "مسجد سيدي زروق",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137689",
+  "en": "New Bab Mosque",
+  "ar": "مسجد باب الجديد",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137690",
+  "en": "Sayed Al-Bandouri Mosque",
+  "ar": "مسجد سيد البندوري",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137692",
+  "en": "Sayed Al Yabouri Mosque",
+  "ar": "مسجد سيد اليابوري",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137694",
+  "en": "Souq Al-Sabbat Mosque",
+  "ar": "مسجد سوق الصباط",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137695",
+  "en": "Al-Sabbagheen Mosque",
+  "ar": "مسجد الصباغين",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137696",
+  "en": "Al Baraka Mosque",
+  "ar": "مسجد البراكة",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137697",
+  "en": "Al-Sabbat Mosque",
+  "ar": "مسجد الصباط",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137698",
+  "en": "Moulay Yahya Mosque",
+  "ar": "مسجد مولاي يحيى",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137699",
+  "en": "Sayed Al Harithi Mosque",
+  "ar": "مسجد سيد الحارثي",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137700",
+  "en": "Saadoun Mosque",
+  "ar": "مسجد سعدون",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137703",
+  "en": "Dada Bouazza Mosque",
+  "ar": "مسجد دادة بوعزة",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137704",
+  "en": "Sidi Berbar Mosque",
+  "ar": "مسجد سيدي بربار",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137705",
+  "en": "Al-Hajjaj Mosque",
+  "ar": "مسجد الحجاج",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137706",
+  "en": "Bab Issa Mosque",
+  "ar": "مسجد باب عيسى",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137707",
+  "en": "Sarariya Mosque",
+  "ar": "مسجد السرايرية",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137708",
+  "en": "Rahbat Al-Zaraa Old Mosque",
+  "ar": "مسجد رحبة الزرع القديمة",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137709",
+  "en": "Sadrata Mosque",
+  "ar": "مسجد صدراتة",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137710",
+  "en": "Al-Ashqar Mosque",
+  "ar": "مسجد الأشقر",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137711",
+  "en": "Sayed El Warzighi Mosque",
+  "ar": "مسجد سيد الورزيغي",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137713",
+  "en": "Sayed Al-Sabbagh Mosque",
+  "ar": "مسجد سيد الصباغ",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137718",
+  "en": "Jalina Mosque",
+  "ar": "مسجد جلينة",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137719",
+  "en": "Al-Qannah Mosque",
+  "ar": "مسجد القنة",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137720",
+  "en": "Lalla Shafia Mosque",
+  "ar": "مسجد لالة الشافية",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137721",
+  "en": "Al-Azhar Mosque in Arwa",
+  "ar": "مسجد الأزهر بالاروى",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137722",
+  "en": "Sidi Hamamouche Mosque",
+  "ar": "مسجد سيدي حماموش",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137723",
+  "en": "Sayed Al-Zarar Mosque",
+  "ar": "مسجد سيد الزرار",
+  "desc": "Mosque in Meknes, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137724",
+  "en": "The Great Mosque of Moulay Idriss Zerhoun",
+  "ar": "المسجد الأعظم بمولاي إدريس زهرون",
+  "desc": "Mosque in Moulay Idriss Zerhoun, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137725",
+  "en": "Al-Zahr Mosque",
+  "ar": "مسجد الزهر",
+  "desc": "Mosque in Moulay Idriss Zerhoun, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137726",
+  "en": "Al-Hasani Mosque",
+  "ar": "مسجد الحسني",
+  "desc": "Mosque in Moulay Idriss Zerhoun, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137727",
+  "en": "Khaybar Mosque",
+  "ar": "مسجد خيبر",
+  "desc": "Mosque in Moulay Idriss Zerhoun, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137728",
+  "en": "Al-Nawala Mosque",
+  "ar": "مسجد النوالة",
+  "desc": "Mosque in Moulay Idriss Zerhoun, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137730",
+  "en": "Kalakh Mosque",
+  "ar": "مسجد الكلخ",
+  "desc": "Mosque in Moulay Idriss Zerhoun, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137732",
+  "en": "Ibn Hashu Mosque",
+  "ar": "مسجد ابن حشو",
+  "desc": "Mosque in Moulay Idriss Zerhoun, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137733",
+  "en": "Santisi Mosque",
+  "ar": "مسجد السنتيسي",
+  "desc": "Mosque in Moulay Idriss Zerhoun, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137734",
+  "en": "Ibn Dinah Mosque",
+  "ar": "مسجد ابن دينة",
+  "desc": "Mosque in Moulay Idriss Zerhoun, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137736",
+  "en": "Hadada Mosque",
+  "ar": "مسجد حدادة",
+  "desc": "Mosque in Oujda, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137737",
+  "en": "Aymar Mosque",
+  "ar": "مسجد عيمر",
+  "desc": "Mosque in Oujda, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137738",
+  "en": "Jewel mosque",
+  "ar": "مسجد جوهرة",
+  "desc": "Mosque in Oujda, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137739",
+  "en": "Al-Ashhab Mosque",
+  "ar": "مسجد الأشهب",
+  "desc": "Mosque in Oujda, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137740",
+  "en": "Zaytouna Mosque",
+  "ar": "مسجد الزيتونة",
+  "desc": "Mosque in Oujda, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137741",
+  "en": "Dalia Mosque",
+  "ar": "مسجد الدالية",
+  "desc": "Mosque in Oujda, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137742",
+  "en": "Balgit Mosque",
+  "ar": "مسجد بلغيت",
+  "desc": "Mosque in Oujda, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ },
+ {
+  "id": "Q131137743",
+  "en": "Ghariba Mosque",
+  "ar": "مسجد غريبة",
+  "desc": "Mosque in Oujda, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q32815"
+  ]
+ }
+]

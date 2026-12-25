@@ -1,0 +1,1450 @@
+{{Short description|None}}
+{{Politics of Morocco}}
+
+This is a list of rulers of [[Morocco]] since 788. The common and formal titles of these rulers have varied over time. Since 1957, the designation [[King]] has been used.
+
+The present [[King of Morocco]] is [[Mohammed VI of Morocco|Mohammed VI]] of the [[Alawi dynasty]], since 23 July 1999.<ref>{{cite news |url=http://news.bbc.co.uk/1/hi/world/africa/402712.stm |title=Mohammed VI takes Moroccan throne |work=BBC News |access-date=18 February 2010 |date=24 July 1999 |archive-date=8 July 2004 |archive-url=https://web.archive.org/web/20040708153458/http://news.bbc.co.uk/1/hi/world/africa/402712.stm |url-status=live }}</ref>
+
+==Idrisid dynasty (788–974)==
+{{Succession table monarch
+| name1        = '''[[Idris I of Morocco|Idris ben Abdallah]]'''<br>{{small|(Idris I)}}
+| nickname1    =
+| native1      = إدريس بن عبد الله
+| life1        = 745 – 791
+| reignstart1  = 788
+| reignend1    = 791
+| notes1       = First Emir of Morocco
+| family1      = [[Idrisid dynasty|Idrisid]]
+| image1       =
+| name2        = '''[[Idris II of Morocco|Idris ben Idris]]'''<br>{{small|(Idris II)}}
+| nickname2    =
+| native2      = إدريس بن إدريس
+| life2        = August 791 – 828
+| reignstart2  = 803
+| reignend2    = 828
+| notes2       = Son of [[Idris I of Morocco|Idris ben Abdallah]]
+| family2      = Idrisid
+| image2       = Dirham of Idris II, 828 A.D.jpg
+| name3        = '''[[Muhammad ibn Idris|Muhammad ben Idris]]'''<br>{{small|(Muhammad)}}
+| nickname3    =
+| native3      = محمد بن إدريس
+| life3        = Died 836
+| reignstart3  = 828
+| reignend3    = 836
+| notes3       = Son of [[Idris II of Morocco|Idris ben Idris]]
+| family3      = Idrisid
+| image3       =
+| name4        = '''[[Ali ibn Muhammad|Ali ben Muhammad]]'''<br>{{small|(Ali I)}}
+| nickname4    =
+| native4      = علي بن محمد
+| life4        = 827 – 848
+| reignstart4  = 836
+| reignend4    = 848
+| notes4       = Son of [[Muhammad ibn Idris|Muhammad ben Idris]]
+| family4      = Idrisid
+| image4       = Idrisids coin minted at Al Aliyah Morocco 840 CE.jpg
+| name5        = '''[[Yahya ibn Muhammad|Yahya ben Muhammad]]'''<br>{{small|(Yahya I)}}
+| nickname5    =
+| native5      = يحيى بن محمد 
+| life5        = 829-864
+| reignstart5  = 848
+| reignend5    = 864
+| notes5       = Son of [[Muhammad ibn Idris|Muhammad ben Idris]]
+| family5      = Idrisid
+| image5       =
+| name6        = '''[[Yahya ibn Yahya|Yahya ben Yahya]]'''<br>{{small|(Yahya II)}}
+| nickname6    =
+| native6      = يحيى بن يحيى
+| life6        = Died 874
+| reignstart6  = 864
+| reignend6    = 874
+| notes6       = Son of [[Yahya ibn Muhammad|Yahya ben Muhammad]]
+| family6      = Idrisid
+| image6       =
+| name7        = '''[[Ali ibn Umar|Ali ben Omar]]'''<br>{{small|(Ali II)}}
+| nickname7    =
+| native7      = علي بن عمر‎ 
+| life7        = Died 883
+| reignstart7  = 874
+| reignend7    = 883
+| notes7       = Uncle of [[Yahya ibn Muhammad|Yahya ben Muhammad]]
+| family7      = Idrisid
+| image7       =
+| name8        = '''[[Yahya ibn al-Qasim|Yahya ben al-Qasim]]'''<br>{{small|(Yahya III)}}
+| nickname8    =
+| native8      = يحيى بن القاسم‎
+| life8        = Died 904
+| reignstart8  = 880
+| reignend8    = 904
+| notes8       = Cousin of [[Ali ibn Umar|Ali ben Omar]]
+| family8      = Idrisid
+| image8       =
+| name9        = '''[[Yahya ibn Idris ibn Umar|Yahya ben Idris]]'''<br>{{small|(Yahya IV)}}
+| nickname9    =
+| native9      = يحيى بن إدريس
+| life9        = Died 917
+| reignstart9  = 904
+| reignend9    = 917
+| notes9       = Grandson of [[Ali ibn Umar|Ali ben Omar]]
+| family9      = Idrisid
+| image9       =
+| name10        = '''[[Al-Hajjam al-Hasan ibn Muhammad ibn al-Qasim|Hassan ben Muhammad]]'''<br>{{small|(Hassan I)}}
+| nickname10    =
+| native10      = الحسن بن محمد
+| life10        = Died 944
+| reignstart10  = 925
+| reignend10    = 927
+| notes10       = Nephew of [[Yahya ibn al-Qasim|Yahya ben al-Qasim]]
+| family10      = Idrisid
+| image10       =
+| name11        = '''[[Al-Qasim Guennoun|Al-Qasim ben Ibrahim]]'''
+| nickname11    =
+| native11      = القاسم بن ابراهيم
+| life11        = Died 948
+| reignstart11  = 937
+| reignend11    = 948
+| notes11       = Cousin of [[Al-Hajjam al-Hasan ibn Muhammad ibn al-Qasim|Hassan ben Muhammad]]
+| family11      = Idrisid
+| image11       =
+| name12        = '''[[Abul-Aish Ahmad|Ahmad ibn al-Qasim]]'''
+| nickname12    =
+| native12      = أحمد بن القاسم
+| life12        = Died 954
+| reignstart12  = 948
+| reignend12    = 954
+| notes12       = Son of [[Al-Qasim Guennoun|Al-Qasim ben Ibrahim]]
+| family12      = Idrisid
+| image12       =
+| name13        = '''[[Al-Hasan ibn Kannun|Hassan ben al-Qasim]]'''<br>{{small|(Hassan II)}}
+| nickname13    =
+| native13      = الحسن بن القاسم
+| life13        = Died 985
+| reignstart13  = 954
+| reignend13    = 974
+| notes13       = Brother of [[Abul-Aish Ahmad|Ahmad ibn al-Qasim]]
+| family13      = Idrisid
+| image13       =
+}}
+
+==Almoravid dynasty (1040–1147)==
+{{Succession table monarch
+| name1        = '''[[Abdallah ibn Yasin]]'''
+| nickname1    =
+| life1        = Died 7 July 1059
+| reignstart1  = 1040
+| reignend1    = 1059
+| notes1       = Founder and First Almoravid Leader
+| family1      = [[Almoravid dynasty|Almoravid]]
+| image1       =
+| name2        = '''[[Abu Bakr ibn Umar]]'''
+| nickname2    =
+| life2        = Died 1087
+| reignstart2  = 1056
+| reignend2    = 1072
+| notes2       = Second Almoravid Leader
+| family2      = Almoravid
+| image2       = Abu Bakr ibn Omar.jpg
+| name3        = '''[[Yusuf ibn Tashfin]]'''
+| nickname3    =
+| life3        = Died 1106 In Marrakesh
+| reignstart3  = 1072
+| reignend3    = 1106
+| notes3       = Amir Al-Muslimin
+| family3      = Almoravid
+| image3       = Yusuf Ben Tasfin dinar 22562.jpg
+| name4        = '''[[Ali ibn Yusuf]]'''
+| nickname4    =
+| life4        = 1084 – 26 January 1143
+| reignstart4  = 1106
+| reignend4    = 1143
+| notes4       = Son of Yusuf Ibn Tashfin
+| family4      = Almoravid
+| image4       = Coin of Almoravid ruler Ali ibn Yusuf, struck at the Isbiliya (Seville) mint.jpg
+| name5        = '''[[Tashfin ibn Ali]]'''
+| nickname5    =
+| life5        = Died 23/25 March 1145
+| reignstart5  = 1143
+| reignend5    = 1145
+| notes5       = Emir of Morocco
+| family5      = Almoravid
+| image5       =
+| name6        = '''[[Ibrahim ibn Tashfin]]'''
+| nickname6    =
+| life6        = Died 1147
+| reignstart6  = 1146
+| reignend6    = 1147
+| notes6       = Seventh Almoravid Emir
+| family6      = Almoravid
+| image6       =
+| name7        = '''[[Ishaq ibn Ali]]'''
+| nickname7    =
+| life7        = Died April 1147
+| reignstart7  = 1147
+| reignend7    = 1147
+| notes7       = Last Almoravid Leader
+| family7      = Almoravid
+| image7       =
+}}
+
+==Almohad dynasty (1121–1269)==
+{{Succession table monarch
+| name1        = '''[[Ibn Tumart]]'''
+| nickname1    =
+| life1        = 1080 – 1130
+| reignstart1  = 1121
+| reignend1    = 1139
+| notes1       = First Almohad Leader of Morocco
+| family1      = [[Almohad dynasty|Almohad]]
+| image1       = Abu Yaqub Yusef Coin.png
+| name2        = '''[[Abd al-Mu'min]]'''
+| nickname2    =
+| life2        = 1094 – 1163
+| reignstart2  = 1133
+| reignend2    = 1163
+| notes2       = Member of the Almohad dynasty
+| family2      = Almohad
+| image2       = Abdalmumin ben ali nedroma statue.jpg
+| name3        = '''[[Abu Yaqub Yusuf]]'''
+| nickname3    =
+| life3        = 1135 – 1184 
+| reignstart3  = 1163
+| reignend3    = 1184
+| notes3       = second Almohad Emir
+| family3      = Almohad
+| image3       = Abu Yaqub Yusef Coin.png
+| name4        = '''[[Yaqub al-Mansur]]'''
+| nickname4    =
+| life4        = 1160 – 23 January 1199
+| reignstart4  = 1184
+| reignend4    = 1199
+| notes4       = third Almohad Caliph
+| family4      = Almohad
+| image4       =
+| name5        = '''[[Muhammad al-Nasir]]'''
+| nickname5    =
+| life5        = Died 1213
+| reignstart5  = 1199
+| reignend5    = 1213
+| notes5       = Fourth Almohad caliph 
+| family5      = Almohad
+| image5       = Gold coin of Almohad ruler Abu 'Abd Allah Muhammad (r. 1199-1213).jpg
+| name6        = '''[[Yusuf II, Almohad caliph]]'''
+| nickname6    =
+| life6        = 1203 – 1224
+| reignstart6  = 1213
+| reignend6    = 1224
+| notes6       = son of Muhammad al-Nasir
+| family6      = Almohad
+| image6       =
+| name7        = '''[[Abd al-Wahid I]]'''
+| nickname7    =
+| life7        = Died September 1224
+| reignstart7  = February
+| reignend7    = September 1224
+| notes7       = son of the great Almohad conqueror Abu Yaqub Yusuf
+| family7      = Almohad
+| image7       =
+| name8        = '''[[Abdallah al-Adil]]'''
+| nickname8    =
+| life8        = October 4, 1227
+| reignstart8  = September 1224 
+| reignend8    = October 4, 1227
+| notes8       = a former governor in al-Andalus
+| family8      = Almohad
+| image8       = Abu Muhammad 'Abd Allah - Almohad AV Dinar 10401144.jpg
+| name9        = '''[[Yahya al-Mu'tasim]]'''
+| nickname9    =
+| life9        = Died 1236
+| reignstart9  = 1227
+| reignend9    = 1229
+| notes9       = He was a son of Muhammad al-Nasir and brother of Yusuf II, Almohad caliph.
+| family9      = Almohad
+| image9       =
+| name10        = '''[[Idris al-Ma'mun]]'''
+| nickname10    =
+| life10        = Died October 16/17, 1232
+| reignstart10  = 1229
+| reignend10    = 1232
+| notes10       = He was a son of Abu Yusuf Yaqub al-Mansur
+| family10      = Almohad
+| image10       =
+| name11        = '''[[Abd al-Wahid II]]'''
+| nickname11    =
+| life11        = Died December 4, 1242
+| reignstart11  = 1232
+| reignend11    = 1242
+| notes11       = An Almohad rival caliph who reigned from 1232 until his death.
+| family11      = Almohad
+| image11       =
+| name12        = '''[[Abu al-Hasan as-Said al-Mutadid]]'''
+| nickname12    =
+| life12        = Died June 1248
+| reignstart12  = 1242
+| reignend12    = 1248
+| notes12       = He succeeded his brother Abd al-Wahid II in a period in which the Almohads controlled only parts of present-day Morocco
+| family12      = Almohad
+| image12       =
+| name13        = '''[[Abu Hafs Umar al-Murtada]]'''
+| nickname13    =
+| life13        = Died 1266
+| reignstart13  = 1248
+| reignend13    = 1266
+| notes13       = An Almohad caliph who reigned over part of present-day Morocco from 1248 until his death.
+| family13      = Almohad
+| image13       = Castillia.jpg
+| name14        = '''[[Idris al-Wathiq]]'''
+| nickname14    =
+| life14        = Died 1269
+| reignstart14  = 1266
+| reignend14    = 1269
+| notes14       = An Almohad caliph who reigned in Marrakesh from 1266 until his death.
+| family14      = Almohad
+| image14       =
+}}
+
+==Marinid dynasty (1195–1465)==
+{{Succession table monarch
+| name1        = '''[[Abd al-Haqq I]]'''
+| nickname1    =
+| life1        = 1147 – 1217
+| reignstart1  = 1195
+| reignend1    = 1217
+| notes1       = First Marinid Leader of Morocco
+| family1      = [[Marinid dynasty|Marinid]]
+| image1       =
+| alt1         = Abd al-Haqq I ibn Mihyu ibn Abi Bakr ibn Hamama
+| name2        = '''[[Uthman ibn Abd al-Haqq]]'''
+| nickname2    =
+| life2        = 1196 – 1240
+| reignstart2  = 1217
+| reignend2    = 1240
+| notes2       = Sheikh of Morocco
+| family2      = Marinid
+| image2       =
+| name3        = '''[[Muhammad ibn Abd Al-Haqq]]'''
+| nickname3    =
+| life3        = 1202 – 1244
+| reignstart3  = 1240
+| reignend3    = 1244
+| notes3       = Sheikh of Morocco
+| family3      = Marinid
+| image3       =
+| name4        = '''[[Abu Yahya ibn Abd al-Haqq]]'''
+| nickname4    =
+| life4        = Died 1258
+| reignstart4  = 1244
+| reignend4    = 1258
+| notes4       = Emir of Morocco
+| family4      = Marinid
+| image4       = Abu Bakr Abu Yahya Marinid gold coin.jpg
+| name5        = '''[[Abu Yusuf Yaqub ibn Abd al-Haqq]]'''
+| nickname5    =
+| life5        = 20 March 1286
+| reignstart5  = 1258
+| reignend5    = 1286
+| notes5       = First Marinid Sultan of Morocco
+| family5      = Marinid
+| image5       =
+| name6        = '''[[Abu Yaqub Yusuf an-Nasr]]'''
+| nickname6    =
+| life6        = Died 13 May 1307
+| reignstart6  = March 1286
+| reignend6    = 13 May 1307
+| notes6       = son of Abu Yusuf Yaqub ibn Abd al-Haqq
+| family6      = Marinid
+| image6       = Abu Ya'qub Yusuf, Marinid dinar.png
+| name7        = '''[[Abu Thabit 'Amir]]'''
+| nickname7    =
+| life7        = 1284 – 1308
+| reignstart7  = May 1307 
+| reignend7    = July 1308
+| notes7       = Son of Abu Yaqub Yusuf an-Nasr
+| family7      = Marinid
+| image7       =
+| name8        = '''[[Abu al-Rabi Sulayman]]'''
+| nickname8    =
+| life8        = March 1289 – 23 November 1310
+| reignstart8  = 1308
+| reignend8    = 1310
+| notes8       = Son or grandson of Abu Yaqub Yusuf
+| family8      = Marinid
+| image8       =
+| name9        = '''[[Abu Sa'id Uthman II]]'''
+| nickname9    =
+| life9        = December 1276 – August 1331
+| reignstart9  = November 1310
+| reignend9    = August 1331
+| notes9       = Son of Abu Yaqub Yusuf al-Nasr
+| family9      = Marinid
+| image9       =
+| name10        = '''[[Abu al-Hasan Ali ibn Othman]]'''
+| nickname10    =
+| life10        = 1297 – 1351
+| reignstart10  = August 1331
+| reignend10    = 1348
+| notes10       = Son of Abu Sa'id Uthman II
+| family10      = Marinid
+| image10       = Abu al-Hasan ben Uthman.jpg
+| name11        = '''[[Abu Inan Faris]]'''
+| nickname11    =
+| life11        = 1329 – 10 January 1358
+| reignstart11  = 1348
+| reignend11    = 1358
+| notes11       = Son of Abu al-Hasan Ali ibn Othman
+| family11      = Marinid
+| image11       = Abu Inan coin.jpg
+| name12        = '''[[Abu Bakr ibn Faris]]'''
+| nickname12    =
+| life12        = Died 1359
+| reignstart12  = 1358
+| reignend12    = 1359
+| notes12       = Sultan of Morocco
+| family12      = Marinid
+| image12       =
+| name13        = '''[[Ibrahim ibn Ali of Morocco|Ibrahim ibn Ali]]'''
+| nickname13    =
+| life13        = 1335 – 1361
+| reignstart13  = 1359
+| reignend13    = 1361
+| notes13       = Sultan of Morocco
+| family13      = Marinid
+| image13       =
+| name14        = '''[[Tashfin ibn Ali (Marinid)|Tashfin ibn Ali]]'''
+| nickname14    =
+| life14        = 1329 – 1362
+| reignstart14  = 1361
+| reignend14    = 1362
+| notes14       = Sultan of Morocco
+| family14      = Marinid
+| image14       =
+| name15        = '''[[Muhammad II ibn Faris of Morocco|Muhammad II ibn Faris]]'''
+| nickname15    =
+| life15        = 1338 – 1366
+| reignstart15  = 1362
+| reignend15    = 1366
+| notes15       = Sultan of Morocco
+| family15      = Marinid
+| image15       =
+| name16        = '''[[Abu Faris Abd al-Aziz I of Morocco|Abu Faris Abd al-Aziz I]]'''
+| nickname16    =
+| life16        = 1349 – 1372
+| reignstart16  = 1366
+| reignend16    = 1372
+| notes16       = Sultan of Morocco
+| family16      = Marinid
+| image16       =
+| name17        = '''[[Muhammad III ibn Abd al-Aziz]]'''
+| nickname17    =
+| life17        = 1368 – 1374
+| reignstart17  = 1372
+| reignend17    = 1374
+| notes17       = Son of Abu Faris Abd al-Aziz I of Morocco
+| family17      = Marinid
+| image17       =
+| name18        = '''[[Abu al-Abbas Ahmad al-Mustansir]]'''
+| nickname18    =
+| life18        = Died 1393
+| reignstart18  = 1374
+| reignend18    = 1393
+| notes18       = son of Abu Faris Abd al-Aziz I of Morocco
+| family18      = Marinid
+| image18       =
+| name19        = '''[[Musa ibn Faris al-Mutawakkil]]'''
+| nickname19    =
+| life19        = Died 1386
+| reignstart19  = 1384
+| reignend19    = 1386
+| notes19       = Disabled son of the former Sultan Abu Inan Faris
+| family19      = Marinid
+| image19       =
+| name20        = '''[[Muhammad ibn Ahmad al-Wathiq]]'''
+| nickname20    =
+| life20        = Died 1387
+| reignstart20  = 1386
+| reignend20    = 1387
+| notes20       = Ruled Morocco for only a year
+| family20      = Marinid
+| image20       =
+| name21        = '''[[Abd al-Aziz II ibn Ahmad II]]'''
+| nickname21    =
+| life21        = 1375 – 1396
+| reignstart21  = 1394
+| reignend21    = 1396
+| notes21       = Sultan of Morocco
+| family21      = Marinid
+| image21       =
+| name22        = '''[[Abdallah ibn Ahmad II]]'''
+| nickname22    =
+| life22        = 1378 – 1398
+| reignstart22  = 1396
+| reignend22    = 1398
+| notes22       = Abdul Aziz II succeeded his brother Abu Faris Abdul Aziz II 
+| family22      = Marinid
+| image22       =
+| name23        = '''[[Abu Said Uthman III]]'''
+| nickname23    =
+| life23        = 1383 – 21 October 1420
+| reignstart23  = 19 March 1398 
+| reignend23    = 21 October 1420
+| notes23       = He succeeded his brother, Abu Amir Abdallah ibn Ahmad.
+| family23      = Marinid
+| image23       = Abusaiduthmaniiicoin.jpg
+| name24        = '''[[Abd al-Haqq II]]'''
+| nickname24    =
+| life24        = 1419 – 14 August 1465
+| reignstart24  = October 1420
+| reignend24    = 14 August 1465
+| notes24       = Last Marinid Ruler of Morocco
+| family24      = Marinid
+| image24       =
+}}
+
+==Idrisid interlude (1465–1471)==
+* [[Muhammad ibn Ali Idrisi-Joutey]] (1465–1471)
+
+==Wattasid dynasty (1472–1554)==
+{{Succession table monarch
+| name1        = '''[[Abu Abd Allah al-Sheikh Muhammad ibn Yahya]]'''
+| nickname1    =
+| life1        = 1472 – 1504<br>(aged 32)
+| reignstart1  = 1472
+| reignend1    = 1504
+| notes1       = First Wattasid Sultan of [[Morocco]]
+| family1      = [[Wattasid dynasty|Wattasid]]
+| image1       =
+| alt1         = Muhammad ibn Yahya al-Sheikh
+| name2        = '''[[Abu Abd Allah al-Burtuqali Muhammad ibn Muhammad]]'''
+| nickname2    =
+| life2        = 1464 – 1536<br>(aged 72)
+| reignstart2  = 1504
+| reignend2    = 1526
+| notes2       = Son of Abu Abd Allah al-Sheikh Muhammad ibn Yahya
+| family2      = Wattasid
+| image2       = Muhammad al-Burtugali coin.jpg
+| alt2         = Muhammad al-Burtuqali
+| name3        = '''[[Abu al-Abbas Ahmad ibn Muhammad]]'''
+| nickname3    =
+| life3        = Died 1549
+| reignstart3  = 1526
+| reignend3    = 1545
+| notes3       = Third Wattasid Sultan of Morocco
+| family3      = Wattasid
+| image3       =
+| alt3         = Ahmed el Outassi
+| name4        = '''[[Nasir ad-Din al-Qasri Muhammad ibn Ahmad]]'''
+| nickname4    =
+| life4        = Died 1547
+| reignstart4  = 1545
+| reignend4    = 1547
+| notes4       = Fourth Wattasid Sultan of Morocco
+| family4      = Wattasid
+| image4       =
+| alt4         = Nasir al-Qasiri
+| name5        = '''[[Ali Abu Hassun]]'''
+| nickname5    =
+| life5        = Died September 1554
+| reignstart5  = 1549
+| reignend5    = 1554
+| notes5       = Fifth Wattasid Sultan Of Morocco
+| family5      = Wattasid
+| image5       =
+| alt5         = Abu Hasun
+}}
+
+==Saadi dynasty (1544–1659)==
+{{Succession table monarch
+| name1        = '''[[Mohammed al-Shaykh]]'''
+| nickname1    =
+| native1      = محمد الشيخ
+| life1        = 1490 – 23 October 1557<br>(aged 67)
+| reignstart1  = 1544
+| reignend1    = 23 October 1557<br>{{small|(Assassinated)}}
+| notes1       = Brother of Ahmed Al-Araj Al-Saadi
+| family1      = [[Saadi dynasty|Saadi]]
+| image1       =
+| alt1         = Mohammed as-Sheikh
+| name2        = '''[[Abdallah al-Ghalib]]'''
+| nickname2    =
+| native2      = عبد الله الغالب
+| reignstart2  = 1557
+| reignend2    = 1574
+| life2        = 1517 – 22 January 1574<br>(aged 57)
+| notes2       = Son of Mohammed ash-Sheikh
+| family2      = Saadi
+| image2       =
+| alt2         = Abdallah al-Ghalib
+| name3        = '''[[Abu Abdallah Mohammed II Saadi|Abu Abdallah Mohammed II]]'''
+| nickname3    =
+| native3      = أبو عبد الله محمد
+| reignstart3  = 1574
+| reignend3    = 1576<br>{{small|(Deposed)}}
+| life3        = Died 4 August 1578
+| notes3       = Son of Abdallah al-Ghalib
+| family3      = Saadi
+| image3       =
+| alt3         = Abdallah al-Ghalib
+| name4        = '''[[Abu Marwan Abd al-Malik I Saadi|Abu Marwan Abd al-Malik I]]'''
+| nickname4    =
+| native4      = عبد الملك الأول 
+| reignstart4  = 1576
+| reignend4    = 1578<br>{{small|(Deposed)}}
+| life4        = Died 4 August 1578
+| notes4       = Son of Mohammed ash-Sheikh
+| family4      = Saadi
+| image4       = Lagos46 kopie.jpg
+| alt4         = Abu Marwan Abd al-Malik I
+| name5        = '''[[Ahmad al-Mansur]]'''
+| nickname5    =
+| native5      = أحمد المنصور
+| reignstart5  = 1578
+| reignend5    = 1603
+| life5        = 1549 – 25 August 1603<br>(aged 54)
+| notes5       = Son of Mohammed ash-Sheikh
+| family5      = Saadi
+| image5       = Ahmad al-Mansur.png
+| alt5         = Ahmad al-Mansur
+| name6        = '''[[Abu Faris Abdallah]]'''<br>{{small|Ruled from Marrakesh}}
+| nickname6    =
+| native6      = أبو فارس عبد الله
+| reignstart6  = 1603
+| reignend6    = 1608
+| life6        = 1564 – 1608<br>(aged 44)
+| notes6       = Son of Ahmad al-Mansur
+| family6      = Saadi
+| image6       =
+| alt6         = Abu Farris Abdallah
+| name7        = '''[[Mohammed esh Sheikh el Mamun|Mohammed esh-Sheikh el-Mamun]]'''<br>{{small|Ruled from Fes}}
+| nickname7    =
+| native7      = محمد الشيخ المأمون
+| reignstart7  = 1603
+| reignend7    = 1613
+| life7        = 1566 – 1613<br>(aged 47)
+| notes7       = Son of Ahmad al-Mansur
+| family7      = Saadi
+| image7       =
+| alt7         = Mohammed esh-Sheikh el-Mamun
+| name8        = '''[[Zidan Abu Maali|Zidan el-Nasir]]'''<br>{{small|Ruled from Marrakesh}}
+| nickname8    =
+| native8      = زيدان الناصر
+| reignstart8  = 1603
+| reignend8    = 1627
+| life8        = Died September 1627
+| notes8       = Son of Ahmad al-Mansur
+| family8      = Saadi
+| image8       =
+| alt8         = Zidan el-Nasir
+| name9        = '''[[Abdallah al-Ghalib II]]'''<br>{{small|Ruled from Fes}}
+| nickname9    =
+| native9      = عبد الله الغالب
+| reignstart9  = 1606
+| reignend9    = 1623<br>{{small|(Deposed)}}
+| life9        = Died 1623
+| notes9       = Son of Mohammed esh-Sheikh el-Mamun
+| family9      = Saadi
+| image9       =
+| alt9         = Abdallah al-Ghalib II
+| name10        = '''[[Abd al-Malik ibn Abdallah]]'''<br>{{small|Ruled from Fes}}
+| nickname10    =
+| native10      = عبد الملك بن عبد الله
+| reignstart10  = 1623
+| life10        = Died 1627
+| reignend10    = February 1627<br>{{small|(Deposed)}}
+| notes10       = Son of Abdallah al-Ghalib II
+| family10      = Saadi
+| image10       =
+| alt10         = Abd al-Malik ibn Abdallah
+| name11        = '''[[Abu Marwan Abd al-Malik II]]'''
+| nickname11    =
+| native11      = أبو مروان عبد الملك
+| reignstart11  = 1627
+| reignend11    = 1631<br>{{small|(Assassinated)}}
+| life11        = Died 1631
+| notes11       = Son of Zidan el-Nasir
+| family11      = Saadi
+| image11       =
+| alt11         = Abu Marwan Abd al-Malik II
+| name12        = '''[[Al Walid ben Zidan|Al Walid bin Zidan]]'''
+| nickname12    =
+| native12      = الوليد بن زيدان
+| reignstart12  = 1631
+| reignend12    = 1636<br>{{small|(Assassinated)}}
+| life12        = Died 1636
+| notes12       = Son of Zidan el-Nasir
+| family12      = Saadi
+| image12       =
+| alt12         = Al Walid bin Zidan
+| name13        = '''[[Mohammed esh-Sheikh es-Seghir]]'''
+| nickname13    =
+| native13      = محمد الشيخ الصغير
+| reignstart13  = 1636
+| reignend13    = 1655<br>{{small|(Assassinated)}}
+| life13        = Died 30 January 1655
+| notes13       = Son of Zidan el-Nasir
+| family13      = Saadi
+| image13       = Mohammed esh Sheikh es Seghir by Adriaen Matham 1640 (Cropped).jpg
+| alt13         = Mohammed esh-Sheikh es-Seghir
+| name14        = '''[[Ahmad al-Abbas]]'''
+| nickname14    =
+| native14      = أحمد العباس
+| reignstart14  = 1655
+| reignend14    = 1659<br>{{small|(Assassinated)}}
+| life14        = Died 1659
+| notes14       = Son of Mohammed esh-Sheikh es-Seghir
+| family14      = Saadi
+| image14       =
+| alt14         = Ahmed al-Abbas
+}}
+
+==Dila'i interlude (1659–1663)==
+* [[Mohammed al-Hajj ibn Mohammed al-Dila'i|Muhammad al-Hajj ad-Dila'i]] (1659–1663)
+
+==Alawi dynasty (1631–present)==
+
+'''1631–1957: Sultans of Morocco'''
+{{Succession table monarch
+| name1        = '''[[Sharif ibn Ali]]'''
+| nickname1    =
+| native1      = الشريف بن علي
+| life1        = 1589 – 4 June 1659<br>(aged 70)
+| reignstart1  = 1631
+| reignend1    = 1636
+| notes1       = First 'Alawi sultan of Morocco
+| family1      = [[Alawi dynasty|Alawi]]
+| image1       =
+| alt1         = Sharif of Morocco
+| name2        = '''[[Muhammad ibn Sharif]]'''<br/>{{small|Muhammad I}}
+| nickname2    =
+| native2      = محمد بن الشريف
+| life2        = 1630 – 2 August 1664<br>(aged 34)
+| reignstart2  = 1636
+| reignend2    = 2 August 1664<br>{{small|(Killed in battle)}}
+| notes2       = Son of [[Sharif ibn Ali]]
+| family2      = Alawi
+| image2       =
+| alt2         = Muhammad of Morocco
+| name3        = '''[[Al-Rashid of Morocco|Al-Rashid bin Sharif]]'''
+| nickname3    =
+| native3      = الرشيد بن الشريف
+| life3        = 1631 – 9 April 1672<br>(aged 41)
+| reignstart3  = 1666
+| reignend3    = 9 April 1672
+| notes3       = Son of [[Sharif ibn Ali]]
+| family3      = Alawi
+| image3       = Mulay al-Rashid.jpg
+| alt3         = Al-Rashid of Morocco
+| name4        = '''[[Ismail Ibn Sharif|Ismail bin Sharif]]'''
+| nickname4    =
+| native4      = إسماعيل بن الشريف
+| life4        = 1645 – 22 March 1727<br>(aged 82)
+| reignstart4  = 1672
+| reignend4    = 22 March 1727
+| notes4       = Son of [[Sharif ibn Ali]]
+| family4      = Alawi
+| image4       = Ismail Ibn Sharif.jpg
+| alt4         = Ismail Ibn Sharif of Morocco
+| name5        = '''[[Abu'l Abbas Ahmad of Morocco|Ahmad bin Ismail]]'''<br>{{small|(''1st reign'')}}
+| nickname5    =
+| native5      = أحمد بن إسماعيل
+| life5        = 1677 – 5 March 1729<br>(aged 52)
+| reignstart5  = 22 March 1727
+| reignend5    = March 1728<br>{{small|(deposed)}}
+| notes5       = Son of [[Ismail Ibn Sharif]]
+| family5      = Alawi
+| image5       =
+| alt5         = Abu'l Abbas Ahmad of Morocco
+| name6        = '''[[Abdalmalik of Morocco|Abd al-Malik bin Ismail]]'''
+| nickname6    =
+| native6      = عبد الملك بن إسماعيل
+| life6        = 1696 – 2 March 1729<br>(aged 33)
+| reignstart6  = March 1728
+| reignend6    = July 1728<br>{{small|(deposed)}}
+| notes6       = Son of [[Ismail Ibn Sharif]]
+| family6      = Alawi
+| image6       =
+| alt6         = Abdalmalik of Morocco
+| name7        = '''[[Abu'l Abbas Ahmad of Morocco|Ahmad bin Ismail]]'''<br>{{small|(''2nd reign'')}}
+| nickname7    =
+| native7      = أحمد بن إسماعيل
+| life7        = 1677 – 5 March 1729<br>(aged 52)
+| reignstart7  = July 1728
+| reignend7    = 5 March 1729
+| notes7       = Son of [[Ismail Ibn Sharif]]
+| family7      = Alawi
+| image7       =
+| alt7         = Abu'l Abbas Ahmad of Morocco
+| name8        = '''[[Abdallah of Morocco|Abdallah bin Ismail]]'''<br>{{small|(''1st reign'')}}
+| nickname8    =
+| native8      = عبد الله بن إسماعيل
+| life8        = 1694 – 10 November 1757<br>(aged 63)
+| reignstart8  = 5 March 1729
+| reignend8    = 28 September 1734<br>{{small|(deposed)}}
+| notes8       = Son of [[Ismail Ibn Sharif]]
+| family8      = Alawi
+| image8       = Mouley Abdallah.png
+| alt8         = Abdallah of Morocco
+| name9        = '''[[Ali of Morocco|Ali bin Ismail]]'''
+| nickname9    =
+| native9      = علي بن إسماعيل
+| life9        = Died April 1737
+| reignstart9  = 28 September 1734
+| reignend9    = 14 February 1736<br>{{small|(deposed)}}
+| notes9       = Son of [[Ismail Ibn Sharif]]
+| family9      = Alawi
+| image9       =
+| alt9         = Ali of Morocco
+| name10        = '''[[Abdallah of Morocco|Abdallah bin Ismail]]'''<br>{{small|(''2nd reign'')}}
+| nickname10    =
+| native10      = عبد الله بن إسماعيل
+| life10        = 1694 – 10 November 1757<br>(aged 63)
+| reignstart10  = 14 February 1736
+| reignend10    = 8 August 1736<br>{{small|(deposed)}}
+| notes10       = Son of [[Ismail Ibn Sharif]]
+| family10      = Alawi
+| image10       = Mouley Abdallah.png
+| alt10         = Abdallah of Morocco
+| name11        = '''[[Mohammed II of Morocco|Muhammad bin Ismail]]'''<br>{{small|(Muhammad II)}}
+| nickname11    =
+| native11      = محمد بن إسماعيل
+| life11        = 1694 – 1739
+| reignstart11  = 8 August 1736
+| reignend11    = 18 June 1738<br>{{small|(deposed)}}
+| notes11       = Son of [[Ismail Ibn Sharif]]
+| family11      = Alawi
+| image11       =
+| alt11         = Muhammad II of Morocco
+| name12        = '''[[Al-Mostadi of Morocco|Al-Mostadi bin Ismail]]'''<br>{{small|(''1st reign'')}}
+| nickname12    =
+| native12      = المستضيء بن إسماعيل
+| life12        = Died 1759
+| reignstart12  = 18 June 1738
+| reignend12    = February 1740<br>{{small|(deposed)}}
+| notes12       = Son of [[Ismail Ibn Sharif]]
+| family12      = Alawi
+| image12       =
+| alt12         = Al-Mostadi of Morocco
+| name13        = '''[[Abdallah of Morocco|Abdallah bin Ismail]]'''<br>{{small|(''3rd reign'')}}
+| nickname13    =
+| native13      = عبد الله بن إسماعيل
+| life13        = 1694 – 10 November 1757<br>(aged 63)
+| reignstart13  = February 1740
+| reignend13    = 13 June 1741<br>{{small|(deposed)}}
+| notes13       = Son of [[Ismail Ibn Sharif]]
+| family13      = Alawi
+| image13       = Mouley Abdallah.png
+| alt13         = Abdallah of Morocco
+| name14        = '''[[Zin al-Abidin of Morocco|Zin al-Abidin bin Ismail]]'''
+| nickname14    =
+| native14      = زين العابدين بن إسماعيل
+| life14        = 1692 – 1762<br>(aged 70)
+| reignstart14  = 13 June 1741
+| reignend14    = 24 November 1741<br>{{small|(deposed)}}
+| notes14       = Son of [[Ismail Ibn Sharif]]
+| family14      = Alawi
+| image14       =
+| alt14         = Zin al-Abidin of Morocco
+| name15        = '''[[Abdallah of Morocco|Abdallah bin Ismail]]'''<br>{{small|(''4th reign'')}}
+| nickname15    =
+| native15      = عبد الله بن إسماعيل
+| life15        = 1694 – 10 November 1757<br>(aged 63)
+| reignstart15  = 24 November 1741
+| reignend15    = 3 February 1742<br>{{small|(deposed)}}
+| notes15       = Son of [[Ismail Ibn Sharif]]
+| family15      = Alawi
+| image15       = Mouley Abdallah.png
+| alt15         = Abdallah of Morocco
+| name16        = '''[[Al-Mostadi of Morocco|Al-Mostadi bin Ismail]]'''<br>{{small|(''2nd reign'')}}
+| nickname16    =
+| native16      = المستضيء بن إسماعيل
+| life16        = Died 1759
+| reignstart16  = 3 February 1742
+| reignend16    = May 1743<br>{{small|(deposed)}}
+| notes16       = Son of [[Ismail Ibn Sharif]]
+| family16      = Alawi
+| image16       =
+| alt16         = Al-Mostadi of Morocco
+| name17        = '''[[Abdallah of Morocco|Abdallah bin Ismail]]'''<br>{{small|(''5th reign'')}}
+| nickname17    =
+| native17      = عبد الله بن إسماعيل
+| life17        = 1694 – 10 November 1757<br>(aged 63)
+| reignstart17  = May 1743
+| reignend17    = July 1747<br>{{small|(deposed)}}
+| notes17       = Son of [[Ismail Ibn Sharif]]
+| family17      = Alawi
+| image17       = Mouley Abdallah.png
+| alt17         = Abdallah of Morocco
+| name18        = '''[[Al-Mostadi of Morocco|Al-Mostadi bin Ismail]]'''<br>{{small|(''3rd reign'')}}
+| nickname18    =
+| native18      = المستضيء بن إسماعيل
+| life18        = Died 1759
+| reignstart18  = July 1747
+| reignend18    = October 1748<br>{{small|(deposed)}}
+| notes18       = Son of [[Ismail Ibn Sharif]]
+| family18      = Alawi
+| image18       =
+| alt18         = Al-Mostadi of Morocco
+| name19        = '''[[Abdallah of Morocco|Abdallah bin Ismail]]'''<br>{{small|(''6th reign'')}}
+| nickname19    =
+| native19      = عبد الله بن إسماعيل
+| life19        = 1694 – 10 November 1757<br>(aged 63)
+| reignstart19  = October 1748
+| reignend19    = 10 November 1757
+| notes19       = Son of [[Ismail Ibn Sharif]]
+| family19      = Alawi
+| image19       = Mouley Abdallah.png
+| alt19         = Abdallah of Morocco
+| name20        = '''[[Mohammed ben Abdallah|Muhammad bin Abdallah]]'''<br>{{small|(Muhammad III)}}
+| nickname20    =
+| native20      = محمد بن عبد الله
+| life20        = 1710 – 9 April 1790<br>(aged 80)
+| reignstart20  = 10 November 1757
+| reignend20    = 9 April 1790
+| notes20       = Son of [[Abdallah of Morocco|Abdallah]]
+| family20      = Alawi
+| image20       =
+| alt20         = Mohammed ben Abdallah of Morocco
+| name21        = '''[[Yazid of Morocco|Yazid bin Muhammad]]'''
+| nickname21    =
+| native21      = اليزيد بن محمد
+| life21        = {{Birth date|1750|5|6|df=y}} – {{Death date and age|1792|2|23|1750|5|6|df=y}}
+| reignstart21  = 9 April 1790
+| reignend21    = 23 February 1792
+| notes21       = Son of [[Mohammed ben Abdallah|Muhmammad bin Abdallah]]
+| family21      = Alawi
+| image21       =
+| alt21         = Yazid of Morocco
+| name22        = '''[[Slimane of Morocco|Sulayman bin Muhammad]]'''
+| nickname22    =
+| native22      = سليمان بن محمد
+| life22        = {{Birth date|1766|6|28|df=y}} – {{Death date and age|1822|11|28|1766|6|28|df=y}}
+| reignstart22  = 23 February 1792
+| reignend22    = 28 November 1822
+| notes22       = Son of [[Mohammed ben Abdallah|Muhammad bin Abdallah]]
+| family22      = Alawi
+| image22       = Slimane of Morocco - Al-Alam, V 3, P 228.jpg
+| alt22         = Sulayman of Morocco
+| name23        = '''[[Abd al-Rahman of Morocco|Abd al-Rahman bin Hisham]]'''
+| nickname23    =
+| native23      = عبد الرحمن بن هشام
+| life23        = {{Birth date|1778|2|19|df=y}} – {{Death date and age|1859|8|28|1778|2|19|df=y}}
+| reignstart23  = 30 November 1822
+| reignend23    = 28 August 1859
+| notes23       = Nephew of [[Slimane of Morocco|Sulayman bin Muhammad]]
+| family23      = Alawi
+| image23       = Abderrahman Ben Hicham.jpg
+| alt23         = Abd al-Rahman of Morocco
+| name24        = '''[[Muhammad IV of Morocco|Muhammad bin Abd al-Rahman]]'''<br>{{small|(Muhammad IV)}}
+| nickname24    =
+| native24      = محمد بن عبد الرحمن
+| life24        = 1803 – 16 September 1873<br>(aged 70)
+| reignstart24  = 28 August 1859
+| reignend24    = 16 September 1873
+| notes24       = Son of [[Abd al-Rahman of Morocco|Abd al-Rahman bin Hisham]]
+| family24      = Alawi
+| image24       =السلطان محمد الرابع يستقبل السفير البريطاني عام 1868.jpg 
+| alt24         = Muhammad IV of Morocco
+| name25        = '''[[Hassan I of Morocco|Hassan bin Mohammed]]'''<br>{{small|(Hassan I)}}
+| nickname25    =
+| native25      = الحسن بن محمد
+| life25        = 1836 – 9 June 1894<br>(aged 58)
+| reignstart25  = 16 September 1873
+| reignend25    = 9 June 1894
+| notes25       = Son of [[Muhammad IV of Morocco|Muhammad bin Abd al-Rahman]]
+| family25      = Alawi
+| image25       = Hassan I of Morocco.jpg
+| alt25         = Hassan I of Morocco
+| name26        = '''[[Abdelaziz of Morocco|Abd al-Aziz bin Hassan]]'''
+| nickname26    =
+| native26      = عبد العزيز بن الحسن
+| life26        = {{Birth date|1878|2|24|df=y}} – {{Death date and age|1943|6|10|1878|2|24|df=y}}
+| reignstart26  = 9 June 1894
+| reignend26    = 21 August 1908<br>{{small|([[Hafidiya|deposed]])}}
+| notes26       = Son of [[Hassan I of Morocco|Hassan bin Muhammad]]
+| family26      = Alawi
+| image26       = Abd-el-aziz.jpg
+| alt26         = Abd al-Aziz of Morocco
+| name27        = '''[[Abd al-Hafid of Morocco|Abd al-Hafid bin Hassan]]'''
+| nickname27    =
+| native27      = عبد الحفيظ بن الحسن
+| life27        = {{Birth date|1876|2|24|df=y}} – {{Death date and age|1937|4|4|1876|2|24|df=y}}
+| reignstart27  = 21 August 1908
+| reignend27    = 30 March 1912<br>{{small|(abdicated)}}
+| notes27       = Son of [[Hassan I of Morocco|Hassan bin Muhammad]]
+| family27      = Alawi
+| image27       = Abdelhafid.jpg
+| alt27         = Abd al-Hafid of Morocco
+| name28        = '''[[Yusef of Morocco|Yusef bin Hassan]]'''
+| nickname28    =
+| native28      = يوسف بن الحسن
+| life28        = 1882 – 17 November 1927<br>(aged 45)
+| reignstart28  = 30 March 1912
+| reignend28    = 17 November 1927
+| notes28       = Son of [[Hassan I of Morocco|Hassan bin Muhammad]]
+| family28      = Alawi
+| image28       = Youcef ben hassan.jpg
+| alt28         = Yusef of Morocco
+| name29        = '''[[Mohammed V of Morocco|Muhammad bin Yusef]]'''<br>{{small|(Muhammad V)}}<br>{{small|(''1st reign'')}}
+| nickname29    =
+| native29      = محمد بن يوسف
+| life29        = {{Birth date|1909|8|10|df=y}} – {{Death date and age|1961|2|26|1909|8|10|df=y}}
+| reignstart29  = 17 November 1927
+| reignend29    = 20 August 1953<br>{{small|(deposed)}}
+| notes29       = Son of [[Yusef of Morocco|Yusef bin Hassan]]
+| family29      = Alawi
+| image29       = Mohammed V.jpg
+| alt29         = Mohammed V of Morocco
+| name30        = '''[[Mohammed Ben Aarafa|Mohammed bin Arafa]]'''<br>{{small|(Title not recognised by the Moroccan state)}}
+| nickname30    =
+| native30      = محمد بن عرفة
+| life30        = 1886 – 17 July 1976<br>(aged 90)
+| reignstart30  = 21 August 1953
+| reignend30    = 1 October 1955<br>{{small|(abdicated)}}
+| notes30       = Grandson of [[Muhammad IV of Morocco|Muhammad bin Abd al-Rahman]]
+| family30      = Alawi
+| image30       = Mohammed Ben Aarafa.jpg
+| alt30         = Mohammed Ben Aarafa of Morocco
+| name31        = '''[[Mohammed V of Morocco|Muhammad bin Yusef]]'''<br>{{small|(Muhammad V)}}<br>{{small|(''2nd reign'')}}
+| nickname31    =
+| native31      = محمد بن يوسف
+| life31        = {{Birth date|1909|8|10|df=y}} – {{Death date and age|1961|2|26|1909|8|10|df=y}}
+| reignstart31  = 30 October 1955
+| reignend31    = 14 August 1957<br>{{small|(proclaimed ''King of Morocco'')}}
+| notes31       = Son of [[Yusef of Morocco|Yusef bin Hassan]]
+| family31      = Alawi
+| image31       = Mohammed V.jpg
+| alt31         = Mohammed V of Morocco
+}}
+
+'''1957–present: Kings of Morocco'''
+{{Succession table monarch
+| name1        = '''[[Mohammed V of Morocco|Muhammad bin Yusef]]'''<br>{{small|(Muhammad V)}}
+| nickname1    =
+| native1      = محمد بن يوسف
+| life1        = {{Birth date|1909|8|10|df=y}} – {{Death date and age|1961|2|26|1909|8|10|df=y}}
+| reignstart1  = 14 August 1957
+| reignend1    = 26 February 1961
+| notes1       = Son of [[Yusef of Morocco|Yusef bin Hassan]]
+| family1      = [[Alawi dynasty|Alawi]]
+| image1       = Mohammed V.jpg
+| alt1         = Mohammed V of Morocco
+| name2        = '''[[Hassan II of Morocco|Hassan bin Muhammad]]'''<br>{{small|(Hassan II)}}
+| nickname2    =
+| native2      = الحسن بن محمد
+| life2        = {{Birth date|1929|7|9|df=y}} – {{Death date and age|1999|7|23|1929|7|9|df=y}}
+| reignstart2  = 26 February 1961
+| reignend2    = [[Death and funeral of Hassan II of Morocco|23 July 1999]]
+| notes2       = Son of [[Mohammed V of Morocco|Muhammad bin Yusef]]
+| family2      = Alawi
+| image2       = Hassan II (1983).jpg
+| alt2         = Hassan II of Morocco
+| name3        = '''[[Mohammed VI of Morocco|Muhammad bin Hassan]]'''<br>{{small|(Muhammad VI)}}
+| nickname3    =
+| native3      = محمد بن الحسن
+| life3        = {{Birth date and age|1963|8|21|df=y}}
+| reignstart3  = 23 July 1999
+| reignend3    = Incumbent
+| notes3       = Son of [[Hassan II of Morocco|Hassan bin Muhammad]]
+| family3      = Alawi
+| image3       = Pedro Sánchez se reúne con el rey de Marruecos, Mohamed VI (1) (cropped).jpg
+| alt3         = Mohammed VI of Morocco
+}}
+
+==Timeline==
+{{#tag:timeline|
+ImageSize = width:1050 height:auto barincrement:12
+PlotArea  = top:10 bottom:130 right:130 left:20
+AlignBars = justify
+
+DateFormat = yyyy
+Period     = from:780 till:2025
+TimeAxis   = orientation:horizontal
+ScaleMajor = unit:year increment:40 start:780
+ScaleMinor = unit:year increment:10 start:780
+
+Colors     =
+ id:Idrisid   value:rgb(1,0.875,0.502)     legend: Idrisid_dynasty
+ id:Almoravid value:rgb(1,0.549,0.325)     legend: Almoravid_dynasty
+ id:Almohad   value:rgb(0.871,0.514,0.333) legend: Almohad_dynasty
+ id:Marinid   value:rgb(0.663,0.773,0.306) legend: Marinid_dynasty
+ id:Idrisid   value:rgb(0.863,0.498,0.498) legend: Idrisid_dynasty
+ id:Wattasid  value:rgb(0.988,0.4,0.4)     legend: Wattasid_dynasty
+ id:Saadi     value:rgb(0.82,0.843,0.667)  legend: Saadi_dynasty
+ id:Dila'i    value:rgb(0.945,0.933,0.875) legend: Dila'i_dynasty
+ id:Alawi     value:rgb(0.757,0.153,0.176) legend: Alawi_dynasty
+ id:Protector value:rgb(0.58, 0.10, 0.12)  legend: Franco-Spanish_protectorate_(Alawi_dynasty)
+
+Legend     = columns:3 left:150 top:80 columnwidth:150
+
+TextData =
+  pos:(20,85) textcolor:black fontsize:M
+  text:"Ruling dynasty:"
+
+BarData =
+ bar:IdrisbA
+ bar:IdrisbI
+ bar:MuhammadbI
+ bar:AlibM
+ bar:YahyabM
+ bar:YahyabY
+ bar:AlibO
+ bar:YahyabQ
+ bar:YahyabI
+ bar:HassanbM
+ bar:Ali-QasimbI
+ bar:AhmadiaQ
+ bar:HassanbaQ
+ bar:AbdallahiY
+ bar:Abu_BakriU
+ bar:YusufiT
+ bar:AliiY
+ bar:TashfiniA
+ bar:IbrahimiT
+ bar:IshaqiA
+ bar:Tumart
+ bar:Abd_al-Mu'min
+ bar:Abu_Yaqub_Yusuf
+ bar:Yaqub_al-Mansur
+ bar:Muhammad_al-Nasir
+ bar:Yusuf_al-Munstansir
+ bar:Abd_al-WahidI
+ bar:Abdallah_al-Adil
+ bar:Yahya_al-Mu'tasim
+ bar:Idris_al-Ma'mun
+ bar:Abd_al-WahidII
+ bar:Abu_al-Hasan_as-Said_al-Mutadid
+ bar:Abu_Hafs_Umar_al-Murtada
+ bar:Idris_al-Wathiq
+ bar:Abd_al-HaqqI
+ bar:Uthman_ibn_Abd_al-Haqq
+ bar:Muhammad_ibn_Abd_al-Haqq
+ bar:Abu_Yahya_ibn_Abd_al-Haqq
+ bar:Abu_Yusuf_Yaqub_ibn_Abd_al-Haqq
+ bar:Abu_Yaqub_Yusuf_an-Nasr
+ bar:Abu_Thabit_'Amir
+ bar:Abu_al-Rabi_Sulayman
+ bar:Abu_Sa'id_UthmanII
+ bar:Abu_al-Hasan_Ali_ibn_Othman
+ bar:Abu_Inan_Faris
+ bar:Abu_Bakr_ibn_Faris
+ bar:Ibrahim_ibn_Ali
+ bar:Tashfin_ibn_Ali
+ bar:Muhammad_II_ibn_Faris
+ bar:Abu_Faris_Abd_al-AzizI
+ bar:Muhammad_III_ibn_Abd_al-Aziz
+ bar:Abu_al-Abbas_Ahmad_al-Mustansir	
+ bar:Musa_ibn_Faris_al-Mutawakkil
+ bar:Muhammad_ibn_Ahmad_al-Wathiq
+ bar:Abd_al-Aziz_II_ibn_Ahmad_II
+ bar:Abdallah_ibn_AhmadII
+ bar:Abu_Said_UthmanIII
+ bar:Abd_al-HaqqII
+ bar:Muhammad_ibn_Ali_Idrisi-Joutey
+ bar:Abu_Abd_Allah_al-Sheikh_Muhammad_ibn_Yahya
+ bar:Abu_Abd_Allah_al-Burtuqali_Muhammad_ibn_Muhammad
+ bar:Abu_al-Abbas_Ahmad_ibn_Muhammad
+ bar:Nasir_ad-Din_al-Qasri_Muhammad_ibn_Ahmad
+ bar:Ali_Abu_Hassun
+ bar:Mohammad_al-Shaykh
+ bar:Abdallah_al-Ghalib
+ bar:Abu_Abdallah_Mohammed_II
+ bar:Abu_Marwan_Abd_al-Malik_I
+ bar:Ahmad_al-Mansur
+ bar:Abu_Faris_Abdallah
+ bar:Mohammed_esh-Sheikh_el-Mamun
+ bar:Zidan_el-Nasir
+ bar:Abdallah_al-Ghalib_II
+ bar:Abd_al-Malik_ibn_Abdallah
+ bar:Abu_Marwan_Abd_al-Malik_II
+ bar:Al_Walid_bin_Zidan
+ bar:Mohammed_esh-Sheikh_es-Seghir
+ bar:Ahmad_al-Abbas
+ bar:Muhammad_al-Hajj_ad-Dial'i
+ bar:Moulay
+ bar:Muhammad
+ bar:Al-Rashid
+ bar:Ismail
+ bar:Abu'l_Abbas_Ahmad_II
+ bar:Abdalmalik
+ bar:Abdallah
+ bar:Ali
+ bar:MuhammadII
+ bar:Al-Mostadi
+ bar:Zin_al-Abidin
+ bar:MohammadIII
+ bar:Yazid
+ bar:Slimane
+ bar:Abd_al-Rahman
+ bar:MohammadIV
+ bar:HassanI
+ bar:Abdelaziz
+ bar:Abd_al-Hafid
+ bar:YusefI
+ bar:MohammedV
+ bar:Mohammed_Ben_Aarafa
+ bar:HassanII
+ bar:MohammedVI
+
+ bar:blank
+ bar:eon
+
+PlotData=
+  align:center textcolor:black fontsize:8 mark:none width:20 shift:(0,-5)
+
+  bar:eon color:protector
+  from:  788 till:  974 color:Idrisid   text:"Idrisid" 
+  from: 1040 till: 1147 color:Almoravid text:"Almoravid"
+  from: 1147 till: 1215 color:Almohad   text:"Almohad"
+  from: 1215 till: 1465 color:Marinid   text:"Marinid"
+  from: 1465 till: 1471 color:Idrisid
+  from: 1472 till: 1554 color:Wattasid  text:"Wattasid"
+  from: 1544 till: 1659 color:Saadi     text:"Saadi"
+  from: 1659 till: 1663 color:Dila'i
+  from: 1663 till: 1912 color:Alawi     text:"Alawi"
+  from: 1912 till: 1956 color:Protector
+  from: 1956 till: end  color:Alawi     text:"Alawi"
+
+  width:5 align:left fontsize:S shift:(5,-4) anchor:till
+
+ bar:IdrisbA
+  from:  788 till:  791 color:Idrisid   text:"[[Idris I of Morocco|Idris I]]"
+ bar:IdrisbI
+  from:  803 till:  828 color:Idrisid   text:"[[Idris II of Morocco|Idris II]]"
+ bar:MuhammadbI
+  from:  828 till:  836 color:Idrisid   text:"[[Muhammad ibn Idris]]"
+ bar:AlibM
+  from:  836 till:  848 color:Idrisid   text:"[[Ali ibn Muhammad]]"
+ bar:YahyabM
+  from:  848 till:  864 color:Idrisid   text:"[[Yahya ibn Muhammad|Yahya I]]"
+ bar:YahyabY
+  from:  864 till:  874 color:Idrisid   text:"[[Yahya ibn Yahya|Yahya II]]"
+ bar:AlibO
+  from:  874 till:  883 color:Idrisid   text:"[[Ali ibn Umar]]"
+ bar:YahyabQ
+  from:  880 till:  904 color:Idrisid   text:"[[Yahya ibn al-Qasim|Yahya III]]"
+ bar:YahyabI
+  from:  904 till:  917 color:Idrisid   text:"[[Yahya ibn Idris ibn Umar|Yahya IV]]"
+ bar:HassanbM
+  from:  925 till:  927 color:Idrisid   text:"[[Al-Hasan ibn Muhammad ibn al-Qasim|Hassan ben Muhammad]]"
+ bar:Ali-QasimbI
+  from:  937 till:  948 color:Idrisid   text:"[[Al-Qasim Guennoun|Al-Qasim ben Ibrahim]]"
+ bar:AhmadiaQ
+  from:  948 till:  954 color:Idrisid   text:"[[Abul-Aish Ahmad|Ahmad ibn al-Qasim]]"
+ bar:HassanbaQ
+  from:  954 till:  974 color:Idrisid   text:"[[Al-Hasan ibn al-Qasim Jannun|Hassan ben al-Qasim]]"
+ bar:AbdallahiY
+  from: 1040 till: 1059 color:Almoravid text:"[[Abdallah ibn Yasin]]"
+ bar:Abu_BakriU
+  from: 1056 till: 1072 color:Almoravid text:"[[Abu Bakr ibn Umar]]"
+ bar:YusufiT
+  from: 1072 till: 1106 color:Almoravid text:"[[Yusuf ibn Tashfin]]"
+ bar:AliiY
+  from: 1106 till: 1143 color:Almoravid text:"[[Ali ibn Yusuf]]"
+ bar:TashfiniA
+  from: 1143 till: 1145 color:Almoravid text:"[[Tashfin ibn Ali]]"
+ bar:IbrahimiT
+  from: 1146 till: 1147 color:Almoravid text:"[[Ibrahim ibn Tashfin]]"
+ bar:IshaqiA
+  from: 1147 till: 1147 color:Almoravid text:"[[Ishaq ibn Ali]]"
+ bar:Tumart
+  from: 1121 till: 1139 color:Almohad   text:"[[Ibn Tumart]]"
+ bar:Abd_al-Mu'min
+  from: 1133 till: 1163 color:Almohad   text:"[[Abd al-Mu'min]]"
+ bar:Abu_Yaqub_Yusuf
+  from: 1163 till: 1184 color:Almohad   text:"[[Abu Yaqub Yusuf]]"
+ bar:Yaqub_al-Mansur
+  from: 1184 till: 1199 color:Almohad   text:"[[Yaqub al-Mansur]]"
+ bar:Muhammad_al-Nasir
+  from: 1199 till: 1213 color:Almohad   text:"[[Muhammad al-Nasir]]"
+ bar:Yusuf_al-Munstansir
+  from: 1213 till: 1224 color:Almohad   text:"[[Yusuf II, Almohad caliph|Yusuf_al-Munstansir]]"
+ bar:Abd_al-WahidI
+  from: 1224 till: 1224 color:Almohad   text:"[[Abd al-Wahid I]]"
+ bar:Abdallah_al-Adil
+  from: 1224 till: 1227 color:Almohad   text:"[[Abdallah al-Adil]]"
+ bar:Yahya_al-Mu'tasim
+  from: 1227 till: 1229 color:Almohad   text:"[[Yahya al-Mu'tasim]]"
+ bar:Idris_al-Ma'mun
+  from: 1229 till: 1232 color:Almohad   text:"[[Idris al-Ma'mun]]"
+ bar:Abd_al-WahidII
+  from: 1232 till: 1242 color:Almohad   text:"[[Abd al-Wahid II]]"
+ bar:Abu_al-Hasan_as-Said_al-Mutadid
+  from: 1242 till: 1248 color:Almohad   text:"[[Abu al-Hasan as-Said al-Mutadid]]"
+ bar:Abu_Hafs_Umar_al-Murtada
+  from: 1248 till: 1266 color:Almohad   text:"[[Abu Hafs Umar al-Murtada]]"
+ bar:Idris_al-Wathiq
+  from: 1266 till: 1269 color:Almohad   text:"[[Idris al-Wathiq]]"
+ bar:Abd_al-HaqqI
+  from: 1195 till: 1217 color:Marinid   text:"[[Abd al-Haqq I]]"
+ bar:Uthman_ibn_Abd_al-Haqq
+  from: 1217 till: 1240 color:Marinid   text:"[[Uthman ibn Abd al-Haqq]]"
+ bar:Muhammad_ibn_Abd_al-Haqq
+  from: 1240 till: 1244 color:Marinid   text:"[[Muhammad ibn Abd Al-Haqq]]"
+ bar:Abu_Yahya_ibn_Abd_al-Haqq
+  from: 1244 till: 1258 color:Marinid   text:"[[Abu Yahya ibn Abd al-Haqq]]"
+ bar:Abu_Yusuf_Yaqub_ibn_Abd_al-Haqq
+  from: 1258 till: 1286 color:Marinid   text:"[[Abu Yusuf Yaqub ibn Abd al-Haqq]]"
+ bar:Abu_Yaqub_Yusuf_an-Nasr
+  from: 1286 till: 1307 color:Marinid   text:"[[Abu Yaqub Yusuf an-Nasr]]"
+ bar:Abu_Thabit_'Amir
+  from: 1307 till: 1308 color:Marinid   text:"[[Abu Thabit 'Amir]]"
+ bar:Abu_al-Rabi_Sulayman
+  from: 1308 till: 1310 color:Marinid   text:"[[Abu al-Rabi Sulayman]]"
+ bar:Abu_Sa'id_UthmanII
+  from: 1310 till: 1331 color:Marinid   text:"[[Abu Sa'id Uthman II]]"
+ bar:Abu_al-Hasan_Ali_ibn_Othman
+  from: 1331 till: 1348 color:Marinid   text:"[[Abu al-Hasan Ali ibn Othman]]"
+ bar:Abu_Inan_Faris
+  from: 1348 till: 1358 color:Marinid   text:"[[Abu Inan Faris]]"
+ bar:Abu_Bakr_ibn_Faris
+  from: 1358 till: 1359 color:Marinid   text:"[[Abu Bakr ibn Faris]]"
+ bar:Ibrahim_ibn_Ali
+  from: 1359 till: 1361 color:Marinid   text:"[[Ibrahim ibn Ali]]"
+ bar:Tashfin_ibn_Ali
+  from: 1361 till: 1362 color:Marinid   text:"[[Tashfin ibn Ali]]"
+ bar:Muhammad_II_ibn_Faris
+  from: 1362 till: 1366 color:Marinid   text:"[[Muhammad II ibn Faris|Muhammad ibn Faris]]"
+ bar:Abu_Faris_Abd_al-AzizI
+  from: 1366 till: 1372 color:Marinid   text:"[[Abu Faris Abd al-Aziz I|Abu Faris Abd al-Aziz]]"
+ bar:Muhammad_III_ibn_Abd_al-Aziz 
+  from: 1372 till: 1374 color:Marinid   text:"[[Muhammad III ibn Abd al-Aziz|Muhammad ibn Abd al-Aziz]]"
+ bar:Abu_al-Abbas_Ahmad_al-Mustansir
+  from: 1374 till: 1393 color:Marinid   text:"[[Abu al-Abbas Ahmad al-Mustansir]]"	
+ bar:Musa_ibn_Faris_al-Mutawakkil
+  from: 1384 till: 1386 color:Marinid   text:"[[Musa ibn Faris al-Mutawakkil]]"
+ bar:Muhammad_ibn_Ahmad_al-Wathiq
+  from: 1386 till: 1387 color:Marinid   text:"[[Muhammad ibn Ahmad al-Wathiq]]"
+ bar:Abd_al-Aziz_II_ibn_Ahmad_II
+  from: 1394 till: 1396 color:Marinid   text:"[[Abd al-Aziz II ibn Ahmad II|Abd al-Aziz ibn Ahmad]]"
+ bar:Abdallah_ibn_AhmadII
+  from: 1396 till: 1398 color:Marinid   text:"[[Abdallah ibn Ahmad II|Abdallah ibn Ahmad]]"
+ bar:Abu_Said_UthmanIII
+  from: 1398 till: 1420 color:Marinid   text:"[[Abu Said Uthman III|Abu Said Uthman]]"
+ bar:Abd_al-HaqqII
+  from: 1420 till: 1465 color:Marinid   text:"[[Abd al-Haqq II]]"
+ bar:Muhammad_ibn_Ali_Idrisi-Joutey
+  from: 1465 till: 1471 color:Idrisid   text:"[[Muhammad ibn Ali Idrisi-Joutey]]"
+ bar:Abu_Abd_Allah_al-Sheikh_Muhammad_ibn_Yahya
+  from: 1472 till: 1504 color:Wattasid  text:"[[Abu Abd Allah al-Sheikh Muhammad ibn Yahya]]"
+ bar:Abu_Abd_Allah_al-Burtuqali_Muhammad_ibn_Muhammad
+  from: 1504 till: 1526 color:Wattasid  text:"[[Abu Abd Allah al-Burtuqali Muhammad ibn Muhammad]]"
+ bar:Abu_al-Abbas_Ahmad_ibn_Muhammad
+  from: 1526 till: 1545 color:Wattasid  text:"[[Abu al-Abbas Ahmad ibn Muhammad]]"
+ bar:Nasir_ad-Din_al-Qasri_Muhammad_ibn_Ahmad
+  from: 1545 till: 1547 color:Wattasid  text:"[[Nasir ad-Din al-Qasri Muhammad ibn Ahmad]]"
+ bar:Ali_Abu_Hassun
+  from: 1549 till: 1554 color:Wattasid  text:"[[Ali Abu Hassun]]"
+ bar:Mohammad_al-Shaykh
+  from: 1554 till: 1557 color:Saadi     text:"[[Mohammed al-Shaykh]]"
+ bar:Abdallah_al-Ghalib
+  from: 1557 till: 1574 color:Saadi     text:"[[Abdallah al-Ghalib]]"
+ bar:Abu_Abdallah_Mohammed_II
+  from: 1574 till: 1576 color:Saadi     text:"[[Abu Abdallah Mohammed II]]"
+ bar:Abu_Marwan_Abd_al-Malik_I
+  from: 1576 till: 1578 color:Saadi     text:"[[Abu Marwan Abd al-Malik I]]"
+ bar:Ahmad_al-Mansur
+  from: 1578 till: 1603 color:Saadi     text:"[[Ahmad al-Mansur]]"
+ bar:Abu_Faris_Abdallah
+  from: 1603 till: 1608 color:Saadi     text:"[[Abu Faris Abdallah]]"
+ bar:Mohammed_esh-Sheikh_el-Mamun
+  from: 1608 till: 1613 color:Saadi     text:"[[Mohammed esh-Sheikh el-Mamun]]"
+ bar:Zidan_el-Nasir
+  from: 1603 till: 1627 color:Saadi     text:"[[Abdallah al-Ghalib II]]"
+ bar:Abdallah_al-Ghalib_II
+  from: 1606 till: 1623 color:Saadi     text:"[[Abdallah al-Ghalib II]]"
+ bar:Abd_al-Malik_ibn_Abdallah
+  from: 1623 till: 1627 color:Saadi     text:"[[Abd al-Malik ibn Abdallah]]"
+ bar:Abu_Marwan_Abd_al-Malik_II
+  from: 1627 till: 1631 color:Saadi     text:"[[Abu Marwan Abd al-Malik II]]"
+ bar:Al_Walid_bin_Zidan
+  from: 1631 till: 1636 color:Saadi     text:"[[Al Walid bin Zidan]]"
+ bar:Mohammed_esh-Sheikh_es-Seghir
+  from: 1636 till: 1655 color:Saadi     text:"[[Mohammed esh-Sheikh es-Seghir]]"
+ bar:Ahmad_al-Abbas
+  from: 1655 till: 1659 color:Saadi     text:"[[Ahmad al-Abbas]]"
+ bar:Muhammad_al-Hajj_ad-Dial'i
+  from: 1659 till: 1663 color:Dila'i    text:"[[Muhammad al-Hajj ad-Dila'i]]"
+ bar:Moulay
+  from:1631 till: 1635 color:Alawi      text:"[[Moulay Ali Cherif]]"
+ bar:Muhammad
+  from:1635 till: 1664 color:Alawi      text:"[[Muhammad ibn Sharif]]"
+ bar:Al-Rashid
+  from:1664 till: 1672 color:Alawi      text:"[[al-Rashid of Morocco|Al-Rashid]]"
+ bar:Ismail
+  from:1672 till: 1727 color:Alawi      text:"[[Ismail Ibn Sharif|Ismail]]"
+ bar:Abu'l_Abbas_Ahmad_II
+  from:1727 till: 1728 color:Alawi      
+  from:1728 till: 1729 color:Alawi      text:"[[Abu'l Abbas Ahmad II of Morocco|Abu'l Abbas Ahmad II]]"
+ bar:Abdalmalik
+  from:1728 till: 1728 color:Alawi      text:"[[Abdalmalik of Morocco|Abdalmalik]]"
+ bar:Abdallah
+  from:1729 till: 1734 color:Alawi      
+  from:1736 till: 1736 color:Alawi      
+  from:1740 till: 1741 color:Alawi      
+  from:1741 till: 1742 color:Alawi      
+  from:1743 till: 1747 color:Alawi      
+  from:1748 till: 1757 color:Alawi      text:"[[Abdallah of Morocco|Abdallah]]"
+ bar:Ali
+  from:1734 till: 1736 color:Alawi      text:"[[Ali of Morocco|Ali]]"
+ bar:MuhammadII
+  from:1736 till: 1738 color:Alawi      text:"[[Muhammad II ben Arbia of Morocco|Muhammad II]]"
+ bar:Al-Mostadi
+  from:1738 till: 1740 color:Alawi      
+  from:1742 till: 1743 color:Alawi      
+  from:1747 till: 1748 color:Alawi      text:"[[al-Mostadi of Morocco|Al-Mostadi]]"
+ bar:Zin_al-Abidin
+  from:1741 till: 1741 color:Alawi      text:"[[Zin al-Abidin of Morocco|Zin al-Abidin]]"
+ bar:MohammadIII
+  from:1757 till: 1790 color:Alawi      text:"[[Mohammed ben Abdallah|Mohammed III]]"
+ bar:Yazid
+  from:1790 till: 1792 color:Alawi      text:"[[Yazid of Morocco|Yazid]]"
+ bar:Slimane
+  from:1792 till: 1822 color:Alawi      text:"[[Slimane of Morocco|Slimane]]"
+ bar:Abd_al-Rahman
+  from:1822 till: 1859 color:Alawi      text:"[[Abd al-Rahman of Morocco|Abd al-Rahman]]"
+ bar:MohammadIV
+  from:1859 till: 1873 color:Alawi      text:"[[Mohammed IV of Morocco|Mohammed IV]]"
+ bar:HassanI
+  from:1873 till: 1894 color:Alawi      text:"[[Hassan I of Morocco|Hassan I]]"
+ bar:Abdelaziz
+  from:1894 till: 1908 color:Alawi      text:"[[Abdelaziz of Morocco|Abdelaziz]]"
+ bar:Abd_al-Hafid
+  from:1908 till: 1912 color:Alawi      text:"[[Abd al-Hafid of Morocco|Abd al-Hafid]]"
+ bar:YusefI
+  from:1912 till: 1927 color:Alawi      text:"[[Yusef of Morocco|Yusef]]"
+ bar:MohammedV
+  from:1927 till: 1953 color:Alawi
+  from:1955 till: 1961 color:Alawi      text:"[[Mohammed V of Morocco|Mohammed V]]"
+ bar:Mohammed_Ben_Aarafa
+  from:1953 till: 1955 color:Alawi      text:"[[Mohammed Ben Aarafa]]"
+ bar:HassanII
+  from:1961 till: 1999 color:Alawi      text:"[[Hassan II of Morocco|Hassan II]]"
+ bar:MohammedVI
+  from:1999 till: end  color:Alawi      text:"[[Mohammed VI of Morocco|Mohammed VI]]"
+
+  barset:skip
+
+}}
+
+==Royal standard==
+<gallery class="center">
+File:Royal standard of Morocco.svg|Royal standard of Morocco
+</gallery>
+
+==See also==
+* [[Succession to the Moroccan throne]]
+* [[History of Morocco]]
+* [[Politics of Morocco]]
+
+==References==
+{{Reflist}}
+
+{{Rulers of Morocco}}
+{{Morocco topics}}
+
+{{DEFAULTSORT:List Of Rulers Of Morocco}}
+[[Category:Kings of Morocco| ]]
+[[Category:Sultans of Morocco| ]]
+[[Category:Lists of Moroccan politicians|Rulers]]
+[[Category:Lists of political office-holders in Morocco|Rulers]]
+[[Category:Morocco history-related lists|Rulers]]
+[[Category:Lists of monarchs in Africa|Morocco]]
+[[Category:Lists of rulers in Africa|Morocco]]

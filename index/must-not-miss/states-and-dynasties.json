@@ -1,0 +1,1760 @@
+[
+ {
+  "id": "Q1747689",
+  "en": "Ancient Rome",
+  "ar": "روما القديمة",
+  "fr": "Rome antique",
+  "desc": "country that began growing on the Italian Peninsula from the 8th century BC",
+  "sitelinks": 166,
+  "wiki_en": "Ancient Rome",
+  "kind": [
+   "Q3024240",
+   "Q28171280",
+   "Q26907166"
+  ],
+  "from": -753,
+  "to": 476,
+  "capital": [
+   "Q18287233"
+  ],
+  "rulers_found": 8
+ },
+ {
+  "id": "Q31723",
+  "en": "Kingdom of Mauretania",
+  "fr": "Royaume de Maurétanie",
+  "sitelinks": 5,
+  "kind": [
+   "Q3024240"
+  ],
+  "from": -400,
+  "to": 40,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q309272",
+  "en": "Mauretania",
+  "ar": "موريطنية",
+  "fr": "Maurétanie",
+  "zgh": "ⴰⵎⵓⵔ ⵏ ⵜⴰⵏⵉⵜ",
+  "desc": "Ancient region in North Africa",
+  "sitelinks": 49,
+  "wiki_en": "Mauretania",
+  "kind": [
+   "Q3024240"
+  ],
+  "from": -300,
+  "to": 698,
+  "capital": [
+   "Volubilis",
+   "Q1617666"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q4725297",
+  "en": "Administrative policies of Ali",
+  "ar": "خلافة علي بن أبي طالب",
+  "desc": "period of Islamic rule",
+  "sitelinks": 9,
+  "wiki_en": "Administrative policies of Ali",
+  "kind": [
+   "Q11514315"
+  ],
+  "from": 656,
+  "to": 661,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q45646",
+  "en": "Umayyad dynasty",
+  "ar": "بنو أمية",
+  "fr": "Omeyyades",
+  "desc": "Arab Hijaz dynasty",
+  "sitelinks": 70,
+  "wiki_en": "Umayyad dynasty",
+  "kind": [
+   "Q211503",
+   "Q13417114"
+  ],
+  "from": 661,
+  "rulers_found": 6
+ },
+ {
+  "id": "Q1709337",
+  "en": "Emirate of Nekor",
+  "ar": "إمارة نكور",
+  "fr": "Émirat de Nekor",
+  "desc": "emirate centered in the Rif area of present-day Morocco (710-1019)",
+  "sitelinks": 19,
+  "wiki_en": "Emirate of Nekor",
+  "kind": [
+   "Q189898",
+   "Q3024240"
+  ],
+  "from": 710,
+  "to": 1019,
+  "capital": [
+   "Temsamane",
+   "Nekor"
+  ],
+  "rulers_found": 8
+ },
+ {
+  "id": "Q5402282",
+  "en": "Moorish Gibraltar",
+  "ar": "حكم الموريون لجبل طارق",
+  "fr": "Gibraltar maure",
+  "desc": "711-1462 historical period during which Gibraltar was ruled by the Moors",
+  "sitelinks": 4,
+  "wiki_en": "Moorish Gibraltar",
+  "kind": [
+   "Q11514315"
+  ],
+  "from": 711,
+  "to": 1462,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q3588911",
+  "en": "Emirate of Sijilmassa",
+  "ar": "إمارة سجلماسة",
+  "fr": "émirat de Sijilmassa",
+  "sitelinks": 0,
+  "kind": [
+   "Q189898",
+   "Q3024240"
+  ],
+  "from": 758,
+  "to": 1055,
+  "capital": [
+   "Sijilmasa"
+  ],
+  "rulers_found": 5
+ },
+ {
+  "id": "Q431575",
+  "en": "Idrisid dynasty",
+  "ar": "الأدارسة",
+  "fr": "Idrissides",
+  "zgh": "ⴰⵢⵜ ⴷⵔⵉⵙ",
+  "desc": "Arab Muslim dynasty that ruled parts of present-day Morocco and parts of western Algeria",
+  "sitelinks": 53,
+  "wiki_en": "Idrisid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ],
+  "from": 788,
+  "to": 974,
+  "capital": [
+   "Volubilis",
+   "Fez"
+  ],
+  "rulers_found": 28
+ },
+ {
+  "id": "Q2300246",
+  "en": "Kingdom of Fes",
+  "ar": "ولاية فاس",
+  "fr": "royaume de Fès",
+  "desc": "name given to the northern part of Morocco from the 8th to 19th centuries",
+  "sitelinks": 13,
+  "wiki_en": "Kingdom of Fes",
+  "kind": [
+   "Q19576",
+   "Q3624078",
+   "Q3024240"
+  ],
+  "from": 800,
+  "to": 1900,
+  "capital": [
+   "Fez"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q171740",
+  "en": "Caliphate of Córdoba",
+  "ar": "خلافة قرطبة",
+  "fr": "califat de Cordoue",
+  "desc": "state in Islamic Iberia (929–1031)",
+  "sitelinks": 71,
+  "wiki_en": "Caliphate of Córdoba",
+  "kind": [
+   "Q4204060",
+   "Q3024240"
+  ],
+  "from": 929,
+  "to": 1031,
+  "capital": [
+   "Córdoba"
+  ],
+  "rulers_found": 17
+ },
+ {
+  "id": "Q205718",
+  "en": "Zirid Dynasty",
+  "ar": "زيريون",
+  "fr": "Zirides",
+  "desc": "Sanhaja Berber dynasty 972-1148",
+  "sitelinks": 38,
+  "wiki_en": "Zirid dynasty",
+  "kind": [
+   "Q164950",
+   "Q8436",
+   "Q3024240"
+  ],
+  "from": 972,
+  "to": 1148,
+  "capital": [
+   "Q2401317",
+   "Kairouan",
+   "Q466054"
+  ],
+  "rulers_found": 5
+ },
+ {
+  "id": "Q11919181",
+  "sitelinks": 2,
+  "kind": [
+   "Q189898",
+   "Q3024240"
+  ],
+  "from": 980,
+  "to": 1069,
+  "capital": [
+   "Fez"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q588672",
+  "en": "Hammadid dynasty",
+  "ar": "بنو حماد",
+  "fr": "Hammadides",
+  "desc": "Sanhaja Berber dynasty",
+  "sitelinks": 33,
+  "wiki_en": "Hammadid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ],
+  "from": 1014,
+  "to": 1152,
+  "capital": [
+   "Qal'at Bani Hammad",
+   "Béjaïa"
+  ],
+  "rulers_found": 3
+ },
+ {
+  "id": "Q75613",
+  "en": "Almoravid dynasty",
+  "ar": "الدولة المرابطية",
+  "fr": "Almoravides",
+  "zgh": "ⵜⴰⵡⵙⵉⵜ ⵏ ⵉⵎⵕⴰⴱⴹⵏ",
+  "desc": "Berber dynasty that once ruled over Al-Andalus and Maghreb",
+  "sitelinks": 77,
+  "wiki_en": "Almoravid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ],
+  "from": 1040,
+  "to": 1147,
+  "capital": [
+   "Azougui",
+   "Aghmat",
+   "Marrakech"
+  ],
+  "rulers_found": 8
+ },
+ {
+  "id": "Q179293",
+  "en": "Kingdom of Castile",
+  "ar": "مملكة قشتالة",
+  "fr": "royaume de Castille",
+  "desc": "European sovereign state (1065–1230)",
+  "sitelinks": 67,
+  "wiki_en": "Kingdom of Castile",
+  "kind": [
+   "Q3024240",
+   "Q3624078",
+   "Q1250464",
+   "Q34876"
+  ],
+  "from": 1065,
+  "to": 1715,
+  "capital": [
+   "Q9580"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q199688",
+  "en": "Almohad Caliphate",
+  "ar": "الدولة الموحدية",
+  "fr": "califat almohade",
+  "desc": "1121–1269 Berber empire in North Africa and Iberia",
+  "sitelinks": 47,
+  "wiki_en": "Almohad Caliphate",
+  "kind": [
+   "Q131401",
+   "Q3024240"
+  ],
+  "from": 1121,
+  "to": 1269,
+  "capital": [
+   "Tinmel",
+   "Marrakech"
+  ],
+  "rulers_found": 1
+ },
+ {
+  "id": "Q10406562",
+  "en": "Almohads",
+  "ar": "الموحدون",
+  "fr": "Almohades",
+  "desc": "Muslim dynasty which ruled the Almohad Empire from 1130",
+  "sitelinks": 42,
+  "wiki_en": "Almohads",
+  "kind": [
+   "Q164950"
+  ],
+  "from": 1121,
+  "to": 1269,
+  "capital": [
+   "Marrakech",
+   "Seville"
+  ],
+  "rulers_found": 12
+ },
+ {
+  "id": "Q582861",
+  "en": "Marinid dynasty",
+  "ar": "الدولة المرينية",
+  "fr": "Mérinides",
+  "zgh": "ⵉⵎⴰⵔⵉⵢⵏⵏ",
+  "desc": "Muslim Berber dynasty (1244–1465)",
+  "sitelinks": 53,
+  "wiki_en": "Marinid dynasty",
+  "kind": [
+   "Q3024240",
+   "Q164950"
+  ],
+  "from": 1215,
+  "to": 1465,
+  "capital": [
+   "Fez"
+  ],
+  "rulers_found": 56
+ },
+ {
+  "id": "Q752662",
+  "en": "Hafsid dynasty",
+  "ar": "الدولة الحفصية",
+  "fr": "Hafsides",
+  "zgh": "ⵉⵃⴰⴼⵚⵉⵢⵏ",
+  "desc": "Sunni Muslim dynasty of Amazigh (Berber) descent",
+  "sitelinks": 48,
+  "wiki_en": "Hafsid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240",
+   "Q12759805"
+  ],
+  "from": 1229,
+  "to": 1574,
+  "capital": [
+   "Tunis"
+  ],
+  "rulers_found": 6
+ },
+ {
+  "id": "Q847837",
+  "en": "Nasrid dynasty",
+  "ar": "بنو نصر",
+  "fr": "Nasrides",
+  "desc": "dynasty",
+  "sitelinks": 45,
+  "wiki_en": "Nasrid dynasty",
+  "kind": [
+   "Q164950"
+  ],
+  "from": 1230,
+  "to": 1492,
+  "rulers_found": 6
+ },
+ {
+  "id": "Q173065",
+  "en": "Kingdom of Naples",
+  "ar": "مملكة نابولي",
+  "fr": "royaume de Naples",
+  "desc": "Italian state (1282–1816)",
+  "sitelinks": 79,
+  "wiki_en": "Kingdom of Naples",
+  "kind": [
+   "Q3024240",
+   "Q26879763",
+   "Q3624078",
+   "Q1250464"
+  ],
+  "from": 1282,
+  "to": 1816,
+  "capital": [
+   "Q2634"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q970799",
+  "en": "Wattasid dynasty",
+  "ar": "الدولة الوطاسية",
+  "fr": "Wattassides",
+  "desc": "ruling dynasty of Morocco (1472–1554)",
+  "sitelinks": 40,
+  "wiki_en": "Wattasid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ],
+  "from": 1472,
+  "to": 1554,
+  "capital": [
+   "Fez"
+  ],
+  "rulers_found": 13
+ },
+ {
+  "id": "Q799042",
+  "en": "Badis",
+  "ar": "بادس",
+  "fr": "Badis",
+  "desc": "former port city-state in Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Badis, Morocco",
+  "kind": [
+   "Q3024240",
+   "Q515",
+   "Q5770868"
+  ],
+  "from": 1500,
+  "to": 1554,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q12183875",
+  "en": "Sharifian Empire",
+  "ar": "السلطنة الشريفة",
+  "fr": "Empire chérifien",
+  "desc": "historical name given to Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Alawi Sultanate",
+  "kind": [
+   "Q3024240"
+  ],
+  "from": 1510,
+  "to": 1912,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q1136188",
+  "en": "Saadi dynasty",
+  "ar": "الدولة السعدية",
+  "fr": "Saadiens",
+  "zgh": "ⵉⵙⵄⴷⵉⵢⵏ",
+  "desc": "ruling dynasty of Morocco (1549–1659)",
+  "sitelinks": 44,
+  "wiki_en": "Saadi Sultanate",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ],
+  "from": 1549,
+  "to": 1659,
+  "capital": [
+   "Fez"
+  ],
+  "rulers_found": 18
+ },
+ {
+  "id": "Q7675292",
+  "en": "Tagmadert",
+  "ar": "تاكمادرت",
+  "fr": "Tagmadert",
+  "desc": "historical city in the Draa valley in Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Tagmadert",
+  "kind": [
+   "Q3024240",
+   "Q2974842"
+  ],
+  "from": 1550,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q3574793",
+  "en": "Kingdom of Tazeroualt",
+  "ar": "إمارة إليغ",
+  "fr": "Zaouia d'Illigh",
+  "sitelinks": 5,
+  "wiki_en": "Kingdom of Tazeroualt",
+  "kind": [
+   "Q3024240"
+  ],
+  "from": 1600,
+  "to": 1882,
+  "capital": [
+   "Iligh"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q141864692",
+  "fr": "Aït Jachtim",
+  "sitelinks": 1,
+  "kind": [
+   "Q164950"
+  ],
+  "from": 1600,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q2412900",
+  "en": "Republic of Salé",
+  "ar": "جمهورية بورقراق",
+  "fr": "République du Bouregreg",
+  "desc": "independent maritime city-state between 1627 and 1668 at the mouth of the Bu Regregue river",
+  "sitelinks": 20,
+  "wiki_en": "Republic of Salé",
+  "kind": [
+   "Q3024240"
+  ],
+  "from": 1627,
+  "to": 1668,
+  "capital": [
+   "Rabat"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q131429368",
+  "en": "Alawi Sultanate",
+  "ar": "السلطنة العلوية",
+  "desc": "Morocco from 1660s to 1912",
+  "sitelinks": 1,
+  "kind": [
+   "Q3024240"
+  ],
+  "from": 1660,
+  "to": 1912,
+  "capital": [
+   "Fez"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q1347533",
+  "en": "House of Orléans",
+  "ar": "أسرة أورليان",
+  "fr": "maison d'Orléans",
+  "desc": "French noble family",
+  "sitelinks": 36,
+  "wiki_en": "House of Orléans",
+  "kind": [
+   "Q13417114"
+  ],
+  "from": 1661,
+  "rulers_found": 16
+ },
+ {
+  "id": "Q1129036",
+  "en": "'Alawi dynasty",
+  "ar": "سلالة العلويين الفيلاليين الحاكمة",
+  "fr": "dynastie alaouite",
+  "desc": "ruling dynasty of Morocco since 1666",
+  "sitelinks": 43,
+  "wiki_en": "Alawi dynasty",
+  "kind": [
+   "Q164950"
+  ],
+  "from": 1666,
+  "rulers_found": 41
+ },
+ {
+  "id": "Q142",
+  "en": "France",
+  "ar": "فرنسا",
+  "fr": "France",
+  "zgh": "ⴼⵕⴰⵏⵚⴰ",
+  "desc": "country in Western Europe and other continents (through its overseas territories in America, Africa and Oceania)",
+  "sitelinks": 428,
+  "wiki_en": "France",
+  "kind": [
+   "Q3624078",
+   "Q20181813",
+   "Q51576574",
+   "Q7270"
+  ],
+  "from": 1792,
+  "capital": [
+   "Paris",
+   "Q183910",
+   "Q93351",
+   "Algiers"
+  ],
+  "rulers_found": 135
+ },
+ {
+  "id": "Q55",
+  "en": "Netherlands",
+  "ar": "هولندا",
+  "fr": "Pays-Bas",
+  "zgh": "ⵀⵓⵍⴰⵏⴷⴰ",
+  "desc": "one of the four autonomous countries of the Kingdom of the Netherlands; with territories in the Caribbean",
+  "sitelinks": 375,
+  "wiki_en": "Netherlands",
+  "kind": [
+   "Q15304003",
+   "Q6256"
+  ],
+  "from": 1795,
+  "capital": [
+   "Amsterdam"
+  ],
+  "rulers_found": 10
+ },
+ {
+  "id": "Q689837",
+  "en": "Spanish Sahara",
+  "ar": "أملاك إسبانيا في الصحراء",
+  "fr": "Sahara espagnol",
+  "desc": "former Spanish North African colonial possession",
+  "sitelinks": 43,
+  "wiki_en": "Spanish Sahara",
+  "kind": [
+   "Q183366",
+   "Q3024240",
+   "Q41792036",
+   "Q17259945"
+  ],
+  "from": 1884,
+  "to": 1976,
+  "capital": [
+   "Laayoune"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q907234",
+  "en": "French protectorate in Morocco",
+  "ar": "الحماية الفرنسية على المغرب",
+  "fr": "protectorat français au Maroc",
+  "desc": "1912–1956 protectorate in northwest Africa",
+  "sitelinks": 47,
+  "wiki_en": "French protectorate in Morocco",
+  "kind": [
+   "Q164142",
+   "Q19953632",
+   "Q6256",
+   "Q3024240"
+  ],
+  "from": 1912,
+  "to": 1956,
+  "capital": [
+   "Rabat"
+  ],
+  "rulers_found": 6
+ },
+ {
+  "id": "Q361",
+  "en": "World War I",
+  "ar": "الحرب العالمية الأولى",
+  "fr": "Première Guerre mondiale",
+  "zgh": "ⵉⵎⵏⵖⵉ ⴰⵎⴰⴹⵍⴰⵏ ⴰⵎⵣⵡⴰⵔⵓ",
+  "desc": "1914–1918 global conflict",
+  "sitelinks": 268,
+  "wiki_en": "World War I",
+  "kind": [
+   "Q103495",
+   "Q11514315"
+  ],
+  "from": 1914,
+  "to": 1918,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q37102",
+  "en": "Republic of the Rif",
+  "ar": "جمهورية الريف",
+  "fr": "République du Rif",
+  "zgh": "ⵜⴰⴳⴷⵓⴷⴰ ⵏ ⴰⵔⵔⵉⴼ",
+  "desc": "self-proclaimed state established between 1921 and 1926 by Mohamed El-Khattabi",
+  "sitelinks": 49,
+  "wiki_en": "Republic of the Rif",
+  "kind": [
+   "Q3024240",
+   "Q3624078"
+  ],
+  "from": 1921,
+  "to": 1926,
+  "capital": [
+   "Ajdir"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q145",
+  "en": "United Kingdom",
+  "ar": "المملكة المتحدة",
+  "fr": "Royaume-Uni",
+  "zgh": "ⵜⴰⴳⵍⴷⵉⵜ ⵉⵎⵓⵏⵏ",
+  "desc": "island country in north-west Europe",
+  "sitelinks": 397,
+  "wiki_en": "United Kingdom",
+  "kind": [
+   "Q3624078",
+   "Q6256",
+   "Q20181813",
+   "Q112099"
+  ],
+  "from": 1921,
+  "capital": [
+   "London"
+  ],
+  "rulers_found": 3
+ },
+ {
+  "id": "Q43",
+  "en": "Turkey",
+  "ar": "تركيا",
+  "fr": "Turquie",
+  "zgh": "ⵜⵓⵔⴽⵢⴰ",
+  "desc": "country in West Asia and Southeast Europe",
+  "sitelinks": 434,
+  "wiki_en": "Turkey",
+  "kind": [
+   "Q3624078",
+   "Q1323642",
+   "Q51576574",
+   "Q6256"
+  ],
+  "from": 1923,
+  "capital": [
+   "Q3640"
+  ],
+  "rulers_found": 3
+ },
+ {
+  "id": "Q10859",
+  "en": "Spanish Civil War",
+  "ar": "الحرب الأهلية الإسبانية",
+  "fr": "guerre d'Espagne",
+  "desc": "war between the Republicans and the Nationalists in Spain from 1936 to 1939",
+  "sitelinks": 129,
+  "wiki_en": "Spanish Civil War",
+  "kind": [
+   "Q8465",
+   "Q11514315"
+  ],
+  "from": 1936,
+  "to": 1939,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q801",
+  "en": "Israel",
+  "ar": "إسرائيل",
+  "fr": "Israël",
+  "zgh": "ⵉⵙⵔⴰⵢⵉⵍ",
+  "desc": "country in West Asia",
+  "sitelinks": 380,
+  "wiki_en": "Israel",
+  "kind": [
+   "Q51576574",
+   "Q6256",
+   "Q82794",
+   "Q3624078"
+  ],
+  "from": 1948,
+  "capital": [
+   "Jerusalem"
+  ],
+  "rulers_found": 219
+ },
+ {
+  "id": "Q183",
+  "en": "Germany",
+  "ar": "ألمانيا",
+  "fr": "Allemagne",
+  "zgh": "ⵍⴰⵍⵎⴰⵏ",
+  "desc": "country in Central Europe",
+  "sitelinks": 404,
+  "wiki_en": "Germany",
+  "kind": [
+   "Q3624078",
+   "Q619610",
+   "Q4209223",
+   "Q63791824"
+  ],
+  "from": 1949,
+  "capital": [
+   "Berlin",
+   "Bonn",
+   "Bonn",
+   "Berlin"
+  ],
+  "rulers_found": 4
+ },
+ {
+  "id": "Q1028",
+  "en": "Morocco",
+  "ar": "المغرب",
+  "fr": "Maroc",
+  "zgh": "ⵍⵎⵖⵔⵉⴱ",
+  "desc": "sovereign state in North Africa",
+  "sitelinks": 336,
+  "wiki_en": "Morocco",
+  "kind": [
+   "Q41614",
+   "Q3624078",
+   "Q51576574",
+   "Q6256"
+  ],
+  "from": 1956,
+  "capital": [
+   "Rabat"
+  ],
+  "rulers_found": 804
+ },
+ {
+  "id": "Q4851214",
+  "en": "Years of Lead (Marocco)",
+  "ar": "سنوات الرصاص",
+  "fr": "années de plomb au Maroc",
+  "desc": "period of Moroccan history between the 1960s and 1980s",
+  "sitelinks": 9,
+  "wiki_en": "Years of Lead (Morocco)",
+  "kind": [
+   "Q11514315",
+   "Q186081"
+  ],
+  "from": 1960,
+  "to": 2000,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q912",
+  "en": "Mali",
+  "ar": "مالي",
+  "fr": "Mali",
+  "zgh": "ⵎⴰⵍⵉ",
+  "desc": "country in West Africa",
+  "sitelinks": 312,
+  "wiki_en": "Mali",
+  "kind": [
+   "Q3624078",
+   "Q123480",
+   "Q6256"
+  ],
+  "from": 1960,
+  "capital": [
+   "Q3703"
+  ],
+  "rulers_found": 1
+ },
+ {
+  "id": "Q233",
+  "en": "Malta",
+  "ar": "مالطا",
+  "fr": "Malte",
+  "zgh": "ⵎⴰⵍⵟⴰ",
+  "desc": "country in Southern Europe situated on an archipelago in the Mediterranean Sea",
+  "sitelinks": 328,
+  "wiki_en": "Malta",
+  "kind": [
+   "Q3624078",
+   "Q112099",
+   "Q179164",
+   "Q6256"
+  ],
+  "from": 1964,
+  "capital": [
+   "Q23800"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q4850939",
+  "en": "Years of Lead",
+  "ar": "سنوات الرصاص",
+  "fr": "années de plomb (Italie)",
+  "desc": "period of social and political turmoil in Italy",
+  "sitelinks": 31,
+  "wiki_en": "Years of Lead (Italy)",
+  "kind": [
+   "Q11514315",
+   "Q864113",
+   "Q3399774",
+   "Q686984"
+  ],
+  "from": 1969,
+  "to": 1982,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q6250",
+  "en": "Western Sahara",
+  "ar": "الصحراء الغربية",
+  "fr": "Sahara occidental",
+  "zgh": "ⵜⴰⵏⵣⵔⵓⴼⵜ ⵜⵓⵜⵔⵉⵎⵜ",
+  "desc": "territory in North and West Africa",
+  "sitelinks": 202,
+  "wiki_en": "Western Sahara",
+  "kind": [
+   "Q15239622",
+   "Q900119",
+   "Q2577883"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q610512",
+  "en": "Jebala",
+  "ar": "جبالة",
+  "fr": "Jbala",
+  "desc": "ethnic group",
+  "sitelinks": 11,
+  "wiki_en": "Jebala people",
+  "kind": [
+   "Q41710",
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q1225399",
+  "en": "Zawiya Dila'iya",
+  "ar": "الزاوية الدلائية",
+  "fr": "Zaouïa Dila'iya",
+  "desc": "Zawiya in Morocco",
+  "sitelinks": 12,
+  "wiki_en": "Zawiya Dila'iya",
+  "kind": [
+   "Q3914",
+   "Q3024240"
+  ],
+  "rulers_found": 1
+ },
+ {
+  "id": "Q2469466",
+  "en": "Guelaya",
+  "fr": "Iqer'iyen",
+  "desc": "riffian tribe in Oriental, Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Guelaya",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q2657293",
+  "en": "Ait Touzine",
+  "ar": "آيت توزين",
+  "fr": "Aït Touzine",
+  "desc": "caïdat in Oriental, Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Ait Touzine",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q2683149",
+  "en": "Ait Said",
+  "ar": "آيت سعيد",
+  "fr": "Aït Saïd",
+  "zgh": "ⴰⵢⵜ ⵙⵄⵉⴷ",
+  "sitelinks": 5,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q2828797",
+  "ar": "أيت بوبكر",
+  "fr": "Ait Boubker",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q2828805",
+  "ar": "أيت اخلف",
+  "fr": "Ait Ikhalf",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q2895891",
+  "en": "Banu Ghaniya",
+  "ar": "بنو غانية",
+  "fr": "Beni Ghania",
+  "desc": "Sanhaja Amazigh (Berber) dynasty",
+  "sitelinks": 10,
+  "wiki_en": "Banu Ghaniya",
+  "kind": [
+   "Q164950",
+   "Q106673598"
+  ],
+  "rulers_found": 13
+ },
+ {
+  "id": "Q3025624",
+  "en": "Kebdana",
+  "ar": "قبيلة كبدانة",
+  "fr": "Kebdana",
+  "desc": "riffian tribe in Oriental, Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Kebdana",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q3517925",
+  "en": "Temzit",
+  "ar": "تمزيت",
+  "fr": "Temzit",
+  "desc": "Amazigh (Berber) tribe",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q3541607",
+  "en": "Tsoul",
+  "ar": "تسول (قبيلة)",
+  "fr": "Tsoul",
+  "desc": "Amazigh tribe of Morocco",
+  "sitelinks": 2,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q3574946",
+  "en": "Zayanes",
+  "ar": "قبائل زيان",
+  "fr": "Zayanes",
+  "zgh": "ⵥⴰⵢⵢⴰⵏ",
+  "desc": "Berber population inhabiting Middle Atlas mountains of Morocco",
+  "sitelinks": 8,
+  "wiki_en": "Zayanes",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q3575641",
+  "en": "Zkara",
+  "ar": "الزكرة",
+  "fr": "Zkara",
+  "desc": "Berber atlasian tribe",
+  "sitelinks": 6,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q4115905",
+  "en": "Doukkala",
+  "ar": "دكالة",
+  "fr": "Doukkala",
+  "desc": "tribe in Morocco",
+  "sitelinks": 11,
+  "wiki_en": "Doukkala",
+  "kind": [
+   "Q133311",
+   "Q1970725"
+  ],
+  "capital": [
+   "Sidi Bennour"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q4556995",
+  "en": "Ibaqouyen",
+  "fr": "Ibaqouyen",
+  "desc": "Tribe in Morocco",
+  "sitelinks": 4,
+  "kind": [
+   "Q2472587",
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q4857302",
+  "en": "Banu Jusham",
+  "ar": "بني جُشم",
+  "fr": "Djusham",
+  "desc": "sub-tribe in the Arabian Peninsula during the time of Mohammed",
+  "sitelinks": 7,
+  "wiki_en": "Banu Jusham",
+  "kind": [
+   "Q133311",
+   "Q2472587"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q12181171",
+  "ar": "أولاد حريز",
+  "fr": "Oulad Hriz",
+  "sitelinks": 2,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q12388547",
+  "en": "Filala",
+  "fr": "Filala",
+  "desc": "tribe in Western Sahara",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q14827897",
+  "en": "Senhaja de Srair people",
+  "ar": "صنهاجة السراير",
+  "fr": "Senhadja de Srayr",
+  "desc": "A Berber tribal confederation of Northern Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Senhaja de Srair people",
+  "kind": [
+   "Q133311",
+   "Q41710"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q16511501",
+  "en": "Temsamane (tribe)",
+  "ar": "قبيلة تمسمان",
+  "fr": "Temsamane (tribu)",
+  "sitelinks": 3,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q19543932",
+  "en": "Beni Meskine",
+  "ar": "بني مسكين",
+  "fr": "Beni Meskine",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q22948870",
+  "en": "Abda",
+  "ar": "عبدة",
+  "fr": "Abda",
+  "desc": "tribe in Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Abda (Morocco)",
+  "kind": [
+   "Q133311",
+   "Q1970725"
+  ],
+  "capital": [
+   "Safi"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q25395065",
+  "en": "Oudaya",
+  "ar": "الوداية",
+  "fr": "Oudaïas",
+  "desc": "arab tribe in Morocco",
+  "sitelinks": 3,
+  "wiki_en": "Oudaya",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q27509164",
+  "ar": "زعير",
+  "sitelinks": 3,
+  "kind": [
+   "Q82794",
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q27513625",
+  "en": "Ouled Zyan tribe",
+  "ar": "أولاد زيان",
+  "fr": "Oulad Ziane",
+  "desc": "Tribe in North Africa",
+  "sitelinks": 7,
+  "wiki_en": "Oulad Zyan",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q27519134",
+  "en": "Beni Smir",
+  "fr": "Beni Smir",
+  "sitelinks": 2,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q85740268",
+  "en": "Ait Oulichek",
+  "ar": "آيت أوليشك",
+  "fr": "Aït Oulichek",
+  "desc": "rif tribe in Oriental, Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Ait Ourich",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q86613415",
+  "en": "Sultanate of Morocco",
+  "fr": "Sultanat du Maroc",
+  "desc": "Moroccan state under the Alawi dynasty (1660s–1912)",
+  "sitelinks": 5,
+  "wiki_en": "Sultanate of Morocco (1665–1912)",
+  "kind": [
+   "Q12759805",
+   "Q3024240"
+  ],
+  "to": 1956,
+  "rulers_found": 0
+ },
+ {
+  "id": "Q100261118",
+  "ar": "قبيلة البرانس",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q107168558",
+  "en": "Guemzt",
+  "ar": "كمزت",
+  "fr": "Guemzt",
+  "desc": "Berber tribe in southern Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q114839597",
+  "en": "Ait Bouyahyi",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q116371033",
+  "en": "Massufa",
+  "fr": "Massoufa",
+  "desc": "Amazigh (berber) tribe",
+  "sitelinks": 2,
+  "wiki_en": "Massufa",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q122028926",
+  "en": "Tifnout",
+  "ar": "تيفنوت",
+  "fr": "Tifnout",
+  "sitelinks": 4,
+  "wiki_en": "Tifnout",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q124745213",
+  "en": "Ait Ammart",
+  "fr": "Ait Ammart",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q125497150",
+  "en": "Mhaya",
+  "ar": "قبيلة المهاية",
+  "fr": "Mhaya (tribu)",
+  "sitelinks": 2,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q126684927",
+  "fr": "Ouled Saïd",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q126689337",
+  "fr": "Ouled si moussa",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q130342762",
+  "ar": "بني عروس",
+  "fr": "Beni Arous",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q131436280",
+  "en": "Ahl Taleb al-Mukhtar",
+  "fr": "Ahl Taleb al-Mukhtar",
+  "desc": "moorish tribe of Sharifian descent",
+  "sitelinks": 3,
+  "wiki_en": "Ahl Taleb al-Mukhtar",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q131630006",
+  "en": "Ait Mhammid",
+  "fr": "Beni Mhammid",
+  "sitelinks": 2,
+  "wiki_en": "Ait Mhammid",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q131750941",
+  "fr": "Achaches (Maroc)",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q131844247",
+  "fr": "Ahlaf",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q131844366",
+  "en": "Taghzut",
+  "ar": "تاغزوت",
+  "fr": "Taghzout",
+  "desc": "berber tribe",
+  "sitelinks": 3,
+  "wiki_en": "Taghzut",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q132690130",
+  "en": "Afra",
+  "ar": "افرا",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q133690876",
+  "fr": "Oulad Sidi Ben Daoud (tribu)",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q135417848",
+  "sitelinks": 0,
+  "kind": [
+   "Q3024240"
+  ],
+  "capital": [
+   "Fez"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q137685297",
+  "en": "Hejjawa",
+  "fr": "Hejjawa",
+  "desc": "Arab tribe of Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q137752822",
+  "en": "Ait Mribet",
+  "fr": "Ait Mribet",
+  "desc": "Amazigh tribe of Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q140618174",
+  "en": "Ruha",
+  "fr": "Rouha",
+  "desc": "Arab tribe of Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q140620263",
+  "en": "Ait Seddat",
+  "fr": "Aït Seddat",
+  "desc": "berber tribe",
+  "sitelinks": 2,
+  "wiki_en": "Ait Seddat",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q140667390",
+  "en": "Ketama (Moroccan tribe)",
+  "fr": "Ketama (tribu marocaine)",
+  "desc": "berber tribe in northern Morocco",
+  "sitelinks": 2,
+  "wiki_en": "Ketama (Moroccan tribe)",
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q140903753",
+  "fr": "Sraghna",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q140967778",
+  "en": "Dkhissa (tribe)",
+  "fr": "Dkhissa",
+  "desc": "Arab tribe of Morocco",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q141728182",
+  "fr": "Ouled el-Qadi",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q142071510",
+  "fr": "Tassegdeltiyyoun",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q305820",
+  "en": "Abbadid dynasty",
+  "ar": "بنو عباد",
+  "fr": "Abbadides",
+  "desc": "Arab Muslim Dynasty",
+  "sitelinks": 33,
+  "wiki_en": "Abbadid dynasty",
+  "kind": [
+   "Q164950"
+  ],
+  "rulers_found": 2
+ },
+ {
+  "id": "Q747516",
+  "en": "House of Aviz",
+  "ar": "أفيز",
+  "fr": "maison d'Aviz",
+  "desc": "Portuguese dynasty",
+  "sitelinks": 39,
+  "wiki_en": "House of Aviz",
+  "kind": [
+   "Q164950"
+  ],
+  "to": 1580,
+  "rulers_found": 10
+ },
+ {
+  "id": "Q2937731",
+  "en": "Capet family",
+  "ar": "أسرة كابيه",
+  "fr": "Capétiens directs",
+  "desc": "family",
+  "sitelinks": 19,
+  "wiki_en": "House of Capet",
+  "kind": [
+   "Q13417114",
+   "Q164950"
+  ],
+  "rulers_found": 1
+ },
+ {
+  "id": "Q4292856",
+  "en": "Midrarid dynasty",
+  "ar": "بنو مدرار",
+  "fr": "Émirat de Sijilmassa",
+  "zgh": "ⵜⴰⵎⵍⵉⵍⵜ ⵏ ⴰⵢⵜ ⵓⵎⴷⵔⴰⵔ",
+  "desc": "family",
+  "sitelinks": 13,
+  "wiki_en": "Midrarid dynasty",
+  "kind": [
+   "Q164950"
+  ],
+  "capital": [
+   "Sijilmasa"
+  ],
+  "rulers_found": 6
+ },
+ {
+  "id": "Q25507380",
+  "sitelinks": 1,
+  "kind": [
+   "Q133311"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q4702384",
+  "en": "Al-Fassi Family",
+  "ar": "عائلة الفاسي",
+  "desc": "family",
+  "sitelinks": 1,
+  "kind": [
+   "Q8436"
+  ],
+  "rulers_found": 2
+ },
+ {
+  "id": "Q27958063",
+  "en": "Pallache family",
+  "fr": "famille de Palacios",
+  "desc": "Sephardic family from Spain",
+  "sitelinks": 2,
+  "wiki_en": "Pallache family",
+  "kind": [
+   "Q8436"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q107737518",
+  "sitelinks": 1,
+  "kind": [
+   "Q8436"
+  ],
+  "rulers_found": 2
+ },
+ {
+  "id": "Q113835691",
+  "fr": "famille Ababou",
+  "sitelinks": 1,
+  "kind": [
+   "Q8436"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q121785134",
+  "en": "Bouzidi",
+  "fr": "Bouzidi",
+  "desc": "family",
+  "sitelinks": 1,
+  "kind": [
+   "Q8436"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q137368783",
+  "en": "Toledano family",
+  "desc": "dynasty of Rabbis and Dayans in Morocco, especially in Meknes, starting in the 15th century",
+  "sitelinks": 1,
+  "kind": [
+   "Q8436"
+  ],
+  "rulers_found": 0
+ },
+ {
+  "id": "Q560837",
+  "en": "House of Scarpone",
+  "fr": "maison de Scarpone",
+  "desc": "Lotharingian noble family",
+  "sitelinks": 8,
+  "kind": [
+   "Q13417114"
+  ],
+  "rulers_found": 7
+ },
+ {
+  "id": "Q681714",
+  "en": "House of Pourtalès",
+  "fr": "Maison de Pourtalès",
+  "desc": "French-German noble family",
+  "sitelinks": 7,
+  "wiki_en": "Pourtalès family",
+  "kind": [
+   "Q13417114"
+  ],
+  "rulers_found": 2
+ },
+ {
+  "id": "Q1989998",
+  "en": "Gagarin family",
+  "fr": "famille Gagarine",
+  "desc": "princely family of Russia",
+  "sitelinks": 9,
+  "wiki_en": "Gagarin family",
+  "kind": [
+   "Q13417114"
+  ],
+  "rulers_found": 2
+ },
+ {
+  "id": "Q3065444",
+  "en": "Pozzo di Borgo",
+  "fr": "famille Pozzo di Borgo",
+  "sitelinks": 5,
+  "kind": [
+   "Q101352",
+   "Q13417114"
+  ],
+  "rulers_found": 1
+ },
+ {
+  "id": "Q18745176",
+  "en": "House of Urvoy",
+  "fr": "famille Urvoy",
+  "desc": "family",
+  "sitelinks": 1,
+  "kind": [
+   "Q13417114"
+  ],
+  "rulers_found": 1
+ },
+ {
+  "id": "Q107336462",
+  "en": "Galouzeau de Villepin family",
+  "fr": "famille Galouzeau de Villepin",
+  "sitelinks": 2,
+  "wiki_en": "Galouzeau de Villepin family",
+  "kind": [
+   "Q8436"
+  ],
+  "rulers_found": 3
+ },
+ {
+  "id": "Q109024487",
+  "fr": "famille de Castelbajac",
+  "sitelinks": 2,
+  "kind": [
+   "Q8436"
+  ],
+  "rulers_found": 1
+ }
+]

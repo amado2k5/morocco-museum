@@ -15,7 +15,7 @@ API = "https://commons.wikimedia.org/w/api.php"
 L = RateLimiter(1)
 # Founder approved naming the museum to Wikimedia (23 Dec 2026); used for Wikimedia requests only.
 WM_UA = "islam-museum-groundwork/1.0 (https://islam.museum; open-access research archive) python-urllib"
-OK = re.compile(r"^(cc0|cc-?zero|public domain|pd\b|pd-|no restrictions|cc by(-sa)? ?[0-9.]*( [a-z]+)?$|cc-by(-sa)?-[0-9.]+)", re.I)
+OK = re.compile(r"^(cc0|cc-?zero|public domain|pd\b|pd-|no restrictions|cc by(-sa)? ?[0-9.]*( [a-z]+)?$|cc-by(-sa)?-[0-9.]+|licence ouverte|etalab)", re.I)   # Licence Ouverte (Etalab 1.0/2.0): reuse with attribution, like CC BY
 BAD = re.compile(r"\b(nc|nd|non-?commercial|no ?derivs?|fair use)\b", re.I)
 
 

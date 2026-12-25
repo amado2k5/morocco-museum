@@ -1,0 +1,775 @@
+{
+ "note": "Round 2 of the Internet Archive list for morocco.islam.museum: new items only, none repeats an identifier of morocco-books.json. Built from Gemini's target lists sources-raw/gemini-1-arabic-chronicles.jsonl and gemini-2-colonial-official.jsonl; every item was checked against the IA metadata API on 2026-12-25 (see sources-raw/gemini-1-2-resolution.md). Status vocabulary as in morocco-books.json: 'pd' = published before 1931 according to the IA metadata (its date field, or a date stated in the title; for manuscripts, the copy's date); 'morocco-pd' = public domain in Morocco by the author's death (Law 2-00 as amended by Law 34-05), US status not checked; 'read-only' = 1931 or later edition, or edition not identified: read and cite, never republish. Revue africaine: only the volumes whose general index (fr301afrique107) lists an article on Morocco. Run: python3 scripts/books.py morocco-r2 Hesperis 1931-1959: one IA item per year, read-only (the same volumes are also on hesperis-tamuda.com, see the resolution file).",
+ "items": [
+  [
+   "5-1865",
+   "Ibn Khaldun, Kitab al-'Ibar wa-diwan al-mubtada' wa-l-khabar, Bulaq printing (IA date and file names: 1865), vols. 2-6 only (vols. 1 and 7 already held); colour scan",
+   "pd",
+   "ar",
+   "العجم [2-6] - مطبعة"
+  ],
+  [
+   "historyofalmohad00abda",
+   "'Abd al-Wahid al-Marrakushi, al-Mu'jib fi talkhis akhbar al-Maghrib (The history of the Almohades), ed. R. Dozy, 2nd edition, Leiden: Brill (1881); distinct edition from the 1847 first edition already held",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-155545",
+   "al-Maqqari, Nafh al-tib min ghusn al-Andalus al-ratib, Bulaq, al-Matba'a al-Miriyya, one volume (catalogue title 'al-juz' al-awwal [-al-thalith]'; IA date [185-])",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-084632",
+   "al-Maqqari, Nafh al-tib, Bulaq, al-Matba'a al-Miriyya, another volume of the same printing (volume number to be read from the title page; IA date [185-])",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-150224",
+   "al-Maqqari, Nafh al-tib, Bulaq, al-Matba'a al-Miriyya, another volume of the same printing (IA date [185-])",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-134740",
+   "al-Nasiri al-Salawi (d. 1897), Kitab al-Istiqsa li-akhbar duwal al-Maghrib al-Aqsa, vol. 1 (IA date '19--]'; probably the Cairo 1312 printing, to be confirmed from the title page)",
+   "morocco-pd",
+   "ar"
+  ],
+  [
+   "MS.ARA.1943",
+   "al-Wansharisi, al-Mi'yar al-mu'rib wa-l-jami' al-mughrib 'an fatawa ahl Ifriqiya wa-l-Andalus wa-l-Maghrib, manuscript, BULAC MS.ARA.1943 (partial; tome 2 dated 1200/1786; IA date 1790; BULAC: Domaine public)",
+   "pd",
+   "ar"
+  ],
+  [
+   "BULAC.RES.MON.8.7199",
+   "Muhammad al-Mahdi al-Fasi, Kitab Mumti' al-asma' fi dhikr al-Jazuli wa-l-Tabba' wa-ma la-huma min al-atba' (1896 printing; BULAC: Domaine public)",
+   "pd",
+   "ar"
+  ],
+  [
+   "BULAC.RES.MON.8.6212",
+   "Sariyyat al-haqq wa-l-intisar wa-l-dhabb 'an awliya' Allah al-akhyar (1901 printing; BULAC: Domaine public)",
+   "pd",
+   "ar"
+  ],
+  [
+   "BIULO.AF.II.177",
+   "al-Dhakhira al-saniyya (history of the Marinid dynasty), 1921 printing (BULAC: Domaine public)",
+   "pd",
+   "ar"
+  ],
+  [
+   "MS_051_1",
+   "Abu Salim al-'Ayyashi, al-Rihla al-'Ayyashiyya (Ma' al-mawa'id), manuscript, MMSH MS 051 (IA date 1601/1700; Domaine public)",
+   "pd",
+   "ar"
+  ],
+  [
+   "MS.ARA.410",
+   "Tuhfat al-ikhwan bi-ba'd manaqib shurafa' Wazzan, manuscript, BULAC MS.ARA.410 (Domaine public; date not given)",
+   "pd",
+   "ar"
+  ],
+  [
+   "Alisti9saNasiry0",
+   "al-Nasiri, Kitab al-Istiqsa, Casablanca: Dar al-Kitab, 1954-56, 9 vols., edited by the author's sons (the standard Moroccan edition; IA date blank)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "slwt-anfs-1",
+   "Muhammad b. Ja'far al-Kattani, Salwat al-anfas wa-muhadathat al-akyas, Dar al-Thaqafa edition of 2004 (IA date blank)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "SalwatAlAnfas_797",
+   "al-Kattani, Salwat al-anfas, edition not identified (IA date blank; OCR poor)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "AAlexandrina-142331",
+   "al-Maqqari, Azhar al-riyad fi akhbar 'Iyad, Cairo, 1939-42",
+   "read-only",
+   "ar"
+  ],
+  [
+   "Neilu_AlIbtihaj_Bi_Tatriz_Dibaj",
+   "Ahmad Baba al-Tinbukti, Nayl al-ibtihaj bi-tatriz al-Dibaj, Tripoli edition of 1989 (IA date blank)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "NeilIbtihajTinbukti",
+   "Ahmad Baba al-Tinbukti, Nayl al-ibtihaj, edition not identified (IA date blank)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "AAlexandrina-142241",
+   "Ibn Farhun, al-Dibaj al-mudhahhab fi ma'rifat a'yan 'ulama' al-madhhab, Cairo: Matba'at al-Ma'ahid, 1932 (Ahmad Baba's Nayl al-ibtihaj printed in the margin, to be confirmed)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "red122-ch_live_20171014_1832",
+   "Ibn al-Qadi al-Miknasi, Jadhwat al-iqtibas fi dhikr man halla min al-a'lam madinat Fas, edition not identified (uploaded 2017)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "safwa_202409",
+   "al-Ifrani, Safwat man intashar min akhbar sulaha' al-qarn al-hadi 'ashar, modern edition (ed. 'Abd al-Majid Khayali; IA date blank)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "j-3-khms-1",
+   "Muhammad b. Ahmad al-Kansusi, al-Jaysh al-'aramram al-khumasi fi dawlat awlad mawlana 'Ali al-Sijilmasi, Marrakesh edition, ed. Ahmad b. Yusuf al-Kansusi (undated, modern)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "03-89798_202511",
+   "Ibn Zaydan, Ithaf a'lam al-nas bi-jamal akhbar hadirat Miknas, edition not identified (IA date blank)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "p.d.f-5155-2",
+   "Ibn Sahib al-Salat, al-Mann bi-l-imama, ed. 'Abd al-Hadi al-Tazi (modern edition; IA date blank)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "Attachawof_866",
+   "Ibn al-Zayyat al-Tadili, al-Tashawwuf ila rijal al-tasawwuf wa-akhbar Abi l-'Abbas al-Sabti, modern edition (IA date blank)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "ar117myst13",
+   "Ibn al-Zayyat al-Tadili, al-Tashawwuf ila rijal al-tasawwuf, another modern copy (IA date blank)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "al-musnad-by-ibn-marzuq-al-tilimsani.",
+   "Ibn Marzuq, al-Musnad al-sahih al-hasan fi ma'athir wa-mahasin mawlana Abi l-Hasan, ed. Maria Jesus Viguera (1981)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "rawdolkirtas",
+   "Ibn Abi Zar', al-Anis al-mutrib bi-rawd al-qirtas, Rabat: Dar al-Mansur, 1972 (not the Fez lithograph)",
+   "read-only",
+   "ar"
+  ],
+  [
+   "Hesperis",
+   "Hesperis, vols. 10 and 11 (1930) only, from the IA bundle of 44 Hesperis PDFs (vols. 1-9 already held; 1931 onward in copyright)",
+   "pd",
+   "fr",
+   "Hesperis1[01]-1930"
+  ],
+  [
+   "ArchivesBerbres1917Vol2Fasc03",
+   "Archives berberes, vol. 2 fasc. 3 (1917, date in title)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ArchivesBerbres1917Vol2Fasc04",
+   "Archives berberes, vol. 2 fasc. 4 (1917)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ArchivesBerbres1918Vol3Fasc01",
+   "Archives berberes, vol. 3 fasc. 1 (1918)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ArchivesBerbres1918Vol3Fasc02",
+   "Archives berberes, vol. 3 fasc. 2 (1918)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ArchivesBerbres1918Vol3Fasc03",
+   "Archives berberes, vol. 3 fasc. 3 (1918)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BulletinIHEM11920",
+   "Bulletin de l'Institut des hautes etudes marocaines, no. 1 (December 1920, date in title)",
+   "pd",
+   "fr"
+  ],
+  [
+   "actesdu6congrs00raba",
+   "Actes du 6e Congres de l'Institut des hautes etudes marocaines, Rabat, 10-12 avril 1928 (1928)",
+   "pd",
+   "fr"
+  ],
+  [
+   "n5revuedumondemu02miss",
+   "Revue du monde musulman (Mission scientifique du Maroc), v.2 no.5 (IA date 1907; the review ran 1906-1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "n7revuedumondemu02miss",
+   "Revue du monde musulman (Mission scientifique du Maroc), v.2 no.7 (IA date 1907; the review ran 1906-1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "n1revuedumondemu04miss",
+   "Revue du monde musulman (Mission scientifique du Maroc), v.4 no.1 (IA date 1907; the review ran 1906-1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "n4revuedumondemu04miss",
+   "Revue du monde musulman (Mission scientifique du Maroc), v.4 no.4 (IA date 1907; the review ran 1906-1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "n6revuedumondemu08miss",
+   "Revue du monde musulman (Mission scientifique du Maroc), v.8 no.6 (IA date 1907; the review ran 1906-1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "n10revuedumondemu09miss",
+   "Revue du monde musulman (Mission scientifique du Maroc), v.9 no.10 (IA date 1907; the review ran 1906-1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "n4revuedumondemu10miss",
+   "Revue du monde musulman (Mission scientifique du Maroc), v.10 no.4 (IA date 1907; the review ran 1906-1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "n5revuedumondemu11miss",
+   "Revue du monde musulman (Mission scientifique du Maroc), v.11 no.5 (IA date 1907; the review ran 1906-1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "n6revuedumondemu11miss",
+   "Revue du monde musulman (Mission scientifique du Maroc), v.11 no.6 (IA date 1907; the review ran 1906-1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique01",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 1 (1856, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique02",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 2 (1857, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique03",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 3 (1858, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique04",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 4 (1860, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique05",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 5 (1861, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique06",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 6 (1862, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique07",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 7 (1863, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique09",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 9 (1865, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique10",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 10 (1866, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique16",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 16 (1872, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique17",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 17 (1873, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique21",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 21 (1877, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique38",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 38 (1894, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique44",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 44 (1900, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique45",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 45 (1901, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique46",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 46 (1902, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique47",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 47 (1903, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique48",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 48 (1904, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique52",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 52 (1908, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique53",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 53 (1909, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique54",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 54 (1910, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique55",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 55 (1911, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique57",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 57 (1913, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique58",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 58 (1914, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique59",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 59 (1918, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique60",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 60 (1919, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique61",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 61 (1920, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique62",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 62 (1921, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique63",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 63 (1922, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique64",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 64 (1923, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique65",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 65 (1924, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique68",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 68 (1927, date in IA title); has articles on Morocco per the general index",
+   "pd",
+   "fr"
+  ],
+  [
+   "fr301afrique72",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 72 (1931, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique75",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 75 (1934, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique76",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 76 (1935, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique79",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 79 (1936, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique80",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 80 (1937, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique81",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 81 (1937, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique84",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 84 (1940, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique86",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 86 (1942, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique88",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 88 (1944, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique91",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 91 (1947, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique92",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 92 (1948, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique93",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 93 (1949, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique94",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 94 (1950, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique95",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 95 (1951, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique96",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 96 (1952, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique98",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 98 (1954, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique99",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 99 (1955, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique100",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 100 (1956, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique101",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 101 (1957, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique103",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 103 (1959, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique106",
+   "Revue africaine (Societe historique algerienne, Algiers), vol. 106 (1962, date in IA title); has articles on Morocco per the general index",
+   "read-only",
+   "fr"
+  ],
+  [
+   "fr301afrique107",
+   "Revue africaine, Sommaire des 106 volumes (general table of contents, vols. 1-106, 1856-1962; IA date blank)",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1931",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1931 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1932",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1932 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1933",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1933 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1934",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1934 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1935",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1935 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1936",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1936 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1937",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1937 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1938",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1938 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1939",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1939 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1940",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1940 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1941",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1941 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1942",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1942 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1943",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1943 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1944",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1944 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1945",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1945 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1946",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1946 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1947",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1947 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1948",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1948 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1949",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1949 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1950",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1950 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1951",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1951 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1952",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1952 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1953",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1953 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1954",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1954 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1955",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1955 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1956",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1956 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1957",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1957 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1958",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1958 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1959",
+   "Hesperis (from 1960 Hesperis-Tamuda), annual volume 1959 (year in IA title); in copyright: read and cite",
+   "read-only",
+   "fr"
+  ]
+ ]
+}

@@ -1,0 +1,3304 @@
+[
+ {
+  "id": "Q3296813",
+  "en": "Hayy ibn Yaqdhan",
+  "ar": "حي بن يقظان",
+  "fr": "Hayy ibn Yaqdhan",
+  "desc": "novel by Ibn Tufail",
+  "sitelinks": 23,
+  "wiki_en": "Hayy ibn Yaqdhan",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q1030940",
+  "en": "The Book of Healing",
+  "ar": "كتاب الشفاء",
+  "fr": "Livre de la guérison",
+  "desc": "book by Avicenna",
+  "sitelinks": 22,
+  "wiki_en": "The Book of Healing",
+  "kind": [
+   "Q47461344",
+   "Q17537576"
+  ]
+ },
+ {
+  "id": "Q5210139",
+  "en": "Dala'il al-Khayrat",
+  "ar": "دلائل الخيرات",
+  "desc": "book on collection of Islamic prayers and praises to Muhammad",
+  "sitelinks": 12,
+  "wiki_en": "Dala'il al-Khayrat",
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q60797163",
+  "en": "The Rihla",
+  "ar": "تحفة النظار في غرائب الأمصار وعجائب الأسفار",
+  "fr": "Le Rihla",
+  "desc": "travelogue written by Ibn Battuta",
+  "sitelinks": 11,
+  "wiki_en": "The Travels of Ibn Battuta",
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q4120006",
+  "en": "al-Shifa",
+  "ar": "الشفا بتعريف حقوق المصطفى",
+  "fr": "Ach-Chifa",
+  "desc": "book by Qadi Ayyad",
+  "sitelinks": 10,
+  "wiki_en": "Al-Shifa bi Ta'rif Huquq al-Mustafa",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3225152",
+  "en": "For Bread Alone",
+  "ar": "الخبز الحافي",
+  "fr": "Le Pain nu",
+  "zgh": "ⴰⵖⵔⵓⵎ ⴰⴱⴰⵣⵉⵏ",
+  "desc": "book by Mohamed Choukri",
+  "sitelinks": 9,
+  "wiki_en": "For Bread Alone",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q18205780",
+  "en": "Description of Africa",
+  "ar": "وصف إفريقيا",
+  "fr": "Description de l'Afrique",
+  "desc": "1550 geographical work by Leo Africanus",
+  "sitelinks": 8,
+  "wiki_en": "Description of Africa (1550 book)",
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q2086869",
+  "en": "This Blinding Absence of Light",
+  "ar": "تلك العتمة الباهرة",
+  "fr": "Cette aveuglante absence de lumière",
+  "desc": "novel by Tahar Ben Jelloun",
+  "sitelinks": 7,
+  "wiki_en": "This Blinding Absence of Light",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q2829223",
+  "en": "Al Istiqsa Li Khbari Duwali Al Maghribi Al Aqsa",
+  "ar": "الاستقصا لأخبار دول المغرب الأقصى",
+  "fr": "Al-Istiqsa",
+  "desc": "History book about Morocco",
+  "sitelinks": 6,
+  "wiki_en": "Al-Istiqsa",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3824594",
+  "en": "Dreams of Trespass",
+  "ar": "نساء على أجنحة الحلم",
+  "desc": "1994 novel written by Fatima Mernissi",
+  "sitelinks": 6,
+  "wiki_en": "Dreams of Trespass",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3420447",
+  "en": "Rawd al-Qirtas",
+  "ar": "روض القرطاس",
+  "fr": "Rawd al-Qirtas",
+  "desc": "maghreb history book",
+  "sitelinks": 6,
+  "wiki_en": "Rawd al-Qirtas",
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q3203006",
+  "en": "The Sand Child",
+  "ar": "طفل الرمال",
+  "fr": "L'Enfant de sable",
+  "desc": "1985 novel by Tahar Ben Jelloun",
+  "sitelinks": 5,
+  "wiki_en": "The Sand Child",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3206857",
+  "en": "La Boîte à merveilles",
+  "ar": "صندوق العجائب",
+  "fr": "La Boîte à merveilles",
+  "desc": "1954 novel by Ahmed Sefrioui",
+  "sitelinks": 5,
+  "wiki_en": "La Boîte à merveilles",
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q3795453",
+  "en": "Racism Explained to My Daughter",
+  "fr": "Le Racisme expliqué à ma fille",
+  "desc": "novel by Tahar Ben Jelloun",
+  "sitelinks": 5,
+  "wiki_en": "Racism Explained to My Daughter",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q7764344",
+  "en": "The Simple Past",
+  "ar": "الماضي البسيط",
+  "fr": "Le Passé simple",
+  "desc": "novel by Driss Chraïbi",
+  "sitelinks": 4,
+  "wiki_en": "The Simple Past",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3294833",
+  "ar": "مراكش والمامونية",
+  "fr": "Marrakech et la Mamounia",
+  "desc": "1994 novel by Khireddine Mourad",
+  "sitelinks": 3,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12205618",
+  "ar": "جغرافية الباز الاشهب",
+  "sitelinks": 3,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q16544903",
+  "en": "Catalogue des Plantes du Maroc",
+  "sitelinks": 3,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q17007752",
+  "en": "Language Attitudes Among Arabic-French Bilinguals in Morocco",
+  "ar": "المواقف اللغوية بين ثنائي اللغة العربية والفرنسية في المغرب",
+  "desc": "1983 book by Abdelâli Bentahila",
+  "sitelinks": 3,
+  "wiki_en": "Language Attitudes Among Arabic-French Bilinguals in Morocco",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q22930628",
+  "ar": "رجوع إلى الطفولة",
+  "sitelinks": 3,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q86724228",
+  "ar": "الحقيقة تخرج من فم الحصان",
+  "fr": "La vérité sort de la bouche du cheval",
+  "sitelinks": 3,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135579383",
+  "en": "Bosnian Days",
+  "ar": "أيام بوسنية",
+  "fr": "Jours bosniens",
+  "sitelinks": 3,
+  "wiki_en": "Bosnian Days",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12405897",
+  "en": "D'ror Yikra",
+  "fr": "D'ror Yikra",
+  "desc": "900s Jewish poem by Dunash ben Labrat",
+  "sitelinks": 3,
+  "wiki_en": "D'ror Yikra",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q16385345",
+  "en": "Count Julian",
+  "fr": "Don Julian",
+  "desc": "1970 novel by Juan Goytisolo",
+  "sitelinks": 3,
+  "wiki_en": "Count Julian (novel)",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3211269",
+  "en": "The Sacred Night",
+  "ar": "الليلة المقدسة",
+  "fr": "La Nuit sacrée",
+  "desc": "1987 novel by Tahar Ben Jelloun",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3227588",
+  "ar": "الشطار (زمن الأخطاء)",
+  "fr": "Le Temps des erreurs",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q6008999",
+  "en": "In Ilanah Ortar Nights",
+  "desc": "book by Tahir Shah",
+  "sitelinks": 2,
+  "wiki_en": "In Arabian Nights",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q6727899",
+  "en": "The Internal Market",
+  "ar": "السوق الداخلي",
+  "desc": "1997 biographical novel by Muhammad Shukri",
+  "sitelinks": 2,
+  "wiki_en": "The Internal Market (novel)",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q7720994",
+  "en": "The Caliph's House",
+  "desc": "book by Tahir Shah",
+  "sitelinks": 2,
+  "wiki_en": "The Caliph's House",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q7766680",
+  "en": "The Stories of the Sahara",
+  "desc": "autobiographical work of the Taiwanese writer Sanmao",
+  "sitelinks": 2,
+  "wiki_en": "Stories of the Sahara",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12184916",
+  "ar": "الترجمانة الكبرى",
+  "desc": "book by Abu al-Qasim al-Zayyani",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12191547",
+  "en": "The Arch and the Butterfly",
+  "ar": "القوس والفراشة",
+  "fr": "L'Arc et le Papillon",
+  "desc": "2010 novel by Mohammed Achaari",
+  "sitelinks": 2,
+  "wiki_en": "The Arch and the Butterfly",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12194092",
+  "en": "The Morisco",
+  "ar": "الموريسكي",
+  "desc": "2011 novel by Hassan Aourid",
+  "sitelinks": 2,
+  "wiki_en": "The Morisco (novel)",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12209805",
+  "en": "Adjacent Lives",
+  "ar": "حيوات متجاورة",
+  "desc": "novel by Mohammed Berrada",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q16122046",
+  "en": "Snowball (Novel)",
+  "ar": "كرة الثلج",
+  "desc": "novel",
+  "sitelinks": 2,
+  "wiki_en": "Snowball (novel)",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q16844678",
+  "en": "Hope and Other Dangerous Pursuits",
+  "ar": "الأمل والمطاردات الخطرة الأخرى (كتاب)",
+  "desc": "2005 novel by Laila Lalami",
+  "sitelinks": 2,
+  "wiki_en": "Hope and Other Dangerous Pursuits",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q17277275",
+  "en": "L'ablation",
+  "ar": "الاستئصال",
+  "fr": "L'Ablation",
+  "desc": "2014 novel by Tahar Ben Jelloun",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q20421870",
+  "ar": "الألم",
+  "desc": "book by Laarbi Batma",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q22928783",
+  "ar": "دموع الغولة",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q24929918",
+  "ar": "يوم الملك",
+  "fr": "Le Jour du roi",
+  "desc": "2010 novel by Abdellah Taïa",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q28494441",
+  "ar": "سنة بين الفرنسيين",
+  "fr": "Une année chez les Français",
+  "desc": "2010 novel by Fouad Laroui",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q28717159",
+  "ar": "بعيدا من الضوضاء، قريبا من السكات",
+  "desc": "2014 novel by Mohammed Berrada",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q28717179",
+  "ar": "هذا الأندلسي",
+  "desc": "novel by Bensalem Himmich",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q101427312",
+  "en": "Eastern Wind",
+  "ar": "ريح الشركي (رواية)",
+  "desc": "2017 novel by Mohsine Loukili",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q106282793",
+  "en": "Notes of a Moroccan Infidel",
+  "ar": "مذكرات كافر مغربي",
+  "fr": "Mémoires d'un Apostat",
+  "desc": "autobiographical book by Hicham Nostik",
+  "sitelinks": 2,
+  "wiki_en": "Notes of a Moroccan Infidel",
+  "kind": [
+   "Q7725634",
+   "Q3056541"
+  ]
+ },
+ {
+  "id": "Q106602409",
+  "en": "In the language of wishes",
+  "ar": "بلغة الأمنية",
+  "desc": "book that tells about scholars from various Moroccan cities who lived in Ceuta during the Marinid era",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q110392391",
+  "ar": "مجمل تاريخ المغرب",
+  "desc": "Book by Abdellah Laroui",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634",
+   "Q1517777"
+  ]
+ },
+ {
+  "id": "Q111929224",
+  "en": "The Theocrat",
+  "ar": "مجنون الحكم",
+  "desc": "novel by Bensalem Himmich",
+  "sitelinks": 2,
+  "wiki_en": "The Theocrat",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q112550138",
+  "en": "The woman and the Rose",
+  "ar": "المرأة والوردة (رواية)",
+  "desc": "1972 novel by Mohamed Zafzaf",
+  "sitelinks": 2,
+  "wiki_en": "The Woman and the Rose",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q113129237",
+  "en": "Al-Kāfirūn",
+  "ar": "الكافرون (رواية)",
+  "desc": "Moroccan novel",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q113669362",
+  "en": "Biography of a Donkey",
+  "ar": "سيرة حمار",
+  "desc": "2014 novel by the Moroccan writer Hassan Aourid",
+  "sitelinks": 2,
+  "wiki_en": "Biography of a Donkey",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q115907986",
+  "en": "Plural Maghreb",
+  "ar": "المغرب المتعدد",
+  "fr": "Maghreb pluriel",
+  "desc": "collection of essays by Abdelkebir Khatibi published 1983",
+  "sitelinks": 2,
+  "wiki_en": "Plural Maghreb",
+  "kind": [
+   "Q47461344",
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q123083448",
+  "en": "al-Siyāsah al-lughawīyah fī al-bilād al-ʻArabīyah",
+  "ar": "السياسة اللغوية في البلاد العربية",
+  "desc": "2013 book by Abdelkader Fassi Fehri",
+  "sitelinks": 2,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q123365492",
+  "en": "Arabic Literary Thought",
+  "ar": "الفكر الأدبي العربي: البنيات والأنساق",
+  "fr": "Pensée littéraire arabe",
+  "desc": "2014 book by Said Yaktine",
+  "sitelinks": 2,
+  "wiki_en": "Arabic Literary Thought: Structures and Systems",
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q131412739",
+  "ar": "الحب في البلدان الاسلامية",
+  "fr": "L'Amour Dans les Pays Musulmans",
+  "sitelinks": 2,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131439138",
+  "ar": "جارات أبي موسى",
+  "sitelinks": 2,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3202334",
+  "ar": "جيش الإنقاذ (رواية)",
+  "fr": "L'Armée du salut",
+  "desc": "novel by Abdellah Taïa",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3232189",
+  "fr": "Les Dunes vives",
+  "desc": "1998 novel by Khireddine Mourad",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q3844153",
+  "ar": "الحضارة أمي (رواية)",
+  "fr": "La Civilisation, ma Mère!...",
+  "desc": "1972 novel by Driss Chraïbi",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12179173",
+  "ar": "أخاديد الأسوار",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12183577",
+  "ar": "الأمازيغ عرب عاربة",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12187259",
+  "ar": "الدراما اللغوية المغربية",
+  "desc": "book by Fouad Laroui",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12193198",
+  "ar": "المشروع النهضوي العربي",
+  "sitelinks": 1,
+  "kind": [
+   "Q170584",
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12195099",
+  "ar": "امرأة النسيان",
+  "desc": "novel by Mohammed Berrada",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12218465",
+  "en": "Shuthur Wanafahat",
+  "ar": "شذور ونفحات",
+  "desc": "Poetry collection by Muḥammad Khabbāz",
+  "sitelinks": 1,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q12228684",
+  "en": "ʻIndamā qatl al-banafsaj",
+  "ar": "عندما قتل البنفسج",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12229716",
+  "en": "Temptation of the White Blackbird",
+  "ar": "غواية الشحرور الأبيض",
+  "desc": "book by Mohamed Choukri",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12237272",
+  "en": "The forgetting game",
+  "ar": "لعبة النسيان",
+  "desc": "novel by Mohammed Berrada",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12244027",
+  "en": "Dictionary of Moroccan Publications",
+  "ar": "معجم المطبوعات المغربية",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634",
+   "Q23622"
+  ]
+ },
+ {
+  "id": "Q16121568",
+  "ar": "الدار البيضاء - جنيف: الرحلة رقم 8J540",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q17274018",
+  "en": "The Value of Values",
+  "ar": "قيمة القيم",
+  "fr": "Valeur des valeurs",
+  "desc": "book by Mahdi Elmandjra",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q19416476",
+  "en": "Apuntes para la historia de Marruecos",
+  "fr": "Apuntes para la historia de Marruecos",
+  "desc": "edition",
+  "sitelinks": 1,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q20406253",
+  "ar": "الرحيل",
+  "desc": "book by Laarbi Batma",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q22688550",
+  "ar": "صفحات من ملحمة جيش التحرير بالجنوب المغربي",
+  "desc": "book by Mohamed Bensaid Aït Idder",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q22929080",
+  "ar": "تغريبة العبدي المشهور بولد الحمرية",
+  "fr": "Taghriba d'El Abdi, alias Ould Lhamria",
+  "desc": "2013 novel by Abdelrahim Lahbibi",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q22929107",
+  "en": "A Rare Blue Bird Flies with Me",
+  "ar": "طائر أزرق نادر يحلق معي",
+  "desc": "2013 novel by Youssef Fadel",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q22929303",
+  "ar": "معذبتي",
+  "desc": "novel by Bensalem Himmich",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q22929592",
+  "en": "Willow Pass",
+  "ar": "ممر الصفصاف",
+  "desc": "novel by Ahmed al-Madini",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q22930212",
+  "ar": "نوميديا",
+  "desc": "novel by Ṭāriq Bakārī",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q23048422",
+  "ar": "إبعاد الغمم عن إيقاظ الهمم في شرح الحكم",
+  "desc": "book by Ahmad ibn Ajiba",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q23048567",
+  "ar": "التصوف الشرعي الذي يجهله كثير من مدعيه ومنتقديه",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q28716831",
+  "ar": "هوت ماروك",
+  "desc": "novel by Yāsīn ʿAdnān",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q28717154",
+  "ar": "موسم صيد الزنجور",
+  "desc": "novel by Ismail Ghazali",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q28717181",
+  "ar": "كتيبة الخراب",
+  "desc": "2007 novel by Abdelkrim Jouiti",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q28742862",
+  "ar": "رسائل زمن العاصفة",
+  "desc": "2015 novel",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q48976845",
+  "en": "Las inocentes oquedades de Tetuán",
+  "desc": "2010 novel by Mohamed Bouissef Rekab",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q54864101",
+  "ar": "أحاديث في ما جرى",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q55635634",
+  "en": "The Winding Stair",
+  "desc": "1923 novel by A. E. W. Mason",
+  "sitelinks": 1,
+  "wiki_en": "The Winding Stair (novel)",
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q60576572",
+  "ar": "الريح الشتوية",
+  "desc": "novel by Mubarak Rabi",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q72460120",
+  "ar": "ربيع قرطبة",
+  "fr": "Printemps de Cordoue",
+  "desc": "2017 short story by Hassan Aourid",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q79354161",
+  "ar": "رباط المتنبي",
+  "desc": "novel by Hassan Aourid",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q107400936",
+  "en": "The Secrets of Folder 42",
+  "ar": "الملف 42",
+  "desc": "2020 novel by Abdelmajid Sebbata",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q112659786",
+  "en": "Graves Under Water",
+  "ar": "قبور في الماء (رواية)",
+  "desc": "novel by Mohamed Zafzaf",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q113470412",
+  "desc": "2019 novel by Abdellah Lahsaini",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q122746910",
+  "ar": "شجيرة حناء وقمر",
+  "desc": "1998 novel by Ahmed Toufiq",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q122777449",
+  "ar": "رواء مكة",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q122979624",
+  "ar": "تاريخ الأوبئة والمجاعات بالمغرب في القرنين الثامن عشر والتاسع عشر",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q123046377",
+  "en": "Nashʼat al-fikr al-siyāsī al-Islāmī wa-taṭawwurh",
+  "ar": "نشأة الفكر السياسي الإسلامي وتطوره",
+  "desc": "2015 book by Mhamed Jabroun",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q123048409",
+  "en": "A Moroccan in Palestine",
+  "ar": "مغربي في فلسطين: أشواق الرحلة المغربية",
+  "desc": "2020 book by Ahmed al-Madini",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q123075035",
+  "en": "Lughat al-ummah wa-lughat al-umm",
+  "ar": "لغة الأمة ولغة الأم",
+  "desc": "2013 book by Abdelali Oudrhiri",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q123137391",
+  "en": "Humans, Urbanization and Language: The Decline of Patterns in the Arab City",
+  "ar": "الإنسان والعمران واللسان: رسالة في تدهور الأنساق في المدينة العربية",
+  "desc": "2020 book by Driss Makboul",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q123167038",
+  "en": "Digital Data Ecosystem",
+  "ar": "بيئة المعطيات الرقمية",
+  "fr": "Ecosystème des données numériques",
+  "desc": "2021 book by Yahya El Yahyaoui",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q123400584",
+  "ar": "الناجون",
+  "desc": "2012 novel by Zohra Ramij",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q123458361",
+  "en": "Education missions in Morocco and Japan",
+  "ar": "البعثات التعليمية في اليابان والمغرب",
+  "fr": "Missions éducatives au Maroc et au Japon",
+  "desc": "2016 book by yahya Boulahya",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q124348387",
+  "en": "Marāyā al-qirā",
+  "ar": "مرايا القراءة",
+  "fr": "Marāyā al-qirā",
+  "desc": "2017 book by Khalid Balqasim",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q125497429",
+  "ar": "أوراق",
+  "desc": "1989 novel by Abdallah Laroui",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q131196300",
+  "ar": "قضايا في الفكر المعاصر",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q131214583",
+  "ar": "الديمقراطية وحقوق الإنسان",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q131259117",
+  "ar": "مسألة الهوية العروبة والإسلام والغرب (كتاب)",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q131278213",
+  "ar": "الغرفة السوداء",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q131290213",
+  "ar": "المسألة الثقافية في الوطن العربي",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q131302302",
+  "ar": "نحن والتراث (كتاب)",
+  "sitelinks": 1,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131453566",
+  "en": "The Memory of a King",
+  "ar": "ذاكرة ملك",
+  "desc": "autobiographical work by Hassan II",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q131590630",
+  "ar": "مفهوم الدولة (1981)",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q131755400",
+  "ar": "الإيديولوجيا العربية المعاصرة (1995)",
+  "sitelinks": 1,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131765671",
+  "ar": "العمل الديني و تجديد العقل",
+  "sitelinks": 1,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q135190940",
+  "ar": "كان و أخواتها (رواية)",
+  "desc": "رواية من تأليف عيد القادر الشاوي",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135224191",
+  "ar": "أبو العلاء المعري أو متاهات القول",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135264258",
+  "ar": "العين والإبرة دراسة في ألف ليلة وليلة",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135427385",
+  "ar": "أيها الرائي",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135449257",
+  "ar": "زهرة الجاهلية",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135454713",
+  "ar": "الحركات الاحتجاجية في المغرب ودينامية التغيير ضمن الاستمرارية",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135474743",
+  "ar": "تحفة الحادي المطرب في رفع نسب شرفاء المغرب",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q135484043",
+  "ar": "لن تتكلم لغتي",
+  "desc": "book by Abdelfattah Kilito",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135487780",
+  "ar": "جيل الظمأ",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135488595",
+  "ar": "الشيخ والمريد: النسق الثقافي للسلطة في المجتمعات العربية الحديثة",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135493746",
+  "ar": "من أجل رؤية تقدمية لبعض مشكلاتنا الفكرية والتربوية",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135496477",
+  "ar": "حبس قارة",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135503187",
+  "ar": "بركة النساء: الدين بصيغة المؤنث",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135523793",
+  "ar": "المجرى الثابت",
+  "fr": "Parcours immobile",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135552352",
+  "ar": "أكادير (رواية)",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135552483",
+  "ar": "الكلام و الخبر",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135832619",
+  "ar": "سلفي فرنسي في المغرب:",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135880410",
+  "ar": "المسافة والتحليل: في صياغة أنثروبولوجيا عربية",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135900593",
+  "ar": "المجتمع الصحراوي من عالم الخيمة إلى فضاء المدينة",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136031872",
+  "ar": "الميتافيزيقا العلم والإيديولوجيا",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136032479",
+  "ar": "جرحى الحياة",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136032540",
+  "ar": "Il était une fois un vieux couple heureux",
+  "fr": "Il était une fois un vieux couple heureux",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136086068",
+  "ar": "سبعة أبواب",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136089506",
+  "ar": "قوس قزم",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136089954",
+  "ar": "صراع المذهب والعقيدة في القرآن",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136091394",
+  "ar": "زمن الذلّقراطية",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136092833",
+  "ar": "من الكائن إلى الشخص",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136092844",
+  "ar": "زمن الخوف (رواية)",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136092854",
+  "ar": "نصيحة أهل الإسلام بما يدفع عنهم داء الكفرة اللئام",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136093079",
+  "ar": "عولمة العولمة",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136094975",
+  "ar": "سبع ليال وثمانية أيام",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136102966",
+  "ar": "لعبة الكراسي",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136147726",
+  "ar": "الحرب الحضارية الأولى",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136259446",
+  "ar": "أضواء على مشكل التعليم بالمغرب",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136289516",
+  "ar": "رياح آب",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136290459",
+  "ar": "عشاق كازابلانكا",
+  "fr": "Les Amants de Casablanca",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136292564",
+  "ar": "الإرهاب كما نشرحه لأولادنا",
+  "fr": "Le Terrorisme expliqué à nos enfants",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136297273",
+  "ar": "ليالي الحرير",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136298396",
+  "ar": "ثورة الأيام الأربعة",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136735709",
+  "ar": "الخيمة (رواية)",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634",
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q136744799",
+  "ar": "السعادة الأبدية في التعريف بمشاهير الحضرة المراكشية",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q137176657",
+  "ar": "قصص الأطفال بالمغرب",
+  "sitelinks": 1,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q141535350",
+  "sitelinks": 1,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q141740960",
+  "ar": "مفهوم الإيديولوجيا",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q141740963",
+  "ar": "ثقافتنا في منظور التاريخ",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q141741307",
+  "ar": "وجهة نظر: نحو إعادة بناء قضايا الفكر العربي المعاصر",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q3358641",
+  "en": "Outlines",
+  "fr": "Outlines",
+  "desc": "poems published in 1939",
+  "sitelinks": 1,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q96401967",
+  "en": "Riddles of Dunash ben Labrat",
+  "desc": "900s CE Hebrew riddles",
+  "sitelinks": 1,
+  "wiki_en": "Riddles of Dunash ben Labrat",
+  "kind": [
+   "Q7725634",
+   "Q16889133"
+  ]
+ },
+ {
+  "id": "Q3128731",
+  "en": "Hawa",
+  "fr": "Hawa",
+  "desc": "novel by Mohammed Leftah",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q12202292",
+  "ar": "تراتيل أمازيغية",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q16118999",
+  "en": "Kitāb al-Muʻǧib fī talḫīṣ aḫbār al-Maġrib",
+  "ar": "المعجب في تلخيص أخبار المغرب (مطبعة السعادة، 1906)",
+  "desc": "book by Abdelwahid al-Marrakushi",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q26830154",
+  "en": "Nomadenkultur in der Westsahara: d. materielle Kultur d. Mauren, ihre handwerkl. Techniken u. ornamentalen Grundstrukturen",
+  "desc": "German book on Nomades",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q28028222",
+  "en": "Kitab al-ibar, wa diwan al-mobtadae wa al-khabar",
+  "fr": "Kitab al-ibar, wa diwan al-mobtadae wa al-khabar",
+  "desc": "Memory of the World inscription, submitted by Morocco, added in 2011",
+  "sitelinks": 0,
+  "kind": [
+   "Q87167"
+  ]
+ },
+ {
+  "id": "Q28934213",
+  "en": "Cris du silence",
+  "ar": "صراخ الصمت",
+  "fr": "Cris du silence",
+  "desc": "2003 book by Said Mellouki",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q41959026",
+  "en": "La transe",
+  "fr": "La transe",
+  "desc": "1997 book by Said Mellouki",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q50573541",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q55472016",
+  "en": "Migratory movements and diasporic positionings in contemporary Hispano- and Catalano-African literatures",
+  "desc": "book published in 2017",
+  "sitelinks": 0,
+  "kind": [
+   "Q591041",
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q71051239",
+  "en": "Proverbes et dictons du Maroc",
+  "desc": "book (Aix-en-Provence; Casablanca : Edisud; Belvisi)",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q83627776",
+  "en": "Histoire de l'Afrique septentrionale (Berberie): depuis les temps les plus recules: jusqu'a la conquete francaise",
+  "fr": "Histoire de l'Afrique septentrionale (Berberie): depuis les temps les plus recules: jusqu'a la conquete francaise",
+  "desc": "French book",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q98022905",
+  "en": "Le Port de Casablanca Au XXe Siècle. Une source de développement pour le Maroc",
+  "desc": "work of 2019",
+  "sitelinks": 0,
+  "kind": [
+   "Q47461344"
+  ]
+ },
+ {
+  "id": "Q99200355",
+  "en": "Large Discus with javelin",
+  "fr": "Grand Disque avec javelot",
+  "sitelinks": 0,
+  "kind": [
+   "Q838948"
+  ]
+ },
+ {
+  "id": "Q100651397",
+  "en": "Coping with semiaridity : how the rural poor survive in dry-season environments",
+  "desc": "publication edited by Henk Reitsma, Ton Dietz, Leo de Haan",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651435",
+  "en": "Morocco",
+  "desc": "publication on Moroccon stamps by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651464",
+  "en": "Tangier as a special postal area",
+  "desc": "publication on Moroccan stamps by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651466",
+  "en": "Spanish postal administration after 1912 and Morocco during the Spanish Civil War and the Second World War",
+  "desc": "publication by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651469",
+  "en": "French postal administration after 1912 and Morocco's postal services during the First World War",
+  "desc": "publication by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651470",
+  "en": "Postes chérifiennes of the Sultan of Morocco, 1892-1911 and Moroccan private and consular postal services, 1892-1901",
+  "desc": "publication by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651471",
+  "en": "French, British, Spanish and German post offices before 1912",
+  "desc": "publication by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651518",
+  "en": "Sahara: Spanish Sahara and Spanish West Africa",
+  "desc": "publication by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651524",
+  "en": "Sahara: Cabo Juby",
+  "desc": "publication by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651700",
+  "en": "Spanish Postal Administration after 1912 and Morocco during the Spanish civil war and the Second World War",
+  "desc": "publication by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q100651715",
+  "en": "Sahara: IFNI",
+  "desc": "publication by Ton Dietz",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q106651435",
+  "en": "Amours",
+  "fr": "Amours",
+  "desc": "short story by Mouad Moutaoukil",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q111174448",
+  "en": "Memories of Absence: How Muslims Remember Jews in Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q113212774",
+  "en": "Beni snassen; the Full Story",
+  "ar": "بنو يزناسن؛ القصة الكاملة",
+  "fr": "Beni snassen; l'histoire complète",
+  "desc": "In this book the author sheds more light on the specificities of the Beni snassen tribes and their important roles in the history of Morocco.",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q115184694",
+  "en": "Dictionary of Moroccan Darija: Roots and Regional Variations - Volume 1",
+  "ar": "معجم الدارجة المغربية: الجذور و الاختلافات الجهوية - الجزء الأول (أ-ح)",
+  "desc": "Dictionary of Moroccan Arabic, first volume of Boussellam's dictionary",
+  "sitelinks": 0,
+  "kind": [
+   "Q115182612",
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q115862676",
+  "en": "Riḥlat ibn Baṭṭūṭah (Academy of the Kingdom of Morocco)",
+  "ar": "رحلة ابن بطوطة (أكاديمية المملكة المغربية)",
+  "desc": "the Academy of the Kingdom of Morocco's edition of ibn battutah's journey",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q115940069",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q119118228",
+  "en": "Riḥlat ibn Baṭṭūṭah (Academy of the Kingdom of Morocco, Vol. 2)",
+  "ar": "رحلة ابن بطوطة (أكاديمية المملكة المغربية، الجزء الثاني)",
+  "desc": "the 2nd volume of the Academy of the Kingdom of Morocco's edition of ibn battutah's journey",
+  "sitelinks": 0,
+  "kind": [
+   "Q13196193",
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q121952823",
+  "desc": "book edition published in 2014",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q121969605",
+  "desc": "book edition published in 2015",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q121971169",
+  "desc": "book edition published in 2015",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q121979194",
+  "desc": "book edition published in 2016",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q121998808",
+  "desc": "book edition published in 2017",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122001351",
+  "desc": "book edition published in 2018",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122008101",
+  "desc": "book edition published in 2017",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122011606",
+  "desc": "book edition published in 2017",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122025104",
+  "desc": "book edition published in 2018",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122031160",
+  "desc": "book edition published in 2018",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122033835",
+  "desc": "book edition published in 2018",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122035204",
+  "desc": "book edition published in 2018",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122037130",
+  "desc": "book edition published in 2018",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122039275",
+  "desc": "book edition published in 2019",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122089050",
+  "desc": "book edition published in 2020",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122090164",
+  "desc": "book edition published in 2020",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q122233456",
+  "en": "عمر الغريب",
+  "ar": "عمر الغريب",
+  "fr": "Omar Algharib",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q122310378",
+  "en": "إشكالية الفكر العربي المعاصر (كتاب)",
+  "ar": "إشكالية الفكر العربي المعاصر",
+  "desc": "محمد عابد الجابري",
+  "sitelinks": 0,
+  "kind": [
+   "Q571"
+  ]
+ },
+ {
+  "id": "Q122333033",
+  "en": "الهدية الأخيرة",
+  "ar": "الهدية الأخيرة",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q122443135",
+  "en": "Le Maroc en 100 questions",
+  "fr": "Le Maroc en 100 questions",
+  "desc": "2020 book by Pierre Vermeren",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q125949925",
+  "en": "The Moroccan Army Through History",
+  "ar": "الجيش المغربي عبر التاريخ (دار نشر المعرفة، 1997)",
+  "fr": "L’armée marocaine à travers l’histoire",
+  "desc": "1997 edition of the book by Abdelhak El Merini",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422158",
+  "en": "morocco ½ dirham  (1987)",
+  "ar": "1/2 درهم مغربي معدني (1987)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422376",
+  "en": "morocco ½ dirham  (2023)",
+  "ar": "1/2 درهم مغربي معدني (2023)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422377",
+  "en": "morocco ½ dirham  (2022)",
+  "ar": "1/2 درهم مغربي معدني (2022)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422378",
+  "en": "morocco ½ dirham  (2021)",
+  "ar": "1/2 درهم مغربي معدني (2021)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422379",
+  "en": "morocco ½ dirham  (2020)",
+  "ar": "1/2 درهم مغربي معدني (2020)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422380",
+  "en": "morocco ½ dirham  (2019)",
+  "ar": "1/2 درهم مغربي معدني (2019)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422381",
+  "en": "morocco ½ dirham  (2018)",
+  "ar": "1/2 درهم مغربي معدني (2018)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422382",
+  "en": "morocco ½ dirham  (2017)",
+  "ar": "1/2 درهم مغربي معدني (2017)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422383",
+  "en": "morocco ½ dirham  (2016)",
+  "ar": "1/2 درهم مغربي معدني (2016)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422384",
+  "en": "morocco ½ dirham  (2015)",
+  "ar": "1/2 درهم مغربي معدني (2015)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422385",
+  "en": "morocco ½ dirham  (2014)",
+  "ar": "1/2 درهم مغربي معدني (2014)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422386",
+  "en": "morocco ½ dirham  (2013)",
+  "ar": "1/2 درهم مغربي معدني (2013)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422387",
+  "en": "morocco ½ dirham  (2011)",
+  "ar": "1/2 درهم مغربي معدني (2011)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422388",
+  "en": "morocco ½ dirham  (2002)",
+  "ar": "1/2 درهم مغربي معدني (2002)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422389",
+  "en": "morocco ½ dirham  (2012)",
+  "ar": "1/2 درهم مغربي معدني (2012)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422509",
+  "en": "morocco 1 dirham  (1960)",
+  "ar": "1 درهم مغربي معدني (1960)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422510",
+  "en": "morocco 1 dirham  (1965)",
+  "ar": "1 درهم مغربي معدني (1965)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422511",
+  "en": "morocco 1 dirham  (1968)",
+  "ar": "1 درهم مغربي معدني (1968)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422512",
+  "en": "morocco 1 dirham  (1969)",
+  "ar": "1 درهم مغربي معدني (1969)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422513",
+  "en": "morocco 1 dirham  (1974)",
+  "ar": "1 درهم مغربي معدني (1974)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422514",
+  "en": "morocco 1 dirham  (1987)",
+  "ar": "1 درهم مغربي معدني (1987)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422516",
+  "en": "morocco 1 dirham  (2002)",
+  "ar": "1 درهم مغربي معدني (2002)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422517",
+  "en": "morocco 1 dirham  (2011)",
+  "ar": "1 درهم مغربي معدني (2011)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422518",
+  "en": "morocco 1 dirham  (2012)",
+  "ar": "1 درهم مغربي معدني (2012)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422519",
+  "en": "morocco 1 dirham  (2013)",
+  "ar": "1 درهم مغربي معدني (2013)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422522",
+  "en": "morocco 1 dirham  (2014)",
+  "ar": "1 درهم مغربي معدني (2014)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422524",
+  "en": "morocco 1 dirham  (2015)",
+  "ar": "1 درهم مغربي معدني (2015)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422525",
+  "en": "morocco 1 dirham  (2016)",
+  "ar": "1 درهم مغربي معدني (2016)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422526",
+  "en": "morocco 1 dirham  (2017)",
+  "ar": "1 درهم مغربي معدني (2017)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422528",
+  "en": "morocco 1 dirham  (2018)",
+  "ar": "1 درهم مغربي معدني (2018)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422530",
+  "en": "morocco 1 dirham  (2019)",
+  "ar": "1 درهم مغربي معدني (2019)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422531",
+  "en": "morocco 1 dirham  (2020)",
+  "ar": "1 درهم مغربي معدني (2020)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422533",
+  "en": "morocco 1 dirham  (2021)",
+  "ar": "1 درهم مغربي معدني (2021)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422534",
+  "en": "morocco 1 dirham  (2022)",
+  "ar": "1 درهم مغربي معدني (2022)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422535",
+  "en": "morocco 1 dirham  (2023)",
+  "ar": "1 درهم مغربي معدني (2023)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422604",
+  "en": "morocco 2 dirham  (2002)",
+  "ar": "2 درهم مغربي معدني (2002)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422621",
+  "en": "morocco 5 dirham  (1965)",
+  "ar": "5 درهم مغربي معدني (1965)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422622",
+  "en": "morocco 5 dirham  (1980)",
+  "ar": "5 درهم مغربي معدني (1980)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422623",
+  "en": "morocco 5 dirham  (1987)",
+  "ar": "5 درهم مغربي معدني (1987)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422624",
+  "en": "morocco 5 dirham  (2002)",
+  "ar": "5 درهم مغربي معدني (2002)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422625",
+  "en": "morocco 5 dirham  (2011)",
+  "ar": "5 درهم مغربي معدني (2011)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422626",
+  "en": "morocco 5 dirham  (2013)",
+  "ar": "5 درهم مغربي معدني (2013)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422627",
+  "en": "morocco 5 dirham  (2014)",
+  "ar": "5 درهم مغربي معدني (2014)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422628",
+  "en": "morocco 5 dirham  (2015)",
+  "ar": "5 درهم مغربي معدني (2015)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422630",
+  "en": "morocco 5 dirham  (2016)",
+  "ar": "5 درهم مغربي معدني (2016)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422631",
+  "en": "morocco 5 dirham  (2017)",
+  "ar": "5 درهم مغربي معدني (2017)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422632",
+  "en": "morocco 5 dirham  (2018)",
+  "ar": "5 درهم مغربي معدني (2018)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422633",
+  "en": "morocco 5 dirham  (2019)",
+  "ar": "5 درهم مغربي معدني (2019)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422635",
+  "en": "morocco 5 dirham  (2020)",
+  "ar": "5 درهم مغربي معدني (2020)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422636",
+  "en": "morocco 5 dirham  (2021)",
+  "ar": "5 درهم مغربي معدني (2021)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422637",
+  "en": "morocco 5 dirham  (2022)",
+  "ar": "5 درهم مغربي معدني (2022)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422638",
+  "en": "morocco 5 dirham  (2023)",
+  "ar": "5 درهم مغربي معدني (2023)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422664",
+  "en": "morocco 10 dirham  (1995)",
+  "ar": "10 درهم مغربي معدني (1995)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422665",
+  "en": "morocco 10 dirham  (2002)",
+  "ar": "10 درهم مغربي معدني (2002)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422666",
+  "en": "morocco 10 dirham  (2011)",
+  "ar": "10 درهم مغربي معدني (2011)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422667",
+  "en": "morocco 10 dirham  (2013)",
+  "ar": "10 درهم مغربي معدني (2013)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422668",
+  "en": "morocco 10 dirham  (2014)",
+  "ar": "10 درهم مغربي معدني (2014)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422669",
+  "en": "morocco 10 dirham  (2015)",
+  "ar": "10 درهم مغربي معدني (2015)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422670",
+  "en": "morocco 10 dirham  (2016)",
+  "ar": "10 درهم مغربي معدني (2016)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422671",
+  "en": "morocco 10 dirham  (2017)",
+  "ar": "10 درهم مغربي معدني (2017)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422672",
+  "en": "morocco 10 dirham  (2018)",
+  "ar": "10 درهم مغربي معدني (2018)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422673",
+  "en": "morocco 10 dirham  (2019)",
+  "ar": "10 درهم مغربي معدني (2019)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422674",
+  "en": "morocco 10 dirham  (2020)",
+  "ar": "10 درهم مغربي معدني (2020)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422675",
+  "en": "morocco 10 dirham  (2021)",
+  "ar": "10 درهم مغربي معدني (2021)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422676",
+  "en": "morocco 10 dirham  (2022)",
+  "ar": "10 درهم مغربي معدني (2022)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422677",
+  "en": "morocco 10 dirham  (2023)",
+  "ar": "10 درهم مغربي معدني (2023)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422706",
+  "en": "morocco 5 dirham  (1975)",
+  "ar": "5 درهم مغربي معدني (1975)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422707",
+  "en": "morocco 25 dirham  (2012)",
+  "ar": "25 درهم مغربي معدني (2012)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422708",
+  "en": "morocco 100 dirham  (2012)",
+  "ar": "100 درهم مغربي معدني (2012)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422738",
+  "en": "morocco 50 dirham  (1979)",
+  "ar": "50 درهم مغربي معدني (1979)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422741",
+  "en": "morocco 50 dirham  (1976)",
+  "ar": "50 درهم مغربي معدني (1976)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422743",
+  "en": "morocco 50 dirham  (1975)",
+  "ar": "50 درهم مغربي معدني (1975)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422772",
+  "en": "morocco 200 dirham  (1995)",
+  "ar": "200 درهم مغربي معدني (1995)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422774",
+  "en": "morocco 50 santimat  (1974)",
+  "ar": "50 سنتيم مغربي معدني (1974)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422775",
+  "en": "morocco 1 santim  (1974)",
+  "ar": "1 سنتيم مغربي معدني (1974)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422776",
+  "en": "morocco 1 santim  (1987)",
+  "ar": "1 سنتيم مغربي معدني (1987)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422780",
+  "en": "morocco 5 santimat  (1974)",
+  "ar": "5 سنتيم مغربي معدني (1974)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422781",
+  "en": "morocco 5 santimat  (1987)",
+  "ar": "5 سنتيم مغربي معدني (1987)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422783",
+  "en": "morocco 5 santimat  (2002)",
+  "ar": "5 سنتيم مغربي معدني (2002)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422799",
+  "en": "morocco 10 santimat  (1974)",
+  "ar": "10 سنتيم مغربي معدني (1974)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422800",
+  "en": "morocco 10 santimat  (1987)",
+  "ar": "10 سنتيم مغربي معدني (1987)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422801",
+  "en": "morocco 10 santimat  (2002)",
+  "ar": "10 سنتيم مغربي معدني (2002)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422802",
+  "en": "morocco 10 santimat  (2011)",
+  "ar": "10 سنتيم مغربي معدني (2011)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422803",
+  "en": "morocco 10 santimat  (2012)",
+  "ar": "10 سنتيم مغربي معدني (2012)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422804",
+  "en": "morocco 10 santimat  (2013)",
+  "ar": "10 سنتيم مغربي معدني (2013)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422805",
+  "en": "morocco 10 santimat  (2014)",
+  "ar": "10 سنتيم مغربي معدني (2014)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422806",
+  "en": "morocco 10 santimat  (2015)",
+  "ar": "10 سنتيم مغربي معدني (2015)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422807",
+  "en": "morocco 10 santimat  (2016)",
+  "ar": "10 سنتيم مغربي معدني (2016)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422808",
+  "en": "morocco 10 santimat  (2017)",
+  "ar": "10 سنتيم مغربي معدني (2017)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422810",
+  "en": "morocco 10 santimat  (2018)",
+  "ar": "10 سنتيم مغربي معدني (2018)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422811",
+  "en": "morocco 10 santimat  (2019)",
+  "ar": "10 سنتيم مغربي معدني (2019)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422812",
+  "en": "morocco 10 santimat  (2020)",
+  "ar": "10 سنتيم مغربي معدني (2020)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422813",
+  "en": "morocco 10 santimat  (2021)",
+  "ar": "10 سنتيم مغربي معدني (2021)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422814",
+  "en": "morocco 10 santimat  (2022)",
+  "ar": "10 سنتيم مغربي معدني (2022)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422815",
+  "en": "morocco 10 santimat  (2023)",
+  "ar": "10 سنتيم مغربي معدني (2023)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422848",
+  "en": "morocco 20 santimat  (1974)",
+  "ar": "20 سنتيم مغربي معدني (1974)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422849",
+  "en": "morocco 20 santimat  (1987)",
+  "ar": "20 سنتيم مغربي معدني (1987)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422850",
+  "en": "morocco 20 santimat  (2002)",
+  "ar": "20 سنتيم مغربي معدني (2002)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422851",
+  "en": "morocco 20 santimat  (2011)",
+  "ar": "20 سنتيم مغربي معدني (2011)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422852",
+  "en": "morocco 20 santimat  (2012)",
+  "ar": "20 سنتيم مغربي معدني (2012)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422853",
+  "en": "morocco 20 santimat  (2013)",
+  "ar": "20 سنتيم مغربي معدني (2013)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422854",
+  "en": "morocco 20 santimat  (2014)",
+  "ar": "20 سنتيم مغربي معدني (2014)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422855",
+  "en": "morocco 20 santimat  (2015)",
+  "ar": "20 سنتيم مغربي معدني (2015)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422856",
+  "en": "morocco 20 santimat  (2016)",
+  "ar": "20 سنتيم مغربي معدني (2016)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422857",
+  "en": "morocco 20 santimat  (2017)",
+  "ar": "20 سنتيم مغربي معدني (2017)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422859",
+  "en": "morocco 20 santimat  (2018)",
+  "ar": "20 سنتيم مغربي معدني (2018)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422860",
+  "en": "morocco 20 santimat  (2019)",
+  "ar": "20 سنتيم مغربي معدني (2019)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422861",
+  "en": "morocco 20 santimat  (2020)",
+  "ar": "20 سنتيم مغربي معدني (2020)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422862",
+  "en": "morocco 20 santimat  (2021)",
+  "ar": "20 سنتيم مغربي معدني (2021)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422863",
+  "en": "morocco 20 santimat  (2022)",
+  "ar": "20 سنتيم مغربي معدني (2022)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131422864",
+  "en": "morocco 20 santimat  (2023)",
+  "ar": "20 سنتيم مغربي معدني (2023)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q131764362",
+  "fr": "Les Berbères. Mémoire et Identité",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q134475324",
+  "desc": "German online exhibition, 2021",
+  "sitelinks": 0,
+  "kind": [
+   "Q3062261",
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q135028688",
+  "en": "Manuscript of al-Zahrāwīsur",
+  "fr": "Manuscrit de al-Zahrāwīsur",
+  "desc": "Memory of the World international register inscription, added 2017",
+  "sitelinks": 0,
+  "kind": [
+   "Q87167"
+  ]
+ },
+ {
+  "id": "Q135270181",
+  "desc": "book by Hamza Benattia",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q135318510",
+  "ar": "صبوة في خريف العمر",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q135490066",
+  "ar": "زمن القبيلة السلطة وتدبير العنف في المجتمع الصحراوي",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136356598",
+  "en": "Bezoekjaren",
+  "fr": "Libérez mon frère",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q136557277",
+  "en": "Massarat mi'ati shakhsiyyatin fa´ilatin fi tarikhi al-maghrib mina al-qarn 19 ila 21, al-juz' a-thani",
+  "ar": "مسارات مائة شخصية فاعلة في تاريخ المغرب من القرن 19 إلى 21، الجزء الثاني",
+  "desc": "Biographical dictionary of Moroccan figures",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q136768452",
+  "en": "Al Orjoza fi teb by Ibn Toufail",
+  "fr": "Al Orjoza fi teb d’Ibn Toufail",
+  "desc": "Memory of the World inscription, nominated by Morocco, added 2025",
+  "sitelinks": 0,
+  "kind": [
+   "Q87167"
+  ]
+ },
+ {
+  "id": "Q136799540",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634",
+   "Q858330"
+  ]
+ },
+ {
+  "id": "Q137211226",
+  "ar": "علال الفاسي نبذة موجزة عن حياته وفكره",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q137610268",
+  "ar": "إتحاف أعلام الناس بجمال حاضرة مكناس",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q137703952",
+  "ar": "المرأة في تاريخ الغرب الإسلامي",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q137707094",
+  "fr": "Culture berbère (amazighe) et cultures méditerranéennes",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q137917638",
+  "ar": "الاقتصاد الأزرق: ركيزة أساسية لبناء نموذج تنموي جديد للمغرب",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q137995415",
+  "ar": "السياسات التعليمية في المغرب العربي",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q138035547",
+  "en": "حفريات في الذاكرة من بعيد",
+  "desc": "كتاب لمحمد عابد الجابري",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q138784910",
+  "fr": "N'appelle pas, il n'y a personne",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q141243984",
+  "en": "Dictionary of Moroccan Darija: Roots and Regional Variations - Volume 2",
+  "ar": "معجم الدارجة المغربية: الجذور و الاختلافات الجهوية - الجزء الثاني (خ-ع)",
+  "desc": "Dictionary of Moroccan Arabic, second volume of Boussellam's dictionary",
+  "sitelinks": 0,
+  "kind": [
+   "Q115182612",
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q141244018",
+  "en": "Dictionary of Moroccan Darija: Roots and Regional Variations - Volume 3",
+  "ar": "معجم الدارجة المغربية: الجذور و الاختلافات الجهوية - الجزء الثالث (غ-ي)",
+  "desc": "Dictionary of Moroccan Arabic, third volume of Boussellam's dictionary",
+  "sitelinks": 0,
+  "kind": [
+   "Q115182612",
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q141439835",
+  "en": "Year of the Elephant",
+  "desc": "book by Leila Abouzeid",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q141537297",
+  "en": "I will give you Marrakech",
+  "fr": "Je te donnerai Marrakech",
+  "desc": "Historical novel by Anas Chraïbi",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q141613846",
+  "ar": "ابن رشد سيرة وفكر (كتاب)",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q141804092",
+  "ar": "تجديد المنهج في تقويم التراث",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q142086648",
+  "fr": "Jean Vaugien, Évolution d'une tribu berbère du Maroc central, les Aït Ouirra (Juillet 1950 – janvier 1951)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q142102193",
+  "en": "Tārīkh al-Maghrib wa-ḥaḍāratuhu min qubayl al-fatḥ al-ʻArabī ilá bidāyat al-iḥtilāl al-Faransī lil-Jazāʼir",
+  "ar": "تاريخ المغرب وحضارته من قبيل الفتح العربي الى بداية الاحتلال الفرنسي للجزائر",
+  "desc": "Book by Ḥusayn Muʼnis. Published in 1990",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q142222741",
+  "en": "الحرية (كتاب علال الفاسي)",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q142223208",
+  "en": "تاريخ التشريع الإسلامي (كتاب علال الفاسي)",
+  "ar": "تاريخ التشريع الإسلامي",
+  "sitelinks": 0,
+  "kind": [
+   "Q7725634"
+  ]
+ },
+ {
+  "id": "Q142420688",
+  "fr": "Allal el Fassi : patriarche du nationalisme marocain : biographie",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q142438391",
+  "fr": "Parcours immobile",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q142873651",
+  "ar": "مفهوم الدولة (2014)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ },
+ {
+  "id": "Q62052800",
+  "en": "Judah Ibn Quraysh's lexicographical work;  fragment of Saʻadia ben Joseph (Saadiah Gaon)'s Tafsir",
+  "desc": "Bodleian Library MS. Huntington 573",
+  "sitelinks": 0,
+  "kind": [
+   "Q87167"
+  ]
+ },
+ {
+  "id": "Q107663659",
+  "en": "Al-Buni's Treatise on the Magical Uses of the Ninety-nine Names of God",
+  "desc": "object MSS 300 in the Khalili Collection of Islamic Art",
+  "sitelinks": 0,
+  "kind": [
+   "Q87167"
+  ]
+ },
+ {
+  "id": "Q125543521",
+  "en": "Manāhil al-ṣafā fī maʼāthir mawālīnā al-shurafā (Wizārat al-Awqāf, 1972)",
+  "ar": "مناهل الصفا في مآثر موالينا الشرفا (وزارة الأوقاف، 1972)",
+  "sitelinks": 0,
+  "kind": [
+   "Q3331189"
+  ]
+ }
+]
