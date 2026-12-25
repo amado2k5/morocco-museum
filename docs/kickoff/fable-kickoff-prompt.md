@@ -163,9 +163,16 @@ The LaCie is formatted exFAT, and that has three consequences:
   or get around a bot check.
 - **Apple Vision for anything that needs reading.** Use Apple's Vision text recognition (through `ocrmac`) for scanned
   books, page images, map labels and captions, in Arabic, French, Spanish, English and the other languages it reads.
-  The tool is islam.museum's `/Users/ahmedabdelaal/islam-museum/scripts/harvest/library/ocr_book.py`, and
-  `scripts/ocr_queue.sh` runs it over `ocr/queue.txt` with a lock per book. Index what it produces. Read a page against
-  its scan before you quote it (`read-the-text-layer-before-you-index-it.md`).
+  The tool is islam.museum's `/Users/ahmedabdelaal/islam-museum/scripts/harvest/library/ocr_book.py`.
+  `scripts/ocr_queue2.sh` (two workers, `logs/ocr-worker-1.log` and `-2.log`) runs it pass after pass: each pass
+  rebuilds `ocr/queue2.tsv` with `scripts/ocr_queue_build.py`, with a lock folder per book, and a worker stops after a
+  pass with nothing to do. Restart them the same way if they have stopped and books remain:
+  `for i in 1 2; do nohup scripts/ocr_queue2.sh $i >/dev/null 2>&1 & done`. Order: first the Arabic-text editions that
+  had kept Internet Archive's text layer (it turns Arabic script into noise; the old output is kept as
+  `pages-layer.json`), then the Arabic books of the book lists, then every ACO volume. `scripts/index_ocr.py` loads
+  `ocr/*/pages.json` into `index/books.sqlite` (volumes whose folder starts with `ocr/`, engine `apple-vision`); run it
+  again after each batch. For a book that has both, search the Vision volume, not the IA one. Read a page against its
+  scan before you quote it (`read-the-text-layer-before-you-index-it.md`).
 - **Download, harvest, mine and ingest from anywhere.** You may download anything the museum needs, from any website,
   archive, library, museum collection, API, dataset or book, and harvest, mine and ingest it as you judge best. Read
   anything, copyrighted or not, and rewrite what you learn in the museum's own words with a citation. What you copy into
@@ -199,7 +206,8 @@ summary and the folders may hold more than the figures here (state on 25 Decembe
   in a real source before it enters the museum.
 - **Places.** The gazetteer (above); Pleiades, AWMC, al-Thurayya, Natural Earth, GeoNames, the OpenStreetMap Morocco
   extract and admin boundaries in `places/`; Copernicus 30 m elevation (221 tiles) and ESA WorldCover land cover in
-  `datasets/`; 271 maps of the Perry-Castañeda Library in `maps/pcl/`; the PeriodO periods in `periods/`.
+  `datasets/`; daily weather records of the 21 NOAA GHCN stations in Morocco and Western Sahara in
+  `datasets/noaa-ghcn/`; 271 maps of the Perry-Castañeda Library in `maps/pcl/`; the PeriodO periods in `periods/`.
 - **Books.** More than 300 Internet Archive books in `books-public-domain/archive-org/` (the chronicles: al-Istiqsa,
   Salwat al-anfas, Rawd al-qirtas, al-Bayan al-mughrib, al-Bakri, Leo Africanus, Ibn Khaldun; travellers; protectorate,
   Jewish and Amazigh studies), searchable page by page in `index/books.sqlite`; and NYU's Arabic Collections Online, up

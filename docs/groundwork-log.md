@@ -37,8 +37,20 @@ Morocco ground work is ready for Fable (founder, 25 December 2026).**
 | 26 | Kickoff prompt | Rewritten from Egypt's for Fable 5.2 (goals over steps, ownership, finishing, specific approvals, progress updates, delegation, clear reports), with the Egypt lessons and the founder's decisions | `docs/kickoff/fable-kickoff-prompt.md` |
 | 27 | Latest of both repositories | A read-only helper read what changed on `main` of islam-museum and egypt-museum since the ground work started | `docs/kickoff/egypt-lessons/updates-since-groundwork.md` |
 | 28 | Graph database and secrets | A new AuraDB Free account and instance for the museum; the secrets listed for the founder to add | `docs/kickoff/founder-decisions.md` |
+| 29 | Secrets checked | The founder set the nine secrets from the terminal (`pbpaste | gh secret set ...`); the Cloudflare API token and the R2 account token were filled in by Claude in Chrome up to the Create button, the founder clicked it and copied the values; `neo4j-check` and `cloudflare-check` passed | `docs/kickoff/founder-decisions.md` |
+| 30 | OCR fixed | Eleven Arabic-text editions had kept Internet Archive's text layer, which turns Arabic into noise; a self-rebuilding queue OCRs them again with Vision first, then the new Arabic books and every ACO volume | `scripts/ocr_queue_build.py`, `scripts/ocr_queue2.sh`, `scripts/index_ocr.py` |
+| 31 | Gap check against Egypt | Folder by folder against `egypt-museum-raw`; climate records were missing (NOAA GHCN, 21 stations) and were added | `scripts/countries/morocco-r4-files.json` |
 
 ## What went wrong, and how it was fixed
+
+- **Secrets set from an empty clipboard.** `pbpaste | gh secret set` saves whatever the clipboard holds, so running
+  the lines before copying a value saved junk. Fix: open the exact page, fill the form up to its last button, and run
+  each line right after its value is copied; then run the check workflows. For Turkey, set the Account ID from the
+  dashboard address (it is not a secret) and give one line per value.
+- **Internet Archive's text layer kept for Arabic.** `ocr_book.py` uses a PDF's text layer when there is one; IA's
+  layer of Arabic script is noise. Fix: `--force-ocr` for every Arabic-text edition from IA or Google Books.
+- **A `find` over the whole tree** to remove `._*` files took minutes on 100 GB of exFAT. Fix: limit it to the
+  folders being committed (`-maxdepth`, or the paths in the commit).
 
 - **Gemini with an attached file** answered "0 search/tool calls remaining". Fixed: start a new chat and type the
   prompt inline, in batches.
