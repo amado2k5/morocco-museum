@@ -1,0 +1,5 @@
+# Hugging Face datasets for the Morocco groundwork (chatgpt-1 source list). "<owner/name> <folder name>"
+prothmane/amawal-dataset amawal
+Morocco-MITNRA-Labs/DarijaCS-asr-eval darijacs-asr-eval
+MathematicianNLPer/commonvoice-tamazight commonvoice-tamazight-zgh
+abdelhaqueidali/Tashelhit-Tifinagh-Latin-Parallel-Tatoeba-Dataset tashelhit-tifinagh-latin-tatoeba

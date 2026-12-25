@@ -149,7 +149,7 @@ def main():
     print("wikidata settlements", len(wd["items"]), flush=True)
     gn = geonames(os.path.join(ROOT, cfg["geonames"]), cfg["geonames_member"]); print("geonames P/A", len(gn), flush=True)
     om = osm(os.path.join(ROOT, cfg["osm"])) if cfg.get("osm") else []; print("osm places", len(om), flush=True)
-    dv = divisions(os.path.join(ROOT, cfg["divisions"])) if cfg.get("divisions") else []
+    dv = divisions(os.path.join(ROOT, cfg["divisions"])) if cfg.get("divisions") else {}
     print("divisions", {k: len(v) for k, v in dv.items()}, flush=True)
 
     places = {}

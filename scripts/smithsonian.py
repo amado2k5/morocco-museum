@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from common import ROOT, RateLimiter, fetch, load_manifest, already_have, write_file, record
 
 B = "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan"
-UNITS = ["fsg", "nmaa", "nmnhanthro", "chndm", "nmah", "sil", "eepa", "naa", "sia"]
+UNITS = os.environ["SI_UNITS"].split(",") if os.environ.get("SI_UNITS") else (["nmafa"] if sys.argv[1] == "morocco" else []) + ["fsg", "nmaa", "nmnhanthro", "chndm", "nmah", "sil", "eepa", "naa", "sia"]
 LIC = "CC0 1.0 (Smithsonian Open Access, metadata_usage.access=CC0)"
 L = RateLimiter(5)
 country = sys.argv[1]

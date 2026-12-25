@@ -1,0 +1,6490 @@
+[
+ {
+  "id": "Q1747689",
+  "en": "Ancient Rome",
+  "ar": "روما القديمة",
+  "fr": "Rome antique",
+  "desc": "country that began growing on the Italian Peninsula from the 8th century BC",
+  "sitelinks": 166,
+  "wiki_en": "Ancient Rome",
+  "kind": [
+   "Q3024240",
+   "Q28171280",
+   "Q26907166"
+  ],
+  "coord": {
+   "lat": 41.89,
+   "lon": 12.48
+  }
+ },
+ {
+  "id": "Q10859",
+  "en": "Spanish Civil War",
+  "ar": "الحرب الأهلية الإسبانية",
+  "fr": "guerre d'Espagne",
+  "desc": "war between the Republicans and the Nationalists in Spain from 1936 to 1939",
+  "sitelinks": 129,
+  "wiki_en": "Spanish Civil War",
+  "kind": [
+   "Q8465",
+   "Q11514315"
+  ]
+ },
+ {
+  "id": "Q178810",
+  "en": "Syrian Civil War",
+  "ar": "الحرب الأهلية السورية",
+  "fr": "guerre civile syrienne",
+  "desc": "2011–2024 armed conflict in Syria",
+  "sitelinks": 118,
+  "wiki_en": "Syrian civil war",
+  "kind": [
+   "Q8465",
+   "Q864113",
+   "Q5153967"
+  ],
+  "coord": {
+   "lat": 35,
+   "lon": 38
+  }
+ },
+ {
+  "id": "Q33761",
+  "en": "Arab Spring",
+  "ar": "الربيع العربي",
+  "fr": "printemps arabe",
+  "desc": "protests and revolutions in the Arab world in the 2010s",
+  "sitelinks": 112,
+  "wiki_en": "Arab Spring",
+  "kind": [
+   "Q273120",
+   "Q124734",
+   "Q8465"
+  ]
+ },
+ {
+  "id": "Q49100",
+  "en": "Yom Kippur War",
+  "ar": "حرب أكتوبر",
+  "fr": "guerre du Kippour",
+  "desc": "October 1973 war between Egypt and Syria at one side and Israel on the other side",
+  "sitelinks": 97,
+  "wiki_en": "Yom Kippur War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q183283",
+  "en": "Ashura",
+  "ar": "عاشوراء",
+  "fr": "Achoura",
+  "desc": "tenth day of the month of Muharram in Islamic calendar",
+  "sitelinks": 88,
+  "wiki_en": "Ashura",
+  "kind": [
+   "Q573",
+   "Q1656682",
+   "Q375011"
+  ]
+ },
+ {
+  "id": "Q173065",
+  "en": "Kingdom of Naples",
+  "ar": "مملكة نابولي",
+  "fr": "royaume de Naples",
+  "desc": "Italian state (1282–1816)",
+  "sitelinks": 79,
+  "wiki_en": "Kingdom of Naples",
+  "kind": [
+   "Q3024240",
+   "Q26879763",
+   "Q3624078"
+  ],
+  "coord": {
+   "lat": 40.83,
+   "lon": 14.25
+  }
+ },
+ {
+  "id": "Q75613",
+  "en": "Almoravid dynasty",
+  "ar": "الدولة المرابطية",
+  "fr": "Almoravides",
+  "zgh": "ⵜⴰⵡⵙⵉⵜ ⵏ ⵉⵎⵕⴰⴱⴹⵏ",
+  "desc": "Berber dynasty that once ruled over Al-Andalus and Maghreb",
+  "sitelinks": 77,
+  "wiki_en": "Almoravid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q6271",
+  "en": "Second Punic War",
+  "ar": "الحرب البونيقية الثانية",
+  "fr": "deuxième guerre punique",
+  "desc": "second war between the Roman Republic and Carthage, fought between 218 and 201 BCE",
+  "sitelinks": 76,
+  "wiki_en": "Second Punic War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q171740",
+  "en": "Caliphate of Córdoba",
+  "ar": "خلافة قرطبة",
+  "fr": "califat de Cordoue",
+  "desc": "state in Islamic Iberia (929–1031)",
+  "sitelinks": 71,
+  "wiki_en": "Caliphate of Córdoba",
+  "kind": [
+   "Q4204060",
+   "Q3024240"
+  ],
+  "coord": {
+   "lat": 37.88333333,
+   "lon": -4.76666667
+  }
+ },
+ {
+  "id": "Q186284",
+  "en": "Polish–Soviet War",
+  "ar": "الحرب البولندية السوفيتية",
+  "fr": "guerre soviéto-polonaise",
+  "desc": "conflict between Poland and Soviet Russia following the First World War (February 1919 - March 1921)",
+  "sitelinks": 71,
+  "wiki_en": "Polish–Soviet War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q179293",
+  "en": "Kingdom of Castile",
+  "ar": "مملكة قشتالة",
+  "fr": "royaume de Castille",
+  "desc": "European sovereign state (1065–1230)",
+  "sitelinks": 67,
+  "wiki_en": "Kingdom of Castile",
+  "kind": [
+   "Q3024240",
+   "Q3624078",
+   "Q1250464"
+  ]
+ },
+ {
+  "id": "Q748780",
+  "en": "First Indochina War",
+  "ar": "الحرب الهندوصينية الأولى",
+  "fr": "guerre d'Indochine",
+  "desc": "1946–1954 French colonial war in Vietnam",
+  "sitelinks": 67,
+  "wiki_en": "First Indochina War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q6286",
+  "en": "First Punic War",
+  "ar": "الحرب البونيقية الأولى",
+  "fr": "première guerre punique",
+  "desc": "First War between Rome and Carthage",
+  "sitelinks": 64,
+  "wiki_en": "First Punic War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q431575",
+  "en": "Idrisid dynasty",
+  "ar": "الأدارسة",
+  "fr": "Idrissides",
+  "zgh": "ⴰⵢⵜ ⴷⵔⵉⵙ",
+  "desc": "Arab Muslim dynasty that ruled parts of present-day Morocco and parts of western Algeria",
+  "sitelinks": 53,
+  "wiki_en": "Idrisid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q582861",
+  "en": "Marinid dynasty",
+  "ar": "الدولة المرينية",
+  "fr": "Mérinides",
+  "zgh": "ⵉⵎⴰⵔⵉⵢⵏⵏ",
+  "desc": "Muslim Berber dynasty (1244–1465)",
+  "sitelinks": 53,
+  "wiki_en": "Marinid dynasty",
+  "kind": [
+   "Q3024240",
+   "Q164950"
+  ]
+ },
+ {
+  "id": "Q194132",
+  "en": "Operation Torch",
+  "ar": "عملية الشعلة",
+  "fr": "opération Torch",
+  "desc": "1942 Allied landing operations in French North Africa during World War II",
+  "sitelinks": 52,
+  "wiki_en": "Operation Torch",
+  "kind": [
+   "Q348120",
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 35.085,
+   "lon": -2.029
+  }
+ },
+ {
+  "id": "Q218678",
+  "en": "North African campaign",
+  "ar": "حملة شمال إفريقيا",
+  "fr": "campagne d'Afrique du Nord",
+  "desc": "1940–1943 military campaign of World War II",
+  "sitelinks": 51,
+  "wiki_en": "North African campaign",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q464399",
+  "en": "Entente Cordiale",
+  "ar": "الاتفاق الودي",
+  "fr": "entente cordiale",
+  "desc": "series of agreements between the United Kingdom and France about colonies in Africa, Siam (Thailand), Newfoundland, and New Hebrides (Vanuatu)",
+  "sitelinks": 51,
+  "wiki_en": "Entente Cordiale",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q12055176",
+  "en": "Angolan Civil War",
+  "ar": "الحرب الأهلية الأنغولية",
+  "fr": "guerre civile angolaise",
+  "desc": "armed conflict in Angola between 1975 and 2002",
+  "sitelinks": 50,
+  "wiki_en": "Angolan Civil War",
+  "kind": [
+   "Q8465"
+  ]
+ },
+ {
+  "id": "Q37102",
+  "en": "Republic of the Rif",
+  "ar": "جمهورية الريف",
+  "fr": "République du Rif",
+  "zgh": "ⵜⴰⴳⴷⵓⴷⴰ ⵏ ⴰⵔⵔⵉⴼ",
+  "desc": "self-proclaimed state established between 1921 and 1926 by Mohamed El-Khattabi",
+  "sitelinks": 49,
+  "wiki_en": "Republic of the Rif",
+  "kind": [
+   "Q3024240",
+   "Q3624078"
+  ],
+  "coord": {
+   "lat": 35.2,
+   "lon": -3.9166666666666665
+  }
+ },
+ {
+  "id": "Q309272",
+  "en": "Mauretania",
+  "ar": "موريطنية",
+  "fr": "Maurétanie",
+  "zgh": "ⴰⵎⵓⵔ ⵏ ⵜⴰⵏⵉⵜ",
+  "desc": "Ancient region in North Africa",
+  "sitelinks": 49,
+  "wiki_en": "Mauretania",
+  "kind": [
+   "Q3024240"
+  ],
+  "coord": {
+   "lat": 32.06,
+   "lon": -6.59179688
+  }
+ },
+ {
+  "id": "Q1238338",
+  "en": "Caesar's Civil War",
+  "ar": "حرب قيصر الأهلية",
+  "fr": "guerre civile de César",
+  "desc": "one of the last politico-military conflicts in the Roman Republic before the establishment of the Roman Empire",
+  "sitelinks": 49,
+  "wiki_en": "Caesar's civil war",
+  "kind": [
+   "Q8465"
+  ]
+ },
+ {
+  "id": "Q752662",
+  "en": "Hafsid dynasty",
+  "ar": "الدولة الحفصية",
+  "fr": "Hafsides",
+  "zgh": "ⵉⵃⴰⴼⵚⵉⵢⵏ",
+  "desc": "Sunni Muslim dynasty of Amazigh (Berber) descent",
+  "sitelinks": 48,
+  "wiki_en": "Hafsid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240",
+   "Q12759805"
+  ]
+ },
+ {
+  "id": "Q1773926",
+  "en": "Congo Crisis",
+  "ar": "أزمة الكونغو",
+  "fr": "crise congolaise",
+  "desc": "1960–1965 war fought in the Congo",
+  "sitelinks": 48,
+  "wiki_en": "Congo Crisis",
+  "kind": [
+   "Q350604",
+   "Q381072"
+  ]
+ },
+ {
+  "id": "Q192135",
+  "en": "Anti-Counterfeiting Trade Agreement",
+  "ar": "اتفاقية مكافحة التزييف التجارية",
+  "fr": "Accord commercial anti-contrefaçon",
+  "desc": "multinational intellectual property rights treaty",
+  "sitelinks": 47,
+  "wiki_en": "Anti-Counterfeiting Trade Agreement",
+  "kind": [
+   "Q131569",
+   "Q321839"
+  ]
+ },
+ {
+  "id": "Q199688",
+  "en": "Almohad Caliphate",
+  "ar": "الدولة الموحدية",
+  "fr": "califat almohade",
+  "desc": "1121–1269 Berber empire in North Africa and Iberia",
+  "sitelinks": 47,
+  "wiki_en": "Almohad Caliphate",
+  "kind": [
+   "Q131401",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q219697",
+  "en": "Battle of Las Navas de Tolosa",
+  "ar": "معركة العقاب",
+  "fr": "bataille de Las Navas de Tolosa",
+  "desc": "1212 battle between Iberian Christian armies and an Almohad Muslim army",
+  "sitelinks": 47,
+  "wiki_en": "Battle of Las Navas de Tolosa",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 38.343,
+   "lon": -3.5490277777778
+  }
+ },
+ {
+  "id": "Q907234",
+  "en": "French protectorate in Morocco",
+  "ar": "الحماية الفرنسية على المغرب",
+  "fr": "protectorat français au Maroc",
+  "desc": "1912–1956 protectorate in northwest Africa",
+  "sitelinks": 47,
+  "wiki_en": "French protectorate in Morocco",
+  "kind": [
+   "Q164142",
+   "Q19953632",
+   "Q6256"
+  ],
+  "coord": {
+   "lat": 32,
+   "lon": -6
+  }
+ },
+ {
+  "id": "Q2946372",
+  "en": "Mali War",
+  "ar": "حرب مالي",
+  "fr": "guerre du Mali",
+  "desc": "armed conflicts that started from January 2012",
+  "sitelinks": 47,
+  "wiki_en": "Mali War",
+  "kind": [
+   "Q8465"
+  ],
+  "coord": {
+   "lat": 12.65,
+   "lon": -8.000555555555556
+  }
+ },
+ {
+  "id": "Q26749",
+  "en": "War of the Second Coalition",
+  "ar": "حرب التحالف الثاني",
+  "fr": "deuxième Coalition",
+  "desc": "1798–1802 set of battles between the French Republic and the neighbouring monarchies",
+  "sitelinks": 46,
+  "wiki_en": "War of the Second Coalition",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q646322",
+  "en": "Franco-Dutch War",
+  "ar": "الحرب الفرنسية الهولندية",
+  "fr": "guerre de Hollande",
+  "desc": "conflict between the Dutch Republic and France and their allies (1672-1678)",
+  "sitelinks": 45,
+  "wiki_en": "Franco-Dutch War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q392538",
+  "en": "Battle of Sagrajas",
+  "ar": "معركة الزلاقة",
+  "fr": "bataille de Sagrajas",
+  "desc": "1086 battle of the Reconquista",
+  "sitelinks": 45,
+  "wiki_en": "Battle of Sagrajas",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 38.923056,
+   "lon": -6.901389
+  }
+ },
+ {
+  "id": "Q838695",
+  "en": "First Congo War",
+  "ar": "حرب الكونغو الأولى",
+  "fr": "première guerre du Congo",
+  "desc": "1996–1997 war in central Africa",
+  "sitelinks": 45,
+  "wiki_en": "First Congo War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q1136188",
+  "en": "Saadi dynasty",
+  "ar": "الدولة السعدية",
+  "fr": "Saadiens",
+  "zgh": "ⵉⵙⵄⴷⵉⵢⵏ",
+  "desc": "ruling dynasty of Morocco (1549–1659)",
+  "sitelinks": 44,
+  "wiki_en": "Saadi Sultanate",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q689837",
+  "en": "Spanish Sahara",
+  "ar": "أملاك إسبانيا في الصحراء",
+  "fr": "Sahara espagnol",
+  "desc": "former Spanish North African colonial possession",
+  "sitelinks": 43,
+  "wiki_en": "Spanish Sahara",
+  "kind": [
+   "Q183366",
+   "Q3024240",
+   "Q41792036"
+  ],
+  "coord": {
+   "lat": 25,
+   "lon": -13
+  }
+ },
+ {
+  "id": "Q970799",
+  "en": "Wattasid dynasty",
+  "ar": "الدولة الوطاسية",
+  "fr": "Wattassides",
+  "desc": "ruling dynasty of Morocco (1472–1554)",
+  "sitelinks": 40,
+  "wiki_en": "Wattasid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q766437",
+  "en": "Rif War",
+  "ar": "حرب الريف (1920 - 1927)",
+  "fr": "guerre du Rif",
+  "desc": "1921–1926 war between Spain and Berber tribes of Morocco",
+  "sitelinks": 38,
+  "wiki_en": "Rif War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q205718",
+  "en": "Zirid Dynasty",
+  "ar": "زيريون",
+  "fr": "Zirides",
+  "desc": "Sanhaja Berber dynasty 972-1148",
+  "sitelinks": 38,
+  "wiki_en": "Zirid dynasty",
+  "kind": [
+   "Q164950",
+   "Q8436",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q123285238",
+  "en": "Red Sea crisis",
+  "ar": "أزمة البحر الأحمر",
+  "fr": "crise de la mer Rouge",
+  "desc": "main part of the Houthi involvement in the Israel–Hamas war",
+  "sitelinks": 36,
+  "wiki_en": "Red Sea crisis",
+  "kind": [
+   "Q842332",
+   "Q5919191",
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q468293",
+  "en": "First Barbary War",
+  "ar": "حرب طرابلس",
+  "fr": "guerre de Tripoli",
+  "desc": "war against Barbary pirates",
+  "sitelinks": 35,
+  "wiki_en": "First Barbary War",
+  "kind": [
+   "Q198"
+  ],
+  "coord": {
+   "lat": 32.958,
+   "lon": 13.164
+  }
+ },
+ {
+  "id": "Q1136575",
+  "en": "Vandalic War",
+  "ar": "حرب فندالية",
+  "fr": "Guerre des Vandales",
+  "desc": "6th-century war of reconquest by the Eastern Roman Empire in North Africa",
+  "sitelinks": 35,
+  "wiki_en": "Vandalic War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q931982",
+  "en": "Treaty of Fes",
+  "ar": "معاهدة فاس",
+  "fr": "traité de Fès",
+  "desc": "colonial treaty signed March 30, 1912 that made Morocco a French protectorate",
+  "sitelinks": 34,
+  "wiki_en": "Treaty of Fes",
+  "kind": [
+   "Q131569",
+   "Q9557810"
+  ]
+ },
+ {
+  "id": "Q5084679",
+  "en": "Norwegian Campaign",
+  "ar": "الحملة العسكرية على النرويج",
+  "fr": "campagne de Norvège",
+  "desc": "1940 Second World War campaign fought in Norway",
+  "sitelinks": 34,
+  "wiki_en": "Norwegian campaign",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q1121532",
+  "en": "Battle of Alcácer Quibir",
+  "ar": "معركة وادي المخازن",
+  "fr": "bataille des Trois Rois",
+  "desc": "1578 battle in Morocco",
+  "sitelinks": 33,
+  "wiki_en": "Battle of Alcácer Quibir",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.0167,
+   "lon": -5.9
+  }
+ },
+ {
+  "id": "Q588672",
+  "en": "Hammadid dynasty",
+  "ar": "بنو حماد",
+  "fr": "Hammadides",
+  "desc": "Sanhaja Berber dynasty",
+  "sitelinks": 33,
+  "wiki_en": "Hammadid dynasty",
+  "kind": [
+   "Q164950",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q870684",
+  "en": "Green March",
+  "ar": "المسيرة الخضراء",
+  "fr": "Marche verte",
+  "zgh": "ⵜⴰⵡⴰⴷⴰ ⵜⴰⵣⴳⵣⴰⵡⵜ",
+  "desc": "1975 Moroccan invasion of Spanish Sahara",
+  "sitelinks": 33,
+  "wiki_en": "Green March",
+  "kind": [
+   "Q15631336",
+   "Q467011"
+  ]
+ },
+ {
+  "id": "Q516760",
+  "en": "Battle of Munda",
+  "ar": "معركة موندا",
+  "fr": "bataille de Munda",
+  "desc": "final battle of Caesar's civil war against the Roman Republic, and against the Optimate leaders",
+  "sitelinks": 32,
+  "wiki_en": "Battle of Munda",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 37.55,
+   "lon": -4.85
+  }
+ },
+ {
+  "id": "Q849653",
+  "en": "Battle of Thapsus",
+  "ar": "معركة تابسوس",
+  "fr": "bataille de Thapsus",
+  "desc": "battle in Caesar's Civil War",
+  "sitelinks": 31,
+  "wiki_en": "Battle of Thapsus",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.624444444444,
+   "lon": 11.047777777778
+  }
+ },
+ {
+  "id": "Q19682450",
+  "en": "Saudi-led intervention in the Yemeni civil war",
+  "ar": "التدخل العسكري في اليمن",
+  "fr": "opération Tempête de fermeté au Yémen",
+  "desc": "Saudi war against Houthis in Yemen launched in 2015",
+  "sitelinks": 31,
+  "wiki_en": "Saudi-led intervention in the Yemeni civil war",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q17512479",
+  "en": "Arab Winter",
+  "ar": "الأحداث ما بعد الربيع العربي",
+  "fr": "hiver islamiste",
+  "desc": "violence and instability after the 2010–12 Arab Spring",
+  "sitelinks": 29,
+  "wiki_en": "Arab Winter",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q611071",
+  "en": "Chadian–Libyan War",
+  "ar": "الصراع التشادي الليبي",
+  "fr": "conflit tchado-libyen",
+  "desc": "1978–1987 series of military campaigns",
+  "sitelinks": 28,
+  "wiki_en": "Chadian–Libyan War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q2116320",
+  "en": "War of Actium",
+  "ar": "الحرب النهائية للجمهورية الرومانية",
+  "fr": "dernière guerre civile de la République romaine",
+  "desc": "last of the civil wars of the Roman Republic",
+  "sitelinks": 27,
+  "wiki_en": "War of Actium",
+  "kind": [
+   "Q8465"
+  ]
+ },
+ {
+  "id": "Q252298",
+  "en": "Hungarian–Romanian War",
+  "ar": "الحرب المجرية الرومانية",
+  "fr": "guerre hongro-roumaine de 1919",
+  "desc": "war (15 April – 3 August 1919) fought between the First Hungarian Republic and the Hungarian Soviet Republic and the Kingdom of Romania",
+  "sitelinks": 27,
+  "wiki_en": "Hungarian–Romanian War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q1640107",
+  "en": "Ifni War",
+  "ar": "حرب إفني",
+  "fr": "guerre d'Ifni",
+  "desc": "1957–1958 armed conflicts in Spanish West Africa",
+  "sitelinks": 27,
+  "wiki_en": "Ifni War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q1891008",
+  "en": "Sand War",
+  "ar": "حرب الرمال",
+  "fr": "guerre des Sables",
+  "desc": "1963 border conflict between Algeria and Morocco",
+  "sitelinks": 27,
+  "wiki_en": "Sand War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q1540737",
+  "en": "Hispano-Moroccan War",
+  "ar": "حرب 1859",
+  "fr": "guerre hispano-marocaine",
+  "desc": "war conflict between Spain and Morocco (1859-1860)",
+  "sitelinks": 26,
+  "wiki_en": "Hispano-Moroccan War (1859–1860)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q136430456",
+  "en": "Gen Z protests",
+  "ar": "احتجاجات الجيل زد",
+  "fr": "Manifestations de la génération Z",
+  "desc": "worldwide political activities by Generation Z, teenagers, denarians and early vicenarians",
+  "sitelinks": 26,
+  "wiki_en": "Gen Z protests",
+  "kind": [
+   "Q273120",
+   "Q124734",
+   "Q1886460"
+  ]
+ },
+ {
+  "id": "Q1481920",
+  "en": "Battle of Alarcos",
+  "ar": "معركة الأرك",
+  "fr": "bataille d'Alarcos",
+  "desc": "1195 battle of the Reconquista",
+  "sitelinks": 26,
+  "wiki_en": "Battle of Alarcos",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 38.95277778,
+   "lon": -4
+  }
+ },
+ {
+  "id": "Q1280119",
+  "en": "Battle of the Ebro",
+  "ar": "معركة نهر إبرة",
+  "fr": "bataille de l'Èbre",
+  "desc": "major battle of the Spanish Civil War",
+  "sitelinks": 25,
+  "wiki_en": "Battle of the Ebro",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.163888888889,
+   "lon": 0.475
+  }
+ },
+ {
+  "id": "Q233505",
+  "en": "Second Barbary War",
+  "ar": "حرب البربر الثانية",
+  "fr": "seconde guerre barbaresque",
+  "desc": "1815 war between Algiers and the United States",
+  "sitelinks": 24,
+  "wiki_en": "Second Barbary War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q1138460",
+  "en": "Battle of Annual",
+  "ar": "معركة أنوال",
+  "fr": "bataille d'Anoual",
+  "zgh": "ⴰⵎⵜⵡⵉ ⵏ ⵓⵏⵡⴰⵍ",
+  "desc": "1921 battle during the Rif War",
+  "sitelinks": 24,
+  "wiki_en": "Battle of Annual",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.12,
+   "lon": -3.58333333
+  }
+ },
+ {
+  "id": "Q2524228",
+  "en": "Italian War of 1551–1559",
+  "ar": "الحرب الإيطالية 1551-1559",
+  "fr": "dixième guerre d'Italie",
+  "desc": "1550s war between France and the Holy Roman Empire",
+  "sitelinks": 23,
+  "wiki_en": "Italian War of 1551–1559",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q702176",
+  "en": "Battle of the Mediterranean",
+  "ar": "معركة البحر المتوسط",
+  "fr": "bataille de la Méditerranée",
+  "desc": "1940 naval campaign fought in the Mediterranean Sea during World War II",
+  "sitelinks": 22,
+  "wiki_en": "Battle of the Mediterranean",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q2316150",
+  "en": "U-boat campaign",
+  "ar": "حملة اليو بوت",
+  "fr": "bataille de l'Atlantique",
+  "desc": "1914 World War I naval campaign fought by German U-boats against the trade routes of the Allies",
+  "sitelinks": 22,
+  "wiki_en": "U-boat campaign",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q1093550",
+  "en": "Western Sahara War",
+  "ar": "حرب الصحراء الغربية",
+  "fr": "guerre du Sahara occidental",
+  "desc": "conflict between rebels in Sahara and Morocco between 1975 and 1991. It began again in 2020",
+  "sitelinks": 22,
+  "wiki_en": "Western Sahara War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q1467456",
+  "en": "Battle of Teruel",
+  "ar": "معركة تيرويل",
+  "fr": "bataille de Teruel",
+  "desc": "1937 battle of the Spanish Civil War",
+  "sitelinks": 22,
+  "wiki_en": "Battle of Teruel",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 40.35,
+   "lon": -1.1
+  }
+ },
+ {
+  "id": "Q1792643",
+  "en": "Battle of Río Salado",
+  "ar": "معركة طريف",
+  "fr": "bataille de Tarifa",
+  "desc": "battle occurring in Spain on 30 October 1340",
+  "sitelinks": 22,
+  "wiki_en": "Battle of Río Salado",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 36.045,
+   "lon": -5.615
+  }
+ },
+ {
+  "id": "Q815108",
+  "en": "Siege of the Alcázar",
+  "ar": "حصار ألكازار",
+  "fr": "siège de l'Alcázar de Tolède",
+  "desc": "Nationalist victory in Toledo (1936) at the opening stages of the Spanish Civil War",
+  "sitelinks": 21,
+  "wiki_en": "Siege of the Alcázar",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 39.8582,
+   "lon": -4.0206
+  }
+ },
+ {
+  "id": "Q549912",
+  "en": "Declaration of Principles on Western Sahara by Spain, Morocco and Mauritania",
+  "ar": "اتفاقية مدريد",
+  "fr": "accords de Madrid",
+  "desc": "1975 treaty between Spain, Morocco, and Mauritania to end Spanish presence in the Sahara",
+  "sitelinks": 20,
+  "wiki_en": "Madrid Accords",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q2412900",
+  "en": "Republic of Salé",
+  "ar": "جمهورية بورقراق",
+  "fr": "République du Bouregreg",
+  "desc": "independent maritime city-state between 1627 and 1668 at the mouth of the Bu Regregue river",
+  "sitelinks": 20,
+  "wiki_en": "Republic of Salé",
+  "kind": [
+   "Q3024240"
+  ],
+  "coord": {
+   "lat": 34.033027777777775,
+   "lon": -6.8349722222222224
+  }
+ },
+ {
+  "id": "Q2888296",
+  "en": "Conquest of Ceuta",
+  "ar": "سقوط سبتة",
+  "fr": "prise de Ceuta",
+  "desc": "Portuguese conquest of Ceuta (1415)",
+  "sitelinks": 20,
+  "wiki_en": "Portuguese conquest of Ceuta",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.895833,
+   "lon": -5.300278
+  }
+ },
+ {
+  "id": "Q3778726",
+  "en": "Sertorian War",
+  "ar": "الحرب السرتورية",
+  "fr": "guerre sertorienne",
+  "desc": "80–72 BCE Roman civil war",
+  "sitelinks": 20,
+  "wiki_en": "Sertorian War",
+  "kind": [
+   "Q8465"
+  ]
+ },
+ {
+  "id": "Q1074467",
+  "en": "War of Chioggia",
+  "ar": "حرب كيودجا",
+  "fr": "guerre de Chioggia",
+  "desc": "war",
+  "sitelinks": 19,
+  "wiki_en": "War of Chioggia",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q1709337",
+  "en": "Emirate of Nekor",
+  "ar": "إمارة نكور",
+  "fr": "Émirat de Nekor",
+  "desc": "emirate centered in the Rif area of present-day Morocco (710-1019)",
+  "sitelinks": 19,
+  "wiki_en": "Emirate of Nekor",
+  "kind": [
+   "Q189898",
+   "Q3024240"
+  ],
+  "coord": {
+   "lat": 35.122294,
+   "lon": -3.637333
+  }
+ },
+ {
+  "id": "Q2053006",
+  "en": "pursuit of Goeben and Breslau",
+  "fr": "poursuite du Goeben et du Breslau",
+  "desc": "1914 military operation",
+  "sitelinks": 19,
+  "wiki_en": "Pursuit of Goeben and Breslau",
+  "kind": [
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 43,
+   "lon": 15
+  }
+ },
+ {
+  "id": "Q3119136",
+  "en": "Third Ottoman–Venetian War",
+  "ar": "الحرب العثمانية - البندقية",
+  "fr": "guerre vénéto-ottomane",
+  "desc": "war of 1537–1540",
+  "sitelinks": 19,
+  "wiki_en": "Ottoman–Venetian War (1537–1540)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q2935421",
+  "en": "French conquest of Morocco",
+  "ar": "غزو فرنسا للمغرب",
+  "fr": "campagne du Maroc",
+  "desc": "Franco-Moroccan conflict",
+  "sitelinks": 18,
+  "wiki_en": "French conquest of Morocco",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q4783165",
+  "en": "Arab Cold War",
+  "ar": "الحرب العربية الباردة",
+  "fr": "guerre froide arabe",
+  "desc": "period of political rivalry in the Arab world",
+  "sitelinks": 18,
+  "wiki_en": "Arab Cold War",
+  "kind": [
+   "Q4176199",
+   "Q350604"
+  ]
+ },
+ {
+  "id": "Q684446",
+  "en": "Operation Active Endeavour",
+  "fr": "opération Active Endeavour",
+  "desc": "2001 military operation",
+  "sitelinks": 17,
+  "wiki_en": "Operation Active Endeavour",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q1933729",
+  "en": "Polish–Czechoslovak War",
+  "fr": "guerre polono-tchécoslovaque",
+  "desc": "border war between Poland and Czecoslovakia",
+  "sitelinks": 17,
+  "wiki_en": "Polish–Czechoslovak War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q2459925",
+  "en": "Battle of Uclés",
+  "ar": "معركة أقليش",
+  "fr": "bataille d'Uclès",
+  "desc": "1108 battle of the Reconquista",
+  "sitelinks": 17,
+  "wiki_en": "Battle of Uclés (1108)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 39.9833,
+   "lon": -2.85
+  }
+ },
+ {
+  "id": "Q4337399",
+  "en": "Siege of Melilla",
+  "ar": "حصار مليلية",
+  "fr": "siège de Melilla",
+  "desc": "1774–1775 siege",
+  "sitelinks": 17,
+  "wiki_en": "Siege of Melilla (1774–1775)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 35.3,
+   "lon": -2.95
+  }
+ },
+ {
+  "id": "Q3062439",
+  "en": "Franco-Moroccan War",
+  "ar": "الحرب الفرنسية المغربية",
+  "fr": "guerre franco-marocaine",
+  "desc": "1844 war between France and Morocco",
+  "sitelinks": 16,
+  "wiki_en": "Franco-Moroccan War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q1369629",
+  "en": "Battle of Fraga",
+  "ar": "معركة إفراغة",
+  "fr": "bataille de Fraga",
+  "desc": "1134 battle in Spain",
+  "sitelinks": 16,
+  "wiki_en": "Battle of Fraga",
+  "kind": [
+   "Q178561",
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 41.5206796,
+   "lon": 0.3516343
+  }
+ },
+ {
+  "id": "Q1091132",
+  "en": "Operation Agreement",
+  "ar": "عملية الاتفاق",
+  "fr": "opération Agreement",
+  "desc": "1942 military operation",
+  "sitelinks": 14,
+  "wiki_en": "Operation Agreement",
+  "kind": [
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 32.095,
+   "lon": 23.932
+  }
+ },
+ {
+  "id": "Q2603955",
+  "en": "Gulf of Sidra incident",
+  "ar": "المعركة الجوية بالقرب من طبرق (1989)",
+  "fr": "incident du golfe de Syrte",
+  "desc": "1989 air battle between Libyan and US aircraft",
+  "sitelinks": 14,
+  "wiki_en": "1989 air battle near Tobruk",
+  "kind": [
+   "Q178561",
+   "Q744913"
+  ],
+  "coord": {
+   "lat": 33.5,
+   "lon": 23.4
+  }
+ },
+ {
+  "id": "Q3269455",
+  "en": "Operation Unified Protector",
+  "ar": "عملية الحامي الموحد",
+  "desc": "NATO operation during the 2011 military intervention in Libya",
+  "sitelinks": 14,
+  "wiki_en": "Operation Unified Protector",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q3273519",
+  "en": "Naval Battle of Casablanca",
+  "ar": "معركة الدار البيضاء البحرية",
+  "fr": "bataille navale de Casablanca",
+  "desc": "1942 naval engagements during WW II invasion of North Africa",
+  "sitelinks": 14,
+  "wiki_en": "Naval Battle of Casablanca",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 33.53,
+   "lon": -7.583
+  }
+ },
+ {
+  "id": "Q15731384",
+  "en": "Western Sahara conflict",
+  "ar": "نزاع الصحراء الغربية",
+  "fr": "conflit du Sahara occidental",
+  "desc": "military conflict",
+  "sitelinks": 14,
+  "wiki_en": "Western Sahara conflict",
+  "kind": [
+   "Q350604"
+  ]
+ },
+ {
+  "id": "Q101559356",
+  "en": "Western Saharan clashes (2020–present)",
+  "ar": "اشتباكات الصحراء الغربية 2020",
+  "fr": "Conflit de 2020 au Sahara occidental",
+  "desc": "armed conflict between Morocco and self-proclaimed Sahrawi Arab Democratic Republic and Polisario Front",
+  "sitelinks": 14,
+  "wiki_en": "Western Saharan clashes (2020–present)",
+  "kind": [
+   "Q350604"
+  ],
+  "coord": {
+   "lat": 21.426111111111112,
+   "lon": -16.95861111111111
+  }
+ },
+ {
+  "id": "Q348998",
+  "en": "Battle of Isly",
+  "ar": "معركة إسلي",
+  "fr": "bataille d’Isly",
+  "desc": "1844 battle",
+  "sitelinks": 13,
+  "wiki_en": "Battle of Isly",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 34.69,
+   "lon": -1.93
+  }
+ },
+ {
+  "id": "Q2300246",
+  "en": "Kingdom of Fes",
+  "ar": "ولاية فاس",
+  "fr": "royaume de Fès",
+  "desc": "name given to the northern part of Morocco from the 8th to 19th centuries",
+  "sitelinks": 13,
+  "wiki_en": "Kingdom of Fes",
+  "kind": [
+   "Q19576",
+   "Q3624078",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q3062545",
+  "en": "Operation Halberd",
+  "fr": "opération Halberd",
+  "desc": "1941 world War II maintenance convoy operation",
+  "sitelinks": 13,
+  "wiki_en": "Operation Halberd",
+  "kind": [
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 37.5167,
+   "lon": 10.7667
+  }
+ },
+ {
+  "id": "Q3651696",
+  "en": "Anglo-French War of 1778–1783",
+  "ar": "الحرب الأنجلو-فرنسية",
+  "fr": "guerre franco-anglaise",
+  "desc": "military conflict fought between 1778 and 1783",
+  "sitelinks": 13,
+  "wiki_en": "Anglo-French War (1778–1783)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q4872623",
+  "en": "Battle of Tétouan",
+  "ar": "معركة تطوان",
+  "fr": "bataille de Tétouan",
+  "desc": "1860 battle in Morocco",
+  "sitelinks": 13,
+  "wiki_en": "Battle of Tétouan",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.573754,
+   "lon": -5.33043
+  }
+ },
+ {
+  "id": "Q13581715",
+  "en": "Mediterranean campaign of 1798",
+  "ar": "حملة البحر المتوسط عام 1798",
+  "fr": "campagne méditerranéenne de 1798",
+  "desc": "failed French military campaign led by Napoleon Bonaparte to support the Sultanate of Mysore against Britain",
+  "sitelinks": 13,
+  "wiki_en": "Mediterranean campaign of 1798",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q3104848",
+  "en": "Fitna of al-Andalus",
+  "ar": "فتنة الأندلس",
+  "fr": "Guerre civile en al-Andalus",
+  "desc": "period of instability and civil war that preceded the ultimate collapse of the Caliphate of Córdoba",
+  "sitelinks": 13,
+  "wiki_en": "Fitna of al-Andalus",
+  "kind": [
+   "Q8465"
+  ]
+ },
+ {
+  "id": "Q7510393",
+  "en": "Siege of Seville",
+  "ar": "حصار إشبيلية",
+  "fr": "siège de Séville",
+  "desc": "1248 battle of the Spanish Reconquista",
+  "sitelinks": 13,
+  "wiki_en": "Siege of Seville",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 37.37834167,
+   "lon": -5.99578889
+  }
+ },
+ {
+  "id": "Q1225399",
+  "en": "Zawiya Dila'iya",
+  "ar": "الزاوية الدلائية",
+  "fr": "Zaouïa Dila'iya",
+  "desc": "Zawiya in Morocco",
+  "sitelinks": 12,
+  "wiki_en": "Zawiya Dila'iya",
+  "kind": [
+   "Q3914",
+   "Q3024240"
+  ],
+  "coord": {
+   "lat": 33.620861,
+   "lon": -7.143847
+  }
+ },
+ {
+  "id": "Q2032554",
+  "en": "Second Melillan campaign",
+  "ar": "حرب مليلية",
+  "fr": "seconde guerre de Mélilla",
+  "desc": "military conflict at the city of Melilla in 1909",
+  "sitelinks": 12,
+  "wiki_en": "Second Melillan campaign",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q3636255",
+  "en": "Battle of the Duisburg Convoy",
+  "ar": "معركة قافلة ديسبرج",
+  "fr": "bataille du convoi Duisburg",
+  "desc": "1941 battle",
+  "sitelinks": 12,
+  "wiki_en": "Battle of the Duisburg Convoy",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 37.13333333,
+   "lon": 18.15
+  }
+ },
+ {
+  "id": "Q4065191",
+  "en": "Anglo-Spanish War",
+  "ar": "الحرب الإنجليزية الإسبانية (1796–1808)",
+  "fr": "Guerre anglo-espagnole",
+  "desc": "1796–1802 war, part of the French Revolutionary Wars and Napoleonic Wars",
+  "sitelinks": 12,
+  "wiki_en": "Anglo-Spanish War (1796–1808)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q589285",
+  "en": "Battle of Tondibi",
+  "ar": "معركة تونديبي",
+  "fr": "bataille de Tondibi",
+  "desc": "1591 battle",
+  "sitelinks": 12,
+  "wiki_en": "Battle of Tondibi",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q1806916",
+  "en": "First Melillan campaign",
+  "ar": "حرب الريف",
+  "desc": "1893-1894",
+  "sitelinks": 11,
+  "wiki_en": "First Melillan campaign",
+  "kind": [
+   "Q831663"
+  ],
+  "coord": {
+   "lat": 35,
+   "lon": -4
+  }
+ },
+ {
+  "id": "Q2389095",
+  "en": "Operation Excess",
+  "fr": "opération Excess",
+  "desc": "1941 military operation",
+  "sitelinks": 11,
+  "wiki_en": "Operation Excess",
+  "kind": [
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 37.5,
+   "lon": 14
+  }
+ },
+ {
+  "id": "Q3491398",
+  "en": "Arab–Israeli Wars",
+  "desc": "series of armed conflicts between Israel and the Arab states",
+  "sitelinks": 11,
+  "wiki_en": "Arab–Israeli wars",
+  "kind": [
+   "Q104212151",
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q3290619",
+  "en": "First Shaba War",
+  "ar": "حرب شابا الأولى",
+  "fr": "première guerre du Shaba",
+  "desc": "historical military conflict",
+  "sitelinks": 11,
+  "wiki_en": "Shaba I",
+  "kind": [
+   "Q198"
+  ],
+  "coord": {
+   "lat": -10.36666667,
+   "lon": 23.45
+  }
+ },
+ {
+  "id": "Q599648",
+  "en": "Operation Abstention",
+  "fr": "Opération Abstention",
+  "desc": "conflict",
+  "sitelinks": 10,
+  "wiki_en": "Operation Abstention",
+  "kind": [
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 36.15,
+   "lon": 29.59
+  }
+ },
+ {
+  "id": "Q2602154",
+  "en": "Operation Juniper Shield",
+  "fr": "opération Enduring Freedom - Trans Sahara",
+  "desc": "2007 military operation",
+  "sitelinks": 10,
+  "wiki_en": "Operation Juniper Shield",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q7837248",
+  "en": "Treaty of Tangiers",
+  "ar": "معاهدة طنجة",
+  "fr": "traité de Tanger",
+  "desc": "1844 treaty between Morocco and France",
+  "sitelinks": 10,
+  "wiki_en": "Treaty of Tangier (1844)",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q12183875",
+  "en": "Sharifian Empire",
+  "ar": "السلطنة الشريفة",
+  "fr": "Empire chérifien",
+  "desc": "historical name given to Morocco",
+  "sitelinks": 10,
+  "wiki_en": "Alawi Sultanate",
+  "kind": [
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q28501135",
+  "en": "Conquest of Zaragoza",
+  "ar": "حصار سرقسطة (1118)",
+  "fr": "siège de Saragosse",
+  "desc": "battle in 1118 by which Alfonso I of Aragón took the city of Zaragoza defeating the Muslim army",
+  "sitelinks": 10,
+  "wiki_en": "Conquest of Zaragoza (1118)",
+  "kind": [
+   "Q188055",
+   "Q1361229"
+  ],
+  "coord": {
+   "lat": 41.65,
+   "lon": -0.88333333333333
+  }
+ },
+ {
+  "id": "Q30745598",
+  "en": "Capture of Fez",
+  "ar": "سقوط فاس (1576)",
+  "fr": "prise de Fès",
+  "desc": "Capture of Fez by Ottoman forces in 1576",
+  "sitelinks": 10,
+  "wiki_en": "Capture of Fez (1576)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q2630913",
+  "en": "Battle of Cutanda",
+  "ar": "معركة كتندة",
+  "fr": "bataille de Cutanda",
+  "desc": "battle in year 1120 Cutanda, Spain",
+  "sitelinks": 10,
+  "wiki_en": "Battle of Cutanda",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 40.93611111,
+   "lon": -1.185
+  }
+ },
+ {
+  "id": "Q2745406",
+  "en": "Shaba II",
+  "ar": "حرب شابا الثانية",
+  "fr": "deuxième guerre du Shaba",
+  "desc": "historical military conflict",
+  "sitelinks": 10,
+  "wiki_en": "Shaba II",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q4110440",
+  "en": "Sack of Barcelona",
+  "ar": "غزو برشلونة",
+  "fr": "sac de Barcelone",
+  "desc": "985 siege",
+  "sitelinks": 10,
+  "wiki_en": "Sack of Barcelona (985)",
+  "kind": [
+   "Q188055",
+   "Q19841484"
+  ],
+  "coord": {
+   "lat": 41.40194444,
+   "lon": 2.16666667
+  }
+ },
+ {
+  "id": "Q18149882",
+  "en": "Sieges of Ceuta",
+  "ar": "حصار سبتة",
+  "fr": "sièges de Ceuta",
+  "desc": "1694–1727 sieges",
+  "sitelinks": 10,
+  "wiki_en": "Sieges of Ceuta (1694–1727)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 35.888333333333335,
+   "lon": -5.315555555555555
+  }
+ },
+ {
+  "id": "Q2216586",
+  "en": "Operation Substance",
+  "fr": "opération Substance",
+  "desc": "1941 naval operation of WWII",
+  "sitelinks": 9,
+  "wiki_en": "Operation Substance",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q2887939",
+  "en": "Battle of el-Hri",
+  "ar": "معركة الهري",
+  "fr": "bataille d'el-Hri",
+  "zgh": "ⴰⵎⵜⵡⵉ ⵏ ⵍⵀⵔⵉ",
+  "desc": "battle against French protectorate of Morocco, 1914",
+  "sitelinks": 9,
+  "wiki_en": "Battle of El Herri",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 32.8575,
+   "lon": -5.6225000000000005
+  }
+ },
+ {
+  "id": "Q2890359",
+  "en": "Battle of Wad-Ras",
+  "ar": "معركة واد راس",
+  "fr": "bataille de Wad-Ras",
+  "desc": "1860 battle",
+  "sitelinks": 9,
+  "wiki_en": "Battle of Wad Ras",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.635013,
+   "lon": -5.906274
+  }
+ },
+ {
+  "id": "Q4117011",
+  "en": "Battle of Wadi al-Laban",
+  "ar": "معركة وادي اللبن",
+  "fr": "bataille de Wadi al-Laban",
+  "desc": "1558 battle in Morocco",
+  "sitelinks": 9,
+  "wiki_en": "Battle of Wadi al-Laban",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 34.3,
+   "lon": -4.9
+  }
+ },
+ {
+  "id": "Q4872500",
+  "en": "Battle of Tangier",
+  "ar": "معركة طنجة (1437)",
+  "fr": "bataille de Tanger",
+  "desc": "battle in 1437",
+  "sitelinks": 9,
+  "wiki_en": "Battle of Tangier (1437)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q8064768",
+  "en": "Zaian War",
+  "ar": "حرب زيان",
+  "fr": "guerre de Zayan",
+  "desc": "war between France and the Zaian confederation of Berber tribes in Morocco between 1914 and 1921",
+  "sitelinks": 9,
+  "wiki_en": "Zaian War",
+  "kind": [
+   "Q198"
+  ],
+  "coord": {
+   "lat": 33.5,
+   "lon": -4.5
+  }
+ },
+ {
+  "id": "Q65084224",
+  "en": "Second Arab Spring",
+  "ar": "الاحتجاجات العربية 2018–الآن",
+  "fr": "manifestations du monde arabe en 2018–2024",
+  "desc": "protests and revolutions in the Arab world in the late 2010s",
+  "sitelinks": 9,
+  "wiki_en": "2018–2024 Arab protests",
+  "kind": [
+   "Q175331"
+  ]
+ },
+ {
+  "id": "Q105162351",
+  "en": "Capture of Fez",
+  "ar": "سقوط فاس (1554)",
+  "fr": "prise de Fès",
+  "desc": "1554 battle in Africa",
+  "sitelinks": 9,
+  "wiki_en": "Capture of Fez (1554)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 34.04333333333333,
+   "lon": -5.003333333333333
+  }
+ },
+ {
+  "id": "Q4870698",
+  "en": "Battle of Cervera",
+  "ar": "معركة صخرة جربيرة",
+  "fr": "bataille de Cervera",
+  "desc": "July 1000 battle",
+  "sitelinks": 9,
+  "wiki_en": "Battle of Cervera",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.9,
+   "lon": -3.46666667
+  }
+ },
+ {
+  "id": "Q5447551",
+  "en": "Fifth Siege of Gibraltar",
+  "fr": "siège de Gibraltar",
+  "desc": "1349-50 attempt by Alfonso XI of Castile to retake Gibraltar",
+  "sitelinks": 9,
+  "wiki_en": "Fifth siege of Gibraltar",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 36.1604,
+   "lon": -5.3468
+  }
+ },
+ {
+  "id": "Q7784955",
+  "en": "Third Siege of Gibraltar",
+  "ar": "حصار جبل طارق (فبراير - يونيو 1333)",
+  "fr": "siège de Gibraltar",
+  "desc": "1333 siege",
+  "sitelinks": 9,
+  "wiki_en": "Third siege of Gibraltar",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 36.13775,
+   "lon": -5.3453611111111
+  }
+ },
+ {
+  "id": "Q340075",
+  "en": "Moroccan–Portuguese conflicts",
+  "ar": "صراعات مغربية-برتغالية",
+  "fr": "guerres entre le Maroc et le Portugal",
+  "desc": "conflicts between Morocco and Portugal",
+  "sitelinks": 8,
+  "wiki_en": "Moroccan–Portuguese conflicts",
+  "kind": [
+   "Q350604"
+  ]
+ },
+ {
+  "id": "Q894486",
+  "en": "War of the Straits",
+  "fr": "guerre des détroits",
+  "desc": "1350–1355 war between Venice and Genoa",
+  "sitelinks": 8,
+  "wiki_en": "War of the Straits",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q2888254",
+  "en": "Battle of Castillejos",
+  "ar": "معركة الفنيدق",
+  "fr": "bataille de Castillejos",
+  "desc": "1860 battle",
+  "sitelinks": 8,
+  "wiki_en": "Battle of Castillejos",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.846203,
+   "lon": -5.388247
+  }
+ },
+ {
+  "id": "Q5162432",
+  "en": "Conquest of Asilah",
+  "ar": "احتلال أصيلة",
+  "fr": "conquête d'Assilah",
+  "desc": "Moroccan-Portuguese conflict of 1471",
+  "sitelinks": 8,
+  "wiki_en": "Conquest of Asilah",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q65166689",
+  "en": "Siege of Silves",
+  "fr": "siège de Silves",
+  "desc": "first conquest of Silves by the Christians (1189)",
+  "sitelinks": 8,
+  "wiki_en": "Siege of Silves (1189)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q89214027",
+  "en": "Operation IRINI",
+  "ar": "عملية إيريني",
+  "fr": "opération Irini",
+  "desc": "2020 European Union military operations in the Mediterranean Sea",
+  "sitelinks": 8,
+  "wiki_en": "Operation Irini",
+  "kind": [
+   "Q645883",
+   "Q63088929"
+  ]
+ },
+ {
+  "id": "Q118929717",
+  "en": "Habsburg–Ottoman War of 1551–1562",
+  "fr": "guerre Habsbourg-ottomane de 1551–1562",
+  "desc": "1551–1562 battle between Ottoman Empire and the Habsburg Monarchy",
+  "sitelinks": 8,
+  "wiki_en": "Habsburg–Ottoman war of 1551–1562",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q2888093",
+  "en": "Battle of Bairén",
+  "ar": "معركة بريانة",
+  "fr": "bataille de Bairén",
+  "desc": "1097 battle of the Reconquista",
+  "sitelinks": 8,
+  "wiki_en": "Battle of Bairén",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 39.00111111,
+   "lon": -0.255
+  }
+ },
+ {
+  "id": "Q2890092",
+  "en": "Battle of Tabfarilla",
+  "ar": "معركة_تبفريلة",
+  "fr": "bataille de Tabfarilla",
+  "desc": "1056 military battle in present-day Mauritania",
+  "sitelinks": 8,
+  "wiki_en": "Battle of Tabfarilla",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 21.062146,
+   "lon": -8.304498
+  }
+ },
+ {
+  "id": "Q3302805",
+  "en": "Battle of Aqbat al-Bakr",
+  "ar": "معركة عقبة البقر",
+  "fr": "bataille d'Aqbat al-Bakr",
+  "desc": "1010 battle in Spain",
+  "sitelinks": 8,
+  "wiki_en": "Battle of Aqbat al-Bakr",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 38.1833,
+   "lon": -5.01667
+  }
+ },
+ {
+  "id": "Q7533172",
+  "en": "Sixth Siege of Gibraltar",
+  "fr": "siège de Gibraltar",
+  "desc": "siege of 1411",
+  "sitelinks": 8,
+  "wiki_en": "Sixth siege of Gibraltar",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 36.13775,
+   "lon": -5.3453611111111
+  }
+ },
+ {
+  "id": "Q799042",
+  "en": "Badis",
+  "ar": "بادس",
+  "fr": "Badis",
+  "desc": "former port city-state in Morocco",
+  "sitelinks": 7,
+  "wiki_en": "Badis, Morocco",
+  "kind": [
+   "Q3024240",
+   "Q515",
+   "Q5770868"
+  ],
+  "coord": {
+   "lat": 35.16888889,
+   "lon": -4.28833333
+  }
+ },
+ {
+  "id": "Q1336352",
+  "en": "Tangier Protocol",
+  "ar": "بروتوكول طنجة",
+  "fr": "protocole de Tanger",
+  "desc": "En dependencias",
+  "sitelinks": 7,
+  "wiki_en": "Tangier Protocol",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q2887914",
+  "en": "Battle of Azemmour",
+  "ar": "معركة أزمور",
+  "fr": "bataille d'Azamor",
+  "desc": "battle in 1513",
+  "sitelinks": 7,
+  "wiki_en": "Battle of Azemmour",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q3536929",
+  "en": "Treaty of Tafna",
+  "ar": "معاهدة تافنة",
+  "fr": "traité de la Tafna",
+  "desc": "1837 treaty of French Algeria",
+  "sitelinks": 7,
+  "wiki_en": "Treaty of Tafna",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q3636253",
+  "en": "Battle of the Cigno Convoy",
+  "fr": "bataille du convoi de Cigno",
+  "desc": "1943 battle",
+  "sitelinks": 7,
+  "wiki_en": "Battle of the Cigno Convoy",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 37.8098,
+   "lon": 12.1914
+  }
+ },
+ {
+  "id": "Q3636630",
+  "en": "Battle of Tadla",
+  "ar": "معركة تادلة",
+  "fr": "bataille de Tadla",
+  "desc": "1554 battle",
+  "sitelinks": 7,
+  "wiki_en": "Battle of Tadla",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 32.003861111111114,
+   "lon": -6.579583333333334
+  }
+ },
+ {
+  "id": "Q4354480",
+  "en": "Operation MB8",
+  "fr": "opération MB.8",
+  "sitelinks": 7,
+  "wiki_en": "Operation MB 8",
+  "kind": [
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 35,
+   "lon": 18
+  }
+ },
+ {
+  "id": "Q4870380",
+  "en": "Battle of Bagdoura",
+  "ar": "معركة بقدورة",
+  "fr": "bataille de Bagdoura",
+  "desc": "battle of the Amazigh (Berber) Revolt; decisive Amazigh victory",
+  "sitelinks": 7,
+  "wiki_en": "Battle of Bagdoura",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q4872224",
+  "en": "Battle of Río de Oro",
+  "desc": "single-ship action fought during the First World War",
+  "sitelinks": 7,
+  "wiki_en": "Sinking of SS Kaiser Wilhelm der Grosse",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 23.7219444444,
+   "lon": -15.9347222222
+  }
+ },
+ {
+  "id": "Q4872968",
+  "en": "Battle of the Nobles",
+  "ar": "غزوة الأشراف",
+  "fr": "bataille des nobles",
+  "desc": "740 battle",
+  "sitelinks": 7,
+  "wiki_en": "Battle of the Nobles",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q4890612",
+  "en": "Siege of Al-Dāmūs",
+  "ar": "حصار حصن الديموس",
+  "fr": "siège d'Al-Damus",
+  "desc": "1210 siege",
+  "sitelinks": 7,
+  "wiki_en": "Siege of al-Dāmūs",
+  "kind": [
+   "Q188055",
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 40.0632676,
+   "lon": -1.2862304
+  }
+ },
+ {
+  "id": "Q5136361",
+  "en": "Club Run",
+  "fr": "Club Run",
+  "desc": "Operations to supply Malta during World War II",
+  "sitelinks": 7,
+  "wiki_en": "Club Run",
+  "kind": [
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 35,
+   "lon": 18
+  }
+ },
+ {
+  "id": "Q15282200",
+  "en": "Algeciras Campaign",
+  "ar": "حملة الجزيرة الخضراء",
+  "fr": "bataille d'Algésiras",
+  "desc": "1801 attempt by a French naval squadron from Toulon under Contre-Admiral Charles Linois to join a French and Spanish fleet",
+  "sitelinks": 7,
+  "wiki_en": "Algeciras campaign",
+  "kind": [
+   "Q831663"
+  ],
+  "coord": {
+   "lat": 36.1311,
+   "lon": -5.39601
+  }
+ },
+ {
+  "id": "Q17152091",
+  "en": "Operation Hurry",
+  "ar": "عملية هري",
+  "fr": "opération Hurry",
+  "desc": "1940 operation in the Mediterranean",
+  "sitelinks": 7,
+  "wiki_en": "Operation Hurry",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q2792009",
+  "en": "Battle of Portopí",
+  "fr": "bataille de Portopí",
+  "desc": "september 1229 in Mallorca",
+  "sitelinks": 7,
+  "wiki_en": "Battle of Portopí",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 39.516666666666666,
+   "lon": 2.5166666666666666
+  }
+ },
+ {
+  "id": "Q4870264",
+  "en": "Battle of Alhandic",
+  "ar": "معركة الخندق",
+  "fr": "bataille d'Alhandic",
+  "desc": "battle of the Reconquista (939 AD)",
+  "sitelinks": 7,
+  "wiki_en": "Battle of Alhandic",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.49943,
+   "lon": -5.756229
+  }
+ },
+ {
+  "id": "Q4872270",
+  "en": "Battle of San Esteban de Gormaz",
+  "ar": "معركة قلعة شنت إشتيبن",
+  "fr": "bataille de San Esteban de Gormaz",
+  "desc": "917 battle of Spanish Reconquista",
+  "sitelinks": 7,
+  "wiki_en": "Battle of San Esteban de Gormaz (917)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.583333,
+   "lon": -3.2
+  }
+ },
+ {
+  "id": "Q5073613",
+  "en": "Char Bouba War",
+  "ar": "حرب شرببة",
+  "fr": "guerre de Char Bouba",
+  "zgh": "ⵉⵎⵏⵖⵉ ⵏ ⵛⴰⵍ ⴱⴰⴱⴰ",
+  "desc": "war in north-west Africa, 1644–1674",
+  "sitelinks": 7,
+  "wiki_en": "Char Bouba war",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q5476164",
+  "en": "Fourth Siege of Gibraltar",
+  "fr": "siège de Gibraltar",
+  "desc": "conflict between Castilian and Moorish forces (1333)",
+  "sitelinks": 7,
+  "wiki_en": "Fourth siege of Gibraltar",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 36.1456,
+   "lon": -5.3577
+  }
+ },
+ {
+  "id": "Q7509914",
+  "en": "First Siege of Ceuta",
+  "ar": "حصار سبتة (1419)",
+  "fr": "siège de Ceuta",
+  "desc": "Marinid siege to Portuguese Ceuta in August 1419",
+  "sitelinks": 7,
+  "wiki_en": "Siege of Ceuta (1419)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 35.886667,
+   "lon": -5.3
+  }
+ },
+ {
+  "id": "Q2025996",
+  "en": "Operation Brushwood",
+  "ar": "عملية بروشوود",
+  "fr": "opération Brushwood",
+  "desc": "part of Operation Torch, Allied landings in Africa during World War II",
+  "sitelinks": 6,
+  "wiki_en": "Operation Brushwood",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q2026446",
+  "en": "Operation Terminal",
+  "fr": "Opération Terminal",
+  "desc": "1942 Allied military operation during the Second World War",
+  "sitelinks": 6,
+  "wiki_en": "Operation Terminal",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q2888031",
+  "en": "Battle of Ouergha",
+  "ar": "معركة ورغة",
+  "fr": "bataille d'Uarga",
+  "desc": "1925 battle",
+  "sitelinks": 6,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q2935432",
+  "en": "Augustus' African and Arabian campaigns",
+  "fr": "campagnes d'Auguste en Afrique et en Arabie",
+  "desc": "military campaigns",
+  "sitelinks": 6,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q3401898",
+  "en": "First Battle of Amgala",
+  "ar": "معركة أمكالة الأولى",
+  "fr": "première bataille d'Amgala",
+  "desc": "was fought between 27–29 January 1976 around the oasis of Amgala",
+  "sitelinks": 6,
+  "wiki_en": "First Battle of Amgala",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 26.44666667,
+   "lon": -11.51472222
+  }
+ },
+ {
+  "id": "Q4872375",
+  "en": "Battle of Sidi Bou Othman",
+  "ar": "معركة سيدي بوعثمان",
+  "fr": "bataille de Sidi Bou Othmane",
+  "desc": "1912 battle",
+  "sitelinks": 6,
+  "wiki_en": "Battle of Sidi Bou Othman",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 31.9033,
+   "lon": -7.94222
+  }
+ },
+ {
+  "id": "Q5778556",
+  "en": "Battle of Abarrán",
+  "ar": "معركة أدهار أبران",
+  "fr": "bataille de Dhar Ubarran",
+  "desc": "battle between Spanish and Riffian troops in Dhar Ubarran, Morocco",
+  "sitelinks": 6,
+  "wiki_en": "Battle of Abarrán",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q6807078",
+  "en": "Mediterranean U-boat Campaign",
+  "ar": "حملة غواصات البحر الأبيض المتوسط في الحرب العالمية الثانية",
+  "fr": "campagne des U-boote en Méditerranée",
+  "desc": "lasted approximately from 21 September 1941 to 19 September 1944 during World War II",
+  "sitelinks": 6,
+  "wiki_en": "Mediterranean U-boat campaign of World War II",
+  "kind": [
+   "Q831663"
+  ],
+  "coord": {
+   "lat": 35.38,
+   "lon": -3.27
+  }
+ },
+ {
+  "id": "Q7097618",
+  "en": "Operation Tarnegol",
+  "ar": "عملية طرنغول",
+  "desc": "Israeli secret operation to assassinate Egyptian defence minister in the eve of Suez Crisis",
+  "sitelinks": 6,
+  "wiki_en": "Operation Tarnegol",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q20875683",
+  "en": "Catalan–Genoese War",
+  "fr": "guerre catalano-génoise",
+  "desc": "1330–1336 war",
+  "sitelinks": 6,
+  "wiki_en": "Catalan–Genoese War",
+  "kind": [
+   "Q198"
+  ],
+  "coord": {
+   "lat": 44.4108333333,
+   "lon": 8.93222222222
+  }
+ },
+ {
+  "id": "Q107331319",
+  "en": "Siege of Ighriben",
+  "ar": "معركة إغريبن",
+  "fr": "siège d'Igueriben",
+  "desc": "siege during the Battle of Annual (1921)",
+  "sitelinks": 6,
+  "wiki_en": "Siege of Igueriben",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q2993572",
+  "en": "Almohad wars in the Iberian Peninsula",
+  "fr": "conquête almohade d'al-Andalus",
+  "desc": "1147–1212 conquest",
+  "sitelinks": 6,
+  "wiki_en": "Almohad wars in the Iberian Peninsula",
+  "kind": [
+   "Q1361229",
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q4872212",
+  "en": "Battle of Rueda",
+  "ar": "معركة حصن روطة",
+  "fr": "bataille de Rueda",
+  "desc": "981 battle of the Reconquista",
+  "sitelinks": 6,
+  "wiki_en": "Battle of Rueda",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.6,
+   "lon": -4.81666667
+  }
+ },
+ {
+  "id": "Q7509947",
+  "en": "Siege of Coria",
+  "ar": "حصار قورية",
+  "fr": "siège de Coria",
+  "desc": "1138 battle of the Reconquista",
+  "sitelinks": 6,
+  "wiki_en": "Siege of Coria (1138)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 39.9819,
+   "lon": -6.5372
+  }
+ },
+ {
+  "id": "Q7510376",
+  "en": "Siege of Santarém",
+  "ar": "حصار شنترين",
+  "fr": "siège de Santarém",
+  "desc": "1184 siege",
+  "sitelinks": 6,
+  "wiki_en": "Siege of Santarém (1184)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 39.236944444444,
+   "lon": -8.685
+  }
+ },
+ {
+  "id": "Q15895729",
+  "en": "Battle of Martorell",
+  "fr": "bataille de Congost de Martorell",
+  "desc": "1114 battle",
+  "sitelinks": 6,
+  "wiki_en": "Battle of Martorell (1114)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.468,
+   "lon": 1.927
+  }
+ },
+ {
+  "id": "Q49000444",
+  "en": "Battle of Martos",
+  "fr": "bataille de Martos",
+  "desc": "1275 minor battle in the Reconquista",
+  "sitelinks": 6,
+  "wiki_en": "Battle of Martos",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 37.766666666666666,
+   "lon": -3.95
+  }
+ },
+ {
+  "id": "Q31723",
+  "en": "Kingdom of Mauretania",
+  "fr": "Royaume de Maurétanie",
+  "sitelinks": 5,
+  "kind": [
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q2388708",
+  "en": "Battle of Salé",
+  "ar": "معركة سلا",
+  "fr": "bataille de Salé",
+  "desc": "1260 attack on the Marinid city by the Crown of Castile",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Salé",
+  "kind": [
+   "Q178561",
+   "Q188055",
+   "Q3199915"
+  ],
+  "coord": {
+   "lat": 34.05,
+   "lon": -6.816667
+  }
+ },
+ {
+  "id": "Q2888145",
+  "en": "Battle of Bir Anzarane",
+  "ar": "معركة بئر أنزران",
+  "fr": "bataille de Bir Anzarane",
+  "desc": "1979 battle",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Bir Anzarane (1979)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 23.8933884,
+   "lon": -14.5527007
+  }
+ },
+ {
+  "id": "Q2909607",
+  "en": "Larache expedition",
+  "ar": "معركة العرائش",
+  "fr": "bombardement de Larache",
+  "desc": "1765 war between France and Morocco",
+  "sitelinks": 5,
+  "wiki_en": "Larache expedition",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.18333333333333,
+   "lon": -6.15
+  }
+ },
+ {
+  "id": "Q3411960",
+  "en": "1465 Fez revolt",
+  "ar": "انتفاضة فاس 1465",
+  "fr": "Révolte des chérifs de Fès",
+  "desc": "uprising and end of the Marinid dynasty",
+  "sitelinks": 5,
+  "wiki_en": "1465 Fez revolt",
+  "kind": [
+   "Q124734"
+  ],
+  "coord": {
+   "lat": 34.0181,
+   "lon": -5.0078
+  }
+ },
+ {
+  "id": "Q3485921",
+  "en": "Siege of Larache",
+  "ar": "حصار العرائش",
+  "fr": "siège de Larache",
+  "desc": "1689 siege",
+  "sitelinks": 5,
+  "wiki_en": "Siege of Larache (1689)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 35.1833,
+   "lon": -6.15
+  }
+ },
+ {
+  "id": "Q3574793",
+  "en": "Kingdom of Tazeroualt",
+  "ar": "إمارة إليغ",
+  "fr": "Zaouia d'Illigh",
+  "sitelinks": 5,
+  "wiki_en": "Kingdom of Tazeroualt",
+  "kind": [
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q3883974",
+  "en": "Operation Hats",
+  "fr": "Opération Hats",
+  "sitelinks": 5,
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q3884020",
+  "en": "Operation Tiger",
+  "fr": "opération Tiger (1941)",
+  "sitelinks": 5,
+  "wiki_en": "Operation Tiger (1941)",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q4001387",
+  "en": "Mediterranean U-boat Campaign",
+  "ar": "حملة غواصات البحر الابيض المتوسط",
+  "fr": "campagne des U-boot en Méditerranée durant la Première Guerre mondiale",
+  "desc": "fought by Austria-Hungary and German Empire against the Allies during World War I",
+  "sitelinks": 5,
+  "wiki_en": "Mediterranean U-boat campaign of World War I",
+  "kind": [
+   "Q831663"
+  ],
+  "coord": {
+   "lat": 38,
+   "lon": 18
+  }
+ },
+ {
+  "id": "Q4870291",
+  "en": "Battle of Amgala",
+  "ar": "معركة أمقالة",
+  "fr": "bataille d'Amgala",
+  "desc": "1989 military operation in the Western Sahara War",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Amgala (1989)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q4871159",
+  "en": "Battle of Guelta Zemmour",
+  "ar": "معركة كلتة زمور (1989)",
+  "fr": "bataille de Gueltat Zemmour",
+  "desc": "1989 battle",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Guelta Zemmur (1989)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q4871684",
+  "en": "Battle of Marrakech",
+  "ar": "معركة مراكش",
+  "fr": "bataille de Marrakech",
+  "desc": "battle took place on August 23, 1908 in the city of Marrakesh",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Marrakesh",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 31.63,
+   "lon": -8.008888888888889
+  }
+ },
+ {
+  "id": "Q4872084",
+  "en": "Battle of Port Lyautey",
+  "ar": "معركة بورت ليوتي",
+  "fr": "bataille de Port Lyautey",
+  "desc": "1942 WWII battle during Operation Torch",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Port Lyautey",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 34.26416667,
+   "lon": -6.6575
+  }
+ },
+ {
+  "id": "Q5166670",
+  "en": "Convoy de la Victoria",
+  "ar": "قافلة النصر",
+  "fr": "Convoy de la victoria",
+  "desc": "1936 Spanish naval battle during the Spanish Civil War",
+  "sitelinks": 5,
+  "wiki_en": "Convoy de la Victoria",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 36.07805556,
+   "lon": -5.39916667
+  }
+ },
+ {
+  "id": "Q11908785",
+  "en": "Battle of Sierra Bullones",
+  "ar": "معركة سييرا بولونيس",
+  "fr": "bataille de Sierra Bullones",
+  "desc": "battle of the Hispano–Moroccan War",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Sierra Bullones",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.899415,
+   "lon": -5.373028
+  }
+ },
+ {
+  "id": "Q12243725",
+  "en": "Arabic–African Union Treaty",
+  "ar": "معاهدة وجدة 1984",
+  "fr": "traité d'Oujda",
+  "desc": "1984 Morocco–Libya treaty",
+  "sitelinks": 5,
+  "wiki_en": "Oujda Treaty",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q14547446",
+  "en": "Daniel Galván scandal",
+  "ar": "فضيحة العفو عن دانييل غالفان",
+  "fr": "affaire Daniel Galvan Viña",
+  "desc": "Moroccan political scandal",
+  "sitelinks": 5,
+  "wiki_en": "Daniel Galván scandal",
+  "kind": [
+   "Q1190554"
+  ]
+ },
+ {
+  "id": "Q16531628",
+  "en": "Battle of Bougafer",
+  "ar": "معركة بوغافر",
+  "fr": "bataille de Bougafer",
+  "desc": "1933 battle",
+  "sitelinks": 5,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q20102483",
+  "en": "Kert campaign",
+  "fr": "campagne du Kert",
+  "desc": "1911–1912 military campaign",
+  "sitelinks": 5,
+  "wiki_en": "Kert campaign",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q21029691",
+  "en": "Battle of Tangier",
+  "ar": "معركة طنجة",
+  "fr": "bataille de Tanger",
+  "desc": "1664 force of Moroccan warriors ambushed and defeated a detachment of the garrison of English Tangier",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Tangier (1664)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q54874867",
+  "en": "Battle of al-Buhayra",
+  "ar": "معركة البحيرة",
+  "fr": "bataille d'Al-Buhayra",
+  "desc": "battle between the Almoravid and the Almohad armies in May 1130 CE",
+  "sitelinks": 5,
+  "wiki_en": "Battle of al-Buhayra",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q65173868",
+  "en": "Siege of Alcácer do Sal",
+  "fr": "siège d'Alcácer do Sal",
+  "desc": "1217 siege, part of the Fifth Crusade and the Reconquista",
+  "sitelinks": 5,
+  "wiki_en": "Siege of Alcácer do Sal",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q86613415",
+  "en": "Sultanate of Morocco",
+  "fr": "Sultanat du Maroc",
+  "desc": "Moroccan state under the Alawi dynasty (1660s–1912)",
+  "sitelinks": 5,
+  "wiki_en": "Sultanate of Morocco (1665–1912)",
+  "kind": [
+   "Q12759805",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q104852916",
+  "en": "Massacre of Monte Arruit",
+  "ar": "حصار العروي",
+  "fr": "massacre de Monte Arruit",
+  "desc": "1921 massacre",
+  "sitelinks": 5,
+  "wiki_en": "Massacre of Monte Arruit",
+  "kind": [
+   "Q188055",
+   "Q3199915"
+  ]
+ },
+ {
+  "id": "Q122639374",
+  "en": "American-Algerian War",
+  "ar": "الحرب الامريكية الجزائرية",
+  "fr": "Guerre algéro-américaine (1785-1795)",
+  "desc": "1785-1795 conflict between Algiers and America",
+  "sitelinks": 5,
+  "wiki_en": "American-Algerian War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q125739404",
+  "en": "Vandal War (461-468)",
+  "fr": "guerre des Vandales (461-468)",
+  "desc": "Roman war against the Vandal Kingdom",
+  "sitelinks": 5,
+  "wiki_en": "Vandal War (461–468)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q3486034",
+  "en": "Siege of Tlemcen",
+  "ar": "حصار_تلمسان_(1335–1337)",
+  "fr": "siège de Tlemcen",
+  "desc": "1335-1337 siege against the Zayyanid kingdom",
+  "sitelinks": 5,
+  "wiki_en": "Siege of Tlemcen (1335–1337)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 34.882777777778,
+   "lon": -1.3166666666667
+  }
+ },
+ {
+  "id": "Q4872578",
+  "en": "Battle of Torrevicente",
+  "ar": "معركة شنت بجنت",
+  "fr": "bataille de Torrevicente",
+  "desc": "981 battle of the Reconquista",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Torrevicente",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.3333,
+   "lon": -2.93333
+  }
+ },
+ {
+  "id": "Q8244418",
+  "en": "Battle of Rovirans",
+  "fr": "Bataille de Rovirans",
+  "desc": "985 battle",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Rovirans",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.5611,
+   "lon": 2.00806
+  }
+ },
+ {
+  "id": "Q25446956",
+  "en": "Siege of Faro",
+  "fr": "siège de Faro",
+  "desc": "1249 battle of the Reconquista",
+  "sitelinks": 5,
+  "wiki_en": "Siege of Faro (1249)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q28088235",
+  "en": "Siege of Ceuta",
+  "ar": "حصار_سبتة_(1790–1791)",
+  "fr": "siège de Ceuta",
+  "desc": "1790–1791 siege",
+  "sitelinks": 5,
+  "wiki_en": "Siege of Ceuta (1790–1791)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 35.888333333333335,
+   "lon": -5.315555555555555
+  }
+ },
+ {
+  "id": "Q30742449",
+  "en": "battle of Chelif",
+  "ar": "معركة الشلف",
+  "fr": "bataille du Chelif",
+  "desc": "1701 battle between Algiers and Morocco",
+  "sitelinks": 5,
+  "wiki_en": "Battle of Chelif",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 36.03944444444444,
+   "lon": 0.13305555555555557
+  }
+ },
+ {
+  "id": "Q106313831",
+  "en": "Conquest of the Peñón de Vélez de la Gomera (1508)",
+  "ar": "سقوط بادس",
+  "fr": "prise du Peñon de Velez",
+  "desc": "1508 conquest",
+  "sitelinks": 5,
+  "wiki_en": "Conquest of the Peñón de Vélez de la Gomera (1508)",
+  "kind": [
+   "Q1361229",
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q121065824",
+  "en": "Siege of Coimbra",
+  "fr": "siège de Coimbra (1117)",
+  "desc": "1117 siege",
+  "sitelinks": 5,
+  "wiki_en": "Siege of Coimbra (1117)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q121237458",
+  "en": "Capture of Santarém",
+  "ar": "فتح_شنترين_(1111)",
+  "fr": "prise de Santarém",
+  "desc": "1111 almoravid campaign in County of Portugal",
+  "sitelinks": 5,
+  "wiki_en": "Capture of Santarém (1111)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 39.23388888888889,
+   "lon": -8.686111111111112
+  }
+ },
+ {
+  "id": "Q131626390",
+  "en": "Siege of Valencia",
+  "ar": "حصار بلنسية",
+  "desc": "1101–1102 siege",
+  "sitelinks": 5,
+  "wiki_en": "Siege of Valencia (1101–1102)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 39.47,
+   "lon": -0.3763888888888889
+  }
+ },
+ {
+  "id": "Q1887379",
+  "en": "Operation Portcullis",
+  "fr": "opération Portcullis",
+  "desc": "1942 convoy to Malta in WWII",
+  "sitelinks": 4,
+  "wiki_en": "Operation Portcullis",
+  "kind": [
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 35.895,
+   "lon": 14.52056
+  }
+ },
+ {
+  "id": "Q2160260",
+  "en": "Operation Blackstone",
+  "ar": "عملية بلاكستون",
+  "fr": "Opération Blackstone",
+  "desc": "part of Operation Torch, the Allied landings in Africa during World War II",
+  "sitelinks": 4,
+  "wiki_en": "Operation Blackstone",
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q2890068",
+  "en": "Moorish Wars",
+  "fr": "guerres byzantino-berbères",
+  "desc": "wars between the Byzantine Empire and the various Berber kingdoms which formed after the collapse of Roman rule over North Africa",
+  "sitelinks": 4,
+  "wiki_en": "Byzantine–Moorish wars",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q3477157",
+  "en": "Second Battle of Amgala",
+  "ar": "معركة أمكالة الثانية",
+  "fr": "seconde bataille d'Amgala",
+  "desc": "1976 battle",
+  "sitelinks": 4,
+  "wiki_en": "Second Battle of Amgala",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 26.446666666667,
+   "lon": -11.514722222222
+  }
+ },
+ {
+  "id": "Q3536718",
+  "en": "Anglo-Moroccan Treaty of 1856",
+  "ar": "الاتفاقية المغربية الإنجليزية 1856",
+  "fr": "traité anglo-marocain de 1856",
+  "desc": "1856 treaty between Morocco and the United Kingdom",
+  "sitelinks": 4,
+  "wiki_en": "Anglo-Moroccan Treaty of 1856",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q3540196",
+  "en": "Third Greco-Carthaginian War",
+  "fr": "troisième guerre gréco-punique",
+  "desc": "315–307 BC war",
+  "sitelinks": 4,
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q4871196",
+  "en": "Battle of Hausa",
+  "ar": "معركة الحوزة",
+  "fr": "attaque de Haouza",
+  "desc": "1989 battle",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Hausa",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 27.081389,
+   "lon": -11.143333
+  }
+ },
+ {
+  "id": "Q7675292",
+  "en": "Tagmadert",
+  "ar": "تاكمادرت",
+  "fr": "Tagmadert",
+  "desc": "historical city in the Draa valley in Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Tagmadert",
+  "kind": [
+   "Q3024240",
+   "Q2974842"
+  ]
+ },
+ {
+  "id": "Q7837247",
+  "en": "Treaty of Tadla",
+  "ar": "معاهدة تادلة",
+  "fr": "traité de Tadla",
+  "desc": "1527 treaty between the Wattasids and Saadis",
+  "sitelinks": 4,
+  "wiki_en": "Treaty of Tadla",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q16147936",
+  "en": "Ali Aarrass affair",
+  "ar": "علي أعراس",
+  "desc": "Moroccan-Belgian citizen imprisoned in Morocco on charges of terrorism",
+  "sitelinks": 4,
+  "wiki_en": "Ali Aarrass affair",
+  "kind": [
+   "Q2223653"
+  ],
+  "coord": {
+   "lat": 32,
+   "lon": -6
+  }
+ },
+ {
+  "id": "Q23309038",
+  "en": "Skhirat agreement",
+  "ar": "اتفاق الصخيرات",
+  "fr": "accords de Skhirat",
+  "sitelinks": 4,
+  "wiki_en": "Skhirat agreement",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q28176532",
+  "en": "Moulay Bouazza plot",
+  "ar": "أحداث مولاي بوعزة",
+  "fr": "événements de Moulay Bouazza",
+  "desc": "rebellion in Morocco in 1973",
+  "sitelinks": 4,
+  "wiki_en": "Moulay Bouazza plot",
+  "kind": [
+   "Q124734",
+   "Q930164"
+  ]
+ },
+ {
+  "id": "Q56305493",
+  "en": "Battle of Al Mahbes",
+  "ar": "معركة المحبس (1985)",
+  "fr": "bataille de Mahbès",
+  "desc": "1985 battle",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Al Mahbes (1985)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 27.416,
+   "lon": -9.051
+  }
+ },
+ {
+  "id": "Q86667083",
+  "en": "Battle of Moulouya",
+  "ar": "معركة ملوية",
+  "fr": "bataille de la Moulouya",
+  "desc": "1692 battle",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Moulouya",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 34.233333333333334,
+   "lon": -3.3666666666666667
+  }
+ },
+ {
+  "id": "Q96387538",
+  "en": "Siege of Mazagan",
+  "ar": "حصار مازاغان",
+  "fr": "siège de Mazagan",
+  "zgh": "Asutel Mazagan",
+  "desc": "1562 16th c. military action",
+  "sitelinks": 4,
+  "wiki_en": "Siege of Mazagan (1562)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 33.233333333333334,
+   "lon": -8.5
+  }
+ },
+ {
+  "id": "Q97358280",
+  "en": "Hafidiya",
+  "ar": "الحفيظية",
+  "desc": "coup in pre-colonial Morocco, 1907–1908",
+  "sitelinks": 4,
+  "wiki_en": "Hafidiya",
+  "kind": [
+   "Q45382",
+   "Q8465"
+  ]
+ },
+ {
+  "id": "Q109237183",
+  "en": "Zayyanid capture of Fez",
+  "ar": "سقوط فاس (1411)",
+  "fr": "prise de Fès",
+  "desc": "1411 battle",
+  "sitelinks": 4,
+  "wiki_en": "Zayyanid capture of Fez",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q109256124",
+  "en": "Almohad conquest of Marrakesh",
+  "ar": "حصار مراكش",
+  "fr": "siège de Marrakech (1146-1147)",
+  "desc": "1146–1147 siege",
+  "sitelinks": 4,
+  "wiki_en": "Almohad conquest of Marrakesh (1147)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q111915115",
+  "en": "Battle of Oujda",
+  "ar": "معركة وجدة 1248",
+  "fr": "bataille de Oujda (1248)",
+  "desc": "1248 battle",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Oujda",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q112659341",
+  "en": "Battle of Taza",
+  "ar": "معركة تازة",
+  "fr": "bataille de Taza (1553)",
+  "desc": "1553 battle",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Taza (1553)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q116313968",
+  "en": "Raid of Marrakesh",
+  "ar": "غارة مراكش (1515)",
+  "fr": "raid de Marrakech",
+  "desc": "1515 Portuguese military action",
+  "sitelinks": 4,
+  "wiki_en": "Raid of Marrakesh (1515)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q116345741",
+  "en": "Battle of Tednest",
+  "ar": "معركة تادنست",
+  "fr": "bataille de Tednest",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Tednest",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q116769248",
+  "en": "Siege of Mazagan",
+  "ar": "حصار_مازاغان_(1769)",
+  "fr": "siège de Mazagan (1769)",
+  "desc": "1769 siege",
+  "sitelinks": 4,
+  "wiki_en": "Siege of Mazagan (1769)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 33.233333333333334,
+   "lon": -8.5
+  }
+ },
+ {
+  "id": "Q124616072",
+  "en": "Opération Écouvillon",
+  "ar": "عملية إكوفيون",
+  "fr": "opération Écouvillon",
+  "desc": "1958 joint military operation between France and Spain",
+  "sitelinks": 4,
+  "wiki_en": "Operation Écouvillon",
+  "kind": [
+   "Q645883"
+  ],
+  "coord": {
+   "lat": 26.73944,
+   "lon": -11.67028
+  }
+ },
+ {
+  "id": "Q4871780",
+  "en": "Battle of Montiel",
+  "desc": "1143 battle of the Reconquista",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Montiel (1143)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 39,
+   "lon": -4
+  }
+ },
+ {
+  "id": "Q11908733",
+  "en": "Battle of Corbins",
+  "ar": "معركة كوربينس",
+  "fr": "bataille de Corbins",
+  "desc": "1126 battle",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Corbins",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.68333333,
+   "lon": 0.7
+  }
+ },
+ {
+  "id": "Q48854974",
+  "en": "Siege of Badajoz",
+  "fr": "siège de Badajoz (1169)",
+  "desc": "1169 siege",
+  "sitelinks": 4,
+  "wiki_en": "Siege of Badajoz (1169)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q86684978",
+  "en": "Campaign of Tlemcen",
+  "ar": "حملة_تلمسان_(1557)",
+  "fr": "campagne de Tlemcen",
+  "desc": "1557 military campaign against Tlemcen",
+  "sitelinks": 4,
+  "wiki_en": "Campaign of Tlemcen (1557)",
+  "kind": [
+   "Q831663"
+  ],
+  "coord": {
+   "lat": 34.882777777777775,
+   "lon": -1.3166666666666667
+  }
+ },
+ {
+  "id": "Q104865053",
+  "en": "Battle of Fahs al-Jullab",
+  "ar": "معركة فحص الجلاب",
+  "fr": "bataille de Fahs al-Jullab",
+  "desc": "battle between the Almohads and the king of Murcia",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Fahs al-Jullab",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 37.81361111111111,
+   "lon": -1.416388888888889
+  }
+ },
+ {
+  "id": "Q107349282",
+  "en": "Battle of Agueddin",
+  "ar": "معركة أقدين",
+  "fr": "bataille d'Agueddin",
+  "desc": "1847 battle between Algeria and Morocco",
+  "sitelinks": 4,
+  "wiki_en": "Battle of Agueddin",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q111207694",
+  "en": "Marinid campaign in Andalusia",
+  "ar": "الحملة الأندلسية (1277-1278)",
+  "fr": "campagne d'Andalousie (1277-1278)",
+  "desc": "1277–1278 military campaign",
+  "sitelinks": 4,
+  "wiki_en": "Marinid campaign in Andalusia (1277)",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q130272607",
+  "en": "Siege of Santarém",
+  "desc": "1171 siege",
+  "sitelinks": 4,
+  "wiki_en": "Siege of Santarém (1171)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q130486321",
+  "en": "Santiago de Compostela campaign",
+  "desc": "997 military campaign",
+  "sitelinks": 4,
+  "wiki_en": "Santiago de Compostela campaign",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q2888390",
+  "en": "Battle of Edchera",
+  "ar": "معركة الدشيرة",
+  "fr": "bataille de Dcheira",
+  "desc": "1958 battle",
+  "sitelinks": 3,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q4873204",
+  "en": "Battles of La Güera and Tichla",
+  "ar": "معركتا القويرة وتشلة",
+  "desc": "1975 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battles of La Güera and Tichla",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q5432140",
+  "en": "Fall of Agadir",
+  "ar": "سقوط أكادير",
+  "fr": "chute d'Agadir",
+  "desc": "1541 siege",
+  "sitelinks": 3,
+  "wiki_en": "Fall of Agadir",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 30.433333333333334,
+   "lon": -9.6
+  }
+ },
+ {
+  "id": "Q6148258",
+  "en": "Capture of La Mámora",
+  "ar": "سقوط المعمورة",
+  "desc": "1614 battle",
+  "sitelinks": 3,
+  "wiki_en": "Capture of La Mámora",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q16207310",
+  "en": "Battle of the Gulf of Gabes",
+  "ar": "معركة خليج قابس",
+  "fr": "bataille de Zouara",
+  "sitelinks": 3,
+  "wiki_en": "Action off Zuwarah",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 32.93,
+   "lon": 12.08
+  }
+ },
+ {
+  "id": "Q18500023",
+  "en": "Porpoises' Battle",
+  "desc": "1918 Brazilian naval blunder",
+  "sitelinks": 3,
+  "wiki_en": "Battle of the Porpoises",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q19952188",
+  "en": "Moroccan-Ottoman conflicts",
+  "ar": "الصراعات المغربية العثمانية",
+  "fr": "Conflits maroco-ottomans",
+  "sitelinks": 3,
+  "kind": [
+   "Q180684"
+  ]
+ },
+ {
+  "id": "Q43081512",
+  "en": "Mediterranean campaign of 1793–1796",
+  "ar": "حملة المتوسط 1793-1796",
+  "fr": "campagne méditerranéenne (1793-1796)",
+  "desc": "Campaign of the French Revolutionary Wars",
+  "sitelinks": 3,
+  "wiki_en": "Mediterranean campaign of 1793–1796",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q56305241",
+  "en": "Battle of Tan-Tan",
+  "ar": "معركة طانطان",
+  "fr": "bataille de Tan-Tan",
+  "desc": "1979 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Tan-Tan",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 28.42944,
+   "lon": -11.09806
+  }
+ },
+ {
+  "id": "Q56305490",
+  "en": "Battle of Al Mahbes",
+  "fr": "bataille de Mahbès",
+  "desc": "1979 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Al Mahbes (1979)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 27.416,
+   "lon": -9.051
+  }
+ },
+ {
+  "id": "Q86676273",
+  "en": "Chaouia campaign",
+  "ar": "حملة الشاوية",
+  "fr": "campagne de la Chaouïa",
+  "desc": "1907–1909 military campaign",
+  "sitelinks": 3,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q86679301",
+  "en": "Battle of Tichla",
+  "ar": "هجوم تيشلا",
+  "fr": "attaque de Tichla",
+  "desc": "1979 battle",
+  "sitelinks": 3,
+  "wiki_en": "Attack on Tichla (1979)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q109256037",
+  "en": "Great Siege of Tangier",
+  "ar": "حصار طنجة",
+  "fr": "siège de Tanger",
+  "desc": "1680–1684 siege",
+  "sitelinks": 3,
+  "wiki_en": "Great Siege of Tangier",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q109312761",
+  "en": "Battle of Maâmora",
+  "ar": "معركة المعمورة (1515)",
+  "fr": "bataille de Maâmora",
+  "desc": "1515 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Mamora (1515)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q109312791",
+  "en": "Capture of Oujda",
+  "ar": "احتلال وجدة (1647)",
+  "fr": "prise d'Oujda",
+  "desc": "1647 battle in Algeria",
+  "sitelinks": 3,
+  "wiki_en": "Capture of Oujda (1647)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q116179236",
+  "en": "Casablanca Protocol",
+  "ar": "بروتوكول الدار البيضاء",
+  "fr": "Protocole de Casablanca",
+  "desc": "1965 instrument on Palestinian refugees",
+  "sitelinks": 3,
+  "wiki_en": "Casablanca Protocol",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q121335815",
+  "en": "Dutch-Barbary War",
+  "fr": "Guerre barbaro-néerlandaise",
+  "desc": "war between the Dutch Republic and Barbary pirates",
+  "sitelinks": 3,
+  "wiki_en": "Dutch–Barbary war",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q123125481",
+  "en": "Swedish–Algerian War",
+  "ar": "الحرب السويدية الجزائرية 1791-1792",
+  "fr": "Guerre algéro-suédoise (1791-1792)",
+  "desc": "1791–1792 war",
+  "sitelinks": 3,
+  "wiki_en": "Swedish–Algerian war of 1791–1792",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q125398640",
+  "en": "Battle of the Alcaides",
+  "ar": "معركة القايدس",
+  "sitelinks": 3,
+  "wiki_en": "Battle of the Alcaides",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q126727785",
+  "en": "Siege of Agadir",
+  "ar": "حصار أكادير (1533)",
+  "desc": "1533 siege",
+  "sitelinks": 3,
+  "wiki_en": "Siege of Agadir (1533)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q130396936",
+  "en": "Battle of Fakhakha",
+  "ar": "معركة فخفاخة (1908)",
+  "fr": "bataille de Fakhakha (1908)",
+  "desc": "1908 battle",
+  "sitelinks": 3,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q136222206",
+  "en": "Battle of Gaouz",
+  "ar": "معركة البطحاء (تافيلالت)",
+  "fr": "Bataille de Gaouz (1918)",
+  "desc": "1918 battle",
+  "sitelinks": 3,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138603454",
+  "en": "Battle of Sidi Moumen",
+  "ar": "معركة سيدي مومن",
+  "fr": "Bataille de Sidi Moumen",
+  "desc": "1907 battle of the Chaouia War",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Sidi Moumen",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 33.594722222222224,
+   "lon": 7.526944444444444
+  }
+ },
+ {
+  "id": "Q4870988",
+  "en": "Battle of Estercuel",
+  "fr": "bataille d'Estercuel",
+  "desc": "975 battle in Muslim Iberia",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Estercuel",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 42.00830389533145,
+   "lon": -1.512472460922676
+  }
+ },
+ {
+  "id": "Q11908711",
+  "en": "Battle of Arnisol",
+  "fr": "bataille d'Arnisol",
+  "desc": "1126 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Arnisol",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 37.38061111111111,
+   "lon": -4.70115
+  }
+ },
+ {
+  "id": "Q11949527",
+  "en": "Siege of Ceuta",
+  "fr": "siège de Ceuta",
+  "desc": "1309 siege",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Ceuta (1309)",
+  "kind": [
+   "Q188055",
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 35.889755694444446,
+   "lon": -5.306433694444444
+  }
+ },
+ {
+  "id": "Q11949566",
+  "en": "Siege of Toledo",
+  "fr": "siège de Tolède",
+  "desc": "1090 siege",
+  "sitelinks": 3,
+  "wiki_en": "Siege of Toledo (1090)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 39.86251389,
+   "lon": -4.02730556
+  }
+ },
+ {
+  "id": "Q16189704",
+  "en": "Conquest of Cuenca",
+  "fr": "siège de Cuenca",
+  "desc": "1177 siege",
+  "sitelinks": 3,
+  "wiki_en": "Conquest of Cuenca",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 40.06666667,
+   "lon": -2.15
+  }
+ },
+ {
+  "id": "Q17586787",
+  "en": "Siege of Alaró",
+  "fr": "siège d'Alaró",
+  "desc": "1229 siege",
+  "sitelinks": 3,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 39.7061,
+   "lon": 2.79
+  }
+ },
+ {
+  "id": "Q19830818",
+  "en": "Siege of Arta",
+  "fr": "siège d'Arta",
+  "desc": "siege in 1230",
+  "sitelinks": 3,
+  "wiki_en": "Siege of Artà",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 39.6936111111,
+   "lon": 3.34944444444
+  }
+ },
+ {
+  "id": "Q20875449",
+  "en": "Battle of the Guadiaro River",
+  "fr": "Bataille de Guadiaro",
+  "desc": "1010 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of the Guadiaro",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 36.3002777778,
+   "lon": -5.30222222222
+  }
+ },
+ {
+  "id": "Q30753691",
+  "en": "Battle of Sétif",
+  "ar": "معركة سطيف",
+  "fr": "bataille de Sétif",
+  "desc": "1153 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Sétif",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q54823776",
+  "en": "Cuatro Vientos Aerodrome Uprising",
+  "fr": "soulèvement de l'aérodrome de Cuatro Vientos",
+  "desc": "1930 rebellion",
+  "sitelinks": 3,
+  "kind": [
+   "Q124734"
+  ]
+ },
+ {
+  "id": "Q105356832",
+  "en": "Battle of Oued Aslaf",
+  "ar": "مناوشات واد أسلاف",
+  "fr": "bataille du Oued Aslaf",
+  "desc": "1847 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Oued Aslaf",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 34.66,
+   "lon": -3.5300000000000002
+  }
+ },
+ {
+  "id": "Q106773425",
+  "en": "Siege of Oran",
+  "ar": "حصار وهران (1693)",
+  "fr": "siège d'Oran",
+  "desc": "1693 siege",
+  "sitelinks": 3,
+  "wiki_en": "Siege of Oran (1693)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 35.69694444444444,
+   "lon": -0.6330555555555556
+  }
+ },
+ {
+  "id": "Q109259621",
+  "en": "Campaign of Orania",
+  "ar": "حملة معسكر",
+  "fr": "campagne de l'Oranie",
+  "desc": "1699–1700 military campaign during the Maghrebi War",
+  "sitelinks": 3,
+  "wiki_en": "Mascara campaign (1699–1701)",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q111211644",
+  "en": "Siege of Silves",
+  "fr": "siège de Silves",
+  "desc": "1190 siege",
+  "sitelinks": 3,
+  "wiki_en": "Siege of Silves (1190)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 37.18694444444444,
+   "lon": -8.43888888888889
+  }
+ },
+ {
+  "id": "Q112659322",
+  "en": "Battle of Oued Zadidja",
+  "ar": "معركة وادي الشلف",
+  "fr": "bataille de Oued Zadidja",
+  "desc": "1551 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Oued Zadidja",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q121083157",
+  "en": "Siege of Tomar",
+  "desc": "1190 siege of a Portuguese town",
+  "sitelinks": 3,
+  "wiki_en": "Siege of Tomar",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q122830159",
+  "en": "Battle of Tlemcen",
+  "ar": "معركة تلمسان (1700)",
+  "fr": "bataille de Tlemcen (1700)",
+  "desc": "1700 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Tlemcen (1700)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q125146296",
+  "en": "Siege of Tlemcen",
+  "ar": "حصار_تلمسان_(1272)",
+  "fr": "siège de Tlemcen",
+  "desc": "1272 siege",
+  "sitelinks": 3,
+  "wiki_en": "Siege of Tlemcen (1272)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q129966864",
+  "en": "Battle of Trancoso",
+  "desc": "1140 battle in Portugal",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Trancoso (1140)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q130262584",
+  "en": "Siege of Abrantes",
+  "desc": "1179 siege",
+  "sitelinks": 3,
+  "wiki_en": "Siege of Abrantes",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q130306874",
+  "en": "Siege of Lleida",
+  "desc": "1149 siege",
+  "sitelinks": 3,
+  "wiki_en": "Siege of Lleida (1149)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q131440821",
+  "en": "Almoravid campaign in Central Iberia",
+  "fr": "campagne almoravide en Ibérie centrale",
+  "desc": "1109–1110 military campaign",
+  "sitelinks": 3,
+  "wiki_en": "Almoravid campaign in central Iberia (1109–1110)",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q131542395",
+  "en": "Battle of Almodóvar del Río",
+  "fr": "bataille d'Almodóvar del Río",
+  "desc": "1091 battle",
+  "sitelinks": 3,
+  "wiki_en": "Battle of Almodóvar del Río",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 37.8,
+   "lon": -5.016666666666667
+  }
+ },
+ {
+  "id": "Q2889996",
+  "en": "Battle of Smara",
+  "fr": "bataille de Smara",
+  "desc": "1979 battle of the Western Sahara War",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Smara (1979)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 26.739444,
+   "lon": -11.670278
+  }
+ },
+ {
+  "id": "Q3407552",
+  "en": "Battle of al-Rukn",
+  "ar": "الاستيلاء على مدينة فاس",
+  "fr": "bataille d'al-Rukn",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q4348819",
+  "en": "First Archipelago Expedition",
+  "fr": "première expédition de l’archipel",
+  "sitelinks": 2,
+  "wiki_en": "First Archipelago Expedition",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q4873201",
+  "en": "Battles of Farsia and Oum Dreyga",
+  "ar": "معركتا الفرسية وأم دريقة",
+  "fr": "bataille de Farsia",
+  "desc": "1987 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battles of Farsia and Oum Dreyga",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 26.93278,
+   "lon": -9.04861
+  }
+ },
+ {
+  "id": "Q7514309",
+  "en": "Silco incident",
+  "ar": "حادث سيلكو",
+  "desc": "1985 kidnapping of a Belgian-French family by the Libyan government",
+  "sitelinks": 2,
+  "wiki_en": "Silco incident",
+  "kind": [
+   "Q1190554"
+  ]
+ },
+ {
+  "id": "Q11908706",
+  "en": "Battle of Almosala",
+  "ar": "معركة المصلى",
+  "fr": "bataille d'Almosala",
+  "desc": "1145 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 37.16666667,
+   "lon": -3.6
+  }
+ },
+ {
+  "id": "Q11919181",
+  "sitelinks": 2,
+  "kind": [
+   "Q189898",
+   "Q3024240"
+  ],
+  "coord": {
+   "lat": 34.044167,
+   "lon": -5.001944
+  }
+ },
+ {
+  "id": "Q12190841",
+  "en": "Muslim conquest of Mediterranean islands",
+  "ar": "الغزوات البحرية الإسلامية على جزر المتوسط",
+  "desc": "648-1116 military campaign",
+  "sitelinks": 2,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q16531791",
+  "en": "Battle of Tazizaoute",
+  "ar": "معركة تازيزاوت",
+  "fr": "bataille de Tazizaoute",
+  "desc": "1932 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q18005561",
+  "en": "Siege of Peñíscola",
+  "fr": "siège de Peñíscola",
+  "desc": "1225 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 40.35,
+   "lon": 0.4
+  }
+ },
+ {
+  "id": "Q20013721",
+  "en": "Campaigns of Ismail Ibn Sharif",
+  "ar": "حملات إسماعيل بن الشريف",
+  "fr": "campagnes d'Ismaïl ben Chérif",
+  "desc": "1678–1727 military campaigns",
+  "sitelinks": 2,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q21083888",
+  "en": "Siege of Salé",
+  "fr": "siège de Salé",
+  "desc": "1660–1664 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 34.05,
+   "lon": -6.816667
+  }
+ },
+ {
+  "id": "Q21619229",
+  "en": "Siege of Marrakesh",
+  "ar": "حصار مراكش (1675-1677)",
+  "fr": "siège de Marrakech",
+  "desc": "1675-1677 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 31.629469444444446,
+   "lon": -7.981080555555556
+  }
+ },
+ {
+  "id": "Q23021786",
+  "en": "Siege of Marrakesh",
+  "ar": "حصار مراكش (1674)",
+  "fr": "siège de Marrakech",
+  "desc": "1673 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 31.62947,
+   "lon": -7.98108
+  }
+ },
+ {
+  "id": "Q30325480",
+  "en": "Berber separatism in North Africa",
+  "ar": "انفصال الأمازيغ في شمال إفريقيا",
+  "sitelinks": 2,
+  "kind": [
+   "Q180684"
+  ]
+ },
+ {
+  "id": "Q56305335",
+  "en": "Battle of Cape Boujdour",
+  "ar": "هجوم بوجدور",
+  "fr": "attaque de Boujdour",
+  "desc": "1980 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 26.133056,
+   "lon": -14.466944
+  }
+ },
+ {
+  "id": "Q56305353",
+  "en": "Battle of Bucraa",
+  "ar": "معركة بوكراع",
+  "fr": "attaque de Boukraa",
+  "desc": "1979 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q56306600",
+  "en": "Battle of Tichla",
+  "ar": "معركة تيشلا",
+  "fr": "attaque de Tichla",
+  "desc": "1987 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q56306614",
+  "en": "Battle of Oum Dreyga",
+  "ar": "معركة أم دريقة",
+  "fr": "bataille d'Oum Dreyga",
+  "desc": "1988 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 23.90667,
+   "lon": -13.40361
+  }
+ },
+ {
+  "id": "Q56306635",
+  "en": "Battle of Hausa (1984)",
+  "ar": "معركة الحوزة (1984)",
+  "fr": "bataille de Haouza",
+  "desc": "1984 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q56307455",
+  "en": "Smara and Bou Craa attacks",
+  "ar": "هجمات السمارة وبوكراع",
+  "fr": "attaques de Smara et Boukraa",
+  "desc": "1982 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q56307632",
+  "en": "Battle of Lemseied",
+  "ar": "معركة المسيد",
+  "fr": "bataille de Lemseied",
+  "desc": "1983 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 28.0133333,
+   "lon": -10.8113889
+  }
+ },
+ {
+  "id": "Q86667216",
+  "en": "Spanish–Algerian conflicts",
+  "ar": "النزاعات الإسبانية الجزائرية",
+  "fr": "Conflits algéro-hispaniques",
+  "desc": "series of conflicts between the Regency of Algiers and Spain",
+  "sitelinks": 2,
+  "kind": [
+   "Q350604"
+  ]
+ },
+ {
+  "id": "Q86674230",
+  "en": "Battle of Akka",
+  "ar": "معركة أقا",
+  "fr": "bataille d'Akka",
+  "desc": "1980 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 29.39083,
+   "lon": -8.25639
+  }
+ },
+ {
+  "id": "Q86679164",
+  "en": "Battle of Bucraa",
+  "ar": "هجوم بوكراع",
+  "fr": "attaque de Boukraa",
+  "desc": "1977 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q97358910",
+  "en": "Siege of the fortress at Muluccha",
+  "fr": "Siège de la forteresse de Muluccha",
+  "desc": "106 BCE Roman siege of Numidian fortress in North Africa",
+  "sitelinks": 2,
+  "wiki_en": "Siege of the fortress at Muluccha",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 34.41694444444444,
+   "lon": -2.885
+  }
+ },
+ {
+  "id": "Q111207483",
+  "en": "Battle of Isly",
+  "ar": "معركة إسلي (1250)",
+  "fr": "bataille d'Isly",
+  "desc": "1250 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q111207484",
+  "en": "Battle of Oujda",
+  "ar": "معركة وجدة",
+  "fr": "bataille d'Oujda",
+  "desc": "1359 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q111207493",
+  "en": "Battle of Larache",
+  "fr": "bataille de Larache",
+  "desc": "1631 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Larache (1631)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q111211640",
+  "en": "Siege of La Mamora",
+  "ar": "حصار_المعمورة_(1621)",
+  "fr": "siège de Maâmora",
+  "desc": "1621 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q116693724",
+  "en": "Kidnapping of Antonio Martín Hernández",
+  "sitelinks": 2,
+  "kind": [
+   "Q2223653",
+   "Q318296"
+  ]
+ },
+ {
+  "id": "Q118929718",
+  "en": "Ottoman–Spanish War",
+  "fr": "guerre ottomano-espagnole de 1515–1577",
+  "desc": "1515–1577 intermittent war between the Hispanic Monarchy and the Ottoman Empire",
+  "sitelinks": 2,
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q118957424",
+  "en": "Franco-Turkish War",
+  "fr": "guerre franco-turque",
+  "desc": "1798–1801 war",
+  "sitelinks": 2,
+  "wiki_en": "Franco-Turkish War (1798–1801)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q119166728",
+  "en": "Mediterranean campaign of 1572",
+  "desc": "1572 military campaign",
+  "sitelinks": 2,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q121282974",
+  "en": "Siege of Tangier",
+  "ar": "حصار_طنجة_(1463–1464)",
+  "desc": "1463 siege",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Tangier (1463–1464)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q122612769",
+  "en": "Dutch–Moroccan War",
+  "fr": "guerre néerlando-marocaine",
+  "sitelinks": 2,
+  "wiki_en": "Dutch–Moroccan War (1775–1777)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q122828106",
+  "en": "English expedition to Algiers (1620–1621)",
+  "fr": "Guerre des Corsaires (1620–1621)",
+  "desc": "1620–1621 war",
+  "sitelinks": 2,
+  "wiki_en": "Corsair War (1620–1621)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q122908959",
+  "en": "Anglo-Algerian War",
+  "fr": "guerre anglo-algérienne",
+  "desc": "1677–1682 war",
+  "sitelinks": 2,
+  "wiki_en": "Anglo-Algerian War",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q122909186",
+  "en": "Dutch-Algerian War",
+  "fr": "Guerre algéro-néerlandaise (1715-1726)",
+  "desc": "1715–1726 war between the Dutch Republic and the Regency of Algiers",
+  "sitelinks": 2,
+  "wiki_en": "Dutch–Algerian War (1715–1726)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q124466029",
+  "en": "Battle of Tangier",
+  "ar": "معركة طنجة (1662)",
+  "desc": "1662 battle between Morocco and England",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Tangier (1662)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q124639433",
+  "en": "Siege of Graciosa",
+  "ar": "حصار_غراسيوسا",
+  "fr": "Siège de Graciosa",
+  "desc": "Moroccan siege of Portuguese fortress",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Graciosa (1489)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q125503739",
+  "en": "Swedish–Tripolitanian war",
+  "ar": "الحرب السويدية الطرابلسية",
+  "fr": "guerre suédo-tripolitaine",
+  "desc": "1796–1802 naval conflict between Sweden and Ottoman Tripolitania",
+  "sitelinks": 2,
+  "wiki_en": "Swedish–Tripolitanian war (1796–1802)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q130027483",
+  "en": "Battle of Palmela",
+  "desc": "1165 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Palmela",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q131459792",
+  "en": "Siege of Córdoba",
+  "desc": "1146 siege",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Córdoba (1146)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q132132698",
+  "en": "Barbary–Portuguese conflicts",
+  "desc": "1617–1819 conflicts",
+  "sitelinks": 2,
+  "wiki_en": "Barbary–Portuguese conflicts",
+  "kind": [
+   "Q350604"
+  ]
+ },
+ {
+  "id": "Q136892242",
+  "en": "Capture of Ain Maatouf",
+  "fr": "prise d'Ain Maatouf",
+  "desc": "1925 battle",
+  "sitelinks": 2,
+  "wiki_en": "Capture of Ain Maatouf",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q137441986",
+  "en": "Battle of Wadi Bou Sefiha",
+  "fr": "bataille de Oued Bou Sefiha",
+  "desc": "1860 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Wadi Bou Sefiha",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138105171",
+  "en": "Battle of Sidi Abdelkrim",
+  "fr": "bataille de Sidi Abdelkrim",
+  "desc": "1908 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 33.178333333333335,
+   "lon": -7.260833333333333
+  }
+ },
+ {
+  "id": "Q138545564",
+  "en": "Campaign of Azrou and Sefrou",
+  "ar": "حملة أزرو وصفرو (1811-1812)",
+  "desc": "1811–1812 military campaign",
+  "sitelinks": 2,
+  "wiki_en": "Campaign of Azrou and Sefrou (1811-1812)",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q139072420",
+  "en": "Byzantine–Norman War",
+  "fr": "guerre byzantine-normande",
+  "desc": "1147–1149 war",
+  "sitelinks": 2,
+  "wiki_en": "Byzantine–Norman war (1147–1149)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q139715321",
+  "en": "Siege of Fez",
+  "fr": "siège de Fès",
+  "desc": "1912 siege by Moroccan mujahideen",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Fez (1912)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 34.0334,
+   "lon": -5
+  }
+ },
+ {
+  "id": "Q141342736",
+  "en": "Battle of Oued Isly",
+  "ar": "معركة وادي إسلي (1876)",
+  "fr": "Bataille de l'Oued-Isly (1876)",
+  "desc": "1876 Moroccan tribal battle between the Ahl Angad and Iznassen tribes",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Oued Isly (1876)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q142835239",
+  "en": "Zayyanid–Spanish conflicts",
+  "fr": "Conflit hispano-zianide",
+  "desc": "1504–1554 conflict",
+  "sitelinks": 2,
+  "wiki_en": "Zayyanid–Spanish conflicts",
+  "kind": [
+   "Q180684"
+  ]
+ },
+ {
+  "id": "Q2888875",
+  "en": "Battle of Kairouan",
+  "ar": "معركة القيروان",
+  "fr": "bataille de Kairouan",
+  "desc": "1348 battle in Tunisia",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q6130111",
+  "en": "Siege of Lérida",
+  "ar": "حصار_لاردة_(942)",
+  "fr": "siège de Lérida",
+  "desc": "942 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 41.616666666667,
+   "lon": 0.63333333333333
+  }
+ },
+ {
+  "id": "Q9651130",
+  "en": "Battle of Vatalandi",
+  "desc": "1110 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Vatalandi",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q17606690",
+  "en": "Siege of Huete",
+  "fr": "siège de Huete",
+  "desc": "1172 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 40.15,
+   "lon": -2.71667
+  }
+ },
+ {
+  "id": "Q18005378",
+  "en": "Siege of Pals",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 41.971,
+   "lon": 3.14995
+  }
+ },
+ {
+  "id": "Q23503832",
+  "en": "Siege of Lleida",
+  "fr": "siège de Lérida",
+  "desc": "1122–1123 siege",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Lleida (1123)",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 41.61666666666667,
+   "lon": 0.6333333333333333
+  }
+ },
+ {
+  "id": "Q30766250",
+  "en": "Capture of the Peñón de Vélez de la Gomera",
+  "fr": "prise du Peñon de Velez",
+  "desc": "1522 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q107445561",
+  "en": "Fall of Ubeda",
+  "desc": "1212 battle between the Christian army of King Alfonso VIII of Castile and a Muslim army commanded by Muhammad an-Nasir",
+  "sitelinks": 2,
+  "wiki_en": "Fall of Úbeda",
+  "kind": [
+   "Q178561",
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 38.01166666666666,
+   "lon": -3.3716666666666666
+  }
+ },
+ {
+  "id": "Q109312744",
+  "en": "Campaign of Orania",
+  "ar": "حملة_وهران_(1550)",
+  "fr": "campagne de l'Oranie",
+  "desc": "1550 military campaign",
+  "sitelinks": 2,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q109312771",
+  "en": "Siege of the Peñón de Vélez de la Gomera",
+  "ar": "حصار_جزيرة_قميرة_(1702)",
+  "fr": "siège du Peñon de Velez",
+  "desc": "1702 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q109312794",
+  "en": "Campaign of Orania",
+  "ar": "حملة_وهران_(1647)",
+  "fr": "campagne de l'Oranie",
+  "desc": "1647 military campaign",
+  "sitelinks": 2,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q111207506",
+  "en": "Battle of Tlemcen",
+  "ar": "معركة تلمسان (1550)",
+  "fr": "bataille de Tlemcen",
+  "desc": "1550 battle",
+  "sitelinks": 2,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q111207699",
+  "en": "Campaign of Chlef",
+  "ar": "حملة_الشلف_(1679)",
+  "fr": "campagne de Chlef",
+  "desc": "1679 campaign",
+  "sitelinks": 2,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q111211641",
+  "en": "Siege of Melilla",
+  "ar": "حصار_مليلية_(1694-1696)",
+  "fr": "siège de Melilla (1694-1696)",
+  "desc": "1694–1696 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q111915495",
+  "en": "Siege of Granada",
+  "fr": "siège de Grenade (1018)",
+  "desc": "1018 siege",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Granada (1018)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q113903781",
+  "en": "Almohad campaign against Portugal",
+  "desc": "1190–1191 military campaign",
+  "sitelinks": 2,
+  "wiki_en": "Almohad campaign against Portugal (1190–1191)",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q116833446",
+  "en": "1975 Al Mahbes and Smara kidnappings",
+  "sitelinks": 2,
+  "kind": [
+   "Q2223653",
+   "Q318296",
+   "murder"
+  ]
+ },
+ {
+  "id": "Q122678244",
+  "en": "Abu Rakwa's revolt",
+  "fr": "Guerre Almohade-Ayyoubide",
+  "desc": "Awadh victory",
+  "sitelinks": 2,
+  "wiki_en": "Almohad–Ayyubid war of 1187–1188",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q124022690",
+  "en": "Siege of Toledo",
+  "fr": "siège de Tolède",
+  "desc": "930–932 siege",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Toledo (930–932)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q124053911",
+  "en": "Battle of Badajoz",
+  "ar": "معركة_بطليوس_(1134)",
+  "desc": "1134 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Badajoz (1134)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q125131707",
+  "en": "Siege of Nedroma",
+  "fr": "Siége de Nedroma",
+  "desc": "1296 siege",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Nedroma",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q126372137",
+  "en": "Siege of Lisbon",
+  "fr": "siège de Lisbonne",
+  "desc": "1109 siege",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Lisbon (1109)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q126689989",
+  "en": "Siege of Oran",
+  "ar": "حصار_وهران_(1349)",
+  "fr": "Siège d'Oran",
+  "desc": "1349 siege",
+  "sitelinks": 2,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q129994693",
+  "en": "Battle of Alcácer do Sal",
+  "desc": "1161 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Alcácer do Sal (1161)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q130270158",
+  "en": "Siege of Évora",
+  "desc": "1181 siege",
+  "sitelinks": 2,
+  "wiki_en": "Siege of Évora (1181)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q131295467",
+  "en": "Castilian–Leonese War",
+  "fr": "guerre castillano-léonaise",
+  "desc": "1196–1197 war",
+  "sitelinks": 2,
+  "wiki_en": "Castilian–Leonese War (1196–1197)",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q131632281",
+  "en": "Battle of Alamin",
+  "desc": "1131 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Alamín",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q131686617",
+  "en": "Capture of Lisbon",
+  "desc": "1094 battle",
+  "sitelinks": 2,
+  "wiki_en": "Capture of Lisbon (1094)",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 38.72527777777778,
+   "lon": -9.15
+  }
+ },
+ {
+  "id": "Q135219387",
+  "en": "Capture of Córdoba",
+  "fr": "Prise de Cordoue (1016)",
+  "desc": "1016 battle",
+  "sitelinks": 2,
+  "wiki_en": "Capture of Córdoba (1016)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q135483485",
+  "en": "Battle of Alcalá de Henares",
+  "fr": "Bataille d'Alcalá de Henares",
+  "desc": "1009 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Alcalá de Henares",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138009342",
+  "en": "Battle of Djebel Amour",
+  "ar": "معركة جبل عمور",
+  "desc": "1679 battle",
+  "sitelinks": 2,
+  "wiki_en": "Battle of Djebel Amour",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q5791078",
+  "en": "Crisis of the \"ghost\" submarines",
+  "desc": "1937 military campaign",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q18004777",
+  "en": "Siege of Mértola",
+  "fr": "siège de Mértola",
+  "desc": "1144 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 37.6333,
+   "lon": -7.66667
+  }
+ },
+ {
+  "id": "Q20725744",
+  "en": "Battle of Salé",
+  "fr": "bataille de Salé",
+  "desc": "1630 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q21129746",
+  "en": "Siege of Fez",
+  "fr": "siège de Fès",
+  "desc": "1672-1673 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 34.044166666,
+   "lon": -5.001944444
+  }
+ },
+ {
+  "id": "Q23021783",
+  "en": "Siege of Marrakesh",
+  "fr": "siège de Marrakech",
+  "desc": "1672 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 31.62947,
+   "lon": -7.98108
+  }
+ },
+ {
+  "id": "Q25067321",
+  "en": "Tunisian-Sicilian War",
+  "fr": "guerre tunisino-sicilienne",
+  "sitelinks": 1,
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q28499995",
+  "en": "Siege of Fez",
+  "fr": "siège de Fès",
+  "desc": "1666 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 34.044166666,
+   "lon": -5.001944444
+  }
+ },
+ {
+  "id": "Q28671087",
+  "en": "Battle of Paphos",
+  "fr": "bataille de Paphos",
+  "desc": "1974 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 34.7497,
+   "lon": 32.3829
+  }
+ },
+ {
+  "id": "Q56305221",
+  "en": "Battle of Gueltat Zemmour",
+  "fr": "bataille de Gueltat Zemmour",
+  "desc": "1981 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q56305318",
+  "en": "Siege of Zag",
+  "fr": "siège de Zag",
+  "desc": "1979 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 28.0167,
+   "lon": -9.3333
+  }
+ },
+ {
+  "id": "Q56306231",
+  "en": "Battle of Ras el-Khanfra (1980)",
+  "fr": "bataille de Ras-el-Khanfra",
+  "desc": "1980 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q56306338",
+  "en": "Battle of Ras el-Khanfra (1982)",
+  "fr": "bataille de Ras-el-Khanfra",
+  "desc": "1982 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q56306495",
+  "en": "Battle of Smara",
+  "fr": "attaque de Smara",
+  "desc": "1981 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q56306539",
+  "en": "Battle of Smara",
+  "fr": "bataille de Smara",
+  "desc": "1983 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q56306578",
+  "en": "Battle of Farsia",
+  "fr": "bataille de Farsia",
+  "desc": "1987 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 26.93278,
+   "lon": -9.04861
+  }
+ },
+ {
+  "id": "Q56306879",
+  "en": "Haouza attack",
+  "ar": "هجوم الحوزة",
+  "fr": "attaque de Haouza",
+  "desc": "1988 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q73716925",
+  "en": "Capture of El Biutz",
+  "desc": "1916 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q86677986",
+  "en": "Battle of Gueltat Zemmour",
+  "fr": "bataille de Gueltat Zemmour",
+  "desc": "1980 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q96381938",
+  "en": "Siege of Safi",
+  "ar": "حصار آسفي",
+  "fr": "siège de Safi",
+  "desc": "1534 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 32.29680555555556,
+   "lon": -9.231527777777778
+  }
+ },
+ {
+  "id": "Q98703775",
+  "en": "Operation CallBoy",
+  "fr": "opération Call Boy",
+  "sitelinks": 1,
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q98712799",
+  "en": "Operation Perpetual",
+  "fr": "Opération Perpetual",
+  "sitelinks": 1,
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q100376455",
+  "en": "The night of the great escape",
+  "desc": "Event in Morocco that followed a rushed government-sanctioned lockdown due to Covid-19 and caused major chaos and accidents",
+  "sitelinks": 1,
+  "kind": [
+   "Q1190554",
+   "Q12890393"
+  ]
+ },
+ {
+  "id": "Q109312763",
+  "en": "Siege of Asilah",
+  "fr": "siège d'Assilah",
+  "desc": "1508 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q109312779",
+  "en": "Siège of Graciosa",
+  "fr": "siège de Graciosa",
+  "desc": "1489 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q109312780",
+  "en": "Battle of Tangier",
+  "ar": "معركة طنجة (1502)",
+  "fr": "bataille de Tanger",
+  "desc": "1502 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q109312783",
+  "en": "Siege of Ksar es-Seghir",
+  "fr": "siège de Ksar Sghir",
+  "desc": "1458 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q109312807",
+  "en": "Siège of Ceuta",
+  "fr": "siège de Ceuta",
+  "desc": "1143 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q109312818",
+  "en": "Siege of La Mamora",
+  "fr": "siège de Maâmora",
+  "desc": "1647 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q109315591",
+  "fr": "Traité hispano-marocain de 1767",
+  "sitelinks": 1,
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q111207495",
+  "en": "Battle of La Mamora",
+  "fr": "bataille de Maâmora",
+  "desc": "1631 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q111211174",
+  "en": "Capture of Santa Cruz de la Mar Pequeña",
+  "fr": "prise de Santa Cruz de la Mar Pequeña",
+  "desc": "1524 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q111211625",
+  "en": "Siege of Agdoz",
+  "fr": "siège d'Agdoz",
+  "desc": "1923 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q111211627",
+  "en": "Siege of Asilah",
+  "fr": "siège d'Assilah (1516)",
+  "desc": "1516 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q111211628",
+  "en": "Siege of Oujda",
+  "fr": "siège d'Oujda",
+  "desc": "1314 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q111211634",
+  "en": "Siege of Kudia Tahar",
+  "fr": "siège de Cudia Tahar",
+  "desc": "1925 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q113833661",
+  "en": "Battle of Sebou",
+  "fr": "bataille de Sebou",
+  "desc": "740 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q113834760",
+  "en": "Battle of Sidi Brahim",
+  "fr": "bataille de Sidi Brahim",
+  "desc": "Battle between the Berber tribes of the Rif and the Spanish army in 1921",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q116872257",
+  "en": "Attempted assassination of Ahmed Uld Brahim Uld Bachir",
+  "sitelinks": 1,
+  "kind": [
+   "Q2223653",
+   "murder"
+  ]
+ },
+ {
+  "id": "Q117621513",
+  "en": "Battle of Angad",
+  "fr": "bataille d'Angad",
+  "desc": "1352 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q118174183",
+  "en": "Expulsion of Jews from Al-Andalus",
+  "sitelinks": 1,
+  "kind": [
+   "Q13418847",
+   "Q837556"
+  ]
+ },
+ {
+  "id": "Q118946842",
+  "en": "Battle of the Sebou River",
+  "desc": "1554 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q124260229",
+  "en": "Zayyanid Capture of Sijilmasa",
+  "sitelinks": 1,
+  "wiki_en": "Zayyanid Capture of Sijilmasa (1264)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q124466021",
+  "en": "Battle of Tangier",
+  "desc": "1675 battle between Morocco and England",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Tangier (1675)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q126679014",
+  "en": "Treaty of Larache",
+  "sitelinks": 1,
+  "wiki_en": "Treaty of Larache",
+  "kind": [
+   "Q131569"
+  ]
+ },
+ {
+  "id": "Q130329121",
+  "en": "Siege of Ocile",
+  "desc": "2nd-century BCE siege",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Ocile",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q130396925",
+  "en": "Battle of Sidi El Mekki",
+  "fr": "bataille de Sidi El-Mekki (1908)",
+  "desc": "1908 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q131429368",
+  "en": "Alawi Sultanate",
+  "ar": "السلطنة العلوية",
+  "desc": "Morocco from 1660s to 1912",
+  "sitelinks": 1,
+  "kind": [
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q131686321",
+  "en": "Battle of Guadalquivir",
+  "desc": "1138 battle during the Reconquista",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Guadalquivir (1138)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q131686846",
+  "en": "Andalusian Campaign",
+  "desc": "1133 invasion of Al-Andalus by Leon",
+  "sitelinks": 1,
+  "wiki_en": "Andalusian campaign (1133)",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q131765071",
+  "en": "Siege of Asilah",
+  "desc": "1690–1691 siege",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Asilah (1690–1691)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q132530033",
+  "en": "Capture of Castelo Real",
+  "fr": "prise de Castelo Real",
+  "desc": "1510 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q134375832",
+  "en": "Zayyanid–Iberian conflicts",
+  "desc": "1415–1543 conflicts",
+  "sitelinks": 1,
+  "wiki_en": "Zayyanid–Portuguese conflicts",
+  "kind": [
+   "Q180684"
+  ]
+ },
+ {
+  "id": "Q134836736",
+  "en": "Roman invasion of Africa",
+  "desc": "204–201 BCE invasion",
+  "sitelinks": 1,
+  "wiki_en": "Roman invasion of Africa (204–201 BC)",
+  "kind": [
+   "Q467011"
+  ]
+ },
+ {
+  "id": "Q137405656",
+  "en": "Battle of Tissa",
+  "fr": "bataille de Tissa",
+  "desc": "1728 battle between Moroccan tribes who supported Moulay Abd al-Malik and the Abid al-Bukhari",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138081455",
+  "en": "Siege of Fez",
+  "desc": "1146 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q138545220",
+  "en": "Battle of Moulouya",
+  "desc": "1847 battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Moulouya (1847)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138545303",
+  "en": "Battle of Zayan",
+  "desc": "1818 battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Zayan",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138674235",
+  "en": "Battle of Inaouen",
+  "fr": "Bataille de l'Inaouen (1902)",
+  "desc": "1902 battle in Morocco between Bou Hmara and the Makhzen",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138714562",
+  "en": "Bou Hmara's campaign on Ait Said",
+  "fr": "Campagne des Beni Saïd",
+  "desc": "1906 military campaign of Bou Hmara against the Ait Said tribe",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q138794960",
+  "en": "Sraghna campaign",
+  "fr": "Campagne des Sraghna (1738)",
+  "desc": "1738 campaign of Moulay Al-Mostadi of Morocco against the Sraghna tribe",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q139014119",
+  "en": "Battle of Tlata an-Nakhila",
+  "fr": "Bataille de Tlata an-Nakhila",
+  "desc": "1903 battle between Bou Hamara and the Makhzen",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q139678663",
+  "en": "Capture of Oujda",
+  "fr": "Prise d'Oujda (1796)",
+  "desc": "1796 capture of Oujda by Sultan Mawlay Sulayman's army",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q139891820",
+  "en": "Chaouia campaign",
+  "fr": "campagne de la Chaouïa",
+  "desc": "1814 military campaign",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q140660093",
+  "en": "Siege of Cáceres",
+  "desc": "1218 siege",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Cáceres (1218)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q140754304",
+  "en": "Siege of Cáceres",
+  "desc": "1184",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Cáceres (1184)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q141545341",
+  "en": "Dutch-Tripolitan war",
+  "ar": "الصراع الهولندي الطرابلسي",
+  "desc": "1662–1703 war",
+  "sitelinks": 1,
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q141868082",
+  "en": "Battle of El-Heberja",
+  "fr": "Bataille d'El-Heberja",
+  "desc": "1902 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q141868371",
+  "en": "Siege of Rabat",
+  "fr": "Siège de Rabat",
+  "desc": "c. 1745–1748 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q141868822",
+  "en": "Siege of Kasbah Jnada",
+  "fr": "Siège de la Kasbah Jnada",
+  "desc": "1903 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q141869525",
+  "en": "Battle of El Aioun Sidi Mellouk",
+  "fr": "Bataille d'El Aïoun Sidi Mellouk",
+  "desc": "1903 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q141870885",
+  "en": "Battle of Baten ar-Reman",
+  "fr": "Bataille de Baten ar-Reman",
+  "desc": "1668 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q141871755",
+  "en": "Battle of Bou Yahia",
+  "fr": "Bataille de Bou Yahia",
+  "desc": "1918 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q141874112",
+  "en": "Battle of Tazagourt",
+  "fr": "Bataille de Tazagourt",
+  "desc": "1792 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q141874547",
+  "en": "Sud-Oranais campaign",
+  "fr": "Campagne du Sud-Oranais",
+  "desc": "1897–1903 military campaign",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q142267393",
+  "en": "Attack on the Pietro De Cristofaro",
+  "desc": "1973 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q142924812",
+  "en": "Siege of Safi (1510)",
+  "desc": "siege of Portuguese-held Safi in 1510",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q2888027",
+  "en": "Battle of Oumra",
+  "fr": "bataille d'Oumra",
+  "desc": "1187 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q10711858",
+  "en": "VS01",
+  "fr": "VS01",
+  "desc": "1998 military operation / deployment of troops by Swedes",
+  "sitelinks": 1,
+  "kind": [
+   "Q645883"
+  ]
+ },
+ {
+  "id": "Q11949510",
+  "en": "Siege of Empúries",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 42.13987222,
+   "lon": 3.11711944
+  }
+ },
+ {
+  "id": "Q11949540",
+  "en": "Siege of Moya",
+  "fr": "siège de Moya",
+  "desc": "1183 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 39.93333333,
+   "lon": -1.36666667
+  }
+ },
+ {
+  "id": "Q18399818",
+  "en": "Augustus' North African campaigns",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q29075810",
+  "en": "Battle of Fraxinet",
+  "desc": "942 battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Fraxinet",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q31075375",
+  "en": "Siege of Orihuela",
+  "fr": "siège d'Orihuela",
+  "desc": "1145 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q97196090",
+  "en": "Battle of Barcelona",
+  "desc": "935 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 41.3825,
+   "lon": 2.1769
+  }
+ },
+ {
+  "id": "Q106855846",
+  "en": "Battle of Ascurum",
+  "desc": "ancient Roman battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Ascurum",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 42.85,
+   "lon": 13.57
+  }
+ },
+ {
+  "id": "Q109017788",
+  "en": "Zirid campaign in Al-Andalus",
+  "fr": "Campagne des Zirides en Al-Andalus",
+  "desc": "1011 military campaign",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q109017791",
+  "en": "Hammadid campaigns on Tlemcen",
+  "fr": "campagnes des Hammadides sur Tlemcen",
+  "desc": "1082 military campaign",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q109285073",
+  "en": "Siege of Mahdia",
+  "desc": "1159–1160 siege",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Mahdia (1159–1160)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q111207695",
+  "en": "Andalusian Campaign (1285)",
+  "fr": "campagne d'Andalousie (1285)",
+  "desc": "1285 military campaign",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q111211643",
+  "en": "Siege of Melilla",
+  "fr": "siège de Melilla (1697)",
+  "desc": "1697 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q112299940",
+  "en": "Banu Ghaniya invasion of North Africa",
+  "desc": "1184 military campaigns",
+  "sitelinks": 1,
+  "wiki_en": "Banu Ghaniya invasion of North Africa",
+  "kind": [
+   "Q467011"
+  ]
+ },
+ {
+  "id": "Q116658352",
+  "en": "Marinid–Zayyanid Wars",
+  "fr": "conflit mérinido-zianide",
+  "sitelinks": 1,
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q117246401",
+  "en": "Fos Bucraa attack",
+  "sitelinks": 1,
+  "kind": [
+   "Q2223653",
+   "murder"
+  ]
+ },
+ {
+  "id": "Q122834598",
+  "en": "Siege of Silves",
+  "desc": "1191 siege",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Silves (1191)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q123577564",
+  "en": "Laghouat Rebellion",
+  "sitelinks": 1,
+  "wiki_en": "Laghouat Rebellion (1727)",
+  "kind": [
+   "Q124734"
+  ]
+ },
+ {
+  "id": "Q124048003",
+  "en": "Battle of Valencia",
+  "desc": "1130 battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Valencia (1130)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q124202132",
+  "en": "Battle Of Djidioua",
+  "fr": "bataille de Djidioua",
+  "desc": "battle between Deylik of Algiers and the Sultanate of Morocco",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Djidioua",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q125861402",
+  "en": "Battle of Alhandega",
+  "desc": "939 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 40.71277777777778,
+   "lon": -5.6161111111111115
+  }
+ },
+ {
+  "id": "Q125931402",
+  "en": "Almoravid–Ghanaian War",
+  "fr": "guerre Almoravide-Ouagadou",
+  "sitelinks": 1,
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q126684370",
+  "en": "Siege of Oran",
+  "fr": "Siège d'Oran",
+  "desc": "1348 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q130251284",
+  "en": "Capture of Juromenha",
+  "desc": "1170 battle",
+  "sitelinks": 1,
+  "wiki_en": "Capture of Juromenha",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 38.73833333333334,
+   "lon": -7.24
+  }
+ },
+ {
+  "id": "Q130251286",
+  "en": "Battle of Calatrava",
+  "desc": "1173 battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Calatrava",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 38.84511944444445,
+   "lon": -4.063477777777778
+  }
+ },
+ {
+  "id": "Q130251288",
+  "en": "Siege of Almería",
+  "desc": "1157 siege",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Almería (1157)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q130251289",
+  "en": "Siege of Alcácer do Sal",
+  "desc": "1191 siege",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Alcácer do Sal (1191)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q130265619",
+  "en": "Capture of Aceca",
+  "desc": "1130 battle during the Reconquista",
+  "sitelinks": 1,
+  "wiki_en": "Capture of Aceca",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q130302350",
+  "en": "Capture of Leiria",
+  "desc": "1137 battle",
+  "sitelinks": 1,
+  "wiki_en": "Capture of Leiria (1137)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q130302351",
+  "en": "Capture of Soure",
+  "desc": "1144 battle",
+  "sitelinks": 1,
+  "wiki_en": "Capture of Soure (1144)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q131578429",
+  "en": "Battle of Tinramrin",
+  "fr": "bataille de Tinramrin",
+  "desc": "1350 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q131623958",
+  "en": "Battle of Oued Ourk",
+  "fr": "bataille du Oued Ourk",
+  "desc": "1349 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q131626888",
+  "en": "Almohad campaign against Castile",
+  "fr": "campagne almohade contre la Castille",
+  "desc": "1196–1197 military campaign",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q131699937",
+  "en": "Capture of Coruche",
+  "fr": "prise de Coruche",
+  "desc": "1180 battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q131766055",
+  "en": "Almohad naval campaign against Byzantium",
+  "fr": "campagne navale almohade contre Byzance",
+  "desc": "1190 naval campaign",
+  "sitelinks": 1,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q131934896",
+  "en": "Siege of Benambre",
+  "fr": "siège de Benambre",
+  "desc": "1527 siege",
+  "sitelinks": 1,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q132175295",
+  "en": "Siege of Calatayud",
+  "desc": "1120 siege",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Calatayud",
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 41.35,
+   "lon": -1.6333333333333333
+  }
+ },
+ {
+  "id": "Q134608197",
+  "en": "Campaigns of Abu Zakariya Yahya",
+  "desc": "1229–1249 military campaigns",
+  "sitelinks": 1,
+  "wiki_en": "Campaigns of Abu Zakariya Yahya",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q137216484",
+  "en": "Battle of Al-Qarn",
+  "ar": "معركة جبل القرن (1160)",
+  "desc": "1160 battle between the Almohad Caliphate and the Banu Hilal tribes",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138025986",
+  "en": "Battle of Tahert",
+  "desc": "790 battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Tahert",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138537068",
+  "en": "Battle of Kaberten",
+  "desc": "1552 battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Kaberten",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138543055",
+  "en": "Battle of Tlemcen",
+  "desc": "1696 battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of Tlemcen (1696)",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138544936",
+  "en": "Battle of al-Kawiya",
+  "desc": "1700 battle",
+  "sitelinks": 1,
+  "wiki_en": "Battle of al-Kawiya",
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q138606348",
+  "en": "Siege of Jerez",
+  "desc": "1285 siege",
+  "sitelinks": 1,
+  "wiki_en": "Siege of Jerez (1285)",
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q141342242",
+  "en": "Battle of Telmaghat",
+  "ar": "معركة تالمغت",
+  "fr": "Bataille de Telmaghat",
+  "desc": "1793 Moroccan tribal battle",
+  "sitelinks": 1,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q142567511",
+  "en": "Abu Zakariya campaign in eastern Algeria",
+  "desc": "1229–1230 military campaign",
+  "sitelinks": 1,
+  "wiki_en": "Abu Zakariya campaign in eastern Algeria",
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q142568372",
+  "en": "Hafsid–Banu Ghaniya War",
+  "desc": "1230–1237 war",
+  "sitelinks": 1,
+  "wiki_en": "Hafsid–Banu Ghaniya war",
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q3588911",
+  "en": "Emirate of Sijilmassa",
+  "ar": "إمارة سجلماسة",
+  "fr": "émirat de Sijilmassa",
+  "sitelinks": 0,
+  "kind": [
+   "Q189898",
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q59911393",
+  "en": "Oued Ighane cavalry charge",
+  "desc": "1921 cavalry charge",
+  "sitelinks": 0,
+  "kind": [
+   "Q59911500",
+   "Q645883",
+   "Q3817498"
+  ]
+ },
+ {
+  "id": "Q61984210",
+  "en": "Battle of Monte Negrón",
+  "fr": "bataille du mont Negrón",
+  "desc": "1860 battle",
+  "sitelinks": 0,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q61984258",
+  "en": "Battle of Samsa",
+  "fr": "Combat de Samsa",
+  "desc": "1860 battle",
+  "sitelinks": 0,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q66968824",
+  "en": "Spanish–Barbary conflicts",
+  "fr": "guerres hispano-barbaresques",
+  "desc": "conflict between Spain and the states of the Berber coast during the 17th and 18th centuries",
+  "sitelinks": 0,
+  "kind": [
+   "Q350604"
+  ]
+ },
+ {
+  "id": "Q107331402",
+  "en": "Siege of Afrau",
+  "desc": "1921 siege",
+  "sitelinks": 0,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 35.19861111111111,
+   "lon": -3.450833333333333
+  }
+ },
+ {
+  "id": "Q107331557",
+  "en": "Siege of Sidi Dris",
+  "desc": "1921 siege",
+  "sitelinks": 0,
+  "kind": [
+   "Q188055"
+  ],
+  "coord": {
+   "lat": 35.21948111111111,
+   "lon": -3.568163888888889
+  }
+ },
+ {
+  "id": "Q109392671",
+  "en": "Abaza rebellions",
+  "desc": "1624–1632 rebellions",
+  "sitelinks": 0,
+  "kind": [
+   "Q124734"
+  ]
+ },
+ {
+  "id": "Q111207488",
+  "en": "Siege of Chefchaouen",
+  "fr": "bataille de Chefchaouen",
+  "desc": "1924 siege",
+  "sitelinks": 0,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q117534191",
+  "en": "Jbala campaign",
+  "desc": "(1913-1919)",
+  "sitelinks": 0,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q117534593",
+  "en": "Jbala campaign",
+  "desc": "(1924)",
+  "sitelinks": 0,
+  "kind": [
+   "Q831663"
+  ]
+ },
+ {
+  "id": "Q130803597",
+  "en": "Rif revolt",
+  "sitelinks": 0,
+  "kind": [
+   "Q124734"
+  ]
+ },
+ {
+  "id": "Q135417848",
+  "sitelinks": 0,
+  "kind": [
+   "Q3024240"
+  ]
+ },
+ {
+  "id": "Q141600445",
+  "en": "African Book Festival Marrakech",
+  "desc": "African literary festival in Marrakech, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q1656682"
+  ]
+ },
+ {
+  "id": "Q141600553",
+  "en": "African Book Festival Marrakech — Morocco",
+  "desc": "African literary festival in Marrakech, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q1656682"
+  ]
+ },
+ {
+  "id": "Q141604359",
+  "en": "Salon International du Livre Enfant et Jeunesse (SILEJ)",
+  "desc": "International children's and young adult book fair in Casablanca, Morocco",
+  "sitelinks": 0,
+  "kind": [
+   "Q1656682"
+  ]
+ },
+ {
+  "id": "Q106606576",
+  "en": "Second Siege of Ceuta",
+  "fr": "second siège de Ceuta",
+  "desc": "Marinid siege to Portuguese Ceuta in October 1419",
+  "sitelinks": 0,
+  "kind": [
+   "Q188055",
+   "Q650711"
+  ],
+  "coord": {
+   "lat": 35.886667,
+   "lon": -5.3
+  }
+ },
+ {
+  "id": "Q116299351",
+  "en": "Almoravid–Almohad Wars",
+  "fr": "guerres almoravides–almohades",
+  "sitelinks": 0,
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q116669932",
+  "en": "Marinid–Hafsid Wars",
+  "fr": "conflit mérinido-hafside",
+  "sitelinks": 0,
+  "kind": [
+   "Q198"
+  ]
+ },
+ {
+  "id": "Q130638918",
+  "en": "Siege of Madrid",
+  "fr": "siège de Madrid",
+  "desc": "932 siege by Ramiro II of León",
+  "sitelinks": 0,
+  "kind": [
+   "Q188055"
+  ]
+ },
+ {
+  "id": "Q130639163",
+  "en": "Battle of Osma",
+  "desc": "934 battle",
+  "sitelinks": 0,
+  "kind": [
+   "Q178561"
+  ]
+ },
+ {
+  "id": "Q141273381",
+  "en": "Battle of Menabha",
+  "desc": "1908 battle",
+  "sitelinks": 0,
+  "kind": [
+   "Q180684"
+  ],
+  "coord": {
+   "lat": 31.85,
+   "lon": -2.3
+  }
+ }
+]

@@ -1,0 +1,1845 @@
+{
+ "note": "Internet Archive items for morocco.islam.museum. 'pd' = published before 1931 according to the IA metadata of the item (its date field, or a date stated in its title or description; reprints keep the reprint date and the original printing was preferred), so public domain in the US; also US government works. 'read-only' = a modern (1931 or later) edition, translation or study, or an item whose date cannot be shown from IA metadata and whose author's death year is not established: read and cited, never republished (islam.museum sources policy). 'morocco-pd' = public domain in Morocco by the author's death (Law 2-00 on copyright, as amended by Law 34-05: life + 70 years; 50 years before the 2006 amendment; the death year is given in the label or the curation notes), but published 1931 or later or not datable before 1931 from IA metadata, so US status not checked: read and cite, republish only after checking. An optional fifth element is a regex: only PDFs whose names match are fetched. Lending-library items (IA 'access-restricted') are listed for reading on archive.org; their PDFs may not download. Choices, rejected duplicates and uncertain dates: sources-raw/books-curation-notes.md.",
+ "items": [
+  [
+   "AAlexandrina-051995",
+   "al-Nasiri al-Salawi, Kitab al-Istiqsa li-akhbar duwal al-Maghrib al-Aqsa, Cairo al-Matba'a al-Bahiyya, vol. 4 (1312/1894-95)",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-070421",
+   "al-Nasiri al-Salawi, Kitab al-Istiqsa, Cairo al-Matba'a al-Bahiyya, the volume on the rise of the Marinids, probably vol. 2 (1312/1894-95)",
+   "pd",
+   "ar"
+  ],
+  [
+   "kitabelistiqali01salgoog",
+   "al-Nasiri, Kitab el-Istiqca, tr. E. Fumey, Chronique de la dynastie alaouie du Maroc, vol. 1 (Archives marocaines 9) (1906)",
+   "pd",
+   "fr"
+  ],
+  [
+   "kitabelistiqali00salgoog",
+   "al-Nasiri, Kitab el-Istiqca, tr. E. Fumey, Chronique de la dynastie alaouie du Maroc, vol. 2 (Archives marocaines 10) (1907)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ARCHIVESMAROCAINES1923",
+   "al-Nasiri, Kitab el-Istiqca, tome 1, tr. A. Graulle (Archives marocaines 30) (1923)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ARCHIVESMAROCAINES1934",
+   "al-Nasiri, Kitab el-Istiqca, tome 4, Les Merinides, tr. Ismael Hamet (Archives marocaines 33) (1934)",
+   "read-only",
+   "fr"
+  ],
+  [
+   "annalesregummaur01alibuoft",
+   "Ibn Abi Zar', Rawd al-Qirtas, ed. and Latin tr. C. J. Tornberg, Annales regum Mauritaniae, vols. 1-2 (1843-46)",
+   "pd",
+   "ar"
+  ],
+  [
+   "primordiadominat00ibna",
+   "Ibn Abi Zar', Primordia dominationis Murabitorum e libro Kartas, ed. Tornberg (1839)",
+   "pd",
+   "la"
+  ],
+  [
+   "roudhelkartashis00ibnauoft",
+   "Ibn Abi Zar', Roudh el-Kartas, histoire des souverains du Maghreb et annales de Fes, tr. A. Beaumier (1860)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoiredelafriq01ibni",
+   "Ibn 'Idhari, al-Bayan al-Mughrib, ed. R. Dozy, Histoire de l'Afrique et de l'Espagne, vol. 1 (Arabic text) (1848)",
+   "pd",
+   "ar"
+  ],
+  [
+   "bub_gb_4cYbNWyTsAMC",
+   "Ibn 'Idhari, al-Bayan al-Mughrib, ed. R. Dozy, vol. 2 (Arabic text) (1851)",
+   "pd",
+   "ar"
+  ],
+  [
+   "bub_gb_MiyHAAAAMAAJ",
+   "Ibn 'Idhari, al-Bayan al-Mughrib, tr. E. Fagnan, Histoire de l'Afrique et de l'Espagne, vol. 1 (1901)",
+   "pd",
+   "fr"
+  ],
+  [
+   "HistoireDeLafriqueEtDeLespagneIntituleacuteeAl-bayanol-mogrib",
+   "Ibn 'Idhari, al-Bayan al-Mughrib, tr. E. Fagnan, vol. 2 (1904)",
+   "pd",
+   "fr"
+  ],
+  [
+   "historyofalmohad00abdauoft",
+   "'Abd al-Wahid al-Marrakushi, al-Mu'jib, ed. R. Dozy, The History of the Almohades (Arabic text) (1847)",
+   "pd",
+   "ar"
+  ],
+  [
+   "histoiredesalmo00margoog",
+   "'Abd al-Wahid al-Marrakushi, al-Mu'jib, tr. E. Fagnan, Histoire des Almohades (1893)",
+   "pd",
+   "fr"
+  ],
+  [
+   "descriptiondelaf00bakr",
+   "al-Bakri, Kitab al-Masalik (Africa section), ed. W. M. de Slane, Description de l'Afrique septentrionale (Arabic text) (1857)",
+   "pd",
+   "ar"
+  ],
+  [
+   "bub_gb_XQqWkwi7hWAC",
+   "al-Idrisi, Nuzhat al-Mushtaq (Maghrib and Spain), ed. and tr. R. Dozy and M. J. de Goeje, Description de l'Afrique et de l'Espagne (1866)",
+   "pd",
+   "fr"
+  ],
+  [
+   "AAlexandrina-147692",
+   "al-Ya'qubi, Kitab al-Buldan (Maghrib section), ed. M. J. de Goeje, Descriptio al-Magribi (1860)",
+   "pd",
+   "ar"
+  ],
+  [
+   "fr103andalus05",
+   "al-Bakri, Description de l'Afrique septentrionale, tr. W. M. de Slane, revised Algiers reprint (title page 1913; IA date blank; translator d. 1878)",
+   "morocco-pd",
+   "fr"
+  ],
+  [
+   "voyagestextearab01ibnb",
+   "Ibn Battuta, Voyages, Arabic text with French tr. by C. Defremery and B. R. Sanguinetti, vol. 1 (1874 printing; first 1853)",
+   "pd",
+   "fr"
+  ],
+  [
+   "voyagestextearab02ibnb",
+   "Ibn Battuta, Voyages, ed. and tr. Defremery and Sanguinetti, vol. 2 (1874 printing)",
+   "pd",
+   "fr"
+  ],
+  [
+   "voyagestextearab03ibnb",
+   "Ibn Battuta, Voyages, ed. and tr. Defremery and Sanguinetti, vol. 3 (1874 printing)",
+   "pd",
+   "fr"
+  ],
+  [
+   "voyagestextearab04ibnb",
+   "Ibn Battuta, Voyages, ed. and tr. Defremery and Sanguinetti, vol. 4 (1874 printing)",
+   "pd",
+   "fr"
+  ],
+  [
+   "dli.ernet.16353",
+   "Ibn Battuta, Travels in Asia and Africa 1325-1354, tr. H. A. R. Gibb (1929)",
+   "pd",
+   "en"
+  ],
+  [
+   "ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-1",
+   "Ibn Khaldun, Histoire des Berberes et des dynasties musulmanes de l'Afrique septentrionale, tr. W. M. de Slane, vol. 1 (1852)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2",
+   "Ibn Khaldun, Histoire des Berberes, tr. de Slane, vol. 2 (1854)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-3",
+   "Ibn Khaldun, Histoire des Berberes, tr. de Slane, vol. 3 (1856)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-4",
+   "Ibn Khaldun, Histoire des Berberes, tr. de Slane, vol. 4 (1856)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoiredesberb01abda",
+   "Ibn Khaldun, Kitab al-'Ibar (Berber and Maghrib sections), Arabic text ed. de Slane, vol. 1 (Algiers 1847)",
+   "pd",
+   "ar"
+  ],
+  [
+   "histoiredesberb00abda",
+   "Ibn Khaldun, Kitab al-'Ibar (Berber and Maghrib sections), Arabic text ed. de Slane, vol. 2 (Algiers 1847-51)",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-140912",
+   "Ibn Khaldun, Kitab al-'Ibar, Bulaq edition, vol. 1 (al-Muqaddima) (IA date 1857-67)",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-141963",
+   "Ibn Khaldun, Kitab al-'Ibar, Bulaq edition, vol. 7 (Zanata, Marinids, 'Abd al-Wadids) (IA date 1857-67)",
+   "pd",
+   "ar"
+  ],
+  [
+   "histoiredesbeni00goog",
+   "Yahya Ibn Khaldun, Bughyat al-ruwwad, tr. A. Bel, Histoire des Beni 'Abd el-Wad, vol. 1 (1904)",
+   "pd",
+   "fr"
+  ],
+  [
+   "nozhetelhadihist01ifra",
+   "al-Ifrani, Nuzhat al-hadi, ed. O. Houdas, Histoire de la dynastie saadienne au Maroc, vol. 1 (Arabic text) (1888)",
+   "pd",
+   "ar"
+  ],
+  [
+   "nozhetelhadihist02ifra",
+   "al-Ifrani, Nuzhat al-hadi, tr. O. Houdas, vol. 2 (French translation) (IA date 1888)",
+   "pd",
+   "fr"
+  ],
+  [
+   "BULAC.RES.MON.8.5336",
+   "al-Ifrani, Nuzhat al-hadi bi-akhbar muluk al-qarn al-hadi, Fes lithograph (c. 1890)",
+   "pd",
+   "ar"
+  ],
+  [
+   "BULAC.RES.MON.8.5560",
+   "al-Qadiri, Nashr al-mathani li-ahl al-qarn al-hadi 'ashar wa-l-thani, Fes lithograph, vol. 1 (1310/1892)",
+   "pd",
+   "ar"
+  ],
+  [
+   "BULAC.RES.MON.8.5561",
+   "al-Qadiri, Nashr al-mathani, Fes lithograph, vol. 2 (1310/1892)",
+   "pd",
+   "ar"
+  ],
+  [
+   "BULAC.RES.MON.8.8967",
+   "Anonymous (attrib. Ibn al-Khatib), al-Hulal al-mawshiyya fi dhikr al-akhbar al-Marrakushiyya, Tunis, editio princeps (1329/1911)",
+   "pd",
+   "ar"
+  ],
+  [
+   "AAlexandrina-071665",
+   "al-Maqqari, Nafh al-tib min ghusn al-Andalus al-ratib, Cairo al-Azhariyya, vols. 1-4 (1302-04/1884-87)",
+   "pd",
+   "ar"
+  ],
+  [
+   "bub_gb_Kz1bAAAAQAAJ",
+   "al-Maqqari, Nafh al-tib, ed. Dozy, Dugat, Krehl and Wright, Analectes sur l'histoire et la litterature des Arabes d'Espagne, tome 1 (1855)",
+   "pd",
+   "ar"
+  ],
+  [
+   "bub_gb_02tiwlOWYIcC",
+   "al-Maqqari, Analectes sur l'histoire et la litterature des Arabes d'Espagne, tome 2 (1858)",
+   "pd",
+   "ar"
+  ],
+  [
+   "bub_gb_Ie7TAAAAMAAJ",
+   "al-Maqqari, tr. P. de Gayangos, The History of the Mohammedan Dynasties in Spain, vol. 1 (1840)",
+   "pd",
+   "en"
+  ],
+  [
+   "historyofthemoha032395mbp",
+   "al-Maqqari, tr. P. de Gayangos, The History of the Mohammedan Dynasties in Spain, vol. 2 (1843)",
+   "pd",
+   "en"
+  ],
+  [
+   "AAlexandrina-161346",
+   "Ibn al-Khatib, al-Ihata fi akhbar Gharnata, Cairo Matba'at al-Mawsu'at, probably vol. 1 (1319/1901)",
+   "pd",
+   "ar"
+  ],
+  [
+   "lelivredemohamm00goldgoog",
+   "Ibn Tumart, Kitab A'azz ma yutlab, ed. J. D. Luciani, intro. I. Goldziher, Le livre de Mohammed ibn Toumert, mahdi des Almohades (1903)",
+   "pd",
+   "ar"
+  ],
+  [
+   "AkhbarAlMahdi",
+   "al-Baydhaq, Akhbar al-Mahdi Ibn Tumart, ed. E. Levi-Provencal, Documents inedits d'histoire almohade (Arabic text) (1928)",
+   "pd",
+   "ar"
+  ],
+  [
+   "leshistoriensdes00lvip",
+   "E. Levi-Provencal, Les historiens des Chorfa: essai sur la litterature historique et biographique au Maroc du XVIe au XXe siecle (1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lesmanuscritsara00rabauoft",
+   "E. Levi-Provencal, Les manuscrits arabes de Rabat (Bibliotheque generale du Protectorat), vol. 1 (1921)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ibnelathirannale00ibna",
+   "Ibn al-Athir, al-Kamil (Maghrib extracts), tr. E. Fagnan, Annales du Maghreb et de l'Espagne (1898)",
+   "pd",
+   "fr"
+  ],
+  [
+   "chroniquedesalmo00zarkuoft",
+   "al-Zarkashi, Tarikh al-dawlatayn, tr. E. Fagnan, Chronique des Almohades et des Hafcides (1895)",
+   "pd",
+   "fr"
+  ],
+  [
+   "descriptiondelaf01leoa",
+   "Leo Africanus, Description de l'Afrique, tr. Jean Temporal, ed. Ch. Schefer, vol. 1 (1896)",
+   "pd",
+   "fr"
+  ],
+  [
+   "descriptiondelaf02leoa",
+   "Leo Africanus, Description de l'Afrique, ed. Ch. Schefer, vol. 2 (1897)",
+   "pd",
+   "fr"
+  ],
+  [
+   "descriptiondelaf03leoa",
+   "Leo Africanus, Description de l'Afrique, ed. Ch. Schefer, vol. 3 (1898)",
+   "pd",
+   "fr"
+  ],
+  [
+   "historialedescri00leoa",
+   "Leo Africanus, Historiale description de l'Afrique, tr. Jean Temporal (Lyon 1556)",
+   "pd",
+   "fr"
+  ],
+  [
+   "historyanddescr03porygoog",
+   "Leo Africanus, The History and Description of Africa, tr. John Pory, ed. Robert Brown, vol. 1 (Hakluyt Society 92) (1896)",
+   "pd",
+   "en"
+  ],
+  [
+   "historydescripti93leoa",
+   "Leo Africanus, The History and Description of Africa, tr. Pory, ed. Brown, vol. 2 (Hakluyt Society 93) (1896)",
+   "pd",
+   "en"
+  ],
+  [
+   "historyanddescr01porygoog",
+   "Leo Africanus, The History and Description of Africa, tr. Pory, ed. Brown, vol. 3 (Hakluyt Society 94) (1896)",
+   "pd",
+   "en"
+  ],
+  [
+   "L_Afrique_de_marmol",
+   "Luis del Marmol Carvajal, L'Afrique de Marmol, tr. N. Perrot d'Ablancourt, tome 1 (title page 1667; IA date blank)",
+   "morocco-pd",
+   "fr"
+  ],
+  [
+   "Afrique_marmol_tome2",
+   "Luis del Marmol Carvajal, L'Afrique de Marmol, tr. Perrot d'Ablancourt, tome 2 (Paris 1667)",
+   "pd",
+   "fr"
+  ],
+  [
+   "rechercheshistor01ch",
+   "Louis de Chenier, Recherches historiques sur les Maures et histoire de l'empire de Maroc, vol. 1 (1787)",
+   "pd",
+   "fr"
+  ],
+  [
+   "rechercheshistor02ch",
+   "Louis de Chenier, Recherches historiques sur les Maures, vol. 2 (1787)",
+   "pd",
+   "fr"
+  ],
+  [
+   "rechercheshistor03ch",
+   "Louis de Chenier, Recherches historiques sur les Maures, vol. 3 (1787)",
+   "pd",
+   "fr"
+  ],
+  [
+   "archivesmarocai00marogoog",
+   "Archives marocaines, vol. 1 (probable: opens with Salmon and Michaux-Bellaire, Une tribu marocaine: les Fahcya) (1904)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ARCHIVESMAROCAINESVOL21905",
+   "Archives marocaines, vol. 2 (1905)",
+   "pd",
+   "fr"
+  ],
+  [
+   "archivesmarocai03marogoog",
+   "Archives marocaines, vol. 3, fasc. 1 (1905)",
+   "pd",
+   "fr"
+  ],
+  [
+   "archivesmarocai02marogoog",
+   "Archives marocaines, vol. 3, fasc. 3 (1905)",
+   "pd",
+   "fr"
+  ],
+  [
+   "archivesmarocai00unkngoog",
+   "Archives marocaines, vol. 4 (probable: the tribes of the Loukkos, El-Qsar el-Kebir and Larache) (1905)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ARCHIVESMAROCAINES1906Vol06N",
+   "Archives marocaines, vol. 6 (1906)",
+   "pd",
+   "fr"
+  ],
+  [
+   "archivesmarocai01marogoog",
+   "Archives marocaines, vol. 7 (1906)",
+   "pd",
+   "fr"
+  ],
+  [
+   "archivesmarocai05marogoog",
+   "Archives marocaines, vol. 8 (1906)",
+   "pd",
+   "fr"
+  ],
+  [
+   "archivesmarocai04marogoog",
+   "Archives marocaines, vol. 11 (probable: Michaux-Bellaire and Salmon, Essai sur l'histoire politique du Nord-marocain) (1907)",
+   "pd",
+   "fr"
+  ],
+  [
+   "archivesmarocai06marogoog",
+   "Archives marocaines, vol. 12 (1908)",
+   "pd",
+   "fr"
+  ],
+  [
+   "32882019293599-archivesmarocai",
+   "Archives marocaines, vol. 13: al-Wansharisi, al-Mi'yar, tr. E. Amar, La pierre de touche des fetwas, tome 2 (title page 1909; IA date blank)",
+   "read-only",
+   "fr"
+  ],
+  [
+   "ArchivesMarocaines.VolXIV.1908.JUDOHELLLNESETJUDUOBERBERES",
+   "Archives marocaines, vol. 14: N. Slouschz, Judeo-Hellenes et Judeo-Berberes (1908)",
+   "pd",
+   "fr"
+  ],
+  [
+   "32882019293607-archivesmarocai",
+   "Archives marocaines, vol. 14, MEI copy (IA date blank)",
+   "read-only",
+   "fr"
+  ],
+  [
+   "ArchivesMarocaines.VolXV.1909.",
+   "Archives marocaines, vol. 15 (title 1909; IA date 1919)",
+   "pd",
+   "fr"
+  ],
+  [
+   "32882019293565-archivesmarocai",
+   "Archives marocaines, vol. 15, fasc. 2, MEI copy (IA date blank)",
+   "read-only",
+   "fr"
+  ],
+  [
+   "32882019290850-archivesmarocai",
+   "Archives marocaines, vol. 15, fasc. 3, MEI copy (IA date blank)",
+   "read-only",
+   "fr"
+  ],
+  [
+   "ArchivesMarocaines.VolXVI.1913LEGHARB.",
+   "Archives marocaines, vol. 16 (with Ibn al-Tiqtaqa, al-Fakhri, in French) (1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ArchivesMarocaines.VolXIX.1913DawhatAnnacherIbnAsker",
+   "Archives marocaines, vol. 19: Ibn 'Askar, Dawhat al-nashir, tr. A. Graulle (1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ArchivesMarocaines.VolXX.1913LEGHARB.",
+   "Archives marocaines, vol. 20: E. Michaux-Bellaire, Le Gharb (1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ArchivesMarocaines.VolXXI.1913.",
+   "Archives marocaines, vol. 21: al-Qadiri, Nashr al-mathani, tr. A. Graulle and P. Maillard (1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ARCHIVESMAROCAINESVOL341917",
+   "Archives marocaines, vols. 22 (1914), 23 (scan of a 1970s reprint), 31, 32 (al-Nasiri, Istiqsa t.3, tr. Hamet, 1927) and 34 (IA date blank; one item)",
+   "read-only",
+   "fr",
+   "VOL (22|23|31|34)|MAROCAINES1932"
+  ],
+  [
+   "ARCHIVESMAROCAINES1926.AbdelhakkAlBadisi",
+   "Archives marocaines, vol. 26: 'Abd al-Haqq al-Badisi, al-Maqsad, tr. G. S. Colin (1926)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc",
+   "Archives marocaines, vol. 27: E. Michaux-Bellaire, Conferences: les confreries religieuses au Maroc (1927)",
+   "pd",
+   "fr"
+  ],
+  [
+   "s1p1lessourcesindi01cast",
+   "H. de Castries, Les sources inedites de l'histoire du Maroc, 1re serie, Archives et bibliotheques de France, t. 1 (1905)",
+   "pd",
+   "fr"
+  ],
+  [
+   "pt02lessourcesindi01castuoft",
+   "H. de Castries, Sources inedites, 1re serie, France, t. 2 (1909)",
+   "pd",
+   "fr"
+  ],
+  [
+   "pt03lessourcesindi01castuoft",
+   "H. de Castries, Sources inedites, 1re serie, France, t. 3 (1911)",
+   "pd",
+   "fr"
+  ],
+  [
+   "s1p1lessourcesindi02cast",
+   "H. de Castries, Sources inedites, 1re serie, Archives et bibliotheques des Pays-Bas, t. 1 (1906)",
+   "pd",
+   "fr"
+  ],
+  [
+   "pt02lessourcesindi02castuoft",
+   "H. de Castries, Sources inedites, 1re serie, Pays-Bas, t. 2 (1907)",
+   "pd",
+   "fr"
+  ],
+  [
+   "pt03lessourcesindi02castuoft",
+   "H. de Castries, Sources inedites, 1re serie, Pays-Bas, t. 3 (1912)",
+   "pd",
+   "fr"
+  ],
+  [
+   "s1p4lessourcesindi02cast",
+   "H. de Castries, Sources inedites, 1re serie, Pays-Bas, t. 4 (1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "pt05lessourcesindi02castuoft",
+   "H. de Castries, Sources inedites, 1re serie, Pays-Bas, t. 5 (1920)",
+   "pd",
+   "fr"
+  ],
+  [
+   "pt06lessourcesindi02castuoft",
+   "H. de Castries, Sources inedites, 1re serie, Pays-Bas, t. 6 (1923)",
+   "pd",
+   "fr"
+  ],
+  [
+   "s1p1lessourcesindi03cast",
+   "H. de Castries, Sources inedites, 1re serie, Archives et bibliotheques d'Angleterre, t. 1 (1918)",
+   "pd",
+   "fr"
+  ],
+  [
+   "SourcesIneditesHistoireDuMaroc",
+   "H. de Castries, Sources inedites, 1re serie, Angleterre t. 2 (1925) and the France index volume (1926) (IA date blank)",
+   "morocco-pd",
+   "fr",
+   "Angleterre Tome 2|France Index"
+  ],
+  [
+   "s1p1lessourcesindi04cast",
+   "H. de Castries, Sources inedites, 1re serie, Archives et bibliotheques d'Espagne, t. 1 (1921)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lesmoralistespop00castuoft",
+   "H. de Castries, Les moralistes populaires de l'Islam, 1: Les gnomes de Sidi 'Abd er-Rahman el-Medjedoub (1896)",
+   "pd",
+   "fr"
+  ],
+  [
+   "moulayismailetj00croigoog",
+   "H. de Castries, Moulay Ismail et Jacques II: une apologie de l'Islam par un sultan du Maroc (1903)",
+   "pd",
+   "fr"
+  ],
+  [
+   "hesprisarchive01raba",
+   "Hesperis: archives berberes et bulletin de l'Institut des hautes etudes marocaines, vol. 1 (1921)",
+   "pd",
+   "fr"
+  ],
+  [
+   "hesprisarchive02raba",
+   "Hesperis, vol. 2 (1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "hesprisarchive03raba",
+   "Hesperis, vol. 3 (1923)",
+   "pd",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda_1924_4",
+   "Hesperis, vol. 4 (1924)",
+   "pd",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda_1925_5",
+   "Hesperis, vol. 5 (1925)",
+   "pd",
+   "fr"
+  ],
+  [
+   "hesperis-tamuda-1921-1929",
+   "Hesperis, vols. 6-9 (1926-1929) only, from a 1921-1929 bundle",
+   "pd",
+   "fr",
+   "19(26|27|28|29)"
+  ],
+  [
+   "mlangesrenba02rabauoft",
+   "Institut des hautes etudes marocaines, Melanges Rene Basset: etudes nord-africaines et orientales, t. 2 (1925)",
+   "pd",
+   "fr"
+  ],
+  [
+   "villesettribusdu01missuoft",
+   "Villes et tribus du Maroc, vol. 1: Casablanca et les Chaouia, t. 1 (1915)",
+   "pd",
+   "fr"
+  ],
+  [
+   "villesettribusdu02missuoft",
+   "Villes et tribus du Maroc, vol. 2: Casablanca et les Chaouia, t. 2 (1915)",
+   "pd",
+   "fr"
+  ],
+  [
+   "villesettribusdu07missuoft",
+   "Villes et tribus du Maroc, vol. 7: Tanger et sa zone (1921)",
+   "pd",
+   "fr"
+  ],
+  [
+   "villesettribusd10missuoft",
+   "Villes et tribus du Maroc, vol. 10: Region des Doukkala, t. 1, Les Doukkala (title page 1932; IA date 1915)",
+   "morocco-pd",
+   "fr"
+  ],
+  [
+   "villesettribusdu11missuoft",
+   "Villes et tribus du Maroc, vol. 11: Region des Doukkala, t. 2, Azemmour et sa banlieue (title page 1932; IA date 1915)",
+   "morocco-pd",
+   "fr"
+  ],
+  [
+   "notessurlesvill00chatgoog",
+   "A. Le Chatelier, Notes sur les villes et tribus du Maroc en 1890 (1902)",
+   "pd",
+   "fr"
+  ],
+  [
+   "larenaissancedum00raba",
+   "Residence generale, La renaissance du Maroc: dix ans de Protectorat 1912-1922 (1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu01miss",
+   "Revue du monde musulman, vol. 1 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu5miss",
+   "Revue du monde musulman, vol. 5 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu6miss",
+   "Revue du monde musulman, vol. 6 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu12miss",
+   "Revue du monde musulman, vol. 12 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu13miss",
+   "Revue du monde musulman, vol. 13 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu14miss",
+   "Revue du monde musulman, vol. 14 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu15miss",
+   "Revue du monde musulman, vols. 15-16 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu38miss",
+   "Revue du monde musulman, vols. 38-42 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu43miss",
+   "Revue du monde musulman, vols. 43-48 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "revuedumondemusu49miss",
+   "Revue du monde musulman, vols. 49-52 (IA date 1907, the start of the series)",
+   "pd",
+   "fr"
+  ],
+  [
+   "bub_gb_UPc9AAAAcAAJ",
+   "Germain Mouette, Relation de la captivite du Sr. Mouette dans les royaumes de Fez et de Maroc (1683)",
+   "pd",
+   "fr"
+  ],
+  [
+   "trueaccountofcap00phelrich",
+   "Thomas Phelps, A True Account of the Captivity of Thomas Phelps at Machaness in Barbary (1685)",
+   "pd",
+   "en"
+  ],
+  [
+   "bim_eighteenth-century_the-history-of-the-reign_busnot-dominique_1715",
+   "Dominique Busnot, The History of the Reign of Muley Ismael, King of Morocco (1715)",
+   "pd",
+   "en"
+  ],
+  [
+   "b30505562",
+   "John Windus, A Journey to Mequinez, the Residence of the Present Emperor of Fez and Morocco (1725)",
+   "pd",
+   "en"
+  ],
+  [
+   "bim_eighteenth-century_the-history-of-the-revol_braithwaite-john_1729",
+   "John Braithwaite, The History of the Revolutions in the Empire of Morocco upon the Death of Muley Ishmael (1729)",
+   "pd",
+   "en"
+  ],
+  [
+   "b33010687",
+   "Thomas Pellow, The History of the Long Captivity and Adventures of Thomas Pellow in South-Barbary (c. 1740)",
+   "pd",
+   "en"
+  ],
+  [
+   "presentstateofem01chen",
+   "Louis de Chenier, The Present State of the Empire of Morocco, vol. 1 (1788)",
+   "pd",
+   "en"
+  ],
+  [
+   "presentstateofem02chen",
+   "Louis de Chenier, The Present State of the Empire of Morocco, vol. 2 (1788)",
+   "pd",
+   "en"
+  ],
+  [
+   "bim_eighteenth-century_a-tour-from-gibraltar-to_lempriere-william_1791",
+   "William Lempriere, A Tour from Gibraltar to Tangier, Sallee, Mogodore, Santa Cruz, Tarudant and over Mount Atlas to Morocco (1791)",
+   "pd",
+   "en"
+  ],
+  [
+   "voyagedadrienmat00math_0",
+   "Adriaen Matham, Voyage d'Adrien Matham au Maroc (1640-1641), ed. F. de Hellwald (1866)",
+   "pd",
+   "fr"
+  ],
+  [
+   "accountofempireo00jack",
+   "James Grey Jackson, An Account of the Empire of Marocco and the District of Suse (1809)",
+   "pd",
+   "en"
+  ],
+  [
+   "voyagesdalibeye02beygoog",
+   "Ali Bey el Abbassi (Domingo Badia), Voyages en Afrique et en Asie 1803-1807, vol. 1 (1814)",
+   "pd",
+   "fr"
+  ],
+  [
+   "voyagesdalibeye01beygoog",
+   "Ali Bey el Abbassi, Voyages en Afrique et en Asie, vol. 2 (1814)",
+   "pd",
+   "fr"
+  ],
+  [
+   "voyagesdalibeye00beygoog",
+   "Ali Bey el Abbassi, Voyages en Afrique et en Asie, vol. 3 (1814)",
+   "pd",
+   "fr"
+  ],
+  [
+   "travelsalibeyps00beygoog",
+   "Ali Bey el Abbassi, Travels of Ali Bey in Morocco, Tripoli, Cyprus, Egypt, Arabia, Syria and Turkey, vol. 1 (1816)",
+   "pd",
+   "en"
+  ],
+  [
+   "travelsalibeyps01beygoog",
+   "Ali Bey el Abbassi, Travels of Ali Bey, vol. 2 (1816)",
+   "pd",
+   "en"
+  ],
+  [
+   "authenticnarrati01rile",
+   "James Riley, An Authentic Narrative of the Loss of the American Brig Commerce (1817)",
+   "pd",
+   "en"
+  ],
+  [
+   "bub_gb_n1_raVyXvtMC",
+   "Jacopo Graberg di Hemso, Specchio geografico e statistico dell'impero di Marocco (1834)",
+   "pd",
+   "it"
+  ],
+  [
+   "notestakenduring00davi",
+   "John Davidson, Notes Taken During Travels in Africa (1839)",
+   "pd",
+   "en"
+  ],
+  [
+   "westernbarbaryi00haygoog",
+   "John H. Drummond Hay, Western Barbary: its Wild Tribes and Savage Animals (1844)",
+   "pd",
+   "en"
+  ],
+  [
+   "pillarsofhercule01urquuoft",
+   "David Urquhart, The Pillars of Hercules: a Narrative of Travels in Spain and Morocco in 1848, vol. 1 (1850)",
+   "pd",
+   "en"
+  ],
+  [
+   "elimperiodemarru00torr",
+   "Manuel Torrijos, El imperio de Marruecos (1859)",
+   "pd",
+   "es"
+  ],
+  [
+   "travelsinmorocco01rich",
+   "James Richardson, Travels in Morocco, vol. 1 (1860)",
+   "pd",
+   "en"
+  ],
+  [
+   "travelsinmorocco02rich",
+   "James Richardson, Travels in Morocco, vol. 2 (1860)",
+   "pd",
+   "en"
+  ],
+  [
+   "descriptionethis00goda",
+   "Leon Godard, Description et histoire du Maroc (1860)",
+   "pd",
+   "fr"
+  ],
+  [
+   "reisedurchmarok00rohl",
+   "Gerhard Rohlfs, Reise durch Marokko, Uebersteigung des grossen Atlas, Exploration der Oasen von Tafilet, Tuat und Tidikelt (1868)",
+   "pd",
+   "de"
+  ],
+  [
+   "adventuresinmor01rohlgoog",
+   "Gerhard Rohlfs, Adventures in Morocco and Journeys through the Oases of Draa and Tafilet (1874)",
+   "pd",
+   "en"
+  ],
+  [
+   "moroccomoorsbein00learuoft",
+   "Arthur Leared, Morocco and the Moors (1876)",
+   "pd",
+   "en"
+  ],
+  [
+   "cu31924028609927",
+   "J. D. Hooker and J. Ball, Journal of a Tour in Marocco and the Great Atlas (1878)",
+   "pd",
+   "en"
+  ],
+  [
+   "AVisitToWazan",
+   "Robert Spence Watson, A Visit to Wazan, the Sacred City of Morocco (1880)",
+   "pd",
+   "en"
+  ],
+  [
+   "arideinpetticoa00colvgoog",
+   "H. E. Colvile, A Ride in Petticoats and Slippers [through Morocco] (1880)",
+   "pd",
+   "en"
+  ],
+  [
+   "ourmissiontocour00trotrich",
+   "Philip Durham Trotter, Our Mission to the Court of Marocco in 1880 under Sir John Drummond Hay (1881)",
+   "pd",
+   "en"
+  ],
+  [
+   "moroccoitspeople00deam",
+   "Edmondo De Amicis, Morocco: its People and Places, tr. C. R. Tilton (1882)",
+   "pd",
+   "en"
+  ],
+  [
+   "timbuktureisedur01lenz",
+   "Oskar Lenz, Timbuktu: Reise durch Marokko, die Sahara und den Sudan, vol. 1 (1884)",
+   "pd",
+   "de"
+  ],
+  [
+   "timbuktureisedur02lenz",
+   "Oskar Lenz, Timbuktu, vol. 2 (1884)",
+   "pd",
+   "de"
+  ],
+  [
+   "lemarocmoderne00erckuoft",
+   "Jules Erckmann, Le Maroc moderne (1885)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lemarocvoyagedu00marcgoog",
+   "A. Marcet, Le Maroc: voyage d'une mission francaise a la cour du Sultan (1886)",
+   "pd",
+   "fr"
+  ],
+  [
+   "elmaghrebmilesr00stutgoog",
+   "Hugh Stutfield, El Maghreb: 1200 Miles' Ride through Marocco (1886)",
+   "pd",
+   "en"
+  ],
+  [
+   "reconnaissanceaufouc",
+   "Charles de Foucauld, Reconnaissance au Maroc 1883-1884, text volume (1888)",
+   "pd",
+   "fr"
+  ],
+  [
+   "reconnaissanceaufouc_0",
+   "Charles de Foucauld, Reconnaissance au Maroc 1883-1884, atlas volume (1888)",
+   "pd",
+   "fr"
+  ],
+  [
+   "landofafricansul01harr",
+   "Walter B. Harris, The Land of an African Sultan: Travels in Morocco 1887-1889 (1889)",
+   "pd",
+   "en"
+  ],
+  [
+   "travelsatlassout00thom",
+   "Joseph Thomson, Travels in the Atlas and Southern Morocco (1889)",
+   "pd",
+   "en"
+  ],
+  [
+   "moroccojourneys00martgoog",
+   "H. M. P. de La Martiniere, Morocco: Journeys in the Kingdom of Fez and to the Court of Mulai Hassan (1889)",
+   "pd",
+   "en"
+  ],
+  [
+   "aumarocparpierre00loti",
+   "Pierre Loti, Au Maroc (1890)",
+   "pd",
+   "fr"
+  ],
+  [
+   "bibliographyofmo00play",
+   "R. L. Playfair and R. Brown, A Bibliography of Morocco from the Earliest Times to the End of 1891 (1893)",
+   "pd",
+   "en"
+  ],
+  [
+   "moroccoasitiswit00bons",
+   "Stephen Bonsal, Morocco as it Is, with an Account of Sir Charles Euan Smith's Recent Mission to Fez (1893)",
+   "pd",
+   "en"
+  ],
+  [
+   "amongmoorssketch00mont",
+   "G. Montbard, Among the Moors: Sketches of Oriental Life (1894)",
+   "pd",
+   "en"
+  ],
+  [
+   "dalgertanger00bern",
+   "Marius Bernard, D'Alger a Tanger (1894)",
+   "pd",
+   "fr"
+  ],
+  [
+   "tafiletnarrative00harr",
+   "Walter B. Harris, Tafilet: the Narrative of a Journey of Exploration in the Atlas Mountains and the Oases of the North-West Sahara (1895)",
+   "pd",
+   "en"
+  ],
+  [
+   "lemarocinconnu00moulgoog",
+   "Auguste Moulieras, Le Maroc inconnu, vol. 1: Exploration du Rif (1895)",
+   "pd",
+   "fr"
+  ],
+  [
+   "le-maroc-inconnu-exploration-des-djebalas",
+   "Auguste Moulieras, Le Maroc inconnu, vol. 2: Exploration des Djebala (1899; Gallica scan, IA date blank)",
+   "morocco-pd",
+   "fr"
+  ],
+  [
+   "rideinmoroccooth00campuoft",
+   "Arthur Campbell, A Ride in Morocco and Other Sketches (1897)",
+   "pd",
+   "en"
+  ],
+  [
+   "mogrebelacksa00cunniala",
+   "R. B. Cunninghame Graham, Mogreb-el-Acksa: a Journey in Morocco (1898)",
+   "pd",
+   "en"
+  ],
+  [
+   "lesdjebaladumar00doutgoog",
+   "Edmond Doutte, Les Djebala du Maroc d'apres les travaux de M. Auguste Moulieras (1899)",
+   "pd",
+   "fr"
+  ],
+  [
+   "moorishempirehi00meak",
+   "Budgett Meakin, The Moorish Empire: a Historical Epitome (1899)",
+   "pd",
+   "en"
+  ],
+  [
+   "landofmoorscompr00meakuoft",
+   "Budgett Meakin, The Land of the Moors: a Comprehensive Description (1901)",
+   "pd",
+   "en"
+  ],
+  [
+   "moorscomprehensi00meakuoft",
+   "Budgett Meakin, The Moors: a Comprehensive Description (1902)",
+   "pd",
+   "en"
+  ],
+  [
+   "cu31924028608267",
+   "Budgett Meakin, Life in Morocco and Glimpses Beyond (1905)",
+   "pd",
+   "en"
+  ],
+  [
+   "jstor-1450273",
+   "J. E. Budgett Meakin, The Jews of Morocco, Jewish Quarterly Review 4 (1892)",
+   "pd",
+   "en"
+  ],
+  [
+   "fezouvrageillus00moulgoog",
+   "Auguste Moulieras, Fez (1902)",
+   "pd",
+   "fr"
+  ],
+  [
+   "cu31924028610347",
+   "Frances Macnab (Agnes Fraser), A Ride in Morocco among Believers and Traders (1902)",
+   "pd",
+   "en"
+  ],
+  [
+   "voyagesaumaroc1800sego",
+   "Marquis de Segonzac, Voyages au Maroc 1899-1901 (1903)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lemarocdaujourdh00desc",
+   "Eugene Aubin (L. E. Descos), Le Maroc d'aujourd'hui (1904)",
+   "pd",
+   "fr"
+  ],
+  [
+   "thingsseeninmoro00dawsrich",
+   "A. J. Dawson, Things Seen in Morocco (1904)",
+   "pd",
+   "en"
+  ],
+  [
+   "lasolutionfran00fall",
+   "Ernest Fallot, La solution francaise de la question du Maroc (1904)",
+   "pd",
+   "fr"
+  ],
+  [
+   "merrkech00doutgoog",
+   "Edmond Doutte, Merrakech (1905)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lemarocdanslesp00massgoog",
+   "Louis Massignon, Le Maroc dans les premieres annees du XVIe siecle: tableau geographique d'apres Leon l'Africain (1906)",
+   "pd",
+   "fr"
+  ],
+  [
+   "isralaumaroc00hess",
+   "Jean Hess, Israel au Maroc (1907)",
+   "pd",
+   "fr"
+  ],
+  [
+   "geografademarru00angugoog",
+   "Geronimo Campo Angulo, Geografia de Marruecos (1908)",
+   "pd",
+   "es"
+  ],
+  [
+   "withmulaihafidat00harrrich",
+   "Lawrence Harris, With Mulai Hafid at Fez: Behind the Scenes in Morocco (1909)",
+   "pd",
+   "en"
+  ],
+  [
+   "lemarocdaujourdh00maur",
+   "Dr Mauran, Le Maroc d'aujourd'hui et de demain: Rabat, etudes sociales (1909)",
+   "pd",
+   "fr"
+  ],
+  [
+   "aucoeurdelatlasm00sego",
+   "Marquis de Segonzac, Au coeur de l'Atlas: mission au Maroc 1904-1905 (1910)",
+   "pd",
+   "fr"
+  ],
+  [
+   "aumarocfeslacapi00peri",
+   "Maurice de Perigny, Au Maroc: Fes, la capitale du Nord (1910)",
+   "pd",
+   "fr"
+  ],
+  [
+   "passingofshereef00ashmuoft",
+   "Ellis Ashmead-Bartlett, The Passing of the Shereefian Empire (1910)",
+   "pd",
+   "en"
+  ],
+  [
+   "moroccoaftertwen00kerruoft",
+   "Robert Kerr, Morocco after Twenty-Five Years (1912)",
+   "pd",
+   "en"
+  ],
+  [
+   "traverslemarocde00bard",
+   "Hippolyte Bardon, A travers le Maroc: de Tanger a Fes, Meknes et Rabat, de Casablanca a Merrakech (1912)",
+   "pd",
+   "fr"
+  ],
+  [
+   "missionsaumaroce00dout",
+   "Edmond Doutte, Missions au Maroc: en tribu (1914)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lacolonisationfr00piqu",
+   "Victor Piquet, La colonisation francaise dans l'Afrique du Nord: Algerie, Tunisie, Maroc (1914)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lemaro00bern",
+   "Augustin Bernard, Le Maroc (1916)",
+   "pd",
+   "fr"
+  ],
+  [
+   "Broderies",
+   "Prosper Ricard, Broderies marocaines (1918)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lafranceaumaroc01georgoog",
+   "Berthe Georges-Gaulis, La France au Maroc: l'oeuvre du general Lyautey (1919)",
+   "pd",
+   "fr"
+  ],
+  [
+   "aumaroccasablanc00pruoft",
+   "Maurice de Perigny, Au Maroc: Casablanca, Rabat, Meknes (1919)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lemarocpublisous00monm",
+   "Marcel Monmarche (ed.), Le Maroc (Guides bleus) (1919)",
+   "pd",
+   "fr"
+  ],
+  [
+   "lemaroclesressou00gouluoft",
+   "J. Goulven, Le Maroc: les ressources de ses regions, sa mise en valeur (1919)",
+   "pd",
+   "fr"
+  ],
+  [
+   "marrakechdansles00chevuoft",
+   "Andre Chevrillon, Marrakech dans les palmes (IA date [1919])",
+   "pd",
+   "fr"
+  ],
+  [
+   "inmorocco00wharuoft",
+   "Edith Wharton, In Morocco (1920)",
+   "pd",
+   "en"
+  ],
+  [
+   "marrakechoulesse00thar",
+   "Jerome and Jean Tharaud, Marrakech ou les seigneurs de l'Atlas (1920)",
+   "pd",
+   "fr"
+  ],
+  [
+   "moroccothatwas00harrrich",
+   "Walter B. Harris, Morocco That Was (1921)",
+   "pd",
+   "en"
+  ],
+  [
+   "voyagedtudesau00gattuoft",
+   "Jean Gattefosse, Voyage d'etudes au Maroc (1921)",
+   "pd",
+   "fr"
+  ],
+  [
+   "charlesdefoucau00bazi",
+   "Rene Bazin, Charles de Foucauld, explorateur du Maroc, ermite au Sahara (1921)",
+   "pd",
+   "fr"
+  ],
+  [
+   "aumarocsurlesriv00rabb",
+   "P. F. Rabbe, Au Maroc: sur les rives du Bou Regreg, Rabat, Sale, Chella (1922)",
+   "pd",
+   "fr"
+  ],
+  [
+   "ldpd_6352554_000",
+   "Prosper Ricard, Morocco (Guides bleus, English edition) (1924)",
+   "pd",
+   "en"
+  ],
+  [
+   "bwb_P9-AFN-500",
+   "Vincent Sheean, An American among the Riffi (IA date 1925)",
+   "pd",
+   "en"
+  ],
+  [
+   "inbarbarytunisia00powe",
+   "E. Alexander Powell, In Barbary: Tunisia, Algeria, Morocco and the Sahara (1926)",
+   "pd",
+   "en"
+  ],
+  [
+   "in.ernet.dli.2015.81292",
+   "Walter B. Harris, France, Spain and the Rif (1927)",
+   "pd",
+   "en"
+  ],
+  [
+   "marriageceremoni00westiala",
+   "Edward Westermarck, Marriage Ceremonies in Morocco (1914)",
+   "pd",
+   "en"
+  ],
+  [
+   "RitualAndBeliefInMorocco",
+   "Edward Westermarck, Ritual and Belief in Morocco, 2 vols. in one file (1926)",
+   "pd",
+   "en"
+  ],
+  [
+   "witwisdominmoroc0000west_w5s4",
+   "Edward Westermarck, Wit and Wisdom in Morocco: a Study of Native Proverbs (1930)",
+   "pd",
+   "en"
+  ],
+  [
+   "dli.csl.6155",
+   "Edward Westermarck, Pagan Survivals in Mohammedan Civilisation (1933; author d. 1939)",
+   "morocco-pd",
+   "en"
+  ],
+  [
+   "traitdconomi01goul",
+   "J. Goulven, Traite d'economie et de legislation marocaines, vol. 1 (1921)",
+   "pd",
+   "fr"
+  ],
+  [
+   "traitdconomi02goul",
+   "J. Goulven, Traite d'economie et de legislation marocaines, vol. 2 (1921)",
+   "pd",
+   "fr"
+  ],
+  [
+   "IA41539901_0034",
+   "Robert Montagne, Un magasin collectif de l'Anti-Atlas: l'agadir des Ikounka (1930)",
+   "pd",
+   "fr"
+  ],
+  [
+   "les-berberes-et-le-makhzen-dans-le-sud-du-maroc-essai-sur-la-transformation-poli",
+   "Robert Montagne, Les Berberes et le Makhzen dans le sud du Maroc (1930; IA date blank; author d. 1954)",
+   "morocco-pd",
+   "fr"
+  ],
+  [
+   "manueldartmusulm01sala",
+   "H. Saladin and G. Migeon, Manuel d'art musulman, vol. 1: L'architecture (1907)",
+   "pd",
+   "fr"
+  ],
+  [
+   "manueldartmusulm02sala",
+   "H. Saladin and G. Migeon, Manuel d'art musulman, vol. 2: Les arts plastiques et industriels (1907)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoireancienne01gsel",
+   "Stephane Gsell, Histoire ancienne de l'Afrique du Nord, vol. 1 (1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoireancienne02gsel",
+   "Stephane Gsell, Histoire ancienne de l'Afrique du Nord, vol. 2 (IA date 1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoireancienne03gsel",
+   "Stephane Gsell, Histoire ancienne de l'Afrique du Nord, vol. 3 (IA date 1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoireancienne04gsel",
+   "Stephane Gsell, Histoire ancienne de l'Afrique du Nord, vol. 4 (IA date 1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoireancienn05gsel",
+   "Stephane Gsell, Histoire ancienne de l'Afrique du Nord, vol. 5 (IA date 1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoireancienn06gsel",
+   "Stephane Gsell, Histoire ancienne de l'Afrique du Nord, vol. 6 (IA date 1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoireancienn07gsel",
+   "Stephane Gsell, Histoire ancienne de l'Afrique du Nord, vol. 7 (IA date 1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoireancienn08gsel",
+   "Stephane Gsell, Histoire ancienne de l'Afrique du Nord, vol. 8 (IA date 1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoiredelafriq01merc_0",
+   "Ernest Mercier, Histoire de l'Afrique septentrionale (Berberie), vol. 1 (1888)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoiredelafriq02merc_0",
+   "Ernest Mercier, Histoire de l'Afrique septentrionale, vol. 2 (1888)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoiredelafriq03merc_0",
+   "Ernest Mercier, Histoire de l'Afrique septentrionale, vol. 3 (1891)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoiredelafriq01pcuoft",
+   "L. Pechot, Histoire de l'Afrique du Nord avant 1830, vol. 1 (1914)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoiredelafriq02pcuoft",
+   "L. Pechot, Histoire de l'Afrique du Nord avant 1830, vol. 2 (1914)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoiredelafriq03pcuoft",
+   "L. Pechot, Histoire de l'Afrique du Nord avant 1830, vol. 3 (1914)",
+   "pd",
+   "fr"
+  ],
+  [
+   "tokyo.elektro_20201006",
+   "Georges Marcais, Les Arabes en Berberie du XIe au XIVe siecle (1913)",
+   "pd",
+   "fr"
+  ],
+  [
+   "histoiredestab00massuoft",
+   "Paul Masson, Histoire des etablissements et du commerce francais dans l'Afrique barbaresque 1560-1793 (1903)",
+   "pd",
+   "fr"
+  ],
+  [
+   "descripcionhist01castgoog",
+   "Manuel P. Castellanos, Descripcion historica de Marruecos y breve resena de sus dinastias (1878)",
+   "pd",
+   "es"
+  ],
+  [
+   "histriademarrue00castgoog",
+   "Manuel P. Castellanos, Historia de Marruecos (1898)",
+   "pd",
+   "es"
+  ],
+  [
+   "apuntesparalahis00cn",
+   "Antonio Canovas del Castillo, Apuntes para la historia de Marruecos (1913)",
+   "pd",
+   "es"
+  ],
+  [
+   "espaaymarruecos00bcgoog",
+   "Jeronimo Becker, Espana y Marruecos: sus relaciones diplomaticas durante el siglo XIX (1903)",
+   "pd",
+   "es"
+  ],
+  [
+   "crnicadetomada00zura",
+   "Gomes Eanes de Zurara, Cronica da tomada de Ceuta por el Rei D. Joao I, ed. F. M. Esteves Pereira (1915)",
+   "pd",
+   "pt"
+  ],
+  [
+   "livrodaguerradec00matt",
+   "Mateus de Pisano, Livro da guerra de Ceuta, tr. R. Pinto de Azevedo (1915)",
+   "pd",
+   "pt"
+  ],
+  [
+   "anaisdearzilacrn01rodr",
+   "Bernardo Rodrigues, Anais de Arzila: cronica inedita do seculo XVI, ed. David Lopes, vol. 1 (1915)",
+   "pd",
+   "pt"
+  ],
+  [
+   "anaisdearzilacr02rodruoft",
+   "Bernardo Rodrigues, Anais de Arzila, ed. David Lopes, vol. 2 (IA date 1915)",
+   "pd",
+   "pt"
+  ],
+  [
+   "histriadelaciu00masc",
+   "Jeronimo de Mascarenhas, Historia de la ciudad de Ceuta, ed. A. de Dornellas (1918)",
+   "pd",
+   "es"
+  ],
+  [
+   "historiadelapla00pradgoog",
+   "Jose A. Marquez de Prado, Historia de la plaza de Ceuta (1859)",
+   "pd",
+   "es"
+  ],
+  [
+   "diariodeuntestig00alar_0",
+   "Pedro Antonio de Alarcon, Diario de un testigo de la guerra de Africa (IA date 1861)",
+   "pd",
+   "es"
+  ],
+  [
+   "historiadelague00beltgoog",
+   "Federico Carlos Beltran, Historia de la guerra de Africa, vol. 1 (1862)",
+   "pd",
+   "es"
+  ],
+  [
+   "alfricaespao00carr",
+   "Alvaro Carrillo, Al Africa, espanoles! Episodios de la guerra contra las tribus del Riff (1893)",
+   "pd",
+   "es"
+  ],
+  [
+   "lacampagnedumaro00sain",
+   "Colonel Sainte-Chapelle, La campagne du Maroc et les enseignements de la guerre d'Afrique (1908)",
+   "pd",
+   "fr"
+  ],
+  [
+   "espaaenmarruec00calv",
+   "Gonzalo Calvo, Espana en Marruecos 1910-1913 (1914)",
+   "pd",
+   "es"
+  ],
+  [
+   "losfranciscanose00fern",
+   "Fortunato Fernandez y Romeral, Los Franciscanos en Marruecos (1921)",
+   "pd",
+   "es"
+  ],
+  [
+   "HistoireDesJuifsAuMaroc.12Slousch.",
+   "Nahum Slouschz, Histoire des Juifs au Maroc, parts 1 and 2 (1905)",
+   "pd",
+   "fr"
+  ],
+  [
+   "hbrophnicienset00slougoog",
+   "Nahum Slouschz, Hebraeo-Pheniciens et Judeo-Berberes (1908)",
+   "pd",
+   "fr"
+  ],
+  [
+   "unvoyagedtudes00slou",
+   "Nahum Slouschz, Un voyage d'etudes juives en Afrique (1909)",
+   "pd",
+   "fr"
+  ],
+  [
+   "travelsinnorthaf027930mbp",
+   "Nahum Slouschz, Travels in North Africa (1927)",
+   "pd",
+   "en"
+  ],
+  [
+   "loshebreosenmarr00orte",
+   "Manuel L. Ortega, Los hebreos en Marruecos (1919)",
+   "pd",
+   "es"
+  ],
+  [
+   "lesmellahsderaba00goul",
+   "J. Goulven, Les mellahs de Rabat-Sale (1927)",
+   "pd",
+   "fr"
+  ],
+  [
+   "NotesDeLexicographieBerbre",
+   "Rene Basset, Notes de lexicographie berbere (extract of the Journal asiatique, 1885)",
+   "pd",
+   "fr"
+  ],
+  [
+   "loqmnberbereav00luqmuoft",
+   "Rene Basset, Loqman berbere, avec quatre glossaires et une etude sur la legende de Loqman (1890)",
+   "pd",
+   "fr"
+  ],
+  [
+   "mrchenderschluv00stumgoog",
+   "Hans Stumme, Marchen der Schluh von Tazerwalt (1895)",
+   "pd",
+   "de"
+  ],
+  [
+   "dichtkunstundge00stumgoog",
+   "Hans Stumme, Dichtkunst und Gedichte der Schluh (1895)",
+   "pd",
+   "de"
+  ],
+  [
+   "etude-sur-le-dialecte-berbere-des-beni-snous-deux-tomes-1907.1911",
+   "Edmond Destaing, Etude sur le dialecte berbere des Beni Snous, 2 vols. in one file (1907-1911)",
+   "pd",
+   "fr"
+  ],
+  [
+   "tudesurledialec00biargoog",
+   "S. Biarnay, Etude sur le dialecte berbere de Ouargla (1908)",
+   "pd",
+   "fr"
+  ],
+  [
+   "tudesurledialec00laougoog",
+   "Emile Laoust, Etude sur le dialecte berbere du Chenoua (1912)",
+   "pd",
+   "fr"
+  ],
+  [
+   "dictionnairebenisnous",
+   "Edmond Destaing, Dictionnaire francais-berbere (dialecte des Beni Snous) (1914)",
+   "pd",
+   "fr"
+  ],
+  [
+   "TudesDesDialectesRifBiarnay",
+   "S. Biarnay, Etude sur les dialectes berberes du Rif (1917)",
+   "pd",
+   "fr"
+  ],
+  [
+   "mots-et-choses-berberes",
+   "Emile Laoust, Mots et choses berberes: notes de linguistique et d'ethnographie, dialectes du Maroc (1920)",
+   "pd",
+   "fr"
+  ],
+  [
+   "DestaingEtudeSurLaTacheltDuSous",
+   "Edmond Destaing, Etude sur la tachelhit du Sous, vol. 1: Vocabulaire francais-berbere (1920)",
+   "pd",
+   "fr"
+  ],
+  [
+   "edmond-destaing-etude-sur-le-dialecte-berbere-des-ait-seghrouchen-moyen-atlas-marocain",
+   "Edmond Destaing, Etude sur le dialecte berbere des Ait Seghrouchen (Moyen Atlas marocain) (1920)",
+   "pd",
+   "fr"
+  ],
+  [
+   "1920LaLitteratureDesBerberesBassetAS",
+   "Henri Basset, Essai sur la litterature des Berberes (1920)",
+   "pd",
+   "fr"
+  ],
+  [
+   "cours-de-berbere-marocain-e.-laoust",
+   "Emile Laoust, Cours de berbere marocain, 2 vols. in one file (1921 and 1939; author d. 1952)",
+   "morocco-pd",
+   "fr"
+  ],
+  [
+   "textes-arabes-en-parler-des-...-destaing-edmond-bpt-6k-3207143",
+   "Edmond Destaing, Textes arabes en parler des Chleuhs du Sous (Gallica scan; IA date 1920, printed edition 1937; author d. 1940)",
+   "morocco-pd",
+   "fr",
+   "^Textes_arabes_en_parler"
+  ],
+  [
+   "textesarabesdeta00maruoft",
+   "William Marcais, Textes arabes de Tanger: transcription, traduction annotee, glossaire (1911)",
+   "pd",
+   "fr"
+  ],
+  [
+   "vocabularioespa00lercgoog",
+   "Jose Lerchundi, Vocabulario espanol-arabigo del dialecto de Marruecos (1892)",
+   "pd",
+   "es"
+  ],
+  [
+   "rudimentsofarabi00lercuoft",
+   "Jose Lerchundi, Rudiments of the Arabic-Vulgar of Morocco, tr. J. MacIver MacLeod (1900)",
+   "pd",
+   "en"
+  ],
+  [
+   "DTIC_ADA169723",
+   "US Army, Area Handbook Series: Morocco, a Country Study (1985; US government work)",
+   "pd",
+   "en"
+  ],
+  [
+   "historyofmaghrib0000abun",
+   "Jamil M. Abun-Nasr, A History of the Maghrib (1971; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "tijaniyya0000jami",
+   "Jamil M. Abun-Nasr, The Tijaniyya: a Sufi Order in the Modern World (1965; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "TheHistoryOfTheMaghribAnInterpretiveEssay",
+   "Abdallah Laroui, The History of the Maghrib: an Interpretive Essay (1977; IA date blank)",
+   "read-only",
+   "en"
+  ],
+  [
+   "historyofnorthaf0000juli",
+   "Charles-Andre Julien, History of North Africa: Tunisia, Algeria, Morocco, from the Arab Conquest to 1830 (1970; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "moroccosince18300000penn",
+   "C. R. Pennell, Morocco since 1830: a History (2000; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "almohadmovementi0000leto",
+   "Roger Le Tourneau, The Almohad Movement in North Africa in the Twelfth and Thirteenth Centuries (1969; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "fezinageofmarini0000leto",
+   "Roger Le Tourneau, Fez in the Age of the Marinides (1961; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "preludetoprotect0000burk",
+   "Edmund Burke III, Prelude to Protectorate in Morocco: Precolonial Protest and Resistance 1860-1912 (1976; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "berbersislamicst0000scha",
+   "Maya Shatzmiller, The Berbers and the Islamic State: the Marinid Experience in Pre-Protectorate Morocco (2000; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "saintsofatlas0000gell",
+   "Ernest Gellner, Saints of the Atlas (1969; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "islamobservedrel0000geer",
+   "Clifford Geertz, Islam Observed: Religious Development in Morocco and Indonesia (1968; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "meaningorderinmo0000geer",
+   "C. Geertz, H. Geertz and L. Rosen, Meaning and Order in Moroccan Society (1979; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "aithwaryagharofm0000hart",
+   "David M. Hart, The Aith Waryaghar of the Moroccan Rif: an Ethnography and History (1976; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "rebelsinrifabdel0000wool",
+   "David S. Woolman, Rebels in the Rif: Abd el Krim and the Rif Rebellion (1968; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "goldentradeofmoo0000bovi",
+   "E. W. Bovill, The Golden Trade of the Moors (1958; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "moroccanislamtra0000eick",
+   "Dale F. Eickelman, Moroccan Islam: Tradition and Society in a Pilgrimage Center (1976; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "commanderoffaith0000wate",
+   "John Waterbury, The Commander of the Faithful: the Moroccan Political Elite (1970; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "berbers0000bret",
+   "Michael Brett and Elizabeth Fentress, The Berbers (1996; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "historyofmodernm0000mill",
+   "Susan Gilson Miller, A History of Modern Morocco (2013; IA lending)",
+   "read-only",
+   "en"
+  ],
+  [
+   "muslimspainportu00unse",
+   "Hugh Kennedy, Muslim Spain and Portugal: a Political History of al-Andalus (1996; IA lending)",
+   "read-only",
+   "en"
+  ]
+ ]
+}

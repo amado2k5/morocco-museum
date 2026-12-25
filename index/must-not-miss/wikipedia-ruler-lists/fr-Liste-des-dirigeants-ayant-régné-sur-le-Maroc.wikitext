@@ -1,0 +1,473 @@
+{{Article général|roi du Maroc}}
+
+{{À sourcer|date=mai 2025|motif=Aucune source secondaire n'appuie l'exactitude chronologique de cette liste}}
+La '''liste des dirigeants ayant régné sur le Maroc''' recense les différents dirigeants des royaumes et dynasties ayant régné sur la totalité ou des régions du territoire de l'actuel royaume du Maroc de l'antiquité à nos jours. Elle comprend notamment les souverains des dynasties [[Idrissides|idrisside]], [[Almoravides|almoravide]], [[Almohades|almohade]], [[Mérinides|mérinide]], [[Wattassides|wattasside]], [[Saadiens|saadienne]] et [[Dynastie alaouite|alaouite]]. Depuis la seconde moitié du {{s-|XVII}}, la fonction souveraine est exercée par la dynastie alaouite, à laquelle appartient le roi actuel, [[Mohammed VI]], intronisé le {{date|30 juillet 1999}}.
+
+== Chronologie ==
+<timeline>
+DateFormat = yyyy
+ImageSize  = width:900 height:auto barincrement:37
+PlotArea   = left:15 right:15 bottom:30 top:15
+
+Colors     =
+  id:canvas      value:rgb(0.97,0.97,0.97)
+  id:grid1       value:rgb(0.80,0.80,0.80)
+  id:grid2       value:rgb(0.86,0.86,0.86)
+  id:Timeperiod  value:red
+  id:Timeperiod2 value:rgb(0.86,0.56,0.56)
+  id:Timeperiod4 value:gray(0.9)
+  id:gris        value:gray(0.7)
+  id:noir        value:black
+  id:blanc       value:white
+  id:bleu        value:rgb(0.3,0.3,0.96)
+
+Period     = from:789 till:2026
+TimeAxis   = orientation:horizontal format:yyyy
+ScaleMajor = unit:year  increment:50 start:800 gridcolor:grid1
+ScaleMinor = unit:year  increment:25  start:850 gridcolor:grid2
+AlignBars  = justify
+
+BackgroundColors = canvas:canvas bars:canvas
+
+BarData=
+  bar:Timeperiod 
+  barset:Timeperiod3
+  bar:Timeperiod4
+
+PlotData=
+  width:50 fontsize:m textcolor:noir align:center
+
+
+# Epoques __________________________________________________________________#
+
+  bar:Timeperiod color:timeperiod shift:(0,0)
+  from:start till:end color:canvas fontsize:M width:50 fontsize:m # Arrière plan
+
+  from:789  till:974 text:[[Idrisside]] 
+  from:954 till:1059 text: "Rivalités" color:timeperiod2 shift:(0,-15)
+  from:1040  till:1147 text: [[Almoravide]] 
+  from:1145 till:1248 text: [[Almohade]] color:timeperiod2 shift:(0,-15)
+  from:1244 till:1465 text: [[Mérinide]]
+  from:1465 till:1472 text: [[Idrisside]] color:timeperiod2 shift:(0,-15) 
+  from:1472 till:1554 text: [[Watasside]]
+  from:1554 till:1659 text: [[Saadienne]] color:timeperiod2 
+  from:1659 till:1666 text: [[Dilaite]] shift:(0,-15)
+  from:1666 till:end text: [[Alaouite]] color:timeperiod2 
+
+
+PlotData=
+  width:10 fontsize:s textcolor:noir align:center
+
+
+# Monarques __________________________________________________________________#
+
+ width:20 fontsize:S textcolor:black  align:center color:gris
+  barset:Timeperiod3
+
+# Idrissides __________________________________________________________________#
+
+
+  from:789  till:791  text:"Moulay Idris I" shift:(2,0) align:left
+  from:791 till:828 text:"Moulay Idris II"  shift:(5,0)
+  from:828 till:836 text:" Sultan Mohamed" shift:(25,0) 
+  from:836 till:848 text:"Sultan Ali I"  
+  from:848 till:864 text:"Sultan Yahya I" 
+  from:864 till:866 text:"Sultan Yahya II" 
+  from:866 till:880 text:"Sultan Ali II"
+  from:880 till:904 text:"Sultan Yahya III"
+  from:904 till:922 text:"Sultan Yahya IV"
+  from:922 till:925 text:"Fatimide"
+  from:925 till:927 text:"Sultan Hassan I"
+  from:927 till:938 text:"Fatimide"
+  from:938 till:949 text:"Sultan Qacem Qanoun"
+  from:949 till:954 text:"Sultan Ahmed Benqacem"
+  from:954 till:974 text:"Sultan Hassan II"
+
+
+  barset:break
+
+
+
+# Almoravide __________________________________________________________________#
+  barset:Timeperiod3
+  from:1061 till:1106 text:"Youssef Ben Tachfine" Align:Right
+  from:1106 till:1143 text:"Ali Ben Youssef" Align:Right shift:(-5,0)
+  from:1143 till:1145 text:"Tachfine Ben Ali" Align:Right
+  from:1145 till:1146 text:"Ibrahim Ben Tachfine" Align:Right
+  from:1146 till:1147 text:"Isshak Ben Ali" Align:Right
+  barset:break
+
+# Almohade__________________________________________________________________#
+  from:1145 till:1163 text:"Abdelmoumen" shift:(8,0)
+  from:1163 till:1184 text:"Abou Yacoub Youssef" shift:(12,0)
+  from:1184 till:1199 text:"Yacoub Al Mansour" shift:(15,0)
+  from:1199 till:1213 text:"Mohamed Ennacer"  shift:(8,0)
+  from:1213 till:1223 text:"Youssef Moustanser" shift:(8,0)
+  from:1223 till:1223 text:"Abdelwahed Elmakhlou" align:right 
+  from:1223 till:1227 text:"Abou Mohamed El Adil" align:right 
+  from:1227 till:1229 text:"Yahya El Mouatassem" align:right 
+  from:1227 till:1233 text:"Idriss El Mamoun" align:right 
+  from:1233 till:1242 text:"Abdelwahed Errachid" align:right 
+  from:1242 till:1249 text:"Abou Hassan Said" align:right 
+
+
+
+
+
+
+  barset:break
+
+# Merinide __________________________________________________________________#
+  from:1244 till:1258 text:"Abou Yahya" Align:left
+  from:1258 till:1286 text:"Abou Youssef Yacoub" Align:left shift:(5,0)
+  from:1286 till:1307 text:"Abou Thabet Amir"Align:left shift:(5,0)
+  from:1307 till:1310 text:"Abou Rabi Slimane" Align:left
+  from:1310 till:1331 text:"Abou Said Othmane" Align:left
+  from:1331 till:1348 text:"Abou El Hassan"
+  from:1348 till:1358 text:"Abou Inan Fares"
+  from:1358 till:1358 text:"Abou Ziyane"
+  from:1358 till:1359 text:"Abou Yahya"
+  from:1359 till:1361 text:"Abou Salim Ibrahim"
+  from:1361 till:1361 text:"Abou Omar Tachfine"
+  from:1361 till:1366 text:"Mohamed Ben Yacoub"
+  from:1366 till:1372 text:"Abdelaziz I"
+  from:1372 till:1373 text:"Mohamed Said"
+  from:1374 till:1384 text:"Abou Abbas"
+  from:1384 till:1386 text:"Moussa Ben Fares"
+  from:1386 till:1387 text:"El Wathiq"
+  from:1387 till:1393 text:"Abou Abbas"
+  from:1393 till:1396 text:"Abou Fares Abdelaziz"
+  from:1396 till:1398 text:"Abou Amir abdallah"
+  from:1398 till:1421 text:"Abou Said Othmane"
+  from:1421 till:1465 text:"Abou Mohamed Abdelhak"
+
+  barset:break
+
+
+# Idrisside __________________________________________________________________#
+  from:1465 till:1472 text:"Mohamed Ben Ali" align:right
+
+
+# Watasside__________________________________________________________________#
+  from:1472 till:1504 text:"Mohamed Al-Cheikh" 
+  from:1504 till:1526 text:"El Bourtouqali" 
+  from:1526 till:1526 text:"Bou Hassoun" 
+  from:1526 till:1545 text:"Ahmed Al Watassi" shift:(-20,0)
+  from:1545 till:1547 text:"Mohamed Al Qasri" Align:right
+  from:1547 till:1549 text:"Ahmad Al Watassi" Align:right shift:(-20,0)
+  from:1549 till:1554 text:"Bou Hassoun" Align:right
+
+  barset:break
+
+
+# Saadien__________________________________________________________________#
+  from:1554 till:1557 text:"Mohamed El-Cheikh"
+  from:1557 till:1574 text:"Abdellah El Ghalib" align:left
+  from:1574 till:1576 text:"Mohamed II" align:left
+  from:1576 till:1578 text:"Abdelmalek I" align:left
+  from:1578 till:1603 text:"Mansour Dahbi" align:left
+  from:1603 till:1608 text:"Abou Faris" 
+  from:1603 till:1608 text:"Mohamed Echaikh II" 
+  from:1608 till:1627 text:"Zidan Ennassir" 
+  from:1613 till:1623 text:"Abdellah II" align:right
+  from:1623 till:1627 text:"Abdelmalek Benabdellah" align:right
+  from:1627 till:1631 text:"Abdelmalek Ben Zaydane" align:right
+  from:1631 till:1636 text:"El Oualid" align:right
+  from:1636 till:1654 text:"Mohamed III" align:right
+  from:1654 till:1659 text:"Ahmed El Abbas" align:right
+
+
+  barset:break
+
+# Alaouites__________________________________________________________________#
+  from:1666 till:1672 text:"Moulay Rachid" Align:left
+  from:1672 till:1727 text:"Moulay Ismail" Align:left
+  from:1727 till:1728 text:"Moulay Ahmed" Align:left
+  from:1728 till:1728 text:"Moulay Abdelmalek" Align:left
+  from:1728 till:1729 text:"Moulay Ahmed" Align:left
+  from:1729 till:1734 text:"Moulay Abdellah II"
+  from:1734 till:1736 text:"Moulay Ali"
+  from:1736 till:1738 text:"Mohamed II"
+  from:1738 till:1740 text:"Moulay Mostadi"
+  from:1740 till:1741text:"Moulay Abdellah"
+  from:1741 till:1741 text:"Moulay zine El Abidine"
+  from:1741 till:1742 text:"Moulay Abdellah"
+  from:1742 till:1743 text:"Moulay Mostadil"
+  from:1743 till:1747 text:"Moulay Abdellah"
+  from:1747 till:1748 text:"Moulay Mostadil"
+  from:1748 till:1757 text:"Moulay Abdellah"
+  from:1757 till:1790 text:"Mohamed III"
+  from:1790 till:1792 text:"Moulay Yazid"
+  from:1792 till:1822 text:"Moulay Slimane"
+  from:1822 till:1858 text:"Moulay Abderrahmane"
+  from:1859 till:1873 text:"Moulay IV" Align:right
+  from:1873 till:1894 text:"Hassan I" Align:right
+  from:1894 till:1908 text:"Moulay Abdelaziz" Align:right
+  from:1908 till:1912 text:"Moulay AbdelHafid" Align:right
+  from:1912 till:1927 text:"Moulay Youssef" Align:right
+  from:1927 till:1961 text:"Mohamed V" Align:right
+  from:1961 till:1999 text:"Hassan II" Align:right
+  from:1999 till:end text:"Mohamed VI" Align:right
+ 
+
+
+
+
+
+# Dynasties _________________________________________________________________#
+  bar:Timeperiod4 color:Timeperiod4 shift:(0,0)
+  from:start till:end color:canvas width:20
+  from:789 till:1060 text: "Ere islamique et début du règne chérifien"  shift:(0,0.5)
+  from:1060 till:1554 text: "Dynasties Berbères" color:bleu shift:(0,0.5)
+  from:1554 till:end text: "Dynasties Chérifiennes" shift:(0,0.5)
+  
+  
+ </timeline>
+
+== Dynasties ==
+=== Royaume de Maurétanie (v. 200 av. J.-C - 42) / (ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⵉⵎⵓⵔⵉⵢⵏ - Regnum Mauretaniae) ===
+* [[200 av. J.-C.|200]] {{av JC}} : [[Baga (roi)|Baga]]
+* [[110 av. J.-C.|110]]-[[80 av. J.-C.|80]] {{av JC}} : [[Bocchus Ier|Bocchus I]]
+
+* [[80 av. J.-C.|80]]-[[49 av. J.-C.|49]] {{av JC}} : [[Sosus (Mastanesosus)|Mastanesosus]]
+* [[80 av. J.-C.|80]]-[[33 av. J.-C.|33]] {{av JC}} : [[Bocchus II]]
+* [[49 av. J.-C.|49]]-[[38 av. J.-C.|38]] {{av JC}} : [[Bogud]]
+* [[25 av. J.-C.|25]] av.J-C- [[23]] : [[Juba II]]
+* [[23]]-[[40]]: [[Ptolémée de Maurétanie]]
+
+Membres des dynasties dirigeantes :
+* [[Volux]] (fils de Bocchus I, il emmena Sylla à Bocchus qui changea de camps afin de s'allier aux romains)
+* Magudulsa (proche (frère ou cousin) de Bocchus 1, entre en conflit avec le roi et fuit à Rome mais est rattrapé puis exécuté par ce dernier).
+* [[Eunoé (reine de Maurétanie)|Eunoé Maura]] (reine de Maurétanie et femme du roi Bogud)
+
+=== Royaume de Tingis (v. 100 {{av JC}} - 80 {{av JC}})  (''ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⵟⴰⵏⵊⴰ -Regnum Tingi'') ===
+* [[100 av. J.-C.|100]]-[[90 av. J.-C.|90]] {{av JC}} : Iephtas (roi Amazigh de Tanger et du Rif, indépendant de la dynastie des Bocchus)
+* [[90 av. J.-C.|90]]-[[80 av. J.-C.|80]] {{av JC}} : [[Ascalis]]  (fils de Iephtas)
+
+=== Royaumes maures post-romain (v.90-708) /  (ⵜⵉⴳⴻⵍⴷⵉⵡⵉⵏ ⵜⵉⵎⵓⵕⵉⵢⵉⵏ - Maurorum regna) ===
+* v.90-102: [[Lucius Quietus]]
+* 173-175: Ucmétius (prince des Macénites et Baquates du Moyen Atlas)
+* 698-708: [[Comte Julien|Yulyan/Ulban]]
+----Ils appartiennent aux royaumes dirigeants :
+
+* [[Florinda (comtesse)|Princesse Florinda]] (fille de Yulyan, princesse des Ghomaras du Rif, son père a ouvert la voie vers la péninsule ibérique aux armées Omeyyades après qu'elle eut été abusée par le roi Wisigoth Rodéric)
+
+=== Émirat de Nekor (710-1015) /  (إمارة النكور - ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⵏⴽⴽⵓⵔ) ===
+* 710-749: Salih 1 ibn Mansur al-Himyari
+* 749-750s: Al Mu'tasim ibn salih 
+* 750s-761: Idris I ibn Salih
+* 761-803: Sa'id I ibn Idris
+* 803-864: Salih II ibn Said
+* 865-: Sa'id II ibn Said
+* (916-917 = brève domination fatimide)
+* 917-927: Salih ibn Sa'id al-Yatim
+* 927-929: al Mu'ayyid ibn 'Abd al-Badi
+* 929-933: Abu Ayyub Ismail ibn Abd al-Malik
+* 934-935: Musa ibn al-Motacem (ibn Rumi)
+* 930s-947: Abd al-Sami ibn Jarthem
+* 947-971: Jarthem ibn Ahmad ibn Ziyadat-Allah
+* (971-1019 = successeurs salihides divers)
+
+=== Royaume des Berghouata (744-1058) /  (ⵜⴰⴳⵍⴷⵉⵜ ⵏ ⴱⵔⴳⵀⵡⴰⵜⴰ - برغواطة) ===
+* 744: Tarif al-Matghari
+* 744: Salih ibn Tarif
+* 792-842: Ilyas ibn salih
+* 842-888: Younes ibn Ilyas
+* 888-913: Abou Ghafir Mohamed
+* 913-961: Abou al-Ansar Abdellah
+* 961-: Abou Mansour Issa
+* v.990: Abou Hafs Abdellah
+
+=== Dynastie idrisside (789-985) /  ( الأدارسة) ===
+
+* [[789]]-[[791]] : [[Idris Ier]]<ref name=":0">"tradition (...) reaches back to the origins of the modern Moroccan state in the ninth century Idrisid dynasty which founded the venerable city of. Fes", G Joffe, ''Morocco: Monarchy, legitimacy and succession'', in : Third World Quarterly, 1988</ref>
+* [[791]]-[[828]] : [[Idris II]] ''(n'assure réellement la gouvernance idrisside qu'à partir de [[803]], à l'âge de 11 ans.)''
+* [[828]]-[[836]] : [[Muhammad ben Idris|Mohammed]]
+* [[836]]-[[848]] : [[Ali ben Muhammad|Ali {{Ier}}]]
+* [[848]]-[[864]] : [[Yahya ben Muhammad|Yahya ben Mohammed]] (Yahya {{Ier}})
+* [[864]]-[[866]] : [[Yahya ben Yahya]] (Yahya II)
+* [[866]]-[[880]] : [[Ali ben Umar|Ali ben Omar]] (Ali II)
+* [[880]]-[[904]] : [[Yahya ben al-Qasim|Yahya ben el-Kassim]] (Yahya III)
+* [[904]]-[[922]] : [[Yahya ben Idris ben Umar|Yahya ben Idrîs]] (Yahya IV)
+* [[922]]-[[925]] : Occupation [[Fatimides|fatimide]]
+* [[925]]-[[927]] : [[Al-Hajjam al-Hasan ben Muhammad ben al-Qasim|El-Hajjam el-Hassan ben Mohammed]] à [[Fès]] (Hassan {{Ier}})
+* [[927]]-[[938]] : Occupation [[Fatimides|fatimide]]
+* [[938]]-[[949]] : [[Al-Qasim Kannun ben Ibrahim|El-Kassim Kannoun ben Ibrahim]]  
+* [[949]]-[[954]] : [[Ahmad ben al-Qasim Kannun|Ahmed ben el-Kassim]] 
+* [[954]]-[[974]] : [[Al-Hasan ben Kannun|El-Hassan ben Kannoun]] (Hassan II), en exil après 974
+----Ils appartiennent à la Dynastie des Idrissides :
+
+* Kenza Awrabiya (princesse berbère des Awraba, femme de Idris 1er)
+
+=== Dynastie almoravide (v. 1060-1147) ===
+* [[1061]]-[[1106]] : [[Youssef Ibn Tachfin|Youssef ben Tachfine]] 
+* 1061-1106: Zaynab an-Nafzawiyya
+* [[1106]]-[[1143]] : [[Ali Ben Youssef|Ali ben Youssef]] 
+* [[1143]]-[[1145]] : [[Tachfin Ben Ali|Tachfine ben Ali]]
+* [[1145]]-[[1146]] : [[Ibrahim Ben Tachfin|Ibrahim ben Tachfine]]
+* [[1146]]-[[1147]] : [[Ishaq Ben Ali|Ishak ben Ali]]
+
+=== Dynastie almohade (1145-1248) ===
+''Dynastie issue de la tribu [[Berbères]] Zénétes des kumis''
+* [[1145]]–[[1163]] : [[Abd al-Mumin (calife)|`Abd el-Moumine]] ({{1er|calife}} de la dynastie)<ref>{{Ouvrage|langue=fr|nom1=Pierre Guichard et Denis Menjot (dirs.)|titre=Pays d’Islam et monde latin : {{sp-|X|-|XIII}}|sous-titre=Textes et documents|passage=256|éditeur=Presses universitaires de Lyon|date=2000|isbn=978-2-7297-1066-8}}</ref> 
+* [[1163]]–[[1184]] : [[Abu Yaqub Yusuf|Abou Yacoub Youssef]] 
+* [[1184]]–[[1199]] : [[Abu Yusuf Yaqub al-Mansur|Abou Youssef Yacoub el-Mansour]] 
+* [[1199]]–[[1213]] : [[Muhammad an-Nasir|Mohammed el-Nasser]] 
+* [[1213]]–[[1223]] : [[Yusuf al-Mustansir|Youssef el-Moustanser]] 
+* [[1223]]-[[1223]] : [[Abd al-Wahid al-Makhlu|Abd el-Wahid el-Makhlou]] 
+* [[1223]]–[[1227]] : [[Abu Muhammad al-Adil|Abou Mohammed el-Adil]] 
+* [[1227]]–[[1229]] : [[Yahya al-Mutasim|Yahya el-Moutassim]] ({{1er|prétendant}} à la succession, fils de [[Muhammad an-Nasir|Muhammad an-Nâsir]] et soutenu par les [[cheikh]]s de [[Marrakech]])
+* [[1227]]–[[1233]] : [[Abu al-Ala Idris al-Mamun|Abou el-Ala Idris el-Mamoune]] ({{2e|prétendant}} à la succession, soutenu par le souverain chrétien [[Ferdinand III de Castille]]).
+* [[1233]]–[[1242]] : [[Abd al-Wahid ar-Rachid|Abou Mohammed Abd el-Wahid el-Rachid]] 
+* [[1242]]–[[1248]] : [[Abu al-Hasan as-Said al-Mutadid|Abou el-Hassan el-Saïd el-Moutadid]] {{exp|a}}
+
+<small>''(a) : règne sur le Sud du Maroc seulement''</small>
+
+=== Dynastie mérinide (1244-1465) ===
+* [[1244]]-[[1258]] : [[Abu Yahya ben Abd al-Haqq]] 
+* [[1258]]-[[1286]] : [[Abu Yusuf Yaqub ben Abd al-Haqq]] 
+* [[1286]]-[[1307]] : [[Abu Yaqub Yusuf an-Nasr]] (ناصر nāṣr, ''qui a le soutien de Dieu'') 
+* [[1307]]-[[1308]] : [[Abu Thabit Amir]] (عامر `āmir, ''prospère ; florissant'')
+* [[1308]]-[[1310]] : [[Abu al-Rabi Sulayman]] 
+* [[1310]]-[[1331]] : [[Abu Said Uthman]] 
+* [[1331]]-[[1348]] : [[Abu al-Hasan ben Uthman]] 
+* [[1348]]-[[1358]] : [[Abu Inan Faris]] 
+* [[1358]]-[[1358]] : [[Muhammad ben Yaqub|Abou Ziyane el-Saïd Muhammad ben Yaqub]] (1er règne)
+* [[1358]]-[[1359]] : [[Abu Bakr ibn Faris|Abou Yahya Abou Baker ben Fares]]
+* [[1359]]-[[1361]] : [[Abu al-Salim al-Marini|Abou Salim Ibrahim]]
+* [[1361]]-[[1361]] : [[Abu Omar Tachfin]]
+* [[1361]]-[[1366]] : [[Muhammad ben Yaqub|Abou Ziyane el-Saïd Muhammad ben Yaqub]] (2nd règne)
+* [[1366]]-[[1372]] : [[Abu Faris Abd al-Aziz ben Ali]] 
+* [[1372]]-[[1373]] : [[Muhammad as-Sa`îd]]
+* [[1374]]-[[1384]] : [[Ahmad ibn Ibrahim al-Mustansir]] (1er règne)
+* [[1384]]-[[1386]] : [[Musa ibn Faris al-Mutawakkil|Moussa ben Fares]]
+* [[1386]]-[[1387]] : [[Al-Wathiq Muhammad]]
+* [[1387]]-[[1393]] : [[Ahmad ibn Ibrahim al-Mustansir]] (2nd règne)
+* [[1393]]-[[1396]] : [[Abu Faris Abd al-Aziz ben Ahmad]] 
+* [[1396]]-[[1398]] : [[Abu Amir Abd Allah]] 
+* [[1398]]-[[1421]] : [[Abu Said Uthman ben Ahmad]] 
+* [[1420]]-[[1465]] : [[Abu Muhammad Abd al-Haqq]]
+
+=== Idrisside, branche des Joutey (1465-1472) ===
+* [[1465]]-[[1472]] : [[Mohammed ibn Ali Amrani-Joutey|Mohammed ibn Ali]], ''naqib'' (chef) des [[Chorfas]] de [[Fès]], proclamé sultan en 1465, ne réussit pas à imposer son pouvoir en dehors de Fès et de sa région
+
+=== Dynastie wattasside (1472-1554) ===
+''Dynastie liée aux [[Mérinides]] dont elle est parfois considérée comme une branche''
+* [[1472]]-[[1504]] : [[Abu Abd Allah ach-Chaykh Muhammad ben Yahya|Abou Abd Allah el-Cheikh Mohammed ben Yahya]] ''(fondateur de la dynastie)''
+* [[1504]]-[[1526]] : [[Abu Abd Allah al-Burtuqali Muhammad ben Muhammad|Abou Abd Allah el-Bourtoukali Mohammed ben Mohammed]]
+* [[1526]]-[[1526]] : [[Abu al-Hasan Abu Hasun Ali ben Muhammad|Abou el-Hassan Abou Hassoun Alî ben Mohammed]]
+* [[1526]]-[[1545]] : [[Abu al-Abbas Ahmad ben Muhammad|Abou el-Abbas Ahmed ben Mohammed]] 
+* [[1545]]-[[1547]] : [[Nasir ad-Din al-Qasri Muhammad ben Ahmad|Nasser el-Din el-Kassari Mohammed ben Ahmed]]
+* [[1547]]-[[1549]] : [[Abu al-Abbas Ahmad ben Muhammad|Abou el-Abbas Ahmed ben Mohammed]]
+* [[1554]]-[[1554]] : [[Abu al-Hasan Abu Hasun Ali ben Muhammad]], règne à Fès seulement, mis en place par les [[Ottomans]] en tant que vassal à la suite de la [[Prise de Fès (1554)|prise de la ville en 1554]]
+
+=== Dynastie saadienne (1549-1659) ===
+* [[1549]]-[[1557]] : [[Mohammed ech-Cheikh|Mohammed el-Cheikh]]
+* [[1557]]-[[1574]] : [[Abdallah el-Ghalib]]
+* [[1574]]-[[1576]] : [[Mohammed el-Mottouakil|Mohammed II]]
+* [[1576]]-[[1578]] : [[Abu Marwan Abd al-Malik|Abou Merouane Abd el-Malik]]
+* [[1578]]-[[1603]] : [[Ahmed Al Mansour Eddahbi|Ahmed el-Mansour el-Dahabi]]
+
+1603–1628 : guerres de succession (la branche principale est proche de l'Espagne et les dissidents des Ottomans
+
+{{début de colonnes|taille=30}}
+{{début de bloc solidaire}}
+Souverains saadiens de Marrakech (branche principale)
+* [[1603]]-[[1608]] : [[Abou Faris]]
+* [[1608]]-[[1627]] : [[Zaidan el-Nasir|Zidane el-Nasser]] (prétendant au trône depuis 1603)
+Souverains saadiens de Fes (branche dissidente)
+* [[1603]]-[[1608]] : [[Mohamed ech Cheikh II el Mamoun]]
+* [[1613]]-[[1623]] : [[Abdallah II (dynastie saadienne)|Abdallah II]]
+* [[1623]]-[[1627]] : [[Abd al-Malik ibn Abdallah]]
+{{fin de bloc solidaire}}
+{{fin de colonnes}}
+
+1627–1659 : royaume réunifié
+* [[1627]]-[[1631]] : [[Abd al-Malik ben Zaidan|Abu Marwan Abd al-Malik II]]
+* [[1631]]-[[1636]] : [[Al-Walid|El-Oualid]]
+* [[1636]]-[[1654]] : [[Mohammed ech-Cheikh es-Seghir|Mohammed III]]
+* [[1654]]-[[1659]] : [[Ahmad al-Abbas]]
+
+=== Mouvement dilaïte (1659-1663) ===
+* [[1659]]-[[1663]] : [[Muhammad al-Hajj ad-Dila'i]], proclamé sultan à [[Fès]] en 1659, renversé en 1663
+
+=== Dynastie alaouite (1666-présent) ===
+* [[1666]]-[[1672]] : [[Rachid du Maroc (1631 - 1672)|Moulay Rachid]] 
+* [[1672]]-[[1727]] : [[Moulay Ismail]] 
+* [[1727]]-[[1728]] : [[Ahmad du Maroc|Moulay Ahmed]] ({{1er|règne}})
+* [[1728]] de mars à juillet : [[Abdul Malek|Moulay Abdelmalek]]
+* [[1728]]-[[1729]] : [[Ahmad du Maroc|Moulay Ahmed]] ({{2nd}} règne)
+* [[1729]]-[[1734]] : [[Abdallah II du Maroc|Moulay Abdallah II]] ({{1er|règne}})
+* [[1734]]-[[1736]] : [[Ali du Maroc|Moulay Ali]]
+* [[1736]] de mai à août : [[Abdallah II du Maroc|Moulay Abdallah]] ({{2nd}} règne)
+* [[1736]]-[[1738]] : [[Abdu'llah Sidi Muhammad II|Mohammed II]]
+* [[1738]]-[[1740]] : [[Al-Mustadhi du Maroc|Moulay Mostadi]] ({{1er|règne}})
+* [[1740]]-[[1741]] : [[Abdallah II du Maroc|Moulay Abdallah]] ({{3e|règne}})
+* [[1741]] juin à novembre : [[Zin al-Abidin|Moulay Zine El Abidine]] 
+* [[1741]]-[[1742]] : [[Abdallah II du Maroc|Moulay Abdallah]] ({{4e|règne}})
+* [[1742]]-[[1743]] : [[Al-Mustadhi du Maroc|Moulay Mostadil]] ({{2nd}} règne)
+* [[1743]]-[[1747]] : [[Abdallah II du Maroc|Moulay Abdallah]] ({{5e|règne}})
+* [[1747]]-[[1748]] : [[Al-Mustadhi du Maroc|Moulay Mostadi]] ({{3e|règne}})
+* [[1748]]-[[1757]] : [[Abdallah II du Maroc|Moulay Abdallah]] ({{6e|règne}})
+* [[1757]]-[[1790]] : {{monarque|Mohammed|III|du Maroc|pays=nom}} 
+* [[1790]]-[[1792]] : [[Al-Yazid du Maroc|Moulay Yazid]]
+* [[1792]]-[[1822]] : [[Sulayman du Maroc|Moulay Slimane]]
+* [[1822]]-[[1859]] : [[Abd ar-Rahman ibn Hicham|Moulay Abderrahmane]]
+* [[1859]]-[[1873]] : {{monarque|Mohammed|IV|du Maroc|pays=non}} 
+* [[1873]]-[[1894]] : {{monarque|Hassan|Ier|du Maroc|pays=non}} 
+* [[1894]]-[[1908]] : [[Abd al-Aziz du Maroc|Moulay Abdelaziz]] ([[Ahmed ben Moussa]] régent de [[1894]] à [[1900]])
+* [[1908]]-[[1912]] : [[Abd al-Hafid du Maroc|Moulay Abdelhafid]] 
+* [[1912]]-[[1927]] : [[Youssef du Maroc|Moulay Youssef]] 
+* [[1927]]-[[1961]] : {{monarque|Mohammed|V|(roi du Maroc)|pays=non}}
+* [[1961]]-[[1999]] : {{monarque|Hassan|II}} 
+* depuis [[1999]] : {{monarque|Mohammed|VI}} 
+** Prince héritier : [[Hassan du Maroc|Moulay Hassan]]
+
+== Généalogie alaouite ==
+{{Arbre|contenu=
+*<small>''[[Chérif du Maroc]]''</small>
+**[[Image:Simple silver crown.svg|15px]] <small>'''[[Mohammed Ier du Maroc|Mohammed {{Ier}} du Maroc]]'''</small>
+**[[Image:Simple silver crown.svg|15px]] <small>'''[[Rachid du Maroc (1631-1672)|Rachid du Maroc]]'''</small>
+** [[Image:Simple silver crown.svg|15px]] <small>'''[[Ismaïl ben Chérif]]'''</small>
+***[[Image:Simple silver crown.svg|15px]] <small>'''[[Ahmed du Maroc]]'''</small>
+***[[Image:Simple silver crown.svg|15px]] <small>'''[[Moulay Abdelmalek du Maroc|Abdelmalek du Maroc]]'''</small>
+***[[Image:Simple silver crown.svg|15px]] <small>'''[[Ali du Maroc]]'''</small>
+***[[Image:Simple silver crown.svg|15px]] <small>'''[[Abdu'llah Sidi Muhammad II|Mohammed II du Maroc]]'''</small>
+***[[Image:Simple silver crown.svg|15px]] <small>'''[[Zin al-Abidin|Zine El Abidine du Maroc]]'''</small>
+***[[Image:Simple silver crown.svg|15px]] <small>'''[[Al-Mustadi' du Maroc|Mostadi du Maroc]]'''</small>
+*** [[Image:Simple silver crown.svg|15px]] <small>'''[[Abdallah II du Maroc]]'''</small>
+**** [[Image:Simple silver crown.svg|15px]] <small>'''[[Mohammed III du Maroc]]'''</small>
+*****[[Image:Simple silver crown.svg|15px]] <small>'''[[Al-Yazid du Maroc|Yazid du Maroc]]'''</small>
+*****[[Image:Simple silver crown.svg|15px]] <small>'''[[Sulayman du Maroc|Slimane du Maroc]]'''</small>
+*****[[Image:Simple silver crown.svg|15px]] <small>'''[[Hicham du Maroc (1748-1799)|Hicham du Maroc]]'''</small>
+****** [[Image:Simple silver crown.svg|15px]] <small>'''[[Abd ar-Rahman ibn Hicham|Abderrahmane du Maroc]]'''</small>
+******* [[Image:Simple silver crown.svg|15px]] <small>'''[[Mohammed IV du Maroc]]'''</small>
+******** [[Image:Simple silver crown.svg|15px]] <small>'''[[Hassan Ier du Maroc|Hassan {{Ier}} du Maroc]]'''</small>
+*********[[Image:Simple silver crown.svg|15px]] <small>'''[[Abd al-Aziz du Maroc|Abdelaziz du Maroc]]'''</small>
+*********[[Image:Simple silver crown.svg|15px]] <small>'''[[Abd al-Hafid|Abdelhafid du Maroc]]'''</small>
+********* [[Image:Simple silver crown.svg|15px]] <small>'''[[Moulay Youssef|Youssef du Maroc]]'''</small>
+********** [[Image:Simple silver crown.svg|15px]] <small>'''[[Mohammed V du Maroc]]'''</small>
+*********** [[Image:Simple silver crown.svg|15px]] <small>'''[[Hassan II du Maroc]]'''</small>
+************[[Image:Simple gold crown.svg|15px]] '''[[Mohammed VI du Maroc]]'''
+}}
+
+== Voir aussi ==
+
+=== Articles connexes ===
+* [[Roi du Maroc]]
+* [[Dynastie alaouite]]
+
+== Notes et références ==
+{{Références}}
+{{Palette|Politique au Maroc|Chefs d'État et de gouvernement en Afrique}}
+{{Portail|histoire|Maroc}}
+
+[[Catégorie:Histoire du Maroc|Monarques]]
+[[Catégorie:Liste de sultans|Maroc]]
+[[Catégorie:Liste d'émirs|Maroc]]
+[[Catégorie:Liste de chefs d'État|Maroc]]
+[[Catégorie:Liste de personnalités marocaines|Monarques du Maroc]]
+[[Catégorie:Monarque du Maroc|Liste]]
+[[Catégorie:Sultan du Maroc|*]]
+[[Catégorie:Roi du Maroc|*02]]
+[[Catégorie:Liste de rois africains|Maroc]]
