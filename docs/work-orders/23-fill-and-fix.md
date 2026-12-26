@@ -98,6 +98,7 @@ name of a list enters only by its tie.
 13. **Living people** have no floor. The number 800 leaves the launch check. In its place the check asserts that every person record
     without a date of death passes frame 7, and it prints how many there are (`_phase-a-builds-3.md`, row 7). This order adds no
     person to reach a number.
+14. **A story on one person or one object** is not among the twenty of order 19. You may propose one, as one line in `QUESTIONS.md`.
 
 ## 6. Steps
 

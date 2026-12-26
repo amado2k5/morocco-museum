@@ -1,6 +1,6 @@
 # Work order 18 · The cards of the register of contested matters
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules, and what is still open is in `OPEN-4.md`. A
+State: written on 26 December 2026; the builder's decisions of that day are in the rules, and `OPEN-4.md` holds only what waits for the founder. A
 question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
 10).
 
@@ -12,7 +12,7 @@ library holds no statement of a party, and the wanted documents are named and as
 ## 2. Before you start
 
 - Merged: work order 16; `phase-a-cards` (the card and its check) and `phase-a-examples` (the card of the Idrisids).
-- There: row 11 of `_phase-a-builds-3.md`, for a page with a care notice.
+- There: row 11 of `_phase-a-builds-3.md`, for a page with a care notice; row 20, for the order of the views.
 - Read, whole: `frames.md`, frame 2 and the sections 4 to 7; `17-perspectives.md` in `docs/engineering/`; `site/lib/views.ts`;
   `writing.md`; work order 16, rules 1 to 13, which bind here.
 - Read as models: `content/en/story/western-sahara-perspectives.md` with its `.views.json` (order `parties`);
@@ -45,8 +45,22 @@ names sources of the library found by a search of their labels on 26 December 20
 | 15 | The years of lead; `story/the-years-of-lead` | parties | the Equity and Reconciliation Commission: its own report; the associations of victims: living, own texts only; academic study | none found |
 | 16 | The script for Tamazight; `topic/tifinagh` | parties | the advocates of the three scripts, as the Royal Institute recorded them in 2003 | the Institute's text was not found; the account has a note |
 
-The names of two records differ from the register, which was written from memory: `person/mohammed-v` is `person/mohammed-v-of-morocco`
-on `main`, and the mosque is `monument/al-qarawiyyin-mosque` on `phase-a-classes` (`_phase-a-builds-3.md`, row 16; OPEN-4, point 18-1).
+By that search, eleven of the 16 rows lack a source for one view or more. They are the cards that may wait:
+
+- 1, Ceuta, Melilla and the smaller Spanish places;
+- 2, the border in the east and the war of 1963;
+- 5, the Qarawiyyin;
+- 6, the expedition of 1591;
+- 10, the dahir of 16 May 1930;
+- 11, poison gas in the Rif War;
+- 12, the sultan and the anti-Jewish laws of 1940 to 1942;
+- 13, why the Jews of Morocco left;
+- 14, the Rif in 1958 and 1959;
+- 15, the years of lead;
+- 16, the script for Tamazight.
+
+**Whether the museum launches with waiting cards is the founder's decision,** taken with the list of the waiting cards by name.
+Until that word each launch note of a waiting card is a point of the launch check.
 
 ## 4. Output
 
@@ -77,7 +91,7 @@ The model of a view without an author of its own tradition, from `idrisid-dynast
    - *A tradition or a school of the past:* its own writer. Where the library has none, a named study may tell the view: `holder` says
      "As reported by …", and the first sentence says that no author of that tradition speaks in the library.
    - *Academic study:* a named scholar and the year. Two scholars who disagree are both in the view.
-   A card is never merged with fewer views than the register names (OPEN-4, point 18-3). A view that has no source makes the card wait.
+   A card never stands with fewer views than the register names. A view that has no source makes the card wait.
 5. **The page around the card.** The account tells what all parties agree on, with sources, and no more. Where the record has no account
    yet, you write it here by order 16, rules 1 to 13, with the floor of its class, and order 17 leaves it out. The accounts of
    `event/rif-war`, `topic/tifinagh` and `state/idrisid-dynasty` exist.
@@ -97,8 +111,9 @@ The model of a view without an author of its own tradition, from `idrisid-dynast
    is never quoted. `terms` are the holder's own words, from the cited page, and stand nowhere else on the page.
 9. **Equal room.** The longest `says` has at most 1.5 times the words of the shortest. The check `perspectives` counts. The shorter view
    is made fuller from its pages, or the longer one shorter. No view is filled with a sentence of the museum.
-10. **The order of the views.** `parties`: by the alphabet of the holders, "The" not counted. "As reported by …" stands under its A.
-    `faith`: Sunni sources, academic study, other traditions. No program judges that order: the reader does.
+10. **The order of the views.** `parties`: by the alphabet of the holders, "The" not counted. A holder "As reported by …" is sorted
+    by the name after those words, and the check does so. `faith`: Sunni sources, academic study, other traditions. No program
+    judges that order: the reader does.
 11. **`record`** holds only what an international body or a court voted or ruled, by whom and when, from its own document.
 12. **The museum adds nothing** after the card and gives no verdict before it. No sentence says that a view is old, weak, common or
     refuted. "The card says that no text of the Barghawata themselves is known" (the register) stands in the account, with the source
@@ -114,7 +129,9 @@ The model of a view without an author of its own tradition, from `idrisid-dynast
 17. **The fresh reader** (order 16, rule 6) reads every cited page of a card and its account and answers the three questions of that
     rule, and a fourth: **would a holder recognise its own position in the words of its view?** The reader also names what a party
     would call essential and does not find. The repaired card goes back to the same reader.
-18. **The leaving of the Jews, the years of lead, the mellah and the Sahara** go to the builder when the reader still finds the text
+18. **A chronicler who reports others** (al-Nasiri in the numbers 6 and 7): the packet says for each sentence whom the chronicler
+    reports, and that decides the view in which the sentence stands.
+19. **The leaving of the Jews, the years of lead, the mellah and the Sahara** go to the builder when the reader still finds the text
     one-sided, also when every check passes (`frames.md`, section 7).
 
 ## 6. Steps

@@ -1,17 +1,18 @@
-# Work order 17 · Accounts, round 2: regions, provinces, people, monuments, events, groups, works, subjects
+# Work order 17 · Accounts, round 2: towns, regions, provinces, people, rulers, monuments, events, groups, works, subjects
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules, and what is still open is in `OPEN-4.md`. A
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A
 question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
 10).
 
 ## 1. Goal
 
-Every region, province and prefecture has its account, and so has every record of importance 1 and 2 of the classes below. A visitor
-who follows a link from a chapter comes to a page that tells something, with its sources.
+Every region, province and prefecture has its account, and so has every record of importance 1 and 2 of the classes below, the
+towns among them, and every ruler of importance 3 of a Moroccan state. A visitor who follows a link from a chapter comes to a
+page that tells something, with its sources.
 
 ## 2. Before you start
 
-- Merged: work order 16. Its three waiting chapters may still be open (OPEN-4, point 17-4).
+- Merged: work order 16. Its three waiting chapters may still be open, when each has its line in `QUESTIONS.md`.
 - There: the rows 10 and 11 of `_phase-a-builds-3.md`; for the units also row 19 (rule 5).
 - Read, whole: work order 16. Its rules 1 to 13 bind here, with the one change of rule 3 below. Then `docs/editorial/writing.md` and
   `docs/editorial/frames.md`; `18-page-types.md`, the rows of the classes; `schema/living.json` and `schema/caution.json`, the part
@@ -51,22 +52,24 @@ In 1879 a rabbi of [Fez](/place/fez/), Abner Hassarfaty, counted his quarter: te
 
 ## 5. Rules
 
-1. **The sequence.** Regions, provinces, prefectures; then the places of importance 1 (OPEN-4, point 17-1); then people, monuments,
-   events, groups, works and topics of importance 1; then the same classes of importance 2, with the places last; then routes and
-   objects (point 17-3). In each class by the first year, the oldest first, and by id where years are equal or missing. A script prints the
-   list, and you choose nothing.
+1. **The sequence.** The nine places of importance 1 that are no unit; then regions, provinces, prefectures; then people of
+   importance 1; then the rulers of importance 3, in batches of their own, by the order of states of rule 14 of order 16; then
+   monuments, events, groups, works and topics of importance 1; then the same classes of importance 2, with the places last; then
+   routes and objects of importance 1 and 2. In each class by the first year, the oldest first, and by id where years are equal or
+   missing. A script prints the list, and you choose nothing.
 2. **One pull request holds** at most twenty texts of one class.
 3. **The second reader.** These texts always get one: a text with a care notice, with a living person, or with a matter of a word list
    of the strands (`frames.md`, section 4). Of the others, one in five: the first, the sixth, the eleventh and the sixteenth of the
    batch by the list of rule 1. When the reader finds a sentence that says more than its page in one of these, all others of
    the batch are read too. The rest is rule 6 of order 16.
-4. **The floors** (`writing.md`, section 3): 250 words and 5 citations for a region, a province or a prefecture; 150 words and 3
-   citations for a person, a monument, an event, a work, a group, a topic, an object and a route. A town has the floor of a
-   province (OPEN-4, point 17-1). A text below its floor: rule 12 of order 16.
+4. **The floors** (`writing.md`, section 3): 500 words, 10 citations and 3 sources for a town of importance 1 (the floor of a
+   land); 250 words and 5 citations for a town of importance 2 and for a region, a province or a prefecture; 200 words and 4
+   citations for a ruler; 150 words and 3 citations for any other person, a monument, an event, a work, a group, a topic, an
+   object and a route. A text below its floor: rule 12 of order 16.
 5. **A unit** (region, province, prefecture) tells: the seat and the ground; three to five turns of its history, each with a place of
    the unit by link; the count of the census.
-   - The count comes from the dataset by a token that the build fills (`_phase-a-builds-3.md`, row 19; OPEN-4,
-     point 17-2). Nobody types it. Do not start the units until the row is there; begin with the next class, and come back.
+   - The count comes from the dataset by a token that the build fills (`_phase-a-builds-3.md`, row 19). Nobody types it. Do not
+     start the units until the row is there; write the other classes first, and come back.
    - Many units are younger than their history. The text says which act made the unit only when a source gives it, and speaks of
      "the land that is this province" for older times.
    - Two units never share a paragraph. What belongs to a whole land stands in the account of the land, and the unit links to it.
@@ -95,8 +98,8 @@ In 1879 a rabbi of [Fez](/place/fez/), Abner Hassarfaty, counted his quarter: te
     this to you.
 15. **A matter of the register:** rule 10 of order 16. The packet names the row, the text tells what all agree on, and one sentence
     says that the positions differ.
-16. **A record of islam.museum** with a copied text: this museum's account stands in its place on the page, as rule 21 of order 16 has
-    it. The copy and the record do not change.
+16. **A record of islam.museum** with a copied text: this museum's account stands as the account on the page, as rule 21 of order 16
+    has it. The copy stays in the record, and its link to islam.museum stays on the page.
 17. **What makes a reader come.** The last sentence says why a visitor meets this person or thing here: the tie to Morocco, in words,
     from the record or a page.
 
@@ -138,7 +141,7 @@ the same command as the tool:
 - `cites`, `voice`, `care`, `territory`, `lives`, `safety`, `ledes`, `links`, `honorifics`, `quran`, `values`, `closed-sites`;
   `coverage`, `floor`, `claims` and `scripts` when they exist.
 - No new test: this order changes no code.
-- Numbers to reach: 87 units with an account; importance 1 all; importance 2 at 80% or more in each class (T4), and the list goes on to
+- Numbers to reach: 87 units with an account; every ruler of importance 3 of a Moroccan state; importance 1 all; importance 2 at 80% or more in each class (T4), and the list goes on to
   its end; 0 markers that are not verified; 0 living persons without a source of rule 7; 0 runs of words in two texts.
 
 ## 8. Read what you made

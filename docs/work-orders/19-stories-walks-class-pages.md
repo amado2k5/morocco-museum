@@ -1,13 +1,13 @@
 # Work order 19 · Stories, walks and the pages for a class
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules, and what is still open is in `OPEN-4.md`. A
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A
 question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
 10).
 
 ## 1. Goal
 
 The Stories hall holds twenty stories or more, one of them at least a long view through the chapters. There are walks along roads,
-walls and rivers that the museum already holds. Every hall and every list of a class opens with a short introduction that has its
+walls and rivers that the museum already holds, and one journey through the lands. Every hall and every list of a class opens with a short introduction that has its
 sources. No text of this order says anything that a merged account does not say.
 
 ## 2. Before you start
@@ -15,7 +15,7 @@ sources. No text of this order says anything that a merged account does not say.
 - Merged: work orders 16 and 17, and work order 14 for the walks. Work order 12 for the pictures: only a picture with the word `ok`
   in `schema/media-review/` stands in a story.
 - There: the rows 13, 14 and 15 of `_phase-a-builds-3.md`. Do not start step 7 (the walks) until row 14 is there, nor step 9 (the
-  introductions) until row 15 is there. Row 13 is no condition: rule 3.
+  introductions) until row 15 is there.
 - Read, whole: `docs/editorial/writing.md`; `docs/editorial/frames.md`, frames 2, 4 and 5; work order 16, rules 1 to 13, which
   bind here; `site/lib/story.ts`, the head and `parseStory`; `02-concept-and-journeys.md`, sections 3 and 4.
 - Read as a model: `content/en/story/western-sahara-perspectives.md`. No story with parts was in the repository on 26 December.
@@ -37,7 +37,7 @@ sources. No text of this order says anything that a merged account does not say.
 
 - `content/en/story/<slug>.md` with `<slug>.cites.json`: the kinds `exhibit`, `long-view` and `walk`. The kind `perspectives` belongs to
   order 18.
-- The introductions of the listing pages, in the place that row 15 names.
+- The introductions of the listing pages, in `content/en/list/<name>.md` (row 15).
 
 The form of a story, as `parseStory` reads it. The words in angle brackets are yours to fill; nothing else is added.
 
@@ -68,14 +68,15 @@ go on to. A story about painful history adds `care: <kinds>` to the front part.
 
 Stories:
 
-1. **The list of the stories** (OPEN-4, point 19-2). Until the answer you write these, in this order: the long view of water; one exhibit
-   for each of the 14 lands, by id, which walks through the chapters of that land; then the long views of trade, of crafts, of law
-   and of science. With the story on Western Sahara that makes twenty. You choose no other subject.
+1. **The list of the stories.** You write these, in this order: the long view of water; one exhibit for each of the 14 lands, by
+   id, which walks through the chapters of that land; then the long views of trade, of crafts, of law and of science. With the
+   story on Western Sahara, which exists, that makes twenty. You choose no other subject. A story on one person or one object is
+   not among the twenty; order 23 may propose one in `QUESTIONS.md`.
 2. **Only from merged accounts.** A story adds no fact that an account does not hold. Each part carries the citations of the sentences
    that it retells, the same markers, sign by sign. A script compares: every marker of a story stands in an account on `main`.
    What an account lacks is first added to the account, in a pull request of its own by order 17, and then told.
-3. **A part** (`##`) has 80 to 160 words (`writing.md`, section 3). On 26 December the build stopped at a part with more than 120 words
-   (`PART_WORDS` in `site/lib/story.ts`). Until row 13 is built, a part has 80 to 120 words. You do not change the constant.
+3. **A part** (`##`) has 80 to 120 words (`writing.md`, section 3). The build stops at a part with more than 120
+   (`PART_WORDS` in `site/lib/story.ts`). You do not change the constant.
 4. **The floor:** 800 words and 15 citations for a story. With parts of 80 to 120 words that is eight parts or more. A story that
    cannot reach it is not written, and its line stands in the pull request with the accounts that are missing.
 5. **One picture or one map for each part:** `:: picture` with a picture that shows what the part tells, or `:: place`, which draws the
@@ -94,8 +95,8 @@ Walks:
 9. **A walk is a list of records with a place, in the order of a route that you do not invent.** The route is a road, a wall or a river
    that a record or the atlas already holds. The stops of a road are the stops or rows of its route record. The stops along a river
    or a wall are records that a record or the atlas puts on it, in the order of the line.
-10. **Which walks** (OPEN-4, point 19-4): one for each route record with five stops or more that have a page. Then one for each of the
-    four rivers, when five records or more with a page lie on it by the data. No other.
+10. **Which walks:** one for each route record with five stops or more that have a page. Then one for each of the four rivers,
+    when five records or more with a page lie on it by the data. Then the one journey of rule 15. No other.
 11. **A stop** has three sentences and one question (`02-concept-and-journeys.md`, section 3). Its front line is `at: <record id>`. The
     question is the last paragraph and ends with a question mark. A child of ten can answer it by looking at the picture or the map.
     The three sentences come from the account or the record of the stop, with their citations. The numbers of the rules 3 and 4 do not
@@ -106,12 +107,14 @@ Walks:
     two stops.
 14. **No picture behind a notice** and no page with the care notice of violence is a stop, because children walk here. A stop that falls
     out for this reason is named in the pull request.
-15. **"Walk the land"** from the Strait to the Sahara, with about 25 stops, is promised in the concept. It is not written until point 19-4
-    is answered, because no record holds such a way as one line.
+15. **"A journey through the lands"** is the one walk that follows no line of a record. It has one stop in each land, from north to
+    south. Its first part says that it follows no road. It takes the place of the walk "Walk the land" that the concept promises.
+    Every other walk follows a line that a record or the atlas holds.
 
 The pages for a class:
 
-16. **Which pages** (OPEN-4, point 19-3): the 7 halls, and the list of each class that has records. One introduction each.
+16. **Which pages:** the 7 halls, and the list of each class that has records. One introduction each, in
+    `content/en/list/<name>.md`.
 17. **An introduction has 60 to 120 words** and is cited like any text. It says what stands on this list, where the records come from, and
     what is missing. It begins with a thing or a place and not with "This page".
 18. **A number of the museum about itself** is a token that the build fills, never a digit that you type (the check `claims`). When
