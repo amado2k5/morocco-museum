@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
+import { careNotice, hasCare } from '../lib/care.ts';
 import { officeWords } from '../lib/calendar.ts';
 import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
 import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
@@ -14,7 +15,8 @@ import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '.
 import { volumeAndPage } from '../lib/scan.ts';
 import { byImportance, byName, type Land, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
-import { partsOf } from '../lib/texts.ts';
+import { partsOf, type TextPage } from '../lib/texts.ts';
+import { cardsOf, type PageCards } from '../lib/views.ts';
 import { listWay } from '../lib/ways.ts';
 import { citedName, fullName } from '../lib/titles.ts';
 import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
@@ -25,6 +27,7 @@ import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
 import { placeMap } from './locator.ts';
 import { modelSection } from './model.ts';
+import { cardTexts, PERSPECTIVES_CSS, perspectivesSection } from './perspectives.ts';
 import { cardOf, chapterYears, page } from './shell.ts';
 import { inTerritory, territoryNote } from './territory.ts';
 
@@ -136,21 +139,28 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
   };
   const dated = (key: string, d: NonNullable<R['start']>) =>
-    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
+    // The year of the Hijra that the source gives stands alone; the computed one is for a date without it.
+    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${/\bAH \d/.test(d.note ?? '') ? '' : hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
+  // The date of an object is one row, in the words of its holder, with the way to its years in the calendar.
+  const saidDate = r.cls === 'object' && r.facts?.some((f) => f.k === 'date');
   if (r.cls === 'person') {
     if (r.start) dated('rec.born', r.start);
     if (r.end) dated('rec.died', r.end);
-  } else if (r.cls !== 'period') {
+  } else if (r.cls !== 'period' && !saidDate) {
     if (r.start && r.end) { dated('rec.from', r.start); dated('rec.until', r.end); }
     else if (r.start) dated('rec.dated', r.start);
     else if (r.end) dated(isBound(r.end) ? 'rec.dated' : 'rec.until', r.end);
   }
+  // An official document of the documents shelf (schema/documents.json, decision D70).
+  const document = r.cls === 'source' && r.x?.shelf === 'documents';
   // Facts with the same key share a row.
   const byKey = new Map<string, Fact[]>();
   for (const f of r.facts ?? []) {
     if (f.k === 'website' || f.k === 'note') continue;
     // The year of a book stands in the row of its date already.
     if (f.k === 'year' && (r.start || r.end)) continue;
+    // So does the day of an official document.
+    if (f.k === 'date' && r.start && document) continue;
     // A height is a fact of sport. For a person of long ago no source can know it.
     if (f.k === 'height' && r.cls === 'person' && (r.end ?? r.start ?? { y: 2000 }).y < 1850) continue;
     const l = byKey.get(f.k);
@@ -164,11 +174,21 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
       const at = f.at ? ` (${f.at.replace(/^(-?\d+)\/(-?\d+)$/, '$1–$2').replace(/^(-?\d+)\/$/, 'from $1').replace(/^\/(-?\d+)$/, 'until $1')})` : '';
       return `${v}${f.u ? ' ' + f.u : ''}${at}`;
     });
-    row(sentence(k), values.join('; '), mark(list[0].s));
+    // Each value points to its own source: a run of values with one source shares one marker, and a value with another
+    // source has another one. The first marker of the row does not speak for the rest.
+    const last = (i: number) => i === list.length - 1 || (list[i + 1]!.s ?? 0) !== (list[i]!.s ?? 0);
+    let ways: Raw | '' = '';
+    if (saidDate && k === 'date') {
+      const one = r.start && r.end && r.start.y === r.end.y;
+      const links = [...new Set([r.start, one ? undefined : r.end].filter((d) => d !== undefined).map((d) => String(calendarLink(store, r, d))))];
+      ways = h`${one ? hijri(r.start!) : ''}${raw(links.join(''))}`;
+    }
+    row(sentence(k), h`${values.map((v, i) => h`${i ? '; ' : ''}${v}${last(i) ? mark(list[i]!.s) : ''}`)}${ways}`);
   }
   // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
   const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
-  if (rights) row(t('rec.rights'), t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
+  // The class of an official document says in its own note what the museum does; the other notes are for the makers.
+  if (rights) row(t('rec.rights'), document && rights.note ? `${rights.label}. ${rights.note}` : t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
   // The offices that the record gives with a date, each with the source of the statement. The connections below
   // name the same offices without their years.
   const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
@@ -210,7 +230,7 @@ function namePlate(r: R, notes: Notes): Raw | '' {
   const mark = (n: { s?: number }) => (typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : '');
   const tfLatin = tf ? tf.tr ?? tifinaghToLatin(tf.t) : undefined;
   return h`<p class="plate">${ar ? h`<span class="plate-form">${foreign(ar.t, 'ar')}${ar.tr ? h` <span class="lg" lang="ar-Latn">${ar.tr}</span>` : ''}${mark(ar)}</span>` : ''}${
-    tf ? h` <span class="plate-form"><bdi lang="zgh" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg" lang="ber-Latn">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
+    tf ? h` <span class="plate-form"><bdi lang="${tf.lang}" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg" lang="ber-Latn">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
     tf && !tf.tr && tfLatin ? h` <span class="plate-note">${t('rec.plate.computed')}</span>` : ''}</p>`;
 }
 
@@ -245,7 +265,8 @@ function regionThroughTime(store: Store, r: R): Raw | '' {
     const name = h`<span class="n">${c.n}</span> ${c.label} <span class="y">${chapterYears(c)}</span>`;
     const held = lands.filter((l) => count(l, c.id) > 0);
     return held.length
-      ? h`<li>${name}: ${joinParts(held.map((l) => h`<a href="/at/${slugOf(l.id)}/${slugOf(c.id)}/">${l.label}</a> <span class="count">${num(count(l, c.id))}</span>`), '; ')}</li>`
+      // Two boxes in the row, so that the names of the lands break into lines on a narrow screen.
+      ? h`<li><span>${name}:</span> <span>${joinParts(held.map((l) => h`<a href="/at/${slugOf(l.id)}/${slugOf(c.id)}/">${l.label}</a> <span class="count">${num(count(l, c.id))}</span>`), '; ')}</span></li>`
       : h`<li><span class="none">${name}</span> <span class="count">0</span></li>`;
   });
   return h`<section class="along" aria-labelledby="h-through"><h2 id="h-through">${t('rec.through.region')}</h2><p class="tally-note">${t('rec.through.region.note', lands.map((l) => `“${l.label}”`).join(', '))}</p><ol class="tally">${rows}</ol></section>`;
@@ -356,9 +377,9 @@ function jsonLd(store: Store, r: R, image: string | undefined): Raw {
   return raw(`<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`);
 }
 
-/** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. */
-function account(store: Store, r: R, notes: Notes): Raw | '' {
-  const take = (html: string) => { store.texts.push({ url: r.url, title: r.label, kind: sentence(kindLabel(store, r)), parts: partsOf(html, 'h-account') }); };
+/** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. `parts` gets its passages for the text search. */
+function account(store: Store, r: R, notes: Notes, parts: TextPage['parts']): Raw | '' {
+  const take = (html: string) => { parts.push(...partsOf(html, 'h-account')); };
   const rel = `content/en/${r.cls}/${r.slug}.md`;
   const file = join(ROOT, rel);
   if (existsSync(file)) {
@@ -367,11 +388,29 @@ function account(store: Store, r: R, notes: Notes): Raw | '' {
   }
   const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
   if (summary && summary !== r.desc) {
-    const html = plain(summary, notes);
+    // A link inside the text names a record of islam.museum. It leads to the record of this museum where there is one (`x.links`).
+    const here = new Map(Object.entries((r.x?.links ?? {}) as Record<string, string>).flatMap(([im, id]) => { const to = store.byId.get(id); return to ? [[im, to.url] as [string, string]] : []; }));
+    const html = plain(summary, notes, here);
     take(html.s);
     return h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${html}</section>`;
   }
   return '';
+}
+
+/** The text of a record of islam.museum has the licence of islam.museum, on the line and in the account alike. */
+function imCredit(store: Store, r: R): Raw | '' {
+  const source = store.byId.get('source/islam-museum');
+  const lic = source && (r.desc || r.x?.summary) ? licenceOf(store, source) : undefined;
+  if (!source || !lic) return '';
+  const licence = lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : h`${lic.label}`;
+  return h`<p class="credit">${raw(t('rec.desc.by', String(h`<a href="${source.url}">${source.label}</a>`), String(licence)))}</p>`;
+}
+
+/** Whose title stands at the head of an object: the words are the holder's, and the museum says so. */
+function titleLine(store: Store, r: R): Raw | '' {
+  const by = r.cls === 'object' && typeof r.x?.titled === 'string' ? store.byId.get(r.rel?.find((e) => e[0] === 'held_by')?.[1] ?? '') : undefined;
+  if (!by) return '';
+  return h`<p class="rec-no">${t(`rec.title.${r.x!.titled as string}`, by.label.replace(/^The /, 'the '))}</p>`;
 }
 
 export type RecordPage = { html: string; groups: Group[] };
@@ -402,7 +441,8 @@ function descCredit(store: Store, r: R, hidden: boolean): Raw | '' {
   return lines.length ? h`${lines}` : '';
 }
 
-export function recordPage(store: Store, r: R): RecordPage {
+/** `views` are the perspectives cards of the record; a test gives its own. */
+export function recordPage(store: Store, r: R, views: PageCards | undefined = cardsOf(r.id)): RecordPage {
   const notes = new Notes();
   const cls = store.schema.classes[r.cls];
   const hall = cls?.hall;
@@ -420,7 +460,14 @@ export function recordPage(store: Store, r: R): RecordPage {
   // The museum that holds an object, and its number there: many objects share a name.
   const kept = r.cls === 'object' ? keptBy(store, r) : '';
   // The account comes first, so its sources have the first numbers.
-  const body = account(store, r, notes);
+  const parts: TextPage['parts'] = [];
+  const body = account(store, r, notes, parts);
+  // Part 8, the positions on a contested matter: directly after the account.
+  const positions = views ? perspectivesSection(store, views, notes) : '';
+  if (views) parts.push(...cardTexts(views, notes));
+  if (parts.length) store.texts.push({ url: r.url, title: r.label, kind: sentence(kindLabel(store, r)), parts });
+  // The care notice stands before the account of painful history.
+  const care = careNotice(r);
   const plate = namePlate(r, notes);
   const territory = inTerritory(store, r) ? territoryNote(store, notes, r) : '';
   const facts = factRows(store, r, notes);
@@ -459,20 +506,21 @@ ${crumbs(trail)}
 <p class="kicker">${kicker}</p>
 <h1>${r.label}</h1>
 ${kept ? h`<p class="rec-no">${kept}</p>` : ''}
+${titleLine(store, r)}
 ${plate}
-${when ? h`<p class="when">${when}</p>` : ''}
+${when && !r.label.toLowerCase().endsWith(when.toLowerCase()) ? h`<p class="when">${when}</p>` : ''}
 ${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
-${descCredit(store, r, repeated)}
+${descCredit(store, r, repeated || r.own === 'im')}
 ${tie ? h`<p class="tie"><span class="k">${t('rec.tie', String(store.site.country?.name ?? ''))}</span> ${tie}</p>` : ''}
 ${door ? h`<p class="door-link">${raw(t('rec.door', String(h`<a href="/${door.id}/">${door.label}</a>`)))}</p>` : ''}
+${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p>${imCredit(store, r)}</aside>` : ''}
 </header>
 ${territory}
 ${exhibitSection(store, r)}
 ${lead}
-${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
-${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
+${lead ? '' : notShownNotice(r.flags, r.src[0]?.url, typeof r.x?.held_back === 'string' ? r.x.held_back : undefined)}
 <div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
-${body ? h`<div class="rec-story">${body}</div>` : ''}
+${body || positions || care ? h`<div class="rec-story">${care}${body}${positions}</div>` : ''}
 ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
 <div class="rec-main">
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
@@ -488,7 +536,8 @@ ${sourcesSection(store, r, notes)}
 </article>`;
 
   const leadMedia = pictures[0] ? store.byId.get(pictures[0]) : undefined;
-  const image = leadMedia?.file && !leadMedia.flags?.length
+  // A flagged picture gives no preview card, and neither does a page with the care notice.
+  const image = leadMedia?.file && !leadMedia.flags?.length && !hasCare(r)
     ? `/media/${leadMedia.file.base}-${leadMedia.file.w.find((w) => w >= 960) ?? leadMedia.file.w[leadMedia.file.w.length - 1]}.${leadMedia.file.fmt}` : undefined;
   const name = fullName(store, r);
   // A search engine shows this line under the title. An object says where it was found and who keeps it.
@@ -497,7 +546,7 @@ ${sourcesSection(store, r, notes)}
   const line = `${desc ? `${desc}${/[.!?…]$/.test(desc) ? '' : '.'}` : plainLine}${kept ? ` ${kept}.` : name !== r.label ? ` ${name}.` : ''}`;
   const html = page(store, {
     url: r.url, title: name, desc: line,
-    chapter: r.chapter, land: r.land, hall, head: jsonLd(store, r, image), image, layout: 'p-record',
+    chapter: r.chapter, land: r.land, hall, head: views ? h`${PERSPECTIVES_CSS}${jsonLd(store, r, image)}` : jsonLd(store, r, image), image, layout: 'p-record',
   }, main);
   return { html, groups };
 }

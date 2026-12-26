@@ -4,6 +4,7 @@ import { forbiddenTies } from '../ingest/lib/living.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { recordLine } from '../ingest/lib/jsonl.ts';
+import { listProblems, pairProblems, type OfficialDocument } from '../ingest/lib/official-documents.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
 import { CLASSES, type Rec } from '../ingest/lib/types.ts';
 import { findBlocked } from '../safety/blocked.ts';
@@ -184,7 +185,7 @@ export const schemaCheck: Check = {
 
 export const idsCheck: Check = {
   name: 'ids',
-  about: 'ids are legal on every file system and unique without regard to case; aliases do not collide; no id of the base commit is lost',
+  about: 'ids are legal on every file system and unique without regard to case; aliases do not collide with an id or with each other',
   run() {
     const problems: Problem[] = [];
     const seen = new Map<string, string>();
@@ -213,11 +214,14 @@ export const idsCheck: Check = {
 
 export const sourcesCheck: Check = {
   name: 'sources',
-  about: 'every record has a source that exists; every name, fact and edge points to one of the record\'s sources',
+  about: 'every record has a source that exists; every name, fact and edge points to one of the record\'s sources; the official documents and their list (schema/documents.json) agree',
   run() {
     const problems: Problem[] = [];
     const sources = new Set<string>();
-    eachLine((_f, _n, _t, rec, cls) => { if (cls === 'source' && rec?.id) sources.add(rec.id); });
+    const records: Pick<Rec, 'id' | 'kind'>[] = [];
+    eachLine((_f, _n, _t, rec, cls) => { if (cls === 'source' && rec?.id) { sources.add(rec.id); records.push({ id: rec.id, kind: rec.kind }); } });
+    const documents = schema('documents.json').documents as OfficialDocument[];
+    for (const message of [...listProblems(documents, schema('licences.json').classes), ...pairProblems(documents, records)]) problems.push({ file: 'schema/documents.json', message });
     eachLine((file, line, _t, rec) => {
       if (!rec?.id) return;
       const bad = (message: string) => problems.push({ file, line, message });

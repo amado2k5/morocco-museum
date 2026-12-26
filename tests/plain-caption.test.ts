@@ -1,8 +1,9 @@
 // The rule that makes a plain caption from the name of a file (tools/ingest/lib/plain-caption.ts).
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import { firstSentence, numberCaptions, plainCaption } from '../tools/ingest/lib/plain-caption.ts';
 import { waitForSource } from './lib/records.ts';
 
@@ -45,7 +46,8 @@ test('pictures of one name get a number, and a number that is taken is not used 
   assert.deepEqual(recs.map((r) => r.label), ['A mosque (3)', 'A mosque (2)', 'A mosque (1)', 'A gate']);
 });
 
-// The names of files are the titles of Wikimedia Commons, and derived/pictures/ is written when its pictures are linked.
+// The names of files are the titles of Wikimedia Commons. A page shows the pictures of its record (`img`) and those of
+// derived/pictures/, which is written when a tool links them.
 test('no page of the museum shows a file name as a caption, or one caption for two of its pictures', waitForSource('media', 'commons'), () => {
   const label = new Map<string, string>();
   for (const f of readdirSync(join(ROOT, 'data', 'media'))) if (f.startsWith('commons-')) {
@@ -53,9 +55,11 @@ test('no page of the museum shows a file name as a caption, or one caption for t
   }
   const raw = /panoramio|TIMEA|matpc|LCCN|\bRP-F-|MET DP|\bDSC[FN]?[ -]?\d|\bIMG[ -]?\d|\.jpe?g\b|^\d{6}-/i;
   const bad: string[] = [];
-  for (const f of readdirSync(join(ROOT, 'derived', 'pictures'))) for (const l of readFileSync(join(ROOT, 'derived', 'pictures', f), 'utf8').split('\n')) {
-    if (!l) continue;
-    const r = JSON.parse(l) as { id: string; img: string[] };
+  const links = join(ROOT, 'derived', 'pictures');
+  const linked = !existsSync(links) ? [] : readdirSync(links).flatMap((f) => readFileSync(join(links, f), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as { id: string; img: string[] }));
+  const own = [...allRecords()].filter((r) => r.img?.length).map((r) => ({ id: r.id, img: r.img! }));
+  assert.ok(own.length + linked.length > 0);
+  for (const r of [...own, ...linked]) {
     const all = r.img.map((m) => label.get(m)).filter((x): x is string => x !== undefined);
     bad.push(...all.filter((x) => raw.test(x)).map((x) => `${r.id}: "${x}"`));
     if (new Set(all).size !== all.length) bad.push(`${r.id}: two pictures have one caption`);

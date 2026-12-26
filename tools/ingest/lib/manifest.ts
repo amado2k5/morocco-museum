@@ -7,7 +7,7 @@ import { RAW } from './paths.ts';
 
 export type ManifestLine = {
   source: string; source_id?: string; local_path: string; source_url?: string; license?: string;
-  timestamp_utc?: string; kind?: string; credit?: string; title?: string;
+  timestamp_utc?: string; sha256?: string; kind?: string; credit?: string; title?: string;
 };
 
 /**

@@ -18,7 +18,8 @@ import { join } from 'node:path';
 import { documentRecord, documentSlugs, isDocScan, type DocScan } from './lib/documents.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import {
-  bookOf, citedReading, compareVolumes, groupScans, idOf, langCodes, licenceOf, heldForSafety, otherReadings, remember, scanKey, standsApart, stricter, withOwnCheck, xVol,
+  bookOf, citedReading, compareVolumes, groupScans, idOf, langCodes, licenceOfBook, heldForSafety, otherReadings, printDates, remember, RULES_VERSION, scanKey, standsApart, xAlt, xVol,
+  yearFact, yearsOf,
   type Before, type Book, type Group, type Scan, type XVol,
 } from './lib/library.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
@@ -31,21 +32,24 @@ const BY = 'ingest/library';
 const licences = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, unknown>;
 // What a person read in the material and the tool cannot: the label of a file that its name does not state, and
 // the reading to cite where it is not the one that the rule gives (schema/library-books.json).
-type ByHand = { volumes?: { scan: string; file?: string; v: string; says: string }[]; readings?: { scan: string; file?: string; reading: 'ia' | 'vision'; says: string }[] };
+// `ids`: a word for the id of a book that the material does not tell apart from another book (lib/library.ts, idOf).
+type ByHand = { volumes?: { scan: string; file?: string; v: string; says: string }[]; readings?: { scan: string; file?: string; reading: 'ia' | 'vision'; says: string }[];
+  ids?: { scan: string; file?: string; word: string; says: string }[] };
 const hand = JSON.parse(readFileSync(join(ROOT, 'schema', 'library-books.json'), 'utf8')) as ByHand;
 const handKey = (r: { scan: string; file?: string }): string => (r.file ? `ia:${r.scan}/${r.file.normalize('NFC')}` : /_aco\d+$/.test(r.scan) ? `aco:${r.scan}` : `ia:${r.scan}`);
 const byHand = new Map((hand.volumes ?? []).map((r) => [handKey(r), r.v]));
 const chosen = new Map((hand.readings ?? []).map((r) => [handKey(r), r.reading]));
+const idWords = new Map((hand.ids ?? []).map((r) => [handKey(r), r.word]));
 
 const lines = [...readJsonl<Scan | DocScan>(join(WORK, 'library', 'scans.jsonl'))];
 const scans = lines.filter((s): s is Scan => !isDocScan(s));
 const docScans = lines.filter(isDocScan);
-for (const key of [...byHand.keys(), ...chosen.keys()]) {
+for (const key of [...byHand.keys(), ...chosen.keys(), ...idWords.keys()]) {
   if (!scans.some((s) => scanKey(s) === key)) throw new Error(`schema/library-books.json names the scan ${key}, which the export does not have`);
 }
 
 // What an earlier run wrote: the id of each scan's book, the label of each volume and the reading that it cites.
-type X = { ia?: string[]; aco?: string[]; vols?: XVol[]; indexed?: boolean; pages?: number; alt?: { ia?: string; aco?: string; file?: string }[];
+type X = { ia?: string[]; aco?: string[]; vols?: XVol[]; indexed?: boolean; pages?: number; alt?: { ia?: string; aco?: string; file?: string; lic?: string }[];
   other?: { f: string; r?: string; of?: string; why: string }[]; basis?: string };
 const before: Before = { id: new Map(), label: new Map(), folder: new Map() };
 const prevDoc = new Map<string, string>();
@@ -54,7 +58,7 @@ for (const f of existsSync(sourceDir) ? readdirSync(sourceDir).sort() : []) {
   if (!/^library-\d\d\.jsonl$/.test(f)) continue;
   for (const rec of readJsonl<Rec>(join(sourceDir, f))) {
     if (rec.ext?.doc) prevDoc.set(rec.ext.doc, rec.id);
-    else remember(before, rec.id, (rec.x as X | undefined)?.vols ?? []);
+    else remember(before, rec.id, (rec.x as X | undefined)?.vols ?? [], rec.prov.v >= RULES_VERSION);
   }
 }
 
@@ -68,7 +72,7 @@ for (const s of scans) {
   s.text_pages = s.cited?.text_pages;
 }
 
-const groups = groupScans(scans, before.label, { apart: standsApart, sets: true, files: true, byHand });
+const groups = groupScans(scans, before.label, { apart: standsApart, sets: true, files: true, byHand, same: true });
 const registry = Registry.load((rec) => rec.prov.by === BY);
 // A source record for the place that a scan comes from, where the museum has one. Else the record names itself.
 const IA = 'source/internet-archive';
@@ -84,30 +88,17 @@ const report: Row[] = [];
 // The scans whose record matches the content-safety list. No record is written; the report names the scans.
 const held: string[] = [];
 
-function buildX(g: Group): X {
+function buildX(g: Group, cls: string): X {
   const vols = g.vols.map(({ v, scan }) => xVol(v, scan));
   const ia = [...new Set(vols.map((v) => v.ia).filter((x): x is string => Boolean(x)))];
   const aco = [...new Set(vols.map((v) => v.aco).filter((x): x is string => Boolean(x)))];
   const indexed = vols.some((v) => v.f !== undefined);
   const x: X = { ...(ia.length ? { ia } : {}), ...(aco.length ? { aco } : {}), vols, indexed };
   if (indexed) x.pages = vols.reduce((n, v) => n + (v.n ?? 0), 0);
-  if (g.alt.length) x.alt = g.alt.map((s) => ({ ...(s.ia ? { ia: s.ia } : {}), ...(s.aco ? { aco: s.aco } : {}), ...(s.part ? { file: s.part } : {}) }));
+  if (g.alt.length) x.alt = g.alt.map((s) => xAlt(s, cls, licences));
   const other = otherReadings([...g.vols.map((v) => v.scan), ...g.alt]);
   if (other.length) x.other = other;
   return x;
-}
-
-/** The licence class of a book: the strictest class of its volumes. */
-function licenceOfGroup(g: Group): { cls: string; basis: string } {
-  let cls = '';
-  const bases = new Set<string>();
-  for (const { scan } of g.vols) {
-    const l = licenceOf(scan, licences);
-    cls = cls === '' ? l.cls : stricter(cls, l.cls);
-    bases.add(l.basis);
-  }
-  const all = [...bases];
-  return { cls, basis: all.length > 2 ? `${all[0]} (and ${all.length - 1} other statements for other volumes)` : all.join(' | ') };
 }
 
 // The words of every book first: a slug that several books share is given to none of them (lib/library.ts, idOf).
@@ -115,6 +106,11 @@ const ordered = [...groups].sort((a, b) => (scanKey(a.vols[0].scan) < scanKey(b.
 // Plain letters for a label: no mark over or under a letter, and no prime between two letters ("Adʹham").
 const plain = (t: string): string => plainLetters(t).normalize('NFD').replace(/[\u0300-\u036f\u02b9\u02ba]/g, '').normalize('NFC');
 const books = new Map<Group, Book>(ordered.map((g) => [g, bookOf(g, plain)]));
+// A word that a person gave to a scan makes one more slug for its book, after the slugs of the rule.
+for (const [g, book] of books) {
+  const word = g.vols.map((v) => idWords.get(scanKey(v.scan))).find(Boolean);
+  if (word && book.slugs.length) book.slugs.push(`${book.slugs[0]}-${slugify(word, 40)}`);
+}
 const shared = new Map<string, number>();
 for (const b of books.values()) for (const s of b.slugs) shared.set(s, (shared.get(s) ?? 0) + 1);
 
@@ -125,15 +121,17 @@ for (const g of ordered) {
   if (!/\p{L}{3}/u.test(book.label)) { bump(`no usable title: ${first.aco ? 'Arabic Collections Online' : 'Internet Archive'}`); continue; }
   const seen = new Set<string>();
   for (const v of g.vols) { if (seen.has(v.v)) throw new Error(`${scanKey(first)}: two volumes have the label ${v.v}`); seen.add(v.v); }
-  // "Public domain" on the word of the holder alone (no harvest list names the book) is checked against the year of print.
-  const lic = withOwnCheck(licenceOfGroup(g), g.vols.every((v) => !v.scan.list && Boolean(v.scan.manifest?.license.length)), book.yearEnd ?? book.year);
-  const x = buildX(g);
+  // "Public domain" on the word of the holder alone (no harvest list names the book) is checked against the last
+  // year in which a volume of the book can have been printed (lib/library.ts, licenceOfBook).
+  const lic = licenceOfBook(g, book, licences);
+  const x = buildX(g, lic.cls);
   x.basis = lic.basis;
 
   // The id: the one an earlier run gave to one of these volumes, else a new one from the author and the title.
   const keys = g.vols.flatMap((v) => (v.scan.part && v.scan.ia ? [scanKey(v.scan), `ia:${v.scan.ia}`] : [scanKey(v.scan)]));
-  const fallback = slugify(`library ${first.aco ?? keys[0].replace(/^[a-z]+:/, '')}`);
-  const id = idOf(keys, book.slugs.length ? book.slugs : [fallback], before, (i) => usedIds.has(i) || registry.has(i), (s) => (shared.get(s) ?? 0) > 1);
+  // A book without a slug would need an id from the identifier of its holder, which the id rule forbids.
+  if (!book.slugs.length) throw new Error(`${scanKey(first)}: the label "${book.label}" gives no slug, so the book has no id. The tool makes no id from the identifier of a holder.`);
+  const id = idOf(keys, book.slugs, before, (i) => usedIds.has(i) || registry.has(i), (s) => (shared.get(s) ?? 0) > 1);
   registry.claim(id, []);
   usedIds.add(id);
 
@@ -164,7 +162,10 @@ for (const g of ordered) {
   if (book.body) facts.push({ k: 'issued by', v: book.body, s: sWords });
   if (book.editor) facts.push({ k: 'editor', v: book.editor, s: sWords });
   if (book.translator) facts.push({ k: 'translator', v: book.translator, s: sWords });
-  if (book.year !== undefined) facts.push({ k: 'year', v: book.yearEnd !== undefined ? `${book.year}–${book.yearEnd}` : book.year, s: sWords });
+  // The year as the material gives it: one exact year is a number, and a span or a doubt is said in words.
+  const printed = yearsOf(book);
+  const yearValue = yearFact(printed);
+  if (yearValue !== undefined) facts.push({ k: 'year', v: yearValue, s: sWords });
   if (book.series) facts.push({ k: 'series', v: book.series, s: sWords });
   if (book.publisher) facts.push({ k: 'publisher', v: book.publisher, s: s0 });
   if (book.langs.length) facts.push({ k: 'language', v: book.langs.join(', '), s: sWords });
@@ -176,18 +177,18 @@ for (const g of ordered) {
   }
 
   const names: Name[] = book.names.map((n) => ({ ...n, s: s0 }));
-  const precision = book.circa ? ('circa' as const) : ('year' as const);
+  const dates = printDates(printed);
   const rec: Rec = {
     id, kind: book.kind, label: book.label, names, ...(book.desc ? { desc: book.desc } : {}),
-    ...(book.year !== undefined ? { start: { y: book.year, p: precision, ...(sWords ? { s: sWords } : {}) } } : {}),
-    ...(book.yearEnd !== undefined ? { end: { y: book.yearEnd, p: 'year' as const, ...(sWords ? { s: sWords } : {}) } } : {}),
+    ...(dates.start ? { start: { ...dates.start, ...(sWords ? { s: sWords } : {}) } } : {}),
+    ...(dates.end ? { end: { ...dates.end, ...(sWords ? { s: sWords } : {}) } } : {}),
     facts, ext: first.ia ? { ia: first.ia } : { aco: first.aco! },
-    lic: lic.cls, page, x: x as Record<string, unknown>, src, prov: { by: BY, v: 1 }, imp: 3,
+    lic: lic.cls, page, x: x as Record<string, unknown>, src, prov: { by: BY, v: RULES_VERSION }, imp: 3,
   };
   if (heldForSafety(rec)) { held.push(first.ia ?? first.aco!); continue; }
   recs.push(rec);
   report.push({ id, from: first.aco ? 'Arabic Collections Online' : 'Internet Archive', lic: lic.cls, kind: book.kind, indexed: x.indexed === true, vols: g.vols.length,
-    label: book.label, langs: book.langs.length ? book.langs : langCodes(first.ia_meta?.language), author: Boolean(book.author), year: book.year !== undefined, desc: Boolean(book.desc) });
+    label: book.label, langs: book.langs.length ? book.langs : langCodes(first.ia_meta?.language), author: Boolean(book.author), year: yearValue !== undefined, desc: Boolean(book.desc) });
 }
 
 // The documents. One record for each; a document keeps the id of an earlier run.

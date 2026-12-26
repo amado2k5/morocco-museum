@@ -7,14 +7,15 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import {
   bookOf, byScript, citedReading, copyKey, fixMojibake, groupScans, idOf, labelParts, labelText, labelYears, licenceOf, marcAuthor, marcPublisher, marcYears,
-  oneVolume, otherReadings, partLabels, remember, scanKey, sentence, slugOf, standsApart, stricter, volKey, volumeMark, xVol,
+  oneVolume, otherReadings, partLabels, remember, scanKey, sentence, slugOf, splitListLabel, standsApart, stricter, volKey, volumeMark, xVol,
   type Before, type Group, type Rules, type Scan, type XVol, LAST_OPEN_YEAR, heldForSafety, withOwnCheck,
 } from '../tools/ingest/lib/library.ts';
 import { isSlug } from '../tools/ingest/lib/slug.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;
-const RULES: Rules = { apart: standsApart, sets: true, files: true };
+// The rules that tools/ingest/library.ts passes.
+const RULES: Rules = { apart: standsApart, sets: true, files: true, same: true };
 
 const SLANE4 = 'Ibn Khaldun, Histoire des Berberes, tr. de Slane, vol. 4 (1856)';
 const HAMET = 'al-Nasiri, Kitab el-Istiqca, tome 4, Les Merinides, tr. Ismael Hamet (Archives marocaines 33) (1934)';
@@ -188,8 +189,14 @@ test('a journal series is not joined: each volume is a record of its own', () =>
     item('hesp-1932', 'Hesperis (from 1960 Hesperis-Tamuda), annual volume 1932 (year in IA title); in copyright: read and cite', { lic: 'read-only' }),
   ];
   const groups = groupScans(scans, new Map(), RULES);
-  assert.equal(groups.length, scans.length);
-  assert.ok(groups.every((g) => g.vols.length === 1 && g.alt.length === 0));
+  // Each volume of the series is a record of its own. The two scans of volume 14 are one record: the list gives
+  // them the same journal and the same volume. The scan that may be copied is cited, the other one is kept.
+  assert.equal(groups.length, scans.length - 1);
+  assert.ok(groups.every((g) => g.vols.length === 1));
+  const fourteen = groups.find((g) => g.vols[0].v === '14')!;
+  assert.equal(fourteen.vols[0].scan.ia, 'am-14-a');
+  assert.deepEqual(fourteen.alt.map((s) => s.ia), ['am-14-b']);
+  assert.ok(groups.every((g) => g === fourteen || g.alt.length === 0));
   const books = new Map(groups.map((g) => [g.vols[0].scan.ia!, bookOf(g)]));
   assert.equal(books.get('am-02')!.kind, 'journal');
   assert.equal(books.get('am-02')!.desc, 'Journal in French, volume 2, printed in 1905.');
@@ -200,11 +207,14 @@ test('a journal series is not joined: each volume is a record of its own', () =>
   // A series of books: each numbered volume is a book.
   assert.equal(books.get('vt-10')!.kind, 'book');
   assert.equal(books.get('vt-10')!.year, 1932);
-  // Every slug says which volume it is; two scans of one volume say which copy.
+  // Every slug says which volume it is. No id names the library that gave a copy ("MEI copy"), and the label
+  // of the record does not name it either.
   const ids = ids2(groups);
-  assert.deepEqual(scans.map((s) => ids.get(s.ia!)), ['source/archives-marocaines-vol-2', 'source/archives-marocaines-vol-6', 'source/archives-marocaines-vol-13',
-    'source/archives-marocaines-vol-14-n-slouschz', 'source/archives-marocaines-vol-14-mei-copy', 'source/villes-et-tribus-du-maroc-vol-1', 'source/villes-et-tribus-du-maroc-vol-10',
+  assert.deepEqual(scans.filter((s) => s.ia !== 'am-14-b').map((s) => ids.get(s.ia!)), ['source/archives-marocaines-vol-2', 'source/archives-marocaines-vol-6',
+    'source/archives-marocaines-vol-13', 'source/archives-marocaines-vol-14', 'source/villes-et-tribus-du-maroc-vol-1', 'source/villes-et-tribus-du-maroc-vol-10',
     'source/hesperis-annual-volume-1931', 'source/hesperis-annual-volume-1932']);
+  assert.equal(labelText('Archives marocaines, vol. 14, MEI copy (IA date blank)'), 'Archives marocaines, vol. 14');
+  assert.ok([...ids.values()].every((id) => !/\bmei\b|copy/.test(id)));
 });
 
 /** The ids of the books of a run, as tools/ingest/library.ts gives them. */
@@ -423,7 +433,8 @@ test('the year of a label: only what the museum read in the book', () => {
   assert.deepEqual(y('Edmond Destaing, Textes arabes en parler des Chleuhs du Sous (Gallica scan; IA date 1920, printed edition 1937; author d. 1940)'), { year: 1937 });
   assert.deepEqual(y("al-Maqqari, Azhar al-riyad fi akhbar 'Iyad, Cairo, 1939-42"), { year: 1939, yearEnd: 1942 });
   assert.deepEqual(y('Hesperis (from 1960 Hesperis-Tamuda), annual volume 1931 (year in IA title); in copyright: read and cite'), { year: 1931 });
-  assert.deepEqual(y("Ibn Khaldun, Kitab al-'Ibar wa-diwan al-mubtada' wa-l-khabar, Bulaq printing (IA date and file names: 1865), vols. 2-6 only (vols. 1 and 7 already held); colour scan"), { year: 1865 });
+  // The date of the Internet Archive and the names that an uploader gave to the files are not a year of print.
+  assert.deepEqual(y("Ibn Khaldun, Kitab al-'Ibar wa-diwan al-mubtada' wa-l-khabar, Bulaq printing (IA date and file names: 1865), vols. 2-6 only (vols. 1 and 7 already held); colour scan"), {});
   // A label that gives a year to each volume states no year for the whole, and keeps every year where it stands.
   const castries = 'H. de Castries, Sources inedites, 1re serie, Angleterre t. 2 (1925) and the France index volume (1926) (IA date blank)';
   assert.deepEqual(y(castries), {});
@@ -432,8 +443,13 @@ test('the year of a label: only what the museum read in the book', () => {
   assert.equal(labelText("Ibn Khaldun, Kitab al-'Ibar wa-diwan al-mubtada' wa-l-khabar, Bulaq printing (IA date and file names: 1865), vols. 2-6 only (vols. 1 and 7 already held); colour scan"),
     "Ibn Khaldun, Kitab al-'Ibar wa-diwan al-mubtada' wa-l-khabar, Bulaq printing, vols. 2-6");
   assert.equal(labelText('Robert Montagne, Les Berberes et le Makhzen dans le sud du Maroc (1930; IA date blank; author d. 1954)'), 'Robert Montagne, Les Berberes et le Makhzen dans le sud du Maroc');
-  assert.equal(labelText('Archives marocaines, vol. 1 (probable: opens with Salmon and Michaux-Bellaire, Une tribu marocaine: les Fahcya) (1904)'),
-    'Archives marocaines, vol. 1 (probable: opens with Salmon and Michaux-Bellaire, Une tribu marocaine: les Fahcya)');
+  // A volume number that the list calls probable is said as probable, and it is no volume of the record.
+  const probable = 'Archives marocaines, vol. 1 (probable: opens with Salmon and Michaux-Bellaire, Une tribu marocaine: les Fahcya) (1904)';
+  assert.equal(labelText(probable), 'Archives marocaines, probably vol. 1 (opens with Salmon and Michaux-Bellaire, Une tribu marocaine: les Fahcya)');
+  assert.equal(splitListLabel(probable).volume, undefined);
+  const guessed = bookOf(groupScans([item('am-x', probable)], new Map(), RULES)[0]);
+  assert.equal(guessed.desc, 'Journal in French, printed in 1904.');
+  assert.deepEqual(guessed.slugs.filter((slug) => /vol/.test(slug)), []);
 });
 
 test('the catalogue of Arabic Collections Online: year, publisher, copies of one edition', () => {
@@ -452,7 +468,8 @@ test('the catalogue of Arabic Collections Online: year, publisher, copies of one
   // A volume without a catalogue record: the list of the chosen volumes writes a field in two scripts, and one date.
   assert.equal(marcPublisher({ place: '| Dimashq | دمشق :', publisher: '| al-Maṭbaʻah al-ʻumūmiyah |  |' }), 'Dimashq : al-Maṭbaʻah al-ʻumūmiyah');
   assert.deepEqual(marcYears({ date: '1952?' }), { year: 1952, circa: true });
-  assert.deepEqual(marcYears({ date: '[1953]-' }), { year: 1953 });
+  // An open date: the book was printed from 1953, and the catalogue does not say until when.
+  assert.deepEqual(marcYears({ date: '[1953]-' }), { year: 1953, open: true });
   assert.deepEqual(marcYears({ date: '19uu' }), {});
 
   const volume = (aco: string, bsn: string, more: object = {}, text = false): Scan => cite({
@@ -480,7 +497,9 @@ test('the catalogue of Arabic Collections Online: year, publisher, copies of one
   assert.deepEqual(book.names, [{ t: 'Tūnis al-thāʼirah', lang: 'ar-Latn' }, { t: 'تونس الثائرة', lang: 'ar' }]);
   assert.equal(book.desc, "Book in Arabic by 'Ali Balhawan, printed in 1954.");
   assert.deepEqual([book.author, book.publisher, book.year], ['Balhawān, ʻAlī', 'al-Qāhirah : Lajnat Taḥrīr al-Maghrib al-ʻArabī', 1954]);
-  assert.deepEqual(book.slugs, ['balhawan-tunis-al-thairah', 'balhawan-tunis-al-thairah-al-qahirah', 'balhawan-tunis-al-thairah-1954', 'balhawan-tunis-al-thairah-al-qahirah-1954']);
+  // The slugs: the title; then the town, the year, both; then the printer, for a twin that states no town.
+  assert.deepEqual(book.slugs, ['balhawan-tunis-al-thairah', 'balhawan-tunis-al-thairah-al-qahirah', 'balhawan-tunis-al-thairah-1954', 'balhawan-tunis-al-thairah-al-qahirah-1954',
+    'balhawan-tunis-al-thairah-lajnat-tahrir-al-maghrib-al-arabi', 'balhawan-tunis-al-thairah-lajnat-tahrir-al-maghrib-al-arabi-1954']);
   // A title in another language is in plain letters in the label too, and is a name in that language.
   const french = bookOf(groupScans([volume('aub_aco000999', 'b7', { title: 'Hayy Ben Yaqdhân', record: { author: 'Ibn Ṭufayl, Muḥammad ibn ʻAbd al-Malik, -1185', author_kind: 'person', title: 'Hayy Ben Yaqdhân /', language: 'fre' } })], new Map(), RULES)[0], plain);
   assert.deepEqual([french.label, french.names, french.desc], ['Ibn Tufayl, Hayy Ben Yaqdhan', [{ t: 'Hayy Ben Yaqdhân', lang: 'fr' }], "Book in French by Muhammad ibn 'Abd al-Malik Ibn Tufayl, printed in 1954."]);

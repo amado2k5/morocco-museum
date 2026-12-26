@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import { baseOfMediaId, flagsOfNames, reviewProblems } from '../tools/check/media-review.ts';
 import { MediaReview } from '../tools/ingest/lib/media-review.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
+import { cardOf } from '../tools/media/lib/published.ts';
 
 const list = (more: Record<string, unknown> = {}, pictures = 3) => new MediaReview({ 'test.json': {
   about: 'The pictures of a test museum.',
@@ -115,4 +116,23 @@ test('every published picture belongs to a set that the list names under looked'
   ]);
   // A hidden picture is not published, so it does not count.
   assert.deepEqual(messages(list({}, 3), m.slice(0, 4), new Map(), []), []);
+});
+
+test('a set with a line for each picture: a picture without a line, and a line without a picture, are problems', () => {
+  const lines = (pictures: unknown[]) => list({ pictures });
+  const ok = (n: number) => ({ id: `media/test-${n}`, shows: 'A bowl.', say: 'ok' });
+  assert.deepEqual(messages(lines([ok(1), ok(2)]), [media('media/test-1'), media('media/test-2')], new Map(), []), []);
+  assert.match(messages(lines([ok(1)]), [media('media/test-1'), media('media/test-2')], new Map(), []).join(), /media\/test-2: is published and has no line/);
+  assert.match(messages(lines([ok(1), ok(2)]), [media('media/test-1')], new Map(), []).join(), /the line of media\/test-2: there is no picture/);
+});
+
+test('a preview card needs the line "ok" of its picture, in every set', () => {
+  const two = [media('media/test-1'), media('media/test-2', { flags: ['human-remains'] })];
+  const r = list({ pictures: [{ id: 'media/test-1', shows: 'A bowl.', say: 'ok' }, { id: 'media/test-2', shows: 'A skull.', say: 'veil', why: 'a skull' }] });
+  assert.deepEqual(messages(r, two, new Map(), ['share/test/1.jpg']), []);
+  assert.match(messages(r, two, new Map(), ['share/test/2.jpg']).join(), /no line "ok" for its picture/);
+  assert.match(messages(list(), [media('media/test-1')], new Map(), ['share/test/1.jpg']).join(), /no line "ok" for its picture media\/test-1/);
+  assert.equal(cardOf(two[0]!.rec, r), 'share/test/1.jpg');
+  assert.equal(cardOf(two[1]!.rec, r), undefined);
+  assert.equal(cardOf(media('media/test-3').rec, r), 'no line');
 });

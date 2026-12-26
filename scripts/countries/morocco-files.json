@@ -35,34 +35,6 @@
   "CC BY 3.0 (Pleiades)"
  ],
  [
-  "geofabrik-osm",
-  "morocco-latest",
-  "https://download.geofabrik.de/africa/morocco-latest.osm.pbf",
-  "places/osm/morocco-latest.osm.pbf",
-  "ODbL 1.0 (OpenStreetMap contributors)"
- ],
- [
-  "geonames",
-  "MA",
-  "https://download.geonames.org/export/dump/MA.zip",
-  "places/geonames/MA.zip",
-  "CC BY 4.0 (GeoNames)"
- ],
- [
-  "geonames",
-  "EH",
-  "https://download.geonames.org/export/dump/EH.zip",
-  "places/geonames/EH.zip",
-  "CC BY 4.0 (GeoNames)"
- ],
- [
-  "geonames",
-  "alternateNamesV2-MA",
-  "https://download.geonames.org/export/dump/alternatenames/MA.zip",
-  "places/geonames/alternatenames-MA.zip",
-  "CC BY 4.0 (GeoNames)"
- ],
- [
   "natural-earth",
   "admin0",
   "https://naciscdn.org/naturalearth/10m/cultural/ne_10m_admin_0_countries.zip",
@@ -194,13 +166,6 @@
   "https://codeload.github.com/HistoryAtState/travels/tar.gz/refs/heads/master",
   "modern/historyatstate/travels-master.tar.gz",
   "CC0 1.0 (Office of the Historian)"
- ],
- [
-  "penn-museum",
-  "collections-csv",
-  "https://collections.penn.museum/collections/assets/data/Penn_Museum_Collections_Data.csv",
-  "museums/penn/Penn_Museum_Collections_Data.csv",
-  "CC BY 4.0 (Penn Museum)"
  ],
  [
   "frus",

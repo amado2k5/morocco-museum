@@ -1,7 +1,7 @@
 // Puts the present id in the place of a former id in the files that name records by hand: the texts of content/, and
 // the lists of schema/ and site/config/. Run it after an ingest or a merge that joined or renamed records. The site sends an old
 // address on, but a text must name the record itself: the build stops at a story that names a record that is not there.
-// The account of a record (content/en/<class>/<slug>.md with its .cites.json) takes the present slug as its name. Where the
+// The account of a record (content/en/<class>/<slug>.md with its .cites.json, and its .views.json) takes the present slug as its name. Where the
 // present record has an account already, nothing is written over it: the tool names both files and ends with an error.
 //
 //   node tools/ingest/content-ids.ts [--dry-run]
@@ -28,7 +28,7 @@ export function withPresentIds(text: string, heir: Map<string, string>): { text:
 
 /** The name that the file of an account must have, or undefined when it is right (or the file is no account). */
 export function presentAccount(file: string, heir: Map<string, string>): string | undefined {
-  const m = /^(content\/[a-z]+)\/([a-z]+\/[a-z0-9-]+)(\.md|\.cites\.json)$/.exec(file);
+  const m = /^(content\/[a-z]+)\/([a-z]+\/[a-z0-9-]+)(\.md|\.cites\.json|\.views\.json|\.views\.cites\.json)$/.exec(file);
   const to = m && heir.get(m[2]!);
   return to ? `${m![1]}/${to}${m![3]}` : undefined;
 }

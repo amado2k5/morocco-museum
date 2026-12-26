@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { DEPLOY_FAMILIES, DEPLOY_MEDIA, FIRST_WORD_LISTS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
+import { DEPLOY_FAMILIES, DEPLOY_MEDIA, FIRST_WORD_LISTS, MEDIA_ENDINGS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
 import { PERSPECTIVES } from '../site/templates/territory.ts';
 
 // The deploy tools are plain scripts without type declarations, so this one is loaded by its path.
@@ -59,18 +59,24 @@ test('the museum is not ready while the sourced note on Western Sahara or the st
   assert.equal(TERRITORY_NOTE, 'content/en/note/western-sahara.md');
   // The two points of this rule. A note to verify in a page text may also name Western Sahara: it is another point.
   const about = (points: { file: string; message: string }[]) => points.filter((p) => p.file === TERRITORY_NOTE || p.message.includes(`"${TERRITORY_STORY}"`));
+  // A story is made from its text, so it is written when its record is there or when its text and its cards are.
+  const storyFile = (file: string) => file.startsWith(`content/en/${TERRITORY_STORY}.`);
   // Both absent: two points. Each alone: one point. Both there: none.
-  assert.equal(about(launchPoints(null, (file) => file !== TERRITORY_NOTE, () => false)).length, 2);
+  assert.equal(about(launchPoints(null, (file) => file !== TERRITORY_NOTE && !storyFile(file), () => false)).length, 2);
   const noNote = about(launchPoints(null, (file) => file !== TERRITORY_NOTE, () => true));
   assert.deepEqual(noNote.map((p) => p.file), [TERRITORY_NOTE]);
-  const noStory = about(launchPoints(null, () => true, (id) => id !== TERRITORY_STORY));
-  assert.deepEqual(noStory.map((p) => p.file), ['data/story/']);
+  const noStory = about(launchPoints(null, (file) => !storyFile(file), (id) => id !== TERRITORY_STORY));
+  assert.deepEqual(noStory.map((p) => p.file), ['content/en/story/']);
+  // The text and the cards alone are enough; the text without the cards is not.
+  assert.deepEqual(about(launchPoints(null, () => true, (id) => id !== TERRITORY_STORY)), []);
+  assert.equal(about(launchPoints(null, (file) => !file.endsWith('.views.json'), (id) => id !== TERRITORY_STORY)).length, 1);
   assert.deepEqual(about(launchPoints(null, () => true, () => true)), []);
   // A record is found by its whole id, not by a part of it.
   assert.equal(hasRecord('period/marinids'), true);
   assert.equal(hasRecord('period/marinid'), false);
   // The repository as it is: the points stand exactly while the two are not there.
-  assert.equal(about(launchPoints(null)).length, (existsSync(join(ROOT, TERRITORY_NOTE)) ? 0 : 1) + (hasRecord(TERRITORY_STORY) ? 0 : 1));
+  const written = hasRecord(TERRITORY_STORY) || ['md', 'views.json'].every((x) => existsSync(join(ROOT, `content/en/${TERRITORY_STORY}.${x}`)));
+  assert.equal(about(launchPoints(null)).length, (existsSync(join(ROOT, TERRITORY_NOTE)) ? 0 : 1) + (written ? 0 : 1));
 });
 
 test('the built site is asked only when a folder is given', () => {
@@ -124,15 +130,19 @@ test('the media: a kind that a deploy asks for and the index does not list, and 
   const parts: string = '../tools/deploy/smoke-parts.mjs';
   const { MEDIA_KINDS } = await import(parts) as { MEDIA_KINDS: string[] };
   assert.deepEqual(Object.keys(DEPLOY_MEDIA).sort(), [...MEDIA_KINDS].sort());
-  const whole = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(DEPLOY_MEDIA)), families: new Set(Object.keys(DEPLOY_FAMILIES)) };
+  assert.deepEqual(DEPLOY_MEDIA, {}, 'the museum holds pictures only (decision D71)');
+  // The rule itself, for a museum that has all three kinds and a family of their stills.
+  const asks = { media: MEDIA_ENDINGS, families: { av: 'the stills', ...DEPLOY_FAMILIES } };
+  const whole = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(MEDIA_ENDINGS)), families: new Set(Object.keys(asks.families)) };
   const media = (points: { file: string; message: string }[]) => points.filter((p) => p.file === MEDIA_PACKS).map((p) => p.message);
-  assert.deepEqual(media(launchPoints(null, () => true, () => true, whole)), []);
-  const few = media(launchPoints(null, () => true, () => true, { ...whole, media: new Set(['film']) }));
+  assert.deepEqual(media(launchPoints(null, () => true, () => true, whole, asks)), []);
+  assert.deepEqual(media(launchPoints(null, () => true, () => true, { ...whole, media: new Set() })), [], 'a kind that the museum does not hold is no point');
+  const few = media(launchPoints(null, () => true, () => true, { ...whole, media: new Set(['film']) }, asks));
   assert.equal(few.length, 2);
   assert.match(few[0]!, /^the index of the media lists no model \(a file that ends in \.glb\)/);
   assert.match(few[1]!, /^the index of the media lists no sound \(a file that ends in \.m4a\)/);
   // Without the index the one point is that the index is absent.
-  assert.equal(media(launchPoints(null, (file) => file !== MEDIA_PACKS, () => true, { ...whole, media: new Set() })).length, 1);
+  assert.equal(media(launchPoints(null, (file) => file !== MEDIA_PACKS, () => true, { ...whole, media: new Set() }, asks)).length, 1);
   // Pictures that nobody has looked at.
   const review = (full: typeof whole) => launchPoints(null, () => true, () => true, full).filter((p) => p.file === 'schema/picture-links.json');
   assert.equal(review({ ...whole, pictures: 12, leads: 0 }).length, 1);
@@ -148,8 +158,8 @@ test('the media: a kind that a deploy asks for and the index does not list, and 
   assert.deepEqual([...pictureFamilies(dir)], ['pack']);
   writeFileSync(join(dir, 'files-share00.jsonl'), `${JSON.stringify({ k: 'share/1.jpg', h: 'c'.repeat(64), n: 3, p: 'share-0001.tar' })}\n`);
   assert.deepEqual([...pictureFamilies(dir)].sort(), ['pack', 'share']);
-  const lacks = media(launchPoints(null, () => true, () => true, { ...whole, families: new Set(['pack', 'share']) }));
+  const lacks = media(launchPoints(null, () => true, () => true, { ...whole, families: new Set(['pack', 'share']) }, asks));
   assert.equal(lacks.length, 1);
   assert.match(lacks[0]!, /^the index of the media lists no picture of the family "av" \(/);
-  assert.equal(media(launchPoints(null, (file) => file !== MEDIA_PACKS, () => true, { ...whole, families: new Set() })).length, 1);
+  assert.equal(media(launchPoints(null, (file) => file !== MEDIA_PACKS, () => true, { ...whole, families: new Set() }, asks)).length, 1);
 });

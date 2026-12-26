@@ -112,7 +112,20 @@ export function quranRef(locator: string): { loc: string; url: string } {
   };
 }
 
-function withCites(html: string, notes: Notes, leaves?: Leaves): string {
+let documentKinds: Map<string, string> | undefined;
+/**
+ * The place in an official document of the documents shelf (schema/documents.json), in words: "page 20 of the PDF".
+ * A web page is one page for the citation checker, so its note names no page. Undefined for any other source.
+ */
+function documentWords(slug: string, locator: string): string | undefined {
+  documentKinds ??= new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8')) as { documents: { slug: string; kind: string }[] }).documents.map((d) => [d.slug, d.kind]));
+  const kind = documentKinds.get(slug);
+  if (!kind) return undefined;
+  const page = /^(?:v\.1 )?p\.(\d+)$/.exec(locator)?.[1];
+  return kind === 'pdf' && page ? t('rec.note.pdfPage', page) : '';
+}
+
+function withCites(html: string, notes: Notes, leaves?: Leaves, scan = true): string {
   return html.replace(CITE, (_m, slug: string, loc?: string) => {
     // The words in quotation marks are a hint for the citation checker, not a part of the locator. In prose the
     // markers arrive after Markdown has escaped the text, so a quotation mark is `&quot;` there.
@@ -125,7 +138,7 @@ function withCites(html: string, notes: Notes, leaves?: Leaves): string {
     if (part) return notes.mark({ ...part, ...(part.url || leaf ? { url: part.url ?? leaf } : {}) }).s;
     // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.
     // The text of an e-book has no pages: the note says so, because its address opens the book and not a passage.
-    const words = locator ? locWords(locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '';
+    const words = documentWords(slug, locator ?? '') ?? (locator ? (scan ? locWords(locator) : locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '');
     return notes.mark({ id: `source/${slug}`, ...(words ? { loc: words } : {}), ...(leaf ? { url: leaf } : {}) }).s;
   });
 }
@@ -178,7 +191,16 @@ function dayOf(s: string | undefined): Day | null {
  * When another model changes the text later, a line `revised:` names it with its day ("Claude Opus 5.6,
  * 2026-12-24"); there can be more than one such line.
  */
+/**
+ * A written text without its notes for the launch check (`<!-- verify-at-launch: … -->`). A note is for the builders
+ * and the check `launch`; it is never a part of a page, of the search index or of a show. The lines keep their numbers.
+ */
+export function dropLaunchNotes(text: string): string {
+  return text.replace(/<!--\s*verify-at-launch:[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ''));
+}
+
 export function splitFront(text: string, file: string, more: readonly string[] = []): { front: Written; body: string; fields: Map<string, string> } {
+  text = dropLaunchNotes(text);
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) throw new Error(`${file}: the prose needs a front part between two lines of --- with "by:" and "written:"`);
   const fields = new Map<string, string>();
@@ -238,11 +260,28 @@ export function accountSection(text: string, file: string, notes: Notes, cites: 
   return raw(`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${esc(t('rec.account'))}</h2>${html}${line}</section>`);
 }
 
-/** Plain text with citation markers (a summary copied from islam.museum) to paragraphs. */
-export function plain(text: string, notes: Notes): Raw {
+/**
+ * Plain text with citation markers (a summary copied from islam.museum) to paragraphs. A locator there is the one that
+ * islam.museum wrote, often a printed page: it stays as it is, and is never called a page of the scan.
+ */
+export function plain(text: string, notes: Notes, here: ReadonlyMap<string, string> = new Map()): Raw {
   const paras = text.split(/\n{1,}/).map((p) => p.trim()).filter(Boolean);
-  return raw(paras.map((p) => `<p>${honorify(withCites(markText(esc(p)), notes), notes.hon)}</p>`).join('\n'));
+  return raw(paras.map((p) => `<p>${honorify(withCites(markLinks(markText(esc(p)), here), notes, undefined, false), notes.hon)}</p>`).join('\n'));
 }
+
+/** The words of a text that a visitor reads: citation markers and the addresses of links do not count. */
+export function wordCount(text: string): number {
+  return text.replace(/\{cite:[^}]*\}/g, ' ').replace(/\]\([^)]*\)/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+}
+
+/**
+ * "[[place/meknes|Meknes]]" in a text of islam.museum: a link to the record of this museum (`here`: id there → address
+ * here), and the words alone where this museum has no such record. Without words, the slug is read as words.
+ */
+export const markLinks = (html: string, here: ReadonlyMap<string, string>): string => html.replace(/\[\[([a-z]+\/[a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, (_, id: string, words?: string) => {
+  const said = words ?? id.slice(id.indexOf('/') + 1).replace(/-/g, ' ');
+  return here.has(id) ? `<a href="${here.get(id)}">${said}</a>` : said;
+});
 
 /** The text without citation markers, for descriptions and search. */
 export function stripCites(text: string): string {

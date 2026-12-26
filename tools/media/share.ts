@@ -3,7 +3,8 @@
 //
 // A card is 1200 × 630 pixels, the shape that these places ask for. The whole picture stands in it, never cut and
 // never enlarged, on the night ground of the museum. It is made from the largest derivative up to 1,000 pixels wide.
-// A picture of human remains or of a prophet gets no card (`shareKey` in lib/published.ts).
+// A picture of human remains or of a prophet gets no card (`shareKey` in lib/published.ts), and neither does a picture
+// that nobody has looked at: its line in schema/media-review/ must say `ok` (decision D71).
 //
 //   node tools/media/share.ts <folder of packs> [<folder of packs> …]
 //
@@ -11,9 +12,9 @@
 // one long read, and 31,000 small files are not. A folder may hold old packs: only a pack of `packs.json` with the
 // same size is read.
 //
-// Output: `$MUSEUM_WORK/media/share/<base>.jpg` (never in git). A file that exists is not made again, so the run can be
-// stopped and started. Then: node tools/media/pack.ts --family share
-import { existsSync, mkdirSync, openSync, readSync, renameSync, statSync } from 'node:fs';
+// Output: `$MUSEUM_WORK/media/share/<base>.jpg` (never in git). `media-work/share-from.jsonl` keeps the hash of the
+// picture that each card was made from: a card is made again when its picture has changed, and the run can be stopped and started. Then: node tools/media/pack.ts --family share
+import { appendFileSync, existsSync, mkdirSync, openSync, readFileSync, readSync, renameSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import sharp from 'sharp';
 import { allRecords } from '../ingest/lib/jsonl.ts';
@@ -21,7 +22,8 @@ import { WORK } from '../ingest/lib/paths.ts';
 // @ts-expect-error The tools of the deploy are plain JavaScript and have no types.
 import { readTarIndex } from '../deploy/lib/tar.mjs';
 import { readIndex } from './lib/pack-index.ts';
-import { shareKey } from './lib/published.ts';
+import { cardOf, cardStands } from './lib/published.ts';
+import { MediaReview } from '../ingest/lib/media-review.ts';
 import { fileKey } from './lib/widths.ts';
 
 const CARD = { width: 1200, height: 630 } as const;
@@ -40,40 +42,53 @@ if (!folders.length || folders.some((f) => f.startsWith('-') || !existsSync(f)))
 sharp.concurrency(1);
 sharp.cache(false);
 
-/** The derivative that each card is made from → the file of the card. */
+/** The card → the hash of the derivative that it was made from. The last line of a card counts. */
+const FROM = join(WORK, 'media-work', 'share-from.jsonl');
+const madeFrom = new Map<string, string>();
+if (existsSync(FROM)) for (const line of readFileSync(FROM, 'utf8').split('\n')) if (line) { const c = JSON.parse(line) as { k: string; h: string }; madeFrom.set(c.k, c.h); }
+const index = readIndex();
+const hashNow = new Map(index.lines.map((f) => [f.k, f.h]));
+/** The derivative that each card is made from → the card. */
 const wanted = new Map<string, string>();
+const review = MediaReview.load();
+let unseen = 0;
 let there = 0;
 for (const rec of allRecords(['media'])) {
-  const key = shareKey(rec);
+  const key = cardOf(rec, review);
+  if (key === 'no line') { unseen++; continue; }
   if (!key) continue;
   const to = join(WORK, 'media', key);
-  if (existsSync(to) && statSync(to).size > 0) { there++; continue; }
   const widths = rec.file!.w;
-  wanted.set(fileKey(rec.file!.base, widths.filter((x) => x <= WIDEST).at(-1) ?? widths[0]!, rec.file!.fmt), to);
+  const picture = fileKey(rec.file!.base, widths.filter((x) => x <= WIDEST).at(-1) ?? widths[0]!, rec.file!.fmt);
+  if (cardStands(existsSync(to) && statSync(to).size > 0, madeFrom.get(key), hashNow.get(picture))) { there++; continue; }
+  wanted.set(picture, key);
 }
-type Job = { fd: number; offset: number; size: number; to: string };
+type Job = { fd: number; offset: number; size: number; key: string; from: string };
 const jobs: Job[] = [];
-for (const pack of readIndex().packs) {
+for (const pack of index.packs) {
   const file = folders.map((f) => join(f, pack.name)).find((f) => existsSync(f) && statSync(f).size === pack.bytes);
   if (!file) continue;
   const fd = openSync(file, 'r');
   for (const [name, m] of (await readTarIndex(file)) as Map<string, { offset: number; size: number }>) {
-    const to = wanted.get(name);
-    if (to) { jobs.push({ fd, ...m, to }); wanted.delete(name); }
+    const key = wanted.get(name);
+    if (key) { jobs.push({ fd, ...m, key, from: hashNow.get(name)! }); wanted.delete(name); }
   }
 }
+if (unseen) console.log(`no card, because no line "ok" of the review names the picture: ${unseen}`);
 console.log(`cards to make ${jobs.length}, there already ${there}, in no pack ${wanted.size}`);
 if (wanted.size) { console.error(`No pack in these folders holds ${[...wanted.keys()].slice(0, 3).join(', ')}.`); process.exitCode = 1; }
 let made = 0;
 let bytes = 0;
 let largest = 0;
 
-async function card(data: Buffer, to: string): Promise<void> {
+async function card(data: Buffer, { key, from }: Job): Promise<void> {
+  const to = join(WORK, 'media', key);
   const input = await sharp(data).resize({ ...CARD, fit: 'inside', withoutEnlargement: true }).png({ compressionLevel: 0 }).toBuffer();
   mkdirSync(dirname(to), { recursive: true });
   const { size } = await sharp({ create: { ...CARD, channels: 3, background: NIGHT } })
     .composite([{ input, gravity: 'centre' }]).jpeg(JPEG).toFile(`${to}.part`);
   renameSync(`${to}.part`, to);
+  appendFileSync(FROM, `${JSON.stringify({ k: key, h: from })}\n`);
   made++; bytes += size; largest = Math.max(largest, size);
   if (made % 5000 === 0) console.log(`${made} made`);
 }
@@ -90,7 +105,7 @@ for (let at = 0; at < jobs.length;) {
   if (readSync(fd, piece, 0, piece.length, offset) !== piece.length) throw new Error('a pack ends too early');
   const here = jobs.slice(at, end).reverse();
   await Promise.all(Array.from({ length: WORKERS }, async () => {
-    for (let job = here.pop(); job; job = here.pop()) await card(piece.subarray(job.offset - offset, job.offset - offset + job.size), job.to);
+    for (let job = here.pop(); job; job = here.pop()) await card(piece.subarray(job.offset - offset, job.offset - offset + job.size), job);
   }));
   at = end;
 }
