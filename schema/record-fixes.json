@@ -63,7 +63,8 @@
     {"wikidata": "Q766437", "label": "Rif War", "start": {"y": 1921, "p": "year"}, "end": {"y": 1926, "p": "year"},
      "src": {"id": "source/us-army-area-handbook-series", "loc": "pp. 77–78"}, "says": "When in 1921 the Spanish army sent an expeditionary force of nearly 20,000 men into the eastern Rif (p. 77); In 1926 he surrendered to the French (p. 78)"},
     {"wikidata": "Q689837", "label": "Spanish Sahara", "end": {"y": 1976, "p": "year"},
-     "src": {"id": "source/minurso-background", "loc": "p.1", "url": "https://minurso.unmissions.org/en/background", "at": "2026-12-26"}, "says": "administered as a colony of Spain until 1976"}
+     "src": {"id": "source/minurso-background", "loc": "p.1", "url": "https://minurso.unmissions.org/en/background", "at": "2026-12-26"}, "says": "administered as a colony of Spain until 1976"},
+    {"wikidata": "Q846913", "label": "Jebel Irhoud", "start": {"y": -315000, "p": "millennium"}, "src": {"id": "source/richter-2017-age-hominin-fossils-jebel", "loc": "p.1", "url": "https://web.archive.org/web/20170920043247/https://www.nature.com/nature/journal/v546/n7657/full/nature22335.html", "at": "2026-12-26", "note": "The weighted average age of the heated flint tools found with the remains is 315 thousand years, with 34 thousand more or less"}, "says": "artefacts and fossils at 315 ± 34 thousand years ago"}
   ],
   "care": [
     ["Q766437", "Rif War", "violence, famine", "The account tells of killings, of gas bombs, and of the famine of the last year of the war (docs/editorial/frames.md, frame 4)."],
