@@ -11,7 +11,7 @@ import { houseStyle } from './house-style.ts';
 import { guardLiving } from './living.ts';
 import { rankByHand } from './rank.ts';
 import { guardNames } from './names-guard.ts';
-import { DATA } from './paths.ts';
+import { DATA, WORK } from './paths.ts';
 import { plainLabel } from './plain-names.ts';
 import type { Rec } from './types.ts';
 
@@ -99,20 +99,21 @@ function uniqueNames(names: unknown[]): unknown[] {
   });
 }
 
-function clean(value: unknown): unknown {
-  if (Array.isArray(value)) return value.map(clean);
+/** `asIs`: only the form of the letters is set (NFC, no marks of direction, single spaces); no word is changed. */
+function clean(value: unknown, asIs = false): unknown {
+  if (Array.isArray(value)) return value.map((v) => clean(v, asIs));
   if (value && typeof value === 'object') {
     const out: Record<string, unknown> = {};
     for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
       if (v === undefined || v === null) continue;
       if (Array.isArray(v) && v.length === 0) continue;
-      if (k === 'names' && Array.isArray(v)) { out[k] = uniqueNames(v.map(clean)); continue; }
+      if (k === 'names' && Array.isArray(v)) { out[k] = uniqueNames(v.map((n) => clean(n, asIs))); continue; }
       if (typeof v === 'string') {
-        const n = VERBATIM_KEYS.has(k) ? v : TEXT_KEYS.has(k) ? tidyText(v) : tidy(v);
+        const n = VERBATIM_KEYS.has(k) ? v : TEXT_KEYS.has(k) && !asIs ? tidyText(v) : tidy(v);
         if (n !== '') out[k] = n;
         continue;
       }
-      out[k] = clean(v);
+      out[k] = clean(v, asIs);
     }
     return out;
   }
@@ -159,6 +160,13 @@ export function oneRowPerSource(rec: Record<string, unknown>): void {
 
 /** One record as one line: fixed key order, no empty values, NFC. The same record always gives the same bytes. */
 export function recordLine(rec: Rec): string {
+  // A record of islam.museum stands as that museum has it (decision D73): it gets the form of a line, and no rule
+  // that changes a word, a name or a date.
+  if (rec.own === 'im') {
+    const c = clean(rec, true) as Record<string, unknown>;
+    oneRowPerSource(c);
+    return inOrder(c);
+  }
   const c = clean(rec) as Record<string, unknown>;
   // The page writes a full stop and "See it at the source" after the note.
   if (Array.isArray(c.src)) for (const s of c.src as { note?: string; url?: string }[]) if (s.url && s.note) s.note = s.note.replace(/(?<!\.)\.$/, '');
@@ -178,6 +186,10 @@ export function recordLine(rec: Rec): string {
   guardEarlyYears(c);
   if (typeof c.desc === 'string') c.desc = c.desc.replace(/[\s,;:]+$/, '');
   if (typeof c.desc === 'string' && unfitDescription(String(c.id), c.desc)) delete c.desc;
+  return inOrder(c);
+}
+
+function inOrder(c: Record<string, unknown>): string {
   const out: Record<string, unknown> = {};
   for (const k of ORDER) if (k in c) out[k] = c[k];
   for (const k of Object.keys(c).sort()) if (!(k in out)) out[k] = c[k];
@@ -192,12 +204,48 @@ function fnv1a(s: string): number {
 
 const SHARD_BYTES = 6 * 1024 * 1024;
 
+/** The Wikidata id of each record that islam.museum owns here, with its class ("person Q336990"), to its id. */
+export function ownedByIm(recs: Iterable<Rec> = imRecords()): Map<string, string> {
+  const out = new Map<string, string>();
+  // A record that only looks like the same thing (`x.apart`) does not stand for the entity.
+  for (const r of recs) if (r.own === 'im' && r.ext?.wikidata && !r.x?.apart) out.set(`${r.id.slice(0, r.id.indexOf('/'))} ${r.ext.wikidata}`, r.id);
+  return out;
+}
+
+function* imRecords(): Generator<Rec> {
+  if (!existsSync(DATA)) return;
+  for (const cls of readdirSync(DATA).sort()) {
+    for (const f of readdirSync(join(DATA, cls)).sort()) if (/^im-\d\d\.jsonl$/.test(f)) yield* readJsonl<Rec>(join(DATA, cls, f));
+  }
+}
+
+/** Where a record waits that another tool made of a thing whose record islam.museum owns. */
+export const JOINS = join(WORK, 'im', 'joins');
+
+/**
+ * One thing has one record (decision D73). Where islam.museum owns the record of an entity, the record that another tool made of
+ * it does not go into `data/`: it goes into the work folder, and tools/ingest/islam-museum.ts takes from there what it adds.
+ */
+function withoutOwned(cls: string, source: string, recs: Rec[]): Rec[] {
+  if (source === 'im') return recs;
+  const owned = ownedByIm();
+  const theirs = (r: Rec) => r.own !== 'im' && r.ext?.wikidata !== undefined && owned.has(`${cls} ${r.ext.wikidata}`);
+  const waiting = recs.filter(theirs).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const file = join(JOINS, `${cls}-${source}.jsonl`);
+  if (!waiting.length) { rmSync(file, { force: true }); return recs; }
+  mkdirSync(JOINS, { recursive: true });
+  writeFileSync(file, waiting.map((r) => recordLine(r) + '\n').join(''));
+  console.log(`  ${waiting.length} record(s) of ${cls} are of islam.museum: they wait in ${file} for tools/ingest/islam-museum.ts`);
+  return recs.filter((r) => !theirs(r));
+}
+
 /**
  * Writes all records of one class from one source as shards `data/<class>/<source>-<nn>.jsonl`, sorted by id.
  * Shards of that source that are no longer needed are removed. Returns the number of records written.
  * A record that a join made the heir of a former id (schema/record-fixes.json) gets that id among its aliases.
  */
-export function writeShards(cls: string, source: string, recs: Rec[], shardsWanted?: number): number {
+export function writeShards(cls: string, source: string, all: Rec[], shardsWanted?: number): number {
+  const recs = withoutOwned(cls, source, all);
   const dir = join(DATA, cls);
   mkdirSync(dir, { recursive: true });
   const seen = new Set<string>();
