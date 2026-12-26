@@ -24,6 +24,7 @@ export function siteFiles() {
   return {
     'index.html': page('The museum of Morocco', '<p>Home.</p>'),
     '404.html': page('This address is not in the museum', '<p>Nothing is kept here.</p>'),
+    '410.html': page('This page has left the museum'),
     'place/agadir/index.html': page('Agadir', '<p>A city on the Souss plain.</p>'),
     'place/larache/index.html': page('Larache'),
     'person/ibn-battuta/index.html': page('Ibn Battuta'),
@@ -36,7 +37,7 @@ export function siteFiles() {
     'llms.txt': '# morocco.islam.museum\n\nA free, open museum of the whole history of Morocco.\n',
     'sitemap.xml': '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<sitemap><loc>https://morocco.islam.museum/sitemaps/pages-1.xml</loc></sitemap>\n</sitemapindex>\n',
     'sitemaps/pages-1.xml': '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://morocco.islam.museum/</loc></url>\n<url><loc>https://morocco.islam.museum/place/agadir/</loc></url>\n<url><loc>https://morocco.islam.museum/place/larache/</loc></url>\n<url><loc>https://morocco.islam.museum/person/ibn-battuta/</loc></url>\n<url><loc>https://morocco.islam.museum/story/the-road/</loc></url>\n</urlset>\n',
-    '_meta/redirects.json': '{"v":1,"map":{"/place/santa-cruz/":"/place/agadir/"}}\n',
+    '_meta/redirects.json': '{"v":1,"map":{"/place/santa-cruz/":"/place/agadir/"},"gone":["/source/no-heir/"]}\n',
     '_meta/build.json': '{"v":1,"pages":5}\n',
   };
 }

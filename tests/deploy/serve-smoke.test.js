@@ -126,6 +126,7 @@ test('the smoke test passes against the local server', async (t) => {
     '/ answers 200 with a page', 'X-Robots-Tag is "all"', 'pages carry an ETag', '/robots.txt allows every crawler', '/robots.txt names the sitemap',
     '/sitemap.xml answers 200 as XML and parses', '/llms.txt answers 200 as text and is not empty', 'an unknown address answers 404, not 200',
     '/person/ibn-battuta redirects (301) to /person/ibn-battuta/', 'the former address /place/santa-cruz/ redirects (301) to /place/agadir/',
+    'the address /source/no-heir/ of a record that left answers 410',
     '/media/met/1-960.avif answers 200 and is kept for a year', 'a range request for /media/met/1-960.avif answers 206 with the part',
     '/place/agadir/ is the page of this build', 'the preview card /share.jpg answers 200 as a JPEG', 'the IndexNow key file answers with the key', 'the home page contains "The museum of Morocco"',
   ]) assert.ok(text.includes(`ok    ${name}`), `missing check: ${name}\n${text}`);
