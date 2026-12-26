@@ -55,9 +55,9 @@ export function parseArgs(argv: readonly string[]): Args {
 
 const strings = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
 
-/** A Creative Commons licence asks for the name of the author, and the file page names none. */
+/** A Creative Commons licence, and the Licence Ouverte, asks for the name of the author, and the file page names none. */
 const NO_AUTHOR = 'the licence asks for the name of the author, and the file page names none';
-const nameMissing = (lic: string | undefined, author: string | undefined): boolean => /^cc-by/.test(lic ?? '') && (!author || authorUnknown(author));
+const nameMissing = (lic: string | undefined, author: string | undefined): boolean => /^(?:cc-by|open-attribution)/.test(lic ?? '') && (!author || authorUnknown(author));
 
 /**
  * Why the linker gives this media record to nobody, or nothing. `mayGoUp` is the rule of the upload (hidden, licence, list of looks): a

@@ -118,7 +118,8 @@ one line for a record. The folder is there as soon as there is one link. The sit
   `schema/commons-places.json` (`cat` or `file`, `id`, `read`: who read it, `at`: the day) gives it to one record.
 - One file stands on one record. A second tie is refused, also when the first record names the picture in its own `img`.
 - A record without a page of its own (the floor) gets no link.
-- A picture enters only when the upload rule lets its files go up. A `cc-by` or `cc-by-sa` picture without a named author is left out.
+- A picture enters only when the upload rule lets its files go up. A `cc-by`, `cc-by-sa` or `open-attribution` picture
+  without a named author is left out.
 - **A person who may be living** (no death date, and a birth after 1900 or unknown) gets no picture, by hand neither, until the line of
   the picture in `schema/media-review/commons.json` has `living`: `{"id": the person, "by": who judged, "at": the day, "says": what the
   picture is and why it may be shown}`. The reviewer finds the mark `living` in two files: on a picture in
@@ -128,10 +129,12 @@ one line for a record. The folder is there as soon as there is one link. The sit
 - **The picture statement (P18) of such a person** needs that line wherever it is proposed: on a place, a monument or an event too, by a
   category, a set or by hand, under any of its names and as another upload of the same bytes. In the report the picture itself has the
   mark `living` with the ids of the persons. The check `licences` asks the same of every record, for the statements that stand in `x.p18`.
+  The mark follows only the P18 of a person who has a record; every other picture of a person is the reviewer's to judge.
 - A file whose page or manifest line names a closed holder (`holders` in `schema/closed-sites.json`) gets no record and no link.
   Entities of HTML and codes of an address are decoded before the names and hosts are looked for, however often they were escaped.
 - Three statements speak of the licence of a file: its name on the file page, its address there (`license_url`) and the manifest line.
-  The address is read by an exact table (`addressLicence` in `tools/ingest/lib/licence.ts`); an address that the table does not know is
+  The address is read by an exact table (`addressLicence` in `tools/ingest/lib/licence.ts`) of Creative Commons, its two marks of the
+  public domain and the Licence Ouverte (`open-attribution`); an address that the table does not know is
   not open. When one statement is not open, or two of them name different licences (two open ones too), the file is refused and listed
   with every statement. The check `imports` reads the address on the record again.
 - A map is linked by hand only. A flag or a coat of arms is no first picture of a place or a state. A picture of human remains

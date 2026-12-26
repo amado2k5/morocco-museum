@@ -40,8 +40,8 @@ const cases: [string, string, boolean][] = [
   ['Free to read; no copying without the prior written permission of the library', 'read-only', false],
   ['CC BY-NC-SA 4.0', 'nc', false],
   ['CC BY-NC-ND', 'nc', false],
-  ['Licence Ouverte 1.0', 'cc-by', true],
-  ['Licence Ouverte / Open Licence', 'cc-by', true],
+  ['Licence Ouverte 1.0', 'open-attribution', true],
+  ['Licence Ouverte / Open Licence', 'open-attribution', true],
   ['Official document, read and cited', 'official-cite', false],
   ['Official page, read and cited', 'official-cite', false],
   ['Official text, read and cite only', 'read-only', false],
@@ -209,7 +209,7 @@ const leftOver: string[] = [
 const open: [string, string, string?][] = [
   ['domaine public', 'pd'], ['Domaine Public', 'pd'], ['PUBLIC DOMAIN', 'pd'], ['«Domaine public»', 'pd'], ['Public Domain Mark 1.0', 'pd'], ['https://creativecommons.org/publicdomain/mark/1.0/', 'pd'],
   ['Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/)', 'pd'], ['https://creativecommons.org/publicdomain/zero/1.0/', 'cc0', '1.0'], ['CC0', 'cc0', '1.0'],
-  ['CC0 1.0 Universal (CC0 1.0) Public Domain Dedication', 'cc0', '1.0'], ['Licence Ouverte', 'cc-by'], ['Licence Ouverte / Open Licence version 2.0 (Etalab)', 'cc-by'],
+  ['CC0 1.0 Universal (CC0 1.0) Public Domain Dedication', 'cc0', '1.0'], ['Licence Ouverte', 'open-attribution'], ['Licence Ouverte / Open Licence version 2.0 (Etalab)', 'open-attribution'],
   ['OGL v3.0', 'ogl', '3.0'], ['Open Government Licence v3.0', 'ogl', '3.0'], ['https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/', 'ogl', '3.0'],
   ['cC bY-sA 4.0', 'cc-by-sa', '4.0'], ['CC BY 4.0.', 'cc-by', '4.0'], ['CC-BY-4.0', 'cc-by', '4.0'],
   ['Licence: CC BY 4.0', 'cc-by', '4.0'], ['License : CC BY-SA 3.0 IGO', 'cc-by-sa', '3.0'], ['CC BY 2.5 es', 'cc-by', '2.5'], ['CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)', 'cc-by', '4.0'],
@@ -379,7 +379,7 @@ test('"Not in copyright" does not say where, so it opens nothing, and it is no r
 });
 
 test('the open licence of the French state keeps its own name', () => {
-  assert.deepEqual(normaliseLicence('Licence Ouverte 1.0 (Etalab)'), { cls: 'cc-by', name: 'Licence Ouverte 1.0', copy: true });
+  assert.deepEqual(normaliseLicence('Licence Ouverte 1.0 (Etalab)'), { cls: 'open-attribution', name: 'Licence Ouverte 1.0', copy: true });
   assert.equal(normaliseLicence('Licence Ouverte').name, 'Licence Ouverte');
   assert.equal(normaliseLicence('CC BY 4.0').name, undefined);
 });
@@ -429,4 +429,10 @@ test('the address of a licence is read by an exact table of paths and versions, 
   for (const a of ['', undefined, null, 4, {}, 'CC BY 4.0', `${cc}/licenses/by/`, `${cc}/licenses/by/5.0/`, `${cc}/licenses/by/2.1/`, `${cc}/licenses/by/4.0/fr/`, `${cc}/licenses/by/3.0/xx/`, `${cc}/licenses/sa/1.0/`, `${cc}/licenses/by-sa-nc/4.0/x`,
     `${cc}/licenses/by/4.0/by-nc/4.0`, `${cc}/licenses/by/4.0/../../by-nc/4.0/`, `${cc}/licenses/by/4.0?x=by-nc`, `${cc}/licenses/by/4.0#nc`, `${cc}/licenses/`, `${cc}/publicdomain/zero/2.0/`, `${cc}/publicdomain/mark/1.0/x`, `${cc}/licenses/publicdomain/`, `${cc}/x`,
     'https://creativecommons.org.example.net/licenses/by/4.0/', 'https://example.net/creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org@example.net/licenses/by/4.0/', `${cc}/licenses/by/4.0/ and more`, `see ${cc}/licenses/by/4.0/`, 'https://www.flickr.com/commons/usage/', 'ftp://creativecommons.org/licenses/by/4.0/', `${cc}/licenses/by/4\u200b.0/`]) assert.deepEqual(of(a), ['unknown', undefined, false], String(a));
+});
+
+test('the address of the open licence of the French state is the one that the file pages give, and no other of its host', () => {
+  assert.deepEqual(addressLicence('https://www.etalab.gouv.fr/licence-ouverte-open-licence'), { cls: 'open-attribution', name: 'Licence Ouverte', copy: true });
+  for (const a of ['https://www.etalab.gouv.fr/', 'https://www.etalab.gouv.fr/licence-ouverte-open-licence/x', 'https://www.etalab.gouv.fr/licence-ouverte-open-licence?v=2', 'https://etalab.gouv.fr.example.net/licence-ouverte-open-licence', 'https://www.etalab.gouv.fr/other-licence']) assert.equal(addressLicence(a).cls, 'unknown', a);
+  assert.equal(lineLicence({ license: 'Licence Ouverte', license_class: 'cc-by' }, classes).cls, 'open-attribution', 'the sentence decides where both ask for the credit');
 });

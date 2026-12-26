@@ -431,3 +431,15 @@ test('the address of the licence is a statement too: a file is refused when it i
   assert.ok('rec' in kept && kept.rec.x!.licence_url === `${CCA}by/4.0`);
   assert.equal(addressLicence(`${CCA}by/4.0`).cls, 'cc-by');
 });
+
+test('a file under the Licence Ouverte stands as open-attribution with its credit, and beside another address it is refused', () => {
+  const line = { license: 'Licence Ouverte', license_class: 'cc-by' }, address = 'https://www.etalab.gouv.fr/licence-ouverte-open-licence';
+  const made = both('Licence Ouverte', line, { license_url: address, artist: 'Maison du Test' });
+  assert.ok('rec' in made, why(made));
+  assert.deepEqual([made.rec.lic, made.rec.credit, made.rec.x!.licence_url], ['open-attribution', 'Maison du Test, Licence Ouverte, via Wikimedia Commons', address]);
+  const unnamed = both('Licence Ouverte', line, { license_url: address, artist: 'UnknownUnknown', credit: 'Fonds du Test' });
+  assert.ok('rec' in unnamed && unnamed.rec.credit === 'Unknown; credit: Fonds du Test, Licence Ouverte, via Wikimedia Commons', 'the licence asks for the credit');
+  assert.match(why(both('Licence Ouverte', line, { license_url: `${CCA}by/4.0` })), /do not agree; the file page says "Licence Ouverte" \(open-attribution\), its address ".*by\/4\.0" \(cc-by\) and the manifest line "Licence Ouverte" \(open-attribution\)$/);
+  assert.match(why(both('CC BY 4.0', { license: 'CC BY 4.0' }, { license_url: address })), /do not agree/);
+  assert.match(why(both('Licence Ouverte', line, { license_url: 'https://www.etalab.gouv.fr/other-licence' })), /\(unknown\)/);
+});
