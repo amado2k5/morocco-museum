@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  CENSUS_YEAR, foldArabic, foldLatin, joinUnit, km, nameAgrees, namesOf, nameWithin, olderCounts, osmUnits, populationIn,
+  CENSUS_YEAR, foldArabic, foldLatin, joinUnit, km, nameAgrees, namesOf, nameWithin, osmUnits, populationIn,
   populations, readsAs, seatNames, sumProblems, type Unit,
 } from '../tools/ingest/lib/census.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
@@ -80,13 +80,11 @@ test('the French name stands as the reading of the Arabic name only when the con
   assert.ok(!readsAs('', 'Fès') && !readsAs('فاس', ''));
 });
 
-test('a count is read with its year; an older count is kept only for a census year, and no round thousand', () => {
+test('a count is read with its year', () => {
   const e = entity('Q900020', 'A Town', 'مدينة', { counts: [[3215935, 2024], [4370000, 2016], [3359818, 2014], [2500000, 1982], [946815, 2004], [500, 2012]] });
   assert.equal(populationIn(e, CENSUS_YEAR), 3215935);
   assert.equal(populationIn(e, 1994), undefined);
   assert.deepEqual(populations(e).map((p) => p.year), [2024, 2016, 2014, 2012, 2004, 1982]);
-  // 2016 and 2012 are no census years; 1982 is one, and "2,500,000" is an estimate.
-  assert.deepEqual(olderCounts(e), [{ year: 2014, n: 3359818 }, { year: 2004, n: 946815 }]);
   // A count without a year is no count of a year.
   assert.equal(populationIn({ ...e, c: { P1082: [{ v: 10 }] } }, CENSUS_YEAR), undefined);
 });
