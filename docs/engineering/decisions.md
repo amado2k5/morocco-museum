@@ -859,10 +859,12 @@ yet full is a point of `npm run check:launch`, by name.
 5. **Two builds (T17).** The check `deterministic`, the last of `npm run check`, builds the site once more in another time zone and
    compares every byte with `dist/`; it also refuses a clock and chance in the code of the generator. `npm run check:deterministic`
    builds twice, compares the files of `derived/` too and says where two files part. It is a step of `validate`.
-6. **People without a date of death.** There is no number of them to reach (this replaces a floor of D47). Each has a
+6. **People without a date of death.** The launch asks for the number of D47 (800 who may be living), and beside it
+   for a source of each: every person without a date of death has a
    source whose `kind` is an official text (`document`, `official-journal`, `treaty-collection`) or an academic study
    (`book`, `journal`, `article`, `thesis`, `encyclopedia`).
-7. **First words.** A list of its own is asked for a word with which the names of 100 records or more begin.
+7. **First words.** The five words of D47 (`oulad`, `ait`, `sidi`, `douar`, `ksar`) each need a list of its own at the launch, however few records
+   there are today. A list is asked too for every other word with which the names of 100 records or more begin.
 8. **`MIN_NODES`** of the sync workflow is 80 percent of the measured nodes, rounded down to a thousand, and never
    below 1,000. `npm run graph:min-nodes` prints it, and the launch check compares the two.
 9. **The Turns.** Since 1956 no Turn marks a land or a place of Western Sahara in any way: not as reached, in whole or in part,
@@ -906,6 +908,7 @@ yet full is a point of `npm run check:launch`, by name.
     - `deterministic` (b): it is a check of `npm run check`, and the code of the generator reads no clock and no chance.
     - `check:launch` (a): a scan is seen by volume, with a day and words, and the picture of a door must be one that may be shown.
     - `check:launch` (b): every source that lists volumes is a scan, whichever tool made it.
+    - `check:launch` (b): 800 people who may be living, and a list for each of the five first words of D47.
 
 Set aside: a floor that `npm run check` asks of a chapter, because no first commit could pass it; `has` typed by the
 writer, because a typed figure is wrong after the next edit; the two derived files in git, because every commit would

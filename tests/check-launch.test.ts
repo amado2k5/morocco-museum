@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { DEPLOY_FAMILIES, DEPLOY_MEDIA, DOOR_EXAMPLES, filledPoints, filledToday, storyKinds, launchNotes, resolutionPoints, shelfNumbers, unseenScans, barePeople, doorPictures, LIST_DAYS, STANDING, type Standing, type Filled, MEDIA_ENDINGS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
+import { DEPLOY_FAMILIES, DEPLOY_MEDIA, FIRST_WORD_LISTS, DOOR_EXAMPLES, filledPoints, filledToday, storyKinds, launchNotes, resolutionPoints, shelfNumbers, unseenScans, barePeople, doorPictures, LIST_DAYS, STANDING, type Standing, type Filled, MEDIA_ENDINGS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
 import { minNodesFor, WORKFLOW } from '../tools/graph/min-nodes.ts';
 import type { R } from '../site/lib/store.ts';
 import { GROUP_FROM } from '../site/templates/arabic.ts';
@@ -99,20 +99,22 @@ test('the built site is asked only when a folder is given', () => {
   assert.match(missing[0]!.message, /not built/);
 });
 
-test('too few rulers and no state of today are each a point; no number of living people is asked for', () => {
-  const about = (points: { file: string; message: string }[]) => points.filter((p) => /rulers have a ruler after them|who may be living|no state of today/.test(p.message));
-  const empty = about(launchPoints(null, () => true, () => true, { rulerSteps: 0, today: false, pictures: 0, leads: 0, media: new Set(), families: new Set<string>() }));
-  assert.equal(empty.length, 2);
+test('too few rulers and living people, no state of today and a missing word list are each a point', () => {
+  const about = (points: { file: string; message: string }[]) => points.filter((p) => /rulers have a ruler after them|who may be living|no state of today|no list of its own for the names/.test(p.message));
+  const empty = about(launchPoints(null, () => true, () => true, { rulerSteps: 0, living: 0, today: false, words: new Set(), pictures: 0, leads: 0, media: new Set(), families: new Set<string>() }));
+  assert.equal(empty.length, 3 + FIRST_WORD_LISTS.length);
   assert.ok(empty.some((p) => p.message === `0 rulers have a ruler after them on the page of the rulers; the floor is ${PEOPLE_FLOORS.rulerSteps}`));
   assert.ok(empty.some((p) => p.message.includes(`Wikidata ${STATE_OF_TODAY}`)));
   // At the floor, with the state, nothing of this is open; one under a floor is a point again.
-  const full = { rulerSteps: PEOPLE_FLOORS.rulerSteps, today: true, pictures: 0, leads: 0, media: new Set(Object.keys(DEPLOY_MEDIA)), families: new Set(Object.keys(DEPLOY_FAMILIES)) };
+  const full = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(DEPLOY_MEDIA)), families: new Set(Object.keys(DEPLOY_FAMILIES)) };
   assert.deepEqual(about(launchPoints(null, () => true, () => true, full)), []);
   assert.equal(about(launchPoints(null, () => true, () => true, { ...full, rulerSteps: PEOPLE_FLOORS.rulerSteps - 1 })).length, 1);
+  assert.equal(about(launchPoints(null, () => true, () => true, { ...full, living: PEOPLE_FLOORS.living - 1 })).length, 1);
+  assert.equal(about(launchPoints(null, () => true, () => true, { ...full, words: new Set(FIRST_WORD_LISTS.slice(1)) })).length, 1);
   // The museum itself is counted from its records, and the count is what the check reports.
   const now = fullness();
   assert.equal(about(launchPoints(null)).length,
-    Number(now.rulerSteps < PEOPLE_FLOORS.rulerSteps) + Number(!now.today));
+    Number(now.rulerSteps < PEOPLE_FLOORS.rulerSteps) + Number(now.living < PEOPLE_FLOORS.living) + Number(!now.today) + FIRST_WORD_LISTS.filter((w) => !now.words.has(w)).length);
 });
 
 test('a museum without the list of its tile archives, or without the word of the smoke test in its texts, is not ready', async () => {
@@ -144,7 +146,7 @@ test('the media: a kind that a deploy asks for and the index does not list, and 
   assert.deepEqual(DEPLOY_MEDIA, {}, 'the museum holds pictures only (decision D71)');
   // The rule itself, for a museum that has all three kinds and a family of their stills.
   const asks = { media: MEDIA_ENDINGS, families: { av: 'the stills', ...DEPLOY_FAMILIES } };
-  const whole = { rulerSteps: PEOPLE_FLOORS.rulerSteps, today: true, pictures: 0, leads: 0, media: new Set(Object.keys(MEDIA_ENDINGS)), families: new Set(Object.keys(asks.families)) };
+  const whole = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(MEDIA_ENDINGS)), families: new Set(Object.keys(asks.families)) };
   const media = (points: { file: string; message: string }[]) => points.filter((p) => p.file === MEDIA_PACKS).map((p) => p.message);
   assert.deepEqual(media(launchPoints(null, () => true, () => true, whole, asks)), []);
   assert.deepEqual(media(launchPoints(null, () => true, () => true, { ...whole, media: new Set() })), [], 'a kind that the museum does not hold is no point');
@@ -213,14 +215,14 @@ test('a story is counted by its text, with or without a record, and once', () =>
   assert.ok(!launchPoints(null).some((p) => /no record of the class "story"|^0 stories/.test(p.message)));
 });
 
-test('a list of a first word is asked for only when the records of a hundred places or more begin with it', () => {
-  const words = [{ slug: 'oulad', places: GROUP_FROM, list: false }, { slug: 'ait', places: GROUP_FROM - 1, list: false }, { slug: 'douar', places: 0, list: false }];
+test('beyond the five words of D47, a list of a first word is asked for only when the records of a hundred places or more begin with it', () => {
+  const words = [{ slug: 'oulad', places: GROUP_FROM, list: false }, { slug: 'beni', places: GROUP_FROM - 1, list: false }, { slug: 'souk', places: 0, list: false }, { slug: 'ait', places: 3, list: false }];
   assert.equal(GROUP_FROM, 100);
   const points = said({ words });
   assert.equal(points.length, 1);
   assert.match(points[0]!, /for the 100 places whose name begins with "oulad"/);
   // The words that no list is asked for are named.
-  assert.match(launchNotes({ ...FULL, words }).join('\n'), /no list is asked: ait 99, douar 0/);
+  assert.match(launchNotes({ ...FULL, words }).join('\n'), /no list is asked: beni 99, souk 0$/m);
   assert.match(launchNotes({ ...FULL, bare: ['person/x'] })[0]!, /without a date of death: 3, 2 of them/);
 });
 
