@@ -12,7 +12,7 @@ import { accountSection, Notes } from '../lib/prose.ts';
 import { byName, byTime, type Land, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
-import { openQuestion, landTiles, tileMap, turns, turnTiles, type TurnMark } from '../lib/turns.ts';
+import { openQuestion, landTiles, silentLands, tileMap, turns, turnTiles, type TurnMark } from '../lib/turns.ts';
 import { cards, countHead, crumbs, link, openingFigure, hasThumb } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
@@ -95,8 +95,9 @@ export function turnsStrip(store: Store, opts: { land?: string } = {}): Raw {
   const item = (c: Store['chapters'][number]) => {
     const { opts: tiles, drawn } = turnTiles(store, c.id);
     const href = opts.land ? `/at/${slugOf(opts.land)}/${slugOf(c.id)}/` : `/${c.id}/`;
-    // A map that is not drawn is no picture of anything: the words under it say so, and a screen reader hears only them.
-    return h`<li><a href="${href}">${tileMap(store, drawn ? tiles : { ...tiles, decor: true })}<span class="tn">${c.n}</span> <span class="tt">${c.label}</span> <span class="ty">${cap(chapterYears(c))}</span>${
+    // A map that is not drawn is no picture of anything: the words under it say so, and a screen reader hears only them;
+    // a chapter with a land that the map does not mark says that too.
+    return h`<li><a href="${href}">${tileMap(store, drawn ? tiles : { ...tiles, decor: !tiles.silent?.size })}<span class="tn">${c.n}</span> <span class="tt">${c.label}</span> <span class="ty">${cap(chapterYears(c))}</span>${
       drawn ? '' : h` <span class="tu">${t('turns.undrawn')}</span>`}</a></li>`;
   };
   const drawnCount = store.chapters.filter((c) => turnTiles(store, c.id).drawn).length;
@@ -120,7 +121,8 @@ function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): 
   const title = turnTitle(c);
   // The status of Western Sahara is an open question since 1956: the note says why the map is silent about it.
   const open = openQuestion(c) ? territoryNote(store, notes) : '';
-  if (!turn || !drawn) return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${title}</h2><div class="turn-cols">${map}<p>${t('turn.none')}</p></div>${open}</section>`;
+  const quiet = open ? h`<p class="tally-note">${t('turns.silent', [...silentLands(store, c)].map((id) => landName(store.lands.find((l) => l.id === id)!)).join(', '))}</p>` : '';
+  if (!turn || !drawn) return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${title}</h2><div class="turn-cols">${map}<p>${t('turn.none')}</p></div>${quiet}${open}</section>`;
   const name = (m: TurnMark): Raw | string => {
     const place = m.place ? store.byId.get(m.place) : undefined;
     const land = store.lands.find((l) => l.id === (m.land ?? place?.land));
@@ -133,7 +135,7 @@ function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): 
     who.length ? h`<div><dt>${t('turn.who')}</dt><dd>${who.map((x, i) => h`${i ? ', ' : ''}${link(x)}`)}</dd></div>` : ''}${
     row('sites', turn.sites)}${row('rose', turn.rose)}${row('sat', turn.sat)}${row('reached', turn.reached)}${row('partly', turn.partly)}${
     turn.beyond?.length ? h`<div><dt>${t('turn.beyond')}</dt><dd>${turn.beyond.map((b, i) => h`${i ? ' ' : ''}${b.text}${notes.mark(b.s)}`)}</dd></div>` : ''}</dl></div>
-<p class="tally-note">${t('turn.note')}</p>${open}</section>`;
+<p class="tally-note">${t('turn.note')}</p>${quiet}${open}</section>`;
 }
 
 export function axisPages(store: Store, out: Out): number {
