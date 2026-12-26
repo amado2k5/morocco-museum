@@ -1,9 +1,9 @@
 // The repairs of single records (schema/record-fixes.json) and the rules of dates that go with them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { betterLine, fixesFile, formerTable, leftOutReader, textReader, withFormer } from '../tools/ingest/lib/fixes.ts';
+import { betterLine, fixesFile, formerTable, leftOutReader, textReader, withCare, withFormer } from '../tools/ingest/lib/fixes.ts';
 import { activeText, CHAPTERS, chaptersOfSpan, signIsMissing, twoParents } from '../tools/ingest/lib/chronology.ts';
-import type { Rel } from '../tools/ingest/lib/types.ts';
+import type { Rec, Rel } from '../tools/ingest/lib/types.ts';
 
 test('a statement that the table names is left out, and a row that finds nothing stops the run', () => {
   const rows = [['Q1', 'A book', 'P577', '+1372-00-00', 'why'], ['Q2', 'An old tomb', 'P625', '28.76662,29.23208', 'why'], ['Q3', 'A sultan', 'P27', 'Q90000001', 'why']];
@@ -20,6 +20,16 @@ test('a statement that the table names is left out, and a row that finds nothing
   assert.deepEqual(c.c, { P27: ['Q90000002'] });
   assert.doesNotThrow(() => reader.done());
   assert.throws(() => leftOutReader(rows).apply({ q: 'Q1', en: 'Another label', c: {} }), /expects the label/);
+});
+
+test('a row of the care notice gives its kinds to a record of any class, beside the flags and values that it has', () => {
+  const rec = { id: 'place/tarn', kind: 'town', label: 'Tarn', flags: ['rough-position'], x: { prov: 'Q1' } } as unknown as Rec;
+  const got = withCare(rec, ['Q2', 'Tarn', 'violence, famine', 'why']);
+  assert.deepEqual([got.flags, got.x], [['rough-position', 'care'], { prov: 'Q1', care: ['violence', 'famine'] }]);
+  assert.deepEqual(withCare(got, ['Q2', 'Tarn', 'famine', 'why']), got, 'a kind stands once');
+  assert.equal(withCare(rec, undefined), rec);
+  assert.equal(withCare(rec, ['Q2', 'Tarn', 'famine', 'why', 'group/tarn']), rec, 'the row is for the other record of the entity');
+  assert.deepEqual(withCare(rec, ['Q2', 'Tarn', 'famine', 'why', 'place/tarn']).x?.care, ['famine']);
 });
 
 test('words of islam.museum are changed, and words that no text has stop the run', () => {

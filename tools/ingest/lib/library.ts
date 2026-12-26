@@ -1273,11 +1273,11 @@ function statementYears(statement: string): Years | undefined {
 
 /**
  * The last year in which the print can lie, by what the material states. Undefined when the material leaves it
- * open: no year, a year with a question mark, or a span without its end. The licence rule reads this year.
+ * open: no year, a year with a question mark, or a span without its end. Of a range the later year, in whatever order they stand. The licence rule reads this year.
  */
 export function latestYear(y: Years): number | undefined {
   if (y.open) return undefined;
-  if (y.yearEnd !== undefined) return y.endCirca ? undefined : y.endOr ?? y.yearEnd;
+  if (y.yearEnd !== undefined) return y.endCirca ? undefined : Math.max(y.endOr ?? y.yearEnd, y.or ?? y.year ?? y.yearEnd);
   if (y.year === undefined || y.circa) return undefined;
   return y.or ?? y.year;
 }

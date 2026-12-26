@@ -65,7 +65,11 @@ export type Rec = {
   imp?: 1 | 2 | 3;
   flags?: string[];
   aliases?: string[];
-  /** Free extra fields that a class needs (for example the key of a province). */
+  /**
+   * Free extra fields that a class needs (for example the key of a province). Two speak of the line `desc`: `ds`, the index in
+   * `src` of the source that it is copied from, and `dh`, the SHA-256 of the trimmed English description of the entity of
+   * Wikidata that the record is made from (lib/description-hash.ts): the line must not be that text.
+   */
   x?: Record<string, unknown>;
 };
 
