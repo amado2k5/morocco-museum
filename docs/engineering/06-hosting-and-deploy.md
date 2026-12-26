@@ -160,6 +160,8 @@ The kinds of a site file are `page` (`.html`), `font` (`assets/fonts/`), `asset`
 Other answers of `handler.js`:
 
 - **A method other than GET or HEAD**: 405 with `allow: GET, HEAD`. The bucket is not read.
+- **An address that is gone** (the list `gone` in `schema/former.json`, written into `_meta/redirects.json`): the built page
+  `410.html` with status 410 and `no-store`, and never a redirect (decision D75).
 - **A missing address**: the built page `morocco/site/404.html` with status 404 and `no-store`. Without that page,
   the text `Not found`.
 - **A former address**: a path of the site that has no object is looked up in the redirect table. A hit is a 301.
