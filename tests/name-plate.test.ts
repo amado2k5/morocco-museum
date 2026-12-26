@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { LONGEST_LINE, longestPlates, plateNames, signs } from '../site/lib/plate.ts';
+import { lengthClass, LONGEST_LINE, LONGEST_NAME, longestPlates, plateNames, signs } from '../site/lib/plate.ts';
 import { load } from '../site/lib/store.ts';
 import { recordPage } from '../site/templates/record.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
@@ -53,9 +53,25 @@ test('on a phone each name of a plate has a line of its own, and a long name kee
     const r = [...store.byId.values()].find((x) => x.url === url)!;
     const { ar, tf } = plateNames(r);
     const plate = /<p class="plate">.*?<\/p>/s.exec(recordPage(store, r).html)![0];
-    const names = [...plate.matchAll(/<span class="plate-name plate-(ar|tf)( long)?">/g)].map((m) => [m[1], Boolean(m[2])]);
+    const names = [...plate.matchAll(/<span class="plate-name plate-(ar|tf)( long| title lines-\d)?">/g)].map((m) => [m[1], Boolean(m[2])]);
     assert.deepEqual(names, [...(ar ? [['ar', signs(ar.t) > LONGEST_LINE.ar]] : []), ...(tf ? [['tf', signs(tf.t) > LONGEST_LINE.tf]] : [])], 'Arabic first, then Tifinagh, each with its class');
     long += names.filter(([, l]) => l).length;
   }
   assert.ok(long >= 2, 'the longest names are long');
+});
+
+test('the browser check measures the plates of the sources too, and a title keeps the lines that it needs', () => {
+  const store = load();
+  const css = readFileSync(join(ROOT, 'site/styles/record.css'), 'utf8');
+  const measured = longestPlates(store);
+  const titles = store.byClass.get('source')!.filter((r) => !r.below).map((r) => ({ r, t: plateNames(r).ar?.t ?? '' })).filter((x) => signs(x.t) > LONGEST_NAME).sort((a, b) => signs(b.t) - signs(a.t));
+  assert.ok(titles.length > 100);
+  assert.equal(measured.filter((u) => u.startsWith('/source/')).length, 4);
+  assert.ok(measured.includes(titles[0]!.r.url));
+  for (const { r, t } of titles) {
+    const lines = Number(/^title lines-(\d)$/.exec(lengthClass('ar', t))![1]);
+    assert.ok(lines * 36 >= signs(t), `${r.id}: ${lines} lines for ${signs(t)} signs`);
+    assert.ok(css.includes(`.lines-${lines} { --lines: ${lines}; }`), r.id);
+  }
+  assert.match(css, /\.plate-ar\.title \{[^}]*min-block-size: calc\(var\(--lines\)/);
 });

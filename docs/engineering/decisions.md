@@ -975,8 +975,9 @@ work orders that follow fill pages and change no template. `18-page-types-built.
 1. **A part without a record is left out.** No page prints an empty part or "coming soon". Where no record exists yet, the part
    is tested on a fixture, and the list says so.
 2. **The name plate** of a record is final: the English name, the names in other scripts, the kind and the time. A long name takes a smaller
-   size by its length, set at build time. A source title in Arabic of more than about forty signs can take more than two lines, and
-   a short name beside a long one leaves an empty line. Both are accepted.
+   size by its length, set at build time. A source title in Arabic of more than forty signs stands in the size of the text and
+   keeps the room of the lines that it needs with a wide font (`lengthClass` in `site/lib/plate.ts`), so the page does not move. An
+   empty line can stand under it; that is accepted.
 3. **Neighbours are towns and villages.** A region, a province or a prefecture is never a neighbour and has none: no source of the
    museum lists which units touch, and a distance between two centres would not say it.
 4. **A distance is "as the crow flies"** and is computed from two positions. A stop of a road without a position has no distance,
@@ -991,8 +992,11 @@ work orders that follow fill pages and change no template. `18-page-types-built.
    A date in thousands of years is printed with "about" or "c.", never as an exact year.
 9. **A chapter without one leading power** has its places on the tile map, under a heading of its own. "Traces" is a word of deep time.
 10. **"What to see" prints alone** only through its own address, `#see`. The rest of the page can still be printed.
+    The standing note of a place in Western Sahara is printed with the list.
 11. **The opening of a story has slides of its own,** cut by the build at the end of a paragraph. The number of slides is the same at every size.
 12. **The atlas has no filter by chapter** in the first version.
+13. **A vote is written by hand with its evidence.** A row of `derived/elections.json` has the id of its source, the place in it and the
+    source's own words. The check `sources` refuses a row without them, and the page prints the source beside the vote.
 
 Set aside: a row for "nothing here yet" in each part (it fills pages with the museum's own gaps); neighbours of a province by the
 distance of the centres (it would state a border that no source gives); an even scale for deep time; a show for a door with one or two pictures;

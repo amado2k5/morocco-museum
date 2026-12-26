@@ -15,9 +15,11 @@ import { axisPages, electionsSection } from '../site/templates/axes.ts';
 import { marksMap, runs, whereWords } from '../site/templates/locator.ts';
 import { hereByKind, kmWords, protectedSection, seeSection, sightsOf, thurayyaLine, villagesSection } from '../site/templates/place-parts.ts';
 import { recordPage } from '../site/templates/record.ts';
+import { electionProblems } from '../tools/check/records.ts';
 
 const store = load();
 const SRC = [{ id: 'source/hcp-census-2024', loc: 'trial' }];
+const VOTE = { date: '1960', vote: 'x', source: 'source/hcp-census-2024', loc: 'table 1', says: 'Trial words of the source.' };
 const at = (id: string) => store.byId.get(id)!;
 
 test('the neighbours of a place are the six nearest of its rank or higher, and never a wide unit', () => {
@@ -67,12 +69,12 @@ test('al-Thurayya joins a place to others, with links where there is a record; a
 });
 
 test('"Elections and referendums" stands on the two chapters since 1956 alone, each with the votes of its years', () => {
-  const file = { v: 1 as const, src: SRC, rows: [{ date: '2003-01-02', vote: 'Later trial vote', s: 0 }, { date: '1960-05', vote: 'Trial vote', s: 0 }] };
-  const one = String(electionsSection({ id: 'period/independence-hassan-ii' }, new Notes(), file));
-  assert.match(one, /<th scope="row">May 1960<\/th><td>Trial vote<sup/);
+  const file = { v: 1 as const, about: 'Trial', rows: [{ ...VOTE, date: '2003-01-02', vote: 'Later trial vote' }, { ...VOTE, date: '1960-05', vote: 'Trial vote' }] };
+  const one = String(electionsSection(store, { id: 'period/independence-hassan-ii' }, new Notes(), file));
+  assert.match(one, /<th scope="row">May 1960<\/th><td>Trial vote<\/td><td><a href="\/source\/hcp-census-2024\/">[^<]+<\/a>, table 1<sup/);
   assert.doesNotMatch(one, /Later/);
-  assert.match(String(electionsSection({ id: 'period/morocco-today' }, new Notes(), file)), /Later trial vote/);
-  assert.equal(String(electionsSection({ id: 'period/marinids' }, new Notes(), file)), '');
+  assert.match(String(electionsSection(store, { id: 'period/morocco-today' }, new Notes(), file)), /Later trial vote/);
+  assert.equal(String(electionsSection(store, { id: 'period/marinids' }, new Notes(), file)), '');
 });
 
 test('"What to see" lists each monument and site of a unit once, by chapter in the order of time, with one map', () => {
@@ -117,13 +119,22 @@ test('a list that does not keep its form stops the build, and each list of the m
     const write = (f: string, x: unknown) => writeFileSync(join(root, 'derived', f), JSON.stringify(x));
     write('villages/a.json', { v: 1, commune: 'place/a', src: SRC, rows: [{ name: 'A' }] });
     write('protected/a.json', { v: 1, src: SRC, rows: [{ ar: 'x', kind: 'open', act: 'y', date: '1950' }] });
-    write('elections.json', { v: 1, src: SRC, rows: [{ date: 'soon', vote: 'x', s: 0 }] });
+    write('elections.json', { v: 1, about: 'Trial', rows: [{ ...VOTE, date: 'soon' }] });
     assert.equal(villagesOf('place/a', root)!.rows.length, 1);
     assert.equal(villagesOf('place/b', root), undefined);
     assert.throws(() => protectedOf('place/a', root), /"open" is not a kind of protection/);
     assert.throws(() => elections(root), /"soon" is not a date/);
-    write('elections.json', { v: 1, src: SRC, rows: [{ date: '1960', vote: 'x', s: 4 }] });
-    assert.throws(() => elections(root), /its source is not in "src"/);
+    for (const [field, message] of [['source', /needs its source/], ['loc', /needs the place in its source/], ['says', /needs the words of its source/]] as const) {
+      write('elections.json', { v: 1, about: 'Trial', rows: [{ ...VOTE, [field]: ' ' }] });
+      assert.throws(() => elections(root), message);
+      assert.match(electionProblems(root, new Set([VOTE.source])).map((p) => p.message).join(), message, 'the check `sources` says it too');
+    }
+    write('elections.json', { v: 1, about: 'Trial', rows: [VOTE] });
+    assert.equal(elections(root)!.rows.length, 1);
+    assert.deepEqual(electionProblems(root, new Set([VOTE.source])), []);
+    assert.match(electionProblems(root, new Set())[0]!.message, /source\/hcp-census-2024 does not exist/);
+    write('elections.json', { v: 1, rows: [VOTE] });
+    assert.throws(() => elections(root), /"about"/);
   } finally { rmSync(root, { recursive: true }); }
   for (const folder of ['villages', 'protected'] as const) for (const id of listedPlaces(folder)) assert.ok(store.byId.has(id), id);
 });

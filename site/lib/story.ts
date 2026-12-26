@@ -156,7 +156,8 @@ export function parseStory(text: string, file: string, slug: string): Story {
     if (story.kind === WALK) {
       if (!p.place) throw new Error(`${file}: the stop "${p.title}" of a walk needs its place in the first line under its heading ("at: place/…")`);
       const paras = p.text.split(/\n\s*\n/);
-      if (/\?["”’]?\s*$/.test(paras.at(-1)!)) { p.ask = paras.pop()!.trim(); p.text = paras.join('\n\n').trim(); }
+      // A citation may follow the question mark; it stays with the question.
+      if (/\?["”’]?\s*$/.test(paras.at(-1)!.replace(/(?:\s*\{cite:[^{}]*\})+\s*$/, ''))) { p.ask = paras.pop()!.trim(); p.text = paras.join('\n\n').trim(); }
     }
     if (p.views.length === 1) throw new Error(`${file}: the part "${p.title}" has one view; a matter that is told in more than one way needs at least two`);
     if (!p.text && !p.views.length && !p.ask) throw new Error(`${file}: the part "${p.title}" has no text`);

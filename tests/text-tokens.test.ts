@@ -62,3 +62,9 @@ test('the drawing for the door on islam.museum has three tones of the tokens on 
   assert.doesNotMatch(svg, /<text|<title|<desc|stroke|<image|href|<style|class=/);
   assert.match(svg, /aria-hidden="true"/);
 });
+
+test('a fact with its number and its day, but without a source of the record, stops the build', () => {
+  const fact = { k: 'population', v: 5, at: '2024' };
+  assert.equal(fillFacts('{{fact:population}}', 'x.md', { id: 'place/x', src: [{ id: 'source/a' }], facts: [{ ...fact, s: 0 }] }), '5 (2024){cite:a}');
+  for (const f of [fact, { ...fact, s: 3 }]) assert.throws(() => fillFacts('{{fact:population}}', 'x.md', { id: 'place/x', src: [{ id: 'source/a' }], facts: [f] }), /has no "population" with its day and its source/);
+});

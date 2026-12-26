@@ -144,13 +144,18 @@ export function turnSection(store: Store, c: Store['chapters'][number], notes: N
 
 /** The chapters whose page has the table of the votes: those since 1956. */
 const VOTING = ['period/independence-hassan-ii', 'period/morocco-today'];
-/** The part "Elections and referendums" of a chapter: the votes of the whole country in its years, each with its source. */
-export function electionsSection(c: Pick<Store['chapters'][number], 'id'>, notes: Notes, file: Elections | undefined = VOTING.includes(c.id) ? elections() : undefined): Raw | '' {
+/** The part "Elections and referendums" of a chapter: the votes of the whole country in its years, each with its source beside it. */
+export function electionsSection(store: Pick<Store, 'byId'>, c: Pick<Store['chapters'][number], 'id'>, notes: Notes, file: Elections | undefined = VOTING.includes(c.id) ? elections() : undefined): Raw | '' {
   if (!VOTING.includes(c.id)) return '';
   const rows = (file?.rows ?? []).filter((x) => chapterForDate(listDay(x.date))?.id === c.id).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   if (!rows.length) return '';
+  const from = (x: (typeof rows)[number]): Raw => {
+    const s = store.byId.get(x.source);
+    if (!s) throw new Error(`derived/elections.json: the source ${x.source} does not exist`);
+    return h`${link(s)}, ${x.loc}${notes.mark({ id: x.source, loc: x.loc })}`;
+  };
   return h`<section class="group elections" aria-labelledby="h-elections">${countHead(2, t('elections.title'), rows.length, 'h-elections')}<p class="tally-note">${t('elections.note')}</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="${t('elections.title')}"><table class="rows"><thead><tr><th scope="col">${t('elections.date')}</th><th scope="col">${t('elections.vote')}</th></tr></thead><tbody>${rows.map((x) => h`<tr><th scope="row">${listDate(x.date)}</th><td>${x.vote}${notes.mark(file!.src[x.s]!)}</td></tr>`)}</tbody></table></div></section>`;
+<div class="table-wrap" tabindex="0" role="region" aria-label="${t('elections.title')}"><table class="rows"><thead><tr><th scope="col">${t('elections.date')}</th><th scope="col">${t('elections.vote')}</th><th scope="col">${t('elections.source')}</th></tr></thead><tbody>${rows.map((x) => h`<tr><th scope="row">${listDate(x.date)}</th><td>${x.vote}</td><td>${from(x)}</td></tr>`)}</tbody></table></div></section>`;
 }
 
 export function axisPages(store: Store, out: Out): number {
@@ -197,7 +202,7 @@ ${turn}
 <div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl></section>
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.lands')}</h2><p class="tally-note">${t('along.note')}</p><ul class="tally">${through}</ul></section></div></div>
 ${secs.html}
-${electionsSection(c, notes)}
+${electionsSection(store, c, notes)}
 ${rowsSection(store, c.id)}
 ${librarySection(store, c.id)}
 <nav class="compass" aria-label="${t('compass.label')}"><ul>${step('e', t('compass.earlier'), prev && `/${prev.id}/`, prev?.label, 'prev')}${step('l', t('compass.later'), next && `/${next.id}/`, next?.label, 'next')}</ul></nav>

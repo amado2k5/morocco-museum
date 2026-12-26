@@ -18,7 +18,7 @@ import { hasString, t } from '../lib/strings.ts';
 import { partsOf, type TextPage } from '../lib/texts.ts';
 import { cardsOf, type PageCards } from '../lib/views.ts';
 import { listWay } from '../lib/ways.ts';
-import { LONGEST_LINE, plateNames, signs } from '../lib/plate.ts';
+import { lengthClass, plateNames } from '../lib/plate.ts';
 import { citedName, fullName } from '../lib/titles.ts';
 import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
 import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, latinTag, link, notShownNotice, keptBy, picturesOf, rowsSection, years } from './parts.ts';
@@ -242,8 +242,8 @@ function namePlate(r: R, notes: Notes): Raw | '' {
   const mark = (n: { s?: number }) => (typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : '');
   const tfLatin = tf ? tf.tr ?? tifinaghToLatin(tf.t) : undefined;
   // On a phone the name has a line of its own and its Latin form stands below it. A name of many signs keeps two lines from
-  // the first paint, whatever font the device has (decision D74).
-  const form = (script: 'ar' | 'tf', n: { t: string; s?: number }, name: Raw, latin?: Raw) => h`<span class="plate-form"><span class="plate-name plate-${script}${signs(n.t) > LONGEST_LINE[script] ? ' long' : ''}">${name}${latin ? '' : mark(n)}</span>${
+  // the first paint, and the title of a book the lines that it needs, whatever font the device has (decision D74).
+  const form = (script: 'ar' | 'tf', n: { t: string; s?: number }, name: Raw, latin?: Raw) => h`<span class="plate-form"><span class="plate-name plate-${script}${lengthClass(script, n.t) ? ` ${lengthClass(script, n.t)}` : ''}">${name}${latin ? '' : mark(n)}</span>${
     latin ? h` <span class="plate-latin">${latin}${mark(n)}</span>` : ''}</span>`;
   return h`<p class="plate">${ar ? form('ar', ar, foreign(ar.t, 'ar'), ar.tr ? h`<span class="lg" lang="ar-Latn">${ar.tr}</span>` : undefined) : ''}${
     tf ? h` ${form('tf', tf, h`<bdi lang="${tf.lang}" dir="ltr">${tf.t}</bdi>`, tfLatin ? h`<span class="lg" lang="ber-Latn">${tfLatin}</span>` : undefined)}` : ''}${
