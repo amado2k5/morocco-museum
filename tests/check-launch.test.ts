@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { DEPLOY_FAMILIES, DEPLOY_MEDIA, DOOR_EXAMPLES, filledPoints, filledToday, launchNotes, missingResolutions, type Filled, MEDIA_ENDINGS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
+import { DEPLOY_FAMILIES, DEPLOY_MEDIA, DOOR_EXAMPLES, filledPoints, filledToday, storyKinds, launchNotes, missingResolutions, type Filled, MEDIA_ENDINGS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
 import { minNodesFor, WORKFLOW } from '../tools/graph/min-nodes.ts';
 import { GROUP_FROM } from '../site/templates/arabic.ts';
 import { PERSPECTIVES } from '../site/templates/territory.ts';
@@ -188,6 +188,18 @@ test('what a part of the museum lacks is a point with its name, its count and th
   assert.match(said({ unseen: ['source/a-book'] })[0]!, /title page of 1 of 2 scans .*source\/a-book/);
   assert.match(said({ resolutions: ['9999'] })[0]!, /lacks 1 resolution\(s\).*9999/);
   assert.match(said({ bare: ['person/x'] })[0]!, /^1 of 3 people without a date of death .*person\/x/);
+});
+
+test('a story is counted by its text, with or without a record, and once', () => {
+  const record = (slug: string, kind: string) => JSON.stringify({ id: `story/${slug}`, kind });
+  assert.equal(storyKinds([], []).size, 0);
+  assert.equal(storyKinds([{ slug: 'a', kind: 'long-view' }], []).size, 1, 'a text without a record');
+  assert.equal(storyKinds([{ slug: 'a', kind: 'long-view' }], [record('a', 'tour'), '']).size, 1, 'both are one story');
+  assert.deepEqual([...storyKinds([{ slug: 'a', kind: 'long-view' }], [record('b', 'tour')])], [['story/b', 'tour'], ['story/a', 'long-view']]);
+  // The museum: as many as there are texts, or more.
+  const texts = readdirSync(join(ROOT, 'content', 'en', 'story')).filter((f) => f.endsWith('.md')).length;
+  assert.ok(texts > 0 && count('story') >= texts);
+  assert.ok(!launchPoints(null).some((p) => /no record of the class "story"|^0 stories/.test(p.message)));
 });
 
 test('a list of a first word is asked for only when the records of a hundred places or more begin with it', () => {
