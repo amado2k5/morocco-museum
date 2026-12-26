@@ -491,11 +491,14 @@ test('two museums in one account never share a stored answer, even at the same r
   assert.notEqual(ours, theirs);
   // A name cannot write itself into the place of the environment or of the revision.
   assert.notEqual(cacheKey('a/production', 'r1', 'x', 'search', {}), cacheKey('a', 'production', 'r1', 'search', {}));
-  // The same database behind two Workers with two names: each keeps its own answers.
+  // Two Workers with two names, each with its own database at the same revision, and one cache: each keeps its own answers.
   const w = await world();
   await w.get('/search?q=sened');
+  const sister = new FakeNeo4j({ statements: S.STATEMENTS, lists: S });
+  await load(sister, fixture());
+  sister.meta.set('sync', { ...sister.meta.get('sync'), stamp: 'sister-museum' });
   const other = { ...w.env, MUSEUM: 'sister-museum' };
-  const again = await handleRequest(new Request(`${SITE}/search?q=sened`), other, {}, w.deps);
+  const again = await handleRequest(new Request(`${SITE}/search?q=sened`), other, {}, { ...w.deps, fetch: sister.fetch });
   assert.equal(again.headers.get('x-graph-cache'), 'miss');
   assert.equal((await w.get('/search?q=sened')).headers.get('x-graph-cache'), 'hit');
   assert.deepEqual([...w.cache.store.keys()].map((key) => new URL(key).pathname.split('/')[1]).sort(), ['morocco-museum', 'sister-museum']);
@@ -790,6 +793,43 @@ test('a Worker that does not know its instance refuses every connection', async 
     assert.equal(w.sent(mark).length, 0);
     assert.throws(() => connect(w.env, w.deps.fetch), GraphUnavailable);
   }
+});
+
+test('a Worker answers no question from a database that carries the stamp of another museum', async () => {
+  const PATHS = ['/search?q=sen', '/neighbours?id=person/sened', '/path?from=person/meret&to=person/sened', '/lineage?id=person/sened', '/provenance?id=object/stela-of-sened', '/health'];
+  const restamp = (w, stamp) => {
+    const meta = { ...w.fake.meta.get('sync') };
+    if (stamp === undefined) delete meta.stamp; else meta.stamp = stamp;
+    w.fake.meta.set('sync', meta);
+  };
+  for (const stamp of ['another-museum', 'Morocco-Museum', '', undefined]) {
+    const w = await world();
+    restamp(w, stamp);
+    for (const path of PATHS) {
+      const res = await w.get(path);
+      const text = await res.text();
+      assert.equal(res.status, 503, `${String(stamp)} ${path}`);
+      assert.deepEqual(JSON.parse(text), { error: { status: 503, message: SAYS.otherStamp } });
+      assert.equal(res.headers.get('cache-control'), 'no-store');
+      assert.ok(!text.includes('another-museum'), 'the answer names the other museum');
+    }
+    assert.deepEqual([...new Set(w.sent().map((c) => c.statement))].sort(), [squeeze(S.HEALTH), squeeze(S.REVISION)].sort(), 'no question about a record was sent');
+    assert.equal(w.cache.store.size, 0);
+  }
+  // A Worker that does not know its own name cannot tell, so it refuses a stamped database.
+  const nameless = await world();
+  delete nameless.env.MUSEUM;
+  for (const path of ['/search?q=sen', '/health']) assert.equal((await (await nameless.get(path)).json()).error.message, SAYS.otherStamp);
+  // The secrets change while the Worker runs. A revision in memory, good for a pause of the database, does not hide it,
+  // and the answers stored before are not served either.
+  const w = await world();
+  assert.equal((await w.get('/search?q=sen')).status, 200);
+  restamp(w, 'another-museum');
+  w.clock.now += REVISION_MS + 1;
+  for (let i = 0; i < 2; i++) assert.equal((await (await w.get('/search?q=sen')).json()).error?.message, SAYS.otherStamp, `try ${i + 1}`);
+  // A pause after that is not covered by the old revision.
+  w.fake.failures.push({ kind: 'status', status: 503 });
+  assert.equal((await w.get('/search?q=sen')).status, 503);
 });
 
 // ---------- the heartbeat ----------

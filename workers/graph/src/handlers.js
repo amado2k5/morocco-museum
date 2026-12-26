@@ -2,6 +2,7 @@
 // (params.js) and returns the question in one fixed form; it touches no database, so a bad request never gets to
 // Neo4j, and the fixed form is the cache key. `run` sends constant statements (statements.js) with the question
 // as parameters and shapes the rows.
+import { assertOwn } from './neo4j.js';
 import * as P from './params.js';
 import * as S from './statements.js';
 
@@ -176,9 +177,13 @@ export const ENDPOINTS = Object.freeze({
   },
 });
 
-/** GET health: how full the database is, what was synced, and the last heartbeat. Works on an empty database. */
+/**
+ * GET health: how full the database is, what was synced, and the last heartbeat. Works on an empty database. The counts
+ * of another museum's database are not an answer about this one, so its stamp is checked first.
+ */
 export async function health(db, env) {
   const [row] = await db.run(S.HEALTH, {});
+  assertOwn(row, env);
   const nodes = Number(row?.nodes ?? 0);
   const relationships = Number(row?.rels ?? 0);
   const percent = (n, max) => Math.round((n / max) * 1000) / 10;

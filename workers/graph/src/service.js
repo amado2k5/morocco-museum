@@ -3,7 +3,7 @@
 // entry module that exports anything else (a number, a text). Everything that a test needs to import is here.
 // See docs/engineering/09-graph-service.md.
 import { ENDPOINTS, health } from './handlers.js';
-import { GraphUnavailable, SAYS, connect } from './neo4j.js';
+import { GraphUnavailable, SAYS, assertOwn, connect } from './neo4j.js';
 import { BadRequest, NotFound } from './params.js';
 import { PREFIX, cacheKey, cors, endpointOf } from './route.js';
 import { HEARTBEAT, REVISION, STAMP } from './statements.js';
@@ -45,7 +45,7 @@ function cacheSeconds(env) {
 // ---------- the synced revision, kept in memory for a minute ----------
 
 let memo = { at: 0, key: '', graph: null };
-/** For tests: forget the revision. */
+/** Forget the revision: the database is not this museum's, or a test begins. */
 export function forgetRevision() {
   memo = { at: 0, key: '', graph: null };
 }
@@ -53,7 +53,8 @@ export function forgetRevision() {
 /**
  * What the database stands for: `{rev, commit, at}` of the last sync, read from the Meta node at most once a
  * minute in one isolate. If the database does not answer and an older value is known, the older value is used for
- * one more minute, so answers that are already cached are still served.
+ * one more minute, so answers that are already cached are still served. A database that did answer, with the stamp of
+ * another museum, is not a pause: the older value is forgotten, so nothing covers it.
  */
 async function graphOf(env, deps) {
   const now = deps.now();
@@ -61,9 +62,11 @@ async function graphOf(env, deps) {
   if (memo.graph && memo.key === key && now - memo.at < REVISION_MS) return memo.graph;
   try {
     const [row] = await connect(env, deps.fetch).run(REVISION, {});
+    assertOwn(row, env);
     if (!row?.rev) throw new GraphUnavailable('The graph database is empty: no sync has run yet.');
     memo = { at: now, key, graph: { rev: String(row.rev), commit: row.commit ?? null, at: row.at ?? null } };
   } catch (e) {
+    if (e instanceof GraphUnavailable && e.message === SAYS.otherStamp) forgetRevision();
     if (!(memo.graph && memo.key === key)) throw e;
     memo = { ...memo, at: now };
   }
@@ -175,7 +178,7 @@ export async function heartbeat(env, deps = {}) {
   try {
     const db = connect(env, deps.fetch ?? ((url, init) => fetch(url, init)));
     const [meta] = await db.run(STAMP, {});
-    if (meta?.found === true && (!env.MUSEUM || meta.stamp !== env.MUSEUM)) throw new GraphUnavailable(SAYS.otherStamp);
+    assertOwn(meta, env);
     const at = new Date((deps.now ?? Date.now)()).toISOString();
     const [row] = await db.run(HEARTBEAT, { at });
     return { ok: true, at: row?.at ?? null };
