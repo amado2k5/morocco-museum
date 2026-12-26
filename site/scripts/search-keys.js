@@ -428,11 +428,22 @@ export const SCOPES = ['place'];
 
 /**
  * What the address of the search page asks: `/search/#q=words`, with `&in=place` for places alone. It stands behind the "#",
- * because a browser sends that part to no server: the words of a visitor stay on the device. A query (`?q=`) is not read.
+ * because a browser sends that part to no server: the words of a visitor stay on the device. The museum
+ * writes no other form; `askedBefore` reads the old one.
  */
 export const askedIn = (hash) => new URLSearchParams(hash.replace(/^#/, ''));
 /** The address that asks the search page for these words. */
 export const searchAddress = (q, scope = '') => (q.trim() ? `/search/#${new URLSearchParams({ q, ...(scope ? { in: scope } : {}) })}` : '/search/');
+
+/**
+ * An address of the time when the words stood in the query (`/search/?q=words`), in the form of today, or null when `at` is none.
+ * The words of such a link have reached the server already; from here on they do not go there again.
+ */
+export function askedBefore(at) {
+  const query = new URLSearchParams(at.search);
+  const q = query.get('q') ?? '';
+  return q.trim() && !askedIn(at.hash).get('q') ? searchAddress(q, scopeOf(query)) : null;
+}
 
 /** The class that the address limits the search to, or "" for the whole museum. `params` is what `askedIn` gives. */
 export function scopeOf(params) {

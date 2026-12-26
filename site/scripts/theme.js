@@ -10,8 +10,9 @@
   addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') root.setAttribute('data-broken', ''); }, true);
   try {
     var asked = new URLSearchParams(location.search);
-    // The words of a search stand behind the "#", so that no server gets them.
-    if (new URLSearchParams(location.hash.slice(1)).get('q') || asked.get('id')) root.setAttribute('data-asked', '');
+    // The words of a search stand behind the "#", so that no server gets them. An old link to the search has them in its query.
+    var old = location.pathname === '/search/' && (asked.get('q') || '').trim();
+    if (new URLSearchParams(location.hash.slice(1)).get('q') || old || asked.get('id')) root.setAttribute('data-asked', '');
     var theme = localStorage.getItem('theme');
     if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
     var q = asked.get('room');

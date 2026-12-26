@@ -1,6 +1,6 @@
 // The keys of the names index and the lookup of the search page (site/scripts/search-keys.js, site/lib/search.ts).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { ROOT } from '../tools/check/lib.ts';
@@ -9,7 +9,7 @@ import { typedForms } from '../tools/check/search.ts';
 import { findPlace } from '../site/templates/home.ts';
 import { museumNumber } from '../site/templates/parts.ts';
 import type { R } from '../site/lib/store.ts';
-import { askedIn, classOf, cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, scopeOf, scriptOf, searchAddress, shardOf, inProvince, skeleton, skeletonsOf, statusOf, untitled, within, type Index, type IndexFile } from '../site/scripts/search-keys.js';
+import { askedBefore, askedIn, classOf, cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, scopeOf, scriptOf, searchAddress, shardOf, inProvince, skeleton, skeletonsOf, statusOf, untitled, within, type Index, type IndexFile } from '../site/scripts/search-keys.js';
 
 test('the plain form: no accents, no vowel marks, one form of alef, ya and ta marbuta', () => {
   assert.equal(norm('Al-Qāhirah'), 'al qahirah');
@@ -375,7 +375,16 @@ test('the words of a search stand behind the "#", in the scripts, in the address
   assert.equal(searchAddress(''), '/search/');
   assert.equal(askedIn('#main').get('q'), null);
   const file = (...path: string[]) => readFileSync(join(ROOT, 'site', ...path), 'utf8');
-  assert.doesNotMatch(file('scripts', 'search.js'), /searchParams|location\.(?:href|search)|\?q=/);
+  // An old link with `?q=` is read once, on arrival (the test below). Nothing else in the script knows that form.
+  const script = file('scripts', 'search.js');
+  const once = script.replace(/^  const old = askedBefore\(location\);\n  if \(old\) history\.replaceState\(null, '', old\);\n/m, '').replace('import { answer, askedBefore, ', 'import { answer, ');
+  assert.ok(script.includes('const old = askedBefore(location);') && !once.includes('const old'));
+  assert.doesNotMatch(once, /askedBefore|searchParams|location\.(?:href|search)|\?q=/);
+  // No page, form or script of the museum writes an address of the search with `?`.
+  for (const dir of ['scripts', 'templates', 'lib']) for (const f of readdirSync(join(ROOT, 'site', dir)).filter((x) => /\.(?:js|ts)$/.test(x))) {
+    const code = file(dir, f).split('\n').filter((line) => !/^\s*(?:\/\/|\*|\/\*)/.test(line)).join('\n');
+    assert.doesNotMatch(code, /\/search\/\?|["'`]\?q=/, `${dir}/${f}`);
+  }
   assert.match(file('scripts', 'theme.js'), /location\.hash\.slice\(1\)\)\.get\('q'\)/);
   assert.match(file('scripts', 'site.js'), /location\.href = `\/search\/#\$\{/);
   // A field without a name is sent by no form, with scripts or without.
@@ -383,6 +392,28 @@ test('the words of a search stand behind the "#", in the scripts, in the address
   assert.equal(forms.length, 4);
   for (const form of forms) assert.doesNotMatch(form, /\sname="/);
   assert.match(findPlace('x').toString(), / data-in="place"/);
+});
+
+test('an old link with `?q=` still searches: its words move behind the "#", and an address with "#q=" stays as it is', () => {
+  const before = (address: string) => { const { pathname, search, hash } = new URL(address, 'https://museum.example'); return askedBefore({ pathname, search, hash }); };
+  assert.equal(before('/search/?q=almohads'), '/search/#q=almohads');
+  assert.equal(before('/search/?q=rif&in=place'), '/search/#q=rif&in=place');
+  assert.equal(before('/search/?q=rif&in=other&utm=1#main'), '/search/#q=rif');
+  assert.equal(askedIn(new URL(before('/search/?q=' + encodeURIComponent('مدينة & a#1'))!, 'https://museum.example').hash).get('q'), 'مدينة & a#1');
+  for (const address of ['/search/', '/search/?q=', '/search/?q=%20', '/search/?room=1', '/search/#q=rif', '/search/?q=old#q=new']) assert.equal(before(address), null, address);
+  // The script moves the words before it reads the address, and the head keeps the room for the answer.
+  const file = (name: string) => readFileSync(join(ROOT, 'site', 'scripts', name), 'utf8');
+  const script = file('search.js');
+  assert.ok(script.indexOf('if (old) history.replaceState') < script.indexOf('askedIn(location.hash)'));
+  const asks = (address: string) => {
+    const set = new Set<string>();
+    const store = { getItem: () => null, setItem() {}, removeItem() {} };
+    const { pathname, search, hash } = new URL(address, 'https://museum.example');
+    new Function('document', 'location', 'addEventListener', 'localStorage', 'sessionStorage', file('theme.js'))(
+      { documentElement: { setAttribute: (name: string) => set.add(name) } }, { pathname, search, hash }, () => {}, store, store);
+    return set.has('data-asked');
+  };
+  assert.deepEqual(['/search/#q=rif', '/search/?q=rif', '/search/', '/search/?q=', '/connections/?q=rif', '/connections/?id=place/fez'].map(asks), [true, true, false, false, false, true]);
 });
 
 // The form "Find your town" of the home page asks for `in=place` with the name.
