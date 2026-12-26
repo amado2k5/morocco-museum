@@ -22,8 +22,6 @@ export type FixFile = {
   labels: string[][];
   /** Wikidata id, label of the source, the words that a statement with this value prints, reason. */
   words: string[][];
-  /** Ids that no record, no list and no row names, by a reader's decision: the id and "hard block", and no name. */
-  leave_out: string[][];
   /** The two sides of a war, from a page that was read, where its entity names no party: a record, or a Wikidata id with its label. */
   parties: PartiesRow[];
   /** The record of the museum that a party without a record is, or is tied to. */
