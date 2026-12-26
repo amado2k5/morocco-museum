@@ -507,11 +507,11 @@ export function keepWork(authors: number, subjects: number): Verdict {
 }
 
 /** A place in a line: a town is a point ("at Annual"), and a province or a region is a land ("in Midelt Province"). */
-export type LinePlace = { label: string; wide?: boolean };
+export type LinePlace = { label: string; wide?: boolean; near?: boolean };
 const LAID = new Set(['earthquake', 'epidemic', 'famine', 'revolt', 'congress', 'law']);
 const whereOf = (kind: string, places: LinePlace[]): string => {
   if (!places.length) return '';
-  return `${LAID.has(kind) || places.some((p) => p.wide) ? 'in' : 'at'} ${listed(places.map((p) => p.label))}`;
+  return `${places.some((p) => p.near) ? 'at or near' : LAID.has(kind) || places.some((p) => p.wide) ? 'in' : 'at'} ${listed(places.map((p) => p.label))}`;
 };
 /** A date whose note names another year is not put in a line: the page prints it with the note. Another month of the same year is no doubt about the year. */
 const doubtful = (d: DateV): boolean => d.note !== undefined && (!otherYears(d.note).length || otherYears(d.note).some((y) => y !== Math.abs(d.y)));
@@ -523,19 +523,20 @@ const span = (start: DateV | undefined, end: DateV | undefined): string => {
 };
 /** A name inside a sentence: a state takes the article, by its record or by the word that its name has. */
 export type Party = { id?: string; label: string };
-const STATE_WORD = /\b(?:caliphate|sultanate|empire|kingdom|republic|dynasty|emirate|protectorate|zawiya|crown)\b/i;
-const inSentence = (p: Party): string => (p.id?.startsWith('state/') || (!p.id && STATE_WORD.test(p.label) && !/^the /i.test(p.label)) ? `the ${p.label}` : p.label);
+const STATE_WORD = /\b(?:caliphate|sultanate|empire|kingdom|republic|dynasty|emirate|imamate|monarchy|protectorate|zawiya|crown|front|army)\b/i;
+const inSentence = (p: Party): string => (p.id?.startsWith('state/') || (!/^(?:person|event)\//.test(p.id ?? '') && STATE_WORD.test(p.label) && !/^the /i.test(p.label)) ? `the ${p.label}` : p.label.replace(/^The (?=\p{Lu})/u, 'the '));
 
 /**
  * The line under the name of an event, from its statements: "Battle of 1437 at Tangier.", "Battle of 1921 at X,
  * between A and B." The two sides are named only when the source names two and both have a name: with one of
- * three missing, "between" would be wrong. `parties` are all that the source names.
+ * three missing, "between" would be wrong. `parties` are all that the source names. `sides` are the two sides of a war, from a page
+ * that was read (schema/record-fixes.json, `parties`).
  */
-export function lineOfEvent(kind: string, kindWord: string, start: DateV | undefined, end: DateV | undefined, places: LinePlace[], parties: (Party | undefined)[]): string {
+export function lineOfEvent(kind: string, kindWord: string, start: DateV | undefined, end: DateV | undefined, places: LinePlace[], parties: (Party | undefined)[], sides?: Party[][]): string {
   // A law is known by its day.
   const when = kind === 'law' && start && !doubtful(start) ? dateInWords(start) : span(start, end), where = whereOf(kind, places);
   const known = parties.filter((p): p is Party => p !== undefined);
-  const between = parties.length === 2 && known.length === 2 ? `, between ${inSentence(known[0]!)} and ${inSentence(known[1]!)}` : '';
+  const between = sides?.length === 2 ? `, between ${listed(sides[0]!.map(inSentence))} on one side and ${listed(sides[1]!.map(inSentence))} on the other` : parties.length === 2 && known.length === 2 ? `, between ${inSentence(known[0]!)} and ${inSentence(known[1]!)}` : '';
   const states = known.filter((p) => p.id?.startsWith('state/'));
   const told = !between && !where && states.length ? `; ${listed(states.map(inSentence))} took part` : '';
   const signed = kind === 'treaty' && where ? `, signed ${where.replace(/^in /, 'in ')}` : where ? ` ${where}` : '';

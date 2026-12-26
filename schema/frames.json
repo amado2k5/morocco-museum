@@ -1,4 +1,9 @@
 {
-  "about": "The sources of the standing notes of frame 3 (docs/editorial/frames.md). `spanish_city`: one row for each of the three sentences of the note on Ceuta, Melilla and the smaller Spanish places, in their order: the source record, the place in it, its address. The check `territory` fails when a record carries the flag `spanish-city` and a sentence has no source here. No record carries the flag yet, and the sources are not on the shelf yet.",
-  "spanish_city": []
+  "about": "The sources of the standing notes of frame 3 (docs/editorial/frames.md). `spanish_city`: one row for each of the three sentences of the note on Ceuta, Melilla and the smaller Spanish places, in their order: the source record, the place in it, its address. The check `territory` fails when a record carries the flag `spanish-city` and a sentence has no source here. No record carries the flag yet, and the sources are not on the shelf yet. `spanish_places`: the ids of Wikidata by which an event names one of these places, with the label of the stored copy. Until the three sentences have their sources, such an event names the place alone, with no state of today and no flag (tools/ingest/wikidata.ts).",
+  "spanish_city": [],
+  "spanish_places": [
+    ["Q5823", "Ceuta"],
+    ["Q106428150", "Ceuta under Muslim rule"],
+    ["Q106428113", "Portuguese Ceuta"]
+  ]
 }

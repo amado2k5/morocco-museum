@@ -1,7 +1,7 @@
 // Shared reading of the compact Wikidata work file and of the harvested labels.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT } from './fixes.ts';
+import { fixesFile, isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT } from './fixes.ts';
 import { readJsonl } from './jsonl.ts';
 import { RAW, ROOT, WORK } from './paths.ts';
 
@@ -51,6 +51,17 @@ export function* wdEntities(): Generator<WdEntity> {
 
 /** The entities that are fetched from Wikidata because the harvest does not hold them: the id, the label, the reason. */
 export const moreEntities = (): string[][] => (JSON.parse(readFileSync(join(ROOT, 'schema', 'wikidata-more.json'), 'utf8')) as { entities: string[][] }).entities;
+
+/**
+ * The entities that no tool names: those that the hard block dropped from the copy, those that a statement ties to one of
+ * them (lib/blocked-ties.ts), and those that a reader left out (`leave_out` in schema/record-fixes.json). Ids only.
+ */
+export function blockedIds(): Set<string> {
+  const file = join(WORK, 'wd', 'blocked.json');
+  if (!existsSync(file)) throw new Error(`${file} is missing. Run \`node tools/ingest/wikidata-compact.ts\` first: it reads the harvested entities again, with no network.`);
+  const { dropped, tied } = JSON.parse(readFileSync(file, 'utf8')) as { dropped: string[]; tied: string[] };
+  return new Set([...dropped, ...tied, ...fixesFile().leave_out.map((r) => r[0]!)]);
+}
 
 /** The month of the harvest, for the field `at` of a source. */
 export const HARVESTED = '2026-12';

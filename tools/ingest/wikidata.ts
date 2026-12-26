@@ -29,21 +29,22 @@ import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
-import { fixesFile } from './lib/fixes.ts';
-import { tieOf } from './lib/im.ts';
-import { allRecords, ownedByIm, writeShards } from './lib/jsonl.ts';
+import { fixesFile, type PartyOfRow } from './lib/fixes.ts';
+import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
+import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
 import { listedMonuments, type ListedMonument } from './lib/listed-monuments.ts';
+import { allOrNone, careOfEvent, datesOfEvent, elsewhere, inherited, insideWhole } from './lib/event-rules.ts';
 import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
 import { typesFile } from './lib/leftout.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
-import { ROOT } from './lib/paths.ts';
+import { ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleFile } from './lib/rule.ts';
 import { stateFile, stateRowsOf, type StateRow } from './lib/states.ts';
 import { tellApart } from './lib/tellapart.ts';
 import { tiesFile } from './lib/ties.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
-import { best, classify, HARVESTED, ids, needQualifiers, quals, typeRow, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
+import { best, blockedIds, classify, HARVESTED, ids, needQualifiers, quals, typeRow, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
 import {
   chapterOfRuler, GROUP_PLACES, houseWord, innermost, unnamedParties, titlesOf, isEdition, joinOpenRules, keepEvent, keepGroup, keepWork, kindAbove, lifeDates, lineOfEvent, lineOfGroup,
   lineOfHouse, lineOfMonument, lineOfRuler, lineOfState, lineOfWork, namesOf, nearestAbove, numberDiffers, ofTheTime, parentsOfToday, positionOf, rulerOf,
@@ -57,7 +58,7 @@ const SOURCE = 'wikidata';
 needQualifiers(['P1001', 'P580', 'P582', 'P1480', 'P1365', 'P1366']);
 
 const json = <T>(file: string): T => JSON.parse(readFileSync(join(ROOT, 'schema', file), 'utf8')) as T;
-type LandRow = { id: string; provinces: { wikidata: string; label: string }[] };
+type LandRow = { id: string; territory_note?: boolean; provinces: { wikidata: string; label: string }[] };
 const LANDS = json<{ lands: LandRow[] }>('lands.json').lands;
 const KINDS = json<{ kinds: Record<string, Record<string, [string, string]>> }>('kinds.json').kinds;
 const STATES = stateFile();
@@ -81,6 +82,12 @@ const NAMED_TYPES = new Map((TYPES.named ?? []).map((r) => [r[0]!, r]));
 const COMPARED = new Map(((JSON.parse(readFileSync(join(ROOT, 'schema', 'states.json'), 'utf8')) as { compared: [string, number, number, Src][] }).compared).map((r) => [r[0], r]));
 const TIED = new Map((tiesFile().entities ?? []).map((r) => [r[0]!, r]));
 const CARE = new Map((fixesFile().care ?? []).map((r) => [r[0]!, r]));
+const PARTIES = new Map(fixesFile().parties.map((r) => [r.wikidata, r]));
+const PARTY_OF = fixesFile().partyOf;
+const BLOCKED_IDS = blockedIds();
+/** Ceuta, Melilla and the smaller Spanish places: the flag `spanish-city` waits until each of the three sentences of its note has a source. */
+const FRAMES = json<{ spanish_city: unknown[]; spanish_places: string[][] }>('frames.json');
+const SPANISH = new Map(FRAMES.spanish_places.map((r) => [r[0]!, r]));
 const EVENT_IN = new Map((fixesFile().eventIn ?? []).map((r) => [r[0]!, r]));
 
 const named = new Set<string>();
@@ -135,7 +142,13 @@ const authors = new Map<string, WdEntity>();
 // nearest type above it, for the three classes of `wanted` only.
 const above = new Map<string, string[]>();
 for (const e of wdEntities()) { const up = ids(e, 'P279'); if (up.length) above.set(e.q, up); }
+/** The states of today in which a thing lies (P17 with no last date): the text of a place that has no record. */
+const stateToday = new Map<string, string[]>();
 for (const e of wdEntities()) {
+  // The hard block reaches a person who is tied to a listed organisation (lib/blocked-ties.ts).
+  if (BLOCKED_IDS.has(e.q)) { bump('left out: the hard block (tied to a listed organisation, or left out by a reader)'); continue; }
+  const now = best(e, 'P17').filter((x) => !quals(x).P582).map((x) => val<unknown>(x)).filter((x): x is string => typeof x === 'string');
+  if (now.length) stateToday.set(e.q, now);
   if (e.en) labelOf.set(e.q, e.en);
   const up = parentsOfToday(e);
   if (up.length) parents.set(e.q, up);
@@ -191,10 +204,12 @@ for (const l of LANDS) if (lands.has(l.id)) for (const p of l.provinces) {
   for (const o of STATE_OFFICES) same(o.wikidata, o.label, 'schema/rulers.json (state_offices)');
   for (const w of WORKS.values()) { same(w.wikidata, w.label, 'schema/works.json'); same(w.author, w.authorLabel, 'schema/works.json'); }
   for (const h of GROUPS.houses) same(h[2]!, h[3]!, 'schema/groups.json (houses)');
-  for (const [name, table] of [['schema/wikidata-types.json (named)', NAMED_TYPES], ['schema/wikidata-types.json (out)', LEFT_BY_NAME], ['schema/ties.json (entities)', TIED], ['schema/record-fixes.json (care)', CARE], ['schema/record-fixes.json (eventIn)', EVENT_IN], ['schema/record-fixes.json (words)', new Map(fixesFile().words.map((r) => [r[0]!, r]))]] as const) {
+  for (const [name, table] of [['schema/wikidata-types.json (named)', NAMED_TYPES], ['schema/wikidata-types.json (out)', LEFT_BY_NAME], ['schema/ties.json (entities)', TIED], ['schema/record-fixes.json (care)', CARE], ['schema/record-fixes.json (eventIn)', EVENT_IN], ['schema/record-fixes.json (parties)', new Map([...PARTIES].map(([q, r]) => [q, [q, r.label]]))], ['schema/frames.json (spanish_places)', SPANISH]] as const) {
     for (const [q, row] of table) same(q, row[1]!, name);
   }
   for (const r of EVENT_IN.values()) { same(r[2]!, r[3]!, 'schema/record-fixes.json (eventIn)'); if (!LANDS.some((l) => l.id === r[4])) wrong.push(`schema/record-fixes.json (eventIn): no land ${r[4]}`); }
+  // A fifth value says where the words were read: the stored copy has no name of that entity. When it has one, it must agree.
+  for (const [q, label, , , read] of fixesFile().words) if (read ? label && labelOf.get(q!) !== undefined && labelOf.get(q!) !== label : labelOf.get(q!) !== label) wrong.push(`schema/record-fixes.json (words) calls ${q} "${label}"; the stored Wikidata calls it "${labelOf.get(q!) ?? '(no entity)'}"`);
   if (wrong.length) throw new Error(wrong.join('\n'));
 }
 /** The name of an entity that has no record, in the words that schema/record-fixes.json (`words`) gives it. */
@@ -373,12 +388,14 @@ for (const { e, kind } of wanted.event) {
   if (LEFT_BY_NAME.has(e.q)) { bump('left out by name (schema/wikidata-types.json, `out`)'); continue; }
   const places = placesIn(e, 'P276', 'P131');
   const states = [...new Set(ids(e, 'P710').flatMap((q) => recordOf(q, 'state') ?? []))];
-  const got = keepEvent(kind, { places: places.length, states: states.length, row: TIED.has(e.q) });
+  const got = keepEvent(kind, { places: places.length, states: states.length, row: TIED.has(e.q) || PARTIES.has(e.q) });
   if (!got.keep) { bump(got.why); continue; }
   if (!isLatin(e.en)) { bump('event with a tie and no English name'); console.log(`  no English name: ${e.q} (event)`); continue; }
   if (unsafe(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
   const src = [srcOf(e.q)];
-  events.push({ e, kind, src, places, states, ...datesFrom(e, src, dateOf(e, ABOUT, 'P580', 'P585', 'P577'), dateOf(e, ABOUT, 'P582')) });
+  const when = datesOfEvent(e, ABOUT);
+  for (const why of when.left) { bump(why); console.log(`  ${why}: ${e.q} "${e.en}"`); }
+  events.push({ e, kind, src, places, states, ...datesFrom(e, src, when.start, when.end) });
 }
 for (const v of byArticles(events)) {
   const label = handLabel(v.e)!;
@@ -411,7 +428,7 @@ for (const [slug, label, q] of GROUPS.houses as [string, string, string][]) {
   houseOf.set(q, `group/${slug}`);
   labelAt.set(`group/${slug}`, label);
 }
-for (const g of GROUPS.listed) registry.claim(`group/${g.slug}`, [`list:group/${g.slug}`]);
+for (const g of GROUPS.listed) { registry.claim(`group/${g.slug}`, [`list:group/${g.slug}`]); labelAt.set(`group/${g.slug}`, g.label); }
 
 for (const [q, t] of TOPICS) {
   const id = registry.mint('topic', [t.slug], [`wikidata:${q}`]);
@@ -662,6 +679,25 @@ const namesWith = (e: WdEntity, label: string): Name[] => {
   return names;
 };
 
+// What an event takes from the war that it is a part of: the tie, where the years of the two allow it, and the flag.
+const eventOf = new Map(events.map((v) => [v.e.q, v]));
+const partOf = new Map(events.map((v) => [v.e.q, ids(v.e, 'P361').filter((q) => {
+  const whole = eventOf.get(q);
+  if (!whole || insideWhole(v, whole)) return true;
+  bump('event outside the years of the event that the source calls its whole: no tie between them');
+  console.log(`  outside the years of its whole: ${v.e.q} "${v.e.en}" and ${q} "${whole.e.en}"`);
+  return false;
+})]));
+const TERRITORY = inherited(events.filter((v) => territory(v.places, v.states) || LANDS.some((l) => l.territory_note && l.id === EVENT_IN.get(v.e.q)?.[4])).map((v) => v.e.q), partOf);
+// The names of islam.museum, for a party or a place of which the stored Wikidata has no entity.
+const imName = new Map<string, { id: string; label: string; listed: boolean }>();
+for (const f of ['targets.jsonl', 'records.jsonl']) for (const r of readJsonl<{ id: string; _listed?: boolean; label?: { en?: string }; ext?: { wikidata?: string }; external_ids?: { wikidata?: string } }>(imFile(WORK, f))) {
+  const q = (r.external_ids ?? r.ext)?.wikidata;
+  if (q && r.label?.en) imName.set(q, { id: r.id, label: r.label.en, listed: r._listed === true });
+}
+/** The states of today by their names: Morocco, and those that islam.museum has as places ("Spain"). A state of the past is none. */
+const statesOf = (q: string): string[] => (stateToday.get(q) ?? []).flatMap((s) => (s === country().wikidata ? [country().name] : imName.get(s)?.id.startsWith('place/') ? [imName.get(s)!.label] : []));
+
 for (const v of events) {
   const { e, kind, places, src, start, end } = v;
   const id = idOf.get(e.q)!, label = handLabel(e)!;
@@ -670,14 +706,43 @@ for (const v of events) {
   for (const p of places) add('occurred_at', p.id);
   const facts: Fact[] = [];
   let unnamed = 0;
-  const parties: (Party | undefined)[] = [...new Set(ids(e, 'P710'))].map((q) => {
+  const cite = (s: Src): number => { const at = src.findIndex((x) => x.id === s.id && x.loc === s.loc); return at >= 0 ? at : src.push({ ...s }) - 1; };
+  /** A name that only islam.museum has, with that museum as its source. */
+  const fromIm = (q: string): { label: string; s: number } | undefined => { const r = imName.get(q); return r && { label: r.label, s: cite({ id: IM_SOURCE, loc: r.id, ...(r.listed ? { url: imAddress(r.id) } : {}), at: HARVESTED }) }; };
+  const matter = TERRITORY.has(e.q);
+  const tied: PartyOfRow[] = [];
+  let parties: (Party | undefined)[] = [...new Set(ids(e, 'P710'))].map((q) => {
     const target = recordOf(q, 'state', 'person', 'group');
     if (target) { add('had_participant', target); return { id: target, label: labelAt.get(target)! }; }
-    const name = nameOf(q);
+    const row = PARTY_OF.find((r) => r.wikidata === q && (!r.in || partOf.get(e.q)!.includes(r.in)));
+    if (row) tied.push(row);
+    if (row?.pred === 'had_participant') return { id: row.target, label: labelAt.get(row.target)! };
+    const im = nameOf(q) ? undefined : fromIm(q), name = nameOf(q) ?? im?.label;
+    if (im) { facts.push({ k: 'participant', v: im.label, s: im.s }); return { label: im.label }; }
     if (!isLatin(name)) { bump('participant of an event with no record and no name in the stored copy: counted on the page'); unnamed++; return undefined; }
     facts.push({ k: 'participant', v: name, s: 0 });
     return { label: name };
   });
+  // On contested ground a page names both sides or none (docs/editorial/frames.md, frame 2). The war names them.
+  if (allOrNone(matter, parties, unnamed).length !== parties.length) {
+    bump('event on contested ground with a party that has no name in the stored copy: the page names no party');
+    console.log(`  no party named: ${e.q} "${e.en}"`);
+    parties = []; facts.length = 0; tied.length = 0; unnamed = 0;
+    for (let i = rel.length - 1; i >= 0; i--) if (rel[i]![0] === 'had_participant') rel.splice(i, 1);
+  }
+  for (const r of tied) if (!rel.some((x) => x[1] === r.target)) rel.push([r.pred, r.target, { s: cite(r.src) }]);
+  const war = PARTIES.get(e.q);
+  const sides = war?.sides.map((side) => side.map(([who, label]): Party => {
+    const s = cite(war.src);
+    if (who.includes('/')) {
+      if (labelAt.get(who) !== label) throw new Error(`schema/record-fixes.json (parties) calls ${who} "${label}"; the record is "${labelAt.get(who)}"`);
+      rel.push(['had_participant', who, { s }]);
+      return { id: who, label };
+    }
+    if (nameOf(who) !== label) throw new Error(`schema/record-fixes.json (parties) calls ${who} "${label}"; its name is "${nameOf(who)}"`);
+    facts.push({ k: 'participant', v: label, s });
+    return { label };
+  }));
   // One side of a battle alone would be half of what the source says: the row counts the others.
   if (unnamed && (facts.length || rel.some((r) => r[0] === 'had_participant'))) facts.push({ k: 'participant', v: unnamedParties(unnamed), s: 0 });
   const land = EVENT_IN.get(e.q);
@@ -685,20 +750,33 @@ for (const v of events) {
     if (!ids(e, 'P276').includes(land[2]!)) throw new Error(`schema/record-fixes.json (eventIn): ${e.q} "${e.en}" does not name ${land[2]} "${land[3]}" as its place`);
     add('in_land', land[4]);
   }
-  for (const q of ids(e, 'P361')) add('part_of', recordOf(q, 'event'));
+  for (const q of partOf.get(e.q)!) add('part_of', recordOf(q, 'event'));
   for (const q of ids(e, 'P155')) add('follows', recordOf(q, 'event'));
   const chapter = start ? chapterForDate(start, yearFor(start), end)?.id : undefined;
   if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]); else bump('event with no date: no chapter');
-  const care = CARE.get(e.q);
-  const flags = [...(territory(places, v.states) ? ['western-sahara'] : []), ...(care ? ['care'] : [])];
+  // An event with no place of the museum says where it took place. A war is told by its sides, and not by one place.
+  let where: ReturnType<typeof elsewhere>, placed = 0;
+  if (!places.length && kind !== 'war') {
+    where = elsewhere(e, (q) => (isLatin(nameOf(q)) ? nameOf(q) : imName.get(q)?.label), statesOf, new Set(SPANISH.keys()));
+    if (where) {
+      const q = best(e, 'P276').map((x) => val<string>(x)).find((x) => (isLatin(nameOf(x)) ? nameOf(x) : imName.get(x)?.label) === where!.name)!;
+      if (!isLatin(nameOf(q))) placed = fromIm(q)!.s;
+      facts.push({ k: 'place', v: `${where.near ? 'at or near ' : ''}${where.name}${where.country && !land ? `, ${where.country}` : ''}`, s: placed });
+    } else { bump('event with no place of the museum and no named place in the stored copy'); console.log(`  no place: ${e.q} "${e.en}"`); }
+  }
+  const spanish = FRAMES.spanish_city.length === 3 && ids(e, 'P276').some((q) => SPANISH.has(q));
+  const care = careOfEvent(e, kind, CARE.get(e.q));
+  const flags = [...(matter ? ['western-sahara'] : []), ...(spanish ? ['spanish-city'] : []), ...(care.length ? ['care'] : [])];
   const tie = places.length ? undefined : TIED.get(e.q)?.[2] ?? tieOfEvent(parties);
   push('event', {
     id, kind, label, names: namesWith(e, label),
-    desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })), parties),
+    desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : []), parties, sides),
     ...(tie ? { tie } : {}), ...(start ? { start } : {}), ...(end ? { end } : {}), rel, facts, ext: { wikidata: e.q }, src, prov: PROV,
-    imp: e.nsl >= 20 ? 2 : 3, ...(flags.length ? { flags } : {}), ...(care ? { x: { care: care[2]!.split(',').map((k) => k.trim()) } } : {}),
+    imp: e.nsl >= 20 ? 2 : 3, ...(flags.length ? { flags } : {}), ...(care.length ? { x: { care } } : {}),
   }, e);
 }
+
+for (const r of PARTY_OF) if (!labelAt.has(r.target)) throw new Error(`schema/record-fixes.json (partyOf): no record ${r.target}`);
 
 for (const g of groups) {
   const { e } = g;
