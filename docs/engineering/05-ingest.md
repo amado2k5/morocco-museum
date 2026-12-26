@@ -243,5 +243,6 @@ The groundwork used four of them. The builder draws the line like this, until th
 - **d. A page that is only cited counts too.** Ask before you open it:
   `python3 -I scripts/common.py --may-fetch <url>` prints `yes` or `no: <reason>` and ends with 0 or 1.
 
-A script that opens an address without `fetch` is not covered by this. Such a script asks `allowed` first, or is
-changed to use `fetch`.
+Every request of a script in `scripts/`, of `tools/cite/fetch-cited.py` and of `tools/fonts/fetch-text.py` passes
+this guard (`fetch`, `open_url`, `allowed` or `--may-fetch`), and `tests/harvest-guard.test.ts` fails on one that
+does not.

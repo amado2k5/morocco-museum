@@ -8,7 +8,7 @@ robots.txt disallows /api/ (not used); /public-api/ and /public-files/ are allow
 """
 import json, os, re, sys, time, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, UA, RateLimiter, fetch, load_manifest, already_have, write_file, record, IMAGE_EXT, MAGIC, NotAnImage
+from common import ROOT, UA, RateLimiter, fetch, open_url, load_manifest, already_have, write_file, record, IMAGE_EXT, MAGIC, NotAnImage
 
 L = RateLimiter(1.0)
 API = "https://data.mendeley.com/public-api/datasets"
@@ -25,7 +25,7 @@ def stream(url, rel, tries=4):
     for t in range(tries):
         try:
             L.wait()
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r, open(path + ".part", "wb") as out:
+            with open_url(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r, open(path + ".part", "wb") as out:
                 while True:
                     b = r.read(8 << 20)
                     if not b: break
@@ -35,6 +35,7 @@ def stream(url, rel, tries=4):
                     if not f.read(16).startswith(MAGIC): os.remove(path + ".part"); raise NotAnImage("not an image: " + rel)
             os.replace(path + ".part", path); return
         except NotAnImage: raise
+        except PermissionError: raise
         except Exception as e:
             print("retry", rel, str(e)[:80], flush=True); time.sleep(20 * (t + 1))
     raise RuntimeError("gave up " + url)

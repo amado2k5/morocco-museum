@@ -496,4 +496,5 @@ fetch. So `scripts/common.py` decides, before each request and each redirect:
    nothing.
 
 A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
+No script has a road of its own around the guard, and no harvest list names a closed host.
 

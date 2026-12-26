@@ -67,20 +67,20 @@ function filesUnder(dir: string): string[] {
   }).sort();
 }
 
-/** The lists of the schema and the index of the pictures: a file that names a closed host, other than the list of the closed sites. */
+/** The lists of the schema, the harvest lists and the index of the pictures: a file that names a closed host, other than the list of the closed sites. */
 export function closedFiles(files: [string, string][], sites: ClosedRow[]): Problem[] {
   return files.flatMap(([file, text]) => closedNamed(text, sites).map((row) => ({ file, message: `the file names ${row[0]}, whose robots.txt says no (${row[1]})` })));
 }
 
 export const closedCheck: Check = {
   name: 'closed',
-  about: 'no record, source, holder, list of the schema or picture of the museum comes from a site whose robots.txt says no (schema/closed-sites.json), and no API road opens one (schema/api-roads.json)',
+  about: 'no record, source, holder, list of the schema or picture of the museum comes from a site whose robots.txt says no (schema/closed-sites.json), no harvest list asks for it, and no API road opens one (schema/api-roads.json)',
   run: (): Problem[] => {
     const sites = closedSites();
     const { sources } = JSON.parse(readFileSync(join(ROOT, 'schema/sources.json'), 'utf8')) as { sources: Source[] };
     const { roads } = JSON.parse(readFileSync(join(ROOT, 'schema/api-roads.json'), 'utf8')) as { roads: RoadRow[] };
-    const lists = [...filesUnder(join(ROOT, 'schema')), ...filesUnder(join(ROOT, 'derived'))]
-      .filter((f) => /\.(json|jsonl)$/.test(f) && relative(ROOT, f) !== join('schema', 'closed-sites.json'))
+    const lists = [...filesUnder(join(ROOT, 'schema')), ...filesUnder(join(ROOT, 'derived')), ...filesUnder(join(ROOT, 'scripts', 'countries'))]
+      .filter((f) => /\.(json|jsonl|txt)$/.test(f) && relative(ROOT, f) !== join('schema', 'closed-sites.json'))
       .map((f): [string, string] => [relative(ROOT, f), readFileSync(f, 'utf8')]);
     return [
       ...closedProblems(sources, sites).map((message) => ({ file: 'schema/sources.json', message })),

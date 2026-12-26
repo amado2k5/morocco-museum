@@ -9,7 +9,7 @@ on the long side. Files: datasets/nga/*.csv and images/nga/<objectid>/<uuid>.jpg
 """
 import csv, io, json, os, re, sys, tempfile, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, UA, RateLimiter, fetch, load_manifest, already_have, write_file, record, NotAnImage
+from common import ROOT, UA, RateLimiter, fetch, open_url, load_manifest, already_have, write_file, record, NotAnImage
 
 csv.field_size_limit(1 << 30)
 L, L_IMG = RateLimiter(1.0), RateLimiter(1.0)
@@ -20,7 +20,7 @@ LIC = "CC0 1.0 (National Gallery of Art open data and open-access images, https:
 
 def to_temp(url):
     L.wait(); t = tempfile.NamedTemporaryFile(delete=False, suffix=".csv")
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r:
+    with open_url(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r:
         while True:
             b = r.read(8 << 20)
             if not b: break
