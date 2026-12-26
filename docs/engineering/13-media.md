@@ -20,7 +20,9 @@ Steps 1 to 4 need the harvest drive. Originals, derivatives, cards and packs are
 `derived/media/packs.json` and `derived/media/files-*.jsonl`. Commit the records, the review and the index together.
 
 The files of a picture that the review hides stay in the work folder until somebody deletes them, and the check
-`reviewed` names them when it can see the folder. The pack tool never packs them.
+`reviewed` names them when it can see the folder. The pack tool never packs them. `node tools/media/hidden-files.ts` lists
+them for every source, pictures and cards, each with the reason; `--remove` deletes exactly these. The upload and the list of
+the bucket (`06-hosting-and-deploy.md`, section 6c) read the same list of what is hidden.
 
 ## 2. The media record
 
