@@ -80,6 +80,7 @@ async function start() {
     if (whole) showAll();
   };
   fit();
+  showAll(); // also what a land without a point shows
   map.on('resize', fit);
   /** The map cannot move beyond the frame, so a popup without room above its point stands under it, inside the box. */
   function keepInside(popup) {

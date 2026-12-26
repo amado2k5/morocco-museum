@@ -18,7 +18,7 @@ export const ATLAS_URL = '/land/atlas/';
  * The archives of the land, one for each theme. The last part of a name is the edition: a name never means other
  * bytes (tools/deploy/publish-tiles.mjs), so a new drawing has a new edition here and in derived/tiles/tiles.json.
  */
-export const TILES = { light: '/tiles/limewash-proof-3.pmtiles', dark: '/tiles/night-proof-3.pmtiles' } as const;
+export const TILES = { light: '/tiles/limewash-proof-4.pmtiles', dark: '/tiles/night-proof-4.pmtiles' } as const;
 
 /** The address of the atlas at one point: zoom, latitude, longitude. */
 export const atlasAt = (lat: number, lon: number, zoom = 10): string => `${ATLAS_URL}?at=${zoom}/${lat.toFixed(4)}/${lon.toFixed(4)}`;
@@ -86,7 +86,7 @@ ${overlaySwitches(overlays)}</div>
 <div class="atlas-frame">${stillMap(store)}<div class="atlas-map" id="atlas-map" role="region" aria-label="${t('atlas.mapLabel')}"></div><div class="atlas-notes"><p class="atlas-note" id="atlas-note" role="status"></p><p class="atlas-note" id="atlas-base-note" hidden>${t('atlas.noBase')}</p></div></div>
 <div class="atlas-side"><p class="atlas-plain">${t('atlas.plain', still.n)}</p><details class="atlas-key"><summary>${t('atlas.key')}</summary><p>${t('atlas.key.land')}</p><ul>${store.quarters.map((q) => h`<li data-q="${q.id}"><span class="tile"></span>${q.label}</li>`)}</ul><p>${t('atlas.key.ground')}</p><ul>${
     GROUND.map((k) => h`<li><span class="atlas-swatch atlas-swatch-${k}"></span>${t(`atlas.ground.${k}`)}</li>`)}<li><span class="atlas-river-key"></span>${t('atlas.rivers')}</li></ul></details>
-<p class="atlas-credit">${t('atlas.noLine')}</p><p class="atlas-credit">${t('atlas.credit')} <a href="/about/licences/#a-maps">${t('atlas.creditMore')}</a></p></div></div>
+<p class="atlas-credit">${t('atlas.noLine')}</p><p class="atlas-credit">${t('atlas.credit.relief', store.schema.licences['copernicus-dem']!.credit!)}</p><p class="atlas-credit">${t('atlas.credit.cover')}</p><p class="atlas-credit">${t('atlas.credit')} <a href="/about/licences/#a-maps">${t('atlas.creditMore')}</a></p></div></div>
 <section class="atlas-inview" aria-labelledby="h-inview"><h2 id="h-inview">${t('atlas.inView')}</h2><p class="atlas-count" id="atlas-count" aria-live="polite"></p><div id="atlas-list"></div></section>
 </div>
 <section aria-labelledby="h-atlas-lands"><h2 id="h-atlas-lands">${t('atlas.lands')}</h2><p>${t('atlas.lands.lede')}</p>${still.lands}</section>

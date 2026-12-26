@@ -7,7 +7,8 @@ import { test } from 'node:test';
 import { hex, quarterTokens, ratio, readTokens } from '../tools/check/contrast.ts';
 import { MAP_FRAME } from '../tools/ingest/lib/frame.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
-import { GROUND, TILES } from '../site/templates/atlas.ts';
+import { load } from '../site/lib/store.ts';
+import { atlasBody, GROUND, TILES } from '../site/templates/atlas.ts';
 
 const read = (...parts: string[]) => readFileSync(join(ROOT, ...parts), 'utf8');
 const tool = read('tools', 'maps', 'build_basemap.py');
@@ -75,6 +76,33 @@ test('an archive has the name of its style and an edition, and the page asks for
   const edition = (name: string, style: string) => new RegExp(`^/tiles/${style}-([a-z0-9-]+)\\.pmtiles$`).exec(name)?.[1];
   assert.ok(edition(TILES.light, 'limewash'));
   assert.equal(edition(TILES.light, 'limewash'), edition(TILES.dark, 'night'));
+});
+
+const LICENCE = JSON.parse(read('tests', 'fixtures', 'copernicus-dem-licence.json')) as { page: number; '6b': string; '6c': string };
+
+test('the credit and the notice of the heights are the words of their licence, wherever they stand', () => {
+  const [credit, notice] = [LICENCE['6b'], LICENCE['6c']];
+  assert.ok(credit.startsWith('produced using Copernicus WorldDEM-30 ©') && notice.startsWith('The organisations in charge'));
+  const cls = (JSON.parse(read('schema', 'licences.json')) as { classes: Record<string, { label: string; credit?: string; liability?: string; passes_on?: boolean }> }).classes['copernicus-dem']!;
+  assert.deepEqual([cls.credit, cls.liability, cls.passes_on], [credit, notice, true]);
+  // The tool writes both into the archives.
+  assert.ok(tool.includes(`RELIEF_CREDIT = "${credit}"\n`) && tool.includes(`RELIEF_LIABILITY = "${notice}"\n`));
+  assert.match(tool, /f"Relief: \{RELIEF_CREDIT\}\. "/);
+  assert.match(tool, /"attribution": ATTRIBUTION, "legal_notice": f"\{RELIEF_LIABILITY\}\."/);
+  const page = read('content', 'en', 'pages', 'licences.md');
+  assert.ok(page.includes(`: ${credit}.\n`) && page.includes(`: ${notice}.\n`));
+  for (const file of [['site', 'static', 'map-land.svg'], ['tools', 'maps', 'build_locator.py']]) assert.ok(read(...file).includes(`Heights: ${credit} (see`), file.join('/'));
+});
+
+test('no Creative Commons licence stands beside the heights: not on the atlas, not in the tables, not on the page of the licences', () => {
+  const store = load();
+  const source = store.byId.get('source/copernicus-dem')!;
+  assert.equal(source.lic, 'copernicus-dem');
+  assert.doesNotMatch(JSON.stringify([source, store.schema.licences['copernicus-dem']!.label]), /CC BY/);
+  const credits = [...atlasBody(store, 1, []).s.matchAll(/<p class="atlas-credit">(.*?)<\/p>/g)].map((m) => m[1]!);
+  assert.deepEqual(credits.filter((c) => c.includes('WorldDEM')), [`Relief: ${LICENCE['6b']}.`]);
+  assert.equal(credits.filter((c) => c.includes('CC BY')).length, 1);
+  for (const line of read('content', 'en', 'pages', 'licences.md').split('\n').filter((l) => /WorldDEM|Copernicus DEM/.test(l))) assert.doesNotMatch(line, /CC BY/);
 });
 
 test('no edge of the drawing lies in the frame but the one in the north, and there the tiles become clear', () => {

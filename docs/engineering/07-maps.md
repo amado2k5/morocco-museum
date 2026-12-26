@@ -131,6 +131,11 @@ The file is GeoJSON with lines only. The build stops when the source, its addres
 off when the page opens; the source and the date stand beside it, with the sentence that the line is the source's. The
 list is empty in version 1. A line also needs its credit on the licences page.
 
+**The licence of the heights** was read in the file `datasets/elevation/licence/copernicus-dem-licences-2025-02-21.pdf` of the
+harvest, page 23 (GLO-30, Article 6). The credit for adapted data is on the atlas, in the archives, in the table of the
+sources and on the licences page; the notice about liability is on the licences page and in the archives. The manifest of
+the harvest calls the tiles `cc-by`; that is wrong, and `tools/ingest/lib/licence.ts` reads their licence as `copernicus-dem`.
+
 **The tiles.** The commands, the measured sizes and times, and the way from the proof to the full build are in
 [`tools/maps/README.md`](../../tools/maps/README.md). The archives are not in git: the hygiene check refuses them, as
 in the sister museum. `derived/tiles/tiles.json` holds their names, sizes and hashes. A deploy takes them from the
@@ -155,6 +160,4 @@ release `media-packs`.
 - **The filter by chapter** that the design names (`03-design-system.md`) is not built.
 - **Set 4.** The shapes of the provinces (geoBoundaries ADM2) are needed to find the province of a place by its
   point. They are used for that sum only; no page draws them unless a decision says so, with source and date.
-- **Launch.** Read the licence of the Copernicus DEM, which the page of its provider links to and the drive does not
-  hold, and add the notice that it asks for.
 - WebKit and Firefox have not been looked at yet for the locator; the browser check of the set does that.
