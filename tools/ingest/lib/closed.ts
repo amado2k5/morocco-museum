@@ -8,6 +8,7 @@
 // when the harvest sends another name as its user agent (decision D63).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { decodeEntities } from '../../safety/normalise.ts';
 import { ROOT } from './paths.ts';
 
 /** A row of the list: the host, what its robots.txt said, the day it was read. */
@@ -66,11 +67,24 @@ export function closedHolders(): ClosedHolder[] {
   return holders;
 }
 
-/** A text of a file page as words: no markup, no codes of an address or of HTML, small letters, no accents and no marks that the eye does not see. */
-function readable(text: string): string {
-  return text.replace(/<[^>]*>/g, ' ').replace(/&(?:nbsp|#160|#xa0);/gi, ' ').replace(/&amp;/gi, '&')
-    .replace(/(?:%[0-9a-f]{2})+/gi, (m) => { try { return decodeURIComponent(m); } catch { return m; } })
-    .normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu, '').toLowerCase();
+/** The entities of HTML and the codes of an address decoded, again and again until the text stays the same: `&amp;amp;eacute;`, `%252E`. */
+function decoded(text: string): string {
+  for (let now = text, before = ''; ;) {
+    if (now === before) return now;
+    before = now;
+    // Each step makes the text shorter, so it ends. Bytes that are no letters stay as they are.
+    now = decodeEntities(now).replace(/(?:%[0-9a-f]{2})+/gi, (m) => { try { return decodeURIComponent(m); } catch { return m; } });
+  }
+}
+/** Small letters of one form (NFKC and then without accents), and no marks that the eye does not see. */
+const folded = (text: string): string => text.normalize('NFKC').normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu, '').toLowerCase();
+/**
+ * The readings of a text of a file page. The address of a link stands inside the markup, so the text is read with the markup and
+ * without it; and a tag may stand between two words or inside one, so it counts as a space and as nothing.
+ */
+function readable(text: string): string[] {
+  const t = decoded(text);
+  return [...new Set([t.replace(/<[^>]*>/g, ' '), t.replace(/<[^>]*>/g, ''), t.replace(/[<>]/g, ' ')].map(folded))];
 }
 const holderFinders = new WeakMap<ClosedHolder[], [ClosedHolder, RegExp][]>();
 /** The words of a name stand in their order, with anything but a letter or a digit between them. A longer last word counts: "smithsonienne". */
@@ -78,7 +92,7 @@ function holderFinder(list: ClosedHolder[]): [ClosedHolder, RegExp][] {
   let out = holderFinders.get(list);
   if (!out) {
     out = list.map((row) => {
-      const names = row[2].map((n) => readable(n).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(escaped).join('[^\\p{L}\\p{N}]+'));
+      const names = row[2].map((n) => folded(n).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(escaped).join('[^\\p{L}\\p{N}]+'));
       return [row, new RegExp(`(?<![a-z0-9-])${escaped(row[0])}(?![a-z0-9-]|\\.[a-z0-9])|(?<![\\p{L}\\p{N}])(?:${names.join('|')})`, 'u')];
     });
     holderFinders.set(list, out);
@@ -89,8 +103,7 @@ function holderFinder(list: ClosedHolder[]): [ClosedHolder, RegExp][] {
 /** The closed holder that any text of a value names, by a host or by its name. Each text is read alone: two fields are not one name. */
 export function closedHolder(value: unknown, list: ClosedHolder[] = closedHolders()): ClosedHolder | undefined {
   if (typeof value === 'string') {
-    // The address of a link stands inside the markup, so the text is read with it and without it.
-    const texts = [readable(value), readable(value.replace(/[<>]/g, ' '))];
+    const texts = readable(value);
     return holderFinder(list).find(([, re]) => texts.some((t) => re.test(t)))?.[0];
   }
   if (!value || typeof value !== 'object') return undefined;
