@@ -12,6 +12,7 @@ const vectors = JSON.parse(readFileSync(resolve(ROOT, 'tests/cite/vectors.json')
   hashes: { sentence: string; hash: string }[];
   markers: { body: string; want?: Record<string, unknown>; error?: boolean }[];
   files: { name: string; text: string; want: Want[] }[];
+  verdicts: { name: string; text: string; status?: string; by?: string; refused?: boolean }[];
 };
 
 test('the hash of a sentence is the start of its SHA-256', () => {
@@ -44,6 +45,19 @@ test('markers and their sentences are found as the shared cases say', () => {
   }
 });
 
+// The Python side holds the status and `by` of each case; here the marker reader and the check hold the same cases.
+test('the shared cases of the hint rule are read and checked alike', () => {
+  const sources = new Set(['source/petrie-history']);
+  for (const { name, text, status, by, refused } of vectors.verdicts) {
+    const [m] = findMarkers(text);
+    assert.equal(Boolean(m.error), Boolean(refused), `${name}: ${m.error}`);
+    if (refused) continue;
+    const result = { s: `source/${m.slug}`, loc: m.loc, hash: m.hash, status, by };
+    const problems = citeProblems('content/en/person/x.md', text, JSON.stringify({ v: 1, cites: [result] }), sources);
+    assert.equal(problems.length, status === 'verified' ? 0 : 1, name);
+  }
+});
+
 test('the text without markers reads as plain prose', () => {
   assert.equal(withoutMarkers('She built at Karnak {cite:a p.1}. It stands. {cite:b}{cite:c}'),
     'She built at Karnak. It stands.');
@@ -53,7 +67,7 @@ const PROSE = 'Hatshepsut ruled for about 22 years. {cite:breasted-history p.250
 const SOURCES = new Set(['source/breasted-history', 'source/wikidata']);
 const stored = (entries: object[]): string => JSON.stringify({ v: 1, cites: entries });
 const GOOD = [
-  { s: 'source/breasted-history', loc: 'p.250', hash: sentenceHash('Hatshepsut ruled for about 22 years.'), status: 'verified' },
+  { s: 'source/breasted-history', loc: 'p.250', hash: sentenceHash('Hatshepsut ruled for about 22 years.'), status: 'verified', by: 'terms' },
   { s: 'source/wikidata', loc: 'Q1', hash: sentenceHash('Her temple is at Deir el-Bahari.'), status: 'unverifiable-by-index' },
 ];
 
@@ -87,6 +101,10 @@ test('the check fails when the results are missing, old or bad', () => {
     assert.deepEqual(messages(stored(bad)), [`{cite:breasted-history p.250}: the citation checker says "${status}"`]);
   }
   assert.match(messages(stored([{ ...GOOD[0], status: 'fine' }, GOOD[1]]))[0], /unknown status/);
+  // A verified result says what verified it: the hint or the terms (decision D65). Another status needs no word.
+  assert.deepEqual(messages(stored([{ ...GOOD[0], by: 'hint' }, GOOD[1]])), []);
+  assert.match(messages(stored([{ ...GOOD[0], by: undefined }, GOOD[1]]))[0], /does not say what verified source\/breasted-history p\.250/);
+  assert.match(messages(stored([{ ...GOOD[0], by: 'luck' }, GOOD[1]]))[0], /unknown value "luck"/);
   assert.match(messages(stored(GOOD), PROSE, new Set(['source/wikidata']))[0], /no record source\/breasted-history/);
   assert.match(messages('not json')[0], /not a file of checked citations/);
   assert.match(messages(stored(GOOD), 'A marker with a bad page. {cite:wikidata p.1-2}\n')[0], /not a volume and a page/);
