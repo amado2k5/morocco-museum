@@ -1,0 +1,114 @@
+// What the museum imports from the harvest, and what it has imported (decision D75). `schema/imports.json` says which
+// tool takes which files, in which order the tools run, and what the files are for that no tool takes yet. The lists
+// data/_imports/<tool>.jsonl say which lines each tool took when it last ran. tools/ingest/lib/manifest.py writes the
+// lists of the tools in Python in the same form.
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import type { ManifestLine } from './manifest.ts';
+import { DATA, ROOT } from './paths.ts';
+
+/** A step of the ingest: the commands that it runs, or the work order that brings its tool. */
+export interface Step { run: string[]; waits?: string }
+/** The files under a path: the tool that takes them, or why none does. The longest path that fits a file counts. */
+export interface Row { path: string; tool?: string; waits?: string; settled?: string }
+export interface Imports {
+  bookIndex: string;
+  order: string[];
+  steps: Record<string, Step>;
+  /** The step in which each tool runs that writes a list. */
+  tools: Record<string, string>;
+  rows: Row[];
+  /** Inputs that have no manifest line by their nature: the path, the tools that read it, the reason. */
+  noManifest: [string, string[], string][];
+}
+
+/** A line of a list: the local path, the first 16 signs of the sha256, the time of the line. */
+export interface Taken { p: string; h: string; t: string }
+
+/** The folder of the lists. MUSEUM_IMPORTS names another one for a run that only tries a tool. */
+export const LISTS = process.env.MUSEUM_IMPORTS ?? join(DATA, '_imports');
+const byCode = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+let file: Imports | undefined;
+export function importsFile(): Imports {
+  file ??= JSON.parse(readFileSync(join(ROOT, 'schema', 'imports.json'), 'utf8')) as Imports;
+  return file;
+}
+
+/** The row for a file: the one with the longest path that the file's path starts with. */
+export function rowOf(path: string, rows: Row[] = importsFile().rows): Row | undefined {
+  let best: Row | undefined;
+  for (const r of rows) if (path.startsWith(r.path) && (!best || r.path.length > best.path.length)) best = r;
+  return best;
+}
+
+/** True for a file of the drive that has no manifest line by its nature. A path with a slash at its end stands for its folder. */
+export function noManifestFor(path: string, list: Imports['noManifest'] = importsFile().noManifest): boolean {
+  return list.some(([name]) => (name.endsWith('/') ? path.startsWith(name) : path === name));
+}
+
+export function takenOf(line: Pick<ManifestLine, 'local_path' | 'sha256' | 'timestamp_utc'>): Taken {
+  return { p: line.local_path, h: (line.sha256 ?? '').slice(0, 16), t: line.timestamp_utc ?? '' };
+}
+
+/** Writes the list of a tool: the lines that it took in this run. Call it at the end of the run, after the records are written. */
+export function writeImports(tool: string, lines: Iterable<ManifestLine>, dir: string = LISTS): number {
+  if (!importsFile().tools[tool]) throw new Error(`schema/imports.json (tools) does not name the tool ${tool}`);
+  const all = new Map([...lines].map((l) => [l.local_path, takenOf(l)]));
+  for (const p of all.keys()) if (rowOf(p)?.tool !== tool) throw new Error(`${tool} took ${p}, and schema/imports.json (rows) does not give it that file`);
+  const text = [...all.values()].sort((a, b) => byCode(a.p, b.p)).map((x) => JSON.stringify(x) + '\n').join('');
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, `${tool}.jsonl`), text);
+  console.log(`imports: ${tool} took ${all.size} line(s) of the harvest manifests`);
+  return all.size;
+}
+
+/** The lists in git, by tool. */
+export function readImports(dir: string = LISTS): Map<string, Taken[]> {
+  const out = new Map<string, Taken[]>();
+  for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.jsonl')).sort() : []) {
+    out.set(f.slice(0, -6), readFileSync(join(dir, f), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l) as Taken));
+  }
+  return out;
+}
+
+export interface ToolPlan { tool: string; step: string; new: string[]; changed: string[]; gone: string[]; unchanged: number }
+export interface Plan {
+  tools: ToolPlan[];
+  /** The live files that no row names: a new source is the builder's decision. */
+  noTool: string[];
+  /** The live files that wait for a work order, and those that need no tool, by the path of their row. */
+  waiting: { path: string; what: string; files: number }[];
+  settled: { path: string; what: string; files: number }[];
+  /** The steps that must run, in order. */
+  steps: string[];
+}
+
+/** Compares the live lines with the lists of what was imported. */
+export function planOf(live: Map<string, ManifestLine>, lists: Map<string, Taken[]>, imports: Imports = importsFile()): Plan {
+  const owned = new Map<string, Map<string, string>>(Object.keys(imports.tools).map((t) => [t, new Map()]));
+  const counts = new Map<Row, number>();
+  const noTool: string[] = [];
+  for (const [path, line] of live) {
+    const row = rowOf(path, imports.rows);
+    if (!row) noTool.push(path);
+    else if (row.tool) owned.get(row.tool)?.set(path, takenOf(line).h);
+    else counts.set(row, (counts.get(row) ?? 0) + 1);
+  }
+  const tools = Object.entries(imports.tools).map(([tool, step]): ToolPlan => {
+    const mine = owned.get(tool)!;
+    const had = new Map((lists.get(tool) ?? []).map((t) => [t.p, t.h]));
+    const p: ToolPlan = { tool, step, new: [], changed: [], gone: [], unchanged: 0 };
+    for (const [path, h] of mine) {
+      if (!had.has(path)) p.new.push(path);
+      else if (had.get(path) !== h) p.changed.push(path);
+      else p.unchanged++;
+    }
+    for (const path of had.keys()) if (!mine.has(path)) p.gone.push(path);
+    for (const l of [p.new, p.changed, p.gone]) l.sort(byCode);
+    return p;
+  }).sort((a, b) => imports.order.indexOf(a.step) - imports.order.indexOf(b.step) || byCode(a.tool, b.tool));
+  const starts = tools.filter((t) => t.new.length + t.changed.length + t.gone.length).map((t) => imports.order.indexOf(t.step));
+  const part = (key: 'waits' | 'settled') => imports.rows.filter((r) => r[key] && counts.has(r)).map((r) => ({ path: r.path, what: r[key]!, files: counts.get(r)! })).sort((a, b) => byCode(a.path, b.path));
+  return { tools, noTool: noTool.sort(byCode), waiting: part('waits'), settled: part('settled'), steps: starts.length ? imports.order.slice(Math.min(...starts)) : [] };
+}

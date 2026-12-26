@@ -3,9 +3,8 @@
 //
 //   node tools/media/probe.ts [source …]        (the sources are the names of SOURCES in tools/media/lib/originals.ts)
 import { appendFileSync, mkdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
 import sharp from 'sharp';
-import { RAW } from '../ingest/lib/paths.ts';
+import { rawFile } from '../ingest/lib/manifest.ts';
 import { originals, SOURCES } from './lib/originals.ts';
 import { loadProbe, MEDIA_WORK, PROBE_FILE, type Probe } from './lib/probe.ts';
 
@@ -22,7 +21,7 @@ let done = 0;
 let bad = 0;
 await Promise.all(Array.from({ length: WORKERS }, async () => {
   for (let o = todo.shift(); o; o = todo.shift()) {
-    const file = join(RAW, o.path);
+    const file = rawFile(o.path);
     const p: Probe = { ...o };
     try {
       p.bytes = statSync(file).size;

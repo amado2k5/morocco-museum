@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gapProblems, gapsFile, type RecordKeys } from '../ingest/lib/gaps.ts';
 import { fixesFile } from '../ingest/lib/fixes.ts';
+import { classFolders } from '../ingest/lib/jsonl.ts';
 import { typesFile } from '../ingest/lib/leftout.ts';
 import { ROOT, type Check } from './lib.ts';
 
@@ -10,7 +11,7 @@ import { ROOT, type Check } from './lib.ts';
 export function recordKeys(): RecordKeys {
   const keys: RecordKeys = { ids: new Set(), byWikidata: new Map(), joined: new Map() };
   const data = join(ROOT, 'data');
-  for (const cls of existsSync(data) ? readdirSync(data).sort() : []) {
+  for (const cls of classFolders(data)) {
     if (cls === 'media' || cls === 'source') continue;
     for (const f of readdirSync(join(data, cls)).sort()) {
       if (!f.endsWith('.jsonl')) continue;

@@ -4,6 +4,7 @@
 // of them; every object is also found by the number that its museum gave to it, and by the short ways to write it.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { classFolders } from '../ingest/lib/jsonl.ts';
 import { nameGroups, namesOf } from '../../site/lib/search.ts';
 import { museumNumber } from '../../site/templates/parts.ts';
 import { load as loadStore, type R } from '../../site/lib/store.ts';
@@ -174,7 +175,7 @@ export async function searchProblems(): Promise<Problem[]> {
       }
     }
   };
-  for (const cls of readdirSync(join(ROOT, 'data')).sort()) {
+  for (const cls of classFolders()) {
     if (classes[cls]?.page === false) continue;
     for (const shard of readdirSync(join(ROOT, 'data', cls)).filter((f) => f.endsWith('.jsonl')).sort()) {
       const file = `data/${cls}/${shard}`;

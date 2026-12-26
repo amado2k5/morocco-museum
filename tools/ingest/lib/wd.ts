@@ -1,8 +1,9 @@
 // Shared reading of the compact Wikidata work file and of the harvested labels.
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT } from './fixes.ts';
 import { readJsonl } from './jsonl.ts';
+import { liveLines } from './manifest.ts';
 import { RAW, ROOT, WORK } from './paths.ts';
 
 export type WdTime = { t: string; p: number; j?: number };
@@ -72,10 +73,10 @@ export function needQualifiers(wanted: string[]): void {
 
 export function wdLabels(): Map<string, WdLabel> {
   const out = new Map<string, WdLabel>();
-  const dir = join(RAW, 'wikidata', 'labels');
-  for (const f of readdirSync(dir).filter((x) => /^part-\d+\.jsonl\.gz$/.test(x)).sort()) {
-    for (const l of readJsonl<WdLabel>(join(dir, f))) out.set(l.q, l);
-  }
+  const dir = 'wikidata/labels/';
+  const parts = [...liveLines([dir]).keys()].filter((p) => /^part-\d+\.jsonl\.gz$/.test(p.slice(dir.length))).sort();
+  if (!parts.length) throw new Error(`the manifests in ${RAW}/manifests have no live line for ${dir}`);
+  for (const p of parts) for (const l of readJsonl<WdLabel>(join(RAW, p))) out.set(l.q, l);
   return out;
 }
 

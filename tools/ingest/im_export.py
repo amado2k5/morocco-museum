@@ -26,6 +26,9 @@ import sys
 import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "lib"))
+import manifest
+
 CLONE = os.environ.get("IM_REPO", "/Users/ahmedabdelaal/islam-museum")
 LANGUAGES = {"ar", "en", "fr", "es", "ur", "tr", "id"}
 KEEP = ("en", "ar")
@@ -115,7 +118,7 @@ def main():
     full, date = subprocess.run(["git", "-C", clone, "log", "-1", "--format=%H %cs", commit], capture_output=True, text=True, check=True).stdout.split()
     if date != day:
         sys.exit(f"the commit {commit} is of {date}; tools/ingest/lib/im-version.ts says {day}")
-    listing = os.path.join(os.environ["MUSEUM_RAW"], "existing-museum", "morocco-records.jsonl")
+    listing = manifest.raw_file("existing-museum/morocco-records.jsonl")  # `noManifest` of schema/imports.json
     raw = open(listing, "rb").read()
     rows = [json.loads(line) for line in raw.decode("utf8").splitlines() if line.strip()]
     load = lambda text: yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
