@@ -12,6 +12,9 @@
 //            it stands behind the notice) or `hide` (it gets no media record), the last two with the reason (`why`).
 //            `sha256` is the fingerprint of the file that was looked at, written by tools/media/review-prints.ts. The line of a file
 //            that has other bytes today is no line, until a person has looked again; a line `hide` hides it all the same.
+//            `living`: the picture is of a person who may be living, and a reader judged that the museum may show it on the page of that
+//            person: `id` (the person), `by` (who judged), `at` (the day), `says` (what the picture is of, and why it may be shown). Without it
+//            no picture is tied to a person without a death date whose birth is after 1900 or unknown.
 //            No preview card is made of a picture that has no line `ok` (decision D71).
 //   waits    the pictures that wait for a person who reads Arabic (`id`, `since`). Such a picture has the line `hide`, and
 //            no other line is accepted until the row says who read the writing, when, and what it is (`read`: `by`,
@@ -33,7 +36,7 @@ export const REVIEW_FLAGS = ['human-remains', 'prophet-depiction'];
 export type Looked = { set: string; pictures: number; how: string; at: string };
 export type FlagEntry = { id: string; flag: string; why: string };
 export type DropEntry = { id: string; why: string };
-export type PictureLine = { id: string; shows: string; say: 'ok' | 'veil' | 'hide'; why?: string; sha256?: string };
+export type PictureLine = { id: string; shows: string; say: 'ok' | 'veil' | 'hide'; why?: string; sha256?: string; living?: { id: string; by: string; at: string; says: string } };
 export type WaitEntry = { id: string; since: string; read?: { by: string; at: string; says: string } };
 export type ReviewFile = { about: string; looked: Looked[]; flag: FlagEntry[]; clear: FlagEntry[]; drop: DropEntry[]; pictures?: PictureLine[]; waits?: WaitEntry[] };
 export type ReviewEntry = { file: string; list: 'flag' | 'clear' | 'drop'; id: string; flag?: string; why: string };
@@ -84,12 +87,16 @@ export function reviewShapeProblems(file: string, data: unknown): string[] {
   ((d.pictures ?? []) as unknown[]).forEach((e, i) => {
     const at = `${file}: pictures[${i}]`;
     const l = e as PictureLine;
-    if (!e || typeof e !== 'object' || !keysAre(e, ['id', 'shows', 'say', ...(l.say === 'ok' ? [] : ['why']), ...(l.sha256 === undefined ? [] : ['sha256'])])) return void out.push(`${at}: the keys must be id, shows and say, why where say is not "ok", and sha256`);
+    if (!e || typeof e !== 'object' || !keysAre(e, ['id', 'shows', 'say', ...(l.say === 'ok' ? [] : ['why']), ...(l.sha256 === undefined ? [] : ['sha256']), ...(l.living === undefined ? [] : ['living'])])) return void out.push(`${at}: the keys must be id, shows and say, why where say is not "ok", sha256, and living where a reader judged a picture of a person who may be living`);
     if (l.sha256 !== undefined && !/^[0-9a-f]{64}$/.test(String(l.sha256))) out.push(`${at}: "sha256" is not a fingerprint; tools/media/review-prints.ts writes it`);
     if (!isText(l.id) || !ID.test(l.id) || !l.id.startsWith('media/')) out.push(`${at}: "${String(l.id)}" is not the id of a picture`);
     if (!isText(l.shows)) out.push(`${at}: "shows" must say what the picture shows`);
     if (!['ok', 'veil', 'hide'].includes(l.say)) out.push(`${at}: "say" must be ok, veil or hide`);
     if (l.say !== 'ok' && !isText(l.why)) out.push(`${at}: "why" must give the reason`);
+    if (l.living === undefined) return;
+    const j = l.living;
+    if (!j || typeof j !== 'object' || !keysAre(j, ['id', 'by', 'at', 'says']) || !/^person\/[a-z0-9-]+$/.test(String(j.id)) || !isText(j.by) || !isText(j.at) || !DAY.test(j.at) || !isText(j.says)) out.push(`${at}: "living" must be the person (id), who judged the picture (by), the day (at), and what it is and why it may be shown (says)`);
+    if (l.say === 'hide') out.push(`${at}: a hidden picture is given to nobody; take "living" out`);
   });
   ((d.waits ?? []) as unknown[]).forEach((e, i) => {
     const at = `${file}: waits[${i}]`;
@@ -211,6 +218,11 @@ export class MediaReview {
   changed(id: string, sha256: unknown): boolean {
     const l = this.lines.get(id);
     return l?.sha256 !== undefined && l.say !== 'hide' && typeof sha256 === 'string' && sha256 !== l.sha256;
+  }
+
+  /** True when a reader judged that this picture may stand on the page of this person, who may be living. */
+  judged(person: string, id: string, sha256?: unknown): boolean {
+    return this.lineOf(id, sha256)?.living?.id === person;
   }
 
   /** The ids of the pictures that have a line. */

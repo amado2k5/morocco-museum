@@ -166,7 +166,7 @@ test('the media records of a set: each file that stays out has its reason, and a
   const c = copy();
   blockWord(c);
   c.lines(join(c.repo, 'data', 'place', 'zz-test-00.jsonl'), [place('zz-a', 'Zz A')]);
-  const person = (n: number): Json => ({ id: `person/zz-${n}`, kind: 'person', label: 'Hassan Zzname', desc: 'A person of the test.', tie: 'Born in Morocco.', rel: [['born_in', 'place/zz-a', { s: 0 }], ['died_in', 'place/zz-a', { s: 0 }], ['buried_in', 'place/zz-a', { s: 0 }]], x: { p18: `View ${n}.jpg` }, src: SRC, prov: { by: 'test', v: 1 } });
+  const person = (n: number): Json => ({ id: `person/zz-${n}`, kind: 'person', label: 'Hassan Zzname', desc: 'A person of the test.', tie: 'Born in Morocco.', end: { y: 1890, p: 'year' }, rel: [['born_in', 'place/zz-a', { s: 0 }], ['died_in', 'place/zz-a', { s: 0 }], ['buried_in', 'place/zz-a', { s: 0 }]], x: { p18: `View ${n}.jpg` }, src: SRC, prov: { by: 'test', v: 1 } });
   c.lines(join(c.repo, 'data', 'person', 'zz-test-00.jsonl'), [...[9002, 9003].map(person)]);
   c.lines(join(c.repo, 'data', 'monument', 'zz-test-00.jsonl'), ['Old view.jpg', 'View 9005.jpg'].map((p18, i) => ({ id: `monument/zz-${i}`, kind: 'mosque', label: `Monument ${i}`, desc: 'A monument of the test.', geo: [31, -7], x: { p18 }, src: SRC, prov: { by: 'test', v: 1 } })));
   rmSync(join(c.repo, 'data', 'media', 'commons-00.jsonl'));
@@ -240,4 +240,30 @@ test('a file of the drive that has no live line gives no record', () => {
   c.put(probe, readFileSync(probe, 'utf8').replace('zz-set/9002.jpg', 'zz-set/9002.png'));
   assert.ok(c.run('commons-media.ts', '--list', 'zz-set').ok);
   assert.deepEqual((c.read(join(c.work, 'objects', 'commons-refused-zz-set.json')) as Json[]).map((r) => [r.id, r.why]), [['media/commons-9002', 'no live line in the harvest manifest']]);
+});
+
+test('a person who may be living is marked, and gets a picture only when a line of the review says that a reader judged it', () => {
+  const c = copy();
+  c.lines(join(c.repo, 'data', 'place', 'zz-test-00.jsonl'), [place('zz-a', 'Zz A')]);
+  const person = (id: string, p18: string, dates: Json): Json => ({ id: `person/${id}`, kind: 'person', label: 'Hassan Zzname', desc: 'A person of the test.', tie: 'Born in Morocco.', ...dates, rel: [['born_in', 'place/zz-a', { s: 0 }], ['lives_in', 'place/zz-a', { s: 0 }], ['buried_in', 'place/zz-a', { s: 0 }]], x: { p18, commonscat: `Zz ${id}` }, src: SRC, prov: { by: 'test', v: 1 } });
+  c.lines(join(c.repo, 'data', 'person', 'zz-test-00.jsonl'), [person('zz-born', 'View 9001.jpg', { start: { y: 1950, p: 'year' } }), person('zz-dead', 'View 9003.jpg', { start: { y: 1950, p: 'year' }, end: { y: 1990, p: 'year' } }), person('zz-unknown', 'View 9002.jpg', {})]);
+  rmSync(join(c.repo, 'data', 'media', 'commons-00.jsonl'));
+  const side = { description: 'Hassan Zzname at a gate in Morocco.', categories: 'Portraits' };
+  harvest(c, 'zz-set', [{ n: 9001, side }, { n: 9002, side }, { n: 9003, side }, { n: 9004, side: { ...side, categories: 'Zz zz-born' } }]);
+  const list = c.run('commons-media.ts', '--list', 'zz-set');
+  assert.ok(list.ok, list.err);
+  assert.deepEqual((c.read(join(c.work, 'objects', 'commons-candidates-zz-set.json')) as Json[]).map((x) => x.living), [['person/zz-born'], ['person/zz-unknown'], undefined, ['person/zz-born']]);
+  const rows = (name: string): Json => Object.fromEntries((c.read(join(c.work, 'pictures', name)).records as Json[]).map((x) => [x.id, [x.living, x.pictures.map((p: Json) => p.img), x.refused.map((p: Json) => p.why)]]));
+  const trial = c.run('pictures.ts', '--trial', 'zz-set');
+  assert.ok(trial.ok, trial.err);
+  const why = 'the person may be living, and no line of the review says that a reader judged this picture (`living` in schema/media-review/)';
+  assert.deepEqual(rows('trial.json'), { 'person/zz-born': [true, [], [why]], 'person/zz-dead': [undefined, ['media/commons-9003'], []], 'person/zz-unknown': [true, [], [why]] });
+
+  const judged = (id: string): Json => ({ living: { id, by: 'A Reader', at: '2026-12-26', says: 'a minister at a public ceremony' } });
+  const print = (n: number): string => n.toString(16).padStart(64, '0');
+  enter(c, 'zz-set', 4, [9001, 9002, 9003, 9004].map((n) => line(`media/commons-${n}`, 'ok', { sha256: print(n), ...(n === 9001 ? judged('person/zz-born') : n === 9002 ? judged('person/zz-other') : {}) })));
+  assert.ok(c.run('commons-media.ts').ok);
+  const real = c.run('pictures.ts');
+  assert.ok(real.ok, real.err);
+  assert.deepEqual(rows('links.json'), { 'person/zz-born': [true, ['media/commons-9001'], []], 'person/zz-dead': [undefined, ['media/commons-9003'], []], 'person/zz-unknown': [true, [], [why]] });
 });
