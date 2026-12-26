@@ -4,8 +4,8 @@
 //
 // The spine is the official list of the census of 1 September 2024 (lib/census.ts): the twelve regions, the
 // provinces and prefectures, the 1,503 communes and the arrondissements of the six divided cities have a record
-// because the list names them. The stored Wikidata gives such a record its English name, its position, its names
-// in other scripts and its older counts, when an entity is joined to the unit by two witnesses. The boundary of the
+// because the list names them. The stored Wikidata gives such a record its English name, its position and its names
+// in other scripts, when an entity is joined to the unit by two witnesses. The boundary of the
 // unit in OpenStreetMap, which carries the code of the census, is a third witness: it names the seat of the unit.
 // Below the communes the tool keeps the places of the stored Wikidata as in rule set 1: cities and towns, the old
 // cities and the quarters. Without `--land` it reads every land. Douars come with the next rule set.
@@ -18,7 +18,7 @@
 // Writes data/place/census-units-NN.jsonl and data/place/wikidata-places-NN.jsonl. Needs no network.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusDouars, censusUnits, joinUnit, km, nameAgrees, nameWithin, olderCounts, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
+import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusDouars, censusUnits, joinUnit, km, nameAgrees, nameWithin, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
 import { fixesFile } from './lib/fixes.ts';
 import { flagHolders, framed, TERRITORY_FLAG, TERRITORY_NORTH } from './lib/frame.ts';
 import { writeShards } from './lib/jsonl.ts';
@@ -367,9 +367,10 @@ function unitParts(u: Unit, label: string): Pick<Rec, 'names' | 'facts' | 'ext' 
   // The French name of the list stands on every record: as the Latin form of the Arabic, or as a name of its own.
   if (fold(u.fr) !== fold(label) || out[0]!.tr === undefined) out.push({ t: u.fr, lang: 'fr', type: 'official', s: 0 });
   if (e?.l?.fr && fold(e.l.fr) !== fold(label) && fold(e.l.fr) !== fold(u.fr)) out.push({ t: e.l.fr, lang: 'fr', s: 1 });
+  // One count of people and one of households, both of the list. The older counts of the source are not carried: some are
+  // exchanged between two communes, and the page would show them beside a count of the census (schema/gaps.json).
   const facts: Fact[] = [
     { k: 'population', v: u.population, at: String(CENSUS_YEAR), s: 0 },
-    ...(e ? olderCounts(e).map((p): Fact => ({ k: 'population', v: p.n, at: String(p.year), s: 1 })) : []),
     { k: 'households', v: u.households, at: String(CENSUS_YEAR), s: 0 },
   ];
   if (u.population_urban !== undefined) facts.push({ k: 'urban population', v: u.population_urban, at: String(CENSUS_YEAR), s: 0 });

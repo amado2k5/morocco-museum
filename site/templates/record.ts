@@ -164,7 +164,10 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
       const at = f.at ? ` (${f.at.replace(/^(-?\d+)\/(-?\d+)$/, '$1–$2').replace(/^(-?\d+)\/$/, 'from $1').replace(/^\/(-?\d+)$/, 'until $1')})` : '';
       return `${v}${f.u ? ' ' + f.u : ''}${at}`;
     });
-    row(sentence(k), values.join('; '), mark(list[0].s));
+    // Each value points to its own source: a run of values with one source shares one marker, and a value with another
+    // source has another one. The first marker of the row does not speak for the rest.
+    const last = (i: number) => i === list.length - 1 || (list[i + 1]!.s ?? 0) !== (list[i]!.s ?? 0);
+    row(sentence(k), h`${values.map((v, i) => h`${i ? '; ' : ''}${v}${last(i) ? mark(list[i]!.s) : ''}`)}`);
   }
   // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
   const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;

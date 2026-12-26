@@ -131,6 +131,10 @@ export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<stri
   // The count of a unit comes from the list, and from nothing else.
   for (const r of units as Rec[]) {
     const f = r.facts?.find((x) => x.k === 'population' && x.at === list.year);
+    for (const k of ['population', 'households']) {
+      const n = r.facts?.filter((x) => x.k === k).length ?? 0;
+      if (n > 1) say(r.id, `the record has ${n} counts "${k}"; a unit of the list shows one, that of ${list.year}`);
+    }
     if (f && (typeof f.s !== 'number' || r.src?.[f.s]?.id !== CENSUS)) say(r.id, `the count of ${list.year} does not name the list of the census as its source`);
   }
   return out;

@@ -4,7 +4,7 @@
 //
 // The list is the spine of the places: a region, a province, a prefecture, a commune and an arrondissement has a
 // record because the list names it. The stored Wikidata gives the record its position, its English name, its names
-// in other scripts and its older counts, when an entity is joined to the unit. A join needs two witnesses: the unit
+// in other scripts, when an entity is joined to the unit. A join needs two witnesses: the unit
 // above (the entity lies in the joined province) and the name, or the unit above and the count of 2024, which
 // Wikidata states for most communes with the date of the census. A name alone, or a count alone, joins nothing.
 import { existsSync } from 'node:fs';
@@ -227,8 +227,6 @@ const fine = (text: string): string => text.normalize('NFC').replace(/[\u064b-\u
 /** How many letters part a Tifinagh form from an Arabic one, the ayn and the breath counted. 0: the one reads the other. */
 export const looseness = (tifinagh: string, arabic: string): number => distance(fine(tifinagh), fine(arabic));
 
-/** The census years of Morocco before the one of the list. An older count of an entity is kept for these years only. */
-export const OLDER_CENSUS_YEARS = [1960, 1971, 1982, 1994, 2004, 2014];
 /** The count of people that the entity states for a year (P1082 with the date P585), or undefined. */
 export function populationIn(e: WdEntity, year: number): number | undefined {
   for (const x of e.c.P1082 ?? []) {
@@ -249,14 +247,6 @@ export function populations(e: WdEntity): { year: number; n: number }[] {
   }
   return [...out].map(([year, n]) => ({ year, n })).sort((a, b) => b.year - a.year);
 }
-/**
- * The older counts of a unit: those of the census years, and no round thousand. The source also holds estimates for
- * other years and for the wider town ("4,370,000" for Casablanca in 2016); they are not counts of the unit.
- */
-export function olderCounts(e: WdEntity): { year: number; n: number }[] {
-  return populations(e).filter((p) => OLDER_CENSUS_YEARS.includes(p.year) && p.n % 1000 !== 0);
-}
-
 export type Joined = { q: string; by: 'name and count' | 'name' | 'count' };
 export type NotJoined = { why: 'no entity in the unit above has the name or the count' | 'several entities have the name' | 'several entities have the count' };
 /**
