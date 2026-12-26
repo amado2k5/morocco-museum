@@ -274,6 +274,13 @@ test('a file that is public domain by the law of one other country alone is not 
     assert.deepEqual({ cls: why(c).cls, copy: why(c).copy }, { cls: 'read-only', copy: false }, c);
     assert.match(why(c).why!, /law of one country only/);
   }
+  // Every country and territory counts, under the names of Commons too, and nobody has to add it to a list.
+  for (const c of ['PD-Indonesia', 'PD-Pakistan', 'PD-Greece', 'PD Mauritania', 'PD-Spain', 'PD-UK-unknown', 'PD-Senegal', 'PD-Hong Kong', 'PD-Soviet', 'PD-Czechoslovakia', 'PD-Saudi Arabia', 'PD-Western Sahara', "PD-Côte d'Ivoire", 'PD-Greece|PD-Spain']) {
+    assert.deepEqual({ cls: why(c).cls, copy: why(c).copy }, { cls: 'read-only', copy: false }, c);
+  }
+  for (const c of ['France', 'Israel', 'Syria', 'Lebanon', 'Palestine', 'Jordan', 'Iraq', 'Tunisia', 'Algeria', 'Iran', 'Turkey', 'Sudan', 'Libya', 'China', 'India', 'Japan', 'Russia', 'Italy', 'Germany', 'Sweden', 'New Zealand', 'Australia', 'Canada']) assert.equal(why(`PD-${c}`).copy, false, c);
+  // The table of regions names the United States and its territories too: their law is the one that is asked for.
+  for (const c of ['PD US', 'PD-United States', 'PD-Puerto Rico', 'PD-Greece|PD US expired']) assert.equal(why(c).copy, true, c);
   // A ground of the United States, an old work, or the author's own gift make it the public domain.
   for (const c of ['PD France|PD US expired', 'PD Sweden|PD-1996', 'PD Israel|PD Old', 'PD-self', 'PD France|PD-old-100-expired', 'PD US|PD-Syria|PD Old']) {
     assert.deepEqual(why(c), { cls: 'pd', copy: true, name: 'Public domain' }, c);
