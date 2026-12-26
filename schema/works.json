@@ -1,0 +1,6 @@
+{
+  "about": "The works that the museum asks for by name, each with its author. The Wikidata tool makes a record of a written work when its author is a person of the museum or its subject is a record; here a work brings its author in. Each row of `works` has the Wikidata id and the label of the work, the Wikidata id and the label of the author as the stored Wikidata has them, and `spellings`: other spellings of a word of the title that stand in the catalogue of the library, so that a book is found as an edition of the work (tools/ingest/lib/wd-slice.ts, `isEdition`). Each spelling was read in data/source/.",
+  "works": [
+    {"wikidata": "Q3420447", "label": "Rawd al-Qirtas", "author": "Q3046604", "authorLabel": "Ibn Abi Zar", "spellings": ["Kartas"]}
+  ]
+}
