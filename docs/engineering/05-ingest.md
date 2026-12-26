@@ -208,6 +208,16 @@ is `lib/ties.ts` and its words are in `schema/ties.json`; the tests are `tests/o
   place of the museum; (b) its culture, dynasty, period or reign names a listed state; (c) its maker is a person of the
   museum; (d) it is a picture and its title names one of these; (e) the Met names no place at all and gives the culture
   as "Moroccan", and that word is the whole field. The page prints the tie in words.
+- The line of a tie is the statement of the Met in its own words, with its doubt; the museum adds no certainty. "Attributed
+  to Fez, Morocco"; "Attributed to Morocco, probably Fez"; "The Met gives its place as from the Mosque of Mulai Idris, Fez,
+  Morocco"; "The Met gives its country as Morocco and its culture as Algerian, Kabyle" where the two disagree or the culture
+  is doubted. "Algeria or Morocco" stands in full and makes no edge.
+- The begin and end years of the Met decide, and its words are the date that the page prints: "early 19th century" is 1800
+  to 1825. Where the years are those of the whole centuries that the words name (1800 to 1899), the museum keeps the
+  century. An open bound ("by 1673") is read from the words, because the numbers of the Met make it an exact year.
+- Each person and house of a record keeps the role that the Met gives (the table `ROLE` in `met.ts`): "printed by",
+  "published by". Only an artist or a maker follows "by" and stands in the fact `maker`. An unknown role keeps its word.
+- The page says whose title it prints (`x.titled`), and why a picture is held back (`x.held_back`, from the review).
 - The line of tie (e) is "The Metropolitan Museum of Art gives its culture as Moroccan". The fact `culture` holds the word
   with its source. No place is named, so there is no `made_in` edge and none of the fourteen lands; the object stands in
   the lists of the collection, of its holder and of its chapter, like every object whose place is "Morocco" and no more.
@@ -216,17 +226,24 @@ is `lib/ties.ts` and its words are in `schema/ties.json`; the tests are `tests/o
 - In a title, the name of a commune or a quarter alone is no tie: "Berger" is a quarter, a word and a surname. A city, a
   town or an ancient city is enough.
 - An edge to a place is written only when the source says what the place is to the object: `made_in` ("Made in",
-  "Attributed to"), `found_at` ("From", "Found"), `depicts` (a title). The doubt of the source is the certainty.
+  "Attributed to"), `found_at` ("Found", "Excavated"), `depicts` (a title). For "From", or a town with no word before it, the edge is `related_to`. The doubt of the source is the certainty.
 - The label is the title; a title that only names the thing gets the date ("Band, 18th century"). The number of the
   holder is never in the address. The line under the name is built from the fields.
 - A kind that `schema/kinds.json` does not have is `artefact`, and the tool counts it.
-- `out` in `schema/ties.json` holds single objects whose tie is wrong, with the reason.
+- A joined place prints the label of the museum ("Salé"). "Chechaouen" (450569, 450570) and "Mogador" (337389) join no place:
+  no name of the place records has that spelling.
+- `out` in `schema/ties.json` holds single objects whose tie is wrong or doubted, with the reason. One without a Wikidata id
+  stands in `schema/gaps.json` by the number of its holder (`met:141587`).
 
 **Read after the first run (26 December 2026).** 625 records read, 130 kept: 81 by (a), none by (b) or (c), 41 by (d), 8 by
 (e). 493 have no tie and 2 are in the list `out`. All 130 were read. Put right after the read: "by Probably by A. Chauffy" (the
 words of the Met for the part of a maker now stay); with the places of the census the first run took "Le Berger" and
 "Lulu Berger" for a quarter of a town (the rule on small places). The five objects of no kind are spurs, stirrups and a
 bridle band.
+
+**Repaired after a fresh reader compared all records with the stored files (26 December 2026).** 128 kept: 81 by (a), 41 by
+(d), 6 by (e); 493 have no tie and 4 are in the list `out`. The faults: "early" and "late" lost, "1850s–80s" read as ten years,
+"From" read as a findspot, printers and publishers called makers, a country printed as sure where the culture spoke against it.
 
 **A monument by name.** `schema/listed-monuments.json` lets `wikidata.ts` take a monument that its rules do not reach.
 The first is Jebel Irhoud: the source gives it no province and no date, so its chapter comes from the file page of its

@@ -192,7 +192,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - The small map of a record has no rivers. Set 8 adds them from OpenStreetMap, with the credit. The notice of
     the Copernicus elevation data on the licences page is compared word for word with the licence before launch.
     A place outside the frame of the maps (Cordoba, Timbuktu) needs a flag `off-map` when it arrives (Set 4).
-  - The museum has 130 objects of the Met (D71) and no coin. Phase B takes the coins of the dynasties from
+  - The museum has 128 objects of the Met (D71) and no coin. Phase B takes the coins of the dynasties from
     holders whose hosts allow the harvest: Cleveland (open access files on the drive), Wikimedia
     Commons, and Berlin's coin cabinet (ikmk.smb.museum) once its robots.txt and that of its picture host are
     read. Before Set 7 reads a folder of the harvest, the robots.txt of the host of its pages and of the host of

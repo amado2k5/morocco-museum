@@ -672,15 +672,21 @@ back with the first holder whose road is open, the Metropolitan Museum of Art. T
    names no place and writes "Moroccan" and no more (`e`). Tie `e` says whose word it is ("The Metropolitan Museum of Art
    gives its culture as Moroccan") and makes no edge to a place. The words are data (`schema/ties.json`, `objects`).
    An object with no tie is counted and left out. The page prints the tie. A search word of the harvest is no tie.
-3. A tie is no more than the source says. "Attributed to" stays in the tie, and in the certainty of the edge. A field
-   "From" gives the tie "From Fez" and an edge only where the source says what the place is to the object.
+3. A tie line is the statement of the holder in the words of the holder, with its doubt; the museum adds no certainty.
+   "Possibly", "probably", "attributed" and "or" stay in the line, and the doubt is on the edge. "From" is no findspot: the
+   line is "The Met gives its place as from …" and the edge is `related_to`. Alternatives stand in full and make no edge.
+   Where the culture speaks against the country, the line gives both, and nothing is "made in" the country. An object whose
+   only tie is a doubted culture leaves, with a row in `schema/gaps.json`. The years of the holder decide the date; its
+   words are printed. A printer or a publisher is no maker.
 4. A picture needs its line in the harvest manifest: the licence, the hash and the day. Without the line, no record.
 5. A person looks at every picture, and one line for each says what it shows (`schema/media-review/<holder>.json`).
    The line says `ok`, `veil` (human remains: behind the notice) or `hide` (no record of the picture). It is the
-   alternative text. No preview card is made of a picture without a line `ok`, and the check `reviewed` holds that.
+   alternative text. A picture without a line gets no record and enters no pack, and no
+   preview card is made without a line `ok`; the check `reviewed` is the second guard.
 6. Arabic writing on an object that nobody of the museum has read is `hide`, because it may be the text of the Qur'an.
    A page of ornament at the front of a Qur'an shows no text and is `ok`; the alternative text describes the ornament and
-   types no word of the text. A demeaning caricature, a staged "type" photograph of a person, or a picture whose caption
+   types no word of the text. A demeaning caricature, a staged "type" photograph of a person, a
+   printed card of a series of "types", nations or "natives in costume", or a picture whose caption
    in the source uses a slur is `hide` until an account frames it. `picture-review.md` lists each hidden picture.
 7. The museum holds pictures only: `MEDIA_KINDS` is empty. The set that brings a film, a sound or a 3D model names it.
 8. A monument that the rules do not reach can be taken by name (`schema/listed-monuments.json`), with its source. The
