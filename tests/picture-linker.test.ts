@@ -92,6 +92,7 @@ test('the rule of the upload decides which picture may be linked, and a licence 
   for (const x of [{ credit: 'American Numismatic Society' }, { x: { said: 'Smithsonian Institution' } }, { src: [{ id: 'source/wikimedia-commons', url: 'https://africa.si.edu/1' }] }]) assert.match(why(media(x))!, /closed holder/);
   const nobody = { facts: [{ k: 'author', v: 'Unknown author', s: 0 }] };
   assert.match(why(media(nobody))!, /names none/);
+  assert.match(refusalOf(media({ ...nobody, lic: 'open-attribution' }), () => undefined)!, /names none/);
   assert.equal(why(media({ ...nobody, lic: 'pd' })), undefined, 'the public domain asks for no name');
   assert.deepEqual(pictureOf(media()), { id: 'media/commons-5', titles: ['File:A gate.jpg', 'File:Old name.jpg'], categories: ['Fez'], sets: ['one', 'two'], desc: '', flags: [], pixels: 200000, size: '500x400' });
 });

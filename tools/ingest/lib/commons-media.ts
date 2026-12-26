@@ -95,7 +95,7 @@ export function creditOf(credit: string | undefined): string {
 const NO_KNOWN = /^no (?:known copyright )?restrictions$/i;
 
 /** The licence classes that ask for the name of the one to credit. */
-const ATTRIBUTION = /^cc[- ]by/i;
+const ATTRIBUTION = /^(?:cc[- ]by|licence ouverte)/i;
 
 /**
  * The credit line: author, licence, and where the file is. "Félix Bonfils, public domain, via Wikimedia Commons".
