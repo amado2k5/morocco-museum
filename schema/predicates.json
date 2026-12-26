@@ -63,6 +63,8 @@
     "had_participant": {"out": "Participants", "in": "Took part in"},
     "participated_in": {"out": "Took part in", "in": "Participants"},
     "related_to": {"out": "Related to", "in": "Related to"},
+    "house_of": {"out": "Ruling house of", "in": "Ruling house"},
+    "edition": {"out": "Editions in the library", "in": "An edition of"},
     "same_as": {"out": "The same as", "in": "The same as"},
     "near": {"out": "Near", "in": "Ancient places and structures near here"},
     "on_route": {"out": "On the road", "in": "Places on this road"},

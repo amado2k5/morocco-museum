@@ -1,8 +1,12 @@
 {
-  "about": "What a person who came from another country, or who ruled Morocco from one, has to do with Morocco, in one line. The page prints it as the fact \"In Morocco\". `offices`: every holder of the office whose years touch the span gets the line. `books`: from a page that was read; `says` holds the words of the page. `im`: from islam.museum's own record; `says` holds the words that stand in it, and the ingest stops when they do not. `objects`: the rules for the things of the collections (tools/ingest/lib/ties.ts, `objectTie`). `capital`: a name that is also a common word counts only where the source writes it with a capital. `culture`: the word that a holder writes for the culture of Morocco; it is a tie only when it is the whole field and no place is named. `never`: a name that is a common word also with a capital counts nowhere alone. `out`: an object whose fields give a tie that is wrong; `label` holds the title of the source, and the ingest stops when it is another.",
+  "about": "What a person who came from another country, or who ruled Morocco from one, has to do with Morocco, in one line. The page prints it as the fact \"In Morocco\". `offices`: every holder of the office whose years touch the span gets the line. `books`: from a page that was read; `says` holds the words of the page. `im`: from islam.museum's own record; `says` holds the words that stand in it, and the ingest stops when they do not. `objects`: the rules for the things of the collections (tools/ingest/lib/ties.ts, `objectTie`). `capital`: a name that is also a common word counts only where the source writes it with a capital. `culture`: the word that a holder writes for the culture of Morocco; it is a tie only when it is the whole field and no place is named. `never`: a name that is a common word also with a capital counts nowhere alone. `out`: an object whose fields give a tie that is wrong; `label` holds the title of the source, and the ingest stops when it is another. `entities`: a thing whose tie is certain and stands in no statement that a rule reads: the Wikidata id, the label of the stored Wikidata, and the clause; the words come from the description of the entity. The rules for every other record are in tools/ingest/lib/wd-slice.ts (`tieOfEvent` for an event, `lineOfGroup` and `lineOfHouse` for a group) and in tools/ingest/lib/im.ts (`tieOf` for a person and a work), and in docs/engineering/05-ingest.md; the check `ties` holds that each record has its place or its clause.",
   "offices": [],
   "books": [],
   "im": [],
+  "entities": [
+    ["Q932968", "Berber Dahir", "A decree of the French protectorate in Morocco."],
+    ["Q392538", "Battle of Sagrajas", "The Almoravid dynasty took part."]
+  ],
   "objects": {
     "capital": [
       {

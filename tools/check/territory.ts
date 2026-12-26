@@ -80,9 +80,71 @@ export function strayNotes(unflagged: Iterable<string>, lands: string[], pages: 
     .map((id) => ({ file: `dist/${id}/index.html`, message: `the page carries the standing note on Western Sahara, and the record has not the flag "${FLAG}"` }));
 }
 
+/**
+ * The two other flags of frame 3. A record with the flag `spanish-city` has the three sentences on its page, and each has
+ * a source in schema/frames.json. A record with the flag `outside` names the state of today and its tie, and its page
+ * prints both. A page without the flag has neither note. `spanish` is the number of sentences with a source.
+ */
+export function flagProblems(recs: Iterable<{ id: string; flags?: string[]; x?: Record<string, unknown>; tie?: string }>, spanish: number, pages: (address: string) => string | null): Problem[] {
+  const problems: Problem[] = [];
+  const notes: [string, string, string][] = [['spanish-city', 'id="h-spanish"', 'the three sentences on the status of the place'], ['outside', 'id="h-outside"', 'the sentence that says where the place lies today']];
+  for (const r of recs) {
+    if (r.flags?.includes('spanish-city') && spanish !== 3) problems.push({ file: 'schema/frames.json', message: `${r.id} has the flag "spanish-city", and ${spanish} of the three sentences of its note have a source` });
+    if (r.flags?.includes('outside')) {
+      if (typeof r.x?.today !== 'string' || !r.x.today.trim()) problems.push({ file: r.id, message: 'the record has the flag "outside" and does not name the state in which it lies today (`x.today`)' });
+      if (!r.tie) problems.push({ file: r.id, message: 'the record has the flag "outside" and does not say why the museum has it (`tie`)' });
+    }
+    if (!/^(place|monument|event)\//.test(r.id)) continue;
+    const html = pages(`${r.id}/`);
+    if (html === null) continue;
+    for (const [flag, mark, what] of notes) {
+      const has = r.flags?.includes(flag) ?? false;
+      if (has !== html.includes(mark)) problems.push({ file: `dist/${r.id}/index.html`, message: has ? `the record has the flag "${flag}", and its page does not carry ${what}` : `the page carries ${what}, and the record has not the flag "${flag}"` });
+    }
+  }
+  return problems;
+}
+
+/** The words by which a page says that a party has no name (tools/ingest/lib/wd-slice.ts, `unnamedParties`). */
+const UNNAMED = /\bmore part(?:y|ies), for which\b/;
+/** The records and the names that stand for the Sahrawi side of the war of 1975 to 1991. Every other party of it stood on the other side. */
+const WAR = 'event/western-sahara-war';
+const SAHRAWI = /^(?:group\/polisario-front|Sahrawi Arab Democratic Republic|Sahrawi People's Liberation Army|Polisario Front)$/;
+
+/**
+ * Both sides, or none (docs/editorial/frames.md, frame 2). An event of the matter, by its flag or by the event that it is
+ * a part of, that names one party and leaves another one unnamed takes a side. In the war each side has a name. A part of
+ * a flagged event has the flag itself: its page carries the standing note.
+ */
+export function partyProblems(recs: Iterable<{ id: string; flags?: string[]; rel?: [string, string, unknown?][]; facts?: { k: string; v: unknown }[] }>): Problem[] {
+  const events = [...recs].filter((r) => r.id.startsWith('event/'));
+  const byId = new Map(events.map((r) => [r.id, r]));
+  const wholes = (r: { rel?: [string, string, unknown?][] }) => (r.rel ?? []).filter(([p]) => p === 'part_of').map(([, to]) => to);
+  const within = (id: string, goal: (id: string) => boolean, seen = new Set<string>()): boolean => {
+    if (goal(id)) return true;
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return wholes(byId.get(id) ?? {}).some((up) => within(up, goal, seen));
+  };
+  const problems: Problem[] = [];
+  for (const r of events) {
+    const flagged = r.flags?.includes(FLAG) ?? false;
+    const matter = within(r.id, (id) => byId.get(id)?.flags?.includes(FLAG) ?? false);
+    if (!matter) continue;
+    if (!flagged) problems.push({ file: r.id, message: `the event is a part of an event with the flag "${FLAG}", and has not the flag itself: its page would carry no standing note` });
+    const said = (r.facts ?? []).filter((f) => f.k === 'participant').map((f) => String(f.v));
+    const named = [...said.filter((v) => !UNNAMED.test(v)), ...(r.rel ?? []).filter(([p]) => p === 'had_participant').map(([, to]) => to)];
+    if (!named.length) continue;
+    const sahrawi = named.filter((v) => SAHRAWI.test(v)).length;
+    const inWar = within(r.id, (id) => id === WAR);
+    if (said.some((v) => UNNAMED.test(v)) || named.length < 2 || (inWar && (!sahrawi || sahrawi === named.length))) problems.push({ file: r.id, message: `the event belongs to the matter of Western Sahara and names ${named.join(', ')} alone; name both sides or none` });
+  }
+  return problems;
+}
+
 export const territoryCheck: Check = {
   name: 'territory',
-  about: 'every built page of a record or a land in Western Sahara carries the standing note, and no other does; so does a unit that holds such a place; the line of such a record names the owner of the division',
+  about: 'every built page of a record or a land in Western Sahara carries the standing note, and no other does; so does a unit that holds such a place, and an event of a war there; such an event names both sides or none; the line of such a record names the owner of the division; a Spanish place and a place in another state of today carry their notes',
   run(): Problem[] {
     const dist = join(ROOT, 'dist');
     if (!existsSync(dist)) return [{ file: 'dist', message: 'the site is not built; run `npm run build`' }];
@@ -96,6 +158,7 @@ export const territoryCheck: Check = {
       return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${address}${d.name}/`).sort() : [];
     };
     if (!lands.length) return [{ file: 'schema/lands.json', message: 'no land is marked with `territory_note`; the land from the Oued Noun to the Oued Eddahab must be' }];
-    return [...holderProblems(records), ...recordProblems(records), ...strayNotes(records.filter((r) => !r.flags?.includes(FLAG)).map((r) => r.id), lands, pages), ...territoryProblems(flagged, lands, pages, under)];
+    return [...partyProblems(records), ...holderProblems(records), ...recordProblems(records), ...strayNotes(records.filter((r) => !r.flags?.includes(FLAG)).map((r) => r.id), lands, pages), ...territoryProblems(flagged, lands, pages, under),
+      ...flagProblems(records, (JSON.parse(readFileSync(join(ROOT, 'schema', 'frames.json'), 'utf8')) as { spanish_city: unknown[] }).spanish_city.length, pages)];
   },
 };

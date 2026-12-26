@@ -5,10 +5,13 @@ import { addressesCheck } from './addresses.ts';
 import { BUILT } from './built.ts';
 import { careCheck } from './care.ts';
 import { cites } from './cites.ts';
+import { claimsCheck } from './claims.ts';
 import { closedCheck } from './closed-sites.ts';
 import { contrastCheck } from './contrast.ts';
+import { deterministicCheck } from './deterministic.ts';
 import { doclinks } from './doclinks.ts';
 import { encoding } from './encoding.ts';
+import { coverageCheck, floorCheck, tiesCheck } from './floor.ts';
 import { gapsCheck } from './gaps.ts';
 import { honorificsCheck } from './honorifics.ts';
 import { ledesCheck } from './ledes.ts';
@@ -21,6 +24,7 @@ import { perspectivesCheck } from './perspectives.ts';
 import { quranCheck } from './quran.ts';
 import { residue } from './residue.ts';
 import { idsCheck, safetyCheck, schemaCheck, sourcesCheck } from './records.ts';
+import { scriptsCheck } from './scripts.ts';
 import { searchCheck, textCheck } from './search.ts';
 import { territoryCheck } from './territory.ts';
 import { livesCheck } from './lives.ts';
@@ -31,8 +35,8 @@ import { rawCheck, valuesCheck } from './words.ts';
 
 // Fast checks first, so a defect is reported in seconds. The checks of the built site come last; they need
 // `npm run build` first.
-export const CHECKS: Check[] = [hygiene, encoding, residue, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, gapsCheck, schemaCheck, sourcesCheck, imCheck, closedCheck, valuesCheck, rawCheck, livesCheck, positionsCheck, placesCompleteCheck, ledesCheck, licences, reviewed, cites, accounts, textlinks, perspectivesCheck, voiceCheck, careCheck, doclinks,
-  contrastCheck, ...BUILT, territoryCheck, searchCheck, textCheck];
+export const CHECKS: Check[] = [hygiene, encoding, residue, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, gapsCheck, schemaCheck, sourcesCheck, tiesCheck, imCheck, closedCheck, valuesCheck, rawCheck, livesCheck, positionsCheck, placesCompleteCheck, ledesCheck, licences, reviewed, cites, accounts, textlinks, perspectivesCheck, voiceCheck, careCheck, doclinks,
+  contrastCheck, ...BUILT, floorCheck, coverageCheck, claimsCheck, scriptsCheck, territoryCheck, searchCheck, textCheck, deterministicCheck];
 
 const wanted = process.argv.slice(2);
 const unknown = wanted.filter((w) => !CHECKS.some((c) => c.name === w));
