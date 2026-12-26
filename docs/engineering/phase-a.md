@@ -29,8 +29,8 @@ Read this list after every compaction. A line is ticked only when a tool result 
 
 ### 2. Architecture, settled and written
 
-- [ ] The harvest helper asks the robots.txt of each address before a request; the closed list and the list of
-      published APIs are its only exceptions. A helper of phase B needs no judgment to fetch.
+- [x] The harvest helper asks the robots.txt of each address before a request; the closed list and the list of
+      published APIs are its only exceptions. A helper of phase B needs no judgment to fetch. (Pull request 8, D69.)
 - [ ] The shape of every class, with one real record of each through ingest, page, search, map and graph:
       event, route, group, object, holder, media, work, topic, story, and a record copied from islam.museum.
       (Period, state, land, place, door, monument, person and source have records since Sets 3 and 4.)
@@ -65,6 +65,31 @@ Read this list after every compaction. A line is ticked only when a tool result 
       done-criteria, an example from the slice, and what to stop and ask about. No brief leaves a decision open.
 - [ ] `docs/HANDOFF-PHASE-B.md`: the state of every set, the order of the work orders, the rules, how to land
       work, what comes back to Fable, and the line to paste.
+
+## State of the work (kept current; newest first)
+
+- **26 Dec, afternoon.** `main` is at `66a37c9`: Set 3 (pull request 7) and the harvest guard (pull request 8,
+  decision D69). Branches in work, each in its own worktree beside the working clone:
+  - `set-04-places` (`int-set-04`): the repairs of the fresh review are pushed; nine open points were decided
+    (a wide unit stands at its seat; doubles by the same words; the kind `archaeological-site`; witnesses that
+    disagree). Then `main` is merged in, the pull request opened, CI read, and the set merged.
+  - `phase-a-cards` (`int-cards`): the perspectives card, the checks `voice`, `care`, `perspectives`, document
+    17, decision D67. Two hits of `voice` ("rebels" on the method and sources pages) are reworded at the merge.
+  - `phase-a-atlas` (`int-atlas`): the atlas with the terrain of one region (decision D68).
+  - `phase-a-documents` (`int-docs`): the documents shelf (decision D70), with fourteen documents of the United
+    Nations and the Court that a helper could fetch.
+  - `phase-a` (`int-phase-a`): the documents of phase A (this file, `docs/editorial/`, `18-page-types.md`,
+    `19-source-shapes.md`, `docs/work-orders/`).
+- **Order of the merges into `main`:** Set 4; then cards, atlas and documents, each after `main` is merged into
+  it; then `phase-a`. Then the class examples (helpers, from `19-source-shapes.md`): Wikidata classes with the
+  tie and the floor; objects with pictures and the media tools; the records of islam.museum; the page types of
+  `18-page-types.md`. Then the example pages of the frames, the work orders, the handoff.
+- **The official documents on Western Sahara.** The hosts of the United Nations that hold the resolutions, and
+  the PDFs of the Court, refuse automated requests or put a bot check before them. Nothing was forced. The
+  founder is asked once to save the files in a browser (the list is in the runbook's questions). The page of
+  phase A stands on the reports of the Secretary-General, resolution 2602 and the Court's own overview, and
+  says so. The mission of the United Nations ended its work on 1 November 2026 (the statement of the
+  Secretary-General's spokesperson of 31 October 2026 is on the shelf): no page says that it "is" deployed.
 
 ## Where the work is done
 

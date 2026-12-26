@@ -1,0 +1,114 @@
+# 19 · What each source becomes
+
+Written on 26 December 2026, in phase A, from the inventory of the harvest
+(`docs/work-orders/harvest-inventory.md`: 62 sources, with paths, counts, licences and the robots state of every
+host). This document decides, for each source, whether version 1 uses it, which class of record it becomes, the
+rule that ties a record to Morocco, and which work order does the work. An ingest tool is written from this
+document and the work order; neither leaves a choice open. The shape of a record is in `04-architecture.md`,
+section 4a; the fields named here are the fields of the source.
+
+## 1. Rules that hold for every source
+
+1. **Only what is on the drive, by an allowed road.** A file is used only when the manifest names it, its
+   licence class may be copied (or it is read and cited only), and the host that gave it is not closed and not
+   refused by its robots.txt (decisions D63, D69). The manifest reader skips the lines of a closed host; the
+   check `closed` fails on a record that names one.
+2. **A host whose robots.txt could not be read is closed until it is read.** Work order 09 reads it again. Until
+   then nothing from it is published: the launch check has a point for it.
+3. **The tie to Morocco** (`schema/ties.json`, check `ties`). A record from a source that was found by a search
+   for a word is kept only when one of these holds, in this order, and the record's `tie` says which:
+   a. *made or found in*: a place field of the source names Morocco, Western Sahara, or a place, land or state
+      of the museum (the label or a name of a record, whole words, case and accents folded);
+   b. *of a people or a house*: the source's field for culture, dynasty or people names one of the states of
+      `schema/states.json` or a group of the museum;
+   c. *by or of a person*: the maker, the author or the person shown is a person record of the museum;
+   d. *shows*: the thing is a picture (painting, drawing, print, photograph, map) and its title names Morocco
+      or a place of the museum;
+   e. *about*: the thing is a text, and its subject headings name Morocco or a place of the museum.
+   Anything else is left out, and the tool counts it under "no tie". No tool writes a tie by a guess, and no
+   record gets a tie from the word of a search alone.
+4. **The floor of a page** (`18-page-types.md`, section 2) decides whether a kept record gets a page.
+5. **One line "In one line"** is built from the fields, by a rule of the tool, never copied from a description.
+6. **Order of the tools**: base, places, islam-museum, wikidata, ancient, objects, commons, roads, library,
+   documents. After a change of a rule, every tool after it in this order runs again, all ids are compared with
+   `main`, and the full list of changed records is read.
+7. **Reading after a run.** The tool prints its counts and every reason for leaving something out. The first
+   40 records, the last 40 and 40 from the middle are read in full, with every record of importance 1.
+
+## 2. The sources that version 1 uses
+
+| Source (inventory no.) | Becomes | Rule of the tie and of the shape | Work order |
+|---|---|---|---|
+| The census of 2024 and its list of douars (52) | `place`: regions, provinces, prefectures, communes, arrondissements (done, Set 4); villages and douars | A douar is a row of its commune's page and an entry of the search. It gets a record with a page only when it has a position from a second source and a second fact (a Wikidata entity joined by the commune and the name, with two witnesses as in D56) | 01 |
+| Wikidata, the stored entities and the compact file (2, 3, 4) | `state`, `person`, `monument`, `event`, `work`, `group`, `topic`, lower `place` | The rules of `lib/wd-slice.ts`, widened class by class: section 3 below | 03 to 06 |
+| The must-not-miss lists (5) | no record: the list for target T1 | An item is due only when it has a tie by rule 3 through its statements. An item without one gets one line in `schema/gaps.json` with the reason "the list was made by links between pages, not by subject" (the lists begin with Paris and with a college in London) | 04 |
+| The records of islam.museum (1) | read-only records with `own: "im"` | Kept as they are: `person`, `place`, `object`, `event`, `work`, `group`, `source`; `building` becomes `monument`, `polity` `state`, `concept` `topic`. A record that Wikidata also gives is one record: islam.museum's text stands first, and Wikidata adds only links and dates that do not contradict it. Never edited here; the page says "Kept by islam.museum" and links to its page there; the commit of islam.museum is recorded | 02 |
+| Pleiades (7) | `place`, kind `ancient-city`, `fort`, `archaeological-site` and the other kinds of `schema/kinds.json` | A place of Pleiades inside the frame of the map. `same_as` to a place of the museum only when the Wikidata entity of that place carries the Pleiades id; else the page says "near", with the distance to the nearest commune seat | 07 |
+| Epigraphic Database Heidelberg (39) | `object`, kind `inscription` | All 293. `found_at` the place of the find through its Pleiades id; the date as the range that the source gives; the Latin text and its reading as facts (CC BY-SA, with the credit). The people named in an inscription are facts, not records | 07 |
+| Itiner-e (40) | `route`, kind `roman-road` | Segments with one name are one route; its `stops` are the places of Pleiades at the ends of its segments, in order along the line, each with the segment as its source. A segment without a name belongs to the route "Roman roads of Tingitana, unnamed stretches" | 14 |
+| PeriodO (14) | the dates of the chapters | Done in Set 3 | — |
+| The library: Internet Archive, Arabic Collections Online, the OCR, the index, the books of the sister index (15 to 19) | `source`, kind `book` or `journal` | Done for 829 records (Set 3). Phase B: the OCR batches into the index, a look at each title page, "In the library" | 08 |
+| Constitutions, treaties and official texts (51); documents of the United Nations and of courts; the census publications | `source`, kind `document`, on the documents shelf (decision D70) | Cited by page; never copied; a short phrase may be quoted under its author's name | 08 |
+| Open-access articles (49) | `source`, kind `article`, on the documents shelf | Only the articles whose licence class may be copied or cited; the two that are link-only are a link in a source record | 08 |
+| Wikimedia Commons (20) | `media` | Only files from `upload.wikimedia.org` (the 1,080 lines of `thumb.wikimedia.org` are not used). Tied to a record only by a statement: the Commons category or the picture statement of a Wikidata entity that is a record, or the set of the harvest list when that set names one place or monument of the museum (`schema/commons-places.json`). A file of the licence strings that map to no class is not used. Review before any card is made (section 4) | 11, 12 |
+| The Metropolitan Museum of Art (21), Cleveland (22), the Walters (30), the National Gallery of Art (37), Minneapolis (25), Chicago (27), Princeton (26), the Berlin coin cabinet (38) | `object`, `holder`, `media` | Rule 3 decides; of the 625 records of the Met, 75 name Morocco as their country and 457 name no country, so most are decided by rules 3b to 3d or left out. Pictures only where the manifest gives an open class and the picture's host is open: Minneapolis, Chicago and Princeton come without pictures unless work order 09 brings them by an allowed road. One ingest tool for each holder, after the model of the Met | 10 |
+| Old maps: Perry-Castañeda (32), ICGC (33) | `source`, kind `map`, with its picture as `media` | Each map is a source in the Library, under "Maps". The 263 sheets of the Army Map Service are one source with its sheets as plates. A map is not tied to a place by a guess from its file name | 11 |
+| Satellite pictures of ESA (35) | `media` | Tied to a land or a place only when the title of the picture names exactly one of them; else not shown | 11 |
+| The height model and the land cover (46, 47) | the terrain of the atlas and of the locator | `07-maps.md` | 13 |
+| Earthquakes of the USGS (56) | `event`: Agadir 1960, Al Haouz 2023 | Time, place and strength as facts with the USGS as source; the shaking map as `media`. Both pages carry the care notice (kind `disaster`) | 06 |
+| World Bank indicators (57) | facts of `period/morocco-today` | Five series, each with its year and the words "the World Bank's figure for Morocco": total population, the share that lives in towns, life expectancy at birth, adult literacy, income per person. The first and the newest year of each | 06 |
+| Sefaria (50) | `work` | One work record with its author, tied by rule 3c; the text is not copied | 06 |
+| Unicode data and the Tifinagh typeface (59, 60) | the typefaces of the site | Done | — |
+
+## 3. Wikidata, class by class
+
+The tool reads the compact file. Every rule below is a rule of `lib/wd-slice.ts` or joins it, with a test.
+
+- **State**: only a line of `schema/states.json`. The list is completed in work order 03 from the 123 items of
+  the must-not-miss list "states and dynasties", each kept only when its seat or its territory lay in the frame
+  of the map for some of its years.
+- **Ruler**: a holder of an office over a state of the list (as in the slice). The list of each state is
+  compared with one printed list (Bosworth's *New Islamic Dynasties* where the library has it, else the list of
+  the chronicle that the state's account cites) before the page says that the list is complete.
+- **Person** (not a ruler): born in, died in, buried in or active in a place of the museum; or a holder of an
+  office of a state of the list; or the author of a work of the museum; or a member of a group of the museum.
+  A citizen of Morocco by the statement of citizenship alone, with none of these, is kept only on a
+  must-not-miss list. Before two entities are joined as one person, their years and their descriptions must
+  agree. An office outside the years of a life is dropped. A living person is kept only with a public office or
+  a published work, and shows only the facts that the frames allow (frame 7).
+- **Monument**: an instance of a kind of the doors or of the kinds of `04-architecture.md` 4b, with a place of
+  the museum as its location. No date is needed for a record; the floor decides the page.
+- **Event**: a battle, a treaty, a siege, a revolt, a congress, an earthquake, an election or a dynasty's
+  founding that took place at a place of the museum, or to which a state of the list was a party. The kind
+  word "revolt" is the source's type and is shown as "rising".
+- **Work**: a written work whose author is a person record, or whose subject is a record of the museum.
+- **Group**: a tribe, a confederation, a religious community, a Sufi order, a dynasty as a family, a political
+  party before 1956 that the frames allow, with a seat or an origin in the museum's places.
+- **Topic**: only a line of `schema/topics.json` (new in phase A): the subjects that the museum explains, each
+  with its Wikidata entity read back. No topic comes from a search.
+- **The hard block and the list of people who are never shown** run before any record is made, as today.
+
+## 4. Pictures
+
+- A picture reaches a page only after review (`tools/media/review`): it is the thing that its caption says; it
+  shows no prophet and no Companion; a picture of human remains gets the flag and stands behind its notice with
+  no preview card; a picture of a living private person in a private setting is not used.
+- The review of pictures of human remains and of holy figures is done before any card or pack is made.
+- No AI picture of a real person. An AI illustration is labelled on the page and in its record.
+
+## 5. On the drive, and not used in version 1
+
+Each line goes to `schema/gaps.json` with its reason, and to the method page as a group.
+
+| Source | Reason |
+|---|---|
+| GeoNames (11); the gazetteer made from it (6) | The host of the files is closed to all robots. Villages come from the census and from Wikidata |
+| The OpenStreetMap extract (12) | The host closes the file to robots. The units of OpenStreetMap were asked from the Overpass API (D64) |
+| The American Numismatic Society (24), the Smithsonian (29), the Wellcome Collection (31), the Penn Museum (28), the Rijksmuseum (23) | Closed hosts, or the host of the pictures is closed (D63). A record without its picture adds little; the holder is named on the method page as not used |
+| NASA pictures (36), Natural Earth (10) | The robots.txt of the host could not be read. Work order 09 reads it again; Natural Earth is in the public domain and is taken again by an allowed road, or the locator is drawn from the height model alone |
+| geoBoundaries (13), the list of divisions from GitHub (45), the language data (41), al-Thurayya (9) | Taken through an address of github.com that its robots.txt closes. Work order 09 takes al-Thurayya again by an allowed road for the medieval routes; the other three are not needed (the census is the spine) |
+| The layers of the Ancient World Mapping Center (8) | The manifest and the list of the ground work name two different licences; the roads come from Itiner-e |
+| Photographs of DVIDS (34) | Pictures of military exercises; no place in the museum's subjects |
+| Weather of NOAA (48), the travels of the State Department (55), football results (58), the volumes of FRUS (54) | No page type of version 1 shows them. FRUS may be put on the documents shelf later for the years 1942 to 1956 |
+| The catalogue of web sources and the raw answers (61, 62) | Leads, not sources. Work order 09 names the few that are fetched; the rest stay a list |
+| Research data of Zenodo, Mendeley and Hugging Face (42 to 44) | Decided item by item in work order 09, from the list of the items |
