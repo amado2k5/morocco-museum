@@ -290,6 +290,7 @@ test('a first load writes every record that the plan counts, or nothing; a later
   assert.match(e.message, /first load.*11 nodes and 0 relationships.*22 and 34/);
   assert.equal(fake.nodes.size, 0);
   assert.ok(!fake.calls.some((c) => /UNWIND|MERGE|CREATE/.test(c.statement)), 'nothing was written');
+  assert.ok(await rejects(sync(client, { ...want(), nodes: want().nodes.slice(1) }, options())) instanceof SyncRefused);
   // A lost relationship counts as much, and the dry run says the same before anybody starts the load.
   assert.ok(await rejects(sync(client, { ...want(), rels: want().rels.slice(1) }, options())) instanceof SyncRefused);
   assert.ok(await rejects(sync(null, half(), options({ dryRun: true }))) instanceof SyncRefused);
