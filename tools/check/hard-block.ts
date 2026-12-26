@@ -6,7 +6,7 @@
 // text: the output of a check is public, and the rule holds for it too.
 import { findBlocked, findBlockedTitle, redact, type Hit } from '../safety/blocked.ts';
 import { lineAt } from '../safety/normalise.ts';
-import { isText, read, size, trackedFiles, type Problem } from './lib.ts';
+import { isLink, isText, read, size, trackedFiles, type Problem } from './lib.ts';
 
 /**
  * The files that hold names of the list on purpose: the patterns, and their tests. Each is exempt by its exact path, and no
@@ -21,8 +21,18 @@ export const SAFETY_EXEMPT: ReadonlySet<string> = new Set(['tools/safety/blocked
 export function textOfBytes(bytes: Uint8Array, named = false): string | undefined {
   if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder('utf-16le').decode(bytes);
   if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder('utf-16be').decode(bytes);
-  return !named && bytes.includes(0) ? undefined : new TextDecoder().decode(bytes);
+  // UTF-16 without the mark at its start: its bytes hold signs that no text of UTF-8 has, and read as UTF-16 they are letters.
+  if (bytes.some((b) => b < 9 || (b > 13 && b < 32 && b !== 27))) for (const order of ['utf-16le', 'utf-16be']) {
+    const text = new TextDecoder(order).decode(bytes);
+    if (reads(text)) return text;
+  }
+  if (!bytes.includes(0)) return new TextDecoder().decode(bytes);
+  // Without its zero bytes a name is whole again, also in a part of the file that was written as UTF-16.
+  return named ? new TextDecoder().decode(bytes.filter((b) => b !== 0)) : undefined;
 }
+/** The letters and signs that the languages of the museums write. A file read in the wrong order of bytes is full of others. */
+const WRITTEN = /[\p{Script=Latin}\p{Script=Arabic}\p{Script=Tifinagh}\p{Script=Hebrew}\p{Script=Greek}\p{Script=Cyrillic}\p{P}\p{S}\p{N}\p{M}\p{Zs}\u200b-\u200f\ufeff\t\r\n]/gu;
+const reads = (text: string): boolean => { const first = text.slice(0, 20_000); return first.length > 0 && (first.match(WRITTEN)?.join('').length ?? 0) >= first.length * 0.95; };
 
 const say = (entry: number) => `content-safety: blocked entry ${entry}`;
 
@@ -101,30 +111,34 @@ export function safetyProblems(files: readonly string[], textOf: (file: string) 
 /** The largest file that is read: twice the harvest manifest of today, the largest text of the repository. A larger one is named in the note. */
 export const LIMIT = 32 * 1024 * 1024;
 
-type Files = { size: (file: string) => number; bytes: (file: string) => Uint8Array };
+export type Read = { problems: Problem[]; note: string; read: string[]; skipped: string[] };
+type Files = { size: (file: string) => number; bytes: (file: string) => Uint8Array; link?: (file: string) => boolean };
 /**
- * Reads every file that is text and within the limit. The note says what was not read: how many binary files, of which kinds, and
- * the name of each file over the limit. A file that was deleted and not yet committed, and a link to a folder, hold no text.
+ * Reads every file that is text and within the limit. The note names every file that was not read, by its path: binary files, files over the
+ * limit, a file that was deleted and not yet committed, a link to a folder, and a link that leads nowhere. `read` are the files that were read.
  */
-export function readSafety(files: readonly string[], from: Files, exempt: ReadonlySet<string> = new Set(), limit = LIMIT): { problems: Problem[]; note: string } {
-  const kinds = new Map<string, number>();
-  const large: string[] = [];
-  let texts = 0;
+export function readSafety(files: readonly string[], from: Files, exempt: ReadonlySet<string> = new Set(), limit = LIMIT): Read {
+  const binary: string[] = [], large: string[] = [], gone: string[] = [], folders: string[] = [], dangling: string[] = [], texts: string[] = [];
   const problems = safetyProblems(files, (file) => {
     try {
       if (from.size(file) > limit) { large.push(file); return undefined; }
       const text = textOfBytes(from.bytes(file), isText(file));
-      if (text === undefined) { const kind = /\.([^./]+)$/.exec(file)?.[1]?.toLowerCase() ?? 'no ending'; kinds.set(kind, (kinds.get(kind) ?? 0) + 1); } else texts++;
+      (text === undefined ? binary : texts).push(file);
       return text;
     } catch (e) {
-      if (['ENOENT', 'EISDIR'].includes((e as NodeJS.ErrnoException).code ?? '')) return undefined;
+      const code = (e as NodeJS.ErrnoException).code;
+      if (code === 'EISDIR') { folders.push(file); return undefined; }
+      if (code === 'ENOENT') { (from.link?.(file) ? dangling : gone).push(file); return undefined; }
       throw e;
     }
   }, exempt);
-  const binary = [...kinds].sort(([a], [b]) => (a < b ? -1 : 1));
-  const note = `${texts} texts read; not read: ${binary.reduce((n, [, k]) => n + k, 0)} binary files${binary.length ? ` (${binary.map(([k, n]) => `${n} ${k}`).join(', ')})` : ''}, ${large.length} files over ${limit / 1024 / 1024} MB${large.length ? ` (${redact(large.join(', '))})` : ''}, ${files.filter((f) => exempt.has(f)).length} exempt by their path`;
-  return { problems, note };
+  const named = (list: string[], what: string): string => `${list.length} ${what}${list.length ? ` (${redact(list.join(', '))})` : ''}`;
+  const note = `${texts.length} texts read; not read: ${[
+    named(binary, 'binary files'), named(large, `files over ${limit / 1024 / 1024} MB`), ...(folders.length ? [named(folders, 'links to folders')] : []),
+    ...(dangling.length ? [named(dangling, 'links that lead nowhere')] : []), ...(gone.length ? [named(gone, 'deleted files')] : []),
+  ].join(', ')}, ${files.filter((f) => exempt.has(f)).length} exempt by their path`;
+  return { problems, note, read: texts, skipped: [...binary, ...large, ...folders, ...dangling, ...gone] };
 }
 
 /** The hard block over the files that git tracks or would track. */
-export const readTracked = (): { problems: Problem[]; note: string } => readSafety(trackedFiles(), { size, bytes: read }, SAFETY_EXEMPT);
+export const readTracked = (): Read => readSafety(trackedFiles(), { size, bytes: read, link: isLink }, SAFETY_EXEMPT);

@@ -41,8 +41,11 @@ function eachLine(fn: (file: string, line: number, text: string, rec: Rec | null
 }
 
 const PRECISIONS = new Set(['day', 'month', 'year', 'circa', 'decade', 'century', 'millennium']);
-/** The calendars of a date (docs/engineering/04-architecture.md): each is kept as the source gives it. Without a name it is the Gregorian one. */
-export const CALENDARS: readonly string[] = ['gregorian', 'julian', 'hijri'];
+/**
+ * The calendars that a date is stored in (docs/engineering/04-architecture.md, section 4); without a name it is the Gregorian one. A date that a source
+ * gives in the Hijri calendar is stored converted, with the words of the source in its note: everything that sorts, compares and prints a year reads it as a year of the common era.
+ */
+export const CALENDARS: readonly string[] = ['gregorian', 'julian'];
 export function dateProblem(d: unknown, name: string): string | null {
   if (d === undefined) return null;
   if (!d || typeof d !== 'object') return `${name} is not a date object`;
@@ -51,8 +54,8 @@ export function dateProblem(d: unknown, name: string): string | null {
   if (v.m !== undefined && (!Number.isInteger(v.m) || (v.m as number) < 1 || (v.m as number) > 12)) return `${name}.m is not a month`;
   if (v.d !== undefined && (!Number.isInteger(v.d) || (v.d as number) < 1 || (v.d as number) > 31)) return `${name}.d is not a day`;
   if (v.d !== undefined && v.m === undefined) return `${name} has a day and no month`;
-  if (v.p !== undefined && !PRECISIONS.has(v.p as string)) return `${name}.p "${v.p}" is not a precision`;
-  if (v.cal !== undefined && !CALENDARS.includes(v.cal as string)) return `${name}.cal "${v.cal}" is no calendar of the museum; they are ${CALENDARS.join(', ')}`;
+  if (v.p !== undefined && !PRECISIONS.has(v.p as string)) return `${name}.p is not a precision`;
+  if (v.cal !== undefined && !CALENDARS.includes(v.cal as string)) return `${name}.cal is not ${CALENDARS.join(' or ')}`;
   return null;
 }
 
@@ -223,18 +226,17 @@ export const idsCheck: Check = {
  */
 export function sourceFaults(rec: Rec, known: ReadonlySet<string>): string[] {
   if (!Array.isArray(rec.src) || rec.src.length === 0) return [`${rec.id}: no source`];
-  const out = rec.src.filter((s) => !known.has(s.id)).map((s) => `${rec.id}: the source ${s.id} does not exist`);
+  // A message goes to a public log: it says the place of a statement in the record, and never repeats its words.
+  const out = rec.src.flatMap((s, i) => (known.has(s.id) ? [] : [`${rec.id}: src[${i}] is no source of the museum`]));
   const n = rec.src.length;
   const look = (s: unknown, what: string) => {
     if (s === undefined) { if (n > 1) out.push(`${rec.id}: ${what} names no source, and the record has ${n}: say which one (s)`); return; }
     if (!Number.isInteger(s) || (s as number) < 0 || (s as number) >= n) out.push(`${rec.id}: ${what} points to source ${s}, and the record has ${n}`);
   };
-  for (const x of rec.names ?? []) look(x.s, `the name "${x.t}"`);
-  for (const x of rec.facts ?? []) look(x.s, `the fact "${x.k}"`);
-  for (const x of rec.rel ?? []) look(x[2]?.s, `the edge ${x[0]} to ${x[1]}`);
-  for (const x of rec.stops ?? []) look(x.s, `the stop "${x.id ?? x.t}"`);
-  if (rec.start) look(rec.start.s, 'the date "start"');
-  if (rec.end) look(rec.end.s, 'the date "end"');
+  for (const k of ['names', 'facts', 'stops'] as const) (rec[k] ?? []).forEach((x: { s?: unknown }, i: number) => look(x.s, `${k}[${i}]`));
+  (rec.rel ?? []).forEach((x, i) => look(x[2]?.s, `rel[${i}]`));
+  if (rec.start) look(rec.start.s, 'start');
+  if (rec.end) look(rec.end.s, 'end');
   return out;
 }
 

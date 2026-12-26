@@ -14,14 +14,16 @@ const rec = (more: Partial<Rec> = {}): Rec => ({ id: 'event/x', kind: 'event', l
 
 test('with two sources, a name, a fact, an edge, a stop or a date without its source is refused', () => {
   const parts: [Partial<Rec>, RegExp][] = [
-    [{ names: [{ t: 'Y', lang: 'en' }] }, /the name "Y" names no source, and the record has 2/], [{ facts: [{ k: 'length', v: 1 }] }, /the fact "length"/],
-    [{ rel: [['follows', 'event/y']] }, /the edge follows to event\/y/], [{ rel: [['follows', 'event/y', { by: 'date' }]] }, /the edge follows/],
-    [{ stops: [{ t: 'A well' }] as Rec['stops'] }, /the stop "A well"/], [{ start: { y: 1300 } }, /the date "start"/], [{ end: { y: 1300 } }, /the date "end"/],
+    [{ names: [{ t: 'Y', lang: 'en' }] }, /^event\/x: names\[0\] names no source, and the record has 2/], [{ facts: [{ k: 'length', v: 1 }] }, / facts\[0\] /],
+    [{ rel: [['follows', 'event/y']] }, / rel\[0\] /], [{ rel: [['follows', 'event/y', { by: 'date' }]] }, / rel\[0\] /],
+    [{ stops: [{ t: 'A well' }] as Rec['stops'] }, / stops\[0\] /], [{ start: { y: 1300 } }, / start /], [{ end: { y: 1300 } }, / end /],
   ];
   for (const [more, says] of parts) {
     const faults = sourceFaults(rec(more), known);
     assert.equal(faults.length, 1);
     assert.match(faults[0]!, says);
+    // The message goes to a public log: no word of the record is in it.
+    assert.doesNotMatch(faults[0]!, /"|Y|length|follows|A well/);
     // One source leaves nothing to tell apart.
     assert.deepEqual(sourceFaults(rec({ ...more, src: [{ id: 'source/a' }] }), known), []);
   }
@@ -30,7 +32,7 @@ test('with two sources, a name, a fact, an edge, a stop or a date without its so
 
 test('a number that leads to no source is refused, also on a date, and so is a source that is no record', () => {
   assert.match(sourceFaults(rec({ start: { y: 1300, s: 2 } }), known).join(), /points to source 2, and the record has 2/);
-  assert.match(sourceFaults(rec({ src: [{ id: 'source/c' }] }), known).join(), /source\/c does not exist/);
+  assert.match(sourceFaults(rec({ src: [{ id: 'source/c' }] }), known).join(), /src\[0\] is no source of the museum/);
   assert.deepEqual(sourceFaults(rec({ src: [] }), known), ['event/x: no source']);
 });
 

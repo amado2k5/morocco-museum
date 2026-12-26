@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { blockedIn, LIMIT, readSafety, readTracked, SAFETY_EXEMPT, safetyProblems, stringsOf, textOfBytes } from '../tools/check/hard-block.ts';
+import { lastLook } from '../tools/ingest/lib/blocked-ties.ts';
 import { BLOCKED, findBlocked, findBlockedTitle, NON_MATCHES, REVIEWED } from '../tools/safety/blocked.ts';
 import { lineAt, normalise, readings } from '../tools/safety/normalise.ts';
 
@@ -76,15 +77,18 @@ for (const [label, forms] of Object.entries(FORMS)) {
   });
 }
 
-test('every entry is found by at least one name in Latin letters or as an acronym, and most in Arabic script', () => {
-  // One plain name for each entry, in its order: a pattern with a mistake finds nothing.
-  const names = ['ISIS', 'ISWAP', 'al-Qaeda', 'AQAP', 'AQIM', 'AQIS', 'Tehrik-i-Taliban Pakistan', "Jama'at Nusrat al-Islam wal-Muslimin", 'Groupe islamique armé', 'HASAM', 'MUJAO', 'Boko Haram', 'Abu Sayyaf', 'al-Shabaab', 'Nusra Front',
+/** One plain name for each entry, in its order. */
+const NAMES = ['ISIS', 'ISWAP', 'al-Qaeda', 'AQAP', 'AQIM', 'AQIS', 'Tehrik-i-Taliban Pakistan', "Jama'at Nusrat al-Islam wal-Muslimin", 'Groupe islamique armé', 'HASAM', 'MUJAO', 'Boko Haram', 'Abu Sayyaf', 'al-Shabaab', 'Nusra Front',
     "Hay'at Tahrir al-Sham", 'Hurras al-Din', 'Hamas', 'Izz ad-Din al-Qassam Brigades', 'Hizballah', "Kata'ib Hezbollah", 'Harakat al-Nujaba', 'the Taliban', 'Lashkar-e-Tayyiba', 'Lashkar-e-Jhangvi', 'Jaish-e-Mohammed', 'Haqqani Network',
     'Harkat-ul-Mujahideen', 'Hizbul Mujahideen', 'Indian Mujahideen', 'Jemaah Islamiyah', 'Jemaah Anshorut Tauhid', "Jama'atul Mujahideen Bangladesh", 'Ansar al-Sharia', 'Ansarullah Bangla Team', 'Ansaru', 'Ansar Bayt al-Maqdis', 'Asbat al-Ansar',
     'Palestinian Islamic Jihad', 'Abdullah Azzam Brigades', 'al-Ashtar Brigades', "Al-Aqsa Martyrs' Brigades", 'al-Mourabitoun', "al-Muwaqi'un bil Dima", "al-Gama'a al-Islamiyya", 'al-Ittihad al-Islamiya', 'Caucasus Emirate', 'Egyptian Islamic Jihad',
     'Islamic Jihad Group', 'Islamic Jihad Union', 'Eastern Turkistan Islamic Movement', 'Turkistan Islamic Party', 'Fatemiyoun', 'Macina Liberation Front', 'Harakat al-Sabireen', 'Hezb-e Islami Gulbuddin', 'International Relief Fund for the Afflicted and Needy',
     'Islamic Movement of Uzbekistan', 'Islamic Army of Aden', 'Jaysh al-Muhajirin wal-Ansar', 'Jund al-Aqsa', 'Jund al-Khalifa', 'Ummah Tameer-e-Nau', 'Lebanese Muslim Brotherhood', 'Ansarallah', 'IRGC', 'Hizb ut-Tahrir', 'Ansar al-Islam', 'Ansar Dine',
     'Sudanese Muslim Brotherhood', 'Amaq', 'Rumiyah', 'Dabiq magazine', 'as-Sahab', 'al-Malahem', 'az-Zallaqa', 'al-Kataib Media', 'al-Furqan Media', 'al-Hayat Media', "I'tisam Media", 'al-Aqsa TV', 'al-Manar TV'];
+
+test('every entry is found by at least one name in Latin letters or as an acronym, and most in Arabic script', () => {
+  // One plain name for each entry, in its order: a pattern with a mistake finds nothing.
+  const names = NAMES;
   assert.equal(names.length, BLOCKED.length);
   names.forEach((name, i) => assert.ok(entries(name).includes(i + 1), `entry ${i + 1}`));
 });
@@ -193,6 +197,18 @@ test('an Arabic name after every joined particle, also where lam takes the alef 
   for (const free of ['الحمد لله رب العالمين', 'للشباب', 'للقاعدة', 'للمرابطين', 'حزب لله']) assert.deepEqual(entries(free), [], free);
 });
 
+test('every entry in full-width letters, with full-width signs and spaces, and as a slug', () => {
+  const wide = (s: string) => s.replace(/[!-~]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 0xfee0));
+  NAMES.forEach((name, i) => {
+    const slug = `x/${name.toLowerCase().replaceAll(' ', '-')}/y`;
+    const forms = [wide(name), wide(name).replaceAll(' ', '\u3000'), `x ${wide(name)} y`, encodeURIComponent(wide(name)), [...wide(name)].map((c) => `&#${c.charCodeAt(0)};`).join(''), ...(entries(slug).includes(i + 1) ? [wide(slug)] : [])];
+    forms.forEach((f, k) => assert.ok(entries(f).includes(i + 1), `entry ${i + 1}, form ${k + 1}`));
+  });
+  // An entity and an escape that are written in full-width signs themselves.
+  for (const f of ['&#72;amas', '%48amas', '\\u0048amas']) assert.ok(entries(wide(f)).includes(number('Hamas')), f);
+  assert.deepEqual(findBlocked(`${wide('abc')} ${wide('Hamas')}`).map((h) => h.at), [4]);
+});
+
 test('an address in Urdu, Persian or Arabic, percent-encoded', () => {
   const wiki = (lang: string, title: string) => `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title.replaceAll(' ', '_'))}`;
   caught({
@@ -216,6 +232,8 @@ test('a source whose title is exactly the article of an organisation is caught; 
   }
   assert.deepEqual(blockedIn('data/topic/a.jsonl', JSON.stringify({ id: 'topic/x', label: 'X', desc: 'طالبان', names: [{ t: 'طالبان', lang: 'ur' }] })), []);
   assert.deepEqual(findBlockedTitle('ديوان حماس الشباب'), []);
+  // Full-width brackets are brackets.
+  assert.ok(findBlockedTitle('القاعدة （تنظيم）').some((h) => h.entry === 3) && findBlockedTitle('طالبان （گروه）').some((h) => h.entry === 23));
 });
 
 test('the title of an article in Latin letters, with a qualifier in brackets', () => {
@@ -337,25 +355,49 @@ test('every kind of tracked text is read, and only two exact paths are exempt', 
   assert.deepEqual([...SAFETY_EXEMPT], ['tools/safety/blocked.ts', 'tests/safety.test.ts']);
 });
 
-test('what is not read is counted and said: binary files by their kind, and files over the limit by their name', () => {
+test('every file that is not read is named by its path', () => {
   const name = Buffer.from('Boko Haram'), zero = Buffer.concat([Buffer.from([0]), name]);
   const bytes: Record<string, Buffer> = { 'a.png': zero, 'b.png': zero, 'c.woff2': zero, 'd': zero, 'e.md': zero, 'big.jsonl': name, 'f.txt': Buffer.from('fine') };
-  const got = readSafety([...Object.keys(bytes), 'gone.md'], { size: (f) => (f === 'big.jsonl' ? LIMIT + 1 : 1), bytes: (f) => { if (!bytes[f]) throw Object.assign(new Error('x'), { code: 'ENOENT' }); return bytes[f]!; } });
+  const got = readSafety([...Object.keys(bytes), 'gone.md', 'lost.md'], { link: (f) => f === 'lost.md', size: (f) => (f === 'big.jsonl' ? LIMIT + 1 : 1), bytes: (f) => { if (!bytes[f]) throw Object.assign(new Error('x'), { code: 'ENOENT' }); return bytes[f]!; } });
   // A file that calls itself a text is read although it holds a zero byte.
   assert.deepEqual(got.problems.map((p) => p.file), ['e.md']);
-  assert.equal(got.note, '2 texts read; not read: 4 binary files (1 no ending, 2 png, 1 woff2), 1 files over 32 MB (big.jsonl), 0 exempt by their path');
+  assert.equal(got.note, '2 texts read; not read: 4 binary files (a.png, b.png, c.woff2, d), 1 files over 32 MB (big.jsonl), 1 links that lead nowhere (lost.md), 1 deleted files (gone.md), 0 exempt by their path');
   assert.throws(() => readSafety(['a'], { size: () => 1, bytes: () => { throw new Error('no right to read'); } }), /no right/);
 });
 
-test('a reviewed title is free letter by letter, and nothing beside it', () => {
+test('UTF-16 is read without the mark at its start, and a named text is never taken for a binary file', () => {
+  const name = 'Boko Haram', n = number(name);
+  const wide16 = (s: string, big = false) => { const b = Buffer.from(s, 'utf16le'); return big ? b.swap16() : b; };
+  const one = (file: string, b: Buffer) => readSafety([file], { size: () => b.length, bytes: () => b }).problems;
+  const kinds = ['md', 'json', 'jsonl', 'vtt', 'geojson', 'ts', 'js', 'py', 'yml', 'txt', 'csv', 'svg', 'html', 'css'];
+  for (const big of [false, true]) for (const file of ['a', 'a.dat', ...kinds.map((k) => `a.${k}`)]) {
+    assert.deepEqual(one(file, wide16(`one\n${name}\n`, big)), [{ file, line: 2, message: `content-safety: blocked entry ${n}` }], file);
+    // Letters of Arabic have no zero byte at all.
+    assert.equal(one(file, wide16('داعش', big)).length, 1, `${file}, Arabic`);
+  }
+  // A zero byte beside a name or inside it, and a file that is UTF-16 only in part.
+  for (const k of kinds) for (const b of [Buffer.from(`\0${name}`), Buffer.from('x Bo\0ko Haram'), Buffer.concat([Buffer.from('plain words of a file\n'), wide16(name)])]) assert.equal(one(`a.${k}`, b).length, 1, k);
+  assert.equal(textOfBytes(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52])), undefined);
+});
+
+test('a reviewed title is free as a whole string, and nothing can be added to it', () => {
   assert.equal(REVIEWED.length, 1);
   for (const r of REVIEWED) {
     assert.match(r.day, /^\d{4}-\d\d-\d\d$/);
     assert.ok(r.why && r.read);
     assert.equal(r.decided, 'the founder');
     const at = (s: string) => entries(s).length;
-    assert.equal(at(`An Author, ${r.exact} (2000)`), 0);
-    assert.equal(at(JSON.stringify({ label: r.exact })), 0);
+    assert.equal(at(r.exact), 0);
+    assert.equal(at(`one\n${r.exact}\ntwo`), 0);
+    assert.equal(at(JSON.stringify({ label: r.exact, year: 2000 })), 0);
+    // The lists that made the row necessary hold the string as a whole.
+    for (const list of ['manifests/harvest_manifest.jsonl', 'manifests/harvest_manifest.classified.jsonl', 'scripts/countries/morocco-books.json']) assert.ok(readFileSync(new URL(`../${list}`, import.meta.url), 'utf8').includes(`"${r.exact}"`), list);
+    // The title without its author and its note, the short title, and anything glued or added.
+    const title = r.exact.replace(/^[^,]*, /, '').replace(/ \([^()]*\)$/, ''), brief = title.split(':')[0]!;
+    assert.ok(brief.length < title.length && title.length < r.exact.length);
+    // The plural of the short title's last word is no name of the list, with or without the row.
+    for (const s of [r.exact, title, brief]) for (const other of [`${s} group`, `${s} (group)`, `${s}(group)`, `${s} [sic]`, ...(s === brief ? [] : [`${s}s`]), `x${s}`, `the ${s}`, `${s}.`, `${s},`, `${s} `, `${s}'`]) assert.ok(at(other) > 0, `something added: ${other.replace(s, '…')}, ${[r.exact, title, brief].indexOf(s)}`);
+    for (const s of [title, brief]) for (const other of [s, JSON.stringify({ label: s }), `An Author, ${s} (2000)`]) assert.ok(at(other) > 0, 'a part of the string');
     const words = r.exact.split(' ');
     for (const other of [words.slice(1).join(' '), words.slice(0, -1).join(' '), r.exact.toUpperCase(), r.exact.replace(':', ','), r.exact.replaceAll(' ', '-').toLowerCase(), r.exact.replace(' ', '  ')]) assert.ok(at(other) > 0, 'a variant is caught');
     // The title with one word changed, whichever word it is, unless the change takes the name itself away.
@@ -364,14 +406,36 @@ test('a reviewed title is free letter by letter, and nothing beside it', () => {
     // Its words in another sentence, and in another order.
     const said = `${words[name]} ${words[name + 1]!.replace(/\W/g, '')}`;
     for (const other of [`He read of the Berbers and the ${said} in Morocco.`, `The Marinid Experience: the Berbers and the ${said}`, `the ${said} in Pre-Protectorate Morocco`]) assert.ok(at(other) > 0, 'the words in another sentence');
-    // The name in the same line is caught, and its place is right.
+    // The name in the next line is caught, and its place is right.
     const rest = words.slice(words.indexOf('Islamic'), words.indexOf('Islamic') + 2).join(' ').replace(':', '');
-    assert.deepEqual(findBlocked(`${r.exact}. The ${rest} group`).map((h) => h.at), [r.exact.length + 6]);
+    assert.deepEqual(findBlocked(`${r.exact}\nThe ${rest} group`).map((h) => h.at), [r.exact.length + 5]);
   }
 });
 
 test('no tracked file of the museum names an entry of the list', () => {
-  const { problems, note } = readTracked();
+  const { problems, note, read, skipped } = readTracked();
   assert.deepEqual(problems, []);
-  assert.match(note, /, 0 files over 32 MB, 2 exempt by their path$/, 'every text of today is within the limit');
+  // Every file of git was read, or is named, or is exempt: a walk of a few folders fails here.
+  const git = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: new URL('..', import.meta.url), maxBuffer: 1 << 28 }).toString('utf8').split('\0').filter(Boolean);
+  assert.deepEqual([...read, ...skipped, ...SAFETY_EXEMPT].sort(), git.sort());
+  for (const f of ['.github/workflows/', 'data/', 'derived/', 'docs/', 'index/', 'manifests/', 'schema/', 'scripts/', 'site/', 'tests/', 'tools/', 'workers/']) assert.ok(read.some((r) => r.startsWith(f)), f);
+  for (const f of skipped) assert.ok(note.includes(f), f);
+  assert.match(note, /, 0 files over 32 MB,(?:.*,)? 2 exempt by their path$/, 'every text of today is within the limit');
+});
+
+test('the last look at a finished record stops the tool for history, and drops only a record of the present', () => {
+  const name = 'Boko Haram';
+  const rec = { id: 'state/x', names: [{ t: 'X' }, { t: name }], desc: 'A state' };
+  // A name of history is left out alone, and the record stays; its other words stop the run, and nothing is dropped.
+  assert.deepEqual(lastLook(rec, 'Q90000001', true), { rec: { id: 'state/x', names: [{ t: 'X' }], desc: 'A state' }, cut: 1 });
+  for (const more of [{ desc: name }, { label: name }, { facts: [{ k: 'x', v: name }] }]) {
+    assert.throws(() => lastLook({ ...rec, ...more }, 'Q90000001', true), (e: Error) => /^Q90000001: the record is history/.test(e.message) && !e.message.includes(name));
+    assert.deepEqual(lastLook({ ...rec, ...more }, 'Q90000001', false), { rec: undefined, cut: 0 });
+  }
+  const clean = { id: 'state/x', names: [{ t: 'X' }] };
+  assert.deepEqual([lastLook(clean, 'Q90000001', true), lastLook(clean, 'Q90000001', false)], [{ rec: clean, cut: 0 }, { rec: clean, cut: 0 }]);
+  // The tool asks this question with the date of the entity, and lets its error end the run.
+  const tool = readFileSync(new URL('../tools/ingest/wikidata.ts', import.meta.url), 'utf8');
+  assert.match(tool, /const look = lastLook\(rec, e\.q, isPast\(e\)\);/);
+  assert.doesNotMatch(tool, /\bcatch\b[^\n]*\n?[^\n]*lastLook/);
 });
