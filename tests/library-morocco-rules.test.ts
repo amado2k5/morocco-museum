@@ -16,8 +16,9 @@ import { waitForSource } from './lib/records.ts';
 const ROOT = join(import.meta.dirname, '..');
 const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;
 const RULES: Rules = { apart: standsApart, sets: true, files: true, same: true };
-// The statement of Arabic Collections Online, as the harvest manifest writes it.
-const HOLDER = 'Public domain (Arabic Collections Online statement: the materials displayed on this site are all in the public domain)';
+// The statement of a holder. The whole sentence of Arabic Collections Online has more words, and a person reads those
+// (schema/licence-statements.json); these tests are about the years of print.
+const HOLDER = 'Public domain';
 
 /** What the tool does before it groups: it chooses the reading of each scan. */
 function cite(s: Scan): Scan {
@@ -145,6 +146,7 @@ test('a book is public domain on the word of its holder only when every volume w
   assert.match(late.lic.basis, /; printed in 1931, so the year of print does not confirm the statement$/);
   assert.equal(lastPrintYear(late.g, bookOf(late.g)).year, 1931);
   // A range: its last possible year decides.
+  assert.equal(latestYear({ year: 1935, yearEnd: 1920 }), 1935);
   assert.equal(book(['1348-1352 [1930-1933 or 1934]']).lic.cls, 'stated-pd');
   assert.equal(book(['[between 1917 and 1930]']).lic.cls, 'pd');
   assert.equal(book(['1327 [1909 or 1910]']).lic.cls, 'pd');
