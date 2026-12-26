@@ -759,6 +759,7 @@ morocco leather, objects of other countries); a review by samples; cards for all
    of T4 and T5 is a point of the launch check, not a failure. The build writes the file, and git does not hold it (D77, item 2).
 7. *What must not be missed.* `tools/ingest/must.ts` asks of each item of the seven lists whether its entity has a tie. The due items
    are in `schema/must.json`, the others in `schema/gaps.json` with a reason. A due item without a record is a point of the launch check.
+   A row by hand takes no item off that list, and an item that would leave it with no record and no row stops the tool.
 8. *The chapter of a person who held an office* is the chapter of the office. "Ten years before the death" had put the first
    Idrisid before the Idrisids; that rule stands for a person without an office.
 9. *A year of the lists of the rulers is the year of the commit*, not that of the build (check `deterministic`).
@@ -826,11 +827,12 @@ the line that the ground work writes for each file that it has finished. So:
    withdrawn line.
 8. **The check `imports`** needs no drive. It fails when a record of any class stands on a file that no list holds, when a
    list holds a file of a source that the museum does not take, and when the class of a source allows copying while the
-   licence of its manifest line does not.
+   licence of its manifest line does not. It also fails when a record of a class that allows copying stands on no line, unless
+   `schema/imports.json` links or settles the record in `records`; the class must then be the one of what it is linked to.
 9. **No words of a source are in git.** The check `hygiene` refuses a page text under `data/`, `derived/` and `content/`, and
    a `.txt`, `.html`, `.xml` or `.wikitext` that is not named with its reason in `TEXT_OK`.
-10. **The guard of the museum's own requests** is `tools/lib/guard.py`. The three tools that ask the network use it, two of them only with `--fetch`, and
-   no tool needs a copy of a ground-work script. A host without a robots.txt of its own passes only by a row with its
+10. **The guard of the museum's own requests** is `tools/lib/guard.py`. The three tools that ask the network use it. `fetch-text.py` and
+   `osm_admin_fetch.py` ask only when started with `--fetch`; `fetch-cited.py` has no such switch and asks unless `--plan` is given. No tool needs a copy of a ground-work script. A host without a robots.txt of its own passes only by a row with its
    reason (`hosts` in `schema/api-roads.json`): today `thumb.wikimedia.org`.
 
 The museum imports at the start of phase B, after each answer of the ground work, and once more when the ground work says
