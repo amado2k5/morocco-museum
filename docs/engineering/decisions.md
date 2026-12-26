@@ -282,3 +282,25 @@ tradition (the founding of Carthage, of Lixus) or a scholar's estimate, and the 
 museum or a book is never changed by this rule. Set 5 reads samples of the dates on both sides of the boundary and
 moves it if they show another line. Reverse: one number.
 
+**D43 · The museum's own voice names no owner of the ground.**
+The fourteen lands are the museum's own way to divide the ground that this history covers. They are for reading
+history; their edges are not borders, and to put a place in a land says where its story happened, not which state
+the place belongs to. So the interface says "All lands", not the name of a state, for the whole map; the page texts
+say "the ground that this history covers", not "the country"; and a region, a province or a commune is named as a
+unit "of Morocco's administrative division", with the year of the division where the text has room. Positions on
+the status of Western Sahara stand only in the sourced note and in the story of the three positions, each with its
+holder, its date and its source. The fresh review of Set 2 found the first wording in the strings and in five page
+texts. Reverse: the strings `ww.allLands`, `land.own`, `home.lands.lede` and the page texts.
+
+**D44 · The standing note says what is on the page today.**
+The note on Western Sahara has two parts: the museum's rule (the history in full; the three positions side by
+side, each with date and source; no verdict; a boundary line carries its source and date), and the sourced text.
+While the sourced text is not written, the note says so, and it states no position at all. The built-site check
+`territory` holds that every page of a flagged record, of the marked land and of that land in a chapter carries
+the note. The launch check holds the deploy to the public host until the sourced text and the story exist.
+
+**D45 · A map that is not drawn says so.**
+A Turn (the tile map of one chapter) is drawn only when `schema/turns.json` has the lands of that chapter. Until
+then the strip shows the map with dashed squares and the words "not drawn yet", and a line says how many maps are
+drawn. An empty grid under the words "a filled square is a land that the state held" would state that nothing was
+held. The two chapters of deep time have no states: their Turn has another heading ("Where traces are known").

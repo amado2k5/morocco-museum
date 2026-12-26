@@ -5,7 +5,7 @@ desc: How to cite a page or the data of this museum, and what you may reuse.
 
 ## Cite a page
 
-The page of a record has an address that does not change. Each record page ends with a line that you can copy. Its form is:
+The page of a record has an address that does not change. The page of a person, a place, an object, a source or another record has a part named "How to cite this page", with a line that you can copy. For the page of a chapter, a land or a door, use the same form with the title of the page. The form is:
 
 > "Name of the record." *Morocco: the whole story*. https://morocco.islam.museum/class/name/
 

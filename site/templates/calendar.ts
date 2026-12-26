@@ -388,10 +388,12 @@ function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps
     const named = people.length ? people : c.undated.flatMap(([, l]) => l);
     const from = named[0] && person(named[0]).label;
     const to = named.length > 1 ? person(named.at(-1)!).label : undefined;
-    const says = !from ? t('cal.rulers.none') : `${to && to !== from ? t('cal.rulers.from', from, to) : from}${c.gaps.length ? ` · ${c.gaps.length === 1 ? t('cal.rulers.gap.one') : t('cal.rulers.gap.many', num(c.gaps.length))}` : ''}`;
+    // Deep time has no states and no rulers: its two chapters say so, and they carry no count of rulers.
+    const deep = Boolean(ch.deep) && !all.size;
+    const says = deep ? t('cal.rulers.deep') : !from ? t('cal.rulers.none') : `${to && to !== from ? t('cal.rulers.from', from, to) : from}${c.gaps.length ? ` · ${c.gaps.length === 1 ? t('cal.rulers.gap.one') : t('cal.rulers.gap.many', num(c.gaps.length))}` : ''}`;
     // Each chapter is folded: its line says who it holds, and the lines together are the menu of the page.
-    return h`<details class="reign-ch" data-c="${slug}"><summary><span class="n">${ch.n}</span> <h2 id="c-${slug}">${ch.label}</h2> <span class="y">${cap(chapterYears(ch))}</span> <span class="count">${
-      all.size === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(all.size))}</span> <span class="says">${says}</span>${reignLine(c, ch)}</summary>
+    return h`<details class="reign-ch" data-c="${slug}"><summary><span class="n">${ch.n}</span> <h2 id="c-${slug}">${ch.label}</h2> <span class="y">${cap(chapterYears(ch))}</span>${deep ? '' : h` <span class="count">${
+      all.size === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(all.size))}</span>`} <span class="says">${says}</span>${reignLine(c, ch)}</summary>
 <div class="reign-in"><p class="to-ch"><a href="/${ch.id}/">${t('cal.rulers.read', ch.label)}</a></p>${dated}${undated}</div></details>`;
   });
   const lost = got.unplaced.length ? h`<details class="reign-ch"><summary><h2 id="c-none">${t('cal.rulers.unplaced')}</h2> <span class="count">${got.unplaced.length === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(got.unplaced.length))}</span></summary><div class="reign-in"><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></div></details>` : '';

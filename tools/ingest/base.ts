@@ -18,7 +18,7 @@ const OWN = 'source/morocco-museum';
  * The sources of the two boundary years of a chapter, as sources of the record. Each says in one sentence which
  * year it gives. When one period or one state gives both years, it is one source with one sentence.
  */
-function boundaries(c: { src: { start?: BoundarySource; end?: BoundarySource } }): Src[] {
+function boundaries(c: { shown_start?: string; src: { start?: BoundarySource; end?: BoundarySource } }): Src[] {
   const key = (b?: BoundarySource) => b?.periodo ?? b?.wikidata;
   const name = (b: BoundarySource) => `“${b.label}”${b.authority ? ` (${b.authority})` : ''}`;
   const more = (b: BoundarySource) => (b.note ? ` ${b.note}${/[.!?]$/.test(b.note) ? '' : '.'}` : '');
@@ -29,7 +29,11 @@ function boundaries(c: { src: { start?: BoundarySource; end?: BoundarySource } }
   if (start && end && key(start) && key(start) === key(end)) {
     return src(start, `The first and the last year of the chapter are those of ${name(start)}.${more(start)}${end.note !== start.note ? more(end) : ''}`);
   }
-  return [...(start ? src(start, `The first year of the chapter is taken from ${name(start)}.${more(start)}`) : []),
+  // The first chapter shows no first year ("to about 9,000 years ago"): its page must not say that it has one.
+  const first = (b: BoundarySource) => (c.shown_start
+    ? `The museum gives this chapter no first year. To keep the chapters in order, its record carries the first year of ${name(b)}.${more(b)}`
+    : `The first year of the chapter is taken from ${name(b)}.${more(b)}`);
+  return [...(start ? src(start, first(start)) : []),
     ...(end ? src(end, `The last year of the chapter is taken from ${name(end)}.${more(end)}`) : [])];
 }
 

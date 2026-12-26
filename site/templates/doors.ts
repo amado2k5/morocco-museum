@@ -51,7 +51,7 @@ export function doorPages(store: Store, out: Out): number {
       (html) => store.texts.push({ url: rec.url, title: d.label, kind: t('door.kind'), parts: partsOf(html, 'h-account') })) : '';
     // The Arabic word of the door, with the source that gives it.
     const wd = rec.src.find((x) => x.id === 'source/wikidata');
-    const plate = d.ar ? h`<p class="plate-line">${foreign(d.ar, 'ar')} <span class="lg">${t('rec.lang.ar')}${d.ar_note ? `, ${d.ar_note}` : ''}</span>${wd ? notes.mark(wd) : ''}</p>` : '';
+    const plate = d.ar ? h`<p class="plate-line">${foreign(d.ar, 'ar')}${d.ar_latin ? h` <span class="lg">${foreign(d.ar_latin, 'ar-Latn')}</span>` : ''} <span class="lg">${t('rec.lang.ar')}${d.ar_form ? `, ${d.ar_form}` : ''}</span>${wd ? notes.mark(wd) : ''}</p>` : '';
     // The door in each chapter: the examples that the records date to it.
     const through = store.chapters.map((c) => {
       const items = list.filter((r) => r.chapter === c.id);
@@ -85,7 +85,7 @@ export function doorPages(store: Store, out: Out): number {
 ${plan}
 ${story ? h`<div class="rec-cols no-side"><div class="rec-story">${story}</div></div>` : ''}
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('door.through')}</h2><p class="tally-note">${t('door.through.note')}</p><ol class="tally">${through}</ol></section>
-<section aria-labelledby="h-all">${countHead(2, t('door.all', d.plural), list.length, 'h-all')}${
+<section aria-labelledby="h-all">${countHead(2, t('door.all', d.plural.charAt(0).toUpperCase() + d.plural.slice(1)), list.length, 'h-all')}${
       list.length ? h`${groups}${nowhere.length ? h`<section class="group"><h3>${t('door.nowhere')} <span class="count">${num(nowhere.length)}</span></h3>${cards(store, nowhere.slice(0, SHOW), { pic: true })}</section>` : ''}` : h`<p>${t('door.empty')}</p>`}</section>
 <nav class="compass" aria-label="${t('doors.label')}"><ul>${step('e', t('door.prev'), prev)}${step('l', t('door.next'), next)}</ul></nav>
 <section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2><ol class="src-list">${sourceItems(store, notes)}</ol></section></article>`;
