@@ -268,6 +268,23 @@ test('a statement with a mark that the eye does not see is not open', () => {
   assert.equal(read(signed.text, [signed]).copy, true);
 });
 
+test('a doubt in the sentence closes a line of an open class until a person settles it', () => {
+  const at = (license: string, license_class?: string) => { const { cls, copy, differs } = lineLicence({ license, license_class }, classes); return [cls, copy, differs !== undefined]; };
+  for (const s of ['Copyright status unknown', 'Public domain?', 'May be CC BY 4.0', 'Peut-être domaine public', 'CC0, not verified', '?']) {
+    for (const cls of ['cc-by', 'pd', 'cc0', 'us-gov']) assert.deepEqual(at(s, cls), ['read-only', false, true], `${s}: ${cls}`);
+    // The sentence alone gives no class, and a closed class of the line stands.
+    assert.deepEqual(at(s), ['unknown', false, false], s);
+    assert.deepEqual(at(s, 'unknown'), ['unknown', false, false], s);
+    assert.deepEqual(at(s, 'nc'), ['nc', false, false], s);
+  }
+  // A restricting word was read before, and is.
+  assert.deepEqual(at('CC BY, no reproduction', 'cc-by'), ['read-only', false, true]);
+  // A sentence that nobody can read is no doubt and no restriction: nothing is known, and nothing is copied.
+  for (const s of ['CC BY safe for work', 'Lorem ipsum', '\u200b', '\u200bCopyright status unknown']) assert.deepEqual(at(s, 'cc-by'), ['unknown', false, true], JSON.stringify(s));
+  // A year of print settles the statement of a holder, not a doubt.
+  assert.deepEqual(lineLicence({ license: 'Public domain?', license_class: 'pd' }, classes, 1900).cls, 'read-only');
+});
+
 test('a slot of a row takes the reference of one item by the shape of the row, and no word', () => {
   const row = (text: string, ref?: string): Statement => ({ text, ...(ref ? { ref } : {}), cls: 'cc-by', version: '4.0', by: 'A reader', on: '2026-12-26' });
   const zenodo = [row('cc-by-4.0 (Zenodo record {ref}, DOI 10.5281/zenodo.{ref})', '[0-9]+')];
@@ -370,7 +387,8 @@ test('the open licence of the French state keeps its own name', () => {
 test('a line with a sentence and a class: the sentence decides, and every difference is said', () => {
   const of = (license: string | undefined, license_class?: string) => { const l = lineLicence({ license, license_class }, classes); return [l.cls, l.copy, l.differs !== undefined]; };
   // A sentence that is not open closes the line, whatever class the line carries.
-  assert.deepEqual(of('some unknown terms', 'cc-by'), ['unknown', false, true]);
+  assert.deepEqual(of('some odd terms', 'cc-by'), ['unknown', false, true]);
+  assert.deepEqual(of('some unknown terms', 'cc-by'), ['read-only', false, true], 'a doubt');
   for (const s of leftOver) for (const cls of COPY) assert.equal(of(s, cls)[1], false, `${s} on a line of the class ${cls}`);
   for (const s of ['CC BY sauf images', 'CC BY safe for work', '\u200b', '?', 'Copyright status unknown', 'May be CC BY 4.0']) assert.deepEqual(of(s, 'cc-by').slice(1), [false, true], s);
   assert.deepEqual(of('some unknown terms', 'official-cite'), ['official-cite', false, false], 'a class that closes stays');
