@@ -44,7 +44,7 @@ Each row: what the sister museum's version asserted, and what this museum's vers
 | 10 | A citation of a page of a part names the part, through `prose` | 6 | The same when `schema/source-parts.json` has a row; `prose` must take a table |
 | 11 | The matcher of "In the library" (`tools/ingest/library-matches.py`, its tests) | 6 | One hit for each book, at most 8 hits, one edition of a work, a book cannot name what is younger, a shared name counts only near its district |
 | 12 | Statements of area that Wikidata has wrong, by entity id (`measures.ts`, `WRONG`) | 5 | Morocco's rows after a review of the records |
-| 13 | A name in an ancient language written in Latin letters is a variant, not a native name (`values.ts`) | 5 | Decide the same for Punic, Libyco-Berber and Latin names |
+| 13 | A name in an ancient language written in Latin letters is a variant, not a native name (`values.ts`) | 5 | The same for Punic, Libyco-Berber and Latin names: a variant, with its language |
 | 14 | Subjects that an object is an example of (`example-of.ts`; `tiraz` stays) | 7 | A subject when the museum has its page and its objects |
 | 15 | A journal whose title is also the title of books (`library.ts`, `isPeriodical`) | 6 | The same rule for a journal of this library |
 
@@ -103,8 +103,8 @@ folder, and the tests `leftout` and `calendar` then compare every label.
 - **Set 7.** `normaliseLicence` never returns `us-gov`, `no-known-restrictions` or `withdrawn`, which
   `schema/licences.json` has; the manifest has a class `pdm` of its own. `plain-caption.ts` and `site/lib/pictext.ts`
   hold collection marks of the sister museum's pictures; add the marks of Morocco's.
-- **Set 6.** `tools/library/ocr-queue.py`: the default OCR script is the path that the groundwork uses; check that
-  it takes `--lang`. `library.ts`, `PERIODICALS`, still lists journals of the sister museum's field.
+- **Set 6.** The museum runs no OCR: `tools/library/ocr-queue.py` and `ocr-vision.py` are not run (`19-source-shapes.md`, section 6,
+  point 1). `library.ts`, `PERIODICALS`, still lists journals of the sister museum's field.
 - **Floors behind a wait** (D22, D24): `steps > 250` (rulers), `living > 1000`, `titles.length > 250`,
   `readLeads().length > 0`. Each is set again from Morocco's measured data when its test turns on.
 - **Lines that keep a word of the sister museum, each with `residue-ok` and its reason:** five patterns in
@@ -113,6 +113,8 @@ folder, and the tests `leftout` and `calendar` then compare every label.
   `names-guard.ts` (another salt needs every word again, and no file holds the words).
 
 ## 6. The tools of the thin slice, and the order to run them
+
+The order of all tools is the list `order` of `schema/imports.json`. The steps below are those of the thin slice.
 
 Each tool reads the work folder and writes shards under `data/`. Only steps 1, 3a, 4a and 7
 need the harvest drive. Only the fetch of step 3b needs the network. A second run writes the same bytes.
@@ -356,8 +358,8 @@ second records, and `territory` the flag, the note and the line of a place in We
 **Open after this rule set.**
 
 - 58,254 places of the stored Wikidata reach no province through their parents; 31,472 of them are douars. The
-  33,189 douars of the census have an Arabic name, a commune and counts, and no position. The next rule set joins
-  them, and gives a village a place by the boundary of its commune (the relations of OpenStreetMap, as shapes).
+  33,189 douars of the census have an Arabic name, a commune and counts, and no position. Work order 01 joins
+  them by the commune and the name. It uses no boundary of a commune.
 - OpenStreetMap gives a Tifinagh name (`name:zgh`, `name:ber`) for 462 units with a code. Many read like a letter
   by letter copy of the Arabic or the French name. They are not taken until a sample is read against a source
   that IRCAM made.
@@ -419,7 +421,8 @@ page number of islam.museum was called "of the scan"; "Born in Fez; died in Fez;
 **Open for phase B.**
 
 - 2,285 records name nothing of this museum. Nobody has read yet which of them name a state, a person or a place that a
-  later set brings, and which only mention Morocco. The states and the gazetteer come before the whole list runs.
+  later set brings, and which only mention Morocco. The work order runs twice: after Set 4,
+  and again after the states, the people and the monuments.
 - islam.museum gives Idris I a death in Meknes. This museum does not change it; islam.museum should look at it.
 - The chapter of a person with no other record is the one ten years before the death. Idris I, who died in 791, falls into the
   chapter before his dynasty's for that reason.

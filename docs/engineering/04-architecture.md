@@ -118,7 +118,7 @@ Reused from islam.museum and Egypt with the same meaning: `person`, `place`, `ob
 
 Kinds that matter for the doors (class `monument` or `place`): `medina`, `kasbah`, `mellah`, `zawiya`, `ksar`,
 `souk`, `agadir`, `harbour`, and also `mosque`, `madrasa`, `funduq`, `gate`, `wall`, `palace`, `synagogue`, `church`,
-`necropolis`, `archaeological-site`, `cave`, `rock-art-site`, `fort`, `granary`, `dam`, `bridge`, `lighthouse`.
+`necropolis`, `archaeological-site`, `cave`, `rock-art-site`, `granary`, `dam`, `bridge`, `lighthouse`.
 
 ### 4c. Predicates
 
@@ -148,11 +148,11 @@ Egypt's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`
 ### 4e. Place
 
 - **The administrative tree**: region → province or prefecture → commune (with cercles and caïdats as facts, not
-  levels) → town, village, douar. The list comes from the Wikidata items of the administrative units, checked against
-  the polygons of geoBoundaries (ADM1, ADM2) and the census files of the Haut-Commissariat au Plan.
-- **The gazetteer** (118,916 entries of Wikidata, GeoNames and OpenStreetMap) is joined to the tree by the parent
-  that the source states first, and by point-in-polygon only where no source states one (Egypt's lesson: prefer the
-  unit the source states). OpenStreetMap names stay out of the records' own names where the licence rule asks it.
+  levels) → town, village, douar. The list is the census of 2024 of the
+  Haut-Commissariat au Plan (decision D56); Wikidata gives the English names and the positions, and the Overpass answer of
+  OpenStreetMap the seats (D64). Neither the gazetteer nor geoBoundaries is used: their files came by closed roads (D63).
+- A place outside the list finds its unit by the parent that the source states (Egypt's lesson: prefer the unit the source
+  states), never by a polygon.
 - **Fourteen lands** (`schema/lands.json`): each province belongs to one land; each land to one of six quarters.
 - **Ancient and medieval layers**: Pleiades, the Ancient World Mapping Center, al-Thurayya, Itiner-e. A modern place
   and an ancient place are linked by `same_as` only where a source records the identity; otherwise the page says
@@ -184,18 +184,22 @@ Egypt's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`
 
 Each tool in `tools/ingest/` reads one family of material and writes shards under `data/`. It is deterministic. It
 asks the id registry for ids, so a re-run never changes a slug; an id that disappears becomes an alias or stops the
-run. The order of the **first** run decides who gets the plain slug:
+run. The order of the **first** run decides who gets the plain slug. The order itself is the
+list `order` of `schema/imports.json`; this table says what each tool reads and writes:
 
-| Order | Tool | Input | Output |
+| No. | Tool | Input | Output |
 |---|---|---|---|
 | 1 | `base` | `schema/periods.json`, `lands.json`, `doors.json`, `sources.json`, `holders.json` | chapters, lands, doors, sources, holders |
-| 2 | `places` | the Wikidata administrative items, geoBoundaries, the census, the gazetteer, Pleiades | every `place` |
-| 3 | `islam-museum` | an export of islam.museum's `origin/main` at a recorded commit | read-only records with `own: "im"` and a link back |
-| 4 | `wikidata` | `index/wikidata/compact.jsonl.gz` | people, states, monuments, events, works, groups, topics, holders |
-| 5 | `objects-*` | the Met, Cleveland, the Rijksmuseum, Princeton, the Walters, the Art Institute, Berlin; the Smithsonian's open data without its pictures. Not the American Numismatic Society, the Wellcome Collection and the Penn Museum: their hosts are closed (`schema/closed-sites.json`, decision D63). Each host is read again before its tool is written | objects, coins and their media |
-| 6 | `commons` | the Commons sets, each picture with its JSON | media, linked to places and monuments |
-| 7 | `roads` | Itiner-e, al-Thurayya, `schema/routes.json` | routes with their stops |
-| 8 | `library` | the book index and the harvest lists | source records; "In the library" matches |
+| 2 | `places` | the census, the Wikidata administrative items, the seats of OpenStreetMap | every `place` of today |
+| 3 | `wikidata` | `index/wikidata/compact.jsonl.gz` | people, states, monuments, events, works, groups, topics, holders |
+| 4 | `islam-museum` | an export of islam.museum's `origin/main` at a recorded commit | read-only records with `own: "im"` and a link back |
+| 5 | `ancient` | Pleiades, the Heidelberg database of inscriptions | ancient places, inscriptions |
+| 6 | `lists` | the official lists of protected sites and of museums | facts of monuments, rows of province pages, holders |
+| 7 | `objects-*` | the Met, Cleveland, the Rijksmuseum, Princeton, the Walters, the Art Institute, Berlin; the Smithsonian's open data without its pictures. Not the American Numismatic Society, the Wellcome Collection and the Penn Museum: their hosts are closed (`schema/closed-sites.json`, decision D63). Each host is read again before its tool is written | objects, coins and their media |
+| 8 | `commons` | the Commons sets, each picture with its JSON | media, linked to places and monuments |
+| 9 | `roads` | Itiner-e, al-Thurayya, `schema/routes.json` | routes with their stops |
+| 10 | `library` | the book index and the harvest lists | source records; "In the library" matches |
+| 11 | `documents` | `schema/documents.json` and the documents shelf | source records with pages |
 
 Rules that every tool keeps:
 
@@ -205,7 +209,9 @@ Rules that every tool keeps:
   `below-floor`, is found by the search and stands in the lists and the open data, and gets no page.
 - **The name guard**: every alias and description from Wikidata passes the guard before it reaches a record; an
   Arabic alias that shares no word with the name is read by eye.
-- **The licence**: the class comes from `manifests/harvest_manifest.classified.jsonl` through `schema/licences.json`.
+- **The licence**: the class comes from the licence sentence of the manifest line (`normaliseLicence`), and `schema/licences.json`
+  says what each class allows. `harvest_manifest.classified.jsonl` is not read. How the sentence and the class of the line are
+  put together: `19-source-shapes.md`, section 6, point 3.
   A file whose class is `withdrawn`, `nkcr`, `read-only`, `nc-nd`, `unknown` or `unclassified` is never copied.
 - **Every image file is checked again** before it becomes a media record: its type by its first bytes, its size, and
   that it decodes.

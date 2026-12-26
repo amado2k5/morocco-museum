@@ -191,7 +191,8 @@ for names that look alike (`plan.md`, section 5).
 
 `p.<n>` is page `n` of the cited reading of the volume (`x.vols[].r`). It is not the printed page number.
 
-- `r: "vision"`: the museum's own OCR. Page `n` is page `n` of the PDF file. It is cited where the index has it.
+- `r: "vision"`: the reading that the ground work makes with Apple Vision. Page `n` is page `n` of the PDF file. It is cited
+  where the index has it.
 - `r: "ia"`: the text of the Internet Archive. It counts every leaf of the scan from 1, also the leaves that the
   reader and the PDF do not show. `skip` lists those leaves. A text taken from the DjVu file counts the PDF pages.
 

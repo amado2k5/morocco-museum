@@ -121,8 +121,7 @@ The founder asked for a check against `/Volumes/LaCie/country-museums/egypt-hand
 ## Who harvests (the founder, 26 December 2026)
 
 The ground-work session harvests and reads (OCR); this session ingests, writes and builds. The rules are in
-`/Volumes/LaCie/country-museums/HARVEST-STATUS.md` and in `19-source-shapes.md`, section 4; the requests are in
-`/Volumes/LaCie/country-museums/harvest-requests/morocco.md`.
+`/Volumes/LaCie/country-museums/HARVEST-STATUS.md` and in `19-source-shapes.md`, section 6; a request is a message to `ground-work`.
 
 - The museum holds no record, picture or text from the American Numismatic Society or from the Smithsonian's
   picture host (searched in `data/` and `content/` of `main`, Set 4 and the cards branch: no file). The names
