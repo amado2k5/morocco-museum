@@ -15,6 +15,7 @@
     "check:built": "node tools/check/run.ts html links empty images weight shell sitemaps manifest territory care search texts floor claims",
     "check:browser": "node tools/check/browser.ts",
     "coverage": "node tools/check/coverage.ts",
+    "graph:min-nodes": "node tools/graph/min-nodes.ts",
     "check:launch": "node tools/check/launch.ts",
     "prove": "node tools/dev/prove-path.mjs --record state/marinid-sultanate",
     "serve": "node tools/dev/serve.mjs",

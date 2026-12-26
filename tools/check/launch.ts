@@ -12,12 +12,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { minNodesFor, WORKFLOW, workflowMinNodes } from '../graph/min-nodes.ts';
 import { projectData } from '../graph/project.ts';
-import { allRecords } from '../ingest/lib/jsonl.ts';
-import { mayBeLiving } from '../ingest/lib/living.ts';
 import { ruleYears } from '../../site/lib/calendar.ts';
+import { accountFloor, coverageOf, reached, shares, sparse, type Share } from '../../site/lib/coverage.ts';
 import { load } from '../../site/lib/store.ts';
-import { arabicGroups } from '../../site/templates/arabic.ts';
+import { arabicGroups, arabicSortKey, FIRST_WORDS, GROUP_FROM } from '../../site/templates/arabic.ts';
+import { arabicName, hasThumb } from '../../site/templates/parts.ts';
 import { rulersOf } from '../../site/templates/calendar.ts';
 import { REFUSED_FILE, readLeads } from '../ingest/lib/pictures.ts';
 import { termsOf, wordFile } from '../../site/scripts/search-text.js';
@@ -29,21 +30,18 @@ const CLASSES = ['period', 'land', 'door', 'place', 'person', 'state', 'event', 
 /** The least number of stories, of subject guides of the search, of people to start with, and of typed queries that the search check asks. */
 const FLOORS = { stories: 20, guides: 50, people: 40, typed: 12 };
 /**
- * The floors of the people (decision D47). `rulerSteps`: the rulers of the page /time/rulers/ who have a ruler after
- * them; the groundwork's list of the sultans of Morocco alone has 42 names, which give 41 steps. `living`: the
- * people who may be living and went through the guard; 919 people of the groundwork's list of 1,500 people have no
- * year of death and were born in 1915 or later, and the floor leaves room for those whom the rules leave out.
+ * The floor of the rulers (decision D47): those of the page /time/rulers/ who have a ruler after them; the
+ * groundwork's list of the sultans of Morocco alone has 42 names, which give 41 steps. There is no number of
+ * living people to reach: a person without a date of death needs a source of the right kind (point 10).
  */
-export const PEOPLE_FLOORS = { rulerSteps: 41, living: 800 };
+export const PEOPLE_FLOORS = { rulerSteps: 41 };
 /** The state of today, as Wikidata numbers it: the Kingdom of Morocco. The page of the states must have it. */
 export const STATE_OF_TODAY = 'Q1028';
-/** The first words that very many place names of the country share. Each has a list of its own in the Arabic list. */
-export const FIRST_WORD_LISTS = ['oulad', 'ait', 'sidi', 'douar', 'ksar'];
 
-/** What the records hold of the things that point 10 counts. */
-export interface Fullness { rulerSteps: number; living: number; today: boolean; words: Set<string>; pictures: number; leads: number; media: Set<string>; families: Set<string> }
+/** What the records hold of the things that points 7 and 9 count. */
+export interface Fullness { rulerSteps: number; today: boolean; pictures: number; leads: number; media: Set<string>; families: Set<string> }
 let counted: Fullness | undefined;
-/** The counts of point 10, read from the records once. */
+/** The counts of points 7 and 9, read from the records once. */
 export function fullness(): Fullness {
   if (counted) return counted;
   const store = load();
@@ -52,13 +50,9 @@ export function fullness(): Fullness {
   for (const id of new Set(reigns.map((x) => x.person))) {
     if (reigns.some((x) => x.person === id && x.kind === 'office' && ruleYears(x)) && store.byId.get(id)?.nb?.l) rulerSteps++;
   }
-  let living = 0;
-  for (const r of allRecords(['person'])) if (mayBeLiving(r as never)) living++;
-  const named = (store.byClass.get('place') ?? []).filter((p) => p.names?.some((n) => n.lang === 'ar'));
   counted = {
-    rulerSteps, living,
+    rulerSteps,
     today: (store.byClass.get('state') ?? []).some((r) => r.ext?.wikidata === STATE_OF_TODAY),
-    words: new Set(arabicGroups(named).words.map((w) => w.slug)),
     pictures: store.byClass.get('media')?.length ?? 0,
     leads: readLeads().length,
     media: mediaKinds(),
@@ -163,10 +157,97 @@ export function count(cls: string): number {
   return n;
 }
 
+/** A door shows this many examples with a picture, or more. */
+export const DOOR_EXAMPLES = 3;
+/**
+ * What frame 7 of docs/editorial/frames.md asks of a person without a date of death: a source that is an official text or an
+ * academic study. The field that says it is `kind` of the source record that the person's `src` names.
+ */
+export const LIVING_SOURCES = { official: ['document', 'official-journal', 'treaty-collection'], study: ['book', 'journal', 'article', 'thesis', 'encyclopedia'] };
+const RESOLUTIONS_LIST = 'content/en/story/western-sahara-perspectives.md';
+
+/** What each part of the museum has, for point 10. */
+export interface Filled {
+  /** The groups of target T4 with those that lack an account, and the chapters under their floor without a written reason (T5). */
+  shares: Share[];
+  chapters: { label: string; id: string; has: number; floor: number }[];
+  doors: { label: string; pictures: number }[];
+  /** Library records with a scan, and those whose title page nobody has looked at. */
+  scans: number; unseen: string[];
+  /** The resolutions that the note of the story names and the shelf of documents lacks. */
+  resolutions: string[];
+  /** People without a date of death, and those of them without a source that frame 7 asks for. */
+  open: number; bare: string[];
+  /** For each common first word of the Arabic names: how many places begin with it, and whether it has a list. */
+  words: { slug: string; places: number; list: boolean }[];
+  nodes: number; floor: number;
+}
+
+/** The numbers of the resolutions that the note to verify names as adopted after the last one of the shelf, and the shelf lacks. */
+export function missingResolutions(note: string, shelf: { type?: string; symbol?: string | null }[]): string[] {
+  const said = /<!--\s*verify-at-launch:[^>]*?list of resolutions names ([\d, and]+?) after it/.exec(note)?.[1] ?? '';
+  const there = new Set(shelf.filter((d) => d.type === 'resolution').map((d) => /^S\/RES\/(\d+)/.exec(d.symbol ?? '')?.[1]));
+  return [...said.matchAll(/\d+/g)].map((m) => m[0]).filter((n) => !there.has(n));
+}
+
+let filledOnce: Filled | undefined;
+export function filledToday(): Filled {
+  if (filledOnce) return filledOnce;
+  const store = load();
+  const all = coverageOf(store).chapters;
+  const kindOf = (id: string) => store.byId.get(id)?.kind ?? '';
+  const right = new Set([...LIVING_SOURCES.official, ...LIVING_SOURCES.study]);
+  const open = (store.byClass.get('person') ?? []).filter((r) => !r.end);
+  // The scans of the library: the records that the tool of the library made, each with its items of an archive.
+  const scans = (store.byClass.get('source') ?? []).filter((r) => r.prov.by === 'ingest/library').map((r) => r.id).sort();
+  const seen = new Set((json('schema/library-books.json').seen as [string, ...unknown[]][]).map((x) => x[0]));
+  const named = (store.byClass.get('place') ?? []).filter((p) => p.names?.some((n) => n.lang === 'ar'));
+  const lists = new Set(arabicGroups(named).words.map((w) => w.slug));
+  const firsts = new Map<string, number>();
+  for (const p of named) { const k = arabicSortKey(arabicName(p) ?? '').split(' ', 1)[0]!; firsts.set(k, (firsts.get(k) ?? 0) + 1); }
+  filledOnce = {
+    shares: shares(store),
+    chapters: store.chapters.map((c) => ({ label: c.label, id: c.id, has: all[c.id]!.accounts, floor: accountFloor(store.chapters, c.id) })).filter((c) => c.has < c.floor && !sparse(c.id)),
+    doors: store.doors.map((d) => ({ label: d.label, pictures: (store.inDoor.get(d.id) ?? []).filter((r) => hasThumb(store, r)).length })),
+    scans: scans.length, unseen: scans.filter((id) => !seen.has(id)),
+    resolutions: missingResolutions(readFileSync(join(ROOT, RESOLUTIONS_LIST), 'utf8'), json('schema/documents.json').documents),
+    open: open.length, bare: open.filter((r) => !r.src.some((s) => right.has(kindOf(s.id)))).map((r) => r.id).sort(),
+    words: FIRST_WORDS.map(([word, slug]) => ({ slug, places: firsts.get(arabicSortKey(word)) ?? 0, list: lists.has(slug) })),
+    nodes: projectData().nodes.length, floor: workflowMinNodes(),
+  };
+  return filledOnce;
+}
+
+/** Point 10: what the museum lacks, one point for each part. Pure, for the test. */
+export function filledPoints(f: Filled): Problem[] {
+  const out: Problem[] = [];
+  const say = (file: string, message: string) => { out.push({ file, message }); };
+  const first = (ids: string[]) => `${ids.slice(0, 20).join(', ')}${ids.length > 20 ? ' …' : ''}`;
+  for (const s of f.shares) {
+    if (!reached(s)) say('content/en/', `${s.name}: ${s.all.length - s.lack.length} of ${s.all.length} have an account; the target is ${Math.round(s.share * 100)} percent (T4). Without one: ${first(s.lack)}`);
+  }
+  for (const c of f.chapters) say('content/en/', `the chapter "${c.label}" has ${c.has} record${c.has === 1 ? '' : 's'} with an account; its floor is ${c.floor} (T5), and schema/gaps.json has no row for ${c.id}`);
+  for (const d of f.doors) if (d.pictures < DOOR_EXAMPLES) say('data/', `the door "${d.label}" has ${d.pictures} example(s) with a picture; the floor is ${DOOR_EXAMPLES}`);
+  if (f.unseen.length) say('schema/library-books.json', `the title page of ${f.unseen.length} of ${f.scans} scans of the library was not looked at (no row in "seen"): ${first(f.unseen)}`);
+  if (f.resolutions.length) say('schema/documents.json', `the shelf of documents lacks ${f.resolutions.length} resolution(s) of the Security Council on Western Sahara: ${f.resolutions.join(', ')}`);
+  if (f.bare.length) say('data/person/', `${f.bare.length} of ${f.open} people without a date of death have no source that is an official text or an academic study (frame 7; the kind of the records in "src"): ${first(f.bare)}`);
+  for (const w of f.words) if (w.places >= GROUP_FROM && !w.list) say('data/place/', `the list of places by Arabic name has no list of its own for the ${w.places} places whose name begins with "${w.slug}"`);
+  return out;
+}
+
+/** What the launch check counts and does not ask for, in lines for the reader. */
+export function launchNotes(f: Filled = filledToday()): string[] {
+  const few = f.words.filter((w) => w.places < GROUP_FROM);
+  return [
+    `people without a date of death: ${f.open}, ${f.open - f.bare.length} of them with an official text or an academic study`,
+    `first words of place names with fewer than ${GROUP_FROM} records, for which no list is asked: ${few.map((w) => `${w.slug} ${w.places}`).join(', ') || 'none'}`,
+  ];
+}
+
 /**
  * Every point that keeps the museum from its launch. `dist` is the built site, or null to leave its points out.
  * `has` says whether a file of the repository is there, `record` whether a record is, and `full` what the records
- * hold of the people and the places; `asks` what a deploy asks the index of the media for. A test replaces them.
+ * hold of the people; `asks` what a deploy asks the index of the media for; `filled` what each part of the museum has. A test replaces them.
  */
 export function launchPoints(
   dist: string | null = join(ROOT, 'dist'),
@@ -174,6 +255,7 @@ export function launchPoints(
   record: (id: string) => boolean = hasRecord,
   full: Fullness = fullness(),
   asks: { media: Record<string, string>; families: Record<string, string> } = { media: DEPLOY_MEDIA, families: DEPLOY_FAMILIES },
+  filled: Filled = filledToday(),
 ): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string, line?: number) => { out.push({ file, message, line }); };
@@ -211,10 +293,10 @@ export function launchPoints(
   if (!existsSync(join(ROOT, 'derived', 'coverage.json'))) say('derived/coverage.json', 'the coverage of the classes and the chapters is not yet measured (targets T3 to T5)');
 
   // 6. The graph: the sync workflow refuses a projection under its floor (a guard against a build that lost its
-  // records). The floor is set from the measured graph in the set that fills it.
-  const floor = Number(/MIN_NODES: '(\d+)'/.exec(readFileSync(join(ROOT, '.github', 'workflows', 'neo4j-sync.yml'), 'utf8'))?.[1]);
-  const nodes = projectData().nodes.length;
-  if (!(nodes >= floor)) say('.github/workflows/neo4j-sync.yml', `the graph of the records has ${nodes} nodes; the sync workflow refuses fewer than ${floor}`);
+  // records). The floor follows the measured graph (tools/graph/min-nodes.ts).
+  const { nodes, floor } = filled;
+  if (!(nodes >= floor)) say(WORKFLOW, `the graph of the records has ${nodes} nodes; the sync workflow refuses fewer than ${floor}`);
+  if (floor !== minNodesFor(nodes)) say(WORKFLOW, `MIN_NODES is ${floor}; 80 percent of the ${nodes} measured nodes, rounded down to a thousand, is ${minNodesFor(nodes)} (npm run graph:min-nodes prints it)`);
 
   // 7. The media. Every deploy asks its host for the media, and it stops before it publishes while the index of
   // the media packs is not in git.
@@ -239,13 +321,12 @@ export function launchPoints(
   // 9. The people and the places are there in their numbers (D47). The tests hold the rules for each record; how
   // many records there must be is a matter of fullness.
   if (full.rulerSteps < PEOPLE_FLOORS.rulerSteps) say('data/person/', `${full.rulerSteps} rulers have a ruler after them on the page of the rulers; the floor is ${PEOPLE_FLOORS.rulerSteps}`);
-  if (full.living < PEOPLE_FLOORS.living) say('data/person/', `${full.living} people who may be living are in the museum; the floor is ${PEOPLE_FLOORS.living}`);
   if (!full.today) say('data/state/', `the states have no state of today: the Kingdom of Morocco (Wikidata ${STATE_OF_TODAY}) has no record`);
-  for (const slug of FIRST_WORD_LISTS) {
-    if (!full.words.has(slug)) say('data/place/', `the list of places by Arabic name has no list of its own for the names that begin with "${slug}"`);
-  }
 
-  // 10. The built site.
+  // 10. What each part of the museum still lacks, by name (decision D77).
+  out.push(...filledPoints(filled));
+
+  // 11. The built site.
   if (dist) {
     if (!existsSync(join(dist, 'index.html'))) say('dist/', 'the site is not built; run `npm run build`');
     else {
@@ -261,6 +342,7 @@ export function launchPoints(
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const points = launchPoints();
+  for (const line of launchNotes()) console.log(`note  ${line}`);
   for (const p of points) console.log(`${process.argv.includes('--list') ? '-' : 'OPEN'}  ${p.file}${p.line ? ':' + p.line : ''}: ${p.message}`);
   console.log(points.length ? `\n${points.length} point${points.length > 1 ? 's' : ''} stand${points.length > 1 ? '' : 's'} between this museum and its launch.` : '\nNothing stands between this museum and its launch.');
   process.exit(points.length && !process.argv.includes('--list') ? 1 : 0);
