@@ -244,6 +244,11 @@ export function plain(text: string, notes: Notes): Raw {
   return raw(paras.map((p) => `<p>${honorify(withCites(markText(esc(p)), notes), notes.hon)}</p>`).join('\n'));
 }
 
+/** The words of a text that a visitor reads: citation markers and the addresses of links do not count. */
+export function wordCount(text: string): number {
+  return text.replace(/\{cite:[^}]*\}/g, ' ').replace(/\]\([^)]*\)/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+}
+
 /** The text without citation markers, for descriptions and search. */
 export function stripCites(text: string): string {
   return text.replace(CITE, '');
