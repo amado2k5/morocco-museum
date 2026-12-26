@@ -36,7 +36,7 @@ Counts of 26 December 2026, on `main` at `ee91b05`.
 
 - The 13 pages, with every note answered: the sentence is confirmed, corrected or taken out, and the note goes.
 - `site/templates/about.ts`: a token for the coverage table, if phase A has not made it. It reads `derived/coverage.json`.
-- The proposed text for `LICENSE.md`, in the pull request only (rule 15).
+- The licences page and the data page, in agreement with `LICENSE.md` (rule 15).
 - Built pages: `/about/`, `/about/method/`, `/about/licences/`, `/about/data/`, `/about/privacy/`, `/about/sources/` and the
   others of the folder; `/data/index.json`.
 - A real line, as a page holds it, and as it must stay: a number is a token, never a digit in the text:
@@ -84,10 +84,9 @@ Counts of 26 December 2026, on `main` at `ee91b05`.
     sizes. A screen reader or a real phone is named only when somebody used one (order 25). Failures that are known are named.
 13. A note for builders never reaches a built page: search `dist/` for the word `verify`.
 14. Plain words, short sentences, no praise of the museum, no promise about the future.
-15. **`LICENSE.md` stays as it is** until the founder says yes in the chat (OPEN-3, point 22-3). On 26 December it gave the MIT
-    licence to `scripts/` only. You write the proposed text into the pull request: the MIT licence for `site/`, `tools/`,
-    `workers/`, `tests/` and `.github/` too, and for `data/`, `schema/` and `derived/` the words of the licences page. Until the
-    yes the licences page says only what `LICENSE.md` says: its line on the source code names the folders that the file names.
+15. **`LICENSE.md` names the museum's own folders** since 26 December 2026: the code under the MIT licence, the records CC0 1.0 with the
+    duties of their sources, the texts CC BY-SA 4.0. You do not change the file. The licences page and the data page say what it says. A
+    difference is corrected on the page and named in the pull request. The founder may want other terms (`for-the-founder.md`, 17).
 
 ## 6. Steps
 
@@ -144,8 +143,8 @@ in the same command as the tool:
 
 The pull request shows: the table of the 26 notes with the answer of each; the notes that stay, with who must answer; the two
 articles beside the page with 0 differences; the numbers of step 6 beside the built page with 0 differences; the claims that the
-helper read and the faults repaired; the three pages of rule 10 with the day of the reading; the proposed text of rule 15, with
-the words "not in `LICENSE.md` before the founder's yes"; the list of outside addresses; checks and tests as printed; the lines of
+helper read and the faults repaired; the three pages of rule 10 with the day of the reading; the comparison
+of rule 15 with 0 differences; the list of outside addresses; checks and tests as printed; the lines of
 the launch check that are left for these pages. Both CI jobs pass.
 
 ## 10. Stop and ask
