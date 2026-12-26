@@ -1,5 +1,5 @@
 {
-  "about": "What the section In the library must know about a book and cannot read from its record. Read by the tool that finds the pages of the open books that name a record; this museum does not have that tool yet. leave_out: books that are not offered as reading on a subject, with the reason; they stay in the library and can still be cited where the text is about them. written: the last year that the text of a book can know of, where the record gives the year of a later print. common_words: words that are the whole name of a place and that a book uses for other things (al-Qasr, \"the palace\"), written without the article; no place is looked for by them. years: the year of a book that the catalogue of the scan has wrong, read in the book itself (tools/ingest/lib/library.ts). not_searched: records whose name is a common word, so that a search for it finds other things. volumes: the label of a file of an item, where its name does not state it; read by tools/ingest/library.ts, with what the reading rests on (says). readings: the reading of a scan to cite, where it is not the one that the rule gives (the museum's own OCR, else the Internet Archive's text); 'reading' is ia or vision. The lists of the section In the library are empty until that tool is built.",
+  "about": "What the section In the library must know about a book and cannot read from its record. Read by the tool that finds the pages of the open books that name a record; this museum does not have that tool yet. leave_out: books that are not offered as reading on a subject, with the reason; they stay in the library and can still be cited where the text is about them. written: the last year that the text of a book can know of, where the record gives the year of a later print. common_words: words that are the whole name of a place and that a book uses for other things (al-Qasr, \"the palace\"), written without the article; no place is looked for by them. years: the year of a book that the catalogue of the scan has wrong, read in the book itself (tools/ingest/lib/library.ts). not_searched: records whose name is a common word, so that a search for it finds other things. volumes: the label of a file of an item, where its name does not state it; read by tools/ingest/library.ts, with what the reading rests on (says). readings: the reading of a scan to cite, where it is not the one that the rule gives (the museum's own OCR, else the Internet Archive's text); 'reading' is ia or vision. ids: a word for the id of a book that the material does not tell apart from another book of the library; the tool stops when it finds such a book, and a person writes the word here with what it rests on (says). The lists of the section In the library are empty until that tool is built.",
   "leave_out": [],
   "written": [],
   "common_words": [],
@@ -37,5 +37,12 @@
       "says": "As for the file of 1926."
     }
   ],
-  "readings": []
+  "readings": [],
+  "ids": [
+    {
+      "scan": "ar117myst13",
+      "word": "second scan",
+      "says": "The harvest list (morocco-r2-books.json) names this item with the short title of the work and the note 'another modern copy'. The library holds one more scan of the work (Attachawof_866), which the list calls a modern edition. The list names no editor, no publisher and no year for either. Nobody has read the title page of this scan yet: when its edition is known, the word of the edition replaces this one."
+    }
+  ]
 }

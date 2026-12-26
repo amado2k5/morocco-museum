@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { normaliseLicence } from '../tools/ingest/lib/licence.ts';
+import { COPY, normaliseLicence } from '../tools/ingest/lib/licence.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
 const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
@@ -44,6 +44,11 @@ test('licence strings map to classes', () => {
     assert.ok(classes[cls], `schema/licences.json has no class ${cls}`);
     assert.equal(classes[cls]!.copy, copy, `${cls}: schema/licences.json and the reader of licences disagree about copying`);
   }
+});
+
+test('the classes that may be copied are the classes that the schema marks so', () => {
+  const marked = Object.keys(classes).filter((c) => classes[c]!.copy);
+  assert.deepEqual([...COPY].sort(), marked.sort());
 });
 
 test('the version is kept when the string has one', () => {

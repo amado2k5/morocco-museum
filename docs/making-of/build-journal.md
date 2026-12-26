@@ -146,7 +146,7 @@ address; the two timers of the graph database; the starts of the media, sync and
 page, search, map, graph, publisher and Worker. If a stage is wrong, it is cheaper to learn it with 1,000 records
 than with 300,000.
 
-**What is in the slice.** 204 places of the lands around Fez and Meknes, one state (the Marinid sultanate), 22 of its rulers, 13 monuments, and 831 books and journals of the library. With the chapters, the lands, the doors and the sources of the schema the museum holds 1,123 records. The slice first held 5 coins with 10 photographs as well; they were taken out before the merge (see "The coins were taken out" below).
+**What is in the slice.** 204 places of the lands around Fez and Meknes, one state (the Marinid sultanate), 22 of its rulers, 13 monuments, and 829 books and journals of the library. With the chapters, the lands, the doors and the sources of the schema the museum holds 1,121 records. The slice first held 5 coins with 10 photographs as well; they were taken out before the merge (see "The coins were taken out" below).
 
 **How the records were made.** Three helpers worked side by side, each on its own files: one on the people, the
 state and the monuments from Wikidata, one on the coins, one on the library. Each report was checked against its
@@ -160,7 +160,7 @@ files before anything was built on it.
   its frame is a tool, not a border (D53).
 - *Coins.* Five Marinid coins of the American Numismatic Society with their photographs came through every
   stage, and proved the path of an object and of a picture. They are no longer in the museum (decision D63).
-- *The library.* The books that the groundwork scanned became 831 source records: one record for a book, not for
+- *The library.* The books that the groundwork scanned became 829 source records: one record for a book, not for
   a volume, and the meaning of a page number is fixed.
 
 **The first account.** The page of the Marinid sultanate holds the museum's first written text: seven paragraphs with 20 citations. The checker found the cited words on the cited page for 16 of them (Ibn Khaldun in de Slane's translation, volume 4, and al-Nasiri in Hamet's translation, tome 4); the other four cite Wikidata, which the page index cannot check, and each of those names its entity.
@@ -169,7 +169,7 @@ the death of Abu Inan Faris), both are named and the museum does not choose.
 
 **What reading the records found.**
 - 281 books had the class "public domain" on the word of their holder alone, among them books printed in the
-  1950s. The museum now reads and cites them and copies nothing (D54, class `stated-pd`). Lesson:
+  1950s. The museum now reads and cites them and copies nothing (D54, class `stated-pd`). After the repairs of the review it is 309 books (D66). Lesson:
   `a-statement-of-a-holder-is-not-the-museums-check`.
 - The content-safety check stopped one academic book whose title uses, in a historical sense, words that the list
   blocks. The list is the founder's: the ingest leaves the book out, and the question is on the founder's list.
@@ -183,8 +183,8 @@ the death of Abu Inan Faris), both are named and the museum does not choose.
   ruler of a state that a chapter is named for now stands under that chapter only.
 
 - A book's page said "Year 1,953", showed the code of its language, named the chapter of its year of print, and
-  cited itself as its source. It now names the holder of its scan (447 records with 541 volumes come from Arabic
-  Collections Online, 384 records with 469 volumes from the Internet Archive), and a row "Rights" says in words what the museum does with the book.
+  cited itself as its source. It now names the holder of its scan (447 records with 536 volumes come from Arabic
+  Collections Online, 382 records with 468 volumes from the Internet Archive), and a row "Rights" says in words what the museum does with the book.
 - The first photographs woke five more tests of the engine that had waited for "a picture". Two were about the
   pictures of Wikimedia Commons and now wait for that source. Three held the fullness of the sister museum; their
   questions are points of the launch check. Lesson: `the-first-record-of-a-class-wakes-waiting-tests`.
@@ -193,7 +193,7 @@ the death of Abu Inan Faris), both are named and the museum does not choose.
   the same kind (the kinds of media that the smoke test asks for; the list of the tile archives).
 
 **The proof of the path.** `npm run prove` runs the tools of a deploy in their order on one machine, with stand-ins
-for the bucket and the database: the publisher plans and writes nothing (4,377 writes planned, 0 objects after the plan); it then writes the build, every key under `morocco/`; a second run has nothing to write; the site Worker's code serves what was published; the graph service answers with 283 nodes and 408 relationships behind it; the smoke test of a deploy passes its 74 checks; a word of the texts is found through the site; the page of the Marinid sultanate answers with its 26 links from the graph; Nothing leaves the machine and no secret is read. The workflow `validate` runs it on every commit.
+for the bucket and the database: the publisher plans and writes nothing (4,372 writes planned, 0 objects after the plan); it then writes the build, every key under `morocco/`; a second run has nothing to write; the site Worker's code serves what was published; the graph service answers with 283 nodes and 408 relationships behind it; the smoke test of a deploy passes its 74 checks; a word of the texts is found through the site; the page of the Marinid sultanate answers with its 26 links from the graph; Nothing leaves the machine and no secret is read. The workflow `validate` runs it on every commit.
 
 **The fresh review before the merge.** Two reviewers that had not seen the work read the set when all 35 checks
 and the suite were green: one read the whole set as a visitor and as an engineer (16 findings), one read the
@@ -219,9 +219,23 @@ meet. What was repaired in the set:
 - *One date of three.* The account gave one of the three dates that the source holds for the death of Abu Inan
   Faris, and called it the source's date. It now names the three.
 - *Documents behind the work.* The plan, the hosting document and one decision said what was true a day before.
-- The findings about the library tools (dates and rights of the catalogue records, the labels of volumes, the ids, a
-  test that no suite ran, a citation that could pass on a neighbour page) are repaired on a branch of their own and
-  join the set in a second commit.
+- *The library, repaired on a branch of its own and then joined.*
+  - The dates of the catalogue keep their doubt: a range, a choice of two years, an open date. The latest possible
+    year of print decides the class (D66), and 28 books moved from `pd` to `stated-pd`.
+  - The label of a volume is the one that the catalogue states, and the record keeps the words of the catalogue
+    beside it.
+  - An id names no holder and no working note, and a long title no longer cuts off the volume, the town or the
+    year. 36 records have a new id. No published address is lost, because no record of the library was published.
+  - Three pairs of records were one book each, as two scans or as two files, and are one record each now. One record
+    joined a copy that states "v.1" with a copy that states no volume; nothing says that they are the same, so it is
+    two records. So 831 records became 829.
+  - The labels are plain: "MEI copy" and "edition not identified" are gone from them.
+  - The Python tests of the library run in the suite now. Before, no suite started them.
+  - A citation verifies on the cited page only. The first repair also asked for the terms of the English sentence
+    beside every hint, and 7 of the 16 book citations of the account failed, because a French page writes "Tanger"
+    and gives a year of the Hijra. The rule is now D65: a hint of two or more parts decides, and each result says
+    what verified it. All 16 pass on their cited page, 15 by the hint and one by the terms.
+  - Lesson: `a-catalogue-date-is-not-one-year`.
 
 Two tests had held a fault in place: one expected "c. 1930" for a decade, one expected every ruler to lead back
 to the one before by person. Each was changed to the right rule with the review's case as its fixture; no check
@@ -242,12 +256,12 @@ record and list for the name of such a host. The exception for a data file with 
 museum has no object and no picture until Set 7 takes them from holders whose hosts allow it; the tests that need
 a picture wait again. Decision D63; lesson `a-robots-file-can-name-the-agent`.
 
-**Measures** (at the end of the set, in the working copy on the internal disk). The build writes 1,982 pages (4,378 files) from 1,123 records. All 35 checks pass. The browser check found no problem on 56 pages at 14 sizes. The whole suite has 1,388 tests: 1,369 pass and 19 wait for records or files that a later set brings; none fails. The type check passes. The proof of the path holds in its 9 steps. The launch check lists 74 points that stand between the museum and its launch; it is not a failure of this set, it is the list of the work ahead.
+**Measures** (at the end of the set, in the working copy on the internal disk). The build writes 1,980 pages (4,373 files) from 1,121 records. All 35 checks pass. The browser check found no problem on 56 pages at 14 sizes. The whole suite has 1,419 tests: 1,400 pass and 19 wait for records or files that a later set brings; none fails. The type check passes. The proof of the path holds in its 9 steps. The launch check lists 74 points that stand between the museum and its launch; it is not a failure of this set, it is the list of the work ahead.
 
-## Set 4 · Every commune of the kingdom, from the list of the census (26 December 2026)
+## Set 4 · Every unit of the census of 2024, from its list (26 December 2026)
 
 **What this set is.** The thin slice had the places of one land. This set gives a page to every region, province,
-prefecture, commune and arrondissement of the country: 1,631 units, from Tangier to La Güera. It is the first half
+prefecture, commune and arrondissement of the census list: 1,631 units. It is the first half
 of the places; the villages and the douars follow in the same set number as a second pull request.
 
 **The choice that made it possible.** The first plan was to take the communes from Wikidata, as the thin slice had
@@ -255,8 +269,8 @@ done. That gave 1,499 entities of three commune types for 1,503 communes, and no
 double. The Haut-Commissariat au Plan published the legal population of the census of 2024 as a list of every unit
 with its code, its French and Arabic name and its count, and the terms of its site allow reuse (CC BY 4.0). The
 list is complete and it adds up: the tool that reads it stops unless every sum is exact, up to the 36,828,330
-people of the country. So the list is now the spine (D56). A commune has a page because the census names it;
-Wikidata adds an English label, a Tifinagh name, older counts and a point where it has them.
+people of the whole list. So the list is now the spine (D56). A commune has a page because the census names it;
+Wikidata adds an English label, a Tifinagh name and a point where it has them.
 
 **Two witnesses for every join.** An entity is joined to a unit only when it lies in the unit above and has the
 name, or lies in the unit above and has the count of 2024. 1,487 communes were joined by both name and count, 11
@@ -269,13 +283,17 @@ in another province. Every check of the museum had passed those points. The seat
 commune, with OpenStreetMap named as its source (D57). The same code found the entity of La Güera, which has no
 parent in Wikidata, and showed that nine communes have their seat in the commune beside them; their pages say so.
 
+**Another road to the same witness.** The tool first read the boundaries from the extract of Geofabrik. The robots.txt
+of that host closes such files to robots, so the tool now reads the answer to one query of the Overpass API. The two
+lists of 1,656 units are the same, line for line, and no place record changed (D64).
+
 **What reading the pages found.**
 - A place of 1,019 people was a "city", because the source types it so. The museum's words are now decided by the
   census: a city is an urban commune of 50,000 people or more, or one divided into arrondissements (D58).
 - "Casablanca" stood beside الدار البيضاء as its Latin form. It is another name, not a reading. A rule now compares
   the consonants of the two names; five units keep no Latin form beside the Arabic (D59).
-- Casablanca had eleven "counts", estimates among them. Older counts are now kept only for the census years, and
-  never a round thousand.
+- Casablanca had eleven "counts", estimates among them. Older counts were then kept only for the census years, and
+  never a round thousand. (The fresh review took them out of the units altogether; see below.)
 - A first draft of one note gave a reason that the list does not give. The note now says only what the list
   says: four counts in the south carry a star, "collected from the local administration".
 - A town and the rural commune around it stood on one point: the check of positions found it, and the tie
@@ -287,10 +305,24 @@ parent in Wikidata, and showed that nine communes have their seat in the commune
 the build image on the shared drive. A working copy on the internal disk runs the same tests in 5 seconds and the
 build in under 2 (D55). The checks are the same; the place of the files was the whole difference.
 
-**Measures.** 1,732 place records (12 regions, 62 provinces, 13 prefectures, 94 cities, 147 towns, 1,262 other
-communes, 41 arrondissements, 101 other places); 1,131 units have a Tifinagh name from a source. The build writes
-3,588 pages (6,580 files) from 2,656 records. All 36 checks pass, the new `places-complete` (target T2) among them;
-1,422 tests, of which 1,403 pass and 19 wait for records or files that a later set brings; none fails. (Counted
+**The fresh review before the merge.** A reviewer who had not built the set read it again and named 22 findings, 5 of
+them reasons not to merge; every check had passed. 21 rural communes were called cities and towns, because a code that
+says "in no cercle" had been read as "urban". The list of the douars decides it now, and the urban population of each of
+the 75 provinces and prefectures proves it. Tifinagh names of other places stood on some records, a whole province among
+them; a form is now shown only when its consonants agree with a name of the place, and 1,012 units have one instead of
+1,131. Bni Chiker was titled "Tangier", an error of the source; 7 labels and their addresses changed. The line of every
+unit now names Morocco's administrative division of 2015, also where the line travels without the note on Western Sahara.
+The older counts of Wikidata stood under the marker of the census; they are gone from the units until the official files
+are read, and each value of a row points to its own source, on the pages of every class. 59 communes and every region, province and
+prefecture but one take the point of their seat, six second records of one place joined their unit, and one place whose
+point and province disagree has no position. The rules that had no test are in a library with tests, and the checks `places-complete`,
+`positions` and `territory` hold them. What waits is in `plan.md`, section 4b. Lesson:
+`a-code-is-not-the-word-you-read-into-it`.
+
+**Measures** (after the repairs of the review). 1,726 place records (12 regions, 62 provinces, 13 prefectures, 81
+cities, 139 towns, 1,283 other communes, 41 arrondissements, 95 other places); 1,012 units have a Tifinagh name from a
+source. The build writes 3,581 pages (6,552 files) from 2,648 records. All 36 checks pass, the new
+`places-complete` (target T2) among them; 1,504 tests, of which 1,485 pass and 19 wait for records or files that a later set brings; none fails. (Counted
 after the coins were taken out of Set 3 and that state was merged in, decision D63.) Lessons: `start-from-the-list-that-adds-up`,
 `a-point-on-the-map-needs-a-second-witness`, and the measurements in `a-shared-disk-stalls-without-warning`.
 

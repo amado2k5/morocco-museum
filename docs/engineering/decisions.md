@@ -447,6 +447,11 @@ no other record. The rule: the point of the entity within 10 km of the seat (mos
 median distance is 0), else the seat, with OpenStreetMap as the source of the position. The code alone joins
 nothing; a second witness must agree. OpenStreetMap is under ODbL 1.0: a record that takes its position from it
 names it, and the open data page (Set 13) must say which parts of the records are under that licence.
+After the fresh review (26 December 2026): of several points of an entity the one nearest to the seat is taken, and a
+point that lies nearer to the seat of another commune is not kept. The seat is now the position of 59 communes instead of
+the 65 above: 40 with a point more than 10 km away, 19 with a point at another commune's seat. A region, a province and
+a prefecture stand at their seat whenever a seat is known (86 of 87); the point of the entity is used only for Al Haouz,
+which has no known seat. The point of Aousserd Province lay 347 km from Aousserd, beside La Güera.
 
 **D58 · City, town and commune are the museum's words, and the census decides them.**
 A city is an urban commune with 50,000 people or more in the census of 2024, or a commune divided into
@@ -454,6 +459,11 @@ arrondissements. A town is another urban commune. A rural commune is a commune. 
 own line; it is written here so that nobody takes it for a term of the census. The types of the source called a
 commune of 1,019 people a city. A commune whose count the census did not collect itself (four in the south) stays
 a commune.
+After the fresh review (26 December 2026): "urban" was read from the code "in no cercle", and 21 rural communes were
+called cities and towns. The list of the douars decides it now, and the urban population that the list states for each
+province proves it, for all 75. The counts are 81 cities, 139 towns and 1,283 other communes (before: 94, 147 and
+1,262). A place that is no unit of the census is called neither a city nor a town; the class
+place has the kind "archaeological site" for one that its source types so.
 
 **D59 · A Latin form stands beside an Arabic name only when it reads that name.**
 The census gives each unit a French and an Arabic name. For 1,626 of 1,631 units the French name is the Arabic
@@ -461,6 +471,9 @@ name in Latin letters, and the name plate shows it as the Latin form (rule 5c of
 beside the Arabic). For five it is another name or a translation (Casablanca, Oriental). The tool compares the
 consonants of the two names in wide classes and leaves the Latin form out when they do not agree. The museum
 still does not make a transliteration of its own.
+After the fresh review (26 December 2026): the same comparison holds for the label of a unit (7 labels were the name of
+another place, or carried words of the source) and for its Tifinagh name. A Tifinagh form that agrees with no name of
+the place is not shown, and a form keeps the language that its source gives. 1,012 units have one (before: 1,131).
 
 **D60 · A unit that holds a place south of the parallel carries the standing note, and the note names the part.**
 D53 decided the note by the point of a record. A wide unit is not its point: Assa-Zag Province has its point
@@ -472,6 +485,9 @@ museum's rule and no more: "This note stands on the page of every place south of
 part of Assa-Zag Province lies there: Mahbes. The other part lies north of the parallel." The line gives no name
 to the ground and no verdict; the sourced note of Set 11 names the parallel with its source and its date. The
 check `territory` now also fails when a place holds a flagged place and has not the flag.
+After the fresh review (26 December 2026): the check also looks in the other direction. A point south of the parallel
+needs the flag, and a page without the flag carries no note. The line of a place with the flag names "Morocco's
+administrative division of 2015", because the line travels without the note.
 
 **D61 · A date that the source knows to the decade stays a decade, and a second value of the source stands in the note.**
 (The numbers D55 to D60 are the decisions of Set 4, written on its branch on the same day.) The tool reads a
@@ -514,6 +530,51 @@ said no to it under any name. What follows from that:
 The manifest of the groundwork folder is not changed by this museum: the groundwork session marks those lines as
 withdrawn there. The files stay on the drive and are not read.
 
+**D64 · The units of OpenStreetMap come through the Overpass API, with one query by the census tag. The Geofabrik extract is not read.**
+The third witness of the places (D57) needs the boundary relations of OpenStreetMap that carry the code of the
+census. Set 4 first read them from the extract of Geofabrik on the harvest drive. The robots.txt of
+download.geofabrik.de says `Disallow: *.osm.pbf` for all robots except `pyosmium`, and a file path that robots.txt
+closes is closed (D63 and the table of hosts in `05-ingest.md`). The Overpass API gives the same relations. It is a
+published API with a usage policy for programs, and the builder reads that as an invitation. Its robots.txt, read on
+26 December 2026, names no agent of Claude; it says `Disallow: /api/` for all robots, and the query goes to a path
+under `/api/`. What follows from that:
+
+1. `tools/ingest/osm_admin_fetch.py` sends one query, under the harvest's own name. The query selects by the tag
+   `ref:MA:HCP` and names no area, so no boundary of a country decides what is found. The tool tries three times at
+   most, waits 60 seconds or more between two tries, and does not ask again when it has an answer.
+2. The answer is stored in the work folder as it came, with its query, the time of the fetch, the time of the
+   OpenStreetMap data, its size, its sha256 and the licence (ODbL 1.0). A line with the same facts waits for the
+   manifest of the harvest.
+3. `tools/ingest/osm_admin_export.py` reads the stored answer only. It does not open the extract, and it does not
+   need osmium. The extract stays on the drive and is not read.
+4. The units of the answer were compared with the units of the extract: 1,656 relations in both, and no line
+   differs. No record of a place changed.
+5. The founder was asked whether the letter of robots.txt binds a published API too (`plan.md`, section 5). If he
+   decides that it does, this witness is taken out again, with every position and seat that came from it.
+
+**D65 · A citation with a hint of two or more parts is checked by the hint, on the cited page alone.**
+The accounts are English. Most sources are French or Arabic. A date of the Hijra in the source is a Gregorian
+date in the sentence, and a name has another spelling there. So the terms of a sentence are often not on the page
+that supports it. The writer gives a hint for that: words of the source itself, as they stand in the passage.
+The fresh review of Set 3 found that a citation could pass on a neighbour page. The rule now:
+
+1. Only the cited page verifies. A pass on the page before or after is the status `neighbour-page`, which fails.
+2. A hint with two or more parts, each with a strong word, decides: every part is on the cited page. The result
+   says `by: hint`.
+3. A hint with one part adds proof: every part is on the cited page, and the quota of the terms holds.
+4. Without a hint the quota of the terms decides (`by: terms`). Small numbers alone prove nothing.
+5. The checker proves that the words are on the page. It does not prove that the page says what the sentence
+   says. That is the work of a reader: before a set of accounts merges, a fresh reader reads a sample of its
+   citations against the text of the pages. The method page says both things.
+
+**D66 · D54 amended: the year that decides is the latest possible year of print.**
+The catalogue of a library gives a date in many forms: one year, two years, a year with a question mark, an open
+date ("1930-"), a year of the Hijra alone, or none. For the class of a book that is "public domain" on the word
+of its holder (D54), the year that decides is the latest possible year of print of every cited volume. An open
+date, a year with a question mark, a year of the Hijra alone and no date are not a known year, and the book is
+`stated-pd`: it is read and cited and not copied. After the repairs of the review, 28 books moved from `pd` to
+`stated-pd` by this rule. The rule errs to the careful side on purpose.
+
 **D67 · Positions stand in a card under the names of their holders; three checks guard the museum's own voice.**
 (The numbers D64 to D66 are on other branches.) On some matters the parties hold positions that exclude each other. An
 account in one voice would have to choose, or would hide that there is a choice. So the museum shows the positions
@@ -532,3 +593,34 @@ side by side, and a program holds the rules that a tired writer forgets. The fra
 
 Set aside: cards inside the Markdown of an account, because a program could not hold the rules of each field. To
 reverse: take the files `*.views.json` away; no other page depends on them.
+
+**D69 · The harvest helper reads the robots.txt of every address before it asks for it.**
+A list of closed hosts knows only the sites that someone has read. A model of phase B must not need judgment to
+fetch. So `scripts/common.py` decides, before each request and each redirect:
+
+1. A closed host is refused (D63).
+2. An API that its operator publishes for programs may be asked, by one host and path prefix
+   (`schema/api-roads.json`; the question of D63 to the founder stays open). The check `closed` reads the list.
+3. Else the robots.txt of the host must let `*`, the name that the script sends and the agents of Claude fetch
+   the address. A robots.txt that cannot be read closes the host for the run. A missing one (404, 410) closes
+   nothing.
+
+A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
+No script has a road of its own around the guard, and no harvest list names a closed host.
+
+**D70 · An official document is a source with pages: the documents shelf.**
+(The numbers D67 to D69 are left free on this branch.) The accounts of the present time name the positions of
+parties and the record of international bodies. Such a sentence must be cited to the document itself, and not to a
+newspaper or an encyclopedia that speaks of it. The citation must be checked like a page of a book. So:
+
+1. `schema/documents.json` lists the documents. Each is a record `source/<slug>` of the kind `document`.
+2. The files and the text of their pages stay on the harvest drive. An index of their own has the tables of the
+   library index, so one checker reads both. The rules of D65 hold without a change.
+3. The class `official-cite` lets the museum cite a document and quote one short phrase under the name of its author.
+   The museum mirrors nothing: the link of a citation leads to the site of the publisher.
+4. A document says what its author says. Where parties disagree, the account names the party or the body with the
+   sentence, and the checker cannot judge that.
+
+Set aside: a citation of the web address alone, which nobody can check when the page changes; and the documents in the
+index of the library, which is built from the harvest of the books and would have to be built again for each report.
+To reverse it: take out the list, the records and the class, and cite no document by its page.
