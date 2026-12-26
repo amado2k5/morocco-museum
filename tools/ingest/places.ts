@@ -12,12 +12,13 @@
 // See docs/engineering/05-ingest.md, sections 6 and 7.
 //
 // Reads $MUSEUM_WORK/wd/compact.jsonl (tools/ingest/wikidata-compact.ts), $MUSEUM_WORK/census/units-2024.jsonl
+// and douars-2024.jsonl
 // (tools/ingest/census_export.py), $MUSEUM_WORK/osm/admin-units.jsonl (tools/ingest/osm_admin_export.py) and
 // schema/lands.json.
 // Writes data/place/census-units-NN.jsonl and data/place/wikidata-places-NN.jsonl. Needs no network.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusUnits, joinUnit, km, nameAgrees, nameWithin, olderCounts, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
+import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusDouars, censusUnits, joinUnit, km, nameAgrees, nameWithin, olderCounts, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
 import { fixesFile } from './lib/fixes.ts';
 import { flagHolders, framed, TERRITORY_FLAG, TERRITORY_NORTH } from './lib/frame.ts';
 import { writeShards } from './lib/jsonl.ts';
@@ -27,6 +28,7 @@ import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import { isIrcam } from './lib/tifinagh.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
+import { communeKind, communesWithDouars, isRural, urbanSumProblems } from './lib/unit-rules.ts';
 import { best, classify, HARVESTED, ids, quals, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const PROV = { by: 'ingest/places', v: 2 };
@@ -35,8 +37,6 @@ const SOURCE = 'wikidata-places';
 // The types of the units. Each id is in schema/wikidata-types.json with the label that was read back.
 const REGION = 'Q845643', PROVINCE = 'Q15629582', PREFECTURE = 'Q15623950';
 const COMMUNE = new Set(['Q2989400', 'Q3327862', 'Q17318027']);
-/** The count of 2024 from which the museum calls an urban commune a city. */
-const CITY_FROM = 50_000;
 /** The kinds that this rule set keeps below a province. */
 const KEPT = new Set(['commune', 'city', 'town', 'ancient-city', 'quarter', 'settlement', 'former-settlement', 'oasis', 'medina', 'mellah', 'kasbah', 'arrondissement']);
 /** A place whose name says what it is. The types of the source say only "settlement" or "neighborhood" of such a place. */
@@ -111,6 +111,12 @@ const unitBy = new Map(units.map((u) => [u.code, u]));
 const country = units.filter((u) => u.kind === 'region').reduce((a, u) => a + u.population, 0);
 const wrongSums = sumProblems(units, country);
 if (wrongSums.length) throw new Error(`The list of the census does not add up:\n  ${wrongSums.join('\n  ')}`);
+// Urban or rural: the list of the douars of the rural communes decides, and the urban people that the list states for
+// each province prove the reading.
+const withDouars = communesWithDouars(censusDouars());
+const rural = (u: Unit): boolean => isRural(u, (code) => unitBy.get(code)?.kind, withDouars);
+const wrongUrban = urbanSumProblems(units, withDouars);
+if (wrongUrban.length) throw new Error(`The urban people of the list do not add up:\n  ${wrongUrban.join('\n  ')}`);
 const provinceUnitOf = (u: Unit): Unit => { let at = u; while (at.kind !== 'province' && at.kind !== 'prefecture') at = unitBy.get(at.parent!)!; return at; };
 
 // The units of OpenStreetMap that carry the code of a unit of the census, and are of its level.
@@ -195,10 +201,9 @@ const seatIn = new Map<string, string>();
     const node = u.kind === 'commune' ? osmOf.get(u.code)?.seat?.node : undefined;
     if (node !== undefined) atNode.set(node, [...(atNode.get(node) ?? []), u]);
   }
-  const isUrban = (u: Unit) => unitBy.get(u.parent!)!.kind !== 'cercle';
   for (const [node, list] of atNode) {
     if (list.length < 2) continue;
-    const urban = list.filter(isUrban);
+    const urban = list.filter((u) => !rural(u));
     const named = list.filter((u) => nameAgrees(u, seatNames(osmOf.get(u.code)!.seat!.name ?? '')));
     const host = urban.length === 1 ? urban[0]! : named.length === 1 ? named[0]! : undefined;
     if (!host) { bump('a seat that several communes share, and none of them is its commune by the kind or by the name'); console.log(`  seat node/${node}: ${list.map((u) => `${u.code} ${u.fr}`).join('; ')}`); continue; }
@@ -400,18 +405,14 @@ for (const u of units.filter((x) => x.kind === 'commune')) {
   const e = entityOf.get(u.code);
   const prov = provinceRecord(u);
   const cercle = unitBy.get(u.parent!)!.kind === 'cercle' ? unitBy.get(u.parent!)! : undefined;
-  // The kind is the museum's word, and the census decides it. A city: an urban commune (one that belongs to no
-  // cercle) with CITY_FROM people or more, or a commune that is divided into arrondissements. A town: another urban
-  // commune. A rural commune is a commune. The types of the source are not asked: they call places of a thousand
-  // people cities. A commune whose count the census did not collect itself stays a commune: the museum does not
-  // call a place a town on that count.
-  const urban = !cercle && u.note !== 'local-administration';
-  const kind = u.divided || (urban && u.population >= CITY_FROM) ? 'city' : urban ? 'town' : 'commune';
+  // The kind is the museum's word, and the census decides it. The types of the source are not asked: they call places
+  // of a thousand people cities.
+  const kind = communeKind(u, rural(u));
   const label = e?.en && /\p{Script=Latin}/u.test(e.en) ? cleanLabel(e, prov.q) : u.fr;
   const arrondissements = u.divided ? units.filter((x) => x.kind === 'arrondissement' && (x.parent === u.code || unitBy.get(x.parent!)?.parent === u.code)) : [];
   const desc = kind === 'commune'
-    ? (cercle ? `Rural commune in the cercle of ${cercle.fr}, ${prov.label}.` : `Urban commune in ${prov.label}.`)
-    : `${kind === 'city' ? 'City' : 'Town'} in ${prov.label}; ${cercle ? 'a rural commune' : 'a commune'} of the administrative division${arrondissements.length ? `, divided into ${arrondissements.length} arrondissements` : ''}.`;
+    ? (cercle ? `Rural commune in the cercle of ${cercle.fr}, ${prov.label}.` : `${rural(u) ? 'Rural' : 'Urban'} commune in ${prov.label}.`)
+    : `${kind === 'city' ? 'City' : 'Town'} in ${prov.label}; a commune of the administrative division${arrondissements.length ? `, divided into ${arrondissements.length} arrondissements` : ''}.`;
   below.push({
     key: keyOf(u), nsl: e?.nsl ?? 0, q: e ? Number(e.q.slice(1)) : Number(u.code), label, province: prov.label,
     make: (id) => {
@@ -421,7 +422,7 @@ for (const u of units.filter((x) => x.kind === 'commune')) {
       for (const c of partsOf(u.code, 'centre')) facts.push({ k: 'urban centre', v: `${c.fr}, ${count(c.population)} people`, at: String(CENSUS_YEAR), s: 0 });
       return {
         id, kind, label, ...parts, facts, desc, rel: [['located_in', prov.id, { s: 0 }], ...(seat ? [seat] : [])],
-        x: { ...parts.x, prov: prov.q, region: prov.region, commune: cercle ? 'rural' : 'urban' }, prov: PROV, imp: imp(e, 3),
+        x: { ...parts.x, prov: prov.q, region: prov.region, commune: rural(u) ? 'rural' : 'urban' }, prov: PROV, imp: imp(e, 3),
       };
     },
   });

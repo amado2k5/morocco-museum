@@ -7,6 +7,10 @@
 // region, the regions give the country, the arrondissements of a city give the city. One commune too few, or a
 // commune under the wrong province, breaks a sum.
 //
+// The list also states the urban people of each province. The communes that the records call urban, and the urban centres
+// of the others, must give that sum: so a rural commune that is called a town breaks a sum too (the fresh review of
+// Set 4 found 21 of them; the code "in no cercle" is not the word "urban").
+//
 // Each unit has: a name in Latin letters and a name in Arabic letters, a position inside the frame of the maps, the
 // unit above it, and (below the region) a land of the museum, so that its page has a line for every chapter.
 import { readFileSync } from 'node:fs';
@@ -103,6 +107,24 @@ export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<stri
     const below = sumBelow.get(r.id), n = listCount(r, list.year);
     if (below !== undefined && n !== undefined && below !== n) say(r.id, `the ${countBelow.get(r.id)} arrondissements of this city give ${below} people; the list gives ${n}`);
   }
+  // Urban and rural: the list states the urban people of each province and prefecture. Its urban communes and the urban
+  // centres of its rural communes must give that sum, or a rural commune is called urban, or the other way round.
+  const urbanBelow = new Map<string, number>();
+  for (const r of communes) {
+    const up = r.rel?.find((e) => e[0] === 'located_in')?.[1];
+    if (r.x?.commune !== 'urban' && r.x?.commune !== 'rural') say(r.id, 'the record does not say in `x.commune` whether the commune is urban or rural');
+    if ((r.kind === 'city' || r.kind === 'town') && r.x?.commune !== 'urban') say(r.id, `a rural commune is called a ${r.kind}; only an urban commune is a city or a town`);
+    if (!up) continue;
+    const centres = (r.facts ?? []).filter((f) => f.k === 'urban centre').map((f) => Number(/, ([\d,]+) people$/.exec(String(f.v))?.[1]?.replace(/,/g, '') ?? NaN));
+    if (centres.some((n) => !Number.isFinite(n))) say(r.id, 'an urban centre of the commune has no count of people');
+    if (r.x?.commune === 'urban' && centres.length) say(r.id, 'an urban commune has an urban centre of its own; the list gives centres to rural communes only');
+    urbanBelow.set(up, (urbanBelow.get(up) ?? 0) + (r.x?.commune === 'urban' ? listCount(r, list.year) ?? 0 : centres.reduce((a, n) => a + n, 0)));
+  }
+  for (const r of provinces) {
+    const stated = r.facts?.find((f) => f.k === 'urban population' && f.at === list.year)?.v;
+    if (typeof stated !== 'number') say(r.id, `the record has no urban population of ${list.year}`);
+    else if ((urbanBelow.get(r.id) ?? 0) !== stated) say(r.id, `the urban communes and the urban centres of this ${r.kind} give ${urbanBelow.get(r.id) ?? 0} people; the list gives ${stated} urban people`);
+  }
   // The count of a unit comes from the list, and from nothing else.
   for (const r of units as Rec[]) {
     const f = r.facts?.find((x) => x.k === 'population' && x.at === list.year);
@@ -119,7 +141,7 @@ export function landsOfProvinces(): Map<string, string> {
 
 export const placesCompleteCheck: Check = {
   name: 'places-complete',
-  about: 'every region, province, prefecture and commune of the census list has a record with both names, a position, its unit above and a land; the sums of the list hold; a count says its year (T2)',
+  about: 'every region, province, prefecture and commune of the census list has a record with both names, a position, its unit above and a land; the sums of the list hold, the urban people of each province among them; a count says its year (T2)',
   run(): Problem[] {
     const recs = [...allRecords(['place'])];
     return placesCompleteProblems(recs, landsOfProvinces()).map((p) => ({ file: 'data/place', message: `${p.id}: ${p.message}` }));
