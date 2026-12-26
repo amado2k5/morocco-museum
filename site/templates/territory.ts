@@ -13,6 +13,7 @@ import { h, join as joined, raw, type Raw } from '../lib/html.ts';
 import { leavesOf, prose, splitFront, type Notes } from '../lib/prose.ts';
 import type { R, Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
+import { link } from './parts.ts';
 
 const FILE = 'content/en/note/western-sahara.md';
 /** The story that sets the positions side by side, when it is written. */
@@ -71,7 +72,7 @@ export function territoryNote(store: Store, notes: Notes, r?: R): Raw {
   // The line names the parallel as the museum's rule and claims nothing about the ground (decision D53).
   const parts = r ? territoryParts(store, r) : [];
   const part = parts.length
-    ? h`<p class="territory-part">${t('territory.part', r!.label)} ${inWords(parts.map((x) => h`${x.partly ? `${t('territory.part.of')} ` : ''}<a href="${x.place.url}">${x.place.label}</a>`))}. ${t('territory.part.rest')}</p>`
+    ? h`<p class="territory-part">${t('territory.part', r!.label)} ${inWords(parts.map((x) => h`${x.partly ? `${t('territory.part.of')} ` : ''}${link(x.place)}`))}. ${t('territory.part.rest')}</p>`
     : raw('');
   return h`<aside class="notice territory" aria-labelledby="h-territory"><h2 id="h-territory">${t(r ? 'territory.title' : 'territory.title.named')}</h2>
 ${part}<p>${t('territory.rule')}</p>${sourced || h`<p>${t('territory.pending')}</p>`}${story ? h`<p><a href="${story.url}">${t('territory.more')}</a></p>` : raw('')}</aside>`;

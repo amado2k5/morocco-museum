@@ -173,6 +173,15 @@ test('a former address redirects to the address of today, with or without the sl
   }
 });
 
+test('the address of a record without a page leads to its parent with 302, because the record may get its page', async () => {
+  const bucket = site({ 'morocco/_meta/redirects.json': '{"v":1,"map":{"/person/low/":"/people/all/"},"temporary":["/person/low/"]}' });
+  for (const path of ['/person/low/', '/person/low']) {
+    const response = await ask(production(bucket), path);
+    assert.equal(response.status, 302, path);
+    assert.equal(response.headers.get('location'), '/people/all/');
+  }
+});
+
 test('a redirect location is a path, never another host', async () => {
   const bucket = site({ 'morocco/_meta/redirects.json': '{"v":1,"map":{"/go/":"https://evil.example/","/go2/":"//evil.example/","/ok/":"/place/agadir/"}}' });
   assert.equal((await ask(production(bucket), '/go/')).status, 404);

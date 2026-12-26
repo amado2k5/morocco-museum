@@ -7,7 +7,7 @@ import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/c
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
-import { applyFloor, type Lack } from './floor.ts';
+import { applyFloor, stepOver, type Lack } from './floor.ts';
 import { sortKey } from './sort-key.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
 import { t } from './strings.ts';
@@ -425,4 +425,5 @@ function derive(store: Store): void {
     if (chain.length) r.within = chain;
   }
   applyFloor(store);
+  stepOver(store.byId);
 }

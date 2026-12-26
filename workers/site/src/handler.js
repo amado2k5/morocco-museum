@@ -11,7 +11,7 @@
 //   4. The only bindings are the bucket (SITE_BUCKET) and the graph service (GRAPH).
 import {
   NOT_FOUND_KEY, NO_CACHE, NO_STORE, REDIRECTS_KEY, REDIRECT_CACHE, ROBOTS_DISALLOW_TEXT, ROBOTS_NOINDEX, cachePolicy,
-  contentType, etagMatches, indexNowKey, indexingAllowed, parseRange, parseRedirects, redirectFor, resolve,
+  contentType, etagMatches, indexNowKey, indexingAllowed, parseRange, parseRedirects, redirectFor, redirectStatus, resolve,
   securityHeaders,
 } from './route.js';
 
@@ -121,7 +121,7 @@ async function handle(request, env, ctx) {
   const key = indexNowKey(env);
   if (key && path === `/${key}.txt`) return respond(key, 200, { 'content-type': TEXT, 'cache-control': NO_CACHE });
 
-  const redirect = (location) => respond(null, 301, { location: `${location}${url.search}`, 'cache-control': REDIRECT_CACHE });
+  const redirect = (location, status = 301) => respond(null, status, { location: `${location}${url.search}`, 'cache-control': REDIRECT_CACHE });
   // What is not there is the built 404 page, with status 404: never a page that says "found".
   const notFound = async () => {
     const page = await notFoundBytes(bucket, now);
@@ -129,8 +129,9 @@ async function handle(request, env, ctx) {
   };
   // A former address of a record goes to the record's address of today; anything else is not there.
   const movedOrMissing = async () => {
-    const location = redirectFor(await redirectTable(bucket, now), path);
-    return location ? redirect(location) : notFound();
+    const table = await redirectTable(bucket, now);
+    const location = redirectFor(table, path);
+    return location ? redirect(location, redirectStatus(table, path)) : notFound();
   };
 
   const target = resolve(path);

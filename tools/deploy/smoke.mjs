@@ -297,7 +297,8 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
     if (first) {
       const [from, to] = first;
       const moved = await get(from);
-      check(`the former address ${from} redirects (301) to ${to}`, moved.status === 301 && header(moved, 'location') === to, `${describe(moved)}, location: ${header(moved, 'location')}`);
+      const status = table.temporary?.includes(from) ? 302 : 301;
+      check(`the former address ${from} redirects (${status}) to ${to}`, moved.status === status && header(moved, 'location') === to, `${describe(moved)}, location: ${header(moved, 'location')}`);
       await moved.body?.cancel();
     }
   }

@@ -162,9 +162,11 @@ Other answers of `handler.js`:
 - **A method other than GET or HEAD**: 405 with `allow: GET, HEAD`. The bucket is not read.
 - **A missing address**: the built page `morocco/site/404.html` with status 404 and `no-store`. Without that page,
   the text `Not found`.
-- **A former address**: a path of the site that has no object is looked up in the redirect table. A hit is a 301.
+- **A former address**: a path of the site that has no object is looked up in the redirect table. A hit is a 301,
+  or a 302 for an address that the table lists under `temporary`: the address of a record below the floor of a page,
+  which becomes a page when the record rises above the floor (D77).
   Media and tiles are never looked up there.
-- **Every 301** keeps the query string and carries `cache-control: public, max-age=300`. The location is always a
+- **Every 301 and 302** keeps the query string and carries `cache-control: public, max-age=300`. The location is always a
   path, never another host.
 - **`/robots.txt` on a closed host** (section 4b): the Worker's own text `User-agent: *` / `Disallow: /`, whatever
   the bucket holds.
