@@ -20,9 +20,10 @@ plan, decision D20 in [decisions.md](decisions.md)).
 **Not done yet.**
 
 - No deploy of this museum is recorded in the plan. No agent may start one (section 10).
-- The repository has no `derived/` folder today. Set 3 wrote a media index for the pictures of five coins and
-  took it out again with the coins (decision D63). The media index `derived/media/` comes with Set 7. The tile
-  list `derived/tiles/tiles.json` and the atlas page `/land/atlas/` come with Set 8. The deploy workflows and the smoke
+- The folder `derived/` holds the tile list only. Set 3 wrote a media index for the pictures of five coins and
+  took it out again with the coins (decision D63). The media index `derived/media/` comes with Set 7. The atlas page `/land/atlas/` and the
+  tile list `derived/tiles/tiles.json` are there. The two archives of the list are the proof (one land from near);
+  they are on the drive and in no release yet, and a deploy stops until they are. The deploy workflows and the smoke
   test with its 4 parts read these files (sections 6 and 8). Until they exist, a deploy stops in an early step,
   before it publishes anything (section 8), and the launch check holds a point for the media index. Tests that need
   them wait with a stated condition (decision D22; section 12).
@@ -384,7 +385,7 @@ The checks of the host:
 
 | Part | What is asked | Needs |
 |---|---|---|
-| `atlas` | the page `/land/atlas/`, `/atlas/index.json`, 2 files of points, the first and last part of each tile archive | `derived/tiles/tiles.json` (Set 8) |
+| `atlas` | the page `/land/atlas/`, `/atlas/index.json`, 2 files of points, the first and last part of each tile archive | `derived/tiles/tiles.json` |
 | `media` | 1 picture of each pack family, 1 3D model, 1 film and 1 sound (`MEDIA_KINDS`) | `derived/media/` (Set 7) |
 | `texts` | `/search/text/index.json`, a search for the word "Atlas", the passage found and its page | texts in the build |
 | `graph` | `/api/graph/health`, and the fixed question `neighbours?id=period/almoravids&limit=5` | the graph Worker |

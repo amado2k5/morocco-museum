@@ -117,7 +117,7 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 
 | Module | Comes back in | What the Morocco version must do |
 |---|---|---|
-| The atlas (`site/templates/atlas.ts`, `site/scripts/atlas.js`, the Leaflet and PMTiles vendoring, `tools/maps/`) | Set 8 | Terrain first, no boundary by default; each boundary line with its source and date; the address is `/land/atlas/` (the smoke test asks for it there) |
+| The atlas (`site/templates/atlas.ts`, `site/scripts/atlas.js`, the Leaflet and PMTiles vendoring, `tools/maps/`) | back (D68) | Built, with the tiles of one land as proof. The full build of the land is open (`tools/maps/README.md`) |
 | The locator map and the static maps of a record | Sets 4 and 8 | One projection for every static map; a test of two known places in each direction (T9) |
 | The media tools (`tools/media/`: derive, pack, cards, review) | Set 7 | Picture review before the first upload; no card for human remains or hidden pictures |
 | The 3D tool (`tools/media/models.py`) | not planned | The surveys found no open 3D data of Morocco; `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` still names model, film and sound and must be set to what the museum holds in Set 7 |
@@ -126,11 +126,11 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
 is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
 after the coins were taken out): 1,388 tests, 1,369 pass, 19 wait, 0 fail. On the branch of Set 4, with that state
-merged in: 1,425 tests, 1,406 pass, 19 wait, 0 fail. They wait for:
+merged in: 1,425 tests, 1,406 pass, 19 wait, 0 fail. On the branch of the atlas, where the two tests of the tile list woke up:
+1,448 tests, 1,431 pass, 17 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
-| `derived/tiles/tiles.json` (the land under the atlas) | `tests/deploy/publish-tiles.test.js` (1), `tests/workers/site-workerd.test.js` (1) | 8 |
 | A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 1,815 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
 | `derived/media/` (the index of the media packs) | `tests/deploy/smoke-parts.test.js` (1), `tests/media-pack-reader.test.js` (1) | 7 |
 | Records of the classes object, media, holder and work; pictures from Wikimedia Commons | 8 tests of titles, captions, sizes, word lists and the way an object is cited | 5, 7 |
@@ -153,10 +153,10 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   and Qunaytira, Ksar and Qasr, Oujda and Wagda; it does not join Djebel and Jebel, Tanger and Tanja, Guercif and
   Jarsif, Essaouira and Sawira. Set 12 measures it against the alternative names of the gazetteer and adds the
   French forms (dj, the soft c, the final -er, the article es-), each with a test.
-- Code comments name engineering documents that their sets still have to write: 07 (maps), 10 (library and
+- Code comments name engineering documents that their sets still have to write: 10 (library and
   citations), 11 (search), 13 (media), 14 (calendar), 15 (stories).
-- The deploy workflows check the tile archives of the atlas without a condition; a deploy before Set 8 would stop
-  there. `MEDIA_KINDS` and the start records of the Connections explorer (`schema/search-guides.json`,
+- The deploy workflows check the tile archives of the atlas without a condition; a deploy stops there until the
+  archives of `derived/tiles/tiles.json` are in the release and in the bucket. `MEDIA_KINDS` and the start records of the Connections explorer (`schema/search-guides.json`,
   `start.connections`) are empty lists to fill.
 - The ingest library: what was set aside, the empty lists and the open points of Sets 4 to 9 are in `05-ingest.md`, sections 2, 3 and 5.
 - Firefox and WebKit runs of the browser check before the launch (`PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install webkit firefox`).
