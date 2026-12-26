@@ -1,6 +1,6 @@
 // The standing note on Western Sahara, on the built site. A page that belongs to the territory carries the note:
 // the page of every record with the flag `western-sahara`, the page of a land that the schema marks with
-// `territory_note`, and the pages of that land in each chapter. The note is the museum's rule in words (the history
+// `territory_note`, the pages of that land in each chapter, and the pages of the chapters since 1956. The note is the museum's rule in words (the history
 // in full, the three positions side by side, no verdict) and, when it is written, the sourced text. This check
 // holds that no such page is built without it. Run `npm run build` first.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import { flaggedByPoint } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import { DIVISION } from '../ingest/lib/unit-rules.ts';
+import { openQuestion } from '../../site/lib/turns.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 /** The flag of a record that lies in, or is about, the territory. */
@@ -21,7 +22,7 @@ export const MARK = 'id="h-territory"';
  * The problems of the pages that must carry the note. `pages` gives the HTML of a built page by its address
  * ("place/laayoune/"), or null when the build made no such page; `under` lists the addresses below one.
  */
-export function territoryProblems(flagged: string[], lands: string[], pages: (address: string) => string | null, under: (address: string) => string[]): Problem[] {
+export function territoryProblems(flagged: string[], lands: string[], pages: (address: string) => string | null, under: (address: string) => string[], chapters: string[] = []): Problem[] {
   const problems: Problem[] = [];
   const need = (address: string, why: string) => {
     const html = pages(address);
@@ -29,6 +30,8 @@ export function territoryProblems(flagged: string[], lands: string[], pages: (ad
   };
   // A record below the floor of a page makes no page; then there is nothing to carry the note.
   for (const id of flagged) need(`${id}/`, `the record has the flag "${FLAG}"`);
+  // The Turn of a chapter since 1956 says nothing of who held the land, and the note says why (site/lib/turns.ts).
+  for (const id of chapters) need(`${id}/`, 'the chapter is one since 1956');
   for (const land of lands) {
     const slug = land.slice(land.indexOf('/') + 1);
     if (pages(`${land}/`) === null) problems.push({ file: `dist/${land}/index.html`, message: 'the land is marked for the standing note on Western Sahara, and the build made no page for it' });
@@ -74,7 +77,7 @@ export function recordProblems(recs: Iterable<{ id: string; flags?: string[]; ge
   return problems;
 }
 
-/** The pages of records without the flag that carry the note all the same. A land that the schema marks has its note without a flag. */
+/** The pages of records without the flag that carry the note all the same. A land that the schema marks, and a chapter since 1956, have the note without a flag: `lands` names them. */
 export function strayNotes(unflagged: Iterable<string>, lands: string[], pages: (address: string) => string | null): Problem[] {
   return [...unflagged].filter((id) => !lands.includes(id) && pages(`${id}/`)?.includes(MARK))
     .map((id) => ({ file: `dist/${id}/index.html`, message: `the page carries the standing note on Western Sahara, and the record has not the flag "${FLAG}"` }));
@@ -82,7 +85,7 @@ export function strayNotes(unflagged: Iterable<string>, lands: string[], pages: 
 
 export const territoryCheck: Check = {
   name: 'territory',
-  about: 'every built page of a record or a land in Western Sahara carries the standing note, and no other does; so does a unit that holds such a place; the line of such a record names the owner of the division',
+  about: 'every built page of a record or a land in Western Sahara, and of a chapter since 1956, carries the standing note, and no other does; so does a unit that holds such a place; the line of such a record names the owner of the division',
   run(): Problem[] {
     const dist = join(ROOT, 'dist');
     if (!existsSync(dist)) return [{ file: 'dist', message: 'the site is not built; run `npm run build`' }];
@@ -90,12 +93,13 @@ export const territoryCheck: Check = {
     const flagged = records.filter((r) => r.flags?.includes(FLAG)).map((r) => r.id);
     const file = JSON.parse(readFileSync(join(ROOT, 'schema', 'lands.json'), 'utf8')) as { lands: { id: string; territory_note?: boolean }[] };
     const lands = file.lands.filter((l) => l.territory_note).map((l) => l.id);
+    const chapters = (JSON.parse(readFileSync(join(ROOT, 'schema', 'periods.json'), 'utf8')) as { chapters: { id: string; start: number }[] }).chapters.filter(openQuestion).map((c) => c.id);
     const pages = (address: string) => { const f = join(dist, address, 'index.html'); return existsSync(f) ? readFileSync(f, 'utf8') : null; };
     const under = (address: string) => {
       const dir = join(dist, address);
       return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${address}${d.name}/`).sort() : [];
     };
     if (!lands.length) return [{ file: 'schema/lands.json', message: 'no land is marked with `territory_note`; the land from the Oued Noun to the Oued Eddahab must be' }];
-    return [...holderProblems(records), ...recordProblems(records), ...strayNotes(records.filter((r) => !r.flags?.includes(FLAG)).map((r) => r.id), lands, pages), ...territoryProblems(flagged, lands, pages, under)];
+    return [...holderProblems(records), ...recordProblems(records), ...strayNotes(records.filter((r) => !r.flags?.includes(FLAG)).map((r) => r.id), [...lands, ...chapters], pages), ...territoryProblems(flagged, lands, pages, under, chapters)];
   },
 };

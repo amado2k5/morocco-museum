@@ -16,9 +16,10 @@ const SITEMAP_MAX = 45000;
 
 export function emitMeta(store: Store, out: Out, info: { counts: Record<string, number>; timings: [string, number][]; pages: number }): void {
   const origin = store.site.origin as string;
-  // Every page except the "not found" page goes into exactly one sitemap.
+  // Every page except the "not found" page goes into exactly one sitemap. The one exception: a day of the calendar
+  // without a record. Its page stays, open to every crawler, and no sitemap offers it (decision D77).
   const urls = [...out.files.keys()].filter((f) => f === 'index.html' || f.endsWith('/index.html'))
-    .map((f) => '/' + f.slice(0, -'index.html'.length)).sort();
+    .map((f) => '/' + f.slice(0, -'index.html'.length)).filter((u) => !out.unlisted.has(u)).sort();
   const maps: string[] = [];
   for (let i = 0; i < urls.length; i += SITEMAP_MAX) {
     const name = `sitemaps/pages-${String(maps.length + 1).padStart(2, '0')}.xml`;

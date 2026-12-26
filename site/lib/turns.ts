@@ -33,12 +33,24 @@ export function turns(): Map<string, Turn> {
   return cache;
 }
 
-/** Faults of schema/turns.json against the records: a chapter, a land or a place that is not there. */
-export function turnFaults(store: Store): string[] {
+/**
+ * Since this year the tile map says nothing of who held Western Sahara: a filled square would be a verdict on an
+ * open question. The Turn of such a chapter shows the standing note, with the link to the positions side by side.
+ */
+export const OPEN_SINCE = 1956;
+export const openQuestion = (c: { start: number }): boolean => c.start >= OPEN_SINCE;
+
+/**
+ * Faults of schema/turns.json against the records: a chapter, a land or a place that is not there; and, in a chapter
+ * since 1956, a land or a place of Western Sahara that the map would show as held.
+ */
+export function turnFaults(store: Pick<Store, 'lands' | 'chapters' | 'byId'>, list: Iterable<Turn> = turns().values()): string[] {
   const faults: string[] = [];
   const lands = new Set(store.lands.map((l) => l.id));
-  for (const turn of turns().values()) {
-    if (!store.chapters.some((c) => c.id === turn.chapter)) faults.push(`${turn.chapter} is no chapter`);
+  const disputed = new Set(store.lands.filter((l) => l.territory_note).map((l) => l.id));
+  for (const turn of list) {
+    const chapter = store.chapters.find((c) => c.id === turn.chapter);
+    if (!chapter) faults.push(`${turn.chapter} is no chapter`);
     for (const id of turn.who ?? []) if (!store.byId.has(id)) faults.push(`${turn.chapter}: ${id} is not in the museum`);
     for (const key of ['rose', 'sat', 'reached', 'partly', 'sites'] as const) {
       for (const m of turn[key] ?? []) {
@@ -46,6 +58,13 @@ export function turnFaults(store: Store): string[] {
         if (m.place && !store.byId.has(m.place)) faults.push(`${turn.chapter}, ${key}: ${m.place} is not in the museum`);
         if (!m.land && !m.place) faults.push(`${turn.chapter}, ${key}: a statement names neither a land nor a place`);
         if (!m.s?.id) faults.push(`${turn.chapter}, ${key}: a statement has no source`);
+        if (chapter && openQuestion(chapter) && (key === 'reached' || key === 'partly')) {
+          const place = m.place ? store.byId.get(m.place) : undefined;
+          const land = landOf(store, m);
+          if ((land && disputed.has(land)) || place?.flags?.includes('western-sahara')) {
+            faults.push(`${turn.chapter}, ${key}: ${m.place ?? land} is in Western Sahara; since ${OPEN_SINCE} the map says nothing of who held it (docs/engineering/decisions.md, D77)`);
+          }
+        }
       }
     }
   }
@@ -53,7 +72,7 @@ export function turnFaults(store: Store): string[] {
 }
 
 /** The land of a statement: the land it names, or the land of the place it names. */
-function landOf(store: Store, m: TurnMark): string | undefined {
+function landOf(store: Pick<Store, 'byId'>, m: TurnMark): string | undefined {
   return m.land ?? (m.place ? store.byId.get(m.place)?.land : undefined);
 }
 

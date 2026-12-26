@@ -6,6 +6,8 @@ import { dirname, join } from 'node:path';
 export class Out {
   readonly dir: string;
   readonly files = new Map<string, { h: string; n: number }>();
+  /** The addresses of the pages that no sitemap names: a day of the calendar without a record. */
+  readonly unlisted = new Set<string>();
   private made = new Set<string>();
 
   /** `keep` leaves the folder as it is (used to write the styles and scripts again on top of a finished build). */

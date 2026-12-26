@@ -274,6 +274,7 @@ function dayPages(store: Store, out: Out): number {
   for (const [m, d] of allDays()) {
     const url = dayUrl(m, d);
     const list = cal.days.get(dayKey(m, d)) ?? [];
+    if (!list.length) out.unlisted.add(url);
     const title = t('cal.day.title', dayName(m, d), country);
     // Every day has a step to the day before and to the day after. The calendar is a ring of 366 days: 29 February
     // stands between 28 February and 1 March, and 1 January follows 31 December.
