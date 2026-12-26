@@ -38,6 +38,7 @@ import { fakeS3, testStore } from '../../tests/deploy/helpers.js';
 import { isMain, parseArgs } from '../deploy/lib/args.mjs';
 import { environment } from '../deploy/lib/environments.mjs';
 import { loadBuild, publish } from '../deploy/publish.mjs';
+import { textsHold } from '../check/launch.ts';
 import { GRAPH_QUESTION, GRAPH_RECORD, TEXTS_INDEX, TEXTS_WORD } from '../deploy/smoke-parts.mjs';
 import { smoke } from '../deploy/smoke.mjs';
 import { memoryBucket } from './bucket.mjs';
@@ -158,11 +159,7 @@ export async function provePath({ dist = 'dist', media = null, sample = 20, node
 
     // 7. The smoke test of a deploy. Its part "texts" looks up one fixed word; a museum that is not full may have
     // no text with it yet (the launch check says so), and the part is then left to step 8.
-    const holds = (word) => termsOf(word).every((term) => {
-      const file = join(dist, 'search', 'text', 'w', `${wordFile(term.s)}.json`);
-      return existsSync(file) && Object.hasOwn(JSON.parse(readFileSync(file, 'utf8')).w, term.s);
-    });
-    const parts = holds(TEXTS_WORD) ? ['texts', 'graph'] : ['graph'];
+    const parts = textsHold(dist, TEXTS_WORD) ? ['texts', 'graph'] : ['graph'];
     const result = await smoke({ origin: site.origin, robots: 'noindex', dist, sample, parts, log: quiet });
     const failed = result.checks.filter((c) => !c.ok);
     step('the smoke test of a deploy', result.ok, failed.length ? failed.slice(0, 5).map((c) => `${c.name} (${c.detail})`).join('; ')

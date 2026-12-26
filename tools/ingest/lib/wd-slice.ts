@@ -2,7 +2,7 @@
 // belong to the time of that state. Every function here is pure. tools/ingest/wikidata.ts reads the files and
 // writes the records; tests/wikidata-slice.test.ts asks these functions with made-up entities.
 import { date as dateInWords, year as yearInWords } from '../../../site/lib/dates.ts';
-import { isExactDate, lifeCannotBe } from './chronology.ts';
+import { isExactDate, lifeCannotBe, yearsOfDate } from './chronology.ts';
 import { framed, TERRITORY_NORTH } from './frame.ts';
 import { outsideLife } from './odd-facts.ts';
 import { officeStatements, type OfficeDates, type OfficeStatement, type RuleFile } from './rule.ts';
@@ -252,21 +252,7 @@ export function lineOfRuler(list: WordedRule[], before?: string): string {
 // ---------------------------------------------------------------------------------------------------------------
 // Dates.
 
-/**
- * The first and the last year that a date can mean. A date to the decade is its ten years, a date to the century
- * its hundred years: the source stores "the 14th century" as one year, and that year is not the date.
- */
-export function yearsOfDate(d: DateV): Years {
-  const width = d.p === 'decade' ? 10 : d.p === 'century' ? 100 : d.p === 'millennium' ? 1000 : 0;
-  if (!width) return [d.y, d.y];
-  // The decade "1340s" holds 1340 to 1349. The 14th century holds 1301 to 1400.
-  if (width === 10) {
-    const a = Math.floor(Math.abs(d.y) / 10) * 10;
-    return d.y < 0 ? [-(a + 9), -a] : [a, a + 9];
-  }
-  const n = Math.ceil(Math.abs(d.y) / width);
-  return d.y < 0 ? [-n * width, -((n - 1) * width + 1)] : [(n - 1) * width + 1, n * width];
-}
+export { yearsOfDate };
 
 /** The years of error that "about" allows, as the check of the lives counts them. */
 const ABOUT = 15;
@@ -453,9 +439,14 @@ export function lineOfMonument(kind: string, kindWord: string, place: string | u
   return `${what}.`;
 }
 
-/** The line under the name of a state: "Sultanate, 1215 to 1465; its seat was Fez." */
+/**
+ * The line under the name of a state: "Sultanate, 1215 to 1465; a seat of the state was Fez." The source names a
+ * seat and gives no years for it. "Its seat was Fez" beside the years of the state says that Fez was the seat from
+ * the first year, and the Marinids took Fez in 1248: so the line says "a seat", which claims no year.
+ */
 export function lineOfState(kindWord: string, start: DateV | undefined, end: DateV | undefined, seats: string[]): string {
   const exact = isExactDate(start) && isExactDate(end);
   const years = exact ? `, ${yearInWords(start.y)} to ${yearInWords(end.y)}` : '';
-  return `${capital(kindWord)}${years}${seats.length ? `; its seat was ${listed(seats)}` : ''}.`;
+  const seat = seats.length > 1 ? `; seats of the state were ${listed(seats)}` : seats.length ? `; a seat of the state was ${seats[0]}` : '';
+  return `${capital(kindWord)}${years}${seat}.`;
 }

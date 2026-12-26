@@ -50,3 +50,22 @@ test('two settlements are never on one identical point, unless one lies in the o
   // A point 30 metres away is another point.
   assert.deepEqual(messages([rec('place/a', 'commune', FEZ), rec('place/b', 'village', [FEZ[0] + 0.0003, FEZ[1]])]), []);
 });
+
+test('the unit that holds the records of a point does not tie them to each other', () => {
+  // The centre of a province, written on four of its villages by a tool: the very case of the rule.
+  const inP = { rel: [['located_in', 'place/p']] as [string, string][] };
+  const centre = [rec('place/p', 'province', FEZ), rec('place/v1', 'village', FEZ, inP), rec('place/v2', 'village', FEZ, inP),
+    rec('place/v3', 'town', FEZ, inP), rec('place/v4', 'commune', FEZ, inP)];
+  assert.match(messages(centre)[0]!, /^place\/v1: 4 records share the point 34\.0433,-5\.0033 and are not tied to each other \(the point is also that of place\/p, which holds them: a tool may have written its centre on each\): place\/v1, place\/v2, place\/v3, place\/v4$/);
+  // Two parts of a city on the point of the city.
+  const inC = { rel: [['located_in', 'place/c']] as [string, string][] };
+  assert.match(messages([rec('place/c', 'city', FEZ), rec('place/a1', 'arrondissement', FEZ, inC), rec('place/a2', 'arrondissement', FEZ, inC)])[0]!, /2 records share the point/);
+  // Three monuments of a city on the point of the city.
+  assert.match(messages([rec('place/c', 'city', FEZ), rec('monument/m1', 'mosque', FEZ, inC), rec('monument/m2', 'gate', FEZ, inC), rec('monument/m3', 'madrasa', FEZ, inC)])[0]!, /3 records share the point/);
+  // One record at the centre of the unit that holds it is in order: a city at the point of its prefecture.
+  assert.deepEqual(messages([rec('place/p', 'prefecture', FEZ), rec('place/c', 'city', FEZ, { rel: [['located_in', 'place/p']] })]), []);
+  // A chain is in order: a ksar in a village in a commune, each tied to the next.
+  assert.deepEqual(messages([rec('place/k', 'ksar', FEZ, { rel: [['located_in', 'place/v']] }), rec('place/v', 'village', FEZ, { rel: [['located_in', 'place/c']] }), rec('place/c', 'commune', FEZ)]), []);
+  // The seat of a rural commune in the town beside it.
+  assert.deepEqual(messages([rec('place/t', 'town', FEZ), rec('place/r', 'commune', FEZ, { rel: [['seat_at', 'place/t']] })]), []);
+});

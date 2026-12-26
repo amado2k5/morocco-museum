@@ -536,6 +536,11 @@ export type RulerChapter = {
   gaps: [number, number][];
   /** The rulers with no years of reign, by ruling house ('' where the record names none), in the order given. */
   undated: [string, Reign[]][];
+  /**
+   * Reigns in the years of this chapter that stand under another chapter, the one that their state is named for,
+   * each with that chapter. The page points to them, so that no chapter says "no ruler" for years that have one.
+   */
+  elsewhere: { reign: Reign; under: string }[];
 };
 
 /**
@@ -586,7 +591,13 @@ export function rulersByChapter(reigns: Reign[], chapters: YearSpan[], chapterOf
       ...gaps.map((gap): RulerRow => (openEnds.has(yearBefore(gap[0])) ? { gap, open: true } : { gap }))];
     const first = (r: RulerRow) => (r.reign ? ruleYears(r.reign)![0] : r.gap[0]);
     rows.sort((p, q) => first(p) - first(q));
-    out.push({ id: c.id, rows, gaps, undated: [...(undated.get(c.id) ?? [])] });
+    const elsewhere = dated.flatMap((reign) => {
+      const under = houseOf(reign);
+      if (!under || under === c.id) return [];
+      const [a, b] = ruleYears(reign)!;
+      return own.some(([p, q]) => a <= q && b >= p) ? [{ reign, under }] : [];
+    });
+    out.push({ id: c.id, rows, gaps, undated: [...(undated.get(c.id) ?? [])], elsewhere });
   }
   // A reign in years that belong to no chapter stands at the end of the page, with the rulers of no chapter.
   unplaced.unshift(...dated.filter((x) => !placed.has(x)));

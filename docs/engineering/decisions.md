@@ -361,8 +361,10 @@ smoke test of a deploy asks for (a 3D model, a film, a sound: Set 7 decides whic
 takes the others out of `MEDIA_KINDS`), that the review of the pictures has chosen lead pictures, and that the
 list of the tile archives is in git. Point 10 asks that a text of the built site holds the word that the smoke
 test looks up ("Atlas"). Two tests about the pictures of Wikimedia Commons wait for a picture of that source
-(`waitForSource`), not for any picture. The floor of 250 English titles went without a successor, because the
-test beside it already finds every title in another language that has no English one.
+(`waitForSource`), not for any picture. The floor of 250 English titles went without a successor: the test
+beside it finds a caption in Dutch, French, German, Latin, Spanish, Portuguese or Italian by the common words of
+the language. That is a word list, not a reader of every language: a caption in another language, or one with none
+of the listed words, is found only by the eye of the picture review (Sets 7 and 14).
 
 **D48 · A place carries the key of its province and of its region, and a land lists its provinces by key.**
 The key is the Wikidata id of the unit (`x.prov`, `x.region`). `schema/lands.json` names the 75 provinces and
@@ -470,3 +472,17 @@ museum's rule and no more: "This note stands on the page of every place south of
 part of Assa-Zag Province lies there: Mahbes. The other part lies north of the parallel." The line gives no name
 to the ground and no verdict; the sourced note of Set 11 names the parallel with its source and its date. The
 check `territory` now also fails when a place holds a flagged place and has not the flag.
+
+**D61 · A date that the source knows to the decade stays a decade, and a second value of the source stands in the note.**
+(The numbers D55 to D60 are the decisions of Set 4, written on its branch on the same day.) The tool reads a
+coarse date of Wikidata with the other values and the qualifiers of the same statement: one exact year inside the
+range is the date; an earliest and a latest date make "about" with a note; else the date stays coarse. The page
+writes "the 1380s", never "c. 1380". An exact date keeps a note "the source also gives …" when the source holds a
+second value in another year, or in another month of the same year; the check of lives reads that note. The
+museum does not choose between two values of one source: the preferred one is the date, the other is shown.
+
+**D62 · The steps "Earlier" and "Later" between rulers follow the rules, not the persons.**
+A person can rule twice. The line of a state is the list of its rules in their order; the step back from a ruler
+is the person of the rule before his first rule, and the step on is the person of the rule after his last rule.
+For a ruler with one rule the two steps lead back to each other; for a ruler with two they need not. A test holds
+that no step contradicts a `successor_of` of the source.

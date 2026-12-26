@@ -1,7 +1,7 @@
 // The lists of occupations, offices and titles that were read, and the checks of the words of a record.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { longestLife, notAtOneTime } from '../tools/check/lives.ts';
+import { longestLife, notAtOneTime, ruleOutsideLife } from '../tools/check/lives.ts';
 import { rawProblems } from '../tools/check/words.ts';
 import { VALUE_KINDS, valueProblems, valueReader, valuesFile, type Values } from '../tools/ingest/lib/values.ts';
 
@@ -64,4 +64,20 @@ test('ties between people who did not live at one time', () => {
   assert.equal(notAtOneTime('child_of', p('person/a', -2600, -2550, 'century'), p('person/b', -2550, -2500, 'century')), undefined);
   assert.deepEqual(longestLife({ start: { y: -1370, p: 'circa' } }), [-1385, -1275]);
   assert.equal(longestLife({}), undefined);
+});
+
+test('no rule lies outside the life of the ruler, and a second value of the source counts', () => {
+  const rule = (from: number | undefined, to: number | undefined) => ({ rel: [['ruler_of', 'state/s', { s: 0, ...(from === undefined ? {} : { from }), ...(to === undefined ? {} : { to }) }]] as [string, string, Record<string, unknown>][] });
+  const born = { y: 1329, p: 'year' as const }, died = { y: 1361, p: 'year' as const };
+  assert.equal(ruleOutsideLife({ start: born, end: died, ...rule(1359, 1361) }), undefined);
+  assert.equal(ruleOutsideLife({ start: born, end: died, ...rule(1361, 1362) }), 'ruler_of state/s ends in 1362, after the death (1361)');
+  assert.equal(ruleOutsideLife({ start: born, end: died, ...rule(1386, 1387) }), 'ruler_of state/s begins in 1386, after the death (1361)');
+  assert.equal(ruleOutsideLife({ start: born, end: died, ...rule(1320, 1340) }), 'ruler_of state/s begins in 1320, before the birth (1329)');
+  // The source also gives 1362 for the death: the rule to 1362 can be.
+  assert.equal(ruleOutsideLife({ start: born, end: { ...died, note: 'the source also gives 1362' }, ...rule(1361, 1362) }), undefined);
+  // A date to the decade or "about" a year decides nothing; a rule without years decides nothing.
+  assert.equal(ruleOutsideLife({ end: { y: 1380, p: 'decade' }, ...rule(1386, 1387) }), undefined);
+  assert.equal(ruleOutsideLife({ start: { y: 1355, p: 'circa' }, ...rule(1350, 1360) }), undefined);
+  assert.equal(ruleOutsideLife({ start: born, end: died, ...rule(undefined, undefined) }), undefined);
+  assert.equal(ruleOutsideLife({ start: born, end: died, ...rule(undefined, 1370) }), 'ruler_of state/s begins in 1370, after the death (1361)');
 });
