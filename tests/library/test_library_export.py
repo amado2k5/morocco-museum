@@ -38,23 +38,27 @@ MARC = '''<?xml version="1.0" encoding="UTF-8"?>
 '''
 
 
-def first_listed() -> str:
-    """An identifier that the harvest list of the repository names: the tool makes a line for each of them."""
-    items = json.loads((ROOT / 'scripts' / 'countries' / 'morocco-books.json').read_text(encoding='utf-8'))['items']
-    return items[0][0]
+IDENT = 'a-listed-item'
+BOOK_INDEX = json.loads((ROOT / 'schema' / 'imports.json').read_text(encoding='utf-8'))['bookIndex']
 
 
 def build(folder: Path) -> dict:
     """A harvest folder with one volume of Arabic Collections Online and one item of the Internet Archive."""
     raw, work = folder / 'raw', folder / 'work'
-    ident = first_listed()
+    ident = IDENT
     (raw / 'manifests').mkdir(parents=True)
+    (raw / 'scripts' / 'countries').mkdir(parents=True)
+    (raw / 'scripts' / 'countries' / 'morocco-books.json').write_text(json.dumps({'items': [[ident, 'A Writer, A book', 'pd', 'en']]}), encoding='utf-8')
+    done = {'sha256': 'ab' * 32, 'timestamp_utc': '2026-12-26T10:00:00Z'}
     rows = [
-        {'source': 'aco', 'source_id': 'test_aco000001', 'kind': 'pdf', 'local_path': 'aco/test_aco000001_hi.pdf',
+        {'source': 'aco', 'source_id': 'test_aco000001', 'kind': 'pdf', 'local_path': 'books-public-domain/aco/test_aco000001/test_aco000001_hi.pdf',
          'file_size_bytes': 10, 'license': 'Public domain (ask rights@example.org)',
-         'rights': 'Contact <a href="mailto:desk@example.org">desk@example.org</a> for reuse'},
-        {'source': 'archive-org', 'source_id': ident, 'kind': 'pdf', 'local_path': f'x/{ident}.pdf', 'file_size_bytes': 10,
-         'license': 'Public domain (published before 1931; US)', 'rights': 'Scanned by scanner@example.org'},
+         'rights': 'Contact <a href="mailto:desk@example.org">desk@example.org</a> for reuse', **done},
+        {'source': 'aco', 'source_id': 'test_aco000001', 'kind': 'marcxml', 'file_size_bytes': 10,
+         'local_path': 'books-public-domain/aco/test_aco000001/test_aco000001_marcxml.xml', **done},
+        {'source': 'archive-org', 'source_id': ident, 'kind': 'pdf', 'local_path': f'books-public-domain/archive-org/{ident}/{ident}.pdf', 'file_size_bytes': 10,
+         'license': 'Public domain (published before 1931; US)', 'rights': 'Scanned by scanner@example.org', **done},
+        {'source': 'archive-org', 'source_id': ident, 'kind': 'metadata', 'local_path': f'books-public-domain/archive-org/{ident}/_meta.json', 'file_size_bytes': 10, **done},
     ]
     (raw / 'manifests' / 'harvest_manifest.jsonl').write_text(''.join(json.dumps(r) + '\n' for r in rows), encoding='utf-8')
     aco = raw / 'books-public-domain' / 'aco'
@@ -69,8 +73,8 @@ def build(folder: Path) -> dict:
     meta = {'metadata': {'title': 'A book', 'creator': ['A Writer', 'uploader@example.org'], 'rights': 'Write to owner@example.org',
                          'uploader': 'uploader@example.org'}, 'files': []}
     (item / '_meta.json').write_text(json.dumps(meta), encoding='utf-8')
-    (raw / 'index').mkdir()
-    db = sqlite3.connect(raw / 'index' / 'books.sqlite')
+    (raw / BOOK_INDEX).parent.mkdir()
+    db = sqlite3.connect(raw / BOOK_INDEX)
     db.executescript('''
         CREATE TABLE books (book_id TEXT PRIMARY KEY);
         CREATE TABLE volumes (vol_id INTEGER PRIMARY KEY, book_id TEXT, folder TEXT, source_pdf TEXT, pages INTEGER, stamp TEXT);
@@ -83,7 +87,7 @@ def build(folder: Path) -> dict:
 
 
 def run(fx: dict, *args: str) -> subprocess.CompletedProcess:
-    env = {**os.environ, 'MUSEUM_RAW': str(fx['raw']), 'MUSEUM_WORK': str(fx['work'])}
+    env = {**os.environ, 'MUSEUM_RAW': str(fx['raw']), 'MUSEUM_WORK': str(fx['work']), 'MUSEUM_IMPORTS': str(fx['work'] / 'imports')}
     env.pop('MUSEUM_INDEX', None)
     return subprocess.run([sys.executable, '-I', str(TOOL), *args], env=env, cwd=str(fx['work'].parent),
                           capture_output=True, text=True)
@@ -120,6 +124,43 @@ class Addresses(unittest.TestCase):
             ia = next(s for s in lines if s.get('ia') == fx['ident'])
             self.assertEqual(ia['ia_meta'], {'title': 'A book', 'creator': 'A Writer;', 'rights': 'Write to'})
             self.assertEqual(ia['manifest']['rights'], ['Scanned by'])
+
+
+class LiveLines(unittest.TestCase):
+    """Decision D75: no file of an item without a live line, and the lines that were taken are written down."""
+
+    def scan(self, fx: dict) -> dict:
+        done = run(fx)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        lines = [json.loads(line) for line in (fx['work'] / 'library' / 'scans.jsonl').read_text(encoding='utf-8').splitlines()]
+        return next(s for s in lines if s.get('ia') == IDENT)
+
+    def test_the_list_names_the_lines_of_the_listed_items(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = build(Path(tmp))
+            self.scan(fx)
+            taken = [json.loads(line) for line in (fx['work'] / 'imports' / 'library_export.jsonl').read_text(encoding='utf-8').splitlines()]
+            self.assertEqual([t['p'].removeprefix('books-public-domain/') for t in taken],
+                             ['aco/test_aco000001/test_aco000001_hi.pdf', 'aco/test_aco000001/test_aco000001_marcxml.xml',
+                              f'archive-org/{IDENT}/_meta.json', f'archive-org/{IDENT}/{IDENT}.pdf'])
+            self.assertEqual(taken[0], {
+                'p': taken[0]['p'], 'h': 'ab' * 8, 'l': 'Public domain (ask (e-mail)) | Contact <a href="mailto:(e-mail)">(e-mail)</a> for reuse', 'c': '', 's': '', 't': '2026-12-26T10:00:00Z'})
+
+    def test_a_file_whose_line_is_withdrawn_or_missing_is_not_opened(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = build(Path(tmp))
+            self.assertIn('ia_meta', self.scan(fx))
+            path = f'books-public-domain/archive-org/{IDENT}/_meta.json'
+            (fx['raw'] / 'manifests' / 'withdrawn.jsonl').write_text(json.dumps({'local_path': path}) + '\n', encoding='utf-8')
+            self.assertNotIn('ia_meta', self.scan(fx))
+
+    def test_a_harvest_without_live_lines_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            fx = build(Path(tmp))
+            (fx['raw'] / 'manifests' / 'harvest_manifest.jsonl').unlink()
+            done = run(fx)
+            self.assertNotEqual(done.returncode, 0)
+            self.assertIn('Nothing was written', done.stderr)
 
 
 class Output(unittest.TestCase):

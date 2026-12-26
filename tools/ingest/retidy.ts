@@ -4,15 +4,14 @@
 //   node tools/ingest/retidy.ts [--dry-run]
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { recordLine } from './lib/jsonl.ts';
+import { classFolders, recordLine } from './lib/jsonl.ts';
 import type { Rec } from './lib/types.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const DATA = join(ROOT, 'data');
 const dry = process.argv.includes('--dry-run');
 let changed = 0, files = 0, theirs = 0;
-for (const cls of readdirSync(DATA).sort()) {
-  if (cls.startsWith('.')) continue;
+for (const cls of classFolders()) {
   for (const f of readdirSync(join(DATA, cls)).sort()) {
     if (!f.endsWith('.jsonl') || f.startsWith('.')) continue;
     const path = join(DATA, cls, f);

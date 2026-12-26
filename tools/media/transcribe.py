@@ -16,7 +16,9 @@ without speech means nothing (docs/engineering/lessons/).
 import difflib, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RAW = os.environ.get("MUSEUM_RAW", "/Volumes/LaCie/morocco-museum-raw")
+sys.path.insert(0, os.path.join(ROOT, "tools", "ingest", "lib"))
+import manifest
+
 WORK = os.environ.get("MUSEUM_WORK", "/Volumes/morocco-build/work")
 OUT = os.path.join(WORK, "media-work", "captions")
 LINE, LONG = 42, 6.5
@@ -54,7 +56,7 @@ def main(slug, lang):
     os.makedirs(OUT, exist_ok=True)
     wav = os.path.join(OUT, f"{slug}.wav")
     cut = ["-ss", str(piece["cut"][0]), "-t", str(piece["cut"][1] - piece["cut"][0])] if piece.get("cut") else []
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *cut, "-i", os.path.join(RAW, piece["from"]), "-vn", "-ac", "1", "-ar", "16000", wav], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *cut, "-i", manifest.raw_file(piece["from"]), "-vn", "-ac", "1", "-ar", "16000", wav], check=True)
     import mlx_whisper
     from faster_whisper import WhisperModel
     first = mlx_whisper.transcribe(wav, path_or_hf_repo="mlx-community/whisper-large-v3-turbo", language=lang, word_timestamps=True, condition_on_previous_text=False)

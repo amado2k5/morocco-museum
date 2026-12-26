@@ -41,23 +41,23 @@ decision with a reason.
 |---|---|---|
 | T1 | Every item of `index/must-not-miss/` has a record, or a written reason in `schema/gaps.json`; an item that is due (`schema/must.json`) and has no record is a point of the launch check | `gaps`, `check:launch` |
 | T2 | All 12 regions, all 75 provinces and prefectures and every commune of the administrative list have a page with: an English and an Arabic name (Tifinagh where a source gives one), a position on the map, and a line for every chapter of history | `places-complete` |
-| T3 | Prose and picture coverage is measured for every class and every chapter, written to `derived/coverage.json`, and printed on the method page from that file | `coverage` |
-| T4 | Floors of written accounts: every chapter has its long account (1,000 words or more, 25 citations or more); every land, region, province, prefecture, door and listed state has an account; every ruler of a Moroccan state has an account; cornerstone records (importance 1) 100%, major records (importance 2) 80% or more | `coverage` |
-| T5 | Balance: no chapter from "the Arab conquest" on has fewer than 40 records with a written account; chapters of antiquity have 25 or more; the two chapters of prehistory have 12 or more | `coverage` |
-| T6 | A page exists only when it has something to read or see: a name in English and a line of its own; a stated tie to Morocco; and an account, a picture, three or more sourced facts or links of different kinds, or for a place its position (`18-page-types.md`, section 2; decision D72). A record below the floor is a row on the page of its parent, and stays in the search and the open data | `floor`, `ties` |
+| T3 | Prose and picture coverage is measured for every class and every chapter, written to `derived/coverage.json`, and printed on the method page from that file | `coverage` (`tools/check/coverage.ts`), `claims` |
+| T4 | Floors of written accounts: every chapter has its long account (1,000 words or more, 25 citations or more); every land, region, province, prefecture, door and listed state has an account; every ruler of a Moroccan state has an account; cornerstone records (importance 1) 100%, major records (importance 2) 80% or more | the texts that exist: `coverage`; the shares: `check:launch` |
+| T5 | Balance: no chapter from "the Arab conquest" on has fewer than 40 records with a written account; chapters of antiquity have 25 or more; the two chapters of prehistory have 12 or more | the written reasons: `coverage`; a chapter without one: `check:launch` |
+| T6 | A page exists only when it has something to read or see: a name in English and a line of its own; a stated tie to Morocco; and an account, a picture, three or more sourced facts or links of different kinds, or for a place its position (decisions D72 and D77). A record below the floor is a row on the page of its parent, and stays in the search and the open data | `floor` (`tools/check/floor.ts`), `ties` (`tools/check/ties.ts`) |
 | T7 | No raw Wikidata description is the opening line of a page: a description is written or edited by the museum, or the line is left out | `ledes` |
 | T8 | Addresses: no slug repeats a word, carries a Wikidata number or a source's internal number, or is cut off; no label is a placeholder ("Dynasty 00", "unnamed") | `ids` |
 | T9 | Positions: no cluster of unrelated records on one identical point; every position lies inside the frame of the map; latitude and longitude are never swapped (two known places are tested in each direction) | `positions` |
 | T10 | Every record has a source; every fact points to one; every citation marker in the prose is verified against the page it names | `sources`, `cites` |
 | T11 | Every picture has an allowed licence, a credit and the address of its source; no picture of a prophet or a Companion; human remains only behind their notice | `licences`, `images` |
 | T12 | The hard block: the content-safety patterns find nothing in records, prose or built pages | `safety` |
-| T13 | Three scripts as text: every Arabic, Tifinagh and Hebrew string has `lang` and `dir`, Arabic parentheses are isolated, and every character used is in the subset typeface of its script | `scripts` |
+| T13 | Three scripts as text: every Arabic, Tifinagh and Hebrew string has `lang` and `dir`, Arabic parentheses are isolated, and every character used is in the subset typeface of its script | `scripts` (`tools/check/scripts.ts`) |
 | T14 | WCAG 2.2 AA: axe finds nothing on one page of every family in both themes; every colour pair of the tokens passes; every page is readable with scripts off | `contrast`, `browser` |
 | T15 | Screens: no overflow and no clipped control at 14 sizes from 320 × 568 to 3840 × 2160, low wide phones included; layout shift on a slow network is 0.1 or less | `browser` |
 | T16 | Weight: HTML 200 KB or less a page; first-load script 35 KB or less; stylesheet 60 KB or less; a typical record page 300 KB or less in all on a first visit | `weight` |
-| T17 | A build is a function of the commit: two builds are byte-identical; nothing volatile stands in the shared parts of a page | `deterministic`, `shell` |
+| T17 | A build is a function of the commit: two builds are byte-identical; nothing volatile stands in the shared parts of a page | `npm run check:deterministic`, `shell` |
 | T18 | No word of the Egypt museum is left in the code, the strings or the built site (outside `docs/kickoff/` and the documents that cite Egypt as a lesson) | `residue` |
-| T19 | Every figure the site states about itself is read from the data of the build | `claims` |
+| T19 | Every figure the site states about itself is read from the data of the build | `claims` (`tools/check/claims.ts`) |
 | T20 | The deploy path is proved: plan-only publish, the Worker in the local Workers runtime, the smoke test against the local server, and a second small publish in which only changed files are written | tests in `tests/deploy/` |
 
 The checks `floor`, `coverage`, `claims`, `scripts` and `deterministic` are built by phase A before the checkpoint. The check `browser`

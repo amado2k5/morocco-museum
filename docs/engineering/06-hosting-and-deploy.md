@@ -161,11 +161,15 @@ The kinds of a site file are `page` (`.html`), `font` (`assets/fonts/`), `asset`
 Other answers of `handler.js`:
 
 - **A method other than GET or HEAD**: 405 with `allow: GET, HEAD`. The bucket is not read.
+- **An address that is gone** (the list `gone` in `schema/former.json`, written into `_meta/redirects.json`): the built page
+  `410.html` with status 410 and `no-store`, and never a redirect (decision D75).
 - **A missing address**: the built page `morocco/site/404.html` with status 404 and `no-store`. Without that page,
   the text `Not found`.
-- **A former address**: a path of the site that has no object is looked up in the redirect table. A hit is a 301.
+- **A former address**: a path of the site that has no object is looked up in the redirect table. A hit is a 301,
+  or a 302 for an address that the table lists under `temporary`: the address of a record below the floor of a page,
+  which becomes a page when the record rises above the floor (D77).
   Media and tiles are never looked up there.
-- **Every 301** keeps the query string and carries `cache-control: public, max-age=300`. The location is always a
+- **Every 301 and 302** keeps the query string and carries `cache-control: public, max-age=300`. The location is always a
   path, never another host.
 - **`/robots.txt` on a closed host** (section 4b): the Worker's own text `User-agent: *` / `Disallow: /`, whatever
   the bucket holds.
@@ -424,6 +428,8 @@ A failure of IndexNow is a warning and never fails the deploy: the pages are liv
 | Only from `main` | `deploy.yml`; `media.yml` for production; `neo4j-sync.yml` for a run that writes | production from a branch |
 | Checks, tests, build, checks of the built site | `deploy.yml`, `deploy-uat.yml`, before the publisher | a broken build |
 | The files of the smoke test | `smoke.mjs --files-only`, an early step of both deploy workflows | a deploy that publishes and then fails, because the commit never held the media index or the tile list |
+| Two whole builds compared | `validate.yml` (`npm run check:deterministic`) | a page that changes without a change of the data |
+| The least number of nodes | `MIN_NODES` in `neo4j-sync.yml`; `npm run graph:min-nodes` prints it, `check:launch` compares | a sync of a checkout that lost its records |
 | The launch check | `deploy.yml` (`npm run check:launch`) | a public host with an empty hall or an unverified claim |
 | Media and tiles complete | `--require-complete` in both deploy workflows; never skipped | pages without their pictures or their map |
 | Bucket and key | `lib/guard.mjs`, in every store call | any key outside `morocco/`, any other bucket |

@@ -15,10 +15,12 @@
 // $MUSEUM_WORK/wd/blocked.json (ids, and names for the check `safety` alone: the entities that the hard block dropped, and those that a statement ties to
 // one of them; no tool makes a record or a row of them), and $MUSEUM_WORK/wd/compact.meta.json (the qualifiers and the properties that this run kept: the next step reads it and stops when the
 // file was made by an older form of this tool).
-import { createWriteStream, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { readJsonl } from './lib/jsonl.ts';
+import { writeImports } from './lib/imports.ts';
+import { liveLines } from './lib/manifest.ts';
 import { RAW, WORK } from './lib/paths.ts';
 import { blockedTies, historyIn, wordsOfEntity } from './lib/blocked-ties.ts';
 import { labelsOf, moreEntities } from './lib/wd.ts';
@@ -87,12 +89,15 @@ function unit(s: Snak): string | undefined {
 }
 
 mkdirSync(join(WORK, 'wd'), { recursive: true });
+// The live parts, folder by folder: an entity that stands in two parts is taken from the first (decision D75).
+const taken = ['wikidata/entities/', 'wikidata/entities-extra/'].flatMap((dir) => [...liveLines([dir]).values()]
+  .filter((l) => /^part-\d+\.jsonl\.gz$/.test(l.local_path.slice(dir.length))).sort((a, b) => (a.local_path < b.local_path ? -1 : 1)));
+if (!taken.length) throw new Error(`the manifests in ${RAW}/manifests have no live line for the entities of Wikidata: set MUSEUM_RAW`);
 const out = createWriteStream(join(WORK, 'wd', 'compact.jsonl'));
-const dirs = [join(RAW, 'wikidata', 'entities'), join(RAW, 'wikidata', 'entities-extra')];
 const more = join(WORK, 'wd', 'more.jsonl.gz');
 const wanted = moreEntities();
 if (wanted.length && !existsSync(more)) throw new Error(`${more} is missing. Run \`node tools/ingest/wikidata-more.ts\` first: it reads ${wanted.length} entities from the Wikidata API.`);
-const parts = [...dirs.flatMap((dir) => readdirSync(dir).filter((f) => /^part-\d+\.jsonl\.gz$/.test(f)).sort().map((f) => join(dir, f))), ...(existsSync(more) ? [more] : [])];
+const parts = [...taken.map((l) => join(RAW, l.local_path)), ...(existsSync(more) ? [more] : [])];
 const types = new Map<string, number>();
 const refs = new Map<string, number>();
 const have = new Set<string>();
@@ -190,3 +195,4 @@ writeFileSync(join(WORK, 'wd', 'refs.json'), JSON.stringify(sorted(refs)));
 writeFileSync(join(WORK, 'wd', 'compact.meta.json'), JSON.stringify({ quals: [...QUAL].sort(), props: [...WANT].sort(), entities: n }) + '\n');
 console.log(`entities kept ${n}; dropped by the hard block ${blocked}, tied to such an entity ${tied.length}; distinct types ${types.size}; ` +
   `referenced ids outside the dump ${refs.size}`);
+writeImports('wikidata-compact', taken);

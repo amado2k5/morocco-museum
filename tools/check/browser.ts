@@ -93,10 +93,10 @@ function sitemapUrls(): string[] {
  */
 function samplePages(): string[] {
   const pages = ['/', '/time/', '/land/', '/doors/', '/people/', '/collection/', '/library/', '/stories/', '/search/', '/search/subjects/',
-    '/about/', '/about/method/', '/about/licences/', '/about/data/', '/about/privacy/', '/404.html', '/day/', '/day/07-30/',
-    // A chapter of deep time, a chapter with states, a land, the land that carries the standing note on Western Sahara,
-    // a door, and a land in a chapter.
-    '/period/first-people/', '/period/almohads/', '/land/rif/', '/land/sahara-oued-noun-to-oued-eddahab/', '/door/medina/', '/at/fez-meknes-sais/marinids/',
+    '/about/', '/about/method/', '/about/licences/', '/about/data/', '/about/privacy/', '/404.html', '/410.html', '/day/', '/day/07-30/',
+    // A chapter of deep time, a chapter with states, a chapter since 1956, whose Turn carries the standing note on Western
+    // Sahara, a land, the land that carries that note, a door, and a land in a chapter.
+    '/period/first-people/', '/period/almohads/', '/period/morocco-today/', '/land/rif/', '/land/sahara-oued-noun-to-oued-eddahab/', '/door/medina/', '/at/fez-meknes-sais/marinids/',
     // The search page with results that the script wrote, a query that finds nothing, and the search for places
     // only, as the form "Find your town" of the home page sends it.
     '/search/?q=almohads', '/search/?q=zzzz+qqqq', '/search/?q=rif&in=place',
@@ -143,6 +143,8 @@ const PAGES_TO_KEEP: string[] = [
   // The classes of decision D72: a war behind its notice of care, a battle with a name in Tifinagh, a ruling house with
   // its people, a work with its editions, a subject, and a state whose page has rows of records without a page.
   '/event/rif-war/', '/event/battle-of-annual/', '/group/banu-marin/', '/work/rawd-al-qirtas/', '/topic/tifinagh/', '/state/idrisid-dynasty/',
+  // A quarter of a town with the museum's own account behind its notice of care.
+  '/place/mellah-of-fez/',
   // The objects: a wide painting, a thing whose picture is hidden, the holder with its objects, and the monument whose
   // picture stands behind the notice of human remains.
   '/object/tetouan-from-the-terrace-of-cohens-house-morocco/', '/object/panel-of-four-calligraphic-tiles/',
@@ -186,7 +188,7 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
   // A new fragment on the same page is no new load: leave the page first.
   if (url.includes('#')) await page.goto('about:blank');
   const res = await page.goto(base + url, { waitUntil: 'load' });
-  if (!res || (res.status() !== 200 && url !== '/404.html')) return add('load', `the page answered ${res?.status()}`);
+  if (!res || (res.status() !== 200 && url !== '/404.html' && url !== '/410.html')) return add('load', `the page answered ${res?.status()}`);
   // A museum with no record to show (before the first ingest) says so on the page of chance, and sends nobody on.
   // The launch check refuses that state.
   if (js && SENDS_ON[url] && !(url === '/surprise/' && await page.locator('[data-surprise]').count() === 0)) {
@@ -536,7 +538,7 @@ try {
   }
   // The pages over a slow network. The two pages that send the visitor on are measured as pages of their own kind.
   if (engine === 'chromium') {
-    const list = pages.filter((u) => !SENDS_ON[u] && !u.endsWith('/show/') && u !== '/404.html');
+    const list = pages.filter((u) => !SENDS_ON[u] && !u.endsWith('/show/') && u !== '/404.html' && u !== '/410.html');
     let at = 0;
     pictureWait = 500;
     await Promise.all(Array.from({ length: Math.min(VISITORS, list.length) }, async () => {

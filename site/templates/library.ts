@@ -1,5 +1,6 @@
 // "In the library": the pages of open books that name a record, with a link to the scanned page. A machine makes
 // the list (the matcher of the library set, Set 6), and the section says so.
+import { counts } from '../lib/claims.ts';
 import { h, num, type Raw } from '../lib/html.ts';
 import type { LibraryHit, R, Store } from '../lib/store.ts';
 import { partAt } from '../lib/source-parts.ts';
@@ -37,7 +38,7 @@ export function librarySection(store: Store, id: string): Raw | '' {
       ? (vols > 1 && hit.v !== undefined ? t('rec.library.volPage', String(hit.v), String(hit.p)) : t('rec.library.page', String(hit.p)))
       : t('rec.library.open');
     rows.push(h`<li><a class="book" href="${book.url}">${book.label}</a>${by ? h` <span class="by">${by}</span>` : ''}
-<span class="at"><a class="ext" href="${to}" rel="external">${where}</a>${hit.n > 1 ? h` · ${t('rec.library.pages', num(hit.n))}` : ''}</span></li>`);
+<span class="at"><a class="ext" href="${to}" rel="external">${where}</a>${hit.n > 1 ? h` · ${counts('rec.library.pages', hit.n)}` : ''}</span></li>`);
   }
   if (!rows.length) return '';
   return h`<section class="library" aria-labelledby="h-library"><h2 id="h-library">${t('rec.library')}</h2>

@@ -45,6 +45,10 @@
       "url": "https://www.openstreetmap.org/copyright",
       "lic": "odbl",
       "terms": "ODbL 1.0",
+      "facts": [
+        ["credit", "© OpenStreetMap contributors"],
+        ["units of Morocco", "The answer of the Overpass API (https://overpass-api.de/api/interpreter) to one query for the boundary relations with the tag ref:MA:HCP, fetched on 26 December 2026 at 13:10 UTC with the data of 13:08 UTC"]
+      ],
       "desc": "The free map of the world, made by its contributors."
     },
     {
