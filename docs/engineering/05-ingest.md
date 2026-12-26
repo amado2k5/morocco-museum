@@ -123,7 +123,9 @@ one. A second run writes the same bytes.
 | 2 | `node tools/ingest/base.ts` | `schema/periods.json`, `lands.json`, `doors.json` | chapters, lands, doors, the first sources |
 | 3 | `node tools/ingest/places.ts --land fez-meknes-sais` | the compact file, `schema/lands.json` | `data/place/wikidata-places-NN.jsonl` |
 | 4 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
-| 5 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
+| 5 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
+| 6 | `node tools/ingest/documents.ts` | `schema/documents.json` | `data/source/documents-00.jsonl` |
+| 7 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
 
 The compact file (step 1) keeps the property ids (`P31`, `P131`), the labels in eleven more languages (`l`), the
 links to five wikis and the day of the last change. On 26 December 2026 it held 176,493 entities; the hard block

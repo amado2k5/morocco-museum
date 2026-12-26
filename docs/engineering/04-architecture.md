@@ -174,6 +174,8 @@ Egypt's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`
   (`<slug>.cites.json`); CI checks that every marker has a verified entry. The page number is the leaf of the scan.
 - **For a book that has both, the Apple Vision volume is searched**, never the Internet Archive text layer of an
   Arabic scan.
+- An official document (a report, a resolution, a page of a court) is a source with pages too. Its text is in an index
+  of its own, and the same tools read it (decision D70; `10-library-and-citations.md`, "The documents shelf").
 - `tools/cite/hard-facts.py` lists the texts that are silent where their cited page names killing, slavery, plunder
   or persecution. It runs after each set of texts, and its list is read.
 - Automatic "In the library" matches are labelled as automatic and kept apart from the museum's own citations.

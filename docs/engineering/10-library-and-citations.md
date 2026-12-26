@@ -169,7 +169,7 @@ wins: the uploader's words, the address of a licence, and the Internet Archive's
 (empty for every item of this harvest). Two `pd` items carry a non-commercial licence and are `nc`. A book takes
 the strictest class of its volumes (`licenceOfGroup`). `RANK` orders every class of the schema from the one that
 allows most to the one that allows least: the classes that allow a copy, then `no-known-restrictions`,
-`stated-pd`, `morocco-pd`, `read-only`, `nc`, `link-only`, `unknown`, `withdrawn`. A test holds `RANK` against the
+`stated-pd`, `morocco-pd`, `official-cite`, `read-only`, `nc`, `link-only`, `unknown`, `withdrawn`. A test holds `RANK` against the
 schema, so a new class cannot stay without a place.
 
 `licenceOfBook` (same file) holds decision D54, as decision D66 amends it: "public domain" on the word of the
@@ -234,13 +234,59 @@ when a new reading arrives, the old one stays cited, unless a person moves the b
 - The checker proves that the words are on the page. It does not prove that the page says what the sentence says.
   Before a set of accounts merges, a fresh reader reads a sample of its citations against the text of the pages.
 
+## The documents shelf
+
+Decision D70. An official document (a report or a resolution of the United Nations, a page of a court, a later treaty
+or law) is a source with pages, like a book. The checker reads the cited page of the document itself.
+
+- **The list** is `schema/documents.json`; its `about` explains each field. Every value is read from the document. A
+  value that the document does not print is null. Where a web page prints only the day of its last change, `date_is`
+  says "last updated", and the record has no date of its own.
+- **The files** are on the harvest drive and never in git: `$MUSEUM_RAW/documents/official/<slug>/original.pdf` or
+  `original.html`, as fetched, and `pages/0001.txt`, `0002.txt`, …
+- **The text.** A PDF is read page by page with `pdftotext -layout`. This text layer sometimes puts a space inside a
+  word ("Missio n"): a hint then needs another word. A web page is one page. Its text is what stands in the outermost
+  `<main>`, without menus, forms and scripts, and without an article inside an article (the card of another page). A
+  notice that the site puts above the text is kept, so read the page before you give its words to its author.
+- **The index** is `$MUSEUM_WORK/index/documents.sqlite` (`MUSEUM_DOCS_INDEX` names another place). It has the tables
+  of the library index. The build stops when a sha256, the number of pages, the symbol or the day on page 1 is not
+  the one of the list. The same files give the same bytes.
+- **The record** is `source/<slug>` in `data/source/documents-00.jsonl`, of the kind `document`, with
+  `x.shelf: "documents"`. This word sends `find.py`, `page.py`, `verify.py` and `hard-facts.py` to the documents
+  index; every other source is read in the library index. `find.py` searches both shelves and names the shelf of each
+  hit. When one of the two indexes is not there, it stops.
+- **`p.<n>`** is page `n` of the PDF, counted from 1. The link of a verified citation is the address of the publisher
+  with `#page=<n>`. A web page is cited as `p.1`; its link is the plain address, and its note names no page.
+- **The class** is `official-cite`: the museum cites the document and may quote one short phrase under the name of its
+  author. It copies neither the file nor its text, and mirrors nothing. The page of the source says so.
+- **The check `sources`** holds the list and the records together: each entry has a record, each record of the kind
+  `document` has an entry, the address is https, the class is known, the sha256 is 64 hex digits.
+
+To add a document that is fetched already:
+
+    shasum -a 256 <file>                                  # then write the entry in schema/documents.json
+    python3 -I tools/library/documents.py --store <slug> <file> --fetched 2026-12-26T13:24:11Z
+    python3 -I tools/library/documents.py                 # checks every file and builds the index
+    node tools/ingest/documents.ts                        # writes the records
+    python3 -I tools/cite/page.py <slug> p.1              # read the page before you cite it
+
+`--store` copies the file, makes the page texts and adds one line for each stored file to
+`$MUSEUM_WORK/pending-manifest.jsonl`. The lines are moved to the manifest of the harvest by hand. No tool here makes a
+network request. A host is asked only when its robots.txt allows it (decision D63).
+
+The shelf holds 14 documents with 106 pages (26 December 2026): one resolution, five reports of the Secretary-General
+and eight web pages, all on Western Sahara. Some of them were followed by newer documents that the museum could not
+fetch: the reports S/2025/612 and S/2026/781.
+
 ## Open for Set 6
 
 - **"In the library" matcher.** No record of a person or a work points to its book yet.
   The file `index/*-books-morocco-relevant.json` is no input for it: it lists 154 books of the sister museum's index
   that name Moroccan places, none of them a scan of this harvest. It is a reading list.
 - **Modern documents.** `tools/library/modern-documents.json` is empty. The path through `lib/documents.ts` works
-  with an empty list and writes no record. The reader of those documents is not built.
+  with an empty list and writes no record. The reader of those documents is not built. The documents shelf (above) is
+  the way for an official document. A row of this list would be a record of the kind `document` outside
+  `schema/documents.json`, which the check `sources` refuses: decide which list such a document belongs to first.
 - **OCR still running.** 30 of the 567 volumes of Arabic Collections Online have text. After new text is indexed,
   run both steps again: `x.indexed` and `f` change, ids and labels stay.
 - **Texts without a file.** For 5 items with several files the Internet Archive's text belongs to a file that the
