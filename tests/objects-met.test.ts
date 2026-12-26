@@ -6,7 +6,7 @@ import { Importance, importanceByRule, importanceProblems } from '../tools/inges
 import { objectKind } from '../tools/ingest/lib/object-kind.ts';
 import { parseDateText, titleAgainstDate } from '../tools/ingest/lib/object-date.ts';
 import { ancientOrModern, datesOf, descFor, isGenericTitle, labelDate, labelFor, nameHead, plain, sharedEntities, spotText, tidyTitle } from '../tools/ingest/objects/lib.ts';
-import { address, dateClause, isMinor, isModernMet, isPlaceholder, kindWords, makersOf, mapMet, sentenceOf, tieFields, type Met } from '../tools/ingest/objects/met.ts';
+import { address, dateClause, isMinor, isModernMet, isPlaceholder, kindWords, makersClause, makersOf, mapMet, sentenceOf, tieFields, type Met } from '../tools/ingest/objects/met.ts';
 import { SOURCES } from '../tools/ingest/objects/run.ts';
 import { slugsOf } from '../tools/ingest/lib/wd-slice.ts';
 
@@ -157,4 +157,15 @@ test('one Wikidata id on two objects of a museum belongs to neither', () => {
 
 test('run.ts knows the tools that there are', () => {
   assert.deepEqual(SOURCES, ['met']);
+});
+
+test('the makers in the sentence: the words of the Met for the part of a maker stay, a plain name gets "by"', () => {
+  assert.equal(makersClause([]), '');
+  assert.equal(makersClause(['A Painter']), ' by A Painter');
+  assert.equal(makersClause(['A Painter', 'A Printer']), ' by A Painter and A Printer');
+  assert.equal(makersClause(['Probably by A. Chauffy']), ' probably by A. Chauffy');
+  assert.equal(makersClause(['Issued by Allen & Ginter']), ' issued by Allen & Ginter');
+  assert.equal(makersClause(['After Eugène Delacroix', 'A Printer']), ' after Eugène Delacroix and by A Printer');
+  assert.equal(makersClause(['Workshop of A Weaver']), ' by the workshop of A Weaver');
+  assert.equal(makersClause(['Plates used from original issue by A', 'Issued by B']), ' from plates used from original issue by A and issued by B');
 });

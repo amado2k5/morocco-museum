@@ -298,7 +298,9 @@
     ["Q1114461", "comics character", "A character of fiction of our time, not of the history of Morocco"],
     ["Q15632617", "fictional human", "A character of fiction of our time, not of the history of Morocco"]
   ],
-  "named": [],
+  "named": [
+    ["Q846913", "Jebel Irhoud", "monument", "archaeological-site", "The source types it as a cave and as an archaeological site; the finds make it a site of history"]
+  ],
   "out": [],
   "same": []
 }
