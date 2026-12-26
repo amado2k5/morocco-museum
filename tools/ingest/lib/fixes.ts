@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './paths.ts';
-import type { DateV, Src } from './types.ts';
+import type { DateV, Rec, Src } from './types.ts';
 
 export type PartiesRow = { wikidata: string; label: string; sides: [string, string][][]; src: Src; says: string };
 /** `in`: only in the events that are part of this one. */
@@ -60,6 +60,14 @@ export type FixFile = {
   /** Former id, id today. */
   former: string[][];
 };
+
+/** The record with the kinds of the care notice that its row of `care` names, beside those that it has. */
+export function withCare(rec: Rec, row: string[] | undefined): Rec {
+  const more = row?.[2]?.split(',').map((k) => k.trim()).filter(Boolean) ?? [];
+  if (!more.length) return rec;
+  const had = Array.isArray(rec.x?.care) ? rec.x.care as string[] : [];
+  return { ...rec, flags: [...new Set([...(rec.flags ?? []), 'care'])], x: { ...rec.x, care: [...new Set([...had, ...more])] } };
+}
 
 let file: FixFile | undefined;
 export function fixesFile(): FixFile {

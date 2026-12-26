@@ -3,7 +3,7 @@
 // heading starts one part, which is one slide of the show. Design: docs/engineering/15-stories.md.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CARE_FLAG, careFaults } from './care.ts';
+import { CARE_FLAG, careOfFront } from './care.ts';
 import { cardsOf, type PageCards } from './views.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
@@ -75,8 +75,7 @@ export function parseStory(text: string, file: string, slug: string): Story {
   text = dropLaunchNotes(text);
   const { front, body, fields } = splitFront(text, file, ['title', 'kind', 'line', 'care']);
   const need = (k: string) => { const v = fields.get(k); if (!v) throw new Error(`${file}: the front part needs "${k}:"`); return v; };
-  const story: Story = { slug, file, title: need('title'), kind: need('kind'), line: need('line'), front, intro: '', parts: [], care: (fields.get('care') ?? '').split(',').map((x) => x.trim()).filter(Boolean) };
-  if (story.care.length) for (const fault of careFaults({ flags: [CARE_FLAG], x: { care: story.care } })) throw new Error(`${file}: the front part ${fault}`);
+  const story: Story = { slug, file, title: need('title'), kind: need('kind'), line: need('line'), front, intro: '', parts: [], care: careOfFront(fields, file) };
   const offset = text.slice(0, text.length - body.length).split('\n').length - 1;
   let part: Part | undefined;
   let view: View | undefined;
