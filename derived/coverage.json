@@ -50,9 +50,9 @@
    "pictures": 110
   },
   "event": {
-   "records": 152,
-   "pages": 106,
-   "below": 46,
+   "records": 153,
+   "pages": 108,
+   "below": 45,
    "accounts": 0,
    "im": 2,
    "pictures": 0
@@ -260,9 +260,9 @@
    "pictures": 0
   },
   "period/independence-hassan-ii": {
-   "records": 33,
-   "pages": 29,
-   "below": 4,
+   "records": 34,
+   "pages": 31,
+   "below": 3,
    "accounts": 0,
    "im": 2,
    "pictures": 0
@@ -301,7 +301,7 @@
     "period/sidi-mohammed-to-isly": 2,
     "period/nineteenth-century-crises": 6,
     "period/protectorates": 7,
-    "period/independence-hassan-ii": 4,
+    "period/independence-hassan-ii": 3,
     "period/morocco-today": 4,
     "none": 1
    },
@@ -312,7 +312,7 @@
   "conditions": {
    "line": 0,
    "tie": 1,
-   "matter": 72
+   "matter": 71
   }
  }
 }
