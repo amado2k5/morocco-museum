@@ -236,47 +236,90 @@ when a new reading arrives, the old one stays cited, unless a person moves the b
 
 ## The documents shelf
 
-Decision D70. An official document (a report or a resolution of the United Nations, a page of a court, a later treaty
-or law) is a source with pages, like a book. The checker reads the cited page of the document itself.
+Decisions D70 and D75. An official document, an open article or the text of a law is a source with pages, like a book. The
+checker reads the cited page of the document itself.
 
 - **The list** is `schema/documents.json`; its `about` explains each field. Every value is read from the document. A
   value that the document does not print is null. Where a web page prints only the day of its last change, `date_is`
   says "last updated", and the record has no date of its own.
-- **The files** are on the harvest drive and never in git: `$MUSEUM_RAW/documents/official/<slug>/original.pdf` or
-  `original.html`, as fetched, and `pages/0001.txt`, `0002.txt`, …
-- **The text.** A PDF is read page by page with `pdftotext -layout`. This text layer sometimes puts a space inside a
-  word ("Missio n"): a hint then needs another word. A web page is one page. Its text is what stands in the outermost
-  `<main>`, without menus, forms and scripts, and without an article inside an article (the card of another page). A
-  notice that the site puts above the text is kept, so read the page before you give its words to its author.
+- **The files** are on the harvest drive and never in git. `file` is the path below `$MUSEUM_RAW`. A file is taken only
+  when that path has a live line in the manifests and its bytes are those of the line. No tool writes on the drive.
+- **The page texts** are looked for in two places. A file named `original.*` may have them beside it on the drive, in
+  `pages/0001.txt`, `0002.txt`, …, each with a line of its own (the 14 first documents). For every other document the tool
+  makes them, and keeps them in `$MUSEUM_WORK/documents-pages/<slug>/pages/`. They are never in git.
 - **The index** is `$MUSEUM_WORK/index/documents.sqlite` (`MUSEUM_DOCS_INDEX` names another place). It has the tables
-  of the library index. The build stops when a sha256, the number of pages, the symbol or the day on page 1 is not
-  the one of the list. The same files give the same bytes.
-- **The record** is `source/<slug>` in `data/source/documents-00.jsonl`, of the kind `document`, with
-  `x.shelf: "documents"`. This word sends `find.py`, `page.py`, `verify.py` and `hard-facts.py` to the documents
-  index; every other source is read in the library index. `find.py` searches both shelves and names the shelf of each
-  hit. When one of the two indexes is not there, it stops.
-- **`p.<n>`** is page `n` of the PDF, counted from 1. The link of a verified citation is the address of the publisher
-  with `#page=<n>`. A web page is cited as `p.1`; its link is the plain address, and its note names no page.
-- **The class** is `official-cite`: the museum cites the document and may quote one short phrase under the name of its
-  author. It copies neither the file nor its text, and mirrors nothing. The page of the source says so.
-- **The check `sources`** holds the list and the records together: each entry has a record, each record of the kind
-  `document` has an entry, the address is https, the class is known, the sha256 is 64 hex digits.
+  of the library index, and one for the figures of a dataset. The build stops when the sha256, the class, the day of
+  the fetch, the number of pages, the names of the pages, or what the list copies from the document is not right. The same
+  files give the same bytes.
+- **The record** is `source/<slug>` in `data/source/documents-00.jsonl`, with `x.shelf: "documents"`. Its kind is
+  `document`, `article`, `official-text` (a law) or `dataset`. The word `documents` sends `find.py`, `page.py`, `verify.py`
+  and `hard-facts.py` to the documents index; every other source is read in the library index. `find.py` searches both
+  shelves and names the shelf of each hit. When one of the two indexes is not there, it stops.
+- **The class** is the one of the manifest line. `official-cite`: the museum cites the document and may quote one short
+  phrase under the name of its author. `read-only`: it cites the text, tells it in its own words, and quotes nothing.
+  The museum copies neither a file nor its text, and the page of the source says the rule.
+- **A part of another source** says so with `of`: the note of the census authority on the main results is a record of its
+  own, because its pages are cited, and is `part_of` the record of the census.
+- **The check `sources`** holds the list and the records together: each entry has a record of its kind, each record of
+  the shelf has an entry, the address is https, the class is known, the sha256 is 64 hex digits.
 
-To add a document that is fetched already:
+### What `p.<n>` means
 
-    shasum -a 256 <file>                                  # then write the entry in schema/documents.json
-    python3 -I tools/library/documents.py --store <slug> <file> --fetched 2026-12-26T13:24:11Z
-    python3 -I tools/library/documents.py                 # checks every file and builds the index
+| The file | Page `n` | Why |
+|---|---|---|
+| PDF | page `n` of the file, counted from 1; the link ends in `#page=<n>` | A cover counts. An accepted manuscript has the pages of the manuscript, not of the journal, and its note says so |
+| Article without a PDF | section `n` of the first level, counted from 1, by the XML of PubMed Central (kind `xml`) or by the page of the journal (`cut: nature-sections`) | There are no pages. The title of the section stands in `parts`, and the note of a citation names it |
+| Text of a law on one web page | the preamble is page 1 and Title `N` is page `N+1`; the introduction of the transcriber is the last page | The introduction is not a part of the official text, and its page name says so |
+| Transcription on Wikisource | the page of the scan as the transcription marks it; without marks, page 1 | The number is the one of the mark, not one that is printed |
+| Other web page, data of one event | page 1; the note names no page | |
+| Table of figures | no page (see below) | |
+
+An article with a PDF is read in the order of its columns; any other PDF is read with `pdftotext -layout`. The text layer
+sometimes puts a space inside a word ("Missio n"), and a manuscript has line numbers between its lines: a hint then needs
+another word, or words of one line. A web page is what stands in the outermost `<main>`, without menus, forms and
+scripts, and without an article inside an article. A notice that the site puts above the text is kept, so read the page
+before you give its words to its author. For an article cut by its sections, the references, the thanks and the list of
+authors are left out.
+
+### A figure of a dataset
+
+    {cite:world-bank-wdi-morocco SP.POP.TOTL 2024}
+
+The marker names the code of the series and the year. The checker takes the figure from the data file and asks whether a
+number of the sentence is that figure, rounded to the last digit that the sentence prints: "38.1 million" is right for
+38,081,173, and "38.2 million" is not. The result is `verified` by `table`. A series or a year that the file does not have is
+`page-missing`; a sentence without the figure is `terms-missing`. The form proves the number and the year. It does not prove
+that the words of the sentence describe the series, so read the name of the series first. It works for the data files of the
+World Bank for one country; another form of table needs a reader in `figures_of`.
+
+### To add a document
+
+    python3 -I tools/library/documents.py --entry <path below MUSEUM_RAW>   # prints what the line and the file say
+    # put the entry in schema/documents.json; for a document that is no article, read the empty fields from the document
+    python3 -I tools/library/documents.py                 # checks every file, makes the pages, builds the index
     node tools/ingest/documents.ts                        # writes the records
     python3 -I tools/cite/page.py <slug> p.1              # read the page before you cite it
 
-`--store` copies the file, makes the page texts and adds one line for each stored file to
-`$MUSEUM_WORK/pending-manifest.jsonl`. The lines are moved to the manifest of the harvest by hand. No tool here makes a
-network request. A host is asked only when its robots.txt allows it (decision D63).
+An article with an XML gives every field; its slug is the surname of the first author, the year, and four words of the
+title. No tool here makes a network request. A document that is not on the drive is asked from the ground work.
 
-The shelf holds 14 documents with 106 pages (26 December 2026): one resolution, five reports of the Secretary-General
-and eight web pages, all on Western Sahara. Some of them were followed by newer documents that the museum could not
-fetch: the reports S/2025/612 and S/2026/781.
+### What the shelf holds (26 December 2026)
+
+30 documents, 306 pages and one table:
+
+- the 14 documents on Western Sahara of the decision D70, 106 pages;
+- four more of the same subject (`official-cite`): resolution 1514 (XV) of the General Assembly, seven pages of a
+  transcription, of which 6 and 7 hold the resolution; resolutions 380 (1975) and 1754 (2007) of the Security Council;
+  and the list of resolutions of the mission MINURSO, cited for numbers and dates only;
+- eight articles on the first people: five from PubMed Central and one from Zenodo (CC BY), and two that are read-only,
+  the accepted manuscript of the fossils of Jebel Irhoud and the archived page of their dating;
+- the constitution of 2011 in French (`read-only`, because the terms of the transcription are not stated), 16 pages;
+- the note of the census authority on the results of 2024 (CC BY), 24 pages;
+- the record of the earthquake of 8 September 2023 at the USGS (public domain), one page;
+- the World Development Indicators for Morocco (CC BY), a table.
+
+Some of the documents on Western Sahara were followed by newer ones that the museum could not fetch: the reports
+S/2025/612 and S/2026/781.
 
 ## Open for Set 6
 

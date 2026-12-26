@@ -129,7 +129,7 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 5 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
 | 6 | step 4b, then step 5, once more, on a first build | the same | the record that another tool made of a thing of islam.museum leaves `data/` |
 | 7 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
-| 8 | `node tools/ingest/documents.ts` | `schema/documents.json` | `data/source/documents-00.jsonl` |
+| 8 | `node tools/ingest/documents.ts` (after `tools/library/documents.py`) | `schema/documents.json` | `data/source/documents-00.jsonl` |
 | 9 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
 
 The compact file (step 1) keeps the property ids (`P31`, `P131`), the labels in eleven more languages (`l`), the
@@ -464,18 +464,45 @@ The groundwork used four of them. The builder draws the line like this, until th
 
 ### The harvest helper asks first
 
-`fetch` of `scripts/common.py` asks `allowed` before every request and every redirect. A refusal raises
+The museum's own three tools ask `tools/lib/guard.py`; the scripts of the ground work ask `scripts/common.py`, which it
+was copied from (decision D75). `tests/harvest-closed.test.ts` asks both the same questions. `fetch` of
+`scripts/common.py` and `open_url` of both ask `allowed` before every request and every redirect. A refusal raises
 `PermissionError` with the reason. The rules, in this order:
 
 - **a. A closed host is refused** (`schema/closed-sites.json`). Nothing changes that. So is an address that is not
   http or https or has no host, and one whose host holds `%` or whose path holds `.` or `..` segments.
 - **b. A published API may be asked.** A row of `schema/api-roads.json` passes one host and one path prefix.
+  A row of its list `hosts` passes a host that has no robots.txt of its own; it states the reason.
 - **c. Else the robots.txt of the host decides.** It is read once per host and run, over https. No file (404, 410):
   the request may go. Another status, no answer, or a web page in its place: refused. A file: `*`, the name that
   the script sends and the five agents of Claude may all fetch the address, or it is refused.
 - **d. A page that is only cited counts too.** Ask before you open it:
-  `python3 -I scripts/common.py --may-fetch <url>` prints `yes` or `no: <reason>` and ends with 0 or 1.
+  `python3 -I tools/lib/guard.py --may-fetch <url>` prints `yes` or `no: <reason>` and ends with 0 or 1.
 
-Every request of a script in `scripts/`, of `tools/cite/fetch-cited.py` and of `tools/fonts/fetch-text.py` passes
-this guard (`fetch`, `open_url`, `allowed` or `--may-fetch`), and `tests/harvest-guard.test.ts` fails on one that
+Every request of a script in `scripts/`, of `tools/cite/fetch-cited.py`, of `tools/fonts/fetch-text.py` and of
+`tools/ingest/osm_admin_fetch.py` passes a guard (`fetch`, `open_url`, `allowed` or `--may-fetch`), and `tests/harvest-guard.test.ts` fails on one that
 does not.
+
+## 11. The import by manifest
+
+Decision D75. The ground work writes one line for each file that it has finished. The museum takes a file only through
+such a line, and writes down which lines it took.
+
+    MUSEUM_RAW=/Volumes/LaCie/morocco-museum-raw npm run import:plan             # what is new; `-- --json` names every path
+    MUSEUM_RAW=… MUSEUM_WORK=/Volumes/morocco-build/work npm run import:new      # runs what has something new, and all after it
+    … npm run import:new -- --from library                                       # after a change of a rule; `--dry-run` only prints
+
+- **`schema/imports.json`** holds the order of the steps, the commands of each step, and one row for each folder of the
+  harvest: the tool that takes it, or the work order that it waits for, or why the museum does not need it. The longest
+  path that fits a file counts. `bookIndex` names the book index; `$MUSEUM_INDEX` names another one for one run.
+- **The readers.** `liveLines`, `liveLine` and `rawFile` in `tools/ingest/lib/manifest.ts`; `live_lines`, `live_line` and
+  `raw_file` in `tools/ingest/lib/manifest.py`. `tests/imports.test.ts` gives both the same lines.
+- **A new tool** asks for its lines, gives those that it took to `writeImports` (`write_imports`) at the end of its run, and
+  gets its rows and its step in `schema/imports.json`.
+- **A trial.** `MUSEUM_IMPORTS=<folder>` sends the lists elsewhere, so that a run on a private work folder leaves git alone.
+- **The media tools** (`tools/media/`) open an original through its live line too. They write no list: their index
+  `derived/media/` says already what they made and from which bytes.
+- **An input without a line** stands in `noManifest`: the book index, the harvest lists `scripts/countries/`, two lists
+  that the ground work made by hand, and two answers of an API in the work folder.
+- **What stays "new" in the plan.** A tool may own a folder and take only a part of it. A file that it does not take
+  stays "new", so that nobody forgets it. NEWTEXT

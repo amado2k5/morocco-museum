@@ -605,7 +605,7 @@ fetch. So `scripts/common.py` decides, before each request and each redirect:
    the address. A robots.txt that cannot be read closes the host for the run. A missing one (404, 410) closes
    nothing.
 
-A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
+A single page opened only to be cited counts too: `python3 -I tools/lib/guard.py --may-fetch <url>` answers first.
 No script has a road of its own around the guard, and no harvest list names a closed host.
 
 **D70 · An official document is a source with pages: the documents shelf.**
@@ -614,7 +614,9 @@ parties and the record of international bodies. Such a sentence must be cited to
 newspaper or an encyclopedia that speaks of it. The citation must be checked like a page of a book. So:
 
 1. `schema/documents.json` lists the documents. Each is a record `source/<slug>` of the kind `document`.
-2. The files and the text of their pages stay on the harvest drive. An index of their own has the tables of the
+   (D75 added the kinds `article`, `official-text` and `dataset`, each with the class of its own licence.)
+2. The files and the text of their pages stay on the harvest drive. (Since D75 the museum writes nothing there: the
+   page texts that it makes lie in `$MUSEUM_WORK/documents-pages/`.) An index of their own has the tables of the
    library index, so one checker reads both. The rules of D65 hold without a change.
 3. The class `official-cite` lets the museum cite a document and quote one short phrase under the name of its author.
    The museum mirrors nothing: the link of a citation leads to the site of the publisher.
@@ -660,3 +662,49 @@ Egypt's pull requests 42 and 43 as a whole. Both were read beside the code of th
 
 Set aside: a check that compares only the stacking order of the two parts, because it cannot see another cause, such
 as a parent that cuts the ring off. To reverse it: take out the rule and `lookAtRings` in `tools/check/browser.ts`.
+
+**D75 · Every import is by manifest, and can be repeated.**
+(It stands after D76 because it was written later; the numbers D71, D72 and D74 are left free on this branch.) The
+ground work finds, downloads and reads every source. The museum builds the records. Between the two stands one thing:
+the line that the ground work writes for each file that it has finished. So:
+
+1. **One reader.** `liveLines(prefixes)` of `tools/ingest/lib/manifest.ts`, and the same function in
+   `tools/ingest/lib/manifest.py`, read every file `manifests/harvest_manifest*.jsonl` of `MUSEUM_RAW` in the order of
+   their names, except `harvest_manifest.classified.jsonl`, which is an older copy of the big file. For one
+   `local_path` the last line stands.
+2. **A live line** has a `sha256` and a size above 0. It is not withdrawn: not by `"withdrawn": true`, not by the class
+   or the status `withdrawn`, and its path does not stand in `manifests/withdrawn.jsonl`. Its host is not closed
+   (`schema/closed-sites.json`). The file that it was made from (`derived_from`, `made_from`, or a path in its note) is
+   live by the same rules; this is followed one step.
+3. **No tool reads a manifest in another way, and no tool takes a file of the drive that has no live line.** A file
+   without a finished line may still be arriving. An input that has no line by its nature stands in the list
+   `noManifest` of `schema/imports.json` with its reason, and a test holds that list to its exact names.
+4. **The list of what was imported.** Each ingest tool writes `data/_imports/<tool>.jsonl` when it ends: one line for
+   each manifest line that it took, `{"p": local_path, "h": the first 16 signs of the sha256, "t": timestamp_utc}`,
+   sorted by `p`. The list is in git. It holds no original, and the build does not read it.
+5. **The plan.** `npm run import:plan` compares the live lines with the lists. For each tool it prints how many lines
+   are new, changed, withdrawn or gone, and unchanged, and which steps must run. `npm run import:new` runs those steps
+   and every step after them, in the order of `schema/imports.json` and in no other. A new file that no row names gets
+   the line "no tool": the work goes on, and the line goes into the pull request and into
+   `docs/work-orders/QUESTIONS.md`, because a new source is the builder's decision.
+6. **The licence class of a line** comes from its sentence (`normaliseLicence`). Where the sentence gives no class, the
+   `license_class` of the line stands, if `schema/licences.json` has it. Where both give one and only one forbids
+   copying, that one stands. Where both forbid it, the class of the line; where both allow it, the class of the
+   sentence. The report of the tool prints every difference. "Licence Ouverte" is `cc-by` and keeps its own name.
+   Documents of the United Nations that the ground work marks "read and cited" are `official-cite`.
+7. **A withdrawn line takes its record with it.** The tools build from the live lines only, so a record whose only
+   origin was withdrawn is written no more. Its address goes to the list `gone` of `schema/former.json` and is answered
+   with 410 and a plain page, never with a redirect. A record that keeps another origin loses only what came from the
+   withdrawn line.
+8. **The check `imports`** needs no drive. It fails when a record names a file that no list holds, and when a list holds
+   a file of a source that the museum does not take.
+9. **The guard of the museum's own requests** is `tools/lib/guard.py`. The three tools that ask the network use it, and
+   no tool needs a copy of a ground-work script. A host without a robots.txt of its own passes only by a row with its
+   reason (`hosts` in `schema/api-roads.json`): today `thumb.wikimedia.org`.
+
+The museum imports at the start of phase B, after each answer of the ground work, and once more when the ground work says
+that the harvest of Morocco is final. The launch needs that state and a plan with nothing new.
+
+Set aside: a time stamp of the last run, which cannot say what changed or left; a listing of the folders of the drive,
+which shows half a file as a file; and a file `schema/gone.json`, because `schema/former.json` had the list already.
+To reverse it: let the tools list the folders again, and take out the lists, the plan and the check.
