@@ -232,7 +232,7 @@ ${stories.length ? h`<section class="teach" aria-labelledby="h-teach"><h2 id="h-
   // A screen reader hears the short line `find-status` when an answer comes ("23 results for …"), and not the list:
   // the list is built again at every letter. The line is in the page from the start, as a live region must be.
   hall('/search/', 'search', t('hall.search.lede'),
-    h`<form class="find find-big" action="/search/" role="search" aria-label="${t('find.name')}"><label for="q2">${t('find.name')}</label><div><input id="q2" name="q" type="search" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></div></form>
+    h`<form class="find find-big" action="/search/" role="search" aria-label="${t('find.name')}"><label for="q2">${t('find.name')}</label><div><input id="q2" type="search" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></div></form>
 <p id="find-status" class="vh" role="status"></p>
 <noscript><p class="find-off">${t('hall.search.noscript')}</p></noscript>
 <div id="results" class="results" data-strings="${JSON.stringify(searchStrings())}" data-classes="${JSON.stringify(searchClasses(store))}"></div>

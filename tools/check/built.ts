@@ -187,8 +187,8 @@ export function fragmentLinks(html: string): [path: string, fragment: string][] 
   const seen = new Set<string>();
   const out: [string, string][] = [];
   for (const m of html.matchAll(/\shref="(\/[^"#?]*)(?:\?[^"#]*)?#([^"]+)"/g)) {
-    // A fragment that begins with ":~:" asks the browser to find words on the page: it names no element.
-    if (m[2].startsWith(':~:') || seen.has(`${m[1]}#${m[2]}`)) continue;
+    // A fragment that begins with ":~:" asks the browser to find words on the page: and "q=" asks the search page: they name no element.
+    if (/^(?::~:|q=)/.test(m[2]) || seen.has(`${m[1]}#${m[2]}`)) continue;
     seen.add(`${m[1]}#${m[2]}`);
     let fragment = m[2].replace(/&amp;/g, '&');
     try { fragment = decodeURIComponent(fragment); } catch { /* The fragment stays as it is written, and no element has such an id. */ }

@@ -423,10 +423,18 @@ export async function answer(q, index, load, file) {
 /** The class of a result, read from its address: "/place/fes/" is a place. Of an address that ends in the anchor of a row ("/place/fes/#row-event-a-siege") it is the class of the row. */
 export const classOf = (url) => /#row-([a-z]+)-/.exec(url)?.[1] ?? (url.startsWith('/collection/pictures/') ? 'pictures' : url.split('/')[1]);
 
-/** The classes that a form can limit the search to: the form "Find your town" of the home page sends `in=place`. */
+/** The classes that a form can limit the search to: the form "Find your town" of the home page asks for `in=place`. */
 export const SCOPES = ['place'];
 
-/** The class that the address limits the search to, or "" for the whole museum. `params` is a URLSearchParams. */
+/**
+ * What the address of the search page asks: `/search/#q=words`, with `&in=place` for places alone. It stands behind the "#",
+ * because a browser sends that part to no server: the words of a visitor stay on the device. A query (`?q=`) is not read.
+ */
+export const askedIn = (hash) => new URLSearchParams(hash.replace(/^#/, ''));
+/** The address that asks the search page for these words. */
+export const searchAddress = (q, scope = '') => (q.trim() ? `/search/#${new URLSearchParams({ q, ...(scope ? { in: scope } : {}) })}` : '/search/');
+
+/** The class that the address limits the search to, or "" for the whole museum. `params` is what `askedIn` gives. */
 export function scopeOf(params) {
   const asked = params.get('in') ?? '';
   return SCOPES.includes(asked) ? asked : '';
