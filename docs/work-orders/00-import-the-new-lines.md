@@ -15,7 +15,6 @@ The order runs three times: first in phase B and alone; again after each answere
 
 - Merged, both on 26 December 2026: Set 4 (pull request 10), and the import by manifest (pull request 18, decision D75):
   `tools/ingest/import-plan.ts`, `tools/ingest/import-new.ts`, `schema/imports.json`, `data/_imports/` and the check `imports`.
-- `import:new` must run to its end. While `schema/imports.json` holds a command back (`held`), it stops before it (rule 7).
 - Read: `docs/HANDOFF-PHASE-B.md`, sections 3, 4 and 4a; `docs/engineering/19-source-shapes.md`, the last section
   ("Who harvests, and how the museum imports"), points 3 and 5; `docs/engineering/05-ingest.md`, section 6;
   `/Volumes/LaCie/country-museums/harvest-requests/morocco-answers.md`.
@@ -97,10 +96,6 @@ files that the last plan saw. The table by source is
    - `-- --dry-run` prints the commands and runs none. `-- --from <step>` runs from that step on, also when nothing is new.
    - The run stops with the code 1 at the first tool that fails. Start it again after the repair: the lists of the tools that
      ended are written. With nothing open it prints "nothing to run".
-   - It also stops with the code 1 before a command that stands under `held`. On 26 December that is `node tools/ingest/must.ts` in
-     the last step, measures: the tool has a known hole. A dry run stops there too. When only this line stops the run, all steps before
-     measures have run; start `npm run coverage` and `import:plan` by hand, because neither ran. The repair of the tool takes the
-     line out.
    - A run that reaches its end prints the plan once more, and its code is the code of that plan.
 8. **A withdrawn line.** The tools build from live lines only, so a record whose only origin was withdrawn is no longer
    written. Its address goes to the list `gone` of `schema/former.json`, with the date and the reason "withdrawn by the provider" in
@@ -117,15 +112,34 @@ files that the last plan saw. The table by source is
     section 4).
 12. **The licence class** comes from the licence sentence of the line (`normaliseLicence` in `tools/ingest/lib/licence.ts`). The file
     `harvest_manifest.classified.jsonl` is not read.
-    - The sentence gives no class: the `license_class` of the line stands, if it is a class of `schema/licences.json`.
-    - Both give a class, and only one of them forbids copying: the one that forbids copying stands.
-    - Both forbid copying: the class of the line stands. Both allow it: the class of the sentence stands.
+    - What restricts is read first. Then the sentence is open only when the whole of it is open: by the grammar (the name or the
+      address of one open licence, its version, its port), or as the exact text of a signed row of `schema/licence-statements.json`.
+    - The sentence decides over the `license_class` of the line. A sentence that is not open closes the line, whatever class it carries.
+      Only a line without a sentence keeps its class.
+    - Only one of the two forbids copying: that one stands. Both forbid it: the class of the line. Both allow it: the stricter.
+    - The statement of a library that its books are in the public domain is `stated-pd`; a latest possible year of print of 1930 or
+      earlier makes the book `pd` (D54). "No known copyright restrictions" is never copied.
     - "Licence Ouverte", the open licence of the French state, is `cc-by`; the record keeps the licence's own name.
-    - An official document of the United Nations is `official-cite`.
+    - An official document of the United Nations that the line marks "read and cited" is `official-cite`.
     Every difference between the sentence and the line is printed in the tool's report.
+    - **Who signs a row** of `schema/licence-statements.json`. You may sign one (`by`: the name of your model, `on`: the day) only
+      when the statement is the name or the address of an open licence, followed by nothing but a credit or an identifier of the
+      holder, like the rows signed on 26 December 2026. You never sign a statement with a condition or a limit ("unless", "except",
+      "only", "sauf", a country, a part such as "metadata" or "description"), with a second licence, or with a holder's own
+      terms. It stays closed and goes to `docs/work-orders/QUESTIONS.md` (handoff, section 7, point 5). The rows that were left unsigned
+      on 26 December stay so, each for the reason in its field `why`.
 13. **A new file that no row of `schema/imports.json` names.** The plan prints a line "no tool: <path>" for it. It is not imported, and the
     work goes on. The lines go into the pull request and into `docs/work-orders/QUESTIONS.md`: a new source is the builder's
     decision.
+14. **The files for "Morocco today".** The ground work delivered 107 files on 26 December 2026, in
+    `documents/official/morocco-since-1999/`, with the manifest `harvest_manifest-requests-morocco-today.jsonl` and a list, `REPORT.md`,
+    in the folder. They are inputs of the first import. The path belongs to the tool `documents`, so the plan shows them as new, and a file
+    comes in only by its row in `schema/documents.json`. The rules for their use are in work order 16, rule 15.
+    - 94 lines are `read-only`. 13 lines have the class `official`, with a sentence on Law 2-00, article 8. The reader finds no open licence
+      in that sentence and gives `unknown`. It is no statement that you may sign. On the shelf an official text is `official-cite`
+      (work order 08, rule 14): cited by page, not copied.
+    - Most issues of the Bulletin officiel are scans without a text layer. They cannot be cited until the ground work has read
+      them. You read nothing by OCR.
 
 ## 6. Steps
 
@@ -192,7 +206,6 @@ faults are repaired; both CI jobs pass.
 ## 10. Stop and ask
 
 - `import:plan` or `import:new` does another thing than section 5 says.
-- `import:new` stops before a command that is held back, and it is another one than rule 7 names.
 - A tool would write an empty shard, or a class loses records without a withdrawn line.
 - The sentence and the class of a line contradict each other in a way that rule 12 does not hold.
 - A record of importance 1, or one that a written account cites, rests only on a withdrawn line.

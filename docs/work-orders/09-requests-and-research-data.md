@@ -108,7 +108,7 @@ Its page: `/source/icj-western-sahara-overview/`.
       `mendeley/morocco-unit-labour-costs`, `mendeley/souss-massa-agrometeorology`, `huggingface/amawal`,
       `huggingface/tashelhit-tifinagh-latin-tatoeba`.
     A link waits in the row of its page until the page is written; the pull request lists the four.
-13. An item is used only with an open licence that its own page or file states; an item about living
+13. An item is used only with an open licence that its own page or file states, and whose whole statement is open (order 00, rule 12); an item about living
     private persons (surveys, pupils, voices) follows frame 7; human remains follow frame 5.
 14. **Where page texts go.** The museum writes nothing on the drive. The original stays where the ground work put it. The
     page texts that

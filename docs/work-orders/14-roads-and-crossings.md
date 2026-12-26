@@ -19,7 +19,8 @@ stops, and the page says so.
 
 ## 3. Inputs
 
-Under `/Volumes/LaCie/morocco-museum-raw/`. Counts of 26 December 2026.
+Under `/Volumes/LaCie/morocco-museum-raw/`. Counts of 26 December 2026. A licence is read by order 00, rule 12; the statements of Itiner-e
+and of al-Thurayya are signed rows of `schema/licence-statements.json`.
 
 | Input | Count | Licence |
 |---|---|---|
