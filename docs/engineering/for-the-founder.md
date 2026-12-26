@@ -1,0 +1,53 @@
+# For the founder: everything that waits for you, in one list
+
+Kept by the builder; asked once, with the runbook, at the checkpoint of phase A and again before the launch. Nothing
+here blocks phase B from starting, except where a line says so. Each line says what is asked, why, and what happens
+until it is answered.
+
+## A. Files that only a person with a browser can save
+
+The hosts refuse robots, so neither this session nor the ground work fetches them. The ground work holds the same
+list and checks each file when it lies in `documents/official/by-hand/` on the drive.
+
+1. The Security Council's resolutions on Western Sahara after 2602 (2021). The mission's own list names 2654 (2022),
+   2703 (2023), 2756 (2024) and 2797 (2025). **This gates the launch**: the page on Western Sahara says in words that
+   they are not on the shelf, and the launch check stays open until the newest one is cited.
+2. The two draft resolutions of 30 October 2026 (S/2026/868 and S/2026/870) and the reports S/2025/612 and S/2026/781.
+3. The advisory opinion of the International Court of Justice of 16 October 1975 and its summary; the proposals of
+   Morocco and of the Polisario Front of April 2007; the General Assembly's resolutions 2072 (XX), 2229 (XXI), 3458 A
+   and B (XXX) and 34/37; Security Council resolution 690 (1991); S/2002/161; the United Nations' list of
+   Non-Self-Governing Territories; the outcome of the appeal against the European Union's General Court judgment of
+   29 September 2021.
+
+## B. Pictures
+
+4. Three pictures of objects in the Metropolitan Museum carry Arabic writing that no helper could read (object
+   numbers in `docs/engineering/picture-review.md`). They stay hidden until a person who reads Arabic says what the
+   writing is. If it is Qur'an text, say whether the museum shows such a page as a picture of an object.
+5. Pictures that their source marks only "No restrictions": used or not.
+6. Before the first upload: the list "Files to delete" of the picture review (work order 12).
+
+## C. Rules and names
+
+7. The content-safety list: the name of the group that is missing from this museum's copy, and any movement whose
+   legal status has changed since islam.museum's list was written.
+8. A contact address for corrections and takedowns, for the legal page.
+9. Idris I: islam.museum's record says that he died in Meknes; this museum's sources will be read on it in work
+   order 16. Whether islam.museum's record is to be corrected is yours.
+10. Whether the repository's old copies of the ground work's folders (`scripts/`, `manifests/`, `catalogue/`,
+    `sources-raw/`) stay in the repository. They are not edited and never imported from.
+11. One book of the Internet Archive that is only lent (`berbersislamicst0000scha`): not read, not cited.
+
+## D. Hosting (the runbook has the exact fields; nothing here is started by an agent)
+
+12. The secrets and the AuraDB instance; a GitHub environment with you as the required reviewer.
+13. The starts, in this order: media, graph sync, site (UAT first). Making the media release public.
+14. Timers for "Neo4j keep awake" and the sync.
+15. Whether the door pull request on islam.museum gets that repository's full checks before you merge it.
+
+## E. For your information (no answer needed)
+
+- The Egypt museum's check after a deploy compares only `assets/`; this museum's compares every stylesheet and script.
+- `morocco/` is on the protected list of `scripts/r2-cleanup.mjs` on islam.museum's main (read on 26 December 2026).
+- The rivers file from OpenStreetMap was cut from an extract whose host closes it to robots; the atlas uses Natural
+  Earth until the ground work delivers the lines through Overpass.
