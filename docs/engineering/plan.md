@@ -9,9 +9,9 @@ Times are UTC. The founder's commission is `docs/kickoff/fable-kickoff-prompt.md
 
 | Thing | Place |
 |---|---|
-| The working clone (all repository work) | `/Volumes/morocco-build/morocco-museum` (APFS image `/Volumes/LaCie/morocco-build.sparsebundle`; attach it with `hdiutil attach` if `/Volumes/morocco-build` is missing) |
+| The working clone (all repository work) | `/private/tmp/claude-501/s/353991817364/scratchpad/repo-int` on the internal disk, with one worktree for each branch beside it (`docs/HANDOFF-PHASE-B.md`, section 5). No git in `/Volumes/morocco-build/` or on the LaCie drive: it stalls there |
 | The harvested material (read-only for the build; harvest scripts write here) | `/Volumes/LaCie/morocco-museum-raw` (exFAT). Set `MUSEUM_RAW` to it in the same command that starts a tool |
-| The working data that tools make from the material | `/Volumes/morocco-build/work` (`MOROCCO_WORK`) |
+| The working data that tools make from the material | `/Volumes/morocco-build/work` (`MUSEUM_WORK`), in the APFS image `/Volumes/LaCie/morocco-build.sparsebundle`; attach it with `hdiutil attach` if `/Volumes/morocco-build` is missing |
 | Egypt's repository, read-only reference | `/Volumes/morocco-build/ref/egypt-museum` (fresh clone at `a4127757`). Never edit it |
 | Helpers' notes and digests | `/Volumes/morocco-build/notes/` |
 | The live board | `/Volumes/LaCie/morocco-museum-raw/making-of/live/status.js`, written only by `node tools/making-of/board.mjs '<json patch>'` |
@@ -44,7 +44,7 @@ decision with a reason.
 | T3 | Prose and picture coverage is measured for every class and every chapter, written to `derived/coverage.json`, and printed on the method page from that file | `coverage` |
 | T4 | Floors of written accounts: every chapter has its long account (1,000 words or more, 25 citations or more); every land, region, province, prefecture, door and listed state has an account; every ruler of a Moroccan state has an account; cornerstone records (importance 1) 100%, major records (importance 2) 80% or more | `coverage` |
 | T5 | Balance: no chapter from "the Arab conquest" on has fewer than 40 records with a written account; chapters of antiquity have 25 or more; the two chapters of prehistory have 12 or more | `coverage` |
-| T6 | A page exists only when it has something to read or see. A person, object, monument, event, work or group gets a page only with an account, an open picture, or two or more connections to other records, and with a stated tie to Morocco. A record below the floor stays in the lists, the search and the open data | `floor` |
+| T6 | A page exists only when it has something to read or see. A person, object, monument, event, work or group gets a page only with an account, a picture, or three or more sourced facts or links of different kinds, and with a stated tie to Morocco (the full rule: `18-page-types.md`, section 2). A record below the floor stays in the lists, the search and the open data | `floor` |
 | T7 | No raw Wikidata description is the opening line of a page: a description is written or edited by the museum, or the line is left out | `ledes` |
 | T8 | Addresses: no slug repeats a word, carries a Wikidata number or a source's internal number, or is cut off; no label is a placeholder ("Dynasty 00", "unnamed") | `ids` |
 | T9 | Positions: no cluster of unrelated records on one identical point; every position lies inside the frame of the map; latitude and longitude are never swapped (two known places are tested in each direction) | `positions` |
@@ -60,6 +60,9 @@ decision with a reason.
 | T19 | Every figure the site states about itself is read from the data of the build | `claims` |
 | T20 | The deploy path is proved: plan-only publish, the Worker in the local Workers runtime, the smoke test against the local server, and a second small publish in which only changed files are written | tests in `tests/deploy/` |
 
+The checks `floor`, `coverage`, `claims`, `scripts` and `deterministic` are built by phase A before the checkpoint. The check `browser`
+is the command `npm run check:browser`.
+
 ## 3. The order of work: sets
 
 A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, the board, and this file.
@@ -69,9 +72,9 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 | 1 | Design and architecture documents, the plan, the board tool | merged 26 Dec (pull request 5) |
 | 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | merged 26 Dec (pull request 6) |
 | 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | in work (26 Dec), branch `set-03-thin-slice` |
-| 4 | Places: the administrative tree joined to the gazetteer; lands; names in three scripts; the locator map | in work (26 Dec), branch `set-04-places`: the census list is the spine (1,631 units); the villages and douars follow as rule set 3 |
+| 4 | Places: the administrative tree from the census list; lands; names in three scripts; the locator map | in work (26 Dec), branch `set-04-places`: the census list is the spine (1,631 units); the villages and douars follow as rule set 3 |
 | 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | |
-| 6 | The library: source records, the citation tools, "In the library", the OCR batches in the index | |
+| 6 | The library: source records, the citation tools, "In the library"; the pages that the ground work reads, exported from its index (the museum runs no OCR) | |
 | 7 | Objects, coins and pictures: every open collection on the drive, checked file by file; media derivatives, cards and packs | |
 | 8 | Maps: the terrain basemap in two themes as PMTiles, the atlas, the roads and crossings | |
 | 9 | Time: the chapters, the Turns, rulers in order, centuries, years, days | |
@@ -127,7 +130,7 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 | The media tools (`tools/media/`: probe, derive, pack, cards, review) | **back** (D71) | Every picture has a line of the review; no card for human remains or hidden pictures: `13-media.md` |
 | The objects of a holder (`tools/ingest/objects/`), the pictures of Commons that a list names (`commons-media.ts`) | **back** (D71), with the Metropolitan Museum of Art | Phase B adds one tool for each open holder and its row in `schema/holders.json` |
 | The picture linker (`tools/ingest/pictures.ts`) | Set 7 | Links whole sets of Commons to records; not needed while each picture is named by its record |
-| The 3D tool (`tools/media/models.py`) | not planned | The surveys found no open 3D data of Morocco; `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` is empty: pictures only (D71) |
+| The 3D tool (`tools/media/models.py`) | not planned | One open 3D file is on the drive, a mandible of Jebel Irhoud (`datasets/zenodo/irhoud-11-mandible-3d`). It is linked and not shown: human remains, frame 5 (work order 09); `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` is empty: pictures only (D71) |
 | The plates gallery of one book | not planned | A gallery of early pictures only if a set of open plates of Morocco is on the drive |
 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
@@ -235,10 +238,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     sets give the monument its sentence.
 - From Set 4 (26 December), rule set 2 of the places:
   - The douars (33,189 in the census list, with an Arabic name, a commune and counts; no position) and the 58,254
-    places of the stored Wikidata that reach no province: rule set 3, with the boundaries of the communes from
-    OpenStreetMap as shapes, and the gazetteer export that is set aside in the scratch folder
-    (`set-04/gazetteer_export.py`; the gazetteer's own join of Wikidata to GeoNames is by name and has wrong pairs,
-    so it is not used for positions).
+    places of the stored Wikidata that reach no province: rule set 3 (work order 01). It uses no shapes and no
+    gazetteer: the commune comes from the census list and from the parents at Wikidata.
   - A place page shows its lines for the chapters only when its land has a record in some chapter. Today that is
     one land. Set 5 fills the lands; the launch check then gets the point "every land has records in two chapters
     or more", so that T2 is true on every page.
@@ -262,8 +263,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
     which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
   - Taznakht and Amtoudi lost an Arabic name because a commune with another label has the same one.
-  - The communes near the parallel (Tah lies 0.6 km north of it) are tested again when the shapes of the communes come
-    (rule set 3): a commune is an area, and not its point.
+  - The communes near the parallel (Tah lies 0.6 km north of it) are decided: the flag
+    follows the point of the seat, for Tah as for every commune (D60). No shapes come, and the method page says so.
   - The check `places-complete` does not test the lines for the chapters: 1,034 pages have none until Set 5 fills the lands.
   - When a place reaches two provinces through its parents, the first in the order of the source is taken. The tool
     counts and lists such places now; today none of the 95 is one.

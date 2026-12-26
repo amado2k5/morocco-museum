@@ -14,7 +14,7 @@ section 4a; the fields named here are the fields of the source.
    refused by its robots.txt (decisions D63, D69). The manifest reader skips the lines of a closed host; the
    check `closed` fails on a record that names one.
 2. **A host whose robots.txt could not be read is closed until it is read.** The ground-work session reads it
-   again (a request in `/Volumes/LaCie/country-museums/harvest-requests/morocco.md`). Until then nothing from it
+   again (one message to `ground-work`). Until then nothing from it
    is published: the launch check has a point for it.
 3. **The tie to Morocco** (`schema/ties.json`, check `ties`). A record from a source that was found by a search
    for a word is kept only when one of these holds, in this order, and the record's `tie` says which:
@@ -30,8 +30,8 @@ section 4a; the fields named here are the fields of the source.
    record gets a tie from the word of a search alone.
 4. **The floor of a page** (`18-page-types.md`, section 2) decides whether a kept record gets a page.
 5. **One line "In one line"** is built from the fields, by a rule of the tool, never copied from a description.
-6. **Order of the tools**: base, places, islam-museum, wikidata, ancient, objects, commons, roads, library,
-   documents. After a change of a rule, every tool after it in this order runs again, all ids are compared with
+6. **Order of the tools**: the list `order` of `schema/imports.json`, and no other. After a change of a rule, every tool
+   after it in this order runs again, all ids are compared with
    `main`, and the full list of changed records is read.
 7. **Reading after a run.** The tool prints its counts and every reason for leaving something out. The first
    40 records, the last 40 and 40 from the middle are read in full, with every record of importance 1.
@@ -40,25 +40,25 @@ section 4a; the fields named here are the fields of the source.
 
 | Source (inventory no.) | Becomes | Rule of the tie and of the shape | Work order |
 |---|---|---|---|
-| The census of 2024 and its list of douars (52) | `place`: regions, provinces, prefectures, communes, arrondissements (done, Set 4); villages and douars | A douar is a row of its commune's page and an entry of the search. It gets a record with a page only when it has a position from a second source and a second fact (a Wikidata entity joined by the commune and the name, with two witnesses as in D56) | 01 |
+| The census of 2024 and its list of douars (52) | `place`: regions, provinces, prefectures, communes, arrondissements (done, Set 4); villages and douars | A douar is a row of its commune's page and an entry of the search. It gets a record with a page only when it has a position from a second source and a second fact (a Wikidata entity with an English label, joined by the commune and the name; these are the two witnesses. Where two rows of one commune share the name, a third is asked: the fraction, else the count) | 01 |
 | Wikidata, the stored entities and the compact file (2, 3, 4) | `state`, `person`, `monument`, `event`, `work`, `group`, `topic`, lower `place` | The rules of `lib/wd-slice.ts`, widened class by class: section 3 below | 03 to 06 |
 | The must-not-miss lists (5) | no record: the list for target T1 | An item is due only when it has a tie by rule 3 through its statements. An item without one gets one line in `schema/gaps.json` with the reason "the list was made by links between pages, not by subject" (the lists begin with Paris and with a college in London) | 04 |
-| The records of islam.museum (1) | read-only records with `own: "im"` | Kept as they are: `person`, `place`, `object`, `event`, `work`, `group`, `source`; `building` becomes `monument`, `polity` `state`, `concept` `topic`. A record that Wikidata also gives is one record: islam.museum's text stands first, and Wikidata adds only links and dates that do not contradict it. Never edited here; the page says "Kept by islam.museum" and links to its page there; the commit of islam.museum is recorded | 02 |
-| Pleiades (7) | `place`, kind `ancient-city`, `fort`, `archaeological-site` and the other kinds of `schema/kinds.json` | A place of Pleiades inside the frame of the map. `same_as` to a place of the museum only when the Wikidata entity of that place carries the Pleiades id; else the page says "near", with the distance to the nearest commune seat | 07 |
+| The records of islam.museum (1) | read-only records with `own: "im"` | Kept as they are: `person`, `place`, `object`, `event`, `work`, `group`, `source`; `building` becomes `monument`, `polity` `state`, `concept` `topic`, and only when the concept has a line in `schema/topics.json` (the others are leads for that list). A record that Wikidata also gives is one record: islam.museum's text stands first, and Wikidata adds only links and dates that do not contradict it. Never edited here; the page says "Kept by islam.museum" and links to its page there; the commit of islam.museum is recorded | 02 |
+| Pleiades (7) | `place`, kind `ancient-city` or `ancient-place` | A built place of Pleiades within 40 km of a place record of the census, not north of 35.95° north and not in Algeria; any other only when a source ties it to Tingitana or to a record of the museum, with the flag `outside`. Its type is a fact. Rivers, roads, peoples, regions and labels are no records (the table of the types is in the work order). `same_as` to a place of the museum only when the Wikidata entity of that place carries the Pleiades id; else the page says "near", with the distance to the nearest commune seat | 07 |
 | Epigraphic Database Heidelberg (39) | `object`, kind `inscription` | All 293. `found_at` the place of the find through its Pleiades id; the date as the range that the source gives; the Latin text and its reading as facts (CC BY-SA, with the credit). The people named in an inscription are facts, not records | 07 |
 | Itiner-e (40) | `route`, kind `roman-road` | Segments with one name are one route; its `stops` are the places of Pleiades at the ends of its segments, in order along the line, each with the segment as its source. A segment without a name belongs to the route "Roman roads of Tingitana, unnamed stretches" | 14 |
 | PeriodO (14) | the dates of the chapters | Done in Set 3 | — |
-| The library: Internet Archive, Arabic Collections Online, the OCR, the index, the books of the sister index (15 to 19) | `source`, kind `book` or `journal` | Done for 829 records (Set 3). Phase B: the OCR batches into the index, a look at each title page, "In the library" | 08 |
-| Constitutions, treaties and official texts (51); documents of the United Nations and of courts; the census publications | `source`, kind `document`, on the documents shelf (decision D70) | Cited by page; never copied; a short phrase may be quoted under its author's name | 08 |
-| Open-access articles (49) | `source`, kind `article`, on the documents shelf | Only the articles whose licence class may be copied or cited; the two that are link-only are a link in a source record | 08 |
-| Wikimedia Commons (20) | `media` | Only files from `upload.wikimedia.org` (the 1,080 lines of `thumb.wikimedia.org` are not used). Tied to a record only by a statement: the Commons category or the picture statement of a Wikidata entity that is a record, or the set of the harvest list when that set names one place or monument of the museum (`schema/commons-places.json`). A file of the licence strings that map to no class is not used. Review before any card is made (section 4) | 11, 12 |
+| The library: Internet Archive, Arabic Collections Online, the OCR, the index, the books of the sister index (15 to 19) | `source`, kind `book` or `journal` | Done for 829 records (Set 3). Phase B: the ground work reads the scans and loads its index, and the museum exports from it again (the museum runs no OCR); a look at each title page in two rounds, written in the list `seen` of `schema/library-books.json`; "In the library" | 08 |
+| Constitutions, treaties and official texts (51); documents of the United Nations and of courts; the census publications | `source`, kind `document`, on the documents shelf (decision D70) | Class `official-cite`, except a line of the class `pd` or `us-gov`. Cited by page; never copied; a short phrase may be quoted under its author's name. The page texts that the museum makes go to `$MUSEUM_WORK/documents-pages/<slug>/pages/`, never to the drive. What arrived by request is work order 09 | 08, 09 |
+| Open-access articles (49) | `source`, kind `article`, on the documents shelf | Only the articles whose licence class may be copied or cited. PMC11531600 and PMC8478944 are left out, with a row in `schema/gaps.json`: their list came from a closed host. The two articles of PLOS ONE are work order 09 | 08, 09 |
+| Wikimedia Commons (20) | `media` | Files from `upload.wikimedia.org`, and the 1,080 lines of `thumb.wikimedia.org` (section 6, point 5). Tied to a record only by a statement: the Commons category or the picture statement of a Wikidata entity that is a record, or the set of the harvest list when that set names one place or monument of the museum (`schema/commons-places.json`). A file of the licence strings that map to no class is not used. Review before any card is made (section 4) | 11, 12 |
 | The Metropolitan Museum of Art (21), Cleveland (22), the Walters (30), the National Gallery of Art (37), Minneapolis (25), Chicago (27), Princeton (26), the Berlin coin cabinet (38) | `object`, `holder`, `media` | Rule 3 decides; of the 625 records of the Met, 75 name Morocco as their country and 457 name no country, so most are decided by rules 3b to 3d or left out. Pictures only where the manifest gives an open class and the picture's host is open: Minneapolis, Chicago and Princeton come without pictures unless work order 09 brings them by an allowed road. One ingest tool for each holder, after the model of the Met | 10 |
 | Old maps: Perry-Castañeda (32), ICGC (33) | `source`, kind `map`, with its picture as `media` | Each map is a source in the Library, under "Maps". The 263 sheets of the Army Map Service are one source with its sheets as plates. A map is not tied to a place by a guess from its file name | 11 |
 | Satellite pictures of ESA (35) | `media` | Tied to a land or a place only when the title of the picture names exactly one of them; else not shown | 11 |
 | The height model and the land cover (46, 47) | the terrain of the atlas and of the locator | `07-maps.md` | 13 |
 | Earthquakes of the USGS (56) | `event`: Agadir 1960, Al Haouz 2023 | Time, place and strength as facts with the USGS as source; the shaking map as `media`. Both pages carry the care notice (kind `disaster`) | 06 |
 | World Bank indicators (57) | facts of `period/morocco-today` | Five series, each with its year and the words "the World Bank's figure for Morocco": total population, the share that lives in towns, life expectancy at birth, adult literacy, income per person. The first and the newest year of each | 06 |
-| The official lists of protected sites and of museums, data.gov.ma (53) | `monument`, kind as the list's type of protection allows; `holder`, kind `museum` | Ten lists by region, about 600 rows: the site, its province, the kind of protection, the year and the number of the official gazette. A row is joined to a monument or place of the museum by its Arabic name inside its province (names folded as `readsAs` does); a row that joins nothing becomes a monument record with the gazette as its source, below the floor until it has a position or a second fact, and a row of the part "Protected sites" on its province's page. The lines are "protected by Morocco's law on monuments", with the year. Every row is a due item of target T1. The 23 museums of the second list become holders with their town | 05 |
+| The official lists of protected sites and of museums, data.gov.ma (53) | facts of a `monument` or `place`; rows of a province's page; `holder`, kind `museum` | Class `odbl`. Ten lists by region, 611 rows with the name of a site: the site, its province, the kind of protection, the year and the number of the official gazette. A row is joined to a monument or place of the museum by its Arabic name inside its province (names folded as `readsAs` does); then through the French names of `modern/data/monument-names-fr.jsonl`, by the Arabic name and the town (the English label of that file is the record's label, the French one a variant). A row that joins nothing is no record: it is a row of the part "Protected sites of this province, from the official list" on its province's page, and a line of `schema/gaps.json` with the reason "no name in Latin letters in a source". The sentence is "Classified by <act> of <date>" or "Listed by <act> of <date>", with the ministry's list as its source, and no other. Every row is a due item of target T1. The 23 museums of the second list become holders with their town | 05 |
 | Sefaria (50) | `work` | One work record with its author, tied by rule 3c; the text is not copied | 06 |
 | Unicode data and the Tifinagh typeface (59, 60) | the typefaces of the site | Done | — |
 
@@ -68,16 +68,21 @@ The tool reads the compact file. Every rule below is a rule of `lib/wd-slice.ts`
 
 - **State**: only a line of `schema/states.json`. The list is completed in work order 03 from the 123 items of
   the must-not-miss list "states and dynasties", each kept only when its seat or its territory lay in the frame
-  of the map for some of its years.
+  of the map for some of its years. A polity on this ground gets a state
+  record; a power abroad is a row of `others` only when a source says that it ruled a part of this ground, with the years and
+  the part. The entity typed as a state gives the record, and its dynasty a group. Western Sahara, the republic that the
+  Polisario Front proclaimed and Morocco's administration there are no state records (`frames.md`, section 5).
 - **Ruler**: a holder of an office over a state of the list (as in the slice). The list of each state is
-  compared with one printed list (Bosworth's *New Islamic Dynasties* where the library has it, else the list of
-  the chronicle that the state's account cites) before the page says that the list is complete.
-- **Person** (not a ruler): born in, died in, buried in or active in a place of the museum; or a holder of an
+  compared with one printed list before the page says that the list is complete. The printed list is S. Lane-Poole,
+  *The Mohammadan Dynasties* (1894). A state that was compared says so with the pages; the others say "This list has not yet been
+  compared with a printed list of rulers." A difference is a question, never a correction to the book (work order 03, rule 12).
+- **Person** (not a ruler): born in, died in, buried in or active in a place of the museum ("active in" is
+  the statement "work location", P937; residence is no tie); or a holder of an
   office of a state of the list; or the author of a work of the museum; or a member of a group of the museum.
   A citizen of Morocco by the statement of citizenship alone, with none of these, is kept only on a
   must-not-miss list. Before two entities are joined as one person, their years and their descriptions must
-  agree. An office outside the years of a life is dropped. A living person is kept only with a public office or
-  a published work, and shows only the facts that the frames allow (frame 7).
+  agree. An office outside the years of a life is dropped. A living person is kept only with a public office, a
+  published work, or a record in sport or the arts, and shows only the facts that the frames allow (frame 7).
 - **Monument**: an instance of a kind of the doors or of the kinds of `04-architecture.md` 4b, with a place of
   the museum as its location. No date is needed for a record; the floor decides the page.
 - **Event**: a battle, a treaty, a siege, a revolt, a congress, an earthquake, an election or a dynasty's
@@ -107,15 +112,15 @@ Each line goes to `schema/gaps.json` with its reason, and to the method page as 
 | GeoNames (11); the gazetteer made from it (6) | The host of the files is closed to all robots. Villages come from the census and from Wikidata |
 | The OpenStreetMap extract (12) | The host closes the file to robots. The units of OpenStreetMap were asked from the Overpass API (D64) |
 | The American Numismatic Society (24), the Smithsonian (29), the Wellcome Collection (31), the Penn Museum (28), the Rijksmuseum (23) | Closed hosts, or the host of the pictures is closed (D63). A record without its picture adds little; the holder is named on the method page as not used |
-| NASA pictures (36), Natural Earth (10) | The robots.txt of the host could not be read. A request asks the ground-work session to read it again and to take Natural Earth by an allowed road. Until its answer is in the manifest the locator is drawn from the height model alone |
-| geoBoundaries (13), the list of divisions from GitHub (45), the language data (41), al-Thurayya (9) | Taken through an address of github.com that its robots.txt closes. A request asks the ground-work session to take al-Thurayya again by an allowed road for the medieval routes; until then the routes come from Itiner-e alone. The other three are not needed (the census is the spine) |
+| NASA pictures (36); the six old files of Natural Earth (10) | The robots.txt of the host could not be read. Natural Earth is used from its Git copy (section 6, point 5) |
+| geoBoundaries (13), the list of divisions from GitHub (45), the language data (41), the old archive of al-Thurayya (9) | Taken through an address of github.com that its robots.txt closes. al-Thurayya is used from its Git copy (section 6, point 5). The other three are not needed (the census is the spine) |
 | The layers of the Ancient World Mapping Center (8) | The manifest and the list of the ground work name two different licences; the roads come from Itiner-e |
 | Photographs of DVIDS (34) | Pictures of military exercises; no place in the museum's subjects |
 | Weather of NOAA (48), the travels of the State Department (55), football results (58), the volumes of FRUS (54) | No page type of version 1 shows them. FRUS may be put on the documents shelf later for the years 1942 to 1956 |
 | The catalogue of web sources and the raw answers (61, 62) | Leads, not sources (`docs/work-orders/harvest-leads.md` sorts all 289). Most open ones stand behind a bot check or a refusal. The museum fetches none of them: the few that it needs are requests to the ground-work session (the file of requests names them, the official documents on Western Sahara among them) |
-| Research data of Zenodo, Mendeley and Hugging Face (42 to 44) | On the drive. Decided item by item in work order 09, from the list of the items (`docs/work-orders/harvest-leads.md`, part 3); nothing is fetched |
+| Research data of Zenodo, Mendeley and Hugging Face (42 to 44) | On the drive. Decided item by item in work order 09, rule 12: two are source records, four are links, and 18 are not used; nothing is fetched |
 
-## 4. Who harvests, and how the museum imports (26 December 2026)
+## 6. Who harvests, and how the museum imports (26 December 2026)
 
 The founder's rule (`/Volumes/LaCie/country-museums/HARVEST-STATUS.md`, which binds phase A and phase B): the
 ground-work session finds, downloads and reads (OCR) every source, and keeps `manifests/`, `catalogue/`,
@@ -124,9 +129,9 @@ sizes, graph and search; and the prose and the site.
 
 1. **The museum downloads nothing and reads no book by OCR.** Before a work order names a source it is looked
    for in the manifests, in `catalogue/web-sources.jsonl` and in `scripts/countries/`, and
-   `zsh /Volumes/LaCie/country-museums/harvest-status.sh morocco` shows what runs. A missing source is one line in
-   `/Volumes/LaCie/country-museums/harvest-requests/morocco.md` (what, why, address); the work goes on without
-   it. A single page that is opened only to cite a fact needs no request; its robots.txt is still read first
+   `zsh /Volumes/LaCie/country-museums/harvest-status.sh morocco` shows what runs. A missing source is one message to
+   `ground-work` (what, why, address; the handoff, section 4a); the work goes on without it. A single page that is opened
+   only to cite a fact needs no request; its robots.txt is still read first
    (`tools/cite/fetch-cited.py`).
 2. **No job, queue or script of the ground work is stopped, started again or edited.** The repository's folder
    `scripts/` holds copies that the museum does not run, except `scripts/common.py`, whose guard the museum's own
@@ -135,7 +140,9 @@ sizes, graph and search; and the prose and the site.
    - *One reader.* `liveLines(prefixes)` of `tools/ingest/lib/manifest.ts` (and the same function in Python for
      the tools written in Python) reads every file `manifests/harvest_manifest*.jsonl` of `MUSEUM_RAW` in the
      order of their names, except `harvest_manifest.classified.jsonl` (the ground work's answers arrive in files
-     of their own: `-official`, `-requests`, `-requests-git`, `-requests-wikisource`, `-rivers`). For one `local_path` the last line stands. A line is **live** when it has a `sha256`
+     of their own: `-official`, `-requests`, `-requests-git`, `-requests-wikisource`,
+     `-requests-lists`, `-requests-monuments`, `-requests-books`, `-rivers`). For one `local_path` the last line stands. A
+     line is **live** when it has a `sha256`
      and a size above 0, is not withdrawn (`"withdrawn": true`, `"license_class": "withdrawn"`, or its `local_path` stands in
      `manifests/withdrawn.jsonl`, which holds the 2,050 lines of numismatics.org and the 41 of ids.si.edu while a
      running job still writes the big manifest), and its host is not closed. No tool reads a manifest in another way, and no tool takes a file of the drive that has no
@@ -146,10 +153,17 @@ sizes, graph and search; and the prose and the site.
    - *The plan.* `npm run import:plan` compares the live lines with the lists and prints, for each tool, how
      many lines are new, changed (another `h`), withdrawn or gone since the last import, and unchanged, and
      which tools must run. `npm run import:new` runs those tools in the fixed order of the ingest
-     (`05-ingest.md`) and then every tool after them in that order.
+     (`order` in `schema/imports.json`) and then every tool after them in that order. For a new file that no row of this document
+     names, the plan prints a line "no tool"; the work goes on, and the line goes into the pull request and into
+     `docs/work-orders/QUESTIONS.md`, because a new source is the builder's decision.
+   - *The licence class.* It comes from the licence sentence of the line (`normaliseLicence`). Where the sentence gives no class,
+     the `license_class` of the line stands if it is a class of `schema/licences.json`. Where both give a class and only one
+     forbids copying, that one stands; where both forbid copying, the class of the line. Every difference is printed in the
+     tool's report. "Licence Ouverte" (the open licence of the French state) is `cc-by`, with its own name kept on the record.
+     Official documents of the United Nations are `official-cite`.
    - *A withdrawn line.* The tools build their records from the live lines only, so a record whose only origin
-     was withdrawn is no longer written. Its address then goes to the list of addresses that are gone
-     (`schema/gone.json`, answered with 410 and a plain page), never to a redirect; a record that keeps another
+     was withdrawn is no longer written. Its address then goes to the list `gone` of `schema/former.json`
+     (answered with 410 and a plain page), never to a redirect; a record that keeps another
      origin loses only the facts, names and pictures of the withdrawn line. The check `imports` (it needs no
      drive) fails when a record names a `local_path` that is in no list of `data/_imports/`, and when a list
      holds a path that the repository's own list of withdrawn sources (`schema/closed-sites.json` and the
@@ -172,6 +186,15 @@ sizes, graph and search; and the prose and the site.
      (`schema/documents.json`), and the cards on Western Sahara cite them where they now cite a report. The other
      documents on the list refuse robots; the founder may save them by hand; until then the pages rest on what
      the shelf holds.
+   - Two pages of the mission MINURSO (`harvest_manifest-requests-lists.jsonl`) go on the shelf in work order 09. The list of
+     resolutions names four after 2602 (2021): 2654 (2022), 2703 (2023), 2756 (2024) and 2797 (2025). It is cited for numbers and
+     mandate dates only. The texts of the four need the founder's browser. Nobody states what 2797 says from a secondary source, and
+     nobody writes that nothing was adopted after it.
+   - 471 French names of protected monuments (`harvest_manifest-requests-monuments.jsonl`), for work order 05.
+   - Lane-Poole, *The Mohammedan dynasties*, 1894 (`harvest_manifest-requests-books.jsonl`): the printed list of rulers, for work
+     orders 03 and 08.
+   - The book index is a dated file, `index/books-2026-12-26.sqlite`, and `bookIndex` in `schema/imports.json` names it. The old
+     `index/books.sqlite` is not read. A message of the ground work names a newer file.
      How the three texts are split (work order 09; the files are in `documents/official/wikisource/`, one for each
      resolution): 1514 (XV) is HTML with seven page marks (elements of the class `ws-pagenum`, attribute
      `data-page-index` 1 to 7): `pages/0001.txt` to `0007.txt` by that index; the number in `data-page-number` is
