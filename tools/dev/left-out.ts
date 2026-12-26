@@ -15,7 +15,7 @@ import { writeFileSync } from 'node:fs';
 import { findBlocked } from '../safety/blocked.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import { keepRules, reasonOut } from '../ingest/lib/leftout.ts';
-import { ids, wdEntities, wdLabels } from '../ingest/lib/wd.ts';
+import { ids, wdEntities, wdLabels, type WdLabel } from '../ingest/lib/wd.ts';
 
 const args = process.argv.slice(2);
 const arg = (name: string): string | undefined => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
@@ -23,7 +23,15 @@ const min = Number(arg('--min') ?? 10);
 const outFile = arg('--out');
 const find = arg('--find')?.toLowerCase();
 
-const labels = wdLabels();
+// The names of the types and of the offices: those of the harvest of labels, and until there is one those of the stored
+// entities themselves. An id that the stored copy has no entity of then stands without a name.
+const labels = ((): Map<string, WdLabel> => {
+  try { return wdLabels(); } catch (e) {
+    if (!/no live line for/.test(String(e)) && !/ENOENT/.test(String(e))) throw e;
+    console.log('no harvest of labels: the names of the types come from the stored entities');
+    return new Map([...wdEntities()].map((x) => [x.q, { q: x.q, en: x.en, ar: x.ar, den: x.den }]));
+  }
+})();
 const rules = keepRules(labels);
 const blocked = (text: string): boolean => findBlocked(text).length > 0;
 const recordOf = new Map<string, string>();

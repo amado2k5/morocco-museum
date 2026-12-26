@@ -96,18 +96,25 @@ const LATIN = /^[a-z0-9]+$/;
 /**
  * The skeleton of a word in Latin letters: what stays the same across the ways of writing one Arabic name.
  * "marrakech" and "marrakush" give "mrkc"; "ouarzazate" and "warzazat" give "arst"; "kenitra" and "qunaytira" give "kntr".
+ * The French forms join too: "djebel" and "jebel" (dj is j), "guercif" and "jarsif" (c before e, i or y is s), "tanger" and
+ * "tanja" (the end -er after a g; "Nacer" and "Nasir" keep their r), "essaouira" and "sawira" (the article that is
+ * written into the word and doubles its first letter: es-, er-, en-, et-, ez-, ed-, el-).
  * A word in another script has no skeleton, and neither has a number: "1224" is not another way to write "124".
  */
 export function skeleton(word) {
   if (!LATIN.test(word) || !/[a-z]/.test(word)) return '';
   let s = word
+    .replace(/^e([szrntdl])(?=\1..)/, '').replace(/dj/g, 'j').replace(/ger$/, 'g').replace(/c(?=[eiy])/g, 's')
     .replace(/kh/g, 'x').replace(/sh|ch/g, 'c').replace(/gh/g, 'G').replace(/dh/g, 'd').replace(/th/g, 't').replace(/ph/g, 'f')
     // One letter for jim, qaf and the hard g: "Ksar" and "Qasr", "Kenitra" and "Qunaytira", "Oujda" and "Wagda".
     .replace(/[gjq]/g, 'k').replace(/G/g, 'g').replace(/z/g, 's').replace(/v/g, 'f');
   const first = s[0];
-  s = s.slice(1).replace(/[aeiouyw]/g, '').replace(/h$/, '');
-  s = (/[aeiouyw]/.test(first) ? 'a' : first) + s;
-  return s.replace(/(.)\1+/g, '$1');
+  const body = s.slice(1);
+  const join = (rest) => ((/[aeiouyw]/.test(first) ? 'a' : first) + rest.replace(/h$/, '')).replace(/(.)\1+/g, '$1');
+  const plain = join(body.replace(/[aeiouyw]/g, ''));
+  // Two letters find too much, and "Essaouira" has no more. Such a word keeps its w, which French writes "ou" or "u"
+  // between two vowels, or before one: "Sawira", "Swira" and "Souira" give "swr".
+  return plain.length > 2 ? plain : join(body.replace(/(?:ou|u)(?=[aeiy])/g, 'w').replace(/w+/g, 'W').replace(/[aeiouy]/g, '').toLowerCase());
 }
 
 /** The skeletons of a cut name that are long enough to look up. A name of short words only ("Mit Abu El Kom") has one: that of its words as one. */

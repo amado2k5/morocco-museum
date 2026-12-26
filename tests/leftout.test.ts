@@ -65,6 +65,10 @@ test('no English label, a thin kind, a person with no article, the caution and t
   // A person needs an article or an office.
   assert.equal(why(entity('Q90000001', { sl: {} })), 'another reason: skip: person with no article and no office');
   assert.equal(why(entity('Q90000001', { sl: {}, c: { P39: ['Q90000030'] } })), 'kept');
+  // An article in French counts like one in English or in Arabic; one in another language does not.
+  assert.equal(why(entity('Q90000001', { sl: { fr: 'Un nom' } })), 'kept');
+  assert.equal(why(entity('Q90000003', { sl: { fr: 'Un nom' } })), 'kept');
+  assert.equal(why(entity('Q90000001', { sl: { commons: 'Category:A name' } })), 'another reason: skip: person with no article and no office');
   // The museum's own caution, and the list that relaxes it.
   assert.equal(why(entity('Q90000001', { den: 'convicted of fraud' })), 'another reason: skip: caution (the description of a person)');
   assert.equal(why(entity('Q90000001', { c: { P106: ['Q90000010'] } })), 'another reason: skip: caution (the description of a person)');
@@ -121,4 +125,19 @@ test('"archaeological site" gives way to the type that says what stands there', 
   const r = rules({ classify, thin: new Set(['tomb']) });
   assert.equal(verdict(e('Q839954', 'Q381885'), r).keep, true);
   assert.equal(verdict(e('Q381885'), r).keep, false);
+});
+
+test('the frequent types of the country have a row: a school and a public institution are left out with a reason, and a place gives way to the type that says more', () => {
+  const file = typesFile();
+  const e = (q: string, ...types: string[]) => ({ q, en: 'A name', sl: {}, nsl: 1, c: { P31: types } }) as WdEntity;
+  for (const q of ['Q123945716', 'Q121614922']) {
+    assert.equal(classify(e('Q90000100', q)), 'skip');
+    assert.ok(file.skip.find((row) => row[0] === q)![2]!.length > 20, q);
+  }
+  for (const [q, kind] of [['Q28912853', 'territory'], ['Q28716292', 'territory'], ['Q23925390', 'village'], ['Q1331767', 'mellah']]) assert.deepEqual(classify(e('Q90000100', q!)), { cls: 'place', kind });
+  // A settlement that the source calls a fraction too stays a settlement.
+  assert.deepEqual(classify(e('Q90000100', 'Q28912853', 'Q486972')), { cls: 'place', kind: 'settlement' });
+  // Two institutions that are more than that keep their class by name.
+  assert.deepEqual(classify(e('Q378014', 'Q3918', 'Q121614922')), { cls: 'group', kind: 'university' });
+  assert.deepEqual(classify(e('Q2901478', 'Q7075', 'Q121614922')), { cls: 'holder', kind: 'library' });
 });

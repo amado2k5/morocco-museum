@@ -9,6 +9,7 @@ speaks of another event, or uses the word in another sense. A person or a review
     uv run python tools/cite/hard-facts.py                 every text of content/en
     uv run python tools/cite/hard-facts.py event state     only these classes
     uv run python tools/cite/hard-facts.py content/en/person/apion.md   only these files
+    uv run python tools/cite/hard-facts.py content/en/land/rif.views.json   only the cards of one page
     uv run python tools/cite/hard-facts.py --kind slavery  only one kind of hard fact
     uv run python tools/cite/hard-facts.py --deep person   finer kinds, more words, a wider passage and the next page
     uv run python tools/cite/hard-facts.py --deep --web <folder> person   the cited web pages too, as tools/cite/fetch-cited.py saved them
@@ -17,11 +18,15 @@ The first form stays silent when the text speaks of any killing at all. A text t
 still leave out the people whom he murdered, so --deep asks for each kind by itself: torture, captives, massacre,
 murder, execution, violence against women. Use it before a review of new texts.
 
+A file of perspectives (<slug>.views.json) stands beside the account of its page and is read with its class. Each card is a
+text of its own: the reader of a card sees all its views together, and may not have read the account.
+
 It writes nothing. Python standard library only.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sqlite3
 import sys
@@ -31,7 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import citelib  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
-CLASSES = ['event', 'group', 'monument', 'period', 'person', 'place', 'state', 'story', 'topic', 'work']
+CLASSES = ['door', 'event', 'group', 'land', 'monument', 'period', 'person', 'place', 'state', 'story', 'topic', 'work']
 
 # For each kind: what the page says, and what the text would say if it told of it.
 # "The execution of the work", "a cruciform hall" and the slave of a god in an Arabic name are not meant.
@@ -95,6 +100,27 @@ DEEP_BEFORE, DEEP_AFTER = 900, 1100
 WEB_HEAD = 12000
 
 
+def texts_of(name: str) -> list[Path]:
+    """The accounts and the files of perspectives of a class, or the one file that is named."""
+    if name.endswith(('.md', '.views.json')):
+        return [ROOT / name] if (ROOT / name).is_file() else []
+    folder = ROOT / 'content' / 'en' / name
+    return sorted([*folder.glob('*.md'), *folder.glob('*.views.json')])
+
+
+def parts_of(file: Path) -> list[tuple[str, str]]:
+    """The parts of a file that are judged by themselves, each with its name: an account whole, a story by its
+    chapters, a file of perspectives by its cards."""
+    source = file.read_text(encoding='utf-8')
+    if file.name.endswith('.views.json'):
+        return [(f'card {card["id"]}', '\n\n'.join([card.get('matter', ''), *(f'{v.get("label", "")}. {v.get("says", "")}' for v in card['views'])]))
+                for card in json.loads(source)['cards']]
+    body = source.split('---', 2)[2]
+    if file.parent.name == 'story':
+        return [(part.splitlines()[0][:40], part) for part in re.split(r'\n## ', body)]
+    return [('', body)]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description='List texts that are silent about a hard fact while their page speaks of it.')
     ap.add_argument('classes', nargs='*', help='classes of content/en, or files (default: all classes but objects)')
@@ -107,9 +133,10 @@ def main() -> int:
         ap.error(f'no saved page in {args.web}: run tools/cite/fetch-cited.py first')
     texts: list[Path] = []
     for name in args.classes or CLASSES:
-        files = [ROOT / name] if name.endswith('.md') else sorted((ROOT / 'content' / 'en' / name).glob('*.md'))
-        # A name that leads to no text must stop the tool: "0 passages" would look like a clean list.
-        if not files or not files[0].is_file():
+        files = texts_of(name)
+        # A name that leads to no text must stop the tool: "0 passages" would look like a clean list. A class of the
+        # list above that has no text yet is only passed by.
+        if not files and args.classes:
             ap.error(f'no text at {name}: give a class of content/en or a path such as content/en/person/apion.md')
         texts += files
     table = DEEP if args.deep else KINDS
@@ -153,8 +180,7 @@ def main() -> int:
     found = 0
     for file in texts:
         cls = file.parent.name
-        body = file.read_text(encoding='utf-8').split('---', 2)[2]
-        for part in re.split(r'\n## ', body) if cls == 'story' else [body]:
+        for title, part in parts_of(file):
             said = CITE.sub('', part)
             open_kinds = [kind for kind in kinds if not table[kind][1].search(said)]
             for slug, loc, hint in CITE.findall(part) if open_kinds else []:
@@ -174,7 +200,7 @@ def main() -> int:
                         continue
                     open_kinds.remove(kind)
                     found += 1
-                    where = f'{cls}/{file.stem}' + (f' # {part.splitlines()[0][:40]}' if cls == 'story' else '')
+                    where = f'{cls}/{file.name.split(".")[0]}' + (f' # {title}' if title else '')
                     print(f'{kind:<11} {where} [{slug}{loc}] …{near[max(0, m.start() - 110): m.end() + 120]}…')
     print(f'{found} passages to read beside their texts; {len(texts)} texts read')
     return 0

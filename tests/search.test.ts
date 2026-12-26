@@ -74,6 +74,21 @@ test('the skeleton is the same for the ways of writing one Arabic name in Latin 
   assert.equal(scoreLoose(cut('Qena'), cut('kina')), 0);
 });
 
+// The four French forms (order 20, rule 9), one test each. Before 26 December 2026 none of these pairs joined.
+const joins = (...pairs: [string, string][]) => { for (const [a, b] of pairs) { assert.equal(skeleton(a), skeleton(b), `${a} and ${b}`); assert.ok(skeletonsOf(a).some((k) => skeletonsOf(b).includes(k)), `${a} finds ${b}`); } };
+test('French forms: dj is j', () => joins(['djebel', 'jebel'], ['djerada', 'jerada'], ['oudjda', 'oujda']));
+test('French forms: the soft c is s', () => joins(['guercif', 'jarsif'], ['nacer', 'nasir']));
+test('French forms: the end -er after a g', () => {
+  joins(['tanger', 'tanja']);
+  // Any other -er keeps its r: it is a letter of the name.
+  assert.notEqual(skeleton('kader'), skeleton('kada'));
+});
+test('French forms: the article that is written into the word', () => {
+  joins(['essaouira', 'sawira'], ['essaouira', 'suwayra'], ['errachidia', 'rachidia'], ['ennador', 'nador']);
+  assert.notEqual(skeleton('essaouira'), skeleton('sour'));
+  assert.notEqual(skeleton('sawira'), skeleton('sour'));
+});
+
 test('the file of a key follows the split prefixes; a file name is plain ASCII', () => {
   const split = new Set(['ka', 'kaf', 'kafr']);
   assert.equal(shardOf('zagazig', split), 'za');
