@@ -144,8 +144,18 @@ export type CommonsLicence = { cls: string; copy: boolean; name: string; why?: s
  * file that Commons holds by the law of one country is copied.
  */
 /** A ground of the public domain that is the law of one country other than the United States. */
-// The list names every country whose law alone is no ground for a copy. No country may be taken out of it.
-const LOCAL_PD = /^PD[- ](?:Egypt|France|Israel|Syria|Lebanon|Palestine|Jordan|Iraq|Saudi Arabia|Tunisia|Algeria|Morocco|Iran|Turkey|Ottoman|Sudan|Libya|China|India|Japan|Russia|Italy|Germany|Sweden|New Zealand|Australia|Canada)\b/i; // residue-ok: see the line above; the name is a ground of Commons
+// Every country and territory of the world counts, by the table of regions of the platform, so nobody has to name one. The law
+// of the United States is the one that the museum asks for, there and in its territories.
+const US = new Set(['US', 'AS', 'GU', 'MP', 'PR', 'UM', 'VI']);
+/** Names that Commons writes in another way than the table of regions, and states that are no more. */
+const ALSO = ['Turkey', 'Palestine', 'Ottoman', 'Syria', 'Czech Republic', 'Czechoslovakia', 'Yugoslavia', 'Soviet', 'USSR', 'UK', 'Burma', 'Hong Kong', 'Macau', 'Ivory Coast', 'Congo', 'Korea', 'Swaziland', 'Macedonia'];
+function regions(): string[] {
+  const names = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
+  const az = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+  // The table writes a curly apostrophe, Commons a straight one.
+  return az.flatMap((a) => az.map((b) => a + b)).filter((c) => !US.has(c) && c !== 'ZZ').flatMap((c) => { const n = names.of(c); return n ? [n, n.replaceAll('’', "'")] : []; });
+}
+const LOCAL_PD = new RegExp(`^PD[- ](?:${[...new Set([...regions(), ...ALSO])].map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![\\p{L}\\d])`, 'iu');
 /** The ground of the law of the museum's own country. Its class is `morocco-pd` in schema/licences.json. */
 const HOME = country().name;
 const HOME_PD = new RegExp(`^PD[- ]${HOME}`, 'i');
@@ -154,7 +164,7 @@ const LONG_DEAD = /^Author died more than (?:[7-9]\d|\d{3,}) years ago\b/i;
 
 export function commonsLicence(s: Sidecar, elsewhere?: string): CommonsLicence {
   const name = plain(s.license);
-  if (NO_KNOWN.test(name)) return { cls: 'no-known-restrictions', copy: true, name: 'No known copyright restrictions' };
+  if (NO_KNOWN.test(name)) return { cls: 'no-known-restrictions', copy: false, name: 'No known copyright restrictions', why: 'the holder knows of no copyright and does not say that there is none ("no known copyright restrictions"): a person decides on each file' };
   const lic = normaliseLicence(s.license);
   if (!lic.copy) return { cls: lic.cls, copy: false, name, why: `the licence "${name}" does not allow copying` };
   if ((lic.cls === 'cc-by' || lic.cls === 'cc-by-sa') && !lic.version && !lic.name) {

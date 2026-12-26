@@ -67,8 +67,10 @@ const EXPLICIT = /\bhuman (?:remains?|bones?|skulls?|skeletons?|hair|teeth|tooth
 const HAIR_WORK = /\bwigs?\b|\bhair ?pieces?\b|\bhair extensions?\b|\bextensions? of hair\b|\bfalse (?:hair|beards?)\b|\bhair ?nets?\b/;
 const HAIR_WORDS = /\b(?:human )?hair\b(?: \((?:probably|possibly) human\))?/g;
 const ANIMAL_REMAINS = new RegExp(`\\banimal remains\\b|\\bsacred animal\\b|\\banimal mumm|\\b${ANIMAL}s? bones?\\b`);
+// The word for a people or a country before the remains: by its ending ("Peruvian", "Maltese", "Yemeni"), and those with another one.
+const PEOPLE = '[a-z]{2,}an|[a-z]{3,}(?:ish|ese|itic|[nq]i)|amazigh|arab|aztec|berber|coptic|french|greek|guanche|inca|islamic|maya|punic|tuareg'; // residue-ok: a people whose name stands before the remains in titles of museums
 // A title that names the remains first, or says that the object holds them.
-const TITLE_LEAD = /^\s*(?:(?:the|an?|egyptian|partial|unwrapped|wrapped|naturally|contracted|upper|lower|part of an?) ){0,3}(?:(?:head|hands?|foot|feet|arms?|legs?|body|face|skull|remains) of (?:an? |the )?(?:[a-z]+ )?)?(?:human )?(?:mumm(?:y|ies)|mummified|skulls?|skeletons?|embalmed)\b/; // residue-ok: a word that stands before the remains in titles of museums; the rule must find them as before
+const TITLE_LEAD = new RegExp(`^\\s*(?:(?:the|an?|${PEOPLE}|partial|unwrapped|wrapped|naturally|contracted|upper|lower|part of an?) ){0,3}(?:(?:head|hands?|foot|feet|arms?|legs?|body|face|skull|remains) of (?:an? |the )?(?:[a-z]+ )?)?(?:human )?(?:mumm(?:y|ies)|mummified|skulls?|skeletons?|embalmed)\\b`);
 const TITLE_HOLDS = /\b(?:and|with|containing|contains|including|holding|enclosing)\s+(?:the |an? |its |his |her |their )?(?:[a-z]+ ){0,2}?(?:mumm(?:y|ies)|mummified (?:bod|remains|human|man|woman|child)|skeletons?|skulls?)\b/;
 
 function strip(text: string): string {
