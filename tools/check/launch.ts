@@ -16,7 +16,7 @@ import { minNodesFor, WORKFLOW, workflowMinNodes } from '../graph/min-nodes.ts';
 import { projectData } from '../graph/project.ts';
 import { ruleYears } from '../../site/lib/calendar.ts';
 import { accountFloor, coverageOf, reached, shares, sparse, type Share } from '../../site/lib/coverage.ts';
-import { load } from '../../site/lib/store.ts';
+import { load, type R } from '../../site/lib/store.ts';
 import { loadStories } from '../../site/lib/story.ts';
 import { arabicGroups, arabicSortKey, FIRST_WORDS, GROUP_FROM } from '../../site/templates/arabic.ts';
 import { arabicName, hasThumb } from '../../site/templates/parts.ts';
@@ -176,7 +176,7 @@ export const DOOR_EXAMPLES = 3;
  * academic study. The field that says it is `kind` of the source record that the person's `src` names.
  */
 export const LIVING_SOURCES = { official: ['document', 'official-journal', 'treaty-collection'], study: ['book', 'journal', 'article', 'thesis', 'encyclopedia'] };
-const RESOLUTIONS_LIST = 'content/en/story/western-sahara-perspectives.md';
+export const STANDING = 'schema/standing.json';
 
 /** What each part of the museum has, for point 10. */
 export interface Filled {
@@ -184,9 +184,9 @@ export interface Filled {
   shares: Share[];
   chapters: { label: string; id: string; has: number; floor: number }[];
   doors: { label: string; pictures: number }[];
-  /** Library records with a scan, and those whose title page nobody has looked at. */
+  /** The volumes of the scans of the library, and those whose title page nobody has looked at. */
   scans: number; unseen: string[];
-  /** The resolutions that the note of the story names and the shelf of documents lacks. */
+  /** What the list of the resolutions (schema/standing.json) lacks, in sentences. */
   resolutions: string[];
   /** People without a date of death, and those of them without a source that frame 7 asks for. */
   open: number; bare: string[];
@@ -195,24 +195,64 @@ export interface Filled {
   nodes: number; floor: number;
 }
 
-/** The numbers of the resolutions that the note to verify names as adopted after the last one of the shelf, and the shelf lacks. */
-export function missingResolutions(note: string, shelf: { type?: string; symbol?: string | null }[]): string[] {
-  const said = /<!--\s*verify-at-launch:[^>]*?list of resolutions names ([\d, and]+?) after it/.exec(note)?.[1] ?? '';
-  const there = new Set(shelf.filter((d) => d.type === 'resolution').map((d) => /^S\/RES\/(\d+)/.exec(d.symbol ?? '')?.[1]));
-  return [...said.matchAll(/\d+/g)].map((m) => m[0]).filter((n) => !there.has(n));
+/** The rows of schema/standing.json: the resolutions of the Security Council on Western Sahara that the museum knows of. */
+export type Resolution = { number: number; year: number; date: string | null; url: string | null; on_shelf: boolean };
+export type Standing = { as_of?: string; list?: string; listed?: Resolution[] };
+type Shelf = { type?: string; symbol?: string | null }[];
+/** How old the reading of the list may be on the day of the launch. */
+export const LIST_DAYS = 90;
+
+/** The resolutions of the shelf of documents, by their numbers. */
+export const shelfNumbers = (shelf: Shelf): Set<number> =>
+  new Set(shelf.filter((d) => d.type === 'resolution').map((d) => Number(/^S\/RES\/(\d+)/.exec(d.symbol ?? '')?.[1])).filter((n) => n > 0));
+
+/**
+ * What the list of the resolutions lacks for a launch, in sentences: the list itself, a reading of the last 90 days, and
+ * each resolution that the shelf of documents does not have. No list, or an empty one, is a point and never "nothing is missing".
+ */
+export function resolutionPoints(standing: Standing | undefined, shelf: Shelf, today: string): string[] {
+  if (!standing?.listed?.length) return ['there is no list of the resolutions of the Security Council on Western Sahara'];
+  const out: string[] = [];
+  const age = (Date.parse(today) - Date.parse(standing.as_of ?? '')) / 86_400_000;
+  if (!(age >= 0 && age <= LIST_DAYS)) out.push(`the list of the resolutions was read on ${standing.as_of ?? 'no day'}; a launch asks for a reading of the last ${LIST_DAYS} days`);
+  const there = shelfNumbers(shelf);
+  const lacks = standing.listed.filter((r) => !r.on_shelf || !there.has(r.number)).map((r) => r.number);
+  if (lacks.length) out.push(`the shelf of documents lacks ${lacks.length} of the ${standing.listed.length} resolutions of the Security Council on Western Sahara that the list names: ${lacks.join(', ')}`);
+  return out;
 }
+
+/** A row of `seen` in schema/library-books.json: the record, the volume, the day, and what the title page says. */
+export type Seen = [record: string, volume: string | number, day: string, says: string];
+/** The volumes of the scans that no row of `seen` covers, as "source/x, volume 2". A row without a day or without words covers nothing. */
+export function unseenScans(scans: Pick<R, 'id' | 'x'>[], rows: unknown[][]): { all: number; unseen: string[] } {
+  const looked = new Set(rows.filter((r) => /^\d{4}-\d\d-\d\d$/.test(String(r[2] ?? '')) && typeof r[3] === 'string' && /\p{L}/u.test(r[3])).map((r) => `${r[0]}|${r[1]}`));
+  const all = scans.flatMap((r) => {
+    const vols = ((r.x?.vols as { v: string }[] | undefined) ?? []).map((v) => String(v.v));
+    return (vols.length ? vols : ['1']).map((v) => ({ key: `${r.id}|${v}`, name: vols.length > 1 ? `${r.id}, volume ${v}` : r.id }));
+  });
+  return { all: all.length, unseen: all.filter((x) => !looked.has(x.key)).map((x) => x.name) };
+}
+
+/** The people without a date of death, and those of them without a source that is an official text or an academic study. */
+export function barePeople(people: Pick<R, 'id' | 'end' | 'src'>[], kindOf: (source: string) => string): { open: number; bare: string[] } {
+  const right = new Set([...LIVING_SOURCES.official, ...LIVING_SOURCES.study]);
+  const open = people.filter((r) => !r.end);
+  return { open: open.length, bare: open.filter((r) => !r.src.some((s) => right.has(kindOf(s.id)))).map((r) => r.id).sort() };
+}
+
+/** Each door with the number of its records that have a picture that the museum may show. */
+export const doorPictures = (doors: { id: string; label: string }[], inDoor: ReadonlyMap<string, R[]>, pictured: (r: R) => boolean): Filled['doors'] =>
+  doors.map((d) => ({ label: d.label, pictures: (inDoor.get(d.id) ?? []).filter(pictured).length }));
 
 let filledOnce: Filled | undefined;
 export function filledToday(): Filled {
   if (filledOnce) return filledOnce;
   const store = load();
   const all = coverageOf(store).chapters;
-  const kindOf = (id: string) => store.byId.get(id)?.kind ?? '';
-  const right = new Set([...LIVING_SOURCES.official, ...LIVING_SOURCES.study]);
-  const open = (store.byClass.get('person') ?? []).filter((r) => !r.end);
-  // The scans of the library: the records that the tool of the library made, each with its items of an archive.
-  const scans = (store.byClass.get('source') ?? []).filter((r) => r.prov.by === 'ingest/library').map((r) => r.id).sort();
-  const seen = new Set((json('schema/library-books.json').seen as [string, ...unknown[]][]).map((x) => x[0]));
+  // The scans of the library: the records that the tool of the library made, each with its volumes.
+  const scans = (store.byClass.get('source') ?? []).filter((r) => r.prov.by === 'ingest/library').sort((a, b) => (a.id < b.id ? -1 : 1));
+  const looked = unseenScans(scans, json('schema/library-books.json').seen as unknown[][]);
+  const people = barePeople(store.byClass.get('person') ?? [], (id) => store.byId.get(id)?.kind ?? '');
   const named = (store.byClass.get('place') ?? []).filter((p) => p.names?.some((n) => n.lang === 'ar'));
   const lists = new Set(arabicGroups(named).words.map((w) => w.slug));
   const firsts = new Map<string, number>();
@@ -220,10 +260,10 @@ export function filledToday(): Filled {
   filledOnce = {
     shares: shares(store),
     chapters: store.chapters.map((c) => ({ label: c.label, id: c.id, has: all[c.id]!.accounts, floor: accountFloor(store.chapters, c.id) })).filter((c) => c.has < c.floor && !sparse(c.id)),
-    doors: store.doors.map((d) => ({ label: d.label, pictures: (store.inDoor.get(d.id) ?? []).filter((r) => hasThumb(store, r)).length })),
-    scans: scans.length, unseen: scans.filter((id) => !seen.has(id)),
-    resolutions: missingResolutions(readFileSync(join(ROOT, RESOLUTIONS_LIST), 'utf8'), json('schema/documents.json').documents),
-    open: open.length, bare: open.filter((r) => !r.src.some((s) => right.has(kindOf(s.id)))).map((r) => r.id).sort(),
+    doors: doorPictures(store.doors, store.inDoor, (r) => hasThumb(store, r)),
+    scans: looked.all, unseen: looked.unseen,
+    resolutions: resolutionPoints(existsSync(join(ROOT, STANDING)) ? json(STANDING).resolutions as Standing : undefined, json('schema/documents.json').documents as Shelf, new Date().toISOString().slice(0, 10)),
+    ...people,
     words: FIRST_WORDS.map(([word, slug]) => ({ slug, places: firsts.get(arabicSortKey(word)) ?? 0, list: lists.has(slug) })),
     nodes: projectData().nodes.length, floor: workflowMinNodes(),
   };
@@ -240,8 +280,8 @@ export function filledPoints(f: Filled): Problem[] {
   }
   for (const c of f.chapters) say('content/en/', `the chapter "${c.label}" has ${c.has} record${c.has === 1 ? '' : 's'} with an account; its floor is ${c.floor} (T5), and schema/gaps.json has no row for ${c.id}`);
   for (const d of f.doors) if (d.pictures < DOOR_EXAMPLES) say('data/', `the door "${d.label}" has ${d.pictures} example(s) with a picture; the floor is ${DOOR_EXAMPLES}`);
-  if (f.unseen.length) say('schema/library-books.json', `the title page of ${f.unseen.length} of ${f.scans} scans of the library was not looked at (no row in "seen"): ${first(f.unseen)}`);
-  if (f.resolutions.length) say('schema/documents.json', `the shelf of documents lacks ${f.resolutions.length} resolution(s) of the Security Council on Western Sahara: ${f.resolutions.join(', ')}`);
+  if (f.unseen.length) say('schema/library-books.json', `the title page of ${f.unseen.length} of ${f.scans} scans of the library was not looked at (no row in "seen" with its record, its volume, a day and what the page says): ${first(f.unseen)}`);
+  for (const lack of f.resolutions) say(STANDING, lack);
   if (f.bare.length) say('data/person/', `${f.bare.length} of ${f.open} people without a date of death have no source that is an official text or an academic study (frame 7; the kind of the records in "src"): ${first(f.bare)}`);
   for (const w of f.words) if (w.places >= GROUP_FROM && !w.list) say('data/place/', `the list of places by Arabic name has no list of its own for the ${w.places} places whose name begins with "${w.slug}"`);
   return out;
