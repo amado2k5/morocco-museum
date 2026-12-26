@@ -588,3 +588,21 @@ fetch. So `scripts/common.py` decides, before each request and each redirect:
 
 A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
 No script has a road of its own around the guard, and no harvest list names a closed host.
+
+
+**D70 · An official document is a source with pages: the documents shelf.**
+(The numbers D67 to D69 are left free on this branch.) The accounts of the present time name the positions of
+parties and the record of international bodies. Such a sentence must be cited to the document itself, and not to a
+newspaper or an encyclopedia that speaks of it. The citation must be checked like a page of a book. So:
+
+1. `schema/documents.json` lists the documents. Each is a record `source/<slug>` of the kind `document`.
+2. The files and the text of their pages stay on the harvest drive. An index of their own has the tables of the
+   library index, so one checker reads both. The rules of D65 hold without a change.
+3. The class `official-cite` lets the museum cite a document and quote one short phrase under the name of its author.
+   The museum mirrors nothing: the link of a citation leads to the site of the publisher.
+4. A document says what its author says. Where parties disagree, the account names the party or the body with the
+   sentence, and the checker cannot judge that.
+
+Set aside: a citation of the web address alone, which nobody can check when the page changes; and the documents in the
+index of the library, which is built from the harvest of the books and would have to be built again for each report.
+To reverse it: take out the list, the records and the class, and cite no document by its page.

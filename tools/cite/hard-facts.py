@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import re
+import sqlite3
 import sys
 from pathlib import Path
 
@@ -116,7 +117,17 @@ def main() -> int:
     if args.kind and args.kind not in table:
         ap.error(f'--kind {args.kind} is no kind of --deep: {", ".join(table)}')
     kinds = [args.kind] if args.kind else list(table)
-    sources, db = citelib.load_sources(), citelib.open_index(args.index)
+    sources = citelib.load_sources()
+    # The library index is always opened; the index of the documents shelf only when a text cites a document.
+    library = citelib.open_index(args.index)
+    shelves: dict[Path, sqlite3.Connection] = {citelib.index_of({}, args.index): library}
+
+    def index_for(source: dict) -> sqlite3.Connection:
+        path = citelib.index_of(source, args.index)
+        if path not in shelves:
+            shelves[path] = citelib.open_index(path)
+        return shelves[path]
+
     pages: dict[tuple[str, str], str] = {}
 
     def following(loc: str) -> str:
@@ -133,7 +144,7 @@ def main() -> int:
             vols = sources.get(f'source/{slug}', {}).get('vols', [])
             vol = next((v for v in vols if volume and v['v'] == volume.group(1)), None) if volume else (vols[0] if len(vols) == 1 else None)
             if number and vol and vol.get('f'):
-                row = db.execute('select p.text from pages p join volumes v on v.vol_id = p.vol_id where v.folder = ? and p.page = ?',
+                row = index_for(sources[f'source/{slug}']).execute('select p.text from pages p join volumes v on v.vol_id = p.vol_id where v.folder = ? and p.page = ?',
                                  (vol['f'], int(number.group(1)))).fetchone()
                 text = re.sub(r'\s+', ' ', row[0] or '') if row else ''
             pages[slug, loc] = text
