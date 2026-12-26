@@ -1,4 +1,4 @@
-// The floor of a page (target T6; docs/engineering/18-page-types.md, section 2; decision D77). One function says
+// The floor of a page (target T6; decisions D72 and D77). One function says
 // whether a record has a page. The generator asks it (store.ts gives each record without a page the address of its
 // parent), and so do the graph, the coverage and the check `floor`: nobody decides it a second time.
 //
