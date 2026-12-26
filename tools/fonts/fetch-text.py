@@ -25,8 +25,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.append(str(ROOT / "scripts"))
-import common  # noqa: E402  (the guard of the harvest: scripts/common.py)
+sys.path.append(str(ROOT / "tools" / "lib"))
+import guard  # noqa: E402
 
 DEST = ROOT / "site" / "fonts" / "src"
 USER_AGENT = "islam.museum research (https://islam.museum)"
@@ -64,7 +64,7 @@ def main() -> int:
         url = f"https://raw.githubusercontent.com/{REPO}/{COMMIT}/{urllib.parse.quote(path)}"
         req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
         try:
-            with common.open_url(req, timeout=120) as res:
+            with guard.open_url(req, timeout=120) as res:
                 data = res.read()
         except PermissionError as e:
             print(f"REFUSED {name}: {e}", file=sys.stderr)

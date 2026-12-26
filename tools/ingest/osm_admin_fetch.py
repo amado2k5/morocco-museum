@@ -19,8 +19,8 @@ An answer that the server broke off (it says so in `remark`) is not kept.
 import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
-import common  # the name that the harvest sends, and the guard that every request passes
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+import guard  # the name that the harvest sends, and the guard that every request passes
 
 WORK = os.environ.get("MUSEUM_WORK", "/Volumes/morocco-build/work")
 URL = "https://overpass-api.de/api/interpreter"
@@ -53,12 +53,12 @@ def problem(body):
 
 
 def ask():
-    request = urllib.request.Request(URL, data=urllib.parse.urlencode({"data": QUERY}).encode(), headers={"User-Agent": common.UA})
+    request = urllib.request.Request(URL, data=urllib.parse.urlencode({"data": QUERY}).encode(), headers={"User-Agent": guard.UA})
     for attempt in range(1, TRIES + 1):
         wait = WAIT * attempt
         try:
             # The guard of the harvest: it refuses a closed host, and lets the row of schema/api-roads.json pass (D69).
-            with common.open_url(request, timeout=240) as r:
+            with guard.open_url(request, timeout=240) as r:
                 body = r.read()
             wrong = problem(body)
             if not wrong:
@@ -99,7 +99,7 @@ def main():
         f.write("\n")
     # The keys of the harvest manifest. The path begins at the work folder, not at the folder of the harvest.
     line = {"source": "openstreetmap", "source_id": "overpass-admin", "local_path": "osm/overpass-admin.json", "root": "MUSEUM_WORK", "source_url": URL,
-            "license": LICENCE, "license_class": common.license_class(LICENCE), "sha256": meta["sha256"], "file_size_bytes": meta["file_size_bytes"],
+            "license": LICENCE, "license_class": "odbl", "sha256": meta["sha256"], "file_size_bytes": meta["file_size_bytes"],
             "timestamp_utc": fetched, "osm_base": meta["osm_base"], "query": QUERY}
     with open(os.path.join(WORK, "pending-manifest.jsonl"), "a", encoding="utf8") as f:
         f.write(json.dumps(line, ensure_ascii=False) + "\n")
