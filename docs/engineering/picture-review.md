@@ -5,21 +5,20 @@ State: 26 December 2026. The rules are in `13-media.md`, section 3. The lists th
 page changes with it. A hidden picture has no record, no file in a pack and no preview card; its object keeps its page
 and its facts, and the page says that the museum holds the picture back, and why. A picture without a line gets no record at all.
 
-## 1. Hidden: the object has its page, the picture is not shown (18)
+## 1. Hidden: the object has its page, the picture is not shown (17)
 
 All are of the Metropolitan Museum of Art (Met). The number is the number of the object there.
 
 | Picture | Page of the object | What it shows | Why it is hidden |
 |---|---|---|---|
-| Met 31753 | `/object/dagger-jambiya-with-sheath-19th-century/` | A curved dagger with a panel of Arabic writing in gold on the blade, and its sheath. | Writing not yet read by a person who reads Arabic. |
-| Met 141591 | `/object/necklace-probably-19th-century/` | A collar of small silver tubes with a fringe of pendants and worn coins. | Writing not yet read by a person who reads Arabic: the worn coins may carry some. |
-| Met 141592 | `/object/necklace-probably-19th-century-2/` | A wire necklace with pendants of stone and metal, small bells and small stamped plates. | Writing not yet read by a person who reads Arabic: the small plates may carry some. |
+| Met 31753 | `/object/dagger-jambiya-with-sheath-19th-century/` | A curved dagger with a panel of Arabic writing in gold on the blade, and its sheath. | For a reader of Arabic: the holder's record does not say what the writing on the blade is. |
+| Met 141592 | `/object/necklace-probably-19th-century-2/` | A wire necklace with pendants of stone and metal, small bells and small stamped plates. | For a reader of Arabic: the small plates may carry writing, the photograph is too small to say, and the holder's record says nothing of it. |
 | Met 408413 | `/object/morocco-from-the-natives-in-costume-series-n16-for-allen-and-ginter/` | A printed card: a bearded man in a white cloak, a yellow coat and red shoes, with a pistol; the name of the cigarette maker. | A printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is. |
 | Met 408469 | `/object/morocco-from-the-natives-in-costume-series-n16-teofani-issue-for-allen/` | A printed card with no words on it: a bearded man in a white cloak, a yellow coat and red shoes, with a pistol. | A printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is. |
 | Met 420411 | `/object/morocco-from-worlds-smokers-series-n33-for-allen-and-ginter-cigarettes/` | A printed card with the word Morocco: a bearded man in a red cap and a yellow cloak, who smokes a long pipe. | A printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is. |
-| Met 423127 | `/object/morocco-2-1-2-dirhem-from-the-series-coins-of-all-nations-n72-variation/` | A printed card: a cartoon of a girl in a thin veil who holds a large coin. | A caricature that demeans a people: shown only inside an account that says what it is; the Arabic writing on the coin is not yet read either. |
-| Met 446880 | `/object/tile-14th-century/` | A tile with large dark letters or parts of letters on white, with leaf ornament. | Writing not yet read by a person who reads Arabic. |
-| Met 453659 | `/object/panel-of-four-calligraphic-tiles/` | Four tiles in a row with one line of large Arabic writing in relief. | Writing not yet read by a person who reads Arabic. |
+| Met 423127 | `/object/morocco-2-1-2-dirhem-from-the-series-coins-of-all-nations-n72-variation/` | A printed card: a cartoon of a girl in a thin veil who holds a large coin. | A caricature that demeans a people: shown only inside an account that says what it is. |
+| Met 446880 | `/object/tile-14th-century/` | A tile with large dark letters or parts of letters on white, with leaf ornament. | For a reader of Arabic: a loose tile whose whole subject is the writing, and the holder's record does not say what it is. |
+| Met 453659 | `/object/panel-of-four-calligraphic-tiles/` | Four tiles in a row with one line of large Arabic writing in relief. | For a reader of Arabic: loose tiles whose whole subject is the writing; the holder's record says that it is Arabic calligraphy and not what it says. |
 | Met 721990 | `/object/moorish-woman-of-tangier-from-types-of-nationalities-n240-issued-by/` | A printed card: the head and shoulders of a woman in a red head cloth with large earrings. | A printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is. |
 | Met 753824 | `/object/sudden-showers-in-march-in-morocco-from-news-of-the-day/` | A French newspaper cartoon of 1860: a man in a turban holds a torn umbrella against a rain of cannon balls, with a caricature of an attendant behind him. | A caricature that demeans a people: shown only inside an account that says what it is. |
 | Met 764830 | `/object/man-morocco/` | A studio photograph of a seated man in a white cloak and a small turban, nineteenth century. | A staged photograph of a person as a type, without a name: shown only inside an account that says what it is. |
@@ -30,12 +29,17 @@ All are of the Metropolitan Museum of Art (Met). The number is the number of the
 | Met 764835 | `/object/woman-tangier-morocco/` | A studio photograph of a veiled woman, nineteenth century, with a line in English by hand below. | A staged photograph of a person as a type, without a name: shown only inside an account that says what it is. |
 | Met 764836 | `/object/woman-tetouan-morocco-1850s-80s/` | A studio photograph of a veiled woman in a wide straw hat, seen from the front, nineteenth century. | A staged photograph of a person as a type, without a name: shown only inside an account that says what it is. |
 
-**What opens them again.** A person who reads Arabic reads the writing: 31753, 141591, 141592, 423127, 446880, 453659.
-An account that says what the picture is stands on its page or around it: 408413, 408469, 420411, 423127, 721990, 753824 and 764830 to
-764836. The card 423127 needs both.
+**What opens them again.** An account that says what the picture is stands on its page or around it: 408413, 408469, 420411,
+423127, 721990, 753824 and 764830 to 764836. The four pictures with writing are in the next part.
 
-**What is not certain.** On 141591 (worn coins) and 141592 (small stamped plates) the photographs of the holder are too
-small to say whether the marks are writing. They wait to be safe.
+**For a reader of Arabic (4).** Writing on a building, on a tile panel in its place or on a coin is shown. A loose object is shown
+when its holder says what the writing is. Of these four the holder does not say it, so a person who reads Arabic looks at them:
+
+- Met 31753, the dagger: the panel in gold on the blade.
+- Met 141592, the necklace with small plates: are the marks on the plates writing? The photograph of the holder is too small to say.
+- Met 446880, one tile, and Met 453659, four tiles in a row: what is written on them?
+
+Met 141591, the collar with worn coins, was opened by this rule on 26 December 2026: any writing there is on coins.
 
 ## 2. Shown behind the notice for human remains (1)
 
