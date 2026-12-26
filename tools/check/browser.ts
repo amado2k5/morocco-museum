@@ -20,6 +20,8 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, firefox, webkit, type Page } from 'playwright';
 import sharp from 'sharp';
+import { longestPlates } from '../../site/lib/plate.ts';
+import { load } from '../../site/lib/store.ts';
 import { ROOT } from './lib.ts';
 
 const option = (name: string): string | undefined => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
@@ -131,8 +133,12 @@ function samplePages(): string[] {
   // Records chosen because they are long, hold much text in mixed scripts, or stand behind a notice. A later set adds
   // its own pages here when it adds the records.
   for (const u of PAGES_TO_KEEP) if (urls.includes(u) && !pages.includes(u)) pages.push(u);
+  // The name plates: the longest English label, the longest Arabic name and the longest Tifinagh name of a place.
+  for (const u of PLATES) if (urls.includes(u) && !pages.includes(u)) pages.push(u);
   return quick ? pages.slice(0, 6) : pages;
 }
+/** The pages whose name plate is measured with a font of the device that is narrower and wider: the three longest, and the page where the fault was found. */
+const PLATES = [...longestPlates(load()), '/place/aarab-sebbah-gheris/'];
 /** Pages of records that the check always looks at, once the museum has them. */
 const PAGES_TO_KEEP: string[] = [
   // Set 3. A state with the museum's own account and its notes; a city with the small map and many records that
@@ -257,9 +263,10 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
  */
 const STILL = 0.1;
 const STILL_ATLAS = 0.05; // the atlas fills late, so it is measured at every size, with a limit of its own
+const STILL_PLATE = 0.05; // a name plate with a stand-in font (decision D74)
 async function lookAtMovement(page: Page, url: string, state = 'a slow network'): Promise<void> {
   const atlas = url.startsWith(ATLAS);
-  const limit = atlas ? STILL_ATLAS : STILL;
+  const limit = atlas ? STILL_ATLAS : PLATES.includes(url) ? STILL_PLATE : STILL;
   for (const [w, hgt] of atlas ? SIZES.map(([, a, b]) => [a, b] as const) : [[390, 844], [1440, 900]] as const) {
     await page.setViewportSize({ width: w, height: hgt });
     await page.goto('about:blank');
@@ -277,21 +284,24 @@ const WATCH = `window.__moves = []; new PerformanceObserver((l) => { for (const 
 
 /**
  * The font of the device differs from machine to machine, so a wrap that depends on it can hide on one and show on another.
- * Here every machine has the same one: until the Arabic web font arrives, late, its letters stand in a copy of the same
- * face, drawn at `scale` per cent of its size. See docs/engineering/lessons/a-wrap-that-depends-on-the-font-moves-the-page.md.
+ * Here every machine has the same one: until the Arabic and the Tifinagh web fonts arrive, late, their letters stand in copies
+ * of the same faces, drawn at `scale` per cent of its size. See docs/engineering/lessons/a-wrap-that-depends-on-the-font-moves-the-page.md.
  */
 const DEVICE_SCALES = [80, 125];
-async function withDeviceArabic(page: Page, scale: number): Promise<void> {
+async function withDeviceFonts(page: Page, scale: number): Promise<void> {
   await page.route('**/assets/site.css', async (route) => {
     const answer = await route.fetch();
     const css = await answer.text();
-    const file = /url\("([^"]*noto-naskh-arabic[^"]*)"\)/.exec(css)?.[1];
-    const stack = /--arabic:\s*"Noto Naskh Arabic"\s*,/;
-    if (!file || !stack.test(css)) throw new Error('the style sheet has no Arabic web font, or no --arabic that begins with it');
-    await route.fulfill({ response: answer, body: `${css.replace(stack, '$&"Device Arabic",')}
-@font-face { font-family: "Device Arabic"; font-weight: 400 700; font-display: block; size-adjust: ${scale}%; src: url("${file}?device") format("woff2"); }` });
+    let body = css;
+    for (const [name, face, token] of [['Arabic', 'noto-naskh-arabic', /--arabic:\s*"Noto Naskh Arabic"\s*,/], ['Tifinagh', 'noto-sans-tifinagh', /--tifinagh:\s*"Noto Sans Tifinagh"\s*,/]] as const) {
+      const file = new RegExp(`url\\("([^"]*${face}[^"]*)"\\)`).exec(css)?.[1];
+      if (!file || !token.test(css)) throw new Error(`the style sheet has no ${name} web font, or no token that begins with it`);
+      body = `${body.replace(token, `$&"Device ${name}",`)}
+@font-face { font-family: "Device ${name}"; font-weight: 400 700; font-display: block; size-adjust: ${scale}%; src: url("${file}?device") format("woff2"); }`;
+    }
+    await route.fulfill({ response: answer, body });
   });
-  await page.route(/noto-naskh-arabic[^?]*$/, async (route) => { await new Promise((done) => setTimeout(done, 600)); await route.continue(); });
+  await page.route(/noto-(?:naskh-arabic|sans-tifinagh)[^?]*$/, async (route) => { await new Promise((done) => setTimeout(done, 600)); await route.continue(); });
 }
 
 /** A show in a classroom: on a screen that people sit in front of, no slide but the last is taller than the screen, and no word is small. */
@@ -554,14 +564,14 @@ try {
       }
       await context.close();
     }));
-    // The indexes of Arabic names and the atlas, once more with a font of the device narrower, and wider, than the web font.
-    const arabic = list.filter((u) => u.startsWith('/land/arabic/') || u.startsWith(ATLAS));
+    // The indexes of Arabic names, the atlas and the name plates, once more with a font of the device narrower, and wider, than the web font.
+    const arabic = list.filter((u) => u.startsWith('/land/arabic/') || u.startsWith(ATLAS) || PLATES.includes(u));
     for (const scale of arabic.length ? DEVICE_SCALES : []) {
       const context = await browser.newContext({ colorScheme: 'dark' });
       const page = await context.newPage();
       await page.addInitScript(WATCH);
-      await withDeviceArabic(page, scale);
-      const state = `an Arabic font of the device at ${scale}%, then the web font`;
+      await withDeviceFonts(page, scale);
+      const state = `fonts of the device for Arabic and Tifinagh at ${scale}%, then the web fonts`;
       for (const url of arabic) await lookAtMovement(page, url, state).catch((e) => { findings.push({ page: url, where: state, message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
       await context.close();
     }

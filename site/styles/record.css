@@ -9,6 +9,19 @@
 .plate { display: grid; justify-items: start; gap: var(--s-1); width: fit-content; max-width: 100%; margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-inline-start: .25rem solid var(--land); }
 .plate-form { font-size: var(--t-2); line-height: 1.5; }
 .plate-form .lg, .plate-line .lg { margin-inline-start: .4em; font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); }
+/* The box of a name has the size of its script, so that 2lh is two lines of that script. */
+.plate-ar { font-size: 1.15em; }
+.plate-tf { font-size: 1.05em; }
+.plate-name > [lang] { font-size: 1em; }
+/* On a phone each name stands on a line of its own and its Latin form below it: whether the two fit side by side depends on
+   the font of the device. A name of many signs (site/lib/plate.ts) keeps room for two lines (decision D74), and a
+   quarter of an em more: a hyphen comes from another font than the letters, and a line of two fonts is a little higher. */
+@media (max-width: 599.98px) {
+  .plate-name, .plate-latin { display: block; }
+  .plate-latin { line-height: 1.3; }
+  .plate-latin .lg { margin-inline-start: 0; }
+  .plate-name.long { min-block-size: 3.25em; min-block-size: calc(2lh + .25em); }
+}
 .plate-note { font: 400 .78rem/1.4 var(--sans); color: var(--text-muted); }
 .plate-line { margin: 0 0 var(--s-3); font-size: var(--t-2); line-height: 1.5; }
 .tie, .door-link { margin: 0 0 var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }

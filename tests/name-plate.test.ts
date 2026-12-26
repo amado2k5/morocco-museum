@@ -5,6 +5,9 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { LONGEST_LINE, longestPlates, plateNames, signs } from '../site/lib/plate.ts';
+import { load } from '../site/lib/store.ts';
+import { recordPage } from '../site/templates/record.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
 /** The declarations of the first rule whose selector is exactly `selector`, comments taken out. */
@@ -36,4 +39,23 @@ test('no later rule puts the forms of a name plate back in one row', () => {
 test('the keys of the letters stand in columns of the page, not in a row that wraps with the font', () => {
   for (const selector of ['.az ul', '.az-words ul']) assert.match(rule('parts.css', selector), /grid-template-columns:\s*repeat\(auto-fill/, selector);
   assert.match(rule('parts.css', '.az ul'), /display:\s*grid/);
+});
+
+test('on a phone each name of a plate has a line of its own, and a long name keeps two (decision D74)', () => {
+  const css = readFileSync(join(ROOT, 'site/styles/record.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const phone = /@media \(max-width: 599\.98px\) \{((?:[^{}]*\{[^{}]*\})*)\s*\}/.exec(css)?.[1] ?? '';
+  assert.match(phone, /\.plate-name, \.plate-latin \{ display: block; \}/);
+  assert.match(phone, /\.plate-name\.long \{[^}]*min-block-size: calc\(2lh/);
+  assert.equal(signs('\u0641\u064e\u0627\u0633'), 3, 'a vowel sign takes no room');
+  const store = load();
+  let long = 0;
+  for (const url of longestPlates(store)) {
+    const r = [...store.byId.values()].find((x) => x.url === url)!;
+    const { ar, tf } = plateNames(r);
+    const plate = /<p class="plate">.*?<\/p>/s.exec(recordPage(store, r).html)![0];
+    const names = [...plate.matchAll(/<span class="plate-name plate-(ar|tf)( long)?">/g)].map((m) => [m[1], Boolean(m[2])]);
+    assert.deepEqual(names, [...(ar ? [['ar', signs(ar.t) > LONGEST_LINE.ar]] : []), ...(tf ? [['tf', signs(tf.t) > LONGEST_LINE.tf]] : [])], 'Arabic first, then Tifinagh, each with its class');
+    long += names.filter(([, l]) => l).length;
+  }
+  assert.ok(long >= 2, 'the longest names are long');
 });
