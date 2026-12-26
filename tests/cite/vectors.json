@@ -159,6 +159,36 @@
   {
    "body": "",
    "error": true
+  },
+  {
+   "body": "a p.1 \"de\"",
+   "error": true
+  },
+  {
+   "body": "a p.1 \"Fez|de la\"",
+   "error": true
+  },
+  {
+   "body": "a p.1 \"12\"",
+   "error": true
+  },
+  {
+   "body": "a p.1 \"ibn|في\"",
+   "error": true
+  },
+  {
+   "body": "a p.1 \"Fez|nov. 1358|citadelle de Fez|El-Arka\"",
+   "want": {
+    "slug": "a",
+    "page": 1,
+    "loc": "p.1",
+    "hint": [
+     "Fez",
+     "nov. 1358",
+     "citadelle de Fez",
+     "El-Arka"
+    ]
+   }
   }
  ],
  "files": [

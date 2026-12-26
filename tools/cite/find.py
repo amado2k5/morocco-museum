@@ -180,8 +180,12 @@ def main() -> int:
             print(f'{shown}. {source["label"]}')
             print(f'   {slug}  {place or "(a text without pages)"}')
             print(f'   {snippet}')
-            leaf = citelib.leaf_address(source, vol, page if paged else None)
-            print(f'   {marker}' + (f'  {leaf}' if leaf else ''))
+            try:
+                leaf = citelib.leaf_address(source, vol, page if paged else None)
+                print(f'   {marker}' + (f'  {leaf}' if leaf else ''))
+            except ValueError:
+                # A leaf that the reader does not show: there is no page to send a reader to, so no marker is offered.
+                print('   (the reader of the Internet Archive does not show this leaf: do not cite it)')
         else:
             title = db.execute('select title from books where book_id = ?', (book_id,)).fetchone()[0]
             print(f'{shown}. {title or book_id}')

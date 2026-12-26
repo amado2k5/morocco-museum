@@ -233,12 +233,34 @@ class WithIndex(unittest.TestCase):
             'status': 'verified', 'terms': ['Hatshepsut', 'Karnak', 'Sed'], 'offset': 0,
             'leaf': 'https://archive.org/details/petriehistory00/page/n2'})
 
-    def test_the_page_before_and_the_page_after(self):
-        entry, _ = self.check(self.OBELISKS + '{cite:petrie-history p.2}')
+    def test_a_page_beside_the_cited_page_does_not_verify(self):
+        # The words are on page 3. A marker that names page 2 or page 4 names the wrong page: the result says
+        # where the words are, and it is not "verified".
+        entry, say = self.check(self.OBELISKS + '{cite:petrie-history p.2}')
         self.assertEqual((entry['status'], entry['offset'], entry['leaf']),
-                         ('verified', 1, 'https://archive.org/details/petriehistory00/page/n2'))
+                         ('neighbour-page', 1, 'https://archive.org/details/petriehistory00/page/n2'))
+        self.assertIn('Read page 3', say)
         entry, _ = self.check(self.OBELISKS + '{cite:petrie-history p.4}')
-        self.assertEqual((entry['status'], entry['offset']), ('verified', -1))
+        self.assertEqual((entry['status'], entry['offset']), ('neighbour-page', -1))
+        self.assertIn('neighbour-page', verify.BAD)
+
+    def test_a_hint_on_a_page_beside_the_cited_page_does_not_verify(self):
+        entry, _ = self.check(self.OBELISKS + '{cite:petrie-history p.4 "obelisks|sixteenth"}')
+        self.assertEqual((entry['status'], entry['offset'], entry['hint']), ('neighbour-page', -1, ['obelisks', 'sixteenth']))
+        # The hint is on the page before and the cited page shows a word of the sentence: still not verified.
+        entry, _ = self.check('Thutmose III and the obelisks. {cite:petrie-history p.4 "obelisks"}')
+        self.assertNotEqual(entry['status'], 'verified')
+
+    def test_a_small_number_alone_verifies_nothing(self):
+        # "54" is on page 4. A number of one or two digits is also a page number or the number of a line.
+        entry, say = self.check('The reign lasted 54 years. {cite:petrie-history p.4}')
+        self.assertEqual((entry['status'], entry['terms']), ('terms-missing', ['54']))
+        self.assertIn('add a hint', say)
+        entry, _ = self.check('The reign lasted 54 years. {cite:petrie-history p.4 "ruled"}')
+        self.assertEqual(entry['status'], 'verified')
+        self.assertTrue(citelib.small_number('54'))
+        self.assertFalse(citelib.small_number('154'))
+        self.assertFalse(citelib.small_number('Sed'))
 
     def test_other_spellings_of_a_name(self):
         entry, _ = self.check('Thutmose III ruled for 54 years. {cite:petrie-history p.4}')
@@ -293,16 +315,54 @@ class WithIndex(unittest.TestCase):
         self.assertEqual(entry, {'s': 'source/wikidata', 'loc': 'Q129234', 'status': 'unverifiable-by-index',
                                  'hash': citelib.sentence_hash('The statue is in New York.')})
 
-    def test_a_hint_decides(self):
+    def test_a_hint_adds_proof_and_does_not_replace_the_terms(self):
+        # The page shows every word of the hint and no term of the sentence: the hint alone does not verify.
         sentence = 'Al-Maqrizi reports that more than forty study circles met in the mosque of Amr. '
-        entry, _ = self.check(sentence + '{cite:khitat-maqrizi v.1 p.7 "جامع عمرو بن العاص|حلقة|الوباء"}')
+        entry, say = self.check(sentence + '{cite:khitat-maqrizi v.1 p.7 "جامع عمرو بن العاص|حلقة|الوباء"}')
         self.assertEqual((entry['status'], entry['hint'], entry['missing']),
-                         ('verified', ['جامع عمرو بن العاص', 'حلقة', 'الوباء'], ['Maqrizi', 'Amr']))
+                         ('terms-missing', ['جامع عمرو بن العاص', 'حلقة', 'الوباء'], ['Maqrizi', 'Amr']))
+        self.assertIn('2 of the terms are needed', say)
         # The item of this volume holds two files, and the record does not name them: no address of a leaf.
         self.assertEqual(entry['leaf'], 'https://archive.org/details/khitat-item')
         entry, _ = self.check(sentence + '{cite:khitat-maqrizi v.1 p.7 "جامع عمرو|الأزهر"}')
         self.assertEqual((entry['status'], entry['hint'], entry['hint_missing']),
                          ('terms-missing', ['جامع عمرو'], ['الأزهر']))
+        # The quota of the terms and every word of the hint on the cited page: verified.
+        queen = 'The queen is led by Hathor into the presence of Atum, and Thoth stands before them. '
+        entry, _ = self.check(queen + '{cite:breasted-records v.2 p.121 "CORONATION|Naville"}')
+        self.assertEqual((entry['status'], entry['hint'], entry['terms']),
+                         ('verified', ['CORONATION', 'Naville'], ['Hathor', 'Atum', 'Thoth']))
+        # The quota of the terms without a word of the hint: not verified.
+        entry, _ = self.check(queen + '{cite:breasted-records v.2 p.121 "CORONATION|Karnak"}')
+        self.assertEqual((entry['status'], entry['hint_missing']), ('terms-missing', ['Karnak']))
+        # A sentence without a name and without a number is judged by its hint.
+        entry, _ = self.check('The walls show scenes of offering. {cite:petrie-history p.3 "scenes|offering"}')
+        self.assertEqual((entry['status'], entry['hint']), ('verified', ['scenes', 'offering']))
+
+    def test_a_hint_of_grammar_words_is_refused(self):
+        for hint in ('de', 'de la', '12', 'et|Fez', 'ibn', 'of the'):
+            marker = citelib.find_markers(f'A sentence. {{cite:petrie-history p.3 "{hint}"}}')[0]
+            self.assertIn('proves nothing', marker.get('error', ''), hint)
+        for hint in ('Fez', 'cour', '540', 'nov. 1358', 'citadelle de Fez', 'El-Arka', 'حلقة'):
+            marker = citelib.find_markers(f'A sentence. {{cite:petrie-history p.3 "{hint}"}}')[0]
+            self.assertNotIn('error', marker, hint)
+
+    def test_a_leaf_that_the_reader_does_not_show_is_refused(self):
+        vol = {'v': '1', 'ia': 'x', 'f': 'egyptology/petrie/petrie', 'n': 5, 'skip': [3]}
+        with self.assertRaises(ValueError):
+            citelib.leaf_address({'vols': [vol]}, vol, 3)
+        self.assertEqual(citelib.leaf_address({'vols': [vol]}, vol, 4), 'https://archive.org/details/x/page/n2')
+        source = {'label': 'A Book', 'authors': frozenset(), 'indexed': True, 'page': None, 'vols': [vol]}
+        marker = citelib.find_markers(self.OBELISKS + '{cite:hidden p.3}')[0]
+        entry, say = verify.verify_marker(marker, {'source/hidden': source}, self.books, self.variants)
+        self.assertEqual(entry['status'], 'page-missing')
+        self.assertIn('does not show', say)
+        self.assertNotIn('leaf', entry)
+        # The words are on the hidden leaf beside the cited page: the result names no address for it.
+        marker = citelib.find_markers(self.OBELISKS + '{cite:hidden p.4}')[0]
+        entry, _ = verify.verify_marker(marker, {'source/hidden': source}, self.books, self.variants)
+        self.assertEqual(entry['status'], 'neighbour-page')
+        self.assertNotIn('leaf', entry)
 
     def test_the_page_of_one_of_several_files(self):
         # The reader opens the file that the address names. Checked in a browser on 24 December 2026: this address

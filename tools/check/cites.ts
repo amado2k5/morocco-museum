@@ -5,7 +5,8 @@
 import { findMarkers } from '../cite/markers.ts';
 import { read, trackedFiles, type Check, type Problem } from './lib.ts';
 
-const BAD = new Set(['page-missing', 'terms-missing', 'source-missing']);
+// neighbour-page: the words are on the page before or after the cited page, so the marker names the wrong page.
+const BAD = new Set(['page-missing', 'terms-missing', 'neighbour-page', 'source-missing']);
 const STATUSES = new Set(['verified', 'unverifiable-by-index', ...BAD]);
 const RUN = 'run `uv run python tools/cite/verify.py` on the Mac';
 
