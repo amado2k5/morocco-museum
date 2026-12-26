@@ -1,6 +1,7 @@
 ---
 by: Claude Fable 5.2
 written: 2026-12-26
+revised: Claude Opus 5.6, 2026-12-26
 care: violence, famine
 ---
 
@@ -28,7 +29,7 @@ Sheean dates his central government at Ajdir to 1921. {cite:vincent-sheean-an-am
 
 Fighting with the French began on 13 April 1925, when partisans of the leader of the Rif attacked the zawiya of a sharif at Amjat. {cite:walter-b-harris-france-spain-and-the-rif p.221 "April the 13th, 1925|Amjat"} Amjat was pillaged and burned. {cite:walter-b-harris-france-spain-and-the-rif p.222 "Amjat was pillaged and burned"} Each side said that the other began. The leader of the Rif held that the French had broken their word when they crossed the river Wergha. {cite:walter-b-harris-france-spain-and-the-rif p.220 "crossing|broken their word"} Marshal Pétain reported that France had been attacked without warning. {cite:walter-b-harris-france-spain-and-the-rif p.244 "unexpectedly attacked|colonial campaigns"} The study for the United States Army says that the French provoked a clash that the leader of the Rif had tried to avoid, and that in the spring of 1925 his forces came within 30 kilometres of [Fez](/place/fez/). It counts more than 400,000 French and Spanish soldiers in the war that followed. {cite:us-army-area-handbook-series p.78 "French provoked|spring of 1925|400,000 French"}
 
-Through the summer of 1925 France and Spain agreed the terms that they would offer. {cite:walter-b-harris-france-spain-and-the-rif p.168 "summer of 1925|Franco-Spanish Conference"} A Spanish landing from the sea, planned for 7 September, began the next morning on Cebadilla beach, west of the bay of Al Hoceima. {cite:walter-b-harris-france-spain-and-the-rif p.177 "September the 7th|landing was begun"} By 14 September about 20,000 men were ashore. {cite:walter-b-harris-france-spain-and-the-rif p.178 "September the 14th|20,000 ashore"}
+All through the summer of 1925 there was talk of peace. France and Spain settled the terms of peace that they would offer to the leader of the Rif at a conference that opened in Madrid on 17 June. {cite:walter-b-harris-france-spain-and-the-rif p.168 "summer of 1925|Franco-Spanish Conference"} A Spanish landing from the sea, planned for 7 September, began the next morning on Cebadilla beach, west of the bay of Al Hoceima. {cite:walter-b-harris-france-spain-and-the-rif p.177 "September the 7th|landing was begun"} By 14 September about 20,000 men were ashore. {cite:walter-b-harris-france-spain-and-the-rif p.178 "September the 14th|20,000 ashore"}
 
 ## Bombs and gas
 
