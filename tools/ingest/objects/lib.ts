@@ -3,9 +3,9 @@
 // shards and the work files.
 //
 // A tool links what it can decide from an identifier of its source (the mint of a coin by its GeoNames id, a state
-// by the address that the source gives to it) and passes the record ids. The reading of a findspot in words
-// (country, region, site, part of a site) is not in the library yet (docs/engineering/05-ingest.md, section 2):
-// until it is, the words of a findspot stay a fact and make no link.
+// by the address that the source gives to it) and passes the record ids. The words of a place (country, region, site)
+// stay a fact; they make an edge only where the tie of the object names a place of the museum (`objectTie` in
+// lib/ties.ts, decision D71).
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterForYear, chapterNear, periodChapters } from '../lib/chronology.ts';
@@ -22,6 +22,7 @@ import { DATA, ROOT, WORK } from '../lib/paths.ts';
 import { Registry } from '../lib/registry.ts';
 import { NameIndex, reignNames, resolveRuler, type Spellings } from '../lib/resolve.ts';
 import { isSlug, slugify } from '../lib/slug.ts';
+import { slugsOf } from '../lib/wd-slice.ts';
 import type { Fact, Name, Rec, Rel, Src } from '../lib/types.ts';
 import { FORMAT } from '../../media/lib/format.ts';
 import { loadFailed, loadProbe, MIN_SIDE, type Probe } from '../../media/lib/probe.ts';
@@ -40,6 +41,9 @@ export type ImageIn = {
   /** The caption and the alternative text, when the tool builds them from statements (the two sides of a coin). */
   label?: string;
   alt?: string;
+  /** The sha256 of the original file and the day of its harvest, from its line in the manifest. */
+  sha256?: string;
+  at?: string;
 };
 
 /** A statement of place in the words of a source: where a thing was found or made. */
@@ -98,8 +102,14 @@ export type ObjIn = {
   creditLine?: string;
   provenance?: string;
   maker?: string;
-  /** The findspot in the words of the source. It becomes a fact; it makes no link yet. */
+  /** The place in the words of the source. It becomes a fact; an edge comes only from `placed`. */
   spot?: SpotIn;
+  /** The line that ties the thing to the country of the museum (`objectTie` in lib/ties.ts). */
+  tie?: string;
+  /** Edges to places that the tie found, with the doubt of the source. */
+  placed?: { p: 'made_in' | 'found_at' | 'depicts'; id: string; cert?: string }[];
+  /** The day of the harvest of the record, when the tool knows it; else that of the source. */
+  at?: string;
   /** The dates, when the tool has read them itself. Then the text and the numbers are not read. */
   span?: Span;
   /** Rulers whose time the source names, when the tool knows the records. `by` says how the tool decided. */
@@ -133,7 +143,7 @@ export type ObjIn = {
 };
 
 export type SourceDef = {
-  /** Short key: the shard name, the id prefix and the key of `ext`. */
+  /** Short key: the shard name, the prefix of the media ids and the key of `ext`. */
   key: string;
   /** The source record. */
   source: string;
@@ -143,8 +153,13 @@ export type SourceDef = {
   by: string;
   /** The name of the holder in a credit line. */
   creditName: string | ((o: ObjIn) => string);
-  /** The month of the harvest. */
+  /** The month or the day of the harvest. */
   at?: string;
+  /**
+   * How an object gets its id. `label`: from its label, then with its date or its place behind it, then a counter
+   * (docs/engineering/05-ingest.md); the number of the source stands in `ext` alone. Else `<key>-<slug of sid>`.
+   */
+  ids?: 'label';
   /** The spellings of ruler names in this source (`lib/resolve.ts`). */
   spellings?: Spellings;
 };
@@ -344,8 +359,10 @@ type Stats = {
    * records stay and point to each other. `aliases`: former ids that the records carry.
    */
   wikidata: { given: number; sameNumber: number; duplicatesOfWikidataTool: number; besideMonument: number; heldByOtherRecord: number; aliases: number };
-  /** `stated`: the source names a findspot in words. No findspot is linked yet. */
-  findspot: { stated: number };
+  /** `stated`: the source names a place in words. `linked`: the tie gave an edge to a place of the museum. */
+  findspot: { stated: number; linked: number };
+  /** Objects whose words fit no kind of schema/kinds.json; they are of the kind "artefact". */
+  noKind: number;
   /** `stated`: the source names a mint. `linked`: the tool found its place record by an identifier. */
   mint: { stated: number; linked: number };
   /** Edges to the states under whose authority a thing was made. */
@@ -409,7 +426,8 @@ export class ObjectRun {
     pictures: { objectsWithPicture: 0, mediaRecords: 0, notUsable: 0, licenceNoCopy: 0, flaggedNotShown: 0, veiled: 0 },
     review: { objectsDropped: 0, picturesDropped: 0, flagged: {}, cleared: {} },
     wikidata: { given: 0, sameNumber: 0, duplicatesOfWikidataTool: 0, besideMonument: 0, heldByOtherRecord: 0, aliases: 0 },
-    findspot: { stated: 0 },
+    findspot: { stated: 0, linked: 0 },
+    noKind: 0,
     mint: { stated: 0, linked: 0 },
     state: { edges: 0 },
     reign: { stated: 0, linked: 0, edges: 0 },
@@ -470,6 +488,7 @@ export class ObjectRun {
     const part = `${def.key}-${slug}`;
     if (!slug || !isSlug(part)) return this.skip('no usable id');
     if (this.seen.has(part)) return this.skip('the id appears twice in the source');
+    const key = `${def.key}:${o.sid}`;
     const kind = objectKind(o.kindText ?? { name: o.name, title: o.title, classification: o.classification });
     const kindLabel = this.kindLabels[kind]?.[0] ?? 'object';
     const when = datesOf(o);
@@ -486,7 +505,7 @@ export class ObjectRun {
     const holder = typeof def.holder === 'string' ? def.holder : def.holder(o);
     const numberKey = o.accession ? inventoryKey(holder, o.accession) : undefined;
     const sameNumber = numberKey ? this.wdByNumber.get(numberKey) ?? undefined : undefined;
-    const before = this.former.get(`object/${part}`);
+    const before = this.former.get(def.ids === 'label' ? this.registry.formerId(key) ?? '' : `object/${part}`);
     const q = given ?? sameNumber?.q ?? before?.ext?.wikidata;
     const owner = q ? this.wdOwner.get(q) : undefined;
     if (given) stats.wikidata.given++;
@@ -496,7 +515,9 @@ export class ObjectRun {
       return this.skip(`a record of ${owner.by || 'another tool'} has the same Wikidata id`);
     }
     this.seen.add(part);
-    const id = this.registry.mint('object', [part], [`${def.key}:${o.sid}`]);
+    const slugs = def.ids === 'label' ? slugsOf(label, [when.shown, o.spot?.site, o.maker].filter((x): x is string => Boolean(x))) : [part];
+    if (!slugs.length) return this.skip('no usable id');
+    const id = this.registry.mint('object', slugs, [key]);
     // The picture review list leaves the record out: no object and no picture of it.
     if (this.review.dropped(id) !== undefined) {
       stats.review.objectsDropped++;
@@ -519,7 +540,7 @@ export class ObjectRun {
     aliases.delete(id);
     stats.wikidata.aliases += aliases.size;
 
-    const src: Src[] = [{ id: def.source, loc: o.sid, url: o.url, ...(def.at ? { at: def.at } : {}) }, ...(o.moreSrc ?? [])];
+    const src: Src[] = [{ id: def.source, loc: o.sid, url: o.url, ...(o.at ?? def.at ? { at: o.at ?? def.at } : {}) }, ...(o.moreSrc ?? [])];
     // The names under which the object stood before stay with it, with their source: a visitor who knows the
     // name of the encyclopedia does not know the title of the holder.
     // Their source stands after the further places of `moreSrc`.
@@ -653,6 +674,11 @@ export class ObjectRun {
         rel.push(['minted_at', o.mint.id, { s: 0, ...(o.mint.by ? { by: o.mint.by } : {}), ...(o.mint.cert ? { cert: o.mint.cert } : {}) }]);
       }
     }
+    for (const e of o.placed ?? []) {
+      known(e.id, `its edge ${e.p}`);
+      if (e.p !== 'depicts') { hasSpot = true; stats.findspot.linked++; }
+      rel.push([e.p, e.id, { s: 0, ...(e.p === 'depicts' ? { by: 'title' } : {}), ...(e.cert ? { cert: e.cert } : {}) }]);
+    }
     const spotWords = o.spot ? spotText(o.spot) : '';
     if (spotWords) {
       hasSpot = true;
@@ -695,7 +721,7 @@ export class ObjectRun {
       const credit = im.credit ?? [holderName, tidy(o.creditLine ?? '').replace(/\s*\n\s*/g, '; ')].filter(Boolean).join(', ');
       const head = nameHead(o.name);
       const alt = im.alt ?? (head && !label.toLowerCase().includes(head.toLowerCase()) ? `${cap(head)}: ${label}` : label);
-      const x = { ...(hidden ? { base: im.base } : {}), ...(exact?.url ? { licence_url: exact.url } : {}) };
+      const x = { ...(hidden ? { base: im.base } : {}), ...(exact?.url ? { licence_url: exact.url } : {}), ...(im.sha256 ? { sha256: im.sha256 } : {}) };
       this.shardOf.set(mid, o.shard ?? def.key);
       this.media.push({
         id: mid, kind: 'image', label: clip(im.label ?? label, 90), desc: clip(alt, 240),
@@ -708,7 +734,7 @@ export class ObjectRun {
         lic: cls, credit, page: o.url,
         // The record of a hidden picture gives the page of the holder and not the address of the picture file:
         // the museum does not hand out what it does not show.
-        src: [{ id: def.source, loc: o.sid, url: hidden ? o.url : im.url ?? o.url, ...(def.at ? { at: def.at } : {}) }],
+        src: [{ id: def.source, loc: o.sid, url: hidden ? o.url : im.url ?? o.url, ...(im.at ?? def.at ? { at: im.at ?? def.at } : {}) }],
         prov, ...(mflags.length ? { flags: mflags } : {}),
       });
       stats.pictures.mediaRecords++;
@@ -731,12 +757,13 @@ export class ObjectRun {
     const imp = this.chosen.of(id) ?? importanceByRule({ highlight: o.highlight, picture: img.length > 0, spot: hasSpot, minor: o.minor });
     stats.imp[imp] = (stats.imp[imp] ?? 0) + 1;
     stats.kinds[kind] = (stats.kinds[kind] ?? 0) + 1;
+    if (kind === 'artefact') stats.noKind++;
     // The words of the source are kept.
     const x = { ...(o.x ?? {}), ...(o.spot && spotWords ? { findspot: { ...o.spot, text: spotWords } } : {}) };
     const desc = descFor(told, kindLabel);
     this.shardOf.set(id, o.shard ?? def.key);
     this.objects.push({
-      id, kind, label, ...(names.length ? { names } : {}), ...(desc ? { desc } : {}),
+      id, kind, label, ...(names.length ? { names } : {}), ...(desc ? { desc } : {}), ...(o.tie ? { tie: o.tie } : {}),
       ...span, rel, facts,
       ext: { [def.key]: o.sid, ...(q && !twin ? { wikidata: q } : {}) },
       ...(img.length ? { img } : {}),
@@ -787,7 +814,7 @@ export class ObjectRun {
     console.log(`${def.key}: read ${stats.read}, written ${stats.written}, left out ${left}, pictures ${stats.pictures.mediaRecords} ` +
       `(not usable ${stats.pictures.notUsable}, licence does not allow a copy ${stats.pictures.licenceNoCopy}), ` +
       `mints linked ${stats.mint.linked} of ${stats.mint.stated}, edges to states ${stats.state.edges}, to rulers ${stats.reign.edges}, ` +
-      `flags ${JSON.stringify(stats.flags)}, review list ${JSON.stringify(stats.review)}`);
+      `of no kind ${stats.noKind}, edges to places ${stats.findspot.linked}, flags ${JSON.stringify(stats.flags)}, review list ${JSON.stringify(stats.review)}`);
     for (const [why, n] of Object.entries(stats.skipped).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))) {
       console.log(`  ${n.toLocaleString('en-US').padStart(7)}  left out: ${why}`);
     }

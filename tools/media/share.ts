@@ -3,7 +3,8 @@
 //
 // A card is 1200 × 630 pixels, the shape that these places ask for. The whole picture stands in it, never cut and
 // never enlarged, on the night ground of the museum. It is made from the largest derivative up to 1,000 pixels wide.
-// A picture of human remains or of a prophet gets no card (`shareKey` in lib/published.ts).
+// A picture of human remains or of a prophet gets no card (`shareKey` in lib/published.ts), and neither does a picture
+// that nobody has looked at: its line in schema/media-review/ must say `ok` (decision D71).
 //
 //   node tools/media/share.ts <folder of packs> [<folder of packs> …]
 //
@@ -21,7 +22,8 @@ import { WORK } from '../ingest/lib/paths.ts';
 // @ts-expect-error The tools of the deploy are plain JavaScript and have no types.
 import { readTarIndex } from '../deploy/lib/tar.mjs';
 import { readIndex } from './lib/pack-index.ts';
-import { shareKey } from './lib/published.ts';
+import { cardOf } from './lib/published.ts';
+import { MediaReview } from '../ingest/lib/media-review.ts';
 import { fileKey } from './lib/widths.ts';
 
 const CARD = { width: 1200, height: 630 } as const;
@@ -42,9 +44,12 @@ sharp.cache(false);
 
 /** The derivative that each card is made from → the file of the card. */
 const wanted = new Map<string, string>();
+const review = MediaReview.load();
+let unseen = 0;
 let there = 0;
 for (const rec of allRecords(['media'])) {
-  const key = shareKey(rec);
+  const key = cardOf(rec, review);
+  if (key === 'no line') { unseen++; continue; }
   if (!key) continue;
   const to = join(WORK, 'media', key);
   if (existsSync(to) && statSync(to).size > 0) { there++; continue; }
@@ -62,6 +67,7 @@ for (const pack of readIndex().packs) {
     if (to) { jobs.push({ fd, ...m, to }); wanted.delete(name); }
   }
 }
+if (unseen) console.log(`no card, because no line "ok" of the review names the picture: ${unseen}`);
 console.log(`cards to make ${jobs.length}, there already ${there}, in no pack ${wanted.size}`);
 if (wanted.size) { console.error(`No pack in these folders holds ${[...wanted.keys()].slice(0, 3).join(', ')}.`); process.exitCode = 1; }
 let made = 0;
