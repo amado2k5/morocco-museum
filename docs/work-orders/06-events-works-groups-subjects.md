@@ -9,9 +9,9 @@ clause. The two great earthquakes have their pages, and the chapter of today has
 
 ## 2. Before you start
 
-- Merged: work order 03 (the states and their houses), and `phase-a-classes` (decision D72: the rules of the four classes, the tie,
-  the floor, `schema/topics.json`). `phase-a-classes` was not on GitHub on 26 December 2026. Read D72 first: where it and this order
-  differ, D72 stands, and the difference is a line in `QUESTIONS.md`.
+- Merged: work order 03 (the states and their houses). On `main` since 26 December 2026 (pull request 19, decision D72): the rules of
+  the four classes, the tie, the floor, `schema/topics.json`. Read D72 first: where it and this order
+  differ, D72 stands, and the difference is a line in `QUESTIONS.md`. The one exception is a party founded before 1956 (rule 10).
 - Read: `19-source-shapes.md`, section 2 (the rows of the must-not-miss lists, USGS, World Bank, Sefaria) and section 3 (Event,
   Work, Group, Topic); `18-page-types.md`, section 2 (the floor); `docs/editorial/frames.md`, frames 4, 6 and 7 and the register in
   section 5; decisions D53, D61, D72.
@@ -78,6 +78,8 @@ institute 28, people 23.
     linked. The Polisario Front is a group record; the republic that it proclaimed is no state. No other group of the present
     becomes a record: football and sports clubs, government bodies, parties since 1956, universities, institutes and cabinets are
     counted. A university that is a monument already stays a monument.
+    - A party is admitted by its founding year: the source gives a year before 1956. This is decided, and phase A builds it. On
+      26 December `GROUP_KINDS` in `tools/ingest/lib/wd-slice.ts` still leaves out every party.
 11. The peoples that work order 07 printed from Pleiades are leads for groups. One becomes a record only with a second source.
 12. **Topic.** Only a line of `schema/topics.json`, its Wikidata id read back with label and description. You add no line. Every
     other subject that a source offers goes into one list of leads (label, id, the source that names it), and the list goes to
@@ -135,8 +137,7 @@ in the same command as the tool:
 
 ## 7. Checks
 
-- `schema`, `ids`, `values`, `sources`, `gaps`, `territory`, `ledes`, `closed-sites`; `ties`, `floor` and `coverage` when they
-  exist.
+- `schema`, `ids`, `values`, `sources`, `gaps`, `territory`, `ledes`, `closed`, `ties`, `floor`, `coverage`.
 - New tests: a treaty at a place of the museum becomes an event; an election makes no record and stands in the table; a trade
   agreement of our time with no place in Morocco makes no record (Q192135); a football club makes no record; a type of revolt reads
   "rising"; a missing English label does not stop the tool; the zip without a series stops it.

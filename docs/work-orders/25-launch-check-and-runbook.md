@@ -153,7 +153,7 @@ in the same command as the tool:
 - A fresh helper reads the runbook as somebody who has never deployed anything. It writes down each click and value, step by step,
   and every place where it had to guess. A guess is a fault.
 - It compares all fields and defaults with the workflow files, all the numbers with the output of `prove`, and all questions with
-  `QUESTIONS.md`, `OPEN.md`, `OPEN-2.md` and `OPEN-3.md`: a question that is open there and not in the list is a fault.
+  `QUESTIONS.md`, `OPEN.md`, `OPEN-2.md`, `OPEN-3.md` and `OPEN-4.md`: a question that is open there and not in the list is a fault.
 - Look for: a step that needs a value that no step printed; a number of the sister museum given as this museum's; a secret's
   value; a word like "just".
 

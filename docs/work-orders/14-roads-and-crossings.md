@@ -11,7 +11,7 @@ stops, and the page says so.
 ## 2. Before you start
 
 - Merged: work orders 01 and 07 (the ancient places), and the route example of phase A (`phase-a-pages`: the Roman route with its
-  rows). `phase-a-pages` was not on GitHub on 26 December 2026.
+  rows). `phase-a-pages` was in work on 26 December 2026; it brings the stops and the stretches.
 - Read: `02-concept-and-journeys.md`, the point "Roads and crossings"; `19-source-shapes.md`, section 2, the row of Itiner-e, and
   section 6, point 5; `04-architecture.md`, the field `stops[]` and the relation `on_route`; `18-page-types.md`; `07-maps.md`; work
   order 07, rule on the circle of 40 km; decisions D68, D60.
@@ -30,7 +30,7 @@ Under `/Volumes/LaCie/morocco-museum-raw/`. Counts of 26 December 2026.
 | … with a bibliography (the 57) | 55; 2 have none | |
 | `places/al-thurayya-git/master/routes.json` | 2,053 routes; 48 touch the frame; 37 have both ends in Morocco's box, 3 have one | CC BY 4.0 for the data |
 | `places/al-thurayya-git/master/places.json` | 2,518 places; 62 in the frame | the same |
-| `data/_atlas/rivers.json` (on `phase-a-atlas`) | 4 rivers of Natural Earth: Moulouya, Sebou, Oum Er-Rbia, Sous | public domain |
+| `data/_atlas/rivers.json` | 4 rivers of Natural Earth: Moulouya, Sebou, Oum Er-Rbia, Sous | public domain |
 
 - The fields of a segment are nested:
   `properties.properties.{name,type,lowerDate,upperDate,segmentCertainty,itinerary,author,bibliography,_lengthInKm,_id}`, and
@@ -136,7 +136,7 @@ in the same command as the tool:
 
 ## 7. Checks
 
-- `schema`, `ids`, `positions`, `sources`, `cites`, `territory`, `gaps`, `closed-sites`; `ties` and `floor` when they exist.
+- `schema`, `ids`, `positions`, `sources`, `cites`, `territory`, `gaps`, `closed`, `ties`, `floor`.
 - New tests: a stretch without a source fails; two segments with their names turned round make one row; a row whose segments form no
   chain gives no sum; a date of 0 makes no year; a segment of Algeria makes no record; a place 3 km from the end of a segment is not
   linked to it; a `RoutPoint` is no stop; a medieval name that fits but lies 40 km away is not joined; the order of the rows is the

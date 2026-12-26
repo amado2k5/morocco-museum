@@ -43,14 +43,14 @@ No order reads the web for an account. A missing source is one line in
 - The packets, outside git, in `$MUSEUM_WORK/packets/<class>/<slug>.md`. `$MUSEUM_WORK` is
   `/Volumes/morocco-build/work`. They quote books that the museum may only read, so they never enter the repository.
 
-The models, on the branch `phase-a-examples`:
+The models, on `main`:
 
 | File | What it shows |
 |---|---|
-| `content/en/state/marinid-sultanate.md` (on `main`) | a plain account of a dynasty |
+| `content/en/state/marinid-sultanate.md` | a plain account of a dynasty |
 | `content/en/state/idrisid-dynasty.md` | a founding on which the sources differ; a matter of the register beside its card |
 | `content/en/event/rif-war.md` | the care notice; numbers each with its source; the last part "Who speaks here"; a card that waits |
-| `content/en/monument/mellah-of-fez.md` | the community's own writer first; three years for one event |
+| `content/en/place/mellah-of-fez.md` | the community's own writer first; three years for one event |
 
 The model of a front part and of a sentence that says what is missing, from `rif-war.md`:
 
@@ -122,9 +122,11 @@ The rules 1 to 13 bind the orders 17, 18 and 19 too.
     were searched. No fixed line stands on the page. A true short text is right. No sentence is written to reach a number.
 13. **Care.** An account that tells of killing, a siege with famine, slavery, torture, forced conversion, an epidemic or an
     earthquake with its dead carries the line `care:` with its kinds (`violence`, `slavery`, `famine`, `epidemic`, `earthquake`). It
-    names the dead as people, gives no detail of a body, and puts the words of the doer into quotation marks (frame 4). The line
-    gives the notice on that page, for every class: a chapter, a land, a door and a record of islam.museum too. The check `care`
-    accepts it for a record without the flag, and refuses a text whose record has the flag when the text has no line.
+    names the dead as people, gives no detail of a body, and puts the words of the doer into quotation marks (frame 4).
+    - The record carries the notice, and the text names the same kinds. The check `care` compares the two lists and refuses a kind that
+      stands on one side alone, so that the page and the data agree.
+    - Where the record has not the kind yet, a row of the list `care` in `schema/record-fixes.json` gives it, in the same commit as the
+      text. `period/morocco-today` is an example. Lands and doors get the same way; phase A builds it.
 
 The rules of this order alone:
 

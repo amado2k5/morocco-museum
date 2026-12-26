@@ -11,8 +11,8 @@ shows its examples.
 
 ## 2. Before you start
 
-- Merged: work orders 01 and 02, `phase-a-classes` (the floor) and `phase-a-pages` (the part "Here" by kind, and the parts
-  of a door page). The last two were not on GitHub on 26 December.
+- Merged: work orders 01 and 02, and `phase-a-pages` (the part "Here" by kind, and the parts of a door page), which was in work on
+  26 December. The floor is on `main` since that day (pull request 19).
 - Read: `19-source-shapes.md`, section 2, the row of data.gov.ma, and section 3, "Monument"; `18-page-types.md`, sections 2
   and 3; `schema/doors.json`; decisions D7, D43, D49, D53, D56, D60; `docs/work-orders/harvest-leads.md`, part 3, source 53.
 - Lessons: `a-point-on-the-map-needs-a-second-witness.md`, `a-test-can-hold-a-fault-in-place.md`.

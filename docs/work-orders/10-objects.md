@@ -21,7 +21,7 @@ on the records of that day (letters: `a` place, `b` state or dynasty, `c` maker,
 
 | Holder and path | Live | Ties found | Licence |
 |---|---|---|---|
-| The Met: `met-open-access/{metadata,images}` | 625 + 625 | done in phase A: 130 objects | CC0 |
+| The Met: `met-open-access/{metadata,images}` | 625 + 625 | done in phase A: 128 objects | CC0 |
 | Cleveland: `cleveland-open-access/{metadata,images}` | 52 + 52 | 1 by `d`, 51 none (rule 4) | CC0 |
 | Chicago: `museums/aic/metadata` | 42, no picture | 42 by `a` | CC0 |
 | Minneapolis: `museums/mia/metadata` | 239, no picture; 12 more are withdrawn | 174 by `a`, 29 by `d`, 36 none | CC0 for the facts |
@@ -82,8 +82,8 @@ Smithsonian (`19-source-shapes.md`, section 5), although 9 and 503 lines of the 
 12. The file of Chicago holds a field `image_embedding`. It is not read.
 13. **Jewish life.** Princeton's rimmonim (140545), Hanukkah lamps and covers of mezuzot are named by the holder's words, and their
     use is explained only from a source (`frames.md`, "The Jewish strand").
-14. **Berlin.** The 8 coins are denarii of Juba II. They are tied by their issuer: tie `c` covers the maker and the issuer, and the
-    issuer must be a person record (work order 03). The tie line says "issued by" the ruler and where the coin was struck, in the
+14. **Berlin.** The 8 coins are denarii of Juba II. They are tied by their issuer. This is decided: tie `c` of D71 (item 2) covers the
+    maker and the issuer, the ruler or the state in whose name a coin was struck, and the issuer must have a record (work order 03). The tie line says "issued by" the ruler and where the coin was struck, in the
     holder's words. The mint is in today's Algeria: it gives no edge to a place of the museum. When the ruler has no record, the
     coins wait, and that is a line in `QUESTIONS.md`.
 15. **Human remains, and an object taken in war or from a grave**, carry the flag of frame 5, and the way that it left Morocco is
@@ -134,7 +134,7 @@ in the same command as the tool:
 
 A check that fails is repaired in the tool or in the list, never in the check.
 
-- `schema`, `ids`, `values`, `sources`, `licences`, `reviewed`, `closed-sites`, `gaps`; `ties` and `floor` when they exist.
+- `schema`, `ids`, `values`, `sources`, `licences`, `reviewed`, `closed`, `gaps`, `ties`, `floor`.
 - New tests, one for each holder, on a real row cut to its fields: the tie; the verb for made and for depicted; "Morocco or Algeria"
   makes no edge; `nga:114274` is out; a withdrawn line of Minneapolis makes no record; a picture without a live line makes none; a
   file of a closed host stops the tool.

@@ -9,8 +9,8 @@ with a checked list. The atlas of the built site reads them. The founder can upl
 
 ## 2. Before you start
 
-- Merged: `phase-a-atlas` (decision D68, `07-maps.md`, `tools/maps/`). It needs no other work order.
-- **The long run waits** for the licence notice of the height model (rule 13). Steps 1 to 5 can be done before.
+- On `main` since 26 December (pull request 15): the atlas (decision D68, `07-maps.md`, `tools/maps/`). It needs no other work order.
+- **The long run waits for nothing.** The licence notice of the height model is in place (rule 13).
 - Read: `tools/maps/README.md`, all; `07-maps.md`, all; the head of `tools/maps/build_basemap.py`; `06-hosting-and-deploy.md`, the
   section on the tiles.
 - This is one long job on a drive that others use. By the measure of 26 December it takes about 6.7 hours. Start it when no other
@@ -20,21 +20,20 @@ with a checked list. The atlas of the built site reads them. The founder can upl
 
 | Input | Count, read on 26 December 2026 | Licence |
 |---|---|---|
-| `/Volumes/LaCie/morocco-museum-raw/datasets/elevation/copernicus-dem-glo30/*.tif` | 221 files, 7,677,590,192 bytes, 221 live lines | "free, attribution"; its class in the line is `cc-by` (rule 13) |
+| `/Volumes/LaCie/morocco-museum-raw/datasets/elevation/copernicus-dem-glo30/*.tif` | 221 files, 7,677,590,192 bytes, 221 live lines | `copernicus-dem`; the line of the manifest says `cc-by`, which is wrong (rule 13) |
 | `/Volumes/LaCie/morocco-museum-raw/datasets/landcover/esa-worldcover-2021/*.tif` | 33 files, 533,449,891 bytes, 33 live lines | CC BY 4.0 |
 | `tools/maps/styles.json` | the colours of the two themes | the museum's |
-| `/Volumes/morocco-build/work/maps/tiles-proof-2/` | the proof set: 2 archives of 175 tiles | |
+| `/Volumes/morocco-build/work/maps/tiles-proof-4/` | the proof set: 2 archives of 175 tiles | |
 
-**A newer proof may stand on `main`.** On 26 December phase A was drawing a third proof (`tiles-proof-3`). Use the proof that
-`derived/tiles/tiles.json` on `main` names on your day, with the command that `tools/maps/README.md` gives for it. The rest of this
-order says `proof-2`; put the newer name in its place.
+**A newer proof may stand on `main`.** Use the proof that `derived/tiles/tiles.json` on `main` names on your day, with the command
+that `tools/maps/README.md` gives for it. On 26 December that is `proof-4`, and this order says so throughout.
 
-The proof set, as `derived/tiles/tiles.json` on `phase-a-atlas` lists it; the files on the drive had the same sums on 26 December:
+The proof set, as `derived/tiles/tiles.json` on `main` lists it on 26 December:
 
 | Archive | Bytes | sha256 |
 |---|---|---|
-| `limewash-proof-2.pmtiles` | 2,719,529 | `183c91d50329cd63d47eac34bace9b54d50effd8c9782f06f407511cc32a6c84` |
-| `night-proof-2.pmtiles` | 2,363,222 | `8a3691d4d062f814aff5fd00d8ac2275dfa4f682b2437c93096b8016b58dec53` |
+| `limewash-proof-4.pmtiles` | 2,725,397 | `e987a436276fb2b33040aee2e927a162a7e8ffb040382f3fa823fee59cf56405` |
+| `night-proof-4.pmtiles` | 2,368,442 | `f8fa1f24e6bf283a2ee1f6a92477b755a52ff7733ffe329a55c5fbae35c5bb8e` |
 
 ## 4. Output
 
@@ -47,9 +46,9 @@ The proof set, as `derived/tiles/tiles.json` on `phase-a-atlas` lists it; the fi
  "v": 1,
  "archives": [
   {
-   "name": "limewash-proof-2.pmtiles",
-   "sha256": "183c91d50329cd63d47eac34bace9b54d50effd8c9782f06f407511cc32a6c84",
-   "bytes": 2719529
+   "name": "limewash-proof-4.pmtiles",
+   "sha256": "e987a436276fb2b33040aee2e927a162a7e8ffb040382f3fa823fee59cf56405",
+   "bytes": 2725397
   }
  ]
 }
@@ -85,9 +84,9 @@ The proof set, as `derived/tiles/tiles.json` on `phase-a-atlas` lists it; the fi
 11. **The worker uploads nothing** and starts no workflow. The two archives stay in `tiles-1` for the founder, who puts them into
     the release `media-packs` and starts the Media workflow (`06-hosting-and-deploy.md`).
 12. The credit of the sources stands on the atlas and in the archive, in the words of `styles.json` and of the licence lines.
-13. **The licence notice.** The full build starts only when the licence notice of the Copernicus height model lies on the drive with
-    a live line, and its credit line is copied from it into the tool; or when a line of the founder in `QUESTIONS.md` says to build
-    with the present credit. The builder has asked the ground work for the notice. The proof set may be made at any time.
+13. **The licence notice.** It is in place (D68, item 9). The class is `copernicus-dem`. The credit and the notice are copied from the
+    licence file of the harvest into `tests/fixtures/copernicus-dem-licence.json`, the tool holds the credit in one place
+    (`RELIEF_CREDIT` in `tools/maps/build_basemap.py`), and a test holds every place that prints them to that copy. You change none of them.
 
 ## 6. Steps
 
@@ -113,11 +112,11 @@ uv run --offline tools/maps/build_basemap.py --raw /Volumes/LaCie/morocco-museum
    of both archives against section 3:
 
 ```sh
-uv run --offline tools/maps/build_basemap.py --raw /Volumes/LaCie/morocco-museum-raw --work /Volumes/morocco-build/work/maps/basemap-again --out /Volumes/morocco-build/work/maps/tiles-proof-again --edition proof-2 --frame-zooms 5-7 --box-zooms 8-10 --box=-5.95,33.35,-3.55,35.0
+uv run --offline tools/maps/build_basemap.py --raw /Volumes/LaCie/morocco-museum-raw --work /Volumes/morocco-build/work/maps/basemap-again --out /Volumes/morocco-build/work/maps/tiles-proof-again --edition proof-4 --frame-zooms 5-7 --box-zooms 8-10 --box=-5.95,33.35,-3.55,35.0
 ```
 
-6. The credit (rule 13): copy the credit line from the notice into the tool, as text, in a commit of its own with the path of the
-   notice. From here on the proof set would have other bytes, because the credit stands inside the archive: do not compare it again.
+6. The credit (rule 13): read `RELIEF_CREDIT` in the tool beside the file of the licence notice in `tests/fixtures/`. The two agree; if they
+   do not, stop. The credit stands inside the archive, so a change of it gives other bytes.
 7. The long run: the command of step 4 without `--count`, in the background, with its output in a file of your scratch folder. Write
    the start time in the journal. Look as rule 7 says.
 8. When it ends, count the tiles of each archive by zoom against section 4, and write bytes, seconds and the number of restarts.

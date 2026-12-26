@@ -29,7 +29,7 @@ Counts of 26 December 2026, on `main` at `ee91b05`.
 | Notes `verify-at-launch` in them | 26: licences 4, method 4, privacy 4, accessibility 3, disclaimer 2, help 2, press 2, sources 2, cite 1, data 1, report 1 |
 | One more, in `content/en/story/western-sahara-perspectives.md` | 1; it waits for the founder and is no part of this order |
 | Kinds of token in the pages | 20, `{{n:records}}` and `{{sources-table}}` among them |
-| `derived/coverage.json` | did not exist that day; the check `coverage` of phase A writes it |
+| `derived/coverage.json` | the build writes it, and the check `coverage` compares it with the records (D77, item 2); it is not in git |
 | `/Volumes/LaCie/morocco-museum-raw/datasets/elevation/licence/copernicus-dem-licences-2025-02-21.pdf` | the licence, with a live line; the part that holds is "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open", near the end |
 
 ## 4. Output
