@@ -222,8 +222,9 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
     // Is this database this museum's? Another museum's instance must never be written to by mistake.
     const meta = (await db.run(READ_META)).rows[0] ?? {};
     if (meta.found === true && meta.stamp !== o.stamp) {
-      throw new SyncRefused(`the database carries the stamp "${String(meta.stamp ?? 'none')}", not "${o.stamp}". ` +
-        'The four NEO4J secrets point to an instance that this sync does not own. Nothing was written.');
+      // The words name no value of the other database: the log of a workflow of a public repository is public.
+      throw new SyncRefused('the database carries the stamp of another museum. ' +
+        'The four NEO4J_ secrets point to an instance that this museum does not own. Nothing was written.');
     }
     const foreign = count(await db.run(COUNT_FOREIGN));
     if (foreign > 0) {

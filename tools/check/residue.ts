@@ -31,7 +31,7 @@ const MODEL: [RegExp, string][] = [
  * ("Try: Hatshepsut"), and a visitor of this museum would meet them. Names that Morocco's history shares are not
  * here: Cairo, Alexandria, the Fatimids, the Mamluks, Ptolemy and Cleopatra Selene of Mauretania.
  */
-const NAMES = /hatshepsut|rames+es|ramses|thutmose|tutankhamun|imhotep|karnak|\bgiza\b|luxor|aswan|rosetta|saqqara|umm[- ]kulthum|akhenaten|nefertiti|khufu|djoser|abu simbel|zagazig|\bqena\b|\bKV\d+\b|coptic|khedive|\bnubia/i;
+const NAMES = /hatshepsut|rames+es|ramses|thutmose|tutankhamun|imhotep|karnak|\bgiza\b|luxor|aswan|rosetta|saqqara|umm[- ]kulthum|akhenaten|nefertiti|khufu|djoser|petrie|abu simbel|zagazig|\bqena\b|\bKV\d+\b|coptic|khedive|\bnubia/i;
 /** The other museum's places on the network. A request or a write there is the worst error this fork can make. */
 const NETWORK: [RegExp, string][] = [
   [/egypt-museum/i, "the other museum's repository"],
