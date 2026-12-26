@@ -120,7 +120,8 @@ writing in that one folder and running its script; nothing of it is committed). 
   yours; before a heavy step read `memory_pressure`, `sysctl vm.swapusage` and `sysctl kern.num_files`, and wait
   when free swap is under 1 GB. Push after every finished step. Look inside a disk image in one command and
   eject or delete it in a later one. Do not mount or write `egypt-build.sparsebundle`. Delete nothing that you
-  did not create.
+  did not create, with one exception: files of hidden pictures that the museum's own tools made, after their
+  list stands in `picture-review.md` (work order 12, rule 13).
 - **Helpers.** Brief a helper fully (`briefs/common.md` in the scratch folder is the model: the rules, the
   folder, the commands, the form of the report). Check every report against the files before you repeat it.
   Never predict a helper's result.
@@ -154,8 +155,8 @@ for these. They are:
 5. **A source that the documents do not decide:** a licence that the list of classes does not hold, a host
    whose robots.txt can be read in two ways, a holder of human remains or sacred objects with its own terms.
 
-Not for the builder, but for the founder, asked once and together (`docs/engineering/06-hosting-and-deploy.md`,
-"Questions for the founder"): everything in rule 1 of section 3, a takedown, and anything that costs money.
+Not for the builder, but for the founder, asked once and together (the list is
+`docs/engineering/for-the-founder.md`): everything in rule 1 of section 3, a takedown, and anything that costs money.
 
 ## 8. The line to paste
 
