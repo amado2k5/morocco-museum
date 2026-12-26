@@ -96,7 +96,7 @@ if (import.meta.main) {
   const text = `{"type":"FeatureCollection","from":${JSON.stringify(from)},"features":[\n${features.map((f) => JSON.stringify(f)).join(',\n')}\n]}\n`;
   mkdirSync(dirname(join(ROOT, RIVERS_FILE)), { recursive: true });
   writeFileSync(join(ROOT, RIVERS_FILE), text);
-  writeImports('rivers', taken);
+  writeImports('build_rivers', taken);
   for (const r of rivers) console.log(`${r.name} (${r.kind}, ${r.wikidata ?? 'no Wikidata id'}): ${r.lines.length} lines, ${r.lines.flat().length} points`);
   console.log(`${RIVERS_FILE}: ${rivers.length} rivers, ${Buffer.byteLength(text)} bytes`);
 }

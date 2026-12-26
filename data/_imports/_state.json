@@ -12,7 +12,7 @@
   "harvest_manifest-requests-wikisource.jsonl": "68df1390a06394c3",
   "harvest_manifest-requests.jsonl": "a320a6394ae7a8dc",
   "harvest_manifest-rivers.jsonl": "70abedb1fa2cc31f",
-  "harvest_manifest.jsonl": "7b88fe6285adbd29",
+  "harvest_manifest.jsonl": "70b329abed1d693e",
   "withdrawn.jsonl": "afdef79c9db02f51"
  },
  "tools": {
@@ -28,7 +28,7 @@
    "changed": 0,
    "gone": 0
   },
-  "rivers": {
+  "build_rivers": {
    "list": "491799bc4795bd83",
    "new": 0,
    "changed": 0,
