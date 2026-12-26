@@ -1,0 +1,33 @@
+// The name plate: which names stand on it, and when a name can need two lines on a phone (decision D74).
+import type { R, Store } from './store.ts';
+
+type Name = NonNullable<R['names']>[number];
+/** The signs of a name as they take room in a line: a mark above or below a letter takes none. */
+export const signs = (name: string): number => [...name.replace(/\p{M}/gu, '')].length;
+
+/**
+ * The most signs that a name may have and still stand on one line of a plate on a screen of 360 pixels, with a font of the
+ * device that is 125% as wide as the web font. Measured on 26 December 2026 with the 2,303 Arabic and the 1,023 Tifinagh names of
+ * the records in Chromium: the line has 291 pixels; the widest Arabic name of 20 signs takes 278 and one of 21 takes 314;
+ * the widest Tifinagh name of 16 signs takes 280 and one of 17 takes 298.
+ */
+export const LONGEST_LINE = { ar: 20, tf: 16 } as const;
+
+/** The Arabic and the Tifinagh form of the plate. A form that no source gives is absent. */
+export function plateNames(r: Pick<R, 'names'>): { ar?: Name; tf?: Name } {
+  const names = (r.names ?? []).filter((n) => n.type !== 'variant' && n.type !== 'old' && n.type !== 'ancient');
+  const ar = names.find((n) => n.lang === 'ar');
+  const tf = names.find((n) => /^(zgh|ber|shi|rif|tzm)$/.test(n.lang) && /[\u2d30-\u2d7f]/.test(n.t));
+  return { ...(ar ? { ar } : {}), ...(tf ? { tf } : {}) };
+}
+
+/** The pages of the places with the longest English label, the longest Arabic name and the longest Tifinagh name: three pages, for the browser check. */
+export function longestPlates(store: Store): string[] {
+  const places = (store.byClass.get('place') ?? []).filter((r) => !r.below);
+  const out: string[] = [];
+  for (const name of [(r: R) => r.label, (r: R) => plateNames(r).ar?.t ?? '', (r: R) => plateNames(r).tf?.t ?? '']) {
+    const best = places.filter((r) => name(r) && !out.includes(r.url)).sort((a, b) => signs(name(b)) - signs(name(a)) || (a.id < b.id ? -1 : 1))[0];
+    if (best) out.push(best.url);
+  }
+  return out;
+}
