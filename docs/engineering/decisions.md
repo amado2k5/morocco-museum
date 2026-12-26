@@ -498,3 +498,20 @@ fetch. So `scripts/common.py` decides, before each request and each redirect:
 A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
 No script has a road of its own around the guard, and no harvest list names a closed host.
 
+**D73 · A record of islam.museum stands here unchanged, labelled and linked; this museum adds, and never edits.**
+Two museums that change each other's words end with two versions of one life, and nobody knows which is right. So:
+
+1. The label, the names, the dates, the text and the links of the record are what islam.museum has, at the commit that
+   `$MUSEUM_WORK/im/meta.json` names. The record has `own: "im"`, its address there as the first source, and the page
+   says "Kept by islam.museum" in its head. A mistake is put right at islam.museum, and the next copy brings it.
+2. No tool edits the record: `recordLine` sets only the form of a line, and `retidy.ts`, `schema/record-fixes.json` and
+   the name guard pass it by. The check `im` compares each record with the copy when the work folder is there.
+3. One thing has one record. The same Wikidata id joins a state, a place or a building. A person is joined only when the
+   years and the descriptions do not contradict each other either; without the id, both years of life must be the same
+   and the names agree. Else there are two records, and the run names the pair.
+4. This museum adds the chapter, the tie, names, links and dates that islam.museum does not have. An addition that would
+   contradict (a second place of birth) is not made. Each addition has its own source, and `x.joined` lists it.
+5. A link to a record that this museum does not have is a fact with the label of that record, and not a link.
+6. Only a published record is copied. A draft of islam.museum is not finished, and a copy of it would publish it here
+   as if it were. This follows the rule of `schema/im-more.json`. The run lists the drafts it left out.
+7. The hard block reads the whole record first. A record whose text has words of the Qur'an typed out is left out.
