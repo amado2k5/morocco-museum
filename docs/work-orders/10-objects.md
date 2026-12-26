@@ -77,7 +77,10 @@ Smithsonian (`19-source-shapes.md`, section 5), although 9 and 503 lines of the 
    request.
 10. **Labels.** The holder's English title. Two objects with one title stay apart by the date, then by the accession number, never
     by a bare number of the museum's own. A German title of Berlin stays as a name tagged `de`.
-11. **The holder's row**: label, city, country, the address of its open access page and the licence sentence come from the manifest
+11. **The class** of an object and of its picture comes from the sentence of the line (order 00, rule 12). The two statements of Princeton
+    on works made before 1900 are unsigned rows of `schema/licence-statements.json`: the age of a work says nothing about its photograph.
+    They stay closed.
+    **The holder's row**: label, city, country, the address of its open access page and the licence sentence come from the manifest
     line; the Wikidata id is read from the stored copy with its label, never typed.
 12. The file of Chicago holds a field `image_embedding`. It is not read.
 13. **Jewish life.** Princeton's rimmonim (140545), Hanukkah lamps and covers of mezuzot are named by the holder's words, and their

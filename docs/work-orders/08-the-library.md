@@ -87,7 +87,8 @@ Its page: `/source/a-j-dawson-things-seen-in-morocco/`.
    itself, a shared name counts only near its district (`05-ingest.md`, section 2, row 11). Only open books count.
 8. No word, example or number of the sister museum stays in the tool that is brought over (check `residue`; target T18).
 9. A record whose words match the content-safety list is not written. The one book that is held stays held; the founder
-   decides (`10-library-and-citations.md`, "Statuses and licence classes").
+   decides (`10-library-and-citations.md`, "Statuses and licence classes"). The class of a book follows the same part: the statement of
+   a library is `stated-pd`, and a year of print of 1930 or earlier makes it `pd`.
 10. The repairs of `plan.md`, section 4b, belong here: the publisher that holds "place : publisher"; a title in Latin letters
     that is marked Arabic; "Morocco.islam.museum" as a name; the French forms in `tools/cite/variants.json` (a form goes in
     when it stands on 5 pages or more).
@@ -102,7 +103,7 @@ Its page: `/source/a-j-dawson-things-seen-in-morocco/`.
     live. Each gets a row in `schema/gaps.json` with that reason, and no link.
 14. **The class of an official text** on the shelf is `official-cite`, whatever its manifest line says, except a line of the
     class `pd` or
-    `us-gov`, which keeps its class. An article keeps its own licence. An official text is cited by page and never copied.
+    `us-gov`, which keeps its class. An article keeps its own licence, read by order 00, rule 12. An official text is cited by page and never copied.
 
 ## 6. Steps
 

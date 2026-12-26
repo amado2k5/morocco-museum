@@ -87,6 +87,7 @@ The proof set, as `derived/tiles/tiles.json` on `main` lists it on 26 December:
 13. **The licence notice.** It is in place (D68, item 9). The class is `copernicus-dem`. The credit and the notice are copied from the
     licence file of the harvest into `tests/fixtures/copernicus-dem-licence.json`, the tool holds the credit in one place
     (`RELIEF_CREDIT` in `tools/maps/build_basemap.py`), and a test holds every place that prints them to that copy. You change none of them.
+    The statement on the lines of the height model is a signed row of `schema/licence-statements.json`, which gives the class.
 
 ## 6. Steps
 
