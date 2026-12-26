@@ -15,7 +15,7 @@ const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const BOARD_DIR = process.env.BOARD_DIR || "/Volumes/LaCie/morocco-museum-raw/making-of/live";
 const STATE = join(BOARD_DIR, "status.json");
 const RUN_STARTED = "2026-12-26T02:00:16Z"; // the creation time of the session folder, read with stat
-const BASE_COMMIT = "95acc86"; // main when the run started
+const BASE_COMMIT = "f43830e"; // main when the run started
 
 const sh = (cmd, args) => {
   try {

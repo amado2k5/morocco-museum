@@ -24,8 +24,8 @@ Read this list after every compaction. A line is ticked only when a tool result 
 
 ### 1. The sets in work, landed
 
-- [x] Set 3 merged (pull request 7, `a575225` on `main`): the library repairs joined, decisions D65 and D66.
-- [x] Set 4 merged (pull request 10, `e13d565` on `main`): the census spine; the units of OpenStreetMap through the Overpass API
+- [x] Set 3 merged (pull request 7, `999d2f6` on `main`): the library repairs joined, decisions D65 and D66.
+- [x] Set 4 merged (pull request 10, `fe37e62` on `main`): the census spine; the units of OpenStreetMap through the Overpass API
       (D64); a fresh review.
 
 ### 2. Architecture, settled and written
@@ -69,14 +69,19 @@ Read this list after every compaction. A line is ticked only when a tool result 
 
 ## State of the work (kept current; newest first)
 
-- **26 Dec, evening.** `main` is at `a9afbad`. Merged since the entry below, each through its pull request: the documents shelf (9),
+- **26 Dec, night: phase A is complete.** Pull request 30 (the private list of the hard block) and this branch are the last two. The history of
+  the repository was rewritten (D79). The state of every set, with its numbers, stands in `docs/HANDOFF-PHASE-B.md`, section 2.
+  The last steps of phase A (the rewrite, pull request 30, the handoff's sections 2 and 8) were done by Claude Opus 5.6, after the
+  founder switched the model; everything before them by Claude Fable 5.2 and its helpers.
+
+- **26 Dec, evening.** `main` is at `9b4b07b`. Merged since the entry below, each through its pull request: the documents shelf (9),
   the comparison with the sister museum (11), Set 4 (10), the records of islam.museum (12), the perspectives card (13), the
   objects and the media tools (14), the preview deploy (16), the atlas (15), the classes (19), the hard block for the old copies (20),
   the import by manifest (18), the example accounts (21), the checks (17), two accounts with a care row for a chapter (23), the engine
   repairs (22 and 25), the importer follow-up with the strict licence reader (24), the tools (26), the page types (27), the wider
   safety check with the source rules (28) and the picture importer (29). Nothing of phase A's code is open. In work: this branch,
   `phase-a`, with the documents. The state of each point stands in the lists `docs/work-orders/_phase-a-builds*.md`.
-- **26 Dec, afternoon.** `main` is at `66a37c9`: Set 3 (pull request 7) and the harvest guard (pull request 8,
+- **26 Dec, afternoon.** `main` is at `6c853b7`: Set 3 (pull request 7) and the harvest guard (pull request 8,
   decision D69). Branches in work, each in its own worktree beside the working clone:
   - `set-04-places` (`int-set-04`): the repairs of the fresh review are pushed; nine open points were decided
     (a wide unit stands at its seat; doubles by the same words; the kind `archaeological-site`; witnesses that

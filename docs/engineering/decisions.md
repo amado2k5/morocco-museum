@@ -1034,6 +1034,13 @@ Asked in the conversation, answered by the founder in the founder's own words, o
    of the tag `media-packs`, keeps for each id the row that says "hard block" and nothing else, and force-pushes. Every
    commit hash changes. What GitHub still holds under `refs/pull/*` can be removed only by GitHub Support, at the
    founder's request. A hash named in a document written before the rewrite is the old one.
+   *Done on 26 December 2026*, in one push of 35 branches and the tag, all or nothing: 468 commits, no author, date or
+   title changed, the files of `main` the same byte for byte. Every stored file, file name and commit message was then
+   read against the list, the six ids and the private list of ids: nothing is left but the list, its test and one test
+   row with an id. The same scan of the old history found the rows, so it can see them. The plan, the orders and the
+   state list now name the new hashes. The live preview keeps its name: it was built from the commit `4416d80`, which is
+   `a1dbb9f` in the new history. A clone or a branch from before the rewrite is never pushed again: it would bring the
+   old rows back.
 3. *One book is allowed* ("allow the book"). One scholarly title in the library's lists only looks like a match. It is an
    exact exception: the full string as the lists give it, with who decided and when. The same words in any other string
    are refused. No document, message or commit of this museum writes those words; it is "the look-alike title".

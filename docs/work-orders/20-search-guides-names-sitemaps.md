@@ -22,7 +22,7 @@ in exactly one sitemap.
 
 ## 3. Inputs
 
-Counts of 26 December 2026, on `main` at `1ae1a81`.
+Counts of 26 December 2026, on `main` at `031c830`.
 
 | Input | Count | Licence |
 |---|---|---|

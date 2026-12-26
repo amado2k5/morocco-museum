@@ -110,6 +110,8 @@ institute 28, people 23.
     Only a vote of the whole country is a row: on 26 December the compact file had 216 elections and referendums with the country
     Morocco (16 before 1999), and 186 of them are the vote of one constituency, "part of" (P361) another. Those are counted and not
     listed.
+18. **The opening of the article** of a group or an event dated after 1900, or without a date, is read through
+    `findBlocked` before it has a page, as order 04, rule 8, says for persons. The ingest itself leaves out the private list.
 
 ## 6. Steps
 
