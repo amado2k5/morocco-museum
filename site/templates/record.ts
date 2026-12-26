@@ -422,7 +422,7 @@ export function recordPage(store: Store, r: R): RecordPage {
   // The account comes first, so its sources have the first numbers.
   const body = account(store, r, notes);
   const plate = namePlate(r, notes);
-  const territory = inTerritory(store, r) ? territoryNote(store, notes) : '';
+  const territory = inTerritory(store, r) ? territoryNote(store, notes, r) : '';
   const facts = factRows(store, r, notes);
   // The small map: where the record lies on the ground, as a mark on the drawing of the land and its mountains.
   const map = placeMapOf(store, r);

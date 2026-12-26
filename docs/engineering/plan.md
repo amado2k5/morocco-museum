@@ -207,6 +207,10 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - A place page shows its lines for the chapters only when its land has a record in some chapter. Today that is
     one land. Set 5 fills the lands; the launch check then gets the point "every land has records in two chapters
     or more", so that T2 is true on every page.
+  - Done in Set 4 after the review of Set 3: a province or a region with a part south of the parallel of the
+    standing note carries the note and names the part (decision D60; Assa-Zag, Tarfaya, Guelmim-Oued Noun). A
+    record of another class (a monument, an event) that lies in a flagged place takes the flag from its own tool;
+    Set 5 gives those tools the same rule and the check its second half.
   - The Tifinagh names of OpenStreetMap (462 units) wait for a sample read against a source of IRCAM.
   - The eight doors have no word in Arabic and in Tifinagh yet; each needs a source.
   - "Mechouar" (Casablanca) is the label of a commune and reads like a common word; the page of Volubilis says
