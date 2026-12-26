@@ -223,7 +223,7 @@ after `ident()` has checked it. The run summary holds counts only: no record tex
 | The stamp | the database has a `Meta` node whose `stamp` is not the stamp of this museum | refused: the 4 secrets point to an instance that this sync does not own |
 | Foreign nodes | the database holds a node that is neither `:Record` nor `:Meta` | refused |
 | No first load | `--no-first-load` in a run that writes, and the database has never been synced | skipped; exit code 0 |
-| A large delete | the plan removes more than 500 nodes, or more than 2% of the stored nodes | refused, unless `--allow-large-delete` |
+| A large delete | the plan removes more than 500 nodes, more than 1,000 relationships, or more than 2% of the stored nodes or of the stored relationships; those that leave with their node count | refused, unless `--allow-large-delete` |
 | The count | after the writes the counts differ from the projection | the run fails |
 
 A refusal writes nothing and ends with exit code 1. The stamp is the name of the package in
@@ -284,7 +284,7 @@ carries this museum's stamp.
    within 1 minute.
 
 After that, the database stays current when the founder starts "Neo4j sync" again after the records changed. A
-later run that would remove many nodes stops and asks for `allow_large_delete`.
+later run that would remove many nodes or relationships stops and asks for `allow_large_delete`.
 
 The first sync does not depend on a deploy, and a deploy does not depend on it (section 8). Before a graph Worker is
 deployed, nothing writes the daily heartbeat: see section 9.

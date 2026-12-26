@@ -24,7 +24,7 @@ on:
         type: boolean
         default: true
       allow_large_delete:
-        description: Allow a run that removes more than 2% of the stored nodes, or more than 500
+        description: Allow a run that removes more than 2% of the stored nodes or relationships, or more than 500 nodes, or more than 1,000 relationships
         type: boolean
         default: false
 

@@ -238,6 +238,37 @@ test('the sync refuses a large delete unless it is allowed', async () => {
   assert.ok(!fake.nodes.has('object/loose-bead'));
 });
 
+test('the sync refuses a large delete of relationships too, those that leave with their node counted', async () => {
+  assert.equal(largeDelete(1000, 60_000, 'rels'), false);
+  assert.equal(largeDelete(1001, 60_000, 'rels'), true, 'more than 1,000, though under 2%');
+  assert.equal(largeDelete(501, 60_000, 'rels'), false, 'the count of the nodes is not the count of the relationships');
+  assert.equal(largeDelete(21, 1000, 'rels'), true, 'more than 2%');
+
+  // Every node stays, and the records lose their links to the place where they were found: no guard on nodes sees that.
+  const { fake, client, options } = setup();
+  await sync(client, want(), options());
+  const bare = fixture().map((r) => (r.id === 'object/stela-of-sened' ? { ...r, rel: r.rel!.slice(0, 1) } : r));
+  const lost = 34 - want(bare).rels.length;
+  assert.ok(lost > 0 && want(bare).nodes.length === 22);
+  const writes = fake.writes;
+  const e = await rejects(sync(client, want(bare), options()));
+  assert.ok(e instanceof SyncRefused);
+  assert.match(e.message, new RegExp(`removes ${lost} of 34 stored relationships: more than 2% or more than 1000\\.`));
+  assert.match(e.message, /--allow-large-delete/);
+  assert.equal(e.result?.plan.nodeRemove, 0);
+  assert.equal(fake.writes, writes, 'nothing is written, not even the mark of a load');
+  await assert.rejects(sync(client, want(bare), options({ dryRun: true })), SyncRefused);
+  await sync(client, want(bare), options({ allowLargeDelete: true }));
+  assert.equal(fake.rels.length, 34 - lost);
+
+  // A node takes its links with it. Both numbers are in one refusal, so nobody lifts the guard for the smaller one alone.
+  const two = setup();
+  await sync(two.client, want(), two.options());
+  const less = want(fixture().filter((r) => r.id !== 'person/sened'));
+  const both = await rejects(sync(two.client, less, two.options()));
+  assert.match(both.message, new RegExp(`removes 1 of 22 stored nodes: .*; removes ${34 - less.rels.length} of 34 stored relationships`));
+});
+
 test('the sync refuses a projection that is too small, before it reads anything', async () => {
   const { fake, client, options } = setup();
   const e = await rejects(sync(client, want(), options({ minNodes: 23 })));
@@ -300,7 +331,8 @@ test('a relationship that the store holds without a hash is removed', async () =
   const { fake, client, options } = setup();
   await sync(client, want(), options());
   fake.rels.push({ a: 'person/meret', type: 'CHILD_OF', b: 'person/hor-aha', props: {} });
-  const r = await sync(client, want(), options());
+  // One of 35 is more than 2%: in so small a graph the guard on large deletes has to be lifted.
+  const r = await sync(client, want(), options({ allowLargeDelete: true }));
   assert.equal(r.plan.relRemove, 1);
   assert.equal(fake.rels.length, 34);
 });
