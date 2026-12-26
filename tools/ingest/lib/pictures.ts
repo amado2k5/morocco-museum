@@ -129,14 +129,20 @@ function onePerFile(pictures: readonly Picture[], asked: ReadonlySet<string>): {
 }
 
 /**
+ * The statements of a record that can tie a picture to it. This is the one place that takes them from the classes that get a picture only
+ * by hand (`HAND_ONLY`): their image statement and their category tie nothing, and share nothing with another record.
+ */
+const statementsOf = (t: Target): Target => (HAND_ONLY.includes(t.cls) ? { ...t, p18: [], commonscat: undefined } : t);
+
+/**
  * Every category and every file of a picture statement that two records or more state, with the records. `files` are the files that the
  * lists know: with them a file is one file under its old and its new name. A category that names a class of things ties nothing and is left out.
  */
 export function sharedStatements(targets: readonly Target[], files: readonly Named[] = []): Map<string, Shared> {
   const of = fileNames(files);
   const all = new Map<string, Shared & { said: Set<string> }>();
-  for (const t of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1))) {
-    if (!LINK_CLASSES.includes(t.cls) || HAND_ONLY.includes(t.cls)) continue;
+  for (const t of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1)).map(statementsOf)) {
+    if (!LINK_CLASSES.includes(t.cls)) continue;
     const said: [Shared['kind'], string][] = t.p18.map((f) => ['file', commonsName(f)]);
     if (t.commonscat !== undefined && !WIDE.test(commonsName(t.commonscat))) said.push(['category', commonsName(t.commonscat)]);
     for (const [kind, name] of said) {
@@ -648,11 +654,10 @@ export function linkPictures(all: Picture[], targets: Target[], refused: Refused
   const given = new Map<string, string[]>();
   for (const a of added) given.set(a.id, [...new Set([...(given.get(a.id) ?? []), idOf(a.img)])]);
   const found: Found[] = [];
-  for (const x of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+  for (const x of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1)).map(statementsOf)) {
     if (!LINK_CLASSES.includes(x.cls)) continue;
     // A record of a class that gets pictures only by hand counts with what a person gave it, and with nothing else.
-    const handOnly = HAND_ONLY.includes(x.cls);
-    if (handOnly && !given.has(x.id)) continue;
+    if (HAND_ONLY.includes(x.cls) && !given.has(x.id)) continue;
     // A category or a file that several records state is no tie, until a person says whose it is.
     const lost = (kind: Shared['kind'], name: string, matched: Picture[]): boolean => {
       const s = shared.get(statement(kind, name, fileOf)), of = ownerOf.get(statement(kind, name, fileOf));
@@ -662,7 +667,7 @@ export function linkPictures(all: Picture[], targets: Target[], refused: Refused
       return true;
     };
     const named = (f: string): Picture[] => { const p = byFile.get(fileOf(f).key); return p ? [p] : []; };
-    const t: Target = handOnly ? { ...x, p18: [], commonscat: undefined } : {
+    const t: Target = {
       ...x, p18: x.p18.filter((f) => !lost('file', f, named(f))),
       commonscat: x.commonscat !== undefined && lost('category', x.commonscat, BY_NAME_ONLY.includes(x.cls) ? [] : byCat.get(commonsName(x.commonscat)) ?? []) ? undefined : x.commonscat,
     };

@@ -267,3 +267,20 @@ test('a person who may be living is marked, and gets a picture only when a line 
   assert.ok(real.ok, real.err);
   assert.deepEqual(rows('links.json'), { 'person/zz-born': [true, ['media/commons-9001'], []], 'person/zz-dead': [undefined, ['media/commons-9003'], []], 'person/zz-unknown': [true, [], [why]] });
 });
+
+test('an object gets the picture that a person gave it, and its own statements tie nothing to it and share nothing', () => {
+  const c = copy();
+  const first = (cls: string): Json => JSON.parse(readFileSync(join(ROOT, 'data', cls, `${cls === 'object' ? 'met' : 'im'}-00.jsonl`), 'utf8').split('\n')[0]!) as Json;
+  // A real object, so that it has a page of its own, with two statements that would tie a place.
+  const thing = { ...first('object'), id: 'object/zz-thing', img: undefined, x: { p18: 'View 922.jpg', commonscat: 'Zz B' } };
+  c.lines(join(c.repo, 'data', 'object', 'zz-test-00.jsonl'), [thing]);
+  c.lines(join(c.repo, 'data', 'place', 'zz-test-00.jsonl'), [place('zz-b', 'Zz B')]);
+  c.lines(join(c.repo, 'data', 'media', 'commons-00.jsonl'), [media(921, 'Zz B'), media(922, 'Zz B'), media(960, 'Zz None')]);
+  c.edit('schema/media-review/commons.json', (v) => { v.pictures = [921, 922, 960].map((n) => line(`media/commons-${n}`)); });
+  c.edit('schema/picture-links.json', (v) => { v.add = [{ id: thing.id, img: 'media/commons-960', why: 'x' }]; });
+  const r = c.run('pictures.ts');
+  assert.ok(r.ok, r.err);
+  assert.deepEqual(JSON.parse(readFileSync(join(c.repo, 'derived', 'pictures', 'object.jsonl'), 'utf8')), { id: thing.id, img: ['media/commons-960'], by: ['hand'] });
+  assert.deepEqual(links(c), { 'place/zz-b': ['922', '921'] });
+  assert.deepEqual(c.read(join(c.work, 'pictures', 'links.json')).shared, []);
+});
