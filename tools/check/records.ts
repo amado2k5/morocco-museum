@@ -9,7 +9,7 @@ import { listProblems, pairProblems, type OfficialDocument } from '../ingest/lib
 import { WORK } from '../ingest/lib/paths.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
 import { CLASSES, type Rec } from '../ingest/lib/types.ts';
-import { findBlocked } from '../safety/blocked.ts';
+import { readTracked } from './hard-block.ts';
 import { ROOT, trackedFiles, read, isText, type Check, type Problem } from './lib.ts';
 
 const DATA = join(ROOT, 'data');
@@ -261,27 +261,12 @@ export function leftOutProblems(files: Iterable<[file: string, text: string]>, i
   return problems;
 }
 
-// Files that hold the patterns themselves or test them.
-const SAFETY_EXEMPT = new Set(['tools/safety/blocked.ts', 'tests/safety.test.ts']);
-
 export const safetyCheck: Check = {
   name: 'safety',
-  about: 'no record, prose file, page source or tracked list names a listed organisation, or a person whom the hard block leaves out (the content-safety rule)',
+  about: 'no tracked file that is text, and no file name, names a listed organisation, and no tracked list holds an entity that the hard block leaves out (the content-safety rule)',
   run() {
-    const problems: Problem[] = [];
-    eachLine((file, line, text) => {
-      for (const hit of findBlocked(text)) problems.push({ file, line, message: `content-safety: the text matches the blocked entry "${hit.label}"` });
-    });
-    for (const file of trackedFiles()) {
-      if (file.startsWith('data/') || SAFETY_EXEMPT.has(file) || !isText(file)) continue;
-      if (!(file.startsWith('content/') || file.startsWith('site/') || file.startsWith('schema/') ||
-        file.startsWith('workers/') || file.startsWith('docs/engineering/') || file.startsWith('docs/making-of/') ||
-        file.startsWith('changelog.d/'))) continue;
-      const lines = read(file).toString('utf8').split('\n');
-      lines.forEach((text, i) => {
-        for (const hit of findBlocked(text)) problems.push({ file, line: i + 1, message: `content-safety: the text matches the blocked entry "${hit.label}"` });
-      });
-    }
+    const { problems, note } = readTracked();
+    this.note = note;
     // Without the work folder the ids of the readers are known; with it, every id that the ingest drops.
     const ids = blockedInWork(WORK, (schema('record-fixes.json') as { leave_out: string[][] }).leave_out.map((r) => r[0]!));
     const lists = trackedFiles().filter((f) => (f.startsWith('index/') || f.startsWith('schema/')) && isText(f));
