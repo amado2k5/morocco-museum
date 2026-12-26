@@ -7,7 +7,8 @@
 //
 //   --dist     the build (npm run build)
 //   --media    a folder that stands for morocco/media/ (tools/media writes it under $MUSEUM_WORK/media); with it the
-//              pictures of the pages are asked for too
+//              pictures of the pages are asked for too. Without it (as in CI, where no picture is) each file that the
+//              index in git names stands in as an empty file, so a page that names a card of no pack still fails
 //   --sample   how many pages the smoke test compares with the built files
 //   --nodes    how many nodes the stand-in database loads (tools/dev/graph-local.mjs)
 //   --record   the record of step 10 (the record of the smoke test without the option), as class/slug
@@ -144,6 +145,8 @@ export async function provePath({ dist = 'dist', media = null, sample = 20, node
     step('the publisher has nothing more to write', again.length === 0 && second.plan.deletes.length === 0,
       `${count(again.length)} files of the site to write and ${count(second.plan.deletes.length)} to delete on a second run`);
 
+    // The keys that the publisher of the media would write, for step 7.
+    let indexed = [];
     // 5. The media, planned only: every file of the index in git goes under morocco/media/ and to no other place.
     if (existsSync(MEDIA_INDEX)) {
       const bucket = fakeS3({ buckets: [target.bucket] });
@@ -152,6 +155,7 @@ export async function provePath({ dist = 'dist', media = null, sample = 20, node
         download: async () => { throw new Error('a plan downloads nothing'); },
       });
       const planned = media.plan.packs.flatMap((pack) => pack.files.map((f) => mediaKey(f.k)));
+      indexed = planned;
       const away = planned.filter((key) => !key.startsWith(`${FOLDER}media/`));
       step('the publisher plans the media and writes nothing', media.published === false && bucket.objects.size === 0 && planned.length > 0 && away.length === 0 && media.refused.length === 0,
         `${count(planned.length)} files in ${count(media.plan.packs.length)} packs, every key under ${FOLDER}media/${away.length ? `; OUTSIDE: ${away.slice(0, 3).join(', ')}` : ''}${media.refused.length ? `; a real run would be refused: ${media.refused.join('; ')}` : ''}`);
@@ -165,13 +169,14 @@ export async function provePath({ dist = 'dist', media = null, sample = 20, node
     // 7. The site Worker's code over what the publisher wrote (and the pictures, where a folder is given).
     const objects = new Map(keys.map((key) => [key, s3.objects.get(`${target.bucket}/${key}`).bytes]));
     const pictures = media && existsSync(media) ? filesUnder(media) : [];
+    if (!pictures.length) for (const key of indexed) objects.set(key, Buffer.alloc(0));
     for (const path of pictures) objects.set(`${FOLDER}media/${path}`, readFileSync(join(media, path)));
     const site = await listen({ bucket: memoryBucket(objects), robots: 'noindex', graph: graph.origin });
     closers.push(site.close);
     const home = await fetch(`${site.origin}/`);
     const homeText = await home.text();
     step('the site Worker serves what was published', home.status === 200 && homeText.includes('<main'),
-      `GET / answers ${home.status} with ${count(homeText.length)} characters, at ${site.origin}${pictures.length ? `; ${count(pictures.length)} media files stand in for ${FOLDER}media/` : '; no media folder was given'}`);
+      `GET / answers ${home.status} with ${count(homeText.length)} characters, at ${site.origin}${pictures.length ? `; ${count(pictures.length)} media files stand in for ${FOLDER}media/` : `; no media folder was given${indexed.length ? `, so ${count(indexed.length)} files of the index stand in, empty` : ''}`}`);
 
     // 8. The smoke test of a deploy. Its part "texts" looks up one fixed word; a museum that is not full may have
     // no text with it yet (the launch check says so), and the part is then left to step 8.
