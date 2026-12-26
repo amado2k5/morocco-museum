@@ -29,7 +29,7 @@ again from the tool before you repeat one.
 |---|---|---|
 | Build | 4,322 pages, 7,604 files | `npm run build` |
 | Checks | all 48 passed | `npm run check` |
-| Tests | 2,079: 2,074 pass, 0 fail, 5 skipped (they need the drive) | `npm test` |
+| Tests | 2,083: 2,078 pass, 0 fail, 5 skipped (they need the drive) | `npm test` |
 | Records | 3,208: 1,728 places, 935 sources, 154 events, 128 objects, 112 media, 54 people, 23 monuments, 21 periods, 19 groups, 14 lands, 8 doors, 5 topics, 4 states, 2 works, 1 holder | the lines of `data/<class>/` |
 | Written accounts | 9, beside 13 pages of the museum itself | `content/en/` |
 | Work orders | 27, numbers 00 to 26; none is started | `docs/work-orders/` |
