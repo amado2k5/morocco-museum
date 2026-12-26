@@ -535,3 +535,26 @@ under `/api/`. What follows from that:
    differs. No record of a place changed.
 5. The founder was asked whether the letter of robots.txt binds a published API too (`plan.md`, section 5). If he
    decides that it does, this witness is taken out again, with every position and seat that came from it.
+
+**D68 · The atlas draws terrain and the museum's points; an overlay needs a source and a date, and version 1 has none.**
+The commission says that a map starts from the terrain and the settlements, and that a boundary carries its source and
+its date. The atlas is where a visitor would look for a border first. What follows from that:
+
+1. The page is `/land/atlas/`. Without scripts it is the list of the 14 lands and the 12 regions, each with a small
+   still map. With scripts it is Leaflet over the museum's own picture of the land, read in parts from two PMTiles
+   archives, one for each theme. Every file comes from this site.
+2. The picture is drawn from two sources only: the heights of the Copernicus DEM GLO-30 and the land cover of ESA
+   WorldCover 2021. It holds the shading of the hills, five kinds of ground, and water. The ground on both sides of
+   every border in the frame is drawn in one way. The coast is the water of WorldCover, not a line of a data set.
+3. The picture holds no name, no road and no line. The names are text over it, in the colour of the text of the page.
+4. Natural Earth is not used for the atlas: the robots.txt of the host that the file came from could not be read. So
+   the rivers of the locator are not drawn as lines here. A river shows where WorldCover has open water.
+5. An overlay is a line that a visitor can switch on. `schema/map-overlays.json` lists them. Each needs a source with
+   its address, and a date; without them the build stops. It is off when the page opens. The legend shows the source
+   and the date beside the switch, with the sentence "The line is the source’s. The museum draws no border of its
+   own." Version 1 has no overlay.
+6. The points are the records with a position, in one file for each land. Below zoom 8 the page asks for the best-known
+   points only, and for the land that the visitor chose. A place in Western Sahara opens with the line of the standing
+   note that its page shows.
+7. A name of an archive never means other bytes. The name ends with its edition: `limewash-proof.pmtiles` now, and
+   another edition for the full build.
