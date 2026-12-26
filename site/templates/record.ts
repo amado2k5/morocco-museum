@@ -8,7 +8,8 @@ import { officeWords } from '../lib/calendar.ts';
 import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
 import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
-import { licenceOf } from '../lib/licence.ts';
+import { dataSources, licenceOf } from '../lib/licence.ts';
+import { placeMapOf } from '../lib/locator.ts';
 import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
 import { volumeAndPage } from '../lib/scan.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
@@ -22,6 +23,7 @@ import { exploreLink } from './connections.ts';
 import { exhibitSection } from './exhibit.ts';
 import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
+import { placeMap } from './locator.ts';
 import { modelSection } from './model.ts';
 import { cardOf, chapterYears, page } from './shell.ts';
 import { inTerritory, territoryNote } from './territory.ts';
@@ -61,6 +63,8 @@ const ALONE = new Set(['born_in', 'died_in', 'buried_in', 'lived_in', 'worked_in
 const PLACE_ORDER = ['monument', 'object', 'person', 'group', 'event', 'place', 'route', 'holder', 'work', 'state', 'topic'];
 /** A province or a prefecture: the second level of the administrative units. */
 const isProvince = (r: R) => r.kind === 'province' || r.kind === 'prefecture';
+/** A commune of the administrative division. A commune that is a city or a town has that kind, and says in `x.commune` that it is a commune too. */
+const isCommune = (r: R) => r.kind === 'commune' || typeof r.x?.commune === 'string';
 
 export function connections(store: Store, r: R): Group[] {
   const groups = new Map<string, Group>();
@@ -88,10 +92,10 @@ export function connections(store: Store, r: R): Group[] {
     if (p.sym) { add(`o-${e[0]}`, p.out, e[1]); continue; }
     // A region lists its provinces and prefectures, a province its communes, and a commune its towns, villages and
     // quarters, in full.
-    if (r.cls === 'place' && x.cls === 'place' && (e[0] === 'located_in' || e[0] === 'part_of') && (r.kind === 'region' || isProvince(r) || r.kind === 'commune')) {
+    if (r.cls === 'place' && x.cls === 'place' && (e[0] === 'located_in' || e[0] === 'part_of') && (r.kind === 'region' || isProvince(r) || isCommune(r))) {
       if (r.kind === 'region' && isProvince(x)) add('i-provinces', t('rec.group.provinces'), e[1]);
-      else if (isProvince(r) && x.kind === 'commune') add('i-communes', t('rec.group.communes'), e[1]);
-      else if (r.kind === 'commune') add('i-unit-places', t('rec.group.unitPlaces'), e[1]);
+      else if (isProvince(r) && isCommune(x)) add('i-communes', t('rec.group.communes'), e[1]);
+      else if (isCommune(r)) add('i-unit-places', t('rec.group.unitPlaces'), e[1]);
       else add('i-wide-places', t('rec.group.widePlaces'), e[1]);
       continue;
     }
@@ -348,6 +352,13 @@ function descCredit(store: Store, r: R, hidden: boolean): Raw | '' {
     if (lic) lines.push(h`<p class="credit">${raw(t('rec.desc.by', String(name), String(licence)))}</p>`);
   }
   if (r.src.some((x) => x.id === 'source/openstreetmap')) lines.push(h`<p class="credit">${t('rec.osm.credit')}</p>`);
+  // Every other database under the ODbL asks for a notice on what is made from it, in the words of its own licence.
+  for (const s of dataSources(store, r)) {
+    if (s.lic !== 'odbl' || s.id === 'source/openstreetmap') continue;
+    const lic = licenceOf(store, s);
+    const licence = lic ? (lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : h`${lic.label}`) : h``;
+    lines.push(h`<p class="credit">${raw(t('rec.data.by', String(h`<a href="${s.url}">${s.label}</a>`), String(licence)))}</p>`);
+  }
   return lines.length ? h`${lines}` : '';
 }
 
@@ -360,8 +371,10 @@ export function recordPage(store: Store, r: R): RecordPage {
   const land = r.land ? store.lands.find((l) => l.id === r.land) : undefined;
   const door = r.door ? store.doors.find((d) => d.id === r.door) : undefined;
   // What it is, where and when: the kind, the land with its tile, the chapter.
+  // A chapter that the source gives with a doubt says so here too: the head line states no more than the record.
+  const chapterDoubt = chapter ? (r.rel ?? []).find((e) => e[0] === 'in_period' && e[1] === chapter.id)?.[2]?.cert : undefined;
   const kicker = joinParts([sentence(kindLabel(store, r)), land ? h`<a href="/${land.id}/"><span class="tile"></span>${land.short}</a>` : '',
-    chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>` : ''], ' · ');
+    chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>${typeof chapterDoubt === 'string' ? ` (${t('rec.cert', chapterDoubt)})` : ''}` : ''], ' · ');
   const when = years(r);
   // The museum that holds an object, and its number there: many objects share a name.
   const kept = r.cls === 'object' ? keptBy(store, r) : '';
@@ -370,6 +383,9 @@ export function recordPage(store: Store, r: R): RecordPage {
   const plate = namePlate(r, notes);
   const territory = inTerritory(store, r) ? territoryNote(store, notes) : '';
   const facts = factRows(store, r, notes);
+  // The small map: where the record lies on the ground, as a mark on the drawing of the land and its mountains.
+  const map = placeMapOf(store, r);
+  const locator = map ? placeMap(map) : '';
   const groups: Group[] = connections(store, r);
   // The pictures: the lead picture under the head, the others in the gallery. A person who is never shown has none.
   const pictures = picturesOf(r);
@@ -414,9 +430,9 @@ ${exhibitSection(store, r)}
 ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
-<div class="rec-cols${facts.length || ids ? '' : ' no-side'}">
+<div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
 ${body ? h`<div class="rec-story">${body}</div>` : ''}
-${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
+${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
 <div class="rec-main">
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${modelSection(store, r)}

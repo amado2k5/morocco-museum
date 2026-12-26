@@ -8,8 +8,12 @@ import { RAW, ROOT, WORK } from './paths.ts';
 export type WdTime = { t: string; p: number; j?: number };
 export type WdEntity = {
   q: string; en?: string; ar?: string; den?: string; dar?: string; aen?: string[]; aar?: string[];
-  /** The titles of the articles in English, in Arabic and in Moroccan Arabic (ary), and the category of Commons. */
-  sl: { en?: string; ar?: string; ary?: string; commons?: string }; nsl: number;
+  /** The labels in the other languages that the compact file keeps (fr, es, pt, ary, zgh, shi, tzm, rif, kab, he, la). */
+  l?: Record<string, string>;
+  /** The titles of the articles in English, in Arabic, in Moroccan Arabic (ary) and in French, and the category of Commons. */
+  sl: { en?: string; ar?: string; ary?: string; fr?: string; commons?: string }; nsl: number;
+  /** The day on which the entity was last changed before the harvest read it. */
+  mod?: string;
   c: Record<string, unknown[]>;
 };
 type Words = Record<string, { value: string } | undefined>;

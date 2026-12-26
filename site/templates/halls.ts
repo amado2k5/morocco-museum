@@ -52,7 +52,7 @@ export function regionList(store: Store): Raw {
     const key = typeof p.x?.prov === 'string' ? (p.x.prov as string) : '';
     if (!key || isProvince(p) || p.kind === 'region') continue;
     const c = inProv.get(key) ?? { communes: 0, places: 0 };
-    if (p.kind === 'commune') c.communes++; else c.places++;
+    if (p.kind === 'commune' || typeof p.x?.commune === 'string') c.communes++; else c.places++;
     inProv.set(key, c);
   }
   return h`<ol class="unit-list">${regions.map((region) => {

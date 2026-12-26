@@ -1,5 +1,5 @@
 {
-  "about": "The fourteen lands of the museum in six quarters. A land is a natural and historical region, not an administrative one. Each province or prefecture belongs to one land (`provinces`: the keys that x.prov of a place carries; the places tool fills and checks the list), and a place takes the land of its province. `order` is the order of the lands on every list: around the country from the Strait, down the ocean shore, through the plains and the mountains to the south, and last the east. `quarter` names the family of the land; the colour of a quarter is a token of the design system (docs/engineering/03-design-system.md). `soft` says where the edge of the land is not sharp. The lands and their edges are a choice of this museum (decision D5); the page of each land says so. `tile` is the place of the land on the tile map, a drawing of five columns and six rows in which every land is one square, set roughly where it lies (column 0 is the west, row 0 the north). The tile map draws no coast and no boundary: it shows which lands a power held, and nothing about their size or their edges.",
+  "about": "The fourteen lands of the museum in six quarters. A land is a natural and historical region, not an administrative one. Each of the 75 provinces and prefectures belongs to one land (`provinces`: the Wikidata id of the unit and its English label as the stored Wikidata gives it; the places tool refuses a label that is another one, a unit that is in no land and a unit that is in two), and a place takes the land of its province. Where a province lies across two lands, it is given to the land that holds its chief town, and the page of the land says where the edge is soft. `order` is the order of the lands on every list: around the country from the Strait, down the ocean shore, through the plains and the mountains to the south, and last the east. `quarter` names the family of the land; the colour of a quarter is a token of the design system (docs/engineering/03-design-system.md). `soft` says where the edge of the land is not sharp. The lands and their edges are a choice of this museum (decision D5); the page of each land says so. `tile` is the place of the land on the tile map, a drawing of five columns and six rows in which every land is one square, set roughly where it lies (column 0 is the west, row 0 the north). The tile map draws no coast and no boundary: it shows which lands a power held, and nothing about their size or their edges.",
   "quarters": [
     {
       "id": "north",
@@ -46,7 +46,36 @@
       "label": "The Strait and the Jbala",
       "short": "Strait and Jbala",
       "note": "Tangier, Tetouan, Ceuta, Asilah, Larache, Chefchaouen, Ouezzane",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q2392485",
+          "label": "Tangier-Assilah Prefecture"
+        },
+        {
+          "wikidata": "Q2013946",
+          "label": "Fahs Anjra Province"
+        },
+        {
+          "wikidata": "Q3408887",
+          "label": "M'diq-Fnideq Prefecture"
+        },
+        {
+          "wikidata": "Q1257443",
+          "label": "Tétouan Province"
+        },
+        {
+          "wikidata": "Q1759567",
+          "label": "Larache Province"
+        },
+        {
+          "wikidata": "Q2354922",
+          "label": "Chefchaouen Province"
+        },
+        {
+          "wikidata": "Q3408330",
+          "label": "Ouezzane Province"
+        }
+      ],
       "tile": [
         3,
         0
@@ -59,7 +88,24 @@
       "label": "The Rif",
       "short": "The Rif",
       "note": "Al Hoceima, Nador, Melilla, the Mediterranean coast and its mountains",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q1969619",
+          "label": "Al Hoceima Province"
+        },
+        {
+          "wikidata": "Q367864",
+          "label": "Nador Province"
+        },
+        {
+          "wikidata": "Q1440552",
+          "label": "Driouch Province"
+        },
+        {
+          "wikidata": "Q1969671",
+          "label": "Taounate Province"
+        }
+      ],
       "tile": [
         4,
         0
@@ -72,7 +118,20 @@
       "label": "The Gharb and the Sebou",
       "short": "Gharb and Sebou",
       "note": "Kenitra, Sidi Kacem, the plain of the lower Sebou",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q284878",
+          "label": "Kénitra Province"
+        },
+        {
+          "wikidata": "Q1969542",
+          "label": "Sidi Kacem Province"
+        },
+        {
+          "wikidata": "Q3408411",
+          "label": "Sidi Slimane Province"
+        }
+      ],
       "tile": [
         2,
         1
@@ -85,7 +144,52 @@
       "label": "Tamesna and the Chaouia",
       "short": "Tamesna and Chaouia",
       "note": "Rabat, Salé, Casablanca, Settat, the coast from the Bou Regreg to the Oum Er-Rbia",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q966104",
+          "label": "Rabat Prefecture"
+        },
+        {
+          "wikidata": "Q1611786",
+          "label": "Salé Prefecture"
+        },
+        {
+          "wikidata": "Q737483",
+          "label": "Skhirat-Témara Prefecture"
+        },
+        {
+          "wikidata": "Q1740735",
+          "label": "Khémisset Province"
+        },
+        {
+          "wikidata": "Q649078",
+          "label": "Casablanca Prefecture"
+        },
+        {
+          "wikidata": "Q1149096",
+          "label": "Mohammedia Prefecture"
+        },
+        {
+          "wikidata": "Q1957680",
+          "label": "Mediouna Province"
+        },
+        {
+          "wikidata": "Q516261",
+          "label": "Nouaceur Province"
+        },
+        {
+          "wikidata": "Q15198365",
+          "label": "Ben Slimane Province"
+        },
+        {
+          "wikidata": "Q2395317",
+          "label": "Berrechid Province"
+        },
+        {
+          "wikidata": "Q1523840",
+          "label": "Settat Province"
+        }
+      ],
       "tile": [
         1,
         2
@@ -98,7 +202,28 @@
       "label": "Doukkala, Abda and the Haha coast",
       "short": "Doukkala to Haha",
       "note": "El Jadida, Safi, Essaouira",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q599606",
+          "label": "El Jadida Province"
+        },
+        {
+          "wikidata": "Q3408408",
+          "label": "Sidi Bennour Province"
+        },
+        {
+          "wikidata": "Q637778",
+          "label": "Safi Province"
+        },
+        {
+          "wikidata": "Q3408420",
+          "label": "Youssoufia Province"
+        },
+        {
+          "wikidata": "Q1368543",
+          "label": "Essaouira Province"
+        }
+      ],
       "tile": [
         1,
         3
@@ -111,7 +236,32 @@
       "label": "Fez, Meknes and the Saïs",
       "short": "Fez and Meknes",
       "note": "Fez, Meknes, Volubilis, Moulay Idriss Zerhoun, Sefrou, Taza",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q1479285",
+          "label": "Fez Prefecture"
+        },
+        {
+          "wikidata": "Q3408890",
+          "label": "Meknès Prefecture"
+        },
+        {
+          "wikidata": "Q1950226",
+          "label": "Moulay Yacoub Province"
+        },
+        {
+          "wikidata": "Q2540509",
+          "label": "El Hajeb Province"
+        },
+        {
+          "wikidata": "Q1969535",
+          "label": "Sefrou Province"
+        },
+        {
+          "wikidata": "Q1819589",
+          "label": "Taza Province"
+        }
+      ],
       "tile": [
         3,
         1
@@ -124,7 +274,36 @@
       "label": "The Tadla and the Haouz of Marrakesh",
       "short": "Tadla and Haouz",
       "note": "Marrakesh, Beni Mellal, the plains below the High Atlas",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q1673256",
+          "label": "Marrakesh Prefecture"
+        },
+        {
+          "wikidata": "Q3408399",
+          "label": "Rhamna Province"
+        },
+        {
+          "wikidata": "Q970179",
+          "label": "Kelaat Sraghna Province"
+        },
+        {
+          "wikidata": "Q1019461",
+          "label": "Béni-Mellal Province"
+        },
+        {
+          "wikidata": "Q3408359",
+          "label": "Fquih Ben Salah Province"
+        },
+        {
+          "wikidata": "Q1740686",
+          "label": "Khouribga Province"
+        },
+        {
+          "wikidata": "Q1072085",
+          "label": "Chichaoua (Province)"
+        }
+      ],
       "tile": [
         2,
         2
@@ -137,7 +316,24 @@
       "label": "The Middle Atlas",
       "short": "Middle Atlas",
       "note": "Ifrane, Azrou, Khenifra, Midelt, the cedar forests and the upper Moulouya",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q2301648",
+          "label": "Ifrane Province"
+        },
+        {
+          "wikidata": "Q1820589",
+          "label": "Khénifra Province"
+        },
+        {
+          "wikidata": "Q3408385",
+          "label": "Midelt Province"
+        },
+        {
+          "wikidata": "Q895063",
+          "label": "Boulemane Province"
+        }
+      ],
       "tile": [
         3,
         2
@@ -150,7 +346,16 @@
       "label": "The High Atlas",
       "short": "High Atlas",
       "note": "Toubkal, Tinmel, Azilal, the passes of Tizi n'Test and Tizi n'Tichka",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q793763",
+          "label": "Azilal Province"
+        },
+        {
+          "wikidata": "Q2150989",
+          "label": "Al Haouz Province"
+        }
+      ],
       "tile": [
         2,
         3
@@ -163,7 +368,36 @@
       "label": "The Souss and the Anti-Atlas",
       "short": "Souss and Anti-Atlas",
       "note": "Agadir, Taroudant, Tiznit, Tafraout, the granaries of the Anti-Atlas",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q389976",
+          "label": "Agadir-Ida-Ou-Tanane Prefecture"
+        },
+        {
+          "wikidata": "Q1662264",
+          "label": "Inezgane-Aït Melloul Prefecture"
+        },
+        {
+          "wikidata": "Q2424820",
+          "label": "Shtouka Ait Baha Province"
+        },
+        {
+          "wikidata": "Q2092298",
+          "label": "Taroudant Province"
+        },
+        {
+          "wikidata": "Q2339589",
+          "label": "Tiznit Province"
+        },
+        {
+          "wikidata": "Q2672941",
+          "label": "Sidi Ifni Province"
+        },
+        {
+          "wikidata": "Q546437",
+          "label": "Tata Province"
+        }
+      ],
       "tile": [
         1,
         4
@@ -176,7 +410,16 @@
       "label": "The Draa",
       "short": "The Draa",
       "note": "Ouarzazate, Zagora, the valley of the Draa and its ksour",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q1629229",
+          "label": "Ouarzazate Province"
+        },
+        {
+          "wikidata": "Q2265471",
+          "label": "Zagora Province"
+        }
+      ],
       "tile": [
         3,
         3
@@ -189,7 +432,16 @@
       "label": "The Tafilalt and the Ziz",
       "short": "Tafilalt and Ziz",
       "note": "Errachidia, Erfoud, Rissani, Sijilmasa, Tinghir and the Todgha",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q2024447",
+          "label": "Errachidia Province"
+        },
+        {
+          "wikidata": "Q3408414",
+          "label": "Tinghir Province"
+        }
+      ],
       "tile": [
         4,
         2
@@ -202,7 +454,44 @@
       "label": "The Sahara from the Oued Noun to the Oued Eddahab",
       "short": "The Sahara",
       "note": "Guelmim, Tan-Tan, Tarfaya, Laayoune, Smara, Boujdour, Dakhla",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q923219",
+          "label": "Guelmim Province"
+        },
+        {
+          "wikidata": "Q972535",
+          "label": "Tan-Tan Province"
+        },
+        {
+          "wikidata": "Q180994",
+          "label": "Assa-Zag Province"
+        },
+        {
+          "wikidata": "Q15125620",
+          "label": "Tarfaya Province"
+        },
+        {
+          "wikidata": "Q631610",
+          "label": "Laâyoune Province"
+        },
+        {
+          "wikidata": "Q1366420",
+          "label": "Es Semara Province"
+        },
+        {
+          "wikidata": "Q895028",
+          "label": "Boujdour Province"
+        },
+        {
+          "wikidata": "Q2410368",
+          "label": "Oued Ed-Dahab Province"
+        },
+        {
+          "wikidata": "Q972665",
+          "label": "Aousserd Province"
+        }
+      ],
       "territory_note": true,
       "tile": [
         0,
@@ -216,7 +505,32 @@
       "label": "The Moulouya, the eastern steppe and Figuig",
       "short": "The east",
       "note": "Oujda, Berkane, Taourirt, Jerada, Bouarfa, Figuig",
-      "provinces": [],
+      "provinces": [
+        {
+          "wikidata": "Q1734717",
+          "label": "Oujda-Angad Prefecture"
+        },
+        {
+          "wikidata": "Q820802",
+          "label": "Berkane Province"
+        },
+        {
+          "wikidata": "Q2165392",
+          "label": "Taourirt Province"
+        },
+        {
+          "wikidata": "Q1687516",
+          "label": "Jerada Province"
+        },
+        {
+          "wikidata": "Q1412034",
+          "label": "Figuig Province"
+        },
+        {
+          "wikidata": "Q3408363",
+          "label": "Guercif Province"
+        }
+      ],
       "tile": [
         4,
         1

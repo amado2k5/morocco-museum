@@ -1,8 +1,41 @@
 {
-  "about": "What the section In the library must know about a book and cannot read from its record. Read by the tool that finds the pages of the open books that name a record; this museum does not have that tool yet. leave_out: books that are not offered as reading on a subject, with the reason; they stay in the library and can still be cited where the text is about them. written: the last year that the text of a book can know of, where the record gives the year of a later print. common_words: words that are the whole name of a place and that a book uses for other things (al-Qasr, \"the palace\"), written without the article; no place is looked for by them. years: the year of a book that the catalogue of the scan has wrong, read in the book itself (tools/ingest/lib/library.ts). not_searched: records whose name is a common word, so that a search for it finds other things. Every list is empty until the library of this museum is read.",
+  "about": "What the section In the library must know about a book and cannot read from its record. Read by the tool that finds the pages of the open books that name a record; this museum does not have that tool yet. leave_out: books that are not offered as reading on a subject, with the reason; they stay in the library and can still be cited where the text is about them. written: the last year that the text of a book can know of, where the record gives the year of a later print. common_words: words that are the whole name of a place and that a book uses for other things (al-Qasr, \"the palace\"), written without the article; no place is looked for by them. years: the year of a book that the catalogue of the scan has wrong, read in the book itself (tools/ingest/lib/library.ts). not_searched: records whose name is a common word, so that a search for it finds other things. volumes: the label of a file of an item, where its name does not state it; read by tools/ingest/library.ts, with what the reading rests on (says). readings: the reading of a scan to cite, where it is not the one that the rule gives (the museum's own OCR, else the Internet Archive's text); 'reading' is ia or vision. The lists of the section In the library are empty until that tool is built.",
   "leave_out": [],
   "written": [],
   "common_words": [],
   "not_searched": [],
-  "years": []
+  "years": [],
+  "volumes": [
+    {
+      "scan": "ARCHIVESMAROCAINESVOL341917",
+      "file": "ARCHIVES MAROCAINES1932",
+      "v": "32",
+      "says": "The harvest list names the volumes 22, 23, 31, 32 and 34 for this item. Four files carry 22, 23, 31 and 34 in their names; this file carries a year. Nobody has read its title page yet."
+    },
+    {
+      "scan": "hesperis-tamuda-1921-1929",
+      "file": "Hespéris Tamuda 1926",
+      "v": "6",
+      "says": "The harvest list: vols. 6-9 (1926-1929). The list dates vol. 4 to 1924 and vol. 5 to 1925: one volume a year."
+    },
+    {
+      "scan": "hesperis-tamuda-1921-1929",
+      "file": "Hespéris Tamuda 1927",
+      "v": "7",
+      "says": "As for the file of 1926."
+    },
+    {
+      "scan": "hesperis-tamuda-1921-1929",
+      "file": "Hespéris Tamuda 1928",
+      "v": "8",
+      "says": "As for the file of 1926."
+    },
+    {
+      "scan": "hesperis-tamuda-1921-1929",
+      "file": "Hespéris Tamuda 1929",
+      "v": "9",
+      "says": "As for the file of 1926."
+    }
+  ],
+  "readings": []
 }

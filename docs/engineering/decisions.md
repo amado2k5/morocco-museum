@@ -282,3 +282,58 @@ tradition (the founding of Carthage, of Lixus) or a scholar's estimate, and the 
 museum or a book is never changed by this rule. Set 5 reads samples of the dates on both sides of the boundary and
 moves it if they show another line. Reverse: one number.
 
+<!-- D43 to D47 are kept for the review fixes of Set 2, which land first. -->
+
+**D48 · A place carries the key of its province and of its region, and a land lists its provinces by key.**
+The key is the Wikidata id of the unit (`x.prov`, `x.region`). `schema/lands.json` names the 75 provinces and
+prefectures of the 14 lands by the same id, each with the label that the id has in the stored Wikidata; the places
+tool stops when a label differs. A place takes the land of its province. So no tool compares names of units, which
+are written in three languages and in many spellings. A place that the source ties to no province through its
+chain of parents waits for the boundary shapes (Set 4). Reverse: the keys are in one field of the record.
+
+**D49 · A commune that is a city or a town has that kind, and says in `x.commune` that it is a commune.**
+In the source a town is often one entity for the town and for its commune. A visitor looks for "the town of
+Sefrou", so the kind is `city` or `town`, and the page of the province still lists it among its communes (the
+templates ask `x.commune`). A rural commune has the kind `commune`. A place whose name says what it is ("Medina
+of", "Mellah of", "Kasbah of") takes that kind where the source says only "settlement" or "neighborhood".
+
+**D50 · French and Spanish letters stay in a name. Only a scholar's transliteration is made plain.**
+The engine took a circumflex or an acute on a place name for a mark of transliteration and removed it. Morocco's
+own lists write "Laâyoune", "Drâa-Tafilalet", "Tétouan" with them. They stay. The long vowels, the points below a
+letter and the two breathings of a transliteration are still made plain, and the scholar's form stays among the
+names. `tests/plain-names.test.ts` holds both.
+
+**D51 · The line under the name of a place is built from statements.**
+"City in Fez Prefecture." "Rural commune in Sefrou Province." "Province of Morocco's administrative division, in
+the region of Fès-Meknès." Each word comes from a typed statement of the source: the kind and the unit that holds
+the place. The description of Wikidata is never the line (target T7: no raw description as the opening of a page).
+A written account replaces the line when a set writes one.
+
+**D52 · The small map starts from the ground and has no boundary line.**
+The locator on a record page is one drawing for the whole site (`site/static/map-land.svg`): all the land of the
+frame as one shape, the ground above 500, 1,000, 2,000 and 3,000 metres, and the rivers. A page adds its own mark:
+a dot for a point, a ring for a wide place. The drawing holds no line between states or units, the template adds
+none, and `tests/locator.test.ts` fails when one appears. The words under the map name the province or prefecture.
+On a page that carries the standing note on Western Sahara they say "a unit of Morocco's administrative division",
+which is what the unit is, and they say no more. The heights are from the Copernicus DEM (mean of each minute of
+arc); the land and four rivers are from Natural Earth. More rivers (Draa, Tensift, Ziz) need OpenStreetMap and
+come with the atlas. The sister museum highlights the governorate as a shape; here the land of a place is said by
+the tile and the name of the land at the top of the page, and no shape of a unit is drawn. Reverse: one template.
+
+**D53 · The frame of the maps and the parallel of the standing note are tools, not borders.**
+`tools/ingest/lib/frame.ts` holds a frame in degrees (17.6 to 0.6 west, 20.4 to 36.6 north). It is used to draw
+and to find a position with latitude and longitude in the wrong order; a tool stops on such a position. The same
+file holds one parallel, 27°40′ north. A place that the sources put south of it gets the flag `western-sahara`,
+and the flag puts the standing note on its page. The flag is a switch for the note and states nothing about the
+ground. The sourced note (Set 11) names the parallel with its source and its date.
+
+**D54 · "Public domain" on the word of a holder alone is read and cited, not copied.**
+Arabic Collections Online states that the books it shows are in the public domain in their countries of
+publication. 281 of its 447 volumes in the library were printed after 1930 or have no known year, some as late as
+the 1950s. The museum copies text only from a source whose status it can state itself (rule 4 of the commission),
+and its own measure for a book is the year of print (before 1931, the rule of the harvest lists). So such a volume
+gets the class `stated-pd`: read and cite, copy nothing; the holder's statement and the year stay in `x.basis`, and
+the page says "Public domain, as its holder states". A volume printed in or before 1930 stays `pd`: two grounds
+agree. A book that a harvest list names keeps the status that a person gave it. The class `morocco-pd` set the
+example: it also is public domain by a statement that the museum has not checked for other countries, and it is not
+copied either. `tests/library-morocco.test.ts` holds the rule.

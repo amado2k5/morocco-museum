@@ -1,0 +1,30 @@
+// The frame of the museum's maps, in degrees, and the one parallel that the tools know of.
+//
+// The frame holds every place of the fourteen lands, from the Strait in the north to the Oued Eddahab in the south
+// and from the ocean to the eastern steppe. It is a frame for drawing and for finding swapped coordinates. It is no
+// border, and no tool reads it as one.
+export const MAP_FRAME = { west: -17.6, east: -0.6, south: 20.4, north: 36.6 } as const;
+
+/** True when the point lies in the frame of the maps. */
+export const inFrame = (lat: number, lon: number): boolean =>
+  lat >= MAP_FRAME.south && lat <= MAP_FRAME.north && lon >= MAP_FRAME.west && lon <= MAP_FRAME.east;
+
+/**
+ * A position as [latitude, longitude], or the reason why the museum does not keep it. `swapped`: the point lies
+ * outside the frame, and the same two numbers in the other order lie inside it: a source wrote longitude first.
+ * The tool stops on such a point, because a guess about the order must be made by a person.
+ */
+export function framed(point: [number, number] | undefined): { geo: [number, number] } | { why: 'none' | 'outside' | 'swapped' } {
+  if (!point || !Number.isFinite(point[0]) || !Number.isFinite(point[1])) return { why: 'none' };
+  const [lat, lon] = point;
+  if (inFrame(lat, lon)) return { geo: [lat, lon] };
+  return { why: inFrame(lon, lat) ? 'swapped' : 'outside' };
+}
+
+/**
+ * The northern limit of Western Sahara in degrees of latitude (27°40′ north). A record of a place that the stored
+ * sources put south of it carries the flag `western-sahara`, so its page carries the standing note. The flag is a
+ * switch for the note and states nothing about the status of the ground. The sourced note itself names the limit
+ * with its source (docs/engineering/plan.md, the open items of the writing sets).
+ */
+export const TERRITORY_NORTH = 27 + 40 / 60;

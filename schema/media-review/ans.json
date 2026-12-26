@@ -1,0 +1,14 @@
+{
+  "about": "The photographs of the American Numismatic Society that the museum shows: 10 photographs of 5 coins, the obverse and the reverse of each. Kept by hand; read by tools/ingest/lib/media-review.ts and checked by tools/check/media-review.ts.",
+  "looked": [
+    {
+      "set": "ans",
+      "pictures": 10,
+      "how": "every photograph, one at a time, whole and at the size of the stored file: each shows one side of a coin alone on a white ground, four round gold coins and one square silver coin, with writing in Arabic script inside a square and round it; no person, no animal, no figure of any kind, no human remains",
+      "at": "2026-12-26"
+    }
+  ],
+  "flag": [],
+  "clear": [],
+  "drop": []
+}

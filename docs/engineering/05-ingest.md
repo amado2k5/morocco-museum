@@ -111,3 +111,82 @@ folder, and the tests `leftout` and `calendar` then compare every label.
   `flags.ts` (scenes of a prophet in art; taking them out would change what the depiction rule finds), the list
   `LOCAL_PD` in `commons-media.ts` (countries whose law alone is no ground for a copy), the salt of the hashes in
   `names-guard.ts` (another salt needs every word again, and no file holds the words).
+
+## 6. The tools of the thin slice, and the order to run them
+
+Each tool reads the work folder and writes shards under `data/`. No tool needs the harvest drive, except the first
+one. A second run writes the same bytes.
+
+| Order | Command | Reads | Writes |
+|---|---|---|---|
+| 1 | `node tools/ingest/wikidata-compact.ts` | `wikidata/entities`, `wikidata/entities-extra` of the harvest | `$MUSEUM_WORK/wd/compact.jsonl` and three small lists |
+| 2 | `node tools/ingest/base.ts` | `schema/periods.json`, `lands.json`, `doors.json` | chapters, lands, doors, the first sources |
+| 3 | `node tools/ingest/places.ts --land fez-meknes-sais` | the compact file, `schema/lands.json` | `data/place/wikidata-places-NN.jsonl` |
+| 4 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
+| 5 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
+
+The compact file (step 1) keeps the property ids (`P31`, `P131`), the labels in eleven more languages (`l`), the
+links to five wikis and the day of the last change. On 26 December 2026 it held 176,493 entities; the hard block
+dropped 11.
+
+**What `places.ts` does (rule set 1).**
+
+- It writes all 12 regions and all 75 provinces and prefectures, whatever land is named. Below the province it
+  reads only the lands named with `--land`. Set 4 reads all of them.
+- The region of a province is its parent of today: a statement with an end date is not followed.
+- A place belongs to the province that the chain of its parents reaches. A parent may be no place of the museum
+  (a fraction, a cercle); the chain passes through it.
+- Kinds: see D49. Kept below the province in this rule set: commune, city, town, ancient city, quarter, settlement,
+  former settlement, oasis, medina, mellah, kasbah. A douar, a cercle, a mountain, a cave, a river, a reservoir
+  and a protected area wait for the gazetteer (Set 4), which knows more of them and names them better.
+- The label is the English label of the source without the words that only say where the place lies
+  (`lib/place-label.ts`): "Ajdir Province de Taza" gives "Ajdir". Words after a comma or in brackets go only when
+  they name a unit of the place.
+- Names: Arabic; Tifinagh only when every letter is in the IRCAM alphabet; French when it differs from the label.
+  An Arabic name that two communes of one province share is shown on neither: one of the two is wrong.
+- Two entities for one commune (same label, same province): the one with more wiki links stays.
+- The position is checked against the frame (`lib/frame.ts`, D53). The tool stops on a position with latitude and
+  longitude in the wrong order.
+- The population is a fact with its year. The line under the name is built from statements (D51).
+- The tool ends with a count of every reason for which it left a place out.
+
+**Read after the first run (26 December 2026).** 204 places: 12 regions, 62 provinces, 13 prefectures, 4 cities,
+18 towns, 91 communes, 4 others. Samples read: a region, two provinces, Fez, Meknes, Volubilis, the Mellah of Fez,
+the Medina of Meknes, a rural commune, Ajdir. Faults found and put right: the letters "â" and "é" were taken out
+of "Laâyoune" and "Drâa-Tafilalet" (D50); a city had no line under its name; the mellah and the medina were
+"quarter" and "settlement".
+
+**Open for Set 4.** 58,255 places of the compact file reach no province through their parents, and need the
+boundary shapes (geoBoundaries ADM2 is on the drive). 2,101 douars and 17 cercles of the slice land wait for the
+gazetteer. Three settlements and one commune have no English name. Volubilis lies "in Oualili", which is the
+commune of the same ancient name: the page should say so in words.
+
+**What `wikidata.ts` does (rule set 1).** The code of the rules is `lib/wd-slice.ts`; the tests are
+`tests/wikidata-slice.test.ts`.
+
+- A state is written only when `schema/states.json` lists it (`line`: id, Wikidata id, label, kind). The label of
+  the list wins over the label of the source ("Marinid dynasty" is the house; the record is the state, "Marinid
+  Sultanate"), and `schema/record-fixes.json` holds the reason. The first run lists one state.
+- A ruler is a person with a statement of office (P39) that names the state as its jurisdiction (P1001), or that
+  names the seat of the state inside the years of the state (`schema/rulers.json`, `jurisdictions`). A member of
+  the house with no such statement gets no record in this rule set.
+- The years of a rule are the years of the statement (P580, P582), never the years of the life. A rule that begins
+  outside the life that the source gives is left out. An open statement ("from 1259") and the next statement of
+  the same office over the same state ("from 1269 to 1286") are one rule, "from 1259 to 1286" (`joinOpenRules`).
+- A birth and a death that contradict each other: the sharper date stays, and the tool says which one went.
+- The chapter of a ruler is the chapter of the state when every year of the rule lies in it; chapters overlap
+  where two states did (the first Marinid amir ruled while the Almohads held Marrakesh).
+- A monument of the land is kept when its date lies in the years of the state, or when a ruler of the state founded
+  or commissioned it. A date wholly outside the years, beside a ruler as founder, is left out: nobody knows which
+  of the two is wrong. A monument with no date takes the chapter of the ruler who founded it.
+- The line under the name is built from the statements: "Marinid sultan from 1286 to 1307, after Abu Yusuf Yaqub."
+  "Madrasa in Fez, commissioned by Abu Inan Faris." No description of the source is copied (target T7, check `ledes`).
+- An Arabic name whose regnal number differs from the number of the English label is not shown.
+- The hard block and the list of people who are never shown run on every entity before a record is made.
+
+**Read after the first run (26 December 2026).** One state, 22 rulers, 13 monuments of the land of Fez and Meknes.
+All 22 lines and all 13 lines were read. Put right after the read: a rule given as two statements read as two
+rules; three monuments with a founder and no date had no chapter. Known to be missing: the first four leaders of
+the Banu Marin (their office names no jurisdiction in the source), the Marinid Tombs (no date and no founder in the
+source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub" has two rules, 1358 and 1362 to
+1366: Set 5 compares every list of rulers with a printed list before it is shown as complete.

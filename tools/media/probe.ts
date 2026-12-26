@@ -1,7 +1,7 @@
 // Reads the pixel size of every harvested picture into the probe index. Run it before the object ingest tools.
 // A picture that is in the index already is not read again (the harvest writes a file once).
 //
-//   node tools/media/probe.ts [source …]        (sources: met cleveland walters wellcome si commons later)
+//   node tools/media/probe.ts [source …]        (the sources are the names of SOURCES in tools/media/lib/originals.ts)
 import { appendFileSync, mkdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
@@ -9,6 +9,7 @@ import { RAW } from '../ingest/lib/paths.ts';
 import { originals, SOURCES } from './lib/originals.ts';
 import { loadProbe, MEDIA_WORK, PROBE_FILE, type Probe } from './lib/probe.ts';
 
+// Four lanes inside this one process. Each reads the header of a picture only, so the memory in use stays small.
 const WORKERS = 4;
 sharp.cache(false);
 const wanted = process.argv.slice(2);

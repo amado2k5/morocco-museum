@@ -1,0 +1,10 @@
+{
+  "about": "The states that a collection of coins names, and the state record of this museum for each (tools/ingest/objects/ans.ts). `uri` is the address that the source gives to the state in its record of a coin, read from a stored record and never typed from memory; `name` is the name as the source writes it; `state` is the state record. A coin whose state has no row here is left out. An address that is an entity of Wikidata must be the entity of the state record: the tool refuses a row where the two differ. The label of a coin writes `name` after the word 'the' ('of the Marinids'). The American Numismatic Society gives the Marinids an entity of Wikidata, not an address of nomisma.org, so the key is `uri`.",
+  "states": [
+    {
+      "uri": "http://www.wikidata.org/entity/Q582861",
+      "name": "Marinids",
+      "state": "state/marinid-sultanate"
+    }
+  ]
+}

@@ -23,7 +23,8 @@ test('Turkish, French and other names keep their letters', () => {
   for (const n of ['Evliya Çelebi', 'Şehzade Ali Vâsib', 'François Mireur', 'Milovan Jakšić', 'Jean-François Champollion', 'Tefta Tashko-Koço']) assert.equal(isScholarly('person', n), false, n);
   assert.equal(isScholarly('monument', 'Casa d’Italia'), false);
   assert.equal(isScholarly('place', 'Şūl'), true);
-  assert.equal(isScholarly('place', 'Batn-Ihrît'), true);
+  // The circumflex and the acute are letters of the spellings that Morocco's own lists use.
+  for (const n of ['Laâyoune', 'Drâa-Tafilalet', 'El Kelâa des Sraghna', 'Tétouan', 'Béni Mellal-Khénifra']) assert.equal(isScholarly('place', n), false, n);
   assert.equal(plainLetters('Nag‘ el-Attâb'), 'Nag el-Attab');
 });
 test('the scholarly form stands among the names, once, and a second run changes nothing', () => {

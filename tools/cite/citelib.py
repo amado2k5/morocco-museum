@@ -435,6 +435,23 @@ def open_index(path: Path | None = None) -> sqlite3.Connection:
     return sqlite3.connect(f'file:{path}?mode=ro', uri=True)
 
 
+def folder_forms(folder: str) -> list[str]:
+    """
+    The name of a folder as a record writes it (letters composed) and as an index may hold it (letter and mark
+    apart): the index keeps the name that the drive gave, and a record is written in composed letters.
+    """
+    return list(dict.fromkeys([folder, unicodedata.normalize('NFC', folder), unicodedata.normalize('NFD', folder)]))
+
+
+def volume_row(db: sqlite3.Connection, folder: str):
+    """(volume id, number of pages of the scan) of a folder of the index, or None when the index does not hold it."""
+    for name in folder_forms(folder):
+        row = db.execute('select vol_id, pages from volumes where folder = ?', (name,)).fetchone()
+        if row is not None:
+            return row
+    return None
+
+
 def leaf_address(source: dict, vol: dict, page: int | None) -> str | None:
     """
     The address of a page in the reader of the Internet Archive. The index counts pages from 1 and the reader
@@ -451,7 +468,10 @@ def leaf_address(source: dict, vol: dict, page: int | None) -> str | None:
     file = '/' + quote(vol['file'], safe="!'()*") if vol.get('file') else ''
     if page is None or not (alone or file):
         return f'https://archive.org/details/{ia}'
-    return f'https://archive.org/details/{ia}{file}/page/n{page - 1}'
+    # The index of a text that counts every leaf also counts the leaves that the reader does not show (`skip` of
+    # the volume). The reader counts only the leaves it shows.
+    hidden = sum(1 for n in vol.get('skip', []) if n < page)
+    return f'https://archive.org/details/{ia}{file}/page/n{page - 1 - hidden}'
 
 
 def volume_spans(db: sqlite3.Connection, vol_ids: list[int], index: Path | None = None) -> dict[int, tuple[int, int]]:
