@@ -1,0 +1,4 @@
+{
+  "about": "The lines that a visitor can switch on over the atlas (decision D68). Version 1 has none. An entry is {\"id\", \"label\", \"file\", \"source\", \"url\", \"date\"}: `file` is a GeoJSON file of lines under schema/, `source` names who drew the line, `url` is the https page of the source, and `date` is the day, the month or the year that the line stands for (2015, 2015-02, 2015-02-20). The build stops on an entry without a source or without a date (site/lib/overlays.ts). Every overlay is off until the visitor switches it on, and the legend shows its source and its date beside the switch.",
+  "overlays": []
+}

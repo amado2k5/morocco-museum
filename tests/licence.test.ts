@@ -20,6 +20,8 @@ const cases: [string, string, boolean][] = [
   ['No restrictions', 'pd', true],
   ['gov-work', 'pd', true],
   ['OGL', 'ogl', true],
+  ['Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)', 'copernicus-dem', true],
+  ['Copernicus Sentinel data licence', 'open-attribution', true],
   ['ODbL 1.0 (OpenStreetMap contributors)', 'odbl', true],
   // The sentences of the harvest of this museum (manifests/harvest_manifest.jsonl).
   ['Official text, excluded from protection by Moroccan Law 2-00 Art. 8', 'official', true],

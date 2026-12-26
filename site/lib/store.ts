@@ -81,7 +81,7 @@ export type Store = {
     classes: Record<string, { label: string; plural: string; hall: string; page: boolean }>;
     kinds: Record<string, Record<string, [string, string]>>;
     predicates: Record<string, { out: string; in: string; sym?: boolean }>;
-    licences: Record<string, { label: string; copy: boolean; url?: string; attribution?: boolean; share_alike?: boolean; note?: string }>;
+    licences: Record<string, { label: string; copy: boolean; url?: string; attribution?: boolean; share_alike?: boolean; note?: string; credit?: string; liability?: string; passes_on?: boolean }>;
   };
   site: Record<string, any>;
 };
@@ -170,7 +170,7 @@ export function load(): Store {
   const byClass = new Map<string, R[]>();
   const unnamed = new Set<string>();
   if (existsSync(DATA)) {
-    for (const cls of classFolders(DATA)) {
+    for (const cls of classFolders(DATA)) { // data/_atlas/ and data/_imports/ hold no records
       const list: R[] = [];
       for (const f of readdirSync(join(DATA, cls)).sort()) {
         if (!f.endsWith('.jsonl')) continue;
