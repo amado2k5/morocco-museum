@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MAIL, importsFile, noManifestFor, readImports, rowOf, TAKEN_KEYS, type Imports, type Taken } from '../ingest/lib/imports.ts';
 import { allRecords, classFolders } from '../ingest/lib/jsonl.ts';
-import { lineLicence } from '../ingest/lib/licence.ts';
+import { latestPrintYear, lineLicence } from '../ingest/lib/licence.ts';
 import { DATA } from '../ingest/lib/paths.ts';
 import type { Problem } from './lib.ts';
 import { ROOT, type Check } from './lib.ts';
@@ -120,12 +120,12 @@ export function foldersOf(lists: Map<string, Taken[]>): Map<string, Taken[]> {
 }
 
 /** The records whose class allows copying while the licence of a manifest line that they stand on does not. */
-export function licenceProblems(recs: Iterable<{ id: string; lic?: string; x?: unknown }>, lists: Map<string, Taken[]>, classes: Record<string, { copy: boolean }>): string[] {
+export function licenceProblems(recs: Iterable<{ id: string; lic?: string; x?: unknown; start?: { y?: number; p?: string; note?: string }; end?: { y?: number; p?: string; note?: string } }>, lists: Map<string, Taken[]>, classes: Record<string, { copy: boolean }>): string[] {
   const byFolder = foldersOf(lists);
   const out: string[] = [];
   for (const r of recs) {
     if (!r.lic || !classes[r.lic]?.copy) continue;
-    const bad = linesOfRecord(r, byFolder).map((t) => ({ t, says: lineLicence({ license: t.l, license_class: t.c }, classes) })).find(({ says }) => !says.copy);
+    const bad = linesOfRecord(r, byFolder).map((t) => ({ t, says: lineLicence({ license: t.l, license_class: t.c }, classes, latestPrintYear(r)) })).find(({ says }) => !says.copy);
     if (bad) out.push(`${r.id} has the class ${r.lic}, which allows copying, and the manifest line of ${bad.t.p} is ${bad.says.cls}: "${(bad.t.l ?? '').slice(0, 160)}"`);
   }
   return out;
