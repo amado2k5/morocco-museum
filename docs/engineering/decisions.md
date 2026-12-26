@@ -797,13 +797,15 @@ the line that the ground work writes for each file that it has finished. So:
    `docs/work-orders/QUESTIONS.md`, because a new source is the builder's decision.
 6. **The licence class of a line** comes from its sentence (`normaliseLicence`). Restricting words are read first. Then a
    sentence is open only when the whole of it is the name or the address of one open licence, with its version and its port: one
-   word more, and it gives no class. An honest sentence with more words (a credit, a note) opens when a person has read it: its
+   word more, and it gives no class. An honest sentence with more words (a credit, a note) opens when it was read: its
    exact text is a row of `schema/licence-statements.json` with who read it and when. A row without both
    opens nothing, and says why it waits or is refused. The grammar is never widened for one sentence.
 
-   A row may hold `{ref}` in the place of an item's reference, so that the next map of a series needs no new row. It takes
-   letters without accents, digits and the signs `. _ / -`, without a space and with at least one digit. Nothing else in a row
-   is a pattern. A row may also give a class that nobody copies: `stated-pd` for the statement of a holder. The year of print
+   A row may hold `{ref}` in the place of an item's reference, so that the next map of a series needs no new row. The field
+   `ref` of the row gives the shape: a fixed prefix, digits, hyphens, and one letter at the end at most, so that no word fits.
+   All slots of a row take the same reference. A series whose references are mixed letters (Mendeley Data) has a row for each item.
+   A statement with a mark that the eye does not see (a control of the writing direction, a joiner, a soft hyphen) is not open.
+   A row may also give a class that nobody copies: `stated-pd` for the statement of a holder. The year of print
    of the record then decides (D54): the check `imports` reads such a line as `pd` for a record printed in 1930 or earlier, and
    as `stated-pd` for every other.
 
