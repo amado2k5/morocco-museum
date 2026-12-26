@@ -157,9 +157,15 @@ export class FakeNeo4j {
         this.rels = this.rels.filter((r) => !gone.has(r.a) && !gone.has(r.b));
         return [];
       }
+      case squeeze(Q.MARK_LOADING): {
+        this.writes++;
+        this.meta.set('sync', { ...(this.meta.get('sync') ?? {}), id: 'sync', stamp: p.stamp, loading: p.rev });
+        return [];
+      }
       case squeeze(Q.WRITE_META): {
         this.writes++;
-        this.meta.set('sync', { ...(this.meta.get('sync') ?? {}), id: 'sync', stamp: p.stamp, commit: p.commit, rev: p.rev, at: p.at, nodes: p.nodes, rels: p.rels, v: p.v });
+        const { loading: _done, ...kept } = this.meta.get('sync') ?? {};
+        this.meta.set('sync', { ...kept, id: 'sync', stamp: p.stamp, commit: p.commit, rev: p.rev, at: p.at, nodes: p.nodes, rels: p.rels, v: p.v });
         return [];
       }
     }
@@ -209,13 +215,13 @@ export class FakeNeo4j {
     switch (name) {
       case 'REVISION': {
         const m = this.meta.get('sync');
-        return [{ found: Boolean(m), stamp: m?.stamp ?? null, rev: m?.rev ?? null, commit: m?.commit ?? null, at: m?.at ?? null }];
+        return [{ found: Boolean(m), stamp: m?.stamp ?? null, rev: m?.rev ?? null, commit: m?.commit ?? null, at: m?.at ?? null, loading: m?.loading ?? null }];
       }
       case 'HEALTH': {
         const m = this.meta.get('sync');
         return [{
           found: Boolean(m), stamp: m?.stamp ?? null, nodes: this.nodes.size + this.meta.size + this.foreign, rels: this.rels.length, commit: m?.commit ?? null, rev: m?.rev ?? null,
-          synced: m?.at ?? null, records: m?.nodes ?? null, edges: m?.rels ?? null, heartbeat: this.meta.get('heartbeat')?.at ?? null,
+          synced: m?.at ?? null, records: m?.nodes ?? null, edges: m?.rels ?? null, loading: m?.loading ?? null, heartbeat: this.meta.get('heartbeat')?.at ?? null,
         }];
       }
       // The Worker's STAMP has the text of the sync's READ_META, so the sync of a Worker test comes here too.

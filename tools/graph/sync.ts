@@ -10,8 +10,9 @@
 //
 // Git is the only source. The sync reads the hash of every stored node and relationship, compares it with the
 // projection (tools/graph/project.ts) and writes only what is new, changed or removed, 2,000 rows a statement. A
-// run that stops half way leaves hashes that do not match; the next run finishes the work. The script reads no
-// clock except for the one time stamp that it stores, and only when it writes and `--at` does not give the time.
+// run that stops half way leaves hashes that do not match; the next run finishes the work. Before the first changed
+// row the database says that it is being loaded, and it says so until a run has counted what it holds: the graph
+// Worker answers nothing from it in between. The script reads no clock except for the one time stamp that it stores, and only when it writes and `--at` does not give the time.
 //
 // The connection comes from NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD and NEO4J_DATABASE in the environment. No
 // value of the four is ever printed. The address must name this museum's instance (`configFrom` in neo4j.ts), and
@@ -51,7 +52,13 @@ export const addRels = (type: string): string =>
 export const removeRels = (type: string): string =>
   `UNWIND $rows AS row MATCH (a:Record {id: row.a})-[r:${ident(type)}]->(b:Record {id: row.b}) WHERE r.h = row.h OR (row.h IS NULL AND r.h IS NULL) DELETE r`;
 export const REMOVE_NODES = 'UNWIND $ids AS id MATCH (n:Record {id: id}) DETACH DELETE n';
-export const WRITE_META = "MERGE (m:Meta {id: 'sync'}) SET m.stamp = $stamp, m.commit = $commit, m.rev = $rev, m.at = $at, m.nodes = $nodes, m.rels = $rels, m.v = $v";
+/**
+ * Says that the rows are being changed. The revision that is there stays, and on a first load there is none. The stamp
+ * is written too, so that a first load that breaks off leaves a database with an owner.
+ */
+export const MARK_LOADING = "MERGE (m:Meta {id: 'sync'}) SET m.stamp = $stamp, m.loading = $rev";
+/** The end of a run, after the counts agree: what the database stands for, and no mark of a load any more. */
+export const WRITE_META = "MERGE (m:Meta {id: 'sync'}) SET m.stamp = $stamp, m.commit = $commit, m.rev = $rev, m.at = $at, m.nodes = $nodes, m.rels = $rels, m.v = $v REMOVE m.loading";
 
 // ---------- the difference ----------
 
@@ -205,7 +212,7 @@ const count = (result: QueryResult): number => Number(result.rows[0]?.n ?? 0);
 /**
  * Makes the database agree with the projection. `db` is null for an offline dry run: the plan is then made against
  * an empty store. The order of the writes keeps the database under the Free limits: removals first, then nodes,
- * then relationships, then the Meta node.
+ * then relationships, then the counts, then the Meta node.
  */
 export async function sync(db: Db | null, want: Projection, o: SyncOptions): Promise<SyncResult> {
   if (!db && !o.dryRun) throw new Error('sync: a run that writes needs a database');
@@ -231,7 +238,8 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
       throw new SyncRefused(`the database holds ${foreign} nodes that this sync did not write. ` +
         'The four NEO4J secrets may point to another instance. Nothing was written.');
     }
-    if (o.firstLoad === false && meta.found !== true && !o.dryRun) {
+    // A first load that broke off left a stamp and no revision: that database has never been synced either.
+    if (o.firstLoad === false && !meta.rev && !o.dryRun) {
       throw new SyncSkipped('the database has never been synced, and a run with --no-first-load does not do the first load. ' +
         'Start the first sync without that argument (docs/engineering/09-graph-service.md, section 6). Nothing was written.');
     }
@@ -271,6 +279,10 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
   for (const statement of o.schema) await write(statement, {});
   o.log(`schema: ${o.schema.length} statements applied`);
 
+  // From here the database holds a part of the old rows and a part of the new ones, and it says so. A run that changes
+  // no row marks nothing. A mark that an earlier run left goes with the Meta node below.
+  if (Object.values(result.plan).some((rows) => rows > 0)) await write(MARK_LOADING, { stamp: o.stamp, rev: want.rev });
+
   // 1. Removals first, so that the database never holds the old rows and the new rows at once.
   for (const [type, group] of groupBy(todo.relRemove, (r) => r.type)) {
     for (const rows of chunks(group, o.batch)) {
@@ -296,12 +308,7 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
       result.written.rels += rows.length;
     }
   }
-  // 4. What the database now stands for. The graph Worker reads `rev` and puts it in every cache key.
-  await write(WRITE_META, { stamp: o.stamp, commit: o.commit, rev: want.rev, at: o.at(), nodes: want.nodes.length, rels: want.rels.length, v: PROJECTION_VERSION });
-  o.log(`written: ${result.written.nodes} nodes, ${result.written.rels} relationships; removed: ${result.written.nodesRemoved} nodes, ` +
-    `${result.written.relsRemoved} relationships; ${result.written.statements} statements`);
-
-  // 5. Count what is there. A count that differs from the projection is a defect, and the run fails.
+  // 4. Count what is there. A count that differs from the projection is a defect: the run fails, and the mark stays.
   const records = count(await db.run(COUNT_RECORDS));
   result.after = { nodes: count(await db.run(COUNT_NODES)), rels: count(await db.run(COUNT_RELS)) };
   o.log(`the database now holds ${result.after.nodes} nodes and ${result.after.rels} relationships`);
@@ -309,6 +316,11 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
     throw new Error(`sync: after the run the database holds ${records} records and ${result.after.rels} relationships; ` +
       `the projection has ${want.nodes.length} and ${want.rels.length}. Run the sync again; if the counts still differ, this is a defect.`);
   }
+  // 5. What the database now stands for. The graph Worker reads `rev` and puts it in every cache key.
+  // This comes last: a revision names a graph that is whole.
+  await write(WRITE_META, { stamp: o.stamp, commit: o.commit, rev: want.rev, at: o.at(), nodes: want.nodes.length, rels: want.rels.length, v: PROJECTION_VERSION });
+  o.log(`written: ${result.written.nodes} nodes, ${result.written.rels} relationships; removed: ${result.written.nodesRemoved} nodes, ` +
+    `${result.written.relsRemoved} relationships; ${result.written.statements} statements`);
   return result;
 }
 

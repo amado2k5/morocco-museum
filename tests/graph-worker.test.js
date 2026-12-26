@@ -437,7 +437,7 @@ test('provenance has a limit: a record with many links gives the first of them a
   assert.deepEqual([PROVENANCE_LINKS, PROVENANCE_CHAIN], [50, 200]);
   assert.equal(a.links.length, PROVENANCE_LINKS);
   assert.deepEqual([a.counts.links, a.truncated], [PROVENANCE_LINKS, true]);
-  assert.deepEqual(w.sent(mark).at(-1).parameters, { id: 'object/loose-bead', limit: PROVENANCE_LINKS, chain: PROVENANCE_CHAIN });
+  assert.deepEqual(w.sent(mark).find((c) => c.statement === squeeze(S.PROVENANCE)).parameters, { id: 'object/loose-bead', limit: PROVENANCE_LINKS, chain: PROVENANCE_CHAIN });
   // The database itself stops at the limits: both are in the statement, before the way upward is looked for.
   assert.match(squeeze(S.PROVENANCE), /ORDER BY type\(r\), t\.id, r\.h LIMIT \$limit RETURN /);
   assert.match(squeeze(S.PROVENANCE), /depth: length\(p\)\}\]\[\.\.\$chain\]/);
@@ -472,7 +472,8 @@ test('an answer is stored under its revision and served again without a database
   assert.equal(first.headers.get('x-graph-cache'), 'miss');
   assert.equal(first.headers.get('cache-control'), 'public, max-age=300');
   const text = await first.text();
-  assert.deepEqual(w.sent().map((c) => c.statement), [squeeze(S.REVISION), squeeze(S.NEIGHBOURS)]);
+  // The revision is read again after the question: only then is it known that no sync touched the rows meanwhile.
+  assert.deepEqual(w.sent().map((c) => c.statement), [squeeze(S.REVISION), squeeze(S.NEIGHBOURS), squeeze(S.REVISION)]);
   // The key holds the museum, the environment, the revision, the endpoint and the question in its fixed form.
   assert.deepEqual([...w.cache.store.keys()], [`https://graph-cache.invalid/morocco-museum/uat/${w.want.rev}/neighbours?id=person%2Fsened&limit=25`]);
   const mark = w.mark();
@@ -850,6 +851,72 @@ test('a Worker answers no question from a database that carries the stamp of ano
   // A pause after that is not covered by the old revision.
   w.fake.failures.push({ kind: 'status', status: 503 });
   assert.equal((await w.get('/search?q=sen')).status, 503);
+});
+
+test('while a sync changes the rows, the Worker answers nothing from them and stores nothing', async () => {
+  const w = await world();
+  assert.equal((await w.get('/search?q=sen')).status, 200);
+  const size = w.cache.store.size;
+  const stamp = w.fake.meta.get('sync');
+  w.fake.meta.set('sync', { ...stamp, loading: 'f'.repeat(16) });
+  // The revision in memory is young: the question is asked, and the second reading of the revision refuses the answer.
+  // A record that is not there is no "not found" now: the sync may be about to write it.
+  for (const path of ['/search?q=meret', '/neighbours?id=person/nobody', '/health']) {
+    const res = await w.get(path);
+    assert.equal(res.status, 503, path);
+    assert.deepEqual(await res.json(), { error: { status: 503, message: SAYS.loading } });
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+  }
+  assert.equal(w.cache.store.size, size);
+  // The old revision is forgotten, so a failure of the database does not bring it back.
+  w.fake.failures.push({ kind: 'status', status: 503 });
+  assert.equal((await w.get('/search?q=sen')).status, 503);
+  // A first load has the mark and no revision: that is a load, not an empty database.
+  w.fake.meta.set('sync', { id: 'sync', stamp: MUSEUM, loading: 'f'.repeat(16) });
+  for (const path of ['/search?q=meret', '/health']) assert.equal((await w.body(path)).error.message, SAYS.loading);
+  // The sync ends.
+  w.fake.meta.set('sync', stamp);
+  assert.equal((await w.get('/search?q=meret')).status, 200);
+  assert.equal((await w.get('/neighbours?id=person/nobody')).status, 404);
+});
+
+test('a sync that ends between the question and its answer gives the question a second try, and no third', async () => {
+  const w = await world();
+  await w.get('/search?q=sen');
+  // The whole sync runs after the first reading of the revision: the answer holds rows of two revisions.
+  const next = await load(w.fake, fixture().map((r) => (r.id === 'person/meret' ? { ...r, label: 'Meret the Younger' } : r)), '2026-12-25T06:00:00Z');
+  const res = await w.get('/search?q=meret');
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.deepEqual([body.graph.rev, body.results[0].label], [next.rev, 'Meret the Younger']);
+  assert.ok([...w.cache.store.keys()].filter((k) => k.includes('meret')).every((k) => k.includes(`/${next.rev}/`)), 'nothing new is stored under the old revision');
+  // A revision that changes under every question: two tries, then the answer that the graph is being loaded.
+  let turn = 0;
+  const fetchImpl = async (url, init) => {
+    if (JSON.parse(init.body).statement === squeeze(S.REVISION)) w.fake.meta.set('sync', { ...w.fake.meta.get('sync'), rev: `r${++turn}` });
+    return w.fake.fetch(url, init);
+  };
+  forgetRevision();
+  const mark = w.mark();
+  const never = await handleRequest(new Request(`${SITE}/search?q=reed`), w.env, {}, { ...w.deps, fetch: fetchImpl });
+  assert.equal(never.status, 503);
+  assert.equal((await never.json()).error.message, SAYS.loading);
+  assert.equal(w.sent(mark).filter((c) => c.statement === squeeze(S.SEARCH)).length, 2);
+});
+
+test('a pause of the database between the question and the second reading does not lose the revision in memory', async () => {
+  const w = await world();
+  await w.get('/search?q=sen');
+  let asked = false;
+  const fetchImpl = async (url, init) => {
+    const statement = JSON.parse(init.body).statement;
+    if (asked && statement === squeeze(S.REVISION)) return new Response('', { status: 503 });
+    asked = true;
+    return w.fake.fetch(url, init);
+  };
+  const deps = { ...w.deps, fetch: fetchImpl };
+  assert.equal((await handleRequest(new Request(`${SITE}/search?q=meret`), w.env, {}, deps)).status, 503);
+  assert.equal((await handleRequest(new Request(`${SITE}/search?q=sen`), w.env, {}, deps)).headers.get('x-graph-cache'), 'hit');
 });
 
 // ---------- the heartbeat ----------
