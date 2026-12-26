@@ -157,10 +157,24 @@ export function sharedStatements(targets: readonly Target[], files: readonly Nam
     .map(([key, { said, ...s }]) => [key, said.size > 1 ? { ...s, names: [...said].sort() } : s]));
 }
 
-/** The persons who may be living and whose image statement or category names this picture: the mark `living` of a candidate and of the report. */
-export function livingOf(p: Pick<Picture, 'titles' | 'categories'>, living: readonly Target[]): string[] {
-  const names = new Set(p.titles.map(commonsName)), cats = new Set(p.categories.map(commonsName));
-  return living.filter((t) => t.p18.some((f) => names.has(commonsName(f))) || (t.commonscat !== undefined && cats.has(commonsName(t.commonscat)))).map((t) => t.id).sort();
+/**
+ * Who of the persons who may be living has this picture as image statement (P18). The file counts under every name that it has or had, and
+ * by its bytes: another upload of them is the same picture. The answer goes with the picture to every record, not only to the person's own.
+ */
+export function livingStatements(living: readonly Pick<Target, 'id' | 'p18'>[], of: FileNames = fileNames([])): (p: Pick<Picture, 'titles' | 'sha'>) => string[] {
+  const by = new Map<string, Set<string>>();
+  for (const t of living) for (const f of t.p18) for (const key of [of(f).key, `name ${commonsName(f)}`]) by.set(key, (by.get(key) ?? new Set()).add(t.id));
+  return (p) => [...new Set([...(p.sha ? [`sha256 ${p.sha}`] : []), ...p.titles.slice(0, 1).map((x) => of(x).key), ...p.titles.map((x) => `name ${commonsName(x)}`)].flatMap((key) => [...(by.get(key) ?? [])]))].sort();
+}
+/** The persons who may be living and whose image statement or category names this picture: the mark `living` of a candidate. */
+export function livingOf(p: Pick<Picture, 'titles' | 'categories' | 'sha'>, living: readonly Target[], of?: FileNames): string[] {
+  const cats = new Set(p.categories.map(commonsName));
+  return [...new Set([...livingStatements(living, of)(p), ...living.filter((t) => t.commonscat !== undefined && cats.has(commonsName(t.commonscat))).map((t) => t.id)])].sort();
+}
+/** The names of the file of a media record of Commons: the name of today first, then the names that it had. */
+export function fileTitlesOf(m: { src?: { loc?: unknown }[]; x?: { [k: string]: unknown } }): string[] {
+  const loc = m.src?.[0]?.loc, also = m.x?.also;
+  return [...(typeof loc === 'string' && /^File:/.test(loc) ? [loc] : []), ...(Array.isArray(also) ? also.filter((x): x is string => typeof x === 'string') : [])];
 }
 
 /** The rows of `owners` that settle nothing: the statement is not shared, or the record does not state it, or two rows name one file. `files`: as for `sharedStatements`. */
@@ -460,6 +474,8 @@ export type LinkResult = {
   refused: { id: string; img: string; why: string }[];
   /** The categories and the files that several records state and that no row of `owners` gives to one of them: a question for a person. */
   shared: Shared[];
+  /** The pictures that are the image statement of a person who may be living, with these persons: the mark `living` of the report. */
+  living: Map<string, string[]>;
 };
 
 /** What a run asks beside the rules. Without it the linker does what it always did. */
@@ -468,7 +484,7 @@ export type LinkOptions = {
   sets?: [string, string][];
   /** The one record of a category or a file that several records state. */
   owners?: Owner[];
-  /** True when a reader judged that this picture may stand on the page of this person, who may be living. Without it nobody has. */
+  /** True when a reader judged this picture of this person, who may be living (`living` in schema/media-review/). Without it nobody has. */
   judged?: (person: string, img: string) => boolean;
   /** Every file that the lists know, with its names, also one that may not be shown: a statement can name it. Without it, the pictures. */
   files?: readonly Pick<Picture, 'id' | 'titles' | 'sha'>[];
@@ -497,6 +513,7 @@ export function namesPerson(p: Pick<Picture, 'titles' | 'desc'>, names: string[]
 }
 
 const NOT_JUDGED = 'the person may be living, and no line of the review says that a reader judged this picture (`living` in schema/media-review/)';
+const statedBy = (ids: string[]): string => `it is the picture statement (P18) of ${ids.join(' and ')}, who may be living, and no line of the review says that a reader judged this picture (\`living\` in schema/media-review/)`;
 const onOther = (id: string): string => `it stands on ${id}, and one file stands on one record`;
 
 type Row = { p: Picture; by: Rule };
@@ -596,6 +613,7 @@ function oneLeadEach(found: Found[], bump: (k: string) => void, left: { id: stri
  * - a picture that Commons files as the back of a card or a print;
  * - any picture to a person flagged `no-depiction`;
  * - any picture to a person who may be living, until a line of the review says that a reader judged it (`living`);
+ * - the image statement (P18) of such a person to any record at all, by whatever tie, until that line is there;
  * - a picture that is the image statement of such a person, or stands in the Commons category of such a person,
  *   to any record at all: it may show the person, and no tool can tell;
  * - any picture to an event or a work whose own name is a scene of a prophet ("The Finding of Moses").
@@ -624,6 +642,16 @@ export function linkPictures(all: Picture[], targets: Target[], refused: Refused
     for (const f of t.p18) neverTitles.add(commonsName(f));
     if (t.commonscat) neverCats.add(commonsName(t.commonscat));
   }
+
+  // The pictures that a person who may be living states: they need the line of a reader wherever they are proposed.
+  const statedOf = livingStatements(targets.filter((t) => t.living), fileOf);
+  const living = new Map([...pictures, ...media].flatMap((p) => { const ids = statedOf(p); return ids.length ? [[p.id, ids] as const] : []; }));
+  /** Why a picture waits for the judgement of a reader before it stands on the record, or nothing. */
+  const waits = (t: Target, img: string, ids = living.get(img) ?? []): string | undefined => {
+    if (t.living && !o.judged?.(t.id, img)) return NOT_JUDGED;
+    const open = ids.filter((id) => !o.judged?.(id, img));
+    return open.length ? statedBy(open) : undefined;
+  };
 
   const byId = new Map<string, Picture>();
   for (const p of [...media, ...plates.map((x) => ({ ...x, titles: [x.title] }))]) if (!isHidden(p)) byId.set(p.id, p);
@@ -680,9 +708,10 @@ export function linkPictures(all: Picture[], targets: Target[], refused: Refused
         no.push({ id: t.id, img: p.id, why: 'a person refused this link after a look' });
         return false;
       }
-      if (!t.living || o.judged?.(t.id, p.id)) return true;
+      const why = waits(t, p.id);
+      if (!why) return true;
       bump('picture of a person who may be living, and no reader has judged it: not linked');
-      no.push({ id: t.id, img: p.id, why: NOT_JUDGED });
+      no.push({ id: t.id, img: p.id, why });
       return false;
     };
     /** What the statements give, without what the rules of the run keep away. */
@@ -722,7 +751,7 @@ export function linkPictures(all: Picture[], targets: Target[], refused: Refused
     if (!hand.length && !first.length && !others.length) {
       if (BY_NAME_ONLY.includes(t.cls) || t.own || neverShown(t) || ((t.cls === 'event' || t.cls === 'work') && prophetWords({ title: t.label }))) continue;
       const cat = t.commonscat && !wide && !but ? commonsName(t.commonscat) : undefined;
-      const fit = plates.filter((p) => !p.flags.length && !not.has(`${t.id} ${p.id}`));
+      const fit = plates.filter((p) => !p.flags.length && !not.has(`${t.id} ${p.id}`) && !waits(t, p.id, statedOf({ titles: [p.title] })));
       const shown = fit.filter((p) => p.shows.includes(t.id));
       const own = shown.length ? shown : fit.filter((p) => cat !== undefined && p.categories.some((c) => commonsName(c) === cat));
       if (!own.length) continue;
@@ -811,7 +840,7 @@ export function linkPictures(all: Picture[], targets: Target[], refused: Refused
   for (const [id, img] of chosen) left.push({ id, why: `the chosen lead picture ${img} is not among the pictures that the rules give this record` });
   // A picture that fails by two ties of one record for one reason is one refusal.
   const refusals = [...new Map(no.map((r) => [`${r.id} ${r.img} ${r.why}`, r])).values()];
-  return { links, stats, left, refused: refusals, shared: [...shared].filter(([key]) => !ownerOf.has(key)).map(([, s]) => s) };
+  return { links, stats, left, living, refused: refusals, shared: [...shared].filter(([key]) => !ownerOf.has(key)).map(([, s]) => s) };
 }
 
 /**

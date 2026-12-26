@@ -6,7 +6,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { classFolders } from '../ingest/lib/jsonl.ts';
-import { firstRankProblems, LINK_CLASSES, linkProblems, readAdded, readLeads, readLinks, readRefused, readWaiting, readWithout, staleEntries, REFUSED_FILE, type Added, type Refused } from '../ingest/lib/pictures.ts';
+import { fileNames, fileTitlesOf, firstRankProblems, LINK_CLASSES, linkProblems, livingStatements, readAdded, readLeads, readLinks, readRefused, readWaiting, readWithout, staleEntries, REFUSED_FILE, type Added, type Refused } from '../ingest/lib/pictures.ts';
 import { livingForPictures } from '../ingest/lib/living.ts';
 import { MediaReview } from '../ingest/lib/media-review.ts';
 import { ownPictures } from '../ingest/lib/picture-targets.ts';
@@ -147,12 +147,17 @@ export function licenceProblems(
 }
 
 /**
- * The pictures on persons who may be living that no reader has judged. `pictures` holds the pictures that a record names itself and
- * those of the link files.
+ * The pictures on persons who may be living that no reader has judged, and the picture statements (P18) of such persons on any other record
+ * without that judgement. `pictures` holds the pictures that a record names itself and those of the link files; `stated` gives the persons
+ * who may be living and whose picture statement a picture is, as far as the records say it (`x.p18`).
  */
-export function livingProblems(pictures: { file: string; line: number; id: string; img: string[] }[], living: ReadonlySet<string>, judged: (person: string, img: string) => boolean): Problem[] {
-  return pictures.filter((p) => living.has(p.id)).flatMap((p) => p.img.filter((m) => !judged(p.id, m))
-    .map((m) => ({ file: p.file, line: p.line, message: `${p.id}: may be living and has the picture ${m}, and no line of schema/media-review/ says that a reader judged it (\`living\`)` })));
+export function livingProblems(pictures: { file: string; line: number; id: string; img: string[] }[], living: ReadonlySet<string>, judged: (person: string, img: string) => boolean, stated: (img: string) => string[] = () => []): Problem[] {
+  const none = 'and no line of schema/media-review/ says that a reader judged it (`living`)';
+  return pictures.flatMap((p) => p.img.flatMap((m) => {
+    if (living.has(p.id) && !judged(p.id, m)) return [`${p.id}: may be living and has the picture ${m}, ${none}`];
+    const open = stated(m).filter((id) => !judged(id, m));
+    return open.length ? [`${p.id}: has the picture ${m}, the picture statement (P18) of ${open.join(' and ')}, who may be living, ${none}`] : [];
+  }).map((message) => ({ file: p.file, line: p.line, message })));
 }
 
 export const licences: Check = {
@@ -163,7 +168,7 @@ export const licences: Check = {
     const pictures: { file: string; line: number; id: string; img: string[]; flags: string[] }[] = [];
     // The flags of every record of a class that the picture linker serves, for the test of the link files.
     const linkable = new Map<string, string[]>();
-    const living = new Set<string>();
+    const living = new Map<string, string[]>();
     if (existsSync(DATA)) {
       for (const cls of classFolders(DATA)) {
         for (const f of readdirSync(join(DATA, cls)).sort()) {
@@ -183,7 +188,7 @@ export const licences: Check = {
             let rec: Rec;
             try { rec = JSON.parse(text) as Rec; } catch { return; }
             if (linked) linkable.set(rec.id, rec.flags ?? []);
-            if (livingForPictures(rec)) living.add(rec.id);
+            if (livingForPictures(rec)) living.set(rec.id, typeof rec.x?.p18 === 'string' ? [rec.x.p18] : []);
             if (cls === 'media') media.push({ file, line: i + 1, rec });
             else if (rec.img?.length || rec.flags?.length) pictures.push({ file, line: i + 1, id: rec.id, img: rec.img ?? [], flags: rec.flags ?? [] });
           });
@@ -218,7 +223,10 @@ export const licences: Check = {
     // A list that is not usable has judged nothing; the check `reviewed` says what is wrong with it.
     let review: MediaReview | undefined;
     try { review = MediaReview.load(); } catch { /* as above */ }
-    const ofLiving = livingProblems(pictures, living, (id, img) => review?.judged(id, img, prints.get(img)) ?? false);
+    const files = new Map(media.filter((m) => m.rec.id.startsWith('media/commons-')).map((m) => [m.rec.id, { id: m.rec.id, titles: fileTitlesOf(m.rec), sha: prints.get(m.rec.id) }]));
+    const statedOf = livingStatements([...living].map(([id, p18]) => ({ id, p18 })), fileNames([...files.values()]));
+    const stated = (img: string): string[] => { const f = files.get(img) ?? (prints.has(img) ? { titles: [], sha: prints.get(img) } : undefined); return f ? statedOf(f) : []; };
+    const ofLiving = livingProblems(pictures, new Set(living.keys()), (id, img) => review?.judged(id, img, prints.get(img)) ?? false, stated);
     return [...ofLinks, ...ofLiving, ...licenceProblems(media, pictures, readIndex(join(ROOT, 'derived', 'media')), classes)];
   },
 };

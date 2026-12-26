@@ -29,7 +29,7 @@ import { liveLines, rawFile, type ManifestLine } from './lib/manifest.ts';
 import { MediaReview } from './lib/media-review.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { listedMonuments } from './lib/listed-monuments.ts';
-import { livingOf, readAdded } from './lib/pictures.ts';
+import { fileNames, livingOf, readAdded } from './lib/pictures.ts';
 import { loadTargets } from './lib/picture-targets.ts';
 import { numberCaptions, plainCaption } from './lib/plain-caption.ts';
 import { loadJsonFiles } from './lib/rawcache.ts';
@@ -92,7 +92,7 @@ function main(): void {
   const perSet: Record<string, number> = {};
   // The pictures of each set that the licence allows: each of them must have been looked at.
   const candidates: Record<string, number> = {};
-  const listed: Record<string, unknown>[] = [];
+  const listed: (Record<string, unknown> & { id: string; names: string[]; cats: string[]; sha256?: string })[] = [];
   // A candidate that a person who may be living states is marked: a reader judges it before it is tied.
   const living = listOnly ? loadTargets().filter((t) => t.living) : [];
   const refused: { id: string; set: string; title: string; why: string }[] = [];
@@ -156,12 +156,11 @@ function main(): void {
       const row = `${made.rec.id} | ${set} | ${made.rec.label}`;
       if (listOnly) {
         const names = [plain(s.title), ...((made.rec.x?.also as string[] | undefined) ?? [])];
-        const alive = livingOf({ titles: names, categories: categoriesOf(side) }, living);
         listed.push({
           id: made.rec.id, set, title: fileTitle(s.title), path: p.path, cats: categoriesOf(side), desc: saidOf(side),
           place: place.cls, ...(place.elsewhere ? { elsewhere: place.elsewhere } : {}), words: words.map((w) => w.flag),
           flags: made.rec.flags ?? [], lic: made.rec.lic, author: made.rec.facts?.find((f) => f.k === 'author')?.v, ow: p.ow, oh: p.oh, names,
-          sets: [set, ...more], sha256: line.sha256, ...(alive.length ? { living: alive } : {}), ...(drop ? { drop } : {}),
+          sets: [set, ...more], sha256: line.sha256, ...(drop ? { drop } : {}),
         });
         continue;
       }
@@ -197,6 +196,9 @@ function main(): void {
   }
   mkdirSync(join(WORK, 'objects'), { recursive: true });
   if (listOnly) {
+    // The mark is read when every file is known: another upload of the same bytes is the same picture.
+    const names = fileNames(listed.map((l) => ({ id: l.id, titles: l.names, sha: l.sha256 })));
+    for (const l of listed) { const alive = livingOf({ titles: l.names, categories: l.cats, sha: l.sha256 }, living, names); if (alive.length) l.living = alive; }
     const file = join(WORK, 'objects', `commons-candidates-${named.join('+')}.json`);
     writeFileSync(file, JSON.stringify(listed, null, 1) + '\n');
     writeFileSync(join(WORK, 'objects', `commons-refused-${named.join('+')}.json`), JSON.stringify(refused, null, 1) + '\n');

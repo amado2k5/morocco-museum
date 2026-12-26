@@ -269,6 +269,35 @@ test('a person who may be living is marked, and gets a picture only when a line 
   assert.deepEqual(rows('links.json'), { 'person/zz-born': [true, ['media/commons-9001'], []], 'person/zz-dead': [undefined, ['media/commons-9003'], []], 'person/zz-unknown': [true, [], [why]] });
 });
 
+test('the picture of a person who may be living does not reach a place by its category, and the check asks the same', () => {
+  const c = copy();
+  c.lines(join(c.repo, 'data', 'place', 'zz-test-00.jsonl'), [place('zz-a', 'Zz A')]);
+  c.lines(join(c.repo, 'data', 'person', 'zz-test-00.jsonl'), [{ id: 'person/zz-born', kind: 'person', label: 'Hassan Zzname', desc: 'A person of the test.', start: { y: 1950, p: 'year' }, x: { p18: 'View 9001.jpg' }, src: SRC, prov: { by: 'test', v: 1 } }]);
+  rmSync(join(c.repo, 'data', 'media', 'commons-00.jsonl'));
+  // 9002 is a second upload of the bytes of 9001, under a name that no record states.
+  const bytes = 'c'.repeat(64);
+  harvest(c, 'zz-set', [{ n: 9001, side: { categories: 'Zz A' }, line: { sha256: bytes } }, { n: 9002, side: { categories: 'Zz A' }, line: { sha256: bytes } }, { n: 9003, side: { categories: 'Zz A' } }]);
+  assert.ok(c.run('commons-media.ts', '--list', 'zz-set').ok);
+  assert.deepEqual((c.read(join(c.work, 'objects', 'commons-candidates-zz-set.json')) as Json[]).map((x) => x.living), [['person/zz-born'], ['person/zz-born'], undefined]);
+  assert.ok(c.run('pictures.ts', '--trial', 'zz-set').ok);
+  const row = (name: string): Json => (c.read(join(c.work, 'pictures', name)).records as Json[]).find((x) => x.id === 'place/zz-a')!;
+  assert.deepEqual(row('trial.json').pictures.map((p: Json) => [p.img, p.living]), [['media/commons-9003', undefined]]);
+  assert.deepEqual(row('trial.json').refused.map((p: Json) => [p.img, p.living, /P18\) of person\/zz-born, who may be living/.test(p.why)]), [['media/commons-9001', ['person/zz-born'], true]]);
+
+  const print = (n: number): string => n.toString(16).padStart(64, '0');
+  enter(c, 'zz-set', 3, [9001, 9002, 9003].map((n) => line(`media/commons-${n}`, 'ok', { sha256: n === 9003 ? print(n) : bytes })));
+  assert.ok(c.run('commons-media.ts').ok);
+  assert.ok(c.run('pictures.ts').ok);
+  assert.deepEqual(links(c)['place/zz-a'], ['9003'], 'an ordinary line of the review is not enough');
+  const asks = (): boolean => /place\/zz-a: has the picture media\/commons-900[12], the picture statement \(P18\) of person\/zz-born/.test(c.run('../check/media.ts').out);
+  assert.ok(!asks());
+  for (const n of [9001, 9002]) { c.lines(join(c.repo, 'derived', 'pictures', 'place.jsonl'), [{ id: 'place/zz-a', img: [`media/commons-${n}`], by: ['category'] }]); assert.ok(asks(), String(n)); }
+  c.edit('schema/media-review/commons.json', (v) => { v.pictures[0].living = { id: 'person/zz-born', by: 'A Reader', at: '2026-12-26', says: 'a crowd at a public ceremony' }; });
+  assert.ok(c.run('commons-media.ts').ok);
+  assert.ok(c.run('pictures.ts').ok);
+  assert.deepEqual([...links(c)['place/zz-a']!].sort(), ['9001', '9003']);
+});
+
 test('an object gets the picture that a person gave it, and its own statements tie nothing to it and share nothing', () => {
   const c = copy();
   const first = (cls: string): Json => JSON.parse(readFileSync(join(ROOT, 'data', cls, `${cls === 'object' ? 'met' : 'im'}-00.jsonl`), 'utf8').split('\n')[0]!) as Json;
