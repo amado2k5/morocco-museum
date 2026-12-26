@@ -150,15 +150,15 @@ RETURN type(r) AS type, a.id AS a, b.id AS b, r.from AS from, r.to AS to, r.role
 
 /**
  * Where an object was found and made, who holds it and where it is; and for each of those, the way upward through
- * the places and monuments that contain it. Parameters: id.
+ * the places and monuments that contain it. Parameters: id, limit (links), chain (steps of all the ways upward from one target).
  */
 export const PROVENANCE = `
 MATCH (o:Record {id: $id})
 OPTIONAL MATCH (o)-[r:${types(PROVENANCE_TYPES)}]->(t:Record)
-WITH o, r, t ORDER BY type(r), t.id, r.h
+WITH o, r, t ORDER BY type(r), t.id, r.h LIMIT $limit
 RETURN ${card('o')} AS record,
   collect(CASE WHEN r IS NULL THEN null ELSE {type: type(r), ${quals('r')}, target: ${card('t')},
-    chain: [p = (t)-[:${types(UPWARD_TYPES)}*1..${steps(UPWARD_STEPS)}]->(u:Record) | u{.id, .cls, .kind, .label, .imp, .lat, .lon, depth: length(p)}]} END) AS links`;
+    chain: [p = (t)-[:${types(UPWARD_TYPES)}*1..${steps(UPWARD_STEPS)}]->(u:Record) | u{.id, .cls, .kind, .label, .imp, .lat, .lon, depth: length(p)}][..$chain]} END) AS links`;
 
 /**
  * The heartbeat: the one write of the Worker. AuraDB Free pauses an instance after 72 hours without activity, so
