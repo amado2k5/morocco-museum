@@ -16,7 +16,7 @@ import { inventoryKey } from '../lib/holders.ts';
 import { allRecords, tidy, writeShards } from '../lib/jsonl.ts';
 import { normaliseLicence } from '../lib/licence.ts';
 import { MediaReview } from '../lib/media-review.ts';
-import { midYear, readSpan, titleAgainstDate, type DateRefusal, type Span } from '../lib/object-date.ts';
+import { midYear, parseDateText, readSpan, titleAgainstDate, type DateRefusal, type Span } from '../lib/object-date.ts';
 import { Importance, importanceByRule, IMPORTANCE_FILE } from '../lib/object-importance.ts';
 import { objectKind, type KindText } from '../lib/object-kind.ts';
 import { DATA, ROOT, WORK } from '../lib/paths.ts';
@@ -55,6 +55,9 @@ export type SpotIn = {
   locale?: string; locus?: string; excavation?: string;
 };
 
+/** A person or a house of a record, with the role in the words of the holder and the Wikidata address that it gives. */
+export type PersonIn = { name?: string; role?: string; wikidata?: string };
+
 export type ObjIn = {
   /** The source's own id of the object. */
   sid: string;
@@ -84,7 +87,7 @@ export type ObjIn = {
   dateText?: string;
   begin?: unknown;
   end?: unknown;
-  /** Which leads when the date text and the numbers differ. Default: the text. */
+  /** Which leads when the date text and the numbers differ. Default: the first and last year of the holder (`leadOf`). */
   trustDates?: 'text' | 'numbers';
   /**
    * Whether the source itself says that the end of the date is in the common era. When it is not given, the
@@ -102,7 +105,11 @@ export type ObjIn = {
   accession?: string;
   creditLine?: string;
   provenance?: string;
-  maker?: string;
+  /**
+   * Everybody who had a part in the thing, each with the role that the holder gives. The maker, the facts and the
+   * sentence come from it by one rule: a role that is not artist or maker is printed as it is given.
+   */
+  people?: PersonIn[];
   /** The place in the words of the source. It becomes a fact; an edge comes only from `placed`. */
   spot?: SpotIn;
   /** The line that ties the thing to the country of the museum (`objectTie` in lib/ties.ts). */
@@ -275,6 +282,62 @@ export function spotText(f: SpotIn): string {
   return [tidy(f.type ?? ''), parts.join(', ')].filter(Boolean).join(' ');
 }
 
+type Part = { name: string; role: string };
+
+/** The people and houses of a record in the order of the holder, each once for each role. "Unknown" is no name. */
+function partsOf(people: PersonIn[] | undefined): Part[] {
+  const out: Part[] = [];
+  for (const c of people ?? []) {
+    const x = { name: plain(c.name), role: plain(c.role) };
+    if (x.name && !/^unknown$/i.test(x.name) && !out.some((o) => o.name === x.name && o.role === x.role)) out.push(x);
+  }
+  return out;
+}
+
+/** The roles of the one who made the thing. A record without a role names its artist. */
+const MAKER = new Set(['', 'artist', 'maker']);
+/** What the others did, in words. A role that is not here keeps the word of the holder: "A Friend (Dedicatee)". */
+const ROLE: Record<string, string> = {
+  publisher: 'published by', printer: 'printed by', engraver: 'engraved by', etcher: 'etched by', lithographer: 'lithographed by',
+  designer: 'designed by', author: 'written by', editor: 'edited by', translator: 'translated by', illustrator: 'illustrated by',
+  binder: 'bound by', decorator: 'decorated by', manufacturer: 'manufactured by', manufactory: 'manufactured by',
+};
+const isMaker = (role: string | undefined) => MAKER.has(plain(role).toLowerCase());
+
+/** The makers alone: "Eugène Delacroix (Artist)". A printer or a publisher is no maker and has a fact of its own (`othersOf`). */
+export function makersOf(people: PersonIn[] | undefined): string | undefined {
+  const list = partsOf(people).filter((c) => isMaker(c.role)).map((c) => `${c.name}${c.role ? ` (${c.role})` : ''}`);
+  return list.length ? list.join('; ') : undefined;
+}
+
+/** The Wikidata ids of the makers, for the tie `c`: only a maker can tie a thing by "Made by". */
+export const makerIds = (people: PersonIn[] | undefined): string[] =>
+  (people ?? []).filter((c) => isMaker(c.role)).map((c) => /Q\d+$/.exec(c.wikidata ?? '')?.[0]).filter((q): q is string => Boolean(q));
+
+/** Everybody who is no maker, as a fact under the role that the holder gives: "publisher", "printer". */
+export function othersOf(people: PersonIn[] | undefined): { k: string; v: string }[] {
+  return partsOf(people).filter((c) => !isMaker(c.role)).map((c) => ({ k: c.role.toLowerCase(), v: c.name }));
+}
+
+/**
+ * Everybody of the record inside a sentence, each with the part that they had. Where the holder writes the part before
+ * the name ("Issued by Allen & Ginter", "After Eugène Delacroix", "Probably by A. Chauffy") these words stay. Else the
+ * role decides: only a maker gets the bare "by".
+ */
+export function makersClause(people: PersonIn[] | undefined): string {
+  const parts: { how: string; names: string[] }[] = [];
+  for (const { name, role } of partsOf(people)) {
+    const said = /^((?:Plates used from original issue|Issued|Probably|Possibly|Model and cast|Published|Printed|Designed|Probably designed|Design) by|After(?: a model by)?|Attributed to|Manner of|Possibly after a model by|Chez)\s+(.+)$/i.exec(name);
+    const shop = /^Workshop of (.+)$/i.exec(name);
+    const how = said ? `${/^plates/i.test(name) ? 'from ' : ''}${said[1]!.toLowerCase()}` : isMaker(role) ? 'by' : ROLE[role.toLowerCase()] ?? '';
+    const who = said ? said[2]! : shop ? `the workshop of ${shop[1]}` : how ? name : `${name} (${role})`;
+    const last = parts.at(-1);
+    if (last && last.how === how) last.names.push(who); else parts.push({ how, names: [who] });
+  }
+  const and = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l.join(''));
+  return parts.length ? ` ${and(parts.map((p) => `${p.how} ${and(p.names)}`.trim()))}` : '';
+}
+
 /** One plain sentence from the fields of the source. Nothing is added that the source does not say. */
 export function descFor(o: ObjIn, kindLabel: string): string {
   const own = plain(o.descText);
@@ -292,7 +355,7 @@ export function descFor(o: ObjIn, kindLabel: string): string {
     when.push(t);
   }
   const where = o.spot ? spotText({ ...o.spot, locus: undefined, excavation: undefined }) : '';
-  const parts = [head, when.join(', '), where && tidy(o.spot?.type ?? '') ? lowerFirst(where) : where].filter(Boolean);
+  const parts = [`${head}${makersClause(o.people)}`, when.join(', '), where && tidy(o.spot?.type ?? '') ? lowerFirst(where) : where].filter(Boolean);
   // With no object name and nothing else from the source there is nothing to say: no sentence is better than
   // the bare word of the kind.
   if (!nameHead(o.name) && parts.length === 1) return '';
@@ -310,6 +373,13 @@ export const ancientOrModern = (text: string | undefined): boolean =>
 type Refused = DateRefusal | 'end-against-period' | 'ancient-or-modern';
 
 /**
+ * Which leads, the words of the holder or its numbers. The first and last year say more than the words ("early 19th century" is
+ * 1800 to 1825), and the words are what is printed. An open bound ("by 1673") is only in the words: its numbers would
+ * make it an exact year. The rule holds for every holder; a tool gives `trustDates` only where the numbers of its holder are wrong.
+ */
+const leadOf = (o: Pick<ObjIn, 'dateText' | 'trustDates'>): 'text' | 'numbers' => o.trustDates ?? (parseDateText(o.dateText)?.open ? 'text' : 'numbers');
+
+/**
  * The time of an object: its dates, what was refused, the chapters that its period words name, and the date words
  * that its label and its sentence (`shown`) and its fact "date" (`fact`) may state.
  */
@@ -318,7 +388,7 @@ export function datesOf(o: ObjIn): { span: Span; refused?: Refused; words: strin
   // "Modern forgery", "In the style of the 12th century but essentially modern": the period words describe a style.
   const doubted = NOT_OLD.test(`${o.period ?? ''} ${o.dynasty ?? ''} ${o.dateText ?? ''}`);
   const words = doubted ? [] : periodChapters(periodText);
-  const read = o.span ? { span: o.span, refused: undefined } : readSpan(o.dateText, o.begin, o.end, o.trustDates ?? 'text');
+  const read = o.span ? { span: o.span, refused: undefined } : readSpan(o.dateText, o.begin, o.end, leadOf(o));
   const said = titleAgainstDate(o.title, read.span, /photograph|print|drawing|painting|postcard|negative|poster|book|model|replica|copy/i.test(`${o.name ?? ''} ${o.classification ?? ''} ${o.medium ?? ''}`));
   if (said) return { ...datesOf({ ...o, title: undefined, span: undefined, begin: undefined, end: undefined, dateText: `${labelDate(said)}, by the title of the source; its field for the date says ${o.dateText}`, trustDates: 'text' }), shown: labelDate(said) };
   const { span, refused } = read;
@@ -536,7 +606,7 @@ export class ObjectRun {
       return this.skip(`a record of ${owner.by || 'another tool'} has the same Wikidata id`);
     }
     this.seen.add(part);
-    const slugs = def.ids === 'label' ? slugsOf(bare, [when.shown, o.spot?.site, o.maker].filter((x): x is string => Boolean(x))) : [part];
+    const slugs = def.ids === 'label' ? slugsOf(bare, [when.shown, o.spot?.site, makersOf(o.people)].filter((x): x is string => Boolean(x))) : [part];
     if (!slugs.length) return this.skip('no usable id');
     const id = this.registry.mint('object', slugs, [key]);
     // The picture review list leaves the record out: no object and no picture of it.
@@ -725,14 +795,14 @@ export class ObjectRun {
     fact('culture', o.culture);
     fact('medium', o.medium);
     fact('dimensions', o.dimensions);
-    fact('maker', o.maker);
+    fact('maker', makersOf(o.people));
     fact('classification', o.classification);
     fact('accession number', o.accession);
     fact('credit line', o.creditLine);
     fact('provenance', o.provenance, 2000);
     // The place in the words of the source, whole.
     fact('place, as the holder gives it', spotWords, 600);
-    for (const f of o.moreFacts ?? []) if (tidy(String(f.v))) facts.push({ ...f, s: 0 });
+    for (const f of [...othersOf(o.people), ...(o.moreFacts ?? [])]) if (tidy(String(f.v))) facts.push({ ...f, s: 0 });
 
     rel.push(...exampleEdges({ kind, label, names, desc: descFor(told, kindLabel), facts, ...span }, (x) => this.registry.has(x)));
 
