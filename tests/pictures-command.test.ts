@@ -157,7 +157,7 @@ const WORD = 'zzblocked';
 /** A word of the test in the list of the content-safety rule of the copy. */
 function blockWord(c: Copy): void {
   const at = join(c.repo, 'tools', 'safety', 'blocked.ts');
-  const text = readFileSync(at, 'utf8').replace(/(export const BLOCKED[^=]*= \[)/, `$1{ label: 'a word of the test', re: /${WORD}/iu },`);
+  const text = readFileSync(at, 'utf8').replace(/^((?:export )?const LIST\b[^=]*= \[)/m, `$1{ label: 'a word of the test', latin: '${WORD}' },`);
   assert.ok(text.includes(WORD));
   c.put(at, text);
 }
@@ -176,7 +176,7 @@ test('the media records of a set: each file that stays out has its reason, and a
     { n: 9004, side: { categories: 'Views of Lisbon, Portugal', description: 'A gate.' } }, { n: 9005, line: { title: 'File:Old view.jpg' } }, { n: 9006, manifest: false }, { n: 9007, side: { description: `A ${WORD} gate.` } },
     { n: 9008, side: '{ half' }, { n: 9009, path: 'images/commons/zz-other/9009.jpg' }, { n: 9010, side: { license: 'All rights reserved', license_url: '' } }, { n: 9011 },
     { n: 9012, side: { credit: 'Société américaine\nde numismatique' } }, { n: 9013, side: { artist: 'Photo: <a href="https://ids.si.edu/x">museum</a>' } },
-    { n: 9014, line: { license: 'All rights reserved', license_class: 'unknown' } },
+    { n: 9014, line: { license: 'All rights reserved', license_class: 'unknown' } }, { n: 9015, side: { license_url: 'https://creativecommons.org/licenses/by-nc/4.0' } },
   ]);
   const print = (n: number): string => n.toString(16).padStart(64, '0');
   const list = c.run('commons-media.ts', '--list', 'zz-set');
@@ -188,8 +188,9 @@ test('the media records of a set: each file that stays out has its reason, and a
   assert.ok(refused['9010']);
   assert.match(refused['9012'], /names the American Numismatic Society, a closed holder/);
   assert.match(refused['9013'], /names the Smithsonian, a closed holder/);
-  assert.deepEqual(Object.keys(refused), ['9007', '9008', '9009', '9010', '9012', '9013', '9014']);
-  assert.match(refused['9014'], /the file page says "CC BY 4\.0" \(cc-by\) and the manifest line "All rights reserved" \(read-only\)/);
+  assert.deepEqual(Object.keys(refused), ['9007', '9008', '9009', '9010', '9012', '9013', '9014', '9015']);
+  assert.match(refused['9014'], /the file page says "CC BY 4\.0" \(cc-by\), its address ".*" \(cc-by\) and the manifest line "All rights reserved" \(read-only\)/);
+  assert.match(refused['9015'], /its address ".*by-nc\/4\.0" \(nc\) and the manifest line "CC BY 4\.0" \(cc-by\)/);
   assert.deepEqual((c.read(join(c.work, 'objects', 'commons-candidates-zz-set.json')) as Json[]).map((r) => r.id.slice(-4)), ['9001', '9002', '9003', '9004', '9005', '9011']);
 
   // The trial, before anybody has looked. It writes no link and no fingerprint.

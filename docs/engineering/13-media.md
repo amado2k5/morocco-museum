@@ -126,8 +126,10 @@ one line for a record. The folder is there as soon as there is one link. The sit
   `$MUSEUM_WORK/pictures/trial.json` (`"living": true`), where the picture stands under `refused` until it is judged. The check `licences`
   asks the same.
 - A file whose page or manifest line names a closed holder (`holders` in `schema/closed-sites.json`) gets no record and no link.
-- The file page and the manifest line each say a licence. When one of them is not open, the file is refused and listed with both
-  statements; when both are open, the one that asks for more stands.
+- Three statements speak of the licence of a file: its name on the file page, its address there (`license_url`) and the manifest line.
+  The address is read by an exact table (`addressLicence` in `tools/ingest/lib/licence.ts`); an address that the table does not know is
+  not open. When one statement is not open, or two of them name different licences (two open ones too), the file is refused and listed
+  with every statement. The check `imports` reads the address on the record again.
 - A map is linked by hand only. A flag or a coat of arms is no first picture of a place or a state. A picture of human remains
   never leads.
 - A run gives a record at most 3 pictures, and 3,000 links in all; `--most` and `--total` change the two numbers. The limit of a page is 12.
