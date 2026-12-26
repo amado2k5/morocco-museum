@@ -215,3 +215,14 @@ test('the four pictures of the Met that wait: `ok` in the list of today makes th
     assert.throws(() => new MediaReview({ 'met.json': data }), new RegExp(`${id}: waits for a reader of Arabic`));
   }
 });
+
+test('the judgement of a reader on a picture of a person who may be living holds for that person and for those bytes', () => {
+  const living = { id: 'person/a', by: 'A Reader', at: '2026-12-26', says: 'a singer on a stage' };
+  const row = { id: 'media/test-1', shows: 'A singer.', say: 'ok', sha256: 'a'.repeat(64), living };
+  const r = new MediaReview({ 't.json': file({ pictures: [row] }) });
+  assert.deepEqual([r.judged('person/a', 'media/test-1', 'a'.repeat(64)), r.judged('person/b', 'media/test-1', 'a'.repeat(64)), r.judged('person/a', 'media/test-1', 'b'.repeat(64)), r.judged('person/a', 'media/test-2')], [true, false, false, false]);
+  const faults = (x: object) => reviewShapeProblems('t.json', file({ pictures: [{ ...row, ...x }] })).join();
+  assert.equal(faults({}), '');
+  for (const bad of [{ ...living, by: ' ' }, { ...living, at: 'today' }, { ...living, says: '' }, { ...living, id: 'place/a' }, { id: 'person/a' }, null]) assert.match(faults({ living: bad }), /"living" must be/, JSON.stringify(bad));
+  assert.match(faults({ say: 'hide', why: 'x' }), /a hidden picture is given to nobody/);
+});

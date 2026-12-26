@@ -113,11 +113,21 @@ one line for a record. The folder is there as soon as there is one link. The sit
   person tied to one record (`sets` in `schema/commons-places.json`), or a person's own choice (`schema/picture-links.json`). A person's
   picture needs P18, and the title or the description of the file must name the person too; a name alone ties nothing. The words that a reviewer
   wrote do not count: the record keeps the description of the file page in `x.said`.
-- A category or a P18 file that several records state ties none of them. The report lists each under `shared`. A row of `owners` in
+- A category or a P18 file that several records state ties none of them. The report lists each under `shared`. A file is known by its
+  sha256, else by the names that the lists give it, so its old and its new name are one file. A row of `owners` in
   `schema/commons-places.json` (`cat` or `file`, `id`, `read`: who read it, `at`: the day) gives it to one record.
 - One file stands on one record. A second tie is refused, also when the first record names the picture in its own `img`.
 - A record without a page of its own (the floor) gets no link.
 - A picture enters only when the upload rule lets its files go up. A `cc-by` or `cc-by-sa` picture without a named author is left out.
+- **A person who may be living** (no death date, and a birth after 1900 or unknown) gets no picture, by hand neither, until the line of
+  the picture in `schema/media-review/commons.json` has `living`: `{"id": the person, "by": who judged, "at": the day, "says": what the
+  picture is and why it may be shown}`. The reviewer finds the mark `living` in two files: on a picture in
+  `$MUSEUM_WORK/objects/commons-candidates-<set>.json` (the ids of the persons who state it), and on a record in
+  `$MUSEUM_WORK/pictures/trial.json` (`"living": true`), where the picture stands under `refused` until it is judged. The check `licences`
+  asks the same.
+- A file whose page or manifest line names a closed holder (`holders` in `schema/closed-sites.json`) gets no record and no link.
+- The file page and the manifest line each say a licence. When one of them is not open, the file is refused and listed with both
+  statements; when both are open, the one that asks for more stands.
 - A map is linked by hand only. A flag or a coat of arms is no first picture of a place or a state. A picture of human remains
   never leads.
 - A run gives a record at most 3 pictures, and 3,000 links in all; `--most` and `--total` change the two numbers. The limit of a page is 12.

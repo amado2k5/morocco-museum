@@ -8,6 +8,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readJsonl } from './jsonl.ts';
+import { livingForPictures } from './living.ts';
 import { DATA, WORK } from './paths.ts';
 import { classOf, HAND_ONLY, LINK_CLASSES, type Target } from './pictures.ts';
 import type { Rec } from './types.ts';
@@ -65,7 +66,7 @@ export function loadTargets(also: Set<string> = new Set(), below: ReadonlyMap<st
     const cat = typeof r.x?.commonscat === 'string' ? r.x.commonscat : e ? strings(best(e, 'P373'))[0] : undefined;
     return {
       id: r.id, cls: classOf(r.id), label: r.label, flags: r.flags ?? [], p18: [...new Set(p18)], ...(cat ? { commonscat: cat } : {}),
-      imp: typeof r.imp === 'number' ? r.imp : 3, own: Boolean(r.img?.length), ...(below.has(r.id) ? { below: below.get(r.id) } : {}), names: (r.names ?? []).map((n) => n.t),
+      imp: typeof r.imp === 'number' ? r.imp : 3, own: Boolean(r.img?.length), ...(livingForPictures(r) ? { living: true } : {}), ...(below.has(r.id) ? { below: below.get(r.id) } : {}), names: (r.names ?? []).map((n) => n.t),
     };
   });
 }

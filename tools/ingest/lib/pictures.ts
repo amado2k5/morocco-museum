@@ -76,6 +76,8 @@ export type Target = {
   imp?: number;
   /** The other names of the record. With them, a picture of a person must name the person in its title or its words. */
   names?: string[];
+  /** True for a person who may be living (`livingForPictures`): no picture without the judgement of a reader. */
+  living?: boolean;
   /** What the record lacks for a page of its own (site/lib/floor.ts). A record without a page gets no link. */
   below?: string[];
 };
@@ -147,6 +149,12 @@ export function sharedStatements(targets: readonly Target[], files: readonly Nam
   const order = (s: Shared): string => `${s.kind} ${s.name}`;
   return new Map([...all].filter(([, s]) => s.ids.length > 1).sort(([, a], [, b]) => (order(a) < order(b) ? -1 : 1))
     .map(([key, { said, ...s }]) => [key, said.size > 1 ? { ...s, names: [...said].sort() } : s]));
+}
+
+/** The persons who may be living and whose image statement or category names this picture: the mark `living` of a candidate and of the report. */
+export function livingOf(p: Pick<Picture, 'titles' | 'categories'>, living: readonly Target[]): string[] {
+  const names = new Set(p.titles.map(commonsName)), cats = new Set(p.categories.map(commonsName));
+  return living.filter((t) => t.p18.some((f) => names.has(commonsName(f))) || (t.commonscat !== undefined && cats.has(commonsName(t.commonscat)))).map((t) => t.id).sort();
 }
 
 /** The rows of `owners` that settle nothing: the statement is not shared, or the record does not state it, or two rows name one file. `files`: as for `sharedStatements`. */
@@ -454,6 +462,8 @@ export type LinkOptions = {
   sets?: [string, string][];
   /** The one record of a category or a file that several records state. */
   owners?: Owner[];
+  /** True when a reader judged that this picture may stand on the page of this person, who may be living. Without it nobody has. */
+  judged?: (person: string, img: string) => boolean;
   /** Every file that the lists know, with its names, also one that may not be shown: a statement can name it. Without it, the pictures. */
   files?: readonly Pick<Picture, 'id' | 'titles' | 'sha'>[];
   /** The record on which a picture already stands by the record's own list (`img` in data/). */
@@ -480,6 +490,7 @@ export function namesPerson(p: Pick<Picture, 'titles' | 'desc'>, names: string[]
   return names.some((name) => { const words = nameWords(name); return words.length > 0 && words.every((w) => text.has(w)); });
 }
 
+const NOT_JUDGED = 'the person may be living, and no line of the review says that a reader judged this picture (`living` in schema/media-review/)';
 const onOther = (id: string): string => `it stands on ${id}, and one file stands on one record`;
 
 type Row = { p: Picture; by: Rule };
@@ -578,6 +589,7 @@ function oneLeadEach(found: Found[], bump: (k: string) => void, left: { id: stri
  * - a picture flagged `prophet-depiction` (it has no file);
  * - a picture that Commons files as the back of a card or a print;
  * - any picture to a person flagged `no-depiction`;
+ * - any picture to a person who may be living, until a line of the review says that a reader judged it (`living`);
  * - a picture that is the image statement of such a person, or stands in the Commons category of such a person,
  *   to any record at all: it may show the person, and no tool can tell;
  * - any picture to an event or a work whose own name is a scene of a prophet ("The Finding of Moses").
@@ -658,9 +670,14 @@ export function linkPictures(all: Picture[], targets: Target[], refused: Refused
     const allowed = (p: Picture): boolean => {
       const at = stands.get(p.id);
       if (at !== undefined && at !== t.id) { no.push({ id: t.id, img: p.id, why: onOther(at) }); return false; }
-      if (!not.has(`${t.id} ${p.id}`)) return true;
-      bump('link refused after a look');
-      no.push({ id: t.id, img: p.id, why: 'a person refused this link after a look' });
+      if (not.has(`${t.id} ${p.id}`)) {
+        bump('link refused after a look');
+        no.push({ id: t.id, img: p.id, why: 'a person refused this link after a look' });
+        return false;
+      }
+      if (!t.living || o.judged?.(t.id, p.id)) return true;
+      bump('picture of a person who may be living, and no reader has judged it: not linked');
+      no.push({ id: t.id, img: p.id, why: NOT_JUDGED });
       return false;
     };
     /** What the statements give, without what the rules of the run keep away. */

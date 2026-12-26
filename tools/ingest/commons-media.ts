@@ -29,7 +29,8 @@ import { liveLines, rawFile, type ManifestLine } from './lib/manifest.ts';
 import { MediaReview } from './lib/media-review.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { listedMonuments } from './lib/listed-monuments.ts';
-import { readAdded } from './lib/pictures.ts';
+import { livingOf, readAdded } from './lib/pictures.ts';
+import { loadTargets } from './lib/picture-targets.ts';
 import { numberCaptions, plainCaption } from './lib/plain-caption.ts';
 import { loadJsonFiles } from './lib/rawcache.ts';
 import type { Rec } from './lib/types.ts';
@@ -92,6 +93,8 @@ function main(): void {
   // The pictures of each set that the licence allows: each of them must have been looked at.
   const candidates: Record<string, number> = {};
   const listed: Record<string, unknown>[] = [];
+  // A candidate that a person who may be living states is marked: a reader judges it before it is tied.
+  const living = listOnly ? loadTargets().filter((t) => t.living) : [];
   const refused: { id: string; set: string; title: string; why: string }[] = [];
   const notOfHome: string[] = [];
   const dropped: string[] = [];
@@ -152,11 +155,13 @@ function main(): void {
       const place: ReturnType<ReturnType<typeof placeReader>> = !where || set === HAND ? { cls: 'home' } : where([fileTitle(s.title), ...categoriesOf(side)]);
       const row = `${made.rec.id} | ${set} | ${made.rec.label}`;
       if (listOnly) {
+        const names = [plain(s.title), ...((made.rec.x?.also as string[] | undefined) ?? [])];
+        const alive = livingOf({ titles: names, categories: categoriesOf(side) }, living);
         listed.push({
           id: made.rec.id, set, title: fileTitle(s.title), path: p.path, cats: categoriesOf(side), desc: saidOf(side),
           place: place.cls, ...(place.elsewhere ? { elsewhere: place.elsewhere } : {}), words: words.map((w) => w.flag),
-          flags: made.rec.flags ?? [], lic: made.rec.lic, author: made.rec.facts?.find((f) => f.k === 'author')?.v, ow: p.ow, oh: p.oh, names: [plain(s.title), ...((made.rec.x?.also as string[] | undefined) ?? [])],
-          sets: [set, ...more], sha256: line.sha256, ...(drop ? { drop } : {}),
+          flags: made.rec.flags ?? [], lic: made.rec.lic, author: made.rec.facts?.find((f) => f.k === 'author')?.v, ow: p.ow, oh: p.oh, names,
+          sets: [set, ...more], sha256: line.sha256, ...(alive.length ? { living: alive } : {}), ...(drop ? { drop } : {}),
         });
         continue;
       }

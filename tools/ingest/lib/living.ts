@@ -14,7 +14,9 @@
 // with nothing that speaks of an older time. The records of islam.museum are not touched: that museum writes its lines itself.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { yearsOfDate } from './chronology.ts';
 import { ROOT } from './paths.ts';
+import type { DateV } from './types.ts';
 
 type Fact = { k: string; v: unknown };
 type Person = { id: string; desc?: string; start?: { y?: number }; end?: unknown; facts?: Fact[]; rel?: [string, string, ...unknown[]][]; prov?: { by?: string } };
@@ -49,6 +51,15 @@ export function mayBeLiving(r: Person, t: Guard = REAL): boolean {
   if (chapters.length && chapters.every((c) => OVER.has(c))) return false;
   const said = [r.desc ?? '', ...(r.facts ?? []).filter((f) => ['occupation', 'title', 'office'].includes(f.k)).map((f) => String(f.v))].join(' ');
   return !LONG_AGO.test(said) && !OLD_YEAR.test(r.desc ?? '');
+}
+
+/**
+ * True for a person whose picture a reader must judge first (order 11, rule 9: no living private person is shown). It asks more than
+ * `mayBeLiving`: a record of any source without a death date, whose birth can be after 1900 or is not known. A sultan of an unknown year counts too,
+ * because no date says that he is dead; the line of the reader settles it.
+ */
+export function livingForPictures(r: { id: string; start?: DateV; end?: unknown }): boolean {
+  return r.id.startsWith('person/') && !r.end && (typeof r.start?.y !== 'number' || yearsOfDate(r.start)[1] > 1900);
 }
 
 /** True when a reader has read every word of the line and found it plain. */
