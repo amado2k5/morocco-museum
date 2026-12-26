@@ -114,7 +114,7 @@ export function aboutPages(store: Store, out: Out): number {
     const holders: string[] = [];
     // A note to the builder about a sentence that must be checked before launch is no part of the page. The check
     // `claims` finds every such note, and the deploy refuses a museum that still has one.
-    const filled = fill(store, front.body.replace(LAUNCH_NOTE, ''), f).replace(/\n\n<div class="table-wrap">[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
+    const filled = fill(store, front.body.replace(LAUNCH_NOTE, ''), f).replace(/\n\n<div class="table-wrap"[^>]*>[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
     let html = anchorHeadings(prose(filled, notes).s);
     for (const id of FIXED_ANCHORS) html = html.replace(`id="a-${id}"`, `id="${id}"`);
     store.texts.push({ url, title: front.title, kind: t('foot.about'), parts: partsOf(html.replace(/<p>TABLEHOLDER\d+<\/p>/g, '')) });
