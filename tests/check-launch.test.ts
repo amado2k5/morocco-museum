@@ -1,12 +1,13 @@
 // The launch check: it names what stands between the museum and its launch, and it never passes on an empty museum.
 import assert from 'node:assert/strict';
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { DEPLOY_FAMILIES, DEPLOY_MEDIA, DOOR_EXAMPLES, filledPoints, filledToday, storyKinds, launchNotes, missingResolutions, type Filled, MEDIA_ENDINGS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
+import { DEPLOY_FAMILIES, DEPLOY_MEDIA, DOOR_EXAMPLES, filledPoints, filledToday, storyKinds, launchNotes, resolutionPoints, shelfNumbers, unseenScans, barePeople, doorPictures, LIST_DAYS, STANDING, type Standing, type Filled, MEDIA_ENDINGS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
 import { minNodesFor, WORKFLOW } from '../tools/graph/min-nodes.ts';
+import type { R } from '../site/lib/store.ts';
 import { GROUP_FROM } from '../site/templates/arabic.ts';
 import { PERSPECTIVES } from '../site/templates/territory.ts';
 
@@ -186,7 +187,7 @@ test('what a part of the museum lacks is a point with its name, its count and th
   assert.deepEqual(said({ doors: [{ label: 'The souk', pictures: DOOR_EXAMPLES - 1 }, { label: 'The ksar', pictures: 9 }] }).map((m) => /the door "([^"]+)"/.exec(m)?.[1]), ['The souk']);
   // The scans whose title page nobody has looked at.
   assert.match(said({ unseen: ['source/a-book'] })[0]!, /title page of 1 of 2 scans .*source\/a-book/);
-  assert.match(said({ resolutions: ['9999'] })[0]!, /lacks 1 resolution\(s\).*9999/);
+  assert.deepEqual(said({ resolutions: ['the shelf lacks 9999'] }), ['the shelf lacks 9999']);
   assert.match(said({ bare: ['person/x'] })[0]!, /^1 of 3 people without a date of death .*person\/x/);
 });
 
@@ -213,19 +214,63 @@ test('a list of a first word is asked for only when the records of a hundred pla
   assert.match(launchNotes({ ...FULL, bare: ['person/x'] })[0]!, /without a date of death: 3, 2 of them/);
 });
 
-test('the resolutions that the shelf lacks are read from the note and from the shelf', () => {
-  const note = '<!-- verify-at-launch: the page cites the newest one (the shelf ends at resolution 11 of 2001; the saved list of resolutions names 12, 13 and 14 after it), and more -->';
+test('the resolutions: one that is not on the shelf, an old reading, and no list are points; a note says nothing', () => {
   const shelf = [{ type: 'resolution', symbol: 'S/RES/11 (2001)' }, { type: 'resolution', symbol: 'S/RES/13 (2003)' }, { type: 'report', symbol: 'S/2004/14' }, { symbol: null }];
-  assert.deepEqual(missingResolutions(note, shelf), ['12', '14']);
-  assert.deepEqual(missingResolutions('No note.', shelf), []);
+  const row = (number: number, on_shelf: boolean) => ({ number, year: 2001, date: null, url: null, on_shelf });
+  const list = (...listed: Standing['listed'] & object): Standing => ({ as_of: '2026-12-01', listed });
+  const points = (s: Standing | undefined, today = '2026-12-26') => resolutionPoints(s, shelf, today);
+  assert.deepEqual(points(list(row(11, true), row(13, true))), []);
+  assert.match(points(list(row(11, true), row(12, false)))[0]!, /lacks 1 of the 2 resolutions .*: 12$/);
+  assert.match(points(list(row(14, true)))[0]!, /lacks 1 of the 1/, 'the shelf itself is asked, not the word of the row');
+  assert.match(points(undefined)[0]!, /there is no list/);
+  assert.match(points({ as_of: '2026-12-26', listed: [] })[0]!, /there is no list/);
+  const whole = list(row(11, true));
+  assert.deepEqual(points(whole, '2027-03-01'), [], `${LIST_DAYS} days`);
+  assert.match(points(whole, '2027-03-02')[0]!, /was read on 2026-12-01; a launch asks for a reading of the last 90 days/);
+  assert.equal(points({ listed: whole.listed }).length, 1, 'a list without its day');
+  assert.equal(points(whole, '2026-11-30').length, 1, 'a day that is still to come');
+});
+
+test('the list of the resolutions agrees with the shelf, and each resolution stands once with an address or none', () => {
+  const { resolutions } = JSON.parse(readFileSync(join(ROOT, STANDING), 'utf8')) as { resolutions: Required<Standing> };
+  const { documents } = JSON.parse(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8'));
+  const there = shelfNumbers(documents);
+  assert.ok(there.size > 0);
+  assert.deepEqual(resolutions.listed.filter((r) => r.on_shelf !== there.has(r.number)).map((r) => r.number), []);
+  assert.deepEqual([...there].filter((n) => !resolutions.listed.some((r) => r.number === n)), []);
+  assert.equal(new Set(resolutions.listed.map((r) => r.number)).size, resolutions.listed.length);
+  for (const r of resolutions.listed) assert.ok((r.url === null || /^https?:\/\//.test(r.url)) && (r.date === null || r.date.startsWith(`${r.year}-`)), String(r.number));
+});
+
+test('a scan was seen when a row names its record and its volume, with a day and what the page says', () => {
+  const scans = [{ id: 'source/a', x: { vols: [{ v: '1' }, { v: '2' }] } }, { id: 'source/b', x: { vols: [{ v: '1' }] } }] as unknown as R[];
+  const good = ['source/a', '1', '2026-12-26', 'The title and the year are those of the record.'];
+  assert.deepEqual(unseenScans(scans, []), { all: 3, unseen: ['source/a, volume 1', 'source/a, volume 2', 'source/b'] });
+  assert.deepEqual(unseenScans(scans, [good]).unseen, ['source/a, volume 2', 'source/b'], 'one volume is not the other');
+  assert.deepEqual(unseenScans(scans, [good, ['source/a', 2, '2026-12-26', 'Volume two.'], ['source/b', '1', '2026-12-26', 'As above.']]).unseen, []);
+  for (const row of [['source/b'], ['source/b', '1'], ['source/b', '1', '2026-12-26'], ['source/b', '1', '2026-12-26', ''], ['source/b', '1', '2026-12-26', ' . '], ['source/b', '1', '', 'Seen by a person.']]) {
+    assert.ok(unseenScans(scans, [row]).unseen.includes('source/b'), JSON.stringify(row));
+  }
+});
+
+test('a person without a date of death needs an official text or a study; a door counts the records with a picture', () => {
+  const kinds: Record<string, string> = { 'source/web': 'web-page', 'source/study': 'book', 'source/law': 'document' };
+  const person = (id: string, sources: string[], end?: object) => ({ id, src: sources.map((s) => ({ id: s })), ...(end ? { end } : {}) }) as unknown as R;
+  const people = [person('person/bare', ['source/web']), person('person/none', []), person('person/studied', ['source/web', 'source/study']), person('person/official', ['source/law']), person('person/dead', ['source/web'], { y: 1900 })];
+  assert.deepEqual(barePeople(people, (id) => kinds[id] ?? ''), { open: 4, bare: ['person/bare', 'person/none'] });
+  const r = (id: string) => ({ id }) as R;
+  const doors = doorPictures([{ id: 'door/a', label: 'A' }, { id: 'door/b', label: 'B' }], new Map([['door/a', [r('x'), r('y')]]]), (x) => x.id === 'x');
+  assert.deepEqual(doors, [{ label: 'A', pictures: 1 }, { label: 'B', pictures: 0 }]);
+  assert.equal(said({ doors }).length, 2);
 });
 
 test('MIN_NODES is 80 percent of the measured nodes, rounded down to a thousand, and another value is a point', () => {
-  assert.deepEqual([1249, 1250, 1940, 2500, 81_234].map(minNodesFor), [0, 1000, 1000, 2000, 64_000]);
+  assert.deepEqual([1249, 1250, 1940, 2500, 81_234].map(minNodesFor), [1000, 1000, 1000, 2000, 64_000]);
   const graph = (more: Partial<Filled>) => launchPoints(null, () => true, () => true, fullness(), undefined, { ...FULL, ...more }).filter((p) => p.file === WORKFLOW).map((p) => p.message);
   assert.deepEqual(graph({}), []);
   assert.match(graph({ nodes: 5000 })[0]!, /MIN_NODES is 1000; 80 percent of the 5000 measured nodes, rounded down to a thousand, is 4000/);
-  assert.equal(graph({ nodes: 500 }).length, 2, 'a graph under the floor is refused by the sync, and the floor is not the measured one');
+  assert.match(graph({ nodes: 500 })[0]!, /has 500 nodes; the sync workflow refuses fewer than 1000/, 'a small graph does not lower the floor');
+  assert.match(graph({ floor: 0 })[0]!, /MIN_NODES is 0; .* is 1000/, 'a floor of nothing guards nothing');
 });
 
 test('the museum itself: each count of point 10 is a count of its records', () => {
