@@ -7,6 +7,8 @@
 //   3. Records that have nothing to do with each other do not share one identical point. Many villages on one
 //      point are the centre of their province, written on each of them by a tool. Three or more records on one
 //      point must be tied to each other (one lies in the other, or is part of it); so must two settlements.
+//      The unit that holds the others does not tie them: four villages that each lie in a province are not tied
+//      to each other because the province stands on the same point. That is the very case of the rule.
 //
 // The frame is a frame for drawing (tools/ingest/lib/frame.ts). It is no border.
 import { inFrame } from '../ingest/lib/frame.ts';
@@ -20,9 +22,9 @@ const ON_THE_MAP = new Set(['place', 'monument', 'event']);
 /** The flag of a record that lies outside the frame of the maps. */
 export const OFF_MAP = 'off-map';
 /** One place lies in the other, or is a part of it. */
-const TIES = new Set(['located_in', 'part_of', 'capital_of', 'seat_of']);
-/** Kinds of a place where people live. Two of them are never at one identical point. */
-const SETTLEMENTS = new Set(['city', 'town', 'commune', 'village', 'douar', 'hamlet', 'ksar', 'settlement', 'ancient-city', 'former-settlement']);
+const TIES = new Set(['located_in', 'part_of', 'capital_of', 'seat_at']);
+/** Kinds of a place where people live, and the parts of a city. Two of them are never at one identical point. */
+const SETTLEMENTS = new Set(['city', 'town', 'commune', 'arrondissement', 'village', 'douar', 'hamlet', 'ksar', 'settlement', 'ancient-city', 'former-settlement']);
 
 const classOf = (id: string) => id.slice(0, id.indexOf('/'));
 /** About 11 metres: two sources that copy one point round it in different ways. */
@@ -52,17 +54,25 @@ export function positionProblems(recs: Spot[]): { id: string; message: string }[
   }
   for (const [point, list] of at) {
     if (list.length < 2) continue;
-    // The records of one point that are tied to each other, as groups.
-    const group = new Map(list.map((r) => [r.id, r.id]));
+    // A record of the point that two or more others of the point lie in holds them. It stands at its own centre,
+    // and it ties nothing: the others are looked at without it.
+    const here = new Set(list.map((r) => r.id));
+    const held = new Map<string, number>();
+    for (const r of list) for (const e of r.rel ?? []) if (TIES.has(e[0]) && here.has(e[1]) && e[1] !== r.id) held.set(e[1], (held.get(e[1]) ?? 0) + 1);
+    const holders = new Set([...held].filter(([, n]) => n > 1).map(([id]) => id));
+    const rest = list.filter((r) => !holders.has(r.id));
+    // The other records of the point that are tied to each other, as groups.
+    const group = new Map(rest.map((r) => [r.id, r.id]));
     const find = (id: string): string => { let x = id; while (group.get(x) !== x) x = group.get(x)!; return x; };
-    for (const r of list) for (const e of r.rel ?? []) if (TIES.has(e[0]) && group.has(e[1])) group.set(find(r.id), find(e[1]));
-    const roots = new Set(list.map((r) => find(r.id)));
+    for (const r of rest) for (const e of r.rel ?? []) if (TIES.has(e[0]) && group.has(e[1])) group.set(find(r.id), find(e[1]));
+    const roots = new Set(rest.map((r) => find(r.id)));
     if (roots.size < 2) continue;
-    const settlements = list.filter((r) => SETTLEMENTS.has(r.kind ?? ''));
+    const settlements = rest.filter((r) => SETTLEMENTS.has(r.kind ?? ''));
     const apart = new Set(settlements.map((r) => find(r.id))).size > 1;
-    if (list.length < 3 && !apart) continue;
-    const ids = list.map((r) => r.id).sort();
-    out.push({ id: ids[0]!, message: `${list.length} records share the point ${point} and are not tied to each other: ${ids.slice(0, 6).join(', ')}${ids.length > 6 ? ', …' : ''}` });
+    if (rest.length < 3 && !apart) continue;
+    const ids = rest.map((r) => r.id).sort();
+    const holder = [...holders].sort()[0];
+    out.push({ id: ids[0]!, message: `${rest.length} records share the point ${point} and are not tied to each other${holder ? ` (the point is also that of ${holder}, which holds them: a tool may have written its centre on each)` : ''}: ${ids.slice(0, 6).join(', ')}${ids.length > 6 ? ', …' : ''}` });
   }
   return out;
 }

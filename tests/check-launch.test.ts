@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { DEPLOY_MEDIA, FIRST_WORD_LISTS, MEDIA_PACKS, mediaKinds, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
+import { DEPLOY_FAMILIES, DEPLOY_MEDIA, FIRST_WORD_LISTS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
 import { PERSPECTIVES } from '../site/templates/territory.ts';
 
 // The deploy tools are plain scripts without type declarations, so this one is loaded by its path.
@@ -83,12 +83,12 @@ test('the built site is asked only when a folder is given', () => {
 
 test('too few rulers and living people, no state of today and a missing word list are each a point', () => {
   const about = (points: { file: string; message: string }[]) => points.filter((p) => /rulers have a ruler after them|who may be living|no state of today|no list of its own/.test(p.message));
-  const empty = about(launchPoints(null, () => true, () => true, { rulerSteps: 0, living: 0, today: false, words: new Set(), pictures: 0, leads: 0, media: new Set() }));
+  const empty = about(launchPoints(null, () => true, () => true, { rulerSteps: 0, living: 0, today: false, words: new Set(), pictures: 0, leads: 0, media: new Set(), families: new Set<string>() }));
   assert.equal(empty.length, 3 + FIRST_WORD_LISTS.length);
   assert.ok(empty.some((p) => p.message === `0 rulers have a ruler after them on the page of the rulers; the floor is ${PEOPLE_FLOORS.rulerSteps}`));
   assert.ok(empty.some((p) => p.message.includes(`Wikidata ${STATE_OF_TODAY}`)));
   // At the floors, with the state and every list, nothing of this is open; one under a floor is a point again.
-  const full = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(DEPLOY_MEDIA)) };
+  const full = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(DEPLOY_MEDIA)), families: new Set(Object.keys(DEPLOY_FAMILIES)) };
   assert.deepEqual(about(launchPoints(null, () => true, () => true, full)), []);
   assert.equal(about(launchPoints(null, () => true, () => true, { ...full, living: PEOPLE_FLOORS.living - 1 })).length, 1);
   assert.equal(about(launchPoints(null, () => true, () => true, { ...full, words: new Set(FIRST_WORD_LISTS.slice(1)) })).length, 1);
@@ -124,7 +124,7 @@ test('the media: a kind that a deploy asks for and the index does not list, and 
   const parts: string = '../tools/deploy/smoke-parts.mjs';
   const { MEDIA_KINDS } = await import(parts) as { MEDIA_KINDS: string[] };
   assert.deepEqual(Object.keys(DEPLOY_MEDIA).sort(), [...MEDIA_KINDS].sort());
-  const whole = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(DEPLOY_MEDIA)) };
+  const whole = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(DEPLOY_MEDIA)), families: new Set(Object.keys(DEPLOY_FAMILIES)) };
   const media = (points: { file: string; message: string }[]) => points.filter((p) => p.file === MEDIA_PACKS).map((p) => p.message);
   assert.deepEqual(media(launchPoints(null, () => true, () => true, whole)), []);
   const few = media(launchPoints(null, () => true, () => true, { ...whole, media: new Set(['film']) }));
@@ -144,4 +144,12 @@ test('the media: a kind that a deploy asks for and the index does not list, and 
   writeFileSync(join(dir, 'files-00.jsonl'), `${JSON.stringify({ k: 'ans/1-960.avif', h: 'a'.repeat(64), n: 1, p: 'pack-0001.tar' })}\n`);
   writeFileSync(join(dir, 'files-av00.jsonl'), `${JSON.stringify({ k: 'film/a-walk.mp4', h: 'b'.repeat(64), n: 9, p: 'av-0001.tar' })}\n`);
   assert.deepEqual([...mediaKinds(dir)], ['film']);
+  // A family of pictures that the index lacks is a point too; a film is no picture of its family.
+  assert.deepEqual([...pictureFamilies(dir)], ['pack']);
+  writeFileSync(join(dir, 'files-share00.jsonl'), `${JSON.stringify({ k: 'share/1.jpg', h: 'c'.repeat(64), n: 3, p: 'share-0001.tar' })}\n`);
+  assert.deepEqual([...pictureFamilies(dir)].sort(), ['pack', 'share']);
+  const lacks = media(launchPoints(null, () => true, () => true, { ...whole, families: new Set(['pack', 'share']) }));
+  assert.equal(lacks.length, 1);
+  assert.match(lacks[0]!, /^the index of the media lists no picture of the family "av" \(/);
+  assert.equal(media(launchPoints(null, (file) => file !== MEDIA_PACKS, () => true, { ...whole, families: new Set() })).length, 1);
 });

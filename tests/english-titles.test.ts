@@ -71,6 +71,11 @@ const FOREIGN: Record<string, RegExp> = {
   French: /(?<![\p{L}-])(le|les|du|des|et|vue|avec|dans|aux|sur|une|tombeau\w*|grande|homme|femme|tête|stèle|musée|chapelle|chambre)(?![\p{L}-])/giu,
   German: /(?<![\p{L}-])(der|das|und|mit|von|über|marokko|gräber|für|aus)(?![\p{L}-])/giu,
   Latin: /(?<![\p{L}-])(liber|libri|quatuor|quorum)(?![\p{L}])/giu,
+  // The collections of Morocco are also in Spain, Portugal and Italy. "El" and "la" stand in names of places, and
+  // "do" and "no" are English words: they are not in these lists.
+  Spanish: /(?<![\p{L}-])(del|los|las|con|una|vista|desde|hacia|iglesia|calle|mezquita|puerta|plaza|ciudad|marruecos)(?![\p{L}-])/giu,
+  Portuguese: /(?<![\p{L}-])(dos|das|com|uma|igreja|rua|cidade|praça|fortaleza|não|marrocos)(?![\p{L}-])/giu,
+  Italian: /(?<![\p{L}-])(della|delle|degli|veduta|chiesa|città|gli|marocco)(?![\p{L}-])/giu,
 };
 const ENGLISH = /(?<!\p{L})(the|of|and|in|with|from|at|on|by|for|a)(?!\p{L})/giu;
 
@@ -84,4 +89,20 @@ test('no picture and no object has a caption in another language', waitFor('medi
     }
   }
   assert.deepEqual(found, [], 'write an English title in schema/english-titles.json, then run tools/ingest/retidy.ts');
+});
+
+test('the word lists find a title in each of their languages, and leave an English title alone', () => {
+  const languageOf = (label: string): string | undefined => {
+    const english = label.match(ENGLISH)?.length ?? 0;
+    return Object.entries(FOREIGN).find(([, words]) => { const n = label.match(words)?.length ?? 0; return n >= 1 && n > english; })?.[0];
+  };
+  assert.equal(languageOf('Vue de la mosquée avec le minaret'), 'French');
+  assert.equal(languageOf('Gezicht op de stad Tanger'), 'Dutch');
+  assert.equal(languageOf('Ansicht der Stadt und der Gräber von Tanger'), 'German');
+  assert.equal(languageOf('Vista de la ciudad desde la puerta'), 'Spanish');
+  assert.equal(languageOf('Fortaleza e igreja da cidade, com as muralhas'), 'Portuguese');
+  assert.equal(languageOf('Veduta della città e delle mura'), 'Italian');
+  assert.equal(languageOf('Gold dinar attributed to the Marinids, mint of Fez'), undefined);
+  assert.equal(languageOf('View of the gate of the Kasbah of the Udayas, Rabat'), undefined);
+  assert.equal(languageOf('El Jadida, the Portuguese cistern'), undefined);
 });

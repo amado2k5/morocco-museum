@@ -361,8 +361,10 @@ smoke test of a deploy asks for (a 3D model, a film, a sound: Set 7 decides whic
 takes the others out of `MEDIA_KINDS`), that the review of the pictures has chosen lead pictures, and that the
 list of the tile archives is in git. Point 10 asks that a text of the built site holds the word that the smoke
 test looks up ("Atlas"). Two tests about the pictures of Wikimedia Commons wait for a picture of that source
-(`waitForSource`), not for any picture. The floor of 250 English titles went without a successor, because the
-test beside it already finds every title in another language that has no English one.
+(`waitForSource`), not for any picture. The floor of 250 English titles went without a successor: the test
+beside it finds a caption in Dutch, French, German, Latin, Spanish, Portuguese or Italian by the common words of
+the language. That is a word list, not a reader of every language: a caption in another language, or one with none
+of the listed words, is found only by the eye of the picture review (Sets 7 and 14).
 
 **D48 · A place carries the key of its province and of its region, and a land lists its provinces by key.**
 The key is the Wikidata id of the unit (`x.prov`, `x.region`). `schema/lands.json` names the 75 provinces and

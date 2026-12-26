@@ -352,7 +352,7 @@ function reignLine(c: ReturnType<typeof rulersByChapter>['chapters'][number], ch
   return h`<svg class="reign-line" viewBox="0 0 1000 12" preserveAspectRatio="none" aria-hidden="true"><path class="r" d="${line(spans as [number, number][])}"/>${gaps.length ? h`<path class="g" d="${line(gaps)}"/>` : ''}</svg>`;
 }
 
-function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps: number } {
+export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: number; rows: number; gaps: number } {
   const { got, rules } = rulersOf(store);
   const country = String(store.site.country?.name ?? '');
   const person = (x: Reign) => store.byId.get(x.person)!;
@@ -393,6 +393,13 @@ function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps
       const s = house ? store.byId.get(house) : undefined;
       return h`<h4>${s ? h`<a href="${s.url}">${s.label}</a>` : t('cal.rulers.nohouse')}</h4><ul class="reigns undated">${list.map((x) => undatedRow(x, true))}</ul>`;
     })}` : '';
+    // Rulers of these years who stand under the chapter that their state is named for: the chapter points to them.
+    const others = new Map<string, Reign[]>();
+    for (const e of c.elsewhere) others.set(e.under, [...(others.get(e.under) ?? []), e.reign]);
+    const elsewhere = [...others].map(([under, list]) => {
+      const to = store.chapters.find((x) => x.id === under)!;
+      return h`<p class="reign-else">${t('cal.rulers.elsewhere')} <a href="#c-${slugOf(to.id)}">${to.label}</a>: ${joinParts(list.map((x) => { const [a, b] = ruleYears(x)!; return h`<a href="${person(x).url}">${person(x).label}</a> (${yearsWords(a, b)})`; }), '; ')}.</p>`;
+    });
     const people = c.rows.filter((r) => r.reign).map((r) => r.reign!);
     const all = new Set([...people, ...c.undated.flatMap(([, l]) => l)].map((x) => x.person));
     const named = people.length ? people : c.undated.flatMap(([, l]) => l);
@@ -400,11 +407,12 @@ function rulersPage(store: Store, out: Out): { pages: number; rows: number; gaps
     const to = named.length > 1 ? person(named.at(-1)!).label : undefined;
     // Deep time has no states and no rulers: its two chapters say so, and they carry no count of rulers.
     const deep = Boolean(ch.deep) && !all.size;
-    const says = deep ? t('cal.rulers.deep') : !from ? t('cal.rulers.none') : `${to && to !== from ? t('cal.rulers.from', from, to) : from}${c.gaps.length ? ` · ${c.gaps.length === 1 ? t('cal.rulers.gap.one') : t('cal.rulers.gap.many', num(c.gaps.length))}` : ''}`;
+    const pointsTo = !from && others.size ? store.chapters.find((x) => x.id === [...others.keys()][0])!.label : undefined;
+    const says = deep ? t('cal.rulers.deep') : pointsTo ? `${t('cal.rulers.none')} ${t('cal.rulers.elsewhere.says', pointsTo)}` : !from ? t('cal.rulers.none') : `${to && to !== from ? t('cal.rulers.from', from, to) : from}${c.gaps.length ? ` · ${c.gaps.length === 1 ? t('cal.rulers.gap.one') : t('cal.rulers.gap.many', num(c.gaps.length))}` : ''}`;
     // Each chapter is folded: its line says who it holds, and the lines together are the menu of the page.
     return h`<details class="reign-ch" data-c="${slug}"><summary><span class="n">${ch.n}</span> <h2 id="c-${slug}">${ch.label}</h2> <span class="y">${cap(chapterYears(ch))}</span>${deep ? '' : h` <span class="count">${
       all.size === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(all.size))}</span>`} <span class="says">${says}</span>${reignLine(c, ch)}</summary>
-<div class="reign-in"><p class="to-ch"><a href="/${ch.id}/">${t('cal.rulers.read', ch.label)}</a></p>${dated}${undated}</div></details>`;
+<div class="reign-in"><p class="to-ch"><a href="/${ch.id}/">${t('cal.rulers.read', ch.label)}</a></p>${dated}${elsewhere}${undated}</div></details>`;
   });
   const lost = got.unplaced.length ? h`<details class="reign-ch"><summary><h2 id="c-none">${t('cal.rulers.unplaced')}</h2> <span class="count">${got.unplaced.length === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(got.unplaced.length))}</span></summary><div class="reign-in"><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></div></details>` : '';
   const rows = counted.size;

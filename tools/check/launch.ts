@@ -41,7 +41,7 @@ export const STATE_OF_TODAY = 'Q1028';
 export const FIRST_WORD_LISTS = ['oulad', 'ait', 'sidi', 'douar', 'ksar'];
 
 /** What the records hold of the things that point 10 counts. */
-export interface Fullness { rulerSteps: number; living: number; today: boolean; words: Set<string>; pictures: number; leads: number; media: Set<string> }
+export interface Fullness { rulerSteps: number; living: number; today: boolean; words: Set<string>; pictures: number; leads: number; media: Set<string>; families: Set<string> }
 let counted: Fullness | undefined;
 /** The counts of point 10, read from the records once. */
 export function fullness(): Fullness {
@@ -62,6 +62,7 @@ export function fullness(): Fullness {
     pictures: store.byClass.get('media')?.length ?? 0,
     leads: readLeads().length,
     media: mediaKinds(),
+    families: pictureFamilies(),
   };
   return counted;
 }
@@ -84,6 +85,33 @@ export function mediaKinds(dir: string = join(ROOT, 'derived', 'media')): Set<st
 }
 
 /**
+ * The families of pictures that the smoke test of a deploy looks at, one picture of each, with what each holds. The
+ * family of a picture is the first part of the name of its pack ("share-0001.tar"). A whole museum has all of them:
+ * a family that the index lacks is a point of the launch check, so that the question is not lost while the museum
+ * is filled. The family "av" goes when MEDIA_KINDS of tools/deploy/smoke-parts.mjs is empty.
+ */
+export const DEPLOY_FAMILIES: Record<string, string> = {
+  av: 'the stills of the films, the sounds and the 3D models',
+  pack: 'the pictures of the records',
+  share: 'the preview cards of the pages',
+};
+/** The families of DEPLOY_FAMILIES that the index of the media in this folder lists a picture of. */
+export function pictureFamilies(dir: string = join(ROOT, 'derived', 'media')): Set<string> {
+  const found = new Set<string>();
+  if (!existsSync(dir)) return found;
+  const media = Object.values(DEPLOY_MEDIA);
+  for (const name of readdirSync(dir).filter((f) => /^files-[A-Za-z0-9]+\.jsonl$/.test(f))) {
+    for (const line of readFileSync(join(dir, name), 'utf8').split('\n')) {
+      if (!line.trim()) continue;
+      const { k, p } = JSON.parse(line) as { k?: string; p?: string };
+      if (typeof k !== 'string' || typeof p !== 'string' || media.some((ending) => k.endsWith(ending))) continue;
+      found.add(p.replace(/-\d+\.tar$/, ''));
+    }
+  }
+  return found;
+}
+
+/**
  * The list of the media packs. tools/media/pack.ts writes it with the index of the media. A deploy stops before it
  * publishes when the file is absent, because its smoke test asks for the media (tools/deploy/smoke-parts.mjs).
  */
@@ -97,7 +125,10 @@ export const TILES_LIST = 'derived/tiles/tiles.json';
  */
 export const SMOKE_WORD = 'Atlas';
 
-/** True when a text of the built site holds the word: the file of the word is there and has the word. */
+/**
+ * True when a text of the built site holds the word: the file of the word is there and has the word. The proof of
+ * the path (tools/dev/prove-path.mjs) asks the same question, and asks it here.
+ */
 export function textsHold(dist: string, word: string): boolean {
   return termsOf(word).every((term: { s: string }) => {
     const file = join(dist, 'search', 'text', 'w', `${wordFile(term.s)}.json`);
@@ -187,6 +218,9 @@ export function launchPoints(
   if (!has(MEDIA_PACKS)) say(MEDIA_PACKS, 'the index of the media packs is not in git, so a deploy stops before it publishes; tools/media/pack.ts writes it');
   for (const [kind, ending] of Object.entries(DEPLOY_MEDIA)) {
     if (has(MEDIA_PACKS) && !full.media.has(kind)) say(MEDIA_PACKS, `the index of the media lists no ${kind} (a file that ends in ${ending}); the smoke test of a deploy asks for one, until the kind is taken out of MEDIA_KINDS in tools/deploy/smoke-parts.mjs`);
+  }
+  for (const [family, holds] of Object.entries(DEPLOY_FAMILIES)) {
+    if (has(MEDIA_PACKS) && !full.families.has(family)) say(MEDIA_PACKS, `the index of the media lists no picture of the family "${family}" (${holds}); the smoke test of a deploy looks at one picture of each family`);
   }
   // Each picture is looked at before the first upload of the media, because the publisher deletes nothing. The
   // review writes what it refuses and what it chooses in one file.
