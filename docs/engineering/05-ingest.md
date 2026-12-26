@@ -624,6 +624,7 @@ such a line, and writes down which lines it took.
   A change of any but the time is "changed", and the tool runs again. An e-mail address in a licence is left out.
 - **`data/_imports/_state.json`** is what the last plan saw: the hash of each manifest, and per tool the hash of its list
   and the number of new, changed and gone lines. `import:plan` writes it, and `import:new` ends with a plan.
+  Today `import:new` stops before `must.ts`, which has a known hole (`held` in `schema/imports.json`): run `import:plan` after it.
   `check:launch` holds a point for each tool whose list is not the one compared, or has a line open.
 - **The check `imports`** needs no drive. It reads the records of every class: a file that a record names, the file or folder
   of a source that it names (`origins` in `schema/imports.json`), or the sha256 of a picture must stand in a list. It also
