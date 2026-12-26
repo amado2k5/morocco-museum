@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { leftOutProblems } from '../tools/check/records.ts';
 import { partyProblems } from '../tools/check/territory.ts';
+import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import { blockedTies } from '../tools/ingest/lib/blocked-ties.ts';
 import { allOrNone, careOfEvent, datesOfEvent, dayInWords, elsewhere, inherited, insideWhole, MASSACRE, partiesAmong, type Sort } from '../tools/ingest/lib/event-rules.ts';
 import { dateOf } from '../tools/ingest/lib/rule.ts';
@@ -42,12 +43,25 @@ test('no mark of doubt on a date is lost', () => {
   assert.deepEqual(at('Q90000008'), { y: 1341, p: 'circa' });
 });
 
-test('a person is no party, and a list of people is never counted as parties', () => {
-  const sorts: Record<string, Sort> = { state: 'party', army: 'party', captain: 'person' };
-  const among = (...list: string[]) => partiesAmong(list, (q) => sorts[q] ?? 'unknown');
-  assert.deepEqual(among('state', 'captain', 'x', 'y'), { people: ['captain'], parties: ['state'], untold: ['x', 'y'] });
+test('a person with a name is a party, and nothing is said of a participant with no name and no type in a list of people', () => {
+  const sorts: Record<string, Sort> = { state: 'party', army: 'party', captain: 'person', nobody: 'person', barred: 'person' };
+  const names: Record<string, string> = { state: 'A State', army: 'An Army', captain: 'A Captain', barred: 'A Barred Name' };
+  const among = (...list: string[]) => partiesAmong(list, (q) => sorts[q] ?? 'unknown', (q) => names[q], (q, name) => q === 'left-out' || name === 'A Barred Name');
+  assert.deepEqual(among('state', 'captain', 'nobody', 'x'), { parties: ['state', 'captain'], untold: ['nobody', 'x'], barred: 0 });
+  // The hard block works by the id and by the name.
+  assert.deepEqual(among('state', 'captain', 'barred', 'left-out'), { parties: ['state', 'captain'], untold: [], barred: 2 });
   // With no person in the list, a participant without a name is still a party that the page counts.
-  assert.deepEqual(among('state', 'army', 'x'), { people: [], parties: ['state', 'army', 'x'], untold: [] });
+  assert.deepEqual(among('state', 'army', 'x'), { parties: ['state', 'army', 'x'], untold: [], barred: 0 });
+});
+
+test('the two battles of Bou Hmara name both sides', () => {
+  const recs = new Map([...allRecords(['event'])].map((r) => [r.id, r]));
+  for (const id of ['event/battle-of-el-aioun-sidi-mellouk', 'event/battle-of-el-heberja']) {
+    const r = recs.get(id)!;
+    const named = [...(r.facts ?? []).filter((f) => f.k === 'participant').map((f) => String(f.v)), ...(r.rel ?? []).filter(([p]) => p === 'had_participant').map(([, to]) => to)];
+    assert.equal(named.length, 2, id);
+    assert.match(r.desc ?? '', /, between Bou Hmara and the Sharifian Empire\.$/);
+  }
 });
 
 test('an event outside the years of a war is no part of it', () => {
