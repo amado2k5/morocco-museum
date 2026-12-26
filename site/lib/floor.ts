@@ -140,7 +140,7 @@ const PARENTS = ['place', 'state', 'person', 'monument'];
 /** The edges that say where a record belongs, the most telling first. Any other edge comes after them. */
 const BELONGS = ['located_in', 'occurred_at', 'founded_in', 'seat_at', 'held_by', 'found_at', 'signed_at', 'part_of', 'house_of', 'had_participant', 'party_to', 'member_of', 'written_by', 'made_in', 'born_in', 'buried_in', 'died_in', 'ruler_of', 'under_state'];
 /**
- * The record on whose page a record without a page stands as a row: the first record that it points to and that has
+ * The record on whose page a record without a page stands as a row: the first record that it points to that
  * is a place, a state, a person or a monument with a page, else its chapter. Undefined: the row is in the list of the class alone.
  */
 export function parentOf(store: Look, r: R, predicates: Record<string, unknown>): R | undefined {
