@@ -19,10 +19,19 @@ export function closedSites(): ClosedRow[] {
   return rows;
 }
 
+/** The host of an address in one form: small letters, no dot at its end ("numismatics.org."), also when the address has no "https:". */
+export function hostOf(url: string): string | undefined {
+  const text = url.trim();
+  for (const form of /^[a-z][a-z0-9+.-]*:\/\//i.test(text) ? [text] : [`https://${text.replace(/^\/\//, '')}`]) {
+    try { return new URL(form).hostname.toLowerCase().replace(/\.+$/, '') || undefined; } catch { /* no address */ }
+  }
+  return undefined;
+}
+
 /** The row of the site that an address belongs to, or undefined. A host stands for its subdomains. */
 export function closedSite(url: string, sites: ClosedRow[] = closedSites()): ClosedRow | undefined {
-  let host: string;
-  try { host = new URL(url).hostname.toLowerCase(); } catch { return undefined; }
+  const host = hostOf(url);
+  if (!host) return undefined;
   return sites.find(([h]) => host === h || host.endsWith(`.${h}`));
 }
 

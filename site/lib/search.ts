@@ -42,6 +42,13 @@ export const GROUP_ABOVE = 50;
 type Entry = { key: string; rec: R; name: string };
 
 /** A name that very many objects share: its spelling, the address of its list, and the ids of the objects. */
+/**
+ * The address of a record in the index. A record below the floor of a page keeps its own address here, which leads to its
+ * parent's page (site/lib/meta.ts writes the redirect): two entries never share an address, and the class of a
+ * result is the first part of it.
+ */
+export const entryUrl = (r: Pick<R, 'id' | 'url' | 'below'>): string => (r.below ? `/${r.id}/` : r.url);
+
 export type NameGroup = { sq: string; name: string; url: string; ids: string[] };
 
 /** The address of the list of one shared name. A name in Latin letters is its own address. */
@@ -208,7 +215,7 @@ function fileBody(store: Store, entries: Entry[], more: boolean): string {
   }
   return JSON.stringify({
     v: 1, ...(more ? { more: true } : {}),
-    r: recs.map((r) => [r.url, r.label, hintOf(store, r), r.imp ?? 3]),
+    r: recs.map((r) => [entryUrl(r), r.label, hintOf(store, r), r.imp ?? 3]),
     n: names,
   });
 }
@@ -228,7 +235,7 @@ export function emitIds(store: Store, out: Out): number {
       const url = idUrl(key).slice(1);
       let f = files.get(url);
       if (!f) { f = {}; files.set(url, f); }
-      (f[key] ??= []).push([r.url, r.label, hintOf(store, r)]);
+      (f[key] ??= []).push([entryUrl(r), r.label, hintOf(store, r)]);
       n++;
     }
   }

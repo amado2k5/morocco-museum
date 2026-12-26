@@ -8,9 +8,11 @@ other path must lie under $MUSEUM_WORK. E-mail addresses are removed from every 
 standard library is used. Nothing on the drive is changed. The drive is slow: start this in the background.
 
 What is read (all read-only):
-  - the full-text index  $MUSEUM_RAW/index/books.sqlite  (tables books, volumes; the page count of each volume)
-  - the harvest lists  scripts/countries/morocco-books.json and morocco-r*-books.json  (label, status, language)
-  - the harvest manifest  $MUSEUM_RAW/manifests/harvest_manifest.jsonl  (the files of each item, licence, rights)
+  - the full-text index under $MUSEUM_RAW that `bookIndex` of schema/imports.json names, or $MUSEUM_INDEX  (tables
+    books, volumes; the page count of each volume)
+  - the harvest lists  $MUSEUM_RAW/scripts/countries/morocco-books.json and morocco-r*-books.json  (label, status, language)
+  - the live lines of the harvest manifests  (the files of each item, licence, rights; lib/manifest.py). A file of
+    an item is opened only when it has a live line, and the lines that were taken go to data/_imports/ (decision D75)
   - $MUSEUM_RAW/books-public-domain/archive-org/<identifier>/_meta.json  (the Internet Archive's own metadata, its
     list of files and, where the harvest kept it, the list of the leaves that its reader shows)
   - $MUSEUM_RAW/books-public-domain/aco/_selection.jsonl and <id>/<id>_marcxml.xml  (Arabic Collections Online:
@@ -35,12 +37,15 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "tools", "ingest", "lib"))
+import manifest as harvest
+
 RAW = os.environ.get("MUSEUM_RAW", "/Volumes/LaCie/morocco-museum-raw")
 WORK = os.environ.get("MUSEUM_WORK", "/Volumes/morocco-build/work")
-INDEX = os.environ.get("MUSEUM_INDEX", os.path.join(RAW, "index", "books.sqlite"))
+INDEX = harvest.book_index()
 IA_DIR = "books-public-domain/archive-org"
 ACO_DIR = "books-public-domain/aco"
-LISTS = os.path.join(ROOT, "scripts", "countries")
+LISTS = os.path.join(RAW, "scripts", "countries")
 # The documents on the modern country: the category of the index that will hold their text, and the list that names them.
 DOC_CATEGORY = "modern"
 DOC_LIST = os.path.join(ROOT, "tools", "library", "modern-documents.json")
@@ -130,7 +135,7 @@ def stem_of(name):
     return base[:-4] if base.lower().endswith(".pdf") else base
 
 
-def ia_meta(ident):
+def ia_meta(ident, live):
     """
     What `_meta.json` says about an item: the catalogue fields of META_KEYS, the file whose text the index took
     (`text_of`, `how`) and the leaves that the reader shows (`leaves`), when the harvest kept that list.
@@ -138,7 +143,7 @@ def ia_meta(ident):
     (scripts/index_ia_books.py). The same choice is made here from the same list.
     """
     p = os.path.join(RAW, IA_DIR, ident, "_meta.json")
-    if not os.path.exists(p):
+    if f"{IA_DIR}/{ident}/_meta.json" not in live or not os.path.exists(p):
         return None
     try:
         doc = json.load(open(p, encoding="utf8"))
@@ -164,14 +169,14 @@ def ia_meta(ident):
     return meta
 
 
-def marc_record(ident):
+def marc_record(ident, live):
     """
     The catalogue record of one volume of Arabic Collections Online: the main author (field 100 or 110), the people
     of the added entries with their roles (700), the title (245 a and b), the same title in Arabic script (the
     field 880 that is linked to 245) and the language (008). The library that holds the copy (710) is no author.
     """
     p = os.path.join(RAW, ACO_DIR, ident, f"{ident}_marcxml.xml")
-    if not os.path.exists(p):
+    if f"{ACO_DIR}/{ident}/{ident}_marcxml.xml" not in live or not os.path.exists(p):
         return None
     try:
         root = ET.parse(p).getroot()
@@ -199,23 +204,20 @@ def marc_record(ident):
     return {k: clean(v) if isinstance(v, str) else v for k, v in out.items() if v}
 
 
-def document_scans(manifest_path, by_folder):
+def document_scans(by_folder, taken):
     """
     One line for each document of the list that has a label. The public address and the licence sentence come from
     the manifest line of the file; a file that the manifest does not name takes them from the harvest list that the
     downloader used. `address_from` in the list names another file whose address is the public address (the page of
-    the document, not the download link of its PDF). The list is empty until Set 6: then nothing is read.
+    the document, not the download link of its PDF). The list is empty until Set 6: then nothing is read. `taken` gets
+    the lines that were used.
     """
     if not os.path.exists(DOC_LIST):
         return []
     documents = json.load(open(DOC_LIST, encoding="utf8"))["documents"]
     if not documents:
         return []
-    lines = {}
-    for r in jsonl(manifest_path):
-        path = r.get("local_path") or ""
-        if path.startswith("modern/"):
-            lines[path] = r
+    lines = harvest.live_lines(["modern/"])
     listed = {}
     for name in sorted(os.path.basename(p) for p in glob.glob(os.path.join(LISTS, "morocco*-files.json"))):
         data = json.load(open(os.path.join(LISTS, name), encoding="utf8"))
@@ -231,12 +233,16 @@ def document_scans(manifest_path, by_folder):
             if d.get(k) not in (None, ""):
                 s[k] = d[k]
         own, own_list = lines.get(d["path"]), listed.get(d["path"])
+        if own:
+            taken.append(own)
         where = d.get("address_from") or d["path"]
         url = (lines.get(where) or {}).get("source_url") or (listed.get(where) or {}).get("url")
         if url:
             s["url"] = url
         if own and own.get("license"):
             s["licence"], s["licence_from"] = own["license"], "harvest manifest"
+            if own.get("license_class"):
+                s["licence_class"] = own["license_class"]
         elif own_list and own_list.get("licence"):
             s["licence"], s["licence_from"] = own_list["licence"], "harvest list " + own_list["list"]
         folder = DOC_CATEGORY + "/" + d["key"]
@@ -251,7 +257,7 @@ def main():
     out_path = out_path_of(sys.argv[1] if len(sys.argv) > 1 else None)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
-    # The harvest lists of this repository. The first list that names an item wins (morocco-books.json).
+    # The harvest lists of the ground work. The first list that names an item wins (morocco-books.json).
     lists = {}
     names = ["morocco-books.json"] + sorted(os.path.basename(p) for p in glob.glob(os.path.join(LISTS, "morocco-r*-books.json")))
     for name in names:
@@ -260,10 +266,10 @@ def main():
 
     # The harvest manifest: the PDF files, the licence and the rights of each item on the drive.
     manifest = defaultdict(lambda: {"license": set(), "rights": set(), "pdfs": {}})
-    mpath = os.path.join(RAW, "manifests", "harvest_manifest.jsonl")
-    if not os.path.exists(mpath):
-        mpath = os.path.join(ROOT, "manifests", "harvest_manifest.jsonl")
-    for r in jsonl(mpath):
+    live = harvest.live_lines([IA_DIR + "/", ACO_DIR + "/"])
+    if not live:
+        raise SystemExit(f"the manifests in {RAW}/manifests have no live line for a scanned book: set MUSEUM_RAW. Nothing was written.")
+    for r in live.values():
         if r.get("source") not in ("archive-org", "aco"):
             continue
         m = manifest[(r["source"], r["source_id"])]
@@ -303,7 +309,7 @@ def main():
         man = manifest_of(("archive-org", ident))
         if man:
             base["manifest"] = man
-        meta = ia_meta(ident)
+        meta = ia_meta(ident, live)
         if meta and meta["md"]:
             base["ia_meta"] = meta["md"]
         if meta is None and man:
@@ -369,7 +375,7 @@ def main():
         marc["why"] = [w for w in row.get("why") or [] if isinstance(w, str)]
         # The page of the volume in the reader of the collection, as the harvest tool builds it (scripts/aco.py).
         marc["url"] = f"https://aco.dlib.nyu.edu/book/{ident}/1"
-        rec = marc_record(ident)
+        rec = marc_record(ident, live)
         if rec:
             marc["record"] = rec
         elif row.get("bsn"):
@@ -386,7 +392,9 @@ def main():
     for book in sorted(in_index - listed):
         notes["index book that no list names"].append(book)
 
-    docs = document_scans(mpath, by_folder)
+    # The lines of the items that became scans. A line of an item that no list names stays new in the import plan.
+    taken = [r for r in live.values() if r.get("source_id") in (lists if r.get("source") == "archive-org" else listed)]
+    docs = document_scans(by_folder, taken)
     scans.extend(docs)
 
     def key(s):
@@ -403,6 +411,7 @@ def main():
           f"({sum(1 for s in aco if s['indexed'])} with text in the index); {len(docs)} documents on the modern country")
     for what, which in sorted(notes.items()):
         print(f"  {what}: {len(which)}: {'; '.join(which[:12])}{' …' if len(which) > 12 else ''}")
+    harvest.write_imports("library_export", taken)
 
 
 if __name__ == "__main__":
