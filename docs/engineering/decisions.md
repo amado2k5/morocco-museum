@@ -498,6 +498,23 @@ fetch. So `scripts/common.py` decides, before each request and each redirect:
 A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
 No script has a road of its own around the guard, and no harvest list names a closed host.
 
+**D70 · An official document is a source with pages: the documents shelf.**
+(The numbers D67 to D69 are left free on this branch.) The accounts of the present time name the positions of
+parties and the record of international bodies. Such a sentence must be cited to the document itself, and not to a
+newspaper or an encyclopedia that speaks of it. The citation must be checked like a page of a book. So:
+
+1. `schema/documents.json` lists the documents. Each is a record `source/<slug>` of the kind `document`.
+2. The files and the text of their pages stay on the harvest drive. An index of their own has the tables of the
+   library index, so one checker reads both. The rules of D65 hold without a change.
+3. The class `official-cite` lets the museum cite a document and quote one short phrase under the name of its author.
+   The museum mirrors nothing: the link of a citation leads to the site of the publisher.
+4. A document says what its author says. Where parties disagree, the account names the party or the body with the
+   sentence, and the checker cannot judge that.
+
+Set aside: a citation of the web address alone, which nobody can check when the page changes; and the documents in the
+index of the library, which is built from the harvest of the books and would have to be built again for each report.
+To reverse it: take out the list, the records and the class, and cite no document by its page.
+
 **D73 · A record of islam.museum stands here unchanged, labelled and linked; this museum adds, and never edits.**
 Two museums that change each other's words end with two versions of one life, and nobody knows which is right. So:
 
@@ -515,3 +532,21 @@ Two museums that change each other's words end with two versions of one life, an
 6. Only a published record is copied. A draft of islam.museum is not finished, and a copy of it would publish it here
    as if it were. This follows the rule of `schema/im-more.json`. The run lists the drafts it left out.
 7. The hard block reads the whole record first. A record whose text has words of the Qur'an typed out is left out.
+
+**D76 · The repairs of two pull requests of the sister museum, compared with this museum.**
+(The numbers D71 to D75 are left free on this branch.) The founder asked whether this museum holds the repairs of
+Egypt's pull requests 42 and 43 as a whole. Both were read beside the code of this museum.
+
+1. **Old files at the edge (pull request 42).** This museum had the repair already (D14): the time in each edge copy,
+   the age that the Worker judges by the kind of the file, the comparison of the stylesheets and scripts after a
+   deploy, the `HEAD` that tells an old bucket from an old edge, and `announce_all`. One gap was found, and the sister
+   museum has it too: the comparison read only `.css` and `.js` files under `assets/`. A script in another folder, or
+   one with the ending `.mjs`, would have been left out without a word. The build of today has no such file. The
+   smoke test now takes every stylesheet and script of the manifest, and a test makes five files old, one at a time.
+2. **The ring of the focus (pull request 43).** This museum had the fault: the button covered the right side of the
+   ring around the search field, in the header, on the search page and in "Find your place". The part with the focus
+   is now lifted above its neighbour (`.find :focus-visible`). The browser check reads the ring from a picture of the
+   screen, in both themes and in Room mode. It found the fault 16 times on the build without the rule.
+
+Set aside: a check that compares only the stacking order of the two parts, because it cannot see another cause, such
+as a parent that cuts the ring off. To reverse it: take out the rule and `lookAtRings` in `tools/check/browser.ts`.
