@@ -4,6 +4,8 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { MediaReview } from '../../tools/ingest/lib/media-review.ts';
+import { readHiddenRule } from '../../tools/deploy/lib/uploadable.ts';
 import { hiddenMedia, main, namedIn } from '../../tools/deploy/hidden-media.mjs';
 import { fakeS3, makeFixture, siteFiles, testStore } from './helpers.js';
 
@@ -58,4 +60,28 @@ test('the media that no page names: plain keys and addresses, and nothing is tou
   await assert.rejects(ask({ manifest: { v: 2, files: {} } }), /not a manifest of version 1/);
   await assert.rejects(ask({ manifest: { v: 1, files: { '../../other/site/index.html': { h, n: 1 } } } }), /refusing/);
   await assert.rejects(ask({ dist: index }), /run the build/);
+});
+
+test('a file of a hidden picture is on the list also when a page still names it, by the one list that the upload reads', async (t) => {
+  const review = MediaReview.load();
+  const id = review.lined().find((one) => review.lineOf(one).say === 'hide');
+  const base = id.slice('media/'.length).replace('-', '/');
+  const files = siteFiles();
+  files['index.html'] = files['index.html'].replace('</body>', `<img src="/media/${base}-960.avif" alt=""><img src="/media/test/open-960.avif" alt=""></body>`);
+  const fx = await makeFixture({ files });
+  t.after(fx.remove);
+  const h = 'a'.repeat(64);
+  const manifest = join(fx.dist, '..', `manifest-${process.pid}.json`);
+  await writeFile(manifest, JSON.stringify({ v: 1, files: Object.fromEntries([`${base}-960.avif`, `share/${base}.jpg`, 'test/open-960.avif', 'test/old-960.avif'].map((k) => [k, { h, n: 1 }])) }));
+  t.after(() => rm(manifest, { force: true }));
+  const lines = [];
+  // The command as the workflow starts it: it reads the rule by itself.
+  const { hidden } = await main(['--environment', 'uat', '--dist', fx.dist, '--min-pages', '1', '--manifest', manifest], { env: {}, log: (line) => lines.push(line) });
+  const why = readHiddenRule();
+  assert.deepEqual(hidden.map((one) => [one.k, one.why, one.named]), [
+    [`${base}-960.avif`, why(`${base}-960.avif`), true], [`share/${base}.jpg`, why(`share/${base}.jpg`), undefined], ['test/old-960.avif', undefined, undefined],
+  ]);
+  assert.match(hidden[0].why, /the list of looks leaves it out/);
+  assert.match(lines[0], /2 of them are files of hidden pictures: delete them first\. 1 of these is still named by a page/);
+  assert.ok(lines.includes(hidden[0].key) && lines.includes(`${base}-960.avif: ${hidden[0].why}`));
 });

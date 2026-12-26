@@ -8,6 +8,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { readJsonl } from './jsonl.ts';
+import { livingForPictures } from './living.ts';
 import { DATA, WORK } from './paths.ts';
 import { classOf, HAND_ONLY, LINK_CLASSES, type Target } from './pictures.ts';
 import type { Rec } from './types.ts';
@@ -28,14 +29,14 @@ export function* records(cls: string, prefix = '', only?: string[]): Generator<R
 /** A target with what the harvest order needs: how important the record is, and whether it has a picture of its own. */
 export type TargetRec = Target & { imp: number; own: boolean };
 
-/** Every record of the classes that has an image statement, a Commons category or a Wikidata entity, and those named in `also`. A record of a class that gets pictures only by hand counts only there. */
-export function loadTargets(also: Set<string> = new Set()): TargetRec[] {
+/** Every record of the classes that has an image statement, a Commons category or a Wikidata entity, and those named in `also`. A record of a class that gets pictures only by hand counts only there. `below`: what each record without a page of its own lacks. */
+export function loadTargets(also: Set<string> = new Set(), below: ReadonlyMap<string, string[]> = new Map()): TargetRec[] {
   const recs: Rec[] = [];
   const ask = new Set<string>();
   for (const cls of LINK_CLASSES) {
     if (HAND_ONLY.includes(cls)) {
       const named = [...also].filter((id) => classOf(id) === cls).map((id) => `"id":"${id}"`);
-      if (named.length) for (const r of records(cls, '', named)) if (also.has(r.id)) recs.push({ ...r, ext: undefined, x: undefined });
+      if (named.length) for (const r of records(cls, '', named)) if (also.has(r.id)) recs.push(r);
       continue;
     }
     for (const r of records(cls, '', ['"p18"', '"commonscat"', '"wikidata"', ...[...also].map((id) => `"id":"${id}"`)])) {
@@ -65,7 +66,14 @@ export function loadTargets(also: Set<string> = new Set()): TargetRec[] {
     const cat = typeof r.x?.commonscat === 'string' ? r.x.commonscat : e ? strings(best(e, 'P373'))[0] : undefined;
     return {
       id: r.id, cls: classOf(r.id), label: r.label, flags: r.flags ?? [], p18: [...new Set(p18)], ...(cat ? { commonscat: cat } : {}),
-      imp: typeof r.imp === 'number' ? r.imp : 3, own: Boolean(r.img?.length),
+      imp: typeof r.imp === 'number' ? r.imp : 3, own: Boolean(r.img?.length), ...(livingForPictures(r) ? { living: true } : {}), ...(below.has(r.id) ? { below: below.get(r.id) } : {}), names: (r.names ?? []).map((n) => n.t),
     };
   });
+}
+
+/** The pictures of Commons that a record names itself (`img` in data/), each with its record: the file already stands there. */
+export function ownPictures(): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const cls of LINK_CLASSES) for (const r of records(cls, '', ['"media/commons-'])) for (const m of r.img ?? []) if (m.startsWith('media/commons-')) out.set(m, r.id);
+  return out;
 }

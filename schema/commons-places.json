@@ -1,5 +1,8 @@
 {
-  "about": "Words that say where a picture of Wikimedia Commons was made, read in its title and its categories by the Commons tool (tools/ingest/lib/commons-places.ts). `home` holds the words for places of Morocco, `elsewhere` the words for places abroad. A picture that names a place of `elsewhere` and no place of `home` is left out. A picture that names both, or neither, stays until someone has looked at it; what the look decides is written in schema/media-review/commons.json under `drop`. A word is matched whole and without regard to capitals; `*` at its end stands for any further letters; a space also matches a hyphen. The words were read in the titles and categories of the harvest set `stone-age-in-morocco` (85 files, most of them of Europe). A set of phase B adds the words that its own titles and categories bring, before its pictures are read. `sets`: a set of the harvest whose category on Commons names one place or monument, and the id of that record; the builder confirms each row.",
+  "about": "Words that say where a picture of Wikimedia Commons was made, read in its title and its categories by the Commons tool (tools/ingest/lib/commons-places.ts). `home` holds the words for places of Morocco, `elsewhere` the words for places abroad. A picture that names a place of `elsewhere` and no place of `home` is left out. A picture that names both, or neither, stays until someone has looked at it; what the look decides is written in schema/media-review/commons.json under `drop`. A word is matched whole and without regard to capitals; `*` at its end stands for any further letters; a space also matches a hyphen. The words were read in the titles and categories of the harvest set `stone-age-in-morocco` (85 files, most of them of Europe). A set of phase B adds the words that its own titles and categories bring, before its pictures are read. `sets`: a set of the harvest whose category on Commons names one place or monument; the builder confirms each row, and the linker (tools/ingest/pictures.ts) gives the pictures of the set to that record. `owners`: a category (`cat`) or a picture file (`file`) of Commons that several records of the museum state on Wikidata, and the one record (`id`) that it belongs to, with who read it (`read`) and the day (`at`); without a row it ties none of them, and the report of the linker lists it under `shared`.",
+  "sets": [
+    ["volubilis", "place/volubilis"]
+  ],
   "home": [
     "morocc*",
     "jebel irhoud",
@@ -34,8 +37,5 @@
     "united kingdom",
     "valencia*",
     "wiltshire"
-  ],
-  "sets": [
-    ["volubilis", "place/volubilis"]
   ]
 }
