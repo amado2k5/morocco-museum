@@ -10,15 +10,16 @@ import { waitForSource } from './lib/records.ts';
 const CENSUS = { id: 'source/hcp-census-2024' };
 const LIST = { year: '2024', regions: 1, provinces: 2, communes: 3, country: 30 };
 const LANDS = new Map([['Q1', 'land/a'], ['Q2', 'land/a']]);
-const rec = (id: string, kind: string, code: string, n: number, up?: string, prov?: string): Rec => ({
+/** `urban`: the urban people that the list states for a province. A city and a town are urban communes, a commune is a rural one. */
+const rec = (id: string, kind: string, code: string, n: number, up?: string, prov?: string, urban?: number): Rec => ({
   id, kind, label: id.slice(6), names: [{ t: 'اسم', lang: 'ar', s: 0 }], geo: [34, -5], ext: { hcp: code },
-  facts: [{ k: 'population', v: n, at: '2024', s: 0 }], ...(up ? { rel: [['located_in', up, { s: 0 }]] } : {}),
-  x: prov ? { prov } : {}, src: [CENSUS], prov: { by: 'test', v: 1 },
+  facts: [{ k: 'population', v: n, at: '2024', s: 0 }, ...(urban !== undefined ? [{ k: 'urban population', v: urban, at: '2024', s: 0 }] : [])], ...(up ? { rel: [['located_in', up, { s: 0 }]] } : {}),
+  x: { ...(prov ? { prov } : {}), ...(['city', 'town'].includes(kind) ? { commune: 'urban' } : kind === 'commune' ? { commune: 'rural' } : {}) }, src: [CENSUS], prov: { by: 'test', v: 1 },
 });
 const tree = (): Rec[] => [
   rec('place/north', 'region', '1', 30),
-  rec('place/a-province', 'province', '1001', 20, 'place/north', 'Q1'),
-  rec('place/b-prefecture', 'prefecture', '1002', 10, 'place/north', 'Q2'),
+  rec('place/a-province', 'province', '1001', 20, 'place/north', 'Q1', 8),
+  rec('place/b-prefecture', 'prefecture', '1002', 10, 'place/north', 'Q2', 10),
   rec('place/c1', 'commune', '10010301', 12, 'place/a-province', 'Q1'),
   rec('place/c2', 'town', '10010101', 8, 'place/a-province', 'Q1'),
   rec('place/c3', 'city', '1002010', 10, 'place/b-prefecture', 'Q2'),
@@ -38,6 +39,7 @@ test('a commune that is missing breaks the count and the sum of its province', (
   assert.deepEqual(problems(change('place/c2', () => undefined)), [
     'place: 2 communes have a record; the list has 3',
     'place/a-province: the 1 communes of this province give 12 people; the list gives 20',
+    'place/a-province: the urban communes and the urban centres of this province give 0 people; the list gives 8 urban people',
   ]);
 });
 
@@ -46,6 +48,8 @@ test('a commune under the wrong province breaks two sums', () => {
   assert.deepEqual(problems(moved), [
     'place/a-province: the 1 communes of this province give 12 people; the list gives 20',
     'place/b-prefecture: the 2 communes of this prefecture give 18 people; the list gives 10',
+    'place/a-province: the urban communes and the urban centres of this province give 0 people; the list gives 8 urban people',
+    'place/b-prefecture: the urban communes and the urban centres of this prefecture give 18 people; the list gives 10 urban people',
   ]);
 });
 
@@ -66,7 +70,7 @@ test('a unit needs both names, a position in the frame, a count of the list and 
   assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, label: 'اسم' }))), ['place/c1: the name "اسم" has no Latin letters']);
   assert.deepEqual(problems(change('place/c1', ({ geo: _geo, ...r }) => r)), ['place/c1: the record has no position']);
   assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, geo: [48.85, 2.35] }))), ['place/c1: the position 48.85, 2.35 lies outside the frame of the maps']);
-  assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, x: { prov: 'Q9' } }))), ['place/c1: the record is in no land of schema/lands.json (its province is Q9), so its page has no line for the chapters']);
+  assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, x: { prov: 'Q9', commune: 'rural' } }))), ['place/c1: the record is in no land of schema/lands.json (its province is Q9), so its page has no line for the chapters']);
   const noCount = problems(change('place/c1', (r) => ({ ...r, facts: [{ k: 'population', v: 12, at: '2014', s: 0 }] })));
   assert.ok(noCount.includes('place/c1: the record has no count of 2024'));
 });
@@ -105,12 +109,45 @@ test('the Arabic name of a unit comes first, and a Latin form beside it is a rea
   assert.ok(casablanca.names!.some((n) => n.lang === 'zgh' && /[\u2d30-\u2d7f]/.test(n.t)), 'the Tifinagh name of Casablanca');
 });
 
+test('a rural commune that is called a town breaks the urban sum of its province, and so does an urban one that is called rural', () => {
+  // The fault of the review: Tassoultante lies in no cercle, its people live in douars, and it was a "city".
+  const town = problems(change('place/c1', (r) => ({ ...r, kind: 'town', x: { ...r.x, commune: 'urban' } })));
+  assert.deepEqual(town, ['place/a-province: the urban communes and the urban centres of this province give 20 people; the list gives 8 urban people']);
+  const rural = problems(change('place/c2', (r) => ({ ...r, kind: 'commune', x: { ...r.x, commune: 'rural' } })));
+  assert.deepEqual(rural, ['place/a-province: the urban communes and the urban centres of this province give 0 people; the list gives 8 urban people']);
+  // The word alone is a fault too: a town that says that it is rural.
+  assert.ok(problems(change('place/c2', (r) => ({ ...r, x: { ...r.x, commune: 'rural' } }))).includes('place/c2: a rural commune is called a town; only an urban commune is a city or a town'));
+});
+
+test('the urban centre of a rural commune counts in the urban sum', () => {
+  const recs = change('place/c1', (r) => ({ ...r, facts: [...r.facts!, { k: 'urban centre', v: 'Ras El Mae, 5 people', at: '2024', s: 0 }] }))
+    .map((r) => (r.id === 'place/a-province' ? { ...r, facts: r.facts!.map((f) => (f.k === 'urban population' ? { ...f, v: 13 } : f)) } : r));
+  assert.deepEqual(problems(recs), []);
+});
+
+// This test held the fault of the fresh review in place: it asked a town for `x.commune === 'urban'`, a value that the
+// tool had written from the same wrong rule. The words of the record are now held against sums that the list states,
+// and against communes that the review names.
 test('the census decides what is a city, a town and a commune', waitForSource('place', 'census-units'), () => {
   const count = (r: Rec) => listCount(r, '2024')!;
+  const divided = (r: Rec) => units.some((a) => a.kind === 'arrondissement' && a.rel?.[0]?.[1] === r.id);
   for (const r of units) {
-    if (r.kind === 'city') assert.ok(count(r) >= 50_000 || units.some((a) => a.kind === 'arrondissement' && a.rel?.[0]?.[1] === r.id), `${r.id} is a city of ${count(r)} people`);
-    if (r.kind === 'town') assert.equal(r.x?.commune, 'urban', `${r.id} is a town`);
+    if (r.kind === 'city') assert.ok(count(r) >= 50_000 || divided(r), `${r.id} is a city of ${count(r)} people`);
+    if (r.kind === 'town') assert.ok(count(r) < 50_000, `${r.id} is a town of ${count(r)} people`);
     if (r.kind === 'commune' && r.x?.commune === 'urban') assert.ok(r.facts!.some((f) => f.k === 'note'), `${r.id} is an urban commune that is not called a town`);
+  }
+  // The sum of the list for every province and prefecture, added up here and not by the check.
+  const provinces = units.filter((r) => r.kind === 'province' || r.kind === 'prefecture');
+  for (const p of provinces) {
+    const own = units.filter((r) => r.x?.commune && r.rel?.[0]?.[1] === p.id);
+    const centres = own.flatMap((r) => r.facts!.filter((f) => f.k === 'urban centre').map((f) => Number(String(f.v).match(/([\d,]+) people$/)![1]!.replace(/,/g, ''))));
+    const sum = own.filter((r) => r.x!.commune === 'urban').reduce((a, r) => a + count(r), 0) + centres.reduce((a, n) => a + n, 0);
+    assert.equal(sum, p.facts!.find((f) => f.k === 'urban population')!.v, p.id);
+  }
+  // The communes that the review names: they lie in no cercle, and most of their people live in douars.
+  for (const code of ['73510113', '32710105', '104730107', '44410113', '35910103']) {
+    const r = units.find((u) => u.ext!.hcp === code)!;
+    assert.deepEqual([r.kind, r.x!.commune], ['commune', 'rural'], r.id);
   }
 });
 
