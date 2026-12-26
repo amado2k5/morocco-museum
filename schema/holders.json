@@ -1,4 +1,13 @@
 {
   "about": "The museums and collections that hold the objects shown here. Each becomes a `holder/…` record. `wikidata` is read from the stored copy of Wikidata with its label, never typed.",
-  "holders": []
+  "holders": [
+    {
+      "id": "holder/ans",
+      "label": "American Numismatic Society",
+      "city": "New York",
+      "country": "United States",
+      "url": "https://numismatics.org/",
+      "source": "source/ans-mantis"
+    }
+  ]
 }

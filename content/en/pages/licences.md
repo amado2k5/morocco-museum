@@ -25,7 +25,15 @@ A record names every source that it is made from. Where a source is a dataset th
 
 The museum draws the lands as a tile map: one square for each land, set roughly where the land lies. The tile map is the museum's own drawing. It draws no coast and no boundary.
 
-<!-- verify-at-launch: map credits; if the launch build shows any other map (a locator, a relief, rivers, a boundary), name the source, the licence and the credit of each layer here -->
+The small map on the page of a place shows where the place lies on the ground. It is one drawing for the whole museum, and it has three layers:
+
+- The land and the rivers are from [Natural Earth](https://www.naturalearthdata.com/), at the scale of 1:10 million. Natural Earth is in the public domain. The museum joined the land of the map into one shape, so the drawing has no line inside the land.
+- The high ground (above 500, 1,000, 2,000 and 3,000 metres) is worked out from the Copernicus DEM GLO-30, a model of the heights of the ground. The museum took the mean height of each minute of arc, about 1.9 kilometres, so a narrow summit is lower on the map than on the ground. The notice of the source: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+- The mark of the place is the position that the record of the place gives, with its source.
+
+The small map draws no boundary line. A map of the museum that draws one names the source and the date of the line beside it.
+
+<!-- verify-at-launch: map credits; compare the notice of the Copernicus DEM word for word with the licence page of the Copernicus Data Space (User Obligations, GLO-30, adapted data); if the launch build shows any other map layer (rivers of OpenStreetMap, an atlas, a boundary), name the source, the licence and the credit of each layer here -->
 
 ## Pictures
 

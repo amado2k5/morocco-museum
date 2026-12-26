@@ -10,7 +10,7 @@ import type { Out } from '../lib/out.ts';
 import { anchorHeadings, Notes, prose } from '../lib/prose.ts';
 import { editionDay, EDITION_FILE } from '../lib/edition.ts';
 import { partsOf } from '../lib/texts.ts';
-import { dataFiles, licenceName, licenceOf } from '../lib/licence.ts';
+import { dataFiles, licenceName, licenceOf, odblSources, sourceNames } from '../lib/licence.ts';
 import { byName, type Store } from '../lib/store.ts';
 import { TEXTS_FILE, TEXTS_LICENCE, writings } from '../lib/writings.ts';
 import { t } from '../lib/strings.ts';
@@ -78,7 +78,7 @@ function sourcesTable(store: Store): string {
 function dataTable(store: Store): string {
   const rows = dataFiles(store).map((f) => {
     const c = store.schema.classes[f.cls];
-    const what = `${esc(c?.plural ?? f.cls)}${f.terms === 'odbl' ? ' from OpenStreetMap' : ''}`;
+    const what = `${esc(c?.plural ?? f.cls)}${f.terms === 'odbl' ? ` from ${markScripts(esc(sourceNames(odblSources(store, [f]))))}` : ''}`;
     const credit = f.credit.map((x) => `<a href="${x.source.url}">${markScripts(esc(x.source.label))}</a> (${esc(licenceName(store, x.source))}, ${num(x.records)})`).join('; ');
     return `<tr><th scope="row"><a href="/data/${f.name}">${f.name}</a></th><td>${what}</td><td class="num">${num(f.ids.size)}</td><td>${esc(f.licence)}</td><td>${credit}</td></tr>`;
   });

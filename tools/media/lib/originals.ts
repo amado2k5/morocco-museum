@@ -37,7 +37,12 @@ export function laterBase(museum: string, sid: string | number): string {
   return `later/${museum}-${sid}`;
 }
 
-export const SOURCES = ['met', 'cleveland', 'walters', 'wellcome', 'si', 'commons', 'later'] as const;
+/** The base of a photograph of a coin of the American Numismatic Society: `ans/1917-215-2692-obv`. */
+export function ansBase(accession: string, side: string): string {
+  return `ans/${slugify(accession)}-${side.toLowerCase()}`;
+}
+
+export const SOURCES = ['met', 'cleveland', 'walters', 'wellcome', 'si', 'commons', 'later', 'ans'] as const;
 export type SourceName = (typeof SOURCES)[number];
 
 /** Every harvested picture of the named sources (all when none is named), in a stable order. */
@@ -60,6 +65,14 @@ export function* originals(sources: readonly string[] = SOURCES): Generator<Orig
   if (sources.includes('later')) {
     for (const [museum, dir] of LATER) {
       for (const f of list(dir)) if (/^\d+\.jpg$/.test(f)) yield { base: laterBase(museum, f.slice(0, -4)), path: `${dir}/${f}`, source: 'later' };
+    }
+  }
+  if (sources.includes('ans')) {
+    const dir = 'museums/ans/images';
+    // File names are `<accession number>.<side>.jpg`: `1917.215.2692.obv.jpg` is the obverse of that coin.
+    for (const f of list(dir)) {
+      const m = /^(.+)\.(obv|rev)\.jpe?g$/i.exec(f);
+      if (m && slugify(m[1])) yield { base: ansBase(m[1], m[2]), path: `${dir}/${f}`, source: 'ans' };
     }
   }
   if (sources.includes('si')) {

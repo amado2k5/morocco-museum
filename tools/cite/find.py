@@ -128,7 +128,8 @@ def main() -> int:
     for sid, source in sources.items():
         for vol in source['vols']:
             if vol.get('f'):
-                by_folder[vol['f']] = (sid, source, vol)
+                for name in citelib.folder_forms(vol['f']):
+                    by_folder[name] = (sid, source, vol)
     query = fts_query(args.words, args.phrase)
 
     volumes = {}  # volume id -> folder, of the volumes in scope
@@ -137,7 +138,7 @@ def main() -> int:
         if source is None:
             print(f'There is no record source/{args.book}.', file=sys.stderr)
             return 1
-        folders = [v['f'] for v in source['vols'] if v.get('f')]
+        folders = [name for v in source['vols'] if v.get('f') for name in citelib.folder_forms(v['f'])]
         if not folders:
             print(f'The full text of source/{args.book} is not in the index.', file=sys.stderr)
             return 1

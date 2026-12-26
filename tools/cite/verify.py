@@ -64,7 +64,7 @@ class Books:
 
     def volume(self, folder: str):
         """(volume id, number of pages of the scan) or None when the index does not hold the folder."""
-        return self._open().execute('select vol_id, pages from volumes where folder = ?', (folder,)).fetchone()
+        return citelib.volume_row(self._open(), folder)
 
     def pages(self, vol_id: int, first: int | None = None, last: int | None = None) -> dict[int, str]:
         if first is None:

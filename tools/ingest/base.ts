@@ -55,7 +55,7 @@ const landFile = read('lands.json') as { lands: any[]; quarters: { id: string; l
 const lands: Rec[] = landFile.lands.map((l: any) => ({
   id: l.id, kind: 'land', label: l.label, desc: l.note,
   facts: [{ k: 'quarter', v: landFile.quarters.find((q) => q.id === l.quarter)!.label, s: 0 }],
-  x: { order: l.order, short: l.short, quarter: l.quarter, provinces: l.provinces },
+  x: { order: l.order, short: l.short, quarter: l.quarter, provinces: l.provinces.map((p: { wikidata: string }) => p.wikidata) },
   ...(l.territory_note ? { flags: ['western-sahara'] } : {}),
   src: [{ id: OWN, note: 'The lands and their edges are a choice of the museum. A land is a natural and historical region, not an administrative one.' }],
   prov: PROV, imp: 1,
@@ -77,16 +77,20 @@ const sources: Rec[] = read('sources.json').sources.map((s: any) => ({
   id: s.id, kind: s.kind, label: s.label, desc: s.desc, lic: s.lic, page: s.url,
   facts: [...(s.facts ?? []).map(([k, v]: [string, string | number]) => ({ k, v })), { k: 'publisher', v: s.publisher }],
   // The exact licence, as the source states it, where the museum has read it (schema/sources.json, "terms").
-  ...(s.terms ? { x: { terms: s.terms } } : {}),
+  // `terms_url` is the address that the source gives for it; without one the site links the licences that it knows.
+  ...(s.terms ? { x: { terms: s.terms, ...(s.terms_url ? { terms_url: s.terms_url } : {}) } } : {}),
   src: [{ id: s.id, url: s.url }], prov: PROV, imp: 2,
 }) satisfies Rec);
 
 // The holders.
 const holders: Rec[] = read('holders.json').holders.map((h: any) => ({
-  id: h.id, kind: 'museum', label: h.label, desc: `${h.city}, ${h.country}`, page: h.url,
+  // The line under the name is a sentence, as on every record: "Museum in New York, United States." A row may say
+  // what the holder is (`what`: "Library", "Archive") where it is no museum.
+  id: h.id, kind: 'museum', label: h.label, desc: `${h.what ?? 'Museum'} in ${h.city}, ${h.country}.`, page: h.url,
   ...(h.geo ? { geo: h.geo as [number, number] } : {}),
   facts: [{ k: 'city', v: h.city }, { k: 'country', v: h.country }],
-  ext: { wikidata: h.wikidata },
+  // A holder that the stored copy of Wikidata does not have gets no id.
+  ...(h.wikidata ? { ext: { wikidata: h.wikidata as string } } : {}),
   src: [{ id: h.source }], prov: PROV, imp: 2,
 }) satisfies Rec);
 

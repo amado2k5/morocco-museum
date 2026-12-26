@@ -36,7 +36,10 @@ export type R = Rec & {
   nb?: { e?: string; l?: string };
 };
 
-/** One of the fourteen lands (schema/lands.json). `provinces` holds the keys that `x.prov` of a place carries. */
+/**
+ * One of the fourteen lands (schema/lands.json). `provinces` holds the keys that `x.prov` of a place carries: the
+ * Wikidata id of each province and prefecture of the land. The file gives each with its label, for the reader.
+ */
 export type Land = {
   id: string; order: number; quarter: string; label: string; short: string; note: string; provinces: string[];
   /** The place of the land on the tile map: column (0 is the west) and row (0 is the north). */
@@ -226,9 +229,10 @@ export function load(): Store {
   for (const r of [...byId.values()].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     for (const e of r.rel ?? []) byId.get(e[1])?.inb.push([e[0], r.id, e[2]]);
   }
-  const landFile = readJson('schema', 'lands.json') as { lands: Land[]; quarters: Quarter[] };
+  const landFile = readJson('schema', 'lands.json') as { lands: (Omit<Land, 'provinces'> & { provinces: { wikidata: string }[] })[]; quarters: Quarter[] };
+  const lands: Land[] = landFile.lands.map((l) => ({ ...l, provinces: l.provinces.map((p) => p.wikidata) }));
   const store: Store = {
-    byId, byClass, chapters: CHAPTERS, lands: landFile.lands, quarters: landFile.quarters, doors: readJson('schema', 'doors.json').doors,
+    byId, byClass, chapters: CHAPTERS, lands, quarters: landFile.quarters, doors: readJson('schema', 'doors.json').doors,
     inChapter: new Map(), inLand: new Map(), inCrossing: new Map(), inDoor: new Map(), stories, texts: [], library: loadLibrary(byId),
     schema: {
       classes: readJson('schema', 'classes.json').classes,

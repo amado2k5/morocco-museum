@@ -10,6 +10,7 @@ import { doclinks } from './doclinks.ts';
 import { encoding } from './encoding.ts';
 import { gapsCheck } from './gaps.ts';
 import { honorificsCheck } from './honorifics.ts';
+import { ledesCheck } from './ledes.ts';
 import { hygiene } from './hygiene.ts';
 import type { Check } from './lib.ts';
 import { licences } from './media.ts';
@@ -19,11 +20,12 @@ import { residue } from './residue.ts';
 import { idsCheck, safetyCheck, schemaCheck, sourcesCheck } from './records.ts';
 import { searchCheck, textCheck } from './search.ts';
 import { livesCheck } from './lives.ts';
+import { positionsCheck } from './positions.ts';
 import { rawCheck, valuesCheck } from './words.ts';
 
 // Fast checks first, so a defect is reported in seconds. The checks of the built site come last; they need
 // `npm run build` first.
-export const CHECKS: Check[] = [hygiene, encoding, residue, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, gapsCheck, schemaCheck, sourcesCheck, closedCheck, valuesCheck, rawCheck, livesCheck, licences, reviewed, cites, accounts, textlinks, doclinks,
+export const CHECKS: Check[] = [hygiene, encoding, residue, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, gapsCheck, schemaCheck, sourcesCheck, closedCheck, valuesCheck, rawCheck, livesCheck, positionsCheck, ledesCheck, licences, reviewed, cites, accounts, textlinks, doclinks,
   contrastCheck, ...BUILT, searchCheck, textCheck];
 
 const wanted = process.argv.slice(2);

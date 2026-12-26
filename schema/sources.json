@@ -1,5 +1,5 @@
 {
-  "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
+  "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
       "id": "source/morocco-museum",
@@ -75,6 +75,23 @@
       "url": "https://islam.museum/",
       "lic": "cc-by-sa",
       "desc": "The parent museum. Records of the Islamic era that it keeps are shown here read-only, with a link to the original."
+    },
+    {
+      "id": "source/ans-mantis",
+      "kind": "museum-collection",
+      "label": "American Numismatic Society: MANTIS",
+      "publisher": "American Numismatic Society, New York",
+      "url": "https://numismatics.org/collection/",
+      "lic": "odbl",
+      "terms": "Open Data Commons Open Database License (OdbL)",
+      "terms_url": "http://opendatacommons.org/licenses/odbl/",
+      "desc": "The collection database of the American Numismatic Society. Its records are under the Open Database License; each photograph keeps the licence that its record states.",
+      "facts": [
+        ["licence statement of the records", "Metadata are openly licensed with a Open Data Commons Open Database License (OdbL)"],
+        ["address of the licence of the records", "http://opendatacommons.org/licenses/odbl/"],
+        ["licence statement of the photographs", "Public Domain Mark"],
+        ["rights statement of the photographs", "No Copyright - United States"]
+      ]
     }
   ]
 }
