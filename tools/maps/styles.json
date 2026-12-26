@@ -1,0 +1,23 @@
+{
+  "about": "The colours of the land under the atlas, one set for each theme of the site. tools/maps/build_basemap.py reads this file, docs/engineering/07-maps.md explains it, and tests/basemap.test.ts holds it to the tokens of site/styles/tokens.css. Each kind of ground has a colour for flat ground and one for each side of a slope: the hill shading moves a pixel from `flat` towards `light` or `shadow`. `relief` says how much of the shading the ground takes.",
+  "limewash": {
+    "theme": "light",
+    "background": "#f7f3ea",
+    "bare": { "shadow": "#cfbf9c", "flat": "#efe7d3", "light": "#fffdf6", "relief": 1 },
+    "scrub": { "shadow": "#c3bf9b", "flat": "#e3e0c4", "light": "#f6f4e2", "relief": 1 },
+    "crops": { "shadow": "#b7c496", "flat": "#d3dcb4", "light": "#e6ecd0", "relief": 0.7 },
+    "forest": { "shadow": "#aac19b", "flat": "#b9cea9", "light": "#d2e0c6", "relief": 0.9 },
+    "built": { "shadow": "#cbb8a6", "flat": "#dccdbd", "light": "#ebe0d4", "relief": 0.5 },
+    "water": "#c9d9e0"
+  },
+  "night": {
+    "theme": "dark",
+    "background": "#0f1420",
+    "bare": { "shadow": "#121826", "flat": "#262d3c", "light": "#4d566a", "relief": 1 },
+    "scrub": { "shadow": "#131b24", "flat": "#253136", "light": "#475659", "relief": 1 },
+    "crops": { "shadow": "#13261f", "flat": "#203b2f", "light": "#33553f", "relief": 0.7 },
+    "forest": { "shadow": "#0e2a22", "flat": "#184233", "light": "#2b5f49", "relief": 0.9 },
+    "built": { "shadow": "#2c2a30", "flat": "#403c41", "light": "#575157", "relief": 0.5 },
+    "water": "#0a1422"
+  }
+}

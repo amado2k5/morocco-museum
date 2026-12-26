@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { isFileName } from '../../site/lib/pictext.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
+import { unlicensed } from '../../site/lib/assets.ts';
 
 const DIST = join(ROOT, 'dist');
 /** Budgets in bytes (docs/engineering/03-design-system.md and 04-architecture.md). */
@@ -345,6 +346,7 @@ function scan(): Found {
     if (!/^assets\/[a-z-]+\.css$/.test(f) || f === 'assets/site.css') continue;
     if (sizeOf(f) > LIMITS.css) found.weight.push({ file: `dist/${f}`, message: `the stylesheet is ${sizeOf(f)} bytes; the limit is ${LIMITS.css}` });
   }
+  for (const f of unlicensed(have, (x) => readFileSync(join(DIST, x), 'utf8'))) found.manifest.push({ file: `dist/${f}`, message: 'a script of another maker has no text of its licence beside it' });
   const js = sizeOf('assets/theme.js') + sizeOf('assets/site.js');
   if (js > LIMITS.firstScripts) found.weight.push({ file: 'dist/assets/', message: `the scripts of every page are ${js} bytes; the limit is ${LIMITS.firstScripts}` });
 

@@ -36,6 +36,7 @@ export const TEXT_OK: Record<string, string> = {
   'site/fonts/text/OFL-NotoSerifHebrew.txt': 'the licence of a typeface, which must go with it',
   'site/fonts/text/OFL-SourceSans3.txt': 'the licence of a typeface, which must go with it',
   'site/fonts/text/OFL-SourceSerif4.txt': 'the licence of a typeface, which must go with it',
+  'site/vendor/pmtiles.LICENSE.txt': 'the licence of a script that the atlas runs, which must go with it',
   'tests/fixtures/story/trial-walk.txt': 'a text of the museum, written for a test',
 };
 /** The folders that hold what the museum made: a page text of a source has no place in them, whatever its name. */

@@ -5,7 +5,7 @@
 export type Licence = { cls: string; version?: string; name?: string; copy: boolean };
 
 // The classes that schema/licences.json marks `copy: true`; tests/licence.test.ts holds the two together.
-export const COPY: ReadonlySet<string> = new Set(['pd', 'cc0', 'cc-by', 'cc-by-sa', 'ogl', 'us-gov', 'odbl', 'official', 'open-attribution']);
+export const COPY: ReadonlySet<string> = new Set(['pd', 'cc0', 'cc-by', 'cc-by-sa', 'ogl', 'us-gov', 'odbl', 'official', 'open-attribution', 'copernicus-dem']);
 
 /** Words of a holder that forbid the copying of a document, whatever else the sentence opens. tools/library/documents.py has the same words. */
 export const FORBIDS_COPY = /forbids? (?:any |all )?(?:other )?(?:reproduction|copying)|without (?:the )?prior (?:written )?permission|not the documents?\b/;
@@ -38,6 +38,8 @@ export function normaliseLicence(raw: string | undefined | null): Licence {
   if (/odbl|open database licen[cs]e/.test(l)) return done('odbl', '1.0');
   if (/\bogl\b|open government licen[cs]e|open parliament licen[cs]e|open-government/.test(l)) return done('ogl', ver);
   if (/official document|excluded (?:from protection )?by moroccan law|treaty text/.test(l)) return done('official');
+  // The height model has a licence of its own, with fixed words of credit.
+  if (/copernicus (?:world)?dem/.test(l)) return done('copernicus-dem');
   if (/copernicus/.test(l)) return done('open-attribution');
   if (/public domain|^pd\b|pdm|no restrictions|no known copyright|copyright expired|gov-work|government work|pd-/.test(l)) return done('pd');
   return done('unknown');

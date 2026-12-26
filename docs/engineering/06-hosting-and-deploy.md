@@ -20,8 +20,9 @@ plan, decision D20 in [decisions.md](decisions.md)).
 **Not done yet.**
 
 - No deploy of this museum is recorded in the plan. No agent may start one (section 10).
-- The media index `derived/media/` is in the repository (decision D71). The tile list `derived/tiles/tiles.json`
-  and the atlas page `/land/atlas/` come with the atlas (decision D68). The deploy workflows and the smoke
+- The media index `derived/media/` is in the repository (decision D71), and so are the tile list
+  `derived/tiles/tiles.json` and the atlas page `/land/atlas/` (decision D68). The two archives of the list are the
+  proof (one land from near); they are files of the release `media-packs`. The deploy workflows and the smoke
   test with its 4 parts read these files (sections 6 and 8). Until they exist, a deploy stops in an early step,
   before it publishes anything (section 8), and the launch check holds a point for the media index. Tests that need
   them wait with a stated condition (decision D22; section 12).
@@ -386,7 +387,7 @@ The checks of the host:
 
 | Part | What is asked | Needs |
 |---|---|---|
-| `atlas` | the page `/land/atlas/`, `/atlas/index.json`, 2 files of points, the first and last part of each tile archive | `derived/tiles/tiles.json` (Set 8) |
+| `atlas` | the page `/land/atlas/`, `/atlas/index.json`, 2 files of points, the first and last part of each tile archive | `derived/tiles/tiles.json` |
 | `media` | 1 picture of each pack family; the museum holds no other kind of media (`MEDIA_KINDS` is empty, D71) | `derived/media/` (Set 7) |
 | `texts` | `/search/text/index.json`, a search for the word "Atlas", the passage found and its page | texts in the build |
 | `graph` | `/api/graph/health`, and the fixed question `neighbours?id=period/almoravids&limit=5` | the graph Worker |
