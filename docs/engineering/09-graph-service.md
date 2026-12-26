@@ -246,8 +246,9 @@ the museum grows. The records of today give far fewer nodes (see Status), so:
 | Starts | by hand only. `workflow_dispatch` is its only trigger |
 | Who | the repository owner or an admin (the guard of 06, section 8). The guard is the first step of every run, and no condition skips it |
 | Inputs | `dry_run` (default true); `allow_large_delete` (default false) |
-| Writes when | started by hand with `dry_run` cleared. Every other run is a dry run |
-| Only on `main` | a run that writes on another branch stops with an error |
+| Writes when | started by hand with `dry_run` cleared. Every other run is a dry run: the step "Sync", the only one with the 4 secrets, is skipped, and the plan is made against an empty store (section 5) |
+| Before it writes | the checks of the records pass ([`records-only.ts`](../../tools/check/records-only.ts)): the hard block, the schema, the sources, the licences, the list of looks and others |
+| Only on `main` | a run that writes on another branch stops with an error, before anything is fetched. A dry run runs the code of its branch, so it holds no secret |
 | A timer | none. The file holds no recipe for one, and its script has no branch for one. A timer is a decision of the owner; it needs a change of the file and of its tests (`tests/graph-workflow.test.ts`, `tests/deploy/workflows.test.js`) |
 | Queue | `neo4j-sync`; a run is never cancelled; time limit 30 minutes |
 | Installs | nothing: no `npm ci` beside the secrets |
@@ -262,7 +263,9 @@ the museum grows. The records of today give far fewer nodes (see Status), so:
 
 A dry run applies the guards too: the least number of nodes always, and the stamp, the foreign nodes and the large
 delete when it reads the database. On a small set of records, add `--min-nodes 1` to see the plan. Started by hand,
-the workflow is a dry run unless the box `dry_run` is cleared.
+the workflow is a dry run unless the box `dry_run` is cleared. Its dry run is the first command of the table, with
+`--min-nodes`: it does not read the database. The guards that need the database speak in the run that writes, before its
+first write.
 
 ## 6. How the founder starts the first sync
 
@@ -275,8 +278,8 @@ carries this museum's stamp.
 
 1. **Check the connection.** Start "Neo4j connection check". For a new instance it says "Last sync: none. The
    database is empty".
-2. **Dry run.** Start "Neo4j sync" on `main` and leave `dry_run` set. The run reads the database and prints the plan.
-   The summary shows the projection, the load limit, the Free limit and what would be written.
+2. **Dry run.** Start "Neo4j sync" on `main` and leave `dry_run` set. The run asks no database. The summary
+   shows the projection, the load limit, the Free limit and what a first load would write.
 3. **The real run.** Start "Neo4j sync" on `main` with `dry_run` cleared. The summary then shows what the database
    holds after the run.
 4. **Look.** "Neo4j connection check" now names the last sync. Once a graph Worker is deployed, `/api/graph/health`
