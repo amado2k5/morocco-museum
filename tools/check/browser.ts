@@ -3,6 +3,7 @@
 // every size and in Room mode it opens the two lists of the line "where and when" and measures them (in-page.js).
 // With the keys of a remote control alone it walks through the museum, and from a record page to a hall, to the
 // search page and into its box. In Chromium it also measures how much each page moves while it comes over a slow network.
+// Every search field and its button get the focus once, and the ring around them is read from a picture of the screen.
 //
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /land/rif/,/people/]
 //                                          [-- --visitors 4] [-- --engine webkit]
@@ -18,6 +19,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, firefox, webkit, type Page } from 'playwright';
+import sharp from 'sharp';
 import { ROOT } from './lib.ts';
 
 const option = (name: string): string | undefined => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
@@ -139,6 +141,12 @@ const PAGES_TO_KEEP: string[] = [
   // picture stands behind the notice of human remains.
   '/object/tetouan-from-the-terrace-of-cohens-house-morocco/', '/object/panel-of-four-calligraphic-tiles/',
   '/holder/the-metropolitan-museum-of-art/', '/monument/jebel-irhoud/',
+  // Set 4, the units of the census. A region with its lines for the chapters in three lands, and the region with
+  // the longest name in Tifinagh; the province with the most communes (90); a city with its arrondissements; an
+  // arrondissement; a rural commune with three names, four identifiers and a seat in the town beside it; the
+  // commune with the longest name; a commune under the standing note, and one that has no entity of Wikidata.
+  '/place/fes-meknes/', '/place/tangier-tetouan-al-hoceima/', '/place/taroudant-province/', '/place/casablanca/',
+  '/place/anfa-casablanca/', '/place/bni-mathar/', '/place/kasbat-sidi-abdellah-ben-mbarek/', '/place/la-guera/', '/place/mijik/',
 ];
 
 /**
@@ -238,7 +246,7 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
  * the other two engines skip this part. The first live day showed it: every file on this machine comes at once, and hid it.
  */
 const STILL = 0.1;
-async function lookAtMovement(page: Page, url: string): Promise<void> {
+async function lookAtMovement(page: Page, url: string, state = 'a slow network'): Promise<void> {
   for (const [w, hgt] of [[390, 844], [1440, 900]] as const) {
     await page.setViewportSize({ width: w, height: hgt });
     await page.goto('about:blank');
@@ -248,11 +256,30 @@ async function lookAtMovement(page: Page, url: string): Promise<void> {
     await page.waitForTimeout(700);
     const moves = await page.evaluate('window.__moves ?? []') as [number, string][];
     const sum = moves.reduce((a, [v]) => a + v, 0);
-    if (sum > STILL) findings.push({ page: url, where: `${w}×${hgt}, a slow network`, message: `the page moves while it loads (${sum.toFixed(2)}, the limit is ${STILL}); most of all: ${moves.sort((a, b) => b[0] - a[0])[0]![1]}` });
+    if (sum > STILL) findings.push({ page: url, where: `${w}×${hgt}, ${state}`, message: `the page moves while it loads (${sum.toFixed(2)}, the limit is ${STILL}); most of all: ${moves.sort((a, b) => b[0] - a[0])[0]![1]}` });
   }
 }
 const WATCH = `window.__moves = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__moves.push([e.value, e.sources.slice(0, 3).map((s) => {
   const el = s.node?.nodeType === 1 ? s.node : s.node?.parentElement; return (el ? el.localName + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : '') : '?') + ' from ' + Math.round(s.previousRect.y) + ' to ' + Math.round(s.currentRect.y); }).join(', ')]); }).observe({ type: 'layout-shift', buffered: true });`;
+
+/**
+ * The font of the device differs from machine to machine, so a wrap that depends on it can hide on one and show on another.
+ * Here every machine has the same one: until the Arabic web font arrives, late, its letters stand in a copy of the same
+ * face, drawn at `scale` per cent of its size. See docs/engineering/lessons/a-wrap-that-depends-on-the-font-moves-the-page.md.
+ */
+const DEVICE_SCALES = [80, 125];
+async function withDeviceArabic(page: Page, scale: number): Promise<void> {
+  await page.route('**/assets/site.css', async (route) => {
+    const answer = await route.fetch();
+    const css = await answer.text();
+    const file = /url\("([^"]*noto-naskh-arabic[^"]*)"\)/.exec(css)?.[1];
+    const stack = /--arabic:\s*"Noto Naskh Arabic"\s*,/;
+    if (!file || !stack.test(css)) throw new Error('the style sheet has no Arabic web font, or no --arabic that begins with it');
+    await route.fulfill({ response: answer, body: `${css.replace(stack, '$&"Device Arabic",')}
+@font-face { font-family: "Device Arabic"; font-weight: 400 700; font-display: block; size-adjust: ${scale}%; src: url("${file}?device") format("woff2"); }` });
+  });
+  await page.route(/noto-naskh-arabic[^?]*$/, async (route) => { await new Promise((done) => setTimeout(done, 600)); await route.continue(); });
+}
 
 /** A show in a classroom: on a screen that people sit in front of, no slide but the last is taller than the screen, and no word is small. */
 async function lookAtShow(page: Page, url: string): Promise<void> {
@@ -353,6 +380,57 @@ async function lookWithRemote(page: Page): Promise<void> {
   if (await on() === 'box' || at() !== '/search/') fail('Escape does not leave the search box, or leaves the page');
 }
 
+/**
+ * The ring of the focus around a search field and around its button is whole: no neighbour covers a side of it. The two
+ * touch, and the later one is painted over the ring of the earlier one unless the style sheet lifts the one with the
+ * focus. No property of the page says what is painted, so the ring is read from a picture of the screen: nine points on
+ * each side, in the middle of the line, must have the colour of the ring.
+ */
+const RING_PAGES = ['/', '/search/'];
+async function lookAtRings(page: Page, url: string): Promise<void> {
+  await page.goto(base + url, { waitUntil: 'load' });
+  let seen = 0;
+  for (const [w, hgt, room] of [[390, 844, false], [1440, 900, false], [1920, 1080, true]] as const) {
+    await page.setViewportSize({ width: w, height: hgt });
+    await page.evaluate(`document.documentElement.toggleAttribute('data-room', ${room})`);
+    for (const scheme of ['dark', 'light'] as const) {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.waitForTimeout(150);
+      for (const part of await page.locator('.find input:not([type=hidden]), .find button').all()) {
+        if (!await part.isVisible()) continue;
+        seen++;
+        // After a key the browser shows the ring for a focus that a script sets, as it does for the key Tab.
+        await page.keyboard.press('Shift');
+        await part.focus();
+        const ring = await page.evaluate(`(() => {
+          const el = document.activeElement;
+          el.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const s = getComputedStyle(el), r = el.getBoundingClientRect();
+          return { name: '<' + el.localName + '> of "' + (el.form?.getAttribute('aria-label') ?? '') + '"', shown: el.matches(':focus-visible') && s.outlineStyle !== 'none',
+            color: (s.outlineColor.match(/[\\d.]+/g) ?? []).slice(0, 3).map(Number), from: parseFloat(s.outlineOffset) + parseFloat(s.outlineWidth) / 2, x: r.x, y: r.y, w: r.width, h: r.height };
+        })()`) as { name: string; shown: boolean; color: number[]; from: number; x: number; y: number; w: number; h: number };
+        const add = (message: string) => { findings.push({ page: url, where: `${w}×${hgt}${room ? ', Room mode' : ''}, ${scheme}, the focus`, message }); };
+        if (!ring.shown) { add(`${ring.name} has the focus and shows no ring`); continue; }
+        const { data, info } = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+        // A side can lie between two pixels, so the pixels beside the middle of the line count too.
+        const painted = (x: number, y: number) => [-1, 0, 1].some((dx) => [-1, 0, 1].some((dy) => {
+          const [px, py] = [Math.floor(x) + dx, Math.floor(y) + dy];
+          return px >= 0 && py >= 0 && px < info.width && py < info.height && ring.color.every((v, i) => Math.abs(v - data[(py * info.width + px) * info.channels + i]!) <= 24);
+        }));
+        const along = Array.from({ length: 9 }, (_, i) => (i + 1) / 10);
+        const { x, y, w: wide, h: high, from } = ring;
+        const sides: [string, (at: number) => boolean][] = [
+          ['upper', (at) => painted(x + wide * at, y - from)], ['right', (at) => painted(x + wide + from, y + high * at)],
+          ['lower', (at) => painted(x + wide * at, y + high + from)], ['left', (at) => painted(x - from, y + high * at)],
+        ];
+        const covered = sides.filter(([, on]) => !along.every(on)).map(([side]) => side);
+        if (covered.length) add(`the ring around ${ring.name} is not whole: something covers its ${covered.join(' and its ')} side`);
+      }
+    }
+  }
+  if (!seen) findings.push({ page: url, where: 'the focus', message: 'the page has no search field to look at' });
+}
+
 // Several visitors at a time, each with a browser context of its own, take the next page from one list. A page that
 // cannot be looked at (it does not load, the browser loses it) is a finding and does not end the check.
 const VISITORS = Math.max(1, Number(option('--visitors') ?? 4));
@@ -391,6 +469,17 @@ try {
       }
       await context.close();
     }));
+    // The indexes of Arabic names, once more with a font of the device narrower, and wider, than the web font.
+    const arabic = list.filter((u) => u.startsWith('/land/arabic/'));
+    for (const scale of arabic.length ? DEVICE_SCALES : []) {
+      const context = await browser.newContext({ colorScheme: 'dark' });
+      const page = await context.newPage();
+      await page.addInitScript(WATCH);
+      await withDeviceArabic(page, scale);
+      const state = `an Arabic font of the device at ${scale}%, then the web font`;
+      for (const url of arabic) await lookAtMovement(page, url, state).catch((e) => { findings.push({ page: url, where: state, message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
+      await context.close();
+    }
   }
   pictureWait = 0;
   // Every show, and the way through the museum with a remote control.
@@ -402,6 +491,11 @@ try {
     while (next < shows.length) await lookAtShow(page, shows[next++]!);
     await context.close();
   }));
+  for (const url of RING_PAGES.filter((u) => !only || only.includes(u))) {
+    const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    await lookAtRings(await context.newPage(), url).catch((e) => { findings.push({ page: url, where: 'the focus', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
+    await context.close();
+  }
   if (!only || only.includes('/')) {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
     await lookWithRemote(await context.newPage()).catch((e) => { findings.push({ page: '/', where: 'remote control', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });

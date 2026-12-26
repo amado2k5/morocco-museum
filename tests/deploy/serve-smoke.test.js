@@ -206,6 +206,24 @@ test('the smoke test names every stylesheet and script that is old, and says whe
   assert.deepEqual(wrong.map((c) => c.detail), ['/assets/atlas.js: the file in the bucket differs from the built one; /assets/more.js: HTTP 404']);
 });
 
+test('one old stylesheet or script fails the deploy, whichever it is and in whatever folder it stands', async (t) => {
+  // Two stylesheets and three scripts. The host serves this build but for one file at a time; the others are right.
+  const files = { ...siteFiles(), 'assets/second.css': '.second{margin:0}', 'assets/vendor/map.mjs': 'export default 1;', 'search/engine.js': 'void 1;' };
+  const site = await served(t, { files });
+  assert.equal((await smoke({ origin: site.origin, dist: site.dist })).ok, true);
+  for (const path of ['assets/second.css', 'assets/site.css', 'assets/site.js', 'assets/vendor/map.mjs', 'search/engine.js']) {
+    const next = await makeFixture({ files: { ...files, [path]: `${files[path]}/* new */` } });
+    t.after(next.remove);
+    const lines = [];
+    const code = await smokeMain(['--origin', site.origin, '--dist', next.dist], { env: {}, log: (line) => lines.push(line) });
+    assert.equal(code, 1, `${path} is old and the smoke test passed`);
+    const failures = lines.filter((line) => line.startsWith('FAIL'));
+    assert.equal(failures.length, 1, lines.join('\n'));
+    assert.ok(failures[0].includes(`/${path}`), failures[0]);
+    assert.match(failures[0], /the file in the bucket differs from the built one/);
+  }
+});
+
 /**
  * The edge of the islam.museum zone, as it was measured on the live zone in December 2026: it adds one script tag
  * to the <head> of every HTML answer, before the first <link>, <style> or <script>, and the answer leaves without

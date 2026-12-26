@@ -18,7 +18,7 @@ export type Met = {
   objectName?: string; title?: string; period?: string; dynasty?: string; reign?: string; objectDate?: string;
   objectBeginDate?: number; objectEndDate?: number; medium?: string; dimensions?: string; creditLine?: string;
   geographyType?: string; country?: string; region?: string; subregion?: string; locale?: string; locus?: string;
-  excavation?: string; city?: string; state?: string; county?: string; river?: string;
+  excavation?: string; city?: string; state?: string; county?: string;
   objectURL?: string; objectWikidata_URL?: string; artistDisplayName?: string; artistRole?: string;
   classification?: string; culture?: string; department?: string;
   constituents?: { name?: string; role?: string; constituentWikidata_URL?: string }[] | null;
@@ -29,7 +29,7 @@ export type Met = {
 const KEEP: (keyof Met)[] = ['objectID', 'isHighlight', 'accessionNumber', 'isPublicDomain', 'primaryImage', 'objectName',
   'title', 'period', 'dynasty', 'reign', 'objectDate', 'objectBeginDate', 'objectEndDate', 'medium', 'dimensions',
   'creditLine', 'geographyType', 'country', 'region', 'subregion', 'locale', 'locus', 'excavation', 'city', 'state', 'county',
-  'river', 'objectURL', 'objectWikidata_URL', 'artistDisplayName', 'artistRole', 'classification', 'culture', 'department', 'constituents'];
+  'objectURL', 'objectWikidata_URL', 'artistDisplayName', 'artistRole', 'classification', 'culture', 'department', 'constituents'];
 
 /** A modern thing that the Met marks as such: a replica, a cast, a modern setting. */
 export function isModernMet(m: Met): boolean {

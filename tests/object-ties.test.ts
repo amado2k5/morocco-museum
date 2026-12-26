@@ -71,6 +71,15 @@ test('d: a name that is also a common word counts only with its capital', () => 
   assert.equal(tie({ name: 'Print', title: 'An Oriental scene' }), undefined);
 });
 
+test('d: the name of a commune or a quarter alone is no tie: it is also a word and a surname', () => {
+  const small = new TieNames([{ id: 'place/tangier', kind: 'city', label: 'Tangier' }, { id: 'place/berger', kind: 'quarter', label: 'Berger' }, { id: 'place/saada', kind: 'commune', label: 'Saâda' }], file);
+  const print = (title: string) => objectTie({ classification: 'Prints', title }, small);
+  assert.equal(print('Le Berger Jouant de la Flute'), undefined);
+  assert.equal(print('Saada, the Wife of a Merchant'), undefined);
+  assert.equal(print('Saada, a Woman of Tangier')?.tie, 'Shows Tangier, Morocco, by its title');
+  assert.equal(print('The quarter Berger, Morocco')?.edge?.id, 'place/berger');
+});
+
 test('the rules answer in their order', () => {
   const all = { country: 'Morocco', placeType: 'Made in', dynasty: 'Marinid', makers: ['Q1'], name: 'Print', title: 'Fez' };
   assert.equal(tie(all)?.letter, 'a');

@@ -420,6 +420,75 @@ agree. A book that a harvest list names keeps the status that a person gave it. 
 example: it also is public domain by a statement that the museum has not checked for other countries, and it is not
 copied either. `tests/library-morocco.test.ts` holds the rule.
 
+**D55 · The working copy for the daily work is on the internal disk. The image on the drive keeps the main clone.**
+The build image lies on the shared drive. On 26 December 2026 the test suite took 183 to 463 s on the image (five
+runs) and 5 s in a working copy on the internal disk; a build of the thin slice took 165 to 586 s on the image, and
+a build of nearly twice the pages 1.2 to 1.9 s on the internal disk. The checks did not change; only the place of
+the files did. So a set is made in
+a git worktree under the session's scratch folder, with its own `node_modules` (`npm ci`, 2 s) and `dist/` beside
+it. The scratch folder can be cleared by a restart, so the branch is committed and pushed after every step that
+passes. The main clone, the harvest, the work folder (`$MUSEUM_WORK`) and everything large stay on the drive. The
+lesson `a-shared-disk-stalls-without-warning` holds the measurements.
+
+**D56 · The list of the census is the spine of the places. An entity is joined to a unit by two witnesses.**
+Target T2 asks for every region, province, prefecture and commune. The stored Wikidata has entities for most of
+them, and also two entities for some, none for one, wrong parents and wrong points. The list of the census of 2024
+is the official list, it is complete, it adds up, and its terms allow reuse. So a unit has a record because the
+list names it, and Wikidata adds what it knows. An entity is joined only by the unit above and the name, or the
+unit above and the count of 2024. Rejected: the dataset `morocco-administrative-divisions` on the drive as the
+spine (its flat file has 10 regions and 69 provinces, not 12 and 75); the Wikidata types as the list (1,499
+entities carry one or more of the three commune types, for 1,503 communes, and not one for each). `docs/engineering/05-ingest.md`, section 7.
+
+**D57 · The census code in OpenStreetMap is a third witness, and the seat of a commune is its point when the entity disagrees.**
+The boundary relations of OpenStreetMap carry the code of the census (`ref:MA:HCP`) and name the seat of the
+unit. For 65 communes the point of the entity lay more than 10 km from the seat that has the commune's code, one
+of them 529 km away; no check of the museum could see that, because each wrong point lay inside the frame and on
+no other record. The rule: the point of the entity within 10 km of the seat (most points are the seat itself: the
+median distance is 0), else the seat, with OpenStreetMap as the source of the position. The code alone joins
+nothing; a second witness must agree. OpenStreetMap is under ODbL 1.0: a record that takes its position from it
+names it, and the open data page (Set 13) must say which parts of the records are under that licence.
+After the fresh review (26 December 2026): of several points of an entity the one nearest to the seat is taken, and a
+point that lies nearer to the seat of another commune is not kept. The seat is now the position of 59 communes instead of
+the 65 above: 40 with a point more than 10 km away, 19 with a point at another commune's seat. A region, a province and
+a prefecture stand at their seat whenever a seat is known (86 of 87); the point of the entity is used only for Al Haouz,
+which has no known seat. The point of Aousserd Province lay 347 km from Aousserd, beside La Güera.
+
+**D58 · City, town and commune are the museum's words, and the census decides them.**
+A city is an urban commune with 50,000 people or more in the census of 2024, or a commune divided into
+arrondissements. A town is another urban commune. A rural commune is a commune. The number 50,000 is the museum's
+own line; it is written here so that nobody takes it for a term of the census. The types of the source called a
+commune of 1,019 people a city. A commune whose count the census did not collect itself (four in the south) stays
+a commune.
+After the fresh review (26 December 2026): "urban" was read from the code "in no cercle", and 21 rural communes were
+called cities and towns. The list of the douars decides it now, and the urban population that the list states for each
+province proves it, for all 75. The counts are 81 cities, 139 towns and 1,283 other communes (before: 94, 147 and
+1,262). A place that is no unit of the census is called neither a city nor a town; the class
+place has the kind "archaeological site" for one that its source types so.
+
+**D59 · A Latin form stands beside an Arabic name only when it reads that name.**
+The census gives each unit a French and an Arabic name. For 1,626 of 1,631 units the French name is the Arabic
+name in Latin letters, and the name plate shows it as the Latin form (rule 5c of the commission: a transliteration
+beside the Arabic). For five it is another name or a translation (Casablanca, Oriental). The tool compares the
+consonants of the two names in wide classes and leaves the Latin form out when they do not agree. The museum
+still does not make a transliteration of its own.
+After the fresh review (26 December 2026): the same comparison holds for the label of a unit (7 labels were the name of
+another place, or carried words of the source) and for its Tifinagh name. A Tifinagh form that agrees with no name of
+the place is not shown, and a form keeps the language that its source gives. 1,012 units have one (before: 1,131).
+
+**D60 · A unit that holds a place south of the parallel carries the standing note, and the note names the part.**
+D53 decided the note by the point of a record. A wide unit is not its point: Assa-Zag Province has its point
+north of 27°40′ and the commune of Mahbes south of it; Tarfaya Province has Daoura and El Hagounia south of it.
+The fresh review of Set 3 asked about the first, and the communes of Set 4 showed both. So a place that holds a
+place with the flag takes the flag too, to any depth (`flagHolders` in `tools/ingest/lib/frame.ts`): two
+provinces and the region of Guelmim-Oued Noun. The note on such a page begins with a line that states the
+museum's rule and no more: "This note stands on the page of every place south of the parallel of 27°40′ north. A
+part of Assa-Zag Province lies there: Mahbes. The other part lies north of the parallel." The line gives no name
+to the ground and no verdict; the sourced note of Set 11 names the parallel with its source and its date. The
+check `territory` now also fails when a place holds a flagged place and has not the flag.
+After the fresh review (26 December 2026): the check also looks in the other direction. A point south of the parallel
+needs the flag, and a page without the flag carries no note. The line of a place with the flag names "Morocco's
+administrative division of 2015", because the line travels without the note.
+
 **D61 · A date that the source knows to the decade stays a decade, and a second value of the source stands in the note.**
 (The numbers D55 to D60 are the decisions of Set 4, written on its branch on the same day.) The tool reads a
 coarse date of Wikidata with the other values and the qualifiers of the same statement: one exact year inside the
@@ -461,6 +530,28 @@ said no to it under any name. What follows from that:
 The manifest of the groundwork folder is not changed by this museum: the groundwork session marks those lines as
 withdrawn there. The files stay on the drive and are not read.
 
+**D64 · The units of OpenStreetMap come through the Overpass API, with one query by the census tag. The Geofabrik extract is not read.**
+The third witness of the places (D57) needs the boundary relations of OpenStreetMap that carry the code of the
+census. Set 4 first read them from the extract of Geofabrik on the harvest drive. The robots.txt of
+download.geofabrik.de says `Disallow: *.osm.pbf` for all robots except `pyosmium`, and a file path that robots.txt
+closes is closed (D63 and the table of hosts in `05-ingest.md`). The Overpass API gives the same relations. It is a
+published API with a usage policy for programs, and the builder reads that as an invitation. Its robots.txt, read on
+26 December 2026, names no agent of Claude; it says `Disallow: /api/` for all robots, and the query goes to a path
+under `/api/`. What follows from that:
+
+1. `tools/ingest/osm_admin_fetch.py` sends one query, under the harvest's own name. The query selects by the tag
+   `ref:MA:HCP` and names no area, so no boundary of a country decides what is found. The tool tries three times at
+   most, waits 60 seconds or more between two tries, and does not ask again when it has an answer.
+2. The answer is stored in the work folder as it came, with its query, the time of the fetch, the time of the
+   OpenStreetMap data, its size, its sha256 and the licence (ODbL 1.0). A line with the same facts waits for the
+   manifest of the harvest.
+3. `tools/ingest/osm_admin_export.py` reads the stored answer only. It does not open the extract, and it does not
+   need osmium. The extract stays on the drive and is not read.
+4. The units of the answer were compared with the units of the extract: 1,656 relations in both, and no line
+   differs. No record of a place changed.
+5. The founder was asked whether the letter of robots.txt binds a published API too (`plan.md`, section 5). If he
+   decides that it does, this witness is taken out again, with every position and seat that came from it.
+
 **D65 · A citation with a hint of two or more parts is checked by the hint, on the cited page alone.**
 The accounts are English. Most sources are French or Arabic. A date of the Hijra in the source is a Gregorian
 date in the sentence, and a name has another spelling there. So the terms of a sentence are often not on the page
@@ -498,3 +589,62 @@ fetch. So `scripts/common.py` decides, before each request and each redirect:
 A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
 No script has a road of its own around the guard, and no harvest list names a closed host.
 
+
+**D70 · An official document is a source with pages: the documents shelf.**
+(The numbers D67 to D69 are left free on this branch.) The accounts of the present time name the positions of
+parties and the record of international bodies. Such a sentence must be cited to the document itself, and not to a
+newspaper or an encyclopedia that speaks of it. The citation must be checked like a page of a book. So:
+
+1. `schema/documents.json` lists the documents. Each is a record `source/<slug>` of the kind `document`.
+2. The files and the text of their pages stay on the harvest drive. An index of their own has the tables of the
+   library index, so one checker reads both. The rules of D65 hold without a change.
+3. The class `official-cite` lets the museum cite a document and quote one short phrase under the name of its author.
+   The museum mirrors nothing: the link of a citation leads to the site of the publisher.
+4. A document says what its author says. Where parties disagree, the account names the party or the body with the
+   sentence, and the checker cannot judge that.
+
+Set aside: a citation of the web address alone, which nobody can check when the page changes; and the documents in the
+index of the library, which is built from the harvest of the books and would have to be built again for each report.
+To reverse it: take out the list, the records and the class, and cite no document by its page.
+
+**D76 · The repairs of two pull requests of the sister museum, compared with this museum.**
+(The numbers D71 to D75 are left free on this branch.) The founder asked whether this museum holds the repairs of
+Egypt's pull requests 42 and 43 as a whole. Both were read beside the code of this museum.
+
+1. **Old files at the edge (pull request 42).** This museum had the repair already (D14): the time in each edge copy,
+   the age that the Worker judges by the kind of the file, the comparison of the stylesheets and scripts after a
+   deploy, the `HEAD` that tells an old bucket from an old edge, and `announce_all`. One gap was found, and the sister
+   museum has it too: the comparison read only `.css` and `.js` files under `assets/`. A script in another folder, or
+   one with the ending `.mjs`, would have been left out without a word. The build of today has no such file. The
+   smoke test now takes every stylesheet and script of the manifest, and a test makes five files old, one at a time.
+2. **The ring of the focus (pull request 43).** This museum had the fault: the button covered the right side of the
+   ring around the search field, in the header, on the search page and in "Find your place". The part with the focus
+   is now lifted above its neighbour (`.find :focus-visible`). The browser check reads the ring from a picture of the
+   screen, in both themes and in Room mode. It found the fault 16 times on the build without the rule.
+
+Set aside: a check that compares only the stacking order of the two parts, because it cannot see another cause, such
+as a parent that cuts the ring off. To reverse it: take out the rule and `lookAtRings` in `tools/check/browser.ts`.
+
+**D71 · Objects come from open holders, one tool for each; a tie to Morocco decides; a picture is reviewed before any card.**
+(The numbers D72 to D75 are left free on this branch.) The museum had no object and no picture since D63. They come
+back with the first holder whose road is open, the Metropolitan Museum of Art. The rules hold for every holder:
+
+1. One tool for each holder (`tools/ingest/objects/<holder>.ts`), over one library (`lib.ts`). `SOURCES` in `run.ts`
+   names the holders. A holder is a row of `schema/holders.json`, with its licence statement as the manifest gives it.
+2. An object enters by a tie to Morocco and by nothing else. Four rules, in this order: a field of the place of the
+   object; its state or dynasty; its maker; the title of a picture. The words are data (`schema/ties.json`, `objects`).
+   An object with no tie is counted and left out. The page prints the tie. A search word of the harvest is no tie.
+3. A tie is no more than the source says. "Attributed to" stays in the tie, and in the certainty of the edge. A field
+   "From" gives the tie "From Fez" and an edge only where the source says what the place is to the object.
+4. A picture needs its line in the harvest manifest: the licence, the hash and the day. Without the line, no record.
+5. A person looks at every picture, and one line for each says what it shows (`schema/media-review/<holder>.json`).
+   The line says `ok`, `veil` (human remains: behind the notice) or `hide` (no record of the picture). It is the
+   alternative text. No preview card is made of a picture without a line `ok`, and the check `reviewed` holds that.
+6. Arabic writing on an object that nobody of the museum has read is `hide`, because it may be the text of the Qur'an.
+   A page of ornament at the front of a Qur'an shows no text and is `ok`.
+7. The museum holds pictures only: `MEDIA_KINDS` is empty. The set that brings a film, a sound or a 3D model names it.
+8. A monument that the rules do not reach can be taken by name (`schema/listed-monuments.json`), with its source. The
+   first is Jebel Irhoud, whose picture proves the notice for human remains.
+
+Set aside: every object that the holder's search gives for "Morocco" or "Fez" (most of the 625: fezzes, shoes of
+morocco leather, objects of other countries); a review by samples; cards for all pictures, looked at later.

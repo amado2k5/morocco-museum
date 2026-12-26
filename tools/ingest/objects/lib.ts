@@ -720,7 +720,8 @@ export class ObjectRun {
       // A credit line of two gifts comes in two lines; in a caption it is one line.
       const credit = im.credit ?? [holderName, tidy(o.creditLine ?? '').replace(/\s*\n\s*/g, '; ')].filter(Boolean).join(', ');
       const head = nameHead(o.name);
-      const alt = im.alt ?? (head && !label.toLowerCase().includes(head.toLowerCase()) ? `${cap(head)}: ${label}` : label);
+      // What a person saw in the picture says more than its title: the line of the review is the alternative text.
+      const alt = this.review.lineOf(mid)?.shows ?? im.alt ?? (head && !label.toLowerCase().includes(head.toLowerCase()) ? `${cap(head)}: ${label}` : label);
       const x = { ...(hidden ? { base: im.base } : {}), ...(exact?.url ? { licence_url: exact.url } : {}), ...(im.sha256 ? { sha256: im.sha256 } : {}) };
       this.shardOf.set(mid, o.shard ?? def.key);
       this.media.push({

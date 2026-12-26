@@ -58,6 +58,30 @@
       "desc": "A gazetteer of ancient places."
     },
     {
+      "id": "source/hcp-census-2024",
+      "kind": "dataset",
+      "label": "Census of Morocco, 2024: the legal population",
+      "publisher": "Haut-Commissariat au Plan (HCP), Kingdom of Morocco",
+      "url": "https://www.hcp.ma/file/242341/",
+      "lic": "cc-by",
+      "terms": "CC BY 4.0",
+      "desc": "The count of the people of every region, province, prefecture, cercle, commune and arrondissement on 1 September 2024, as the Haut-Commissariat au Plan published it, with each name in French and in Arabic and with the geographic code. A second list gives the douars of the rural communes. The museum takes the names and the counts from the lists and does not copy the documents.",
+      "facts": [
+        [
+          "title of the list",
+          "Population légale du Royaume du Maroc selon les résultats du Recensement Général de la Population et de l'Habitat de 2024"
+        ],
+        [
+          "address of the list of the douars",
+          "https://www.hcp.ma/file/245768/"
+        ],
+        [
+          "terms of use of hcp.ma",
+          "The Conditions générales d'utilisation allow the free download and reuse of the indicators of hcp.ma \"conformément aux dispositions de la licence CC BY 4.0\"."
+        ]
+      ]
+    },
+    {
       "id": "source/islam-museum",
       "kind": "museum",
       "label": "islam.museum",
