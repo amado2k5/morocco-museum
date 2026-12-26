@@ -130,6 +130,12 @@ export function tileMap(store: Store, o: TileOpts): Raw {
 /** The number of the lands, in a word: it is read from the records, never typed. */
 const landCount = (store: Pick<Store, 'lands'>): string => numberWord(store.lands.length);
 
+/** The sentence about the lands that the map of a chapter does not mark, in plain words; empty where it marks every land. */
+export function silentWords(store: Pick<Store, 'lands'>, c: { start: number }): string {
+  const silent = silentLands(store, c);
+  return silent.size ? t('turns.silent', store.lands.filter((l) => silent.has(l.id)).map((l) => l.short ?? l.label).join(', ')) : '';
+}
+
 /** What the tile map of a chapter shows, and the same in words. */
 export function turnTiles(store: Store, chapterId: string): { opts: TileOpts; drawn: boolean } {
   const turn = turns().get(chapterId);
@@ -137,7 +143,7 @@ export function turnTiles(store: Store, chapterId: string): { opts: TileOpts; dr
   const names = (ids: Iterable<string>) => [...ids].map((id) => store.lands.find((l) => l.id === id)?.short ?? id).join(', ');
   const lands = (list: TurnMark[] | undefined) => new Set((list ?? []).map((m) => landOf(store, m)).filter((x): x is string => Boolean(x)));
   const silent = silentLands(store, c);
-  const unmarked = silent.size ? ` ${t('turns.silent', names(silent))}` : '';
+  const unmarked = silent.size ? ` ${silentWords(store, c)}` : '';
   // A map that is not drawn has dashed squares: an empty map of whole squares would say "it held no land".
   if (!turn) return { drawn: false, opts: { cls: 'tm-none', silent, label: `${c.label}: ${t('turns.lands', landCount(store))}. ${t('turn.none')}${unmarked}` } };
   if (turn.sites) {

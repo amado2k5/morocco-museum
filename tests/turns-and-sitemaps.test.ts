@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { load, type Store } from '../site/lib/store.ts';
 import { t } from '../site/lib/strings.ts';
-import { openQuestion, silentLands, tileMap, turnFaults, turns, turnTiles, type Turn, type TurnMark } from '../site/lib/turns.ts';
+import { openQuestion, silentLands, silentWords, tileMap, turnFaults, turns, turnTiles, type Turn, type TurnMark } from '../site/lib/turns.ts';
 import { isEmptyDay, sitemapProblems } from '../tools/check/built.ts';
 import { MARK, strayNotes, territoryProblems } from '../tools/check/territory.ts';
 
@@ -46,6 +46,8 @@ test('since 1956 such a land is drawn hatched, "not drawn", in the picture and i
     assert.equal(svg.split('class="hatch"').length - 1, silent.size, c.id);
     assert.equal(/does not mark this land for the years since 1956: see the note/.test(opts.label), openQuestion(c), c.id);
   }
+  const words = silentWords(museum, since[0]!);
+  assert.ok(words.startsWith('Not drawn: ') && !/[<>]/.test(words), `plain words, no code: ${words}`);
   const id = [...silentLands(museum, since[0]!)][0]!;
   const held = String(tileMap(museum, { on: new Set([id]), half: new Set([id]), seat: new Set([id]), rise: new Set([id]), silent: new Set([id]), label: 'x' }));
   assert.ok(!/class="(?:on|half|seat|rise)"/.test(held), 'a statement that slipped in draws nothing');
