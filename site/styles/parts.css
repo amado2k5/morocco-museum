@@ -38,7 +38,7 @@
 .tally-note { font: 400 var(--t--1)/1.45 var(--sans); max-width: var(--measure); }
 .tally.years { columns: 7rem auto; }
 .tally .n { display: inline-block; min-width: 1.7em; font: 500 var(--t--1)/1 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.tally .y { margin-inline-start: .4em; font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); white-space: nowrap; }
+.tally .y { margin-inline-start: .4em; font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); }
 
 /* Ways in: a few large choices, each with one line of words. */
 .ways { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }

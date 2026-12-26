@@ -94,3 +94,16 @@
 .passages .meta { display: block; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
 .passages p { margin: var(--s-1) 0 0; font-size: var(--t--1); line-height: 1.5; }
 .passages mark { padding: 0 .1em; background: none; color: var(--heading); font-weight: 700; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .18em; }
+
+/* The parts of a place (site/templates/place-parts.ts). */
+.near-list, .village-list { margin: 0 0 var(--s-5); padding: 0; list-style: none; display: grid; gap: 0 var(--s-5); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.near-list li, .village-list li { padding: var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.near-list a, .see-list a { display: inline-block; padding-block: .2rem; }
+.near .meta, .villages .meta, .see .meta { font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.here-kind { margin: var(--s-3) 0 var(--s-2); font: 600 var(--t--1)/1.4 var(--sans); }
+table.rows { max-width: 52rem; }
+table.rows th[scope="row"] { font-weight: 400; }
+.see { margin-bottom: var(--s-6); }
+.see-of { display: none; }
+.see-list ol { margin: 0 0 var(--s-4); padding-left: 2em; }
+@media (min-width: 60em) { .see-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; } }
