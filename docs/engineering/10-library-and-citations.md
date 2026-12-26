@@ -5,7 +5,7 @@
 The library is the set of scanned books that the museum can cite. Each book is one record `source/<slug>` in
 `data/source/library-NN.jsonl`. A written account cites a page with `{cite:<slug> p.<leaf>}`, and
 `tools/cite/verify.py` reads that page in the full-text index. The harvest of 26 December 2026 holds 1,037 scans:
-470 PDF files of 434 Internet Archive items and 567 volumes of Arabic Collections Online. They make 832 records.
+470 PDF files of 434 Internet Archive items and 567 volumes of Arabic Collections Online. They make 832 books and volumes; 831 are records, and one is held back (see "Statuses and licence classes").
 The index (`$MUSEUM_RAW/index/books.sqlite`) holds text for 444 of the 1,011 cited volumes.
 
 ## The two steps
@@ -83,8 +83,9 @@ translator, year, series, publisher, language, volumes or files, pages), `ext` (
 `aco`, `file` for one of several files, and for a volume with text `f` the folder in the index, `n` the pages with
 text, `r` the reading, `skip` the hidden leaves), `x.indexed`, `x.pages`, `x.alt` (other scans of the same volume),
 `x.other` (readings in the index that no volume cites) and `x.basis` (where the licence class comes from).
-`src[0]` is the holder of the scan; until `source/internet-archive` and `source/arabic-collections-online` exist,
-the record names itself there. `src[1]` of a list book is `source/morocco-museum`: the label is the museum's reading.
+`src[0]` is the holder of the scan: `source/internet-archive` or `source/arabic-collections-online`, with the
+identifier of the item and its address. `src[1]` of a list book is `source/morocco-museum`: the label is the
+museum's reading. The page of a book shows a row "Rights" with the class in words and what the museum does.
 
 ## Statuses and licence classes
 
@@ -104,7 +105,12 @@ wins: two `pd` items carry a non-commercial licence and are `nc`. A book takes t
 text. Of the 447 records of Arabic Collections Online, 166 were printed in or before 1930 and are `pd`; 281 (242
 printed later, 39 with no year) are `stated-pd`: the museum reads and cites them, shows the holder's statement in
 `x.basis`, and copies nothing. A book that a harvest list names was judged by a person and keeps its status.
-The records by class: `pd` 445, `stated-pd` 281, `read-only` 93, `morocco-pd` 11, `nc` 2.
+The records by class: `pd` 445, `stated-pd` 281, `read-only` 92, `morocco-pd` 11, `nc` 2 (831 records).
+
+A record whose words match the content-safety list is not written (`heldForSafety`). The report of the run names
+the scan (`held_for_content_safety`). One book is held today: its title uses, in the sense of a medieval state,
+words that the list reads as the name of a listed group. Only the founder adds a phrase to the part of the list
+for names that look alike (`plan.md`, section 5).
 
 ## What a page number means
 

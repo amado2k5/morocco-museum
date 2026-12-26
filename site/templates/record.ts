@@ -149,6 +149,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   const byKey = new Map<string, Fact[]>();
   for (const f of r.facts ?? []) {
     if (f.k === 'website' || f.k === 'note') continue;
+    // The year of a book stands in the row of its date already.
+    if (f.k === 'year' && (r.start || r.end)) continue;
     // A height is a fact of sport. For a person of long ago no source can know it.
     if (f.k === 'height' && r.cls === 'person' && (r.end ?? r.start ?? { y: 2000 }).y < 1850) continue;
     const l = byKey.get(f.k);
@@ -156,12 +158,17 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   }
   for (const [k, list] of byKey) {
     const values = list.map((f) => {
-      const v = typeof f.v === 'number' ? num(f.v) : f.v;
+      // A year is no quantity: it gets no separator. A language is named, not shown as its code.
+      const v = f.k === 'year' ? String(f.v) : typeof f.v === 'number' ? num(f.v)
+        : f.k === 'language' ? String(f.v).split(/,\s*/).map((c) => (/^[a-z]{2,3}(?:-[A-Za-z]+)?$/.test(c) ? langName(c) : c)).join(', ') : f.v;
       const at = f.at ? ` (${f.at.replace(/^(-?\d+)\/(-?\d+)$/, '$1–$2').replace(/^(-?\d+)\/$/, 'from $1').replace(/^\/(-?\d+)$/, 'until $1')})` : '';
       return `${v}${f.u ? ' ' + f.u : ''}${at}`;
     });
     row(sentence(k), values.join('; '), mark(list[0].s));
   }
+  // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
+  const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
+  if (rights) row(t('rec.rights'), t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
   // The offices that the record gives with a date, each with the source of the statement. The connections below
   // name the same offices without their years.
   const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
@@ -225,8 +232,11 @@ function throughTime(store: Store, r: R): Raw | '' {
   if (r.cls !== 'place' || !r.land) return '';
   const land = store.lands.find((l) => l.id === r.land);
   if (!land) return '';
-  const rows = store.chapters.map((c) => {
-    const n = store.inCrossing.get(`${land.id}|${c.id}`)?.length ?? 0;
+  const counts = store.chapters.map((c) => store.inCrossing.get(`${land.id}|${c.id}`)?.length ?? 0);
+  // A list of chapters that are all empty says nothing about the place: the block waits for the first record.
+  if (!counts.some((n) => n > 0)) return '';
+  const rows = store.chapters.map((c, i) => {
+    const n = counts[i]!;
     const name = h`<span class="n">${c.n}</span> ${c.label} <span class="y">${chapterYears(c)}</span>`;
     return n ? h`<li><a href="/at/${slugOf(land.id)}/${slugOf(c.id)}/">${name}</a> <span class="count">${num(n)}</span></li>` : h`<li><span class="none">${name}</span> <span class="count">0</span></li>`;
   });
@@ -372,11 +382,12 @@ export function recordPage(store: Store, r: R): RecordPage {
   const chapter = r.chapter ? store.byId.get(r.chapter) : undefined;
   const land = r.land ? store.lands.find((l) => l.id === r.land) : undefined;
   const door = r.door ? store.doors.find((d) => d.id === r.door) : undefined;
-  // What it is, where and when: the kind, the land with its tile, the chapter.
+  // What it is, where and when: the kind, the land with its tile, the chapter. A source names no chapter: the year
+  // in which a book was printed says nothing about the time that it tells of.
   // A chapter that the source gives with a doubt says so here too: the head line states no more than the record.
   const chapterDoubt = chapter ? (r.rel ?? []).find((e) => e[0] === 'in_period' && e[1] === chapter.id)?.[2]?.cert : undefined;
   const kicker = joinParts([sentence(kindLabel(store, r)), land ? h`<a href="/${land.id}/"><span class="tile"></span>${land.short}</a>` : '',
-    chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>${typeof chapterDoubt === 'string' ? ` (${t('rec.cert', chapterDoubt)})` : ''}` : ''], ' · ');
+    chapter && r.cls !== 'period' && r.cls !== 'source' ? h`<a href="${chapter.url}">${chapter.label}</a>${typeof chapterDoubt === 'string' ? ` (${t('rec.cert', chapterDoubt)})` : ''}` : ''], ' · ');
   const when = years(r);
   // The museum that holds an object, and its number there: many objects share a name.
   const kept = r.cls === 'object' ? keptBy(store, r) : '';

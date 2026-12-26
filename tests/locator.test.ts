@@ -57,13 +57,26 @@ test('the drawing holds no boundary line: the land is filled and not outlined, a
   assert.ok(Buffer.byteLength(drawing) <= 40_000, `${Buffer.byteLength(drawing)} bytes`);
 });
 
-test('every colour that passes into the drawing is a registered colour property', () => {
+test('every colour of the map is a plain value in Limewash and in both sets of Night', () => {
   const used = new Set([...drawing.matchAll(/var\((--pm-[a-z0-9-]+)/g)].map((m) => m[1]!));
   assert.ok(used.size >= 6);
-  for (const name of used) {
-    assert.match(styles, new RegExp(`@property ${name} \\{ syntax: "<color>"; inherits: true;`), `${name} is registered in placemap.css`);
-    assert.match(styles, new RegExp(`${name}: light-dark\\(`), `${name} has a colour for each theme`);
+  const block = (selector: string): string => {
+    const i = styles.indexOf(`${selector} {`);
+    assert.ok(i >= 0, `placemap.css has a rule for ${selector.trim()}`);
+    return styles.slice(i, styles.indexOf('}', i));
+  };
+  const lime = block('\n.pm');
+  const device = block(':root:not([data-theme="light"]) .pm');
+  const chosen = block(':root[data-theme="dark"] .pm');
+  const value = (rule: string, name: string): string | undefined => new RegExp(`${name}: (#[0-9a-f]{6});`).exec(rule)?.[1];
+  for (const name of [...used, '--pm-sea', '--pm-mark', '--pm-halo']) {
+    assert.ok(value(lime, name), `${name} has a colour on Limewash`);
+    assert.ok(value(device, name), `${name} has a colour on Night`);
+    assert.equal(value(chosen, name), value(device, name), `${name} is the same in both sets of Night`);
+    assert.notEqual(value(device, name), value(lime, name), `${name} differs between the themes`);
   }
+  // A browser without light-dark() would lose the value, in both themes (the check `contrast` refuses it too).
+  assert.doesNotMatch(styles.replace(/\/\*[\s\S]*?\*\//g, ''), /light-dark\(|@property/);
 });
 
 const rec = (id: string, kind: string, geo: [number, number] | undefined, more: Partial<R> = {}): R =>

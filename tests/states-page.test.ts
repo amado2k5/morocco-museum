@@ -15,9 +15,8 @@ test('every neighbour is a record of a state, with the label of the record', () 
 });
 
 const STATES = load().byClass.get('state') ?? [];
-test('the states page has no war and no policy, and has the Morocco of today', { skip: STATES.length === 0 && 'the museum has no states yet' }, () => {
+test('the states page has no war and no policy', { skip: STATES.length === 0 && 'the museum has no states yet' }, () => {
   const states = STATES;
-  // Q1028 is the item of Morocco in Wikidata.
-  assert.ok(states.some((r) => r.ext?.wikidata === 'Q1028'));
+  // That the state of today is on the page is a matter of fullness: the launch check asks for it (D47).
   for (const r of states) assert.doesNotMatch(r.label, /\b(?:war|policies|prelude|battle|campaign|revolt)\b/i, r.id);
 });

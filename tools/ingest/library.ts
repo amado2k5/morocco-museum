@@ -18,7 +18,7 @@ import { join } from 'node:path';
 import { documentRecord, documentSlugs, isDocScan, type DocScan } from './lib/documents.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import {
-  bookOf, citedReading, compareVolumes, groupScans, idOf, langCodes, licenceOf, otherReadings, remember, scanKey, standsApart, stricter, withOwnCheck, xVol,
+  bookOf, citedReading, compareVolumes, groupScans, idOf, langCodes, licenceOf, heldForSafety, otherReadings, remember, scanKey, standsApart, stricter, withOwnCheck, xVol,
   type Before, type Book, type Group, type Scan, type XVol,
 } from './lib/library.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
@@ -81,6 +81,8 @@ const recs: Rec[] = [];
 const usedIds = new Set<string>();
 type Row = { id: string; from: string; lic: string; kind: string; indexed: boolean; vols: number; label: string; langs: string[]; author: boolean; year: boolean; desc: boolean };
 const report: Row[] = [];
+// The scans whose record matches the content-safety list. No record is written; the report names the scans.
+const held: string[] = [];
 
 function buildX(g: Group): X {
   const vols = g.vols.map(({ v, scan }) => xVol(v, scan));
@@ -182,6 +184,7 @@ for (const g of ordered) {
     facts, ext: first.ia ? { ia: first.ia } : { aco: first.aco! },
     lic: lic.cls, page, x: x as Record<string, unknown>, src, prov: { by: BY, v: 1 }, imp: 3,
   };
+  if (heldForSafety(rec)) { held.push(first.ia ?? first.aco!); continue; }
   recs.push(rec);
   report.push({ id, from: first.aco ? 'Arabic Collections Online' : 'Internet Archive', lic: lic.cls, kind: book.kind, indexed: x.indexed === true, vols: g.vols.length,
     label: book.label, langs: book.langs.length ? book.langs : langCodes(first.ia_meta?.language), author: Boolean(book.author), year: book.year !== undefined, desc: Boolean(book.desc) });
@@ -196,6 +199,7 @@ for (const s of [...docScans].sort((a, b) => (a.doc < b.doc ? -1 : 1))) {
   const rec = documentRecord(s, id, licences, BY);
   if (!rec) { bump('document without a public address or a label: no record'); continue; }
   usedIds.add(id);
+  if (heldForSafety(rec)) { held.push(s.doc); continue; }
   recs.push(rec);
   report.push({ id, from: 'documents', lic: rec.lic!, kind: rec.kind, indexed: s.indexed, vols: 1, label: rec.label, langs: [], author: false, year: rec.start !== undefined, desc: Boolean(rec.desc) });
 }
@@ -222,6 +226,7 @@ const count = (f: (r: Row) => string | string[]): Record<string, number> => {
 };
 const summary = {
   scans: scans.length, books: groups.length, documents: docScans.length, records_written: written,
+  held_for_content_safety: held,
   by_place: count((r) => r.from), by_kind: count((r) => r.kind), by_licence: count((r) => r.lic), by_language: count((r) => (r.langs.length ? r.langs : ['not stated'])),
   indexed: report.filter((r) => r.indexed).length, not_indexed: report.filter((r) => !r.indexed).length,
   indexed_by_licence: Object.fromEntries(Object.entries(count((r) => (r.indexed ? r.lic : '-'))).filter(([k]) => k !== '-')),

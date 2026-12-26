@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import {
   bookOf, byScript, citedReading, copyKey, fixMojibake, groupScans, idOf, labelParts, labelText, labelYears, licenceOf, marcAuthor, marcPublisher, marcYears,
   oneVolume, otherReadings, partLabels, remember, scanKey, sentence, slugOf, standsApart, stricter, volKey, volumeMark, xVol,
-  type Before, type Group, type Rules, type Scan, type XVol, LAST_OPEN_YEAR, withOwnCheck,
+  type Before, type Group, type Rules, type Scan, type XVol, LAST_OPEN_YEAR, heldForSafety, withOwnCheck,
 } from '../tools/ingest/lib/library.ts';
 import { isSlug } from '../tools/ingest/lib/slug.ts';
 
@@ -523,4 +523,11 @@ test('small rules: letters, slugs, sentences', () => {
   assert.equal(sentence({ kind: 'journal', langs: ['fr'], vols: [], volume: '79', files: 2, year: 1936 }), 'Journal in French, volume 79, in 2 files, printed in 1936.');
   assert.equal(sentence({ kind: 'journal', langs: ['fr'], vols: [], volume: '2-fasc3', year: 1917 }), 'Journal in French, volume 2, part 3, printed in 1917.');
   assert.equal(sentence({ kind: 'manuscript', langs: ['ar'], author: 'al-Wansharisi', vols: [], year: 1786 }), 'Manuscript in Arabic by al-Wansharisi.');
+});
+
+test('a record whose words match the content-safety list is not written', () => {
+  // The phrase is put together here, so that this file does not hold it.
+  const phrase = ['Islamic', 'State'].join(' ');
+  assert.equal(heldForSafety({ id: 'source/a-book', label: `A Scholar, The Tribes and the ${phrase}: a Study` }), true);
+  assert.equal(heldForSafety({ id: 'source/a-book', label: 'A Scholar, The Tribes and the Sultanate: a Study' }), false);
 });

@@ -3,7 +3,7 @@
 // not, are written when the rulers of the museum are gathered (schema/rulers.json).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ruleYears, rulersByChapter, type Reign, type RulerRules } from '../site/lib/calendar.ts';
+import { namedChapter, ruleYears, rulersByChapter, type Reign, type RulerRules } from '../site/lib/calendar.ts';
 import { load } from '../site/lib/store.ts';
 import { succession, type Person } from '../site/lib/succession.ts';
 import { rulersOf, saysMore } from '../site/templates/calendar.ts';
@@ -17,16 +17,14 @@ const { reigns } = rulersOf(store);
 
 test('the steps of the rulers follow the page of the rulers, and "later" and then "earlier" leads back', waitFor('person'), () => {
   const ruled = new Set(reigns.map((x) => x.person));
-  let steps = 0;
   for (const id of ruled) {
     const r = store.byId.get(id)!;
     const dated = reigns.some((x) => x.person === id && x.kind === 'office' && ruleYears(x));
     if (!dated) continue;
-    if (r.nb?.l) { steps++; assert.equal(store.byId.get(r.nb.l)!.nb?.e, id, `${id} -> ${r.nb.l} does not lead back`); }
+    if (r.nb?.l) assert.equal(store.byId.get(r.nb.l)!.nb?.e, id, `${id} -> ${r.nb.l} does not lead back`);
     if (r.nb?.e) assert.equal(store.byId.get(r.nb.e)!.nb?.l, id, `${r.nb.e} -> ${id} does not lead on`);
   }
-  // The floor is the count of the sister museum. Set it from the count of this museum when its rulers are there.
-  assert.ok(steps > 250, `only ${steps} rulers have a ruler after them`);
+  // How many rulers must have a step is a matter of fullness: the launch check counts them (D47).
 });
 
 const RULES = {
@@ -114,4 +112,34 @@ test('a reign of a numbered dynasty stands under the chapter of the dynasty, wha
 test('a description that repeats the row is not printed again', () => {
   for (const d of ['Sultan of Morocco', 'Moroccan sultan (1600–1600)', 'Monarch', 'King of Morocco from 1961']) assert.equal(saysMore(d), false, d);
   for (const d of ['Usurper of the throne', 'Sultan of Morocco of the Saadi dynasty', 'Emir of Sijilmasa']) assert.equal(saysMore(d), true, d);
+});
+
+test('a ruler of a state that a chapter is named for stands under that chapter only', () => {
+  // The chapter of a state: the one that its record gives by name. A chapter by date, or two by name, is none.
+  const state = (rel: [string, string, { by?: string }?][]) => ({ cls: 'state', rel });
+  assert.equal(namedChapter(state([['in_period', 'period/b', { by: 'name' }]])), 'period/b');
+  assert.equal(namedChapter(state([['in_period', 'period/b', { by: 'date' }]])), undefined);
+  assert.equal(namedChapter(state([['in_period', 'period/a', { by: 'name' }], ['in_period', 'period/b', { by: 'name' }]])), undefined);
+  assert.equal(namedChapter({ cls: 'person', rel: [['in_period', 'period/b', { by: 'name' }]] }), undefined);
+  assert.equal(namedChapter(undefined), undefined);
+  // Two chapters that overlap: the second power rises while the first still stands. Without the rule a ruler of
+  // the second in those years stands under both; with it, under the second only.
+  const chapters = [{ id: 'period/a', start: 1100, end: 1270 }, { id: 'period/b', start: 1215, end: 1465 }];
+  const early: Reign = { person: 'person/first-of-b', kind: 'office', via: 'ruler_of', office: '', officeId: 'state/b', from: 1244, to: 1258 };
+  const chapterOf = (y: number): string | undefined => (y < 1270 ? 'period/a' : 'period/b');
+  const under = (houseOf?: (x: Reign) => string | undefined): string[] =>
+    rulersByChapter([early], chapters as never, chapterOf, () => undefined, 2026, houseOf).chapters.filter((c) => c.rows.some((r) => r.reign === early)).map((c) => c.id);
+  assert.deepEqual(under(), ['period/a']);
+  assert.deepEqual(under(() => 'period/b'), ['period/b']);
+});
+
+test('the rulers of the museum: no ruler of a named state stands under another chapter', waitFor('state'), () => {
+  const { got } = rulersOf(store);
+  for (const c of got.chapters) {
+    for (const row of c.rows) {
+      if (!row.reign || row.reign.via !== 'ruler_of') continue;
+      const named = namedChapter(store.byId.get(row.reign.officeId ?? ''));
+      if (named) assert.equal(c.id, named, `${row.reign.person} stands under ${c.id}`);
+    }
+  }
 });

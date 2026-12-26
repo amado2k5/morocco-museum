@@ -539,6 +539,16 @@ export type RulerChapter = {
 };
 
 /**
+ * The chapter that a state is named for: the one chapter that its record gives with `by: "name"` (the Marinid
+ * sultanate and the chapter of the Marinids). A state with no such chapter, or with two, has none here.
+ */
+export function namedChapter(state: { cls?: string; rel?: [string, string, { by?: string }?][] } | undefined): string | undefined {
+  if (state?.cls !== 'state') return undefined;
+  const named = (state.rel ?? []).filter((e) => e[0] === 'in_period' && e[2]?.by === 'name');
+  return named.length === 1 ? named[0]![1] : undefined;
+}
+
+/**
  * The rulers under their chapters. A reign with years stands under every chapter in whose own years it has a
  * year: a reign that crosses from one chapter into the next is in both. The rulers of a numbered dynasty stand under the
  * chapter of the dynasty (`houseOf`), for the sources give the first dynasties years that differ by a century: Den

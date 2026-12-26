@@ -95,6 +95,11 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 - **26 Dec 07:57** (UTC, as every time here) Set 2: a fresh review of the first commit named 21 points; the repairs are on the
   branch (three commits and two merged helper branches). Set 3, the thin slice, is in work in a worktree of its own
   (`set-03-thin-slice`): 204 places of one land, one state, 22 rulers, 13 monuments, the small map of a record.
+- **26 Dec 08:39** Set 2 merged (pull request 6, after a fresh review and its repairs; decisions D43 to D46).
+- **26 Dec 09:21** Set 3, the thin slice, on the branch `set-03-thin-slice` with `main` merged in: 204 places, the
+  Marinid sultanate, 22 rulers, 13 monuments, 5 coins with 10 pictures, 831 books and journals of the library, and
+  the museum's first account (20 citations, 16 verified against the pages of two books, 4 to Wikidata). Decisions
+  D47 to D54. The proof of the whole path is `tools/dev/prove-path.mjs`.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -158,6 +163,25 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   removes it.
 - `tools/graph/sync.ts` still has `--no-first-load` although no workflow passes it (D37): it goes when the founder
   has decided about the timer.
+- From Set 3 (26 December):
+  - The launch check asks for at least 41 rulers with a ruler after them and 800 people who may be living (D47).
+    Set 5 raises both numbers to what it measures. Set 5 also gathers the four early Marinid emirs whose records
+    name no state, checks the lists of rulers against a printed list, and repairs one Wikidata entity that mixes
+    two rulers (the successor that the page of Abu Inan Faris names).
+  - The check `ledes` (T7) compares a description word for word with Wikidata only where the stored Wikidata is on
+    the machine; Set 5 runs it there and writes the result into the journal.
+  - The small map of a record has no rivers. Set 8 adds them from OpenStreetMap, with the credit. The notice of
+    the Copernicus elevation data on the licences page is compared word for word with the licence before launch.
+    A place outside the frame of the maps (Cordoba, Timbuktu) needs a flag `off-map` when it arrives (Set 4).
+  - 1,647 coins of the American Numismatic Society are left out because their state has no record; Set 5 brings
+    the states and Set 7 the coins. Asila, the mint of one coin, has no place record (Set 4).
+  - The library: 281 volumes of Arabic Collections Online are `stated-pd` (D54); a later set may confirm single
+    books by the year of death of the author. One handbook of the United States Army (1985) is `pd` by the harvest
+    list and may be `us-gov`; five records have no sentence and five labels read badly (Set 6 reads them in
+    `10-library-and-citations.md`). `tools/cite/variants.json` gets the
+    French forms of names (Mérinide, Youçof, Tanger, Merrakech) so that fewer citations need a hint (Set 6).
+  - One book is held back by the content-safety check; see the questions for the founder.
+  - The day pages say "Records: 0" on a day with no record; Set 10 decides what an empty day shows.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 
@@ -169,4 +193,5 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
 | A contact address for corrections and takedown requests (the repository names none) | the report and privacy pages, before the first deploy | to ask with the runbook |
 | Whether "Neo4j keep awake" gets a daily timer, or the founder starts it by hand: the AuraDB Free instance pauses after 72 hours without activity and is deleted after 30 days paused; before the first deploy nothing else writes the heartbeat (D37) | the graph, from now until the first deploy | to ask with the runbook; `neo4j-check` shows whether the instance is awake |
 | Whether "Neo4j sync" gets its Monday timer after the founder's first load (D37) | Set 15, after the first sync | to ask with the runbook |
+| One academic book of the year 2000 about the Marinid state (Internet Archive item `berbersislamicst0000scha`, read-only) has a title that the content-safety list reads as the name of a listed group. The library ingest leaves it out, and no page names it. islam.museum's list has a part for phrases that look alike, with four such book titles. Whether this title is added there is the founder's decision | the library (Set 6) | to ask with the runbook; the museum is complete without the book |
 | Whether the secrets move into a GitHub environment with the founder as required reviewer, so that the rule "only the owner starts a deploy, a media upload or a sync" also holds outside the workflow files | Set 15 | to recommend in the runbook |

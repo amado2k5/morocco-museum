@@ -43,7 +43,9 @@ test('every place with an Arabic name is in the lists once, and no letter is cro
   assert.equal(ids.length, g.total);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(g.total, named.filter((p) => arabicSortKey(arabicName(p) ?? '')).length);
-  for (const slug of ['oulad', 'ait', 'sidi', 'douar', 'ksar']) assert.ok(g.words.some((w) => w.slug === slug), slug);
+  // Which words must have a list is a matter of fullness: the launch check names them (D47). A list that is
+  // there is one of the words of the table.
+  for (const w of g.words) assert.ok(FIRST_WORDS.some(([, slug]) => slug === w.slug), w.slug);
   for (const [l, list] of g.letters) assert.ok(list.length <= 1000, `${l}: ${list.length}`);
   for (const w of g.words) {
     assert.equal(w.items.length, [...w.letters.values()].reduce((n, x) => n + x.length, 0) + w.rest.length, w.slug);
