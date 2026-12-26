@@ -380,7 +380,8 @@ test('media.yml: the inputs, the guard for production, and the two tools', () =>
   assert.equal(checks.run.trim(), 'npm run check:data');
   assert.doesNotMatch(text, /continue-on-error/);
   const land = steps.at(-2).run;
-  assert.match(land, /args=\(--environment "\$ENVIRONMENT" --list derived\/tiles\/tiles\.json\)/);
+  assert.match(land, /args=\(--environment "\$ENVIRONMENT" --list derived\/tiles\/tiles\.json --max-writes "\$MAX_WRITES"\)/);
+  assert.match(steps.at(-2).text, /\n          MAX_WRITES: \$\{\{ inputs\.max_writes \}\}\n/);
   assert.match(land, /if \[ "\$PLAN_ONLY" = "true" \]; then args\+=\(--plan-only\); fi\n\s+node tools\/deploy\/publish-tiles\.mjs "\$\{args\[@\]\}"\n?$/);
   const upload = steps.at(-1).run;
   assert.match(upload, /args=\(--environment "\$ENVIRONMENT" --index derived\/media --max-writes "\$MAX_WRITES"\)/);
