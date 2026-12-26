@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  CENSUS_YEAR, foldArabic, foldLatin, joinUnit, km, nameAgrees, namesOf, nameWithin, olderCounts, osmUnits, populationIn,
+  CENSUS_YEAR, foldArabic, foldLatin, joinUnit, km, nameAgrees, namesOf, nameWithin, osmUnits, populationIn,
   populations, readsAs, seatNames, sumProblems, type Unit,
 } from '../tools/ingest/lib/census.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
@@ -80,13 +80,11 @@ test('the French name stands as the reading of the Arabic name only when the con
   assert.ok(!readsAs('', 'Fès') && !readsAs('فاس', ''));
 });
 
-test('a count is read with its year; an older count is kept only for a census year, and no round thousand', () => {
+test('a count is read with its year', () => {
   const e = entity('Q900020', 'A Town', 'مدينة', { counts: [[3215935, 2024], [4370000, 2016], [3359818, 2014], [2500000, 1982], [946815, 2004], [500, 2012]] });
   assert.equal(populationIn(e, CENSUS_YEAR), 3215935);
   assert.equal(populationIn(e, 1994), undefined);
   assert.deepEqual(populations(e).map((p) => p.year), [2024, 2016, 2014, 2012, 2004, 1982]);
-  // 2016 and 2012 are no census years; 1982 is one, and "2,500,000" is an estimate.
-  assert.deepEqual(olderCounts(e), [{ year: 2014, n: 3359818 }, { year: 2004, n: 946815 }]);
   // A count without a year is no count of a year.
   assert.equal(populationIn({ ...e, c: { P1082: [{ v: 10 }] } }, CENSUS_YEAR), undefined);
 });
@@ -110,7 +108,7 @@ test('an entity is joined by the name and the count, by the name, or by the coun
   assert.deepEqual(joinUnit(u, [both, { ...both, q: 'Q900036', nsl: 5 }]), { q: 'Q900036', by: 'name and count' });
 });
 
-test('the sums of the list are checked: regions give the country, provinces their region, communes their province', () => {
+test('the sums of the list are checked: regions give the whole list, provinces their region, communes their province', () => {
   const list = [
     { code: '1', kind: 'region', fr: 'North', parent: null, population: 30 },
     { code: '1001', kind: 'province', fr: 'A', parent: '1', population: 20 },
@@ -122,7 +120,7 @@ test('the sums of the list are checked: regions give the country, provinces thei
     { code: '10020101', kind: 'arrondissement', fr: 'a1', parent: '1002010', population: 10 },
   ] as Parameters<typeof sumProblems>[0];
   assert.deepEqual(sumProblems(list, 30), []);
-  assert.deepEqual(sumProblems(list, 31), ['the regions give 30; the country has 31']);
+  assert.deepEqual(sumProblems(list, 31), ['the regions give 30; the census list gives 31']);
   const short = list.filter((u) => u.code !== '10010101');
   assert.deepEqual(sumProblems(short, 30), ['the units of A (1001) give 12; the list says 20']);
 });

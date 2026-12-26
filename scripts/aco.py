@@ -19,7 +19,7 @@ Licence: ACO's own statement, recorded for every file (license_class pd).
 import csv, glob, html, json, os, re, subprocess, sys, time, unicodedata, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, UA, RateLimiter, fetch, load_manifest, already_have, write_file, record
+from common import ROOT, UA, RateLimiter, fetch, allowed, open_url, load_manifest, already_have, write_file, record
 
 LICENSE = ("Public domain (Arabic Collections Online statement, https://aco.dlib.nyu.edu/about: 'NYU has researched "
            "copyright requirements and restrictions for each of the countries of publication and believes the materials "
@@ -82,7 +82,10 @@ RULES = {"morocco": dict(
 
 def karms():
     if not os.path.isdir(os.path.join(KARMS, "work")):
-        subprocess.run(["git", "clone", "--depth", "1", "-q", "https://github.com/NYULibraries/aco-karms.git", KARMS], check=True)
+        repo = "https://github.com/NYULibraries/aco-karms.git"
+        no = allowed(repo)
+        if no: sys.exit(f"{no}: {repo} (or set ACO_KARMS to a clone that is already here)")
+        subprocess.run(["git", "clone", "--depth", "1", "-q", repo, KARMS], check=True)
     return KARMS
 
 
@@ -174,7 +177,7 @@ def stream(url, rel, limiter, tries=4):
     for t in range(tries):
         try:
             limiter.wait()
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r, open(path + ".part", "wb") as out:
+            with open_url(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r, open(path + ".part", "wb") as out:
                 if "pdf" not in (r.headers.get("Content-Type") or ""): raise ValueError("not a PDF: " + str(r.headers.get("Content-Type")))
                 while True:
                     b = r.read(8 << 20)
@@ -183,6 +186,7 @@ def stream(url, rel, limiter, tries=4):
             with open(path + ".part", "rb") as f:
                 if f.read(5) != b"%PDF-": raise ValueError("bytes are not a PDF")
             os.replace(path + ".part", path); return os.path.getsize(path)
+        except PermissionError: raise
         except urllib.error.HTTPError as e:
             if e.code == 404: raise
             print("retry", rel, e, flush=True); time.sleep(20 * (t + 1))

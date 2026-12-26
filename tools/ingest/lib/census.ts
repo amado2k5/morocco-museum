@@ -4,7 +4,7 @@
 //
 // The list is the spine of the places: a region, a province, a prefecture, a commune and an arrondissement has a
 // record because the list names it. The stored Wikidata gives the record its position, its English name, its names
-// in other scripts and its older counts, when an entity is joined to the unit. A join needs two witnesses: the unit
+// in other scripts, when an entity is joined to the unit. A join needs two witnesses: the unit
 // above (the entity lies in the joined province) and the name, or the unit above and the count of 2024, which
 // Wikidata states for most communes with the date of the census. A name alone, or a count alone, joins nothing.
 import { existsSync } from 'node:fs';
@@ -51,6 +51,12 @@ export const SEAT_NEAR_KM = 10;
 export function censusUnits(file: string = CENSUS_FILE): Unit[] {
   if (!existsSync(file)) throw new Error(`${file} is not there. Run \`python3 -I tools/ingest/census_export.py\` first: it reads the lists of the census from the harvest drive.`);
   return [...readJsonl<Unit>(file)];
+}
+
+/** The douars of the rural communes, as the second list of the census names them. */
+export function censusDouars(file: string = DOUAR_FILE): Iterable<Douar> {
+  if (!existsSync(file)) throw new Error(`${file} is not there. Run \`python3 -I tools/ingest/census_export.py\` first: it reads the lists of the census from the harvest drive.`);
+  return readJsonl<Douar>(file);
 }
 
 /** A unit of OpenStreetMap that carries a code of the census (tools/ingest/osm_admin_export.py). */
@@ -192,8 +198,35 @@ export function readsAs(arabic: string, latin: string): boolean {
   // writes in another way ("Rhafsai", غفساي).
   return distance(a, b) <= Math.max(1, Math.floor(Math.max(a.length, b.length) / 4));
 }
-/** The census years of Morocco before the one of the list. An older count of an entity is kept for these years only. */
-export const OLDER_CENSUS_YEARS = [1960, 1971, 1982, 1994, 2004, 2014];
+// The letters of Tifinagh in the same classes. The vowels, the semivowels, the breath and the ayn are not counted.
+const TIFINAGH_CLASS: Record<string, string> = {
+  ⴱ: 'b', ⴼ: 'f', ⵜ: 't', ⵟ: 't', ⴷ: 't', ⴹ: 't', ⵙ: 's', ⵚ: 's', ⵣ: 's', ⵥ: 's', ⵛ: 's',
+  ⴽ: 'k', ⴳ: 'k', ⵇ: 'k', ⵊ: 'k', ⵖ: 'k', ⵅ: 'k', ⵍ: 'l', ⵔ: 'r', ⵕ: 'r', ⵎ: 'm', ⵏ: 'n',
+};
+function tifinaghSkeleton(text: string): string {
+  return text.split(/[^\u2d30-\u2d7f]+/u).map((w) => [...w].map((c) => TIFINAGH_CLASS[c] ?? '').join('').replace(/(.)\1+/g, '$1')).join('');
+}
+const skeleton = (text: string): string => (/[\u2d30-\u2d7f]/u.test(text) ? tifinaghSkeleton(text) : /\p{Script=Arabic}/u.test(text) ? arabicSkeleton(text) : latinSkeleton(text));
+/**
+ * True when two names, each in Arabic, Latin or Tifinagh letters, can be one name: the comparison of `readsAs`, for
+ * any two of the three scripts. It is as loose as `readsAs`: it shows that a name is another one, and never proves
+ * that two names are the same.
+ */
+export function sameName(a: string, b: string): boolean {
+  if (/\p{Script=Latin}/u.test(a) && /\p{Script=Latin}/u.test(b) && foldLatin(a) === foldLatin(b)) return true;
+  const x = skeleton(a), y = skeleton(b);
+  return !!x && !!y && distance(x, y) <= Math.max(1, Math.floor(Math.max(x.length, y.length) / 4));
+}
+/** True when a name agrees with the French or with the Arabic name of a unit. */
+export const agreesWith = (name: string, u: Pick<Unit, 'fr' | 'ar'>): boolean => sameName(name, u.fr) || sameName(name, u.ar);
+
+// The same classes with the ayn and the breath: they tell عياد and داود apart, which the wide classes do not.
+const BREATH: Record<string, string> = { ع: 'ʿ', ⵄ: 'ʿ', ح: 'h', ه: 'h', ⵃ: 'h', ⵀ: 'h' };
+const fine = (text: string): string => text.normalize('NFC').replace(/[\u064b-\u065f\u0670\u0640]/g, '').split(/[^\p{Script=Arabic}\u2d30-\u2d7f]+/u)
+  .map((w) => [...w.replace(/^ال/, '')].map((c) => BREATH[c] ?? ARABIC_CLASS[c] ?? TIFINAGH_CLASS[c] ?? '').join('').replace(/(.)\1+/g, '$1')).join('');
+/** How many letters part a Tifinagh form from an Arabic one, the ayn and the breath counted. 0: the one reads the other. */
+export const looseness = (tifinagh: string, arabic: string): number => distance(fine(tifinagh), fine(arabic));
+
 /** The count of people that the entity states for a year (P1082 with the date P585), or undefined. */
 export function populationIn(e: WdEntity, year: number): number | undefined {
   for (const x of e.c.P1082 ?? []) {
@@ -214,14 +247,6 @@ export function populations(e: WdEntity): { year: number; n: number }[] {
   }
   return [...out].map(([year, n]) => ({ year, n })).sort((a, b) => b.year - a.year);
 }
-/**
- * The older counts of a unit: those of the census years, and no round thousand. The source also holds estimates for
- * other years and for the wider town ("4,370,000" for Casablanca in 2016); they are not counts of the unit.
- */
-export function olderCounts(e: WdEntity): { year: number; n: number }[] {
-  return populations(e).filter((p) => OLDER_CENSUS_YEARS.includes(p.year) && p.n % 1000 !== 0);
-}
-
 export type Joined = { q: string; by: 'name and count' | 'name' | 'count' };
 export type NotJoined = { why: 'no entity in the unit above has the name or the count' | 'several entities have the name' | 'several entities have the count' };
 /**
@@ -246,7 +271,7 @@ export function joinUnit(u: Unit, candidates: WdEntity[], rank: (e: WdEntity) =>
 }
 
 /** The sums that the list must keep: the units below give the unit above. Returns the problems. */
-export function sumProblems(units: Pick<Unit, 'code' | 'kind' | 'parent' | 'population' | 'fr'>[], country: number): string[] {
+export function sumProblems(units: Pick<Unit, 'code' | 'kind' | 'parent' | 'population' | 'fr'>[], whole: number): string[] {
   const out: string[] = [];
   const by = new Map(units.map((u) => [u.code, u]));
   const provinceOf = (u: Pick<Unit, 'code' | 'kind' | 'parent'>): string | undefined => {
@@ -256,7 +281,7 @@ export function sumProblems(units: Pick<Unit, 'code' | 'kind' | 'parent' | 'popu
   };
   const regions = units.filter((u) => u.kind === 'region');
   const total = regions.reduce((a, u) => a + u.population, 0);
-  if (total !== country) out.push(`the regions give ${total}; the country has ${country}`);
+  if (total !== whole) out.push(`the regions give ${total}; the census list gives ${whole}`);
   const below = new Map<string, number>();
   for (const u of units) {
     const up = u.kind === 'province' || u.kind === 'prefecture' ? u.parent : u.kind === 'commune' ? provinceOf(u) : undefined;

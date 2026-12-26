@@ -447,6 +447,11 @@ no other record. The rule: the point of the entity within 10 km of the seat (mos
 median distance is 0), else the seat, with OpenStreetMap as the source of the position. The code alone joins
 nothing; a second witness must agree. OpenStreetMap is under ODbL 1.0: a record that takes its position from it
 names it, and the open data page (Set 13) must say which parts of the records are under that licence.
+After the fresh review (26 December 2026): of several points of an entity the one nearest to the seat is taken, and a
+point that lies nearer to the seat of another commune is not kept. The seat is now the position of 59 communes instead of
+the 65 above: 40 with a point more than 10 km away, 19 with a point at another commune's seat. A region, a province and
+a prefecture stand at their seat whenever a seat is known (86 of 87); the point of the entity is used only for Al Haouz,
+which has no known seat. The point of Aousserd Province lay 347 km from Aousserd, beside La Güera.
 
 **D58 · City, town and commune are the museum's words, and the census decides them.**
 A city is an urban commune with 50,000 people or more in the census of 2024, or a commune divided into
@@ -454,6 +459,11 @@ arrondissements. A town is another urban commune. A rural commune is a commune. 
 own line; it is written here so that nobody takes it for a term of the census. The types of the source called a
 commune of 1,019 people a city. A commune whose count the census did not collect itself (four in the south) stays
 a commune.
+After the fresh review (26 December 2026): "urban" was read from the code "in no cercle", and 21 rural communes were
+called cities and towns. The list of the douars decides it now, and the urban population that the list states for each
+province proves it, for all 75. The counts are 81 cities, 139 towns and 1,283 other communes (before: 94, 147 and
+1,262). A place that is no unit of the census is called neither a city nor a town; the class
+place has the kind "archaeological site" for one that its source types so.
 
 **D59 · A Latin form stands beside an Arabic name only when it reads that name.**
 The census gives each unit a French and an Arabic name. For 1,626 of 1,631 units the French name is the Arabic
@@ -461,6 +471,9 @@ name in Latin letters, and the name plate shows it as the Latin form (rule 5c of
 beside the Arabic). For five it is another name or a translation (Casablanca, Oriental). The tool compares the
 consonants of the two names in wide classes and leaves the Latin form out when they do not agree. The museum
 still does not make a transliteration of its own.
+After the fresh review (26 December 2026): the same comparison holds for the label of a unit (7 labels were the name of
+another place, or carried words of the source) and for its Tifinagh name. A Tifinagh form that agrees with no name of
+the place is not shown, and a form keeps the language that its source gives. 1,012 units have one (before: 1,131).
 
 **D60 · A unit that holds a place south of the parallel carries the standing note, and the note names the part.**
 D53 decided the note by the point of a record. A wide unit is not its point: Assa-Zag Province has its point
@@ -472,6 +485,9 @@ museum's rule and no more: "This note stands on the page of every place south of
 part of Assa-Zag Province lies there: Mahbes. The other part lies north of the parallel." The line gives no name
 to the ground and no verdict; the sourced note of Set 11 names the parallel with its source and its date. The
 check `territory` now also fails when a place holds a flagged place and has not the flag.
+After the fresh review (26 December 2026): the check also looks in the other direction. A point south of the parallel
+needs the flag, and a page without the flag carries no note. The line of a place with the flag names "Morocco's
+administrative division of 2015", because the line travels without the note.
 
 **D61 · A date that the source knows to the decade stays a decade, and a second value of the source stands in the note.**
 (The numbers D55 to D60 are the decisions of Set 4, written on its branch on the same day.) The tool reads a
@@ -536,6 +552,29 @@ under `/api/`. What follows from that:
 5. The founder was asked whether the letter of robots.txt binds a published API too (`plan.md`, section 5). If he
    decides that it does, this witness is taken out again, with every position and seat that came from it.
 
+**D65 · A citation with a hint of two or more parts is checked by the hint, on the cited page alone.**
+The accounts are English. Most sources are French or Arabic. A date of the Hijra in the source is a Gregorian
+date in the sentence, and a name has another spelling there. So the terms of a sentence are often not on the page
+that supports it. The writer gives a hint for that: words of the source itself, as they stand in the passage.
+The fresh review of Set 3 found that a citation could pass on a neighbour page. The rule now:
+
+1. Only the cited page verifies. A pass on the page before or after is the status `neighbour-page`, which fails.
+2. A hint with two or more parts, each with a strong word, decides: every part is on the cited page. The result
+   says `by: hint`.
+3. A hint with one part adds proof: every part is on the cited page, and the quota of the terms holds.
+4. Without a hint the quota of the terms decides (`by: terms`). Small numbers alone prove nothing.
+5. The checker proves that the words are on the page. It does not prove that the page says what the sentence
+   says. That is the work of a reader: before a set of accounts merges, a fresh reader reads a sample of its
+   citations against the text of the pages. The method page says both things.
+
+**D66 · D54 amended: the year that decides is the latest possible year of print.**
+The catalogue of a library gives a date in many forms: one year, two years, a year with a question mark, an open
+date ("1930-"), a year of the Hijra alone, or none. For the class of a book that is "public domain" on the word
+of its holder (D54), the year that decides is the latest possible year of print of every cited volume. An open
+date, a year with a question mark, a year of the Hijra alone and no date are not a known year, and the book is
+`stated-pd`: it is read and cited and not copied. After the repairs of the review, 28 books moved from `pd` to
+`stated-pd` by this rule. The rule errs to the careful side on purpose.
+
 **D68 · The atlas draws terrain and the museum's points; an overlay needs a source and a date, and version 1 has none.**
 The commission says that a map starts from the terrain and the settlements, and that a boundary carries its source and
 its date. The atlas is where a visitor would look for a border first. What follows from that:
@@ -547,8 +586,10 @@ its date. The atlas is where a visitor would look for a border first. What follo
    WorldCover 2021. It holds the shading of the hills, five kinds of ground, and water. The ground on both sides of
    every border in the frame is drawn in one way. The coast is the water of WorldCover, not a line of a data set.
 3. The picture holds no name, no road and no line. The names are text over it, in the colour of the text of the page.
-4. Natural Earth is not used for the atlas: the robots.txt of the host that the file came from could not be read. So
-   the rivers of the locator are not drawn as lines here. A river shows where WorldCover has open water.
+4. Rivers will be a layer of their own, with their own file, source and credit, never a part of the picture of the
+   land. The layer has no data yet: the lines on the drive (`places/osm/morocco-rivers.geojson`) were cut from the
+   Geofabrik extract, which this museum does not read (D64). Until then a river shows where WorldCover has open water.
+   Natural Earth is not in the atlas now. That is no rule for good: a copy from its own repository is on the drive.
 5. An overlay is a line that a visitor can switch on. `schema/map-overlays.json` lists them. Each needs a source with
    its address, and a date; without them the build stops. It is off when the page opens. The legend shows the source
    and the date beside the switch, with the sentence "The line is the source’s. The museum draws no border of its
@@ -556,5 +597,55 @@ its date. The atlas is where a visitor would look for a border first. What follo
 6. The points are the records with a position, in one file for each land. Below zoom 8 the page asks for the best-known
    points only, and for the land that the visitor chose. A place in Western Sahara opens with the line of the standing
    note that its page shows.
-7. A name of an archive never means other bytes. The name ends with its edition: `limewash-proof.pmtiles` now, and
+7. A name of an archive never means other bytes. The name ends with its edition: `limewash-proof-2.pmtiles` now, and
    another edition for the full build.
+
+**D69 · The harvest helper reads the robots.txt of every address before it asks for it.**
+A list of closed hosts knows only the sites that someone has read. A model of phase B must not need judgment to
+fetch. So `scripts/common.py` decides, before each request and each redirect:
+
+1. A closed host is refused (D63).
+2. An API that its operator publishes for programs may be asked, by one host and path prefix
+   (`schema/api-roads.json`; the question of D63 to the founder stays open). The check `closed` reads the list.
+3. Else the robots.txt of the host must let `*`, the name that the script sends and the agents of Claude fetch
+   the address. A robots.txt that cannot be read closes the host for the run. A missing one (404, 410) closes
+   nothing.
+
+A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
+No script has a road of its own around the guard, and no harvest list names a closed host.
+
+
+**D70 · An official document is a source with pages: the documents shelf.**
+(The numbers D67 to D69 are left free on this branch.) The accounts of the present time name the positions of
+parties and the record of international bodies. Such a sentence must be cited to the document itself, and not to a
+newspaper or an encyclopedia that speaks of it. The citation must be checked like a page of a book. So:
+
+1. `schema/documents.json` lists the documents. Each is a record `source/<slug>` of the kind `document`.
+2. The files and the text of their pages stay on the harvest drive. An index of their own has the tables of the
+   library index, so one checker reads both. The rules of D65 hold without a change.
+3. The class `official-cite` lets the museum cite a document and quote one short phrase under the name of its author.
+   The museum mirrors nothing: the link of a citation leads to the site of the publisher.
+4. A document says what its author says. Where parties disagree, the account names the party or the body with the
+   sentence, and the checker cannot judge that.
+
+Set aside: a citation of the web address alone, which nobody can check when the page changes; and the documents in the
+index of the library, which is built from the harvest of the books and would have to be built again for each report.
+To reverse it: take out the list, the records and the class, and cite no document by its page.
+
+**D76 · The repairs of two pull requests of the sister museum, compared with this museum.**
+(The numbers D71 to D75 are left free on this branch.) The founder asked whether this museum holds the repairs of
+Egypt's pull requests 42 and 43 as a whole. Both were read beside the code of this museum.
+
+1. **Old files at the edge (pull request 42).** This museum had the repair already (D14): the time in each edge copy,
+   the age that the Worker judges by the kind of the file, the comparison of the stylesheets and scripts after a
+   deploy, the `HEAD` that tells an old bucket from an old edge, and `announce_all`. One gap was found, and the sister
+   museum has it too: the comparison read only `.css` and `.js` files under `assets/`. A script in another folder, or
+   one with the ending `.mjs`, would have been left out without a word. The build of today has no such file. The
+   smoke test now takes every stylesheet and script of the manifest, and a test makes five files old, one at a time.
+2. **The ring of the focus (pull request 43).** This museum had the fault: the button covered the right side of the
+   ring around the search field, in the header, on the search page and in "Find your place". The part with the focus
+   is now lifted above its neighbour (`.find :focus-visible`). The browser check reads the ring from a picture of the
+   screen, in both themes and in Room mode. It found the fault 16 times on the build without the rule.
+
+Set aside: a check that compares only the stacking order of the two parts, because it cannot see another cause, such
+as a parent that cuts the ring off. To reverse it: take out the rule and `lookAtRings` in `tools/check/browser.ts`.

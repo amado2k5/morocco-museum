@@ -329,8 +329,8 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
   }
   // Every other stylesheet and script. New pages with an old script are a broken page, and no page shows it: seven
   // of these files were once old at the edge, and a test that read site.css alone named none (it happened at
-  // the sister museum; decision D14).
-  const code = build ? Object.keys(build.files).filter((path) => /^assets\/.+\.(css|js)$/.test(path) && path !== 'assets/site.css').sort(byCodeUnit) : [];
+  // the sister museum; decision D14). The manifest is asked for all of them, in whatever folder a file stands (D76).
+  const code = build ? Object.keys(build.files).filter((path) => /\.(css|m?js)$/.test(path) && path !== 'assets/site.css').sort(byCodeUnit) : [];
   if (code.length) {
     const wrong = [];
     for (const path of code) {
