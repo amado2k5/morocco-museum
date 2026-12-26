@@ -11,6 +11,24 @@
   "flag": [],
   "clear": [],
   "drop": [],
+  "waits": [
+    {
+      "id": "media/met-31753",
+      "since": "2026-12-26"
+    },
+    {
+      "id": "media/met-141592",
+      "since": "2026-12-26"
+    },
+    {
+      "id": "media/met-446880",
+      "since": "2026-12-26"
+    },
+    {
+      "id": "media/met-453659",
+      "since": "2026-12-26"
+    }
+  ],
   "pictures": [
     {
       "id": "media/met-12065",
