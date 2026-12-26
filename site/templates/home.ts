@@ -36,15 +36,21 @@ export function findPlace(id: string): Raw {
 export function homePage(store: Store, out: Out): number {
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
   const country = String(store.site.country?.name ?? '');
-  const mark = store.site.mark as { ar?: string; zgh?: string } | undefined;
+  // The name of the country in Arabic and in Tifinagh, each with its Latin form beside it. The Latin form of the
+  // Arabic is the one that the configuration holds from a source; the Latin form of the Tifinagh is computed.
+  const mark = store.site.mark as { ar?: string; ar_latn?: string; zgh?: string } | undefined;
   const latin = mark?.zgh ? tifinaghToLatin(mark.zgh) : undefined;
   const stories = [...(store.byClass.get('story') ?? [])].sort(byImportance).slice(0, 6);
+  // "Teach a class" leads to the list of the stories as slides in the Stories hall. The hall has that list only when
+  // the museum has a story, so the way is printed only then: no link leads to a place that is not built.
+  const teach: [string, string, string][] = store.byClass.get('story')?.length ? [['/stories/#h-teach', t('story.teach'), t('home.way.teach.d')]] : [];
   const section = (id: string, title: string, body: Raw, cls = ''): Raw => h`<section${cls ? raw(` class="${cls}"`) : ''} aria-labelledby="h-${id}"><h2 id="h-${id}">${title}</h2>${body}</section>`;
 
   const body = h`<div class="home">
 <header class="home-head">
 <h1><span class="h-name">${country}</span> <span class="h-sub">${t('mark.sub')}</span></h1>
-${mark?.ar || mark?.zgh ? h`<p class="home-scripts">${mark.ar ? foreign(mark.ar, 'ar') : ''}${mark.zgh ? h` <bdi lang="zgh" dir="ltr">${mark.zgh}</bdi>${latin ? h` <span class="lg">${latin}</span>` : ''}` : ''}</p>` : ''}
+${mark?.ar || mark?.zgh ? h`<p class="home-scripts">${mark.ar ? h`<span class="h-form">${foreign(mark.ar, 'ar')}${mark.ar_latn ? h` <span class="lg" lang="ar-Latn">${mark.ar_latn}</span>` : ''}</span>` : ''}${
+    mark.zgh ? h` <span class="h-form"><bdi lang="zgh" dir="ltr">${mark.zgh}</bdi>${latin ? h` <span class="lg" lang="ber-Latn">${latin}</span>` : ''}</span>` : ''}</p>` : ''}
 <p class="lede">${store.site.tagline}</p>
 ${findPlace('q2')}
 </header>
@@ -57,7 +63,7 @@ ${section('ways', t('home.ways'), ways([
     ['/land/', t('home.way.place'), t('home.way.place.d')],
     ['/time/', t('home.way.time'), t('home.way.time.d', store.chapters.length)],
     ['/collection/', t('home.way.objects'), t('home.way.objects.d')],
-    ['/stories/#h-teach', t('story.teach'), t('home.way.teach.d')],
+    ...teach,
     ['/connections/', t('home.way.graph'), t('home.way.graph.d')],
     ['/surprise/', t('home.way.surprise'), t('home.way.surprise.d')],
     ['/about/data/', t('home.way.data'), t('home.way.data.d')]]), 'home-ways')}

@@ -1,6 +1,10 @@
 /* Design tokens. Two themes: Limewash (light) and Night (dark). See docs/engineering/03-design-system.md.
-   Each colour is written once as light-dark(limewash, night). The plain values before the @supports block are
-   the Limewash theme for a browser that does not know light-dark(). */
+   Every colour is a plain value, so that both themes are complete in a browser that does not know light-dark()
+   (Safari before 17.5, Chromium before 123, many television browsers). The colours of Limewash stand in the first
+   rule. The colours of Night stand twice, in the same order: once for the visitor who has chosen nothing and whose
+   device asks for a dark page, and once for the visitor who chose Night with the switch (site/scripts/theme.js sets
+   data-theme). The contrast check reads the three sets and refuses two sets of Night that differ. Both sets of
+   Night are for screens: on paper every page takes the colours of print.css. */
 :root {
   color-scheme: light dark;
   --bg: #f7f3ea;
@@ -48,31 +52,57 @@
   /* The colour of the land of the page. Without a land it is the colour of the headings. */
   --land: var(--heading);
 }
-@supports (color: light-dark(#000, #fff)) {
-  :root {
-    --bg: light-dark(#f7f3ea, #0f1420);
-    --bg-raised: light-dark(#fffdf8, #171d2c);
-    --bg-sunken: light-dark(#ece5d6, #0a0e17);
-    --text: light-dark(#1d1b18, #ece6d8);
-    --text-muted: light-dark(#5a544a, #a9a595);
-    --heading: light-dark(#14263d, #f4efe2);
-    --link: light-dark(#1a4e8a, #8fb8f0);
-    --link-hover: light-dark(#0f3566, #bdd5f7);
-    --line: light-dark(#d9cfbb, #2a3246);
-    --line-strong: light-dark(#7a705d, #6f7a94);
-    --focus: light-dark(#b0531f, #ffb454);
-    --q-north: light-dark(#1f4f9a, #7fa8ee);
-    --q-ocean: light-dark(#0f6b70, #5cc7c4);
-    --q-capitals: light-dark(#6a2f5b, #d39ac8);
-    --q-mountains: light-dark(#2c6a45, #7fc797);
-    --q-south: light-dark(#8a5a00, #e8c36a);
-    --q-east: light-dark(#a03a22, #f09a7e);
-    --ok: light-dark(#2c6a45, #7fc797);
-    --warn: light-dark(#8a5a00, #e8c36a);
+/* Night, for the visitor who has chosen nothing: the device decides. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1420;
+    --bg-raised: #171d2c;
+    --bg-sunken: #0a0e17;
+    --text: #ece6d8;
+    --text-muted: #a9a595;
+    --heading: #f4efe2;
+    --link: #8fb8f0;
+    --link-hover: #bdd5f7;
+    --line: #2a3246;
+    --line-strong: #6f7a94;
+    --focus: #ffb454;
+    --q-north: #7fa8ee;
+    --q-ocean: #5cc7c4;
+    --q-capitals: #d39ac8;
+    --q-mountains: #7fc797;
+    --q-south: #e8c36a;
+    --q-east: #f09a7e;
+    --ok: #7fc797;
+    --warn: #e8c36a;
   }
-  :root[data-theme="dark"] { color-scheme: dark; }
-  :root[data-theme="light"] { color-scheme: light; }
 }
+/* Night, for the visitor who chose it. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1420;
+    --bg-raised: #171d2c;
+    --bg-sunken: #0a0e17;
+    --text: #ece6d8;
+    --text-muted: #a9a595;
+    --heading: #f4efe2;
+    --link: #8fb8f0;
+    --link-hover: #bdd5f7;
+    --line: #2a3246;
+    --line-strong: #6f7a94;
+    --focus: #ffb454;
+    --q-north: #7fa8ee;
+    --q-ocean: #5cc7c4;
+    --q-capitals: #d39ac8;
+    --q-mountains: #7fc797;
+    --q-south: #e8c36a;
+    --q-east: #f09a7e;
+    --ok: #7fc797;
+    --warn: #e8c36a;
+  }
+}
+/* Limewash, for the visitor who chose it on a device that asks for a dark page. */
+:root[data-theme="light"] { color-scheme: light; }
 /* The six quarters. An element that names a quarter takes its colour; the name of the land always stands beside it. */
 [data-q="north"] { --land: var(--q-north); }
 [data-q="ocean"] { --land: var(--q-ocean); }
