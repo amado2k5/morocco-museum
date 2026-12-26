@@ -1,0 +1,109 @@
+// The check `coverage` (targets T3 to T5, decision D77), and the tool that keeps the figures of schema/gaps.json.
+//
+//   npm run coverage      measures the museum, writes derived/coverage.json, and writes `has` and `floor` again in the
+//                         rows `texts` and `chapters` of schema/gaps.json. No person and no agent writes these fields.
+//
+// A text that exists meets the floor of its kind, or a row says why not. A chapter may stay under its floor of records
+// with an account only with a row; without one it is no fault, because the museum is being filled: it is a point of
+// the launch check (tools/check/launch.ts), as the shares of target T4 are.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { accountFloor, COVERAGE_FILE, coverageOf, under, type ChapterGap, type Coverage, type Measure, type TextGap, type WrittenGaps } from '../../site/lib/coverage.ts';
+import { load } from '../../site/lib/store.ts';
+import { ROOT, type Check, type Problem } from './lib.ts';
+
+const FILE = 'schema/gaps.json';
+/** A row names this many places, or more, where the writer looked for more. */
+export const SEARCHED = 3;
+type Chapters = { id: string; n: number; deep?: boolean }[];
+const same = (a: Partial<Measure> | undefined, b: Measure): boolean => a?.words === b.words && a?.citations === b.citations && a?.sources === b.sources;
+const TOOL = 'run `npm run coverage`, which writes it';
+
+/** The faults of the reason and of the places that were searched. */
+function whyFaults(row: { reason?: unknown; searched?: unknown }): string[] {
+  const out: string[] = [];
+  const reason = typeof row.reason === 'string' ? row.reason.trim() : '';
+  if (reason.split(/\s+/).length < 5 || !/[.!?]$/.test(reason)) out.push('"reason" is a sentence that says why there is no more');
+  const places = Array.isArray(row.searched) ? new Set(row.searched.filter((x): x is string => typeof x === 'string' && x.trim() !== '').map((x) => x.trim())) : new Set();
+  if (places.size < SEARCHED) out.push(`"searched" names ${places.size} place(s) where more was looked for; it names ${SEARCHED} or more`);
+  return out;
+}
+
+/** The faults of the texts and of the rows. Pure, for the test. */
+export function coverageProblems(coverage: Pick<Coverage, 'texts' | 'chapters'>, gaps: WrittenGaps, chapters: Chapters): Problem[] {
+  const out: Problem[] = [];
+  const say = (file: string, message: string) => { out.push({ file, message }); };
+  const rows = new Map<string, TextGap>();
+  for (const r of gaps.texts ?? []) {
+    if (rows.has(r.id)) say(FILE, `texts: two rows for ${r.id}`);
+    rows.set(r.id, r);
+    for (const m of whyFaults(r)) say(FILE, `texts, ${r.id}: ${m}`);
+  }
+  for (const x of coverage.texts) {
+    const lacks = under(x.kind, x);
+    const row = rows.get(x.id);
+    rows.delete(x.id);
+    if (lacks.length && !row) say(`content/en/${x.id}.md`, `the text is under the floor of its kind (${x.kind}): ${lacks.join(', ')}. Write more from the sources, or give it a row in "texts" of ${FILE} with the reason`);
+    if (!row) continue;
+    if (!lacks.length) say(FILE, `texts, ${x.id}: the text meets the floor of its kind now; take the row out`);
+    else if (!same(row.has, x)) say(FILE, `texts, ${x.id}: "has" is not what the text has (${x.words} words, ${x.citations} citations, ${x.sources} sources); ${TOOL}`);
+  }
+  for (const id of rows.keys()) say(FILE, `texts, ${id}: there is no such text`);
+  const seen = new Set<string>();
+  for (const r of gaps.chapters ?? []) {
+    const at = `chapters, ${r.chapter}`;
+    if (seen.has(r.chapter)) say(FILE, `${at}: two rows`);
+    seen.add(r.chapter);
+    if (!chapters.some((c) => c.id === r.chapter)) { say(FILE, `${at}: there is no such chapter`); continue; }
+    for (const m of whyFaults(r)) say(FILE, `${at}: ${m}`);
+    const has = coverage.chapters[r.chapter]?.accounts ?? 0;
+    const floor = accountFloor(chapters, r.chapter);
+    if (has >= floor) say(FILE, `${at}: the chapter has ${has} records with an account and its floor is ${floor}; take the row out`);
+    else if (r.has !== has || r.floor !== floor) say(FILE, `${at}: "has" is ${has} and "floor" is ${floor}; ${TOOL}`);
+  }
+  return out;
+}
+
+/** The rows with the figures of today. The reason, the places and every other row stay as they are. */
+export function rewritten<T extends WrittenGaps>(gaps: T, coverage: Pick<Coverage, 'texts' | 'chapters'>, chapters: Chapters): T {
+  const text = new Map(coverage.texts.map((x) => [x.id, x]));
+  return {
+    ...gaps,
+    ...(gaps.texts ? { texts: gaps.texts.map((r) => { const x = text.get(r.id); return x ? { ...r, has: { words: x.words, citations: x.citations, sources: x.sources } } : r; }) } : {}),
+    ...(gaps.chapters ? { chapters: gaps.chapters.map((r): ChapterGap => (chapters.some((c) => c.id === r.chapter)
+      ? { ...r, floor: accountFloor(chapters, r.chapter), has: coverage.chapters[r.chapter]?.accounts ?? 0 } : r)) } : {}),
+  };
+}
+
+const oneLine = (v: unknown): string => {
+  if (Array.isArray(v)) return `[${v.map(oneLine).join(', ')}]`;
+  if (typeof v === 'object' && v !== null) return `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${oneLine(x)}`).join(', ')} }`;
+  return JSON.stringify(v);
+};
+/** The file in its own form: one row on one line, so that a change of a row is a change of a line. */
+export function gapsText(gaps: object): string {
+  return `{\n${Object.entries(gaps).map(([k, v]) => `  ${JSON.stringify(k)}: ${Array.isArray(v) && v.length ? `[\n${v.map((r) => `    ${oneLine(r)}`).join(',\n')}\n  ]` : oneLine(v)}`).join(',\n')}\n}\n`;
+}
+
+export const coverageCheck: Check = {
+  name: 'coverage',
+  about: 'every text meets the floor of its kind, or a row of schema/gaps.json says why not, with the figures of the tool (T3 to T5)',
+  run(): Problem[] {
+    const store = load();
+    const coverage = coverageOf(store);
+    coverageCheck.note = `${coverage.texts.length} texts measured`;
+    return coverageProblems(coverage, JSON.parse(readFileSync(join(ROOT, FILE), 'utf8')) as WrittenGaps, store.chapters);
+  },
+};
+
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
+  const store = load();
+  const coverage = coverageOf(store);
+  mkdirSync(join(ROOT, 'derived'), { recursive: true });
+  writeFileSync(join(ROOT, 'derived', COVERAGE_FILE), JSON.stringify(coverage, null, 1) + '\n');
+  const before = readFileSync(join(ROOT, FILE), 'utf8');
+  const after = gapsText(rewritten(JSON.parse(before) as WrittenGaps, coverage, store.chapters));
+  if (after !== before) writeFileSync(join(ROOT, FILE), after);
+  console.log(`derived/${COVERAGE_FILE}: ${coverage.texts.length} texts; ${FILE}: ${after === before ? 'the figures are those of today' : 'the figures are written again'}`);
+}

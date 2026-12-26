@@ -2,9 +2,11 @@
 //
 //   node site/build.ts [--out <folder>] [--only <class>[,<class>]] [--limit <n>]
 //   node site/build.ts --sample 30   every page family, 30 records of each class (to look at the design quickly)
+//   node site/build.ts --derived <folder>   where coverage.json and claims.json go (a whole build of dist/ writes them
+//                                    to derived/; another build writes them only with this)
 //   node site/build.ts --assets      writes only the styles, scripts and static files on top of the last build
 //                                    (for work on the design; the manifest is not written)
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { Out } from './lib/out.ts';
@@ -24,6 +26,8 @@ import { axisPages } from './templates/axes.ts';
 import { calendarPages, surprises } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
+import { CLAIMS_FILE, claimsFile } from './lib/claims.ts';
+import { COVERAGE_FILE, coverageOf } from './lib/coverage.ts';
 import { firstNames, guideFile, guides } from './lib/guides.ts';
 import { emitIds, emitSearch, nameGroups } from './lib/search.ts';
 import { emitTexts } from './lib/texts.ts';
@@ -177,6 +181,17 @@ if (!only) {
 const pages = [...out.files.keys()].filter((f) => f.endsWith('/index.html') || f === 'index.html').length;
 emitMeta(store, out, { counts, timings, pages });
 lap('sitemaps and manifest');
+
+// What the museum has and what its pages say of it (decision D77). A build of a part, or into another folder, leaves
+// the two files of the whole build as they are, unless it is told where to write its own.
+const whole = !only && sample === Infinity && limit === Infinity;
+const derivedDir = arg('--derived') ?? (whole && !arg('--out') ? join(ROOT, 'derived') : undefined);
+if (derivedDir) {
+  mkdirSync(derivedDir, { recursive: true });
+  writeFileSync(join(derivedDir, COVERAGE_FILE), JSON.stringify(coverageOf(store), null, 1) + '\n');
+  writeFileSync(join(derivedDir, CLAIMS_FILE), JSON.stringify(claimsFile(store), null, 1) + '\n');
+}
+lap('coverage and claims');
 
 const total = timings.reduce((n, [, ms]) => n + ms, 0);
 console.log(timings.map(([k, ms]) => `${String(ms).padStart(7)} ms  ${k}`).join('\n'));

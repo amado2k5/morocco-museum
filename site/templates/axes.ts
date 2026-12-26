@@ -18,6 +18,8 @@ import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
 import { territoryNote } from './territory.ts';
+import { claims } from '../lib/claims.ts';
+import { sparse } from '../lib/coverage.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 /** A capital at the start of a line. "c." before a year stays small. */
@@ -102,7 +104,7 @@ export function turnsStrip(store: Store, opts: { land?: string } = {}): Raw {
   const rest = store.chapters.filter((c) => !c.deep);
   return h`<div class="turns">${deep.length ? h`<section class="turns-deep" aria-labelledby="h-deep"><h3 id="h-deep">${t('turns.deep')}</h3><p class="tally-note">${t('turns.deep.note')}</p><ol>${deep.map(item)}</ol></section>` : ''}
 <section class="turns-line" aria-labelledby="h-line"><h3 id="h-line">${t('turns.line')}</h3><ol start="${rest[0]?.n ?? 1}">${rest.map(item)}</ol></section>
-${drawnCount < store.chapters.length ? h`<p class="turns-progress">${t('turns.progress', drawnCount, store.chapters.length)}</p>` : ''}
+${drawnCount < store.chapters.length ? h`<p class="turns-progress">${claims(store, 'turns.progress', 'n:turns-drawn', 'n:chapters')}</p>` : ''}
 <p class="turns-key">${raw(t('turns.key'))}</p></div>`;
 }
 
@@ -169,7 +171,7 @@ export function axisPages(store: Store, out: Out): number {
     const jump: [string, string, number?][] = [['h-turn', turnTitle(c)], ...(story ? [['h-account', t('chapter.story')] as [string, string]] : []), ['h-along', t('chapter.lands.short')], ...secs.here];
     const body = h`<article class="rec rec-period">${crumbs([['/time/', t('nav.time')]])}
 <header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">${t(c.deep ? 'chapter.of.deep' : 'chapter.of', c.n, chapters.length)}</p><h1>${c.label}</h1>
-<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
+<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p>${sparse(c.id) ? h`<p class="tally-note sparse">${t('chapter.sparse')}</p>` : ''}</div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
 ${jumpNav(jump)}</header>
 ${turn}
 <div class="rec-cols">${story ? h`<div class="rec-story">${careNotice(rec)}${story}</div>` : ''}
