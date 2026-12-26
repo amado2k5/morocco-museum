@@ -514,6 +514,8 @@ missing file, so a green plan does not prove that a real run will pass: read its
    (`publish-tiles.mjs --require-complete`). The media check also fails while the bucket holds a file that the records
    withhold; it deletes nothing. Neither is ever skipped: no step of a deploy depends on whether a file
    exists;
+   Then both Workers are bundled with `wrangler deploy --dry-run`, without a secret, so that a mistake in one of them
+   stops the run before the first file is published;
 6. the publisher. **A plan-only run ends here**: every later step has `if: ${{ !inputs.plan_only }}`, and no step up
    to this one holds the API token. In a plan-only run, steps 2, 4 and 5 report what they find and the run goes on
    to the plan (`continue-on-error`);
