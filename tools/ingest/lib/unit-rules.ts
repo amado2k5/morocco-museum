@@ -2,7 +2,8 @@
 // urban, what a place is called, which name and which point it takes. They stand apart from the tool, so that a test
 // can give them a case that the data of today does not show (tests/unit-rules.test.ts; the fresh review of Set 4,
 // finding 12). See docs/engineering/05-ingest.md, section 7.
-import { foldArabic, foldLatin, looseness, sameName, type Douar, type Unit } from './census.ts';
+import { agreesWith, foldArabic, foldLatin, looseness, sameName, type Douar, type Unit } from './census.ts';
+import { placeLabel } from './place-label.ts';
 import { isIrcam } from './tifinagh.ts';
 import { val, type WdEntity } from './wd.ts';
 
@@ -117,4 +118,22 @@ export function giveUpTifinagh(list: Spelled[]): string[] {
     const keep = new Set(exact.map(nameKey)).size === 1 ? nameKey(exact[0]!) : undefined;
     return g.filter((x) => nameKey(x) !== keep).map((x) => x.id);
   }).sort();
+}
+
+/** Words that say what a unit is, or where it lies. No label of a unit below the province carries one. */
+const KIND_WORD = /(^|\s)(rural commune|urban commune|commune|municipality|arrondissement|province|prefecture|préfecture|region|région)(?=\s|$)/i;
+export const carriesUnitWord = (label: string): boolean => KIND_WORD.test(label) || /[,()]/.test(label);
+/**
+ * The label of a commune or an arrondissement. The English label of its entity, without the words of the source that
+ * say what or where the unit is ("Al-Gharbiyyah Commune", "Imlil, Tadla-Azilal"), when it agrees with the French or
+ * the Arabic name of the census; else the French name of the census. The two witnesses of a join prove the entity and
+ * not its label: the source calls the commune Bni Chiker "Tangier". `byHand` is a label of schema/record-fixes.json.
+ */
+export function unitLabel(en: string | undefined, u: Pick<Unit, 'fr' | 'ar'>, byHand?: string): { label: string; rule: 'by hand' | 'the source' | 'the source, without its words for the unit' | 'the census' } {
+  if (byHand !== undefined) return { label: byHand, rule: 'by hand' };
+  if (!en || !/\p{Script=Latin}/u.test(en)) return { label: u.fr, rule: 'the census' };
+  const cleaned = placeLabel(en.replace(/,\s.*$/u, '').replace(/ \([^()]*\)$/, '').replace(/ (?:Province|Préfecture|Prefecture) (?:de |d'|du ).+$/, '')
+    .replace(/ (?:(?:rural|urban) )?(?:commune|municipality|arrondissement)$/i, ''), []).label.trim();
+  if (!cleaned || carriesUnitWord(cleaned) || !agreesWith(cleaned, u)) return { label: u.fr, rule: 'the census' };
+  return { label: cleaned, rule: cleaned === en ? 'the source' : 'the source, without its words for the unit' };
 }

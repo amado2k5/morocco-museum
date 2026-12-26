@@ -136,6 +136,19 @@ test('a Tifinagh name begins with no word for a kind of unit, and says its langu
   assert.match(nameProblems(named('place/abadou', 'أبادو', 'Abadou', 'ⴰⴱⴰⴷⵓ', 'ber'))[0]!, /has the language "ber"/);
 });
 
+test('a label that is the name of another place, or carries a word for a unit, is a problem', () => {
+  const commune = (label: string, ar: string, fr: string, q = 'Q0'): Rec => ({ ...named('place/x', ar, fr, 'ⴰ', 'zgh', q), label, names: [{ t: ar, lang: 'ar', tr: fr, s: 0 }] });
+  assert.match(nameProblems(commune('Tangier', 'بني شيكر', 'Bni Chiker'))[0]!, /the label "Tangier" agrees with no name of the list/);
+  assert.match(nameProblems(commune('Chbaika', 'بن خليل', 'Ben Khlil'))[0]!, /agrees with no name/);
+  assert.match(nameProblems(commune('Al-Gharbiyyah Commune', 'الغربية', 'Lgharbia'))[0]!, /carries a word/);
+  assert.match(nameProblems(commune('Imlil, Tadla-Azilal', 'امليل', 'Imlil'))[0]!, /carries a word/);
+  assert.deepEqual(nameProblems(commune('Marrakech', 'مراكش', 'Marrakech')), []);
+  const hand = { tifinagh: new Map(), labels: new Map([['Q1004716', 'Ras Kebdana']]) };
+  assert.deepEqual(placeNameProblems([commune('Ras Kebdana', 'رأس الماء', 'Ras-El-Ma', 'Q1004716')], hand), []);
+  // The row allows one label, and no other.
+  assert.equal(placeNameProblems([commune('Tangier', 'رأس الماء', 'Ras-El-Ma', 'Q1004716')], hand).length, 1);
+});
+
 test('every Tifinagh name of the museum agrees with the name of its place', waitForSource('place', 'census-units'), () => {
   assert.deepEqual(placeNameProblems(places, byHand()), []);
   // The names of other places that the review found.
