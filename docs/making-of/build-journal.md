@@ -258,6 +258,12 @@ a picture wait again. Decision D63; lesson `a-robots-file-can-name-the-agent`.
 
 **Measures** (at the end of the set, in the working copy on the internal disk). The build writes 1,980 pages (4,373 files) from 1,121 records. All 35 checks pass. The browser check found no problem on 56 pages at 14 sizes. The whole suite has 1,419 tests: 1,400 pass and 19 wait for records or files that a later set brings; none fails. The type check passes. The proof of the path holds in its 9 steps. The launch check lists 74 points that stand between the museum and its launch; it is not a failure of this set, it is the list of the work ahead.
 
+**Two repairs of the sister museum, looked for here.** On 26 December the founder sent six lessons from Egypt. The
+repair against old files at the edge was here already, from the first day of the fork. Its smoke test had one blind
+spot, in both museums: a script outside the folder `assets/` was never compared. The second repair was missing: a
+visitor who came to the search field with the keyboard saw a ring with three sides, because the button lay over the
+fourth. The ring is whole now, and the browser check looks at it in a picture. Decision D76.
+
 ## Set 4 · Every unit of the census of 2024, from its list (26 December 2026)
 
 **What this set is.** The thin slice had the places of one land. This set gives a page to every region, province,
