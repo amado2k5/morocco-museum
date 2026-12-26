@@ -142,8 +142,7 @@ The rules of this order alone:
     **`period/morocco-today` has an account from phase A, and it is short.** Its row in `schema/gaps.json` (`texts`) says why. You write the
     chapter out from the 107 files that order 00, rule 14, brings, and take the row away when the floor is met. The list of the files is
     `/Volumes/LaCie/morocco-museum-raw/documents/official/morocco-since-1999/REPORT.md`. Rules for them:
-    - **Scans.** Most issues of the Bulletin officiel are scans without a text layer: they cannot be cited until the ground work has read
-      them. You read nothing by OCR. A missing reading is one line to `ground-work`.
+    - **Scans.** Most issues of the Bulletin officiel are scans without a text layer. The ground work read 17 of them on 26 December 2026 (852 pages: the Constitution of 2011, the Family Code in Arabic and French, Bulletin officiel 6340, 6440 and 6354, the three organic laws in French and five documents of the United Nations): `/Volumes/LaCie/morocco-museum-raw/ocr/<folder>__<file>/pages.json` and `book.txt`. It is machine reading: compare a quotation with the picture of the page before you use it. The page number there is the page of the PDF, not the printed one: say which you cite. Bulletin officiel 6380 (the organic laws in Arabic) keeps its own text layer and was not read again: look at its Arabic before you cite it. The report of the CNDH on Amazigh for 2021 was not read (Tifinagh). A scan not yet read cannot be cited; you read nothing by OCR. A missing reading is one line to `ground-work`.
     - **The Family Code** is cited as the text of 2004: later amendments are not in it. The two issues to cite are no. 5184 (Arabic) and
       no. 5358 (the official French translation); both are scans. The English translation on the drive is unofficial and is never cited.
     - **HCP.** Its documents are read-only: cited, not copied. Its figures are used with credit to HCP.

@@ -971,3 +971,27 @@ search engines. Asked which host, the founder chose a production preview. So:
 Set aside: an input `preview` on `deploy.yml` (one file, but the open and the closed deploy would differ by a
 condition that no test can read as a whole); `wrangler deploy --var` (the value would stand nowhere); a banner on
 every page (it changes every page, and every page would be uploaded again to take it away).
+
+**D79 · The founder's three decisions of 26 December 2026 on the safety check, and what follows from them.**
+
+Asked in the conversation, answered by the founder in his own words, on 26 December 2026.
+
+1. *The list stays public* ("Keep it public"). `tools/safety/blocked.ts` and its test stay in this repository, as in the
+   shared engine. The check reads every tracked text file and exempts those two exact paths and nothing else. A failure
+   prints the number of an entry and never a name.
+2. *The history is rewritten* ("Rewrite history"). Rows of the museum's own files once named six entities that the hard
+   block excludes. The rows are gone from `main`; the rewrite takes them out of every earlier commit of every branch and
+   of the tag `media-packs`, keeps for each id the row that says "hard block" and nothing else, and force-pushes. Every
+   commit hash changes. What GitHub still holds under `refs/pull/*` can be removed only by GitHub Support, at the
+   founder's request. A hash named in a document written before the rewrite is the old one.
+3. *One book is allowed* ("allow the book"). One scholarly title in the library's lists only looks like a match. It is an
+   exact exception: the full string as the lists give it, with who decided and when. The same words in any other string
+   are refused. No document, message or commit of this museum writes those words; it is "the look-alike title".
+
+What follows for phase B: a new exception is the founder's decision and no agent's; a hit of the check is repaired by
+taking the text out, never by an exemption; a source that names a listed organisation on some pages (six reports of
+the United Nations among the files for "Morocco today" do) is cited only from its other pages, and those pages are
+never quoted.
+
+Set aside: moving the list to a private place (the engine keeps it public, and a check that CI cannot read is no
+check); leaving the history as it was (the names would stay one click away in a public repository).

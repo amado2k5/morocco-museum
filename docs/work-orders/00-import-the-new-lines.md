@@ -138,8 +138,7 @@ files that the last plan saw. The table by source is
     - 94 lines are `read-only`. 13 lines have the class `official`, with a sentence on Law 2-00, article 8. The reader finds no open licence
       in that sentence and gives `unknown`. It is no statement that you may sign. On the shelf an official text is `official-cite`
       (work order 08, rule 14): cited by page, not copied.
-    - Most issues of the Bulletin officiel are scans without a text layer. They cannot be cited until the ground work has read
-      them. You read nothing by OCR.
+    - Most issues of the Bulletin officiel are scans without a text layer. The ground work read 17 of them on 26 December 2026 (852 pages: the Constitution of 2011, the Family Code in Arabic and French, Bulletin officiel 6340, 6440 and 6354, the three organic laws in French and five documents of the United Nations): `/Volumes/LaCie/morocco-museum-raw/ocr/<folder>__<file>/pages.json` and `book.txt`. It is machine reading: compare a quotation with the picture of the page before you use it. The page number there is the page of the PDF, not the printed one: say which you cite. Bulletin officiel 6380 (the organic laws in Arabic) keeps its own text layer and was not read again: look at its Arabic before you cite it. The report of the CNDH on Amazigh for 2021 was not read (Tifinagh). A scan not yet read cannot be cited; you read nothing by OCR.
 
 ## 6. Steps
 
