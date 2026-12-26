@@ -67,6 +67,8 @@ export type TileOpts = {
   /** The text that stands for the drawing. */
   label: string;
   cls?: string;
+  /** True when words beside the drawing say all that it shows: then the drawing is hidden from a screen reader. */
+  decor?: boolean;
 };
 
 /**
@@ -89,7 +91,8 @@ export function tileMap(store: Store, o: TileOpts): Raw {
     parts.push('</g>');
   }
   const w = COLS * STEP + GAP, ht = ROWS * STEP + GAP;
-  return h`<svg class="tm${o.cls ? ' ' + o.cls : ''}" viewBox="0 0 ${w} ${ht}" width="${w}" height="${ht}" role="img" aria-label="${o.label}">${raw(parts.join(''))}</svg>`;
+  const name = o.decor ? raw(' aria-hidden="true"') : h` role="img" aria-label="${o.label}"`;
+  return h`<svg class="tm${o.cls ? ' ' + o.cls : ''}" viewBox="0 0 ${w} ${ht}" width="${w}" height="${ht}"${name}>${raw(parts.join(''))}</svg>`;
 }
 
 /** What the tile map of a chapter shows, and the same in words. */
@@ -98,7 +101,8 @@ export function turnTiles(store: Store, chapterId: string): { opts: TileOpts; dr
   const c = store.chapters.find((x) => x.id === chapterId)!;
   const names = (ids: Iterable<string>) => [...ids].map((id) => store.lands.find((l) => l.id === id)?.short ?? id).join(', ');
   const lands = (list: TurnMark[] | undefined) => new Set((list ?? []).map((m) => landOf(store, m)).filter((x): x is string => Boolean(x)));
-  if (!turn) return { drawn: false, opts: { label: `${c.label}: the fourteen lands. The museum has not yet drawn the Turn of this chapter.` } };
+  // A map that is not drawn has dashed squares: an empty map of whole squares would say "it held no land".
+  if (!turn) return { drawn: false, opts: { cls: 'tm-none', label: `${c.label}: the fourteen lands. The museum has not yet drawn the Turn of this chapter.` } };
   if (turn.sites) {
     const on = lands(turn.sites);
     return { drawn: true, opts: { on, label: `${c.label}. Traces are known in: ${names(on)}.` } };

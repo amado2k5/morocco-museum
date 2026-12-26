@@ -19,12 +19,12 @@ The museum tells the history of Morocco in {{n:chapters}} chapters. Every chapte
 
 Everything in the history of Morocco has a place and a time. So every page has a line named "Where and when".
 
-- **Where** is the land. The museum reads the country as {{n:lands}} lands, from the Strait to the Sahara. The lands stand in quarters: the northern shore, the ocean shore, the plains of the capitals, the mountains, the south and the east.
+- **Where** is the land. The museum divides its map into {{n:lands}} lands, from the Strait to the Sahara. The lands stand in quarters: the northern shore, the ocean shore, the plains of the capitals, the mountains, the south and the east.
 - **When** is the chapter: one of the {{n:chapters}} chapters.
 
 The line keeps what it knows. When you choose another chapter on the page of a land, the museum shows that land in that chapter.
 
-The lands are the museum's own division of the country, made for reading its history. They are not administrative units, and their edges are not borders. The museum draws the lands as a tile map: one square for each land, set roughly where the land lies. The tile map draws no coast and no boundary.
+The lands are the museum's own way to divide the ground that this history covers. They are made for reading history. They are not administrative units, and their edges are not borders. To put a place in a land says where its story happened. It does not say which state the place belongs to. The museum draws the lands as a tile map: one square for each land, set roughly where the land lies. The tile map draws no coast and no boundary.
 
 ## Doors and halls
 

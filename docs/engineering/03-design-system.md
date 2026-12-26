@@ -24,7 +24,9 @@ plaster, and any picture that the museum does not hold with a licence.
 
 ## 2. Colour tokens
 
-Each colour is written once as `light-dark(limewash, night)`.
+Each colour is a plain value in each theme, so the theme switch works in a browser without `light-dark()`
+(decision D13). `site/styles/tokens.css` holds the set of Limewash once and the set of Night twice (by the device,
+by the switch); the check `contrast` keeps the two sets of Night the same.
 
 | Token | Limewash | Night | Use |
 |---|---|---|---|

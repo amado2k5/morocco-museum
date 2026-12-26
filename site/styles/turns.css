@@ -3,6 +3,8 @@
 .tm { display: block; width: 100%; height: auto; max-width: 7.2rem; overflow: visible; }
 .tm rect { fill: none; stroke: var(--line-strong); stroke-width: 1; }
 .tm rect.on { fill: var(--land); stroke: var(--land); }
+/* A map that the museum has not drawn yet: dashed squares, so that it is not read as "held no land". */
+.tm-none rect { stroke-dasharray: 3 2.5; }
 .tm .half { fill: var(--land); }
 /* The seat and the rise are drawn over a filled square in the colour of the page, and over an empty one in the colour of the land. */
 .tm .seat { fill: var(--bg); stroke: var(--bg); }
@@ -23,6 +25,8 @@
 .turns .tt { font-size: var(--t--1); line-height: 1.25; color: var(--link); text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: .15em; overflow-wrap: break-word; hyphens: auto; }
 .turns a:hover .tt { color: var(--link-hover); }
 .turns .ty { font: 400 .78rem/1.3 var(--sans); color: var(--text-muted); }
+.turns .tu { display: block; font: 400 .78rem/1.3 var(--sans); font-style: italic; color: var(--text-muted); }
+.turns-progress { max-width: 52rem; font: 400 var(--t--1)/1.6 var(--sans); color: var(--text); }
 .turns-key { max-width: 52rem; font: 400 var(--t--1)/1.6 var(--sans); color: var(--text-muted); }
 .key { display: inline-block; width: .8em; height: .8em; margin-inline: .5em .1em; vertical-align: -.05em; border: 1px solid var(--line-strong); }
 .key-on { background: var(--heading); border-color: var(--heading); }

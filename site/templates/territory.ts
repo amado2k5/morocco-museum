@@ -2,8 +2,9 @@
 // land from the Oued Noun to the Oued Eddahab). The first paragraph is the museum's own rule and needs no source:
 // the history in full, the positions side by side, no verdict, and no boundary line without its source and date.
 // The second part is a sourced text, content/en/note/western-sahara.md, with the record of the United Nations and
-// the positions of Morocco and of the Polisario Front, each with its holder, its date and its source. The check
-// `territory` holds that no such page is published without the note.
+// the positions of Morocco and of the Polisario Front, each with its holder, its date and its source. While that
+// text is not written, the notice says so in words, and the launch check (tools/check/launch.ts) stops a deploy to
+// the public host. The built-site check `territory` holds that no page with the flag is built without the note.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
@@ -34,5 +35,5 @@ export function territoryNote(store: Store, notes: Notes): Raw {
   }
   const story = store.byId.get(PERSPECTIVES);
   return h`<aside class="notice territory" aria-labelledby="h-territory"><h2 id="h-territory">${t('territory.title')}</h2>
-<p>${t('territory.rule')}</p>${sourced}${story ? h`<p><a href="${story.url}">${t('territory.more')}</a></p>` : raw('')}</aside>`;
+<p>${t('territory.rule')}</p>${sourced || h`<p>${t('territory.pending')}</p>`}${story ? h`<p><a href="${story.url}">${t('territory.more')}</a></p>` : raw('')}</aside>`;
 }

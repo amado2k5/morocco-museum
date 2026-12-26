@@ -90,23 +90,32 @@ export function landName(l: Land): Raw {
 /** The chapters as a procession of tile maps: the Turns. Deep time stands apart, with its own words. */
 export function turnsStrip(store: Store, opts: { land?: string } = {}): Raw {
   const item = (c: Store['chapters'][number]) => {
-    const { opts: tiles } = turnTiles(store, c.id);
+    const { opts: tiles, drawn } = turnTiles(store, c.id);
     const href = opts.land ? `/at/${slugOf(opts.land)}/${slugOf(c.id)}/` : `/${c.id}/`;
-    return h`<li><a href="${href}">${tileMap(store, tiles)}<span class="tn">${c.n}</span> <span class="tt">${c.label}</span> <span class="ty">${cap(chapterYears(c))}</span></a></li>`;
+    // A map that is not drawn is no picture of anything: the words under it say so, and a screen reader hears only them.
+    return h`<li><a href="${href}">${tileMap(store, drawn ? tiles : { ...tiles, decor: true })}<span class="tn">${c.n}</span> <span class="tt">${c.label}</span> <span class="ty">${cap(chapterYears(c))}</span>${
+      drawn ? '' : h` <span class="tu">${t('turns.undrawn')}</span>`}</a></li>`;
   };
+  const drawnCount = store.chapters.filter((c) => turnTiles(store, c.id).drawn).length;
   const deep = store.chapters.filter((c) => c.deep);
   const rest = store.chapters.filter((c) => !c.deep);
   return h`<div class="turns">${deep.length ? h`<section class="turns-deep" aria-labelledby="h-deep"><h3 id="h-deep">${t('turns.deep')}</h3><p class="tally-note">${t('turns.deep.note')}</p><ol>${deep.map(item)}</ol></section>` : ''}
 <section class="turns-line" aria-labelledby="h-line"><h3 id="h-line">${t('turns.line')}</h3><ol start="${rest[0]?.n ?? 1}">${rest.map(item)}</ol></section>
+${drawnCount < store.chapters.length ? h`<p class="turns-progress">${t('turns.progress', drawnCount, store.chapters.length)}</p>` : ''}
 <p class="turns-key">${raw(t('turns.key'))}</p></div>`;
 }
+
+/** The heading of the Turn of a chapter: who held which land, or, in deep time, where traces are known. */
+const turnTitle = (c: { deep?: boolean }): string => t(c.deep ? 'turn.title.deep' : 'turn.title');
 
 /** The Turn of one chapter in words, each statement with its source. */
 function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): Raw {
   const turn = turns().get(c.id);
   const { opts, drawn } = turnTiles(store, c.id);
-  const map = tileMap(store, { ...opts, cls: 'tm-big' });
-  if (!turn || !drawn) return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${t('turn.title')}</h2><div class="turn-cols">${map}<p>${t('turn.none')}</p></div></section>`;
+  const map = tileMap(store, { ...opts, cls: `tm-big${opts.cls ? ' ' + opts.cls : ''}`, decor: !drawn });
+  // Deep time has no powers: its map shows where traces are known.
+  const title = turnTitle(c);
+  if (!turn || !drawn) return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${title}</h2><div class="turn-cols">${map}<p>${t('turn.none')}</p></div></section>`;
   const name = (m: TurnMark): Raw | string => {
     const place = m.place ? store.byId.get(m.place) : undefined;
     const land = store.lands.find((l) => l.id === (m.land ?? place?.land));
@@ -115,7 +124,7 @@ function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): 
   };
   const row = (key: string, list: TurnMark[] | undefined) => (list?.length ? h`<div><dt>${t(`turn.${key}`)}</dt><dd><ul class="plain">${list.map((m) => h`<li>${name(m)}</li>`)}</ul></dd></div>` : '');
   const who = (turn.who ?? []).map((id) => store.byId.get(id)).filter((x): x is R => Boolean(x));
-  return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${t('turn.title')}</h2><div class="turn-cols">${map}<dl class="facts">${
+  return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${title}</h2><div class="turn-cols">${map}<dl class="facts">${
     who.length ? h`<div><dt>${t('turn.who')}</dt><dd>${who.map((x, i) => h`${i ? ', ' : ''}${link(x)}`)}</dd></div>` : ''}${
     row('sites', turn.sites)}${row('rose', turn.rose)}${row('sat', turn.sat)}${row('reached', turn.reached)}${row('partly', turn.partly)}${
     turn.beyond?.length ? h`<div><dt>${t('turn.beyond')}</dt><dd>${turn.beyond.map((b, i) => h`${i ? ' ' : ''}${b.text}${notes.mark(b.s)}`)}</dd></div>` : ''}</dl></div>
@@ -156,7 +165,7 @@ export function axisPages(store: Store, out: Out): number {
     const prev = chapters[i - 1];
     const next = chapters[i + 1];
     const pic = openingFigure(store, openings().chapters[slug]);
-    const jump: [string, string, number?][] = [['h-turn', t('turn.title')], ...(story ? [['h-account', t('chapter.story')] as [string, string]] : []), ['h-along', t('chapter.lands.short')], ...secs.here];
+    const jump: [string, string, number?][] = [['h-turn', turnTitle(c)], ...(story ? [['h-account', t('chapter.story')] as [string, string]] : []), ['h-along', t('chapter.lands.short')], ...secs.here];
     const body = h`<article class="rec rec-period">${crumbs([['/time/', t('nav.time')]])}
 <header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">${t(c.deep ? 'chapter.of.deep' : 'chapter.of', c.n, chapters.length)}</p><h1>${c.label}</h1>
 <p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}

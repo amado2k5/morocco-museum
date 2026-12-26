@@ -24,6 +24,8 @@ crons = ["53 4 * * *"]
 [vars]
 MUSEUM = "morocco-museum"
 ENVIRONMENT = "uat"
+# The id of this museum's AuraDB instance. See wrangler.production.toml: the same id, for the same one instance.
+GRAPH_INSTANCE = "e2acaa1c"
 ALLOWED_ORIGINS = "https://morocco.islam.museum,https://uat-morocco.islam.museum,localhost"
 CACHE_SECONDS = "300"
 

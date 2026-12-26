@@ -2,6 +2,7 @@
 import { h, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byName, type R, type Store } from '../lib/store.ts';
+import { t } from '../lib/strings.ts';
 import { cards, crumbs, pager, PER_PAGE } from './parts.ts';
 import { page } from './shell.ts';
 
@@ -28,6 +29,12 @@ export type ListOpts = {
   top?: Raw;
 };
 
+/**
+ * What a list page says when the museum has nothing for it yet: one plain sentence. Such a page prints no count
+ * (a bare "0" says nothing to a reader), no list and no landmark with nothing in it.
+ */
+export const emptyList = (): Raw => h`<p class="list-none">${t('door.empty')}</p>`;
+
 /** Writes the pages of one list. Returns the number of pages written. */
 export function listPages(store: Store, out: Out, o: ListOpts): number {
   const pages = Math.max(1, Math.ceil(o.items.length / PER_PAGE));
@@ -35,10 +42,10 @@ export function listPages(store: Store, out: Out, o: ListOpts): number {
     const slice = o.items.slice((p - 1) * PER_PAGE, p * PER_PAGE);
     const url = p === 1 ? o.base : `${o.base}${p}/`;
     const body = h`<div class="list-page">${crumbs(o.crumbs)}
-<header class="list-head"><h1>${o.title}</h1><p class="list-count">${num(o.items.length)}${pages > 1 ? h` · ${`page ${p} of ${pages}`}` : ''}</p>${
+<header class="list-head"><h1>${o.title}</h1>${o.items.length ? h`<p class="list-count">${num(o.items.length)}${pages > 1 ? h` · ${`page ${p} of ${pages}`}` : ''}</p>` : ''}${
       p === 1 && o.intro ? h`<p class="lede">${o.intro}</p>` : ''}</header>
 ${p === 1 && o.top ? o.top : ''}
-${slice.length ? cards(store, slice, { pic: o.pic, ar: o.ar, from: o.from, cert: o.cert }) : h`<p>Nothing is recorded here yet.</p>`}
+${slice.length ? cards(store, slice, { pic: o.pic, ar: o.ar, from: o.from, cert: o.cert }) : emptyList()}
 ${pager(o.base, p, pages)}</div>`;
     out.page(url, page(store, {
       url, title: pages > 1 ? `${o.full ?? o.title}, page ${p}` : o.full ?? o.title, hall: o.hall, chapter: o.chapter, land: o.land,
@@ -68,20 +75,21 @@ export function azIndex(store: Store, out: Out, o: ListOpts & { featured?: R[] }
     if (g) g.push(r); else groups.set(l, [r]);
   }
   const letters = [...LETTERS, '0-9'].filter((l) => groups.has(l));
-  const nav = h`<nav class="az" aria-label="By first letter"><ul>${letters.map((l) =>
-    h`<li><a href="${o.base}${l}/">${l.toUpperCase()}<span class="count"> ${num(groups.get(l)!.length)}</span></a></li>`)}</ul></nav>`;
+  // A list with no record has no letter: the page then prints no landmark of letters, and says that the list is empty.
+  const nav: Raw | '' = letters.length ? h`<nav class="az" aria-label="By first letter"><ul>${letters.map((l) =>
+    h`<li><a href="${o.base}${l}/">${l.toUpperCase()}<span class="count"> ${num(groups.get(l)!.length)}</span></a></li>`)}</ul></nav>` : '';
   const featured = o.featured ?? o.items.filter((r) => r.imp === 1).slice(0, PER_PAGE);
   const body = h`<div class="list-page">${crumbs(o.crumbs)}
-<header class="list-head"><h1>${o.title}</h1><p class="list-count">${num(o.items.length)}</p>${o.intro ? h`<p class="lede">${o.intro}</p>` : ''}</header>
+<header class="list-head"><h1>${o.title}</h1>${o.items.length ? h`<p class="list-count">${num(o.items.length)}</p>` : ''}${o.intro ? h`<p class="lede">${o.intro}</p>` : ''}</header>
 ${o.top ?? ''}
-${nav}
+${nav || emptyList()}
 ${featured.length ? h`<h2>Start here</h2>${cards(store, featured, { pic: o.pic })}` : ''}</div>`;
   out.page(o.base, page(store, { url: o.base, title: o.full ?? o.title, hall: o.hall, chapter: o.chapter, land: o.land,
     desc: typeof o.intro === 'string' ? o.intro : undefined, layout: 'p-list' }, body));
   let pages = 1;
   for (const l of letters) {
     pages += listPages(store, out, {
-      ...o, base: `${o.base}${l}/`, title: `${o.title}: ${l.toUpperCase()}`, full: undefined, intro: undefined, top: nav,
+      ...o, base: `${o.base}${l}/`, title: `${o.title}: ${l.toUpperCase()}`, full: undefined, intro: undefined, top: nav || undefined,
       items: groups.get(l)!.slice().sort(byName), crumbs: [...o.crumbs, [o.base, o.title]],
     });
   }

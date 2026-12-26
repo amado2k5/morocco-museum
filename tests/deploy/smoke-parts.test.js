@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { stem, wordUrl } from '../../site/scripts/search-text.js';
-import { ATLAS_PAGE, GRAPH_QUESTION, GRAPH_RECORD, HEARTBEAT_HOURS, MEDIA_KINDS, PARTS, TEXTS_WORD, familyOf, loadParts, mediaParts, partChecks } from '../../tools/deploy/smoke-parts.mjs';
+import { ATLAS_PAGE, GRAPH_QUESTION, GRAPH_RECORD, HEARTBEAT_HOURS, MEDIA_KINDS, PARTS, TEXTS_WORD, familyOf, loadParts, mediaParts, missingPartFiles, partChecks, partFiles } from '../../tools/deploy/smoke-parts.mjs';
 import { main as smokeMain } from '../../tools/deploy/smoke.mjs';
 import { listen } from '../../tools/dev/serve.mjs';
 import { Neo4jClient, splitStatements } from '../../tools/graph/neo4j.ts';
@@ -57,8 +57,10 @@ function wholeSite() {
 /** The graph Worker's own code on this machine, over a stand-in database. */
 async function graphService(t, { secrets = true } = {}) {
   const fake = new FakeNeo4j({ statements: S.STATEMENTS, lists: S });
-  const uri = 'neo4j+s://graph.local.test';
-  const env = { ENVIRONMENT: 'test', ALLOWED_ORIGINS: 'localhost', CACHE_SECONDS: '0', ...(secrets ? { NEO4J_URI: uri, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database } : {}) };
+  // The stand-in id of an instance: the Worker refuses an address that does not begin with its GRAPH_INSTANCE. The
+  // name of the museum is the stamp that the sync below writes: the heartbeat writes only under its own stamp.
+  const uri = 'neo4j+s://0a1b2c3d.graph.local.test';
+  const env = { MUSEUM: 'smoke-parts', ENVIRONMENT: 'test', GRAPH_INSTANCE: '0a1b2c3d', ALLOWED_ORIGINS: 'localhost', CACHE_SECONDS: '0', ...(secrets ? { NEO4J_URI: uri, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database } : {}) };
   const server = createServer(async (req, res) => {
     forgetRevision();
     const answer = await handleRequest(new Request(`http://127.0.0.1${req.url}`, { method: req.method }), env, {}, { fetch: fake.fetch, cache: null });
@@ -93,6 +95,9 @@ async function museum(t, { without = [], graph = null, build = wholeSite() } = {
   const lines = Object.entries(MEDIA).map(([k, bytes]) => `${JSON.stringify({ k, h: sha256(bytes), n: bytes.length, p: PACK_OF(k) })}\n`);
   await writeFile(join(index, 'files-00.jsonl'), lines.slice(0, 3).join(''));
   await writeFile(join(index, 'files-av00.jsonl'), lines.slice(3).join(''));
+  // The index of the media always has its list of packs (tools/media/pack.ts writes both), and a deploy looks for it.
+  const packs = [...new Set(Object.keys(MEDIA).map(PACK_OF))].sort().map((name) => ({ name, sha256: sha256(Buffer.from(name)), bytes: 1024 }));
+  await writeFile(join(index, 'packs.json'), `${JSON.stringify({ v: 1, packs })}\n`);
   const tiles = join(fx.root, 'tiles.json');
   await writeFile(tiles, JSON.stringify({ v: 1, archives: Object.entries(LAND).map(([name, bytes]) => ({ name, sha256: sha256(bytes), bytes: bytes.length })) }));
   const site = await listen({ dist: fx.dist, media: fx.media, tiles: fx.tiles, graph });
@@ -198,6 +203,17 @@ test('an empty or a resting database is a warning; a graph Worker with no connec
   assert.equal(refused.code, 1);
   assert.match(refused.failures.join('\n'), /the database refused the name or the password/);
   assert.doesNotMatch(refused.text, /another/);
+  // The address is of another instance: the Worker asks it nothing, and the deploy is red, not a warning.
+  const foreign = await graphService(t);
+  await foreign.load();
+  foreign.env.NEO4J_URI = 'neo4j+s://ffff0000.graph.local.test';
+  const calls = foreign.fake.calls.length;
+  const elsewhere = await (await museum(t, { graph: foreign.origin })).run();
+  assert.equal(elsewhere.code, 1);
+  assert.match(elsewhere.failures.join('\n'), /the secret NEO4J_URI does not name the instance of this museum, whose id is GRAPH_INSTANCE/);
+  assert.equal(elsewhere.warnings.length, 0, 'a wrong instance is never taken for a resting database');
+  assert.doesNotMatch(elsewhere.text, /ffff0000|graph\.local\.test/);
+  assert.equal(foreign.fake.calls.length, calls, 'no request went to the other instance');
   // The site Worker has no binding.
   const none = await (await museum(t)).run();
   assert.equal(none.code, 1);
@@ -221,6 +237,64 @@ test('the parts are asked for by name, and only when they are asked for', async 
   for (const parts of ['atlas,film', 'graph,', 'Atlas']) await assert.rejects(smokeMain(['--origin', site.origin, '--parts', parts], { env: {}, log: () => {} }), (error) => error.usage === true && /the parts are atlas, media, texts, graph/.test(error.message), parts);
   assert.equal(familyOf('pack-0007.tar'), 'pack');
   assert.equal(familyOf('share-0001.tar'), 'share');
+});
+
+test('before a deploy publishes, a file that the smoke test will read and that is not there is named, with the tool that writes it', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'museum-part-files-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const index = join(dir, 'derived', 'media');
+  const list = join(dir, 'derived', 'tiles', 'tiles.json');
+  const every = ['--files-only', '--media-index', index, '--tiles', list, '--parts', PARTS.join(',')];
+  const run = async (argv, env = {}) => {
+    const lines = [];
+    let asked = 0;
+    const code = await smokeMain(argv, { env, log: (line) => lines.push(line), fetch: async () => { asked += 1; throw new Error('no host is asked'); } });
+    assert.equal(asked, 0, 'a host was asked');
+    return { code, lines };
+  };
+  // Nothing is there, as in a commit before the media set and the maps set: both files are named, and the run is red.
+  const summary = join(dir, 'summary.md');
+  const none = await run(every, { GITHUB_STEP_SUMMARY: summary });
+  assert.equal(none.code, 1);
+  assert.deepEqual(none.lines, [
+    `::error::The list of the tile archives is not in the commit (${list} is missing), and the smoke test reads it for the part "atlas". tools/maps/tile-list.mjs writes it: run that tool, commit what it wrote, then start this workflow again.`,
+    `::error::The index of the media packs is not in the commit (${join(index, 'packs.json')} is missing), and the smoke test reads it for the part "media". tools/media/pack.ts writes it: run that tool, commit what it wrote, then start this workflow again.`,
+  ]);
+  assert.match(await readFile(summary, 'utf8'), /\*\*Nothing was published\.\*\* The list of the tile archives is not in the commit \(.*tiles\.json is missing\).* The index of the media packs is not in the commit \(.*packs\.json is missing\)/);
+  // The tools that the sentences name are tools of the repository.
+  for (const { tool } of partFiles({ parts: PARTS, tilesList: list, mediaIndex: index })) assert.ok(existsSync(new URL(tool, ROOT)), tool);
+  // The smoke test itself says the same words, should it ever be started without the files: not a bare ENOENT.
+  await assert.rejects(loadParts({ parts: ['media'], tilesList: list, mediaIndex: index }), /^Error: The index of the media packs is not in the commit \(.*packs\.json is missing\), and the smoke test reads it for the part "media"\. tools\/media\/pack\.ts writes it/);
+  await assert.rejects(loadParts({ parts: ['atlas'], tilesList: list, mediaIndex: index }), /^Error: The list of the tile archives is not in the commit \(.*tiles\.json is missing\).*tools\/maps\/tile-list\.mjs writes it/);
+  // The folder of the index alone is not the index.
+  await mkdir(index, { recursive: true });
+  await writeFile(join(index, 'files-00.jsonl'), '');
+  assert.equal((await run(every)).code, 1);
+  assert.equal((await run(['--files-only', '--media-index', index, '--tiles', list, '--parts', 'media'])).lines.length, 1);
+  // The index is there and the list is not: the list alone is named. A part that is not asked for needs no file.
+  await writeFile(join(index, 'packs.json'), '{"v":1,"packs":[]}\n');
+  const half = await run(every);
+  assert.equal(half.code, 1);
+  assert.equal(half.lines.length, 1);
+  assert.match(half.lines[0], /^::error::The list of the tile archives is not in the commit \(.*tiles\.json is missing\)/);
+  assert.deepEqual(await run(['--files-only', '--media-index', index, '--tiles', list, '--parts', 'media,texts,graph']), { code: 0, lines: ['The commit holds every file that the smoke test reads for the parts media, texts, graph.'] });
+  assert.equal((await run(['--files-only', '--tiles', list, '--media-index', index])).code, 0, 'no part, no file');
+  // Both are there.
+  await mkdir(join(dir, 'derived', 'tiles'), { recursive: true });
+  await writeFile(list, '{"v":1,"archives":[]}\n');
+  assert.deepEqual(await run(every), { code: 0, lines: [`The commit holds every file that the smoke test reads for the parts ${PARTS.join(', ')}.`] });
+  assert.deepEqual(missingPartFiles({ parts: PARTS, tilesList: list, mediaIndex: index }), []);
+  // The parts that read no file are "texts" and "graph".
+  assert.deepEqual(partFiles({ parts: PARTS, tilesList: 'a', mediaIndex: 'b' }).map((f) => [f.part, f.file]), [['atlas', 'a'], ['media', join('b', 'packs.json')]]);
+  // Without other words the tool looks where the deploy workflows look: derived/media and derived/tiles/tiles.json.
+  const usual = await run(['--files-only', '--parts', PARTS.join(',')]);
+  const there = (file) => existsSync(new URL(file, ROOT));
+  assert.equal(usual.code, there('derived/media/packs.json') && there('derived/tiles/tiles.json') ? 0 : 1);
+  assert.equal(usual.lines.some((line) => line.includes('(derived/media/packs.json is missing)')), !there('derived/media/packs.json'));
+  assert.equal(usual.lines.some((line) => line.includes('(derived/tiles/tiles.json is missing)')), !there('derived/tiles/tiles.json'));
+  // An option of the real test has no meaning here, and a wrong part is refused as always.
+  await assert.rejects(run(['--files-only', '--origin', 'http://127.0.0.1:1']), (error) => error.usage === true && /--files-only asks no host/.test(error.message));
+  await assert.rejects(run(['--files-only', '--parts', 'media,films']), (error) => error.usage === true && /--parts names "films"/.test(error.message));
 });
 
 test('the fixed question names a chapter of the schema, and the atlas is asked for at its address', () => {

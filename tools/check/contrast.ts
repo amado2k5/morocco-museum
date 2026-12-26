@@ -1,7 +1,10 @@
 // Contrast of the colour tokens (WCAG 2.2, 1.4.3 and 1.4.11), in both themes, read from site/styles/tokens.css.
 // Text on its background needs 4.5:1, and so does the colour of a quarter, which colours words. Borders of controls
 // and the focus ring need 3:1.
-import { readFileSync } from 'node:fs';
+// Both themes are plain sets of colours, so that the theme switch works in a browser without light-dark(). The check
+// reads the set of Limewash and the two sets of Night (by the device, by the switch), refuses two sets of Night that
+// differ, and refuses light-dark() in every style sheet of the site.
+import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
@@ -39,13 +42,53 @@ export function ratio(a: number, b: number): number {
 }
 const lumHex = (s: string) => lum(hex(s).map(toLinear) as Rgb);
 
-/** Reads `--name: light-dark(#light, #dark)` pairs. */
-export function readTokens(css: string): Record<string, { light: string; dark: string }> {
-  const out: Record<string, { light: string; dark: string }> = {};
-  for (const m of css.matchAll(/--([a-z-]+):\s*light-dark\(\s*(#[0-9a-f]{6})\s*,\s*(#[0-9a-f]{6})\s*\)/gi)) {
-    out[m[1]] = { light: m[2], dark: m[3] };
-  }
+const withoutComments = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '');
+/** The colours of one rule: each `--name: #rrggbb`. A token with another kind of value is not a colour of the set. */
+function colours(body: string | undefined): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const m of (body ?? '').matchAll(/--([a-z0-9-]+):\s*(#[0-9a-f]{6})\s*(?:;|$)/gi)) out.set(m[1], m[2].toLowerCase());
   return out;
+}
+/**
+ * The three sets of colours of the token file: Limewash in the first rule `:root`; Night for the visitor who has
+ * chosen nothing, inside the media rule `prefers-color-scheme: dark`; Night for the visitor who chose it with the
+ * switch, under `[data-theme="dark"]`. A set that the file does not hold is undefined.
+ */
+function themeSets(css: string): { light?: Map<string, string>; device?: Map<string, string>; choice?: Map<string, string> } {
+  const plain = withoutComments(css);
+  const light = /(?:^|\})\s*:root\s*\{([^}]*)\}/.exec(plain)?.[1];
+  const device = /@media[^{]*\(prefers-color-scheme:\s*dark\)[^{]*\{\s*:root:not\(\[data-theme="light"\]\)\s*\{([^}]*)\}/.exec(plain)?.[1];
+  const choice = /:root\[data-theme="dark"\]\s*\{([^}]*)\}/.exec(plain)?.[1];
+  return { light: light === undefined ? undefined : colours(light), device: device === undefined ? undefined : colours(device), choice: choice === undefined ? undefined : colours(choice) };
+}
+
+/** Reads the colour of each token in both themes: `{ bg: { light: '#f7f3ea', dark: '#0f1420' } }`. Night is the set of the switch. */
+export function readTokens(css: string): Record<string, { light: string; dark: string }> {
+  const { light, choice } = themeSets(css);
+  const out: Record<string, { light: string; dark: string }> = {};
+  for (const [name, value] of light ?? []) { const dark = choice?.get(name); if (dark) out[name] = { light: value, dark }; }
+  return out;
+}
+
+/**
+ * What is wrong with the form of the two themes: a set that is missing, a colour that one theme has and the other
+ * has not, two sets of Night that differ, and a colour that needs light-dark(). With one of these faults a visitor
+ * would get a page of two themes at once, or a theme switch that changes its label and nothing else.
+ */
+export function themeProblems(css: string): string[] {
+  const p: string[] = [];
+  const { light, device, choice } = themeSets(css);
+  if (/light-dark\(/i.test(withoutComments(css))) p.push('a value is written with light-dark(): a browser without that function loses the value, in both themes');
+  if (!light) p.push('no first rule `:root { … }` with the colours of Limewash');
+  if (!device) p.push('no rule `:root:not([data-theme="light"])` inside `@media … (prefers-color-scheme: dark)` with the colours of Night for the visitor who has chosen nothing');
+  if (!choice) p.push('no rule `:root[data-theme="dark"]` with the colours of Night for the visitor who chose it');
+  if (!light || !device || !choice) return p;
+  for (const name of light.keys()) if (!choice.has(name)) p.push(`--${name} has a colour in Limewash and none in Night`);
+  for (const name of choice.keys()) if (!light.has(name)) p.push(`--${name} has a colour in Night and none in Limewash`);
+  for (const name of new Set([...device.keys(), ...choice.keys()])) {
+    if (device.get(name) !== choice.get(name)) p.push(`--${name} is ${device.get(name) ?? 'missing'} in Night by the device and ${choice.get(name) ?? 'missing'} in Night by the switch; the two sets must be the same`);
+  }
+  return p;
 }
 
 const BACKGROUNDS = ['bg', 'bg-raised', 'bg-sunken'];
@@ -64,15 +107,20 @@ export function quarterTokens(): string[] {
 
 export const contrastCheck: Check = {
   name: 'contrast',
-  about: 'every colour pair of both themes meets WCAG 2.2 AA, the colours of the quarters included',
+  about: 'every colour pair of both themes meets WCAG 2.2 AA, the colours of the quarters included, and both themes are plain sets that need no light-dark()',
   run: () => {
     const file = 'site/styles/tokens.css';
     const css = readFileSync(join(ROOT, file), 'utf8');
     const tokens = readTokens(css);
-    const problems: Problem[] = [];
+    const problems: Problem[] = themeProblems(css).map((message) => ({ file, message }));
+    // No other style sheet may bring the function back: its rule would be lost where the tokens are not.
+    const styles = join(ROOT, 'site', 'styles');
+    for (const f of readdirSync(styles).filter((x) => x.endsWith('.css') && x !== 'tokens.css').sort()) {
+      if (/light-dark\(/i.test(withoutComments(readFileSync(join(styles, f), 'utf8')))) problems.push({ file: `site/styles/${f}`, message: 'a value is written with light-dark(): a browser without that function loses the value; use the tokens of site/styles/tokens.css' });
+    }
     const missing = new Set<string>();
     const need = (name: string) => {
-      if (!tokens[name] && !missing.has(name)) { missing.add(name); problems.push({ file, message: `the token --${name} is missing or is not light-dark(#, #)` }); }
+      if (!tokens[name] && !missing.has(name)) { missing.add(name); problems.push({ file, message: `the token --${name} is missing, or is not a six-digit colour in both themes` }); }
       return tokens[name];
     };
     const quarters = quarterTokens();

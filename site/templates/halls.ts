@@ -33,12 +33,26 @@ function classWay(store: Store, cls: string, text: string): [string, string, str
 
 const isProvince = (p: R) => p.kind === 'province' || p.kind === 'prefecture';
 
-/** The other ways to find a place: by its Arabic name, by its region and province, by its land. */
+/** The regions of the country that the museum has a record of. The Land hall lists them under the heading "h-regions" when there is one. */
+export const regionsOf = (store: Store): R[] => (store.byClass.get('place') ?? []).filter((p) => p.kind === 'region');
+
+/** The stories of the Stories hall, in its order. The hall lists them for a class under the heading "h-teach" when there is one. */
+export function storiesOf(store: Store): { all: R[]; shown: R[] } {
+  const all = (store.byClass.get('story') ?? []).slice().sort(byImportance);
+  return { all, shown: [...all.filter((s) => s.kind !== LONG_VIEW), ...all.filter((s) => s.kind === LONG_VIEW)] };
+}
+
+/**
+ * The other ways to find a place: by its Arabic name, by its region and province, by its land. The way by region
+ * leads to the list of the regions in the Land hall, so it is printed only when the hall has that list: a link
+ * leads to a place that is built, or it is not there (the check `links` refuses it).
+ */
 export function placeWays(store: Store): Raw {
   const withArabic = (store.byClass.get('place') ?? []).filter((p) => p.names?.some((n) => n.lang === 'ar')).length;
+  const byRegion: [string, string, string][] = regionsOf(store).length ? [['/land/#h-regions', t('land.way.regions'), t('land.way.regions.d')]] : [];
   return h`<section aria-labelledby="h-ways"><h2 id="h-ways">${t('land.ways')}</h2>${ways([
     ['/land/arabic/', t('land.way.arabic'), t('land.way.arabic.d', num(withArabic))],
-    ['/land/#h-regions', t('land.way.regions'), t('land.way.regions.d')],
+    ...byRegion,
     ['/land/#h-lands', t('land.way.lands'), t('land.way.lands.d')]])}</section>`;
 }
 
@@ -68,7 +82,7 @@ export function regionList(store: Store): Raw {
 
 /** The words of the search script. They are in the page, so the script holds no text of the interface. */
 function searchStrings(): Record<string, string> {
-  const keys = ['title', 'one', 'many', 'none', 'noneHelp', 'untitled', 'inProvince', 'short', 'failed', 'filter', 'all', 'more', 'moreLetters', 'similar', 'similarOnly', 'similarHelp', 'year', 'texts', 'textsHelp', 'textsSome', 'textsOnly'];
+  const keys = ['title', 'one', 'many', 'none', 'noneHelp', 'untitled', 'inProvince', 'short', 'failed', 'filter', 'all', 'more', 'moreLetters', 'similar', 'similarOnly', 'similarHelp', 'year', 'texts', 'textsHelp', 'textsSome', 'textsOnly', 'scope', 'scopeAll', 'scopeNone'];
   return Object.fromEntries(keys.map((k) => [k, t(`search.${k}`)]));
 }
 
@@ -115,8 +129,7 @@ export function hallPages(store: Store, out: Out): number {
 ${states.length ? h`<section aria-labelledby="h-states">${countHead(2, t('hall.time.statesInOrder'), states.length, 'h-states')}${cards(store, states.slice(0, 100), { desc: false })}</section>` : ''}`);
 
   // Land.
-  const places = store.byClass.get('place') ?? [];
-  const regions = places.filter((p) => p.kind === 'region');
+  const regions = regionsOf(store);
   hall('/land/', 'land', t('hall.land.lede', store.lands.length),
     h`<section aria-labelledby="h-lands"><h2 id="h-lands">${t('home.lands')}</h2><p>${t('home.lands.lede')}</p>${landsPanel(store, { counts: true })}</section>
 <section aria-labelledby="h-more"><h2 id="h-more">${t('hall.land.more')}</h2>${ways([
@@ -187,9 +200,7 @@ ${objects.length ? h`<section aria-labelledby="h-chap"><h2 id="h-chap">${t('hall
 ${sk.size ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.library.kinds')}</h2><ul class="tally">${[...sk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/library/sources/kind/${k}/">${cap(store.schema.kinds.source?.[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}`);
 
   // Stories.
-  const storyList = (store.byClass.get('story') ?? []).slice().sort(byImportance);
-  const longViews = storyList.filter((s) => s.kind === LONG_VIEW);
-  const stories = [...storyList.filter((s) => s.kind !== LONG_VIEW), ...longViews];
+  const { all: storyList, shown: stories } = storiesOf(store);
   const kindsOf = [...new Set(storyList.map((s) => s.kind))];
   const order = Object.keys(store.schema.kinds.story ?? {});
   const storyGroups = kindsOf.sort((a, b) => order.indexOf(a) - order.indexOf(b)).map((k) => ({ k, list: storyList.filter((s) => s.kind === k) }));
@@ -212,10 +223,14 @@ ${stories.length ? h`<section class="teach" aria-labelledby="h-teach"><h2 id="h-
     h`<div class="list-page">${crumbs([['/search/', t('search.title')]])}<header class="list-head"><h1>${t('guide.title')}</h1><p class="lede">${t('guide.lede')}</p></header>
 <div class="guides">${guideList.map((g) => h`<section aria-labelledby="g-${g.slug}"><h2 id="g-${g.slug}">${g.title}</h2><ul class="plain">${g.links.map((l) => h`<li><a href="${l.url}">${l.label}</a>${l.hint ? h` <span class="meta">${l.hint}</span>` : ''}</li>`)}</ul></section>`)}</div></div>`));
   pages++;
-  // Search. The script fills the results; without it the page points to the A–Z indexes.
+  // Search. The script fills the results; without it the page says so and points to the A–Z indexes.
+  // A screen reader hears the short line `find-status` when an answer comes ("23 results for …"), and not the list:
+  // the list is built again at every letter. The line is in the page from the start, as a live region must be.
   hall('/search/', 'search', t('hall.search.lede'),
     h`<form class="find find-big" action="/search/" role="search" aria-label="${t('find.name')}"><label for="q2">${t('find.name')}</label><div><input id="q2" name="q" type="search" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></div></form>
-<div id="results" class="results" aria-live="polite" data-strings="${JSON.stringify(searchStrings())}" data-classes="${JSON.stringify(searchClasses(store))}"></div>
+<p id="find-status" class="vh" role="status"></p>
+<noscript><p class="find-off">${t('hall.search.noscript')}</p></noscript>
+<div id="results" class="results" data-strings="${JSON.stringify(searchStrings())}" data-classes="${JSON.stringify(searchClasses(store))}"></div>
 ${guideList.length ? h`<section aria-labelledby="h-begin"><h2 id="h-begin">${t('guide.title')}</h2>${ways([['/search/subjects/', t('guide.title'), t('guide.door', num(guideList.length))]])}</section>` : ''}
 <section class="nojs-search" aria-labelledby="h-az"><h2 id="h-az">${t('hall.search.az')}</h2><p>${t('hall.search.az.lede')}</p>${ways(
       ['place', 'person', 'group', 'monument', 'object', 'event', 'work', 'state', 'topic', 'route', 'source'].map((cls) => classWay(store, cls, '')))}</section>`, { scripts: ['/assets/search.js'] });

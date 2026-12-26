@@ -73,7 +73,12 @@ Reason: clear on phones, one family for Latin, wide coverage for transliteration
 not used, so the sisters do not look alike. The fonts tool tests every character the museum uses; a face that fails
 is replaced and this entry is updated.
 
-**D13 · Two themes: Limewash (light) and Night (dark), written once with `light-dark()`.**
+**D13 · Two themes: Limewash (light) and Night (dark), each a plain set of colours.**
+The colours of Limewash stand in the first rule of `site/styles/tokens.css`. The colours of Night stand twice: for
+the visitor whose device asks for a dark page, and for the visitor who chose Night with the switch. No value is
+written with `light-dark()`: a browser that does not know the function (Safari before 17.5, many television
+browsers) loses the value, and the theme switch then changed its label and nothing else. The check `contrast`
+refuses the function in every style sheet, and refuses two sets of Night that differ. Reverse: one file.
 
 **D14 · Stylesheets and scripts keep stable names; the Worker judges the age of its edge copies itself.**
 Reason: a fingerprint in a file name is a line baked into every page, so a change of one style would upload every
@@ -95,6 +100,11 @@ Reason: Egypt's instance reached 85.4% of the relationship limit at 61.6% of the
 never loaded. Villages and douars are loaded last and cut first, so they fill the room that is left and never push
 out a record of more weight; the projection prints what it left out (`LOAD_LIMIT` and `NODE_STEPS` in
 `tools/graph/project.ts`). Changed on 26 December: the first text said that villages are not loaded at all.
+Added on 26 December: a cut removes whole nodes with their relationships, never single relationships of a kept
+node. Both limits cut from the end of the node order, and the load is the longest start of that order that fits
+both. So every loaded record has every relationship to another loaded record, and the report counts the records
+that the relationship limit left out (`nodeRelLimit`). Reason: a record that lost some of its relationships to a
+limit would show a visitor a part of its connections as if it were all of them.
 
 **D17 · Records of islam.museum are copied read-only at a recorded commit and never edited.** **F** (25 December
 2026).
@@ -131,13 +141,18 @@ kept as if it were Morocco's: it moves to the launch check (D24). Reason: the fo
 and a skipped test with no condition is forgotten.
 
 **D23 · The residue check: no word of the sister museum's model, and none of its places on the network.**
-`tools/check/residue.ts` reads every tracked text file. In code, lists and workflows it refuses the words of the
+`tools/check/residue.ts` reads the tracked text files under `site/`, `workers/`, `tools/`, `schema/`, `.github/`,
+`content/`, `changelog.d/`, `tests/` and `scripts/`, and `package.json` and `tsconfig.json`. It does not read
+`docs/`, `data/` or any other file. In code, lists and workflows it refuses the words of the
 other museum's model (its river, its script, its units of government, its numbered dynasties) and the word "Egypt"
-itself. Everywhere, tests and texts included, it refuses the other museum's repository, test host, bucket folder and
-secret names: a request or a write there is the worst error this fork can make. The host of the sister museum may
+itself. In every file that it reads, tests, texts and the harvest scripts included, it refuses the other museum's
+repository, test host, bucket folder and secret names: a request or a write there is the worst error this fork can
+make. The harvest scripts in `scripts/` are read for these places only. The host of the sister museum may
 stand only where this museum links to it (`site/config/site.json`, the about pages, the strings). An account of a
-record may tell of Egypt in any words, because Morocco's history does. A line that must name the other museum says
-why (`residue-ok: <reason>`); `tools/safety/blocked.ts` is exempt because the content-safety list names what it
+record may tell of Egypt in any words, because Morocco's history does. A line that must use a word of the other
+museum's model says why (`residue-ok: <reason>`). The mark excuses a word and never a place on the network: a guard
+test that needs the folder of the sister museum builds its name from the site configuration.
+`tools/safety/blocked.ts` is exempt because the content-safety list names what it
 names. Reason: target T18, and Egypt's own lesson that a copied museum carries its parent's words into places nobody
 reads. Set aside: a list of allowed files (it grows without thought). Reverse: remove the check from
 `tools/check/run.ts`.
@@ -224,12 +239,17 @@ the page, and no image model is needed.
 **D37 · The Neo4j sync has no timer until the founder's first load, and the keep-awake workflow has none until the
 founder asks.** The engine came with a sync every Monday. On `main` it would start a sync workflow that only the
 founder may start (D20), and it would end red every week while the projection is smaller than `MIN_NODES`. So
-`neo4j-sync.yml` starts by hand only; its head says how the timer is added, and the script of its step already knows
-a scheduled run (it writes, and it never does the first load). `neo4j-awake.yml` starts by hand only for the same
-reason. The cost: before the first deploy nothing writes the heartbeat unless the founder starts "Neo4j keep awake",
-and a Free instance pauses after 72 hours without activity. The runbook asks the founder once for both timers.
-Reverse: add `schedule:` to either file; `tests/graph-workflow.test.ts` accepts a Monday timer and then asks for the
-condition on the guard step.
+`neo4j-sync.yml` starts by hand only, and `neo4j-awake.yml` starts by hand only for the same reason. The cost:
+before the first deploy nothing writes the heartbeat unless the founder starts "Neo4j keep awake", and a Free
+instance pauses after 72 hours without activity. The runbook asks the founder once for both timers.
+Changed on 26 December: the first text said that the head of `neo4j-sync.yml` tells how the timer is added, that
+the script of its step already knows a scheduled run, and that the tests accept a Monday timer. A review found that
+this was a self-starting sync, wired and waiting for one line. Now neither file holds a recipe for a timer, the
+script of the sync has no branch for one, and the tests refuse any trigger but `workflow_dispatch` in both files;
+the guard of the owner or an admin is the first step of every run, and no condition skips it
+(`tests/graph-workflow.test.ts`, `tests/deploy/workflows.test.js`).
+Reverse: a timer is a decision of the owner. It needs a change of the workflow file and of those tests, in one
+commit that says so.
 
 **D38 · Examples, hints and start lists are this museum's own, and a comment cites this museum's decisions.**
 The copied code held the sister museum's records as start lists ("Try: …" in the Connections explorer), its names
@@ -265,7 +285,11 @@ Alexandria, the Fatimids, Ptolemy of Mauretania) are allowed.
 - the rate limit counts only requests that reach the database, and the counters are this museum's own (7321, 7322);
 - one instance serves production and UAT: the Free plan gives one;
 - the sync stamps the database with the museum's name and refuses a database that holds another museum's nodes;
-- a path search tries the hub types (chapter, land, door, holder) last: a way through them says little.
+- a path search first leaves out the hub types (`IN_PERIOD`, `IN_LAND`, `NAMESAKE_NEAR`, `EXAMPLE_OF`, `MADE_OF`)
+  and `HELD_BY`, and it tries every type only when it found no way without them: a way through a chapter, a land, a
+  like name, a kind, a material or a museum says little. `HELD_BY` is allowed from the start when one of the two
+  records is itself a holder (`HUB_TYPES`, `KEPT_TYPES`, `PATH_DIRECT`, `PATH_HOLDER` and `PATH_ANY` in
+  `workers/graph/src/statements.js`).
 
 **D41 · The Connections explorer rules that came with the engine are kept.** Described in `16-connections.md`: the
 address is the state, so a view can be shared and the Back button works; the form is hidden until a script shows it;
@@ -281,6 +305,42 @@ the Roman record dates the events of the western Mediterranean to the year. Befo
 tradition (the founding of Carthage, of Lixus) or a scholar's estimate, and the page says "about". A date from a
 museum or a book is never changed by this rule. Set 5 reads samples of the dates on both sides of the boundary and
 moves it if they show another line. Reverse: one number.
+
+**D43 · The museum's own voice names no owner of the ground.**
+The fourteen lands are the museum's own way to divide the ground that this history covers. They are for reading
+history; their edges are not borders, and to put a place in a land says where its story happened, not which state
+the place belongs to. So the interface says "All lands", not the name of a state, for the whole map; the page texts
+say "the ground that this history covers", not "the country"; and a region, a province or a commune is named as a
+unit "of Morocco's administrative division", with the year of the division where the text has room. Positions on
+the status of Western Sahara stand only in the sourced note and in the story of the three positions, each with its
+holder, its date and its source. The fresh review of Set 2 found the first wording in the strings and in five page
+texts. Reverse: the strings `ww.allLands`, `land.own`, `home.lands.lede` and the page texts.
+
+**D44 · The standing note says what is on the page today.**
+The note on Western Sahara has two parts: the museum's rule (the history in full; the three positions side by
+side, each with date and source; no verdict; a boundary line carries its source and date), and the sourced text.
+While the sourced text is not written, the note says so, and it states no position at all. The built-site check
+`territory` holds that every page of a flagged record, of the marked land and of that land in a chapter carries
+the note. The launch check holds the deploy to the public host until the sourced text and the story exist.
+
+**D45 · A map that is not drawn says so.**
+A Turn (the tile map of one chapter) is drawn only when `schema/turns.json` has the lands of that chapter. Until
+then the strip shows the map with dashed squares and the words "not drawn yet", and a line says how many maps are
+drawn. An empty grid under the words "a filled square is a land that the state held" would state that nothing was
+held. The two chapters of deep time have no states: their Turn has another heading ("Where traces are known").
+
+**D46 · A name plate gives each script a line of its own.**
+The name plate of the home page and of a record shows the Arabic form and the Tifinagh form, each with its Latin
+form. Until 26 December the forms stood in one row that wrapped when it did not fit. Whether it fits depends on the
+width of the letters, and the letters change when the web font takes the place of the font of the device. On a
+phone of 390 pixels the row had 18 pixels to spare with the web fonts; with a wider font of the device it broke into
+two lines, and when the web fonts arrived the page moved up by 46 pixels (a layout shift of 0.13; the limit of the
+browser check is 0.1). The check on GitHub found it; the same check on the Mac did not, because the fonts of the two
+systems differ. Now each form has its own line at every width, as on a road sign of the country, so the number of
+lines is the same before and after the fonts arrive. `tests/name-plate.test.ts` holds the rule in the two style
+sheets. Rejected: `font-display: optional` (a first visit on a slow network would show Tifinagh in a font of the
+device, and many devices have none); a row above a chosen width (it broke again in the two-column head at 1024
+pixels with a wide font).
 
 <!-- D43 to D47 are kept for the review fixes of Set 2, which land first. -->
 

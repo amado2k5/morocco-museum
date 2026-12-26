@@ -6,17 +6,15 @@ name: Neo4j sync
 # hashes that the database holds, compares them with the projection of data/, and writes only what is new, changed
 # or removed. A second run on the same commit writes nothing.
 #
-# Only the repository owner or an admin may start it. Started by hand it is a dry run unless the box is cleared: it
-# reads the database, prints the plan and writes nothing. A run that writes must run on main.
+# It starts by hand only, and only the repository owner or an admin may start it. It is a dry run unless the box is
+# cleared: it reads the database, prints the plan and writes nothing. A run that writes must run on main.
 #
-# It has no timer yet. A timer would start a sync from the day this file is on main, before the owner has started
-# anything, and it would end red every week while the museum is smaller than MIN_NODES. After the owner's first load
-# the timer keeps the database current: add `schedule:` with `- cron: '17 5 * * 1'` (every Monday at 05:17 UTC) below
-# `on:`, and `if: ${{ github.event_name == 'workflow_dispatch' }}` to the first step. The script of the step "Sync"
-# already knows a scheduled run: it writes, and it never does the first load, which is a person's decision.
+# It has no timer. A timer is a decision of the owner, and it needs a change of this file and of its tests
+# (tests/graph-workflow.test.ts and tests/deploy/workflows.test.js).
 #
 # The four secrets are read from the environment of one step and are never printed. The database name always
-# comes from its secret: an Aura database is named after its instance.
+# comes from its secret: an Aura database is named after its instance. The sync refuses an address that does not
+# name this museum's instance, and a database that carries the stamp of another museum.
 
 on:
   workflow_dispatch:
@@ -46,7 +44,7 @@ jobs:
     steps:
       # github.actor is who started the run; github.triggering_actor is who started this attempt
       # (it differs when another person re-runs the run). Both must be allowed.
-      - name: Only the repository owner or an admin may start this workflow by hand
+      - name: Only the repository owner or an admin may start this workflow
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -86,6 +84,7 @@ jobs:
           NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
           NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
           NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
+          # The script lets only a run that a person started, with the box cleared, write. Any other run is a dry run.
           EVENT: ${{ github.event_name }}
           DRY_RUN: ${{ inputs.dry_run }}
           ALLOW_LARGE_DELETE: ${{ inputs.allow_large_delete }}
@@ -95,7 +94,6 @@ jobs:
         run: |
           args=(--min-nodes "$MIN_NODES" --summary "$GITHUB_STEP_SUMMARY")
           write=false
-          if [ "$EVENT" = "schedule" ]; then write=true; args+=(--no-first-load); fi
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY_RUN" = "false" ]; then write=true; fi
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$ALLOW_LARGE_DELETE" = "true" ]; then args+=(--allow-large-delete); fi
           if [ "$write" = "true" ] && [ "$GITHUB_REF" != "refs/heads/main" ]; then

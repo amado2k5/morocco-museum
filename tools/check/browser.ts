@@ -1,6 +1,8 @@
 // Checks that need a real browser: accessibility (axe-core, WCAG 2.2 AA), and every layout at many screen
-// sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode. In Chromium
-// it also measures how much each page moves while it comes over a slow network.
+// sizes, from a small phone to a 4K projector, in both themes, with and without JavaScript, and in Room mode. At
+// every size and in Room mode it opens the two lists of the line "where and when" and measures them (in-page.js).
+// With the keys of a remote control alone it walks through the museum, and from a record page to a hall, to the
+// search page and into its box. In Chromium it also measures how much each page moves while it comes over a slow network.
 //
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /land/rif/,/people/]
 //                                          [-- --visitors 4] [-- --engine webkit]
@@ -93,8 +95,9 @@ function samplePages(): string[] {
     // A chapter of deep time, a chapter with states, a land, the land that carries the standing note on Western Sahara,
     // a door, and a land in a chapter.
     '/period/first-people/', '/period/almohads/', '/land/rif/', '/land/sahara-oued-noun-to-oued-eddahab/', '/door/medina/', '/at/fez-meknes-sais/marinids/',
-    // The search page with results that the script wrote, and a query that finds nothing.
-    '/search/?q=almohads', '/search/?q=zzzz+qqqq',
+    // The search page with results that the script wrote, a query that finds nothing, and the search for places
+    // only, as the form "Find your town" of the home page sends it.
+    '/search/?q=almohads', '/search/?q=zzzz+qqqq', '/search/?q=rif&in=place',
     // The Connections explorer: the first view, and a question. The server of this check has no graph service, so
     // the second page is measured as a visitor sees it when the service is away.
     '/connections/', '/connections/?id=period/almohads'];
@@ -191,7 +194,8 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     if (top > hgt / 2) add(`${w}×${hgt} (${label})`, `the heading of the page begins at ${Math.round(top)}px, below the middle of the screen`);
   }
   if (!js) return;
-  // Room mode, on a television and on a projector.
+  // Room mode, on a television and on a projector. The lists of the line "where and when" are opened here too:
+  // no part of an open list may be outside the screen (in-page.js).
   for (const [w, hgt] of [[1920, 1080], [3840, 2160], [1280, 720]]) {
     await page.setViewportSize({ width: w, height: hgt });
     await page.evaluate("document.documentElement.setAttribute('data-room', '')");
@@ -281,6 +285,62 @@ async function lookWithRemote(page: Page): Promise<void> {
   await press('ArrowLeft', /^\/period\/almohads\/$/, 'and back again');
   await open('/at/rif/almohads/');
   await press('ArrowRight', /^\/at\/rif\/marinids\/$/, 'the same land in the next chapter');
+
+  // A record page. Every hall and the search are reached from it with the arrows, Enter and Back alone, the lists
+  // of the line "where and when" open on the screen, and the search box is typed in.
+  const record = sitemapUrls().find((u) => /^\/(?:person|place|monument|object|event|state|work|source|topic|group|holder|route)\/[^/]+\/$/.test(u));
+  if (!record) return;
+  const fail = (message: string) => { findings.push({ page: at(), where: 'remote control', message }); };
+  /** What the keyboard is on: a hall, the link "Search", a search box, a button of the line, a link of its open list. */
+  const on = () => page.evaluate(`(() => { const el = document.activeElement; return !el || el === document.body ? '' : el.closest('.halls') ? 'hall' : el.matches('.find-link') ? 'search' : el.matches('input') ? 'box' : el.matches('.ww summary') ? 'line' : el.closest('.ww-panel') ? 'list' : 'other'; })()`) as Promise<string>;
+  /** Presses a key until the keyboard is on the wanted part, at most `most` times. */
+  const until = async (key: string, want: string, most: number) => {
+    for (let i = 0; i < most && await on() !== want; i++) await page.keyboard.press(key);
+    return await on() === want;
+  };
+  await open(record);
+  for (const message of await layoutProblems(page)) findings.push({ page: record, where: '1920×1080, with the line of the keys', message });
+  // Enter chooses a link of the page; the arrow up leads to the line, and from the line to the halls.
+  await page.keyboard.press('Enter');
+  if (!await until('ArrowUp', 'line', 4)) fail('the arrow up does not lead from the page to the line "where and when"');
+  else {
+    // The list opens under its button with Enter, the arrows move in it, and Back closes it.
+    await page.keyboard.press('Enter');
+    const opened = await page.waitForSelector('.ww details[open]', { state: 'attached', timeout: 5_000 }).then(() => true, () => false);
+    if (!opened) fail('Enter on a button of the line "where and when" does not open its list');
+    else {
+      await page.keyboard.press('ArrowDown');
+      await page.keyboard.press('ArrowDown');
+      const seen = await page.evaluate(`(() => { const el = document.activeElement, bar = document.querySelector('.room-keys'); if (!el || !el.closest('.ww-panel')) return 'the arrow down does not lead into the open list'; const r = el.getBoundingClientRect(), p = el.closest('.ww-panel').getBoundingClientRect(); return r.top >= Math.max(0, p.top) - 1 && r.bottom <= Math.min(bar ? bar.getBoundingClientRect().top : innerHeight, p.bottom) + 1 ? '' : 'the chosen link of the open list is not on the screen'; })()`) as string;
+      if (seen) fail(seen);
+      await page.keyboard.press('Escape');
+      if (await page.locator('.ww details[open]').count() || await on() !== 'line') fail('Back does not close the open list and return to its button');
+    }
+  }
+  if (!await until('ArrowUp', 'hall', 4)) fail('no hall is reached from a record page with Enter and the arrow up');
+  else await press('Enter', /^\/(?:time|land|doors|people|collection|library|stories)\/$/, 'a hall from a record page');
+  // The link "Search" stands in the first line of the header, above the halls.
+  await open(record);
+  await page.keyboard.press('Enter');
+  await until('ArrowUp', 'hall', 6);
+  await page.keyboard.press('ArrowUp');
+  if (!(await until('ArrowRight', 'search', 4) || await until('ArrowLeft', 'search', 6))) return fail('the link "Search" is not reached from a record page with Enter and the arrows');
+  await press('Enter', /^\/search\/$/, 'the search page from a record page');
+  await page.waitForSelector('.room-keys', { timeout: 10_000 });
+  // In the search box the keys type: left and right move in the text; down, and Escape or Back, leave the box.
+  await page.keyboard.press('Enter');
+  if (!await until('ArrowDown', 'box', 4)) return fail('the search box is not reached with Enter and the arrow down');
+  await page.keyboard.type('rif');
+  await page.keyboard.press('ArrowLeft');
+  const typedIn = await page.evaluate("(() => { const el = document.activeElement; return el && el.matches('input') ? el.value + '|' + el.selectionStart : ''; })()") as string;
+  if (typedIn !== 'rif|2') fail(`three letters and the arrow left in the search box give "${typedIn}", not the text "rif" with the caret after its second letter`);
+  const answered = await page.waitForSelector('#results li, #results .find-note', { state: 'attached', timeout: 30_000 }).then(() => true, () => false);
+  if (!answered) fail('the letters typed in the search box brought no answer in 30 s');
+  await page.keyboard.press('ArrowDown');
+  if (await on() === 'box') fail('the arrow down does not leave the search box');
+  if (!await until('ArrowUp', 'box', 6)) return fail('the arrow up does not lead back into the search box');
+  await page.keyboard.press('Escape');
+  if (await on() === 'box' || at() !== '/search/') fail('Escape does not leave the search box, or leaves the page');
 }
 
 // Several visitors at a time, each with a browser context of its own, take the next page from one list. A page that

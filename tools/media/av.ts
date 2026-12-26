@@ -1,9 +1,9 @@
 // Makes the files of the exhibit "Film, sound and shapes".
 //   node tools/media/av.ts                   everything that is not there yet
-//   node tools/media/av.ts stills            the still pictures of the vessels
+//   node tools/media/av.ts stills            the still pictures of the 3D scans
 //   node tools/media/av.ts <slug> [<slug>]   these films and sounds again
 //
-// Stills   $MUSEUM_WORK/media-work/petrie/uc….png (tools/media/models.py) → $MUSEUM_WORK/media/petrie/uc…-<width>.avif
+// Stills   $MUSEUM_WORK/media-work/model/<name>.png (a still of a 3D scan) → $MUSEUM_WORK/media/model/<name>-<width>.avif
 // Films    the harvested file ($MUSEUM_RAW, read only) → media/film/<slug>.mp4 (H.264 and AAC, at most 960 wide) and
 //          one frame as the still, media/film/<slug>-<width>.avif
 // Sounds   → media/sound/<slug>.m4a (AAC)
@@ -89,17 +89,17 @@ async function make(p: Piece): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  for (const k of ['petrie', 'film', 'sound']) { mkdirSync(join(OUT, k), { recursive: true }); mkdirSync(join(NOTES, k), { recursive: true }); }
+  for (const k of ['model', 'film', 'sound']) { mkdirSync(join(OUT, k), { recursive: true }); mkdirSync(join(NOTES, k), { recursive: true }); }
   const asked = process.argv.slice(2);
   if (!asked.length || asked.includes('stills')) {
     let n = 0;
-    for (const f of readdirSync(join(NOTES, 'petrie')).filter((x) => /^uc\w+\.png$/.test(x)).sort()) {
-      const base = `petrie/${f.slice(0, -4)}`;
+    for (const f of readdirSync(join(NOTES, 'model')).filter((x) => /^[a-z0-9][a-z0-9-]*\.png$/.test(x)).sort()) {
+      const base = `model/${f.slice(0, -4)}`;
       if (!asked.length && existsSync(join(OUT, fileKey(base, 1920, FORMAT)))) continue;
-      await stills(join(NOTES, 'petrie', f), base);
+      await stills(join(NOTES, 'model', f), base);
       n++;
     }
-    console.log(`stills of vessels: ${n} made`);
+    console.log(`stills of 3D scans: ${n} made`);
   }
   const pieces = (JSON.parse(readFileSync(join(ROOT, 'schema', 'film-sound-shapes.json'), 'utf8')) as { pieces: Piece[] }).pieces;
   const slugs = asked.filter((a) => a !== 'stills');

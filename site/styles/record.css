@@ -4,11 +4,12 @@
 .rec-head h1 { margin-bottom: var(--s-3); }
 .rec-no { margin: 0 0 var(--s-3); font: 500 var(--t-0)/1.35 var(--sans); color: var(--text); }
 .when { margin: 0 0 var(--s-3); font: 400 var(--t-0)/1.3 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-/* The name plate: the Arabic form and the Tifinagh form, each with its Latin form. A form that no source gives is absent. */
-.plate { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-6); width: fit-content; max-width: 100%; margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-inline-start: .25rem solid var(--land); }
+/* The name plate: the Arabic form and the Tifinagh form, each with its Latin form. A form that no source gives is absent.
+   Each form has a line of its own, so the number of lines does not change when the web font arrives (decision D46). */
+.plate { display: grid; justify-items: start; gap: var(--s-1); width: fit-content; max-width: 100%; margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-inline-start: .25rem solid var(--land); }
 .plate-form { font-size: var(--t-2); line-height: 1.5; }
 .plate-form .lg, .plate-line .lg { margin-inline-start: .4em; font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); }
-.plate-note { flex-basis: 100%; font: 400 .78rem/1.4 var(--sans); color: var(--text-muted); }
+.plate-note { font: 400 .78rem/1.4 var(--sans); color: var(--text-muted); }
 .plate-line { margin: 0 0 var(--s-3); font-size: var(--t-2); line-height: 1.5; }
 .tie, .door-link { margin: 0 0 var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
 .tie .k { font-weight: 600; }
