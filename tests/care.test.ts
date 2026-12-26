@@ -6,10 +6,11 @@ import { test } from 'node:test';
 import { CARE_KINDS, careFaults, careNotice } from '../site/lib/care.ts';
 import type { Out } from '../site/lib/out.ts';
 import type { R, Store } from '../site/lib/store.ts';
+import { accountSection, Notes } from '../site/lib/prose.ts';
 import { parseStory, storyRecord } from '../site/lib/story.ts';
 import { recordPage } from '../site/templates/record.ts';
 import { storyPages } from '../site/templates/story.ts';
-import { careCheck, carePageProblems, triggerProblems } from '../tools/check/care.ts';
+import { agreeProblems, careCheck, carePageProblems, triggerProblems } from '../tools/check/care.ts';
 import { flagProblems } from '../tools/check/records.ts';
 import { CHAPTERS } from '../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
@@ -52,6 +53,32 @@ test('an account with a trigger word needs the flag', () => {
   assert.match(hits('A famine.')[0]!.message, /the kind is "famine"/);
   assert.deepEqual(hits('A famine.', { flags: ['care'] }), []);
   assert.match(triggerProblems(FILE, 'A famine.', undefined)[0]!.message, /has no record/);
+});
+
+const account = (care: string) => `---\nby: a model\nwritten: 2026-12-26\n${care}---\n\nThe town was held for a year.\n`;
+
+test('the front part of an account and its record name the same kinds', () => {
+  const rec = (...care: string[]) => (care.length ? { flags: ['care'], x: { care } } : {});
+  const said = (care: string, r: { flags?: string[]; x?: Record<string, unknown> } | undefined) => agreeProblems(FILE, account(care), r).map((p) => p.message);
+  assert.deepEqual(said('care: violence, famine\n', rec('famine', 'violence')), [], 'the order does not count');
+  assert.deepEqual(said('', rec()), []);
+  // The text has a kind that the record lacks.
+  assert.match(said('care: famine\n', rec())[0]!, /says "care: famine", and the record has not this kind/);
+  assert.match(said('care: famine\n', undefined)[0]!, /the record has not this kind/);
+  assert.deepEqual(said('care: violence, famine\n', rec('violence')).length, 1);
+  // The record has a kind that the text lacks.
+  assert.match(said('', rec('famine'))[0]!, /does not say "care: famine"/);
+  assert.match(said('care: violence\n', rec('violence', 'famine'))[0]!, /kind "famine"/);
+  // One kind in the place of another is wrong on both sides.
+  assert.equal(said('care: slavery\n', rec('famine')).length, 2);
+  assert.match(said('care: sadness\n', rec('famine'))[0]!, /unknown kind "sadness"/);
+});
+
+test('the page of an account takes the line "care:", shows it not as text, and refuses an unknown kind', () => {
+  const html = accountSection(account('care: famine\n'), FILE, new Notes()).s;
+  assert.match(html, /The town was held for a year/);
+  assert.doesNotMatch(html, /care:/);
+  assert.throws(() => accountSection(account('care: sadness\n'), FILE, new Notes()), /unknown kind "sadness"/);
 });
 
 test('the built page of a flagged record is read', () => {

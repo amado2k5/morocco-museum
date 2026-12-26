@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import MarkdownIt from 'markdown-it';
+import { careOfFront } from './care.ts';
 import { date } from './dates.ts';
 import { FORMULA, honorify, newHonState, SIGN } from './honorific.ts';
 import { esc, raw, type Raw, markScripts } from './html.ts';
@@ -190,6 +191,7 @@ function dayOf(s: string | undefined): Day | null {
  * values come back in `fields`.
  * When another model changes the text later, a line `revised:` names it with its day ("Claude Opus 5.6,
  * 2026-12-24"); there can be more than one such line.
+ * The account of a record that tells of painful history has a line `care:` with the kinds (site/lib/care.ts).
  */
 /**
  * A written text without its notes for the launch check (`<!-- verify-at-launch: … -->`). A note is for the builders
@@ -250,7 +252,8 @@ export function opensWith(account: string, line: string): boolean {
  * show the front part as text or leave the line out. `take` gets the HTML of the text alone, for the text search.
  */
 export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null, take?: (html: string) => void): Raw {
-  const { front, body } = splitFront(text, file);
+  const { front, body, fields } = splitFront(text, file, ['care']);
+  careOfFront(fields, file);
   const leaves = leavesOf(cites);
   const who = [t('rec.written', front.by, date(front.written)),
     ...(front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on))), t('rec.written.check')].join(' ');

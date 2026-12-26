@@ -29,7 +29,7 @@ import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
-import { fixesFile, type PartyOfRow } from './lib/fixes.ts';
+import { fixesFile, withCare, type PartyOfRow } from './lib/fixes.ts';
 import { isPast, stopsByWords } from './lib/blocked-ties.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
@@ -475,6 +475,8 @@ const neverShown: string[] = [];
 /** The index of the source row of an entity in `src`. A statement of another entity than the record's own names that entity. */
 const rowOf = (src: Src[], q: string): number => { const at = src.findIndex((x) => x.loc === q); return at >= 0 ? at : src.push(srcOf(q)) - 1; };
 const push = (cls: Cls, rec: Rec, e: WdEntity) => {
+  // An event has its kinds from its type too (careOfEvent); a record of another class has those of its row alone.
+  rec = withCare(rec, CARE.get(e.q));
   // Last line of the hard block: the finished record is tested as a whole.
   // History is never dropped: a name of it that meets the list is left out alone, and the run says so.
   if (isPast(e) && rec.names?.some((n) => findBlocked(n.t).length)) {
@@ -885,6 +887,9 @@ for (const [q, t] of TOPICS) {
   push('topic', { id: idOf.get(q)!, kind: t.kind, label: t.label, names: namesWith(e, t.label), desc: t.line, rel, facts, ext: { wikidata: q }, x: { ds: 1 }, src, prov: PROV, imp: 2 }, e);
 }
 
+// A row of the care notice names a record of this run, or a place, which tools/ingest/places.ts writes.
+const cared = new Set(Object.values(recs).flatMap((l) => l.map((r) => r.ext?.wikidata)));
+for (const [q, row] of CARE) if (!cared.has(q) && !placeOf.has(q)) throw new Error(`schema/record-fixes.json (care): no record is ${q} "${row[1]}"`);
 for (const q of FIXED_DATES.keys()) if (!usedDates.has(q)) throw new Error(`schema/record-fixes.json (dates): no record of this run is ${q}`);
 
 // 8. An edge may point to a record that the hard block removed. Such an edge goes.
