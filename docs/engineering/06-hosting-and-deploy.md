@@ -336,14 +336,15 @@ index of the packs is in git:
   the SHA-256, the size and the pack.
 
 [`publish-media.mjs`](../../tools/deploy/publish-media.mjs) uploads the files of the index that the bucket does not
-hold. In order: it reads the index and `morocco/_meta/media-manifest.json`; it finds the files that are missing or
-whose bytes changed; it prints the plan; it applies the guard `--max-writes`. Then, 1 pack at a time, it downloads
+hold. In order: it reads the index and `morocco/_meta/media-manifest.json`; it finds the files that are
+missing; it prints the plan; it applies the guards (`--max-writes`, and no changed file under an old name). Then, 1 pack at a time, it downloads
 the pack from the release (4 attempts), checks its size and SHA-256, uploads the members that are needed, each
 checked against its own SHA-256, and saves the media manifest.
 
 - **It never deletes.** A file that left the index stays in the bucket, and the plan says how many there are.
-- **A name never means other bytes.** Browsers and the edge keep a media file for a year. A changed file under an
-  old name is uploaded again with a warning; the next time it needs a new name.
+- **A name never means other bytes.** Browsers and the edge keep a media file for a year. When the bucket
+  holds a file of the index with other bytes, the run stops before it writes anything and names the file: it needs a
+  new name in the index and in its record. The check before a deploy (`--require-complete`) stops there too.
 - `--plan-only` prints the plan and changes nothing.
 - `--require-complete` writes nothing and fails when a file of the index is not in the bucket. The deploy workflows
   use it, so that no page goes live before its pictures.
@@ -624,6 +625,7 @@ prepare the run, say which workflow and which inputs, and ask (decision D20). Th
 | Checks, tests, build | the commit is not fit to publish; nothing was written | fix the cause on a branch; never weaken a check |
 | The files that the smoke test reads | the commit holds no `derived/media/packs.json` or no `derived/tiles/tiles.json`; nothing was written | run the tool that the message names (`tools/media/pack.ts`, `tools/maps/tile-list.mjs`), commit what it wrote, start the deploy again |
 | Launch check | the museum is not full; the log lists each open point; nothing was written | close the points; a plan-only run still prints the plan |
+| Media: "in the bucket with other bytes" | a picture was made again under its old name; nothing was written | give the changed file a new name in its record, pack again (`tools/media/pack.ts`), start "Media" again |
 | Media check, tile check | a file of the index is not in the bucket | start "Media" for this environment, then the deploy again |
 | Publisher: "refused" | a guard of section 6b; nothing was written | read the sentence; if the number is expected, start again with the input it names |
 | Publisher: "is not a manifest of version 1" | an object under `morocco/_meta/` is not what the tool wrote | look at the object before any new run |
