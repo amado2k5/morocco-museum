@@ -94,15 +94,16 @@ folder, and the tests `leftout` and `calendar` then compare every label.
   `no-depiction.ts` reads P-ids (P361, P106, P31). The Wikidata tool must map them, or no statement gives the flag.
   Review every person before 750 CE for the flag `no-depiction`; in doubt, flag.
 - **Set 5.** `leftout.ts`: a person needs an English, Arabic or Moroccan Arabic article. Decided: a French
-  article counts too, because much of the scholarship on Morocco is French. The rule of the tie still applies. It is being built.
+  article counts too, because much of the scholarship on Morocco is French. The rule of the tie still applies. Built: `hasArticle` in
+  `tools/ingest/lib/leftout.ts`.
 - **Sets 4 and 5.** Frequent types with no row in `schema/wikidata-types.json`. Decided: they get rows, and a type that makes no
-  record is a row that is skipped with its reason. It is being built: Q123945716 "public primary school
+  record is a row that is skipped with its reason. Built on 26 December 2026, in `map` and `skip`: Q123945716 "public primary school
   in Morocco" (7,823 items), Q28912853 "fraction of Morocco" (3,447), Q121614922 "Moroccan public institution",
   Q28716292 "former region of Morocco", Q23925390 "centre", Q1331767 "Mellah" (a place and a door of this museum).
   Caravanserai is `monument/funduq`, port is `monument/harbour`, fortification and citadel are `monument/fortress`.
 - **Set 4.** `placenames.ts`, `namesAUnit`: the unit words must come from the labels of Morocco's unit types.
-- **Set 7.** `normaliseLicence` never returns `us-gov`, which `schema/licences.json` has, and it still reads "No
-  known copyright restrictions" as the public domain; the manifest has a class `pdm` of its own. `plain-caption.ts` and `site/lib/pictext.ts`
+- **Set 7.** Settled: the strict reader returns `us-gov` and never copies "No known copyright restrictions" (`tools/ingest/lib/licence.ts`, D75,
+  item 6). Open: `plain-caption.ts` and `site/lib/pictext.ts`
   hold collection marks of the sister museum's pictures; add the marks of Morocco's.
 - **Set 6.** The museum runs no OCR: `tools/library/ocr-queue.py` and `ocr-vision.py` are not run (`19-source-shapes.md`, section 6,
   point 1). `library.ts`, `PERIODICALS`, still lists journals of the sister museum's field.

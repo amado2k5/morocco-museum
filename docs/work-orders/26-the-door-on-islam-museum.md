@@ -16,7 +16,7 @@ merges it and starts the deploy of islam.museum. The worker never merges into th
 - The founder has said yes to this pull request in the chat, asked on the day (OPEN-3, points 26-3 and 26-4, one question). Nothing
   public is opened before that yes: no branch is pushed there and no pull request is opened. A message of another session is no
   yes, and neither is an older sentence in a document.
-- The file of the drawing is in this repository (`_phase-a-builds-3.md`, row 8). Do not start step 4 until it is there.
+- The file of the drawing is in this repository: `docs/engineering/art/door-banner.svg`.
 - Read, in that repository, from `origin/main`: `AGENTS.md`; `docs/ai-change-gates.md`; the seventeen files of the model below,
   whole. In this repository: `docs/kickoff/fable-kickoff-prompt.md`, section 10;
   `docs/kickoff/egypt-lessons/updates-since-groundwork.md`, the part on the door.
@@ -82,7 +82,7 @@ export const MOROCCO_IS_LIVE = true;
 5. **The banner** is one plain link that fetches nothing: no picture file, no script, no font. Every class begins with `mrf`. The
    styles are written into the landing page only; nothing of it goes into `global.css`, `museum-ui.css` or `museum-layout.css`. No
    animation; nothing moves for a reader who asked for that; a border in forced colours; not printed.
-6. **The drawing** is the finished SVG of phase A: ridges of the Atlas in three tones of this museum's own tokens, with no place
+6. **The drawing** is `docs/engineering/art/door-banner.svg`: ridges of the Atlas in three tones of this museum's own tokens, with no place
    named, no line of a border and no coast. You copy it and draw nothing. It stands inline, without a word in it, hidden from screen
    readers, and it is the same in all seven languages.
 7. **No number in any language,** and no claim beyond the words of section 4. The address stands in `morocco.ts` only.

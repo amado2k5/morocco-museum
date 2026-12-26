@@ -48,7 +48,7 @@ then needs no drive.
 The model, from `origin/main`:
 
 ```json
-{"id":"person/abu-al-salim-al-marini","kind":"person","label":"Abu al-Salim al-Marini","names":[{"t":"ابو السالم المريني","lang":"ar","s":0}],"desc":"Marinid sultan from 1359 to 1361, after Abu Bakr ibn Faris.","start":{"y":1335,"p":"year"},"end":{"y":1361,"p":"year"},"rel":[["ruler_of","state/marinid-sultanate",{"s":0,"from":1359,"to":1361}],["successor_of","person/abu-bakr-ibn-faris",{"s":0}],["child_of","person/abu-al-hasan-ali-ibn-uthman",{"s":0,"role":"father"}],["sibling_of","person/abu-inan-faris",{"s":0}],["sibling_of","person/muhammad-ben-yaqub",{"s":0}],["sibling_of","person/tashfin-ibn-ali",{"s":0}],["sibling_of","person/abu-faris-abdul-aziz-i-al-marini",{"s":0}],["sibling_of","person/abu-zayyan-muhammad-v-ibn-ali",{"s":0}],["born_in","place/fez",{"s":0}],["died_in","place/fez",{"s":0}],["in_period","period/marinids",{"s":0,"by":"state"}]],"ext":{"wikidata":"Q16847190"},"src":[{"id":"source/wikidata","loc":"Q16847190","url":"https://www.wikidata.org/wiki/Q16847190","at":"2026-12"}],"prov":{"by":"ingest/wikidata","v":1},"imp":2,"tie":"Marinid sultan, ruled 1359 to 1361."}
+{"id":"person/abu-al-salim-al-marini","kind":"person","label":"Abu al-Salim al-Marini","names":[{"t":"ابو السالم المريني","lang":"ar","s":0}],"desc":"Marinid sultan from 1359 to 1361, after Abu Bakr ibn Faris.","start":{"y":1335,"p":"year"},"end":{"y":1361,"p":"circa"},"rel":[["ruler_of","state/marinid-sultanate",{"s":0,"from":1359,"to":1361}],["successor_of","person/abu-bakr-ibn-faris",{"s":0}],["child_of","person/abu-al-hasan-ali-ibn-uthman",{"s":0,"role":"father"}],["sibling_of","person/abu-inan-faris",{"s":0}],["sibling_of","person/muhammad-ben-yaqub",{"s":0}],["sibling_of","person/tashfin-ibn-ali",{"s":0}],["sibling_of","person/abu-faris-abdul-aziz-i-al-marini",{"s":0}],["sibling_of","person/abu-zayyan-muhammad-v-ibn-ali",{"s":0}],["born_in","place/fez",{"s":0}],["died_in","place/fez",{"s":0}],["of_people","group/banu-marin",{"s":0}],["in_period","period/marinids",{"s":0,"by":"state"}]],"ext":{"wikidata":"Q16847190"},"src":[{"id":"source/wikidata","loc":"Q16847190","url":"https://www.wikidata.org/wiki/Q16847190","at":"2026-12"}],"prov":{"by":"ingest/wikidata","v":2},"imp":2,"tie":"Marinid sultan, ruled 1359 to 1361."}
 ```
 
 Its page: `/person/abu-al-salim-al-marini/`.
@@ -90,6 +90,8 @@ Its page: `/person/abu-al-salim-al-marini/`.
     request. For each rule, 200 records of its list are read, taken at even steps (all of them where there are fewer). A rule with
     more than 5 wrong records in its sample is not written: it goes to `QUESTIONS.md` with the wrong records. The other rules are
     written.
+14. **Sources and calendars.** Every name, fact, tie and date of a record with two or more sources has its `s`, and a date is Gregorian or
+    Julian, with a Hijri wording in its `note` (order 00, rule 15).
 
 ## 6. Steps
 

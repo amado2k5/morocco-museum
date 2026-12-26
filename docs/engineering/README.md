@@ -19,13 +19,13 @@ can continue without asking. **After a compaction, or when you take the work ove
 | `13-media.md` | The road of a picture, its review and what is never shown, human remains, sizes, cards, packs, the publisher |
 | `14-calendar.md` | The pages of the centuries, the years and the days, the two calendars, the rulers in order, "Surprise me" |
 | `15-stories.md` | The form of a story file, its rules and kinds, the page to read and the show |
-| `picture-review.md` | Every picture that is hidden or left out, with the reason, and the files to delete before the first upload |
 | `16-connections.md` | The Connections explorer: the page, its script, what it asks the graph service, what a visitor without a script gets |
 | `17-perspectives.md` | The perspectives card on a record page and in a story, the care notice, and the checks `perspectives`, `voice` and `care` |
-| `18-page-types.md` | The type of page of each class, and the floor of a page |
+| `18-page-types.md` | What phase A decided to build for the pages of each class, and the floor of a page |
 | `19-source-shapes.md` | The sources on the drive: what each one becomes, and how the museum imports |
+| `20-page-types-built.md` | The parts of the page types: the code of each, and a real page that shows it |
+| `picture-review.md` | Every picture that is hidden or left out, with the reason, and the files to delete before the first upload |
 | `for-the-founder.md` | Everything that waits for the founder, in one list |
-| `18-page-types-built.md` | The parts of the page types: the code of each, and a real page that shows it |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson a file, with a one-line summary at the top. Read the folder again after every compaction |
 

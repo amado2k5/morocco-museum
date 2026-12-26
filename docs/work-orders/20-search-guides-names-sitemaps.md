@@ -80,17 +80,16 @@ No file of the harvest drive is an input. The names come from the records, where
 8. `typed`: at least 12 queries, three each in Arabic, French, Tifinagh and an English spelling that is not the label. The first
    address is what the record of that name has as its page.
 9. **The loose key** (`skeleton` in `search-keys.js`) joins Marrakech and Marrakush, Ouarzazate and Warzazat, Kenitra and
-   Qunaytira, Ksar and Qasr, Oujda and Wagda. It does not join Djebel and Jebel, Tanger and Tanja, Guercif and Jarsif, Essaouira
-   and Sawira (measured on 26 December). Phase A adds the French forms (dj and j, the soft c, the final -er, the article es-), each
-   with a test (`_phase-a-builds-3.md`, row 1). You do not change this function. Do not start step 6 until the test of row 1 exists.
-   A pair that still does not join is a line in the pull request.
+   Qunaytira, Ksar and Qasr, Oujda and Wagda. Since 26 December 2026 it joins the French forms too: Djebel and Jebel, Guercif and Jarsif, Tanger
+   and Tanja, Essaouira and Sawira (four tests in `tests/search.test.ts`). You do not change this function. A pair that still does not
+   join is a line in the pull request.
 10. **The list of names.** The launch check named five first words on 26 December: `oulad`, `ait`, `sidi`, `douar` and `ksar`. It
     asks for a list of a first word only where 100 or more records begin with it. A row on the page of a commune is no record and
-    does not count. Words that no record can reach are dropped from its list, and the check prints which (`_phase-a-builds-3.md`,
-    row 2). Never lower the number, and never add a name to reach it. Do not start step 10 until the check prints that line.
+    does not count. Words that no record can reach are dropped from its list, and the launch check prints which.
+    Never lower the number, and never add a name to reach it.
 11. **The sitemaps.** Every page is in exactly one map, at most 45,000 addresses to a file. A day without a record is left out of
-    the maps, and the check `sitemaps` knows this one exception (`_phase-a-builds-3.md`, row 3). No page gets `noindex` for it. Do
-    not start step 9 until the check knows the exception, and do not change the check yourself.
+    the maps, and the check `sitemaps` knows this one exception. No page gets `noindex` for it. Do
+    not change the check yourself.
 12. `robots.txt` allows every crawler and names the sitemap. No line `Disallow` with a path.
 13. No guide and no typed query uses a word of the content-safety list. Western Sahara: the guide leads to the story of the
     perspectives and the note, and its title is "Western Sahara", no party's name for it.

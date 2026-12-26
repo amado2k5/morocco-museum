@@ -12,8 +12,8 @@ page that tells something, with its sources.
 
 ## 2. Before you start
 
-- Merged: work order 16. Its three waiting chapters may still be open, when each has its line in `QUESTIONS.md`.
-- There: the rows 10 and 11 of `_phase-a-builds-3.md`; for the units also row 19 (rule 5).
+- Merged: work order 16. Its two waiting chapters may still be open, when each has its line in `QUESTIONS.md`.
+- On `main` since 26 December 2026: the check `coverage`, the line `care:`, and the token of rule 5.
 - Read, whole: work order 16. Its rules 1 to 13 bind here, with the one change of rule 3 below. Then `docs/editorial/writing.md` and
   `docs/editorial/frames.md`; `18-page-types.md`, the rows of the classes; `schema/living.json` and `schema/caution.json`, the part
   `about`; decisions D43, D47, D60, D73.
@@ -28,7 +28,7 @@ page that tells something, with its sources.
 | The count of the census of 2024 | the facts `population`, `households`, `urban population` and `rural population` of the unit's record, from `source/hcp-census-2024` | by the source record |
 | Places of importance 1 | 9: Agadir, Casablanca, Fez, Laayoune, Marrakech, Meknes, Rabat, Tangier, Tetouan | CC0 |
 | Other places of importance 2 | 60: 42 cities, 14 towns, 2 communes, Sijilmasa and Volubilis | CC0 |
-| Other records of importance 1 and 2, on `phase-a-classes`, before the orders 03 to 06 | people 54, events 10, monuments 6, topics 5, groups 2; the orders add more | by record |
+| Other records of importance 1 and 2, counted on `phase-a-classes`, which is merged, before the orders 03 to 06 | people 54, events 10, monuments 6, topics 5, groups 2; the orders add more | by record |
 | The library and the packets | as in order 16, section 3 | as there |
 
 ## 4. Output
@@ -67,8 +67,9 @@ In 1879 a rabbi of [Fez](/place/fez/), Abner Hassarfaty, counted his quarter: te
    object and a route. A text below its floor: rule 12 of order 16.
 5. **A unit** (region, province, prefecture) tells: the seat and the ground; three to five turns of its history, each with a place of
    the unit by link; the count of the census.
-   - The count comes from the dataset by a token that the build fills (`_phase-a-builds-3.md`, row 19). Nobody types it. Do not
-     start the units until the row is there; write the other classes first, and come back.
+   - The count comes from the unit's record by a token that the build fills: `{{fact:population}}` gives the number with its day and its source,
+     "1,234 (2024)". The others are `{{fact:households}}`, `{{fact:urban-population}}` and `{{fact:rural-population}}` (`fillFacts` in
+     `site/lib/prose.ts`). Write no citation after it, and type no count. A token that the record cannot fill stops the build.
    - Many units are younger than their history. The text says which act made the unit only when a source gives it, and speaks of
      "the land that is this province" for older times.
    - Two units never share a paragraph. What belongs to a whole land stands in the account of the land, and the unit links to it.

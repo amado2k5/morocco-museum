@@ -13,7 +13,8 @@ Each sentence stands on a page that the writer opened. Where the library is shor
 
 - Merged: work orders 03 to 06 and 08; the checkpoint of phase A with the four example texts (section 4) and the checks `care`,
   `perspectives` and `voice`.
-- There: the rows 10 and 11 of `_phase-a-builds-3.md`. Do not start step 5 until the check `coverage` runs.
+- On `main` since 26 December 2026: the check `coverage`, the row of a text below its floor, and the line `care:`. `node tools/check/run.ts
+  coverage`, by itself, prints the words, the citations and the sources of each text beside its floor.
 - Read, whole: `docs/editorial/writing.md` (the method; it binds every step here) and `docs/editorial/frames.md` (the seven frames,
   the strands, the register, the word lists); `18-page-types.md`, the rows of the five classes; decisions D17, D43, D59, D60, D73.
 - Read as models: the four texts of section 4 with their `.cites.json`, and the packets
@@ -126,7 +127,7 @@ The rules 1 to 13 bind the orders 17, 18 and 19 too.
     - The record carries the notice, and the text names the same kinds. The check `care` compares the two lists and refuses a kind that
       stands on one side alone, so that the page and the data agree.
     - Where the record has not the kind yet, a row of the list `care` in `schema/record-fixes.json` gives it, in the same commit as the
-      text. `period/morocco-today` is an example. Lands and doors get the same way; phase A builds it.
+      text. `period/morocco-today` is an example. A land and a door take the kind from the same list, by their id (`tools/ingest/base.ts`).
 
 The rules of this order alone:
 
@@ -200,8 +201,8 @@ the same command as the tool:
    markers: INGEST `python3 -I tools/cite/verify.py --verbose <file>`. Up to four packets at one time.
 7. The text (rules 4 and 5). Then INGEST `python3 -I tools/cite/verify.py --verbose content/en/<class>/<slug>.md`. Every marker is
    `verified`.
-8. INGEST `python3 -I tools/cite/hard-facts.py --deep content/en/<class>/<slug>.md`. Give the path of the file: without a path the tool
-   leaves out lands and doors (`_phase-a-builds-3.md`, row 12). Read its list against the pages.
+8. INGEST `python3 -I tools/cite/hard-facts.py --deep content/en/<class>/<slug>.md`. Without a path the tool reads every text,
+   lands, doors and the cards (`.views.json`) too. Read its list against the pages.
 9. BUILD `npm run check`. Repair the text, never the word list.
 10. The second reader (rule 6), with the commands of the steps 6 and 8. Repair, and let the same reader read again.
 11. Commit the text with its `.cites.json`, one commit for each text. Push.

@@ -12,7 +12,7 @@ library holds no statement of a party, and the wanted documents are named and as
 ## 2. Before you start
 
 - Merged: work order 16. On `main` since 26 December: the card and its check (pull request 13), and the card of the Idrisids (21).
-- There: row 11 of `_phase-a-builds-3.md`, for a page with a care notice; row 20, for the order of the views.
+- On `main` since 26 December 2026: the line `care:`, for a page with a care notice; the order of a holder "As reported by …" (rule 10).
 - Read, whole: `frames.md`, frame 2 and the sections 4 to 7; `17-perspectives.md` in `docs/engineering/`; `site/lib/views.ts`;
   `writing.md`; work order 16, rules 1 to 13, which bind here.
 - Read as models: `content/en/story/western-sahara-perspectives.md` with its `.views.json` (order `parties`);
@@ -153,8 +153,8 @@ the same command as the tool:
 5. For each card: the packet (order 16, rules 2 and 3), with a part of its own for each view.
 6. The account or the opening first, then the card. You write both yourself.
 7. INGEST `python3 -I tools/cite/verify.py --verbose <file>` for the `.md` and for the `.views.json`. Every marker is `verified`.
-8. INGEST `python3 -I tools/cite/hard-facts.py --deep <the .md file>`. The tool does not read the card (`_phase-a-builds-3.md`, row 12):
-   read the cited pages of each view for what it leaves out.
+8. INGEST `python3 -I tools/cite/hard-facts.py --deep <file>`, once for the `.md` and once for the `.views.json`. Read its list against the cited
+   pages of each view.
 9. BUILD `node tools/check/run.ts perspectives voice care cites safety`. Repair the text, never the list of words.
 10. The reader (rule 17). Repair, and send it back.
 11. Look at the card in the local server at 390 and at 1440 pixels, with scripts off, and in the show for a story.

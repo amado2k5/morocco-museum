@@ -11,7 +11,7 @@ reached, each statement with a book and a page.
 ## 2. Before you start
 
 - Merged: work orders 03, 06 and **08** (the books of the Turns are read in its index), and `phase-a-pages` (`/time/deep/`, decision
-  D74).
+  D74), on `main` since 26 December 2026.
 - Read: `schema/turns.json`, the field `about`; `site/lib/turns.ts`, the type `Turn`; `site/lib/calendar.ts`; `schema/periods.json`;
   `18-page-types.md`; `10-library-and-citations.md`; `docs/editorial/frames.md`, section 2, frames 1 and 3, and "The Sahara";
   decisions D42, D43, D61, D62.
@@ -77,7 +77,8 @@ protectorates (1912 to 1956), independence and Hassan II (1956 to 1999), Morocco
 7. **Beyond** the fourteen lands: words with a source (al-Andalus, Tlemcen, the Niger). No tile.
 8. **Overlapping chapters.** Two powers can hold one land in one year. Each chapter tells its own power; the page draws no winner.
 9. **Chapters without one leading power.** Before 788 (the Phoenician and Punic shores, After Rome, the conquest and the great
-   revolt): the Turn shows places without a power, by `sites` and without `who`, `rose`, `sat` or `reached`. Later (the Zenata
+   revolt): the Turn shows places without a power, by `sites` and without `who`, `rose`, `sat` or `reached`. The page then has the heading
+   "Places without one leading power"; "traces" is a word of deep time (D74, item 9). Later (the Zenata
    emirates, the Wattasids and the Portuguese coast, zawiyas and corsairs): the marks are those of the power that sat in Fez or
    Marrakesh, or else of the state that the chapter is named after; `who` names it, and the others are named under `beyond` or in
    the account.
@@ -89,7 +90,8 @@ protectorates (1912 to 1956), independence and Hassan II (1956 to 1999), Morocco
     of this order says whose land it is.
 12. **Dates.** A date has its source and its calendar. A year of the Hijra covers parts of two years of our era: it is written as
     the source has it, with both years ("AH 1200, 1785 or 1786"), unless the source gives the month. A converted date says that it
-    was converted.
+    was converted. In a record the date is stored converted, `cal` is `gregorian` or `julian`, and the source's words stand in the `note`
+    ("AH 1200"); the check `schema` refuses a Hijri calendar (order 00, rule 15).
 13. **A date in machine-read text needs a second witness**: the page image, or another source. Otherwise the precision goes down to
     the century.
 14. **Precision decides the page.** Day, month and year stand on the year page. "About", a decade and a century do not. An object

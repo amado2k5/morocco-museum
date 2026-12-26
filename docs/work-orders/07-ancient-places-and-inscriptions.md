@@ -63,7 +63,7 @@ No object and no record with a Pleiades id exists yet. The model is the ancient 
 `origin/main`; Pleiades has it as 275740, and its Wikidata entity carries that id:
 
 ```json
-{"id":"place/volubilis","kind":"ancient-city","label":"Volubilis","names":[{"t":"وليلي","lang":"ar","s":0},{"t":"ⵡⴰⵍⵉⵍⵉ","lang":"zgh","s":0},{"t":"Oualili","lang":"fr","s":0}],"desc":"Ancient city in the commune of Oualili.","geo":[34.03996,-5.56269],"geop":"approx","rel":[["located_in","place/oualili",{"s":0}]],"ext":{"wikidata":"Q391215","geonames":"2526544"},"x":{"prov":"Q3408890","region":"Q19951027"},"src":[{"id":"source/wikidata","loc":"Q391215","url":"https://www.wikidata.org/wiki/Q391215","at":"2026-12"}],"prov":{"by":"ingest/places","v":2},"imp":2}
+{"id":"place/volubilis","kind":"ancient-city","label":"Volubilis","names":[{"t":"وليلي","lang":"ar","s":0},{"t":"ⵡⴰⵍⵉⵍⵉ","lang":"zgh","s":0},{"t":"Oualili","lang":"fr","s":0}],"desc":"Ancient city in the commune of Oualili.","geo":[34.03996,-5.56269],"geop":"approx","rel":[["located_in","place/oualili",{"s":0}]],"ext":{"wikidata":"Q391215","geonames":"2526544"},"x":{"prov":"Q3408890","region":"Q19951027","dh":"90e3fcba95afa3281b202e69381bdaceab406dc8b2e387bcc0bc1fcb32bfc926"},"src":[{"id":"source/wikidata","loc":"Q391215","url":"https://www.wikidata.org/wiki/Q391215","at":"2026-12"}],"prov":{"by":"ingest/places","v":2},"imp":2}
 ```
 
 Its page: `/place/volubilis/`.

@@ -988,7 +988,7 @@ every page (it changes every page, and every page would be uploaded again to tak
 
 **D74 · The page types of the concept are complete; the head is final.**
 The concept names what each kind of page holds. On 26 December 2026 the parts that were missing were built, so that the
-work orders that follow fill pages and change no template. `18-page-types-built.md` lists each part with its code and an example.
+work orders that follow fill pages and change no template. `20-page-types-built.md` lists each part with its code and an example.
 
 1. **A part without a record is left out.** No page prints an empty part or "coming soon". Where no record exists yet, the part
    is tested on a fixture, and the list says so.
@@ -1019,7 +1019,7 @@ work orders that follow fill pages and change no template. `18-page-types-built.
 Set aside: a row for "nothing here yet" in each part (it fills pages with the museum's own gaps); neighbours of a province by the
 distance of the centres (it would state a border that no source gives); an even scale for deep time; a show for a door with one or two pictures;
 a drawn course between two stops (a claim about the ground without a source). To reverse it: each part is one function
-named in `18-page-types-built.md`, called once by the template of its page.
+named in `20-page-types-built.md`, called once by the template of its page.
 
 **D79 · The founder's three decisions of 26 December 2026 on the safety check, and what follows from them.**
 

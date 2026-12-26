@@ -11,7 +11,7 @@ clause. The two great earthquakes have their pages, and the chapter of today has
 
 - Merged: work order 03 (the states and their houses). On `main` since 26 December 2026 (pull request 19, decision D72): the rules of
   the four classes, the tie, the floor, `schema/topics.json`. Read D72 first: where it and this order
-  differ, D72 stands, and the difference is a line in `QUESTIONS.md`. The one exception is a party founded before 1956 (rule 10).
+  differ, D72 stands, and the difference is a line in `QUESTIONS.md`. D72 has the party founded before 1956 too (rule 10).
 - Read: `19-source-shapes.md`, section 2 (the rows of the must-not-miss lists, USGS, World Bank, Sefaria) and section 3 (Event,
   Work, Group, Topic); `18-page-types.md`, section 2 (the floor); `docs/editorial/frames.md`, frames 4, 6 and 7 and the register in
   section 5; decisions D53, D61, D72.
@@ -48,7 +48,7 @@ institute 28, people 23.
 - A real event line of the museum shows the shape (from `data/event/im-00.jsonl`, cut after the relations):
 
 ```json
-{"id":"event/berdugo-meknes-disputation","kind":"event","label":"The Meknes Disputation — Rabbi Berdugo vs a Sunni scholar","names":[{"t":"مناظرة مكناس بين الحاخام بردوغو وعالم سني","lang":"ar","s":0}],"start":{"y":1785,"p":"year","note":"AH 1200"},"rel":[["occurred_at","place/meknes",{"s":1}],["in_period","period/sidi-mohammed-to-isly",{"s":2,"by":"date"}]], …}
+{"id":"event/berdugo-meknes-disputation","kind":"event","label":"The Meknes Disputation — Rabbi Berdugo vs a Sunni scholar","names":[{"t":"مناظرة مكناس بين الحاخام بردوغو وعالم سني","lang":"ar","s":0}],"start":{"y":1785,"p":"year","note":"AH 1200","s":0},"rel":[["occurred_at","place/meknes",{"s":1}],["in_period","period/sidi-mohammed-to-isly",{"s":2,"by":"date"}]], …}
 ```
 
 - That record belongs to islam.museum and is never edited here. A record of this order has the same fields without `own`.
@@ -78,8 +78,9 @@ institute 28, people 23.
     linked. The Polisario Front is a group record; the republic that it proclaimed is no state. No other group of the present
     becomes a record: football and sports clubs, government bodies, parties since 1956, universities, institutes and cabinets are
     counted. A university that is a monument already stays a monument.
-    - A party is admitted by its founding year: the source gives a year before 1956. This is decided, and phase A builds it. On
-      26 December `GROUP_KINDS` in `tools/ingest/lib/wd-slice.ts` still leaves out every party.
+    - A party is admitted by the latest year that its founding date can mean, which must be before 1956: a decade or a century counts by its
+      last year, "about 1955" by its decade, and another year in the note counts too. A party without a founding year stays out. No party is
+      left out by name. Built: `keepGroup` in `tools/ingest/lib/wd-slice.ts` (D72, item 1); seven parties are on `main`.
 11. The peoples that work order 07 printed from Pleiades are leads for groups. One becomes a record only with a second source.
 12. **Topic.** Only a line of `schema/topics.json`, its Wikidata id read back with label and description. You add no line. Every
     other subject that a source offers goes into one list of leads (label, id, the source that names it), and the list goes to
@@ -94,13 +95,18 @@ institute 28, people 23.
 15. **Earthquakes.** Time, place, depth and strength come from `event.geojson`. On 26 December it gave: Agadir, 5.91 (`mw`), depth
     10 km; Al Haouz, 6.8 (`mww`), depth 19 km. Print the strength with its scale. The time in the file is in milliseconds of
     universal time: write the day in Morocco's local time only when a second source gives it. No map of shaking is used, because
-    such a picture draws borders. The epicentre stands on the museum's own map, with the USGS as its source.
+    such a picture draws borders. The epicentre stands on the museum's own map, with the USGS as its source: the page draws the mark
+    for an event that has `geo` and `x.epicentre` with `s`, the row of the USGS in `src` (`epicentreSource` in `site/lib/locator.ts`).
 16. **World Bank.** Read the series by code: `SP.POP.TOTL`, `SP.URB.TOTL.IN.ZS`, `SP.DYN.LE00.IN`, `SE.ADT.LITR.ZS` and
     `NY.GDP.PCAP.KD`. The page names the last one as the series of income per person and says "constant dollars of 2015". For each:
     the first and the newest year that has a value, with the words "the World Bank's figure for Morocco". Adult literacy had only 8
     years with a value, the newest 2014: the page says the year.
 17. **Elections** are rows of one table, without records and without pages. The table stands on `period/morocco-today` for the votes
-    since 1999 and on `period/independence-hassan-ii` for those from 1956 to 1998. A row has the date, the label and the source.
+    since 1999 and on `period/independence-hassan-ii` for those from 1956 to 1998; the page picks the rows by their date.
+    - `derived/elections.json` has `v` (1), `about` (who wrote it and from what) and `rows`. A row has `date`, `vote` (what was voted on, with its
+      figures), `source` (the id of a source record), `loc` (the place in it) and `says` (the source's own words). You write it by hand
+      from a page that you read. The build and the check `sources` refuse a row without them. The compact file is a lead and no such page.
+    - A vote without a page in the library or on the shelf has no row; it is a line in `QUESTIONS.md`.
     Only a vote of the whole country is a row: on 26 December the compact file had 216 elections and referendums with the country
     Morocco (16 before 1999), and 186 of them are the vote of one constituency, "part of" (P361) another. Those are counted and not
     listed.
@@ -119,8 +125,8 @@ in the same command as the tool:
    `git fetch origin && git worktree add -b wo-06-events ../int-wo-06 origin/main && cp -Rc node_modules ../int-wo-06/node_modules`
 3. Read `sysctl vm.swapusage`, `memory_pressure` and `sysctl kern.num_files kern.maxfiles` before each heavy step. Wait when free
    swap is under 1 GB.
-4. Write the trial lists with INGEST `node tools/ingest/wikidata.ts` and the option for a trial that D72 names; when there is none,
-   add `--trial` with a test. Read the samples (rule 2). Correct the lists in `schema/`, never the output.
+4. Write the trial lists with INGEST `node tools/ingest/wikidata.ts`. The tool has `--land` and `--list` (it prints a line for each record and still
+   writes) and no trial: add `--trial` with a test. Read the samples (rule 2). Correct the lists in `schema/`, never the output.
 5. Write the records. Then run every later tool in the order of `schema/imports.json`.
 6. Write `tools/ingest/usgs.ts`, the table of elections and the five facts, each with a test. `usgs` stands in `order` of
    `schema/imports.json` after `lists`.

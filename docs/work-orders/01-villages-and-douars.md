@@ -11,7 +11,7 @@ position from a second source and a second fact has a record and a page of its o
 ## 2. Before you start
 
 - Merged: Set 4 (in `main`, pull request 10), work order 00, and the branch
-  `phase-a-pages` with the part "Villages and douars" (decision D74; not on GitHub on 26 December).
+  `phase-a-pages` with the part "Villages and douars" (decision D74), on `main` since 26 December 2026 (pull request 27).
 - Read: `docs/engineering/19-source-shapes.md`, section 2, first row, and section 5; `18-page-types.md`, sections 2 and 3;
   `05-ingest.md`, the parts on the places; decisions D7, D49, D53, D56, D58, D59, D60, D64.
 - Lessons: `start-from-the-list-that-adds-up.md`, `a-point-on-the-map-needs-a-second-witness.md`,
@@ -36,9 +36,12 @@ hand, and none are asked for (rule 14).
 
 ## 4. Output
 
-1. `derived/villages/<commune>.json`, one compact file for each commune with douars, in the shape that the reader of
-   `phase-a-pages` expects: name, Arabic name when given, people. Read the reader before you write the file; it did
-   not exist on 26 December. These files are the only source of the rows (rule 15).
+1. `derived/villages/<commune>.json`, one compact file for each commune with douars; `<commune>` is the slug of its record. The reader is
+   `villagesOf` in `site/lib/derived.ts`, and the build stops at a file that does not keep the form: `v` (1), `commune`, `src` (one
+   source or more, in the form of a record's `src`) and `rows`. A row has `name`, and where known `ar`, `people`, `at` (the day of the count)
+   and `s` (the row of `src`, 0 when absent). The census gives an Arabic name only: `name` is then that name, without `ar`; the page tags its
+   script. For a douar with a record `name` is the label of the record and `ar` the name of the census, so that the page shows it once
+   (`villagesSection` in `site/templates/place-parts.ts`). These files are the only source of the rows (rule 15).
 2. Records of the class `place`, kind `douar` (or `village`, as the source types it; both are in `schema/kinds.json`),
    for the douars that rule 3 lets in, written by `tools/ingest/places.ts` with `writeShards`. File: a shard of the
    places tool, `data/place/census-douars-NN.jsonl` (rule 16).
@@ -59,7 +62,7 @@ hand, and none are asked for (rule 14).
 No douar has a record yet. The model is the commune above it, from `origin/main`:
 
 ```json
-{"id":"place/aarab-sebbah-gheris","kind":"commune","label":"Aarab Sebbah Gheris","names":[{"t":"اعرب صباح اغريس","lang":"ar","tr":"Aarab Sebbah Gheris","s":0},{"t":"ⵄⵕⴱ ⵚⴱⴱⴰⵃ ⵖⵔⵉⵙ","lang":"tzm","s":1}],"desc":"Rural commune of Morocco's administrative division of 2015, in the cercle of Arfoud, Errachidia Province.","geo":[31.42,-4.32222],"geop":"approx","rel":[["located_in","place/errachidia-province",{"s":0}]],"facts":[{"k":"population","v":4758,"at":"2024","s":0},{"k":"households","v":911,"at":"2024","s":0},{"k":"cercle","v":"Arfoud","s":0}],"ext":{"wikidata":"Q20384963","geonames":"6546837","hcp":"82010301","osm":"relation/2884807"},"x":{"gs":1,"join":"name and count","prov":"Q2024447","region":"Q19950954","commune":"rural"},"src":[{"id":"source/hcp-census-2024","loc":"geographic code 82010301","url":"https://www.hcp.ma/file/242341/","at":"2026-12"},{"id":"source/wikidata","loc":"Q20384963","url":"https://www.wikidata.org/wiki/Q20384963","at":"2026-12"}],"prov":{"by":"ingest/places","v":2},"imp":3}
+{"id":"place/aarab-sebbah-gheris","kind":"commune","label":"Aarab Sebbah Gheris","names":[{"t":"اعرب صباح اغريس","lang":"ar","tr":"Aarab Sebbah Gheris","s":0},{"t":"ⵄⵕⴱ ⵚⴱⴱⴰⵃ ⵖⵔⵉⵙ","lang":"tzm","s":1}],"desc":"Rural commune of Morocco's administrative division of 2015, in the cercle of Arfoud, Errachidia Province.","geo":[31.42,-4.32222],"geop":"approx","rel":[["located_in","place/errachidia-province",{"s":0}]],"facts":[{"k":"population","v":4758,"at":"2024","s":0},{"k":"households","v":911,"at":"2024","s":0},{"k":"cercle","v":"Arfoud","s":0}],"ext":{"wikidata":"Q20384963","geonames":"6546837","hcp":"82010301","osm":"relation/2884807"},"x":{"gs":1,"join":"name and count","prov":"Q2024447","region":"Q19950954","commune":"rural","dh":"09c8b078873c7a2f72a44adf0b78d5ad4823b4fbcf17fb3fd3238141828b2a8d"},"src":[{"id":"source/hcp-census-2024","loc":"geographic code 82010301","url":"https://www.hcp.ma/file/242341/","at":"2026-12"},{"id":"source/wikidata","loc":"Q20384963","url":"https://www.wikidata.org/wiki/Q20384963","at":"2026-12"}],"prov":{"by":"ingest/places","v":2},"imp":3}
 ```
 
 Its page: `/place/aarab-sebbah-gheris/`.

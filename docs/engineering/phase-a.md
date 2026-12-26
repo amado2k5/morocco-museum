@@ -57,7 +57,7 @@ Read this list after every compaction. A line is ticked only when a tool result 
 - [ ] `docs/editorial/`: who speaks, which perspectives, which sources, which words, for the Sahara, the
       colonial time, the Amazigh, Jewish and Andalusi strands, painful history, human remains, faith, living
       people and the hard block.
-- [ ] The perspectives card as a part of a page, with its data shape and its check.
+- [x] The perspectives card as a part of a page, with its data shape and its check. (Pull request 13, D67.)
 - [ ] One finished, cited page for each kind of frame.
 
 ### 5. The work orders and the handoff
@@ -69,13 +69,13 @@ Read this list after every compaction. A line is ticked only when a tool result 
 
 ## State of the work (kept current; newest first)
 
-- **26 Dec, evening.** `main` is at `be1913e`. Merged since the entry below, each through its pull request: the documents shelf (9),
+- **26 Dec, evening.** `main` is at `a6855f4`. Merged since the entry below, each through its pull request: the documents shelf (9),
   the comparison with the sister museum (11), Set 4 (10), the records of islam.museum (12), the perspectives card (13), the
   objects and the media tools (14), the preview deploy (16), the atlas (15), the classes (19), the hard block for the old copies (20),
   the import by manifest (18), the example accounts (21), the checks (17), two accounts with a care row for a chapter (23), the engine
-  repairs (22 and 25) and the importer follow-up with the strict licence reader (24). In work: `phase-a-pages`, `phase-a-tools`,
-  `phase-a-pictures`, and this branch, `phase-a`, with the documents. What each still brings stands in the lists
-  `docs/work-orders/_phase-a-builds*.md`.
+  repairs (22 and 25), the importer follow-up with the strict licence reader (24), the tools (26), the page types (27) and the wider
+  safety check with the source rules (28). Open: pull request 29, the picture importer (`phase-a-pictures`). In work: this branch,
+  `phase-a`, with the documents. The state of each point stands in the lists `docs/work-orders/_phase-a-builds*.md`.
 - **26 Dec, afternoon.** `main` is at `66a37c9`: Set 3 (pull request 7) and the harvest guard (pull request 8,
   decision D69). Branches in work, each in its own worktree beside the working clone:
   - `set-04-places` (`int-set-04`): the repairs of the fresh review are pushed; nine open points were decided
@@ -116,7 +116,7 @@ The founder asked for a check against `/Volumes/LaCie/country-museums/egypt-hand
 |---|---|---|
 | 1. The Worker judges the age of its own edge copies | Done | `workers/site/src/handler.js`, `EDGE_TIME` (decision D14) |
 | 2. One configuration, tested; no key outside `morocco/` | Done | `tests/deploy/guard.test.js` (the folder, the two buckets, the Worker names, the graph Workers' own counters, the workflows) |
-| 3. The page head is final before the first deploy | Phase A | Cards are JPEG, 1200 × 630, none for human remains; the privacy page names `/.webmcp/bridge.js`. Open: font preloads and the last layout repairs, in the design pass (list 3) |
+| 3. The page head is final before the first deploy | Phase A | Cards are JPEG, 1200 × 630, none for human remains; the privacy page names `/.webmcp/bridge.js`. The preloads and the layout of the name plate are done (D74) |
 | 4. The shared allowance of R2 writes | Phase A | The publisher plans and refuses above `max_writes`; the runbook gets the shared million and the write cost of each kind of deploy (list 2, deploy) |
 | 5. The smoke test tests all that the site promises; a second deploy; media, graph, site; `announce_all`; no delete of media | Done, and phase A | `tools/deploy/smoke-parts.mjs` compares every stylesheet and script; `06-hosting-and-deploy.md` has the order and `announce_all`; the publishers never delete. The planned small second deploy goes into the runbook |
 | 6. Records: fixed order, ids against the published version, the same person, aliases, offices against the life, museums by place, title pages, the count before 1800 | Done in part, and work orders | Order: `05-ingest.md`. Ids: check `addresses`. Aliases: `schema/names-guard.json`. Offices: check `lives`. The others are steps of the work orders for people, objects and the library |
