@@ -1,0 +1,83 @@
+# The work orders of phase B
+
+One file for each task that is left after phase A (`docs/engineering/phase-a.md`). A work order is complete in
+itself: a model that has read `docs/HANDOFF-PHASE-B.md` and one work order can do the task and decides nothing
+about design or content. Where a work order seems to leave a choice open, that is a fault of the work order:
+stop, and ask the builder of phase A (the kinds of question are in the handoff).
+
+## The form of a work order
+
+Every file has these parts, in this order.
+
+1. **Goal.** What is true when the task is done, in two or three lines.
+2. **Before you start.** The work orders that must be merged first; the documents to read; the lessons that
+   apply.
+3. **Inputs.** Each input with its exact path, its size or count as a tool printed it on the day of writing, and
+   its licence and robots state. An input that is not in this list is not used.
+4. **Output.** The exact shape: the record class, each field with its rule, the file names, and one real record
+   from the slice as the model.
+5. **Rules.** Every decision that the task needs, numbered. Each rule that came from a decision names it (D…).
+6. **Steps.** The commands in order, with the environment of each.
+7. **Checks.** The checks and tests that must pass, the new test that the task adds, and the numbers that the
+   run must reach (a floor, never a typed total).
+8. **Read what you made.** How many records to read in full, which kinds, and what to look for. A changed rule
+   means: compare all ids with `main`, and read the full list of changed records.
+9. **Done when.** The list that the pull request must show.
+10. **Stop and ask.** The cases that come back to the builder.
+
+## Rules of every work order
+
+- **One branch and one pull request for each work order.** Branch from `main`; name it `wo-<number>-<word>`.
+  Run type check, build, all checks, all tests and the browser check; push; open the pull request; read CI; a
+  fresh helper that had no part in the work reviews a work order that adds more than 500 records or any account;
+  repair; merge. Never weaken, skip or delete a check or a test.
+- **Ingest order.** base, places, islam-museum, wikidata, objects, commons, roads, library
+  (`docs/engineering/05-ingest.md`). After any rule change run every tool after it in that order.
+- **No request to a host before its robots.txt is read** for all robots, for the harvest's name and for the
+  agents of Claude; a single page that is opened only to be cited counts too. The harvest helper
+  (`scripts/common.py`) refuses a closed host and a closed address. Never get around a refusal.
+- **Every number in a document or a message is read from a tool in the same minute.** No identifier, page
+  number, date or quotation from memory.
+- **The editorial frames** (`docs/editorial/frames.md`) bind every text. A work order that writes about a
+  sensitive subject ends with a second reader: a fresh helper reads the whole page and the pages of its sources,
+  and reports what the page leaves out.
+- **The machine.** One full build at a time; at most four heavy processes; read `memory_pressure` and
+  `sysctl vm.swapusage` before a heavy step and wait when free swap is under 1 GB; the working clone on the
+  internal disk; push after every finished step; `PLAYWRIGHT_SKIP_BROWSER_GC=1`; each helper gets a scratch
+  folder of its own; nothing is written to the LaCie drive outside `MUSEUM_RAW` set in the same command.
+- **Nobody deploys.** No agent starts a deploy, a media upload or a graph sync, plan-only runs included, creates
+  a secret or changes the zone. The runbook tells the founder what to start.
+
+## The list
+
+The order is the order of the numbers. Work orders with the same letter can run at the same time, each in its
+own worktree. The list is filled as phase A settles each part; a line without a file is not written yet.
+
+| No. | Work order | After | Group |
+|---|---|---|---|
+| 01 | Villages and douars: the census list of douars as places below their commune | Set 4 | A |
+| 02 | The records of islam.museum that touch Morocco, read-only | Set 4 | A |
+| 03 | States and dynasties, with their rulers in order | 02 | B |
+| 04 | People: the lists that must not be missed, and the floor of a page | 03 | B |
+| 05 | Monuments and sites; the eight doors' examples | 01 | B |
+| 06 | Events, works, groups and subjects | 03 | C |
+| 07 | Ancient places and inscriptions: Pleiades and the Latin inscriptions of Tingitana | 01 | C |
+| 08 | The library: OCR batches into the index, title pages, "In the library" | — | A |
+| 09 | The queued harvests, by allowed roads only | — | A |
+| 10 | Objects: one ingest tool for each open holder | 03, 05 | D |
+| 11 | Pictures from Wikimedia Commons, tied to places and monuments | 05 | D |
+| 12 | Picture review, derivatives, cards and packs | 10, 11 | E |
+| 13 | The terrain tiles of the whole land, in both themes | — | A |
+| 14 | Roads and crossings | 01, 07 | D |
+| 15 | Time: centuries, years and days; the Turns for every chapter | 03, 06 | E |
+| 16 | Accounts, round 1: chapters, lands, doors, dynasties, rulers | 03 to 06, 08 | F |
+| 17 | Accounts, round 2: regions, provinces, cornerstone people, monuments, events, subjects | 16 | G |
+| 18 | The cards of the register of contested matters | 16 | G |
+| 19 | Stories, walks and the pages for a class | 17 | H |
+| 20 | Search guides, the list of names, the sitemaps | 17 | H |
+| 21 | The graph: the projection, its size, the dry run | 17 | H |
+| 22 | The legal, method and data pages with the measured numbers | 20, 21 | I |
+| 23 | Fill and fix: the gaps by chapter and by land, the count before 1800 | 17 | I |
+| 24 | The museum read against itself | 23 | J |
+| 25 | The launch check to zero, the runbook's numbers, the questions for the founder | 24 | K |
+| 26 | The door on islam.museum, after the first deploy | the founder's deploys | L |
