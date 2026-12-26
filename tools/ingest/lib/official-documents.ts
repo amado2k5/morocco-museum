@@ -2,6 +2,7 @@
 // `schema/documents.json` is the list. Pure functions, so that the ingest tool, the check and the tests share one
 // definition. The books of the library are in library.ts, and tools/library/documents.py reads the files.
 import { LOCATOR } from './documents.ts';
+import { COPY, normaliseLicence } from './licence.ts';
 import { isSlug } from './slug.ts';
 import type { Fact, Rec } from './types.ts';
 
@@ -162,6 +163,7 @@ export function listProblems(list: OfficialDocument[], licences: Record<string, 
     if (!Number.isInteger(d.pages) || (d.kind === 'table' ? d.pages !== 0 : d.pages < 1) || (d.kind !== 'pdf' && d.kind !== 'xml' && d.kind !== 'table' && !d.cut && d.pages !== 1)) bad(`"pages" is not right: ${d.pages}`);
     if (!Object.hasOwn(licences, d.lic)) bad(`"${d.lic}" is not a licence class`);
     if (d.lic !== 'official-cite' && !d.basis?.trim()) bad('no basis: copy the licence statement of the manifest line');
+    if (COPY.has(d.lic) && d.basis?.trim() && !normaliseLicence(d.basis).copy) bad(`the class ${d.lic} allows copying, and the sentence of the manifest line does not: "${d.basis.slice(0, 160)}"`);
     if (d.licence_url !== undefined && !/^https?:\/\/\S+$/.test(d.licence_url)) bad(`the address of the licence is not an address: ${d.licence_url}`);
   }
   return out;
