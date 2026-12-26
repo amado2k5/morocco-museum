@@ -1,8 +1,8 @@
 # Work order 23 · Fill and fix: the gaps, the time before 1800, the last title pages
 
-State: written on 26 December 2026; the builder's earlier answers are in the rules, and what is still open is in `OPEN-3.md`. A
-question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
-10).
+State: written on 26 December 2026; the builder's decisions of that day are in the rules, and `OPEN-3.md` holds only what waits for
+the founder. A question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the
+file; section 10).
 
 ## 1. Goal
 
@@ -63,11 +63,21 @@ name of a list enters only by its tie.
 3. **The order of the work:** (a) a floor of T4 that is not reached; (b) the chapter that is furthest below its floor, in percent;
    (c) the land with the fewest chapters; (d) the subjects of the must-not-miss lists without a record; (e) title pages, when a
    helper is free.
-4. **A chapter that cannot reach its floor** (OPEN-3, point 23-1). Never fill it with thin records, never write a second text on
-   one subject, never move a record to a chapter where its dates do not put it.
-5. **Before 1800** (OPEN-3, point 23-2). Older people, places, works and events come from the books of the index, not from another
-   run over Wikidata. A person whom only a book knows becomes a record with that page as its source, when the page gives a tie to
-   Morocco, a time and something to say; else the name stays a name in the account.
+4. **A chapter that cannot reach its floor** gets a row in `schema/gaps.json`, and only with that row does the check `coverage`
+   accept it (`_phase-a-builds-3.md`, row 6). You never lower a floor and never fill one: no thin records, no second text on one
+   subject, no record moved to a chapter where its dates do not put it. The row has five fields:
+   - `chapter`: the id of the period;
+   - `floor`: the number of rule 2;
+   - `has`: the number of records with an account, written by the tool and never by hand;
+   - `reason`: one sentence;
+   - `searched`: the sources and the words that were searched, at least three entries.
+   The page of the chapter then says in one fixed line that the open sources carry fewer records for this time. No worker writes that
+   line. Do not write a row until the check reads the form.
+5. **Before 1800** there is no number of its own: the floors of rule 2 are the floor, because 17 of the 21 chapters begin before
+   1800. The count by class and century of beginning is printed in the pull request and stands on the data page. Older people,
+   places, works and events come from the books of the index, not from another run over Wikidata. A person whom only a book knows
+   becomes a record with that page as its source, when the page gives a tie to Morocco, a time and something to say; else the name
+   stays a name in the account.
 6. A record gets a page only by the floor of `18-page-types.md`, section 2: a label in English and one line of its own; a stated
    tie; and an account, a picture, or three sourced facts or links of different kinds. A place with a position passes the third
    part.
@@ -85,7 +95,9 @@ name of a list enters only by its tie.
     runs again. A book whose licence class changes for the worse is a question when an account quotes it.
 12. A scan can hold several works. Look at the table of contents too, and at the first page after a preface; a part by another
     author gets its row in `schema/source-parts.json`, if that file is in the museum, else a line in `QUESTIONS.md`.
-13. **Living people** (OPEN-3, point 23-3): no person is added to reach a number.
+13. **Living people** have no floor. The number 800 leaves the launch check. In its place the check asserts that every person record
+    without a date of death passes frame 7, and it prints how many there are (`_phase-a-builds-3.md`, row 7). This order adds no
+    person to reach a number.
 
 ## 6. Steps
 
@@ -111,7 +123,8 @@ in the same command as the tool:
 7. INGEST `python3 -I tools/cite/verify.py --verbose <file>` for each new account, then `python3 -I tools/cite/hard-facts.py
    --deep`.
 8. Title pages: rounds of 100. After each round INGEST `node tools/ingest/library.ts`, read the changed records, commit.
-9. Run step 4 again. Show both tables side by side.
+9. Run step 4 again. Show both tables side by side. Then look at the table by class and century on the built data page. Phase A
+   builds it from the data (`_phase-a-builds-3.md`, row 9), and nobody types it. Do not start this look until the page has the table.
 10. Land it:
 
 - Compare with the published version: `git fetch origin main`, then `node tools/ingest/former.ts --dry-run` (the addresses that
@@ -126,8 +139,8 @@ in the same command as the tool:
 - `coverage`, `gaps`, `places-complete`, `floor`, `cites`, `accounts`, `voice`, `perspectives`, `care`, `quran`, `honorifics`,
   `lives`, `values`, `ids`, `addresses`, `safety`, `imports`.
 - New test: one for each hand rule that this order adds; none that types a total.
-- Numbers to reach: every floor of rule 2, or a row with its reason by point 23-1; 829 library records or more with a row in
-  `seen`, and 0 without; 0 subjects of the lists in neither `subjects` nor `left`.
+- Numbers to reach: every floor of rule 2, or a row by rule 4; 829 library records or more with a row in `seen`, and 0 without; 0
+  subjects of the lists in neither `subjects` nor `left`.
 
 ## 8. Read what you made
 
@@ -147,7 +160,8 @@ repaired; checks and tests as printed. Both CI jobs pass.
 
 ## 10. Stop and ask
 
-- A chapter stays below its floor after the index was searched for its rulers, seats, works and events.
+- A chapter from "The Arab conquest and the great revolt" on stays below half of its floor after the index was searched for its
+  rulers, seats, works and events. (Between half and the floor, the row of rule 4 is enough.)
 - Two sources give two people or two places for one name, and nothing on the drive decides it.
 - A subject would need a tension card that the register of `frames.md` does not hold.
 - A title page shows that an account cites the wrong author or a book that may not be quoted.

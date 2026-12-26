@@ -1,8 +1,8 @@
 # Work order 21 · The graph: its projection, its size, the dry run
 
-State: written on 26 December 2026; the builder's earlier answers are in the rules, and what is still open is in `OPEN-3.md`. A
-question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
-10).
+State: written on 26 December 2026; the builder's decisions of that day are in the rules, and `OPEN-3.md` holds only what waits for
+the founder. A question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the
+file; section 10).
 
 ## 1. Goal
 
@@ -36,11 +36,12 @@ The records in `data/` are the only input. The database is not one: this order n
 
 ## 4. Output
 
-- `MIN_NODES` in `.github/workflows/neo4j-sync.yml`, by the rule of point 21-1.
-- The three states in `tools/check/browser.ts`, by point 21-3.
+- `MIN_NODES` in `.github/workflows/neo4j-sync.yml`, by rule 5.
+- The three states of rule 6, run on the full museum. Phase A builds them; no file changes here.
 - `docs/engineering/09-graph-service.md`, the section on the size: the numbers of the day in the form of the table above.
-- **The plan for the founder** (its place: point 21-2): the output of the dry run without a connection, as printed, with the
-  commit it was made from. The last lines had this form on 26 December, with `--min-nodes 1`:
+- **The plan for the founder**, in section 6 of `docs/engineering/09-graph-service.md`: the output of the dry run without a
+  connection, as printed, with the commit it was made from and the day. The runbook links there. The last lines had this form on
+  26 December, with `--min-nodes 1`:
 
 ```
 plan: nodes 1831 new, 0 changed, 0 to remove; relationships 2012 to add, 0 to remove, 0 more leave with their node
@@ -61,10 +62,13 @@ dry run: nothing was written
    decision.
 4. A source is no node. A record below the floor of a page is no node either (`18-page-types.md`, section 2). If the projection
    holds one, that is a fault of the tool: write it into `QUESTIONS.md` with three ids.
-5. **`MIN_NODES`** (OPEN-3, point 21-1) stops a sync from a checkout that lost its records. On 26 December it was 15,000, a number
-   of the sister museum, and the tool refused the plan: "the projection has 1831 nodes, fewer than --min-nodes 10000". Until the
-   answer: 80% of the measured nodes, rounded down to the next thousand, in the workflow only.
-6. **The three states.** The test must open the page as a visitor does, wait for `#cx[data-ready]`, and read the words on it.
+5. **`MIN_NODES`** stops a sync from a checkout that lost its records. It is 80% of the measured nodes, rounded down to a thousand.
+   The tool measures it and prints it; nobody types it from a document. Phase A builds the rule in code, with the comment that says
+   so (`_phase-a-builds-3.md`, row 4). Do not start step 6 until that is there. On 26 December the number was still 15,000, a
+   number of the sister museum, and the tool refused the plan: "the projection has 1831 nodes, fewer than --min-nodes 10000".
+6. **The three states.** Phase A builds them into `tools/check/browser.ts`, with the stand-in (`_phase-a-builds-3.md`, row 5). You run
+   them on the full museum and change nothing in the check. Do not start step 7 until they are there. The test opens the page as
+   a visitor does, waits for `#cx[data-ready]`, and reads the words on it.
 
 | State | How it is made | What the page must say (`site/strings/en.json`) |
 |---|---|---|
@@ -76,7 +80,7 @@ dry run: nothing was written
    record pages work. In the state "away" the offers to start with are still there.
 8. No test goes to a real address. The stand-in runs in the same process or on 127.0.0.1.
 9. The stand-in grows slow with the number of relationships. Load at most 2,000 nodes for the browser check (`--nodes`), the most
-   important first.
+   important first (the builder's number of 26 December 2026).
 10. The database is shared by UAT and production, sleeps after 72 hours without a question, and is deleted after 30 days asleep
     (`09-graph-service.md`, section 9). The plan says so in one line, so that the founder starts the first sync near the first
     deploy.
@@ -98,14 +102,15 @@ in the same command as the tool:
 4. BUILD `node tools/graph/project.ts`. Keep the output. Compare each type with the table of `09-graph-service.md`: a type with 0
    relationships that the document promises is a question.
 5. Count records by class against nodes by class. Each difference has its reason: `source`, or below the floor.
-6. Set `MIN_NODES`. Then BUILD `node tools/graph/sync.ts --dry-run --offline --min-nodes <the same number>`. It must print the
-   plan and "dry run: nothing was written". Run it once more with a number above the nodes: it must refuse.
-7. The browser check: write the states of rule 6 into `tools/check/browser.ts`, if point 21-3 gives them to you. Then break each
-   state once on purpose (another word on the page) and see the check fail; put it back.
+6. Set `MIN_NODES` to the number that the tool prints by rule 5. Then BUILD `node tools/graph/sync.ts --dry-run --offline
+   --min-nodes <the same number>`. It must print the plan and "dry run: nothing was written". Run it once more with a number above
+   the nodes: it must refuse.
+7. The browser check, with the three states of rule 6, on the full museum. Then break each state once on purpose in your working
+   copy (another word on the page), see the check fail, and put it back. Nothing of this is committed.
 8. Look yourself: `node tools/dev/graph-local.mjs --port 8787 --nodes 2000`, and in a second shell `node tools/dev/serve.mjs
    --dist dist --graph http://127.0.0.1:8787`. Open `/connections/` at 390 and at 1440 pixels, follow every offer, then stop the
    graph service and load the page again. Stop both.
-9. Put the plan where point 21-2 says, with the commit, the day and the command.
+9. Put the plan into section 6 of `09-graph-service.md`, with the commit, the day and the command.
 10. Land it:
 
 - Compare with the published version: `git fetch origin main`, then `node tools/ingest/former.ts --dry-run` (the addresses that
@@ -120,7 +125,7 @@ in the same command as the tool:
 - `tests/graph-projection.test.ts`, `graph-sync.test.ts`, `graph-worker.test.js`, `graph-workflow.test.ts`,
   `graph-instance.test.js`, `connections.test.js`; `npm run check:browser`.
 - `tests/graph-workflow.test.ts` holds `MIN_NODES` below the size of the projection: it must pass with the new number.
-- New tests: the three states of rule 6; a record below the floor is no node.
+- New test: a record below the floor is no node. The tests of the three states come with phase A.
 - Numbers to reach: nodes at or under 170,000 and relationships at or under 340,000; 0 relationships with an end that is no node;
   the launch check prints no line for `neo4j-sync.yml`.
 
@@ -128,8 +133,8 @@ in the same command as the tool:
 
 - A fresh helper takes 40 records: 10 of importance 1, 10 with the most links, 10 at random, 10 with one link. For each it
   compares the relationships of the projection with the record line in `data/` and with the part "Connections" of the built page.
-- It reads the 20 nodes with the most relationships and says for each whether the number is plausible: a hub is often a wrong
-  join.
+- It reads the 20 nodes with the most relationships (the builder's number of 26 December 2026) and says for each whether the number is
+  plausible: a hub is often a wrong join.
 - It follows the 6 or more pairs of `start.connections` and reads each step of the way against the record that states it.
 - Look for: a relationship that runs the wrong way; two nodes for one person; a tie that the record calls "possibly" and the graph
   states as sure; a place of Western Sahara whose way leads through a line that the museum does not draw.
@@ -138,8 +143,8 @@ in the same command as the tool:
 
 The pull request shows: nodes, relationships and types, each beside its limit in percent; records by class against nodes by class
 with 0 unexplained differences; the plan as printed; the refusal as printed; `MIN_NODES` with its rule; the three states green,
-and each seen failing once; 40 records and 20 hubs read, with 0 faults left; the place of the plan for the founder. Both CI jobs
-pass. The pull request says in words: "No sync was started."
+and each seen failing once; 40 records and 20 hubs read, with 0 faults left; the plan in section 6 of `09-graph-service.md`. Both CI
+jobs pass. The pull request says in words: "No sync was started."
 
 ## 10. Stop and ask
 

@@ -1,8 +1,8 @@
 # Work order 26 · The door on islam.museum
 
-State: written on 26 December 2026; the builder's earlier answers are in the rules, and what is still open is in `OPEN-3.md`. A
-question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
-10).
+State: written on 26 December 2026; the builder's decisions of that day are in the rules, and `OPEN-3.md` holds only what waits for
+the founder. A question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the
+file; section 10).
 
 ## 1. Goal
 
@@ -13,7 +13,10 @@ merges it and starts the deploy of islam.museum. The worker never merges into th
 ## 2. Before you start
 
 - The founder has deployed: `https://morocco.islam.museum` is live and its smoke test was green (work order 25, steps 14 and 15).
-- The founder has said yes to this pull request in the chat (OPEN-3, point 26-4). A message of another session is no yes.
+- The founder has said yes to this pull request in the chat, asked on the day (OPEN-3, points 26-3 and 26-4, one question). Nothing
+  public is opened before that yes: no branch is pushed there and no pull request is opened. A message of another session is no
+  yes, and neither is an older sentence in a document.
+- The file of the drawing is in this repository (`_phase-a-builds-3.md`, row 8). Do not start step 4 until it is there.
 - Read, in that repository, from `origin/main`: `AGENTS.md`; `docs/ai-change-gates.md`; the seventeen files of the model below,
   whole. In this repository: `docs/kickoff/fable-kickoff-prompt.md`, section 10;
   `docs/kickoff/egypt-lessons/updates-since-groundwork.md`, the part on the door.
@@ -48,7 +51,8 @@ export const MOROCCO = "https://morocco.islam.museum/";
 export const MOROCCO_IS_LIVE = true;
 ```
 
-- The words of the block `morocco_front` (OPEN-3, point 26-2). They follow the model row by row; no native speaker has read them:
+- The words of the block `morocco_front`, exactly as they stand here. They follow the model row by row; no native speaker has read
+  them:
 
 | | `nav.morocco` | `title` | `lede` | `go` |
 |---|---|---|---|---|
@@ -62,6 +66,9 @@ export const MOROCCO_IS_LIVE = true;
 
 - `eyebrow` and `note` are the words of the model in each language, unchanged: they name no country. They say that the museum is
   in English only and was made by AI models.
+- **The first lines of the pull request's body** say that no native speaker has read the six translations. The Arabic row is named
+  first, because the founder reads Arabic. Then the note on Urdu: `مراکش` is the name of the country and of the city of Marrakesh, and
+  the model's word for "lands" was replaced in each row.
 
 ## 5. Rules
 
@@ -75,9 +82,9 @@ export const MOROCCO_IS_LIVE = true;
 5. **The banner** is one plain link that fetches nothing: no picture file, no script, no font. Every class begins with `mrf`. The
    styles are written into the landing page only; nothing of it goes into `global.css`, `museum-ui.css` or `museum-layout.css`. No
    animation; nothing moves for a reader who asked for that; a border in forced colours; not printed.
-6. **The drawing** (OPEN-3, point 26-1) is an inline SVG without a word in it, hidden from screen readers. It shows no outline of
-   the country, no border and no map. For Arabic and Urdu it is turned or stays; it is never mirrored if it holds a shape that has
-   a side.
+6. **The drawing** is the finished SVG of phase A: ridges of the Atlas in three tones of this museum's own tokens, with no place
+   named, no line of a border and no coast. You copy it and draw nothing. It stands inline, without a word in it, hidden from screen
+   readers, and it is the same in all seven languages.
 7. **No number in any language,** and no claim beyond the words of section 4. The address stands in `morocco.ts` only.
 8. **The address `/` is Arabic and `/en/` is English.** The browser check of that repository opens `/ar/`, `/en/` and the five
    others; the page `/` is not in its list. You test both: `/` shows the Arabic banner, right to left; `/en/` shows the English
@@ -95,7 +102,7 @@ export const MOROCCO_IS_LIVE = true;
 ## 6. Steps
 
 1. Read `/Volumes/LaCie/country-museums/HARVEST-STATUS.md` and `sysctl vm.swapusage`; wait when free swap is under 1 GB.
-2. A fresh clone, on the internal disk (point 26-3): `git clone --filter=blob:none https://github.com/amado2k5/islam-museum
+2. A fresh clone, on the internal disk: `git clone --filter=blob:none https://github.com/amado2k5/islam-museum
    /private/tmp/claude-501/s/353991817364/scratchpad/im-door`, then `cd /private/tmp/claude-501/s/353991817364/scratchpad/im-door
    && git switch -c morocco-link`. Start each later command with that `cd`.
 3. Read the model: `gh pr diff 11990 --repo amado2k5/islam-museum`, and each of its files on `origin/main` of the day.
@@ -106,11 +113,12 @@ export const MOROCCO_IS_LIVE = true;
 6. Extend the list of links in `browser-regressions.mjs` by the new address after the last one, expected only while the switch
    reads `true`.
 7. Run both door tests and the browser check of the home page. Then set the switch to `false`, run them again, and set it back.
-   The full checks of that repository: point 26-3.
+   Then the full checks of that repository (`validate`, the tests, the build), unless the founder said on the day that the door's
+   tests and the browser check are enough (OPEN-3, point 26-3).
 8. Look at the page in seven languages and at `/`, at 390, 1024 and 1440 pixels, in the light and the dark theme. Keep the
    pictures in your scratch folder.
-9. Write the note in `canary.d/` with `bump: minor`, push the branch, open the pull request in the form that `AGENTS.md` asks for,
-   set the label, read CI. Then stop.
+9. Write the note in `canary.d/` with `bump: minor`. With the founder's yes of the day: push the branch, open the pull request in
+   the form that `AGENTS.md` asks for, set the label, read CI. Then stop.
 
 ## 7. Checks
 
