@@ -190,3 +190,41 @@ rules; three monuments with a founder and no date had no chapter. Known to be mi
 the Banu Marin (their office names no jurisdiction in the source), the Marinid Tombs (no date and no founder in the
 source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub" has two rules, 1358 and 1362 to
 1366: Set 5 compares every list of rulers with a printed list before it is shown as complete.
+
+## The hosts of the harvest and their robots.txt (read on 26 December 2026)
+
+Decision D63 closes a host that says no. After it, the builder read the robots.txt of all 62 hosts that the
+harvest manifest names (36,234 lines with an address on that day; the Commons job still adds lines), with the
+harvest's own user agent, and judged each for all robots, for the harvest's name and for the agents of Claude. A
+set reads the file of a host again before its tool is written.
+
+| Host | Lines | What its robots.txt says | What follows |
+|---|---|---|---|
+| numismatics.org, images.numismatics.org | 2,050 | Names ClaudeBot, `Disallow: /` | Closed. The coins left Set 3 |
+| ids.si.edu | 41 | Names a few search engines; `Disallow: /` for all others | Closed. The Smithsonian's open data (its bucket on AWS, no robots.txt) stays, without pictures |
+| iiif.micr.io | 668 | Names ClaudeBot, Claude-Web and anthropic-ai, `Disallow: /` | Closed. The pictures of the Rijksmuseum are not used |
+| api.wellcomecollection.org, iiif.wellcomecollection.org | 566 | The site above them names ClaudeBot (a row of the list since 24 December) | Closed with the site |
+| europepmc.org | 1 | Names ClaudeBot, Claude-Web and anthropic-ai (a row of the list since 24 December) | Closed |
+| download.geonames.org | 3 | `Disallow: /` for all robots | Closed. No record took anything from these files; the source record of GeoNames is gone. An id of GeoNames that Wikidata states stays an outward link |
+| download.geofabrik.de | 1 | Allows `pyosmium`; for all others `Disallow: *.osm.pbf` | The extract of OpenStreetMap is such a file. Set 4 read it for the third witness of the places. **Open, see below** |
+| github.com | 573 | `Disallow: /*/raw/` and `/*/archive/` for all robots | The harvest took files by such addresses. The same bytes are at `raw.githubusercontent.com` (no robots.txt) or come with `git clone`. No record of today uses them; a set that does fetches them again by an allowed road |
+| www.wikidata.org | 354 | `Disallow: /w/` for all robots; `Allow: /wiki/Special:EntityData/` | The whole stored Wikidata came through `/w/api.php`. **Open, see below** |
+| naciscdn.org, images-assets.nasa.gov | 182 | The request for robots.txt was refused (403) | Not used yet. Read again in Set 8 (Natural Earth) and Set 7 (NASA); a host that refuses the request is treated as closed until it answers |
+| id.rijksmuseum.nl, media.artmuseum.princeton.edu | 997 | The request failed (400 and 500) | Not used yet. Read again in Set 7 |
+| thumb.wikimedia.org, images.nasa.gov | 1,164 | Answer with a web page where the robots.txt should be | Not used yet. Read again in Set 7 |
+| the other 45 hosts | 29,634 | Allow the harvest for all three names, or have no robots.txt | Used as before |
+
+**What the audit leaves open (asked of the founder once; `plan.md`, section 5).** A robots.txt speaks to
+crawlers. Some services close a path to all robots there and offer the same path to programs on their own pages.
+The groundwork used four of them. The builder draws the line like this, until the founder says otherwise:
+
+- *A published API with a policy for programs is an invitation.* The Action API of Wikidata (`/w/api.php`; the
+  Wikimedia user-agent policy and the API etiquette say how a bot uses it) and the Overpass API of OpenStreetMap
+  (its usage policy) are of this kind. The stored Wikidata stays. If the founder reads the letter of robots.txt
+  as binding here too, the same entities are fetched again through `Special:EntityData`, which the robots.txt of
+  Wikidata allows by name; a work order of phase B holds the steps.
+- *A file path that robots.txt closes is closed.* The extract of Geofabrik (`*.osm.pbf`), the dump files of
+  GeoNames and the `/raw/` and `/archive/` addresses of github.com are of this kind. Nothing in Set 3 comes from
+  them. Set 4 read the administrative units of OpenStreetMap from the Geofabrik extract; before Set 4 merges,
+  the same relations are fetched through the Overpass API. A file of a GitHub repository comes from
+  `raw.githubusercontent.com` (no robots.txt) or with `git clone`.

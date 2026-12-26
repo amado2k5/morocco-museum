@@ -20,9 +20,9 @@ plan, decision D20 in [decisions.md](decisions.md)).
 **Not done yet.**
 
 - No deploy of this museum is recorded in the plan. No agent may start one (section 10).
-- The media index `derived/media/` is in git since Set 3, with the pictures of five coins and their preview
-  cards; Set 7 fills it. The tile list `derived/tiles/tiles.json` and the atlas page `/land/atlas/` come with
-  Set 8. The deploy workflows and the smoke
+- The repository has no `derived/` folder today. Set 3 wrote a media index for the pictures of five coins and
+  took it out again with the coins (decision D63). The media index `derived/media/` comes with Set 7. The tile
+  list `derived/tiles/tiles.json` and the atlas page `/land/atlas/` come with Set 8. The deploy workflows and the smoke
   test with its 4 parts read these files (sections 6 and 8). Until they exist, a deploy stops in an early step,
   before it publishes anything (section 8), and the launch check holds a point for the media index. Tests that need
   them wait with a stated condition (decision D22; section 12).

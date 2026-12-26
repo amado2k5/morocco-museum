@@ -140,13 +140,13 @@ is now named for what it holds.
 **Open for the founder** (asked once, with the runbook): the name that is missing from the block list; a contact
 address; the two timers of the graph database; the starts of the media, sync and deploy workflows.
 
-## Set 3 · The thin slice: one land, one dynasty, a few coins, the whole path (26 December 2026)
+## Set 3 · The thin slice: one land, one dynasty, the whole path (26 December 2026)
 
 **What the set is.** Before the museum is filled, one thin slice of real material goes through every stage: ingest,
 page, search, map, graph, publisher and Worker. If a stage is wrong, it is cheaper to learn it with 1,000 records
 than with 300,000.
 
-**What is in the slice.** 204 places of the lands around Fez and Meknes, one state (the Marinid sultanate), 22 of its rulers, 13 monuments, 5 coins with 10 photographs, and 831 books and journals of the library. With the chapters, the lands, the doors and the sources of the schema the museum holds 1,141 records.
+**What is in the slice.** 204 places of the lands around Fez and Meknes, one state (the Marinid sultanate), 22 of its rulers, 13 monuments, and 831 books and journals of the library. With the chapters, the lands, the doors and the sources of the schema the museum holds 1,123 records. The slice first held 5 coins with 10 photographs as well; they were taken out before the merge (see "The coins were taken out" below).
 
 **How the records were made.** Three helpers worked side by side, each on its own files: one on the people, the
 state and the monuments from Wikidata, one on the coins, one on the library. Each report was checked against its
@@ -158,9 +158,8 @@ files before anything was built on it.
   Wikidata as an opening line (T7).
 - *The small map* of a record starts from the ground: land, heights, the sea. It has no boundary line (D52), and
   its frame is a tool, not a border (D53).
-- *Coins.* The American Numismatic Society publishes its catalogue as open data. Five Marinid coins with open
-  photographs came through; 1,647 more wait, because their states have no record yet. An attribution that the
-  catalogue marks as uncertain is shown as uncertain.
+- *Coins.* Five Marinid coins of the American Numismatic Society with their photographs came through every
+  stage, and proved the path of an object and of a picture. They are no longer in the museum (decision D63).
 - *The library.* The books that the groundwork scanned became 831 source records: one record for a book, not for
   a volume, and the meaning of a page number is fixed.
 
@@ -194,7 +193,7 @@ the death of Abu Inan Faris), both are named and the museum does not choose.
   the same kind (the kinds of media that the smoke test asks for; the list of the tile archives).
 
 **The proof of the path.** `npm run prove` runs the tools of a deploy in their order on one machine, with stand-ins
-for the bucket and the database: the publisher plans and writes nothing (4,393 writes planned, 0 objects after the plan); it then writes the build, every key under `morocco/`; a second run has nothing to write; the site Worker's code serves what was published; the graph service answers with 289 nodes and 426 relationships behind it; the smoke test of a deploy passes its 74 checks; a word of the texts is found through the site; the page of the Marinid sultanate answers with its 31 links from the graph; one photograph of a coin comes from the bucket with its full 337,405 bytes. Nothing leaves the machine and no secret is read. The workflow `validate` runs it on every commit.
+for the bucket and the database: the publisher plans and writes nothing (4,377 writes planned, 0 objects after the plan); it then writes the build, every key under `morocco/`; a second run has nothing to write; the site Worker's code serves what was published; the graph service answers with 283 nodes and 408 relationships behind it; the smoke test of a deploy passes its 74 checks; a word of the texts is found through the site; the page of the Marinid sultanate answers with its 26 links from the graph; Nothing leaves the machine and no secret is read. The workflow `validate` runs it on every commit.
 
 **The fresh review before the merge.** Two reviewers that had not seen the work read the set when all 35 checks
 and the suite were green: one read the whole set as a visitor and as an engineer (16 findings), one read the
@@ -220,7 +219,9 @@ meet. What was repaired in the set:
 - *One date of three.* The account gave one of the three dates that the source holds for the death of Abu Inan
   Faris, and called it the source's date. It now names the three.
 - *Documents behind the work.* The plan, the hosting document and one decision said what was true a day before.
-- The library tools: REVIEW-LIBRARY-PARAGRAPH
+- The findings about the library tools (dates and rights of the catalogue records, the labels of volumes, the ids, a
+  test that no suite ran, a citation that could pass on a neighbour page) are repaired on a branch of their own and
+  join the set in a second commit.
 
 Two tests had held a fault in place: one expected "c. 1930" for a decade, one expected every ruler to lead back
 to the one before by person. Each was changed to the right rule with the review's case as its fixture; no check
@@ -229,4 +230,16 @@ takes the census of 2024), a province on both sides of the parallel of the stand
 the coins (Set 7), the doubts about three rulers that only a printed list can settle (Set 5). Lessons:
 `a-decade-is-not-its-first-year`, `a-test-can-hold-a-fault-in-place`.
 
-**Measures.** The build writes 1,993 pages (4,394 files) from 1,141 records. All 35 checks pass. The browser check found no problem on 59 pages at 14 sizes. The whole suite has 1,385 tests: on the builder's machine 1,363 pass and 12 wait for records; the 10 others are the tests of the local Workers runtime, which did not start within three minutes on the shared drive in that run (they passed in the run before, and the build machine of `validate` runs them). The type check passes. The launch check lists 75 points that stand between the museum and its launch; it is not a failure of this set, it is the list of the work ahead.
+**The coins were taken out before the merge.** On 26 December the founder read two robots.txt files again and
+wrote to the builder: numismatics.org, the host of the American Numismatic Society, names ClaudeBot and closes
+the whole site to it; ids.si.edu, the host of the Smithsonian's pictures, is closed to every robot that it does
+not name. The builder read both files again and found the same. The groundwork had gathered from both under the
+harvest's own name, and the licence of the coin data is open; but an AI agent runs this harvest, and the site had
+said no to it. So the five coins, their ten photographs, the holder, the source and the tool that read them left
+the set. The list of closed sites now closes a host in four places: the harvest helper refuses the request, the
+reader of the manifest leaves the files out, the media tools do not list them, and the check `closed` reads every
+record and list for the name of such a host. The exception for a data file with an open licence is gone. The
+museum has no object and no picture until Set 7 takes them from holders whose hosts allow it; the tests that need
+a picture wait again. Decision D63; lesson `a-robots-file-can-name-the-agent`.
+
+**Measures** (at the end of the set, in the working copy on the internal disk). The build writes 1,982 pages (4,378 files) from 1,123 records. All 35 checks pass. The browser check found no problem on 56 pages at 14 sizes. The whole suite has 1,388 tests: 1,369 pass and 19 wait for records or files that a later set brings; none fails. The type check passes. The proof of the path holds in its 9 steps. The launch check lists 74 points that stand between the museum and its launch; it is not a failure of this set, it is the list of the work ahead.
