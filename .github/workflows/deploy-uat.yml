@@ -163,17 +163,10 @@ jobs:
           if [ "$ALLOW_DELETES" = "true" ]; then args+=(--allow-deletes); fi
           node tools/deploy/publish.mjs "${args[@]}"
 
-      # The graph Worker comes before the site Worker, which binds it by name: a binding to a Worker that
-      # does not exist makes the deploy of the site Worker fail. It has no address of its own.
-      - name: Deploy the graph Worker
-        if: ${{ !inputs.plan_only }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler deploy --config workers/graph/wrangler.uat.toml
-
       # The four values go to Wrangler as JSON on standard input: never on a command line, never in a file.
       # The state of the database does not matter here: a deploy passes while it is empty or paused.
+      # They are set before the deploy, so that no new version of the Worker runs without them. For a Worker that does not
+      # exist yet, Wrangler first makes an empty one: outside a terminal it answers its own question with yes.
       - name: Set the graph Worker's secrets (the Neo4j connection)
         if: ${{ !inputs.plan_only }}
         env:
@@ -190,6 +183,15 @@ jobs:
           done
           node -e 'process.stdout.write(JSON.stringify({ NEO4J_URI: process.env.NEO4J_URI, NEO4J_USERNAME: process.env.NEO4J_USERNAME, NEO4J_PASSWORD: process.env.NEO4J_PASSWORD, NEO4J_DATABASE: process.env.NEO4J_DATABASE }))' \
             | npx wrangler secret bulk --config workers/graph/wrangler.uat.toml
+
+      # The graph Worker comes before the site Worker, which binds it by name: a binding to a Worker that
+      # does not exist makes the deploy of the site Worker fail. It has no address of its own.
+      - name: Deploy the graph Worker
+        if: ${{ !inputs.plan_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config workers/graph/wrangler.uat.toml
 
       # The UAT site Worker has no secret to set. The Custom Domain is in the configuration, so the
       # first deploy creates the DNS record and the certificate of uat-morocco.islam.museum.
