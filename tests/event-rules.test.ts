@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { leftOutProblems } from '../tools/check/records.ts';
 import { partyProblems } from '../tools/check/territory.ts';
 import { blockedTies } from '../tools/ingest/lib/blocked-ties.ts';
-import { allOrNone, careOfEvent, datesOfEvent, dayInWords, elsewhere, inherited, insideWhole, MASSACRE } from '../tools/ingest/lib/event-rules.ts';
+import { allOrNone, careOfEvent, datesOfEvent, dayInWords, elsewhere, inherited, insideWhole, MASSACRE, partiesAmong, type Sort } from '../tools/ingest/lib/event-rules.ts';
 import { dateOf } from '../tools/ingest/lib/rule.ts';
 import { unnamedParties } from '../tools/ingest/lib/wd-slice.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
@@ -40,6 +40,14 @@ test('no mark of doubt on a date is lost', () => {
   assert.deepEqual(at('Q18122778'), { y: 1341, m: 7, p: 'month', note: 'the source says "presumably"' });
   // A mark whose word the museum does not know still says that the date is not exact.
   assert.deepEqual(at('Q90000008'), { y: 1341, p: 'circa' });
+});
+
+test('a person is no party, and a list of people is never counted as parties', () => {
+  const sorts: Record<string, Sort> = { state: 'party', army: 'party', captain: 'person' };
+  const among = (...list: string[]) => partiesAmong(list, (q) => sorts[q] ?? 'unknown');
+  assert.deepEqual(among('state', 'captain', 'x', 'y'), { people: ['captain'], parties: ['state'], untold: ['x', 'y'] });
+  // With no person in the list, a participant without a name is still a party that the page counts.
+  assert.deepEqual(among('state', 'army', 'x'), { people: [], parties: ['state', 'army', 'x'], untold: [] });
 });
 
 test('an event outside the years of a war is no part of it', () => {
