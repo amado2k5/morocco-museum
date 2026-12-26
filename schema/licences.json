@@ -1,0 +1,21 @@
+{
+  "about": "Licence classes of this museum. `copy` says whether material under the class may be copied into the museum. Free-text licence strings from the harvest manifest and from sidecar files are mapped to a class by tools/ingest/lib/licence.ts; a string that maps to no class is not copied.",
+  "classes": {
+    "pd": {"label": "Public domain", "copy": true, "url": "https://creativecommons.org/publicdomain/mark/1.0/"},
+    "cc0": {"label": "CC0 1.0", "copy": true, "url": "https://creativecommons.org/publicdomain/zero/1.0/"},
+    "cc-by": {"label": "CC BY", "copy": true, "url": "https://creativecommons.org/licenses/by/4.0/", "attribution": true},
+    "cc-by-sa": {"label": "CC BY-SA", "copy": true, "url": "https://creativecommons.org/licenses/by-sa/4.0/", "attribution": true, "share_alike": true},
+    "ogl": {"label": "Open Government Licence", "copy": true, "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", "attribution": true},
+    "us-gov": {"label": "Work of the United States Government", "copy": true, "url": "https://www.usa.gov/government-works", "note": "A work made by an officer or employee of the United States Government as part of that person's official duties (17 U.S.C. § 105)."},
+    "odbl": {"label": "ODbL 1.0", "copy": true, "url": "https://opendatacommons.org/licenses/odbl/1-0/", "attribution": true, "share_alike": true},
+    "open-attribution": {"label": "Open with attribution", "copy": true, "attribution": true, "note": "A provider's own open licence that allows reuse with credit, for example the Copernicus data licence."},
+    "official": {"label": "Official document", "copy": true},
+    "no-known-restrictions": {"label": "No known copyright restrictions", "copy": false, "url": "https://www.flickr.com/commons/usage/", "note": "The statement of a library, an archive or a museum that it knows of no copyright in the picture. It is a statement of the holder, not the public domain mark, so it has a class of its own. This museum reads and cites such material and does not copy it, until the founder decides otherwise (docs/kickoff/founder-decisions.md)."},
+    "morocco-pd": {"label": "Public domain in Morocco", "copy": false, "note": "Read and cite; the status in other countries is checked work by work before anything is copied."},
+    "read-only": {"label": "Read and cite only", "copy": false},
+    "link-only": {"label": "Link only", "copy": false},
+    "nc": {"label": "Non-commercial licence", "copy": false, "note": "The founder's rule for this museum is open licences only."},
+    "unknown": {"label": "Unknown", "copy": false},
+    "withdrawn": {"label": "Withdrawn by the provider", "copy": false, "note": "The provider took the material back or closed it after the harvest. It is neither copied nor shown."}
+  }
+}

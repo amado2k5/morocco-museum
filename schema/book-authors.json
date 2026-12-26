@@ -1,0 +1,4 @@
+{
+  "about": "The people of the museum who wrote a book, an article or a chronicle that the library holds. The key is the id of the person without \"person/\", the values are ids of sources without \"source/\". Read row by row: an editor, a translator or the writer of a foreword is not an author here, although the catalogue may call him one. tools/ingest/lib/book-authors.ts puts the relation \"Author of\" on the person's record.",
+  "books": {}
+}

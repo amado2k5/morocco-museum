@@ -1,0 +1,62 @@
+/* Base: the page, text, links, headings, tables, focus, and the scripts of other languages. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 6rem; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 var(--t-0)/1.6 var(--serif); font-synthesis-weight: none;
+  text-rendering: optimizeLegibility; overflow-wrap: break-word;
+}
+@view-transition { navigation: auto; }
+h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.15; color: var(--heading); margin: 0; text-wrap: balance; }
+h1 { font-size: var(--t-4); letter-spacing: -.015em; }
+h2 { font-size: var(--t-2); margin-top: var(--s-7); margin-bottom: var(--s-4); }
+h3 { font-size: var(--t-1); margin-top: var(--s-6); margin-bottom: var(--s-3); }
+h4 { font: 600 var(--t-0)/1.3 var(--sans); margin-top: var(--s-5); margin-bottom: var(--s-2); }
+p, ul, ol, dl, figure, blockquote, table { margin: 0 0 var(--s-4); }
+p { text-wrap: pretty; }
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .18em; transition: color var(--d-1) var(--ease); }
+a:hover, a:active { color: var(--link-hover); text-decoration-thickness: .12em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+main:focus { outline: none; }
+img { max-width: 100%; height: auto; }
+i[lang], em { font-style: italic; }
+/* The three scripts beside the Latin letters. Arabic is set 1.15 times and Tifinagh 1.05 times the size of the
+   Latin beside it, so that they look the same size. Tamazight in Latin letters uses ɛ and ɣ, which the serif face
+   does not have: the whole word is set in the sans face, never one letter of it. */
+[lang="ar"], [lang="ary"], [lang="fa"], [lang="ota"] { font-family: var(--arabic); font-size: 1.15em; line-height: 1.5; font-style: normal; }
+[lang="zgh"], [lang="ber"], [lang="shi"], [lang="rif"], [lang="tzm"] { font-family: var(--tifinagh); font-size: 1.05em; font-style: normal; }
+[lang="he"], [lang="arc"] { font-family: var(--hebrew); font-size: 1.08em; font-style: normal; }
+[lang="ber-Latn"], [lang="zgh-Latn"], [lang="shi-Latn"], [lang="rif-Latn"], [lang="tzm-Latn"], [lang="el"], [lang="grc"] { font-family: var(--sans); }
+sup.cite { font: 600 .7em/1 var(--sans); margin-left: .1em; }
+/* The padding makes the number easier to hit. The margin takes its right part back, so a full stop that follows
+   the number stands close to it. */
+sup.cite a { text-decoration: none; padding: .35em .25em; margin-right: -.25em; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: var(--s-4); top: -6rem; z-index: 30; background: var(--bg-raised); color: var(--text); padding: var(--s-3) var(--s-4); border: 2px solid var(--focus); }
+.skip:focus { top: var(--s-2); }
+.count { font: 400 var(--t--1)/1 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.derived { font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.lede { font-size: var(--t-1); line-height: 1.45; max-width: var(--measure); }
+.kicker { font: 500 var(--t--1)/1.4 var(--sans); color: var(--text-muted); margin: 0 0 var(--s-2); }
+.kicker a { color: inherit; }
+/* The tile: a square turned by 45 degrees in the colour of a quarter. It is the mark of a land. */
+.tile { display: inline-block; width: .62em; height: .62em; margin: 0 .5em 0 .15em; background: var(--land); transform: rotate(45deg); vertical-align: .05em; forced-color-adjust: none; }
+/* Credit for a text or for data that keeps its own terms, under the description of a record. */
+.rec-head .credit { font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); max-width: var(--measure); margin-top: var(--s-2); }
+.table-wrap { overflow-x: auto; margin-bottom: var(--s-5); }
+table { border-collapse: collapse; width: 100%; font: 400 var(--t--1)/1.45 var(--sans); }
+caption { text-align: left; font: 600 var(--t-0)/1.3 var(--serif); color: var(--heading); padding-bottom: var(--s-2); }
+th, td { text-align: left; vertical-align: top; padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); }
+thead th { color: var(--text-muted); font-weight: 600; border-bottom: 1px solid var(--line-strong); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+  @view-transition { navigation: none; }
+}
+@media (forced-colors: active) {
+  :focus-visible { outline-color: Highlight; }
+  a[aria-current] { outline: 2px solid Highlight; }
+  .tile { background: CanvasText; }
+}

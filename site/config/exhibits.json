@@ -1,0 +1,4 @@
+{
+  "about": "Records that are the subject of an exhibit. The card of the exhibit stands at the head of the page of the record, before everything else. With \"#n\" the link leads to the part where the subject begins, and a second link to the whole exhibit. Chosen by hand. The build stops on a record, an exhibit or a part that is not there. Read by site/templates/exhibit.ts.",
+  "of": {}
+}

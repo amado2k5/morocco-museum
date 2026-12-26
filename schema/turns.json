@@ -1,0 +1,4 @@
+{
+  "about": "The Turns: for each chapter, where its leading power rose, where it sat and how far it reached, as the tile map shows it. `rose`: the lands where the power began. `sat`: its seats, each a place record, with the years where a source gives them. `reached`: the lands that it held at its greatest extent; `partly` are lands that it held in part or for a short time. `beyond` names in words what it held outside the fourteen lands (al-Andalus, the Sahel), which the tile map cannot show. `who` is the state record of the power. Every statement names the book and the page that says it (`cite`: the source slug and the page of the scan), and the check `cites` reads the page. A chapter that is not here has a tile map with no mark, and the page says that the museum has not yet drawn it. tools/ingest/base.ts writes the statements as relations of the chapter record (rose_in, seat_at, reached).",
+  "turns": []
+}

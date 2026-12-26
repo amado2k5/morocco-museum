@@ -1,0 +1,102 @@
+name: Validate
+
+# Runs the museum's checks, tests and build on every pull request and on every push to main,
+# so CI reports each defect as it appears. It needs no secret.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Checks, tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The commit and its parents: the check of the ids compares with the first parent.
+          fetch-depth: 2
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the development dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Check the types
+        run: npm run typecheck
+
+      # The check `addresses` compares the records with the published version: no address may be lost.
+      - name: Fetch the published version
+        run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+
+      - name: Run the checks of the records and the sources
+        run: npm run check:data
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Run the checks of the built site
+        run: npm run check:built
+
+      # Not a check of this workflow: the list says how far the museum is from its launch. The deploy workflow of the
+      # public host runs the same check and does not publish while a point is open.
+      - name: List what stands between the museum and its launch
+        run: |
+          {
+            echo '### Open points before the launch'
+            echo
+            node tools/check/launch.ts --list
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      # The same input must give the same bytes, or a deploy would upload pages that did not change.
+      - name: Build a sample twice and compare
+        run: |
+          node site/build.ts --sample 20 --out "$RUNNER_TEMP/a" > /dev/null
+          node site/build.ts --sample 20 --out "$RUNNER_TEMP/b" > /dev/null
+          diff -r "$RUNNER_TEMP/a" "$RUNNER_TEMP/b"
+
+  browser:
+    name: Accessibility and every screen size
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install the development dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Check accessibility and the layouts at every screen size
+        run: npm run check:browser

@@ -1,0 +1,89 @@
+/* The page of one record, and the pages that share its shape (a chapter, a land, a crossing, a door). */
+.rec, .list-page, .hall, .home { max-width: 76rem; }
+.rec-head { margin-bottom: var(--s-5); }
+.rec-head h1 { margin-bottom: var(--s-3); }
+.rec-no { margin: 0 0 var(--s-3); font: 500 var(--t-0)/1.35 var(--sans); color: var(--text); }
+.when { margin: 0 0 var(--s-3); font: 400 var(--t-0)/1.3 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* The name plate: the Arabic form and the Tifinagh form, each with its Latin form. A form that no source gives is absent. */
+.plate { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-6); width: fit-content; max-width: 100%; margin: 0 0 var(--s-4); padding: var(--s-3) var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-inline-start: .25rem solid var(--land); }
+.plate-form { font-size: var(--t-2); line-height: 1.5; }
+.plate-form .lg, .plate-line .lg { margin-inline-start: .4em; font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); }
+.plate-note { flex-basis: 100%; font: 400 .78rem/1.4 var(--sans); color: var(--text-muted); }
+.plate-line { margin: 0 0 var(--s-3); font-size: var(--t-2); line-height: 1.5; }
+.tie, .door-link { margin: 0 0 var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
+.tie .k { font-weight: 600; }
+.variants { margin: 0; font-size: var(--t--1); color: var(--text-muted); max-width: var(--measure); }
+.rec h3 { font-size: var(--t-1); }
+.rec-side h2, .rec-side h3 { margin-top: 0; padding-top: 0; border-top: 0; }
+.rec-side h2::before { content: none; }
+.rec-story > :first-child > h2:first-child, .rec-side + .rec-main > :first-child > h2:first-child, .rec-main:first-child > :first-child > h2:first-child { margin-top: 0; }
+/* The account comes before the table of facts in the page, so a phone and a screen reader meet the story first. */
+.rec-story + .rec-side { margin-top: var(--s-6); }
+.account { max-width: var(--measure); }
+.account p { hyphens: auto; }
+/* Who wrote the account and when: smaller, after the text, in the colour of secondary text. */
+.account .written { margin-top: var(--s-5); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); hyphens: manual; }
+.facts { margin: 0 0 var(--s-5); }
+.facts > div { display: grid; grid-template-columns: minmax(5.5rem, 2fr) minmax(0, 3fr); gap: var(--s-3); padding: .5rem 0; border-top: 1px solid var(--line); }
+.facts > div:first-child { border-top: 0; }
+.facts dt { font: 600 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.facts dd { margin: 0; font: 400 var(--t--1)/1.45 var(--sans); }
+/* A row with a web address alone holds two targets side by side: the address and the number of its source. */
+.facts dd > a[rel="external"] { display: inline-block; max-width: calc(100% - 2.2rem); padding-block: .2rem; overflow-wrap: anywhere; }
+.facts dd > a[rel="external"] + sup.cite { margin-left: .6rem; }
+.group { margin-bottom: var(--s-5); }
+.group h3, .group h2 { display: flex; align-items: baseline; gap: var(--s-3); }
+.gallery { display: grid; gap: var(--s-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); }
+.gallery .fig { margin: 0; }
+/* Every form of the name, in a table. */
+.names table { width: 100%; max-width: 52rem; }
+.names td:first-child { font-size: var(--t-0); }
+.names .lg { margin-inline-start: .4em; font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); }
+/* In the library: the books that name the record, each with the page that opens. */
+.library { max-width: 52rem; }
+.library-note { font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); }
+.books { list-style: none; margin: 0 0 var(--s-5); padding: 0; }
+.books li { padding: var(--s-2) 0; border-top: 1px solid var(--line); line-height: 1.45; }
+.books .by { font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
+.books .at { display: block; font: 400 var(--t--1)/1.6 var(--sans); color: var(--text-muted); }
+/* The link to a page of a book is a target for a finger: 24 px high. */
+.books .at .ext { display: inline-block; line-height: 1.5rem; }
+.sources { max-width: 52rem; clear: both; }
+.sources p, .sources li { font: 400 var(--t--1)/1.5 var(--sans); }
+.src-list { padding-left: 1.6em; }
+.src-list li { margin-bottom: var(--s-2); padding-left: .2em; }
+.src-list li:target { outline: 2px solid var(--focus); outline-offset: .25rem; }
+.cite-line + .cite-how { margin-top: calc(-1 * var(--s-2)); }
+.cite-line { padding: var(--s-3) var(--s-4); background: var(--bg-sunken); border: 1px solid var(--line); user-select: all; overflow-wrap: anywhere; }
+.ids ul { list-style: none; margin: 0; padding: 0; font: 400 var(--t--1)/1.5 var(--sans); }
+.ids li { padding: .3rem 0; overflow-wrap: anywhere; }
+.along { clear: both; }
+
+@media (min-width: 45em) {
+  .rec-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(13rem, 17rem); grid-template-rows: auto 1fr; gap: 0 var(--s-6); align-items: start; }
+  .rec-story { grid-column: 1; grid-row: 1; min-width: 0; }
+  .rec-story + .rec-side { margin-top: 0; }
+  .rec-side { grid-column: 2; grid-row: 1 / span 2; padding: var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); }
+  .rec-main { grid-column: 1; grid-row: 2; min-width: 0; }
+  .rec-cols.no-side { display: block; }
+}
+@media (min-width: 80em) {
+  .rec-cols { grid-template-columns: minmax(0, 1fr) 21rem; gap: 0 var(--s-8); }
+  .rec .lead { max-width: 60rem; }
+}
+/* A low and wide screen: a picture and its text sit side by side. */
+@media (max-height: 30em) and (min-width: 30em) {
+  .fig.lead { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .fig.lead figcaption { border-top: 0; border-left: 1px solid var(--line); }
+  .fig img { max-height: 90vh; }
+}
+/* The link from a record's connections to the Connections explorer. */
+.conn .cx-link { margin-top: var(--s-4); font: 400 var(--t--1)/1.5 var(--sans); }
+/* The exhibit on the subject of this page, at its head: the card with a picture that can be seen. */
+.exhibit { max-width: var(--measure); margin: 0 0 var(--s-6); padding: var(--s-3) var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-top: 2px solid var(--heading); }
+.exhibit h2::before { content: none; }
+.exhibit h2 { margin: 0; padding: 0; border: 0; font: 600 var(--t--1)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.exhibit .cards { display: block; margin: 0; }
+.exhibit .card { padding-bottom: 0; border: 0; }
+.exhibit .card > a { font-size: var(--t-1); }
+.exhibit .thumb { width: 7rem; height: 7rem; }

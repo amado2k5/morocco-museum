@@ -10,7 +10,10 @@ can continue without asking. **After a compaction, or when you take the work ove
 | `02-concept-and-journeys.md` | The concept, the visitors and their journeys, the halls, the page of a record, the chapters, the lands, the scope rules |
 | `03-design-system.md` | Colour, type, three scripts, space, layouts by screen, Room view, motion, components, key screens |
 | `04-architecture.md` | Repository layout, data model, ingest, generator, hosting, search, maps, checks, workflows |
-| `06-hosting-and-deploy.md` | The site Worker, the bucket layout, the deploy tools and workflows, the guards, roll back, the founder's runbook (arrives with the engine, Set 2, and is finished in Set 15) |
+| `05-ingest.md` | The ingest library, what was set aside from it and which set brings each part back, the lists to fill, the identifiers that were read back |
+| `06-hosting-and-deploy.md` | The site Worker, the bucket layout, the deploy tools and workflows, the guards, roll back, and what the founder starts. The runbook itself is written in Set 14 |
+| `09-graph-service.md` | The graph: what is loaded and in which order, the sync and its guards, the graph Worker and its fixed questions, the heartbeat that keeps the Free instance awake |
+| `16-connections.md` | The Connections explorer: the page, its script, what it asks the graph service, what a visitor without a script gets |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson a file, with a one-line summary at the top. Read the folder again after every compaction |
 
@@ -22,6 +25,9 @@ Related, outside this folder:
   changed after its launch.
 - `docs/making-of/build-journal.md`: one dated entry for each completed set.
 - `START-HERE.md` and `GROUNDWORK.md`: what the harvested material is and where it is on the drive.
+
+The numbers 07, 08 and 10 to 15 are kept for documents that later sets write (maps, library and citations,
+search, media, calendar, stories); `plan.md`, section 4b, names them.
 
 The order of work: learn (01), design (02, 03), architecture (04), then build in sets (`plan.md`). A set ends with a
 commit, a pull request, a CI run and a merge. When the build teaches something, the document that covers it changes
