@@ -167,6 +167,7 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
     'Run the launch check',
     'Check that every media file of the index is in the bucket',
     'Check that the land under the atlas is in the bucket',
+    'Bundle both Workers without a deploy',
     'Publish the changed files to R2 (or print the plan)',
     'Deploy the graph Worker',
     "Set the graph Worker's secrets (the Neo4j connection)",
@@ -254,6 +255,23 @@ test('each deploy gives the publisher the fewest pages of a whole build, and the
   assert.deepEqual(numbers, [numbers[0], numbers[0], numbers[0]]);
 });
 
+test('both Workers are bundled before anything is published, without a secret, from the files that are deployed later', () => {
+  for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
+    const steps = stepsOf(WORKFLOWS[file]);
+    const at = (name) => steps.findIndex((s) => s.name.startsWith(name));
+    const bundle = steps[at('Bundle both Workers without a deploy')];
+    assert.ok(bundle, file);
+    assert.equal(at('Bundle both Workers'), at('Publish the changed files') - 1, file);
+    // It runs in every run, a plan-only run included, and its failure stops the run.
+    assert.doesNotMatch(bundle.text, /\n\s*(if|continue-on-error|env):|secrets\./, file);
+    assert.match(bundle.run, /^\|\n\s+set -euo pipefail\n/);
+    const bundled = [...bundle.run.matchAll(/npx wrangler deploy --dry-run --outdir "\$RUNNER_TEMP\/bundle-(?:graph|site)" --config (\S+)$/gm)].map((m) => m[1]);
+    const deployed = steps.flatMap((s) => [...s.run.matchAll(/npx wrangler deploy --config (\S+)/g)].map((m) => m[1]));
+    assert.equal(bundled.length, 2, file);
+    assert.deepEqual(bundled, deployed, file);
+  }
+});
+
 test('a plan-only run stops after the plan: nothing after the publisher runs', () => {
   for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
     const steps = stepsOf(WORKFLOWS[file]);
@@ -295,6 +313,7 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
     'List what stands between the museum and its launch',
     'Check that every media file of the index is in the bucket',
     'Check that the land under the atlas is in the bucket',
+    'Bundle both Workers without a deploy',
     'Publish the changed files to R2 (or print the plan)',
     'Deploy the graph Worker',
     "Set the graph Worker's secrets (the Neo4j connection)",
@@ -307,7 +326,7 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
   assert.equal(steps.find((s) => s.name === 'Fetch the published version').run.trim(), 'git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main');
   // The only secrets that UAT sets are the four of its own graph Worker.
   assert.deepEqual([...text.matchAll(/wrangler secret (.*)$/gm)].map((m) => m[1]), [`bulk --config ${ENVIRONMENTS.uat.graphConfig}`]);
-  assert.deepEqual([...text.matchAll(/npx wrangler deploy (.*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.uat.graphConfig}`, `--config ${ENVIRONMENTS.uat.config}`]);
+  assert.deepEqual([...text.matchAll(/npx wrangler deploy (--config .*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.uat.graphConfig}`, `--config ${ENVIRONMENTS.uat.config}`]);
   assert.match(steps.find((s) => s.name === 'Smoke test the live site').run.trim(), EVERY_PART);
   assert.match(text, /args=\(--environment uat --dist dist --max-writes "\$MAX_WRITES"\)/);
   assert.match(text, /args=\(--origin https:\/\/uat-morocco\.islam\.museum --robots noindex --dist dist --wait-seconds 600\)/);
@@ -408,6 +427,7 @@ test('deploy-preview.yml is deploy.yml with three differences, and no fourth', (
     'fi',
     "node -e 'process.stdout.write(JSON.stringify({ INDEXNOW_KEY: process.env.INDEXNOW_KEY }))' \\",
     '| npx wrangler secret bulk --config workers/site/wrangler.production.toml',
+    'npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle-site" --config workers/site/wrangler.production.toml',
     // 2. The Worker that is deployed is closed, and the smoke test expects it closed.
     'run: npx wrangler deploy --config workers/site/wrangler.production.toml',
     'env:',
@@ -444,6 +464,7 @@ test('deploy-preview.yml is deploy.yml with three differences, and no fourth', (
     'echo',
     'node tools/check/launch.ts --list',
     '} >> "$GITHUB_STEP_SUMMARY"',
+    `npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle-site" --config ${ENVIRONMENTS.production.previewConfig}`,
     `run: npx wrangler deploy --config ${ENVIRONMENTS.production.previewConfig}`,
     'args=(--origin https://morocco.islam.museum --robots noindex --dist dist --wait-seconds 600)',
     'echo "- Environment: production preview (https://morocco.islam.museum, closed to search engines)"',
@@ -456,7 +477,7 @@ test('deploy-preview.yml: the museum stays closed to search engines, and nothing
   assert.doesNotMatch(code, /indexnow|INDEXNOW|announce|--robots allow|check:launch/i);
   // The only site configuration it deploys is the closed one; the open one is deployed by deploy.yml alone.
   assert.doesNotMatch(code, /workers\/site\/wrangler\.production\.toml|wrangler\.uat\.toml|--environment uat|uat-morocco/);
-  assert.deepEqual([...text.matchAll(/npx wrangler deploy (.*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.production.graphConfig}`, `--config ${ENVIRONMENTS.production.previewConfig}`]);
+  assert.deepEqual([...text.matchAll(/npx wrangler deploy (--config .*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.production.graphConfig}`, `--config ${ENVIRONMENTS.production.previewConfig}`]);
   assert.doesNotMatch(code, /wrangler deploy .*--var|--var\b/, 'a value given on the command line cannot be read in a file');
   assert.match(stepsOf(text).find((s) => s.name === 'Smoke test the live site').run.trim(), EVERY_PART);
   // A preview and a production deploy never run side by side: they write to the same folder and the same Worker.
