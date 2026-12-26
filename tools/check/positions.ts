@@ -9,8 +9,8 @@
 //      point must be tied to each other (one lies in the other, or is part of it); so must two settlements.
 //      The unit that holds the others does not tie them: four villages that each lie in a province are not tied
 //      to each other because the province stands on the same point. That is the very case of the rule.
-//   4. The units of the census, and the places below them (the fresh review of Set 4). A record of a unit carries its
-//      seat (`x.seat`, OpenStreetMap) and, when its entity has several points, all of them (`x.points`):
+//   4. The units of the census, and the places below them (the fresh review of Set 4). The seat of
+//      each unit (OpenStreetMap), and the points of an entity that has several, are in schema/unit-points.json:
 //      - of several points of an entity the one nearest to the seat is taken;
 //      - a commune lies within SEAT_NEAR_KM of its seat, and not nearer to the seat of another commune;
 //      - a region, a province or a prefecture lies within WIDE_NEAR_KM of one of its communes, or on its own seat;
@@ -18,12 +18,14 @@
 //        of a unit: within SAME_PLACE_KM, with the names of the unit.
 //
 // The frame is a frame for drawing (tools/ingest/lib/frame.ts). It is no border.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { km, SEAT_NEAR_KM } from '../ingest/lib/census.ts';
 import { inFrame } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { isOwnThing, nearestKm, PROVINCE_NEAR_KM, sameUnit, WIDE_NEAR_KM, type NamedPoint, type Point } from '../ingest/lib/unit-rules.ts';
-import type { Check, Problem } from './lib.ts';
+import { ROOT, type Check, type Problem } from './lib.ts';
 
 type Spot = Pick<Rec, 'id' | 'kind' | 'geo' | 'flags' | 'rel'>;
 /** Classes whose records lie on the ground that the maps of the museum draw. */
@@ -90,14 +92,19 @@ type Placed = Pick<Rec, 'id' | 'kind' | 'label' | 'names' | 'geo' | 'rel' | 'ext
 const WIDE = new Set(['region', 'province', 'prefecture']);
 /** Two points that a source and its copy round in different ways are one point. */
 const SLACK_KM = 0.05;
+/** The seat of a unit, and the points of its entity when it has several, by the code of the census. */
+export type UnitPoints = Record<string, { seat?: Point; points?: Point[] }>;
+const unitPoints = (): UnitPoints => (JSON.parse(readFileSync(resolve(ROOT, 'schema', 'unit-points.json'), 'utf8')) as { units: UnitPoints }).units;
 /** The problems of the positions of the units of the census, and of the places that are no unit. */
-export function unitPositionProblems(recs: Placed[]): { id: string; message: string }[] {
+export function unitPositionProblems(recs: Placed[], known: UnitPoints): { id: string; message: string }[] {
   const out: { id: string; message: string }[] = [];
   const say = (id: string, message: string) => out.push({ id, message });
   const places = recs.filter((r) => r.id.startsWith('place/'));
   const units = places.filter((r) => r.ext?.hcp !== undefined);
   const communes = units.filter((r) => r.x?.commune !== undefined);
-  const seatOf = (r: Placed) => r.x?.seat as Point | undefined;
+  const seatOf = (r: Placed) => known[String(r.ext?.hcp)]?.seat;
+  // One province (Al Haouz) and twelve arrondissements have no seat in the source; every commune has one.
+  for (const r of communes) if (!seatOf(r)) say(r.id, 'schema/unit-points.json has no seat for the commune; run tools/ingest/places.ts again');
   const seats = communes.flatMap((r) => { const seat = seatOf(r); return seat ? [{ id: r.id, seat }] : []; });
   const isCommune = new Set(communes);
   for (const r of units) {
@@ -105,7 +112,7 @@ export function unitPositionProblems(recs: Placed[]): { id: string; message: str
     if (!r.geo || !seat) continue;
     const own = km(r.geo, seat);
     if (own <= SLACK_KM) continue;
-    const better = ((r.x?.points as Point[] | undefined) ?? []).filter((p) => km(p, seat) < own - SLACK_KM).sort((a, b) => km(a, seat) - km(b, seat))[0];
+    const better = (known[String(r.ext?.hcp)]?.points ?? []).filter((p) => km(p, seat) < own - SLACK_KM).sort((a, b) => km(a, seat) - km(b, seat))[0];
     if (better && r.kind !== 'arrondissement') say(r.id, `the point lies ${own.toFixed(1)} km from the seat of the unit, and its source has another point, ${better.join(', ')}, that lies ${km(better, seat).toFixed(1)} km from it`);
     if (isCommune.has(r)) {
       if (own > SEAT_NEAR_KM) say(r.id, `the point lies ${own.toFixed(1)} km from the seat of the commune; more than ${SEAT_NEAR_KM} km is another place`);
@@ -135,6 +142,6 @@ export const positionsCheck: Check = {
   about: 'every position lies in the frame of the maps, in the right order, unrelated records share no point, a unit lies at its seat or near it, and no place has two records (T9)',
   run(): Problem[] {
     const recs = [...allRecords()];
-    return [...positionProblems(recs), ...unitPositionProblems(recs)].map((p) => ({ file: `data/${classOf(p.id)}`, message: `${p.id}: ${p.message}` }));
+    return [...positionProblems(recs), ...unitPositionProblems(recs, unitPoints())].map((p) => ({ file: `data/${classOf(p.id)}`, message: `${p.id}: ${p.message}` }));
   },
 };

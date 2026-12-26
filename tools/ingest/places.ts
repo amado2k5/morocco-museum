@@ -16,7 +16,7 @@
 // (tools/ingest/census_export.py), $MUSEUM_WORK/osm/admin-units.jsonl (tools/ingest/osm_admin_export.py) and
 // schema/lands.json.
 // Writes data/place/census-units-NN.jsonl and data/place/wikidata-places-NN.jsonl. Needs no network.
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusDouars, censusUnits, foldArabic, joinUnit, km, nameAgrees, nameWithin, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
 import { fixesFile } from './lib/fixes.ts';
@@ -338,6 +338,16 @@ const farFrom = new Set<string>();
     console.log(`  far from its province: ${c.e.q} ${c.label} (${c.kind}): ${point.join(', ')} is ${Math.round(far)} km from the nearest commune of ${places.get(c.prov)!.e.en}`);
   }
 }
+// The points that the choice was made from, so that the check `positions` can make it again without the work folder. They
+// stand beside the records and not in them: a record that takes nothing from OpenStreetMap carries nothing of it.
+{
+  const rows = units.flatMap((u) => {
+    const seat = seatOf(u), points = pointsOf(entityOf.get(u.code));
+    return seat || points.length > 1 ? [`  ${JSON.stringify(u.code)}: ${JSON.stringify({ ...(seat ? { seat } : {}), ...(points.length > 1 ? { points } : {}) })}`] : [];
+  }).sort();
+  const about = 'Written by tools/ingest/places.ts, not by hand. For each unit of the census, by its code: the seat (the node "admin_centre" of its boundary relation in OpenStreetMap), and the points of its entity in Wikidata when it has more than one. The check positions reads it. The seats are from OpenStreetMap, © OpenStreetMap contributors, Open Database License 1.0.';
+  writeFileSync(join(ROOT, 'schema', 'unit-points.json'), `{\n "about": ${JSON.stringify(about)},\n "units": {\n${rows.join(',\n')}\n }\n}\n`);
+}
 function position(e: WdEntity): Position {
   const geo = farFrom.has(e.q) ? undefined : pointsOf(e)[0];
   if (!geo) { bump('no position'); return {}; }
@@ -434,12 +444,10 @@ function unitParts(u: Unit, label: string): Pick<Rec, 'names' | 'facts' | 'ext' 
     if (other.l?.fr && !has(other.l.fr) && fold(other.l.fr) !== fold(label)) out.push({ t: other.l.fr, lang: 'fr', type: 'variant', s });
     if (out.length > before) src.push(wdSrc(other));
   }
-  // The points that the choice was made from: the check `positions` makes it again (tools/check/positions.ts).
-  const seatAt = seatOf(u), candidates = pointsOf(e);
   const { from: _from, ...geo } = pos;
   return {
     names: out, facts, ext: { ...(e ? ext(e) : {}), hcp: u.code, ...(osmOf.has(u.code) ? { osm: `relation/${osmOf.get(u.code)!.relation}` } : {}) }, src, ...geo,
-    x: { ...(gs !== undefined ? { gs } : {}), ...(seatAt ? { seat: seatAt } : {}), ...(candidates.length > 1 ? { points: candidates } : {}), ...(joinedBy.has(u.code) ? { join: joinedBy.get(u.code) } : {}) },
+    x: { ...(gs !== undefined ? { gs } : {}), ...(joinedBy.has(u.code) ? { join: joinedBy.get(u.code) } : {}) },
     ...(seat ? { seat } : {}),
   };
 }
