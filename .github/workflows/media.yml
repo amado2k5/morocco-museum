@@ -96,8 +96,22 @@ jobs:
       - name: Install the development dependencies
         run: npm ci --no-audit --no-fund
 
+      # The check `addresses` compares the records with the published version, and a checkout of another branch does not hold it.
+      - name: Fetch the published version
+        run: git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main
+
+      # Before any upload: a picture that must not be shown, or that has no open licence, must never reach the bucket. A check
+      # that fails stops the run, a plan-only run too.
+      - name: Run the checks of the records and the sources
+        run: npm run check:data
+
       - name: Run the tests
         run: npm test
+
+      # islam.museum cleans the same buckets. Its script must spare the folder of this museum, or the files would be deleted
+      # some weeks later. When its list cannot be read, the run stops. It needs no secret.
+      - name: Check that the cleanup of islam.museum spares the folder of the museum
+        run: node tools/deploy/protected-folder.mjs
 
       # Two files, so it comes first: a release that is still a draft stops the run here, within a minute.
       - name: Upload the land under the atlas (or print the plan)
@@ -107,9 +121,10 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           ENVIRONMENT: ${{ inputs.environment }}
           PLAN_ONLY: ${{ inputs.plan_only }}
+          MAX_WRITES: ${{ inputs.max_writes }}
         run: |
           set -euo pipefail
-          args=(--environment "$ENVIRONMENT" --list derived/tiles/tiles.json)
+          args=(--environment "$ENVIRONMENT" --list derived/tiles/tiles.json --max-writes "$MAX_WRITES")
           args+=(--commit "$GITHUB_SHA" --time "$(date -u +%Y-%m-%dT%H:%M:%SZ)")
           if [ "$PLAN_ONLY" = "true" ]; then args+=(--plan-only); fi
           node tools/deploy/publish-tiles.mjs "${args[@]}"

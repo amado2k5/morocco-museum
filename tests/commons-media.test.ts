@@ -244,12 +244,13 @@ test('when Commons names no author and the licence asks for a credit, the line n
 });
 
 test('"No restrictions" is the statement of a holder, with a class of its own; it is not the public domain', () => {
-  assert.deepEqual(commonsLicence({ license: 'No restrictions' }), { cls: 'no-known-restrictions', copy: true, name: 'No known copyright restrictions' });
+  const lic = commonsLicence({ license: 'No restrictions' });
+  assert.deepEqual([lic.cls, lic.copy, lic.name], ['no-known-restrictions', false, 'No known copyright restrictions']);
+  assert.match(lic.why!, /a person decides/);
   const made = commonsMediaRecord({ ...side, license: 'No restrictions', license_url: 'https://www.flickr.com/commons/usage/', artist: 'Cornell University Library' }, picture);
-  assert.ok('rec' in made);
-  assert.equal(made.rec.lic, 'no-known-restrictions');
-  assert.equal(made.rec.credit, 'Cornell University Library, no known copyright restrictions, via Wikimedia Commons');
-  assert.deepEqual(made.rec.facts!.find((f) => f.k === 'licence'), { k: 'licence', v: 'No known copyright restrictions', s: 0 });
+  // No tool copies it: the holder knows of no right, and does not say that there is none.
+  assert.ok('why' in made && /a person decides/.test(made.why));
+  assert.equal(creditLine({ artist: 'Cornell University Library', license: 'No restrictions' }), 'Cornell University Library, no known copyright restrictions, via Wikimedia Commons');
 });
 
 test('a file that is public domain on the ground of the law of Morocco alone is not copied', () => {
@@ -273,6 +274,13 @@ test('a file that is public domain by the law of one other country alone is not 
     assert.deepEqual({ cls: why(c).cls, copy: why(c).copy }, { cls: 'read-only', copy: false }, c);
     assert.match(why(c).why!, /law of one country only/);
   }
+  // Every country and territory counts, under the names of Commons too, and nobody has to add it to a list.
+  for (const c of ['PD-Indonesia', 'PD-Pakistan', 'PD-Greece', 'PD Mauritania', 'PD-Spain', 'PD-UK-unknown', 'PD-Senegal', 'PD-Hong Kong', 'PD-Soviet', 'PD-Czechoslovakia', 'PD-Saudi Arabia', 'PD-Western Sahara', "PD-Côte d'Ivoire", 'PD-Greece|PD-Spain']) {
+    assert.deepEqual({ cls: why(c).cls, copy: why(c).copy }, { cls: 'read-only', copy: false }, c);
+  }
+  for (const c of ['France', 'Israel', 'Syria', 'Lebanon', 'Palestine', 'Jordan', 'Iraq', 'Tunisia', 'Algeria', 'Iran', 'Turkey', 'Sudan', 'Libya', 'China', 'India', 'Japan', 'Russia', 'Italy', 'Germany', 'Sweden', 'New Zealand', 'Australia', 'Canada']) assert.equal(why(`PD-${c}`).copy, false, c);
+  // The table of regions names the United States and its territories too: their law is the one that is asked for.
+  for (const c of ['PD US', 'PD-United States', 'PD-Puerto Rico', 'PD-Greece|PD US expired']) assert.equal(why(c).copy, true, c);
   // A ground of the United States, an old work, or the author's own gift make it the public domain.
   for (const c of ['PD France|PD US expired', 'PD Sweden|PD-1996', 'PD Israel|PD Old', 'PD-self', 'PD France|PD-old-100-expired', 'PD US|PD-Syria|PD Old']) {
     assert.deepEqual(why(c), { cls: 'pd', copy: true, name: 'Public domain' }, c);
