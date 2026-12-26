@@ -137,6 +137,12 @@ const PAGES_TO_KEEP: string[] = [
   // the steps to the ruler before and after; a monument with two dates; a book of four volumes.
   '/state/marinid-sultanate/', '/place/fez/', '/place/volubilis/', '/person/abu-inan-faris/',
   '/monument/al-attarine-madrasa/', '/source/ibn-khaldun-histoire-des-berberes/',
+  // Set 4, the units of the census. A region with its lines for the chapters in three lands, and the region with
+  // the longest name in Tifinagh; the province with the most communes (90); a city with its arrondissements; an
+  // arrondissement; a rural commune with three names, four identifiers and a seat in the town beside it; the
+  // commune with the longest name; a commune under the standing note, and one that has no entity of Wikidata.
+  '/place/fes-meknes/', '/place/tangier-tetouan-al-hoceima/', '/place/taroudant-province/', '/place/casablanca/',
+  '/place/anfa-casablanca/', '/place/bni-mathar/', '/place/kasbat-sidi-abdellah-ben-mbarek/', '/place/la-guera/', '/place/mijik/',
 ];
 
 /**
@@ -236,7 +242,7 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
  * the other two engines skip this part. The first live day showed it: every file on this machine comes at once, and hid it.
  */
 const STILL = 0.1;
-async function lookAtMovement(page: Page, url: string): Promise<void> {
+async function lookAtMovement(page: Page, url: string, state = 'a slow network'): Promise<void> {
   for (const [w, hgt] of [[390, 844], [1440, 900]] as const) {
     await page.setViewportSize({ width: w, height: hgt });
     await page.goto('about:blank');
@@ -246,11 +252,30 @@ async function lookAtMovement(page: Page, url: string): Promise<void> {
     await page.waitForTimeout(700);
     const moves = await page.evaluate('window.__moves ?? []') as [number, string][];
     const sum = moves.reduce((a, [v]) => a + v, 0);
-    if (sum > STILL) findings.push({ page: url, where: `${w}×${hgt}, a slow network`, message: `the page moves while it loads (${sum.toFixed(2)}, the limit is ${STILL}); most of all: ${moves.sort((a, b) => b[0] - a[0])[0]![1]}` });
+    if (sum > STILL) findings.push({ page: url, where: `${w}×${hgt}, ${state}`, message: `the page moves while it loads (${sum.toFixed(2)}, the limit is ${STILL}); most of all: ${moves.sort((a, b) => b[0] - a[0])[0]![1]}` });
   }
 }
 const WATCH = `window.__moves = []; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__moves.push([e.value, e.sources.slice(0, 3).map((s) => {
   const el = s.node?.nodeType === 1 ? s.node : s.node?.parentElement; return (el ? el.localName + (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className ? '.' + el.className.split(' ')[0] : '') : '?') + ' from ' + Math.round(s.previousRect.y) + ' to ' + Math.round(s.currentRect.y); }).join(', ')]); }).observe({ type: 'layout-shift', buffered: true });`;
+
+/**
+ * The font of the device differs from machine to machine, so a wrap that depends on it can hide on one and show on another.
+ * Here every machine has the same one: until the Arabic web font arrives, late, its letters stand in a copy of the same
+ * face, drawn at `scale` per cent of its size. See docs/engineering/lessons/a-wrap-that-depends-on-the-font-moves-the-page.md.
+ */
+const DEVICE_SCALES = [80, 125];
+async function withDeviceArabic(page: Page, scale: number): Promise<void> {
+  await page.route('**/assets/site.css', async (route) => {
+    const answer = await route.fetch();
+    const css = await answer.text();
+    const file = /url\("([^"]*noto-naskh-arabic[^"]*)"\)/.exec(css)?.[1];
+    const stack = /--arabic:\s*"Noto Naskh Arabic"\s*,/;
+    if (!file || !stack.test(css)) throw new Error('the style sheet has no Arabic web font, or no --arabic that begins with it');
+    await route.fulfill({ response: answer, body: `${css.replace(stack, '$&"Device Arabic",')}
+@font-face { font-family: "Device Arabic"; font-weight: 400 700; font-display: block; size-adjust: ${scale}%; src: url("${file}?device") format("woff2"); }` });
+  });
+  await page.route(/noto-naskh-arabic[^?]*$/, async (route) => { await new Promise((done) => setTimeout(done, 600)); await route.continue(); });
+}
 
 /** A show in a classroom: on a screen that people sit in front of, no slide but the last is taller than the screen, and no word is small. */
 async function lookAtShow(page: Page, url: string): Promise<void> {
@@ -440,6 +465,17 @@ try {
       }
       await context.close();
     }));
+    // The indexes of Arabic names, once more with a font of the device narrower, and wider, than the web font.
+    const arabic = list.filter((u) => u.startsWith('/land/arabic/'));
+    for (const scale of arabic.length ? DEVICE_SCALES : []) {
+      const context = await browser.newContext({ colorScheme: 'dark' });
+      const page = await context.newPage();
+      await page.addInitScript(WATCH);
+      await withDeviceArabic(page, scale);
+      const state = `an Arabic font of the device at ${scale}%, then the web font`;
+      for (const url of arabic) await lookAtMovement(page, url, state).catch((e) => { findings.push({ page: url, where: state, message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
+      await context.close();
+    }
   }
   pictureWait = 0;
   // Every show, and the way through the museum with a remote control.

@@ -1,5 +1,7 @@
 {
   "about": "The well-known subjects of Morocco. 'subjects': the Wikidata id, the name and the record of the museum. 'left': the Wikidata id, the name and the reason why the museum has no record of it. The check `gaps` fails when a subject has lost its record, and when a row of the must-not-miss lists (index/must-not-miss/) stands in neither list (target T1 of docs/engineering/plan.md). When a subject must go, move its row to 'left' and write the reason.",
   "subjects": [],
-  "left": []
+  "left": [
+    ["Q25383554", "Population census of Morocco", "The museum has no record of the earlier censuses, and a unit of the census shows its count of 2024 only: the counts of the censuses of 1960 to 2014 wait for the official files. The counts that the stored Wikidata gives for those years are not carried, because some of them are wrong (the fresh review of Set 4)."]
+  ]
 }

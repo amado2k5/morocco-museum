@@ -263,3 +263,76 @@ repair against old files at the edge was here already, from the first day of the
 spot, in both museums: a script outside the folder `assets/` was never compared. The second repair was missing: a
 visitor who came to the search field with the keyboard saw a ring with three sides, because the button lay over the
 fourth. The ring is whole now, and the browser check looks at it in a picture. Decision D76.
+
+## Set 4 · Every unit of the census of 2024, from its list (26 December 2026)
+
+**What this set is.** The thin slice had the places of one land. This set gives a page to every region, province,
+prefecture, commune and arrondissement of the census list: 1,631 units. It is the first half
+of the places; the villages and the douars follow in the same set number as a second pull request.
+
+**The choice that made it possible.** The first plan was to take the communes from Wikidata, as the thin slice had
+done. That gave 1,499 entities of three commune types for 1,503 communes, and no way to say which were missing or
+double. The Haut-Commissariat au Plan published the legal population of the census of 2024 as a list of every unit
+with its code, its French and Arabic name and its count, and the terms of its site allow reuse (CC BY 4.0). The
+list is complete and it adds up: the tool that reads it stops unless every sum is exact, up to the 36,828,330
+people of the whole list. So the list is now the spine (D56). A commune has a page because the census names it;
+Wikidata adds an English label, a Tifinagh name and a point where it has them.
+
+**Two witnesses for every join.** An entity is joined to a unit only when it lies in the unit above and has the
+name, or lies in the unit above and has the count of 2024. 1,487 communes were joined by both name and count, 11
+by the name, 3 by the count. One commune (Mijik) has no entity; its page stands on the list alone.
+
+**The third witness, and what it found.** The boundaries in OpenStreetMap carry the code of the census. Compared
+with the seat that the boundary of each commune names, the point of Wikidata was right for most communes (the
+median distance is zero) and wrong for 65: more than 10 km away, one of them 529 km, on a place of the same name
+in another province. Every check of the museum had passed those points. The seat is now the position of such a
+commune, with OpenStreetMap named as its source (D57). The same code found the entity of La Güera, which has no
+parent in Wikidata, and showed that nine communes have their seat in the commune beside them; their pages say so.
+
+**Another road to the same witness.** The tool first read the boundaries from the extract of Geofabrik. The robots.txt
+of that host closes such files to robots, so the tool now reads the answer to one query of the Overpass API. The two
+lists of 1,656 units are the same, line for line, and no place record changed (D64).
+
+**What reading the pages found.**
+- A place of 1,019 people was a "city", because the source types it so. The museum's words are now decided by the
+  census: a city is an urban commune of 50,000 people or more, or one divided into arrondissements (D58).
+- "Casablanca" stood beside الدار البيضاء as its Latin form. It is another name, not a reading. A rule now compares
+  the consonants of the two names; five units keep no Latin form beside the Arabic (D59).
+- Casablanca had eleven "counts", estimates among them. Older counts were then kept only for the census years, and
+  never a round thousand. (The fresh review took them out of the units altogether; see below.)
+- A first draft of one note gave a reason that the list does not give. The note now says only what the list
+  says: four counts in the south carry a star, "collected from the local administration".
+- A town and the rural commune around it stood on one point: the check of positions found it, and the tie
+  between the two is now a statement with a source.
+- A region page had no lines for the chapters, because a region is wider than one land. It now leads to each of
+  its lands in every chapter.
+
+**The speed of the work.** Until this set a run of the tests took three to eight minutes and a build up to ten, on
+the build image on the shared drive. A working copy on the internal disk runs the same tests in 5 seconds and the
+build in under 2 (D55). The checks are the same; the place of the files was the whole difference.
+
+**The fresh review before the merge.** A reviewer who had not built the set read it again and named 22 findings, 5 of
+them reasons not to merge; every check had passed. 21 rural communes were called cities and towns, because a code that
+says "in no cercle" had been read as "urban". The list of the douars decides it now, and the urban population of each of
+the 75 provinces and prefectures proves it. Tifinagh names of other places stood on some records, a whole province among
+them; a form is now shown only when its consonants agree with a name of the place, and 1,012 units have one instead of
+1,131. Bni Chiker was titled "Tangier", an error of the source; 7 labels and their addresses changed. The line of every
+unit now names Morocco's administrative division of 2015, also where the line travels without the note on Western Sahara.
+The older counts of Wikidata stood under the marker of the census; they are gone from the units until the official files
+are read, and each value of a row points to its own source, on the pages of every class. 59 communes and every region, province and
+prefecture but one take the point of their seat, six second records of one place joined their unit, and one place whose
+point and province disagree has no position. The rules that had no test are in a library with tests, and the checks `places-complete`,
+`positions` and `territory` hold them. What waits is in `plan.md`, section 4b. Lesson:
+`a-code-is-not-the-word-you-read-into-it`.
+
+**Measures** (after the repairs of the review). 1,726 place records (12 regions, 62 provinces, 13 prefectures, 81
+cities, 139 towns, 1,283 other communes, 41 arrondissements, 95 other places); 1,012 units have a Tifinagh name from a
+source. The build writes 3,581 pages (6,552 files) from 2,648 records. All 36 checks pass, the new
+`places-complete` (target T2) among them; 1,504 tests, of which 1,485 pass and 19 wait for records or files that a later set brings; none fails. (Counted
+after the coins were taken out of Set 3 and that state was merged in, decision D63.) Lessons: `start-from-the-list-that-adds-up`,
+`a-point-on-the-map-needs-a-second-witness`, and the measurements in `a-shared-disk-stalls-without-warning`.
+
+**Not done in this set.** The 33,189 douars of the census and the villages of the gazetteer; the 58,254 places of
+the stored Wikidata that reach no province; the words of the eight doors in Arabic and Tifinagh. A place page
+shows its lines for the chapters only where its land has records, which is one land today.
+
