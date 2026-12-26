@@ -12,7 +12,7 @@
 // A tie is a statement: the picture statement (P18) of the record's entity, its Commons category (P373), a set of the harvest
 // that a person tied to the record (`sets` in schema/commons-places.json), or a person's own choice (schema/picture-links.json). The rules
 // are in lib/pictures.ts. A record that does not carry the two statements gets them from the compact work file of the Wikidata ingest.
-// A category or a file that several records state ties none of them, until a row of `owners` in schema/commons-places.json names its record; the
+// A category or a file that several records state, a file also under an older name, ties none of them, until a row of `owners` in schema/commons-places.json names its record; the
 // report lists each of them under `shared`. One file stands on one record, and a record without a page of its own gets none.
 // The linker shows nothing that may not be shown: a picture enters only when the rule of the upload lets its files go up.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -82,13 +82,13 @@ export function pictureOf(m: Rec): Picture {
   return {
     id: m.id, titles: [...(typeof loc === 'string' && /^File:/.test(loc) ? [loc] : []), ...strings(m.x?.also)], categories: strings(m.x?.categories),
     sets: [...strings([m.x?.set]), ...strings(m.x?.sets)], desc: saidOf(m), flags: m.flags ?? [], pixels: (m.file?.ow ?? 0) * (m.file?.oh ?? 0),
-    ...(m.file?.ow && m.file?.oh ? { size: `${m.file.ow}x${m.file.oh}` } : {}),
+    ...(typeof m.x?.sha256 === 'string' ? { sha: m.x.sha256 } : {}), ...(m.file?.ow && m.file?.oh ? { size: `${m.file.ow}x${m.file.oh}` } : {}),
   };
 }
 
 /** A row of `commons-candidates-<set>.json`: a picture that the licence allows and that waits for its look. */
 export type Candidate = {
-  id: string; set: string; sets: string[]; title: string; names: string[]; cats: string[]; desc: string; place: string; elsewhere?: string; flags: string[]; drop?: string; lic: string; author?: string; ow: number; oh: number;
+  id: string; set: string; sets: string[]; title: string; names: string[]; cats: string[]; desc: string; place: string; elsewhere?: string; flags: string[]; drop?: string; lic: string; author?: string; ow: number; oh: number; sha256?: string;
 };
 /** The candidate as a picture, or the reason why it is none. */
 export function candidateOf(c: Candidate): Picture | { why: string } {
@@ -98,7 +98,7 @@ export function candidateOf(c: Candidate): Picture | { why: string } {
   if (c.flags.includes('prophet-depiction')) return { why: 'its words name a prophet: it is hidden until a person clears it' };
   if (c.place === 'elsewhere') return { why: `the title or a category names a place elsewhere ("${c.elsewhere}"), and none of the country` };
   if (nameMissing(c.lic, c.author)) return { why: NO_AUTHOR };
-  return { id: c.id, titles: c.names, categories: c.cats, sets: c.sets, desc: c.desc, flags: c.flags, pixels: c.ow * c.oh, size: `${c.ow}x${c.oh}` };
+  return { id: c.id, titles: c.names, categories: c.cats, sets: c.sets, desc: c.desc, flags: c.flags, pixels: c.ow * c.oh, size: `${c.ow}x${c.oh}`, ...(c.sha256 ? { sha: c.sha256 } : {}) };
 }
 
 /** The statement behind a link, in words. */
@@ -161,9 +161,12 @@ async function main(): Promise<void> {
   // 1. The pictures of Commons that have a record, and in a trial those that wait for a look.
   const mayGoUp = readUploadRule({ links: [] });
   const pictures: Picture[] = [];
+  // Every file that a list names, also one that is refused: two records may state it.
+  const files: Pick<Picture, 'id' | 'titles' | 'sha'>[] = [];
   const out: { img: string; why: string }[] = [];
   const smallest = new Map<string, string>();
   for (const m of records('media', 'commons-')) {
+    files.push(pictureOf(m));
     const why = refusalOf(m, mayGoUp);
     if (why) { out.push({ img: m.id, why }); continue; }
     pictures.push(pictureOf(m));
@@ -172,7 +175,7 @@ async function main(): Promise<void> {
   const seen = new Set([...pictures.map((p) => p.id), ...out.map((o) => o.img)]);
   for (const set of args.trial ?? []) {
     for (const [kind, take] of [
-      ['candidates', (c: Candidate) => { const p = candidateOf(c); if ('why' in p) out.push({ img: c.id, why: p.why }); else pictures.push(p); }],
+      ['candidates', (c: Candidate) => { files.push({ id: c.id, titles: c.names, sha: c.sha256 }); const p = candidateOf(c); if ('why' in p) out.push({ img: c.id, why: p.why }); else pictures.push(p); }],
       ['refused', (c: { id: string; why: string }) => { out.push({ img: c.id, why: c.why }); }],
     ] as const) {
       const file = join(WORK, 'objects', `commons-${kind}-${set}.json`);
@@ -193,7 +196,7 @@ async function main(): Promise<void> {
   const lost = args.first.filter((id) => !known.has(id));
   if (lost.length) throw new Error(`--first names no record that may get a picture: ${lost.join(', ')}`);
   const owners = places.owners ?? [];
-  const idle = ownerProblems(owners, sharedStatements(targets));
+  const idle = ownerProblems(owners, sharedStatements(targets, files), files);
   if (idle.length) throw new Error(`schema/commons-places.json:\n  ${idle.join('\n  ')}`);
   // The pictures of the other sources that a person gave to a record.
   const byHand = new Set(added.map((a) => a.img).filter((m) => !m.startsWith('media/commons-')));
@@ -205,7 +208,7 @@ async function main(): Promise<void> {
   }
 
   // 3. The links.
-  const result = linkPictures(pictures, targets, readRefused(), readLeads(), [], added, media, { sets, owners, stands: ownPictures(), most: args.most, total: args.total, first: new Set(args.first), strict: true });
+  const result = linkPictures(pictures, targets, readRefused(), readLeads(), [], added, media, { sets, owners, files, stands: ownPictures(), most: args.most, total: args.total, first: new Set(args.first), strict: true });
   report(result, new Map(targets.map((t) => [t.id, t])), new Map([...media, ...pictures].map((p) => [p.id, p])), out, sets, trial);
   const { links } = result;
   if (result.shared.length) {

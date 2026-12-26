@@ -469,6 +469,36 @@ test('a category or a file that several records state ties none of them, until a
   assert.deepEqual(linkPictures([], targets, [], [], [plate]).links, []);
 });
 
+test('a renamed file is one file: two records that state its old and its new name share it, and it ties none of them', () => {
+  const read = { read: 'a reader', at: '2026-12-26' };
+  const renamed = pic(1, { titles: ['File:New name.jpg', 'File:Old name.jpg'], sha: 'a'.repeat(64) });
+  const targets = [target('place/a', { p18: ['Old name.jpg'] }), target('place/b', { p18: ['New_name.jpg'] })];
+  const got = linkPictures([renamed], targets);
+  assert.deepEqual(got.links, []);
+  assert.deepEqual(got.shared, [{ kind: 'file', name: 'New name.jpg', ids: ['place/a', 'place/b'], names: ['New name.jpg', 'Old name.jpg'] }]);
+  assert.deepEqual(got.refused.map((r) => [r.id, r.why]), ['place/a', 'place/b'].map((id) => [id, 'the file "New name.jpg" is shared by 2 records: place/a, place/b']));
+  // Without a fingerprint the names that the lists give decide.
+  assert.deepEqual(linkPictures([{ ...renamed, sha: undefined }], targets).links, []);
+  // A row of `owners` settles it by either name, and two rows that disagree are a fault.
+  for (const file of ['Old name.jpg', 'New name.jpg']) assert.deepEqual(linkPictures([renamed], targets, [], [], [], [], [], { owners: [{ file, id: 'place/b', ...read }] }).links.map((l) => l.id), ['place/b'], file);
+  const rows = [{ file: 'Old name.jpg', id: 'place/a', ...read }, { file: 'New name.jpg', id: 'place/b', ...read }];
+  assert.deepEqual(ownerProblems(rows.slice(1), sharedStatements(targets, [renamed]), [renamed]), []);
+  assert.match(ownerProblems(rows, sharedStatements(targets, [renamed]), [renamed]).join(), /one file under two names/);
+  // The same bytes under two page ids are one file too, by a statement and by a category.
+  const twins = [pic(2, { titles: ['File:X.jpg'], categories: ['Town'], sha: 'b'.repeat(64) }), pic(3, { titles: ['File:Y.jpg'], categories: ['Wall'], sha: 'b'.repeat(64) })];
+  assert.deepEqual(linkPictures(twins, [target('place/a', { p18: ['X.jpg'] }), target('place/b', { p18: ['Y.jpg'] })]).links, []);
+  assert.deepEqual(linkPictures(twins, [target('place/a', { commonscat: 'Town', imp: 1 }), target('place/b', { commonscat: 'Wall', imp: 2 })]).links, [{ id: 'place/a', img: ['media/commons-2'], by: ['category'] }]);
+  // A person who gave the second one keeps it, and a refusal of either holds for the file.
+  assert.deepEqual(linkPictures(twins, [target('place/b')], [], [], [], [{ id: 'place/b', img: 'media/commons-3', why: 'x' }]).links, [{ id: 'place/b', img: ['media/commons-3'], by: ['hand'] }]);
+  assert.deepEqual(linkPictures(twins, [target('place/b', { p18: ['X.jpg'] })], [{ id: 'place/b', img: 'media/commons-3', why: 'x' }]).links, []);
+  // The old name of one file that is the name of another file today is the other file.
+  const other = pic(4, { titles: ['File:Old name.jpg'], sha: 'c'.repeat(64) });
+  assert.deepEqual(linkPictures([renamed, other], targets).links.map((l) => [l.id, l.img]), [['place/a', ['media/commons-4']], ['place/b', ['media/commons-1']]]);
+  // The check of the link files asks the same.
+  const line = (id: string, img: string, n: number): LinkLine => ({ id, img: [img], by: ['p18'], file: 'derived/pictures/place.jsonl', line: n });
+  assert.match(linkProblems([line('place/a', 'media/commons-2', 1), line('place/b', 'media/commons-3', 2)], () => [], () => [], [], [], { fileOf: () => 'b' }).map((p) => p.message).join(), /place\/b: media\/commons-3 stands on place\/a too/);
+});
+
 test('one file stands on one record: a gift, then the image statement, then the more important record', () => {
   const one = [pic(1, { titles: ['File:Gate.jpg'], categories: ['Town', 'Wall'], pixels: 900 }), ...[2, 3].map((n) => pic(n, { titles: [`File:${n}.jpg`], categories: ['Town', 'Wall'], pixels: 500 - n }))];
   const targets = [target('place/town', { commonscat: 'Town', imp: 1 }), target('monument/wall', { commonscat: 'Wall', imp: 2 }), target('monument/gate', { p18: ['Gate.jpg'], imp: 3 })];
