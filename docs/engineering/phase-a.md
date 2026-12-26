@@ -117,3 +117,32 @@ The founder asked for a check against `/Volumes/LaCie/country-museums/egypt-hand
 | 9. One build at a time; no only copy on a memory disk; the Playwright switch; a scratch folder for each helper; robots.txt for single pages | Done, and phase A | Lessons `a-shared-disk-stalls-without-warning`, `an-installer-cleans-a-shared-cache`; every step is pushed. The robots.txt rule for a single page is part of the harvest helper (list 2) and of every brief |
 | 10. islam.museum's clean-up script protects `morocco/` | Work order | The brief of the door pull request |
 | 11. The gap in the list of blocked organisations; a movement whose legal status changed | To ask | `plan.md`, section 5; asked with the runbook |
+
+## Who harvests (the founder, 26 December 2026)
+
+The ground-work session harvests and reads (OCR); this session ingests, writes and builds. The rules are in
+`/Volumes/LaCie/country-museums/HARVEST-STATUS.md` and in `19-source-shapes.md`, section 4; the requests are in
+`/Volumes/LaCie/country-museums/harvest-requests/morocco.md`.
+
+- The museum holds no record, picture or text from the American Numismatic Society or from the Smithsonian's
+  picture host (searched in `data/` and `content/` of `main`, Set 4 and the cards branch: no file). The names
+  stand only in the list of closed hosts, its tests, the decision, the lesson and the journal, and in the
+  repository's old copy of the ground work's manifest and catalogue.
+- Open: the import by manifest (D75: one reader of live lines, the lists in `data/_imports/`, `import:plan`,
+  `import:new`, the check `imports`, the list of gone addresses). Brief: the scratch file `briefs/ledger.md`;
+  it starts when Set 4, the objects and the islam.museum branches are in `main`, because it touches every
+  ingest tool.
+- Open: the repository's folders `manifests/`, `catalogue/`, `sources-raw/` and `scripts/` are copies of the
+  ground work's from the first day (the manifest in git has fewer lines than the one on the drive). The import
+  reads the drive, never these copies. Whether the copies stay in the repository is a question for the founder.
+
+## Egypt's lessons, second list (the founder, 26 December 2026)
+
+| Point | State | Where |
+|---|---|---|
+| 1. The storage folder; the clean-up script of islam.museum | On `main` of `amado2k5/islam-museum` the script protects `games`, `dive`, `university`, `school` and `_r2-sync` only: `morocco/` is not on its list, and no open pull request was listed on 26 December. The founder is told at the checkpoint, and does not run the clean-up before it is | the runbook; work order 26 opens no pull request for it |
+| 2. Old stylesheets and scripts at the edge | Compared with Egypt's pull request 42 by a helper; the smoke test must compare every stylesheet and script | branch `phase-a-egypt2`, D76 |
+| 3. The focus outline of the search field | The rule of Egypt's pull request 43, taken over and looked at | branch `phase-a-egypt2`, D76 |
+| 4. A hidden picture is not a deleted file | Pictures are reviewed before the first upload; what is refused never enters a pack; the list of files to delete goes to the founder | work order 12; the runbook |
+| 5. The door on islam.museum | One pull request like 11990, seven languages, `/` and `/en/` both tested, the founder merges | work order 26 |
+| 6. This Mac | One heavy build at a time, memory and open files read first, small commits pushed often, a disk looked at in one command and ejected in a later one | the rules of every work order |
