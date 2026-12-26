@@ -55,7 +55,7 @@ To make the drawing again:
   The OpenStreetMap extract on the drive has them (ODbL: credit on the licences page).
 - **Set 8.** The atlas, and the choice of what it draws for a boundary. Any line needs its source and its date
   beside it.
-- **Set 4.** The shapes of the provinces (geoBoundaries ADM2) are needed to find the province of a place by its
-  point. They are used for that sum only; no page draws them unless a decision says so, with source and date.
+- **Set 4.** No shapes of provinces are used: geoBoundaries came by a closed road (D63), and a place finds its unit by the parent that
+  its source states.
 - **Launch.** Compare the notice of the Copernicus DEM on the licences page word for word with the licence page.
 - WebKit and Firefox have not been looked at yet for the locator; the browser check of the set does that.

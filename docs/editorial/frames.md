@@ -333,6 +333,12 @@ to it. Document numbers and dates in this table are from the builder's memory: r
 | The years of lead | `story/the-years-of-lead` | parties | The Equity and Reconciliation Commission; the associations of victims; academic study |
 | The script for Tamazight | `topic/tifinagh` | parties | The advocates of Tifinagh, of the Arabic and of the Latin letters, as the Royal Institute recorded them in 2003 |
 
+**Western Sahara in the lists of states.** Spanish Sahara is a state record of the kind `colony`, with its years, the flag
+`western-sahara` and the standing note. Western Sahara is no state record: the land record stands for the ground. The republic that the
+Polisario Front proclaimed is no state record, and Morocco's administration of the territory is no state record either. Both are told,
+dated and sourced, on `story/western-sahara-perspectives`, and the Polisario Front is a group record. `schema/gaps.json` gives each its
+reason ("a contested status: see the story"), and the page of the list of states has one line that says so and links to the story.
+
 Matters that need no card and follow frame 1 (the sources differ): the age of the remains of Jebel Irhoud; the
 people called Mauri, Libyans and Berbers by ancient writers; the conquest and the stories of Kusayla and of the
 Kahina (the sources are two centuries later: say so); the year and the founder of Fez; the numbers at Wadi

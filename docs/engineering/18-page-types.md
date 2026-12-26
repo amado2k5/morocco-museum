@@ -35,6 +35,10 @@ page of its parent and an entry of the search, and it is no node of the graph.
 The generator applies the floor, the check `gaps` counts what lies below it by class and chapter, and the
 method page states the numbers.
 
+Decision D7 (every place with a position has a page) stands for places. A douar is the exception: it has a page only when it
+has a position from a second source and a second fact, by `19-source-shapes.md`, section 2. The others are rows of the page of
+their commune.
+
 ## 3. Parts and pages that the concept promises and the code does not have
 
 | Promise | Decision | Where |
