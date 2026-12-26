@@ -122,7 +122,8 @@ export async function searchProblems(): Promise<Problem[]> {
    */
   const ask = async (r: R, cls: string, file: string, line?: number, shown: R = r): Promise<void> => {
     records++;
-    const url = r.url ?? `/${r.id}/`;
+    // A record below the floor of a page is found too: the entry leads to its row (check `floor`).
+    const url = r.url ?? (shown.low ? shown.url : `/${r.id}/`);
     const number = museumNumber(r);
     // The numbers of other lists: each must lead back to the record.
     for (const [list, id] of Object.entries(r.ext ?? {})) {

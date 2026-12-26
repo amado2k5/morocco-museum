@@ -29,7 +29,7 @@ export type HonNames = {
 // element names the language, so a screen reader reads the words with its Arabic voice. The sign on the screen is
 // the same as before.
 export const SIGN_WORDS = '\uFDFA'.normalize('NFKD');
-export const SIGN = `<bdi class="hon" lang="ar" role="img" aria-label="${SIGN_WORDS}">\uFDFA</bdi>&lrm;`;
+export const SIGN = `<bdi class="hon" lang="ar" dir="rtl" role="img" aria-label="${SIGN_WORDS}">\uFDFA</bdi>&lrm;`;
 export const FORMULA = { m: '(may God be pleased with him)', f: '(may God be pleased with her)' };
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

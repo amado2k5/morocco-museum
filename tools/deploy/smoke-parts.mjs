@@ -22,7 +22,8 @@ export const ATLAS_PAGE = '/land/atlas/';
 export const ATLAS_INDEX = '/atlas/index.json';
 export const TEXTS_INDEX = '/search/text/index.json';
 /**
- * The word that the smoke test looks up in the texts. No account of this country is without its mountains.
+ * The word that the smoke test looks up in the texts. The page of the licences names the atlas of the museum and what it is
+ * drawn from, so the texts hold the word; the accounts of the mountains come with the texts of the lands.
  */
 // PAGE-FAMILY: a text of the museum must hold the word "Atlas".
 export const TEXTS_WORD = 'Atlas';

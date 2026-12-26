@@ -1,0 +1,41 @@
+# The host of morocco.islam.museum while the museum is still being built: the production Worker, host and bucket,
+# closed to search engines. Deployed only by .github/workflows/deploy-preview.yml, which the founder starts. No agent
+# deploys it without the founder's word (decision D78).
+#
+# This file is wrangler.production.toml with one value changed, ROBOTS. It is a second file, not a wrangler
+# environment and not a command-line option, so that what is deployed can be read and tested:
+# tests/deploy/guard.test.js fails when the two files differ in anything else.
+# The museum opens when deploy.yml deploys wrangler.production.toml over it. After the launch this file and its
+# workflow are removed.
+name = "morocco-museum"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+# A Custom Domain: the first deploy creates the DNS record and the certificate on the islam.museum zone.
+routes = [{ pattern = "morocco.islam.museum", custom_domain = true }]
+# The museum answers at its own name only: no workers.dev address and no preview addresses, which would be second
+# hosts with the same pages.
+workers_dev = false
+preview_urls = false
+# No log of any request leaves the Worker: not to a log store, not to a tail consumer. The Worker itself writes no
+# log line either (tests/workers/site-worker.test.js).
+logpush = false
+
+[observability]
+enabled = false
+
+[[r2_buckets]]
+binding = "SITE_BUCKET"
+bucket_name = "islam-museum-search"
+
+[vars]
+# The one line that differs from wrangler.production.toml. Only the exact word "allow" opens the museum to search
+# engines; with "noindex" every answer carries X-Robots-Tag: noindex, nofollow and /robots.txt closes the whole site.
+ROBOTS = "noindex"
+
+# The IndexNow key is not here, and the preview workflow sets none: a closed museum announces nothing.
+
+# The graph service is a second Worker (workers/graph/). This Worker passes /api/graph/* to it. A binding to a Worker
+# that does not exist makes the deploy fail, so deploy-preview.yml deploys the graph Worker first, in the same run.
+[[services]]
+binding = "GRAPH"
+service = "morocco-museum-graph"

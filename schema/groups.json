@@ -1,0 +1,17 @@
+{
+  "about": "The groups that no type of the stored Wikidata gives the museum. `houses`: the ruling house of a state of schema/states.json, where Wikidata has one entity for the state and for the family. The museum keeps two records with a link between them. Each row has the slug, the label, the Wikidata id of the entity, its label there, the record of the state, and a name of that entity in which the source speaks of the house; the tool stops when the entity has not that name. The record of the house carries no Wikidata id, because the record of the state has it. `listed`: a group with no entity in the stored copy, from a page that was read: the slug, the label, the kind, the names, the one line, the tie, the flags, and the source with the words of the page that carry the line.",
+  "houses": [
+    ["banu-marin", "Banu Marin", "Q582861", "Marinid dynasty", "state/marinid-sultanate", "Beni Marin dynasty"]
+  ],
+  "listed": [
+    {
+      "slug": "polisario-front", "label": "Polisario Front", "kind": "movement",
+      "names": [["Frente Popular para la Liberación de Saguia el-Hamra y de Río de Oro", "es"], ["Frente POLISARIO", "es"]],
+      "line": "Sahrawi movement, one of the two parties to the talks that the United Nations convened on Western Sahara.",
+      "tie": "It opposed the claims of Morocco and Mauritania to Western Sahara.",
+      "flags": ["western-sahara"],
+      "src": {"id": "source/minurso-background", "loc": "p.1", "url": "https://minurso.unmissions.org/en/background", "at": "2026-12-26"},
+      "says": ["Frente Popular para la Liberación de Saguia el-Hamra y de Río de Oro (Frente POLISARIO), a Sahrawi liberation movement", "a claim which was opposed by the Frente Popular", "representatives of the two parties together with representatives of the neighbouring countries"]
+    }
+  ]
+}

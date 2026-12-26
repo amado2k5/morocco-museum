@@ -7,6 +7,8 @@ export class Out {
   readonly dir: string;
   readonly files = new Map<string, { h: string; n: number }>();
   private made = new Set<string>();
+  /** The addresses that have no page, and where each leads: a text or a list of `schema/` may link to a record below the floor. */
+  moved: ReadonlyMap<string, string> = new Map();
 
   /** `keep` leaves the folder as it is (used to write the styles and scripts again on top of a finished build). */
   constructor(dir: string, keep = false) {
@@ -30,7 +32,8 @@ export class Out {
   /** Writes the page at an address that ends with a slash: `/person/x/` → `person/x/index.html`. */
   page(url: string, html: string): void {
     if (!url.startsWith('/') || !url.endsWith('/')) throw new Error(`A page address must start and end with "/": ${url}`);
-    this.write(`${url.slice(1)}index.html`, html);
+    const body = this.moved.size ? html.replace(/ href="(\/[a-z]+\/[^"#?\/]+\/)(?:#[^"]*)?"/g, (all, to: string) => (this.moved.has(to) ? ` href="${this.moved.get(to)}"` : all)) : html;
+    this.write(`${url.slice(1)}index.html`, body);
   }
 
   has(path: string): boolean {
