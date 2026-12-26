@@ -466,6 +466,7 @@
     "story": {
       "exhibit": ["exhibit", "exhibits"],
       "long-view": ["long view", "long views"],
+      "perspectives": ["perspectives", "perspectives"],
       "tour": ["tour", "tours"],
       "walk": ["walk", "walks"]
     }

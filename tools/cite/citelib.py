@@ -236,6 +236,31 @@ def find_markers(source: str) -> list[dict]:
     return out
 
 
+def says_of(value) -> list[str]:
+    """Every text "says" of a file of perspectives, in the order of the file. Each one is a paragraph of its own."""
+    if isinstance(value, list):
+        return [s for v in value for s in says_of(v)]
+    if not isinstance(value, dict):
+        return []
+    return [s for k, v in value.items() for s in ([v] if k == 'says' and isinstance(v, str) else says_of(v))]
+
+
+def find_view_markers(source: str) -> list[dict]:
+    """Every citation marker of a .views.json file. A marker has the line of its text "says"."""
+    lines = [source.count('\n', 0, m.start()) + 1 for m in re.finditer(r'(?<!\\)"says"\s*:\s*"', source)]
+    out = []
+    for i, text in enumerate(says_of(json.loads(source))):
+        for marker in find_markers(re.sub(r'\s*\n\s*', ' ', text)):
+            out.append({**marker, 'line': lines[i] if i < len(lines) else 1})
+    return out
+
+
+def markers_of(file: Path) -> list[dict]:
+    """The markers of a prose file or of a file of perspectives (<slug>.views.json)."""
+    source = file.read_text(encoding='utf-8')
+    return find_view_markers(source) if file.name.endswith('.views.json') else find_markers(source)
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Terms: the words of a sentence that a page must show
 

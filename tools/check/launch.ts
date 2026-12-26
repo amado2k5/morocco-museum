@@ -232,7 +232,9 @@ export function launchPoints(
 
   // 8. Western Sahara. The standing note has its sourced text, and the story of the three positions is written.
   if (!has(TERRITORY_NOTE)) say(TERRITORY_NOTE, 'the sourced text of the standing note on Western Sahara is not written: the pages say the rule of the museum only');
-  if (!record(TERRITORY_STORY)) say('data/story/', `the story "${TERRITORY_STORY}", which sets the three positions side by side with their dates and sources, is not written`);
+  // A story is made from its text: its record is no line of data/. It is written when its text and its cards are there.
+  const storyFiles = [`content/en/${TERRITORY_STORY}.md`, `content/en/${TERRITORY_STORY}.views.json`];
+  if (!record(TERRITORY_STORY) && !storyFiles.every(has)) say('content/en/story/', `the story "${TERRITORY_STORY}", which sets the three positions side by side with their dates and sources, is not written`);
 
   // 9. The people and the places are there in their numbers (D47). The tests hold the rules for each record; how
   // many records there must be is a matter of fullness.

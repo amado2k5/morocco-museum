@@ -17,6 +17,7 @@ can continue without asking. **After a compaction, or when you take the work ove
 | `13-media.md` | The road of a picture, its review and what is never shown, human remains, sizes, cards, packs, the publisher |
 | `picture-review.md` | Every picture that is hidden or left out, with the reason, and the files to delete before the first upload |
 | `16-connections.md` | The Connections explorer: the page, its script, what it asks the graph service, what a visitor without a script gets |
+| `17-perspectives.md` | The perspectives card on a record page and in a story, the care notice, and the checks `perspectives`, `voice` and `care` |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson a file, with a one-line summary at the top. Read the folder again after every compaction |
 
