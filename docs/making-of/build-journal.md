@@ -418,3 +418,7 @@ true, and the page took a side. The names were missing in the stored copy, and n
 a page names both sides or none, and a check holds it. Four battles lacked the standing note because they lay north of the parallel: a battle
 takes the flag from its war now. And one name in a list belonged to a person whom the hard block excludes: the words of the entry were clean, the
 membership was not. The block reads the statements too.
+
+**A guard that removed history.** The block for organisations of today was made to read more, and it read every language of the source. A Catalan
+spelling of the battle of Sagrajas (1086) looks like a name on the list, and the battle left the museum. The commit said "a hit of the rule" and
+nobody read which one. Now nothing dated before 1900 can be dropped, the run prints the reason of each hit, and a test asks for the battle.

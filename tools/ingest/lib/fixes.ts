@@ -28,6 +28,8 @@ export type FixFile = {
   parties: PartiesRow[];
   /** The record of the museum that a party without a record is, or is tied to. */
   partyOf: PartyOfRow[];
+  /** Two parties that stood on one side: the id and the label of each, reason. */
+  oneSide: string[][];
   /** Wikidata id, label, description of the source, description of the record, evidence. */
   descs: string[][];
   /** Dates that the stored Wikidata does not have, or has wrong (then `leftOut` names the wrong one), from a book; or the right date for a record of islam.museum (`im`), or `null` where that record has the date of a namesake. */
