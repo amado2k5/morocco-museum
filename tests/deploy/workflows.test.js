@@ -243,6 +243,17 @@ test('a deploy stops before it publishes when the commit lacks a file that the s
   }
 });
 
+test('each deploy gives the publisher the fewest pages of a whole build, and the three give the same number', () => {
+  const numbers = ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml'].map((file) => {
+    const step = stepsOf(WORKFLOWS[file]).find((s) => s.name.startsWith('Publish the changed files'));
+    assert.match(step.run, /\n\s+args\+=\(--min-pages "\$MIN_PAGES"\)\n/, file);
+    return Number(/\n          MIN_PAGES: "(\d+)"\n/.exec(step.text)?.[1]);
+  });
+  // One page is what an almost empty build has too: the number must say something about this museum.
+  assert.ok(numbers[0] >= 1000, String(numbers[0]));
+  assert.deepEqual(numbers, [numbers[0], numbers[0], numbers[0]]);
+});
+
 test('a plan-only run stops after the plan: nothing after the publisher runs', () => {
   for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
     const steps = stepsOf(WORKFLOWS[file]);

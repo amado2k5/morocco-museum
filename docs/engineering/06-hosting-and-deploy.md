@@ -290,7 +290,8 @@ run it against a real bucket. In order:
    in the build is deleted. The plan prints files and bytes by group, the deletes, the number of Class A operations
    (the writes that R2 bills) and the number of page addresses that changed.
 3. **Guards** (`refusals()`). The run stops before the first write when 1 is broken:
-   - the build has fewer pages than `--min-pages` (default 1);
+   - the build has fewer pages than `--min-pages`. The number has no default, and a run without it is refused. The 3 deploy
+     workflows give the same number (`MIN_PAGES`), a little under the pages of a measured build;
    - the plan needs more Class A operations than `--max-writes` (default 20,000);
    - the plan deletes more than 2% of the live files (`DELETE_SHARE`), unless `--allow-deletes` is given.
 4. **Plan only.** With `--plan-only` the run stops here in every case. It says whether a real run would be refused.
@@ -434,7 +435,7 @@ A failure of IndexNow is a warning and never fails the deploy: the pages are liv
 | The launch check | `deploy.yml` (`npm run check:launch`) | a public host with an empty hall or an unverified claim |
 | Media and tiles complete | `--require-complete` in both deploy workflows; never skipped | pages without their pictures or their map |
 | Bucket and key | `lib/guard.mjs`, in every store call | any key outside `morocco/`, any other bucket |
-| `min_pages` | `refusals()` | an empty build |
+| `min_pages` | `refusals()`; `MIN_PAGES` in the 3 deploy workflows | an empty build, and a build that lost many of its pages |
 | `max_writes` | `refusals()`, `mediaRefusals()` | a publish that costs more than expected |
 | 2% deletes | `refusals()` | a build that lost files |
 | Marks before writes | `publish()` | a killed run that leaves unknown state |

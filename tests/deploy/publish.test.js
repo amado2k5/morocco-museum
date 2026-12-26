@@ -12,7 +12,7 @@ import { fakeS3, jsonOf, makeFixture, sha256, siteFiles, testStore, writeTree } 
 const B = 'islam-museum-uat';
 const entry = (text) => ({ h: sha256(text), n: Buffer.byteLength(text) });
 const filesOf = (object) => Object.fromEntries(Object.entries(object).map(([path, text]) => [path, entry(text)]));
-const quiet = { log: () => {}, pause: async () => {}, sameKeySpacingMs: 0 };
+const quiet = { log: () => {}, pause: async () => {}, sameKeySpacingMs: 0, minPages: 1 };
 const puts = (s3) => s3.ops.filter((op) => op.op === 'put').map((op) => op.key);
 // Every file of the fixture but _meta/build.json: 14 files of the site and the redirect table.
 const FILES = Object.keys(siteFiles()).length - 1;
@@ -147,20 +147,25 @@ test('the guard on writes', () => {
   for (let i = 0; i < 50; i++) files[`p${i}/index.html`] = entry(`page ${i}`);
   const plan = makePlan({ build: { files } });
   assert.equal(plan.classA, 53);
-  assert.deepEqual(refusals(plan, { maxWrites: 53 }), []);
-  const refused = refusals(plan, { maxWrites: 52 });
+  assert.deepEqual(refusals(plan, { maxWrites: 53, minPages: 1 }), []);
+  const refused = refusals(plan, { maxWrites: 52, minPages: 1 });
   assert.equal(refused.length, 1);
   assert.match(refused[0], /needs 53 Class A operations, more than max_writes \(52\)/);
 });
 
 test('the guard on pages', () => {
   const empty = makePlan({ build: { files: filesOf({ 'assets/site.css': 'css', '404.html': 'no' }) } });
-  assert.match(refusals(empty, { maxWrites: 1e9 })[0], /0 page\(s\), fewer than min_pages \(1\)/);
+  assert.match(refusals(empty, { maxWrites: 1e9, minPages: 1 })[0], /0 page\(s\), fewer than min_pages \(1\)/);
   const small = makePlan({ build: { files: filesOf({ 'index.html': 'home', 'a/index.html': 'a' }) } });
   assert.deepEqual(refusals(small, { maxWrites: 1e9, minPages: 2 }), []);
   assert.match(refusals(small, { maxWrites: 1e9, minPages: 3 })[0], /2 page\(s\), fewer than min_pages \(3\)/);
   // min_pages of 0 still refuses a build with no page at all.
   assert.equal(refusals(empty, { maxWrites: 1e9, minPages: 0 }).length, 1);
+  // The publisher has no number of its own. A run that nobody gave one to is refused, however large the build is:
+  // a build that lost most of its pages has more than one page.
+  const refused = refusals(small, { maxWrites: 1e9 });
+  assert.equal(refused.length, 1);
+  assert.match(refused[0], /no min_pages was given \(this build has 2 pages\)/);
 });
 
 test('the guard on deletes: more than 2 % of the live files needs allow_deletes', () => {
@@ -171,14 +176,14 @@ test('the guard on deletes: more than 2 % of the live files needs allow_deletes'
   assert.equal(DELETE_SHARE, 0.02);
   const two = makePlan({ build: without(2), live });
   assert.equal(two.deletes.length, 2);
-  assert.deepEqual(refusals(two, { maxWrites: 1e9 }), []);
+  assert.deepEqual(refusals(two, { maxWrites: 1e9, minPages: 1 }), []);
   const three = makePlan({ build: without(3), live });
-  assert.match(refusals(three, { maxWrites: 1e9 })[0], /deletes 3 of the 100 live files, more than 2 %/);
-  assert.deepEqual(refusals(three, { maxWrites: 1e9, allowDeletes: true }), []);
+  assert.match(refusals(three, { maxWrites: 1e9, minPages: 1 })[0], /deletes 3 of the 100 live files, more than 2 %/);
+  assert.deepEqual(refusals(three, { maxWrites: 1e9, minPages: 1, allowDeletes: true }), []);
   // A small site: one delete of ten files is already more than 2 %.
   const ten = { v: 1, deploy: 'd1', files: Object.fromEntries(Object.entries(liveFiles).slice(0, 10)) };
   const one = makePlan({ build: { files: Object.fromEntries(Object.entries(liveFiles).slice(1, 10)) }, live: ten });
-  assert.equal(refusals(one, { maxWrites: 1e9 }).length, 1);
+  assert.equal(refusals(one, { maxWrites: 1e9, minPages: 1 }).length, 1);
 });
 
 test('a progress manifest is used only when it belongs to the live manifest', () => {
@@ -220,7 +225,7 @@ test('a path in doubt is written again when the build has it, and deleted when t
   // The limit on deletes is measured against the files that a complete deploy had, not against the paths in doubt.
   assert.equal(plan.liveFiles, 3);
   assert.equal(plan.leftovers, 2);
-  assert.match(refusals(plan, { maxWrites: 1e9 })[0], /deletes 2 of the 3 live files/);
+  assert.match(refusals(plan, { maxWrites: 1e9, minPages: 1 })[0], /deletes 2 of the 3 live files/);
   assert.match(formatPlan(plan, { environmentName: 'uat', bucket: B }).join('\n'), /4 are in doubt and are settled by this run[^]*2 of them were never part of a complete deploy/);
   // Another build changes a file that is not in doubt: that needs a new mark before the first upload.
   const next = makePlan({ build: { files: { ...live.files, 'b/index.html': entry('b CHANGED') } }, live, progress });
@@ -393,7 +398,7 @@ test('a run that breaks a guard stops before the first write', async (t) => {
   const fx = await fixture(t);
   const s3 = fakeS3();
   await assert.rejects(publish({ store: testStore(s3), dir: fx.dist, maxWrites: 5, ...quiet }), /refused: this publish needs \d+ Class A operations, more than max_writes \(5\)/);
-  await assert.rejects(publish({ store: testStore(s3), dir: fx.dist, minPages: 100, ...quiet }), /refused: the build has 5 page\(s\), fewer than min_pages \(100\)/);
+  await assert.rejects(publish({ store: testStore(s3), dir: fx.dist, ...quiet, minPages: 100 }), /refused: the build has 5 page\(s\), fewer than min_pages \(100\)/);
   assert.equal(s3.objects.size, 0);
   assert.ok(s3.ops.every((op) => op.op === 'get'));
   // The delete limit: a build that lost a page of a small site.
@@ -497,7 +502,7 @@ test('progress is saved after every N writes, never faster than the bucket allow
   let clock = 0;
   const pauses = [];
   const result = await publish({
-    store: testStore(s3), dir: fx.dist, concurrency: 1, checkpointWrites: 4, sameKeySpacingMs: 2000, log: () => {},
+    store: testStore(s3), dir: fx.dist, concurrency: 1, checkpointWrites: 4, minPages: 1, sameKeySpacingMs: 2000, log: () => {},
     now: () => clock,
     pause: async (ms) => {
       pauses.push(ms);
@@ -597,7 +602,7 @@ test('the command line: production goes to the production bucket, and the result
   const s3 = fakeS3();
   const env = { GITHUB_OUTPUT: join(out, 'output'), GITHUB_STEP_SUMMARY: join(out, 'summary') };
   const makeStore = (target) => testStore(s3, { bucket: target.bucket });
-  const result = await main(['--environment', 'production', '--dist', fx.dist, '--commit', '04944d0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '--time', '2026-12-24T10:15:00Z', '--run', '9', '--changed-out', join(out, 'changed.txt')], { env, log: () => {}, makeStore });
+  const result = await main(['--environment', 'production', '--dist', fx.dist, '--commit', '04944d0aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', '--time', '2026-12-24T10:15:00Z', '--run', '9', '--min-pages', '5', '--changed-out', join(out, 'changed.txt')], { env, log: () => {}, makeStore });
   assert.equal(result.published, true);
   assert.ok(s3.objects.has('islam-museum-search/morocco/site/index.html'));
   assert.ok(![...s3.objects.keys()].some((key) => key.startsWith('islam-museum-uat/')));
@@ -612,6 +617,8 @@ test('the command line: production goes to the production bucket, and the result
   s3.ops.length = 0;
   const plan = await main(['--environment', 'production', '--dist', fx.dist, '--plan-only', '--max-writes', '0'], { env: {}, log: () => {}, makeStore });
   assert.equal(plan.published, false);
+  // It needs no number to show the plan, and it says that a real run would be refused without one.
+  assert.ok(plan.refused.some((r) => r.includes('no min_pages was given')));
   assert.ok(s3.ops.every((op) => op.op === 'get'));
 });
 
@@ -622,7 +629,7 @@ test('--announce-all: the deploy after one that failed its smoke test tells Inde
   const s3 = fakeS3();
   const makeStore = (target) => testStore(s3, { bucket: target.bucket });
   const run = async (...more) => {
-    const result = await main(['--environment', 'production', '--dist', fx.dist, '--changed-out', join(out, 'changed.txt'), ...more], { env: {}, log: () => {}, makeStore });
+    const result = await main(['--environment', 'production', '--dist', fx.dist, '--min-pages', '5', '--changed-out', join(out, 'changed.txt'), ...more], { env: {}, log: () => {}, makeStore });
     return { result, told: (await readFile(join(out, 'changed.txt'), 'utf8')).split('\n').filter(Boolean) };
   };
   await run();
@@ -639,13 +646,13 @@ test('the command line refuses a mistake before it reads the bucket', async (t) 
   const fx = await fixture(t);
   const s3 = fakeS3();
   const makeStore = (target) => testStore(s3, { bucket: target.bucket });
-  for (const argv of [[], ['--dist', fx.dist], ['--environment', 'staging', '--dist', fx.dist], ['--environment', 'uat', '--bucket', 'another'], ['--environment', 'uat', '--max-writes', 'many'], ['--environment', 'uat', '--time', 'yesterday'], ['--environment', 'uat', '--concurrency', '0']]) {
+  for (const argv of [[], ['--dist', fx.dist], ['--environment', 'staging', '--dist', fx.dist], ['--environment', 'uat', '--bucket', 'another'], ['--environment', 'uat', '--max-writes', 'many'], ['--environment', 'uat', '--dist', fx.dist], ['--environment', 'uat', '--min-pages', 'many'], ['--environment', 'uat', '--time', 'yesterday'], ['--environment', 'uat', '--concurrency', '0']]) {
     await assert.rejects(main(argv, { env: {}, log: () => {}, makeStore }), (error) => error.usage === true, argv.join(' '));
   }
   assert.deepEqual(s3.ops, []);
   // Without the credentials there is no client, and the message names the variables, not their values.
-  await assert.rejects(main(['--environment', 'uat', '--dist', fx.dist], { env: {}, log: () => {} }), /CLOUDFLARE_ACCOUNT_ID is not set/);
-  await assert.rejects(main(['--environment', 'uat', '--dist', fx.dist], { env: { CLOUDFLARE_ACCOUNT_ID: '0123456789abcdef0123456789abcdef' }, log: () => {} }), /R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY must be set/);
+  await assert.rejects(main(['--environment', 'uat', '--dist', fx.dist, '--min-pages', '5'], { env: {}, log: () => {} }), /CLOUDFLARE_ACCOUNT_ID is not set/);
+  await assert.rejects(main(['--environment', 'uat', '--dist', fx.dist, '--min-pages', '5'], { env: { CLOUDFLARE_ACCOUNT_ID: '0123456789abcdef0123456789abcdef' }, log: () => {} }), /R2_ACCESS_KEY_ID and R2_SECRET_ACCESS_KEY must be set/);
 });
 
 // ---------------------------------------------------------------------------------------------------------------

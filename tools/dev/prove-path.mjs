@@ -130,7 +130,7 @@ export async function provePath({ dist = 'dist', media = null, tiles = null, til
     const store = testStore(s3, { bucket: target.bucket });
     const quiet = () => {};
     const run = (options) => publish({
-      store, dir: dist, environmentName: target.name, maxWrites: paths.length + 100, commit: '0'.repeat(40), time: '2026-01-01T00:00:00.000Z',
+      store, dir: dist, environmentName: target.name, maxWrites: paths.length + 100, minPages: 1, commit: '0'.repeat(40), time: '2026-01-01T00:00:00.000Z',
       sameKeySpacingMs: 0, pause: async () => {}, log: quiet, ...options,
     });
     const planned = await run({ planOnly: true });
