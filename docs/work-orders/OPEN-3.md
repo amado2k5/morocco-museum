@@ -7,12 +7,8 @@ can be answered in one line ("26-3: a"). The lines for the founder's list are in
 
 ## 22 · The legal, method and data pages
 
-- **22-3 · `LICENSE.md`.** It gives the MIT licence to `scripts/` only, and CC0 to old folders of the ground work. The licences
-  page says "Source code: MIT".
-  - a. The file also names `site/`, `tools/`, `workers/`, `tests/` and `.github/` under the MIT licence, and `data/`, `schema/` and
-    `derived/` with the words of the licences page. b. It stays as it is.
-  - Leans to a; a licence is a promise, so the yes is the founder's. Until then the proposed text stands in the pull request of
-    order 22 only, and the licences page says what `LICENSE.md` says.
+- **22-3 · `LICENSE.md`.** Since 26 December 2026 the file names the museum's own folders. The founder may want other terms: question 17
+  of `for-the-founder.md`. Nothing waits for it (order 22, rule 15).
 
 ## 25 · The launch check and the runbook
 

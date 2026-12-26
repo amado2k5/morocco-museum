@@ -29,7 +29,7 @@ The hosts refuse robots, so neither this session nor the ground work fetches the
 list and checks each file when it lies in `documents/official/by-hand/` on the drive.
 
 1. The Security Council's resolutions on Western Sahara after 2602 (2021). The mission's own list names 2654 (2022),
-   2703 (2023), 2756 (2024) and 2797 (2025). **This gates the launch**: the page on Western Sahara says in words that
+   2703 (2023), 2756 (2024) and 2797 (2025). A copy of 2654 came to the drive on 26 December; the other three are missing. **This gates the launch**: the page on Western Sahara says in words that
    they are not on the shelf, and the launch check stays open until the newest one is cited.
 2. The two draft resolutions of 30 October 2026 (S/2026/868 and S/2026/870) and the reports S/2025/612 and S/2026/781.
 3. The advisory opinion of the International Court of Justice of 16 October 1975 and its summary; the proposals of
@@ -47,6 +47,9 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
     National Library of Israel and DVIDS need an account or an API key. The Library of Congress, Yale, Museums Victoria, Finna
     and Open Siddur sit behind bot checks, which are not bypassed. Do you open accounts, or ask the institutions? None is
     needed to start; until you decide, nothing is fetched from them.
+26. The harvest owner sends you a list of pages of the United Nations to save by hand: 27 resolutions of the Security Council and some
+    reports of the Secretary-General. Until they arrive, the chapter "Morocco today" states nothing about 2023 to 2026 at the United Nations
+    beyond the two dated pages that it cites.
 
 ## B. Pictures
 
@@ -59,6 +62,12 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
    text is typed: say if you want such pages held back.
 5. Pictures that their source marks only "No restrictions": used or not.
 6. Before the first upload: the list "Files to delete" of the picture review (work order 12).
+
+<!-- new list: keeps the number -->
+
+27. For the next media run: one picture of the Metropolitan Museum (object 141591, a collar with worn coins) was hidden and is now shown. It
+    stands in a new pack on the build disk (`pack-0004.tar`, its card in `share-0004.tar`; branch `phase-a-tools`). Nothing was
+    uploaded. The next start of the media workflow brings it.
 
 ## C. Rules and names
 
@@ -73,9 +82,9 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 
 <!-- new list: keeps the number -->
 
-17. `LICENSE.md` gives the MIT licence to `scripts/` only. May it also name the museum's own code (`site/`, `tools/`,
-    `workers/`, `tests/`, `.github/`), and the data with the words of the licences page? Until your yes the file stays as
-    it is, and the licences page says only what the file says (work order 22).
+17. `LICENSE.md` was extended on 26 December 2026 to the museum's own folders, following the data page: the code (`tools/`, `site/`,
+    `workers/`, `tests/`) is under the MIT licence, the museum's own work on the records is CC0 1.0, and the texts are CC BY-SA 4.0. Do
+    you want other terms? Until you say so, these hold.
 18. Launch with waiting cards, or wait? Eleven of the sixteen remaining cards of the register wait for a source of one view;
     the list by name is in work order 18. Until your word each launch note of a waiting card is a point of the launch check.
 22. The texts of islam.museum, read by this museum's check of voice. A tool is being built that prints what the check would have said
@@ -85,6 +94,12 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
     recorded? Where are they published: the film channels of islam.museum, the About page of this museum, or both? May OBS
     be installed now, so that a test recording can be made? Installing it and granting its permissions is yours. Until you answer,
     nothing is recorded; the launch does not wait for it.
+28. Settled on 26 December 2026, by your own words in the chat:
+    - The list of the safety check stays in the public repository.
+    - The public history is rewritten to remove the museum's own rows, two script lists and one sentence of a survey. State: not yet run;
+      the architect runs it before the checkpoint.
+    - One title of a scholarly book in the library list is allowed as an exact exception: the look-alike title,
+      `scripts/countries/morocco-books.json`, line 1774.
 
 ## D. Hosting (the runbook has the exact fields; nothing here is started by an agent)
 
@@ -105,6 +120,8 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 23. The script `/.webmcp/bridge.js`, which the zone of islam.museum adds to pages at the edge. Those pages lose their ETag. Turn it off
     for this host, or say that it may stay. **This gates the launch** (work order 25, rule 5): the launch waits until you have
     done one of the two.
+29. The live preview is older than `main`: it was built from `4416d80`, and `main` was at `be1913e` on the evening of 26 December. A second
+    preview deploy needs your word.
 
 ## E. For your information (no answer needed)
 
