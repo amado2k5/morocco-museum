@@ -257,8 +257,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     relations of level 6 are there.
 - From the fresh review of Set 4 (26 December; the journal names what was repaired in the set):
   - 13 units have another English form than the unit above them (Marrakech in Marrakesh Prefecture, Laayoune in Laâyoune
-    Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). Decided: one house form for each name, the one of the census list
-    (work order 23, rule 15).
+    Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). Decided: such a unit carries the English label of
+    the museum's record of the place, and the census form stays as its French name (work order 23, rule 15).
   - `place/karia` is "in El Jadida Province" and lies 2.4 km from Sidi Bennour, in another province; communes of El Jadida
     lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
     which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
