@@ -706,18 +706,25 @@ yet full is a point of `npm run check:launch`, by name.
    and links. Its line "In one line", where it has one, is not the raw description of a source. A record without a
    line passes this condition: T7 says that a raw description is edited by the museum "or the line is left out", so a
    missing line is allowed, and a person with an account does not lose the page for it. A monument whose one Latin name is French passes with the tag `fr`. The name of a place or a person is
-   the same word in both languages, so its tag says nothing. A chapter that a tool worked out from a date is no tie
-   and no kind. A record below the floor is a row of its parent's page, an entry of the search and a line of the open
-   data; its address leads to the parent, and it is no node of the graph. A source always has its page, because
+   the same word in both languages, so its tag says nothing. A chapter that a tool worked out from a date is no tie,
+   and one that a tool gave by any rule (`by`: a date, a founder, a state, a name) is no kind. A tie counts once, whichever
+   of the two records states it. A fact or a tie that names no source does not count; a date without one counts where the
+   record has one source. A record below the floor is a row of its parent's page, an entry of the search and a line of the open
+   data; its address leads to the parent with 302, never 301, because the record may rise above the floor; and it is no node of the
+   graph. No page links to it: the check `floor` reads every link. A source always has its page, because
    a citation leads to it; the chapters, lands, doors and stories are the museum's own.
 2. **What is written (T3 to T5).** The build measures the museum and writes `derived/coverage.json`. A text under the
-   floor of its kind is a fault, unless a row of `schema/gaps.json` gives the reason and three places that were
-   searched. `npm run coverage` writes the figures of the rows, and nobody else does. A chapter with such a row says
+   floor of its kind is a fault, unless a row of `schema/gaps.json` gives the reason (12 words or more, and not those of another row) and three
+   different places that were searched (a source record, a harvest of the manifests, or an address). Only the prose counts:
+   no heading, no text for a picture, no card of the perspectives; two markers for one page of a source are one citation. `npm run coverage` writes the figures of the rows, and nobody else does. A chapter with such a row says
    on its page that the open sources carry fewer records for its time. The shares of T4 and the chapters without a row
    are launch points. An account is a text of the museum, or a text of islam.museum with the words of such a text.
 3. **Figures (T19).** A page prints a figure about the museum by its key (`site/lib/claims.ts`), which marks the element. The
-   build writes the keys to `derived/claims.json`, and the check `claims` compares pages, file and data. A typed count
-   is a fault, or has a row with a reason in `schema/claims-allowed.json`.
+   build writes the keys to `derived/claims.json`, and the check `claims` compares pages, file and data. A number
+   in digits or in words that stands in one sentence with a noun of the museum's stock is a fault in every string and
+   template, and beside such a noun on every built page, in its text and its attributes. It is marked with its key, or a row of `schema/claims.json`
+   says why it is a fixed fact. The fourteen lands are one: `schema/lands.json` fixes them by design. On a page, the words of
+   the prose and of the records are what their sources say.
 4. **Scripts (T13).** On the built pages every run of Arabic, Tifinagh and Hebrew names its language and direction,
    has both brackets of a pair or none, and is in the subset typeface.
 5. **Two builds (T17).** `npm run check:deterministic` builds the whole site twice, the second time in another time zone,
@@ -726,11 +733,17 @@ yet full is a point of `npm run check:launch`, by name.
    source whose `kind` is an official text (`document`, `official-journal`, `treaty-collection`) or an academic study
    (`book`, `journal`, `article`, `thesis`, `encyclopedia`).
 7. **First words.** A list of its own is asked for a word with which the names of 100 records or more begin.
-8. **`MIN_NODES`** of the sync workflow is 80 percent of the measured nodes, rounded down to a thousand.
-   `npm run graph:min-nodes` prints it, and the launch check compares the two.
-9. **The Turns.** Since 1956 no Turn says that a land or a place of Western Sahara was reached, in whole or in part. The
+8. **`MIN_NODES`** of the sync workflow is 80 percent of the measured nodes, rounded down to a thousand, and never
+   below 1,000. `npm run graph:min-nodes` prints it, and the launch check compares the two.
+9. **The Turns.** Since 1956 no Turn marks a land or a place of Western Sahara in any way: not as reached, in whole or in part,
+   and not as a seat, a rise or a site. The map draws such a land hatched, "not drawn", and says so in its key and in its words,
+   because an empty square would say that it was not held. The
    Turn of such a chapter shows the standing note, which links to the positions side by side.
-10. **Sitemaps.** The page of a day without a record stays, open to every crawler, and no sitemap names it. It is the
+10. **The launch.** `schema/standing.json` lists the resolutions of the Security Council on Western Sahara, read from the
+    mission's own list. Each one that is not on the shelf of documents is a point, and so are a reading older than 90 days and
+    an empty list. A scan is seen when a row names its record, its volume, a day and what the title page says. Where the stored
+    descriptions of Wikidata are not on the machine, the check `ledes` says so, and the launch check holds the point.
+11. **Sitemaps.** The page of a day without a record stays, open to every crawler, and no sitemap names it. It is the
     one exception, and no page gets `noindex`.
 
 Set aside: a floor that `npm run check` asks of a chapter, because no first commit could pass it; `has` typed by the
