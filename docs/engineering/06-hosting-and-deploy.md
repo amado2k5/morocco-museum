@@ -392,12 +392,14 @@ The checks of the host:
 - a sample of pages (`--sample`, default 20) and up to 5 of the pages that the deploy changed. With `--dist` each is
   compared with the built file, so the test proves that the new build is the one that is served;
 - up to 5 preview cards that the pages name;
-- a 404 for an unknown address and for `/_meta/manifest.json`; a 301 for a page without its slash; a 301 for the
+- a 404 for an unknown address, whose bytes are those of the built `404.html` (and a 410 with those of `410.html`), and
+  for `/_meta/manifest.json`; a 301 for a page without its slash; a 301 for the
   first former address of the redirect table;
 - `/assets/site.css` and **every other stylesheet and script** in the manifest of the build (`.css`, `.js`, `.mjs`, in
   any folder), byte for byte. When 1 differs, the test
   asks with HEAD, which the Worker answers from the bucket, and says which is old: the file in the bucket or the copy
   at the edge;
+- the JSON files that the search reads first (`/search/*.json`) and 12 of those that hold the words, byte for byte;
 - a font that is kept for a year; a few media files, whole and in a part; the IndexNow key file when the key is set.
 
 **The 4 parts** ([`smoke-parts.mjs`](../../tools/deploy/smoke-parts.mjs), `--parts`). The deploy workflows name all
