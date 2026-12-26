@@ -149,6 +149,8 @@ const PAGES_TO_KEEP: string[] = [
   // picture stands behind the notice of human remains.
   '/object/tetouan-from-the-terrace-of-cohens-house-morocco/', '/object/panel-of-four-calligraphic-tiles/',
   '/holder/the-metropolitan-museum-of-art/', '/monument/jebel-irhoud/',
+  // A chapter with the museum's own account behind its notice of care.
+  '/period/morocco-today/',
   // Set 4, the units of the census. A region with its lines for the chapters in three lands, and the region with
   // the longest name in Tifinagh; the province with the most communes (90); a city with its arrondissements; an
   // arrondissement; a rural commune with three names, four identifiers and a seat in the town beside it; the
