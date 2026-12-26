@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterForYear, dateFromWikidata, shortDate, yearsOfDate } from './chronology.ts';
+import { doubtOf } from './kinship.ts';
 import { ROOT } from './paths.ts';
 import type { DateV, Rel, Src } from './types.ts';
 import { best, quals, val, type WdEntity, type WdTime } from './wd.ts';
@@ -65,7 +66,8 @@ function boundOf(item: unknown, p: string): DateV | undefined {
 
 /**
  * The date that the first statement of the first of these properties gives. A year, a month or a day that the source
- * marks as approximate (the qualifier P1480) is "about" that year.
+ * marks as approximate (the qualifier P1480) is "about" that year. Every other value of that qualifier is a mark of doubt
+ * too, and it is never lost: the note of the date has its word, or the date is "about" the year.
  *
  * Another value of the source, of the same rank or of the rank below, that gives another year or another month stands
  * in the note of the date: "the source also gives November 1358". A reader of the page must see that the source
@@ -100,8 +102,12 @@ export function dateOf(e: WdEntity, about: Set<string>, ...props: string[]): Dat
     const note = others.length ? `${ALSO}${[...new Set(others.map(shortDate))].slice(0, 3).join(' and ')}` : undefined;
     const q = quals(items[0]).P1480;
     const marks = q === undefined ? [] : Array.isArray(q) ? q : [q];
-    const out: DateV = marks.some((m) => typeof m === 'string' && about.has(m)) ? { y: d.y, p: 'circa' } : d;
-    return note ? { ...out, note } : out;
+    // A mark whose word the museum knows ("presumably") stands in the note. A mark with no known word still says that the date is not exact.
+    const near = marks.some((m) => typeof m === 'string' && about.has(m));
+    const word = marks.length && !near ? doubtOf({ P1480: marks }) : undefined;
+    const out: DateV = near || (marks.length && !word) ? { y: d.y, p: 'circa' } : d;
+    const notes = [note, word ? `the source says "${word}"` : undefined].filter(Boolean).join('; ');
+    return notes ? { ...out, note: notes } : out;
   }
   return undefined;
 }

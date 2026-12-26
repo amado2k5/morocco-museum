@@ -10,6 +10,10 @@ import { join } from 'node:path';
 import { ROOT } from './paths.ts';
 import type { DateV, Src } from './types.ts';
 
+export type PartiesRow = { wikidata: string; label: string; sides: [string, string][][]; src: Src; says: string };
+/** `in`: only in the events that are part of this one. */
+export type PartyOfRow = { wikidata: string; label: string; in?: string; pred: string; target: string; src: Src; says: string };
+
 export type FixFile = {
   about: string;
   /** Wikidata id, label, property or 'desc', value in the stored file, evidence. */
@@ -18,10 +22,22 @@ export type FixFile = {
   labels: string[][];
   /** Wikidata id, label of the source, the words that a statement with this value prints, reason. */
   words: string[][];
+  /** Ids that no record, no list and no row names, by a reader's decision: the id and "hard block", and no name. */
+  leave_out: string[][];
+  /** The two sides of a war, from a page that was read, where its entity names no party: a record, or a Wikidata id with its label. */
+  parties: PartiesRow[];
+  /** The record of the museum that a party without a record is, or is tied to. */
+  partyOf: PartyOfRow[];
+  /** Two parties that stood on one side: the id and the label of each, reason. */
+  oneSide: string[][];
   /** Wikidata id, label, description of the source, description of the record, evidence. */
   descs: string[][];
   /** Dates that the stored Wikidata does not have, or has wrong (then `leftOut` names the wrong one), from a book; or the right date for a record of islam.museum (`im`), or `null` where that record has the date of a namesake. */
   dates: { wikidata?: string; im?: string; label: string; start?: DateV | null; end?: DateV | null; src: Src; says: string }[];
+  /** Wikidata id, label of the source, the kinds of the care notice (docs/editorial/frames.md, frame 4), reason. */
+  care?: string[][];
+  /** Wikidata id and label of an event, Wikidata id and label of the region that its statement names, the land of the museum, reason. */
+  eventIn?: string[][];
   /** Relations that the stored Wikidata does not have, from a page of a book. `target` is a Wikidata id or a record. */
   rels: { wikidata: string; label: string; pred: string; target: string; targetLabel: string; alone?: boolean; src: Src; says: string }[];
   /** Names that the stored Wikidata does not have, from a page of a book or from another language of Wikidata: the owner of a numbered tomb. */

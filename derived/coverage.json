@@ -1,0 +1,318 @@
+{
+ "about": "What the museum holds, measured from data/, derived/pictures/ and content/ by tools/ingest/coverage.ts. Never edited by hand. `accounts` are texts written for this museum, `im` texts of islam.museum, `below` the records below the floor of a page (tools/ingest/lib/floor.ts): each is a row on the page of its parent.",
+ "classes": {
+  "person": {
+   "records": 54,
+   "pages": 54,
+   "below": 0,
+   "accounts": 0,
+   "im": 23,
+   "pictures": 0
+  },
+  "state": {
+   "records": 4,
+   "pages": 4,
+   "below": 0,
+   "accounts": 1,
+   "im": 0,
+   "pictures": 0
+  },
+  "group": {
+   "records": 12,
+   "pages": 1,
+   "below": 11,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "place": {
+   "records": 1726,
+   "pages": 1716,
+   "below": 10,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "monument": {
+   "records": 23,
+   "pages": 23,
+   "below": 0,
+   "accounts": 0,
+   "im": 1,
+   "pictures": 1
+  },
+  "object": {
+   "records": 128,
+   "pages": 128,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 110
+  },
+  "event": {
+   "records": 154,
+   "pages": 110,
+   "below": 44,
+   "accounts": 0,
+   "im": 2,
+   "pictures": 0
+  },
+  "work": {
+   "records": 2,
+   "pages": 2,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "topic": {
+   "records": 5,
+   "pages": 0,
+   "below": 5,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "route": {
+   "records": 0,
+   "pages": 0,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "land": {
+   "records": 14,
+   "pages": 14,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "door": {
+   "records": 8,
+   "pages": 8,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "period": {
+   "records": 21,
+   "pages": 21,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  }
+ },
+ "chapters": {
+  "period/first-people": {
+   "records": 2,
+   "pages": 2,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 1
+  },
+  "period/herders-farmers-rock-art": {
+   "records": 1,
+   "pages": 1,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "period/phoenician-punic-shores": {
+   "records": 1,
+   "pages": 1,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "period/kingdom-of-mauretania": {
+   "records": 2,
+   "pages": 1,
+   "below": 1,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "period/roman-tingitana": {
+   "records": 1,
+   "pages": 1,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "period/after-rome": {
+   "records": 1,
+   "pages": 1,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "period/arab-conquest-great-revolt": {
+   "records": 3,
+   "pages": 3,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "period/idrisids-first-emirates": {
+   "records": 20,
+   "pages": 20,
+   "below": 0,
+   "accounts": 0,
+   "im": 2,
+   "pictures": 0
+  },
+  "period/zenata-emirates": {
+   "records": 1,
+   "pages": 1,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "period/almoravids": {
+   "records": 5,
+   "pages": 5,
+   "below": 0,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 0
+  },
+  "period/almohads": {
+   "records": 12,
+   "pages": 12,
+   "below": 0,
+   "accounts": 0,
+   "im": 3,
+   "pictures": 1
+  },
+  "period/marinids": {
+   "records": 73,
+   "pages": 73,
+   "below": 0,
+   "accounts": 1,
+   "im": 7,
+   "pictures": 3
+  },
+  "period/wattasids-portuguese-coast": {
+   "records": 21,
+   "pages": 11,
+   "below": 10,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 1
+  },
+  "period/saadians": {
+   "records": 10,
+   "pages": 7,
+   "below": 3,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 2
+  },
+  "period/zawiyas-corsairs-first-alawis": {
+   "records": 20,
+   "pages": 17,
+   "below": 3,
+   "accounts": 0,
+   "im": 0,
+   "pictures": 11
+  },
+  "period/moulay-ismail-successors": {
+   "records": 39,
+   "pages": 34,
+   "below": 5,
+   "accounts": 0,
+   "im": 2,
+   "pictures": 25
+  },
+  "period/sidi-mohammed-to-isly": {
+   "records": 32,
+   "pages": 30,
+   "below": 2,
+   "accounts": 0,
+   "im": 4,
+   "pictures": 22
+  },
+  "period/nineteenth-century-crises": {
+   "records": 79,
+   "pages": 74,
+   "below": 5,
+   "accounts": 0,
+   "im": 2,
+   "pictures": 44
+  },
+  "period/protectorates": {
+   "records": 21,
+   "pages": 14,
+   "below": 7,
+   "accounts": 0,
+   "im": 2,
+   "pictures": 0
+  },
+  "period/independence-hassan-ii": {
+   "records": 34,
+   "pages": 31,
+   "below": 3,
+   "accounts": 0,
+   "im": 2,
+   "pictures": 0
+  },
+  "period/morocco-today": {
+   "records": 6,
+   "pages": 2,
+   "below": 4,
+   "accounts": 0,
+   "im": 1,
+   "pictures": 0
+  },
+  "none": {
+   "records": 20,
+   "pages": 3,
+   "below": 17,
+   "accounts": 0,
+   "im": 1,
+   "pictures": 1
+  }
+ },
+ "below": {
+  "classes": {
+   "group": {
+    "none": 11
+   },
+   "place": {
+    "none": 10
+   },
+   "event": {
+    "period/kingdom-of-mauretania": 1,
+    "period/wattasids-portuguese-coast": 10,
+    "period/saadians": 3,
+    "period/zawiyas-corsairs-first-alawis": 3,
+    "period/moulay-ismail-successors": 5,
+    "period/sidi-mohammed-to-isly": 2,
+    "period/nineteenth-century-crises": 5,
+    "period/protectorates": 7,
+    "period/independence-hassan-ii": 3,
+    "period/morocco-today": 4,
+    "none": 1
+   },
+   "topic": {
+    "none": 5
+   }
+  },
+  "conditions": {
+   "line": 0,
+   "tie": 1,
+   "matter": 70
+  }
+ }
+}

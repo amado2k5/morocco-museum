@@ -127,3 +127,31 @@ test('the set of a picture is its Commons set, or its source', () => {
   const r = new MediaReview({ 'a.json': file(), 'b.json': file({ looked: [{ set: 'test', pictures: 4, how: 'by its words only', at: '2026-12-24' }, { set: 'other', pictures: 1, how: 'x', at: '2026-12-24' }] }) });
   assert.deepEqual([...r.lookedSets()], [['test', 7], ['other', 1]]);
 });
+
+test('a line for each picture: ok, veil for human remains, hide for a picture that gets no record', () => {
+  const file = (pictures: unknown[]) => ({ about: 'A test.', looked: [{ set: 'test', pictures: 3, how: 'at 960 px', at: '2026-12-26' }], flag: [], clear: [], drop: [], pictures });
+  const r = new MediaReview({ 'test.json': file([
+    { id: 'media/test-1', shows: 'A bowl.', say: 'ok' },
+    { id: 'media/test-2', shows: 'A skull.', say: 'veil', why: 'a skull of a person' },
+    { id: 'media/test-3', shows: 'A page of a manuscript.', say: 'hide', why: 'the text is not shown' },
+  ]) });
+  assert.equal(r.lineOf('media/test-1')?.say, 'ok');
+  assert.equal(r.lineOf('media/test-9'), undefined);
+  assert.deepEqual(r.apply('media/test-1', []), []);
+  assert.deepEqual(r.apply('media/test-2', []), ['human-remains']);
+  assert.equal(r.dropped('media/test-3'), 'the text is not shown');
+  assert.ok(r.linedSets.has('test'));
+  const wrong = (line: unknown) => reviewShapeProblems('test.json', file([line])).length;
+  assert.equal(wrong({ id: 'media/test-1', shows: 'A bowl.', say: 'ok' }), 0);
+  assert.equal(wrong({ id: 'media/test-1', shows: 'A bowl.', say: 'hide' }), 1);
+  assert.equal(wrong({ id: 'media/test-1', shows: '', say: 'ok' }), 1);
+  assert.equal(wrong({ id: 'object/test-1', shows: 'A bowl.', say: 'ok' }), 1);
+  assert.equal(wrong({ id: 'media/test-1', shows: 'A bowl.', say: 'yes', why: 'x' }), 1);
+  assert.throws(() => new MediaReview({ 'test.json': file([{ id: 'media/test-1', shows: 'A.', say: 'ok' }, { id: 'media/test-1', shows: 'B.', say: 'ok' }]) }), /twice/);
+});
+
+test('an object whose id does not name its source belongs to the file that names it', () => {
+  const r = new MediaReview({ 'test.json': { about: 'A test.', looked: [], flag: [], clear: [], drop: [{ id: 'object/burnus', why: 'a reason' }] } });
+  assert.deepEqual(r.unused('test').map((e) => e.id), ['object/burnus']);
+  assert.deepEqual(r.unused('burnus').length, 1);
+});

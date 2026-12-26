@@ -28,8 +28,8 @@ TOPIC = (r"berber|amazigh|tradition|folk|danc|music|cultur|heritage|medina|mosqu
          r"festival|women|farm|agricult|youth|reading|library|museum|histor|earthquake|relief|entrepreneur|universit|"
          r"literacy|water|health|donat|orphan|hospital")
 NOT_TOPIC = r"live[- ]fire|weapon|rifle|howitzer|artillery|missile|tank\b|tanks\b|airborne jump|parachut|bomb|ordnance|machine gun|sniper|mortar"
-BLOCK = (r"\bISIS\b|\bISIL\b|daesh|islamic state|al[- ]qa'?ida|al[- ]qaeda|\bAQIM\b|\bJNIM\b|murabitoun|\bMUJAO\b|hamas|"
-         r"hezbollah|hizbollah|taliban|polisario|terroris")
+from hard_block_lists import screen as hard_block_list   # the names are not in this public file
+BLOCK = hard_block_list("dvids:BLOCK-2")
 MAX_PAGES = 250
 LIC = ("Public domain (US government work; DVIDS marks the image PUBLIC DOMAIN; DVIDS terms: "
        "https://www.dvidshub.net/about/copyright, https://api.dvidshub.net/docs/copyright)")

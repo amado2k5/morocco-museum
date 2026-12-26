@@ -1,5 +1,38 @@
 {
-  "about": "Words that say where a picture of Wikimedia Commons was made, read in its title and its categories by the Commons tool (tools/ingest/lib/commons-places.ts). `home` holds the words for places of Morocco, `elsewhere` the words for places abroad. A picture that names a place of `elsewhere` and no place of `home` is left out. A picture that names both, or neither, stays until someone has looked at it; what the look decides is written in schema/media-review/commons.json under `drop`. A word is matched whole and without regard to capitals; `*` at its end stands for any further letters; a space also matches a hyphen. Both lists start empty, and an empty list is a problem for the Commons tool: the set that reads the pictures of Commons fills them from the titles and the categories that it meets, and a test then holds the known cases.",
-  "home": [],
-  "elsewhere": []
+  "about": "Words that say where a picture of Wikimedia Commons was made, read in its title and its categories by the Commons tool (tools/ingest/lib/commons-places.ts). `home` holds the words for places of Morocco, `elsewhere` the words for places abroad. A picture that names a place of `elsewhere` and no place of `home` is left out. A picture that names both, or neither, stays until someone has looked at it; what the look decides is written in schema/media-review/commons.json under `drop`. A word is matched whole and without regard to capitals; `*` at its end stands for any further letters; a space also matches a hyphen. The words were read in the titles and categories of the harvest set `stone-age-in-morocco` (85 files, most of them of Europe). A set of phase B adds the words that its own titles and categories bring, before its pictures are read.",
+  "home": [
+    "morocc*",
+    "jebel irhoud",
+    "djebel irhoud",
+    "dar es soltan",
+    "tan tan"
+  ],
+  "elsewhere": [
+    "bohemia",
+    "britain",
+    "british",
+    "caucasus",
+    "czechia",
+    "denmark",
+    "england",
+    "europe*",
+    "france",
+    "german*",
+    "ireland",
+    "irish",
+    "italia",
+    "netherlands",
+    "norway",
+    "portugal",
+    "prague",
+    "sardinia",
+    "saxony anhalt",
+    "scotland",
+    "slovakia",
+    "spain",
+    "switzerland",
+    "united kingdom",
+    "valencia*",
+    "wiltshire"
+  ]
 }

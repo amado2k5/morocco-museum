@@ -2,7 +2,8 @@
 import { h, join, num, raw, type Raw } from '../lib/html.ts';
 import { span } from '../lib/dates.ts';
 import { hasString, t } from '../lib/strings.ts';
-import type { R, Store } from '../lib/store.ts';
+import { rowsOf, type R, type Store } from '../lib/store.ts';
+import { rowAnchor } from '../../tools/ingest/lib/floor.ts';
 import { openingOf, type Opening } from '../lib/openings.ts';
 import { modelFigure } from './model.ts';
 
@@ -22,6 +23,8 @@ export function foreign(text: string, lang: string): Raw {
   const rtl = !latin && (RTL.has(base) || (RTL_IN_HEBREW.has(base) && HEBREW_LETTER.test(text)));
   if (rtl) return h`<bdi lang="${lang}" dir="rtl">${text}</bdi>`;
   if (latin) return h`<i lang="${lang}">${text}</i>`;
+  // Tifinagh runs from left to right. It is isolated and says so, like the two other scripts (check `scripts`).
+  if (/[\u2d30-\u2d7f]/.test(text)) return h`<bdi lang="${lang}" dir="ltr">${text}</bdi>`;
   return h`<span lang="${lang}">${text}</span>`;
 }
 
@@ -50,6 +53,9 @@ export function kindLabel(store: Store, r: R, plural = false): string {
 export function years(r: R): string {
   if (r.cls === 'person') return span(r.start, r.end, { from: 'born', until: 'died' });
   if (r.cls === 'period') return '';
+  // The date of an object stands in the words of its holder: "early 19th century".
+  const said = r.cls === 'object' ? r.facts?.find((f) => f.k === 'date')?.v : undefined;
+  if (said) return String(said);
   return span(r.start, r.end, { from: ['event', 'work', 'object', 'source'].includes(r.cls) ? '' : 'from', until: 'until' }).trim();
 }
 
@@ -154,6 +160,24 @@ export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boo
 }
 
 /**
+ * The records below the floor of a page that have this page as their parent (`key` is the id of the record, or the address
+ * of the list of a class): one row each, with the name, the kind, the years, the line and the sources. Each row has an
+ * anchor, and the search and every link to such a record lead to it (decision D72).
+ */
+export function rowsSection(store: Store, key: string): Raw | '' {
+  const list = rowsOf(store, key);
+  if (!list.length) return '';
+  return h`<section class="also" aria-labelledby="h-also">${countHead(2, t('rows.title'), list.length, 'h-also')}<p class="tally-note">${t('rows.note')}</p><ul class="also-list">${list.map((r) => {
+    const kind = kindLabel(store, r);
+    const ar = arabicName(r);
+    const says = [r.desc, r.tie && !r.desc?.includes(r.tie.replace(/\.$/, '')) ? r.tie : ''].filter(Boolean).join(' ');
+    const from = [...new Map(r.src.map((s) => [s.id + (s.url ?? ''), s])).values()];
+    return h`<li id="${rowAnchor(r.id)}"><b class="t">${r.label}</b>${ar ? h` ${foreign(ar, 'ar')}` : ''} <span class="meta">${kind.charAt(0).toUpperCase()}${kind.slice(1)}${years(r) ? `, ${years(r)}` : ''}</span>${
+      says ? h` <span class="desc">${says}</span>` : ''} <span class="meta">${t('rows.src')} ${join(from.map((s) => { const x = store.byId.get(s.id); return s.url ? h`<a href="${s.url}" rel="external">${x?.label ?? s.id}</a>` : x ? link(x) : s.id; }), ', ')}</span></li>`;
+  })}</ul></section>`;
+}
+
+/**
  * A wall of people in the order of the list: a portrait where the museum has a free one, and the name in large Arabic
  * letters where it has none. The colour at the top is the colour of the chapter.
  */
@@ -212,9 +236,9 @@ export function countHead(level: 2 | 3, text: string, n: number, id?: string): R
  * has no file in the museum and is not in the record's list of pictures, so the page itself must say why no
  * picture is there and where the holder shows the object.
  */
-export function notShownNotice(flags: string[] | undefined, holderUrl: string | undefined): Raw | '' {
-  if (!flags?.includes('prophet-depiction')) return '';
-  return h`<aside class="notice not-shown"><p>${t('notHere.prophet')}</p>${holderUrl ? h`<p><a href="${holderUrl}" rel="external">${t('fig.original')}</a></p>` : ''}</aside>`;
+export function notShownNotice(flags: string[] | undefined, holderUrl: string | undefined, heldBack?: string): Raw | '' {
+  if (!flags?.includes('prophet-depiction') && !heldBack) return '';
+  return h`<aside class="notice not-shown"><p>${flags?.includes('prophet-depiction') ? t('notHere.prophet') : t('notHere.heldBack', heldBack!)}</p>${holderUrl ? h`<p><a href="${holderUrl}" rel="external">${t('fig.original')}</a></p>` : ''}</aside>`;
 }
 
 /**

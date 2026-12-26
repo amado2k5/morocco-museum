@@ -82,7 +82,7 @@ const sources: Rec[] = read('sources.json').sources.map((s: any) => ({
   facts: [...(s.facts ?? []).map(([k, v]: [string, string | number]) => ({ k, v })), { k: 'publisher', v: s.publisher }],
   // The exact licence, as the source states it, where the museum has read it (schema/sources.json, "terms").
   // `terms_url` is the address that the source gives for it; without one the site links the licences that it knows.
-  ...(s.terms ? { x: { terms: s.terms, ...(s.terms_url ? { terms_url: s.terms_url } : {}) } } : {}),
+  ...(s.terms ? { x: { terms: s.terms, ...(s.terms_url ? { terms_url: s.terms_url } : {}), ...(s.credit ? { credit: s.credit } : {}) } } : {}),
   src: [{ id: s.id, url: s.url }], prov: PROV, imp: 2,
 }) satisfies Rec);
 
@@ -92,7 +92,8 @@ const holders: Rec[] = read('holders.json').holders.map((h: any) => ({
   // what the holder is (`what`: "Library", "Archive") where it is no museum.
   id: h.id, kind: 'museum', label: h.label, desc: `${h.what ?? 'Museum'} in ${h.city}, ${h.country}.`, page: h.url,
   ...(h.geo ? { geo: h.geo as [number, number] } : {}),
-  facts: [{ k: 'city', v: h.city }, { k: 'country', v: h.country }],
+  // What the holder says of its open pictures and records, in plain words (`licence`).
+  facts: [{ k: 'city', v: h.city }, { k: 'country', v: h.country }, ...(h.licence ? [{ k: 'open access', v: h.licence as string }] : [])],
   // A holder that the stored copy of Wikidata does not have gets no id.
   ...(h.wikidata ? { ext: { wikidata: h.wikidata as string } } : {}),
   src: [{ id: h.source }], prov: PROV, imp: 2,

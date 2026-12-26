@@ -114,7 +114,7 @@ folder, and the tests `leftout` and `calendar` then compare every label.
 
 ## 6. The tools of the thin slice, and the order to run them
 
-Each tool reads the work folder and writes shards under `data/`. Only steps 1, 3a, 4a and 7
+Each tool reads the work folder and writes shards under `data/`. Only steps 1, 3a, 4a, 6a, 6b and 9
 need the harvest drive. Only the fetch of step 3b needs the network. A second run writes the same bytes.
 
 | Order | Command | Reads | Writes |
@@ -128,9 +128,13 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 4b | `node tools/ingest/islam-museum.ts` | that copy, the records that the other steps wrote, `$MUSEUM_WORK/im/joins/`, the compact file | `data/<class>/im-NN.jsonl`, `$MUSEUM_WORK/im/report.json` |
 | 5 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
 | 6 | step 4b, then step 5, once more, on a first build | the same | the record that another tool made of a thing of islam.museum leaves `data/` |
+| 6a | `node tools/ingest/objects/run.ts` (one holder: `… run.ts met`; `node tools/ingest/objects/met.ts --list` prints each kept object with its rule) | `met-open-access/` of the harvest and its lines in the manifest, the place records, `schema/ties.json`, `holders.json`, `media-review/met.json` | `data/object/met-NN.jsonl`, `data/media/met-NN.jsonl` |
+| 6b | `node tools/ingest/commons-media.ts`, then step 5 again | the pictures of Wikimedia Commons that a list names | `data/media/commons-NN.jsonl` |
 | 7 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
 | 8 | `node tools/ingest/documents.ts` | `schema/documents.json` | `data/source/documents-00.jsonl` |
 | 9 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
+| 10 | `node tools/ingest/must.ts` (the first time with `MUSEUM_RAW` on the harvest) | the seven lists of `index/must-not-miss/`, then their copies in `$MUSEUM_WORK/must/`; the compact file; the records | `schema/must.json`, rows of `schema/gaps.json` |
+| 11 | `node tools/ingest/coverage.ts` | the records, the pictures, the accounts | `derived/coverage.json` |
 
 The compact file (step 1) keeps the property ids (`P31`, `P131`), the labels in eleven more languages (`l`), the
 links to five wikis and the day of the last change. On 26 December 2026 it held 176,493 entities; the hard block
@@ -197,6 +201,121 @@ rules; three monuments with a founder and no date had no chapter. Known to be mi
 the Banu Marin (their office names no jurisdiction in the source), the Marinid Tombs (no date and no founder in the
 source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub" has two rules, 1358 and 1362 to
 1366: Set 5 compares every list of rulers with a printed list before it is shown as complete.
+
+**What `wikidata.ts` does (rule set 2, D72).** Events, groups, works and topics.
+
+- A type that the table does not hold is read through the types above it (`kindAbove`, four steps).
+- Written: 152 events, 12 groups, 2 works, 5 topics, and three states with their rulers (13 persons more).
+- Left out, by the count of the run: 965 works with no author and no subject among the records; 312 events with no place and no
+  state; 298 government bodies; 216 elections; 201 football clubs; 174 universities; 108 military operations; 81 groups with no place;
+  65 parties; 34 musical groups; 30 institutes; 24 sports clubs; 21 conquests; 18 accidents; 15 protests; 12 raids; 12 cabinets; 9
+  gatherings; 7 censuses; 7 summits; 7 armies; 6 events with no nearer kind; 3 with a tie and no English name.
+- A book of the library is an edition of a work when its title names the author and the work, or a spelling of the work that a person read
+  (`schema/works.json`). Rawd al-Qirtas has four.
+
+**Read after the first run (26 December 2026).** Every record of the four classes was read: 150 events, 12 groups, 2 works, 5 topics.
+Put right after the read: a region named beside its own province; a date with a doubt in the line; "the" before a state; words of the
+source that the museum does not use (`schema/record-fixes.json`, `words`). The types earthquake (Q7944) and Sufi order (Q816321) have
+no entity in the stored copy: their labels were read at Wikidata on 26 December 2026 and stand in `words`. The source
+calls some conquests "Battle of …"; the label stays that of the source.
+
+**The rules after a second reader (26 December 2026).** The reader compared all 150 events with their entities. The rules are in
+`tools/ingest/lib/event-rules.ts`, each with a test (`tests/event-rules.test.ts`).
+
+- *Both sides or none.* An event of the matter of Western Sahara, by its flag or by the war that it is a part of, names both sides or no
+  party. The check `territory` holds it. The sides of the war come from the page of the United Nations (`parties` in `record-fixes.json`).
+  The Sahrawi Arab Democratic Republic is a party in the words of the source, never a state record, and each battle that names it links to
+  `group/polisario-front`.
+- *The war gives its flag to its parts.* `event/western-sahara-war` has a record, and a battle in Akka, Tan-Tan or Zag has the standing note.
+- *A part lies in the years of its whole.* Two ties went: El Biutz (1916) and the Rif War, Oujda (1248) and the wars that the source begins in 1250.
+- *Dates.* A date of a part of the event (P518), or a span that the point in time lies outside, does not stand for the event. A day that the
+  description contradicts is left out. No mark of doubt (P1480) is lost: "about", or the word of the source in the note. The last rule
+  reaches the rulers too, and two of them have an "about" now.
+- *Places.* An event with no place of the museum says where it took place, and the state of today where the source gives one. Three have no
+  named place in the copy (Getares, Guadalmesi, the dahir of 1930), and three wars name none. Jerez, Miliana and Djidioua have no state in it.
+- *Ceuta.* Its six events name the town and no state, and have not the flag `spanish-city`: the statutes, the constitution and the two
+  declarations are on the drive and not on the documents shelf of this branch. When `spanish_city` in `schema/frames.json` has its three
+  sources, the next run sets the flag (`spanish_places`).
+- *Care.* An earthquake with dead in the source (P1120), a famine, an epidemic and a massacre have the notice by their kind.
+- *Names from islam.museum.* A party or a place that the copy does not name has the name of its record there, with that source. 20 events
+  still count parties with no name. A row in `words` names a party everywhere.
+- *A person with a name is a party.* A leader can stand for a side (Bou Hmara at El Aioun Sidi Mellouk and El Heberja): a link where the museum
+  has the record, else plain text, after the hard block. Where the list holds people, a participant with no name and no type is left out and
+  is not counted: 57 in the two sieges of Ceuta of 1419, whose pages say that the source names more participants than the museum shows.
+- *The hard block reaches further than words, and never into history.* `wikidata-compact.ts` writes `$MUSEUM_WORK/wd/blocked.json`: the
+  entities that the block drops, and those that a statement ties to one of them (member, allegiance, branch, party, employer, founder, leader),
+  each with its reason and its year. `leave_out` in `record-fixes.json` adds the ids of a reader. No record, list or row names them.
+  The list is about organisations of today: nothing dated before 1900 is dropped or blocks anybody, and the run stops if it would be. The words
+  are read in the languages of the museum only (English, Arabic, French, Tifinagh). The first form of this rule had read every
+  language, and a Catalan spelling of the battle of 1086 took Sagrajas out of the museum. It has its record, by a row of `schema/ties.json`.
+- *Between.* The word needs two sides, and the source gives them for the war of 1975 to 1991 alone (`parties`). Elsewhere the line says who took
+  part. `oneSide` names two parties that stood together.
+- *Two names of Tlemcen.* "Kingdom of Tlemcen" (Q17030701) and "Abd al-Wadid (Zayyanid) kingdom of Tlemcen" (Q307697) both stand: the
+  stored copy has no entity of either, so nothing in it says that the two are one.
+  The rows went from the tracked lists of `index/must-not-miss/` too (its `summary.json` keeps the counts of the ground work), and the check
+  `safety` fails when one comes back: it knows the ids of `leave_out` everywhere, and with the work folder every id and name of the block.
+- *Open: the proclaimed republic* stands by its label only, until the story on Western Sahara has a cited clause on who proclaimed it and when.
+- *Open: `group/polisario-front`* is below the floor of a page and is a row until its account is written (it is in the first round of accounts).
+
+**Below the floor after the run:** 46 events, 11 groups, 5 topics and 10 places. They are rows until an account, a picture or a link lifts them.
+
+**What `must.ts` does (D72).** It copies the seven lists of `index/must-not-miss/` into `$MUSEUM_WORK/must/` once (with `MUSEUM_RAW` on the
+harvest), and then needs no drive. 5,638 rows, 4,987 items: 373 have a record, 3,370 are due and have none, 1,244 have no tie and a reason in
+`schema/gaps.json`. Run it after each ingest of `wikidata.ts`, and `coverage.ts` after it. `--open` prints the due items.
+
+**What `objects/met.ts` does (rule set 1, D71).** The Metropolitan Museum of Art, Open Access, CC0. The code of the tie
+is `lib/ties.ts` and its words are in `schema/ties.json`; the tests are `tests/object-ties.test.ts` and
+`tests/objects-met.test.ts`.
+
+- An object is kept by the first rule that holds: (a) a field of its place names Morocco, Western Sahara, a land or a
+  place of the museum; (b) its culture, dynasty, period or reign names a listed state; (c) its maker is a person of the
+  museum; (d) it is a picture and its title names one of these; (e) the Met names no place at all and gives the culture
+  as "Moroccan", and that word is the whole field. The page prints the tie in words.
+- The line of a tie is the statement of the Met in its own words, with its doubt; the museum adds no certainty. "Attributed
+  to Fez, Morocco"; "Attributed to Morocco, probably Fez"; "The Met gives its place as from the Mosque of Mulai Idris, Fez,
+  Morocco"; "The Met gives its country as Morocco and its culture as Algerian, Kabyle" where the two disagree or the culture
+  is doubted. "Algeria or Morocco" stands in full and makes no edge.
+- The begin and end years of the Met decide, and its words are the date that the page prints: "early 19th century" is 1800
+  to 1825. Where the years are those of the whole centuries that the words name (1800 to 1899), the date is
+  stored as 1801–1900, the convention of the museum for a whole century. An open bound ("by 1673") is read from the words, because the numbers of the Met make it an exact year.
+- Each person and house of a record keeps the role that the Met gives (the table `ROLE` in `met.ts`): "printed by",
+  "published by". Only an artist or a maker follows "by" and stands in the fact `maker`. An unknown role keeps its word.
+- The label is the title as the Met gives it, with its square brackets (the sign for a title that the Met supplied). A title
+  with a word of the list `never` of `schema/voice.json` stands in curly quotation marks; the address has the bare words.
+  The check `voice` reads the labels.
+- The line of tie (d) is "Its title names Tangier": the title says no more than that. The place is printed as the Met gives
+  it; where the Met has no word before it, the tool adds none.
+- The page says whose title it prints (`x.titled`), and why a picture is held back (`x.held_back`, from the review).
+- The line of tie (e) is "The Metropolitan Museum of Art gives its culture as Moroccan". The fact `culture` holds the word
+  with its source. No place is named, so there is no `made_in` edge and none of the fourteen lands; the object stands in
+  the lists of the collection, of its holder and of its chapter, like every object whose place is "Morocco" and no more.
+  A culture with a doubt or a second name ("possibly Moroccan", "Spanish or Moroccan (?)") is no tie.
+- "Fez" and "Morocco" count only with a capital: a fez is a hat and morocco is a leather. "Oriental" never counts.
+- In a title, the name of a commune or a quarter alone is no tie: "Berger" is a quarter, a word and a surname. A city, a
+  town or an ancient city is enough.
+- An edge to a place is written only when the source says what the place is to the object: `made_in` ("Made in",
+  "Attributed to"), `found_at` ("Found", "Excavated"), `depicts` (a title). For "From", or a town with no word before it, the edge is `related_to`. The doubt of the source is the certainty.
+- The label is the title; a title that only names the thing gets the date ("Band, 18th century"). The number of the
+  holder is never in the address. The line under the name is built from the fields.
+- A kind that `schema/kinds.json` does not have is `artefact`, and the tool counts it.
+- A joined place prints the label of the museum ("Salé"). "Chechaouen" (450569, 450570) and "Mogador" (337389) join no place:
+  no name of the place records has that spelling.
+- `out` in `schema/ties.json` holds single objects whose tie is wrong or doubted, with the reason. One without a Wikidata id
+  stands in `schema/gaps.json` by the number of its holder (`met:141587`).
+
+**Read after the first run (26 December 2026).** 625 records read, 130 kept: 81 by (a), none by (b) or (c), 41 by (d), 8 by
+(e). 493 have no tie and 2 are in the list `out`. All 130 were read. Put right after the read: "by Probably by A. Chauffy" (the
+words of the Met for the part of a maker now stay); with the places of the census the first run took "Le Berger" and
+"Lulu Berger" for a quarter of a town (the rule on small places). The five objects of no kind are spurs, stirrups and a
+bridle band.
+
+**Repaired after a fresh reader compared all records with the stored files (26 December 2026).** 128 kept: 81 by (a), 41 by
+(d), 6 by (e); 493 have no tie and 4 are in the list `out`. The faults: "early" and "late" lost, "1850s–80s" read as ten years,
+"From" read as a findspot, printers and publishers called makers, a country printed as sure where the culture spoke against it.
+
+**A monument by name.** `schema/listed-monuments.json` lets `wikidata.ts` take a monument that its rules do not reach.
+The first is Jebel Irhoud: the source gives it no province and no date, so its chapter comes from the file page of its
+picture.
 
 ## 7. The places: the census list is the spine (rule set 2, Set 4)
 
