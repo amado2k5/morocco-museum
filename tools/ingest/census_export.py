@@ -29,7 +29,8 @@ The geographic code. `R` is the number of the region (1 to 12), so a code begins
   R                      a region
   R ppp                  a province or a prefecture
   R ppp cc               a cercle (cc is not 01)
-  R ppp cc nn            a commune; cc = 01 for a commune that belongs to no cercle (an urban commune)
+  R ppp cc nn            a commune; cc = 01 for a commune that belongs to no cercle (an urban commune); the
+                         parent of such a commune is its province, the parent of the others is their cercle
   R ppp 010              a commune that is divided into arrondissements (six cities)
   R ppp 01 nn            an arrondissement of such a commune, or, in Casablanca, a prefecture of arrondissements
   <commune> d            an urban centre inside a rural commune ("dont le centre urbain de ...")
@@ -60,6 +61,8 @@ KINDS = [
 MILIEU = re.compile(r"\s*\(milieu (urbain|rural)\)\s*$")
 ARTICLE = re.compile(r"^(?:de l'|de l’|de |d'|d’|du |des )")
 NOTE = "* Données recueillies auprès de l'Administration locale"
+# The population of a region and of a province in the towns and in the country, as the first tables give it.
+SPLIT = {"urbain": "population_urban", "rural": "population_rural"}
 
 
 def sheet_rows(path, sheet_no):
@@ -125,12 +128,12 @@ def read_units(path):
             if not milieu and national is None:
                 national = {k: number(r.get(c), f"{fr} {k}") for k, c in (("moroccans", "B"), ("foreigners", "C"), ("population", "D"), ("households", "E"))}
             elif milieu:
-                splits.setdefault("", {})[{"urbain": "urban", "rural": "rural"}[milieu.group(1)]] = number(r.get("D"), fr)
+                splits.setdefault("", {})[SPLIT[milieu.group(1)]] = number(r.get("D"), fr)
             continue
         if not re.fullmatch(r"\d{1,10}", code):
             raise SystemExit(f'census: the line "{fr}" has no geographic code')
         if milieu:
-            splits.setdefault(code, {})[{"urbain": "urban", "rural": "rural"}[milieu.group(1)]] = number(r.get("D"), fr)
+            splits.setdefault(code, {})[SPLIT[milieu.group(1)]] = number(r.get("D"), fr)
             continue
         got = split_name(fr, r.get("F"))
         if got is None:
@@ -196,7 +199,6 @@ def read_units(path):
                 u["parent"] = cercle if by_code.get(cercle, {}).get("kind") == "cercle" else province
                 if u["parent"] == province and code[n + 3: n + 5] != "01":
                     raise SystemExit(f"census: the commune {u['fr']} ({code}) names a cercle that the list does not have")
-                u["urban"] = u["parent"] == province
                 city = group = None
             else:
                 raise SystemExit(f"census: the code of the commune {u['fr']} ({code}) has a wrong length")

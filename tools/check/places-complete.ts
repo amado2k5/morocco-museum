@@ -1,0 +1,122 @@
+// The units of the administrative list are complete (target T2).
+//
+// The list is the legal population of the census of 1 September 2024 (Haut-Commissariat au Plan). Every region,
+// province, prefecture, commune and arrondissement of it has a record with the code of the list (`ext.hcp`). This
+// check does not keep a second copy of the list. It counts the units, and it uses the arithmetic of the list itself:
+// the communes of a province give the count of the province, the provinces of a region give the count of the
+// region, the regions give the country, the arrondissements of a city give the city. One commune too few, or a
+// commune under the wrong province, breaks a sum.
+//
+// Each unit has: a name in Latin letters and a name in Arabic letters, a position inside the frame of the maps, the
+// unit above it, and (below the region) a land of the museum, so that its page has a line for every chapter.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { inFrame } from '../ingest/lib/frame.ts';
+import { allRecords } from '../ingest/lib/jsonl.ts';
+import type { Rec } from '../ingest/lib/types.ts';
+import { ROOT, type Check, type Problem } from './lib.ts';
+
+export type UnitRec = Pick<Rec, 'id' | 'kind' | 'label' | 'names' | 'geo' | 'facts' | 'ext' | 'rel' | 'x'>;
+/** What the list holds. The four numbers are those of the published list; the ingest reads them from it and stops when they differ. */
+export const LIST_2024 = { year: '2024', regions: 12, provinces: 75, communes: 1503, country: 36_828_330 };
+/** The source of a count that the check adds up. */
+const CENSUS = 'source/hcp-census-2024';
+const COMMUNE_KINDS = new Set(['commune', 'town', 'city']);
+
+/** The count of the list that a record carries: the fact `population` of the year of the list. */
+export function listCount(r: UnitRec, year: string): number | undefined {
+  const f = r.facts?.find((x) => x.k === 'population' && x.at === year);
+  return typeof f?.v === 'number' ? f.v : undefined;
+}
+
+/**
+ * The problems of the units. `recs` are the place records; `landOfProvince` says which provinces and prefectures
+ * (by the Wikidata id in `x.prov`) stand in a land of schema/lands.json.
+ */
+export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<string, string>, list = LIST_2024): { id: string; message: string }[] {
+  const out: { id: string; message: string }[] = [];
+  const say = (id: string, message: string) => out.push({ id, message });
+  const units = recs.filter((r) => r.ext?.hcp !== undefined);
+  const byId = new Map(recs.map((r) => [r.id, r]));
+  const byCode = new Map<string, UnitRec>();
+  for (const r of units) {
+    const code = r.ext!.hcp!;
+    if (!/^[1-9]\d*$/.test(code)) say(r.id, `the code "${code}" of the list is not a number`);
+    const other = byCode.get(code);
+    if (other) say(r.id, `the code ${code} of the list also stands on ${other.id}`);
+    else byCode.set(code, r);
+  }
+  const regions = units.filter((r) => r.kind === 'region');
+  const provinces = units.filter((r) => r.kind === 'province' || r.kind === 'prefecture');
+  const communes = units.filter((r) => COMMUNE_KINDS.has(r.kind));
+  const arrondissements = units.filter((r) => r.kind === 'arrondissement');
+  const other = units.filter((r) => !regions.includes(r) && !provinces.includes(r) && !communes.includes(r) && !arrondissements.includes(r));
+  for (const r of other) say(r.id, `a record with a code of the list has the kind "${r.kind}"; a unit is a region, a province, a prefecture, a commune (also as a town or a city) or an arrondissement`);
+  if (regions.length !== list.regions) say('place', `${regions.length} regions have a record; the list has ${list.regions}`);
+  if (provinces.length !== list.provinces) say('place', `${provinces.length} provinces and prefectures have a record; the list has ${list.provinces}`);
+  if (communes.length !== list.communes) say('place', `${communes.length} communes have a record; the list has ${list.communes}`);
+
+  // Each unit by itself.
+  for (const r of units) {
+    if (!/\p{Script=Latin}/u.test(r.label)) say(r.id, `the name "${r.label}" has no Latin letters`);
+    if (!r.names?.some((n) => n.lang === 'ar' && /\p{Script=Arabic}/u.test(n.t))) say(r.id, 'the record has no name in Arabic letters');
+    if (!r.geo) say(r.id, 'the record has no position');
+    else if (!inFrame(r.geo[0], r.geo[1])) say(r.id, `the position ${r.geo[0]}, ${r.geo[1]} lies outside the frame of the maps`);
+    if (listCount(r, list.year) === undefined) say(r.id, `the record has no count of ${list.year}`);
+    const up = r.rel?.find((e) => e[0] === 'located_in')?.[1];
+    const above = up ? byId.get(up) : undefined;
+    if (r.kind === 'region') { if (up) say(r.id, `a region lies in no other unit; the record says ${up}`); continue; }
+    if (!above) { say(r.id, up ? `the unit above, ${up}, has no record` : 'the record does not say which unit it lies in'); continue; }
+    const wanted = r.kind === 'arrondissement' ? above.kind === 'city' : COMMUNE_KINDS.has(r.kind) ? above.kind === 'province' || above.kind === 'prefecture' : above.kind === 'region';
+    if (!wanted || above.ext?.hcp === undefined) say(r.id, `the unit above is ${up}, a ${above.kind}${above.ext?.hcp === undefined ? ' that is not of the list' : ''}`);
+    // A line for every chapter: the page of a place takes it from the land of its province.
+    const prov = typeof r.x?.prov === 'string' ? r.x.prov : undefined;
+    if (!prov || !landOfProvince.has(prov)) say(r.id, `the record is in no land of schema/lands.json (its province is ${prov ?? 'not given'}), so its page has no line for the chapters`);
+  }
+
+  // The sums of the list.
+  const sumBelow = new Map<string, number>();
+  const countBelow = new Map<string, number>();
+  for (const r of [...provinces, ...communes, ...arrondissements]) {
+    const up = r.rel?.find((e) => e[0] === 'located_in')?.[1];
+    const n = listCount(r, list.year);
+    if (!up || n === undefined) continue;
+    sumBelow.set(up, (sumBelow.get(up) ?? 0) + n);
+    countBelow.set(up, (countBelow.get(up) ?? 0) + 1);
+  }
+  const country = regions.reduce((a, r) => a + (listCount(r, list.year) ?? 0), 0);
+  if (country !== list.country) say('place', `the regions give ${country} people; the list gives ${list.country} for the country`);
+  for (const r of [...regions, ...provinces]) {
+    const n = listCount(r, list.year);
+    if (n === undefined) continue;
+    const below = sumBelow.get(r.id);
+    if (below === undefined) say(r.id, `no ${r.kind === 'region' ? 'province or prefecture' : 'commune'} lies in this ${r.kind}`);
+    else if (below !== n) say(r.id, `the ${countBelow.get(r.id)} ${r.kind === 'region' ? 'provinces and prefectures' : 'communes'} of this ${r.kind} give ${below} people; the list gives ${n}`);
+  }
+  // A city with arrondissements: they give the city.
+  for (const r of communes) {
+    const below = sumBelow.get(r.id), n = listCount(r, list.year);
+    if (below !== undefined && n !== undefined && below !== n) say(r.id, `the ${countBelow.get(r.id)} arrondissements of this city give ${below} people; the list gives ${n}`);
+  }
+  // The count of a unit comes from the list, and from nothing else.
+  for (const r of units as Rec[]) {
+    const f = r.facts?.find((x) => x.k === 'population' && x.at === list.year);
+    if (f && (typeof f.s !== 'number' || r.src?.[f.s]?.id !== CENSUS)) say(r.id, `the count of ${list.year} does not name the list of the census as its source`);
+  }
+  return out;
+}
+
+/** The land of each province and prefecture of schema/lands.json, by its Wikidata id. */
+export function landsOfProvinces(): Map<string, string> {
+  const lands = (JSON.parse(readFileSync(resolve(ROOT, 'schema', 'lands.json'), 'utf8')) as { lands: { id: string; provinces: { wikidata: string }[] }[] }).lands;
+  return new Map(lands.flatMap((l) => l.provinces.map((p) => [p.wikidata, l.id] as [string, string])));
+}
+
+export const placesCompleteCheck: Check = {
+  name: 'places-complete',
+  about: 'every region, province, prefecture and commune of the census list has a record with both names, a position, its unit above and a land; the sums of the list hold (T2)',
+  run(): Problem[] {
+    const recs = [...allRecords(['place'])];
+    return placesCompleteProblems(recs, landsOfProvinces()).map((p) => ({ file: 'data/place', message: `${p.id}: ${p.message}` }));
+  },
+};

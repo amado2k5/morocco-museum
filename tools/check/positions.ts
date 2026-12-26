@@ -20,9 +20,9 @@ const ON_THE_MAP = new Set(['place', 'monument', 'event']);
 /** The flag of a record that lies outside the frame of the maps. */
 export const OFF_MAP = 'off-map';
 /** One place lies in the other, or is a part of it. */
-const TIES = new Set(['located_in', 'part_of', 'capital_of', 'seat_of']);
-/** Kinds of a place where people live. Two of them are never at one identical point. */
-const SETTLEMENTS = new Set(['city', 'town', 'commune', 'village', 'douar', 'hamlet', 'ksar', 'settlement', 'ancient-city', 'former-settlement']);
+const TIES = new Set(['located_in', 'part_of', 'capital_of', 'seat_at']);
+/** Kinds of a place where people live, and the parts of a city. Two of them are never at one identical point. */
+const SETTLEMENTS = new Set(['city', 'town', 'commune', 'arrondissement', 'village', 'douar', 'hamlet', 'ksar', 'settlement', 'ancient-city', 'former-settlement']);
 
 const classOf = (id: string) => id.slice(0, id.indexOf('/'));
 /** About 11 metres: two sources that copy one point round it in different ways. */
