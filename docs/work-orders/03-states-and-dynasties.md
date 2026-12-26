@@ -1,0 +1,165 @@
+# Work order 03 · States and dynasties, with their rulers in order
+
+State: draft, 26 December 2026. "OPEN" with a number names a point of `OPEN.md` that no document decides. The
+builder answers it before this order is given out. A step that hangs on such a point says so.
+
+## 1. Goal
+
+Every state whose seat or territory lay in the frame of the map has a record with its years and its seat. Its rulers stand
+in the order of their rules, each with the years of the source, and the steps "Earlier" and "Later" lead along that line.
+
+## 2. Before you start
+
+- Merged: work order 02 (`README.md`; but see OPEN 02-1), and the branch `phase-a-classes` (decision D72: the class
+  `group`, the tie, the floor, and the chapter of a ruler from the years of the office; not on GitHub on 26 December).
+- Read: `19-source-shapes.md`, section 3, "State", "Ruler" and "Group"; decisions D47, D61, D62; `plan.md`, section 4b, the
+  items "From Set 3" and "From the fresh review of Set 3"; the field `about` of `schema/states.json` and of
+  `schema/rulers.json`; `docs/editorial/frames.md`, sections 4 and 5.
+- Lessons: `a-decade-is-not-its-first-year.md`, `start-from-the-list-that-adds-up.md`,
+  `the-first-record-of-a-class-wakes-waiting-tests.md`.
+
+## 3. Inputs
+
+| Input | Count, read on 26 December 2026 | Licence and robots |
+|---|---|---|
+| `/Volumes/LaCie/morocco-museum-raw/index/must-not-miss/states-and-dynasties.json` | 123 items | made from Wikidata, CC0 |
+| `/Volumes/LaCie/morocco-museum-raw/index/must-not-miss/rulers-by-state.json` | 48 keys, 1,331 rows; "Sultan of Morocco (position)" has 42, "Morocco" (Q1028) 759 | the same |
+| `/Volumes/LaCie/morocco-museum-raw/index/must-not-miss/wikipedia-ruler-lists/*.wikitext` | 3 files (Arabic, English, French) | to check facts only; no text is copied |
+| `/Volumes/morocco-build/work/wd/compact.jsonl` | 176,493 lines | CC0; published API (D63) |
+| `schema/states.json`, `schema/rulers.json` | today one state (Q582861) and two jurisdictions | the museum's own |
+| `data/source/library-00.jsonl` | 829 books. None names Bosworth or his *New Islamic Dynasties* (search for the name) | by record |
+
+The list of 123 holds four sorts of thing: states of this ground; foreign powers (France, Germany, Malta); tribes (more
+than half of it); and families of other countries (the houses of Orléans and of Pourtalès).
+
+## 4. Output
+
+- `schema/states.json`: rows of `line`, `others` and `out`. The form of a row of `line` is
+  `["state/marinid-sultanate", "Q582861", "Marinid Sultanate", "sultanate"]`: id, Wikidata id, label, kind. The file is
+  edited as text.
+- `schema/rulers.json`: a row of `jurisdictions` for each state, and for each seat with `seat_of`; `generic_offices` where a
+  new one is needed; `ruler_of`.
+- `schema/record-fixes.json`: a row of `labels` where the label of the record is not Wikidata's, with the reason.
+- `data/state/wikidata-NN.jsonl` and `data/person/wikidata-NN.jsonl`, written by `tools/ingest/wikidata.ts`.
+- `schema/gaps.json`: one row, with its reason, for each of the 123 that is no record.
+
+| Field of a state | Rule |
+|---|---|
+| `kind` | from the row; a kind of `schema/kinds.json` (class `state`) |
+| `start`, `end` | the years of the source with their precision (D42, D61); a second value stands in the note |
+| `desc` | built: "Sultanate, 1215 to 1465; a seat of the state was Fez." |
+| `rel` | `seat_at` with the years of the seat where a source gives them; `in_period`; `successor_of` |
+| `src` | `source/wikidata` with the Q number |
+
+| Field of a ruler | Rule |
+|---|---|
+| `rel` | `ruler_of` the state with `from` and `to`, one for each rule; `successor_of`; `child_of` |
+| `desc`, `tie` | built from the rule: "Marinid sultan from 1348 to 1358, after …", "Marinid sultan, ruled 1348 to 1358." |
+
+The models, from `origin/main`, a state and a ruler:
+
+```json
+{"id":"state/marinid-sultanate","kind":"sultanate","label":"Marinid Sultanate","names":[{"t":"الدولة المرينية","lang":"ar","s":0},{"t":"ⵉⵎⴰⵔⵉⵢⵏⵏ","lang":"zgh","s":0},{"t":"Mérinides","lang":"fr","s":0},{"t":"Marinid dynasty","lang":"en","type":"variant","s":0}],"desc":"Sultanate, 1215 to 1465; a seat of the state was Fez.","start":{"y":1215,"p":"year"},"end":{"y":1465,"p":"year"},"rel":[["in_period","period/marinids",{"s":0,"by":"name"}],["seat_at","place/fez",{"s":0}]],"ext":{"wikidata":"Q582861"},"src":[{"id":"source/wikidata","loc":"Q582861","url":"https://www.wikidata.org/wiki/Q582861","at":"2026-12"}],"prov":{"by":"ingest/wikidata","v":1},"imp":1}
+{"id":"person/abu-inan-faris","kind":"person","label":"Abu Inan Faris","names":[{"t":"أبو عنان فارس","lang":"ar","s":0}],"desc":"Marinid sultan from 1348 to 1358, after Abu al-Hasan Ali ibn Uthman.","start":{"y":1329,"p":"year"},"end":{"y":1358,"m":1,"d":10,"p":"day","note":"the source also gives November 1358"},"rel":[["ruler_of","state/marinid-sultanate",{"s":0,"from":1348,"to":1358}],["successor_of","person/abu-al-hasan-ali-ibn-uthman",{"s":0}],["child_of","person/abu-al-hasan-ali-ibn-uthman",{"s":0,"role":"father"}],["sibling_of","person/abu-al-salim-al-marini",{"s":0}],["sibling_of","person/muhammad-ben-yaqub",{"s":0}],["sibling_of","person/tashfin-ibn-ali",{"s":0}],["sibling_of","person/abu-faris-abdul-aziz-i-al-marini",{"s":0}],["sibling_of","person/abu-zayyan-muhammad-v-ibn-ali",{"s":0}],["born_in","place/fez",{"s":0}],["died_in","place/fez",{"s":0}],["in_period","period/marinids",{"s":0,"by":"state"}]],"ext":{"wikidata":"Q336990"},"src":[{"id":"source/wikidata","loc":"Q336990","url":"https://www.wikidata.org/wiki/Q336990","at":"2026-12"}],"prov":{"by":"ingest/wikidata","v":1},"imp":2,"tie":"Marinid sultan, ruled 1348 to 1358."}
+```
+
+Their pages: `/state/marinid-sultanate/` and `/person/abu-inan-faris/`.
+
+## 5. Rules
+
+1. A state is only a line of `schema/states.json`. The tool stops on an entity that is a state and is not on the list
+   (`19-source-shapes.md`, section 3; the field `about` of the file).
+2. An item of the 123 becomes a state only when its seat or its territory lay in the frame of the map (17.6 to 0.6 west,
+   20.4 to 36.6 north) for some of its years (`19-source-shapes.md`, section 3; D53). The proof is a statement or a cited
+   page, written into the pull request.
+3. A foreign power that ruled a part of this ground (France, Spain, Portugal): what stands for it is OPEN 03-1.
+4. Several entities can stand for one state, a dynasty and its state (Q199688 and Q10406562 for the Almohads; Q1129036,
+   Q131429368, Q12183875 and Q86613415 for the 'Alawi state). Which is the record is OPEN 03-2.
+5. A tribe, a confederation, a family or an order of the list is no state. It is a `group` by the rule "Group" of
+   `19-source-shapes.md`, section 3, and belongs to work order 06.
+6. The Kingdom of Morocco (Q1028) has a record (D47). `state/idrisid-dynasty` and `state/barghawata` are the addresses that
+   the register names for its cards: use exactly these ids (`frames.md`, section 5).
+7. A ruler is a holder of an office of rule over a state of the list, by `schema/rulers.json` ("Ruler", same section). A
+   minister, a governor or a resident is no ruler of the line; the list of "Morocco" with 759 rows is mostly such offices.
+8. **Offices against a life.** A rule outside the years of the life is dropped (`rulesInLife`; the check `lives`).
+9. **The same-person test**: years and descriptions must agree before two entities are one ruler. A person who ruled twice
+   is one person with two rules (D62).
+10. The steps follow the rules and not the persons (D62). A coarse date stays coarse; the page writes "the 1380s" (D61).
+11. Aliases of Wikidata pass the name guard before they become names (`tools/ingest/names-guard.ts`; its lists are empty
+    and are filled here with what the run finds wrong).
+12. The list of rulers of each state is compared with one printed list before its page says that the list is complete.
+    The document names Bosworth "where the library has it"; it does not. The other road is OPEN 03-3.
+13. The Wikipedia lists are read to find a missing or a doubtful name. They are no source of a fact.
+14. The seat gets its years from a source, and the line then says them (`plan.md`, section 4b).
+15. The chapter of a ruler comes from the years of the office, and for a founder from the first year of the state (D72, in
+    `briefs/wikidata-classes.md`; test: Idris I stands in the chapter of the Idrisids).
+16. Descent, creed and founding of the Idrisids, the Barghawata and the Almohads are contested. The records state only what
+    the source's statements hold; no line decides it (`frames.md`, section 5).
+
+## 6. Steps
+
+Every command starts with `cd /private/tmp/claude-501/s/353991817364/scratchpad/int-wo-03 &&`. Two
+environments are used, each set in the same command as the tool:
+
+- **INGEST**: `MUSEUM_RAW=/Volumes/LaCie/morocco-museum-raw MUSEUM_WORK=/Volumes/morocco-build/work`
+- **BUILD**: `MUSEUM_RAW=/nonexistent MUSEUM_WORK=/nonexistent`
+
+1. Read `/Volumes/LaCie/country-museums/HARVEST-STATUS.md`. Run
+   `zsh /Volumes/LaCie/country-museums/harvest-status.sh morocco`. Stop nothing that it shows.
+2. Make the branch and the worktree, from the working clone:
+   `git fetch origin && git worktree add -b wo-03-states ../int-wo-03 origin/main && cp -Rc node_modules ../int-wo-03/node_modules`
+3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
+4. For each of the 123, read its entity in `compact.jsonl` (types, years, seat, territory, label, description). Write
+   the table: item, sort, in the frame or not and by which statement, what it becomes. Put it into the pull request.
+5. Fill `schema/states.json` and `schema/rulers.json`. Read every Wikidata id back from the compact file in the same step.
+6. INGEST `node tools/ingest/wikidata.ts --list`. It stops where a label differs from the stored one.
+7. Repair the known cases, each by a row of `schema/record-fixes.json` with its evidence (`plan.md`, section 4b): the four
+   early Marinid emirs whose records name no state; `person/muhammad-ben-yaqub`, whose entity mixes two rulers; the birth of
+   `person/abu-bakr-ibn-faris`; the birth of Abu Zayyan Muhammad IV, about 1382, against a rule from 1386.
+8. Compare each list with the printed list (rule 12). Write the differences down; repair only what a page shows.
+9. INGEST `node tools/ingest/wikidata.ts`, `node tools/ingest/islam-museum.ts`, and both once more (the joins); then every
+   later tool of the fixed order.
+10. Raise the floors of D47 in `tools/check/launch.ts` to what you measured (`plan.md`, section 4b, "From Set 3").
+11. Land it:
+
+- Compare with the published version: `git fetch origin main`, then
+  `node tools/ingest/former.ts --dry-run` (the addresses that are lost and their heirs), then
+  `git diff -U0 origin/main -- data | grep '^[-+]{'` (every line that is new, changed or gone). Read the full list
+  of changed records, not a sample. Run `former.ts` without `--dry-run` only when each heir is right.
+- With BUILD, in this order: `npm run typecheck`, `npm run build`, `npm run check`, `npm test`,
+  `PLAYWRIGHT_SKIP_BROWSER_GC=1 npm run check:browser`. Then `npm run check:launch`; copy its points into the pull
+  request.
+- Commit in small steps, push, open the pull request, read CI.
+
+## 7. Checks
+
+- `schema`, `values`, `lives`, `ledes`, `ids`, `addresses`, `sources`, `gaps`, `residue`, `safety`; `ties` and `floor` when
+  `phase-a-classes` has brought them. `npm test`: the tests of the rulers, the states and the Wikidata slice.
+- New tests: named rulers that must and must not stand on the page `/time/rulers/`, and named neighbours on the steps
+  (`05-ingest.md`, section 2, row 1). Read each name from the printed list, not from memory.
+- Numbers to reach: 41 or more rulers with a ruler after them (`PEOPLE_FLOORS.rulerSteps`, D47); the state Q1028 has its
+  record; records + rows of `gaps.json` for the list = 123.
+
+## 8. Read what you made
+
+- Every state and every ruler, in full, in the order of the line. Look for: a gap of years between two rules; two rulers
+  at once without a word that says why; a rule longer than the life; a son older than his father; a repeated name.
+- The page `/time/rulers/` and three state pages, at 390 and at 1440.
+- All ids against `main`; the full list of changed records.
+
+## 9. Done when
+
+The pull request shows the table of the 123; states and rulers by state, as the tool prints them; for each state the
+printed list with book and page, and the differences; the repaired cases with their evidence; the launch floors, old and
+new; the list of changed records; checks and tests as printed. The subject is sensitive (the Sahara, the Idrisids, the
+Barghawata, the protectorates): a fresh helper that had no part in the work reads the records and
+the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
+faults are repaired; both CI jobs pass.
+
+## 10. Stop and ask
+
+- A state needs a kind or a relation that the schema does not have.
+- An item of the list touches Western Sahara (Q689837 Spanish Sahara, Q6250 Western Sahara): the builder decides what
+  record it gets and which words stand in its line (OPEN 03-4).
+- A printed list and Wikidata differ on who ruled, and no page of the library settles it.
+- An entity mixes two rulers and no other entity stands for the second.
