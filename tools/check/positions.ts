@@ -9,11 +9,20 @@
 //      point must be tied to each other (one lies in the other, or is part of it); so must two settlements.
 //      The unit that holds the others does not tie them: four villages that each lie in a province are not tied
 //      to each other because the province stands on the same point. That is the very case of the rule.
+//   4. The units of the census, and the places below them (the fresh review of Set 4). A record of a unit carries its
+//      seat (`x.seat`, OpenStreetMap) and, when its entity has several points, all of them (`x.points`):
+//      - of several points of an entity the one nearest to the seat is taken;
+//      - a commune lies within SEAT_NEAR_KM of its seat, and not nearer to the seat of another commune;
+//      - a region, a province or a prefecture lies within WIDE_NEAR_KM of one of its communes, or on its own seat;
+//      - a place that is no unit lies within PROVINCE_NEAR_KM of a commune of its province, and is not a second record
+//        of a unit: within SAME_PLACE_KM, with the names of the unit.
 //
 // The frame is a frame for drawing (tools/ingest/lib/frame.ts). It is no border.
+import { km, SEAT_NEAR_KM } from '../ingest/lib/census.ts';
 import { inFrame } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import type { Rec } from '../ingest/lib/types.ts';
+import { isOwnThing, nearestKm, PROVINCE_NEAR_KM, sameUnit, WIDE_NEAR_KM, type NamedPoint, type Point } from '../ingest/lib/unit-rules.ts';
 import type { Check, Problem } from './lib.ts';
 
 type Spot = Pick<Rec, 'id' | 'kind' | 'geo' | 'flags' | 'rel'>;
@@ -77,11 +86,55 @@ export function positionProblems(recs: Spot[]): { id: string; message: string }[
   return out;
 }
 
+type Placed = Pick<Rec, 'id' | 'kind' | 'label' | 'names' | 'geo' | 'rel' | 'ext' | 'x'>;
+const WIDE = new Set(['region', 'province', 'prefecture']);
+/** Two points that a source and its copy round in different ways are one point. */
+const SLACK_KM = 0.05;
+/** The problems of the positions of the units of the census, and of the places that are no unit. */
+export function unitPositionProblems(recs: Placed[]): { id: string; message: string }[] {
+  const out: { id: string; message: string }[] = [];
+  const say = (id: string, message: string) => out.push({ id, message });
+  const places = recs.filter((r) => r.id.startsWith('place/'));
+  const units = places.filter((r) => r.ext?.hcp !== undefined);
+  const communes = units.filter((r) => r.x?.commune !== undefined);
+  const seatOf = (r: Placed) => r.x?.seat as Point | undefined;
+  const seats = communes.flatMap((r) => { const seat = seatOf(r); return seat ? [{ id: r.id, seat }] : []; });
+  const isCommune = new Set(communes);
+  for (const r of units) {
+    const seat = seatOf(r);
+    if (!r.geo || !seat) continue;
+    const own = km(r.geo, seat);
+    if (own <= SLACK_KM) continue;
+    const better = ((r.x?.points as Point[] | undefined) ?? []).filter((p) => km(p, seat) < own - SLACK_KM).sort((a, b) => km(a, seat) - km(b, seat))[0];
+    if (better && r.kind !== 'arrondissement') say(r.id, `the point lies ${own.toFixed(1)} km from the seat of the unit, and its source has another point, ${better.join(', ')}, that lies ${km(better, seat).toFixed(1)} km from it`);
+    if (isCommune.has(r)) {
+      if (own > SEAT_NEAR_KM) say(r.id, `the point lies ${own.toFixed(1)} km from the seat of the commune; more than ${SEAT_NEAR_KM} km is another place`);
+      const other = seats.filter((s) => s.id !== r.id && km(r.geo!, s.seat) < own - SLACK_KM)[0];
+      if (other) say(r.id, `the point lies nearer to the seat of ${other.id} (${km(r.geo, other.seat).toFixed(1)} km) than to its own (${own.toFixed(1)} km)`);
+    }
+    if (WIDE.has(r.kind)) {
+      const holder = (c: Placed) => c.rel?.find((e) => e[0] === 'located_in')?.[1];
+      const provinces = new Set(units.filter((p) => holder(p) === r.id).map((p) => p.id));
+      const near = nearestKm(r.geo, communes.filter((c) => c.geo && (holder(c) === r.id || provinces.has(holder(c) ?? ''))).map((c) => c.geo!));
+      if (near > WIDE_NEAR_KM) say(r.id, `the point of the ${r.kind} lies ${Number.isFinite(near) ? `${Math.round(near)} km` : 'far'} from the nearest of its communes; more than ${WIDE_NEAR_KM} km is the point of something else`);
+    }
+  }
+  const named: NamedPoint[] = units.filter((r) => r.geo && !WIDE.has(r.kind)).map((r) => ({ id: r.id, geo: r.geo!, names: [r.label, ...(r.names ?? []).filter((n) => n.type !== 'variant').flatMap((n) => (n.tr ? [n.t, n.tr] : [n.t]))] }));
+  for (const r of places) {
+    if (!r.geo || r.ext?.hcp !== undefined || typeof r.x?.prov !== 'string') continue;
+    const same = isOwnThing(r.kind) ? undefined : sameUnit([r.label, r.names?.find((n) => n.lang === 'ar')?.t].filter((n): n is string => !!n), r.geo, named);
+    if (same) say(r.id, `the place lies ${km(r.geo, same.geo).toFixed(1)} km from ${same.id} and has its name: one place has two records`);
+    const near = nearestKm(r.geo, communes.filter((c) => c.geo && c.x?.prov === r.x!.prov).map((c) => c.geo!));
+    if (Number.isFinite(near) && near > PROVINCE_NEAR_KM) say(r.id, `the point lies ${Math.round(near)} km from the nearest commune of the province that the record names; more than ${PROVINCE_NEAR_KM} km is the point, or the province, of another place`);
+  }
+  return out;
+}
+
 export const positionsCheck: Check = {
   name: 'positions',
-  about: 'every position lies in the frame of the maps, in the right order, and unrelated records share no point (T9)',
+  about: 'every position lies in the frame of the maps, in the right order, unrelated records share no point, a unit lies at its seat or near it, and no place has two records (T9)',
   run(): Problem[] {
-    const recs = [...allRecords()] as Spot[];
-    return positionProblems(recs).map((p) => ({ file: `data/${classOf(p.id)}`, message: `${p.id}: ${p.message}` }));
+    const recs = [...allRecords()];
+    return [...positionProblems(recs), ...unitPositionProblems(recs)].map((p) => ({ file: `data/${classOf(p.id)}`, message: `${p.id}: ${p.message}` }));
   },
 };

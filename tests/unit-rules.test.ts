@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Unit } from '../tools/ingest/lib/census.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
-import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems } from '../tools/ingest/lib/unit-rules.ts';
+import { communeKind, communePoint, communesWithDouars, giveUpTifinagh, isRural, lowerKind, pointOf, sameUnit, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, type Point } from '../tools/ingest/lib/unit-rules.ts';
 
 const unit = (code: string, kind: Unit['kind'], parent: string | null, population: number, more: Partial<Unit> = {}): Unit =>
   ({ code, kind, fr: code, ar: 'اسم', moroccans: population, foreigners: 0, population, households: 1, parent, ...more });
@@ -90,4 +90,40 @@ test('the line of every unit names the owner and the year of the division', () =
   assert.equal(unitLine.lower('settlement', 'the commune of Talilit'), 'Settlement in the commune of Talilit.');
   assert.equal(unitLine.lower('settlement', 'the commune of Dcheira', 'Laâyoune Province'), "Settlement in Laâyoune Province of Morocco's administrative division of 2015.");
   assert.equal(unitLine.lower('quarter', undefined), 'Quarter.');
+});
+
+test('the point of a commune: the nearest of its entity, or its seat', () => {
+  const seat: Point = [33.6, -7.3], near: Point = [33.6027, -7.3], far: Point = [33.6746, -7.3], wrong: Point = [36, -3];
+  assert.deepEqual(pointOf([far, near], seat), near);
+  assert.deepEqual(pointOf([far, near], undefined), far);
+  assert.deepEqual(communePoint([far, near], seat, []), { at: 'entity', geo: near });
+  assert.deepEqual(communePoint([wrong], seat, []), { at: 'seat', geo: seat, why: 'far' });
+  assert.deepEqual(communePoint([], seat, []), { at: 'seat', geo: seat, why: 'no point' });
+  // Within 10 km of its seat, and on the seat of the commune beside it.
+  assert.deepEqual(communePoint([far], seat, [[33.6746, -7.301]]), { at: 'seat', geo: seat, why: 'another seat' });
+  assert.deepEqual(communePoint([far], undefined, []), { at: 'entity', geo: far });
+  assert.equal(communePoint([], undefined, []), undefined);
+});
+
+test('the point of a wide unit: that of its entity, unless every commune lies far from it', () => {
+  const seat: Point = [22.55, -14.33], c: Point = [23.7, -15.9];
+  assert.deepEqual(widePoint([[23.6, -15.8]], seat, [c]), { at: 'entity', geo: [23.6, -15.8] });
+  assert.deepEqual(widePoint([[20.8331, -17.1]], seat, [c]), { at: 'seat', geo: seat, why: 'far' });
+  assert.deepEqual(widePoint([[20.8331, -17.1]], undefined, [c]), { at: 'entity', geo: [20.8331, -17.1] });
+});
+
+test('a place is the unit beside it when each of its names agrees', () => {
+  const anfa = { id: '1', names: ['Anfa', 'أنفا'], geo: [33.594, -7.657] as Point };
+  assert.equal(sameUnit(['Anfa', 'أنفا'], [33.595, -7.656], [anfa]), anfa);
+  assert.equal(sameUnit(['Anfa'], [33.61, -7.65], [anfa]), undefined);
+  // Quarters of Anfa.
+  assert.equal(sameUnit(['Anfa Supérieur', 'أنفا العليا'], [33.595, -7.656], [anfa]), undefined);
+  assert.equal(sameUnit(["Val d'Anfa", 'ڨال أنفا'], [33.595, -7.656], [anfa]), undefined);
+});
+
+test('the kind of a place that is no unit passes over "city" and "town"', () => {
+  assert.equal(lowerKind(['city', 'settlement']), 'settlement');
+  assert.equal(lowerKind(['town']), 'settlement');
+  assert.equal(lowerKind(['town', 'quarter']), 'quarter');
+  assert.equal(lowerKind(['settlement', 'ancient-city']), 'ancient-city');
 });
