@@ -1,0 +1,26 @@
+---
+by: Claude Fable 5.2
+written: 2026-12-26
+---
+
+In 1960, mining in the massif of Jebel Irhoud, 55 kilometres south-east of [Safi](/place/safi/), opened an old system of caves that had filled with deposits during the Pleistocene. In 1961 an almost complete human skull came to light there by accident. {cite:hublin-2017-new-fossils-jebel-irhoud p.4 "mining operations|55 km southeast of Safi|1961"}
+
+The excavations that followed found more of the people who had been in the cave: the braincase of an adult, the lower jaw of a young person, a young person's upper arm bone and hip bone, and a piece of another jaw. With them lay many bones of animals and stone tools made by the Levallois method. {cite:hublin-2017-new-fossils-jebel-irhoud p.4 "adult braincase|immature mandible|Levallois"} Ennouchi, who led the first work, noted stone tools beside the second skull in 1963, and Tixier excavated at the site in 1967 and 1969. {cite:mc-pherron-2019-lithic-assemblages-jbel-irhoud p.2 "1963|second fossil cranium|Tixier in 1967 and 1969"} All these remains were reported from the bottom of the deposits, but the exact place was written down for the arm bone alone. {cite:hublin-2017-new-fossils-jebel-irhoud p.5 "humeral shaft was recorded|bottom of the"}
+
+## Three ages for the same people
+
+The age of the people of Jebel Irhoud has been given three times, and each answer was older than the last. They were first placed about 40 thousand years ago and taken for an African form of Neanderthal. Other researchers doubted the likeness, and the animal bones pointed to an older time. A first attempt to date one of the remains directly gave 160 thousand years, with 16 thousand more or less. {cite:hublin-2017-new-fossils-jebel-irhoud p.5 "40 ka ago|an African form of|age of 160"}
+
+Work began again at the site in 2004. {cite:mc-pherron-2019-lithic-assemblages-jbel-irhoud p.4 "Since 2004|new work at the site"} The new excavations found deposits that had not been disturbed, and in them an adult skull with a crushed braincase and parts of the face, a nearly complete adult lower jaw, an upper jaw, other bones and many teeth. Most lay in one bed of bones in the lower part of the deposits. {cite:hublin-2017-new-fossils-jebel-irhoud p.5 "Irhoud 10|nearly complete adult mandible|single bone bed"} The team counted at least five people in that layer: three adults, an adolescent and a child of about seven and a half years. {cite:hublin-2017-new-fossils-jebel-irhoud p.6 "five individuals|adolescent|7.5 years"}
+
+Flint tools found with the new remains had been heated by fire, and they were dated by thermoluminescence. Their weighted average age is 315 thousand years, with 34 thousand more or less. A tooth from the young person's jaw found in the 1960s was measured again by another method and gave 286 thousand years, with 32 thousand more or less. Both ages are almost double the earlier estimates for the lower part of the deposits. {cite:richter-2017-age-hominin-fossils-jebel p.1 "fire-heated flint|315 ± 34|286 ± 32|almost double"} The authors of the dating called the remains "the oldest reported for H. sapiens". {cite:richter-2017-age-hominin-fossils-jebel p.1 "oldest reported|sapiens"}
+
+## What the bones and the tools show
+
+The team that described the new remains found a mixture of features. The face, the lower jaw and the teeth are like those of early and recent modern humans; the braincase and the shape of the brain inside it are of an older kind. {cite:hublin-2017-new-fossils-jebel-irhoud p.4 "mosaic of features|facial, mandibular and dental morphology|more primitive neurocranial"} From this they concluded that the form of the face was settled early and that the change of the last 300 thousand years was mainly in the braincase. In their reading, the history of our species involved the whole of Africa. {cite:hublin-2017-new-fossils-jebel-irhoud p.10 "established early|braincase|the whole African"}
+
+The stone tools tell how the place was used. Flakes struck by the Levallois method are common, cores are very few, and finished tools are many; scrapers come first among them, and pointed forms are frequent. There are no large cutting tools and none of the tanged pieces of the later Aterian. {cite:mc-pherron-2019-lithic-assemblages-jbel-irhoud p.1 "very few cores|scrapers are most numerous|no evidence for large cutting tools|Aterian"} The authors of the study of the tools read this as "a fairly specific use of the site", and they call their own report preliminary. {cite:mc-pherron-2019-lithic-assemblages-jbel-irhoud p.1 "fairly specific use|Irhoud assemblages suggest"} {cite:mc-pherron-2019-lithic-assemblages-jbel-irhoud p.2 "preliminary|additional excavation"}
+
+## Older people near Casablanca
+
+A paper published online on 7 January 2026 describes older human remains from Thomas Quarry I in [Casablanca](/place/casablanca/), dated to about 773 thousand years ago. Its authors place those people before the people of Jebel Irhoud, on an African line that leads to our species. {cite:hublin-2026-early-hominins-morocco-basal p.1 "Published online: 7 January 2026|Thomas Quarry I|773 ka|predating the earliest H. sapiens individuals discovered at Jebel Irhoud"}
