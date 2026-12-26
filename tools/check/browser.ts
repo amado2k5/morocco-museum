@@ -143,6 +143,8 @@ const PAGES_TO_KEEP: string[] = [
   // The classes of decision D72: a war behind its notice of care, a battle with a name in Tifinagh, a ruling house with
   // its people, a work with its editions, a subject, and a state whose page has rows of records without a page.
   '/event/rif-war/', '/event/battle-of-annual/', '/group/banu-marin/', '/work/rawd-al-qirtas/', '/topic/tifinagh/', '/state/idrisid-dynasty/',
+  // A quarter of a town with the museum's own account behind its notice of care.
+  '/place/mellah-of-fez/',
   // The objects: a wide painting, a thing whose picture is hidden, the holder with its objects, and the monument whose
   // picture stands behind the notice of human remains.
   '/object/tetouan-from-the-terrace-of-cohens-house-morocco/', '/object/panel-of-four-calligraphic-tiles/',
