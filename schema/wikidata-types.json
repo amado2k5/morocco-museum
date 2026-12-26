@@ -1,5 +1,5 @@
 {
-  "about": "Maps a Wikidata type (the value of 'instance of') to a class and a kind of this museum. The first type of an entity that is found here decides; a new row goes to the end of `map`, so that no record changes its class. An entity none of whose types is here is not ingested; `skip` lists types that are left out on purpose, with the reason, and a type of `skip` wins over a type of `map`. Three lists name single entities, each with the label that was read from the stored file and the reason. `named` gives a class and a kind to an entity that has no type, or a type that cannot be mapped as a whole; it wins over `map` and `skip`. `out` leaves out an entity that a mapped type would bring in and that is not of the history of Morocco (the Wikidata tool reads it; the places tool has its own rule for a place abroad). `same` names the record of another source that is the same thing as the entity: no second record is made, and a relation to the entity leads to that record. The three lists start empty. How the rows were checked on 25 December 2026: every type of `map` and `skip` is the value of 'instance of' of one entity or more in the compact copy of Wikidata (index/wikidata/compact.jsonl.gz); a row whose type no entity carries was taken out. The types that name Morocco (region, province, prefecture, circle, commune, douar, agadir, parliamentary election, census, ministry, cabinet) are entities of that file, and their labels were read back from it. The other types are not entities of that file, and the museum has no harvest of labels yet: their labels are those of the sister museum, and they were compared with the descriptions of the entities that carry the type. A test compares every label with the harvest of labels as soon as there is one (tests/leftout.test.ts).",
+  "about": "Maps a Wikidata type (the value of 'instance of') to a class and a kind of this museum. The first type of an entity that is found here decides; a new row goes to the end of `map`, so that no record changes its class. An entity none of whose types is here is not ingested; `skip` lists types that are left out on purpose, with the reason, and a type of `skip` wins over a type of `map`. Three lists name single entities, each with the label that was read from the stored file and the reason. `named` gives a class and a kind to an entity that has no type, or a type that cannot be mapped as a whole; it wins over `map` and `skip`. `out` leaves out an entity that a mapped type would bring in and that is not of the history of Morocco (the Wikidata tool reads it; the places tool has its own rule for a place abroad). `same` names the record of another source that is the same thing as the entity: no second record is made, and a relation to the entity leads to that record. The three lists start empty. How the rows were checked on 25 December 2026: every type of `map` and `skip` is the value of 'instance of' of one entity or more in the compact copy of Wikidata (index/wikidata/compact.jsonl.gz); a row whose type no entity carries was taken out. The types that name Morocco (region, province, prefecture, circle, commune, douar, agadir, parliamentary election, census, ministry, cabinet) are entities of that file, and their labels were read back from it. The other types are not entities of that file, and the museum has no harvest of labels yet: their labels are those of the sister museum, and they were compared with the descriptions of the entities that carry the type. Six types that many entities of Morocco carry were added on 26 December 2026; each is an entity of the stored copy, and its label was read back from it: two are in `skip` (a primary school, a public institution), and a fraction, a former region, a centre and a mellah are places, of which the places tool keeps the mellah alone today. A test compares every label with the harvest of labels as soon as there is one (tests/leftout.test.ts).",
   "map": [
     ["Q5", "human", "person", "person"],
 
@@ -257,7 +257,11 @@
     ["Q25383554", "Population census of Morocco", "event", "census"],
     ["Q20390905", "ministry of Morocco", "group", "government-body"],
     ["Q12208534", "Cabinet of Morocco", "group", "cabinet"],
-    ["Q23925382", "arrondissement of Morocco", "place", "arrondissement"]
+    ["Q23925382", "arrondissement of Morocco", "place", "arrondissement"],
+    ["Q28912853", "fraction of Morocco", "place", "territory"],
+    ["Q28716292", "former region of Morocco", "place", "territory"],
+    ["Q23925390", "centre", "place", "village"],
+    ["Q1331767", "Mellah", "place", "mellah"]
   ],
   "skip": [
     ["Q30612", "clinical trial", "Not part of the history of Morocco"],
@@ -297,7 +301,9 @@
     ["Q32099", "meridian", "A line of the map, not a place"],
     ["Q18340514", "events in a specific year or time period", "A page of Wikipedia for a year, not a thing"],
     ["Q1114461", "comics character", "A character of fiction of our time, not of the history of Morocco"],
-    ["Q15632617", "fictional human", "A character of fiction of our time, not of the history of Morocco"]
+    ["Q15632617", "fictional human", "A character of fiction of our time, not of the history of Morocco"],
+    ["Q123945716", "public primary school in Morocco", "A school of today. The museum keeps no list of schools; an old madrasa has a type of its own"],
+    ["Q121614922", "Moroccan public institution", "A public body of today: a university, an agency, an office or a company of the state"]
   ],
   "named": [
     ["Q698056", "1960 Agadir earthquake", "event", "earthquake", "The type of the entity (Q7944) is no entity of the stored copy, so its label cannot be read back. The label and the description of this entity say that it is an earthquake."],
@@ -307,7 +313,9 @@
     ["Q122418788", "2019 Midelt earthquake", "event", "earthquake", "As the row above."],
     ["Q932968", "Berber Dahir", "event", "law", "The museum tells the dahir of 16 May 1930 as an event of the protectorate (decision D72). Its type alone, a decree, gives the class of a work."],
     ["Q842645", "Nasiriyya", "group", "order", "The type of a Sufi order (Q816321) is no entity of the stored copy, so its label cannot be read back. The description of this entity says that it is a Sufi order. Its other type gives the kind of a religious community."],
-    ["Q846913", "Jebel Irhoud", "monument", "archaeological-site", "The source types it as a cave and as an archaeological site; the finds make it a site of history"]
+    ["Q846913", "Jebel Irhoud", "monument", "archaeological-site", "The source types it as a cave and as an archaeological site; the finds make it a site of history"],
+    ["Q378014", "University of al-Qarawiyyin", "group", "university", "The type of a public institution leaves out a body of today. This one is a school of history, and it keeps the class that its other type gives."],
+    ["Q2901478", "National Library of the Kingdom of Morocco", "holder", "library", "The type of a public institution leaves out a body of today. This one is the national library, and it keeps the class that its other type gives."]
   ],
   "out": [
     ["Q79791", "Reconquista", "The name of an idea about eight centuries, and no single war. The museum uses it only as a name in quotation marks (docs/editorial/frames.md)."],
