@@ -3,13 +3,16 @@
 //   npm run coverage      measures the museum, writes derived/coverage.json, and writes `has` and `floor` again in the
 //                         rows `texts` and `chapters` of schema/gaps.json. No person and no agent writes these fields.
 //
+// The file derived/coverage.json, which the build writes and git does not hold, is what the records say today: a record, an
+// account or a picture that changed after the build is found.
+//
 // A text that exists meets the floor of its kind, or a row says why not. A chapter may stay under its floor of records
 // with an account only with a row; without one it is no fault, because the museum is being filled: it is a point of
 // the launch check (tools/check/launch.ts), as the shares of target T4 are.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { accountFloor, COVERAGE_FILE, coverageOf, under, type ChapterGap, type Coverage, type Measure, type TextGap, type WrittenGaps } from '../../site/lib/coverage.ts';
+import { accountFloor, COVERAGE_FILE, coverageOf, coverageText, under, type ChapterGap, type Coverage, type Measure, type TextGap, type WrittenGaps } from '../../site/lib/coverage.ts';
 import { load } from '../../site/lib/store.ts';
 import { gapsText } from '../ingest/lib/gaps.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
@@ -113,15 +116,23 @@ export function rewritten<T extends WrittenGaps>(gaps: T, coverage: Pick<Coverag
   };
 }
 
+/** The measured file against the records of today. `text` is undefined when there is no file. Pure, for the test. */
+export function measureProblems(text: string | undefined, now: Coverage): Problem[] {
+  const file = `derived/${COVERAGE_FILE}`;
+  if (text === undefined) return [{ file, message: 'the file is missing; run `npm run build`' }];
+  return text === coverageText(now) ? [] : [{ file, message: 'the file is not the measure of the records of today; run `npm run build`' }];
+}
+
 export const coverageCheck: Check = {
   name: 'coverage',
-  about: 'every text meets the floor of its kind, or a row of schema/gaps.json says why not, with the figures of the tool (T3 to T5)',
+  about: 'derived/coverage.json is the measure of the records of today; every text meets the floor of its kind, or a row of schema/gaps.json says why not, with the figures of the tool (T3 to T5)',
   run(): Problem[] {
     const store = load();
     const coverage = coverageOf(store);
     coverageCheck.note = `${coverage.texts.length} texts measured`;
-    return coverageProblems(coverage, JSON.parse(readFileSync(join(ROOT, FILE), 'utf8')) as WrittenGaps, store.chapters,
-      searchable((store.byClass.get('source') ?? []).map((r) => r.id), readFileSync(join(ROOT, MANIFEST), 'utf8')));
+    const file = join(ROOT, 'derived', COVERAGE_FILE);
+    return [...measureProblems(existsSync(file) ? readFileSync(file, 'utf8') : undefined, coverage), ...coverageProblems(coverage, JSON.parse(readFileSync(join(ROOT, FILE), 'utf8')) as WrittenGaps, store.chapters,
+      searchable((store.byClass.get('source') ?? []).map((r) => r.id), readFileSync(join(ROOT, MANIFEST), 'utf8')))];
   },
 };
 
@@ -129,7 +140,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const store = load();
   const coverage = coverageOf(store);
   mkdirSync(join(ROOT, 'derived'), { recursive: true });
-  writeFileSync(join(ROOT, 'derived', COVERAGE_FILE), JSON.stringify(coverage, null, 1) + '\n');
+  writeFileSync(join(ROOT, 'derived', COVERAGE_FILE), coverageText(coverage));
   const before = readFileSync(join(ROOT, FILE), 'utf8');
   const after = gapsText(rewritten(JSON.parse(before) as WrittenGaps, coverage, store.chapters));
   if (after !== before) writeFileSync(join(ROOT, FILE), after);

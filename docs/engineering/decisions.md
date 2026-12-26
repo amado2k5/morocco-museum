@@ -750,7 +750,8 @@ morocco leather, objects of other countries); a review by samples; cards for all
 5. *The row.* Below the floor a record is a row in the part "Also recorded here" on the page of its parent, else on the list
    of its class, with its name, its line and its sources. The row has an anchor. A name in a text that would lead to such a record
    stands without a link. The check is `floor`. (An earlier form of this set linked to the row, and decided the floor in a second function.)
-6. *The measure* is that of D77, item 2. (An earlier form kept `derived/coverage.json` in git.)
+6. *The measure.* `derived/coverage.json` is the only place of the numbers. The check `coverage` compares it with the records. What is short
+   of T4 and T5 is a point of the launch check, not a failure. The build writes the file, and git does not hold it (D77, item 2).
 7. *What must not be missed.* `tools/ingest/must.ts` asks of each item of the seven lists whether its entity has a tie. The due items
    are in `schema/must.json`, the others in `schema/gaps.json` with a reason. A due item without a record is a point of the launch check.
 8. *The chapter of a person who held an office* is the chapter of the office. "Ten years before the death" had put the first
@@ -777,7 +778,8 @@ yet full is a point of `npm run check:launch`, by name.
    data; its address leads to the parent with 302, never 301, because the record may rise above the floor; and it is no node of the
    graph. No page links to it: a name in a text that would lead to it is printed without the link, and the check `floor` reads every link. A source always has its page, because
    a citation leads to it; the chapters, lands, doors and stories are the museum's own.
-2. **What is written (T3 to T5).** The build measures the museum and writes `derived/coverage.json`. A text under the
+2. **What is written (T3 to T5).** The build measures the museum and writes `derived/coverage.json`, and the check `coverage` compares the file
+   with the records: a record that changed after the build is found. So the check stands among those of the built site. A text under the
    floor of its kind is a fault, unless a row of `schema/gaps.json` gives the reason (12 words or more, and not those of another row) and three
    different places that were searched (a source record, a harvest of the manifests, or an address). Only the prose counts:
    no heading, no text for a picture, no card of the perspectives; two markers for one page of a source are one citation. `npm run coverage` writes the figures of the rows, and nobody else does. A chapter with such a row says
@@ -793,7 +795,7 @@ yet full is a point of `npm run check:launch`, by name.
    the page, and gives the source or the decision. The fourteen lands are one: `schema/lands.json` fixes them by design. On a page,
    the words of the prose and of the records are what their sources say. A text that names the number of the chapters, the lands, the
    quarters or the doors has the number of the schema, and the two files that state the numbers for machines (`llms.txt`, the index of the open data) say what the records say.
-4. **Scripts (T13).** On the built pages every run of Arabic, Tifinagh and Hebrew names its language and direction,
+4. **Scripts (T13).** On the built pages every run of Arabic, Tifinagh and Hebrew names its language and direction (`dir="rtl"` or `dir="ltr"`, never `auto`),
    is isolated from the words beside it (`<bdi>`, or a block of its own), has both brackets of a pair or none, and is in the subset typeface.
 5. **Two builds (T17).** The check `deterministic`, the last of `npm run check`, builds the site once more in another time zone and
    compares every byte with `dist/`; it also refuses a clock and chance in the code of the generator. `npm run check:deterministic`
