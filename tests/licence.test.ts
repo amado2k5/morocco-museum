@@ -255,7 +255,7 @@ test('a statement with a mark that the eye does not see is not open', () => {
   const slotted: Statement = { text: 'CC BY 4.0 (Zenodo record {ref})', ref: '[0-9]+', cls: 'cc-by', by: 'A reader', on: '2026-12-26' };
   for (const c of marks) {
     const m = String.fromCodePoint(c);
-    // "CC BY 4.0 (‮CN)" is shown as "CC BY 4.0 (NC)".
+    // "CC BY 4.0 (<U+202E>CN)" is shown as "CC BY 4.0 (NC)".
     for (const s of [`CC BY 4.0 (${m}CN)`, `${m}CC BY 4.0`, `CC BY 4.0${m}`, `CC${m} BY 4.0`, `Public${m} domain`, `CC0${m}`, `https://creativecommons.org/licenses/by/4.0/${m}`]) {
       assert.equal(read(s, []).copy, false, JSON.stringify(s));
       assert.equal(lineLicence({ license: s, license_class: 'cc-by' }, classes).copy, false, JSON.stringify(s));
