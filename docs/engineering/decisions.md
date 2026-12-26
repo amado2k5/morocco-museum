@@ -730,6 +730,14 @@ back with the first holder whose road is open, the Metropolitan Museum of Art. T
 8. A monument that the rules do not reach can be taken by name (`schema/listed-monuments.json`), with its source. The
    first is Jebel Irhoud, whose picture proves the notice for human remains.
 
+Item 2 extended on the same day (order 10, rule 14). The ruler or the state in whose name a coin was struck is a firm tie,
+like a maker, and it is tie `c` too. The holder's field for the authority decides, never the person whom the coin shows, and the ruler
+or the state must have a record, found by its Wikidata id. The line is "Issued by …; struck at …", with the mint in the
+words of the holder and with the holder's doubt. The mint makes no edge to a place. No object gained a tie on that day: the only
+coins of the harvest with such a field are the eight denarii of Juba II in Berlin, and Juba II has no record yet. With that record
+all eight are tied. The holder also gives their findspot, Banasa in Morocco: a tool that reads that field ties them by rule
+`a` already, which comes first.
+
 Set aside: every object that the holder's search gives for "Morocco" or "Fez" (most of the 625: fezzes, shoes of
 morocco leather, objects of other countries); a review by samples; cards for all pictures, looked at later.
 
@@ -741,6 +749,11 @@ morocco leather, objects of other countries); a review by samples; cards for all
    work whose author or subject is a record. A topic, a ruling house and a law only from a list (`schema/topics.json`,
    `groups.json`, `works.json`). "Country: Morocco" alone is no tie. Elections, protests, summits, censuses, accidents and the groups of
    the present are counted and left out. The rules are in `tools/ingest/lib/wd-slice.ts`, each with a test.
+   Added on 26 December 2026: a political party founded before 1956 is a group of history and is admitted by its founding year
+   in the source. This is the one exception that order 06, rule 10, names. A party without a founding year, or founded in 1956
+   or later, stays out. A date is judged by the latest year that it can mean: a decade or a century by its last year, and
+   "about 1955" by its decade. The sentence prints the date only as exactly as the source gives it. No party is left out by
+   name.
 2. *The line and the clause.* Both are built from statements. "Between A and B" is written only when the source puts the two
    on opposite sides; for two participants without sides the line says that both took part. A party without a name in the stored copy is a fact of the page: "one more party, for which the
    museum's copy of the source has no name". It is never guessed. On contested ground the page names both sides or none:
