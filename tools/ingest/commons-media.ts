@@ -19,7 +19,7 @@ import { FORMAT } from '../media/lib/format.ts';
 import { loadProbe, usablePictures } from '../media/lib/probe.ts';
 import { widthsFor } from '../media/lib/widths.ts';
 import {
-  categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, usGroundProblems, type Sidecar, type UsGrounds, clip,
+  categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, unusableWhy, usGroundProblems, type Sidecar, type UsGrounds, clip,
 } from './lib/commons-media.ts';
 import { placeReader, placesProblems, tiedSets, type Places } from './lib/commons-places.ts';
 import { sourceTitle, TITLE_LIMIT, titleOf } from './lib/english-titles.ts';
@@ -119,7 +119,7 @@ function main(): void {
       const p = pictures.get(`commons/${pageid}`);
       const refuse = (why: string) => { refused.push({ id: `media/commons-${pageid}`, set, title: fileTitle(s.title), why }); };
       // A file is kept by the first set that holds it; the probe index says which path that is.
-      if (!p) { refuse(probed.has(`commons/${pageid}`) ? 'no usable picture (not a raster file, too small, unreadable, or failed)' : 'its size is not known: run tools/media/probe.ts commons'); bump('no usable picture (not a raster file, too small, unreadable, or failed)'); continue; }
+      if (!p) { refuse(unusableWhy(s.title ?? '', probed.has(`commons/${pageid}`))); bump('no usable picture (not a raster file, too small, unreadable, or failed)'); continue; }
       if (!p.path.startsWith(`images/commons/${set}/`) && !(set === HAND && waits(p.path) && chosen.has(`media/commons-${pageid}`))) { bump('kept by another set'); continue; }
       const side: Sidecar = { ...s, pageid, set };
       const id = `media/commons-${pageid}`;
