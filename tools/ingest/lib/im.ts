@@ -399,6 +399,7 @@ export const isLocated = (rec: Rec): boolean => !rec.id.startsWith('person/') &&
 
 const LIFE: [string, string][] = [['born_in', 'born'], ['died_in', 'died'], ['buried_in', 'buried']];
 const LINE: [string, string][] = [
+  ['ruler_of', 'held an office in'],
   ['lived_in', 'lived in'], ['worked_in', 'worked in'], ['travelled_to', 'travelled to'], ['founder_of', 'founded'], ['member_of', 'belonged to'],
   ['occurred_at', 'took place in'], ['located_in', 'in'], ['had_participant', 'with'], ['in_reign_of', 'in the reign of'], ['written_by', 'written by'],
   ['child_of', 'child of'], ['student_of', 'student of'], ['teacher_of', 'teacher of'], ['author_of', 'wrote'], ['about', 'about'], ['part_of', 'part of'], ['related_to', 'connected with']];
@@ -410,15 +411,17 @@ const LINE: [string, string][] = [
  */
 export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): string | undefined {
   const parts: string[] = [];
-  const named = (pred: string): string => {
-    const labels = (rec.rel ?? []).filter((x) => x[0] === pred && !x[2]?.cert && /^(?:place|state|person)\//.test(x[1]) && labelOf(x[1]))
+  const named = (pred: string, only = /^(?:place|state|person)\//): string => {
+    const labels = (rec.rel ?? []).filter((x) => x[0] === pred && !x[2]?.cert && only.test(x[1]) && labelOf(x[1]))
       .map((x) => `${x[1].startsWith('state/') ? 'the ' : ''}${labelOf(x[1])}`);
     return labels.length > 1 ? `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}` : labels[0] ?? '';
   };
   // "Born, died and buried in Fez." One place is named once.
   const life = new Map<string, string[]>();
   for (const [pred, say] of LIFE) { const where = named(pred); if (where) life.set(where, [...(life.get(where) ?? []), say]); }
-  if (named('ruler_of')) parts.push(`ruled ${named('ruler_of')}`);
+  // "Ruler of Marrakech" is said there of a governor too: only a state is ruled in this line, and a place when nothing else is known.
+  const state = named('ruler_of', /^state\//);
+  if (state) parts.push(`ruled ${state}`);
   for (const [where, said] of life) parts.push(`${said.length > 1 ? `${said.slice(0, -1).join(', ')} and ${said.at(-1)}` : said[0]} in ${where}`);
   for (const [pred, say] of LINE) if (!parts.length && named(pred)) parts.push(`${say} ${named(pred)}`);
   if (!parts.length) return undefined;

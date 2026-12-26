@@ -147,6 +147,9 @@ test('the tie is built from the links of the record', () => {
   assert.equal(tie(['born_in', 'place/fez'], ['died_in', 'place/fez'], ['buried_in', 'place/fez']), 'Born, died and buried in Fez.');
   assert.equal(tie(['ruler_of', 'state/marinid-sultanate']), 'Ruled the Marinid Sultanate.');
   assert.equal(tie(['lived_in', 'place/fez', { cert: 'low confidence' }]), undefined, 'a doubt is no tie');
+  // islam.museum calls a governor "ruler of" the city.
+  assert.equal(tie(['ruler_of', 'place/meknes'], ['born_in', 'place/fez']), 'Born in Fez.');
+  assert.equal(tie(['ruler_of', 'place/meknes']), 'Held an office in Meknes.');
   assert.equal(tie(['about', 'topic/x']), undefined);
 });
 
