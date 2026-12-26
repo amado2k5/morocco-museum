@@ -1,6 +1,7 @@
 ---
 by: Claude Fable 5.2
 written: 2026-12-26
+revised: Claude Opus 5.6, 2026-12-26
 care: violence
 ---
 
@@ -18,7 +19,7 @@ With an army of the tribes Idris took Tamasna, Chella and Tadla. Ibn Khaldun wri
 
 ## The death of Idris
 
-Most of the medieval reports say that Idris was poisoned on an order from the Abbasid court. They differ on almost everything else. Al-Bakri gives several reports: in one a theologian brought him a flask of poisoned scent, in the other a man dressed as a doctor put a poisoned powder on a tooth. {cite:al-bakri-description-de-lafrique-septentrionale p.234 "flacon renfermant de la civette|doctrine"} {cite:al-bakri-description-de-lafrique-septentrionale p.236 "se déguiser en|poudre empoisonnée"} Ibn Khaldun tells of a poisoned toothbrush. {cite:ibn-khaldun-histoire-des-berberes v.2 p.568 "Chemmakh|une brosse à dents"} The chronicle of Fez adds that others said he was poisoned by a dish of fish, and names no court for that report. {cite:ibn-abi-zar-roudh-el-kartas p.45 "rapportent|mangeant du chabel"} Ibn Idhari dates the death to 175 of the Hijra (791). {cite:ibn-idhari-al-bayan-al-mughrib-fagnan v.1 p.314 "survenue en 175|Râchid"} Budgett Meakin, a British writer of 1899, treated the order from the caliph as a belief of the time. {cite:budgett-meakin-the-moorish-empire p.70 "ascribed his unexpected death|jealousy"}
+Most of the medieval reports say that Idris was poisoned on an order from the Abbasid court. They differ on almost everything else. Al-Bakri gives several reports: in one a theologian brought him a flask of poisoned scent, in another a man dressed as a doctor put a poisoned powder on a tooth. {cite:al-bakri-description-de-lafrique-septentrionale p.234 "flacon renfermant de la civette|doctrine"} {cite:al-bakri-description-de-lafrique-septentrionale p.236 "se déguiser en|poudre empoisonnée"} Ibn Khaldun tells of a poisoned toothbrush. {cite:ibn-khaldun-histoire-des-berberes v.2 p.568 "Chemmakh|une brosse à dents"} The chronicle of Fez adds that others said he was poisoned by a dish of fish, and names no court for that report. {cite:ibn-abi-zar-roudh-el-kartas p.45 "rapportent|mangeant du chabel"} Ibn Idhari dates the death to 175 of the Hijra (791). {cite:ibn-idhari-al-bayan-al-mughrib-fagnan v.1 p.314 "survenue en 175|Râchid"} Budgett Meakin, a British writer of 1899, treated the order from the caliph as a belief of the time. {cite:budgett-meakin-the-moorish-empire p.70 "ascribed his unexpected death|jealousy"}
 
 ## Idris II
 
