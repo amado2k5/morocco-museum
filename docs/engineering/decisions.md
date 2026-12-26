@@ -419,6 +419,9 @@ the page says "Public domain, as its holder states". A volume printed in or befo
 agree. A book that a harvest list names keeps the status that a person gave it. The class `morocco-pd` set the
 example: it also is public domain by a statement that the museum has not checked for other countries, and it is not
 copied either. `tests/library-morocco.test.ts` holds the rule.
+(Since 26 December 2026 the rule is a promotion and not a demotion. The statement of a holder is read as `stated-pd`, by a
+row of `schema/licence-statements.json`. A latest possible year of print of 1930 or earlier (D66) makes the book `pd`. After
+1930, or without a known year, it stays `stated-pd`. So a book whose year nobody reads is closed. No record changed its class.)
 
 **D55 · The working copy for the daily work is on the internal disk. The image on the drive keeps the main clone.**
 The build image lies on the shared drive. On 26 December 2026 the test suite took 183 to 463 s on the image (five
@@ -767,6 +770,7 @@ morocco leather, objects of other countries); a review by samples; cards for all
    of T4 and T5 is a point of the launch check, not a failure. The build writes the file, and git does not hold it (D77, item 2).
 7. *What must not be missed.* `tools/ingest/must.ts` asks of each item of the seven lists whether its entity has a tie. The due items
    are in `schema/must.json`, the others in `schema/gaps.json` with a reason. A due item without a record is a point of the launch check.
+   A row by hand takes no item off that list, and an item that would leave it with no record and no row stops the tool.
 8. *The chapter of a person who held an office* is the chapter of the office. "Ten years before the death" had put the first
    Idrisid before the Idrisids; that rule stands for a person without an office.
 9. *A year of the lists of the rulers is the year of the commit*, not that of the build (check `deterministic`).
@@ -804,10 +808,26 @@ the line that the ground work writes for each file that it has finished. So:
    and every step after them, in the order of `schema/imports.json` and in no other. A new file that no row names gets
    the line "no tool": the work goes on, and the line goes into the pull request and into
    `docs/work-orders/QUESTIONS.md`, because a new source is the builder's decision.
-6. **The licence class of a line** comes from its sentence (`normaliseLicence`). Where the sentence gives no class, the
-   `license_class` of the line stands, if `schema/licences.json` has it. Where both give one and only one forbids
-   copying, that one stands. Where both forbid it, the class of the line; where both allow it, the class of the
-   sentence. The report of the tool prints every difference. "Licence Ouverte" is `cc-by` and keeps its own name.
+6. **The licence class of a line** comes from its sentence (`normaliseLicence`). Restricting words are read first. Then a
+   sentence is open only when the whole of it is the name or the address of one open licence, with its version and its port: one
+   word more, and it gives no class. An honest sentence with more words (a credit, a note) opens when it was read: its
+   exact text is a row of `schema/licence-statements.json` with who read it and when. A row without both
+   opens nothing, and says why it waits or is refused. The grammar is never widened for one sentence.
+
+   A row may hold `{ref}` in the place of an item's reference, so that the next map of a series needs no new row. The field
+   `ref` of the row gives the shape: a fixed prefix, digits, hyphens, and one letter at the end at most, so that no word fits.
+   All slots of a row take the same reference. A series whose references are mixed letters (Mendeley Data) has a row for each item.
+   A statement with a mark that the eye does not see (a control of the writing direction, a joiner, a soft hyphen) is not open.
+   A row may also give a class that nobody copies: `stated-pd` for the statement of a holder. The year of print
+   of the record then decides (D54): the check `imports` reads such a line as `pd` for a record printed in 1930 or earlier, and
+   as `stated-pd` for every other.
+
+   When a line has a sentence, the sentence decides. If it is open neither by the grammar nor by a signed row, the line is
+   not open, whatever `license_class` it carries. (Before 26 December 2026 the class of the line stood in that case, so
+   "CC BY sauf images" on a line of the class `cc-by` was open.) Where only one of the two forbids copying, that one stands. Where both forbid it, the
+   class of the line; where both allow it, the stricter: the same licence before the credit, the credit before nothing, and
+   the sentence where they ask for the same. The report of the tool prints every difference. A line with a class and no
+   sentence keeps its class; on that day all 1,402 such lines had the class `withdrawn`. "Licence Ouverte" is `cc-by` and keeps its own name.
    A sentence that forbids copying is `read-only`, also where it opens something else (the figures of the census
    authority are CC BY, its documents are not). Documents of the United Nations that the ground work marks "read and cited" are `official-cite`.
 7. **A withdrawn line takes its record with it.** The tools build from the live lines only, so a record whose only
@@ -816,11 +836,12 @@ the line that the ground work writes for each file that it has finished. So:
    withdrawn line.
 8. **The check `imports`** needs no drive. It fails when a record of any class stands on a file that no list holds, when a
    list holds a file of a source that the museum does not take, and when the class of a source allows copying while the
-   licence of its manifest line does not.
+   licence of its manifest line does not. It also fails when a record of a class that allows copying stands on no line, unless
+   `schema/imports.json` links or settles the record in `records`; the class must then be the one of what it is linked to.
 9. **No words of a source are in git.** The check `hygiene` refuses a page text under `data/`, `derived/` and `content/`, and
    a `.txt`, `.html`, `.xml` or `.wikitext` that is not named with its reason in `TEXT_OK`.
-10. **The guard of the museum's own requests** is `tools/lib/guard.py`. The three tools that ask the network use it, two of them only with `--fetch`, and
-   no tool needs a copy of a ground-work script. A host without a robots.txt of its own passes only by a row with its
+10. **The guard of the museum's own requests** is `tools/lib/guard.py`. The three tools that ask the network use it. `fetch-text.py` and
+   `osm_admin_fetch.py` ask only when started with `--fetch`; `fetch-cited.py` has no such switch and asks unless `--plan` is given. No tool needs a copy of a ground-work script. A host without a robots.txt of its own passes only by a row with its
    reason (`hosts` in `schema/api-roads.json`): today `thumb.wikimedia.org`.
 
 The museum imports at the start of phase B, after each answer of the ground work, and once more when the ground work says
