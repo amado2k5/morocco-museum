@@ -820,6 +820,33 @@ yet full is a point of `npm run check:launch`, by name.
     character, or one that more than 20 records share, unless `schema/shared-descriptions.json` has its text. A record without the hash is a point.
 11. **Sitemaps.** The page of a day without a record stays, open to every crawler, and no sitemap names it. It is the
     one exception, and no page gets `noindex`.
+12. **Two forms of one check.** `floor`, `coverage`, `claims`, `scripts` and `deterministic` were written twice, for D72 and here. The joined
+    check holds every rule of both; where the two contradict, the stricter one stands, unless a decision says otherwise in words. It is stricter
+    than the form of D72 (a), than the first form of this decision (b), or than both (c) in these places:
+    - `floor` (a): a fact, a link or a date counts only with a source, and the country of a topic is a tie only with one.
+    - `floor` (a): a tie that both records state is one kind, not two.
+    - `floor` (a): a position is something to see for a place alone.
+    - `floor` (a): a picture counts only when the museum may show it, and a text of islam.museum only when it says more than the line.
+    - `floor` (a): a chapter from a founder, a state or a name is no kind of link, as one from a date is none.
+    - `floor` (a): a link in an account is no tie.
+    - `floor` (a): the raw description of a source is a fault beside a tie or an account too.
+    - `floor` (a): a holder stands under the floor.
+    - `floor` (a): no page links to a record without a page, and the record is in the search and in the open data.
+    - `floor` (b): a page needs a line of its own.
+    - `floor` (b): a note and a land are no kinds, and `x.labelLang` is honoured.
+    - `floor` (b): a row has its anchor, its parent is a place, a state, a person, a monument or a chapter, and no record has the flag `below-floor`.
+    - `coverage` (a): a text meets the floor of its kind or has a row with the reason, and a short text of islam.museum is no account.
+    - `coverage` (b): `derived/coverage.json` is compared with the records.
+    - `claims` (a): templates and built pages are read, a mark is compared with the data, and a typed share of the stock is a fault.
+    - `claims` (b): number words from four to twelve, wrong numbers of the fixed parts, `llms.txt` and the index of the open data.
+    - `claims` (c): the change log is read for counts by both readers, and the method page must print every figure of the measure.
+    - `scripts` (a): titles and attributes are read, square brackets too, and the tag of a Latin form is no tag of the script.
+    - `scripts` (b): a direction in words for each script, and a `<bdi>` or a block of its own round a right-to-left run.
+    - `scripts` (c): a `<bdi>` without `dir`, or with `auto`, is a fault inside a right-to-left block too.
+    - `deterministic` (a): the second build runs in another time zone and with another locale.
+    - `deterministic` (b): it is a check of `npm run check`, and the code of the generator reads no clock and no chance.
+    - `check:launch` (a): a scan is seen by volume, with a day and words, and the picture of a door must be one that may be shown.
+    - `check:launch` (b): every source that lists volumes is a scan, whichever tool made it.
 
 Set aside: a floor that `npm run check` asks of a chapter, because no first commit could pass it; `has` typed by the
 writer, because a typed figure is wrong after the next edit; the two derived files in git, because every commit would
