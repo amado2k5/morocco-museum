@@ -14,12 +14,15 @@
 // are in lib/pictures.ts. A record that does not carry the two statements gets them from the compact work file of the Wikidata ingest.
 // A category or a file that several records state, a file also under an older name, ties none of them, until a row of `owners` in schema/commons-places.json names its record; the
 // report lists each of them under `shared`. One file stands on one record, and a record without a page of its own gets none.
+// A person without a death date whose birth is after 1900 or unknown has the mark `living` in the report, and gets a picture only when a
+// line of schema/media-review/ says that a reader judged it (`living` there).
 // The linker shows nothing that may not be shown: a picture enters only when the rule of the upload lets its files go up.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { load } from '../../site/lib/store.ts';
 import { readUploadRule } from '../deploy/lib/uploadable.ts';
+import { MediaReview } from './lib/media-review.ts';
 import { publishedKeys } from '../media/lib/published.ts';
 import { closedHolder, closedSite, holderWhy } from './lib/closed.ts';
 import { authorUnknown } from './lib/commons-media.ts';
@@ -88,7 +91,7 @@ export function pictureOf(m: Rec): Picture {
 
 /** A row of `commons-candidates-<set>.json`: a picture that the licence allows and that waits for its look. */
 export type Candidate = {
-  id: string; set: string; sets: string[]; title: string; names: string[]; cats: string[]; desc: string; place: string; elsewhere?: string; flags: string[]; drop?: string; lic: string; author?: string; ow: number; oh: number; sha256?: string;
+  id: string; set: string; sets: string[]; title: string; names: string[]; cats: string[]; desc: string; place: string; elsewhere?: string; flags: string[]; drop?: string; lic: string; author?: string; ow: number; oh: number; sha256?: string; living?: string[];
 };
 /** The candidate as a picture, or the reason why it is none. */
 export function candidateOf(c: Candidate): Picture | { why: string } {
@@ -208,7 +211,10 @@ async function main(): Promise<void> {
   }
 
   // 3. The links.
-  const result = linkPictures(pictures, targets, readRefused(), readLeads(), [], added, media, { sets, owners, files, stands: ownPictures(), most: args.most, total: args.total, first: new Set(args.first), strict: true });
+  const review = MediaReview.load();
+  const shaOf = new Map([...media, ...pictures].map((p) => [p.id, p.sha]));
+  const judged = (person: string, img: string): boolean => review.judged(person, img, shaOf.get(img));
+  const result = linkPictures(pictures, targets, readRefused(), readLeads(), [], added, media, { sets, owners, files, judged, stands: ownPictures(), most: args.most, total: args.total, first: new Set(args.first), strict: true });
   report(result, new Map(targets.map((t) => [t.id, t])), new Map([...media, ...pictures].map((p) => [p.id, p])), out, sets, trial);
   const { links } = result;
   if (result.shared.length) {
@@ -223,14 +229,14 @@ async function main(): Promise<void> {
 }
 
 /** The report in the work folder: each record with its pictures, the tie of each, and what was refused and why. */
-function report(r: LinkResult, targets: Map<string, { label: string; imp: number; commonscat?: string }>, pictures: Map<string, Picture>, out: { img: string; why: string }[], sets: [string, string][], trial: boolean): void {
+function report(r: LinkResult, targets: Map<string, { label: string; imp: number; commonscat?: string; living?: boolean }>, pictures: Map<string, Picture>, out: { img: string; why: string }[], sets: [string, string][], trial: boolean): void {
   const refused = new Map<string, { img: string; why: string }[]>();
   for (const { id, img, why } of r.refused) refused.set(id, [...(refused.get(id) ?? []), { img, why }]);
   const links = new Map(r.links.map((l) => [l.id, l]));
   const rows = [...new Set([...links.keys(), ...refused.keys()])].sort().map((id) => {
     const t = targets.get(id)!, l = links.get(id);
     return {
-      id, label: t.label, imp: t.imp,
+      id, label: t.label, imp: t.imp, ...(t.living ? { living: true } : {}),
       pictures: (l?.img ?? []).map((img, i) => { const p = pictures.get(img); return { img, title: p?.titles[0] ?? '', tie: tieOf(l!.by[i]!, t, p, sets.find(([s, of]) => of === id && p?.sets?.includes(s))?.[0]) }; }),
       refused: refused.get(id) ?? [],
     };

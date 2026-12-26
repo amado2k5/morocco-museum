@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CHAPTERS } from '../tools/ingest/lib/chronology.ts';
 import { allRecords, recordLine } from '../tools/ingest/lib/jsonl.ts';
-import { forbiddenTies, guardLiving, guardOf, lineOfWork, livingFile, mayBeLiving, plainLine } from '../tools/ingest/lib/living.ts';
+import { forbiddenTies, guardLiving, guardOf, lineOfWork, livingFile, livingForPictures, mayBeLiving, plainLine } from '../tools/ingest/lib/living.ts';
 import { waitFor } from './lib/records.ts';
 
 const wd = { prov: { by: 'ingest/wikidata' } };
@@ -93,4 +93,11 @@ test('every record of a person in the museum went through the guard', waitFor('p
     assert.equal(recordLine(JSON.parse(line)), line, r.id);
   }
   // How many such people the museum must hold is a matter of fullness: the launch check counts them (D47).
+});
+
+test('a person without a death date who was born after 1900, or nobody knows when, counts as living for a picture', () => {
+  const of = (r: object, id = 'person/a') => livingForPictures({ id, ...r } as never);
+  for (const r of [{}, { start: { y: 1901, p: 'year' } }, { start: { y: 1990, p: 'day' } }, { start: { y: 1900, p: 'decade' } }, { start: { y: 1910 } }]) assert.equal(of(r), true, JSON.stringify(r));
+  for (const r of [{ end: { y: 1990, p: 'year' } }, { start: { y: 1900, p: 'year' } }, { start: { y: 1850, p: 'circa' } }, { start: { y: 1890, p: 'decade' } }]) assert.equal(of(r), false, JSON.stringify(r));
+  assert.equal(of({}, 'place/a'), false);
 });
