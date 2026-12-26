@@ -14,31 +14,66 @@ import { load } from '../../site/lib/store.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const FILE = 'schema/gaps.json';
+/** The harvests, one line for each file; `source` is the name of a harvest. */
+const MANIFEST = 'manifests/harvest_manifest.jsonl';
 /** A row names this many places, or more, where the writer looked for more. */
 export const SEARCHED = 3;
+/** The reason has this many words, or more: fewer say that there is no more, and not why. */
+export const REASON_WORDS = 12;
 type Chapters = { id: string; n: number; deep?: boolean }[];
 const same = (a: Partial<Measure> | undefined, b: Measure): boolean => a?.words === b.words && a?.citations === b.citations && a?.sources === b.sources;
 const TOOL = 'run `npm run coverage`, which writes it';
 
-/** The faults of the reason and of the places that were searched. */
-function whyFaults(row: { reason?: unknown; searched?: unknown }): string[] {
+/** An address of the web in its one form, or null: the same page with and without its last slash is one place. */
+function addressOf(x: string): string | null {
+  if (!/^https?:\/\//i.test(x) || /\s/.test(x)) return null;
+  try {
+    const u = new URL(x);
+    return /^[^.]+(?:\.[^.]+)+$/.test(u.hostname) ? `${u.hostname}${u.pathname.replace(/\/+$/, '')}${u.search}` : null;
+  } catch { return null; }
+}
+/** The faults of the reason and of the places that were searched. `known`: a source of the museum, or a name of the manifests. */
+function whyFaults(row: { reason?: unknown; searched?: unknown }, known: (place: string) => boolean): string[] {
   const out: string[] = [];
   const reason = typeof row.reason === 'string' ? row.reason.trim() : '';
-  if (reason.split(/\s+/).length < 5 || !/[.!?]$/.test(reason)) out.push('"reason" is a sentence that says why there is no more');
-  const places = Array.isArray(row.searched) ? new Set(row.searched.filter((x): x is string => typeof x === 'string' && x.trim() !== '').map((x) => x.trim())) : new Set();
+  const words = reason.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  if (words < REASON_WORDS || !/[.!?]$/.test(reason)) out.push(`"reason" is a sentence of ${REASON_WORDS} words or more that says why there is no more; it has ${words}`);
+  const places = new Set<string>();
+  for (const x of Array.isArray(row.searched) ? row.searched as unknown[] : []) {
+    const place = typeof x === 'string' ? x.trim() : '';
+    const address = addressOf(place);
+    if (address === null && !known(place)) out.push(`"searched" names ${JSON.stringify(x)}, which is no source of the museum (source/…), no name of the manifests and no address`);
+    else places.add(address ?? place);
+  }
   if (places.size < SEARCHED) out.push(`"searched" names ${places.size} place(s) where more was looked for; it names ${SEARCHED} or more`);
   return out;
 }
 
+/** What a row may name as searched: the records of the class source, and the harvests that the manifests list. */
+export function searchable(sources: Iterable<string>, manifest: string): (place: string) => boolean {
+  const names = new Set(sources);
+  for (const m of manifest.matchAll(/^\{"source": ?"([^"]+)"/gm)) names.add(m[1]!);
+  return (place) => names.has(place);
+}
+
 /** The faults of the texts and of the rows. Pure, for the test. */
-export function coverageProblems(coverage: Pick<Coverage, 'texts' | 'chapters'>, gaps: WrittenGaps, chapters: Chapters): Problem[] {
+export function coverageProblems(coverage: Pick<Coverage, 'texts' | 'chapters'>, gaps: WrittenGaps, chapters: Chapters, known: (place: string) => boolean): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string) => { out.push({ file, message }); };
+  // One reason for two rows is a reason for neither: a row says what is true of its own subject.
+  const reasons = new Map<string, string>();
+  const ownReason = (at: string, reason: unknown) => {
+    const key = String(reason ?? '').toLowerCase().replace(/\s+/g, ' ').trim();
+    const other = reasons.get(key);
+    if (key && other) say(FILE, `${at}: the reason is that of ${other}, word for word`);
+    else reasons.set(key, at);
+  };
   const rows = new Map<string, TextGap>();
   for (const r of gaps.texts ?? []) {
     if (rows.has(r.id)) say(FILE, `texts: two rows for ${r.id}`);
     rows.set(r.id, r);
-    for (const m of whyFaults(r)) say(FILE, `texts, ${r.id}: ${m}`);
+    for (const m of whyFaults(r, known)) say(FILE, `texts, ${r.id}: ${m}`);
+    ownReason(`texts, ${r.id}`, r.reason);
   }
   for (const x of coverage.texts) {
     const lacks = under(x.kind, x);
@@ -56,7 +91,8 @@ export function coverageProblems(coverage: Pick<Coverage, 'texts' | 'chapters'>,
     if (seen.has(r.chapter)) say(FILE, `${at}: two rows`);
     seen.add(r.chapter);
     if (!chapters.some((c) => c.id === r.chapter)) { say(FILE, `${at}: there is no such chapter`); continue; }
-    for (const m of whyFaults(r)) say(FILE, `${at}: ${m}`);
+    for (const m of whyFaults(r, known)) say(FILE, `${at}: ${m}`);
+    ownReason(at, r.reason);
     const has = coverage.chapters[r.chapter]?.accounts ?? 0;
     const floor = accountFloor(chapters, r.chapter);
     if (has >= floor) say(FILE, `${at}: the chapter has ${has} records with an account and its floor is ${floor}; take the row out`);
@@ -93,7 +129,8 @@ export const coverageCheck: Check = {
     const store = load();
     const coverage = coverageOf(store);
     coverageCheck.note = `${coverage.texts.length} texts measured`;
-    return coverageProblems(coverage, JSON.parse(readFileSync(join(ROOT, FILE), 'utf8')) as WrittenGaps, store.chapters);
+    return coverageProblems(coverage, JSON.parse(readFileSync(join(ROOT, FILE), 'utf8')) as WrittenGaps, store.chapters,
+      searchable((store.byClass.get('source') ?? []).map((r) => r.id), readFileSync(join(ROOT, MANIFEST), 'utf8')));
   },
 };
 
