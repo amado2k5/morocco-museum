@@ -2,7 +2,7 @@
 // the list for "Surprise me". These are pure functions: they read records and return lists. The pages are in
 // site/templates/calendar.ts. The rules and their reasons are in docs/engineering/14-calendar.md.
 import type { DateV, Fact, Rel } from '../../tools/ingest/lib/types.ts';
-import { centuryOf, date, year } from './dates.ts';
+import { centuryOf, date, isHijri, year } from './dates.ts';
 import { editionYear } from './edition.ts';
 
 /** The fields of a record that the calendar reads. A record of the build (`R`) has all of them. */
@@ -65,16 +65,16 @@ export function yearsBetween(a: number, b: number): number {
 
 // ---------------------------------------------------------------------------------------------------------------
 // Precision. A year page takes only a date that a source gives to the year or finer. A century page takes a
-// date that names its century. A date to the millennium names no century.
+// date that names its century. A date to the millennium names no century. A Hijri date names no year of these pages: nobody converts it silently.
 
 const EXACT = new Set(['year', 'month', 'day']);
 const TO_CENTURY = new Set(['year', 'month', 'day', 'circa', 'decade', 'century']);
 
 export function isExact(d: DateV | undefined): d is DateV {
-  return d !== undefined && d.y !== 0 && EXACT.has(d.p ?? '');
+  return d !== undefined && !isHijri(d) && d.y !== 0 && EXACT.has(d.p ?? '');
 }
 export function knowsCentury(d: DateV | undefined): d is DateV {
-  return d !== undefined && d.y !== 0 && TO_CENTURY.has(d.p ?? '');
+  return d !== undefined && !isHijri(d) && d.y !== 0 && TO_CENTURY.has(d.p ?? '');
 }
 
 /** The classes of record that the calendar lists, in the order of the groups on a page. */
@@ -137,7 +137,7 @@ export function daysOf(r: Item): DayMark[] {
   const out: DayMark[] = [];
   for (const what of ['start', 'end'] as const) {
     const v = r[what];
-    if (!v || v.p !== 'day' || !v.m || !v.d || v.y === 0) continue;
+    if (!v || isHijri(v) || v.p !== 'day' || !v.m || !v.d || v.y === 0) continue;
     if (v.m < 1 || v.m > 12 || v.d < 1 || v.d > DAYS_IN[v.m - 1]) continue;
     const mark: DayMark = { key: dayKey(v.m, v.d), m: v.m, d: v.d, y: v.y, what, julian: v.cal === 'julian' };
     // An event of one day has the same start and end: it is one entry.
