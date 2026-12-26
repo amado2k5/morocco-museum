@@ -53,6 +53,20 @@
     {"pattern": "\\bforced conversions?\\b", "word": "forced conversion", "kind": "violence"},
     {"pattern": "\\bpogroms?\\b", "word": "pogrom", "kind": "violence"},
     {"pattern": "\\bmass graves?\\b", "word": "mass grave", "kind": "violence"},
+    {"pattern": "\\bput to death\\b", "word": "put to death", "kind": "violence"},
+    {"pattern": "\\bput to the sword\\b", "word": "put to the sword", "kind": "violence"},
+    {"pattern": "\\bhanged\\b", "word": "hanged", "kind": "violence"},
+    {"pattern": "\\braped\\b", "word": "raped", "kind": "violence"},
+    {"pattern": "\\bmustard gas\\b", "word": "mustard gas", "kind": "violence"},
+    {"pattern": "\\b(?:convert\\w*|baptis\\w*|(?:accept|embrac|adopt)\\w*(?: \\w+){0,3} (?:Islam|Christianity|Judaism))\\b[^.!?;]*\\bby force\\b|\\bby force\\b[^.!?;]*\\b(?:convert\\w*|baptis\\w*|(?:accept|embrac|adopt)\\w*(?: \\w+){0,3} (?:Islam|Christianity|Judaism))\\b|\\b(?:forcibly|forced to|compelled to) (?:convert\\w*|baptis\\w*|(?:accept|embrace|adopt) (?:Islam|Christianity|Judaism))", "word": "converted, or made to accept a faith, by force", "kind": "violence"},
+    {"pattern": "\\b(?:enslavers?|slavers?|slaveholders?|slaveowners?)\\b", "word": "slaver, slaveholder", "kind": "slavery"},
+    {"pattern": "\\bcaptives\\b[^.!?]*\\b(?:sold|ransom\\w*)\\b|\\b(?:sold|ransom\\w*)\\b[^.!?]*\\bcaptives\\b", "word": "captives who were sold or ransomed", "kind": "slavery"},
+    {"pattern": "\\bstarvation\\b|\\bstarved to death\\b", "word": "starvation, starved to death", "kind": "famine"},
+    {"pattern": "\\b(?:died|dead|dying|perished) (?:of|from) (?:\\w+ and )?hunger\\b|\\bhunger(?: and \\w+)? (?:killed|carried off)\\b", "word": "died of hunger, hunger killed", "kind": "famine"},
+    {"pattern": "\\b(?:great|terrible|heavy) mortality\\b(?! rate)|\\bmortality of (?:the year )?\\d{3,4}\\b(?! (?:per|in|out|deaths|people))", "word": "great mortality, the mortality of a year", "kind": "epidemic"},
+    {"pattern": "\\bdiseases?(?: and \\w+)? (?:killed|carried off)\\b(?![^.!?]*\\b(?:palms?|trees?|vines?|crops?|cattle|sheep|goats?|camels?|horses?|cats?|dogs?)\\b)", "word": "disease killed", "kind": "epidemic"},
+    {"pattern": "(?<!\\bagainst )\\b(?:cholera|typhus|smallpox|pestilence)\\b(?! vaccin)|\\bBlack Death\\b", "word": "cholera, typhus, smallpox, pestilence, Black Death", "kind": "epidemic"},
+    {"pattern": "\\bearthquakes?\\b[^.!?]*\\b(?:killed|buried) (?:many|most|thousands|hundreds|countless)\\b", "word": "earthquake that killed many", "kind": "earthquake"},
     {"pattern": "\\bearthquakes?\\b(?=[^]*(?:(?:\\d|hundred|thousand|dozen)[^.!?]*\\b(?:dead|deaths|died|killed|lives|victims)\\b|\\b(?:dead|deaths|died|killed|lives|victims)\\b[^.!?]*(?:\\d|hundred|thousand|dozen)))|(?<=(?:(?:\\d|hundred|thousand|dozen)[^.!?]*\\b(?:dead|deaths|died|killed|lives|victims)\\b|\\b(?:dead|deaths|died|killed|lives|victims)\\b[^.!?]*(?:\\d|hundred|thousand|dozen))[^]*)\\bearthquakes?\\b", "word": "earthquake with a count of the dead", "kind": "earthquake"}
   ]
 }
