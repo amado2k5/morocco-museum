@@ -44,6 +44,7 @@ import { fileURLToPath } from 'node:url';
 import { fakeS3, testStore } from '../../tests/deploy/helpers.js';
 import { isMain, parseArgs } from '../deploy/lib/args.mjs';
 import { environment } from '../deploy/lib/environments.mjs';
+import { readUploadRule } from '../deploy/lib/uploadable.ts';
 import { MEDIA_INDEX, loadMediaIndex, mediaKey, publishMedia } from '../deploy/publish-media.mjs';
 import { loadBuild, publish } from '../deploy/publish.mjs';
 import { textsHold } from '../check/launch.ts';
@@ -156,14 +157,14 @@ export async function provePath({ dist = 'dist', media = null, tiles = null, til
     if (existsSync(MEDIA_INDEX)) {
       const bucket = fakeS3({ buckets: [target.bucket] });
       const media = await publishMedia({
-        store: testStore(bucket, { bucket: target.bucket }), index: await loadMediaIndex(MEDIA_INDEX), environmentName: target.name, planOnly: true, log: quiet,
+        store: testStore(bucket, { bucket: target.bucket }), index: await loadMediaIndex(MEDIA_INDEX), whyNot: readUploadRule(), environmentName: target.name, planOnly: true, log: quiet,
         download: async () => { throw new Error('a plan downloads nothing'); },
       });
       const planned = media.plan.packs.flatMap((pack) => pack.files.map((f) => mediaKey(f.k)));
       indexed = planned;
       const away = planned.filter((key) => !key.startsWith(`${FOLDER}media/`));
-      step('the publisher plans the media and writes nothing', media.published === false && bucket.objects.size === 0 && planned.length > 0 && away.length === 0 && media.refused.length === 0,
-        `${count(planned.length)} files in ${count(media.plan.packs.length)} packs, every key under ${FOLDER}media/${away.length ? `; OUTSIDE: ${away.slice(0, 3).join(', ')}` : ''}${media.refused.length ? `; a real run would be refused: ${media.refused.join('; ')}` : ''}`);
+      step('the publisher plans the media and writes nothing', media.published === false && bucket.objects.size === 0 && planned.length > 0 && away.length === 0 && media.refused.length === 0 && media.plan.leftOut.length === 0,
+        `${count(planned.length)} files in ${count(media.plan.packs.length)} packs, every key under ${FOLDER}media/${away.length ? `; OUTSIDE: ${away.slice(0, 3).join(', ')}` : ''}${media.plan.leftOut.length ? `; may not be uploaded: ${media.plan.leftOut.slice(0, 3).map((x) => `${x.k} (${x.why})`).join(', ')}` : ''}${media.refused.length ? `; a real run would be refused: ${media.refused.join('; ')}` : ''}`);
     } else log('-     the media index is not in git: its plan is left out');
 
     // 6. The graph: the projection, the sync into the stand-in database, the graph Worker's code.

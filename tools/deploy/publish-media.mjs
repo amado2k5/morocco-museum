@@ -19,6 +19,9 @@
 // the keys that are missing; prints the plan; applies the guards (--max-writes, any key outside morocco/media/, and any
 // file that the bucket holds under the same name with other bytes); then, one pack at a time: downloads the pack, checks its SHA-256, uploads the members that
 // are needed (each checked against its own SHA-256), and saves the media manifest.
+// It uploads only what the records allow: a media record publishes the file, its licence class may be copied, a person
+// looked at the picture, and no flag withholds it (tools/media/lib/withheld.ts). Every other file of the index is left
+// out, and the plan names it with the reason.
 // It never deletes: a file that left the index stays in the bucket, and the plan says how many there are.
 //
 // A name never means other bytes. Browsers and the edge keep a media file for a year, so after an overwrite some
@@ -104,11 +107,25 @@ export async function loadMediaIndex(dir = MEDIA_INDEX) {
 // ---------------------------------------------------------------------------------------------------------------
 // The plan (pure)
 
+/** The index without the files that may not be uploaded, and those files with the reason. `whyNot(k)` gives the reason, or nothing. */
+export function allowedIndex(index, whyNot) {
+  if (typeof whyNot !== 'function') throw new Error('nothing is uploaded without the rule that says which files may be: whyNot is missing');
+  const files = new Map();
+  const leftOut = [];
+  for (const [k, entry] of index.files) {
+    const why = whyNot(k);
+    if (why) leftOut.push({ k, why });
+    else files.set(k, entry);
+  }
+  return { index: { packs: index.packs, files }, leftOut };
+}
+
 /**
  * What to upload. `live` is the media manifest of the bucket ({ files: { k: { h, n } } }) or null.
  * Returns the packs to download, each with the members it must give, in the order of the pack names.
  */
-export function makeMediaPlan({ index, live = null, classA = classAOf }) {
+export function makeMediaPlan({ index: whole, live = null, classA = classAOf, whyNot = () => undefined }) {
+  const { index, leftOut } = allowedIndex(whole, whyNot);
   const held = live?.files ?? {};
   const byPack = new Map();
   let missing = 0;
@@ -129,9 +146,10 @@ export function makeMediaPlan({ index, live = null, classA = classAOf }) {
     name, sha256: index.packs.get(name).sha256, bytes: index.packs.get(name).bytes,
     files: byPack.get(name).sort((a, b) => byCodeUnit(a.k, b.k)),
   }));
-  const extra = Object.keys(held).filter((k) => !index.files.has(k)).length;
+  const extra = Object.keys(held).filter((k) => !whole.files.has(k)).length;
+  const leftOutLive = leftOut.filter(({ k }) => held[k]).length;
   const perPack = new Map();
-  for (const entry of index.files.values()) perPack.set(entry.p, (perPack.get(entry.p) ?? 0) + 1);
+  for (const entry of whole.files.values()) perPack.set(entry.p, (perPack.get(entry.p) ?? 0) + 1);
   const miscounted = [...index.packs].filter(([name, pack]) => pack.files !== null && pack.files !== (perPack.get(name) ?? 0)).map(([name, pack]) => `${name}: packs.json says ${pack.files} files, the index lists ${perPack.get(name) ?? 0}`);
   // One write of the media manifest after each pack.
   const classAOps = fileOps + packs.length;
@@ -139,6 +157,7 @@ export function makeMediaPlan({ index, live = null, classA = classAOf }) {
     first: !live,
     index: { files: index.files.size, packs: index.packs.size, bytes: [...index.files.values()].reduce((sum, e) => sum + e.n, 0) },
     liveFiles: Object.keys(held).length,
+    leftOut, leftOutLive,
     missing, changed: changedFiles.length, changedFiles: changedFiles.sort(byCodeUnit), extra, miscounted,
     writes: missing,
     writeBytes,
@@ -160,6 +179,8 @@ export function mediaRefusals(plan, { maxWrites = DEFAULT_MAX_WRITES } = {}) {
   return out;
 }
 
+/** How many of the files that are left out the plan names one by one. */
+const SHOWN = 200;
 const count = (n) => n.toLocaleString('en-US');
 const megabytes = (n) => `${(n / 1048576).toFixed(2)} MB`;
 
@@ -171,6 +192,12 @@ export function formatMediaPlan(plan, { environmentName, bucket } = {}) {
   lines.push(`  to upload: ${count(plan.writes)} files, ${megabytes(plan.writeBytes)}`);
   lines.push(`  packs to download: ${count(plan.packs.length)} of ${count(plan.index.packs)}, ${megabytes(plan.downloadBytes)}${plan.packs.length ? `: ${plan.packs.slice(0, 8).map((p) => p.name).join(', ')}${plan.packs.length > 8 ? ', ...' : ''}` : ''}`);
   lines.push(`  Class A operations: ${count(plan.classA)} (about $${plan.dollars.toFixed(2)} at $${CLASS_A_DOLLARS_PER_MILLION.toFixed(2)} for a million, before the free million of the month)`);
+  if (plan.leftOut.length) {
+    lines.push(`  LEFT OUT: ${count(plan.leftOut.length)} file(s) of the index may not be uploaded:`);
+    for (const { k, why } of plan.leftOut.slice(0, SHOWN)) lines.push(`    ${k}: ${why}`);
+    if (plan.leftOut.length > SHOWN) lines.push(`    ... and ${count(plan.leftOut.length - SHOWN)} more`);
+    if (plan.leftOutLive) lines.push(`  ATTENTION: ${count(plan.leftOutLive)} of them are in the bucket already. This tool never deletes: a person must take them out of the bucket.`);
+  }
   if (plan.changed) lines.push(`  CHANGED under an old name: ${count(plan.changed)} file(s). None of them is uploaded: a changed file needs a new name.`);
   if (plan.extra) lines.push(`  note: ${count(plan.extra)} file(s) of the media manifest are no longer in the index. They stay in the bucket: this tool never deletes media.`);
   for (const m of plan.miscounted) lines.push(`  note: ${m}`);
@@ -215,18 +242,20 @@ export async function hashOf(file) {
 
 /**
  * One run against `store`. `download(pack, file)` writes a pack to `file`. Returns { published, plan, refused }.
- * With `requireComplete`, nothing is written and the run fails when a file of the index is not in the bucket.
+ * `whyNot(k)` says why a file of the index may not be uploaded, or nothing; without it the function stops.
+ * With `requireComplete`, nothing is written and the run fails when a file of the index that may be uploaded is not in the bucket.
  */
 export async function publishMedia({
-  store, index, download, environmentName = 'uat', planOnly = false, requireComplete = false, maxWrites = DEFAULT_MAX_WRITES,
+  store, index, whyNot, download, environmentName = 'uat', planOnly = false, requireComplete = false, maxWrites = DEFAULT_MAX_WRITES,
   concurrency = 32, commit = null, time = new Date().toISOString(), workDir = null, sameKeySpacingMs = SAME_KEY_SPACING_MS,
   log = console.log, now = Date.now, pause = sleep,
 }) {
+  if (typeof whyNot !== 'function') throw new Error('nothing is uploaded without the rule that says which files may be: whyNot is missing');
   const liveValue = await store.readJson(MEDIA_MANIFEST_KEY);
   if (liveValue !== null && (liveValue.v !== 1 || !liveValue.files || typeof liveValue.files !== 'object' || Array.isArray(liveValue.files))) {
     throw new Error(`${MEDIA_MANIFEST_KEY} is in the bucket and is not a manifest of version 1: look at it before publishing over it`);
   }
-  const plan = makeMediaPlan({ index, live: liveValue });
+  const plan = makeMediaPlan({ index, live: liveValue, whyNot });
   for (const line of formatMediaPlan(plan, { environmentName, bucket: store.bucket })) log(line);
 
   if (requireComplete) {
@@ -308,8 +337,8 @@ export async function publishMedia({
 
 const USAGE = 'usage: node tools/deploy/publish-media.mjs --environment <production|uat> [--index derived/media] [--plan-only] [--require-complete] [--max-writes 20000] [--concurrency 32] [--commit <sha>] [--time <ISO time>]';
 
-/** The command line. `makeStore`, `download` and `env` are replaced in tests. */
-export async function main(argv, { env = process.env, log = console.log, makeStore = null, download = null } = {}) {
+/** The command line. `makeStore`, `download`, `whyNot` and `env` are replaced in tests. */
+export async function main(argv, { env = process.env, log = console.log, makeStore = null, download = null, whyNot = null } = {}) {
   const options = parseArgs(argv, { values: ['environment', 'index', 'max-writes', 'concurrency', 'commit', 'time'], flags: ['plan-only', 'require-complete'] });
   if (!options.environment) throw Object.assign(new Error('--environment is needed'), { usage: true });
   const target = environment(options.environment);
@@ -322,7 +351,10 @@ export async function main(argv, { env = process.env, log = console.log, makeSto
       onRetry: ({ what, attempt, attempts, wait, error }) => log(`${what}: attempt ${attempt} of ${attempts} failed (${error.message}); trying again in ${wait / 1000} s`),
     }));
   const result = await publishMedia({
-    store, index, download: download ?? releaseDownloader({ log }),
+    store, index,
+    // Read here and not at the top of the file: other tools take a name from this file and need no records.
+    whyNot: whyNot ?? (await import('./lib/uploadable.ts')).readUploadRule(),
+    download: download ?? releaseDownloader({ log }),
     environmentName: target.name, planOnly: Boolean(options['plan-only']), requireComplete: Boolean(options['require-complete']),
     maxWrites: wholeNumber(options['max-writes'], 'max-writes', { fallback: DEFAULT_MAX_WRITES }),
     concurrency: wholeNumber(options.concurrency, 'concurrency', { fallback: 32, min: 1 }),

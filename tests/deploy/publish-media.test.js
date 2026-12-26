@@ -8,13 +8,16 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { USER_AGENT } from '../../tools/deploy/lib/environments.mjs';
 import { readTarIndex } from '../../tools/deploy/lib/tar.mjs';
+import * as tool from '../../tools/deploy/publish-media.mjs';
 import {
   MEDIA_INDEX, MEDIA_MANIFEST_KEY, formatMediaPlan, loadMediaIndex, main, makeMediaPlan, mediaKey, mediaRefusals, packUrl,
-  publishMedia, releaseDownloader,
+  releaseDownloader,
 } from '../../tools/deploy/publish-media.mjs';
 import { bytesOf, fakeS3, jsonOf, sha256, tarOf, testStore, writeTree } from './helpers.js';
 
 const B = 'islam-museum-uat';
+/** The files of these tests are invented, so the rule of the records is replaced by one that allows all of them. */
+const publishMedia = (options) => tool.publishMedia({ whyNot: () => undefined, ...options });
 const quiet = { log: () => {}, pause: async () => {}, sameKeySpacingMs: 0 };
 
 const MEDIA = {
@@ -427,7 +430,7 @@ test('the command line reads derived/media by default and goes to the bucket of 
   const fx = await mediaFixture(t);
   const s3 = fakeS3();
   const makeStore = (target) => testStore(s3, { bucket: target.bucket });
-  const result = await main(['--environment', 'production', '--index', fx.index, '--max-writes', '100'], { env: {}, log: () => {}, makeStore, download: fx.download });
+  const result = await main(['--environment', 'production', '--index', fx.index, '--max-writes', '100'], { env: {}, log: () => {}, makeStore, download: fx.download, whyNot: () => undefined });
   assert.equal(result.published, true);
   assert.ok(s3.objects.has('islam-museum-search/morocco/media/met/1-960.avif'));
   assert.ok(![...s3.objects.keys()].some((key) => key.startsWith('islam-museum-uat/')));
@@ -436,11 +439,47 @@ test('the command line reads derived/media by default and goes to the bucket of 
   }
 });
 
+test('a file goes to the bucket only when the records allow it: the others are left out with the reason, and nothing is deleted', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const index = await loadMediaIndex(fx.index);
+  const uploaded = () => [...s3.objects.keys()].filter((key) => key.includes('/morocco/media/')).sort();
+  const rule = (k) => (k.startsWith('met/1-') ? 'media/met-1: it carries the flag prophet-depiction' : k === 'sound/adhan.mp3' ? 'no media record names it' : undefined);
+  const lines = [];
+  const first = await publishMedia({ store: testStore(s3), index, download: fx.download, whyNot: rule, ...quiet, log: (line) => lines.push(line) });
+  assert.deepEqual(uploaded(), ['bm/7-960.webp', 'met/2-960.avif', 'models/astrolabe.glb'].map((k) => `${B}/morocco/media/${k}`));
+  assert.deepEqual(first.plan.leftOut.map((x) => x.k).sort(), ['met/1-480.avif', 'met/1-960.avif', 'sound/adhan.mp3']);
+  assert.match(lines.join('\n'), /LEFT OUT: 3 file\(s\)[\s\S]*met\/1-960\.avif: media\/met-1: it carries the flag prophet-depiction[\s\S]*sound\/adhan\.mp3: no media record names it/);
+  assert.doesNotMatch(lines.join('\n'), /ATTENTION/);
+  // The check before a deploy asks for the files that may be there, and for no other.
+  await publishMedia({ store: testStore(s3), index, download: fx.download, whyNot: rule, requireComplete: true, ...quiet });
+  // A picture that is withheld later stays in the bucket, and the plan tells a person to take it away.
+  const later = [];
+  const second = await publishMedia({ store: testStore(s3), index, download: fx.download, whyNot: () => 'withheld', ...quiet, log: (line) => later.push(line) });
+  assert.match(later.join('\n'), /ATTENTION: 3 of them are in the bucket already/);
+  assert.equal(second.plan.extra, 0);
+  assert.equal(uploaded().length, 3);
+  // Without the rule nothing is read and nothing is written.
+  s3.ops.length = 0;
+  await assert.rejects(tool.publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet }), /whyNot is missing/);
+  assert.deepEqual(s3.ops, []);
+});
+
+test('the command line asks the records of the museum: files that no record names are not uploaded', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const result = await main(['--environment', 'uat', '--index', fx.index], { env: {}, log: () => {}, makeStore: (target) => testStore(s3, { bucket: target.bucket }), download: fx.download });
+  assert.equal(result.plan.leftOut?.length, 6);
+  assert.ok(result.plan.leftOut.every((x) => x.why === 'no media record names it'));
+  assert.equal(s3.objects.size, 0);
+});
+
 // The guard of the shared bucket, on the index that this museum has in git and not only on an invented one.
 test('the plan for the media of the museum has every file of the index, all under morocco/media/, and writes nothing', async () => {
   const index = await loadMediaIndex(new URL('../../derived/media', import.meta.url).pathname);
   const s3 = fakeS3();
-  const run = await publishMedia({ store: testStore(s3), index, download: async () => assert.fail('a plan downloads nothing'), planOnly: true, ...quiet });
+  const { readUploadRule } = await import('../../tools/deploy/lib/uploadable.ts');
+  const run = await publishMedia({ store: testStore(s3), index, whyNot: readUploadRule(), download: async () => assert.fail('a plan downloads nothing'), planOnly: true, ...quiet });
   const keys = run.plan.packs.flatMap((pack) => pack.files.map((f) => mediaKey(f.k)));
   assert.equal(keys.length, index.files.size);
   assert.ok(keys.length > 0);

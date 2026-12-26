@@ -342,11 +342,16 @@ the pack from the release (4 attempts), checks its size and SHA-256, uploads the
 checked against its own SHA-256, and saves the media manifest.
 
 - **It never deletes.** A file that left the index stays in the bucket, and the plan says how many there are.
+- **It asks the records.** A file goes up only when a media record publishes it, the licence class of that record may
+  be copied, a person looked at the picture (`schema/media-review/`), and neither the picture nor a record that it
+  shows carries `prophet-depiction` or `no-depiction` ([`withheld.ts`](../../tools/media/lib/withheld.ts)). Every
+  other file of the index is left out. The plan names it with the reason, and says how many of them the bucket holds
+  already: a person must take those out.
 - **A name never means other bytes.** Browsers and the edge keep a media file for a year. When the bucket
   holds a file of the index with other bytes, the run stops before it writes anything and names the file: it needs a
   new name in the index and in its record. The check before a deploy (`--require-complete`) stops there too.
 - `--plan-only` prints the plan and changes nothing.
-- `--require-complete` writes nothing and fails when a file of the index is not in the bucket. The deploy workflows
+- `--require-complete` writes nothing and fails when a file of the index that may be uploaded is not in the bucket. The deploy workflows
   use it, so that no page goes live before its pictures.
 - **The release must be public.** The tool's message for a 404 says that GitHub gives no file of a draft release.
 
@@ -519,7 +524,7 @@ secret. It fetches `main` before the checks, because any branch may go to UAT an
 published version. It does not stop on the launch check: the test host may show a museum that is not full, and the
 run summary lists the open points (`launch.ts --list`).
 
-`media.yml` runs `npm ci` and `npm test`, then the tile tool, then the media tool, for the chosen environment.
+`media.yml` runs `npm ci`, fetches `main`, runs the checks of the records and the tests, then the tile tool, then the media tool, for the chosen environment.
 
 `cloudflare-check.yml` only reads. It checks that the 5 Cloudflare secrets are set, that the token is active and
 can read the Workers, the 2 buckets and the zone, and that the R2 keys can read 1 key of each bucket.
