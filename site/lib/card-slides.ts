@@ -35,6 +35,28 @@ export function recordSlides(says: string, most = RECORD_WORDS): string[] {
   return out;
 }
 
+/** The end of a sentence, with its citations when it has some, before a word that begins the next one. */
+const SENTENCE_END = /(?<=\p{L}{3,}[.!?]["'”’)\]]*(?:\s*\{cite:[^{}]*\})*)\s+(?=["'“‘(]*\p{Lu})/u;
+
+/**
+ * The opening of a story as the texts of its slides, by the word rule of a record. Whole paragraphs share a slide while
+ * there is room; only a paragraph that is longer than a slide is cut, at the end of a sentence. The script of the
+ * show then finds nothing to divide, and the count that the page names is the count of the show.
+ */
+export function openingSlides(intro: string, most = RECORD_WORDS): string[] {
+  const out: string[] = [];
+  let room = 0;
+  for (const para of intro.trim().split(/\n\s*\n/)) {
+    const whole = wordCount(para) <= most;
+    (whole ? [para] : para.split(SENTENCE_END)).forEach((piece, i) => {
+      const n = wordCount(piece);
+      if (n > most) throw new Error(`A sentence of the opening has ${n} words; a slide of the show holds ${most}: "${piece.slice(0, 60)}…"`);
+      if (out.length && n <= room) { out[out.length - 1] += `${i ? ' ' : '\n\n'}${piece}`; room -= n; } else { out.push(piece); room = most - n; }
+    });
+  }
+  return out;
+}
+
 /** The numbers of the notes on each slide of the sources, as [first, last]. A show without notes has the slide too. */
 export function sourceSlides(notes: number, most = SOURCES_A_SLIDE): [number, number][] {
   const n = Math.max(1, Math.ceil(notes / most));

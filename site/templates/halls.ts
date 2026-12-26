@@ -8,7 +8,8 @@ import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
 import { cards, countHead, crumbs, faces, kindLabel, link, openingFigure } from './parts.ts';
 import { listPages } from './lists.ts';
-import { CLASS_INDEX } from './record.ts';
+import { introOf } from '../lib/intros.ts';
+import { CLASS_INDEX, sourceItems } from './record.ts';
 import { chapterYears, page } from './shell.ts';
 import { guides, peopleToStartWith } from '../lib/guides.ts';
 import { AV_URL, pieces, shapes } from './av.ts';
@@ -111,8 +112,9 @@ export function hallPages(store: Store, out: Out): number {
   };
   const hall = (url: string, id: string, lede: string | Raw, body: Raw, extra: { desc?: string; scripts?: string[]; top?: Raw } = {}) => {
     const title = t(`nav.${id}`);
+    const intro = introOf(url);
     out.page(url, page(store, { url, title, hall: id, desc: extra.desc ?? textOf(lede), layout: 'p-hall', scripts: extra.scripts },
-      h`<div class="hall hall-${id}">${crumbs([])}<header class="hall-head"><div><h1>${title}</h1><p class="lede">${lede}</p>${extra.top ?? ''}</div>${head(id)}</header>${body}</div>`));
+      h`<div class="hall hall-${id}">${crumbs([])}<header class="hall-head"><div><h1>${title}</h1><p class="lede">${lede}</p>${extra.top ?? ''}</div>${head(id)}</header>${intro?.text ?? ''}${body}${intro ? intro.sources((notes) => sourceItems(store, notes)) : ''}</div>`));
     pages++;
   };
 

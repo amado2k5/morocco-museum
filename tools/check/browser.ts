@@ -130,6 +130,8 @@ function samplePages(): string[] {
   first(/^\/land\/arabic\/\d+\/$/);
   first(/^\/land\/arabic\/[a-z]+\/$/);
   // The ways of the People hall and the Library hall (decision D74).
+  first(/^\/collection\/all\/chapter\/[^/]+\/$/);
+  first(/^\/collection\/holders\/$/);
   first(/^\/people\/profession\/[^/]+\/$/);
   first(/^\/library\/sources\/language\/[^/]+\/$/);
   first(/^\/library\/sources\/century\/[^/]+\/$/);
@@ -224,11 +226,18 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     await page.waitForTimeout(400);
     await page.waitForSelector('[data-fitting]', { state: 'detached', timeout: 30_000 }).catch(() => add('script', 'the slides of the show did not come to rest in 30 s'));
   };
+  // The number of slides that the page names is the number that the show has at this size: the script divides no slide.
+  const slides = async (at: string) => {
+    if (!js || !url.endsWith('/show/')) return;
+    const [named, has] = await page.evaluate("[Number(document.querySelector('[data-show]').dataset.slides), document.querySelectorAll('[data-slide]').length]") as [number, number];
+    if (named !== has) add(at, `the page names ${named} slides and the show has ${has}`);
+  };
   // Without JavaScript four sizes are enough: the layout is the same, less the two switches.
   const sizes = js ? SIZES : SIZES.filter(([, w]) => w === 320 || w === 740 || w === 768 || w === 1920);
   for (const [label, w, hgt] of sizes) {
     await page.setViewportSize({ width: w, height: hgt });
     await settled();
+    await slides(`${w}×${hgt} (${label})`);
     for (const message of await layoutProblems(page)) add(`${w}×${hgt} (${label})${js ? '' : ', no JavaScript'}`, message);
     // On a low screen the header leaves room for the page: its heading begins in the upper half.
     const top = hgt < 480 ? await page.evaluate("document.querySelector('h1')?.getBoundingClientRect().top + scrollY") as number : 0;
@@ -241,6 +250,7 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     await page.setViewportSize({ width: w, height: hgt });
     await page.evaluate("document.documentElement.setAttribute('data-room', '')");
     await settled();
+    await slides(`${w}×${hgt}, Room mode`);
     for (const message of await layoutProblems(page)) add(`${w}×${hgt}, Room mode`, message);
     await page.evaluate("document.documentElement.removeAttribute('data-room')");
   }

@@ -18,6 +18,7 @@ import { fullName } from './lib/titles.ts';
 import { arabicIndex } from './templates/arabic.ts';
 import { azIndex, listPages } from './templates/lists.ts';
 import { hasThumb, rowsSection } from './templates/parts.ts';
+import { holderLists, objectLists } from './templates/collection.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, OWN_PAGES, recordPage } from './templates/record.ts';
 import { hallPages, placeWays } from './templates/halls.ts';
 import { doorPages } from './templates/doors.ts';
@@ -105,6 +106,8 @@ if (!only) {
   // The A–Z index of each class.
   for (const [cls, base] of Object.entries(CLASS_INDEX)) {
     if (OWN_PAGES.includes(cls)) continue;
+    if (cls === 'object') { bump('page:index', objectLists(store, out)); continue; }
+    if (cls === 'holder') { bump('page:index', holderLists(store, out)); continue; }
     const all = store.byClass.get(cls) ?? [];
     // The page of the states is about the states that ruled the country or a part of it; the others have a list of their own.
     const beside = cls === 'state' ? new Set(NEIGHBOURS.neighbours.map((x) => x[0])) : undefined;

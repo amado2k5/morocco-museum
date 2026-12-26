@@ -3,7 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
-import { cardSlideCount, sourceSlides } from '../lib/card-slides.ts';
+import { cardSlideCount, openingSlides, sourceSlides } from '../lib/card-slides.ts';
 import { careNotice, hasCare } from '../lib/care.ts';
 import { date, span } from '../lib/dates.ts';
 import { h, raw, type Raw } from '../lib/html.ts';
@@ -135,15 +135,15 @@ function lead(store: Store, story: Story): string | undefined {
 }
 
 /**
- * The number of slides of a story's show: the title, one for each part, the run of each card, what you saw (when it has
- * stops), the sources. The script can add some on a small screen, because it divides a slide that is too tall.
+ * The number of slides of a story's show: the title, the opening, one for each part, the run of each card, what you saw (when it has
+ * stops), the sources. The browser check compares it with the count of the script at every size.
  */
 export function slideCount(store: Store, story: Story): number {
   const cards = story.cards?.cards ?? [];
   const notes = new Notes();
   for (const text of [story.intro, ...story.parts.flatMap((p) => [p.text, ...p.views.map((v) => v.text), p.after]),
     ...cards.flatMap((c) => [...c.views.map((v) => v.says), c.record?.says])]) if (text) prose(text, notes, 1);
-  return 1 + story.parts.length + cards.reduce((n, c) => n + cardSlideCount(c), 0) + (sawSection(store, story, 2, (n) => `#s-${n}`) ? 1 : 0)
+  return 1 + openingSlides(story.intro).length + story.parts.length + cards.reduce((n, c) => n + cardSlideCount(c), 0) + (sawSection(store, story, 2, (n) => `#s-${n}`) ? 1 : 0)
     + sourceSlides(notes.list.length).length;
 }
 
@@ -158,7 +158,9 @@ function showPage(store: Store, story: Story, r: R): string {
   const notes = new Notes();
   const leaves = leavesFor(story);
   const stops = stopsOf(store, story);
-  const intro = prose(story.intro, notes, 1, leaves);
+  // The opening stands on slides of its own, cut by the same rule as a record (openingSlides).
+  const openings = openingSlides(story.intro);
+  const intro = openings.map((text, k) => h`<section class="slide slide-opening" id="s-open${k ? `-${k + 1}` : ''}" aria-labelledby="h-open${k ? `-${k + 1}` : ''}" data-slide><div class="slide-text"><h2 id="h-open${k ? `-${k + 1}` : ''}">${k ? t('story.show.continued', t('story.opening'), k + 1, openings.length) : t('story.opening')}</h2>${prose(text, notes, 1, leaves)}</div></section>`);
   const slides = story.parts.map((p) => {
     const at = placeOf(store, p);
     // A stop without a picture shows where it lies: its land on the tile map.
@@ -182,11 +184,11 @@ ${p.picture || map ? `<div class="slide-pic">${(p.picture ? figure(store, p.pict
 <p class="short-address"><span class="k">${t('story.address')}</span> <a href="${r.url}">${address}</a></p>
 ${writtenLine(story)}${story.cards ? cardsWritten(story.cards) : ''}<p class="end-links"><a href="${r.url}">${t('story.read')}</a> · <a href="/stories/">${t('story.more')}</a> · <a href="/about/licences/">${t('foot.licences')}</a></p>` : ''}</div></section>`;
   });
-  const body = h`<div class="show" data-show data-play="${t('story.play')}" data-pause="${t('story.pause')}" data-dark="${t('switch.theme.dark')}" data-light="${t('switch.theme.light')}">
+  const body = h`<div class="show" data-show data-slides="${slideCount(store, story)}" data-play="${t('story.play')}" data-pause="${t('story.pause')}" data-dark="${t('switch.theme.dark')}" data-light="${t('switch.theme.light')}">
 <p class="show-bar"><a class="leave" href="${r.url}">${t('story.leave')}</a> <span class="show-title">${story.title}</span> <span class="show-count" data-show-count>${t('story.teach.meta', String(slideCount(store, story)))}</span></p>
 <section class="slide slide-title" id="s-0" aria-labelledby="h-s-0" data-slide><div class="slide-text"><p class="eyebrow">${t('site.title')}</p>
-<h1 id="h-s-0">${story.title}</h1><p class="lede">${story.line}</p>${careNotice(r)}${intro}<p class="keys">${t('story.keys')}</p></div></section>
-${slides}${cards}
+<h1 id="h-s-0">${story.title}</h1><p class="lede">${story.line}</p>${careNotice(r)}<p class="keys">${t('story.keys')}</p></div></section>
+${intro}${slides}${cards}
 ${saw ? h`<section class="slide slide-saw" id="s-saw" aria-labelledby="h-saw" data-slide><div class="slide-text">${saw}</div></section>` : ''}
 ${sources}
 </div>`;

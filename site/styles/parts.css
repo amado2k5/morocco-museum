@@ -22,11 +22,14 @@
 .card .meta:first-child { display: inline; }
 .card .meta .tile { margin-inline-end: .45em; }
 .card .desc { display: block; margin-top: .25rem; font-size: var(--t--1); line-height: 1.45; }
+.objs { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); }
+.list-intro { max-width: var(--measure); margin-bottom: var(--s-5); }
 .card .when { margin: 0; font: 600 var(--t--1)/1.4 var(--sans); color: var(--heading); }
 .card .thumb { float: right; width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: 50% 20%; margin: 0 0 var(--s-2) var(--s-3); background: var(--bg-sunken); border: 1px solid var(--line); }
 .more { font: 500 var(--t--1)/1.4 var(--sans); }
 .more a { display: inline-block; padding: .4rem 0; }
 @media (min-width: 45em) { .card .thumb { width: 5.5rem; height: 5.5rem; } }
+@media (min-width: 45em) { .objs .card .thumb { float: none; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; margin: 0 0 var(--s-2); } }
 
 /* A tally: names with their numbers. */
 .tally { list-style: none; margin: 0 0 var(--s-5); padding: 0; columns: 15rem auto; column-gap: var(--s-6); }
