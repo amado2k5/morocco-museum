@@ -39,8 +39,7 @@ Counts of 26 December 2026.
 - `docs/engineering/06-hosting-and-deploy.md`, section 10, completed: the table below with the numbers of the day, the part "The
   shared allowance", the part "Delete a hidden picture", the part "What to look at".
 - `docs/engineering/for-the-founder.md`: every open question once. The list of `plan.md`, section 5, and the lines that the orders
-  00 to 24 left in `QUESTIONS.md` for the founder go into it, and the old places point to it. The lines of
-  `_for-the-founder-3.md` stand in it too.
+  00 to 24 left in `QUESTIONS.md` for the founder go into it, and the old places point to it.
 - The table has this form. Every start is: GitHub, **Actions**, the workflow, **Run workflow**, branch `main`. "Cleared" is a box
   without a tick. N is the number that the plan of the step before prints, rounded up to the next thousand:
 

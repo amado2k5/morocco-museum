@@ -20,7 +20,8 @@ publishes rules for programs may be used, within its limits and under our name, 
 name; closed files stay closed), and the rule stands in `/Volumes/LaCie/country-museums/SOURCE-RULES.md`. That is what D64
 already does, so nothing changes here. By the mailbox rule a colleague's message is notice, not your word: one "yes" in
 this chat closes the point, and the nine rivers that the ground work then fetched through Overpass replace Natural
-Earth's four in the atlas (a step of work order 14).
+Earth's four in the atlas (a step of work order 14). Until your own yes in this chat, nothing is fetched from a published API
+behind a closed path.
 
 ## A. Files that only a person with a browser can save
 
@@ -35,7 +36,13 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
    Morocco and of the Polisario Front of April 2007; the General Assembly's resolutions 2072 (XX), 2229 (XXI), 3458 A
    and B (XXX) and 34/37; Security Council resolution 690 (1991); S/2002/161; the United Nations' list of
    Non-Self-Governing Territories; the outcome of the appeal against the European Union's General Court judgment of
-   29 September 2021.
+   29 September 2021. The list of Non-Self-Governing Territories is at
+   https://www.un.org/dppa/decolonization/en/nsgt.
+
+<!-- new list: keeps the number -->
+
+16. The issue of Morocco's official gazette and the letter of 2022 that the ground work names in its answer on Ceuta and
+    Melilla. Only a browser can save them.
 
 ## B. Pictures
 
@@ -60,12 +67,30 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
     `sources-raw/`) stay in the repository. They are not edited and never imported from.
 11. One book of the Internet Archive that is only lent (`berbersislamicst0000scha`): not read, not cited.
 
+<!-- new list: keeps the number -->
+
+17. `LICENSE.md` gives the MIT licence to `scripts/` only. May it also name the museum's own code (`site/`, `tools/`,
+    `workers/`, `tests/`, `.github/`), and the data with the words of the licences page? Until your yes the file stays as
+    it is, and the licences page says only what the file says (work order 22).
+18. Launch with waiting cards, or wait? Eleven of the sixteen remaining cards of the register wait for a source of one view;
+    the list by name is in work order 18. Until your word each launch note of a waiting card is a point of the launch check.
+
 ## D. Hosting (the runbook has the exact fields; nothing here is started by an agent)
 
 12. The secrets and the AuraDB instance; a GitHub environment with you as the required reviewer.
 13. The starts, in this order: media, graph sync, site (UAT first). Making the media release public.
 14. Timers for "Neo4j keep awake" and the sync.
-15. Whether the door pull request on islam.museum gets that repository's full checks before you merge it.
+15. Whether the door pull request on islam.museum gets that repository's full checks before you merge it. It is asked on
+    the day of the door, with question 20: without your word, all checks of that repository run first (work order 26).
+
+<!-- new list: keeps the number -->
+
+19. May the museum launch before the harvest is FINAL, with what is there on that day? Until you say so, the launch waits
+    for FINAL, and no agent asks for a deploy (work order 25).
+20. On the day of the door: do you say yes to opening the pull request on islam.museum? Nothing public is opened there
+    before that yes (work order 26).
+21. The first deploy: which host first? The test host needs nothing more. Production refuses an unfinished museum by its
+    launch check.
 
 ## E. For your information (no answer needed)
 
@@ -73,3 +98,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 - `morocco/` is on the protected list of `scripts/r2-cleanup.mjs` on islam.museum's main (read on 26 December 2026).
 - The rivers file from OpenStreetMap was cut from an extract whose host closes it to robots; the atlas uses Natural
   Earth until the ground work delivers the lines through Overpass.
+- The author correction of 2018 to Hublin and others 2017 is unread: no table or figure of that paper is quoted until it
+  is read.
+- The harvest manifest labels the height tiles of the Copernicus DEM `cc-by`; the licence PDF says otherwise. The museum
+  uses its own class `copernicus-dem`; the ground work is told.
