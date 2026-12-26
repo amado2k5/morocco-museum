@@ -7,6 +7,9 @@ export type Licence = { cls: string; version?: string; name?: string; copy: bool
 // The classes that schema/licences.json marks `copy: true`; tests/licence.test.ts holds the two together.
 export const COPY: ReadonlySet<string> = new Set(['pd', 'cc0', 'cc-by', 'cc-by-sa', 'ogl', 'us-gov', 'odbl', 'official', 'open-attribution']);
 
+/** Words of a holder that forbid the copying of a document, whatever else the sentence opens. tools/library/documents.py has the same words. */
+export const FORBIDS_COPY = /forbids? (?:any |all )?(?:other )?(?:reproduction|copying)|without (?:the )?prior (?:written )?permission|not the documents?\b/;
+
 export function normaliseLicence(raw: string | undefined | null): Licence {
   const s = (raw ?? '').trim();
   const l = s.toLowerCase();
@@ -24,6 +27,8 @@ export function normaliseLicence(raw: string | undefined | null): Licence {
   // "Terms not checked", "site terms not stated": the text may be free, and the file that holds it is not known to be.
   if (/may be in copyright|read and cite|never republish|in copyright|all rights reserved|terms not (?:checked|stated)/.test(l)) return done('read-only');
   if (/link[- ]only/.test(l)) return done('link-only');
+  // Open words for one thing and a ban for the rest: "reuse of the figures under CC BY, but other reproduction is forbidden".
+  if (FORBIDS_COPY.test(l)) return done('read-only');
   // The open licence of the French state asks for the credit, as CC BY does.
   if (/licence ouverte/.test(l)) return { ...done('cc-by'), name: /licence ouverte(?:\s*(?:v|version)?\s*\d(?:\.\d)?)?/i.exec(s)![0].trim() };
   const ver = /(\d\.\d)/.exec(l)?.[1];

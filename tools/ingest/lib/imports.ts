@@ -2,9 +2,10 @@
 // tool takes which files, in which order the tools run, and what the files are for that no tool takes yet. The lists
 // data/_imports/<tool>.jsonl say which lines each tool took when it last ran. tools/ingest/lib/manifest.py writes the
 // lists of the tools in Python in the same form.
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ManifestLine } from './manifest.ts';
+import type { Ledger, ManifestLine } from './manifest.ts';
 import { DATA, ROOT } from './paths.ts';
 
 /** A step of the ingest: the commands that it runs, or the work order that brings its tool. */
@@ -18,6 +19,8 @@ export interface Imports {
   /** The step in which each tool runs that writes a list. */
   tools: Record<string, string>;
   rows: Row[];
+  /** The file or the folder of the harvest that a record stands on, by the source that it names. */
+  origins: Record<string, string>;
   /** Inputs that have no manifest line by their nature: the path, the tools that read it, the reason. */
   noManifest: [string, string[], string][];
 }
@@ -125,4 +128,37 @@ export function planOf(live: Map<string, ManifestLine>, lists: Map<string, Taken
   const starts = tools.filter((t) => t.new.length + t.changed.length + t.gone.length).map((t) => imports.order.indexOf(t.step));
   const part = (key: 'waits' | 'settled') => imports.rows.filter((r) => r[key] && counts.has(r)).map((r) => ({ path: r.path, what: r[key]!, files: counts.get(r)! })).sort((a, b) => byCode(a.path, b.path));
   return { tools, noTool: noTool.sort(byCode), waiting: part('waits'), settled: part('settled'), steps: starts.length ? imports.order.slice(Math.min(...starts)) : [] };
+}
+
+/**
+ * What the last plan saw, in git beside the lists (data/_imports/_state.json), so that a machine without the drive can
+ * say whether the lists are up to date: the hash of each manifest, and for each tool the hash of its list and how many
+ * lines were new, changed and gone.
+ */
+export interface State { v: 1; manifests: Record<string, string>; tools: Record<string, { list: string; new: number; changed: number; gone: number }> }
+export const STATE = '_state.json';
+const hash16 = (file: string): string => (existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16) : '');
+
+export function writeState(raw: string, got: Pick<Ledger, 'files'>, plan: Plan, dir: string = LISTS): State {
+  const names = [...got.files, ...(existsSync(join(raw, 'manifests', 'withdrawn.jsonl')) ? ['withdrawn.jsonl'] : [])];
+  const state: State = {
+    v: 1, manifests: Object.fromEntries(names.map((f) => [f, hash16(join(raw, 'manifests', f))])),
+    tools: Object.fromEntries(plan.tools.map((t) => [t.tool, { list: hash16(join(dir, `${t.tool}.jsonl`)), new: t.new.length, changed: t.changed.length, gone: t.gone.length }])),
+  };
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, STATE), JSON.stringify(state, null, 1) + '\n');
+  return state;
+}
+
+/** Why the lists are not up to date with the newest manifests that the last plan saw. Empty: they are. */
+export function stateProblems(dir: string = LISTS, tools: string[] = Object.keys(importsFile().tools)): string[] {
+  if (!existsSync(join(dir, STATE))) return ['nobody has compared the lists with the manifests of the harvest: run `npm run import:plan` on the machine with the drive'];
+  const state = JSON.parse(readFileSync(join(dir, STATE), 'utf8')) as State;
+  return tools.flatMap((tool) => {
+    const t = state.tools[tool];
+    if (!t) return [`the last plan did not know the tool ${tool}: run \`npm run import:plan\``];
+    if (t.list !== hash16(join(dir, `${tool}.jsonl`))) return [`the list of ${tool} is not the one that the last plan compared: run \`npm run import:plan\``];
+    const open = (['new', 'changed', 'gone'] as const).filter((k) => t[k]).map((k) => `${t[k]} ${k}`);
+    return open.length ? [`the list of ${tool} is older than the newest manifests: ${open.join(', ')}; run \`npm run import:new\``] : [];
+  });
 }

@@ -64,6 +64,7 @@ import citelib  # noqa: E402
 import manifest  # noqa: E402
 
 LIST = ROOT / 'schema' / 'documents.json'
+OPEN_CLASSES = {c for c, row in json.loads((ROOT / 'schema' / 'licences.json').read_text(encoding='utf-8'))['classes'].items() if row['copy']}
 READ_BY = {'pdf': 'pdftotext', 'web-page': 'web_text', 'wikitext': 'wiki_text', 'xml': 'xml_sections', 'geojson': 'event_text', 'table': 'figures_of'}
 MONTHS = ('January February March April May June July August September October November December').split()
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
@@ -446,6 +447,17 @@ def checked_file(path: str, raw: Path) -> tuple[Path, dict]:
     return raw / path, line
 
 
+# The words of a holder that forbid the copying of a document, whatever else the sentence opens (FORBIDS_COPY in tools/ingest/lib/licence.ts).
+FORBIDS_COPY = r'forbids? (?:any |all )?(?:other )?(?:reproduction|copying)|without (?:the )?prior (?:written )?permission|not the documents?\b'
+
+
+def class_of(line: dict) -> str | None:
+    """The licence class of a file by its manifest line: a sentence that forbids copying stands against an open class of the line."""
+    said = line.get('license') or ''
+    own = line.get('license_class') or ('cc-by' if re.match(r'CC BY \d', said) else None)
+    return 'read-only' if own in OPEN_CLASSES and re.search(FORBIDS_COPY, said.lower()) else own
+
+
 def pages_of(entry: dict, raw: Path, work: Path, taken: list[dict]) -> list[str]:
     """The page texts of one document, after every check against the list and the manifests. `taken` gets the lines that were read."""
     slug = entry['slug']
@@ -456,9 +468,13 @@ def pages_of(entry: dict, raw: Path, work: Path, taken: list[dict]) -> list[str]
     taken.append(line)
     if line['sha256'] != entry['sha256']:
         raise Fault(f'{slug}: the sha256 of {original} is not the one of the list')
-    given = line.get('license_class') or ('cc-by' if re.match(r'CC BY \d', line.get('license') or '') else None)
+    given = class_of(line)
     if given != entry['lic']:
         raise Fault(f'{slug}: the class is {entry["lic"]} in the list and {given} in the manifest')
+    if entry.get('basis', line.get('license')) != line.get('license'):
+        raise Fault(f'{slug}: "basis" is not the licence statement of the manifest line: {line.get("license")}')
+    if entry.get('licence_url') and not entry.get('xml') and entry['licence_url'] not in (line.get('license') or ''):
+        raise Fault(f'{slug}: the manifest line does not name the address {entry["licence_url"]}')
     if (line.get('timestamp_utc') or '')[:10] != entry['read']:
         raise Fault(f'{slug}: the list says that the file was fetched on {entry["read"]}, the manifest {line.get("timestamp_utc")}')
     if entry['url'] != line.get('source_url') and (entry['kind'] == 'pdf' or entry['url'] not in original.read_text(encoding='utf-8', errors='replace')):
@@ -607,7 +623,7 @@ def entry_of(path: str, raw: Path) -> dict:
              'volume': said['volume'], 'doi': said['doi'], 'licence_url': said['licence_url'], 'symbol': None, 'date': said['date'], 'kind': kind, 'xml': xml, 'lic': said['lic']}
     else:
         kind = {'.zip': 'table', '.pdf': 'pdf', '.wikitext': 'wikitext', '.geojson': 'geojson'}.get(original.suffix, 'web-page')
-        e = {'slug': '', 'label': '', 'body': '', 'symbol': None, 'date': None, 'kind': kind, 'lic': line.get('license_class')}
+        e = {'slug': '', 'label': '', 'body': '', 'symbol': None, 'date': None, 'kind': kind, 'lic': class_of(line)}
         page = original.read_text(encoding='utf-8', errors='replace')
         if 'data-page-index="1"' in page:
             e['cut'] = 'wikisource'
@@ -617,6 +633,9 @@ def entry_of(path: str, raw: Path) -> dict:
         elif path.endswith('-mjp.htm'):
             e['cut'] = 'mjp-titles'
     texts, parts = ([], None) if e['kind'] == 'table' else texts_of(e, original)
+    if e['lic'] != 'official-cite':
+        address = re.search(r'https?://[^\s)\'",;]+', line.get('license') or '')
+        e = {**e, 'basis': line.get('license'), **({'licence_url': address.group(0)} if address and 'licence_url' not in e else {})}
     return {**e, **base, 'pages': len(texts), **({'parts': parts} if parts else {})}
 
 

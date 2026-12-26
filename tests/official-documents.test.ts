@@ -6,7 +6,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { listProblems, officialRecord, pairProblems, sentenceOf, type OfficialDocument } from '../tools/ingest/lib/official-documents.ts';
+import { NO_ADDRESS, listProblems, officialRecord, pairProblems, sentenceOf, type OfficialDocument } from '../tools/ingest/lib/official-documents.ts';
 import { load } from '../site/lib/store.ts';
 import { Notes, prose } from '../site/lib/prose.ts';
 import { recordPage } from '../site/templates/record.ts';
@@ -40,6 +40,12 @@ test('the list has no fault, and each fault is found', () => {
     [{ pages: 0 }, /"pages"/], [{ file: 'documents/official/x/original.pdf' }, /in a folder with the slug/], [{ file: 'original.pdf' }, /path of the harvest/], [{ file: '../original.pdf' }, /path of the harvest/], [{ file: 'a/x.html' }, /ends as a pdf does/], [{ type: undefined }, /needs a type/], [{ slug: 'A b' }, /slug is not legal/],
   ];
   for (const [change, says] of cases) assert.match(listProblems([{ ...good, ...change }], licences).join('\n'), says, JSON.stringify(change));
+  // A document that is more than cited gives the statement of its holder; without an address the record says that there is none.
+  assert.match(listProblems([{ ...good, lic: 'read-only' }], licences).join(), /no basis/);
+  assert.match(listProblems([{ ...good, lic: 'read-only', basis: 'x', licence_url: 'the terms' }], licences).join(), /is not an address/);
+  assert.deepEqual(listProblems([{ ...good, lic: 'read-only', basis: 'x' }], licences), []);
+  assert.equal(officialRecord({ ...good, lic: 'read-only', basis: 'x' }, 'test').x!.basis, `harvest manifest: x${NO_ADDRESS}`);
+  assert.equal(officialRecord({ ...good, lic: 'pd', basis: 'x', licence_url: 'https://example.org/t' }, 'test').x!.basis, 'harvest manifest: x');
   assert.match(listProblems([good, good], licences).join('\n'), /two entries/);
 });
 

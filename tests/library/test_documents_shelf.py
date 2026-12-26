@@ -196,7 +196,7 @@ class Shelf(unittest.TestCase):
         first = self.docs.read_bytes()
         cases = [({'sha256': '0' * 64}, 'sha256'), ({'pages': 3}, '3 pages'), ({'symbol': 'S/2001/2'}, 'does not print'),
                  ({'date': '2001-05-04'}, 'does not print'), ({'file': f'{SHELF}/a-report/other.pdf'}, 'no manifest .* has a line for it'),
-                 ({'lic': 'official'}, 'the class is'), ({'read': '2026-12-25'}, 'was fetched on'), ({'url': 'https://example.org/x'}, 'the address')]
+                 ({'lic': 'official'}, 'the class is'), ({'basis': 'CC BY 4.0'}, 'is not the licence statement'), ({'licence_url': 'https://example.org/terms'}, 'does not name the address'), ({'read': '2026-12-25'}, 'was fetched on'), ({'url': 'https://example.org/x'}, 'the address')]
         for change, says in cases:
             with self.assertRaisesRegex(documents.Fault, says):
                 self.build([{**REPORT, **change}])
@@ -252,6 +252,15 @@ class Shelf(unittest.TestCase):
                     ('In 2024 there were many people. {cite:a-table SP.POP.TOTL 2024}', 'terms-missing'),
                     ('In 2023 there were 38,081,173 people. {cite:a-table SP.POP.TOTL 2023}', 'page-missing')):
                 self.assertEqual(self.check(prose)['status'], status, prose)
+
+    def test_words_that_forbid_copying_stand_against_an_open_class(self):
+        hcp = "allow reuse of the indicators under CC BY 4.0, but forbid other reproduction without prior written permission"
+        for line_, cls in (({'license': hcp, 'license_class': 'cc-by'}, 'read-only'), ({'license': hcp, 'license_class': 'official-cite'}, 'official-cite'),
+                           ({'license': 'CC BY 4.0 (World Bank)'}, 'cc-by'), ({'license': 'Public domain', 'license_class': 'pd'}, 'pd')):
+            self.assertEqual(documents.class_of(line_), cls)
+        # The tool in Python and the one in TypeScript look for the same words.
+        ts = (ROOT / 'tools/ingest/lib/licence.ts').read_text(encoding='utf-8')
+        self.assertIn(f'FORBIDS_COPY = /{documents.FORBIDS_COPY}/;', ts)
 
     def test_the_pages_of_an_article_are_its_sections(self):
         def section(head: str, words: str) -> str:
