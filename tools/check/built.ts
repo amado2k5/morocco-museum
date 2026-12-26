@@ -112,8 +112,8 @@ export function pageProblems(file: string, html: string, origin: string): string
   if (/<a\b[^>]*>\s*<\/a>/.test(html)) p.push('a link with no text');
   const noindex = /<meta name="robots" content="noindex">/.test(html);
   const canonical = /<link rel="canonical" href="([^"]*)">/.exec(html);
-  if (file === '404.html') {
-    if (!noindex) p.push('the "not found" page must carry noindex');
+  if (file === '404.html' || file === '410.html') {
+    if (!noindex) p.push('the pages for an address that is not there must carry noindex');
   } else {
     if (noindex) p.push('noindex on a page of the museum; every page is open to search engines');
     const want = `${origin}/${file.replace(/index\.html$/, '')}`;
@@ -314,7 +314,7 @@ function scan(): Found {
     if (!f.endsWith('.html')) continue;
     const html = buf.toString('utf8');
     const file = `dist/${f}`;
-    if (f !== '404.html') {
+    if (f !== '404.html' && f !== '410.html') {
       const path = '/' + f.replace(/index\.html$/, '');
       pages.push(path);
       if (isEmptyDay(path, html)) emptyDays.add(path);

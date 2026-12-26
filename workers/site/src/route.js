@@ -20,6 +20,8 @@ export const TILES_PREFIX = `${PREFIX}tiles/`;
 export const META_PREFIX = `${PREFIX}_meta/`;
 export const REDIRECTS_KEY = `${META_PREFIX}redirects.json`;
 export const NOT_FOUND_KEY = `${SITE_PREFIX}404.html`;
+/** The page for the address of a record that left the museum and has no heir. */
+export const GONE_KEY = `${SITE_PREFIX}410.html`;
 
 // ---------------------------------------------------------------------------------------------------------------
 // Paths
@@ -107,8 +109,8 @@ export function resolve(pathname) {
   if (last === '') return { type: 'object', key: `${SITE_PREFIX}${rest}index.html`, kind: 'page' };
   // One address per page: the file name is never part of it.
   if (last === 'index.html') return { type: 'redirect', location: pathname.slice(0, -'index.html'.length) };
-  // The page for an address that is not there is never an address that is there.
-  if (rest === '404.html') return MISSING;
+  // The pages for an address that is not there, or no longer there, are never addresses that are there.
+  if (rest === '404.html' || rest === '410.html') return MISSING;
   // A last segment with no dot may be a page asked for without its slash. Whether it is one is the bucket's to say.
   if (!last.includes('.')) return { type: 'folder', key: `${SITE_PREFIX}${rest}/index.html`, location: `${pathname}/` };
   return { type: 'object', key: `${SITE_PREFIX}${rest}`, kind: kindOf(rest) };
@@ -271,6 +273,26 @@ export function redirectStatus(map, pathname) {
   const other = pathname.endsWith('/') ? pathname.slice(0, -1) : `${pathname}/`;
   const from = map.has(pathname) ? pathname : other;
   return map.temporary?.has(from) ? 302 : 301;
+}
+
+/**
+ * The addresses of the same table that are gone for good: {"v":1,"map":{…},"gone":["/old/path/"]}. A record that left
+ * and has no heir is answered with status 410, not with 404. A table without the list has none.
+ */
+export function parseGone(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return new Set();
+  }
+  return new Set(Array.isArray(data?.gone) ? data.gone.filter((path) => safeSegments(path)) : []);
+}
+
+/** True for an address that is gone for good, with its final slash or without it. */
+export function isGone(gone, pathname) {
+  if (!gone || typeof pathname !== 'string') return false;
+  return gone.has(pathname) || gone.has(pathname.endsWith('/') ? pathname.slice(0, -1) : `${pathname}/`);
 }
 
 // ---------------------------------------------------------------------------------------------------------------

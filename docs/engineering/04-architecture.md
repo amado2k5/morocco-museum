@@ -170,7 +170,7 @@ Egypt's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`
 - Prose cites with `{cite:<source-slug> p.<n>}`. The generator turns the marker into a numbered note with a link to
   the scanned page where the scan is open.
 - **A citation is never typed from memory.** `tools/cite/verify.py` looks up each marker in the full-text index
-  (`index/books.sqlite`, and the Egypt index for the 154 books that are relevant to Morocco) and confirms that the
+  (the book index that `bookIndex` of `schema/imports.json` names, and the Egypt index for the 154 books that are relevant to Morocco) and confirms that the
   page exists and holds the words the sentence relies on. The result is committed beside the text
   (`<slug>.cites.json`); CI checks that every marker has a verified entry. The page number is the leaf of the scan.
 - **For a book that has both, the Apple Vision volume is searched**, never the Internet Archive text layer of an

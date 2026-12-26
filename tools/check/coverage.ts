@@ -15,11 +15,10 @@ import { pathToFileURL } from 'node:url';
 import { accountFloor, COVERAGE_FILE, coverageOf, coverageText, under, type ChapterGap, type Coverage, type Measure, type TextGap, type WrittenGaps } from '../../site/lib/coverage.ts';
 import { load } from '../../site/lib/store.ts';
 import { gapsText } from '../ingest/lib/gaps.ts';
+import { liveLines } from '../ingest/lib/manifest.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const FILE = 'schema/gaps.json';
-/** The harvests, one line for each file; `source` is the name of a harvest. */
-const MANIFEST = 'manifests/harvest_manifest.jsonl';
 /** A row names this many places, or more, where the writer looked for more. */
 export const SEARCHED = 3;
 /** The reason has this many words, or more: fewer say that there is no more, and not why. */
@@ -53,10 +52,10 @@ function whyFaults(row: { reason?: unknown; searched?: unknown }, known: (place:
   return out;
 }
 
-/** What a row may name as searched: the records of the class source, and the harvests that the manifests list. */
-export function searchable(sources: Iterable<string>, manifest: string): (place: string) => boolean {
+/** What a row may name as searched: the records of the class source, and the harvests with a live line in the manifests (decision D75). */
+export function searchable(sources: Iterable<string>, harvests: Iterable<unknown>): (place: string) => boolean {
   const names = new Set(sources);
-  for (const m of manifest.matchAll(/^\{"source": ?"([^"]+)"/gm)) names.add(m[1]!);
+  for (const x of harvests) if (typeof x === 'string' && x) names.add(x);
   return (place) => names.has(place);
 }
 
@@ -132,7 +131,7 @@ export const coverageCheck: Check = {
     coverageCheck.note = `${coverage.texts.length} texts measured`;
     const file = join(ROOT, 'derived', COVERAGE_FILE);
     return [...measureProblems(existsSync(file) ? readFileSync(file, 'utf8') : undefined, coverage), ...coverageProblems(coverage, JSON.parse(readFileSync(join(ROOT, FILE), 'utf8')) as WrittenGaps, store.chapters,
-      searchable((store.byClass.get('source') ?? []).map((r) => r.id), readFileSync(join(ROOT, MANIFEST), 'utf8')))];
+      searchable((store.byClass.get('source') ?? []).map((r) => r.id), [...liveLines([''], ROOT).values()].map((l) => l.source)))];
   },
 };
 

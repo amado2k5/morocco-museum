@@ -25,21 +25,34 @@ def pages(layer: int, ocr: int) -> str:
     return json.dumps(out)
 
 
+def lines(raw: Path, paths: list[str]) -> None:
+    """The live lines of a small harvest."""
+    (raw / 'manifests').mkdir(exist_ok=True)
+    (raw / 'manifests' / 'harvest_manifest.jsonl').write_text(''.join(
+        json.dumps({'source': 'archive-org', 'local_path': p, 'sha256': 'ab' * 32, 'file_size_bytes': 1}) + '\n' for p in paths), encoding='utf-8')
+
+
 class Files(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
-        self.old = oq.ARCHIVE
-        oq.ARCHIVE = Path(self.tmp.name)
+        self.old = oq.RAW
+        oq.RAW = Path(self.tmp.name)
 
     def tearDown(self):
-        oq.ARCHIVE = self.old
+        oq.RAW = self.old
         self.tmp.cleanup()
 
-    def folder(self, ident: str, names: list[str]) -> None:
-        d = oq.ARCHIVE / ident
-        d.mkdir()
+    def folder(self, ident: str, names: list[str], without_line: tuple[str, ...] = ()) -> None:
+        d = oq.RAW / oq.ITEMS / ident
+        d.mkdir(parents=True)
         for n in names:
             (d / n).write_bytes(b'')
+        # The side file of a Mac has no line, as on the drive.
+        lines(oq.RAW, [f'{oq.ITEMS}/{ident}/{n}' for n in names if not n.startswith('._') and n not in without_line])
+
+    def test_a_pdf_without_a_live_line_is_not_read(self):
+        self.folder('item', ['item.pdf', 'arriving.pdf'], without_line=('arriving.pdf',))
+        self.assertEqual([p.name for p in oq.pdfs_of('item', False)[0]], ['item.pdf'])
 
     def test_derived_pdfs_are_left_out(self):
         self.folder('item', ['item.pdf', 'item_bw.pdf', 'item_text.pdf', '_meta.json', '._item.pdf'])
@@ -145,17 +158,17 @@ class Arguments(unittest.TestCase):
             (root / 'data' / 'source' / 'library-00.jsonl').write_text(
                 json.dumps({'id': 'source/a-book-1900', 'x': {'ia': ['vol1item', 'vol2item']}}) + '\n'
                 + json.dumps({'id': 'source/no-scan', 'x': {}}) + '\n')
-            (root / 'archive' / 'loose-item').mkdir(parents=True)
+            lines(root, [f'{oq.ITEMS}/loose-item/loose-item.pdf'])
             (root / 'list.txt').write_text('# a comment\na-book-1900\n\nloose-item\n')
-            old = oq.ROOT, oq.ARCHIVE
-            oq.ROOT, oq.ARCHIVE = root, root / 'archive'
+            old = oq.ROOT, oq.RAW
+            oq.ROOT, oq.RAW = root, root
             try:
                 self.assertEqual(oq.identifiers(['a-book-1900']), [('a-book-1900', 'vol1item'), ('a-book-1900', 'vol2item')])
                 self.assertEqual(oq.identifiers(['loose-item', 'not-there', 'no-scan']), [('loose-item', 'loose-item')])
                 self.assertEqual(oq.identifiers([f'@{root / "list.txt"}', 'a-book-1900']),
                                  [('a-book-1900', 'vol1item'), ('a-book-1900', 'vol2item'), ('loose-item', 'loose-item')])
             finally:
-                oq.ROOT, oq.ARCHIVE = old
+                oq.ROOT, oq.RAW = old
 
 
 if __name__ == '__main__':

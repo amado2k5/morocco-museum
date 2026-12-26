@@ -16,7 +16,7 @@ const cov = (texts: TextRow[], accounts = 0): Pick<Coverage, 'texts' | 'chapters
   texts, chapters: Object.fromEntries(chapters.map((c) => [c.id, { records: 9, pages: 9, below: 0, accounts, im: 0, pictures: 0, words: 0, citations: 0 }])),
 });
 const why = { reason: 'The open books of the library name it twice, and no inventory describes it.', searched: ['source/gallica', 'archive-org', 'https://fr.wikisource.org/wiki/Fez'] };
-const known = searchable(['source/gallica', 'source/a-book'], '{"source": "archive-org", "source_id": "x"}\n{"source": "met"}\n');
+const known = searchable(['source/gallica', 'source/a-book'], ['archive-org', 'met', undefined]);
 const said = (c: Parameters<typeof coverageProblems>[0], gaps: WrittenGaps) => coverageProblems(c, gaps, chapters, known).map((p) => p.message);
 
 test('a text is measured without its notes, and each citation and each source counts', () => {

@@ -15,7 +15,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { RAW, ROOT, WORK } from '../ingest/lib/paths.ts';
+import { rawFile } from '../ingest/lib/manifest.ts';
+import { ROOT, WORK } from '../ingest/lib/paths.ts';
 import { ENCODE, FORMAT } from './lib/format.ts';
 import { fileKey, widthsFor } from './lib/widths.ts';
 
@@ -72,7 +73,7 @@ function probe(file: string): { dur: number; w?: number; h?: number } {
 }
 
 async function make(p: Piece): Promise<void> {
-  const input = join(RAW, p.from);
+  const input = rawFile(p.from);
   if (!existsSync(input)) throw new Error(`${p.slug}: no file ${input}`);
   const key = `${p.kind}/${p.slug}.${p.kind === 'film' ? 'mp4' : 'm4a'}`;
   const file = join(OUT, key), part = join(OUT, `${p.kind}/.${p.slug}.part.${p.kind === 'film' ? 'mp4' : 'm4a'}`);

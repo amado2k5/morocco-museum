@@ -88,5 +88,5 @@ for body in ['<html>', json.dumps({'osm3s': base, 'elements': unit, 'remark': 't
   for (const [i, says] of [/not JSON/, /broke the query off: timed out/, /time of its data/, /no relation/, /^None$/].entries()) assert.match(lines[i]!, says);
   const work = workWith({ osm3s: OSM3S, elements: ELEMENTS }), again = python(work, 'tools/ingest/osm_admin_fetch.py');
   assert.notEqual(again.status, 0);
-  assert.match(again.stderr, /is there\. Use --again/);
+  assert.match(again.stderr, /is there\. Use --fetch --again/);
 });

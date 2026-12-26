@@ -5,12 +5,11 @@
 // The harvest searched the Met for the words of the country and of its places. A search finds more than it looks for,
 // so a tie decides which record is kept (`objectTie` in lib/ties.ts): the place, the state, the maker, the title of a
 // picture, or the culture where the Met names no place. A picture becomes a media record only with its line in the manifest.
-import { join } from 'node:path';
 import { allRecords } from '../lib/jsonl.ts';
-import { manifestFor, type ManifestLine } from '../lib/manifest.ts';
-import { RAW } from '../lib/paths.ts';
+import { writeImports } from '../lib/imports.ts';
+import { liveLines, type ManifestLine } from '../lib/manifest.ts';
 import { parseDateText } from '../lib/object-date.ts';
-import { loadJsonFolder } from '../lib/rawcache.ts';
+import { loadJsonFiles } from '../lib/rawcache.ts';
 import { objectOut, objectTie, TieNames, type ObjectTie } from '../lib/ties.ts';
 import { nameHead, ObjectRun, plain, type ObjIn } from './lib.ts';
 
@@ -193,8 +192,11 @@ const slim = (d: any): Met => {
 
 function main(): void {
   const list = process.argv.includes('--list');
-  const { items, unreadable } = loadJsonFolder<Met>('met', join(RAW, 'met-open-access', 'metadata'), slim, 3);
-  const manifest = manifestFor(['met-open-access/']);
+  // The records and their pictures, by their live lines (decision D75).
+  const manifest = liveLines(['met-open-access/metadata/', 'met-open-access/images/']);
+  const records = new Map([...manifest].filter(([p]) => /\/metadata\/\d+\.json$/.test(p)).map(([p, l]) => [p, l.sha256!]));
+  if (!records.size) throw new Error('the manifests have no live line for a record of the Met: set MUSEUM_RAW. Nothing was written.');
+  const { items, unreadable } = loadJsonFiles<Met>('met', records, slim, 3);
   const run = new ObjectRun({
     key: 'met', source: 'source/met-open-access', holder: 'holder/the-metropolitan-museum-of-art', by: 'ingest/objects-met',
     creditName: 'The Metropolitan Museum of Art, New York', ids: 'label',
@@ -214,6 +216,8 @@ function main(): void {
   }
   if (unreadable.length) console.log(`met: ${unreadable.length} files could not be read`);
   const stats = run.finish();
+  // Every record was read and decided, with its picture; a record without a tie was taken and left out.
+  writeImports('met', manifest.values());
   console.log(`met: ties by rule ${Object.entries(letters).map(([k, n]) => `${k} ${n}`).join(', ')}, no tie ${stats.skipped['no tie'] ?? 0}`);
 }
 
