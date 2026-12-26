@@ -6,6 +6,10 @@
 //   schema/must.json                the due items, each with its list and the property that ties it
 //   schema/gaps.json                a line in "left" for every other item, with the reason
 //
+// A row that a person wrote in schema/gaps.json stays: it takes no tied item off the list and brings none in. The tool writes nothing and stops
+// when an item of schema/must.json would leave it with no record and no row, and it names the item. An item that leaves with a
+// row is printed. An item that the content-safety rules take out is counted and not named.
+//
 //   MUSEUM_RAW=<harvest> node tools/ingest/must.ts   the first time, to make the copies
 //   node tools/ingest/must.ts [--open]               after an ingest; --open prints the due items without a record
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -15,7 +19,7 @@ import { residueOf } from '../check/residue.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { stopsByWords } from './lib/blocked-ties.ts';
 import { gapsFile } from './lib/gaps.ts';
-import { gapsText, itemsOf, LISTS, mustFile, mustText, openItems, OWN_REASONS, verdictOf, type Item, type Must } from './lib/must.ts';
+import { gapsText, itemsOf, lostItems, LISTS, mustFile, mustText, openItems, OWN_REASONS, sortItems, verdictOf, type Item, type Must } from './lib/must.ts';
 import { rawFile } from './lib/manifest.ts';
 import { ROOT, WORK } from './lib/paths.ts';
 import { blockedIds, classify, wdEntities, type WdEntity } from './lib/wd.ts';
@@ -43,25 +47,48 @@ for (const e of wdEntities()) if (items.has(e.q)) entities.set(e.q, e);
 
 const due: Must['due'] = [], left: string[][] = [];
 const counts: Record<string, number> = {};
-const bump = (k: string) => { counts[k] = (counts[k] ?? 0) + 1; };
+const bump = (k: string, n = 1) => { counts[k] = (counts[k] ?? 0) + n; };
 const gaps = gapsFile();
 // A person who is tied to an organisation of the hard block, or whom a reader left out: counted, and named nowhere, also not in a row by hand.
-const before = [...mustFile().due, ...gaps.left].filter((r) => blocked.has(r[0]!)).length;
-if (before) console.log(`rows that the hard block takes out of schema/must.json and schema/gaps.json: ${before}`);
+const old = mustFile().due;
+const taken = [...old, ...gaps.left].filter((r) => blocked.has(r[0]!)).length;
+if (taken) console.log(`rows that the hard block takes out of schema/must.json and schema/gaps.json: ${taken}`);
 const byHand = gaps.left.filter((r) => !OWN_REASONS.includes(r[2]!) && !blocked.has(r[0]!));
-const handled = new Set([...gaps.subjects, ...byHand].map((r) => r[0]!));
+const handled = new Set(byHand.map((r) => r[0]!));
+const subjects = new Map(gaps.subjects.map((r) => [r[0]!, r[2]!]));
+const has = (q: string): string | undefined => recordOf(q) ?? subjects.get(q);
+const open: (Item & { list: string })[] = [], hidden = new Set<string>(blocked);
 for (const x of items.values()) {
   const e = entities.get(x.id);
   // The words of the entity pass the content-safety patterns first. A hit is counted and named nowhere.
-  if (e ? stopsByWords(e, [x.en]) : findBlocked(x.en ?? '').length) { bump('left out: content safety'); continue; }
+  if (e ? stopsByWords(e, [x.en]) : findBlocked(x.en ?? '').length) { hidden.add(x.id); bump('left out: content safety'); continue; }
   if (blocked.has(x.id)) { bump('left out: the hard block (tied to a listed organisation, or left out by a reader)'); continue; }
-  if (handled.has(x.id)) { bump('has a line by hand in schema/gaps.json'); continue; }
-  const name = e?.en ?? x.en ?? e?.ar ?? x.id;
-  const v = recordOf(x.id) ? { due: 'record' } : verdictOf(e, x.list, recordOf, e ? classify(e) : null);
-  if ('due' in v) { due.push([x.id, name, x.list, v.due]); bump(v.due === 'record' ? 'due: has its record' : 'due: no record yet'); }
-  // The lists hold names of other countries' histories. The check `residue` reads schema/, and asks for a mark with a reason.
-  else { left.push([x.id, name, v.why, ...(residueOf('schema/gaps.json', name).length ? [MARK] : [])]); bump(`not due: ${v.why}`); }
+  open.push(x);
 }
+const nameOf = (x: Item): string => { const e = entities.get(x.id); return e?.en ?? x.en ?? e?.ar ?? x.id; };
+const sorted = sortItems(open, new Set(old.map((r) => r[0]!)), handled, (x) => { const e = entities.get(x.id); return has(x.id) ? { due: 'record' } : verdictOf(e, x.list, has, e ? classify(e) : null); });
+for (const [x, tie] of sorted.due) {
+  due.push([x.id, nameOf(x), x.list, tie]);
+  bump(tie === 'record' ? 'due: has its record' : handled.has(x.id) ? 'due: no record yet, and a line by hand in schema/gaps.json' : 'due: no record yet');
+}
+for (const [x, why] of sorted.left) {
+  // The lists hold names of other countries' histories. The check `residue` reads schema/, and asks for a mark with a reason.
+  const name = nameOf(x);
+  left.push([x.id, name, why, ...(residueOf('schema/gaps.json', name).length ? [MARK] : [])]);
+  bump(`not due: ${why}`);
+}
+const other = open.length - due.length - left.length - sorted.settled.length;
+if (other) bump('not due: no tie, and a line by hand in schema/gaps.json', other);
+for (const [x, tie] of sorted.settled) console.log(`not added: ${x.id} ${nameOf(x)} has a tie (${tie}), and a line by hand in schema/gaps.json says why there is no record`);
+const seen = old.filter((r) => !hidden.has(r[0]!));
+const lost = lostItems(seen, due, [...byHand, ...left], has);
+if (lost.length) {
+  console.error(`${lost.length} items of schema/must.json would leave it with no record and no row in schema/gaps.json. Nothing was written. Each needs one of the two:`);
+  for (const r of lost) console.error(`  ${r[0]}\t${r[1]}\t${r[2]}`);
+  process.exit(1);
+}
+const isDue = new Set(due.map((r) => r[0]!));
+for (const r of seen) if (!isDue.has(r[0]!)) console.log(`no longer due, with a row in schema/gaps.json: ${r[0]} ${r[1]}`);
 const number = (r: string[]) => Number(r[0]!.slice(1));
 due.sort((a, b) => LISTS.indexOf(a[2]!) - LISTS.indexOf(b[2]!) || number(a) - number(b));
 left.sort((a, b) => number(a) - number(b));
@@ -70,4 +97,4 @@ writeFileSync(join(ROOT, 'schema', 'must.json'), mustText(must));
 writeFileSync(join(ROOT, 'schema', 'gaps.json'), gapsText({ ...gaps, left: [...byHand, ...left] }));
 console.log(`${rows} rows of ${LISTS.length} lists, ${items.size} items`);
 for (const [k, n] of Object.entries(counts).sort()) console.log(`  ${k}: ${n}`);
-if (process.argv.includes('--open')) for (const r of openItems(must, recordOf)) console.log(`  ${r[0]}\t${r[1]}\t${r[2]}\t${r[3]}`);
+if (process.argv.includes('--open')) for (const r of openItems(must, has)) console.log(`  ${r[0]}\t${r[1]}\t${r[2]}\t${r[3]}`);

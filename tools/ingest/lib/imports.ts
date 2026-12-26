@@ -9,14 +9,10 @@ import type { Ledger, ManifestLine } from './manifest.ts';
 import { DATA, ROOT } from './paths.ts';
 
 /** A step of the ingest: the commands that it runs, or the work order that brings its tool. */
-export interface Step {
-  run: string[];
-  waits?: string;
-  /** Commands that `import:new` does not run, each with the reason. The run stops before the first of them. */
-  held?: Record<string, string>;
-}
+export interface Step { run: string[]; waits?: string }
 /** The files under a path: the tool that takes them, or why none does. The longest path that fits a file counts. */
 export interface Row { path: string; tool?: string; waits?: string; settled?: string }
+export interface RecordLink { path?: string; settled?: string; says?: [file: string, sentence: string][] }
 export interface Imports {
   bookIndex: string;
   order: string[];
@@ -26,6 +22,8 @@ export interface Imports {
   rows: Row[];
   /** The file or the folder of the harvest that a record stands on, by the source that it names. */
   origins: Record<string, string>;
+  /** A record that names no file: the path that it describes or why it has none, and where the repository states the licence when no line does. */
+  records?: Record<string, RecordLink>;
   /** Inputs that have no manifest line by their nature: the path, the tools that read it, the reason. */
   noManifest: [string, string[], string][];
 }
@@ -141,17 +139,31 @@ export function planOf(live: Map<string, ManifestLine>, lists: Map<string, Taken
 /**
  * What the last plan saw, in git beside the lists (data/_imports/_state.json), so that a machine without the drive can
  * say whether the lists are up to date: the hash of each manifest, and for each tool the hash of its list and how many
- * lines were new, changed and gone.
+ * lines were new, changed and gone; and for each record that describes a path, what the lines under it say of the licence.
  */
-export interface State { v: 1; manifests: Record<string, string>; tools: Record<string, { list: string; new: number; changed: number; gone: number }> }
+export interface State { v: 1; manifests: Record<string, string>; tools: Record<string, { list: string; new: number; changed: number; gone: number }>; links?: Record<string, Link> }
+/** The live lines under the path of a record (`records`): how many, and each licence sentence with the class of its lines. */
+export interface Link { path: string; lines: number; says: { l: string; c: string }[] }
 export const STATE = '_state.json';
 const hash16 = (file: string): string => (existsSync(file) ? createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 16) : '');
 
-export function writeState(raw: string, got: Pick<Ledger, 'files'>, plan: Plan, dir: string = LISTS): State {
+export function linksOf(live: Map<string, ManifestLine>, records: Imports['records'] = importsFile().records): Record<string, Link> {
+  const out: Record<string, Link> = {};
+  for (const [id, { path }] of Object.entries(records ?? {})) {
+    if (!path) continue;
+    const lines = [...live.values()].filter((l) => (path.endsWith('/') ? l.local_path.startsWith(path) : l.local_path === path)).map(takenOf);
+    const says = new Map(lines.map((t) => [`${t.l}\n${t.c}`, { l: t.l, c: t.c }]));
+    if (lines.length) out[id] = { path, lines: lines.length, says: [...says].sort(([a], [b]) => byCode(a, b)).map(([, s]) => s) };
+  }
+  return out;
+}
+
+export function writeState(raw: string, got: Pick<Ledger, 'files' | 'live'>, plan: Plan, dir: string = LISTS): State {
   const names = [...got.files, ...(existsSync(join(raw, 'manifests', 'withdrawn.jsonl')) ? ['withdrawn.jsonl'] : [])];
   const state: State = {
     v: 1, manifests: Object.fromEntries(names.map((f) => [f, hash16(join(raw, 'manifests', f))])),
     tools: Object.fromEntries(plan.tools.map((t) => [t.tool, { list: hash16(join(dir, `${t.tool}.jsonl`)), new: t.new.length, changed: t.changed.length, gone: t.gone.length }])),
+    links: linksOf(got.live),
   };
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, STATE), JSON.stringify(state, null, 1) + '\n');
@@ -170,3 +182,6 @@ export function stateProblems(dir: string = LISTS, tools: string[] = Object.keys
     return open.length ? [`the list of ${tool} is older than the newest manifests: ${open.join(', ')}; run \`npm run import:new\``] : [];
   });
 }
+
+/** What the last plan saw of the lines under the paths of `records`. */
+export const linksIn = (dir: string = LISTS): Record<string, Link> => (existsSync(join(dir, STATE)) ? (JSON.parse(readFileSync(join(dir, STATE), 'utf8')) as State).links ?? {} : {});
