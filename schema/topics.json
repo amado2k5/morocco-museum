@@ -1,0 +1,10 @@
+{
+  "about": "The subjects of the museum. A topic has a record only when it stands here: Wikidata has a thousand entities that could be called subjects, and a type alone makes no record. Each row of `topics` has the slug, the Wikidata id, the label of the record, the kind (schema/kinds.json) and the one line that the page shows. The line is written by the museum, and its source is source/morocco-museum. The Wikidata tool (tools/ingest/wikidata.ts) reads the id back: the label of the stored Wikidata must be the label of the row, or schema/record-fixes.json (`labels`) says why it is another. A sixth field, where there is one, names a kind of place: the places of that kind are the examples of the subject. An entity that the stored copy does not hold has no row: the khettara and the zawiya, as subjects, wait for that reason.",
+  "topics": [
+    ["tifinagh", "Q208503", "Tifinagh", "script", "Script in which the Amazigh languages are written."],
+    ["tamazight", "Q25448", "Tamazight", "language", "The Amazigh languages of Morocco and of North Africa."],
+    ["mellah", "Q1331767", "Mellah", "subject", "Jewish quarter of a Moroccan town.", "mellah"],
+    ["maliki-law", "Q48221", "Maliki law", "law", "One of the four schools of Sunni law."],
+    ["makhzen", "Q1684735", "Makhzen", "term", "The sultan's government, in the usage of Moroccan history."]
+  ]
+}

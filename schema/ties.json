@@ -1,6 +1,9 @@
 {
-  "about": "What a person who came from another country, or who ruled Morocco from one, has to do with Morocco, in one line. The page prints it as the fact \"In Morocco\". `offices`: every holder of the office whose years touch the span gets the line. `books`: from a page that was read; `says` holds the words of the page. `im`: from islam.museum's own record; `says` holds the words that stand in it, and the ingest stops when they do not.",
+  "about": "What a person who came from another country, or who ruled Morocco from one, has to do with Morocco, in one line. The page prints it as the fact \"In Morocco\". `offices`: every holder of the office whose years touch the span gets the line. `books`: from a page that was read; `says` holds the words of the page. `im`: from islam.museum's own record; `says` holds the words that stand in it, and the ingest stops when they do not. `entities`: a thing whose tie is certain and stands in no statement that a rule reads: the Wikidata id, the label of the stored Wikidata, and the clause; the words come from the description of the entity. The rules for every other record are in tools/ingest/lib/wd-slice.ts (`tieOfEvent`, `tieOfGroup`, `tieOfWork`) and in docs/engineering/05-ingest.md; the check `ties` holds that each record has its place or its clause.",
   "offices": [],
   "books": [],
-  "im": []
+  "im": [],
+  "entities": [
+    ["Q932968", "Berber Dahir", "A decree of the French protectorate in Morocco."]
+  ]
 }

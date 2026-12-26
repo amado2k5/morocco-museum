@@ -1,7 +1,15 @@
 {
   "about": "Repairs of single records, each with its evidence. A fault that many records share is repaired by a rule in the ingest tools and is not listed here. 'leftOut' names a statement of the stored Wikidata that no tool reads: the Wikidata id, the label, the property (or 'desc' for the English description), the value as the stored file has it, the evidence. 'labels' gives a record another label than its source has: the Wikidata id, the label of the source, the label of the record, the reason; a row that gives the label of the source again keeps it, where a rule of the ingest would take another one; the label of the source stays among the names, and the id does not change, unless 'former' takes the old one away: then the id comes from the new label. A fifth value is the Arabic label. 'words' gives a value of a statement other words than the label of its entity, where that entity has no record: the Wikidata id, the label of the source, the words, the reason. 'descs' gives a record another description than its source has: the Wikidata id, the label, the description of the source, the description of the record, the evidence. 'dates' gives an entity of Wikidata a date that it lacks, or that 'leftOut' took away, from a page of a book: 'says' has the words of the book. 'rels' gives it a relation in the same way: the predicate, the target (a Wikidata id or a record) and the label of the target. 'names' gives a thing a name that the stored file does not have, from a page of a book or from another language of Wikidata: the owner of a tomb that the source knows by its number. 'notes' adds to a date of a record of islam.museum the year that another book gives. 'texts' changes words of the English label or summary of islam.museum: the id there, or * for every record, the words there, the words here, the reason. The change is made in this museum only. 'wikidataOf' gives a record of islam.museum the Wikidata id that it lacks: the id at islam.museum, its label, the Wikidata id, the label there, the evidence that the two are one. No second record is made, and what the entity says and the record lacks is added with Wikidata as its source. 'onePerson' says that a record of islam.museum and the entity of its Wikidata id are one person, though their years of life contradict: the id there, the Wikidata id, the label, the evidence. 'pleiadesOf' gives a monument of Wikidata its id in Pleiades: the Wikidata id, the label, the Pleiades id, the title there, the evidence. 'tifinagh' keeps a Tifinagh form of the source that does not read the Arabic or the French name of the place, because it is a true other name of it: the Wikidata id, the label, the form, the evidence; a form without a row must agree with the name (tools/ingest/lib/unit-rules.ts). 'arabic' keeps the Arabic name of a place that is no unit of the census, where a unit with another label has the same one: the Wikidata id, the label, the Arabic name, the reason. 'former' lists the ids that a join took away, and the id that each leads to: the tool that writes that record gives it the former id as an alias. Every label is read back from the stored files, and a row that finds nothing stops the run (tools/ingest/lib/fixes.ts). No row changes a record of islam.museum (decision D73).",
-  "leftOut": [],
+  "leftOut": [
+    ["Q766437", "Rif War", "P580", "+1911-06-08", "The description of the same entity says 1921–1926. The study for the United States Army that the library holds begins the war with the Spanish advance of 1921 (p. 77)."],
+    ["Q766437", "Rif War", "P582", "+1927-07-08", "The description of the same entity says 1921–1926. The study for the United States Army that the library holds ends the war with the surrender of 1926 (p. 78)."],
+    ["Q689837", "Spanish Sahara", "P576", "+1976-02-06", "The page of the United Nations that the museum holds says that Spain administered the territory until 1976 and gives no day. The day of this statement has no second source on the shelf."],
+    ["Q932968", "Berber Dahir", "P577", "+1930-03-16", "The description of the same entity says 16 May 1930, and its first date does too."]
+  ],
   "labels": [
+    ["Q25448", "Berber", "Tamazight", "The museum does not use the word Berber in its own voice (docs/editorial/frames.md, section 6). Tamazight is one of the English names of the entity in the source."],
+    ["Q48221", "Malikism", "Maliki law", "The record is the school of law. The source has \"Maliki\" among its names, and the title of its English article is \"Maliki school\"."],
+    ["Q932968", "Berber Dahir", "Dahir of 16 May 1930", "The museum names the dahir by its day and does not use the word Berber in its own voice (docs/editorial/frames.md, section 6). The day is in the statements and in the description of the source. The common name stays among the names."],
     ["Q582861", "Marinid dynasty", "Marinid Sultanate", "The record is the state, and not the family that ruled it: the stored Wikidata types the entity as a historical country, with a first and a last year and a capital, and \"Marinid Sultanate\" is one of its English names there."],
     ["Q1004716", "Ras Kebdana", "Ras Kebdana", "The census says Ras-El-Ma. Ras Kebdana is the name by which the source and the title of its English article know the town; the French name of the census stands on the page. A defensible other name (fresh review of Set 4)."],
     ["Q12244518", "Roches Noires", "Roches Noires", "The census writes the Arabic name in Latin letters (Asoukhour Assawda). Roches Noires is the French name with the same meaning, black rocks, and the source has it in English and in French. A defensible other name (fresh review of Set 4)."],
@@ -12,9 +20,22 @@
     ["Q3491585", "Khemis Dades", "Khemis Dades", "The census says Souk Lakhmis Dades. The label is the name without the word Souk (market). A defensible other name (fresh review of Set 4)."],
     ["Q3332175", "Mechouar", "Mechouar", "The census says Méchouar de Casablanca. The label is the first word of that name, and the page names the prefecture. A defensible other name (fresh review of Set 4)."]
   ],
-  "words": [],
+  "words": [
+    ["Q45315", "Berbers", "Amazigh people", "The museum does not use the word Berber in its own voice (docs/editorial/frames.md, section 6)."]
+  ],
   "descs": [],
-  "dates": [],
+  "dates": [
+    {"wikidata": "Q766437", "label": "Rif War", "start": {"y": 1921, "p": "year"}, "end": {"y": 1926, "p": "year"},
+     "src": {"id": "source/us-army-area-handbook-series", "loc": "pp. 77–78"}, "says": "When in 1921 the Spanish army sent an expeditionary force of nearly 20,000 men into the eastern Rif (p. 77); In 1926 he surrendered to the French (p. 78)"},
+    {"wikidata": "Q689837", "label": "Spanish Sahara", "end": {"y": 1976, "p": "year"},
+     "src": {"id": "source/minurso-background", "loc": "p.1", "url": "https://minurso.unmissions.org/en/background", "at": "2026-12-26"}, "says": "administered as a colony of Spain until 1976"}
+  ],
+  "care": [
+    ["Q766437", "Rif War", "violence, famine", "The account tells of killings, of gas bombs, and of the famine of the last year of the war (docs/editorial/frames.md, frame 4)."]
+  ],
+  "eventIn": [
+    ["Q766437", "Rif War", "Q275491", "Rif", "land/rif", "The source gives the region of the Rif as the place of the war. The museum has the Rif as a land."]
+  ],
   "rels": [],
   "names": [],
   "notes": [],
