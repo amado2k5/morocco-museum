@@ -6,16 +6,35 @@ import { frameRatio } from './atlas-frame.ts';
 import type { Out } from './out.ts';
 import type { Store } from './store.ts';
 
+/** The line of the head that asks early for the file of a typeface. `crossorigin` is needed even for our own files. */
+const FONTS = JSON.parse(readFileSync(join(ROOT, 'site', 'fonts', 'text', 'fonts.json'), 'utf8')) as { family: string; weight: string; style: string; subset: string; file: string }[];
+function preload(family: string, subset: string): string {
+  const font = FONTS.find((f) => f.family === family && f.style === 'normal' && f.subset === subset && f.weight.startsWith('400'));
+  if (!font) throw new Error(`site/fonts/text/fonts.json has no ${subset} file of ${family}`);
+  return `<link rel="preload" href="/assets/fonts/text/${font.file}" as="font" type="font/woff2" crossorigin>`;
+}
 /**
  * The two typefaces that every page uses above the fold, asked for in the head: they arrive with the style sheet, so the
- * words stand in their final form from the first paint and do not jump. `crossorigin` is needed even for our own files.
+ * words stand in their final form from the first paint and do not jump.
  */
-export const FIRST_FONTS = ['Source Sans 3', 'Source Serif 4'].map((family) => {
-  const font = (JSON.parse(readFileSync(join(ROOT, 'site', 'fonts', 'text', 'fonts.json'), 'utf8')) as { family: string; weight: string; style: string; subset: string; file: string }[])
-    .find((f) => f.family === family && f.style === 'normal' && f.subset === 'latin' && f.weight.startsWith('400'));
-  if (!font) throw new Error(`site/fonts/text/fonts.json has no Latin file of ${family}`);
-  return `<link rel="preload" href="/assets/fonts/text/${font.file}" as="font" type="font/woff2" crossorigin>`;
-}).join('\n');
+export const FIRST_FONTS = [preload('Source Sans 3', 'latin'), preload('Source Serif 4', 'latin')].join('\n');
+const ARABIC_FONT = preload('Noto Naskh Arabic', 'arabic');
+const TIFINAGH_FONT = preload('Noto Sans Tifinagh', 'tifinagh');
+/**
+ * The typefaces of the head of one page: the two Latin ones, and the Arabic or the Tifinagh one where the title block of the
+ * page (the first <header> of its <main>) holds a word in that script. A page without such a word loads no file for it.
+ */
+export function firstFonts(body: string): string {
+  const at = body.indexOf('<header');
+  const head = at < 0 ? '' : body.slice(at, body.indexOf('</header>', at));
+  return [FIRST_FONTS, /\slang="(?:ar|ary|fa|ota)"/.test(head) ? ARABIC_FONT : '', /\slang="(?:zgh|ber|shi|rif|tzm)"/.test(head) ? TIFINAGH_FONT : ''].filter(Boolean).join('\n');
+}
+/** The colour of the browser's own bar: the background of the page in each theme, read from the tokens (site/styles/tokens.css). */
+export const THEME_COLOURS = (() => {
+  const css = readFileSync(join(ROOT, 'site', 'styles', 'tokens.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const bg = (block: RegExp): string => { const c = block.exec(css)?.[1]; if (!c) throw new Error('site/styles/tokens.css has no --bg for a theme'); return c; };
+  return { light: bg(/:root \{[^}]*?--bg: (#[0-9a-f]{6});/), dark: bg(/data-theme="dark"\] \{[^}]*?--bg: (#[0-9a-f]{6});/) };
+})();
 
 const SITE = join(ROOT, 'site');
 // The order of the style files in the one stylesheet.

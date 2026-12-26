@@ -18,4 +18,13 @@
     if (q === '0') { sessionStorage.removeItem('room'); localStorage.removeItem('room'); }
     if (sessionStorage.getItem('room') === '1' || localStorage.getItem('room') === '1') root.setAttribute('data-room', '');
   } catch (e) { /* Storage can be blocked; the page then follows the device. */ }
+  // The bar of the browser takes the colour of the theme that the visitor chose, now and when the switch changes it.
+  var bars = Array.prototype.slice.call(document.querySelectorAll('meta[name="theme-color"]'));
+  var own = bars.map(function (m) { return m.getAttribute('content'); });
+  var paint = function () {
+    var chosen = root.getAttribute('data-theme');
+    bars.forEach(function (m, i) { m.setAttribute('content', own[chosen === 'dark' ? 1 : chosen === 'light' ? 0 : i]); });
+  };
+  paint();
+  if (window.MutationObserver) new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 })();

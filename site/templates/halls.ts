@@ -1,6 +1,6 @@
 // The seven halls and the search page. The home page is in home.ts.
 import { claim, claims, counts } from '../lib/claims.ts';
-import { h, num, raw, textOf, type Raw } from '../lib/html.ts';
+import { h, join, num, raw, textOf, type Raw } from '../lib/html.ts';
 import { holdings, keepersLine, keepersWords } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
@@ -29,7 +29,8 @@ export function chapterList(store: Store): Raw {
 
 function classWay(store: Store, cls: string, text: string | Raw): Way {
   const c = store.schema.classes[cls];
-  return [CLASS_INDEX[cls], h`${cap(c.plural)} (${claim(store, `n:${cls}`)})`, text];
+  // A class without a record shows its name alone: a nought says nothing, and the list says in a sentence that it is empty.
+  return [CLASS_INDEX[cls], store.byClass.get(cls)?.length ? h`${cap(c.plural)} (${claim(store, `n:${cls}`)})` : cap(c.plural), text];
 }
 
 const isProvince = (p: R) => p.kind === 'province' || p.kind === 'prefecture';
@@ -76,7 +77,7 @@ export function regionList(store: Store): Raw {
       const c = inProv.get(String(g.x?.prov ?? '')) ?? { communes: 0, places: 0 };
       const ar = g.names?.find((x) => x.lang === 'ar')?.t;
       const land = store.lands.find((l) => l.id === g.land);
-      return h`<li class="card"${land ? h` data-q="${land.quarter}"` : ''}><a href="${g.url}">${g.label}</a>${ar ? h` <bdi lang="ar" dir="rtl">${ar}</bdi>` : ''}<span class="meta">${land ? h`<span class="tile"></span>${land.short} · ` : ''}${counts('land.unit.meta', c.communes, c.places)}</span></li>`;
+      return h`<li class="card"${land ? h` data-q="${land.quarter}"` : ''}><a href="${g.url}">${g.label}</a>${ar ? h` <bdi lang="ar" dir="rtl">${ar}</bdi>` : ''}<span class="meta">${land ? h`<span class="tile"></span>${land.short} · ` : ''}${join([c.communes ? counts(c.communes === 1 ? 'land.unit.commune' : 'land.unit.communes', c.communes) : '', c.places ? counts(c.places === 1 ? 'land.unit.place' : 'land.unit.places', c.places) : ''], ', ')}</span></li>`;
     })}</ul></li>`;
   })}</ol>`;
 }
@@ -226,7 +227,7 @@ ${stories.length ? h`<section class="teach" aria-labelledby="h-teach"><h2 id="h-
   const guideList = guides(store);
   out.page('/search/subjects/', page(store, { url: '/search/subjects/', title: t('guide.title'), hall: 'search', desc: t('guide.lede'), layout: 'p-list' },
     h`<div class="list-page">${crumbs([['/search/', t('search.title')]])}<header class="list-head"><h1>${t('guide.title')}</h1><p class="lede">${t('guide.lede')}</p></header>
-<div class="guides">${guideList.map((g) => h`<section aria-labelledby="g-${g.slug}"><h2 id="g-${g.slug}">${g.title}</h2><ul class="plain">${g.links.map((l) => h`<li><a href="${l.url}">${l.label}</a>${l.hint ? h` <span class="meta">${l.hint}</span>` : ''}</li>`)}</ul></section>`)}</div></div>`));
+${guideList.length ? h`<div class="guides">${guideList.map((g) => h`<section aria-labelledby="g-${g.slug}"><h2 id="g-${g.slug}">${g.title}</h2><ul class="plain">${g.links.map((l) => h`<li><a href="${l.url}">${l.label}</a>${l.hint ? h` <span class="meta">${l.hint}</span>` : ''}</li>`)}</ul></section>`)}</div>` : h`<p class="list-none">${t('guide.none')}</p>`}</div>`));
   pages++;
   // Search. The script fills the results; without it the page says so and points to the A–Z indexes.
   // A screen reader hears the short line `find-status` when an answer comes ("23 results for …"), and not the list:

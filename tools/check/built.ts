@@ -56,6 +56,11 @@ export function withoutLangElements(html: string): string {
   return out + html.slice(at);
 }
 
+/** The first path of the builder's machine or of the harvest in a text that is published, with the words after it. An address of the web is none. */
+export function machinePath(text: string): string | undefined {
+  return /(?<![\w.%~-])\/(?:Volumes|private|Users)\/[^\s"'<&)]*|\bscripts\/countries\/[^\s"'<&)]*|\b(?:sources-raw|manifests)\/[^\s"'<&)]*|\bharvest_manifest\b[^\s"'<&)]*|\b_selection\.jsonl\b/.exec(text)?.[0];
+}
+
 export function pageProblems(file: string, html: string, origin: string): string[] {
   const p: string[] = [];
   if (!html.startsWith('<!doctype html>')) p.push('the page does not start with <!doctype html>');
@@ -311,6 +316,10 @@ function scan(): Found {
     if (/\.(?:html|json|txt|xml|js|css)$/.test(f) && buf.includes('verify-at-launch')) {
       found.html.push({ file: `dist/${f}`, message: 'a note for the launch check ("verify-at-launch") is in a built file; a written text loses its notes in splitFront (site/lib/prose.ts)' });
     }
+    if (/\.(?:html|json|jsonl|txt|xml|js|css|vtt|webmanifest)$/.test(f) && !f.startsWith('_meta/')) {
+      const path = machinePath(buf.toString('utf8'));
+      if (path) found.shell.push({ file: `dist/${f}`, message: `a path of the builder's machine or of the harvest is in a published file: "${path}"; say in words where the thing came from` });
+    }
     if (!f.endsWith('.html')) continue;
     const html = buf.toString('utf8');
     const file = `dist/${f}`;
@@ -402,7 +411,7 @@ export const linksCheck: Check = { name: 'links', about: 'every link inside the 
 export const emptyCheck: Check = { name: 'empty', about: 'no built page holds an empty landmark or list: a nav without a link, a list without an item', run: () => scan().empty };
 export const imagesCheck: Check = { name: 'images', about: 'no picture of a prophet or a Companion is shown; human remains stand behind their notice', run: () => scan().images };
 export const weightCheck: Check = { name: 'weight', about: 'pages, the stylesheet and the scripts are inside their budgets', run: () => scan().weight };
-export const shellCheck: Check = { name: 'shell', about: 'the header and the footer are the same on every page', run: () => scan().shell };
+export const shellCheck: Check = { name: 'shell', about: 'the header and the footer are the same on every page, and no published file names a path of the machine or of the harvest', run: () => scan().shell };
 export const sitemapsCheck: Check = { name: 'sitemaps', about: 'every page is in one sitemap and open to every crawler; a day of the calendar without a record is a page in no sitemap', run: () => scan().sitemaps };
 export const manifestCheck: Check = { name: 'manifest', about: 'the manifest names every built file with its size and hash', run: () => scan().manifest };
 export const BUILT: Check[] = [htmlCheck, linksCheck, emptyCheck, imagesCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck];

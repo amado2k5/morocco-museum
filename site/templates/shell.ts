@@ -1,6 +1,6 @@
 // The parts that every page shares: the head, the header, the line "where and when" and the footer.
 // Nothing here may change between builds of the same schema: no date, no count, no version.
-import { FIRST_FONTS } from '../lib/assets.ts';
+import { firstFonts, THEME_COLOURS } from '../lib/assets.ts';
 import { h, isolate, raw, type Raw } from '../lib/html.ts';
 import { span } from '../lib/dates.ts';
 import { dataTermsLine } from '../lib/licence.ts';
@@ -145,6 +145,8 @@ function footer(store: Store): Raw {
   return footerCache;
 }
 
+const THEME_META = `<meta name="theme-color" media="(prefers-color-scheme: light)" content="${THEME_COLOURS.light}">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="${THEME_COLOURS.dark}">`;
 /** A whole page. `body` is the content of <main>. */
 export function page(store: Store, o: PageOpts, body: Raw): string {
   const site = store.site;
@@ -167,12 +169,15 @@ export function page(store: Store, o: PageOpts, body: Raw): string {
 <meta name="description" content="${desc}">
 ${o.index === false ? raw('<meta name="robots" content="noindex">') : h`<link rel="canonical" href="${canonical}">`}
 <meta name="color-scheme" content="light dark">
-${raw(FIRST_FONTS)}
+${raw(THEME_META)}
+${raw(firstFonts(body.s))}
 <link rel="stylesheet" href="/assets/site.css">${model ? h`
 ${AV_HEAD}` : ''}
 <script src="/assets/theme.js"></script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="search" type="application/opensearchdescription+xml" title="${t('site.title')}" href="/opensearch.xml">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
 <meta property="og:site_name" content="${t('site.title')}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${name}">

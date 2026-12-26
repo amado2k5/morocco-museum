@@ -153,7 +153,7 @@ export function avPages(store: Store, out: Out): number {
   for (const m of all) { piecePage(store, out, m); captionFiles(out, m); }
   const films = all.filter((m) => m.kind === 'film'), sounds = all.filter((m) => m.kind === 'sound');
   const kind = (key: string, list: Raw[]) => list.length ? h`<section aria-labelledby="h-${key}">${countHead(2, t(`av.${key}`), list.length, `h-${key}`)}<p>${t(`av.${key}.lede`)}</p><ul class="cards av-cards">${list}</ul></section>` : '';
-  // The vessels have no year; each stands with the chapter that its record names.
+  // The scanned objects have no year; each stands with the chapter that its record names.
   const byChapter = store.chapters.map((c) => ({ c, n: models.filter((r) => r.chapter === c.id).length })).filter((o) => o.n);
   const undated = models.length - byChapter.reduce((n, o) => n + o.n, 0);
   const years = h`<ol class="av-years">${byChapter.map((o) => h`<li><span class="at">${chapterYears(o.c)}</span> <span><a href="#h-shapes">${t(o.n === 1 ? 'av.year.shape' : 'av.year.shapes', num(o.n))}</a> <span class="meta">${o.c.label}</span></span></li>`)}${
