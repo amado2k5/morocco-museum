@@ -244,12 +244,13 @@ test('when Commons names no author and the licence asks for a credit, the line n
 });
 
 test('"No restrictions" is the statement of a holder, with a class of its own; it is not the public domain', () => {
-  assert.deepEqual(commonsLicence({ license: 'No restrictions' }), { cls: 'no-known-restrictions', copy: true, name: 'No known copyright restrictions' });
+  const lic = commonsLicence({ license: 'No restrictions' });
+  assert.deepEqual([lic.cls, lic.copy, lic.name], ['no-known-restrictions', false, 'No known copyright restrictions']);
+  assert.match(lic.why!, /a person decides/);
   const made = commonsMediaRecord({ ...side, license: 'No restrictions', license_url: 'https://www.flickr.com/commons/usage/', artist: 'Cornell University Library' }, picture);
-  assert.ok('rec' in made);
-  assert.equal(made.rec.lic, 'no-known-restrictions');
-  assert.equal(made.rec.credit, 'Cornell University Library, no known copyright restrictions, via Wikimedia Commons');
-  assert.deepEqual(made.rec.facts!.find((f) => f.k === 'licence'), { k: 'licence', v: 'No known copyright restrictions', s: 0 });
+  // No tool copies it: the holder knows of no right, and does not say that there is none.
+  assert.ok('why' in made && /a person decides/.test(made.why));
+  assert.equal(creditLine({ artist: 'Cornell University Library', license: 'No restrictions' }), 'Cornell University Library, no known copyright restrictions, via Wikimedia Commons');
 });
 
 test('a file that is public domain on the ground of the law of Morocco alone is not copied', () => {

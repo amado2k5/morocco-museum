@@ -154,7 +154,7 @@ const LONG_DEAD = /^Author died more than (?:[7-9]\d|\d{3,}) years ago\b/i;
 
 export function commonsLicence(s: Sidecar, elsewhere?: string): CommonsLicence {
   const name = plain(s.license);
-  if (NO_KNOWN.test(name)) return { cls: 'no-known-restrictions', copy: true, name: 'No known copyright restrictions' };
+  if (NO_KNOWN.test(name)) return { cls: 'no-known-restrictions', copy: false, name: 'No known copyright restrictions', why: 'the holder knows of no copyright and does not say that there is none ("no known copyright restrictions"): a person decides on each file' };
   const lic = normaliseLicence(s.license);
   if (!lic.copy) return { cls: lic.cls, copy: false, name, why: `the licence "${name}" does not allow copying` };
   if ((lic.cls === 'cc-by' || lic.cls === 'cc-by-sa') && !lic.version && !lic.name) {
