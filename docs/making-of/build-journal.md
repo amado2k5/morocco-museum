@@ -412,3 +412,9 @@ is a row on the page of its town or its state, and an account lifts it again wit
 
 **What the lists of the harvest are worth.** Of the 4,987 items of the seven lists "must not miss", 922 have no tie in the source at all: the lists
 were made by links between pages, and Aristotle and Paris stand in them.
+
+**What a second reader found and 46 checks had not.** 24 battles named Morocco and called the other side "one more party". Every word was
+true, and the page took a side. The names were missing in the stored copy, and nobody had asked what a missing name says on contested ground. Now such
+a page names both sides or none, and a check holds it. Four battles lacked the standing note because they lay north of the parallel: a battle
+takes the flag from its war now. And one name in a list belonged to a person whom the hard block excludes: the words of the entry were clean, the
+membership was not. The block reads the statements too.

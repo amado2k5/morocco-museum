@@ -205,7 +205,7 @@ source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub"
 **What `wikidata.ts` does (rule set 2, D72).** Events, groups, works and topics.
 
 - A type that the table does not hold is read through the types above it (`kindAbove`, four steps).
-- Written: 150 events, 12 groups, 2 works, 5 topics, and three states with their rulers (13 persons more).
+- Written: 151 events, 12 groups, 2 works, 5 topics, and three states with their rulers (13 persons more).
 - Left out, by the count of the run: 965 works with no author and no subject among the records; 312 events with no place and no
   state; 298 government bodies; 216 elections; 201 football clubs; 174 universities; 108 military operations; 81 groups with no place;
   65 parties; 34 musical groups; 30 institutes; 24 sports clubs; 21 conquests; 18 accidents; 15 protests; 12 raids; 12 cabinets; 9
@@ -215,14 +215,38 @@ source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub"
 
 **Read after the first run (26 December 2026).** Every record of the four classes was read: 150 events, 12 groups, 2 works, 5 topics.
 Put right after the read: a region named beside its own province; a date with a doubt in the line; "the" before a state; words of the
-source that the museum does not use (`schema/record-fixes.json`, `words`). Known: 87 events name a party that has no name in the stored
-copy. The types earthquake (Q7944) and Sufi order (Q816321) have no entity there, so their labels could not be read back. The source
+source that the museum does not use (`schema/record-fixes.json`, `words`). The types earthquake (Q7944) and Sufi order (Q816321) have
+no entity in the stored copy: their labels were read at Wikidata on 26 December 2026 and stand in `words`. The source
 calls some conquests "Battle of …"; the label stays that of the source.
+
+**The rules after a second reader (26 December 2026).** The reader compared all 150 events with their entities. The rules are in
+`tools/ingest/lib/event-rules.ts`, each with a test (`tests/event-rules.test.ts`).
+
+- *Both sides or none.* An event of the matter of Western Sahara, by its flag or by the war that it is a part of, names both sides or no
+  party. The check `territory` holds it. The sides of the war come from the page of the United Nations (`parties` in `record-fixes.json`).
+  The Sahrawi Arab Democratic Republic is a party in the words of the source, never a state record, and each battle that names it links to
+  `group/polisario-front`. `event/battle-of-smara` (1979) names no party: the copy has no name of one of them (Q2862977).
+- *The war gives its flag to its parts.* `event/western-sahara-war` has a record, and a battle in Akka, Tan-Tan or Zag has the standing note.
+- *A part lies in the years of its whole.* Two ties went: El Biutz (1916) and the Rif War, Oujda (1248) and the wars that the source begins in 1250.
+- *Dates.* A date of a part of the event (P518), or a span that the point in time lies outside, does not stand for the event. A day that the
+  description contradicts is left out. No mark of doubt (P1480) is lost: "about", or the word of the source in the note. The last rule
+  reaches the rulers too, and two of them have an "about" now.
+- *Places.* An event with no place of the museum says where it took place, and the state of today where the source gives one. Three have no
+  named place in the copy (Getares, Guadalmesi, the dahir of 1930), and five wars name none. Jerez, Miliana and Djidioua have no state in it.
+- *Ceuta.* Its six events name the town and no state, and have not the flag `spanish-city`: the statutes, the constitution and the two
+  declarations are on the drive and not on the documents shelf of this branch. When `spanish_city` in `schema/frames.json` has its three
+  sources, the next run sets the flag (`spanish_places`).
+- *Care.* An earthquake with dead in the source (P1120), a famine, an epidemic and a massacre have the notice by their kind.
+- *Names from islam.museum.* A party or a place that the copy does not name has the name of its record there, with that source. 46 events
+  still count parties with no name. The most frequent are Q17030701 (14 events), Q217196 (9) and Q70802 (8): a row in `words` names each one everywhere.
+- *The hard block reaches further than words.* `wikidata-compact.ts` writes `$MUSEUM_WORK/wd/blocked.json`: the entities that the block drops,
+  and those that a statement ties to one of them (member, allegiance, branch, party, employer, founder, leader) or whose words in another
+  language match. `leave_out` in `record-fixes.json` adds the ids of a reader. No record, list or row names them. A new copy is needed once.
 
 **Below the floor after the run:** 46 events, 11 groups, 5 topics and 10 places. They are rows until an account, a picture or a link lifts them.
 
 **What `must.ts` does (D72).** It copies the seven lists of `index/must-not-miss/` into `$MUSEUM_WORK/must/` once (with `MUSEUM_RAW` on the
-harvest), and then needs no drive. 5,638 rows, 4,987 items: 371 have a record, 3,366 are due and have none, 1,249 have no tie and a reason in
+harvest), and then needs no drive. 5,638 rows, 4,987 items: 372 have a record, 3,370 are due and have none, 1,244 have no tie and a reason in
 `schema/gaps.json`. Run it after each ingest of `wikidata.ts`, and `coverage.ts` after it. `--open` prints the due items.
 
 **What `objects/met.ts` does (rule set 1, D71).** The Metropolitan Museum of Art, Open Access, CC0. The code of the tie
