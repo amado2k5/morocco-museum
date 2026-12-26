@@ -37,6 +37,17 @@ if (switches) {
   switches.hidden = false;
 }
 
+// The search forms of every page. Their fields have no name, so a form alone sends no words: the words go behind the "#" of the
+// address of the search page, which a browser sends to no server. The search page answers its own form itself.
+addEventListener('submit', (ev) => {
+  const form = ev.target;
+  if (ev.defaultPrevented || !form.matches('form.find')) return;
+  const q = form.querySelector('input').value.trim();
+  if (!q) return;
+  ev.preventDefault();
+  location.href = `/search/#${new URLSearchParams({ q, ...(form.dataset.in ? { in: form.dataset.in } : {}) })}`;
+});
+
 // A picture of human remains is not fetched before the visitor opens its notice. The page holds a link to the
 // picture; when the notice opens, the picture takes the place of the link. Without this script the link stays.
 for (const veil of document.querySelectorAll('.veil details')) {

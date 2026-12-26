@@ -3,7 +3,7 @@
 // entry module that exports anything else (a number, a text). Everything that a test needs to import is here.
 // See docs/engineering/09-graph-service.md.
 import { ENDPOINTS, health } from './handlers.js';
-import { GraphUnavailable, SAYS, connect } from './neo4j.js';
+import { GraphUnavailable, SAYS, assertOwn, connect } from './neo4j.js';
 import { BadRequest, NotFound } from './params.js';
 import { PREFIX, cacheKey, cors, endpointOf } from './route.js';
 import { HEARTBEAT, REVISION, STAMP } from './statements.js';
@@ -45,9 +45,30 @@ function cacheSeconds(env) {
 // ---------- the synced revision, kept in memory for a minute ----------
 
 let memo = { at: 0, key: '', graph: null };
-/** For tests: forget the revision. */
+/** Forget the revision: the database is not this museum's, or a test begins. */
 export function forgetRevision() {
   memo = { at: 0, key: '', graph: null };
+}
+
+const memoKey = (env) => `${env.MUSEUM ?? ''}|${env.ENVIRONMENT ?? ''}|${env.NEO4J_DATABASE ?? ''}`;
+
+/**
+ * Asks the database what it stands for, and keeps the answer. While a sync changes the rows, a part of them is old and
+ * a part is new, so there is nothing to stand on. That, and the stamp of another museum, are answers and not a pause:
+ * the older value is forgotten, so nothing covers them.
+ */
+async function readGraph(env, deps) {
+  const [row] = await connect(env, deps.fetch).run(REVISION, {});
+  try {
+    assertOwn(row, env);
+    if (row?.loading) throw new GraphUnavailable(SAYS.loading);
+  } catch (e) {
+    forgetRevision();
+    throw e;
+  }
+  if (!row?.rev) throw new GraphUnavailable('The graph database is empty: no sync has run yet.');
+  memo = { at: deps.now(), key: memoKey(env), graph: { rev: String(row.rev), commit: row.commit ?? null, at: row.at ?? null } };
+  return memo.graph;
 }
 
 /**
@@ -57,12 +78,10 @@ export function forgetRevision() {
  */
 async function graphOf(env, deps) {
   const now = deps.now();
-  const key = `${env.MUSEUM ?? ''}|${env.ENVIRONMENT ?? ''}|${env.NEO4J_DATABASE ?? ''}`;
+  const key = memoKey(env);
   if (memo.graph && memo.key === key && now - memo.at < REVISION_MS) return memo.graph;
   try {
-    const [row] = await connect(env, deps.fetch).run(REVISION, {});
-    if (!row?.rev) throw new GraphUnavailable('The graph database is empty: no sync has run yet.');
-    memo = { at: now, key, graph: { rev: String(row.rev), commit: row.commit ?? null, at: row.at ?? null } };
+    return await readGraph(env, deps);
   } catch (e) {
     if (!(memo.graph && memo.key === key)) throw e;
     memo = { ...memo, at: now };
@@ -134,29 +153,40 @@ export async function handleRequest(request, env, ctx, deps = {}) {
     const endpoint = ENDPOINTS[name];
     const query = endpoint.parse(Object.fromEntries(url.searchParams));
 
-    // 2. An answer to the same question about the same revision may be in the cache.
-    const graph = await graphOf(env, d);
-    const key = new Request(cacheKey(env.MUSEUM ?? 'museum', env.ENVIRONMENT ?? 'production', graph.rev, name, query));
-    if (d.cache) {
-      const hit = await d.cache.match(key);
-      if (hit) {
-        const headers = new Headers(hit.headers);
-        for (const [k, v] of Object.entries({ ...access.headers, vary: 'Origin', 'cache-control': browser, 'x-graph-cache': 'hit' })) headers.set(k, v);
-        return finish(new Response(hit.body, { status: 200, headers }));
+    // A sync that ends between the two readings of the revision gives the question a second try, on the new graph.
+    for (let tries = 0; tries < 2; tries++) {
+      // 2. An answer to the same question about the same revision may be in the cache.
+      const graph = await graphOf(env, d);
+      const key = new Request(cacheKey(env.MUSEUM ?? 'museum', env.ENVIRONMENT ?? 'production', graph.rev, name, query));
+      if (d.cache) {
+        const hit = await d.cache.match(key);
+        if (hit) {
+          const headers = new Headers(hit.headers);
+          for (const [k, v] of Object.entries({ ...access.headers, vary: 'Origin', 'cache-control': browser, 'x-graph-cache': 'hit' })) headers.set(k, v);
+          return finish(new Response(hit.body, { status: 200, headers }));
+        }
       }
-    }
-    if (await limited(request, env)) return tooMany();
+      if (tries === 0 && await limited(request, env)) return tooMany();
 
-    // 3. Ask the database, with constant statements.
-    const body = { endpoint: name, query, graph, ...(await endpoint.run(query, { db: connect(env, d.fetch) })), licence: LICENCE };
-    const text = JSON.stringify(body);
-    // The stored copy carries no origin, and it may stay for a day: its key holds the revision.
-    if (d.cache && seconds) {
-      const stored = new Response(text, { status: 200, headers: storedHeaders({ 'cache-control': `public, max-age=${EDGE_SECONDS}` }) });
-      const put = Promise.resolve(d.cache.put(key, stored)).catch(() => {});
-      if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+      // 3. Ask the database, with constant statements. "Not found" is an answer too, and waits for step 4.
+      let answer = null;
+      let missing = null;
+      try { answer = await endpoint.run(query, { db: connect(env, d.fetch) }); } catch (e) { if (!(e instanceof NotFound)) throw e; missing = e; }
+
+      // 4. The revision may have been in memory. It is read again: the answer counts only when no sync touched the rows.
+      const now = await readGraph(env, d);
+      if (now.rev !== graph.rev) continue;
+      if (missing) throw missing;
+      const text = JSON.stringify({ endpoint: name, query, graph: now, ...answer, licence: LICENCE });
+      // The stored copy carries no origin, and it may stay for a day: its key holds the revision.
+      if (d.cache && seconds) {
+        const stored = new Response(text, { status: 200, headers: storedHeaders({ 'cache-control': `public, max-age=${EDGE_SECONDS}` }) });
+        const put = Promise.resolve(d.cache.put(key, stored)).catch(() => {});
+        if (ctx?.waitUntil) ctx.waitUntil(put); else await put;
+      }
+      return finish(new Response(text, { status: 200, headers: baseHeaders({ ...access.headers, 'cache-control': browser, 'x-graph-cache': 'miss' }) }));
     }
-    return finish(new Response(text, { status: 200, headers: baseHeaders({ ...access.headers, 'cache-control': browser, 'x-graph-cache': 'miss' }) }));
+    throw new GraphUnavailable(SAYS.loading);
   } catch (e) {
     return failure(e, access.headers);
   }
@@ -175,7 +205,7 @@ export async function heartbeat(env, deps = {}) {
   try {
     const db = connect(env, deps.fetch ?? ((url, init) => fetch(url, init)));
     const [meta] = await db.run(STAMP, {});
-    if (meta?.found === true && (!env.MUSEUM || meta.stamp !== env.MUSEUM)) throw new GraphUnavailable(SAYS.otherStamp);
+    assertOwn(meta, env);
     const at = new Date((deps.now ?? Date.now)()).toISOString();
     const [row] = await db.run(HEARTBEAT, { at });
     return { ok: true, at: row?.at ?? null };

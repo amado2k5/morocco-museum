@@ -108,6 +108,11 @@ jobs:
       - name: Run the tests
         run: npm test
 
+      # islam.museum cleans the same buckets. Its script must spare the folder of this museum, or the files would be deleted
+      # some weeks later. When its list cannot be read, the run stops. It needs no secret.
+      - name: Check that the cleanup of islam.museum spares the folder of the museum
+        run: node tools/deploy/protected-folder.mjs
+
       # Two files, so it comes first: a release that is still a draft stops the run here, within a minute.
       - name: Upload the land under the atlas (or print the plan)
         env:
@@ -116,9 +121,10 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           ENVIRONMENT: ${{ inputs.environment }}
           PLAN_ONLY: ${{ inputs.plan_only }}
+          MAX_WRITES: ${{ inputs.max_writes }}
         run: |
           set -euo pipefail
-          args=(--environment "$ENVIRONMENT" --list derived/tiles/tiles.json)
+          args=(--environment "$ENVIRONMENT" --list derived/tiles/tiles.json --max-writes "$MAX_WRITES")
           args+=(--commit "$GITHUB_SHA" --time "$(date -u +%Y-%m-%dT%H:%M:%SZ)")
           if [ "$PLAN_ONLY" = "true" ]; then args+=(--plan-only); fi
           node tools/deploy/publish-tiles.mjs "${args[@]}"

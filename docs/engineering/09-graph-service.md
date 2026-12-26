@@ -111,6 +111,8 @@ Worker knows it as `MUSEUM`.
 - The sync refuses a database with another stamp (section 4).
 - The heartbeat of the Worker reads the stamp first (`STAMP` in `statements.js`, the same text as `READ_META` in
   `sync.ts`). With another stamp it writes nothing.
+- The Worker reads the stamp with the revision, before each question, and with the counts of `health`. With another
+  stamp it answers 503, stores nothing, and forgets the revision it had in memory.
 - `check` and `awake` read the stamp first too (`ownStamp()` in `instance.mjs`).
 - A database that no sync has stamped yet is allowed: the heartbeat keeps a new instance awake before the first
   sync.
@@ -196,13 +198,17 @@ predicates that the projection knows. It decides nothing about the load.
 2. `plan()` compares them with the projection: nodes that are new, changed or to remove; relationships to add or to
    remove.
 3. It writes only that difference, 2,000 rows a statement (`--batch`), in this order: the statements of the schema;
-   removals of relationships; removals of nodes; nodes for each class label; relationships for each type; the node
-   `Meta {id: 'sync'}` with the stamp, the commit, the revision, the time and the counts.
-4. It counts what the database holds. A count that differs from the projection fails the run.
+   the mark `loading` on the node `Meta {id: 'sync'}`, when any row changes; removals of relationships; removals of
+   nodes; nodes for each class label; relationships for each type.
+4. It counts what the database holds. A count that differs from the projection fails the run, and the mark stays.
+5. It writes the stamp, the commit, the revision, the time and the counts on `Meta {id: 'sync'}`, and takes the mark
+   away.
 
 Removals come first, so the database never holds the old rows and the new rows at once. A run that stops half way
-leaves hashes that do not match, and the next run finishes the work. A second run on the same commit writes no node
-and no relationship.
+leaves hashes that do not match and the mark `loading`, and the next run finishes the work. While the mark is there the
+graph Worker answers 503, "The graph is being loaded.", and stores nothing: a visitor never gets a part of the old
+graph and a part of the new. A second run on the same commit
+writes no node and no relationship.
 
 A value travels only as a parameter. Only a class label or a relationship type is written into a statement text,
 after `ident()` has checked it. The run summary holds counts only: no record text, no address, no credential.
@@ -212,24 +218,23 @@ after `ident()` has checked it. The run summary holds counts only: no record tex
 | Guard | The rule | The result |
 |---|---|---|
 | Too few nodes | the projection has fewer nodes than `--min-nodes` | refused, before anything is read |
+| Half a first load | the database has no revision, and the projection has not every node and relationship that the plan counts from the records, or the files hold fewer records than the commit | refused; the offline dry run says it too |
 | Above the Free limits | more than 200,000 nodes or 400,000 relationships | refused |
 | The address | the host name of `NEO4J_URI` does not begin with the id of this museum's instance (section 2) | refused, before any request |
 | The stamp | the database has a `Meta` node whose `stamp` is not the stamp of this museum | refused: the 4 secrets point to an instance that this sync does not own |
 | Foreign nodes | the database holds a node that is neither `:Record` nor `:Meta` | refused |
 | No first load | `--no-first-load` in a run that writes, and the database has never been synced | skipped; exit code 0 |
-| A large delete | the plan removes more than 500 nodes, or more than 2% of the stored nodes | refused, unless `--allow-large-delete` |
+| A large delete | the plan removes more than 500 nodes, more than 1,000 relationships, or more than 2% of the stored nodes or of the stored relationships; those that leave with their node count | refused, unless `--allow-large-delete` |
 | The count | after the writes the counts differ from the projection | the run fails |
 
 A refusal writes nothing and ends with exit code 1. The stamp is the name of the package in
 [`package.json`](../../package.json), `morocco-museum`, unless `--stamp` gives another.
 
 **The least number of nodes.** `--min-nodes` is 10,000 when the option is not given
-(`parseArgs()` in `sync.ts`). The workflow gives `MIN_NODES: '15000'`. The guard stops a checkout that is not whole
-from emptying the database. Both numbers came with the engine; the comment in the workflow says to raise the floor as
-the museum grows. The records of today give far fewer nodes (see Status), so:
-
-- a run of the workflow is refused, a dry run included, because this guard comes before the database is read;
-- [`tools/check/launch.ts`](../../tools/check/launch.ts) lists the point until the projection reaches the floor.
+(`parseArgs()` in `sync.ts`). The guard stops a checkout that is not whole from emptying the database. The workflow gives
+`MIN_NODES`, twice: for the plan and for the run that writes. It is 80 percent of the measured nodes, rounded down to a
+thousand, and never below 1,000 (decision D77): `npm run graph:min-nodes` prints it, and
+[`tools/check/launch.ts`](../../tools/check/launch.ts) compares the two.
 
 ### The workflow
 
@@ -240,8 +245,9 @@ the museum grows. The records of today give far fewer nodes (see Status), so:
 | Starts | by hand only. `workflow_dispatch` is its only trigger |
 | Who | the repository owner or an admin (the guard of 06, section 8). The guard is the first step of every run, and no condition skips it |
 | Inputs | `dry_run` (default true); `allow_large_delete` (default false) |
-| Writes when | started by hand with `dry_run` cleared. Every other run is a dry run |
-| Only on `main` | a run that writes on another branch stops with an error |
+| Writes when | started by hand with `dry_run` cleared. Every other run is a dry run: the step "Sync", the only one with the 4 secrets, is skipped, and the plan is made against an empty store (section 5) |
+| Before it writes | the checks of the records pass ([`records-only.ts`](../../tools/check/records-only.ts)): the hard block, the schema, the sources, the licences, the list of looks and others |
+| Only on `main` | a run that writes on another branch stops with an error, before anything is fetched. A dry run runs the code of its branch, so it holds no secret |
 | A timer | none. The file holds no recipe for one, and its script has no branch for one. A timer is a decision of the owner; it needs a change of the file and of its tests (`tests/graph-workflow.test.ts`, `tests/deploy/workflows.test.js`) |
 | Queue | `neo4j-sync`; a run is never cancelled; time limit 30 minutes |
 | Installs | nothing: no `npm ci` beside the secrets |
@@ -256,7 +262,9 @@ the museum grows. The records of today give far fewer nodes (see Status), so:
 
 A dry run applies the guards too: the least number of nodes always, and the stamp, the foreign nodes and the large
 delete when it reads the database. On a small set of records, add `--min-nodes 1` to see the plan. Started by hand,
-the workflow is a dry run unless the box `dry_run` is cleared.
+the workflow is a dry run unless the box `dry_run` is cleared. Its dry run is the first command of the table, with
+`--min-nodes`: it does not read the database. The guards that need the database speak in the run that writes, before its
+first write.
 
 ## 6. How the founder starts the first sync
 
@@ -269,8 +277,8 @@ carries this museum's stamp.
 
 1. **Check the connection.** Start "Neo4j connection check". For a new instance it says "Last sync: none. The
    database is empty".
-2. **Dry run.** Start "Neo4j sync" on `main` and leave `dry_run` set. The run reads the database and prints the plan.
-   The summary shows the projection, the load limit, the Free limit and what would be written.
+2. **Dry run.** Start "Neo4j sync" on `main` and leave `dry_run` set. The run asks no database. The summary
+   shows the projection, the load limit, the Free limit and what a first load would write.
 3. **The real run.** Start "Neo4j sync" on `main` with `dry_run` cleared. The summary then shows what the database
    holds after the run.
 4. **Look.** "Neo4j connection check" now names the last sync. Once a graph Worker is deployed, `/api/graph/health`
@@ -278,7 +286,7 @@ carries this museum's stamp.
    within 1 minute.
 
 After that, the database stays current when the founder starts "Neo4j sync" again after the records changed. A
-later run that would remove many nodes stops and asks for `allow_large_delete`.
+later run that would remove many nodes or relationships stops and asks for `allow_large_delete`.
 
 The first sync does not depend on a deploy, and a deploy does not depend on it (section 8). Before a graph Worker is
 deployed, nothing writes the daily heartbeat: see section 9.
@@ -303,7 +311,7 @@ All take GET and HEAD. A record id has the form `class/slug`: `^[a-z]+\/[a-z0-9-
 | `/api/graph/neighbours` | `id`; `limit` (optional) | `limit` from 1 to 100, default 25, for each group |
 | `/api/graph/path` | `from`, `to`: 2 different ids | at most 6 steps; 3 paths |
 | `/api/graph/lineage` | `id`; `dir`: `back`, `forward` or `both` (default) | at most 40 steps; 200 records for each type and direction |
-| `/api/graph/provenance` | `id` | the way upward: at most 8 steps |
+| `/api/graph/provenance` | `id` | 50 links; the way upward: at most 8 steps, 200 rows for each link |
 
 A text that fails its check is a 400 that names the parameter. A number outside its range is moved to the nearest
 end of the range. A value that is not a whole number gives the default.
@@ -335,7 +343,7 @@ the predecessor, to what came before, to the parent. `forward` goes the other wa
 their depth, and `truncated` is true when the chain reached 200 records.
 
 **`provenance`** follows `FOUND_AT`, `MADE_IN`, `HELD_BY` and `LOCATED_IN` from the record. For each target it adds
-the way upward through `LOCATED_IN` and `PART_OF`, each place once at its shortest distance.
+the way upward through `LOCATED_IN` and `PART_OF`, each place once at its shortest distance. `truncated` is true when a limit was reached.
 
 Every answer of the 5 questions also carries `endpoint`, `query` (the question in its fixed form), `graph` (`rev`,
 `commit`, `at` of the last sync) and `licence` (the address of the licences page).
@@ -373,7 +381,8 @@ step that answers:
 6. look in the cache;
 7. count the request against the rate limit (429);
 8. ask the database;
-9. store the answer and send it.
+9. read the revision again. When a sync ended meanwhile, go back to step 5, once. When a sync is at work, 503;
+10. store the answer and send it.
 
 ### 7d. The cache
 
@@ -433,6 +442,7 @@ without it.
 | `NEO4J_URI` names another instance, or the Worker has no `GRAPH_INSTANCE` | 503, "The NEO4J_URI secret does not name this museum's instance." The database is asked nothing | the service is resting |
 | The instance is paused or does not answer | 503 | the service is resting |
 | The database is empty: no sync yet | `health`: 200 with `"status": "not-synced"`; a question: 503 | the service is resting |
+| A sync changes the rows, or one broke off | 503, "The graph is being loaded." | the service is resting |
 | Too many requests | 429 | wait 1 minute |
 | The record is not in the graph | 404 as JSON | the graph has no such record |
 
@@ -540,7 +550,7 @@ Reasons that the code gives. Decisions **D37** (no timer) and **D40** keep them:
 - **The rate limit counts only requests that reach the database.**
 - **1 instance for production and UAT.**
 - **The id of the instance, the stamp and the foreign-node guard**: another museum's instance must never be read
-  or written to by mistake. Every connection checks the id; every write checks the stamp.
+  or written to by mistake. Every connection checks the id; every write and every answer checks the stamp.
 - **Neither the sync nor the keep-awake workflow has a timer**, and neither holds a recipe for one (D37). A timer
   is a decision of the owner.
 - **`--no-first-load`** stays an argument of `sync.ts`: a run with it keeps a synced database current and never
