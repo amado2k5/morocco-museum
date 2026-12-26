@@ -1,0 +1,56 @@
+{
+ "v": 1,
+ "manifests": {
+  "harvest_manifest-official.jsonl": "ef363d7004ef49ac",
+  "harvest_manifest-requests-books.jsonl": "ef0c08c3f93e046f",
+  "harvest_manifest-requests-ceuta-melilla.jsonl": "d28cd61d192ffc41",
+  "harvest_manifest-requests-dem-licence.jsonl": "38f439e7066b3319",
+  "harvest_manifest-requests-git.jsonl": "67126060369d2472",
+  "harvest_manifest-requests-irhoud.jsonl": "fbc565d7c76ba97d",
+  "harvest_manifest-requests-lists.jsonl": "3b24cd5721353d22",
+  "harvest_manifest-requests-monuments.jsonl": "b177f235955d2f7c",
+  "harvest_manifest-requests-wikisource.jsonl": "68df1390a06394c3",
+  "harvest_manifest-requests.jsonl": "a320a6394ae7a8dc",
+  "harvest_manifest-rivers.jsonl": "70abedb1fa2cc31f",
+  "harvest_manifest.jsonl": "16dd0e4986b2b1df",
+  "withdrawn.jsonl": "afdef79c9db02f51"
+ },
+ "tools": {
+  "census_export": {
+   "list": "c2c4a6c2df3dd70b",
+   "new": 0,
+   "changed": 0,
+   "gone": 0
+  },
+  "wikidata-compact": {
+   "list": "8f7f5b5d56f4b5b5",
+   "new": 0,
+   "changed": 0,
+   "gone": 0
+  },
+  "met": {
+   "list": "27f00e51db84243b",
+   "new": 0,
+   "changed": 0,
+   "gone": 0
+  },
+  "commons-media": {
+   "list": "a2ccc66e284e70c1",
+   "new": 0,
+   "changed": 0,
+   "gone": 0
+  },
+  "library_export": {
+   "list": "393debdeae1fddd0",
+   "new": 0,
+   "changed": 0,
+   "gone": 0
+  },
+  "documents": {
+   "list": "23e432dc85daaf75",
+   "new": 52,
+   "changed": 0,
+   "gone": 0
+  }
+ }
+}

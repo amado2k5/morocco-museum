@@ -1,354 +1,354 @@
-{"p":"wikidata/entities-extra/part-00000.jsonl.gz","h":"6480a86c3ed650e7","t":"2026-12-25T21:00:06Z"}
-{"p":"wikidata/entities-extra/part-00001.jsonl.gz","h":"b69a24a1217cf880","t":"2026-12-25T21:00:28Z"}
-{"p":"wikidata/entities-extra/part-00002.jsonl.gz","h":"585bd7236aa31423","t":"2026-12-25T21:00:45Z"}
-{"p":"wikidata/entities-extra/part-00003.jsonl.gz","h":"0c83dc302fa51e7d","t":"2026-12-25T21:00:58Z"}
-{"p":"wikidata/entities-extra/part-00004.jsonl.gz","h":"3db51c558f497040","t":"2026-12-25T21:01:08Z"}
-{"p":"wikidata/entities/part-00000.jsonl.gz","h":"776994f5edb9fa9b","t":"2026-12-25T17:50:10Z"}
-{"p":"wikidata/entities/part-00001.jsonl.gz","h":"99658ee4c9998ab7","t":"2026-12-25T17:50:20Z"}
-{"p":"wikidata/entities/part-00002.jsonl.gz","h":"39adb581f2c9d253","t":"2026-12-25T17:50:31Z"}
-{"p":"wikidata/entities/part-00003.jsonl.gz","h":"eccac6d6988d2b36","t":"2026-12-25T17:50:40Z"}
-{"p":"wikidata/entities/part-00004.jsonl.gz","h":"41b0772473bbd2d3","t":"2026-12-25T17:50:49Z"}
-{"p":"wikidata/entities/part-00005.jsonl.gz","h":"fecc9fe0737219b2","t":"2026-12-25T17:50:58Z"}
-{"p":"wikidata/entities/part-00006.jsonl.gz","h":"8c28f5d553e4918b","t":"2026-12-25T17:51:06Z"}
-{"p":"wikidata/entities/part-00007.jsonl.gz","h":"f8528c3542f093cd","t":"2026-12-25T17:51:15Z"}
-{"p":"wikidata/entities/part-00008.jsonl.gz","h":"91fba09543f3b3ba","t":"2026-12-25T17:51:23Z"}
-{"p":"wikidata/entities/part-00009.jsonl.gz","h":"cdbb2502d0603e2e","t":"2026-12-25T17:51:33Z"}
-{"p":"wikidata/entities/part-00010.jsonl.gz","h":"0cff795162c1bb27","t":"2026-12-25T17:51:41Z"}
-{"p":"wikidata/entities/part-00011.jsonl.gz","h":"a3477dc86385df0e","t":"2026-12-25T17:51:50Z"}
-{"p":"wikidata/entities/part-00012.jsonl.gz","h":"44be7f57653594a6","t":"2026-12-25T17:51:59Z"}
-{"p":"wikidata/entities/part-00013.jsonl.gz","h":"7dfb35444e8d4c6f","t":"2026-12-25T17:52:07Z"}
-{"p":"wikidata/entities/part-00014.jsonl.gz","h":"12d566670e9e095a","t":"2026-12-25T17:52:16Z"}
-{"p":"wikidata/entities/part-00015.jsonl.gz","h":"3029e251d0c7c4f1","t":"2026-12-25T17:52:25Z"}
-{"p":"wikidata/entities/part-00016.jsonl.gz","h":"6a44106a1b0e53c6","t":"2026-12-25T17:52:33Z"}
-{"p":"wikidata/entities/part-00017.jsonl.gz","h":"944599f252c7131a","t":"2026-12-25T17:52:41Z"}
-{"p":"wikidata/entities/part-00018.jsonl.gz","h":"609bf12ab316135e","t":"2026-12-25T17:53:12Z"}
-{"p":"wikidata/entities/part-00019.jsonl.gz","h":"543387d964ed34fb","t":"2026-12-25T17:53:23Z"}
-{"p":"wikidata/entities/part-00020.jsonl.gz","h":"224c0373ffa56c79","t":"2026-12-25T17:53:33Z"}
-{"p":"wikidata/entities/part-00021.jsonl.gz","h":"7187555dc209d3f6","t":"2026-12-25T17:53:42Z"}
-{"p":"wikidata/entities/part-00022.jsonl.gz","h":"b790f2166fa0cd83","t":"2026-12-25T17:53:51Z"}
-{"p":"wikidata/entities/part-00023.jsonl.gz","h":"166259214c033189","t":"2026-12-25T17:54:00Z"}
-{"p":"wikidata/entities/part-00024.jsonl.gz","h":"526ce749fd19f2fc","t":"2026-12-25T17:54:10Z"}
-{"p":"wikidata/entities/part-00025.jsonl.gz","h":"e1131996cb718ba9","t":"2026-12-25T17:54:19Z"}
-{"p":"wikidata/entities/part-00026.jsonl.gz","h":"02f4700d9c1d9918","t":"2026-12-25T17:54:29Z"}
-{"p":"wikidata/entities/part-00027.jsonl.gz","h":"e4e2c92addb3ae81","t":"2026-12-25T17:54:40Z"}
-{"p":"wikidata/entities/part-00028.jsonl.gz","h":"d7b9f7bcba67f74d","t":"2026-12-25T17:54:49Z"}
-{"p":"wikidata/entities/part-00029.jsonl.gz","h":"369f19d6c0439690","t":"2026-12-25T17:55:00Z"}
-{"p":"wikidata/entities/part-00030.jsonl.gz","h":"9140897564102284","t":"2026-12-25T17:55:10Z"}
-{"p":"wikidata/entities/part-00031.jsonl.gz","h":"c66e82d7e7523f60","t":"2026-12-25T17:55:20Z"}
-{"p":"wikidata/entities/part-00032.jsonl.gz","h":"aeee9f16a51ebdd3","t":"2026-12-25T17:55:30Z"}
-{"p":"wikidata/entities/part-00033.jsonl.gz","h":"000566f5fb1c24fd","t":"2026-12-25T17:55:40Z"}
-{"p":"wikidata/entities/part-00034.jsonl.gz","h":"e3edbcc7a0440fa3","t":"2026-12-25T17:55:50Z"}
-{"p":"wikidata/entities/part-00035.jsonl.gz","h":"009e26d9eee13ada","t":"2026-12-25T17:55:59Z"}
-{"p":"wikidata/entities/part-00036.jsonl.gz","h":"452002a2ee3d7853","t":"2026-12-25T17:56:09Z"}
-{"p":"wikidata/entities/part-00037.jsonl.gz","h":"2c1245db75a6b53a","t":"2026-12-25T17:56:19Z"}
-{"p":"wikidata/entities/part-00038.jsonl.gz","h":"eca4838f4ae0c962","t":"2026-12-25T17:56:29Z"}
-{"p":"wikidata/entities/part-00039.jsonl.gz","h":"08c0440e0757cf4a","t":"2026-12-25T17:56:38Z"}
-{"p":"wikidata/entities/part-00040.jsonl.gz","h":"d871cafbfd18ca5f","t":"2026-12-25T17:56:48Z"}
-{"p":"wikidata/entities/part-00041.jsonl.gz","h":"cc6819468d0a018d","t":"2026-12-25T17:56:57Z"}
-{"p":"wikidata/entities/part-00042.jsonl.gz","h":"942c0197495a0e56","t":"2026-12-25T17:57:06Z"}
-{"p":"wikidata/entities/part-00043.jsonl.gz","h":"84ca1813f7f7acad","t":"2026-12-25T17:57:15Z"}
-{"p":"wikidata/entities/part-00044.jsonl.gz","h":"a9df2603f4a040e5","t":"2026-12-25T17:57:25Z"}
-{"p":"wikidata/entities/part-00045.jsonl.gz","h":"c5d4e4a1e75506f0","t":"2026-12-25T17:57:35Z"}
-{"p":"wikidata/entities/part-00046.jsonl.gz","h":"1529979e4829f66c","t":"2026-12-25T17:57:44Z"}
-{"p":"wikidata/entities/part-00047.jsonl.gz","h":"a2b5c9b762b0a972","t":"2026-12-25T17:57:53Z"}
-{"p":"wikidata/entities/part-00048.jsonl.gz","h":"dc78bae4b9924e0b","t":"2026-12-25T17:58:03Z"}
-{"p":"wikidata/entities/part-00049.jsonl.gz","h":"9b56f4ffc5ccfd34","t":"2026-12-25T17:58:12Z"}
-{"p":"wikidata/entities/part-00050.jsonl.gz","h":"0dd47795404a7949","t":"2026-12-25T17:58:21Z"}
-{"p":"wikidata/entities/part-00051.jsonl.gz","h":"f30dd7aa66bf4ff2","t":"2026-12-25T17:58:30Z"}
-{"p":"wikidata/entities/part-00052.jsonl.gz","h":"b0f0d0b979fe65cf","t":"2026-12-25T17:58:39Z"}
-{"p":"wikidata/entities/part-00053.jsonl.gz","h":"697ae14d80445aa6","t":"2026-12-25T17:58:47Z"}
-{"p":"wikidata/entities/part-00054.jsonl.gz","h":"822ee65e874fbc8a","t":"2026-12-25T17:58:56Z"}
-{"p":"wikidata/entities/part-00055.jsonl.gz","h":"cd7f25dde5804ad1","t":"2026-12-25T17:59:05Z"}
-{"p":"wikidata/entities/part-00056.jsonl.gz","h":"3572e42c82fcb802","t":"2026-12-25T17:59:14Z"}
-{"p":"wikidata/entities/part-00057.jsonl.gz","h":"64fcffe60fbb6341","t":"2026-12-25T17:59:23Z"}
-{"p":"wikidata/entities/part-00058.jsonl.gz","h":"68b2096a47143d86","t":"2026-12-25T17:59:31Z"}
-{"p":"wikidata/entities/part-00059.jsonl.gz","h":"fd59ca923b136271","t":"2026-12-25T17:59:41Z"}
-{"p":"wikidata/entities/part-00060.jsonl.gz","h":"666789aee10c4c84","t":"2026-12-25T17:59:50Z"}
-{"p":"wikidata/entities/part-00061.jsonl.gz","h":"bcb32e1c13cb2b1a","t":"2026-12-25T17:59:59Z"}
-{"p":"wikidata/entities/part-00062.jsonl.gz","h":"60597372055a2c0c","t":"2026-12-25T18:00:08Z"}
-{"p":"wikidata/entities/part-00063.jsonl.gz","h":"57a0f3cbd96bd987","t":"2026-12-25T18:00:17Z"}
-{"p":"wikidata/entities/part-00064.jsonl.gz","h":"47387255e2efb648","t":"2026-12-25T18:00:25Z"}
-{"p":"wikidata/entities/part-00065.jsonl.gz","h":"c56ce3f462da2f17","t":"2026-12-25T18:00:32Z"}
-{"p":"wikidata/entities/part-00066.jsonl.gz","h":"8bb61b354c0cd751","t":"2026-12-25T18:00:40Z"}
-{"p":"wikidata/entities/part-00067.jsonl.gz","h":"79abb7604b678a33","t":"2026-12-25T18:00:48Z"}
-{"p":"wikidata/entities/part-00068.jsonl.gz","h":"94eb3ec79b3ae5e1","t":"2026-12-25T18:00:55Z"}
-{"p":"wikidata/entities/part-00069.jsonl.gz","h":"7f6f704a6fa4e84e","t":"2026-12-25T18:01:02Z"}
-{"p":"wikidata/entities/part-00070.jsonl.gz","h":"b9ee50c2697b22da","t":"2026-12-25T18:01:10Z"}
-{"p":"wikidata/entities/part-00071.jsonl.gz","h":"dfe87fb4c4bbf931","t":"2026-12-25T18:01:17Z"}
-{"p":"wikidata/entities/part-00072.jsonl.gz","h":"577d68cdc3e96ea5","t":"2026-12-25T18:01:25Z"}
-{"p":"wikidata/entities/part-00073.jsonl.gz","h":"143295e706307e62","t":"2026-12-25T18:01:32Z"}
-{"p":"wikidata/entities/part-00074.jsonl.gz","h":"b8cdbdadc4ec5d88","t":"2026-12-25T18:01:39Z"}
-{"p":"wikidata/entities/part-00075.jsonl.gz","h":"a5f0837fe4fd7711","t":"2026-12-25T18:01:46Z"}
-{"p":"wikidata/entities/part-00076.jsonl.gz","h":"4d32be5bf8b9a7c9","t":"2026-12-25T18:01:53Z"}
-{"p":"wikidata/entities/part-00077.jsonl.gz","h":"8ac8ef11fada2ad4","t":"2026-12-25T18:02:00Z"}
-{"p":"wikidata/entities/part-00078.jsonl.gz","h":"ddd0f659c00948cd","t":"2026-12-25T18:02:07Z"}
-{"p":"wikidata/entities/part-00079.jsonl.gz","h":"4803b09568b1ed0e","t":"2026-12-25T18:02:14Z"}
-{"p":"wikidata/entities/part-00080.jsonl.gz","h":"3db9f84cf77e8cb7","t":"2026-12-25T18:02:21Z"}
-{"p":"wikidata/entities/part-00081.jsonl.gz","h":"71ee0fd10892b58f","t":"2026-12-25T18:02:27Z"}
-{"p":"wikidata/entities/part-00082.jsonl.gz","h":"b58b7a2fd1ffacf1","t":"2026-12-25T18:02:34Z"}
-{"p":"wikidata/entities/part-00083.jsonl.gz","h":"7a395676c03c7f91","t":"2026-12-25T18:02:41Z"}
-{"p":"wikidata/entities/part-00084.jsonl.gz","h":"d764cba4cffb6809","t":"2026-12-25T18:02:48Z"}
-{"p":"wikidata/entities/part-00085.jsonl.gz","h":"bf8be18319e39127","t":"2026-12-25T18:02:56Z"}
-{"p":"wikidata/entities/part-00086.jsonl.gz","h":"44252e83096673ae","t":"2026-12-25T18:03:03Z"}
-{"p":"wikidata/entities/part-00087.jsonl.gz","h":"5dfd4a55c005f927","t":"2026-12-25T18:03:10Z"}
-{"p":"wikidata/entities/part-00088.jsonl.gz","h":"a91db97f63fe82b6","t":"2026-12-25T18:03:16Z"}
-{"p":"wikidata/entities/part-00089.jsonl.gz","h":"ac94559004112003","t":"2026-12-25T18:03:24Z"}
-{"p":"wikidata/entities/part-00090.jsonl.gz","h":"c0de935f112bc7f3","t":"2026-12-25T18:03:30Z"}
-{"p":"wikidata/entities/part-00091.jsonl.gz","h":"fe2b00dbf34c7813","t":"2026-12-25T18:03:38Z"}
-{"p":"wikidata/entities/part-00092.jsonl.gz","h":"3f7e7fef6acaa711","t":"2026-12-25T18:03:45Z"}
-{"p":"wikidata/entities/part-00093.jsonl.gz","h":"6769808d83cbb2ea","t":"2026-12-25T18:03:52Z"}
-{"p":"wikidata/entities/part-00094.jsonl.gz","h":"59a1ad9bfdcb77d5","t":"2026-12-25T18:03:59Z"}
-{"p":"wikidata/entities/part-00095.jsonl.gz","h":"34b8b536de56c73c","t":"2026-12-25T18:04:06Z"}
-{"p":"wikidata/entities/part-00096.jsonl.gz","h":"d205f71c49a464b3","t":"2026-12-25T18:04:13Z"}
-{"p":"wikidata/entities/part-00097.jsonl.gz","h":"ee030685f79ea34c","t":"2026-12-25T18:04:20Z"}
-{"p":"wikidata/entities/part-00098.jsonl.gz","h":"759637703a15feee","t":"2026-12-25T18:04:26Z"}
-{"p":"wikidata/entities/part-00099.jsonl.gz","h":"48a3b25a65073dd4","t":"2026-12-25T18:04:33Z"}
-{"p":"wikidata/entities/part-00100.jsonl.gz","h":"8953e51aa6976466","t":"2026-12-25T18:04:39Z"}
-{"p":"wikidata/entities/part-00101.jsonl.gz","h":"f110ac972b89a49d","t":"2026-12-25T18:04:46Z"}
-{"p":"wikidata/entities/part-00102.jsonl.gz","h":"0cd3383c9190833d","t":"2026-12-25T18:04:53Z"}
-{"p":"wikidata/entities/part-00103.jsonl.gz","h":"2c7187d3617079a5","t":"2026-12-25T18:05:00Z"}
-{"p":"wikidata/entities/part-00104.jsonl.gz","h":"9e0641662e8d686a","t":"2026-12-25T18:05:06Z"}
-{"p":"wikidata/entities/part-00105.jsonl.gz","h":"fa444fb012175c51","t":"2026-12-25T18:05:13Z"}
-{"p":"wikidata/entities/part-00106.jsonl.gz","h":"de6cabf6376d0ab9","t":"2026-12-25T18:05:19Z"}
-{"p":"wikidata/entities/part-00107.jsonl.gz","h":"2acf98fb1a84c3e1","t":"2026-12-25T18:05:25Z"}
-{"p":"wikidata/entities/part-00108.jsonl.gz","h":"84d80d4d6de6ccec","t":"2026-12-25T18:05:31Z"}
-{"p":"wikidata/entities/part-00109.jsonl.gz","h":"0743425ec2bfb23b","t":"2026-12-25T18:05:38Z"}
-{"p":"wikidata/entities/part-00110.jsonl.gz","h":"25f0712e0eb5386c","t":"2026-12-25T18:05:44Z"}
-{"p":"wikidata/entities/part-00111.jsonl.gz","h":"8dae88fd9ef002d9","t":"2026-12-25T18:05:51Z"}
-{"p":"wikidata/entities/part-00112.jsonl.gz","h":"f8130d10bcb876ae","t":"2026-12-25T18:05:57Z"}
-{"p":"wikidata/entities/part-00113.jsonl.gz","h":"690aec50ae5a7fa7","t":"2026-12-25T18:06:05Z"}
-{"p":"wikidata/entities/part-00114.jsonl.gz","h":"6fa2b9b4e5864c21","t":"2026-12-25T18:06:11Z"}
-{"p":"wikidata/entities/part-00115.jsonl.gz","h":"012f19d7c7d2a36c","t":"2026-12-25T18:06:18Z"}
-{"p":"wikidata/entities/part-00116.jsonl.gz","h":"cb37df04f4f0112a","t":"2026-12-25T18:06:24Z"}
-{"p":"wikidata/entities/part-00117.jsonl.gz","h":"247a106f28653e89","t":"2026-12-25T18:06:31Z"}
-{"p":"wikidata/entities/part-00118.jsonl.gz","h":"b45e53b769072073","t":"2026-12-25T18:06:37Z"}
-{"p":"wikidata/entities/part-00119.jsonl.gz","h":"c14f48e59ac28f19","t":"2026-12-25T18:06:44Z"}
-{"p":"wikidata/entities/part-00120.jsonl.gz","h":"c988cdc0bd896e02","t":"2026-12-25T18:06:50Z"}
-{"p":"wikidata/entities/part-00121.jsonl.gz","h":"a3692733cd8b6213","t":"2026-12-25T18:06:57Z"}
-{"p":"wikidata/entities/part-00122.jsonl.gz","h":"817723dc3771d587","t":"2026-12-25T18:07:04Z"}
-{"p":"wikidata/entities/part-00123.jsonl.gz","h":"e20c722c5fd58c92","t":"2026-12-25T18:07:10Z"}
-{"p":"wikidata/entities/part-00124.jsonl.gz","h":"dfd5ccd5653579ec","t":"2026-12-25T18:07:17Z"}
-{"p":"wikidata/entities/part-00125.jsonl.gz","h":"35432cfec329b54d","t":"2026-12-25T18:07:24Z"}
-{"p":"wikidata/entities/part-00126.jsonl.gz","h":"f6d206378152d340","t":"2026-12-25T18:07:31Z"}
-{"p":"wikidata/entities/part-00127.jsonl.gz","h":"491bd412fcbd23a7","t":"2026-12-25T18:07:38Z"}
-{"p":"wikidata/entities/part-00128.jsonl.gz","h":"6a1f55d828645c4c","t":"2026-12-25T18:07:45Z"}
-{"p":"wikidata/entities/part-00129.jsonl.gz","h":"f36e611b790f59ae","t":"2026-12-25T18:07:52Z"}
-{"p":"wikidata/entities/part-00130.jsonl.gz","h":"fd738cbe2ea5e4b9","t":"2026-12-25T18:07:59Z"}
-{"p":"wikidata/entities/part-00131.jsonl.gz","h":"d3d569df3dc04d71","t":"2026-12-25T18:08:06Z"}
-{"p":"wikidata/entities/part-00132.jsonl.gz","h":"a835518df3ca26c3","t":"2026-12-25T18:08:13Z"}
-{"p":"wikidata/entities/part-00133.jsonl.gz","h":"23cde5af5345f7d6","t":"2026-12-25T18:08:19Z"}
-{"p":"wikidata/entities/part-00134.jsonl.gz","h":"aa7a08c5d6636d54","t":"2026-12-25T18:08:26Z"}
-{"p":"wikidata/entities/part-00135.jsonl.gz","h":"621c352b6a925a7e","t":"2026-12-25T18:08:33Z"}
-{"p":"wikidata/entities/part-00136.jsonl.gz","h":"735ae238253476cb","t":"2026-12-25T18:08:40Z"}
-{"p":"wikidata/entities/part-00137.jsonl.gz","h":"0d81ac98a8c3b048","t":"2026-12-25T18:08:48Z"}
-{"p":"wikidata/entities/part-00138.jsonl.gz","h":"a5f17931165d7163","t":"2026-12-25T18:08:58Z"}
-{"p":"wikidata/entities/part-00139.jsonl.gz","h":"ee3c24ae209d3ded","t":"2026-12-25T18:09:09Z"}
-{"p":"wikidata/entities/part-00140.jsonl.gz","h":"014f036424304724","t":"2026-12-25T18:09:21Z"}
-{"p":"wikidata/entities/part-00141.jsonl.gz","h":"894e26abf0c93d96","t":"2026-12-25T18:09:31Z"}
-{"p":"wikidata/entities/part-00142.jsonl.gz","h":"403e5883be92af90","t":"2026-12-25T18:09:41Z"}
-{"p":"wikidata/entities/part-00143.jsonl.gz","h":"ae2027dd8e75b29a","t":"2026-12-25T18:09:52Z"}
-{"p":"wikidata/entities/part-00144.jsonl.gz","h":"8361e11d5327f74a","t":"2026-12-25T18:10:02Z"}
-{"p":"wikidata/entities/part-00145.jsonl.gz","h":"e6773b6a6348a6a1","t":"2026-12-25T18:10:12Z"}
-{"p":"wikidata/entities/part-00146.jsonl.gz","h":"6b527321c4dbe238","t":"2026-12-25T18:10:22Z"}
-{"p":"wikidata/entities/part-00147.jsonl.gz","h":"0a91bcdc2f41747b","t":"2026-12-25T18:10:32Z"}
-{"p":"wikidata/entities/part-00148.jsonl.gz","h":"53c42041d0cbb4e8","t":"2026-12-25T18:10:42Z"}
-{"p":"wikidata/entities/part-00149.jsonl.gz","h":"7c1d598449108793","t":"2026-12-25T18:10:51Z"}
-{"p":"wikidata/entities/part-00150.jsonl.gz","h":"765d9f90fb6459d0","t":"2026-12-25T18:11:00Z"}
-{"p":"wikidata/entities/part-00151.jsonl.gz","h":"90491041a1465c43","t":"2026-12-25T18:11:09Z"}
-{"p":"wikidata/entities/part-00152.jsonl.gz","h":"08bab5e0285018a0","t":"2026-12-25T18:11:17Z"}
-{"p":"wikidata/entities/part-00153.jsonl.gz","h":"6216735414cfcc43","t":"2026-12-25T18:11:25Z"}
-{"p":"wikidata/entities/part-00154.jsonl.gz","h":"6afa1a8f067ba18f","t":"2026-12-25T18:11:34Z"}
-{"p":"wikidata/entities/part-00155.jsonl.gz","h":"f4b8db35ff529299","t":"2026-12-25T18:11:42Z"}
-{"p":"wikidata/entities/part-00156.jsonl.gz","h":"73a7a54862883a5a","t":"2026-12-25T18:11:48Z"}
-{"p":"wikidata/entities/part-00157.jsonl.gz","h":"1d5a958f4e31cdf6","t":"2026-12-25T18:11:55Z"}
-{"p":"wikidata/entities/part-00158.jsonl.gz","h":"c237d172614b5fa5","t":"2026-12-25T18:12:02Z"}
-{"p":"wikidata/entities/part-00159.jsonl.gz","h":"f337bd7c2a66c48e","t":"2026-12-25T18:12:09Z"}
-{"p":"wikidata/entities/part-00160.jsonl.gz","h":"c2ea8d8aabeaee26","t":"2026-12-25T18:12:17Z"}
-{"p":"wikidata/entities/part-00161.jsonl.gz","h":"932dfc3670a14cc1","t":"2026-12-25T18:12:26Z"}
-{"p":"wikidata/entities/part-00162.jsonl.gz","h":"2f350a100c210e8c","t":"2026-12-25T18:12:34Z"}
-{"p":"wikidata/entities/part-00163.jsonl.gz","h":"7fca72cb22f63f0b","t":"2026-12-25T18:12:42Z"}
-{"p":"wikidata/entities/part-00164.jsonl.gz","h":"7646966c5201dbc7","t":"2026-12-25T18:12:49Z"}
-{"p":"wikidata/entities/part-00165.jsonl.gz","h":"443ef42eee54d26e","t":"2026-12-25T18:12:56Z"}
-{"p":"wikidata/entities/part-00166.jsonl.gz","h":"f31ca38d5624ac6c","t":"2026-12-25T18:13:05Z"}
-{"p":"wikidata/entities/part-00167.jsonl.gz","h":"80c16c4b38eccdad","t":"2026-12-25T18:13:12Z"}
-{"p":"wikidata/entities/part-00168.jsonl.gz","h":"057f18e91e9eab1e","t":"2026-12-25T18:13:19Z"}
-{"p":"wikidata/entities/part-00169.jsonl.gz","h":"677eea7de61306f5","t":"2026-12-25T18:13:27Z"}
-{"p":"wikidata/entities/part-00170.jsonl.gz","h":"54b56e8b702ad268","t":"2026-12-25T18:13:34Z"}
-{"p":"wikidata/entities/part-00171.jsonl.gz","h":"f9be813640b01d8b","t":"2026-12-25T18:13:42Z"}
-{"p":"wikidata/entities/part-00172.jsonl.gz","h":"3b51c33c73e00b24","t":"2026-12-25T18:13:49Z"}
-{"p":"wikidata/entities/part-00173.jsonl.gz","h":"939dc640ef12320b","t":"2026-12-25T18:13:56Z"}
-{"p":"wikidata/entities/part-00174.jsonl.gz","h":"3b4ca159e34391ac","t":"2026-12-25T18:14:04Z"}
-{"p":"wikidata/entities/part-00175.jsonl.gz","h":"907815fa643c756f","t":"2026-12-25T18:14:14Z"}
-{"p":"wikidata/entities/part-00176.jsonl.gz","h":"6e34ca3594be6f46","t":"2026-12-25T18:14:21Z"}
-{"p":"wikidata/entities/part-00177.jsonl.gz","h":"f558a1f821850549","t":"2026-12-25T18:14:27Z"}
-{"p":"wikidata/entities/part-00178.jsonl.gz","h":"e0ac39da0c2bee57","t":"2026-12-25T18:14:33Z"}
-{"p":"wikidata/entities/part-00179.jsonl.gz","h":"dde508c2d41000f4","t":"2026-12-25T18:14:40Z"}
-{"p":"wikidata/entities/part-00180.jsonl.gz","h":"5538897c9d28254c","t":"2026-12-25T18:14:48Z"}
-{"p":"wikidata/entities/part-00181.jsonl.gz","h":"59d19c2e499ba0ab","t":"2026-12-25T18:14:56Z"}
-{"p":"wikidata/entities/part-00182.jsonl.gz","h":"dca1869ced398ecc","t":"2026-12-25T18:15:04Z"}
-{"p":"wikidata/entities/part-00183.jsonl.gz","h":"07d63914b2d0907b","t":"2026-12-25T18:15:11Z"}
-{"p":"wikidata/entities/part-00184.jsonl.gz","h":"0c8fec99d844d8ad","t":"2026-12-25T18:15:19Z"}
-{"p":"wikidata/entities/part-00185.jsonl.gz","h":"ce6f2bb4c7814e86","t":"2026-12-25T18:15:27Z"}
-{"p":"wikidata/entities/part-00186.jsonl.gz","h":"f9e7ea84c746fe8e","t":"2026-12-25T18:15:35Z"}
-{"p":"wikidata/entities/part-00187.jsonl.gz","h":"743ebd35341d9f17","t":"2026-12-25T18:15:43Z"}
-{"p":"wikidata/entities/part-00188.jsonl.gz","h":"d6f4cda143de82b0","t":"2026-12-25T18:15:50Z"}
-{"p":"wikidata/entities/part-00189.jsonl.gz","h":"7ded40ede648df3a","t":"2026-12-25T18:15:58Z"}
-{"p":"wikidata/entities/part-00190.jsonl.gz","h":"70ffacacc40d38a3","t":"2026-12-25T18:16:05Z"}
-{"p":"wikidata/entities/part-00191.jsonl.gz","h":"526dea3cd674789c","t":"2026-12-25T18:16:12Z"}
-{"p":"wikidata/entities/part-00192.jsonl.gz","h":"fccbbbf3375ee0e2","t":"2026-12-25T18:16:21Z"}
-{"p":"wikidata/entities/part-00193.jsonl.gz","h":"27258812f60b55fe","t":"2026-12-25T18:16:27Z"}
-{"p":"wikidata/entities/part-00194.jsonl.gz","h":"68286e68d84507d6","t":"2026-12-25T18:16:35Z"}
-{"p":"wikidata/entities/part-00195.jsonl.gz","h":"c85642ad84434517","t":"2026-12-25T18:16:43Z"}
-{"p":"wikidata/entities/part-00196.jsonl.gz","h":"f692500afd124fa7","t":"2026-12-25T18:16:51Z"}
-{"p":"wikidata/entities/part-00197.jsonl.gz","h":"36071d6231e72148","t":"2026-12-25T18:16:58Z"}
-{"p":"wikidata/entities/part-00198.jsonl.gz","h":"aab18f0f531ffaff","t":"2026-12-25T18:17:05Z"}
-{"p":"wikidata/entities/part-00199.jsonl.gz","h":"6065bb4d24186962","t":"2026-12-25T18:17:12Z"}
-{"p":"wikidata/entities/part-00200.jsonl.gz","h":"3188f2a02d5eee5a","t":"2026-12-25T18:17:18Z"}
-{"p":"wikidata/entities/part-00201.jsonl.gz","h":"db65707c4d5f2c03","t":"2026-12-25T18:17:25Z"}
-{"p":"wikidata/entities/part-00202.jsonl.gz","h":"6ec23eb6dcfbf630","t":"2026-12-25T18:17:31Z"}
-{"p":"wikidata/entities/part-00203.jsonl.gz","h":"e57731f898484e8f","t":"2026-12-25T18:17:38Z"}
-{"p":"wikidata/entities/part-00204.jsonl.gz","h":"66872e79abfa9ee3","t":"2026-12-25T18:17:45Z"}
-{"p":"wikidata/entities/part-00205.jsonl.gz","h":"af02b7289191174b","t":"2026-12-25T18:17:52Z"}
-{"p":"wikidata/entities/part-00206.jsonl.gz","h":"c5180e7a5e3b7212","t":"2026-12-25T18:17:59Z"}
-{"p":"wikidata/entities/part-00207.jsonl.gz","h":"8af344a672c3b3c0","t":"2026-12-25T18:18:05Z"}
-{"p":"wikidata/entities/part-00208.jsonl.gz","h":"23d0d1aaa6ef8e6d","t":"2026-12-25T18:18:12Z"}
-{"p":"wikidata/entities/part-00209.jsonl.gz","h":"7526a01d43050db6","t":"2026-12-25T18:18:19Z"}
-{"p":"wikidata/entities/part-00210.jsonl.gz","h":"54c02648bfc70025","t":"2026-12-25T18:18:25Z"}
-{"p":"wikidata/entities/part-00211.jsonl.gz","h":"294d1022f91b5991","t":"2026-12-25T18:18:32Z"}
-{"p":"wikidata/entities/part-00212.jsonl.gz","h":"0dc8983c7a21c832","t":"2026-12-25T18:18:39Z"}
-{"p":"wikidata/entities/part-00213.jsonl.gz","h":"9694ec8b70163b07","t":"2026-12-25T18:18:46Z"}
-{"p":"wikidata/entities/part-00214.jsonl.gz","h":"419a42199c1cbacc","t":"2026-12-25T18:18:54Z"}
-{"p":"wikidata/entities/part-00215.jsonl.gz","h":"2466263c0dc88eed","t":"2026-12-25T18:19:01Z"}
-{"p":"wikidata/entities/part-00216.jsonl.gz","h":"8d3b5c8b0e7be00f","t":"2026-12-25T18:19:07Z"}
-{"p":"wikidata/entities/part-00217.jsonl.gz","h":"e666afcfb99080c1","t":"2026-12-25T18:19:14Z"}
-{"p":"wikidata/entities/part-00218.jsonl.gz","h":"f61a66eefde374cf","t":"2026-12-25T18:19:21Z"}
-{"p":"wikidata/entities/part-00219.jsonl.gz","h":"b0bc1973724cdf14","t":"2026-12-25T18:19:28Z"}
-{"p":"wikidata/entities/part-00220.jsonl.gz","h":"66f01755050a5d72","t":"2026-12-25T18:19:35Z"}
-{"p":"wikidata/entities/part-00221.jsonl.gz","h":"d4d4f6d03c33d32e","t":"2026-12-25T18:19:41Z"}
-{"p":"wikidata/entities/part-00222.jsonl.gz","h":"0ceacf47e88e81a7","t":"2026-12-25T18:19:47Z"}
-{"p":"wikidata/entities/part-00223.jsonl.gz","h":"7631367f169397d6","t":"2026-12-25T18:19:54Z"}
-{"p":"wikidata/entities/part-00224.jsonl.gz","h":"d40812296188588c","t":"2026-12-25T18:20:01Z"}
-{"p":"wikidata/entities/part-00225.jsonl.gz","h":"27c3d5199448a459","t":"2026-12-25T18:20:07Z"}
-{"p":"wikidata/entities/part-00226.jsonl.gz","h":"0e12c878a2af82e4","t":"2026-12-25T18:20:13Z"}
-{"p":"wikidata/entities/part-00227.jsonl.gz","h":"a2c44443404184ea","t":"2026-12-25T18:20:20Z"}
-{"p":"wikidata/entities/part-00228.jsonl.gz","h":"2d56eee5bbbbe378","t":"2026-12-25T18:20:27Z"}
-{"p":"wikidata/entities/part-00229.jsonl.gz","h":"efb75ffb59042e02","t":"2026-12-25T18:20:34Z"}
-{"p":"wikidata/entities/part-00230.jsonl.gz","h":"c77be4790b1cc33c","t":"2026-12-25T18:20:40Z"}
-{"p":"wikidata/entities/part-00231.jsonl.gz","h":"b93aab99e767ccd1","t":"2026-12-25T18:20:46Z"}
-{"p":"wikidata/entities/part-00232.jsonl.gz","h":"c3620708c055a15c","t":"2026-12-25T18:20:52Z"}
-{"p":"wikidata/entities/part-00233.jsonl.gz","h":"c347aa9e0ebf8ed7","t":"2026-12-25T18:20:58Z"}
-{"p":"wikidata/entities/part-00234.jsonl.gz","h":"0bb33d2a4a16bdeb","t":"2026-12-25T18:21:06Z"}
-{"p":"wikidata/entities/part-00235.jsonl.gz","h":"30a3af2504a136e5","t":"2026-12-25T18:21:12Z"}
-{"p":"wikidata/entities/part-00236.jsonl.gz","h":"97240dd9950b9757","t":"2026-12-25T18:21:18Z"}
-{"p":"wikidata/entities/part-00237.jsonl.gz","h":"e3118ec96359514e","t":"2026-12-25T18:21:24Z"}
-{"p":"wikidata/entities/part-00238.jsonl.gz","h":"f4512c095d2e4beb","t":"2026-12-25T18:21:31Z"}
-{"p":"wikidata/entities/part-00239.jsonl.gz","h":"a024337d2257eaf0","t":"2026-12-25T18:21:37Z"}
-{"p":"wikidata/entities/part-00240.jsonl.gz","h":"9ec92d65eec03fc9","t":"2026-12-25T18:21:43Z"}
-{"p":"wikidata/entities/part-00241.jsonl.gz","h":"ccd78443c7bbd405","t":"2026-12-25T18:21:48Z"}
-{"p":"wikidata/entities/part-00242.jsonl.gz","h":"ee8581b41c41fa26","t":"2026-12-25T18:21:53Z"}
-{"p":"wikidata/entities/part-00243.jsonl.gz","h":"447cf29df2bc13e5","t":"2026-12-25T18:21:58Z"}
-{"p":"wikidata/entities/part-00244.jsonl.gz","h":"628ca7284147e98f","t":"2026-12-25T18:22:05Z"}
-{"p":"wikidata/entities/part-00245.jsonl.gz","h":"e5c3355b172b5682","t":"2026-12-25T18:22:11Z"}
-{"p":"wikidata/entities/part-00246.jsonl.gz","h":"63e6e4938a2c8f21","t":"2026-12-25T18:22:16Z"}
-{"p":"wikidata/entities/part-00247.jsonl.gz","h":"9557875ef56a342d","t":"2026-12-25T18:22:21Z"}
-{"p":"wikidata/entities/part-00248.jsonl.gz","h":"748689bfba23479e","t":"2026-12-25T18:22:26Z"}
-{"p":"wikidata/entities/part-00249.jsonl.gz","h":"aaaabcc18d5401ff","t":"2026-12-25T18:22:31Z"}
-{"p":"wikidata/entities/part-00250.jsonl.gz","h":"c45c44516fd1db4c","t":"2026-12-25T18:22:36Z"}
-{"p":"wikidata/entities/part-00251.jsonl.gz","h":"9331d0fe11967c71","t":"2026-12-25T18:22:41Z"}
-{"p":"wikidata/entities/part-00252.jsonl.gz","h":"1c8a71da8c060b73","t":"2026-12-25T18:22:47Z"}
-{"p":"wikidata/entities/part-00253.jsonl.gz","h":"eeef6b6a7e156025","t":"2026-12-25T18:22:52Z"}
-{"p":"wikidata/entities/part-00254.jsonl.gz","h":"5ef82e8224c0d3f6","t":"2026-12-25T18:23:03Z"}
-{"p":"wikidata/entities/part-00255.jsonl.gz","h":"34cfd145d879e14c","t":"2026-12-25T18:23:08Z"}
-{"p":"wikidata/entities/part-00256.jsonl.gz","h":"fe39e5a530bc1a6a","t":"2026-12-25T18:23:13Z"}
-{"p":"wikidata/entities/part-00257.jsonl.gz","h":"ee009a3f2ed9b3ed","t":"2026-12-25T18:23:18Z"}
-{"p":"wikidata/entities/part-00258.jsonl.gz","h":"a347ba7646de0ae1","t":"2026-12-25T18:23:23Z"}
-{"p":"wikidata/entities/part-00259.jsonl.gz","h":"715baff4c0fd77b0","t":"2026-12-25T18:23:28Z"}
-{"p":"wikidata/entities/part-00260.jsonl.gz","h":"31fe58547b6aa730","t":"2026-12-25T18:23:33Z"}
-{"p":"wikidata/entities/part-00261.jsonl.gz","h":"d86850b6acf34f8b","t":"2026-12-25T18:23:38Z"}
-{"p":"wikidata/entities/part-00262.jsonl.gz","h":"66f490712d5db536","t":"2026-12-25T18:23:43Z"}
-{"p":"wikidata/entities/part-00263.jsonl.gz","h":"13f08e601cd22860","t":"2026-12-25T18:23:48Z"}
-{"p":"wikidata/entities/part-00264.jsonl.gz","h":"7293314b97caed33","t":"2026-12-25T18:23:53Z"}
-{"p":"wikidata/entities/part-00265.jsonl.gz","h":"829e8c71552d844f","t":"2026-12-25T18:24:05Z"}
-{"p":"wikidata/entities/part-00266.jsonl.gz","h":"fff6c20d41b32c44","t":"2026-12-25T18:24:10Z"}
-{"p":"wikidata/entities/part-00267.jsonl.gz","h":"760eb6896ae634b0","t":"2026-12-25T18:24:15Z"}
-{"p":"wikidata/entities/part-00268.jsonl.gz","h":"5413b51c5b9cd332","t":"2026-12-25T18:24:20Z"}
-{"p":"wikidata/entities/part-00269.jsonl.gz","h":"181f310870f5878f","t":"2026-12-25T18:24:25Z"}
-{"p":"wikidata/entities/part-00270.jsonl.gz","h":"02b8341dab521c29","t":"2026-12-25T18:24:30Z"}
-{"p":"wikidata/entities/part-00271.jsonl.gz","h":"6950af670a62ce7f","t":"2026-12-25T18:24:35Z"}
-{"p":"wikidata/entities/part-00272.jsonl.gz","h":"7869db9c63e2c32c","t":"2026-12-25T18:24:41Z"}
-{"p":"wikidata/entities/part-00273.jsonl.gz","h":"87e46b469f58da05","t":"2026-12-25T18:24:46Z"}
-{"p":"wikidata/entities/part-00274.jsonl.gz","h":"397b3f9faa404d9a","t":"2026-12-25T18:24:51Z"}
-{"p":"wikidata/entities/part-00275.jsonl.gz","h":"4f23fa90d8479918","t":"2026-12-25T18:25:02Z"}
-{"p":"wikidata/entities/part-00276.jsonl.gz","h":"de8b371cc2232db8","t":"2026-12-25T18:25:07Z"}
-{"p":"wikidata/entities/part-00277.jsonl.gz","h":"910f3d204755e12b","t":"2026-12-25T18:25:12Z"}
-{"p":"wikidata/entities/part-00278.jsonl.gz","h":"fd77c8d9141d2696","t":"2026-12-25T18:25:17Z"}
-{"p":"wikidata/entities/part-00279.jsonl.gz","h":"6173f96abddc57cf","t":"2026-12-25T18:25:22Z"}
-{"p":"wikidata/entities/part-00280.jsonl.gz","h":"948a57511dad850e","t":"2026-12-25T18:25:26Z"}
-{"p":"wikidata/entities/part-00281.jsonl.gz","h":"fcfdb13bf1e15c58","t":"2026-12-25T18:25:32Z"}
-{"p":"wikidata/entities/part-00282.jsonl.gz","h":"06f67c496986db89","t":"2026-12-25T18:25:37Z"}
-{"p":"wikidata/entities/part-00283.jsonl.gz","h":"57810ea6596c850e","t":"2026-12-25T18:25:42Z"}
-{"p":"wikidata/entities/part-00284.jsonl.gz","h":"b3e3b6b41a3a44d6","t":"2026-12-25T18:25:47Z"}
-{"p":"wikidata/entities/part-00285.jsonl.gz","h":"f5e5f4b8e723200b","t":"2026-12-25T18:25:52Z"}
-{"p":"wikidata/entities/part-00286.jsonl.gz","h":"16cfecdfee62fe8d","t":"2026-12-25T18:26:02Z"}
-{"p":"wikidata/entities/part-00287.jsonl.gz","h":"639594e5d4a7f7d0","t":"2026-12-25T18:26:08Z"}
-{"p":"wikidata/entities/part-00288.jsonl.gz","h":"f707c082fdfa5116","t":"2026-12-25T18:26:13Z"}
-{"p":"wikidata/entities/part-00289.jsonl.gz","h":"db6ec03d6986ac72","t":"2026-12-25T18:26:18Z"}
-{"p":"wikidata/entities/part-00290.jsonl.gz","h":"d6c77a571e477df9","t":"2026-12-25T18:26:23Z"}
-{"p":"wikidata/entities/part-00291.jsonl.gz","h":"f1342a2c11ac4536","t":"2026-12-25T18:26:29Z"}
-{"p":"wikidata/entities/part-00292.jsonl.gz","h":"23a851a82033db2a","t":"2026-12-25T18:26:34Z"}
-{"p":"wikidata/entities/part-00293.jsonl.gz","h":"d1f51f60012b05c1","t":"2026-12-25T18:26:39Z"}
-{"p":"wikidata/entities/part-00294.jsonl.gz","h":"841180381a92b7e1","t":"2026-12-25T18:26:44Z"}
-{"p":"wikidata/entities/part-00295.jsonl.gz","h":"64c0c143317064f3","t":"2026-12-25T18:26:49Z"}
-{"p":"wikidata/entities/part-00296.jsonl.gz","h":"dd856cf83879c08b","t":"2026-12-25T18:26:56Z"}
-{"p":"wikidata/entities/part-00297.jsonl.gz","h":"4ed3d7c520b366da","t":"2026-12-25T18:27:07Z"}
-{"p":"wikidata/entities/part-00298.jsonl.gz","h":"ba448cfeea677fea","t":"2026-12-25T18:27:15Z"}
-{"p":"wikidata/entities/part-00299.jsonl.gz","h":"200cae5d282dfb11","t":"2026-12-25T18:27:23Z"}
-{"p":"wikidata/entities/part-00300.jsonl.gz","h":"495e1d389e95735e","t":"2026-12-25T18:27:29Z"}
-{"p":"wikidata/entities/part-00301.jsonl.gz","h":"639fd6be0c162abd","t":"2026-12-25T18:27:35Z"}
-{"p":"wikidata/entities/part-00302.jsonl.gz","h":"fe86c18717b3b94a","t":"2026-12-25T18:27:41Z"}
-{"p":"wikidata/entities/part-00303.jsonl.gz","h":"b8d243f7ccbd5612","t":"2026-12-25T18:27:47Z"}
-{"p":"wikidata/entities/part-00304.jsonl.gz","h":"77b1e3f31153a85f","t":"2026-12-25T18:27:53Z"}
-{"p":"wikidata/entities/part-00305.jsonl.gz","h":"b3a9d81d28e62891","t":"2026-12-25T18:27:59Z"}
-{"p":"wikidata/entities/part-00306.jsonl.gz","h":"43f4da2738b4d792","t":"2026-12-25T18:28:05Z"}
-{"p":"wikidata/entities/part-00307.jsonl.gz","h":"4aa85a5c8380ebbf","t":"2026-12-25T18:28:11Z"}
-{"p":"wikidata/entities/part-00308.jsonl.gz","h":"55c6b44cb23f34d1","t":"2026-12-25T18:28:17Z"}
-{"p":"wikidata/entities/part-00309.jsonl.gz","h":"3b34c85f7122d063","t":"2026-12-25T18:28:23Z"}
-{"p":"wikidata/entities/part-00310.jsonl.gz","h":"e2f83758930b91bb","t":"2026-12-25T18:28:30Z"}
-{"p":"wikidata/entities/part-00311.jsonl.gz","h":"bc7db5822be5ade6","t":"2026-12-25T18:28:37Z"}
-{"p":"wikidata/entities/part-00312.jsonl.gz","h":"93e4b77399f64a09","t":"2026-12-25T18:28:44Z"}
-{"p":"wikidata/entities/part-00313.jsonl.gz","h":"502311e8db715a8e","t":"2026-12-25T18:28:52Z"}
-{"p":"wikidata/entities/part-00314.jsonl.gz","h":"41a99f3410a80ee1","t":"2026-12-25T18:28:58Z"}
-{"p":"wikidata/entities/part-00315.jsonl.gz","h":"b11f73b59b3b03aa","t":"2026-12-25T18:29:05Z"}
-{"p":"wikidata/entities/part-00316.jsonl.gz","h":"a54c7449ea645812","t":"2026-12-25T18:29:12Z"}
-{"p":"wikidata/entities/part-00317.jsonl.gz","h":"76930a5a1af4e538","t":"2026-12-25T18:29:19Z"}
-{"p":"wikidata/entities/part-00318.jsonl.gz","h":"a169709fa2357843","t":"2026-12-25T18:29:26Z"}
-{"p":"wikidata/entities/part-00319.jsonl.gz","h":"0f5cdfa7f3c2f8f9","t":"2026-12-25T18:29:34Z"}
-{"p":"wikidata/entities/part-00320.jsonl.gz","h":"e999464b025f0c22","t":"2026-12-25T18:29:40Z"}
-{"p":"wikidata/entities/part-00321.jsonl.gz","h":"57786185eed45c47","t":"2026-12-25T18:29:48Z"}
-{"p":"wikidata/entities/part-00322.jsonl.gz","h":"a475af0028b51264","t":"2026-12-25T18:29:54Z"}
-{"p":"wikidata/entities/part-00323.jsonl.gz","h":"3f3caf56b81b191e","t":"2026-12-25T18:30:01Z"}
-{"p":"wikidata/entities/part-00324.jsonl.gz","h":"be3d3e4b9859e893","t":"2026-12-25T18:30:08Z"}
-{"p":"wikidata/entities/part-00325.jsonl.gz","h":"592a0f6340720eb5","t":"2026-12-25T18:30:14Z"}
-{"p":"wikidata/entities/part-00326.jsonl.gz","h":"24ab2ba38aaa8679","t":"2026-12-25T18:30:21Z"}
-{"p":"wikidata/entities/part-00327.jsonl.gz","h":"ef406e832acfa8db","t":"2026-12-25T18:30:29Z"}
-{"p":"wikidata/entities/part-00328.jsonl.gz","h":"e8132b104e7bf340","t":"2026-12-25T18:30:36Z"}
-{"p":"wikidata/entities/part-00329.jsonl.gz","h":"bfe0273f254b4ac0","t":"2026-12-25T18:30:43Z"}
-{"p":"wikidata/entities/part-00330.jsonl.gz","h":"bc79c032b5946c16","t":"2026-12-25T18:30:50Z"}
-{"p":"wikidata/entities/part-00331.jsonl.gz","h":"a792cb1b8c2db4d7","t":"2026-12-25T18:30:56Z"}
-{"p":"wikidata/entities/part-00332.jsonl.gz","h":"60111969181e0756","t":"2026-12-25T18:31:03Z"}
-{"p":"wikidata/entities/part-00333.jsonl.gz","h":"22cf73e8362f205d","t":"2026-12-25T18:31:09Z"}
-{"p":"wikidata/entities/part-00334.jsonl.gz","h":"b0256e06eaedffec","t":"2026-12-25T18:31:16Z"}
-{"p":"wikidata/entities/part-00335.jsonl.gz","h":"fc1a4860db8a24cc","t":"2026-12-25T18:31:22Z"}
-{"p":"wikidata/entities/part-00336.jsonl.gz","h":"36a2b24b0f20ce6f","t":"2026-12-25T18:31:29Z"}
-{"p":"wikidata/entities/part-00337.jsonl.gz","h":"8d6f757e01f2015e","t":"2026-12-25T18:31:35Z"}
-{"p":"wikidata/entities/part-00338.jsonl.gz","h":"1686c9695120a777","t":"2026-12-25T18:31:42Z"}
-{"p":"wikidata/entities/part-00339.jsonl.gz","h":"f7abf48dd9b74bce","t":"2026-12-25T18:31:48Z"}
-{"p":"wikidata/entities/part-00340.jsonl.gz","h":"34504e44760f1654","t":"2026-12-25T18:31:55Z"}
-{"p":"wikidata/entities/part-00341.jsonl.gz","h":"47ed8f7d3e30aac3","t":"2026-12-25T18:32:02Z"}
-{"p":"wikidata/entities/part-00342.jsonl.gz","h":"880fb2804b0a2911","t":"2026-12-25T18:32:08Z"}
-{"p":"wikidata/entities/part-00343.jsonl.gz","h":"6d9211ccfcf04166","t":"2026-12-25T18:32:15Z"}
-{"p":"wikidata/entities/part-00344.jsonl.gz","h":"e957a8fdbbdb4971","t":"2026-12-25T18:32:21Z"}
-{"p":"wikidata/entities/part-00345.jsonl.gz","h":"f5472b31134fe29e","t":"2026-12-25T18:32:28Z"}
-{"p":"wikidata/entities/part-00346.jsonl.gz","h":"75ac7ef9000d2191","t":"2026-12-25T18:32:35Z"}
-{"p":"wikidata/entities/part-00347.jsonl.gz","h":"7243b0b1574ba321","t":"2026-12-25T18:32:43Z"}
-{"p":"wikidata/entities/part-00348.jsonl.gz","h":"ccc23136fbac4ec5","t":"2026-12-25T18:32:44Z"}
+{"p":"wikidata/entities-extra/part-00000.jsonl.gz","h":"6480a86c3ed650e7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T21:00:06Z"}
+{"p":"wikidata/entities-extra/part-00001.jsonl.gz","h":"b69a24a1217cf880","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T21:00:28Z"}
+{"p":"wikidata/entities-extra/part-00002.jsonl.gz","h":"585bd7236aa31423","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T21:00:45Z"}
+{"p":"wikidata/entities-extra/part-00003.jsonl.gz","h":"0c83dc302fa51e7d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T21:00:58Z"}
+{"p":"wikidata/entities-extra/part-00004.jsonl.gz","h":"3db51c558f497040","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T21:01:08Z"}
+{"p":"wikidata/entities/part-00000.jsonl.gz","h":"776994f5edb9fa9b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:50:10Z"}
+{"p":"wikidata/entities/part-00001.jsonl.gz","h":"99658ee4c9998ab7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:50:20Z"}
+{"p":"wikidata/entities/part-00002.jsonl.gz","h":"39adb581f2c9d253","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:50:31Z"}
+{"p":"wikidata/entities/part-00003.jsonl.gz","h":"eccac6d6988d2b36","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:50:40Z"}
+{"p":"wikidata/entities/part-00004.jsonl.gz","h":"41b0772473bbd2d3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:50:49Z"}
+{"p":"wikidata/entities/part-00005.jsonl.gz","h":"fecc9fe0737219b2","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:50:58Z"}
+{"p":"wikidata/entities/part-00006.jsonl.gz","h":"8c28f5d553e4918b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:51:06Z"}
+{"p":"wikidata/entities/part-00007.jsonl.gz","h":"f8528c3542f093cd","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:51:15Z"}
+{"p":"wikidata/entities/part-00008.jsonl.gz","h":"91fba09543f3b3ba","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:51:23Z"}
+{"p":"wikidata/entities/part-00009.jsonl.gz","h":"cdbb2502d0603e2e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:51:33Z"}
+{"p":"wikidata/entities/part-00010.jsonl.gz","h":"0cff795162c1bb27","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:51:41Z"}
+{"p":"wikidata/entities/part-00011.jsonl.gz","h":"a3477dc86385df0e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:51:50Z"}
+{"p":"wikidata/entities/part-00012.jsonl.gz","h":"44be7f57653594a6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:51:59Z"}
+{"p":"wikidata/entities/part-00013.jsonl.gz","h":"7dfb35444e8d4c6f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:52:07Z"}
+{"p":"wikidata/entities/part-00014.jsonl.gz","h":"12d566670e9e095a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:52:16Z"}
+{"p":"wikidata/entities/part-00015.jsonl.gz","h":"3029e251d0c7c4f1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:52:25Z"}
+{"p":"wikidata/entities/part-00016.jsonl.gz","h":"6a44106a1b0e53c6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:52:33Z"}
+{"p":"wikidata/entities/part-00017.jsonl.gz","h":"944599f252c7131a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:52:41Z"}
+{"p":"wikidata/entities/part-00018.jsonl.gz","h":"609bf12ab316135e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:53:12Z"}
+{"p":"wikidata/entities/part-00019.jsonl.gz","h":"543387d964ed34fb","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:53:23Z"}
+{"p":"wikidata/entities/part-00020.jsonl.gz","h":"224c0373ffa56c79","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:53:33Z"}
+{"p":"wikidata/entities/part-00021.jsonl.gz","h":"7187555dc209d3f6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:53:42Z"}
+{"p":"wikidata/entities/part-00022.jsonl.gz","h":"b790f2166fa0cd83","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:53:51Z"}
+{"p":"wikidata/entities/part-00023.jsonl.gz","h":"166259214c033189","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:54:00Z"}
+{"p":"wikidata/entities/part-00024.jsonl.gz","h":"526ce749fd19f2fc","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:54:10Z"}
+{"p":"wikidata/entities/part-00025.jsonl.gz","h":"e1131996cb718ba9","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:54:19Z"}
+{"p":"wikidata/entities/part-00026.jsonl.gz","h":"02f4700d9c1d9918","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:54:29Z"}
+{"p":"wikidata/entities/part-00027.jsonl.gz","h":"e4e2c92addb3ae81","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:54:40Z"}
+{"p":"wikidata/entities/part-00028.jsonl.gz","h":"d7b9f7bcba67f74d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:54:49Z"}
+{"p":"wikidata/entities/part-00029.jsonl.gz","h":"369f19d6c0439690","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:55:00Z"}
+{"p":"wikidata/entities/part-00030.jsonl.gz","h":"9140897564102284","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:55:10Z"}
+{"p":"wikidata/entities/part-00031.jsonl.gz","h":"c66e82d7e7523f60","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:55:20Z"}
+{"p":"wikidata/entities/part-00032.jsonl.gz","h":"aeee9f16a51ebdd3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:55:30Z"}
+{"p":"wikidata/entities/part-00033.jsonl.gz","h":"000566f5fb1c24fd","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:55:40Z"}
+{"p":"wikidata/entities/part-00034.jsonl.gz","h":"e3edbcc7a0440fa3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:55:50Z"}
+{"p":"wikidata/entities/part-00035.jsonl.gz","h":"009e26d9eee13ada","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:55:59Z"}
+{"p":"wikidata/entities/part-00036.jsonl.gz","h":"452002a2ee3d7853","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:56:09Z"}
+{"p":"wikidata/entities/part-00037.jsonl.gz","h":"2c1245db75a6b53a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:56:19Z"}
+{"p":"wikidata/entities/part-00038.jsonl.gz","h":"eca4838f4ae0c962","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:56:29Z"}
+{"p":"wikidata/entities/part-00039.jsonl.gz","h":"08c0440e0757cf4a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:56:38Z"}
+{"p":"wikidata/entities/part-00040.jsonl.gz","h":"d871cafbfd18ca5f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:56:48Z"}
+{"p":"wikidata/entities/part-00041.jsonl.gz","h":"cc6819468d0a018d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:56:57Z"}
+{"p":"wikidata/entities/part-00042.jsonl.gz","h":"942c0197495a0e56","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:57:06Z"}
+{"p":"wikidata/entities/part-00043.jsonl.gz","h":"84ca1813f7f7acad","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:57:15Z"}
+{"p":"wikidata/entities/part-00044.jsonl.gz","h":"a9df2603f4a040e5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:57:25Z"}
+{"p":"wikidata/entities/part-00045.jsonl.gz","h":"c5d4e4a1e75506f0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:57:35Z"}
+{"p":"wikidata/entities/part-00046.jsonl.gz","h":"1529979e4829f66c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:57:44Z"}
+{"p":"wikidata/entities/part-00047.jsonl.gz","h":"a2b5c9b762b0a972","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:57:53Z"}
+{"p":"wikidata/entities/part-00048.jsonl.gz","h":"dc78bae4b9924e0b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:58:03Z"}
+{"p":"wikidata/entities/part-00049.jsonl.gz","h":"9b56f4ffc5ccfd34","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:58:12Z"}
+{"p":"wikidata/entities/part-00050.jsonl.gz","h":"0dd47795404a7949","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:58:21Z"}
+{"p":"wikidata/entities/part-00051.jsonl.gz","h":"f30dd7aa66bf4ff2","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:58:30Z"}
+{"p":"wikidata/entities/part-00052.jsonl.gz","h":"b0f0d0b979fe65cf","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:58:39Z"}
+{"p":"wikidata/entities/part-00053.jsonl.gz","h":"697ae14d80445aa6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:58:47Z"}
+{"p":"wikidata/entities/part-00054.jsonl.gz","h":"822ee65e874fbc8a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:58:56Z"}
+{"p":"wikidata/entities/part-00055.jsonl.gz","h":"cd7f25dde5804ad1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:59:05Z"}
+{"p":"wikidata/entities/part-00056.jsonl.gz","h":"3572e42c82fcb802","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:59:14Z"}
+{"p":"wikidata/entities/part-00057.jsonl.gz","h":"64fcffe60fbb6341","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:59:23Z"}
+{"p":"wikidata/entities/part-00058.jsonl.gz","h":"68b2096a47143d86","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:59:31Z"}
+{"p":"wikidata/entities/part-00059.jsonl.gz","h":"fd59ca923b136271","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:59:41Z"}
+{"p":"wikidata/entities/part-00060.jsonl.gz","h":"666789aee10c4c84","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:59:50Z"}
+{"p":"wikidata/entities/part-00061.jsonl.gz","h":"bcb32e1c13cb2b1a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T17:59:59Z"}
+{"p":"wikidata/entities/part-00062.jsonl.gz","h":"60597372055a2c0c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:00:08Z"}
+{"p":"wikidata/entities/part-00063.jsonl.gz","h":"57a0f3cbd96bd987","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:00:17Z"}
+{"p":"wikidata/entities/part-00064.jsonl.gz","h":"47387255e2efb648","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:00:25Z"}
+{"p":"wikidata/entities/part-00065.jsonl.gz","h":"c56ce3f462da2f17","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:00:32Z"}
+{"p":"wikidata/entities/part-00066.jsonl.gz","h":"8bb61b354c0cd751","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:00:40Z"}
+{"p":"wikidata/entities/part-00067.jsonl.gz","h":"79abb7604b678a33","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:00:48Z"}
+{"p":"wikidata/entities/part-00068.jsonl.gz","h":"94eb3ec79b3ae5e1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:00:55Z"}
+{"p":"wikidata/entities/part-00069.jsonl.gz","h":"7f6f704a6fa4e84e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:01:02Z"}
+{"p":"wikidata/entities/part-00070.jsonl.gz","h":"b9ee50c2697b22da","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:01:10Z"}
+{"p":"wikidata/entities/part-00071.jsonl.gz","h":"dfe87fb4c4bbf931","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:01:17Z"}
+{"p":"wikidata/entities/part-00072.jsonl.gz","h":"577d68cdc3e96ea5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:01:25Z"}
+{"p":"wikidata/entities/part-00073.jsonl.gz","h":"143295e706307e62","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:01:32Z"}
+{"p":"wikidata/entities/part-00074.jsonl.gz","h":"b8cdbdadc4ec5d88","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:01:39Z"}
+{"p":"wikidata/entities/part-00075.jsonl.gz","h":"a5f0837fe4fd7711","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:01:46Z"}
+{"p":"wikidata/entities/part-00076.jsonl.gz","h":"4d32be5bf8b9a7c9","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:01:53Z"}
+{"p":"wikidata/entities/part-00077.jsonl.gz","h":"8ac8ef11fada2ad4","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:02:00Z"}
+{"p":"wikidata/entities/part-00078.jsonl.gz","h":"ddd0f659c00948cd","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:02:07Z"}
+{"p":"wikidata/entities/part-00079.jsonl.gz","h":"4803b09568b1ed0e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:02:14Z"}
+{"p":"wikidata/entities/part-00080.jsonl.gz","h":"3db9f84cf77e8cb7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:02:21Z"}
+{"p":"wikidata/entities/part-00081.jsonl.gz","h":"71ee0fd10892b58f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:02:27Z"}
+{"p":"wikidata/entities/part-00082.jsonl.gz","h":"b58b7a2fd1ffacf1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:02:34Z"}
+{"p":"wikidata/entities/part-00083.jsonl.gz","h":"7a395676c03c7f91","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:02:41Z"}
+{"p":"wikidata/entities/part-00084.jsonl.gz","h":"d764cba4cffb6809","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:02:48Z"}
+{"p":"wikidata/entities/part-00085.jsonl.gz","h":"bf8be18319e39127","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:02:56Z"}
+{"p":"wikidata/entities/part-00086.jsonl.gz","h":"44252e83096673ae","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:03:03Z"}
+{"p":"wikidata/entities/part-00087.jsonl.gz","h":"5dfd4a55c005f927","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:03:10Z"}
+{"p":"wikidata/entities/part-00088.jsonl.gz","h":"a91db97f63fe82b6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:03:16Z"}
+{"p":"wikidata/entities/part-00089.jsonl.gz","h":"ac94559004112003","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:03:24Z"}
+{"p":"wikidata/entities/part-00090.jsonl.gz","h":"c0de935f112bc7f3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:03:30Z"}
+{"p":"wikidata/entities/part-00091.jsonl.gz","h":"fe2b00dbf34c7813","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:03:38Z"}
+{"p":"wikidata/entities/part-00092.jsonl.gz","h":"3f7e7fef6acaa711","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:03:45Z"}
+{"p":"wikidata/entities/part-00093.jsonl.gz","h":"6769808d83cbb2ea","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:03:52Z"}
+{"p":"wikidata/entities/part-00094.jsonl.gz","h":"59a1ad9bfdcb77d5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:03:59Z"}
+{"p":"wikidata/entities/part-00095.jsonl.gz","h":"34b8b536de56c73c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:04:06Z"}
+{"p":"wikidata/entities/part-00096.jsonl.gz","h":"d205f71c49a464b3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:04:13Z"}
+{"p":"wikidata/entities/part-00097.jsonl.gz","h":"ee030685f79ea34c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:04:20Z"}
+{"p":"wikidata/entities/part-00098.jsonl.gz","h":"759637703a15feee","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:04:26Z"}
+{"p":"wikidata/entities/part-00099.jsonl.gz","h":"48a3b25a65073dd4","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:04:33Z"}
+{"p":"wikidata/entities/part-00100.jsonl.gz","h":"8953e51aa6976466","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:04:39Z"}
+{"p":"wikidata/entities/part-00101.jsonl.gz","h":"f110ac972b89a49d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:04:46Z"}
+{"p":"wikidata/entities/part-00102.jsonl.gz","h":"0cd3383c9190833d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:04:53Z"}
+{"p":"wikidata/entities/part-00103.jsonl.gz","h":"2c7187d3617079a5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:00Z"}
+{"p":"wikidata/entities/part-00104.jsonl.gz","h":"9e0641662e8d686a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:06Z"}
+{"p":"wikidata/entities/part-00105.jsonl.gz","h":"fa444fb012175c51","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:13Z"}
+{"p":"wikidata/entities/part-00106.jsonl.gz","h":"de6cabf6376d0ab9","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:19Z"}
+{"p":"wikidata/entities/part-00107.jsonl.gz","h":"2acf98fb1a84c3e1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:25Z"}
+{"p":"wikidata/entities/part-00108.jsonl.gz","h":"84d80d4d6de6ccec","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:31Z"}
+{"p":"wikidata/entities/part-00109.jsonl.gz","h":"0743425ec2bfb23b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:38Z"}
+{"p":"wikidata/entities/part-00110.jsonl.gz","h":"25f0712e0eb5386c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:44Z"}
+{"p":"wikidata/entities/part-00111.jsonl.gz","h":"8dae88fd9ef002d9","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:51Z"}
+{"p":"wikidata/entities/part-00112.jsonl.gz","h":"f8130d10bcb876ae","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:05:57Z"}
+{"p":"wikidata/entities/part-00113.jsonl.gz","h":"690aec50ae5a7fa7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:06:05Z"}
+{"p":"wikidata/entities/part-00114.jsonl.gz","h":"6fa2b9b4e5864c21","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:06:11Z"}
+{"p":"wikidata/entities/part-00115.jsonl.gz","h":"012f19d7c7d2a36c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:06:18Z"}
+{"p":"wikidata/entities/part-00116.jsonl.gz","h":"cb37df04f4f0112a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:06:24Z"}
+{"p":"wikidata/entities/part-00117.jsonl.gz","h":"247a106f28653e89","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:06:31Z"}
+{"p":"wikidata/entities/part-00118.jsonl.gz","h":"b45e53b769072073","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:06:37Z"}
+{"p":"wikidata/entities/part-00119.jsonl.gz","h":"c14f48e59ac28f19","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:06:44Z"}
+{"p":"wikidata/entities/part-00120.jsonl.gz","h":"c988cdc0bd896e02","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:06:50Z"}
+{"p":"wikidata/entities/part-00121.jsonl.gz","h":"a3692733cd8b6213","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:06:57Z"}
+{"p":"wikidata/entities/part-00122.jsonl.gz","h":"817723dc3771d587","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:07:04Z"}
+{"p":"wikidata/entities/part-00123.jsonl.gz","h":"e20c722c5fd58c92","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:07:10Z"}
+{"p":"wikidata/entities/part-00124.jsonl.gz","h":"dfd5ccd5653579ec","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:07:17Z"}
+{"p":"wikidata/entities/part-00125.jsonl.gz","h":"35432cfec329b54d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:07:24Z"}
+{"p":"wikidata/entities/part-00126.jsonl.gz","h":"f6d206378152d340","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:07:31Z"}
+{"p":"wikidata/entities/part-00127.jsonl.gz","h":"491bd412fcbd23a7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:07:38Z"}
+{"p":"wikidata/entities/part-00128.jsonl.gz","h":"6a1f55d828645c4c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:07:45Z"}
+{"p":"wikidata/entities/part-00129.jsonl.gz","h":"f36e611b790f59ae","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:07:52Z"}
+{"p":"wikidata/entities/part-00130.jsonl.gz","h":"fd738cbe2ea5e4b9","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:07:59Z"}
+{"p":"wikidata/entities/part-00131.jsonl.gz","h":"d3d569df3dc04d71","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:08:06Z"}
+{"p":"wikidata/entities/part-00132.jsonl.gz","h":"a835518df3ca26c3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:08:13Z"}
+{"p":"wikidata/entities/part-00133.jsonl.gz","h":"23cde5af5345f7d6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:08:19Z"}
+{"p":"wikidata/entities/part-00134.jsonl.gz","h":"aa7a08c5d6636d54","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:08:26Z"}
+{"p":"wikidata/entities/part-00135.jsonl.gz","h":"621c352b6a925a7e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:08:33Z"}
+{"p":"wikidata/entities/part-00136.jsonl.gz","h":"735ae238253476cb","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:08:40Z"}
+{"p":"wikidata/entities/part-00137.jsonl.gz","h":"0d81ac98a8c3b048","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:08:48Z"}
+{"p":"wikidata/entities/part-00138.jsonl.gz","h":"a5f17931165d7163","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:08:58Z"}
+{"p":"wikidata/entities/part-00139.jsonl.gz","h":"ee3c24ae209d3ded","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:09:09Z"}
+{"p":"wikidata/entities/part-00140.jsonl.gz","h":"014f036424304724","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:09:21Z"}
+{"p":"wikidata/entities/part-00141.jsonl.gz","h":"894e26abf0c93d96","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:09:31Z"}
+{"p":"wikidata/entities/part-00142.jsonl.gz","h":"403e5883be92af90","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:09:41Z"}
+{"p":"wikidata/entities/part-00143.jsonl.gz","h":"ae2027dd8e75b29a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:09:52Z"}
+{"p":"wikidata/entities/part-00144.jsonl.gz","h":"8361e11d5327f74a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:10:02Z"}
+{"p":"wikidata/entities/part-00145.jsonl.gz","h":"e6773b6a6348a6a1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:10:12Z"}
+{"p":"wikidata/entities/part-00146.jsonl.gz","h":"6b527321c4dbe238","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:10:22Z"}
+{"p":"wikidata/entities/part-00147.jsonl.gz","h":"0a91bcdc2f41747b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:10:32Z"}
+{"p":"wikidata/entities/part-00148.jsonl.gz","h":"53c42041d0cbb4e8","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:10:42Z"}
+{"p":"wikidata/entities/part-00149.jsonl.gz","h":"7c1d598449108793","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:10:51Z"}
+{"p":"wikidata/entities/part-00150.jsonl.gz","h":"765d9f90fb6459d0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:11:00Z"}
+{"p":"wikidata/entities/part-00151.jsonl.gz","h":"90491041a1465c43","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:11:09Z"}
+{"p":"wikidata/entities/part-00152.jsonl.gz","h":"08bab5e0285018a0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:11:17Z"}
+{"p":"wikidata/entities/part-00153.jsonl.gz","h":"6216735414cfcc43","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:11:25Z"}
+{"p":"wikidata/entities/part-00154.jsonl.gz","h":"6afa1a8f067ba18f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:11:34Z"}
+{"p":"wikidata/entities/part-00155.jsonl.gz","h":"f4b8db35ff529299","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:11:42Z"}
+{"p":"wikidata/entities/part-00156.jsonl.gz","h":"73a7a54862883a5a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:11:48Z"}
+{"p":"wikidata/entities/part-00157.jsonl.gz","h":"1d5a958f4e31cdf6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:11:55Z"}
+{"p":"wikidata/entities/part-00158.jsonl.gz","h":"c237d172614b5fa5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:12:02Z"}
+{"p":"wikidata/entities/part-00159.jsonl.gz","h":"f337bd7c2a66c48e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:12:09Z"}
+{"p":"wikidata/entities/part-00160.jsonl.gz","h":"c2ea8d8aabeaee26","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:12:17Z"}
+{"p":"wikidata/entities/part-00161.jsonl.gz","h":"932dfc3670a14cc1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:12:26Z"}
+{"p":"wikidata/entities/part-00162.jsonl.gz","h":"2f350a100c210e8c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:12:34Z"}
+{"p":"wikidata/entities/part-00163.jsonl.gz","h":"7fca72cb22f63f0b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:12:42Z"}
+{"p":"wikidata/entities/part-00164.jsonl.gz","h":"7646966c5201dbc7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:12:49Z"}
+{"p":"wikidata/entities/part-00165.jsonl.gz","h":"443ef42eee54d26e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:12:56Z"}
+{"p":"wikidata/entities/part-00166.jsonl.gz","h":"f31ca38d5624ac6c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:13:05Z"}
+{"p":"wikidata/entities/part-00167.jsonl.gz","h":"80c16c4b38eccdad","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:13:12Z"}
+{"p":"wikidata/entities/part-00168.jsonl.gz","h":"057f18e91e9eab1e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:13:19Z"}
+{"p":"wikidata/entities/part-00169.jsonl.gz","h":"677eea7de61306f5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:13:27Z"}
+{"p":"wikidata/entities/part-00170.jsonl.gz","h":"54b56e8b702ad268","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:13:34Z"}
+{"p":"wikidata/entities/part-00171.jsonl.gz","h":"f9be813640b01d8b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:13:42Z"}
+{"p":"wikidata/entities/part-00172.jsonl.gz","h":"3b51c33c73e00b24","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:13:49Z"}
+{"p":"wikidata/entities/part-00173.jsonl.gz","h":"939dc640ef12320b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:13:56Z"}
+{"p":"wikidata/entities/part-00174.jsonl.gz","h":"3b4ca159e34391ac","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:14:04Z"}
+{"p":"wikidata/entities/part-00175.jsonl.gz","h":"907815fa643c756f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:14:14Z"}
+{"p":"wikidata/entities/part-00176.jsonl.gz","h":"6e34ca3594be6f46","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:14:21Z"}
+{"p":"wikidata/entities/part-00177.jsonl.gz","h":"f558a1f821850549","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:14:27Z"}
+{"p":"wikidata/entities/part-00178.jsonl.gz","h":"e0ac39da0c2bee57","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:14:33Z"}
+{"p":"wikidata/entities/part-00179.jsonl.gz","h":"dde508c2d41000f4","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:14:40Z"}
+{"p":"wikidata/entities/part-00180.jsonl.gz","h":"5538897c9d28254c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:14:48Z"}
+{"p":"wikidata/entities/part-00181.jsonl.gz","h":"59d19c2e499ba0ab","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:14:56Z"}
+{"p":"wikidata/entities/part-00182.jsonl.gz","h":"dca1869ced398ecc","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:15:04Z"}
+{"p":"wikidata/entities/part-00183.jsonl.gz","h":"07d63914b2d0907b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:15:11Z"}
+{"p":"wikidata/entities/part-00184.jsonl.gz","h":"0c8fec99d844d8ad","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:15:19Z"}
+{"p":"wikidata/entities/part-00185.jsonl.gz","h":"ce6f2bb4c7814e86","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:15:27Z"}
+{"p":"wikidata/entities/part-00186.jsonl.gz","h":"f9e7ea84c746fe8e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:15:35Z"}
+{"p":"wikidata/entities/part-00187.jsonl.gz","h":"743ebd35341d9f17","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:15:43Z"}
+{"p":"wikidata/entities/part-00188.jsonl.gz","h":"d6f4cda143de82b0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:15:50Z"}
+{"p":"wikidata/entities/part-00189.jsonl.gz","h":"7ded40ede648df3a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:15:58Z"}
+{"p":"wikidata/entities/part-00190.jsonl.gz","h":"70ffacacc40d38a3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:16:05Z"}
+{"p":"wikidata/entities/part-00191.jsonl.gz","h":"526dea3cd674789c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:16:12Z"}
+{"p":"wikidata/entities/part-00192.jsonl.gz","h":"fccbbbf3375ee0e2","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:16:21Z"}
+{"p":"wikidata/entities/part-00193.jsonl.gz","h":"27258812f60b55fe","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:16:27Z"}
+{"p":"wikidata/entities/part-00194.jsonl.gz","h":"68286e68d84507d6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:16:35Z"}
+{"p":"wikidata/entities/part-00195.jsonl.gz","h":"c85642ad84434517","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:16:43Z"}
+{"p":"wikidata/entities/part-00196.jsonl.gz","h":"f692500afd124fa7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:16:51Z"}
+{"p":"wikidata/entities/part-00197.jsonl.gz","h":"36071d6231e72148","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:16:58Z"}
+{"p":"wikidata/entities/part-00198.jsonl.gz","h":"aab18f0f531ffaff","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:17:05Z"}
+{"p":"wikidata/entities/part-00199.jsonl.gz","h":"6065bb4d24186962","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:17:12Z"}
+{"p":"wikidata/entities/part-00200.jsonl.gz","h":"3188f2a02d5eee5a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:17:18Z"}
+{"p":"wikidata/entities/part-00201.jsonl.gz","h":"db65707c4d5f2c03","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:17:25Z"}
+{"p":"wikidata/entities/part-00202.jsonl.gz","h":"6ec23eb6dcfbf630","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:17:31Z"}
+{"p":"wikidata/entities/part-00203.jsonl.gz","h":"e57731f898484e8f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:17:38Z"}
+{"p":"wikidata/entities/part-00204.jsonl.gz","h":"66872e79abfa9ee3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:17:45Z"}
+{"p":"wikidata/entities/part-00205.jsonl.gz","h":"af02b7289191174b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:17:52Z"}
+{"p":"wikidata/entities/part-00206.jsonl.gz","h":"c5180e7a5e3b7212","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:17:59Z"}
+{"p":"wikidata/entities/part-00207.jsonl.gz","h":"8af344a672c3b3c0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:18:05Z"}
+{"p":"wikidata/entities/part-00208.jsonl.gz","h":"23d0d1aaa6ef8e6d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:18:12Z"}
+{"p":"wikidata/entities/part-00209.jsonl.gz","h":"7526a01d43050db6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:18:19Z"}
+{"p":"wikidata/entities/part-00210.jsonl.gz","h":"54c02648bfc70025","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:18:25Z"}
+{"p":"wikidata/entities/part-00211.jsonl.gz","h":"294d1022f91b5991","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:18:32Z"}
+{"p":"wikidata/entities/part-00212.jsonl.gz","h":"0dc8983c7a21c832","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:18:39Z"}
+{"p":"wikidata/entities/part-00213.jsonl.gz","h":"9694ec8b70163b07","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:18:46Z"}
+{"p":"wikidata/entities/part-00214.jsonl.gz","h":"419a42199c1cbacc","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:18:54Z"}
+{"p":"wikidata/entities/part-00215.jsonl.gz","h":"2466263c0dc88eed","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:19:01Z"}
+{"p":"wikidata/entities/part-00216.jsonl.gz","h":"8d3b5c8b0e7be00f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:19:07Z"}
+{"p":"wikidata/entities/part-00217.jsonl.gz","h":"e666afcfb99080c1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:19:14Z"}
+{"p":"wikidata/entities/part-00218.jsonl.gz","h":"f61a66eefde374cf","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:19:21Z"}
+{"p":"wikidata/entities/part-00219.jsonl.gz","h":"b0bc1973724cdf14","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:19:28Z"}
+{"p":"wikidata/entities/part-00220.jsonl.gz","h":"66f01755050a5d72","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:19:35Z"}
+{"p":"wikidata/entities/part-00221.jsonl.gz","h":"d4d4f6d03c33d32e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:19:41Z"}
+{"p":"wikidata/entities/part-00222.jsonl.gz","h":"0ceacf47e88e81a7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:19:47Z"}
+{"p":"wikidata/entities/part-00223.jsonl.gz","h":"7631367f169397d6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:19:54Z"}
+{"p":"wikidata/entities/part-00224.jsonl.gz","h":"d40812296188588c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:01Z"}
+{"p":"wikidata/entities/part-00225.jsonl.gz","h":"27c3d5199448a459","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:07Z"}
+{"p":"wikidata/entities/part-00226.jsonl.gz","h":"0e12c878a2af82e4","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:13Z"}
+{"p":"wikidata/entities/part-00227.jsonl.gz","h":"a2c44443404184ea","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:20Z"}
+{"p":"wikidata/entities/part-00228.jsonl.gz","h":"2d56eee5bbbbe378","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:27Z"}
+{"p":"wikidata/entities/part-00229.jsonl.gz","h":"efb75ffb59042e02","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:34Z"}
+{"p":"wikidata/entities/part-00230.jsonl.gz","h":"c77be4790b1cc33c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:40Z"}
+{"p":"wikidata/entities/part-00231.jsonl.gz","h":"b93aab99e767ccd1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:46Z"}
+{"p":"wikidata/entities/part-00232.jsonl.gz","h":"c3620708c055a15c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:52Z"}
+{"p":"wikidata/entities/part-00233.jsonl.gz","h":"c347aa9e0ebf8ed7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:20:58Z"}
+{"p":"wikidata/entities/part-00234.jsonl.gz","h":"0bb33d2a4a16bdeb","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:06Z"}
+{"p":"wikidata/entities/part-00235.jsonl.gz","h":"30a3af2504a136e5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:12Z"}
+{"p":"wikidata/entities/part-00236.jsonl.gz","h":"97240dd9950b9757","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:18Z"}
+{"p":"wikidata/entities/part-00237.jsonl.gz","h":"e3118ec96359514e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:24Z"}
+{"p":"wikidata/entities/part-00238.jsonl.gz","h":"f4512c095d2e4beb","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:31Z"}
+{"p":"wikidata/entities/part-00239.jsonl.gz","h":"a024337d2257eaf0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:37Z"}
+{"p":"wikidata/entities/part-00240.jsonl.gz","h":"9ec92d65eec03fc9","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:43Z"}
+{"p":"wikidata/entities/part-00241.jsonl.gz","h":"ccd78443c7bbd405","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:48Z"}
+{"p":"wikidata/entities/part-00242.jsonl.gz","h":"ee8581b41c41fa26","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:53Z"}
+{"p":"wikidata/entities/part-00243.jsonl.gz","h":"447cf29df2bc13e5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:21:58Z"}
+{"p":"wikidata/entities/part-00244.jsonl.gz","h":"628ca7284147e98f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:05Z"}
+{"p":"wikidata/entities/part-00245.jsonl.gz","h":"e5c3355b172b5682","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:11Z"}
+{"p":"wikidata/entities/part-00246.jsonl.gz","h":"63e6e4938a2c8f21","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:16Z"}
+{"p":"wikidata/entities/part-00247.jsonl.gz","h":"9557875ef56a342d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:21Z"}
+{"p":"wikidata/entities/part-00248.jsonl.gz","h":"748689bfba23479e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:26Z"}
+{"p":"wikidata/entities/part-00249.jsonl.gz","h":"aaaabcc18d5401ff","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:31Z"}
+{"p":"wikidata/entities/part-00250.jsonl.gz","h":"c45c44516fd1db4c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:36Z"}
+{"p":"wikidata/entities/part-00251.jsonl.gz","h":"9331d0fe11967c71","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:41Z"}
+{"p":"wikidata/entities/part-00252.jsonl.gz","h":"1c8a71da8c060b73","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:47Z"}
+{"p":"wikidata/entities/part-00253.jsonl.gz","h":"eeef6b6a7e156025","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:22:52Z"}
+{"p":"wikidata/entities/part-00254.jsonl.gz","h":"5ef82e8224c0d3f6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:03Z"}
+{"p":"wikidata/entities/part-00255.jsonl.gz","h":"34cfd145d879e14c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:08Z"}
+{"p":"wikidata/entities/part-00256.jsonl.gz","h":"fe39e5a530bc1a6a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:13Z"}
+{"p":"wikidata/entities/part-00257.jsonl.gz","h":"ee009a3f2ed9b3ed","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:18Z"}
+{"p":"wikidata/entities/part-00258.jsonl.gz","h":"a347ba7646de0ae1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:23Z"}
+{"p":"wikidata/entities/part-00259.jsonl.gz","h":"715baff4c0fd77b0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:28Z"}
+{"p":"wikidata/entities/part-00260.jsonl.gz","h":"31fe58547b6aa730","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:33Z"}
+{"p":"wikidata/entities/part-00261.jsonl.gz","h":"d86850b6acf34f8b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:38Z"}
+{"p":"wikidata/entities/part-00262.jsonl.gz","h":"66f490712d5db536","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:43Z"}
+{"p":"wikidata/entities/part-00263.jsonl.gz","h":"13f08e601cd22860","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:48Z"}
+{"p":"wikidata/entities/part-00264.jsonl.gz","h":"7293314b97caed33","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:23:53Z"}
+{"p":"wikidata/entities/part-00265.jsonl.gz","h":"829e8c71552d844f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:05Z"}
+{"p":"wikidata/entities/part-00266.jsonl.gz","h":"fff6c20d41b32c44","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:10Z"}
+{"p":"wikidata/entities/part-00267.jsonl.gz","h":"760eb6896ae634b0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:15Z"}
+{"p":"wikidata/entities/part-00268.jsonl.gz","h":"5413b51c5b9cd332","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:20Z"}
+{"p":"wikidata/entities/part-00269.jsonl.gz","h":"181f310870f5878f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:25Z"}
+{"p":"wikidata/entities/part-00270.jsonl.gz","h":"02b8341dab521c29","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:30Z"}
+{"p":"wikidata/entities/part-00271.jsonl.gz","h":"6950af670a62ce7f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:35Z"}
+{"p":"wikidata/entities/part-00272.jsonl.gz","h":"7869db9c63e2c32c","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:41Z"}
+{"p":"wikidata/entities/part-00273.jsonl.gz","h":"87e46b469f58da05","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:46Z"}
+{"p":"wikidata/entities/part-00274.jsonl.gz","h":"397b3f9faa404d9a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:24:51Z"}
+{"p":"wikidata/entities/part-00275.jsonl.gz","h":"4f23fa90d8479918","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:02Z"}
+{"p":"wikidata/entities/part-00276.jsonl.gz","h":"de8b371cc2232db8","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:07Z"}
+{"p":"wikidata/entities/part-00277.jsonl.gz","h":"910f3d204755e12b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:12Z"}
+{"p":"wikidata/entities/part-00278.jsonl.gz","h":"fd77c8d9141d2696","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:17Z"}
+{"p":"wikidata/entities/part-00279.jsonl.gz","h":"6173f96abddc57cf","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:22Z"}
+{"p":"wikidata/entities/part-00280.jsonl.gz","h":"948a57511dad850e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:26Z"}
+{"p":"wikidata/entities/part-00281.jsonl.gz","h":"fcfdb13bf1e15c58","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:32Z"}
+{"p":"wikidata/entities/part-00282.jsonl.gz","h":"06f67c496986db89","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:37Z"}
+{"p":"wikidata/entities/part-00283.jsonl.gz","h":"57810ea6596c850e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:42Z"}
+{"p":"wikidata/entities/part-00284.jsonl.gz","h":"b3e3b6b41a3a44d6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:47Z"}
+{"p":"wikidata/entities/part-00285.jsonl.gz","h":"f5e5f4b8e723200b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:25:52Z"}
+{"p":"wikidata/entities/part-00286.jsonl.gz","h":"16cfecdfee62fe8d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:02Z"}
+{"p":"wikidata/entities/part-00287.jsonl.gz","h":"639594e5d4a7f7d0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:08Z"}
+{"p":"wikidata/entities/part-00288.jsonl.gz","h":"f707c082fdfa5116","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:13Z"}
+{"p":"wikidata/entities/part-00289.jsonl.gz","h":"db6ec03d6986ac72","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:18Z"}
+{"p":"wikidata/entities/part-00290.jsonl.gz","h":"d6c77a571e477df9","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:23Z"}
+{"p":"wikidata/entities/part-00291.jsonl.gz","h":"f1342a2c11ac4536","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:29Z"}
+{"p":"wikidata/entities/part-00292.jsonl.gz","h":"23a851a82033db2a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:34Z"}
+{"p":"wikidata/entities/part-00293.jsonl.gz","h":"d1f51f60012b05c1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:39Z"}
+{"p":"wikidata/entities/part-00294.jsonl.gz","h":"841180381a92b7e1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:44Z"}
+{"p":"wikidata/entities/part-00295.jsonl.gz","h":"64c0c143317064f3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:49Z"}
+{"p":"wikidata/entities/part-00296.jsonl.gz","h":"dd856cf83879c08b","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:26:56Z"}
+{"p":"wikidata/entities/part-00297.jsonl.gz","h":"4ed3d7c520b366da","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:27:07Z"}
+{"p":"wikidata/entities/part-00298.jsonl.gz","h":"ba448cfeea677fea","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:27:15Z"}
+{"p":"wikidata/entities/part-00299.jsonl.gz","h":"200cae5d282dfb11","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:27:23Z"}
+{"p":"wikidata/entities/part-00300.jsonl.gz","h":"495e1d389e95735e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:27:29Z"}
+{"p":"wikidata/entities/part-00301.jsonl.gz","h":"639fd6be0c162abd","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:27:35Z"}
+{"p":"wikidata/entities/part-00302.jsonl.gz","h":"fe86c18717b3b94a","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:27:41Z"}
+{"p":"wikidata/entities/part-00303.jsonl.gz","h":"b8d243f7ccbd5612","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:27:47Z"}
+{"p":"wikidata/entities/part-00304.jsonl.gz","h":"77b1e3f31153a85f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:27:53Z"}
+{"p":"wikidata/entities/part-00305.jsonl.gz","h":"b3a9d81d28e62891","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:27:59Z"}
+{"p":"wikidata/entities/part-00306.jsonl.gz","h":"43f4da2738b4d792","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:28:05Z"}
+{"p":"wikidata/entities/part-00307.jsonl.gz","h":"4aa85a5c8380ebbf","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:28:11Z"}
+{"p":"wikidata/entities/part-00308.jsonl.gz","h":"55c6b44cb23f34d1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:28:17Z"}
+{"p":"wikidata/entities/part-00309.jsonl.gz","h":"3b34c85f7122d063","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:28:23Z"}
+{"p":"wikidata/entities/part-00310.jsonl.gz","h":"e2f83758930b91bb","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:28:30Z"}
+{"p":"wikidata/entities/part-00311.jsonl.gz","h":"bc7db5822be5ade6","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:28:37Z"}
+{"p":"wikidata/entities/part-00312.jsonl.gz","h":"93e4b77399f64a09","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:28:44Z"}
+{"p":"wikidata/entities/part-00313.jsonl.gz","h":"502311e8db715a8e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:28:52Z"}
+{"p":"wikidata/entities/part-00314.jsonl.gz","h":"41a99f3410a80ee1","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:28:58Z"}
+{"p":"wikidata/entities/part-00315.jsonl.gz","h":"b11f73b59b3b03aa","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:29:05Z"}
+{"p":"wikidata/entities/part-00316.jsonl.gz","h":"a54c7449ea645812","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:29:12Z"}
+{"p":"wikidata/entities/part-00317.jsonl.gz","h":"76930a5a1af4e538","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:29:19Z"}
+{"p":"wikidata/entities/part-00318.jsonl.gz","h":"a169709fa2357843","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:29:26Z"}
+{"p":"wikidata/entities/part-00319.jsonl.gz","h":"0f5cdfa7f3c2f8f9","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:29:34Z"}
+{"p":"wikidata/entities/part-00320.jsonl.gz","h":"e999464b025f0c22","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:29:40Z"}
+{"p":"wikidata/entities/part-00321.jsonl.gz","h":"57786185eed45c47","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:29:48Z"}
+{"p":"wikidata/entities/part-00322.jsonl.gz","h":"a475af0028b51264","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:29:54Z"}
+{"p":"wikidata/entities/part-00323.jsonl.gz","h":"3f3caf56b81b191e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:30:01Z"}
+{"p":"wikidata/entities/part-00324.jsonl.gz","h":"be3d3e4b9859e893","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:30:08Z"}
+{"p":"wikidata/entities/part-00325.jsonl.gz","h":"592a0f6340720eb5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:30:14Z"}
+{"p":"wikidata/entities/part-00326.jsonl.gz","h":"24ab2ba38aaa8679","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:30:21Z"}
+{"p":"wikidata/entities/part-00327.jsonl.gz","h":"ef406e832acfa8db","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:30:29Z"}
+{"p":"wikidata/entities/part-00328.jsonl.gz","h":"e8132b104e7bf340","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:30:36Z"}
+{"p":"wikidata/entities/part-00329.jsonl.gz","h":"bfe0273f254b4ac0","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:30:43Z"}
+{"p":"wikidata/entities/part-00330.jsonl.gz","h":"bc79c032b5946c16","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:30:50Z"}
+{"p":"wikidata/entities/part-00331.jsonl.gz","h":"a792cb1b8c2db4d7","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:30:56Z"}
+{"p":"wikidata/entities/part-00332.jsonl.gz","h":"60111969181e0756","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:31:03Z"}
+{"p":"wikidata/entities/part-00333.jsonl.gz","h":"22cf73e8362f205d","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:31:09Z"}
+{"p":"wikidata/entities/part-00334.jsonl.gz","h":"b0256e06eaedffec","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:31:16Z"}
+{"p":"wikidata/entities/part-00335.jsonl.gz","h":"fc1a4860db8a24cc","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:31:22Z"}
+{"p":"wikidata/entities/part-00336.jsonl.gz","h":"36a2b24b0f20ce6f","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:31:29Z"}
+{"p":"wikidata/entities/part-00337.jsonl.gz","h":"8d6f757e01f2015e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:31:35Z"}
+{"p":"wikidata/entities/part-00338.jsonl.gz","h":"1686c9695120a777","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:31:42Z"}
+{"p":"wikidata/entities/part-00339.jsonl.gz","h":"f7abf48dd9b74bce","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:31:48Z"}
+{"p":"wikidata/entities/part-00340.jsonl.gz","h":"34504e44760f1654","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:31:55Z"}
+{"p":"wikidata/entities/part-00341.jsonl.gz","h":"47ed8f7d3e30aac3","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:32:02Z"}
+{"p":"wikidata/entities/part-00342.jsonl.gz","h":"880fb2804b0a2911","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:32:08Z"}
+{"p":"wikidata/entities/part-00343.jsonl.gz","h":"6d9211ccfcf04166","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:32:15Z"}
+{"p":"wikidata/entities/part-00344.jsonl.gz","h":"e957a8fdbbdb4971","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:32:21Z"}
+{"p":"wikidata/entities/part-00345.jsonl.gz","h":"f5472b31134fe29e","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:32:28Z"}
+{"p":"wikidata/entities/part-00346.jsonl.gz","h":"75ac7ef9000d2191","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:32:35Z"}
+{"p":"wikidata/entities/part-00347.jsonl.gz","h":"7243b0b1574ba321","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:32:43Z"}
+{"p":"wikidata/entities/part-00348.jsonl.gz","h":"ccc23136fbac4ec5","l":"CC0 1.0 (Wikidata)","c":"cc0","s":"","t":"2026-12-25T18:32:44Z"}
