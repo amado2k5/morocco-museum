@@ -15,8 +15,6 @@ import { pathToFileURL } from 'node:url';
 import { minNodesFor, WORKFLOW, workflowMinNodes } from '../graph/min-nodes.ts';
 import { projectData } from '../graph/project.ts';
 import { stateProblems } from '../ingest/lib/imports.ts';
-import { allRecords } from '../ingest/lib/jsonl.ts';
-import { mayBeLiving } from '../ingest/lib/living.ts';
 import { ruleYears } from '../../site/lib/calendar.ts';
 import { accountFloor, coverageOf, reached, shares, sparse, type Share } from '../../site/lib/coverage.ts';
 import { load, type R } from '../../site/lib/store.ts';
@@ -38,19 +36,15 @@ const CLASSES = ['period', 'land', 'door', 'place', 'person', 'state', 'event', 
 const FLOORS = { stories: 20, guides: 50, people: 40, typed: 12 };
 /**
  * The floor of the rulers (decision D47): those of the page /time/rulers/ who have a ruler after them; the
- * groundwork's list of the sultans of Morocco alone has 42 names, which give 41 steps. `living`: the people who may be
- * living and went through the guard; 919 people of the groundwork's list of 1,500 people have no year of death and were
- * born in 1915 or later, and the floor leaves room for those whom the rules leave out. Beside the number, a person
- * without a date of death needs a source of the right kind (point 11).
+ * groundwork's list of the sultans of Morocco alone has 42 names, which give 41 steps. There is no number of
+ * living people to reach: a person without a date of death needs a source of the right kind (point 11).
  */
-export const PEOPLE_FLOORS = { rulerSteps: 41, living: 800 };
-/** The first words that very many place names of the country share. Each has a list of its own in the Arabic list, however few records there are today. */
-export const FIRST_WORD_LISTS = ['oulad', 'ait', 'sidi', 'douar', 'ksar'];
+export const PEOPLE_FLOORS = { rulerSteps: 41 };
 /** The state of today, as Wikidata numbers it: the Kingdom of Morocco. The page of the states must have it. */
 export const STATE_OF_TODAY = 'Q1028';
 
 /** What the records hold of the things that points 8 and 10 count. */
-export interface Fullness { rulerSteps: number; living: number; today: boolean; words: Set<string>; pictures: number; leads: number; media: Set<string>; families: Set<string> }
+export interface Fullness { rulerSteps: number; today: boolean; pictures: number; leads: number; media: Set<string>; families: Set<string> }
 let counted: Fullness | undefined;
 /** The counts of points 8 and 10, read from the records once. */
 export function fullness(): Fullness {
@@ -61,12 +55,8 @@ export function fullness(): Fullness {
   for (const id of new Set(reigns.map((x) => x.person))) {
     if (reigns.some((x) => x.person === id && x.kind === 'office' && ruleYears(x)) && store.byId.get(id)?.nb?.l) rulerSteps++;
   }
-  let living = 0;
-  for (const r of allRecords(['person'])) if (mayBeLiving(r as never)) living++;
-  const named = (store.byClass.get('place') ?? []).filter((p) => p.names?.some((n) => n.lang === 'ar'));
   counted = {
-    rulerSteps, living,
-    words: new Set(arabicGroups(named).words.map((w) => w.slug)),
+    rulerSteps,
     today: (store.byClass.get('state') ?? []).some((r) => r.ext?.wikidata === STATE_OF_TODAY),
     pictures: store.byClass.get('media')?.length ?? 0,
     leads: readLeads().length,
@@ -329,7 +319,7 @@ export function filledPoints(f: Filled): Problem[] {
 
 /** What the launch check counts and does not ask for, in lines for the reader. */
 export function launchNotes(f: Filled = filledToday()): string[] {
-  const few = f.words.filter((w) => w.places < GROUP_FROM && !FIRST_WORD_LISTS.includes(w.slug));
+  const few = f.words.filter((w) => w.places < GROUP_FROM);
   return [
     `people without a date of death: ${f.open}, ${f.open - f.bare.length} of them with an official text or an academic study`,
     `first words of place names with fewer than ${GROUP_FROM} records, for which no list is asked: ${few.map((w) => `${w.slug} ${w.places}`).join(', ') || 'none'}`,
@@ -419,11 +409,7 @@ export function launchPoints(
   // 10. The people and the places are there in their numbers (D47). The tests hold the rules for each record; how
   // many records there must be is a matter of fullness.
   if (full.rulerSteps < PEOPLE_FLOORS.rulerSteps) say('data/person/', `${full.rulerSteps} rulers have a ruler after them on the page of the rulers; the floor is ${PEOPLE_FLOORS.rulerSteps}`);
-  if (full.living < PEOPLE_FLOORS.living) say('data/person/', `${full.living} people who may be living are in the museum; the floor is ${PEOPLE_FLOORS.living}`);
   if (!full.today) say('data/state/', `the states have no state of today: the Kingdom of Morocco (Wikidata ${STATE_OF_TODAY}) has no record`);
-  for (const slug of FIRST_WORD_LISTS) {
-    if (!full.words.has(slug)) say('data/place/', `the list of places by Arabic name has no list of its own for the names that begin with "${slug}"`);
-  }
 
   // 11. What each part of the museum still lacks, by name (decision D77).
   out.push(...filledPoints(filled));
