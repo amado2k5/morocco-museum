@@ -10,7 +10,6 @@ import { rulersOf } from '../templates/calendar.ts';
 import { accountFile } from './floor.ts';
 import { wordCount } from './prose.ts';
 import { STORY_CLASSES, type R, type Store } from './store.ts';
-import { cardsOf } from './views.ts';
 import { frontOf } from './writings.ts';
 
 export type TextKind = 'chapter' | 'land' | 'unit' | 'door' | 'state' | 'ruler' | 'record' | 'story';
@@ -44,11 +43,21 @@ export type Row = { records: number; pages: number; accounts: number; pictures: 
 export type TextRow = { id: string; kind: TextKind } & Measure;
 export type Coverage = { v: 1; about: string; classes: Record<string, Row>; chapters: Record<string, Row>; texts: TextRow[] };
 
-const CITE = /\{cite:([a-z0-9-]+)/g;
-/** The words, the citations and the different sources of a text in Markdown. */
+// The source, and the place in it; the words in quotation marks after them are a hint for the citation checker.
+const CITE = /\{cite:([a-z0-9-]+)([^}"]*)/g;
+/**
+ * The words, the citations and the different sources of the prose of a text in Markdown. The sentences count: a heading, the
+ * text that stands for a picture, an attribute, a tag of HTML and a note of the builder are no words of it. Two markers
+ * for one page of one source are one citation.
+ */
 export function measure(body: string): Measure {
-  const cites = [...body.matchAll(CITE)].map((m) => m[1]!);
-  return { words: wordCount(body.replace(/<!--[\s\S]*?-->/g, ' ').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1')), citations: cites.length, sources: new Set(cites).size };
+  const text = body.replace(/<!--[\s\S]*?-->/g, ' ');
+  const cites = [...text.matchAll(CITE)].map((m) => ({ source: m[1]!, at: m[2]!.trim().replace(/\s+/g, ' ') }));
+  const prose = text
+    .replace(/^ {0,3}#{1,6}(?: .*)?$/gm, ' ').replace(/^.*\n {0,3}(?:=+|-+) *$/gm, ' ')
+    .replace(/!\[[^\]]*\](?:\([^)]*\)|\[[^\]]*\])?/g, ' ').replace(/<[a-z/][^>]*>/gi, ' ')
+    .replace(/\{(?!cite:)[^}]*\}/g, ' ').replace(/\[\[[^\]|]*\|([^\]]*)\]\]/g, '$1');
+  return { words: wordCount(prose), citations: new Set(cites.map((c) => `${c.source}|${c.at}`)).size, sources: new Set(cites.map((c) => c.source)).size };
 }
 /** What a text lacks for the floor of its kind, in words. An empty list: it meets the floor. */
 export function under(kind: TextKind, m: Measure): string[] {
@@ -71,13 +80,11 @@ export function textKind(store: Store, r: Pick<R, 'id' | 'cls' | 'kind'>): TextK
   return r.cls === 'person' && rulers(store).has(r.id) ? 'ruler' : 'record';
 }
 
-/** The text that the museum wrote for a record, measured with its perspectives cards, which stand on the same page. */
+/** The prose that the museum wrote for a record. The cards of a page of perspectives are lists of positions and no prose: they do not count. */
 function ownText(r: R): Measure | undefined {
   const file = join(ROOT, accountFile(r));
   if (!existsSync(file)) return undefined;
-  const cards = cardsOf(r.id)?.cards ?? [];
-  const said = cards.flatMap((c) => [...c.views.map((v) => v.says), c.record?.says ?? '']);
-  return measure([frontOf(readFileSync(file, 'utf8')).body, ...said].join('\n\n'));
+  return measure(frontOf(readFileSync(file, 'utf8')).body);
 }
 
 const known = new WeakMap<Store, Coverage>();
