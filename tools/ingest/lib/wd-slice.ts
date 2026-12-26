@@ -2,6 +2,7 @@
 // belong to the time of that state. Every function here is pure. tools/ingest/wikidata.ts reads the files and
 // writes the records; tests/wikidata-slice.test.ts asks these functions with made-up entities.
 import { date as dateInWords, year as yearInWords } from '../../../site/lib/dates.ts';
+import { stopsByWords } from './blocked-ties.ts';
 import { isExactDate, lifeCannotBe, yearsOfDate } from './chronology.ts';
 import { framed, TERRITORY_NORTH } from './frame.ts';
 import { outsideLife } from './odd-facts.ts';
@@ -466,7 +467,7 @@ export function stateRulesOf(e: WdEntity, offices: StateOffice[], about: Set<str
 
 /** The kinds of event that have a record. Every other kind is counted and left out. */
 export const EVENT_KINDS = new Set(['battle', 'siege', 'war', 'treaty', 'revolt', 'congress', 'earthquake', 'epidemic', 'famine', 'law']);
-/** The kinds of group that have a record. A club, a ministry, a party or a university is a group of the present. */
+/** The kinds of group that have a record. A club, a ministry or a university is a group of the present; a party has a rule of its own. */
 export const GROUP_KINDS = new Set(['tribe', 'confederation', 'people', 'order', 'brotherhood', 'religious-community', 'community', 'family']);
 
 /**
@@ -496,8 +497,23 @@ export function keepEvent(kind: string, ties: { places: number; states: number; 
   if (ties.places || ties.states || ties.row) return { keep: true };
   return { keep: false, why: 'event with no place and no state of the museum: no tie' };
 }
-/** Whether a group has a record: a people of history with a seat, an origin or a home in a place of the museum. */
-export function keepGroup(kind: string, places: number): Verdict {
+/** A party that was founded before this year, the year of the independence of Morocco, is a group of history. */
+export const PARTY_BEFORE = 1956;
+/** The latest year that a date can mean: the last of a decade or a century, "about 1934" as its decade, and a later year that its note names. */
+const latestYear = (d: DateV): number => Math.max(yearsOfDate(d.p === 'circa' ? { ...d, p: 'decade' } : d)[1], ...(d.note?.match(/\b\d{4}\b/g) ?? []).map(Number));
+/**
+ * Whether a group has a record: a people of history with a seat, an origin or a home in a place of the museum. A
+ * political party comes in by its founding date in the source and by nothing else; its country is its tie, because a party is one of a
+ * country. `here` says that the source gives the country of the museum, or that a row of schema/ties.json ties the party.
+ * The safety list is asked before every other rule, so no group comes in without it.
+ */
+export function keepGroup(e: WdEntity, kind: string, places: number, party: { founded?: DateV; here?: boolean } = {}): Verdict {
+  if (stopsByWords(e)) return { keep: false, why: 'skip: content-safety (the words of the entity)' };
+  if (kind === 'political-party') {
+    if (party.founded === undefined) return { keep: false, why: 'party with no founding year in the source: no record' };
+    if (latestYear(party.founded) >= PARTY_BEFORE) return { keep: false, why: `party founded in ${PARTY_BEFORE} or later, or at a date that can mean it: a group of the present, no record` };
+    return places || party.here ? { keep: true } : { keep: false, why: 'party that no statement places in the country of the museum: no tie' };
+  }
   if (!GROUP_KINDS.has(kind)) return { keep: false, why: `group of the kind ${kind}: a group of the present, no record` };
   return places ? { keep: true } : { keep: false, why: 'group with no seat, origin or home in a place of the museum: no tie' };
 }
@@ -574,6 +590,10 @@ export const GROUP_PLACES: [property: string, words: string][] = [['P740', 'foun
 /** "Order, founded in Tamegroute." or "Tribe in Safi." */
 export function lineOfGroup(kindWord: string, words: string, places: string[]): string {
   return `${capital(kindWord)}${words === 'in' ? ' ' : ', '}${words} ${listed(places)}.`;
+}
+/** "Political party of Morocco, founded in 1943; seated in Rabat." The date has the precision of the source; one with another year beside it is left to the page. */
+export function lineOfParty(kindWord: string, of: string, start: DateV, seats: string[]): string {
+  return `${capital(kindWord)} of ${of}${doubtful(start) ? '' : `, founded ${when(start)}`}${seats.length ? `; seated in ${listed(seats)}` : ''}.`;
 }
 /** The line and the tie of the house of a state: "Ruling house of the Marinid Sultanate, 1215 to 1465." */
 export function lineOfHouse(state: string, years: Years | undefined): string {
