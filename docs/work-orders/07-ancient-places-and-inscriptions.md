@@ -70,7 +70,8 @@ Its page: `/place/volubilis/`.
 
 ## 5. Rules
 
-1. **Which places are taken.** The point lies inside the frame (17.6 to 0.6 west, 20.4 to 36.6 north; D53), the type is one that makes a
+1. **Which places are taken.** The point lies inside the frame (17.6 to 0.6 west, 20.4 to 36.6 north; D53), the type is one
+   that makes a
    place record (rule 14), and the closest place record of the census (`census-units-NN.jsonl`) lies within 40 km. Its `near`
    names that record. A place farther away is taken only when a source ties it to Tingitana or to a record of the museum; it then
    carries the flag `outside` (frame 3; phase A adds the flag to `schema/flags.json`). The others are counted and left out.
@@ -105,7 +106,8 @@ Its page: `/place/volubilis/`.
     rest (`frames.md`, frame 3).
 12. Who speaks: archaeology and academic consensus. The people of the land are named as the source names them. "Roman" is
     not a word for everything that is old (`frames.md`, sections 2 and 4).
-13. A Latin or Punic name in Latin letters is a variant, not a native name in a script, and it carries its language (`05-ingest.md`, section 2,
+13. A Latin or Punic name in Latin letters is a variant, not a native name in a script, and it carries its language
+    (`05-ingest.md`, section 2,
     row 13).
 14. **From the types of Pleiades to records.** No new kind is made, and there is no kind `fort`. A place with several types takes the
     first line of the table that fits. The number is how many of the 329 places carry the type; one place can carry several. The
@@ -137,7 +139,8 @@ environments are used, each set in the same command as the tool:
    `git fetch origin && git worktree add -b wo-07-ancient ../int-wo-07 origin/main && cp -Rc node_modules ../int-wo-07/node_modules`
 3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
 4. Write `tools/ingest/ancient.ts` and its lists in `schema/`, with tests in `tests/`. It reads through `liveLines` (D75).
-5. INGEST `node tools/ingest/ancient.ts`. The report: places in the frame, by type; joined, near, with the flag `outside`, leads, left out
+5. INGEST `node tools/ingest/ancient.ts`. The report: places in the frame, by type; joined, near, with the flag `outside`,
+   leads, left out
    with the reason; the two lists of rule 1;
    inscriptions by find place, with and without an id, with and without a date.
 6. Run every later tool of the fixed order. Then `places.ts` is **not** run again: `ancient` stands after it.
@@ -157,7 +160,8 @@ environments are used, each set in the same command as the tool:
 - `positions`, `schema`, `ids`, `values`, `sources`, `licences`, `encoding`, `gaps`, `territory`, `ledes`, `rawtext`,
   `texts`; `floor` and `ties` when they exist.
 - New tests: a row of Sala stands at the Sala of Morocco; a row of Lixus stands at the town; a place without the id at
-  Wikidata gets `near` and no `same_as`; a river, a road and a people make no place; a place 41 km from the closest record and without a tie is left
+  Wikidata gets `near` and no `same_as`; a river, a road and a people make no place; a place 41 km from the closest record
+  and without a tie is left
   out; the text keeps its marks (`/`, brackets, the sign of the centurion).
 - Numbers to reach: 293 inscriptions, all of them records; joined + near + leads + left out = the places in the frame that the
   tool counts (329 on 26 December); no fewer than the 41 with an entity are held against a record.

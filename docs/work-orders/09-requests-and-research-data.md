@@ -39,12 +39,14 @@ All under `/Volumes/LaCie/morocco-museum-raw/`; lines and classes from the manif
 `harvest-leads.md`, part 3, sources 42 to 44; the answers are in rule 12. No host of these three is on the
 closed list.
 
-**C. Open articles from before**: `articles/pmc/`, 20 folders with one PDF, one XML and one JSON each, `cc-by`. They are work order 08, except the two
+**C. Open articles from before**: `articles/pmc/`, 20 folders with one PDF, one XML and one JSON each, `cc-by`. They are work
+order 08, except the two
 of rule 5.
 
 ## 4. Output
 
-- `schema/documents.json`: three rows for the resolutions and two for the pages of the mission. `data/source/documents-00.jsonl` from `tools/ingest/documents.ts`,
+- `schema/documents.json`: three rows for the resolutions and two for the pages of the mission.
+  `data/source/documents-00.jsonl` from `tools/ingest/documents.ts`,
   and the index `$MUSEUM_WORK/index/documents.sqlite` from `tools/library/documents.py`.
 - Two source records of the kind `article` on the documents shelf.
 - For the items of B: two source records, four links in the sources of a page, and 18 rows in `schema/gaps.json` (rule 12).
@@ -108,11 +110,13 @@ Its page: `/source/icj-western-sahara-overview/`.
     A link waits in the row of its page until the page is written; the pull request lists the four.
 13. An item is used only with an open licence that its own page or file states; an item about living
     private persons (surveys, pupils, voices) follows frame 7; human remains follow frame 5.
-14. **Where page texts go.** The museum writes nothing on the drive. The original stays where the ground work put it. The page texts that
+14. **Where page texts go.** The museum writes nothing on the drive. The original stays where the ground work put it. The
+    page texts that
     the museum makes (the three resolutions, the two pages of the mission) go to
     `$MUSEUM_WORK/documents-pages/<slug>/pages/NNNN.txt`. The index step looks on the drive first, then there. Phase A builds this
     into `tools/library/documents.py`.
-15. **The Security Council after 2021.** The mission's own page lists four resolutions after 2602 (2021): 2654 (2022), 2703 (2023), 2756
+15. **The Security Council after 2021.** The mission's own page lists four resolutions after 2602 (2021): 2654 (2022), 2703
+    (2023), 2756
     (2024) and 2797 (2025). The page goes on the shelf and is cited for the numbers of the resolutions and the dates of the mandate
     only.
     - The museum does not hold the texts of the four. The founder is asked to save them with a browser. Until they are on the shelf,

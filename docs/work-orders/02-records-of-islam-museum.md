@@ -126,8 +126,9 @@ environments are used, each set in the same command as the tool:
 
 - `im` (it compares each record with the copy, so run it once with INGEST: `node tools/check/run.ts im`), `quran`,
   `honorifics`, `safety`, `lives`, `addresses`, `ids`, `sources`, `cites`, `textlinks`, `ledes`, `gaps`.
-- `voice` holds the museum's own words and passes by records with `own: "im"`. The tool prints what `voice` would have said about
-  them, as a report for islam.museum; the pull request carries it, and the builder gives it to the founder. No text is changed.
+- `voice` holds the museum's own words (the texts of `content/en/` and the interface strings) and passes by records with `own: "im"`.
+  `islam-museum.ts` prints what `voice` would have said about their texts, as a report for islam.museum (phase A builds the
+  report); the pull request carries it, and the builder gives it to the founder. No text is changed.
 - The hard block, the Qur'an rule and the picture rules still read every record. A record that fails one of them is left out (D73).
 - New tests: a published record with one link is written; a draft with ten links is not; a record that links to nothing
   here is not; a pair whose years agree and whose descriptions do not stays two.
@@ -148,7 +149,8 @@ environments are used, each set in the same command as the tool:
 
 The pull request shows the tool's report as printed; records by class; the drafts left out, by class; the pairs, joined and
 not joined, with the reason; the records left out for typed words of the Qur'an or for the hard block, as a number only;
-the concepts printed as leads; the report of `voice`; the commit of islam.museum; checks and tests as printed. This is a subject of faith: a fresh helper that had no part in the work reads the records and
+the concepts printed as leads; the report of `voice`; the commit of islam.museum; checks and tests as printed. This is a
+subject of faith: a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
 faults are repaired; both CI jobs pass.
 

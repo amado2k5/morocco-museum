@@ -64,7 +64,8 @@ The models, from `origin/main`, a state and a ruler:
 {"id":"person/abu-al-salim-al-marini","kind":"person","label":"Abu al-Salim al-Marini","names":[{"t":"ابو السالم المريني","lang":"ar","s":0}],"desc":"Marinid sultan from 1359 to 1361, after Abu Bakr ibn Faris.","start":{"y":1335,"p":"year"},"end":{"y":1361,"p":"year"},"rel":[["ruler_of","state/marinid-sultanate",{"s":0,"from":1359,"to":1361}],["successor_of","person/abu-bakr-ibn-faris",{"s":0}],["child_of","person/abu-al-hasan-ali-ibn-uthman",{"s":0,"role":"father"}],["sibling_of","person/abu-inan-faris",{"s":0}],["sibling_of","person/muhammad-ben-yaqub",{"s":0}],["sibling_of","person/tashfin-ibn-ali",{"s":0}],["sibling_of","person/abu-faris-abdul-aziz-i-al-marini",{"s":0}],["sibling_of","person/abu-zayyan-muhammad-v-ibn-ali",{"s":0}],["born_in","place/fez",{"s":0}],["died_in","place/fez",{"s":0}],["in_period","period/marinids",{"s":0,"by":"state"}]],"ext":{"wikidata":"Q16847190"},"src":[{"id":"source/wikidata","loc":"Q16847190","url":"https://www.wikidata.org/wiki/Q16847190","at":"2026-12"}],"prov":{"by":"ingest/wikidata","v":1},"imp":2,"tie":"Marinid sultan, ruled 1359 to 1361."}
 ```
 
-Their pages: `/state/marinid-sultanate/` and `/person/abu-al-salim-al-marini/`. A ruler whom islam.museum has too stands in `data/person/im-NN.jsonl`
+Their pages: `/state/marinid-sultanate/` and `/person/abu-al-salim-al-marini/`. A ruler whom islam.museum has too stands in
+`data/person/im-NN.jsonl`
 and is not edited (D73).
 
 ## 5. Rules
@@ -120,8 +121,8 @@ and is not edited (D73).
 16. Descent, creed and founding of the Idrisids, the Barghawata and the Almohads are contested. The records state only what
     the source's statements hold; no line decides it (`frames.md`, section 5).
 17. **Western Sahara (the entity of the territory, Q6250) is no state record.** The land record stands for the ground.
-18. **Spanish Sahara (Q689837) is a state record** of the kind `colony`, with its years from the entity, the flag `western-sahara` and the
-    standing note.
+18. **Spanish Sahara (Q689837) is a state record** of the kind `colony`, with its years from the entity, the flag
+    `western-sahara` and the standing note.
 19. The republic that the Polisario Front proclaimed is no state record, and Morocco's administration of the territory is no state
     record either. Both are told, dated and sourced, on the story "Western Sahara: the positions, side by side"
     (`/story/western-sahara-perspectives/`). The Polisario Front is a group record (work order 06). Each of the two gets a row in
@@ -172,7 +173,8 @@ environments are used, each set in the same command as the tool:
 - `schema`, `values`, `lives`, `ledes`, `ids`, `addresses`, `sources`, `gaps`, `residue`, `safety`; `ties` and `floor` when
   `phase-a-classes` has brought them. `npm test`: the tests of the rulers, the states and the Wikidata slice.
 - New tests: named rulers that must and must not stand on the page `/time/rulers/`, and named neighbours on the steps
-  (`05-ingest.md`, section 2, row 1). Read each name from the compact file or from the printed list, not from memory. A test holds the sentence of
+  (`05-ingest.md`, section 2, row 1). Read each name from the compact file or from the printed list, not from memory. A test
+  holds the sentence of
   rule 12 on a page of rulers whose state has no account that cites a printed list.
 - Numbers to reach: 41 or more rulers with a ruler after them (`PEOPLE_FLOORS.rulerSteps`, D47); the state Q1028 has its
   record; records + rows of `gaps.json` for the list = 123.

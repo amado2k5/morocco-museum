@@ -111,9 +111,9 @@ Its page: `/monument/al-attarine-madrasa/`.
 14. A museum is placed by its own address, never by the origin of its objects (the sister museum's rule "place of the object").
 15. A site of human remains, a shrine or a synagogue in use: the line says what it is, and nothing of who may enter unless a
     source says it.
-16. **The licence of the official lists** is the class `odbl`. The facts of a row (the act, its date, the kind of protection, the place)
-    may stand on a record, with the list as their source and its licence named, as the seats of OpenStreetMap do (D64). The lists
-    are also kept as a layer of their own in the data export, with the notice of the ODbL.
+16. **The licence of the official lists** is the class `odbl`. The facts of a row (the act, its date, the kind of protection,
+    the place) may stand on a record, with the list as their source and its licence named, as the seats of OpenStreetMap do
+    (D64). The lists are also kept as a layer of their own in the data export, with the notice of the ODbL.
 17. **The examples of a door.** Each door needs three examples with a picture. A door with fewer shows no slide show, and the launch
     check names it. No example is taken from another door to fill the number.
 18. **The trial list.** A bulk run has no fixed number at which it stops. It first writes its trial list to the work folder
@@ -180,7 +180,8 @@ environments are used, each set in the same command as the tool:
 
 ## 9. Done when
 
-The pull request shows the rows of each official list with joined, joined through the French names, on the province's page and left out; monuments by kind and by region; the
+The pull request shows the rows of each official list with joined, joined through the French names, on the province's page
+and left out; monuments by kind and by region; the
 examples of each door; the museums; the rows of `gaps.json`; the changed records; checks and tests as printed. More than 500
 records: a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
