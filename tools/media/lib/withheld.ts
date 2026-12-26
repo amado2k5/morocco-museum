@@ -117,7 +117,7 @@ export function uploadRule(
     const lost = review.apply(m.id, m.flags ?? []).find((f) => !m.flags?.includes(f));
     if (lost) return `${m.id}: the list of looks gives it the flag ${lost} and the record does not carry it`;
     // The packer has the same rule (decision D71): without a line `ok` or `veil` nothing is published.
-    if (publishedKeys(m).length && !packKeys(m, review).length) return `${m.id}: no person has looked at it (no line in schema/media-review/)`;
+    if (publishedKeys(m).length && !packKeys(m, review).length) return review.changed(m.id, m.x?.sha256) ? `${m.id}: its file has changed since a person looked at it` : `${m.id}: no person has looked at it (no line in schema/media-review/)`;
     return undefined;
   };
 

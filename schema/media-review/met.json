@@ -15,660 +15,788 @@
     {
       "id": "media/met-12065",
       "shows": "A painted courtyard of white walls in sun and shadow, with a horseshoe arch and a red door; no person.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "4df30f3f783413ad2bbe14dd93947e3ffd4eb4dad9231ede3269cd94525470b1"
     },
     {
       "id": "media/met-12149",
       "shows": "A painted doorway with a pointed arch and a half-open door in a pale wall; no person.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "a7a6ef8b19cdfbca802b44cd33d7bc7ebcdd3a5325744683ab3ea956a483e788"
     },
     {
       "id": "media/met-12308",
       "shows": "A watercolour of a street that climbs under an arch, with a white dome behind; no person.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "2db05f61d72ef1ed30f6e5e3ef39bab07ca68ccf25a940c986a68c0a36aac781"
     },
     {
       "id": "media/met-12430",
       "shows": "A watercolour of a narrow street between white walls; no person.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "6e34d6c7d033772afc374605110b204df325fe46e7cfe8b9762160be3449400a"
     },
     {
       "id": "media/met-12470",
       "shows": "A painted lane between white walls in sunlight, with a brown door; no person.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "8267ae6945504852f4e40979686dac49898bc65cf71698ce402c64661a149f36"
     },
     {
       "id": "media/met-25605",
       "shows": "A woven sword belt with silver mounts and two tassels, laid out, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "e38b91f948f6da3dbd448d12ff52b9edffb480f82559f0e178c61e11ed5342fb"
     },
     {
       "id": "media/met-25606",
       "shows": "A bridle band of leather and gold ribbon with pierced mounts and a crescent, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "eb633488df48b3972d2a958d332bcd0949c2278e2948043c6c269ce1dcdcf5ca"
     },
     {
       "id": "media/met-29259",
       "shows": "Two gilded iron spurs, each with one long point.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "02ac6891908d2cfc33fd231122074c546b4714c623d98efabb382c34e4d641a4"
     },
     {
       "id": "media/met-29321",
       "shows": "A pair of iron stirrups with gold ornament and wide foot plates.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "a20c992f9373bb9b8b2bb0e811c1aa15e68eb7ff42ec238e86aed168ef9ad0ba"
     },
     {
       "id": "media/met-31188",
       "shows": "The hilt and the upper blade of a long straight sword, the hilt in the shape of an animal's head.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c735d0450c0ea5294ff330425550b698642748ed83d7a55e5435ee3c272e860c"
     },
     {
       "id": "media/met-31751",
       "shows": "A curved dagger and its brass sheath with silver lozenges, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "135381978c635e272122cbb947bb07fd1380f51c8094367314d8916e2fe5b7ba"
     },
     {
       "id": "media/met-31752",
       "shows": "A curved dagger and its brass sheath with a net of lozenges, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "6f2b493160cee8abd3df1e261506de46ef4f5444490417d61da92426bb447185"
     },
     {
       "id": "media/met-31753",
       "shows": "A curved dagger with a panel of Arabic writing in gold on the blade, and its sheath.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic"
+      "why": "writing not yet read by a person who reads Arabic",
+      "sha256": "e741c2073dc91b28b079fb47ebd4ac61ee785b4e8ba9ceabe75827a621edb686"
     },
     {
       "id": "media/met-31754",
       "shows": "A curved dagger with a dark hilt and its brass sheath, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "cca6593747f838b08c2d4a39a1008eed1cad2253669663b56ada4ca046d3b05f"
     },
     {
       "id": "media/met-31755",
       "shows": "A curved dagger with a wide brass pommel and its sheath with two rings, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "efaa7c8c07192f723a2c08660f1cea00a9c9f7828eb701ecfb47b00c03d0a2ed"
     },
     {
       "id": "media/met-31756",
       "shows": "A curved dagger with a dark ribbed hilt and its sheath with two rings, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "e3ac3ad2c996f0b1388fafdae03fa201ea8aeed514cb5e4ee303e8943385e419"
     },
     {
       "id": "media/met-31757",
       "shows": "A curved dagger with a plain dark hilt and its long sheath with two rings, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "5d2ed44ff37d158674de2e430e173d18dca4c4c16291f2ebc5ce710a011640ce"
     },
     {
       "id": "media/met-31758",
       "shows": "A curved dagger with a horn hilt and its engraved silver sheath, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "1a15dad18cfedd3b89ae695baed42c3acd4000b66cf4f082690bd31baad765d2"
     },
     {
       "id": "media/met-31760",
       "shows": "A long knife with a wood and bone hilt and its brass sheath, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "aa611f23cf315f98446a97f5a36b667d5770092e9022ce15e0919c036ab42bc6"
     },
     {
       "id": "media/met-31763",
       "shows": "A straight knife with a dark hilt in the shape of an animal's head and its carved sheath, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "b9275b43e193b6d44589d5847bc28b27c6e17a407c266d964a1ab141b156d582"
     },
     {
       "id": "media/met-31765",
       "shows": "A long knife with a brass hilt and its wooden sheath, side by side.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "a4d6514c82471d74c713c64c6c8bbe773f93bfb085c21ea731e9db4ea82ebe26"
     },
     {
       "id": "media/met-31886",
       "shows": "A pair of iron stirrups with wide foot plates and traces of silver.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c6da6cc3dce1f95a264b3900830bfd4cee56d837c60ae7bd420151d04cca0e16"
     },
     {
       "id": "media/met-31910",
       "shows": "A high saddle covered with red cloth and gold embroidery.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "d253f197c9e218a4c96e7d73cf12ed1329421e7927b65b3dd561cc9dbbc3621b"
     },
     {
       "id": "media/met-33681",
       "shows": "One iron spur with a long point, a disc and a strap bound with gold thread.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "b08ac1efec5090bab9a6f7122f2b547fa13039a8382a326627251e2c86c7b69b"
     },
     {
       "id": "media/met-85605",
       "shows": "A cream burnus of wool and silk on a dress stand.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "69f572948d5def4cf70d2ad51edb211cc8ddfb0b5eacbe660ef47abe6170d15d"
     },
     {
       "id": "media/met-85620",
       "shows": "A hooded cloak with red and white stripes on a dress stand.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "753f0760107ebecc17a0363c88e066eaf22ef5ce9ebc6be903bf35a923e6b863"
     },
     {
       "id": "media/met-141589",
       "shows": "Two clip earrings, each with a carved red bead above a striped metal ball.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "4a133ce1bde0b9be1b1c271c39b20e42fc3dc43d6120a81db03bd84ce1403d4b"
     },
     {
       "id": "media/met-141591",
       "shows": "A collar of small silver tubes with a fringe of pendants and worn coins.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic: the worn coins may carry some"
+      "why": "writing not yet read by a person who reads Arabic: the worn coins may carry some",
+      "sha256": "06f526ad42595f66659a31e733ed1dfda9db631784ab78b935102d8da95c651a"
     },
     {
       "id": "media/met-141592",
       "shows": "A wire necklace with pendants of stone and metal, small bells and small stamped plates.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic: the small plates may carry some"
+      "why": "writing not yet read by a person who reads Arabic: the small plates may carry some",
+      "sha256": "95f7ddcd432607488b69ef26b15a3417b557fdeb5c1de7ad5905efe10305580a"
     },
     {
       "id": "media/met-141593",
       "shows": "A collar of dark metal plates with a fringe of red beads and curved pendants, and a small sun shape in the middle.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "b62718e085e5c0214719d3895fee6878809d9ca7cd031dde22505ee452fd71f1"
     },
     {
       "id": "media/met-336042",
       "shows": "A pencil drawing, squared for copying: a sultan on horseback under a parasol, with his guard and his officers before a town wall.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "e8d8375315423d32773bd5e076c1dfaedbe1c5efc2b5e918aa4c9074e91728a6"
     },
     {
       "id": "media/met-336668",
       "shows": "An etching of a young woman in embroidered dress and a tall head cloth, who sits beside another woman on a mat.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "1ddc5a68fc9223de8b67b91023367b5a9e5760e40c1b8f8f442131bb84cfa5f7"
     },
     {
       "id": "media/met-337389",
       "shows": "A printed picture of a bearded man in a hooded cloak who sits and plays a bowed string instrument, with a drum beside him.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "579005cd17a2f2c16a6a190b6b23c53c1152b0c15170d06a390f8eab8dd8c307"
     },
     {
       "id": "media/met-342993",
       "shows": "A quick ink sketch: a rider under a parasol in the middle of a crowd, with a line in French at the top.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c9c3b88d1677fbd8224f016f84cd72f7e31eb9f5db7d511038f5a3e2fd7209d5"
     },
     {
       "id": "media/met-342994",
       "shows": "A pencil drawing: a sultan on horseback under a parasol, with attendants on foot.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "8fdcc269a6254d118e8c8465757948b175ab2b0368d0067eaab15be7bd52824b"
     },
     {
       "id": "media/met-360692",
       "shows": "A print of a hill beside the sea with the walls and towers of Tangier far off, and its title in a scroll.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "d75f688dfedb6895d71c509b36f56371d75052c5800a59275f759e6d0cd85b60"
     },
     {
       "id": "media/met-360693",
       "shows": "A print of the walls of Tangier on their hill, with the harbour mole and ships.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "f898d065c857dc78cf680b1a48f9502421bf290bbacca6c8d5d038a435e14503"
     },
     {
       "id": "media/met-360694",
       "shows": "A print of a castle with towers on a rock above the strand, with wagons on the road.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "12ad588a80948f4bec231fb4d281df5a6640d52dc33a7b91900099b4f5310548"
     },
     {
       "id": "media/met-360695",
       "shows": "A print of the roofs of a town below a hill with a fort.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "90da1a9f4cfd36c3fc9f45219a5cd6ef4e1663cd53f89342820224df361aee9e"
     },
     {
       "id": "media/met-360696",
       "shows": "A print of a round gate tower and town walls above the harbour, with two men in front.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "04bd1c532ab58f16be199e7141b19474143401bf2e8ff75a8aada913b99699b5"
     },
     {
       "id": "media/met-360697",
       "shows": "A print of long town walls between low hills and a bay, with two riders.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "0bc564310eb91b7b4e07a3449873e4f19ae33fb24958693b87be8f0b85e46f72"
     },
     {
       "id": "media/met-361747",
       "shows": "A print of a bare hill beside the sea: small figures stand on a path, the walls and a tower of Tangier lie far off, and the title hangs in a scroll in the sky.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "a6fed343ec5e033759b09a7e2a73a238595ff455c4b634a4f672e7b07c3c09fd"
     },
     {
       "id": "media/met-361748",
       "shows": "A print of a rocky shore below the walls and towers of Tangier, with a long mole and ships in the bay.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "81fe7472a842953578e341b73800f16e8b1e4e74ca9cf225d4fe00b6739484be"
     },
     {
       "id": "media/met-361749",
       "shows": "A print of a round gate tower with plants on its top at the right, and town walls with a harbour below; two men stand on the road.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "6568907532f617c44d43263b07a08d02b1632e686602afcf7db8324ae68e4a47"
     },
     {
       "id": "media/met-361750",
       "shows": "A print of long town walls between low hills and a bay, with two riders in front and a troop of soldiers at the left.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c4676ee05980822a4621887b7adb01004483aad96c0298b2a2c1367961d85b4e"
     },
     {
       "id": "media/met-361751",
       "shows": "A print of the roofs of a town below a hill with a fort, with people and pack animals in the street.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "35174c7567521259ce903e80cbaef92959cad71a207c1b94f4a0b87040c6a721"
     },
     {
       "id": "media/met-361752",
       "shows": "A print of the roofs of a town with a castle above the sea.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "fab990f169b7536f1088052342422b89577ea5e5b8b7a16e9e76fa67b1d569e2"
     },
     {
       "id": "media/met-361773",
       "shows": "A print of a harbour with small boats below town walls, a round gate tower at the right and two men on the road.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "cbb7c9e5d88d88218161db0a3e3286cb29ab598c7dc89fb811722b3f5cb6dc5a"
     },
     {
       "id": "media/met-399798",
       "shows": "A dark etching: four people in hooded cloaks sit on the ground before a large broken door in a horseshoe arch, and a fifth sits bent on a ledge at the right.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "0d4885e902818b5be1a0119823ddd92f38e0afe25a25942d94949c0b8840a368"
     },
     {
       "id": "media/met-407271",
       "shows": "A printed card: a red flag with a pair of crossed blades in front of an arch and a town; the name of the cigarette maker.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "5ef5177d71ed4f481b5c967169e149c1ae743fecda39674bf19e3e504293c04b"
     },
     {
       "id": "media/met-408413",
       "shows": "A printed card: a bearded man in a white cloak, a yellow coat and red shoes, with a pistol; the name of the cigarette maker.",
       "say": "hide",
-      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is"
+      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is",
+      "sha256": "72a736ce5e98a23b3a3e08f602e3329587cf2050b760712770a7cb6fc9fbd71e"
     },
     {
       "id": "media/met-408469",
       "shows": "A printed card with no words on it: a bearded man in a white cloak, a yellow coat and red shoes, with a pistol.",
       "say": "hide",
-      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is"
+      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is",
+      "sha256": "69081f030095e494a75d6f610fe6018cf512135e155132ba8e8fd4b5b3a17f49"
     },
     {
       "id": "media/met-420411",
       "shows": "A printed card with the word Morocco: a bearded man in a red cap and a yellow cloak, who smokes a long pipe.",
       "say": "hide",
-      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is"
+      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is",
+      "sha256": "61b88a1a6034f29ca095e8a52f2710c7af07ea3b58e39764b3212b7fcbb18b43"
     },
     {
       "id": "media/met-420529",
       "shows": "A printed card with the words Sultan of Morocco: the head of a bearded man in profile, in a white hood; the name of the cigarette maker.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "06d13be8d9c59333b0256b604a74b31f99c2b1a36048cc01df9357e96593c760"
     },
     {
       "id": "media/met-423127",
       "shows": "A printed card: a cartoon of a girl in a thin veil who holds a large coin.",
       "say": "hide",
-      "why": "a caricature that demeans a people: shown only inside an account that says what it is; the Arabic writing on the coin is not yet read either"
+      "why": "a caricature that demeans a people: shown only inside an account that says what it is; the Arabic writing on the coin is not yet read either",
+      "sha256": "b06d5712efa8ba6c9742b3d59bd7df0f3d9ce407267ee217cbf37c1d8e429977"
     },
     {
       "id": "media/met-444420",
       "shows": "A red silk scarf fragment with small repeated ornament.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "f295cf8a4d3cb8981aa17e628a143d08dbb796188235650bede5d921e760695b"
     },
     {
       "id": "media/met-444422",
       "shows": "A red silk scarf fragment with rows of small flowers in gold thread.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "4d7d62b1e1f805622538cde8451d6c7ac07048155ce5a5e9719e67a6989e0352"
     },
     {
       "id": "media/met-444429",
       "shows": "The end of a scarf, cream above and dark red below, with tassels.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "29cd1a4a8d45a934c978bae73ec876dc5b61d8c170704bf62c6efdf554b7bfc6"
     },
     {
       "id": "media/met-445356",
       "shows": "Two silver pendants in the shape of a drop, in openwork.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "392555a1ad053e045cd914e1e6634bdc6df57b75b7a8052ffee22c2fabcc69ee"
     },
     {
       "id": "media/met-445641",
       "shows": "A fragment of an embroidered border with a row of candlestick shapes, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "40718545c4d7093d4df39dae22f8c12f3e8cafe5c1233eda996d170793a8e2c8"
     },
     {
       "id": "media/met-445642",
       "shows": "A fragment of embroidery with red stars in a net of bands.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "f330bfbc820bc2457f0fff4b0bfef2b329905c9597917db6178e178642ce887c"
     },
     {
       "id": "media/met-445643",
       "shows": "A fragment of embroidery with yellow and blue lozenges.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c3da7e50439804182e124b312302c817e3c381f5c20b1e0399e049c5801b3fbd"
     },
     {
       "id": "media/met-445706",
       "shows": "A fragment of embroidery with large leaves and a vase of flowers, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "f1283263742f4f72f763ff2d6b084dc94646affd0264682cc7dc043828a032ad"
     },
     {
       "id": "media/met-445709",
       "shows": "An embroidered band with pairs of birds and vases, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "1e4e11083f100dcc8768c83b5dfe3fb60b1bf038ba4bc2c302935a4d04cd38ea"
     },
     {
       "id": "media/met-445710",
       "shows": "A fragment of embroidery with birds and a vase, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "bfc1689169a64e4a16fb9338eab9293243818e286d8f3040d19858d57b6ac806"
     },
     {
       "id": "media/met-445711",
       "shows": "A narrow embroidered band with birds and trees, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "86f241a0462ac944ceafe05d78a20f91f52d463d5b30e4d454c4e561547256b1"
     },
     {
       "id": "media/met-445713",
       "shows": "A small square of embroidery with one bird in the middle and small birds round it, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "3383fdf2e19867c47f7cd74cacf846d5dba5f8702da87d751a400aa1ab292b62"
     },
     {
       "id": "media/met-445944",
       "shows": "A chair cover in the shape of a star, embroidered with lozenges, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "e755902a0209abfd4b85ba4c6f8401eba5f8d5a5ec222d0d61d4dfc7a0ad1cd8"
     },
     {
       "id": "media/met-445949",
       "shows": "A sampler with many patterns of embroidery, dark with age, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c5ab0847117de4d18dbc45ffd8a9bac0c946c1d37a78ba7490d3f6a287b96b47"
     },
     {
       "id": "media/met-446659",
       "shows": "Four embroidered belts side by side, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "f7e93a0280f11f739264368e11e368e7468b757b3e1937b22e910e75088103b1"
     },
     {
       "id": "media/met-446660",
       "shows": "A scarf with small dots and a wide embroidered end, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "588527192c1d2776abbf059cdbc085d6533c7da87e03f747c3c6624533e4116f"
     },
     {
       "id": "media/met-446880",
       "shows": "A tile with large dark letters or parts of letters on white, with leaf ornament.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic"
+      "why": "writing not yet read by a person who reads Arabic",
+      "sha256": "ef3972a6b278865da4babb1b1c550bf21821810467e083067e374c77f365c5ff"
     },
     {
       "id": "media/met-446881",
       "shows": "A panel of cut tiles with part of a large star in blue, green, brown and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "6e43f5925bae1dff8a8b495e37d8cc0e17e03b01819968ecf767e2eb91d180dc"
     },
     {
       "id": "media/met-447100",
       "shows": "A long textile fragment with stripes and small geometric ornament, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "9b9d7cd78bbb48da23f686dc69982357dcd121d9e9b30b2f51be24129f6a3621"
     },
     {
       "id": "media/met-447255",
       "shows": "A small inkstand of green glazed clay on four feet, with leaf ornament.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "2b115f7d69db7489363f304c6a55858cefa9553b16b4f7b8c891b444719e0db1"
     },
     {
       "id": "media/met-447681",
       "shows": "An embroidered border with lozenges and points, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c331528fff8d6007dd63360d9b0ce90406be0ebdb34cd6c9d0f2ab80b4fd7e1d"
     },
     {
       "id": "media/met-447684",
       "shows": "An embroidered band with large rosettes, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "e297be16d41057fa2b37cb75660463c9a133b58db64eafbbd23c9d5b25eb6e7b"
     },
     {
       "id": "media/met-447685",
       "shows": "An embroidered band with dark and light rosettes, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "b55606ad937d9ffd59f5547546945e3ec086606c657c7595f6c3b5fa6a71d50e"
     },
     {
       "id": "media/met-447689",
       "shows": "A hanging with two broad embroidered bands and tree shapes, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "d706d06216c39b3ab20e7938e6cabb05b60921336db35f5600a556f40f5da33b"
     },
     {
       "id": "media/met-447693",
       "shows": "A fragment of a hanging with a row of trees and a row of eight-petalled flowers, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "5645c0e4193098d7e451920dbe83a591af34e1facce07a15f8bede17786ca3ab"
     },
     {
       "id": "media/met-447786",
       "shows": "A long silk sash in red, brown and gold with interlaced ornament.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "392eecef20222ecd21cab5241e67325e57222d55752463ec0b6a313f7688ca35"
     },
     {
       "id": "media/met-447790",
       "shows": "An embroidered cover with pairs of birds, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "ecd2b62a7dc5d91549410acedb1c921a1f85cc21b041147d056604218fe18e32"
     },
     {
       "id": "media/met-447904",
       "shows": "An embroidered valance with large leaves between two borders, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "1668559cea33406728edbb765390ea9fde99b9cf2e7194482fd36ed9be26ad7e"
     },
     {
       "id": "media/met-448210",
       "shows": "The end of a towel with embroidered trees and stars, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "5ba99f1da76db7e0f42eec5277abb090d63b2f624002b5d33938d90cbcc07bc5"
     },
     {
       "id": "media/met-450567",
       "shows": "An embroidered strip with crosses and leaf ornament, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "0fe3b7f04289dfa64c7a66bff0e8fdd915887af3e632e67cd0ace13ef0848be5"
     },
     {
       "id": "media/met-450568",
       "shows": "An embroidered panel of four fields with lozenges, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "8d1f49f0ba8d1ef694a52973d9f60e7fac85894a07452dbaadb60dd52d7502d0"
     },
     {
       "id": "media/met-450569",
       "shows": "A hanging with two embroidered bands on white cloth, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "25abdc788578daf026c95dbc93b346d4c0d36bfa8f3bcd32425b034c0b89c800"
     },
     {
       "id": "media/met-450570",
       "shows": "A hanging with two embroidered bands in the middle of white cloth, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "08ec164f5fd5c189f16204a368fdc43aa8f3c8ac0043c05dec8a7a15e94d10c6"
     },
     {
       "id": "media/met-450706",
       "shows": "A long fragment of a silk sash in purple and gold with interlaced ornament.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c9bb2349929658e7dacb211569d62e0b47261bae029c8c09660a8e86db87aa1c"
     },
     {
       "id": "media/met-451811",
       "shows": "A hanging with rows of embroidered flowers, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "12cb534dff6c11d32d5bce00ca3dba1ddc75c420df26394b463ef2fa692328f8"
     },
     {
       "id": "media/met-452105",
       "shows": "A long white hanging with three large embroidered stars in red and yellow.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "b32a1ee2a8c0d74fd931eccee68b19ac14620f7210e258202577db7fd5931247"
     },
     {
       "id": "media/met-453039",
       "shows": "Two gold earrings with emeralds, rubies, enamel and pearls.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "5730e381684be75cf86acf188724029c5f5d2c80323af6b640dc9b1c26645d7c"
     },
     {
       "id": "media/met-453040",
       "shows": "Two gold earrings with emeralds, rubies, enamel and pearls: the photograph of the pair.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "5730e381684be75cf86acf188724029c5f5d2c80323af6b640dc9b1c26645d7c"
     },
     {
       "id": "media/met-453041",
       "shows": "Two round gold beads set with green and red stones, small on a white ground.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "e282eb4e276263db381521188a474d488affa8f98b39a2811746416459667be8"
     },
     {
       "id": "media/met-453042",
       "shows": "Two round gold beads set with green and red stones, close up.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "44d6875e3f53bdd9b5e04352eb4c7b7720f50ed5bcba60ca65fede4d75b5057b"
     },
     {
       "id": "media/met-453165",
       "shows": "Two facing pages of ornament at the front of a manuscript, with an eight-pointed star on each; no line of text is on them.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "08e8bbc96a91813b710fec63a0aa799dde7f4872a3629be2b288fae536ae77cb"
     },
     {
       "id": "media/met-453262",
       "shows": "A long carved and painted wooden panel with a row of cusped arches.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c490e7e9bc3ae488655a44c3394aaf6171c954ab8afeaa3dc01133c6beb16be8"
     },
     {
       "id": "media/met-453659",
       "shows": "Four tiles in a row with one line of large Arabic writing in relief.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic"
+      "why": "writing not yet read by a person who reads Arabic",
+      "sha256": "0b07d6f94e1d1ec3e5b86b6007874d585194f464c5283d1e8d0d393e261d138d"
     },
     {
       "id": "media/met-454664",
       "shows": "Two facing pages of ornament at the front of a manuscript, with a net of stars on each; no line of text is on them.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "44cd4843bd9abe4f076c8b7ca72a24353bd7048467f0ccbabce9cd9e9050e95f"
     },
     {
       "id": "media/met-456945",
       "shows": "A long wooden screen with stars of turned and carved wood.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "e4951229ef2b2c11b14a4769d8f2b7f464e300b326bee5e6317b52ecaa80cdd3"
     },
     {
       "id": "media/met-456946",
       "shows": "A long wooden panel of turned and carved wood, with stars and long hexagons in a net.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "e54f89835b2a06094edc484b1568d90fa1d77aa0aca80093fa3d59c07a688806"
     },
     {
       "id": "media/met-500566",
       "shows": "A string instrument with a long neck and a painted square body, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "5370540c8cdbb371728fb9b98cd6c3a2b4a1a7150de476dad581891760f7dc07"
     },
     {
       "id": "media/met-500974",
       "shows": "A hand drum of blue and white glazed clay in the shape of a goblet.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "efa8473df3fd8ef089dc48aaa5bfa304b5c903ee662f35a4140979dfae72a1f4"
     },
     {
       "id": "media/met-500976",
       "shows": "A hand drum of red painted clay in the shape of a goblet.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "111ddf303f2d4bafda0f1cc0149d1393e544886fb26eaf21b51b1f42a668fae3"
     },
     {
       "id": "media/met-501019",
       "shows": "A lute with a pear-shaped body, inlaid with mother-of-pearl, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "7c4f8d4bc7662d4627f26304b5235e0dc9c2f8bdb4410193a8a89f7c671aa5dc"
     },
     {
       "id": "media/met-501021",
       "shows": "A two-stringed fiddle with a pierced front and a green skin.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c3c4e56e77e5e869feba8f1f4848124dcc04d1769451030124e2855c9857b6c7"
     },
     {
       "id": "media/met-501042",
       "shows": "A clay hand drum in the shape of a goblet, with white spots on the skin, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "872317255416e9834a736eaf0fe870b8c8f22f9ad23f4cadd528abbb2283aeb7"
     },
     {
       "id": "media/met-501885",
       "shows": "A tambourine with a green skin, a painted frame and pairs of brass discs.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "2dd74dd4a0c824e202f37cf59858e558292159598474d5c19dd4d43b7ed8eb65"
     },
     {
       "id": "media/met-501886",
       "shows": "A frame drum with a worn skin and a hole for the thumb in the frame, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "c482b7f867253302efd2b8c3a40823bbd5f70cccd8a7b3e70ad001f1644dfcb6"
     },
     {
       "id": "media/met-501888",
       "shows": "A long-necked lute with a round gourd body, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "45005e5c3427c38a478bd34e645cba856820b9ab721055616754e2be9dfa3159"
     },
     {
       "id": "media/met-501889",
       "shows": "A long-necked lute with a narrow pear-shaped body, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "55f110013156cb91a6857fa171a267104d5a71373c282246dfe9c81545311aba"
     },
     {
       "id": "media/met-501890",
       "shows": "A long-necked lute with a small tortoise-shell body, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "885644363462d5049596770297343bf6a958f3b36000f056b8b968b7282a70d1"
     },
     {
       "id": "media/met-501892",
       "shows": "A long-necked lute with a box for its body, in black and white.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "53173ee2cc87999f7b534e3f2c81bc122563d342381c584864cbebf50a47503f"
     },
     {
       "id": "media/met-501893",
       "shows": "A fiddle inlaid with mother-of-pearl and its curved bow.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "24a911ac45e437e96d0047e9899f2d6301d4837ede704bf3362b7b254deeeb12"
     },
     {
       "id": "media/met-501897",
       "shows": "A wooden wind instrument with a wide bell, a metal disc under the mouthpiece and a red cord.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "6929cfa478774eda7a04b95994f8340cd5394e142f43935e4d3285562bca87a3"
     },
     {
       "id": "media/met-501925",
       "shows": "A frame drum seen from the inside, with small brass discs and an old number tag.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "778dd886779199a1d9b9e75d11bc32d7e58fc7c5729a916880df78086fb284a3"
     },
     {
       "id": "media/met-501944",
       "shows": "A kettle drum with red and green lozenges on a folding stand.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "5c7fbfa96f81678aeb69dd90d1c6faa29b39da376757f967431ae9d2bb965652"
     },
     {
       "id": "media/met-719986",
       "shows": "A printed playing card, the knave of clubs: a man in a cloak and a head cloth who smokes a long pipe.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "225c997cafd99abf28da22fa22a2e89711845a00fa138d15374894c4c17e6b2f"
     },
     {
       "id": "media/met-721990",
       "shows": "A printed card: the head and shoulders of a woman in a red head cloth with large earrings.",
       "say": "hide",
-      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is"
+      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is",
+      "sha256": "1e37d98d91445975a997af115b9a8826638ae05a3f02f2975a1a2012a57a300c"
     },
     {
       "id": "media/met-753824",
       "shows": "A French newspaper cartoon of 1860: a man in a turban holds a torn umbrella against a rain of cannon balls, with a caricature of an attendant behind him.",
       "say": "hide",
-      "why": "a caricature that demeans a people: shown only inside an account that says what it is"
+      "why": "a caricature that demeans a people: shown only inside an account that says what it is",
+      "sha256": "0e1ec2d632f2693b05bd0c5a7a7fc046016bbdc46df4ea09985be93e0103881e"
     },
     {
       "id": "media/met-764830",
       "shows": "A studio photograph of a seated man in a white cloak and a small turban, nineteenth century.",
       "say": "hide",
-      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is",
+      "sha256": "8c7f04357fd8a6881ea355b80d64cf02b7682ae90ea2fe2a8c52e17fbd5b8e95"
     },
     {
       "id": "media/met-764831",
       "shows": "A studio photograph of a standing man with a long gun, nineteenth century.",
       "say": "hide",
-      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is",
+      "sha256": "ad8774de7459047f7aca7213744e9b6c2273d9d2e79f6c27a7e9dd903e9a5c57"
     },
     {
       "id": "media/met-764832",
       "shows": "A studio photograph of a young man in a hooded cloak, nineteenth century.",
       "say": "hide",
-      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is",
+      "sha256": "346859b4e79b593e6979bfde735d00185ae6545f66426d63c9541611dea5b3ef"
     },
     {
       "id": "media/met-764833",
       "shows": "A studio photograph of a man in a white hooded cloak, from the side, nineteenth century.",
       "say": "hide",
-      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is",
+      "sha256": "610c40f13c3b939b3ff0ebbe760746a327e96b3a8af1550fabfa318fd1a2c6ab"
     },
     {
       "id": "media/met-764834",
       "shows": "A studio photograph of a veiled woman in a wide straw hat, nineteenth century.",
       "say": "hide",
-      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is",
+      "sha256": "3059072d3ce9e62e4e51c47ca891717a772b6b84300712980ed880873108758a"
     },
     {
       "id": "media/met-764835",
       "shows": "A studio photograph of a veiled woman, nineteenth century, with a line in English by hand below.",
       "say": "hide",
-      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is",
+      "sha256": "a9778caa766550662043824ecc92b8357315c134fcc4e21fde7faf96f5de43d1"
     },
     {
       "id": "media/met-764836",
       "shows": "A studio photograph of a veiled woman in a wide straw hat, seen from the front, nineteenth century.",
       "say": "hide",
-      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is",
+      "sha256": "5de82933598d132e67006a84fb41c5935720a8b3b4351462146ae58a99c4633b"
     },
     {
       "id": "media/met-901386",
       "shows": "A watercolour of the flat roofs of a town below a mountain, with small groups of people.",
-      "say": "ok"
+      "say": "ok",
+      "sha256": "9f46b63bafbc71002351a128dbbb23207e7c2e09b32ef0ebc76d41b61c35f92a"
     }
   ]
 }

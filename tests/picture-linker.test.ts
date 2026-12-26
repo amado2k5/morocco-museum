@@ -27,9 +27,11 @@ test('a set ties its pictures to the one record of its row; a set of a decade ti
   assert.deepEqual(link(pictures, [target('person/a')], { sets: [['old-town', 'person/a']] }).links, [], 'a person gets nothing from a set');
   // The check of the link files asks for the row.
   const line = { ...links[0]!, file: 'derived/pictures/place.jsonl', line: 1 };
-  const faults = (sets: [string, string][]) => linkProblems([line], () => [], () => [], [], [], sets).map((p) => p.message);
+  const faults = (sets: [string, string][], inSets = ['morocco-1910s', 'old-town']) => linkProblems([line], () => [], () => [], [], [], { sets, setsOf: (m) => (m === 'media/commons-2' ? inSets : []) }).map((p) => p.message);
   assert.deepEqual(faults([['old-town', 'place/old-town']]), []);
-  assert.match(faults([]).join('|'), /^place\/old-town: has a picture by its set[^|]*$/);
+  assert.match(faults([]).join('|'), /^place\/old-town: has a picture by its set[^|]*\|[^|]*$/);
+  // And the picture lies in that set, not in another one.
+  assert.match(faults([['old-town', 'place/old-town']], ['morocco-1910s']).join('|'), /^place\/old-town: media\/commons-2 is given by a set of the harvest, and it is in no set[^|]*$/);
 });
 
 test('a name of a category that is only a part of another name does not match', () => {
@@ -90,18 +92,18 @@ test('the rule of the upload decides which picture may be linked, and a licence 
   const nobody = { facts: [{ k: 'author', v: 'Unknown author', s: 0 }] };
   assert.match(why(media(nobody))!, /names none/);
   assert.equal(why(media({ ...nobody, lic: 'pd' })), undefined, 'the public domain asks for no name');
-  assert.deepEqual(pictureOf(media()), { id: 'media/commons-5', titles: ['File:A gate.jpg', 'File:Old name.jpg'], categories: ['Fez'], sets: ['one', 'two'], desc: 'A gate. ', flags: [], pixels: 200000, size: '500x400' });
+  assert.deepEqual(pictureOf(media()), { id: 'media/commons-5', titles: ['File:A gate.jpg', 'File:Old name.jpg'], categories: ['Fez'], sets: ['one', 'two'], desc: '', flags: [], pixels: 200000, size: '500x400' });
 });
 
 test('a trial takes the pictures that wait for a look, by the same rules', () => {
   const c: Candidate = { id: 'media/commons-7', set: 'one', sets: ['one'], title: 'A gate', names: ['File:A gate.jpg'], cats: ['Fez'], desc: '', place: 'home', flags: [], lic: 'cc-by-sa', author: 'A. Person', ow: 10, oh: 20 };
-  assert.deepEqual(candidateOf(c), { id: c.id, titles: ['File:A gate.jpg'], categories: ['Fez'], sets: ['one'], desc: 'A gate. ', flags: [], pixels: 200, size: '10x20' });
+  assert.deepEqual(candidateOf(c), { id: c.id, titles: ['File:A gate.jpg'], categories: ['Fez'], sets: ['one'], desc: '', flags: [], pixels: 200, size: '10x20' });
   for (const [x, says] of [[{ drop: 'a reason' }, /after a look: a reason/], [{ flags: ['prophet-depiction'] }, /hidden/], [{ place: 'elsewhere', elsewhere: 'spain' }, /elsewhere \("spain"\)/], [{ author: 'Unknown author' }, /names none/], [{ author: undefined }, /names none/]] as const) {
     const got = candidateOf({ ...c, ...x } as Candidate);
     assert.match('why' in got ? got.why : 'taken', says);
   }
   assert.deepEqual(parseArgs(['--trial', 'one', 'two', '--most', '3', '--total', '3000', '--first', 'place/a', '--first', 'place/b']), { trial: ['one', 'two'], most: 3, total: 3000, first: ['place/a', 'place/b'] });
-  assert.deepEqual(parseArgs([]), { trial: null, first: [] });
+  assert.deepEqual(parseArgs([]), { trial: null, most: 3, total: 3000, first: [] }, 'the numbers of order 11; a larger one is for the caller to name');
   for (const bad of [['--most'], ['--most', '0'], ['--most', '13'], ['--total', 'x'], ['--trail'], ['one'], ['--trial', '../x']]) assert.throws(() => parseArgs(bad), Error, bad.join(' '));
 });
 
@@ -131,6 +133,13 @@ test('the rows of the sets: a set names one place or monument, and never a time,
   assert.match(faults([['a-b', 'place/a'], ['a-b', 'place/b']]).join(), /there twice/);
   for (const bad of [['a-b'], ['a-b', 'person/a'], ['A b', 'place/a'], 'a-b']) assert.match(faults([bad]).join(), /is not a set and the id/);
   assert.match(faults({}).join(), /not a list/);
+  // The rows of the categories and files that several records state.
+  const rows = (owners: unknown) => placesProblems({ home: ['tangier'], elsewhere: ['lisbon'], owners });
+  const row = { cat: 'Imlil', id: 'place/imlil', read: 'a reader', at: '2026-12-26' };
+  assert.deepEqual(rows([row, { ...row, cat: undefined, file: 'Imlil.jpg' }].map((r) => JSON.parse(JSON.stringify(r)))), []);
+  assert.match(rows([row, { ...row, cat: 'Category:Imlil', id: 'place/b' }]).join(), /is there twice/);
+  for (const bad of [{ ...row, read: ' ' }, { ...row, at: 'today' }, { ...row, id: 'imlil' }, { ...row, file: 'x' }, { cat: 'Imlil', id: 'place/imlil' }, null]) assert.match(rows([bad]).join(), /is not a category/);
+  assert.match(rows({}).join(), /"owners" is not a list/);
 });
 
 test('a picture in two sets is one picture, and keeps the sets that tie', () => {

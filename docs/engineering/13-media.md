@@ -47,6 +47,9 @@ picture:
 - `hide`: the picture gets no record and no file in a pack. The object keeps its page, and the
   page says that the museum holds the picture back, and why (`why`, in plain words).
 - A picture without a line gets no record and enters no pack. The ingest tool prints its id.
+- `sha256` is the fingerprint of the file that was looked at. `node tools/media/review-prints.ts` writes it from the file of the harvest, never a
+  hand. When the file has other bytes later, its line `ok` or `veil` is no line: the picture gets no record and no upload until somebody has looked
+  again and has run the tool with `--again <id>`. The tool lists a line whose file is not on the machine and leaves it as it is.
 
 The tie line of an object is the holder's statement in the holder's words with its doubt; the museum adds no certainty (D71).
 
@@ -108,17 +111,22 @@ one line for a record. The folder is there as soon as there is one link. The sit
 
 - A tie is a statement: the picture statement (P18) of the entity, its Commons category (P373), a set of the harvest that a
   person tied to one record (`sets` in `schema/commons-places.json`), or a person's own choice (`schema/picture-links.json`). A person's
-  picture needs P18, and its title or its words must name the person.
+  picture needs P18, and the title or the description of the file must name the person too; a name alone ties nothing. The words that a reviewer
+  wrote do not count: the record keeps the description of the file page in `x.said`.
+- A category or a P18 file that several records state ties none of them. The report lists each under `shared`. A row of `owners` in
+  `schema/commons-places.json` (`cat` or `file`, `id`, `read`: who read it, `at`: the day) gives it to one record.
+- One file stands on one record. A second tie is refused, also when the first record names the picture in its own `img`.
+- A record without a page of its own (the floor) gets no link.
 - A picture enters only when the upload rule lets its files go up. A `cc-by` or `cc-by-sa` picture without a named author is left out.
 - A map is linked by hand only. A flag or a coat of arms is no first picture of a place or a state. A picture of human remains
   never leads.
-- The import gives a record at most 3 pictures, and 3,000 links in all. The limit of a page is 12.
+- A run gives a record at most 3 pictures, and 3,000 links in all; `--most` and `--total` change the two numbers. The limit of a page is 12.
 
 The trial comes before the look, and writes no link:
 
 ```
 node tools/ingest/commons-media.ts --list <set>
-node tools/ingest/pictures.ts --trial <set> --most 3 --total 3000
+node tools/ingest/pictures.ts --trial <set>
 ```
 
 `$MUSEUM_WORK/pictures/trial.json` then names for each record the pictures, the tie of each and the reason of each refusal, and
