@@ -2,7 +2,8 @@
 
 Written on 26 December 2026. The builder of phase A answered the points of the drafter on the same day. Each answer stands in its
 order as a rule, and what phase A builds for it stands in `_phase-a-builds-3.md`. What is left here waits for the founder. Each point
-can be answered in one line ("26-3: a"). The lines for the founder's list are in `_for-the-founder-3.md`.
+can be answered in one line ("26-3: a"). The lines for the founder's list are in
+`../engineering/for-the-founder.md`.
 
 ## 22 · The legal, method and data pages
 
