@@ -167,6 +167,7 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
     'Run the launch check',
     'Check that every media file of the index is in the bucket',
     'Check that the land under the atlas is in the bucket',
+    'List the media that no page names any more',
     'Bundle both Workers without a deploy',
     'Publish the changed files to R2 (or print the plan)',
     "Set the graph Worker's secrets (the Neo4j connection)",
@@ -193,6 +194,7 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
   assert.match(run('Publish the changed files to R2 (or print the plan)'), /--commit "\$GITHUB_SHA" --time "\$\(date -u \+%Y-%m-%dT%H:%M:%SZ\)" --run "\$GITHUB_RUN_ID"/);
   assert.match(run('Publish the changed files to R2 (or print the plan)'), /if \[ "\$PLAN_ONLY" = "true" \]; then args\+=\(--plan-only\); fi\n\s+if \[ "\$ALLOW_DELETES" = "true" \]; then args\+=\(--allow-deletes\); fi\n\s+if \[ "\$ANNOUNCE_ALL" = "true" \]; then args\+=\(--announce-all\); fi\n\s+node tools\/deploy\/publish\.mjs "\$\{args\[@\]\}"$/);
   assert.equal(run('Check that the land under the atlas is in the bucket'), 'node tools/deploy/publish-tiles.mjs --environment production --require-complete');
+  assert.equal(run('List the media that no page names any more'), 'node tools/deploy/hidden-media.mjs --environment production --dist dist --min-pages 4000');
   // The site Worker binds the graph Worker by name, so the graph Worker is there first, with its connection.
   assert.equal(run('Deploy the graph Worker'), `npx wrangler deploy --config ${ENVIRONMENTS.production.graphConfig}`);
   assert.match(run("Set the graph Worker's secrets (the Neo4j connection)"), /\| npx wrangler secret bulk --config workers\/graph\/wrangler\.production\.toml$/);
@@ -322,6 +324,7 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
     'List what stands between the museum and its launch',
     'Check that every media file of the index is in the bucket',
     'Check that the land under the atlas is in the bucket',
+    'List the media that no page names any more',
     'Bundle both Workers without a deploy',
     'Publish the changed files to R2 (or print the plan)',
     "Set the graph Worker's secrets (the Neo4j connection)",
@@ -341,6 +344,7 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
   assert.match(text, /args=\(--origin https:\/\/uat-morocco\.islam\.museum --robots noindex --dist dist --wait-seconds 600\)/);
   assert.match(text, /publish-media\.mjs --environment uat --require-complete/);
   assert.match(text, /publish-tiles\.mjs --environment uat --require-complete/);
+  assert.match(text, /\n        run: node tools\/deploy\/hidden-media\.mjs --environment uat --dist dist --min-pages 4000\n/);
 });
 
 test('deploy.yml never names UAT, and each workflow has its own queue', () => {
