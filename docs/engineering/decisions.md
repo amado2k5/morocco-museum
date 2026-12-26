@@ -813,7 +813,9 @@ the line that the ground work writes for each file that it has finished. So:
 
    When a line has a sentence, the sentence decides. If it is open neither by the grammar nor by a signed row, the line is
    not open, whatever `license_class` it carries. (Before 26 December 2026 the class of the line stood in that case, so
-   "CC BY sauf images" on a line of the class `cc-by` was open.) Where only one of the two forbids copying, that one stands. Where both forbid it, the
+   "CC BY sauf images" on a line of the class `cc-by` was open.) A restricting word in the sentence, or a doubt ("copyright
+   status unknown", "public domain?", "may be CC BY"), wins over an open class on the line, and the record is `read-only` until a person
+   settles it; a sentence that nobody can read is `unknown`. (On that day no line changed by this.) Where only one of the two forbids copying, that one stands. Where both forbid it, the
    class of the line; where both allow it, the stricter: the same licence before the credit, the credit before nothing, and
    the sentence where they ask for the same. The report of the tool prints every difference. A line with a class and no
    sentence keeps its class; on that day all 1,402 such lines had the class `withdrawn`. "Licence Ouverte" is `cc-by` and keeps its own name.
@@ -889,6 +891,11 @@ yet full is a point of `npm run check:launch`, by name.
    five first words, because the count of the records decides which word needs a list.
 8. **`MIN_NODES`** of the sync workflow is 80 percent of the measured nodes, rounded down to a thousand, and never
    below 1,000. `npm run graph:min-nodes` prints it, and the launch check compares the two.
+   **A first load has a floor of its own** (`refuseHalf` in `tools/graph/sync.ts`), because an empty database has nothing to lose
+   and the least number alone would let half a graph in: the load holds every node and relationship that the plan counts from the
+   records, and the files hold every record that git counts in the commit, or nothing is written. After the load the counts of the
+   database are compared with the plan. A database without a revision, also after a load that broke off, is a first load. Every
+   later run keeps the guard on what it removes (2 percent). Added on 26 December 2026.
 9. **The Turns.** Since 1956 no Turn marks a land or a place of Western Sahara in any way: not as reached, in whole or in part,
    and not as a seat, a rise or a site. The map draws such a land hatched, "not drawn", and says so in its key and in its words,
    because an empty square would say that it was not held. The

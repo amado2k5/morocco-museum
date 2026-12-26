@@ -4,7 +4,7 @@
 // No agent runs it against a real bucket; the tests use an S3 held in memory (tests/deploy/).
 //
 //   node tools/deploy/publish.mjs --environment <production|uat> [--dist dist] [--plan-only]
-//        [--max-writes 20000] [--min-pages 1] [--allow-deletes] [--concurrency 32]
+//        [--max-writes 20000] --min-pages <n> [--allow-deletes] [--concurrency 32]
 //        [--commit <sha>] [--time <ISO time>] [--run <id>] [--changed-out <file>] [--announce-all]
 //   Environment variables: CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
 //
@@ -196,10 +196,15 @@ export function makePlan({ build, live = null, progress = null, checkpointWrites
   };
 }
 
-/** The guards. Returns one sentence for each guard that the plan breaks; an empty list lets the publish go on. */
-export function refusals(plan, { maxWrites = DEFAULT_MAX_WRITES, minPages = 1, allowDeletes = false } = {}) {
+/**
+ * The guards. Returns one sentence for each guard that the plan breaks; an empty list lets the publish go on. The fewest
+ * pages of a whole build have no default: a number that nobody gave (null) breaks its guard. With a default of one page
+ * a build that lost nearly all of its pages would pass.
+ */
+export function refusals(plan, { maxWrites = DEFAULT_MAX_WRITES, minPages = null, allowDeletes = false } = {}) {
   const out = [];
-  if (plan.build.pages < Math.max(1, minPages)) {
+  if (minPages === null) out.push(`no min_pages was given (this build has ${plan.build.pages} pages): give the fewest pages of a whole build with --min-pages`);
+  else if (plan.build.pages < Math.max(1, minPages)) {
     out.push(`the build has ${plan.build.pages} page(s), fewer than min_pages (${Math.max(1, minPages)}): an empty or broken build is not published`);
   }
   if (plan.classA > maxWrites) {
@@ -279,7 +284,7 @@ function remoteManifest(value, key) {
  * `now` and `pause` are replaced in tests.
  */
 export async function publish({
-  store, dir, environmentName = 'uat', planOnly = false, maxWrites = DEFAULT_MAX_WRITES, minPages = 1, allowDeletes = false,
+  store, dir, environmentName = 'uat', planOnly = false, maxWrites = DEFAULT_MAX_WRITES, minPages = null, allowDeletes = false,
   concurrency = 32, commit = null, time = new Date().toISOString(), run = null, id = deployId(time, commit),
   checkpointWrites = CHECKPOINT_WRITES, sameKeySpacingMs = SAME_KEY_SPACING_MS, log = console.log, now = Date.now, pause = sleep,
 }) {
@@ -402,7 +407,7 @@ export async function publish({
 // ---------------------------------------------------------------------------------------------------------------
 // The command line
 
-const USAGE = 'usage: node tools/deploy/publish.mjs --environment <production|uat> [--dist dist] [--plan-only] [--max-writes 20000] [--min-pages 1] [--allow-deletes] [--concurrency 32] [--commit <sha>] [--time <ISO time>] [--run <id>] [--changed-out <file>] [--announce-all]';
+const USAGE = 'usage: node tools/deploy/publish.mjs --environment <production|uat> [--dist dist] [--plan-only] [--max-writes 20000] --min-pages <n> [--allow-deletes] [--concurrency 32] [--commit <sha>] [--time <ISO time>] [--run <id>] [--changed-out <file>] [--announce-all]';
 
 /** The command line. `makeStore` and `env` are replaced in tests. */
 export async function main(argv, { env = process.env, log = console.log, makeStore = null } = {}) {
@@ -414,6 +419,9 @@ export async function main(argv, { env = process.env, log = console.log, makeSto
   const target = environment(options.environment);
   const time = options.time ?? new Date().toISOString();
   if (Number.isNaN(Date.parse(time))) throw Object.assign(new Error(`--time "${time}" is not a time`), { usage: true });
+  const minPages = wholeNumber(options['min-pages'], 'min-pages', { fallback: null });
+  // A run that publishes needs the number before it asks the bucket anything. A plan is printed without it.
+  if (minPages === null && !options['plan-only']) throw Object.assign(new Error('--min-pages is needed: the fewest pages of a whole build'), { usage: true });
   const store = makeStore
     ? makeStore(target)
     : createStore(createS3({
@@ -424,7 +432,7 @@ export async function main(argv, { env = process.env, log = console.log, makeSto
   const result = await publish({
     store, dir: options.dist ?? 'dist', environmentName: target.name, planOnly: Boolean(options['plan-only']),
     maxWrites: wholeNumber(options['max-writes'], 'max-writes', { fallback: DEFAULT_MAX_WRITES }),
-    minPages: wholeNumber(options['min-pages'], 'min-pages', { fallback: 1 }),
+    minPages,
     allowDeletes: Boolean(options['allow-deletes']),
     concurrency: wholeNumber(options.concurrency, 'concurrency', { fallback: 32, min: 1 }),
     commit: options.commit ?? null, time, run: options.run ?? null, log,
