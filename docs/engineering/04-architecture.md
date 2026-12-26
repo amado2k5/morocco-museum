@@ -295,6 +295,7 @@ template that has nothing to list says so in a sentence.
 |---|---|---|
 | `validate.yml` | every pull request and push to main | type check, checks of the records, tests, the full build, checks of the built site, two builds compared; a second job runs the browser check |
 | `deploy.yml` | by hand, owner or admin only, from main | build, publish the difference to R2 (plan-only mode, write budget), deploy the graph Worker then the site Worker, smoke test, deploy record, IndexNow (`announce_all` input) |
+| `deploy-preview.yml` | by hand, owner or admin only, from main | the production deploy while the museum is being built: the launch check only lists, the host is closed to search engines, nothing is announced (D78) |
 | `deploy-uat.yml` | by hand, owner or admin only | the same against the UAT bucket and host, never indexed, never announced |
 | `media.yml` | by hand, owner or admin only | upload missing media packs and the tile archives to R2 |
 | `neo4j-sync.yml` | by hand, owner or admin only | load the graph from git into AuraDB |
