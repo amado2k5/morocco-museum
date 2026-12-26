@@ -117,10 +117,12 @@ function table(raw: string): Table {
   return got;
 }
 
+/** The folders that one ledger asks, each read once: a drive is slow to say again and again that nothing changed. */
+type Asked = Map<string, Table>;
 /** Why the file of a path is not live, or undefined. `trail` holds the files on the way here: a chain that comes back to one of them is a circle. */
-function reasonFor(raw: string, path: string, trail: ReadonlySet<string> = new Set()): Reason | undefined {
-  const at = resolve(raw);
-  const { lines, barred, files } = table(at);
+function reasonFor(asked: Asked, at: string, path: string, trail: ReadonlySet<string> = new Set()): Reason | undefined {
+  if (!asked.has(at)) asked.set(at, table(at));
+  const { lines, barred, files } = asked.get(at)!;
   const line = lines.get(path);
   if (barred.has(path) || (line && withdrawnLine(line))) return 'withdrawn';
   if (!line) return files.length ? 'parent' : 'unfinished';
@@ -132,7 +134,7 @@ function reasonFor(raw: string, path: string, trail: ReadonlySet<string> = new S
   const known = (p: string): boolean => lines.has(p) || barred.has(p);
   const from = (parent: string): Reason | undefined => {
     if (/^https?:\/\//i.test(parent)) return closedSite(parent) ? 'closed' : undefined;
-    return reasonFor(at, parent, way);
+    return reasonFor(asked, at, parent, way);
   };
   for (const parent of parentsOf(line, known)) { const why = from(parent); if (why) return why; }
   for (const source of list(line.copied_from)) {
@@ -140,7 +142,7 @@ function reasonFor(raw: string, path: string, trail: ReadonlySet<string> = new S
     // The folder of another museum, alone or with the path of the file in it.
     const [folder, ...rest] = source.split('/').filter(Boolean);
     const other = folder && folder !== '..' && folder !== '.' ? join(dirname(at), folder) : undefined;
-    const why = other ? reasonFor(other, rest.join('/') || path, way) : 'unfinished';
+    const why = other ? reasonFor(asked, other, rest.join('/') || path, way) : 'unfinished';
     if (why) return why === 'parent' ? 'unfinished' : why;
   }
   return undefined;
@@ -154,8 +156,10 @@ export function ledger(raw: string = RAW): Ledger {
   const before = read.get(raw);
   if (before?.of === of) return before.ledger;
   const got: Ledger = { files: of.files, live: new Map(), out: new Map(), closedHosts: new Map(), broken: of.broken };
+  const at = resolve(raw);
+  const asked: Asked = new Map([[at, of]]);
   for (const [path, line] of of.lines) {
-    const why = reasonFor(raw, path);
+    const why = reasonFor(asked, at, path);
     if (!why) { got.live.set(path, line); continue; }
     got.out.set(path, why);
     const host = why === 'closed' && line.source_url ? closedSite(line.source_url)?.[0] : undefined;

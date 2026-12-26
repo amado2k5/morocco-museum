@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
 import { importsFileProblems, listProblems, pathsOf, recordProblems } from '../tools/check/imports.ts';
 import { closedSites } from '../tools/ingest/lib/closed.ts';
-import { importsFile, noManifestFor, planOf, readImports, rowOf, writeImports, type Imports, type Taken } from '../tools/ingest/lib/imports.ts';
+import { importsFile, noManifestFor, planOf, readImports, rowOf, takenOf, writeImports, type Imports, type Taken } from '../tools/ingest/lib/imports.ts';
 import { ledger, liveLine, liveLines, manifestFiles, rawFile, type ManifestLine } from '../tools/ingest/lib/manifest.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { importsCheck } from '../tools/check/imports.ts';
@@ -201,7 +201,7 @@ const IMPORTS: Imports = {
   rows: [{ path: 'a/', tool: 'first' }, { path: 'a/deep/', tool: 'second' }, { path: 'b/', waits: 'work order 9' }, { path: 'c/', settled: 'the host is closed' }],
   noManifest: [['index/', ['first'], 'the index']],
 };
-const taken = (p: string, h: string): Taken => ({ p, h, t: '2026-12-26T10:00:00Z' });
+const taken = (p: string, h: string, more: Partial<Taken> = {}): Taken => ({ p, h, l: '', c: '', s: '', ...more, t: '2026-12-26T10:00:00Z' });
 const live = (...paths: [string, string][]): Map<string, ManifestLine> => new Map(paths.map(([p, h]) => [p, line(p, { sha256: h.padEnd(64, '0') })]));
 const h16 = (h: string): string => h.padEnd(16, '0');
 
@@ -224,6 +224,20 @@ test('the plan counts new, changed, gone and unchanged lines for each tool', () 
   assert.deepEqual(planOf(lines, lists, IMPORTS).steps, ['two', 'three', 'one']);
 });
 
+test('the same bytes under another licence, class, rights or status are a changed line, and its tool runs again', () => {
+  const before: Partial<ManifestLine> = { sha256: '1'.repeat(64), license: 'CC BY 4.0', license_class: 'cc-by', status: 'ok' };
+  const lists = new Map([['first', [takenOf(line('a/x', before))]], ['second', []]]);
+  const plan = (change: Partial<ManifestLine>) => planOf(new Map([['a/x', line('a/x', { ...before, ...change })]]), lists, IMPORTS);
+  assert.deepEqual(plan({}).steps, []);
+  assert.deepEqual(plan({ timestamp_utc: '2027-01-01T00:00:00Z' }).tools[0]!.changed, [], 'a new time alone says nothing');
+  for (const change of [{ license: 'All rights reserved' }, { license_class: 'read-only' }, { status: 'closed by the holder' }, { rights: 'in copyright' }, { license: undefined }]) {
+    assert.deepEqual([plan(change).tools[0]!.changed, plan(change).steps[0]], [['a/x'], 'one'], JSON.stringify(change));
+  }
+  // A list from before these fields says nothing of the licence: its tools run once more.
+  const old = new Map([['first', [{ p: 'a/x', h: '1'.repeat(16), t: '' } as Taken]]]);
+  assert.deepEqual(planOf(new Map([['a/x', line('a/x', before)]]), old, IMPORTS).tools[0]!.changed, ['a/x']);
+});
+
 test('the plan is printed as a table and as JSON, and always ends with the code 0', () => {
   const raw = harvest({ 'harvest_manifest.jsonl': [line('wikidata/entities/part-1.jsonl.gz'), line('a/unknown-source.csv'), line('images/commons/x.jpg')] });
   const run = (...args: string[]) => spawnSync(process.execPath, ['tools/ingest/import-plan.ts', ...args], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_IMPORTS: join(raw, 'none') } });
@@ -240,7 +254,7 @@ test('the plan is printed as a table and as JSON, and always ends with the code 
 });
 
 test('both writers make the same list, sorted by path, and refuse a file of another tool', () => {
-  const raw = harvest({ 'harvest_manifest.jsonl': [line('wikidata/entities/part-2.jsonl.gz'), line('wikidata/entities/part-1.jsonl.gz'), line('wikidata/entities/é.gz')] });
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('wikidata/entities/part-2.jsonl.gz', { license: 'CC0', license_class: 'cc0', status: 'ok', rights: 'as « stated »' }), line('wikidata/entities/part-1.jsonl.gz', { license: 'CC0', rights: null }), line('wikidata/entities/é.gz')] });
   const lines = [...liveLines([''], raw).values()];
   const [ts, py] = [join(raw, 'ts'), join(raw, 'py')];
   assert.equal(writeImports('wikidata-compact', lines, ts), 3);
@@ -249,7 +263,7 @@ test('both writers make the same list, sorted by path, and refuse a file of anot
   assert.equal(run.status, 0, run.stderr);
   const text = readFileSync(join(ts, 'wikidata-compact.jsonl'), 'utf8');
   assert.equal(readFileSync(join(py, 'wikidata-compact.jsonl'), 'utf8'), text);
-  assert.deepEqual(readImports(ts).get('wikidata-compact')!.map((t) => Object.keys(t).join()), ['p,h,t', 'p,h,t', 'p,h,t']);
+  assert.deepEqual(readImports(ts).get('wikidata-compact')!.map((t) => Object.keys(t).join()), ['p,h,l,c,s,t', 'p,h,l,c,s,t', 'p,h,l,c,s,t']);
   assert.throws(() => writeImports('census_export', lines, ts), /does not give it that file/);
   assert.throws(() => writeImports('no-such-tool', lines, ts), /does not name the tool/);
 });

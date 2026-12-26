@@ -22,8 +22,12 @@ export interface Imports {
   noManifest: [string, string[], string][];
 }
 
-/** A line of a list: the local path, the first 16 signs of the sha256, the time of the line. */
-export interface Taken { p: string; h: string; t: string }
+/**
+ * A line of a list: the local path, the first 16 signs of the sha256, the licence statement (the sentence, and the
+ * `rights` that the archive gives), the licence class, the status, the time of the line.
+ */
+export interface Taken { p: string; h: string; l: string; c: string; s: string; t: string }
+export const TAKEN_KEYS = 'p,h,l,c,s,t';
 
 /** The folder of the lists. MUSEUM_IMPORTS names another one for a run that only tries a tool. */
 export const LISTS = process.env.MUSEUM_IMPORTS ?? join(DATA, '_imports');
@@ -51,9 +55,15 @@ export function noManifestFor(path: string, list: Imports['noManifest'] = import
   });
 }
 
-export function takenOf(line: Pick<ManifestLine, 'local_path' | 'sha256' | 'timestamp_utc'>): Taken {
-  return { p: line.local_path, h: (line.sha256 ?? '').slice(0, 16), t: line.timestamp_utc ?? '' };
+export function takenOf(line: Pick<ManifestLine, 'local_path' | 'sha256' | 'timestamp_utc' | 'license' | 'rights' | 'license_class' | 'status'>): Taken {
+  return {
+    p: line.local_path, h: (line.sha256 ?? '').slice(0, 16), l: [line.license, line.rights].filter(Boolean).join(' | '),
+    c: line.license_class ?? '', s: line.status ?? '', t: line.timestamp_utc ?? '',
+  };
 }
+
+/** True when a line says something else than when it was taken: other bytes, another licence or another status. Its time alone says nothing. */
+export const differs = (a: Taken, b: Taken): boolean => a.h !== b.h || a.l !== b.l || a.c !== b.c || a.s !== b.s;
 
 /** Writes the list of a tool: the lines that it took in this run. Call it at the end of the run, after the records are written. */
 export function writeImports(tool: string, lines: Iterable<ManifestLine>, dir: string = LISTS): number {
@@ -90,22 +100,22 @@ export interface Plan {
 
 /** Compares the live lines with the lists of what was imported. */
 export function planOf(live: Map<string, ManifestLine>, lists: Map<string, Taken[]>, imports: Imports = importsFile()): Plan {
-  const owned = new Map<string, Map<string, string>>(Object.keys(imports.tools).map((t) => [t, new Map()]));
+  const owned = new Map<string, Map<string, Taken>>(Object.keys(imports.tools).map((t) => [t, new Map()]));
   const counts = new Map<Row, number>();
   const noTool: string[] = [];
   for (const [path, line] of live) {
     const row = rowOf(path, imports.rows);
     if (!row) noTool.push(path);
-    else if (row.tool) owned.get(row.tool)?.set(path, takenOf(line).h);
+    else if (row.tool) owned.get(row.tool)?.set(path, takenOf(line));
     else counts.set(row, (counts.get(row) ?? 0) + 1);
   }
   const tools = Object.entries(imports.tools).map(([tool, step]): ToolPlan => {
     const mine = owned.get(tool)!;
-    const had = new Map((lists.get(tool) ?? []).map((t) => [t.p, t.h]));
+    const had = new Map((lists.get(tool) ?? []).map((t) => [t.p, t]));
     const p: ToolPlan = { tool, step, new: [], changed: [], gone: [], unchanged: 0 };
-    for (const [path, h] of mine) {
+    for (const [path, now] of mine) {
       if (!had.has(path)) p.new.push(path);
-      else if (had.get(path) !== h) p.changed.push(path);
+      else if (differs(had.get(path)!, now)) p.changed.push(path);
       else p.unchanged++;
     }
     for (const path of had.keys()) if (!mine.has(path)) p.gone.push(path);
