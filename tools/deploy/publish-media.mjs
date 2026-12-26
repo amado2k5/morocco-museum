@@ -24,6 +24,10 @@
 // out, and the plan names it with the reason.
 // It never deletes: a file that left the index stays in the bucket, and the plan says how many there are.
 //
+// A file of the index that the manifest of the bucket does not name is looked for in the bucket before anything is sent.
+// So a manifest that is lost or not whole never leads to an overwrite: a file with the right bytes is taken into the
+// manifest, and a file with other bytes stops the run.
+//
 // A name never means other bytes. Browsers and the edge keep a media file for a year, so after an overwrite some
 // readers would see the old picture and some the new one. A changed file stops the run until it has a new name.
 import { createHash } from 'node:crypto';
@@ -146,8 +150,14 @@ export function makeMediaPlan({ index: whole, live = null, classA = classAOf, wh
     name, sha256: index.packs.get(name).sha256, bytes: index.packs.get(name).bytes,
     files: byPack.get(name).sort((a, b) => byCodeUnit(a.k, b.k)),
   }));
-  const extra = Object.keys(held).filter((k) => !whole.files.has(k)).length;
-  const leftOutLive = leftOut.filter(({ k }) => held[k]).length;
+  // What the bucket holds and the records withhold. A hidden picture leaves the index too (the packer drops it), so the files
+  // that are in the bucket only are asked about as well: the reason then begins with the record of the picture.
+  const outside = Object.keys(held).filter((k) => !whole.files.has(k));
+  const withheldLive = [
+    ...leftOut.filter(({ k }) => held[k]),
+    ...outside.map((k) => ({ k, why: whyNot(k) })).filter(({ why }) => why?.startsWith('media/') && !why.endsWith('publishes no file of this name')),
+  ].sort((a, b) => byCodeUnit(a.k, b.k));
+  const extra = outside.length;
   const perPack = new Map();
   for (const entry of whole.files.values()) perPack.set(entry.p, (perPack.get(entry.p) ?? 0) + 1);
   const miscounted = [...index.packs].filter(([name, pack]) => pack.files !== null && pack.files !== (perPack.get(name) ?? 0)).map(([name, pack]) => `${name}: packs.json says ${pack.files} files, the index lists ${perPack.get(name) ?? 0}`);
@@ -157,7 +167,7 @@ export function makeMediaPlan({ index: whole, live = null, classA = classAOf, wh
     first: !live,
     index: { files: index.files.size, packs: index.packs.size, bytes: [...index.files.values()].reduce((sum, e) => sum + e.n, 0) },
     liveFiles: Object.keys(held).length,
-    leftOut, leftOutLive,
+    leftOut, withheldLive,
     missing, changed: changedFiles.length, changedFiles: changedFiles.sort(byCodeUnit), extra, miscounted,
     writes: missing,
     writeBytes,
@@ -168,8 +178,10 @@ export function makeMediaPlan({ index: whole, live = null, classA = classAOf, wh
   };
 }
 
+/** The first ten names of a list. */
+const named = (keys) => `${keys.slice(0, 10).join(', ')}${keys.length > 10 ? ', ...' : ''}`;
 /** The sentence about the files that the bucket holds under the same name with other bytes. It names the first ten. */
-const changedNames = (plan) => `${plan.changed} media file(s) are in the bucket with other bytes (${plan.changedFiles.slice(0, 10).join(', ')}${plan.changed > 10 ? ', ...' : ''}): browsers and the edge keep the old bytes for a year, so each of them needs a new name in the index and in its record`;
+const changedNames = ({ changed, changedFiles }) => `${changed} media file(s) are in the bucket with other bytes (${named(changedFiles)}): browsers and the edge keep the old bytes for a year, so each of them needs a new name in the index and in its record`;
 
 /** The guards. Returns one sentence for each guard that the plan breaks. */
 export function mediaRefusals(plan, { maxWrites = DEFAULT_MAX_WRITES } = {}) {
@@ -192,11 +204,16 @@ export function formatMediaPlan(plan, { environmentName, bucket } = {}) {
   lines.push(`  to upload: ${count(plan.writes)} files, ${megabytes(plan.writeBytes)}`);
   lines.push(`  packs to download: ${count(plan.packs.length)} of ${count(plan.index.packs)}, ${megabytes(plan.downloadBytes)}${plan.packs.length ? `: ${plan.packs.slice(0, 8).map((p) => p.name).join(', ')}${plan.packs.length > 8 ? ', ...' : ''}` : ''}`);
   lines.push(`  Class A operations: ${count(plan.classA)} (about $${plan.dollars.toFixed(2)} at $${CLASS_A_DOLLARS_PER_MILLION.toFixed(2)} for a million, before the free million of the month)`);
-  if (plan.leftOut.length) {
-    lines.push(`  LEFT OUT: ${count(plan.leftOut.length)} file(s) of the index may not be uploaded:`);
-    for (const { k, why } of plan.leftOut.slice(0, SHOWN)) lines.push(`    ${k}: ${why}`);
-    if (plan.leftOut.length > SHOWN) lines.push(`    ... and ${count(plan.leftOut.length - SHOWN)} more`);
-    if (plan.leftOutLive) lines.push(`  ATTENTION: ${count(plan.leftOutLive)} of them are in the bucket already. This tool never deletes: a person must take them out of the bucket.`);
+  if (plan.withheldLive.length) {
+    lines.push(`  WITHHELD AND IN THE BUCKET: ${count(plan.withheldLive.length)} file(s). This tool never deletes: a person must take them out of the bucket and out of its media manifest.`);
+    for (const { k, why } of plan.withheldLive) lines.push(`    in the bucket and withheld: ${k}, ${why}`);
+  }
+  const live = new Set(plan.withheldLive.map(({ k }) => k));
+  const absent = plan.leftOut.filter(({ k }) => !live.has(k));
+  if (absent.length) {
+    lines.push(`  LEFT OUT: ${count(absent.length)} file(s) of the index may not be uploaded:`);
+    for (const { k, why } of absent.slice(0, SHOWN)) lines.push(`    ${k}: ${why}`);
+    if (absent.length > SHOWN) lines.push(`    ... and ${count(absent.length - SHOWN)} more`);
   }
   if (plan.changed) lines.push(`  CHANGED under an old name: ${count(plan.changed)} file(s). None of them is uploaded: a changed file needs a new name.`);
   if (plan.extra) lines.push(`  note: ${count(plan.extra)} file(s) of the media manifest are no longer in the index. They stay in the bucket: this tool never deletes media.`);
@@ -243,7 +260,8 @@ export async function hashOf(file) {
 /**
  * One run against `store`. `download(pack, file)` writes a pack to `file`. Returns { published, plan, refused }.
  * `whyNot(k)` says why a file of the index may not be uploaded, or nothing; without it the function stops.
- * With `requireComplete`, nothing is written and the run fails when a file of the index that may be uploaded is not in the bucket.
+ * With `requireComplete`, nothing is written and the run fails when a file of the index that may be uploaded is not in the
+ * bucket, and when the manifest of the bucket names a file that the records withhold.
  */
 export async function publishMedia({
   store, index, whyNot, download, environmentName = 'uat', planOnly = false, requireComplete = false, maxWrites = DEFAULT_MAX_WRITES,
@@ -261,7 +279,10 @@ export async function publishMedia({
   if (requireComplete) {
     if (plan.changed) throw new Error(changedNames(plan));
     if (plan.writes > 0) throw new Error(`${plan.writes} media file(s) of the index are not in the bucket. Pages would show broken pictures: run the Media workflow for ${environmentName} first, then start this again`);
-    log('Every media file of the index is in the bucket.');
+    if (plan.withheldLive.length) throw new Error(`${plan.withheldLive.length} withheld media file(s) are in the bucket (${named(plan.withheldLive.map(({ k }) => k))}): anyone can open them. Take them out of the bucket and out of its media manifest by hand, then start this again`);
+    log(plan.leftOut.length
+      ? `${count(plan.index.files)} media file(s) of the index may be shown and are in the bucket. ${count(plan.leftOut.length)} file(s) of the index were left out (see above), and none of them is in the bucket.`
+      : 'Every media file of the index is in the bucket.');
     return { published: false, plan, refused: [] };
   }
   const refused = mediaRefusals(plan, { maxWrites });
@@ -290,12 +311,28 @@ export async function publishMedia({
     savedAt = now();
   };
 
+  // The manifest does not name these files. The bucket may hold them all the same: look before anything is sent.
+  const there = new Set();
+  const other = [];
+  await runPool(plan.packs.flatMap((pack) => pack.files), async (f) => {
+    const bytes = await store.readBytes(mediaKey(f.k));
+    if (bytes === null) return;
+    if (createHash('sha256').update(bytes).digest('hex') === f.h) there.add(f.k); else other.push(f.k);
+  }, { concurrency });
+  if (other.length) throw new Error(`refused: ${changedNames({ changed: other.length, changedFiles: other.sort(byCodeUnit) })}`);
+  if (there.size) {
+    log(`${count(there.size)} file(s) are in the bucket with the right bytes and were not in its manifest: they are taken into it and not sent again.`);
+    for (const { files } of plan.packs) for (const f of files) if (there.has(f.k)) current[f.k] = { h: f.h, n: f.n };
+    await saveManifest();
+  }
+  const packs = plan.packs.map((pack) => ({ ...pack, files: pack.files.filter((f) => !there.has(f.k)) })).filter((pack) => pack.files.length);
+
   const folder = workDir ?? await mkdtemp(join(tmpdir(), 'museum-media-'));
   let uploaded = 0;
   try {
-    for (const [i, pack] of plan.packs.entries()) {
+    for (const [i, pack] of packs.entries()) {
       const file = join(folder, pack.name);
-      log(`pack ${i + 1} of ${plan.packs.length}: ${pack.name} (${megabytes(pack.bytes)}), ${count(pack.files.length)} files to upload`);
+      log(`pack ${i + 1} of ${packs.length}: ${pack.name} (${megabytes(pack.bytes)}), ${count(pack.files.length)} files to upload`);
       try {
         await download(pack, file);
         const got = await hashOf(file);
@@ -364,6 +401,8 @@ export async function main(argv, { env = process.env, log = console.log, makeSto
     const verdict = result.published ? 'Published.' : result.refused.length ? `A real run would be **refused**: ${result.refused.join('; ')}.` : 'Nothing was written.';
     appendFileSync(env.GITHUB_STEP_SUMMARY, `\n### Media (${target.name})\n\n\`\`\`\n${formatMediaPlan(result.plan, { environmentName: target.name, bucket: target.bucket }).join('\n')}\n\`\`\`\n\n${verdict}\n`);
   }
+  // A plan that says a name has other bytes is a red run: nobody has to read the log to see it.
+  if (options['plan-only'] && result.plan.changed) throw new Error(changedNames(result.plan));
   return result;
 }
 
