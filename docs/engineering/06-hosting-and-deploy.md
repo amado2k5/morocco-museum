@@ -20,9 +20,8 @@ plan, decision D20 in [decisions.md](decisions.md)).
 **Not done yet.**
 
 - No deploy of this museum is recorded in the plan. No agent may start one (section 10).
-- The repository has no `derived/` folder today. Set 3 wrote a media index for the pictures of five coins and
-  took it out again with the coins (decision D63). The media index `derived/media/` comes with Set 7. The tile
-  list `derived/tiles/tiles.json` and the atlas page `/land/atlas/` come with Set 8. The deploy workflows and the smoke
+- The media index `derived/media/` is in the repository (decision D71). The tile list `derived/tiles/tiles.json`
+  and the atlas page `/land/atlas/` come with the atlas (decision D68). The deploy workflows and the smoke
   test with its 4 parts read these files (sections 6 and 8). Until they exist, a deploy stops in an early step,
   before it publishes anything (section 8), and the launch check holds a point for the media index. Tests that need
   them wait with a stated condition (decision D22; section 12).
@@ -478,7 +477,13 @@ announced. The smoke test asks for a closed host. It writes to the production fo
 Worker, so it shares the queue `deploy-production` with the production deploy.
 
 The museum opens with one run of "Deploy production": it deploys `wrangler.production.toml` over the preview, and
-the launch check must pass. Start that run with `announce_all`, because no page was announced before it.
+the launch check must pass. Start that run with `announce_all`, because no page was announced before it; if its smoke
+test fails, the next run needs `announce_all` again. Once the museum is open, the preview is not started again: it
+would close the museum. It is removed after the launch.
+
+A preview needs what every deploy needs: the commit holds the media index and the tile list (so the atlas is merged
+first), the release `media-packs` is public, and "Media" has run for production. A plan-only run goes on past a
+missing file, so a green plan does not prove that a real run will pass: read its warnings.
 
 ### The steps of a deploy
 
@@ -523,11 +528,11 @@ them. Then it builds a sample twice and compares the 2 results. `browser` runs `
 
 | Secret | Used by | For |
 |---|---|---|
-| `CLOUDFLARE_ACCOUNT_ID` | deploy, deploy-uat, media, cloudflare-check | the R2 address; Wrangler |
-| `CLOUDFLARE_API_TOKEN` | deploy, deploy-uat, cloudflare-check | Wrangler: deploy a Worker, set its secrets |
-| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | deploy, deploy-uat, media, cloudflare-check | the S3 API of R2: the publishers |
+| `CLOUDFLARE_ACCOUNT_ID` | deploy, deploy-preview, deploy-uat, media, cloudflare-check | the R2 address; Wrangler |
+| `CLOUDFLARE_API_TOKEN` | deploy, deploy-preview, deploy-uat, cloudflare-check | Wrangler: deploy a Worker, set its secrets |
+| `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | deploy, deploy-preview, deploy-uat, media, cloudflare-check | the S3 API of R2: the publishers |
 | `MOROCCO_INDEXNOW_KEY` | deploy, cloudflare-check | the Worker secret `INDEXNOW_KEY`; the smoke test; IndexNow |
-| `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE` | deploy, deploy-uat, neo4j-sync, neo4j-awake, neo4j-check | the secrets of the graph Worker; the sync and the 2 small tools |
+| `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, `NEO4J_DATABASE` | deploy, deploy-preview, deploy-uat, neo4j-sync, neo4j-awake, neo4j-check | the secrets of the graph Worker; the sync and the 2 small tools |
 
 [`tests/deploy/workflows.test.js`](../../tests/deploy/workflows.test.js) holds the rules: a secret stands only in
 the `env` of 1 step; no secret is an argument of a command; no expression stands inside a script; no script prints

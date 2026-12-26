@@ -203,7 +203,7 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
 });
 
 test('a deploy stops before it publishes when the commit lacks a file that the smoke test reads', () => {
-  for (const file of ['deploy.yml', 'deploy-uat.yml']) {
+  for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
     const steps = stepsOf(WORKFLOWS[file]);
     const at = (name) => steps.findIndex((s) => s.name === name);
     const early = steps[at('Check that the commit holds the files that the smoke test reads')];
@@ -404,6 +404,19 @@ test('deploy-preview.yml is deploy.yml with three differences, and no fourth', (
     'INDEXNOW_KEY: ${{ secrets.MOROCCO_INDEXNOW_KEY }}',
     'run: node tools/deploy/indexnow.mjs --paths "$RUNNER_TEMP/changed-pages.txt"',
   ].sort());
+  // The steps of the preview stand in the order of the production deploy: the list above ignores order, this does not.
+  const names = (file) => stepsOf(WORKFLOWS[file]).map((s) => s.name);
+  assert.deepEqual(names('deploy-preview.yml'), names('deploy.yml')
+    .filter((name) => !["Set the site Worker's secret (the IndexNow key)", 'Tell IndexNow which pages changed'].includes(name))
+    .map((name) => (name === 'Run the launch check' ? 'List what stands between the museum and its launch' : name)));
+  // And each step that both have is the same text, but for the three lines that differ by design.
+  const same = (text) => text.replace('wrangler.preview.toml', 'wrangler.production.toml').replace('--robots noindex', '--robots allow')
+    .replace('production preview (https://morocco.islam.museum, closed to search engines)', 'production (https://morocco.islam.museum)');
+  const strip = (text) => text.split('\n').filter((line) => !line.trim().startsWith('#') && !/INDEXNOW_KEY|ANNOUNCE_ALL|^\s*env:\s*$/.test(line)).join('\n').trim();
+  for (const step of stepsOf(WORKFLOWS['deploy-preview.yml'])) {
+    const twin = stepsOf(WORKFLOWS['deploy.yml']).find((s) => s.name === step.name);
+    if (twin) assert.equal(strip(same(step.text)), strip(twin.text), step.name);
+  }
   assert.deepEqual(missing(preview, production).sort(), [
     'name: Deploy production preview',
     'name: Build, publish and deploy the production preview',
