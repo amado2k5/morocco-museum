@@ -30,6 +30,21 @@ const VENDOR: [string, string][] = [
   ['assets/vendor/leaflet.css', 'node_modules/leaflet/dist/leaflet.css'],
   ['assets/vendor/pmtiles.js', 'node_modules/pmtiles/dist/pmtiles.js'],
 ];
+// The licence of each script travels with it: <name>.LICENSE.txt beside <name>.js. The package of PMTiles has no licence
+// file, so its text is in site/vendor/. The script of PMTiles holds a second program, fflate, whose licence stands below it.
+const VENDOR_LICENCES: [string, string[]][] = [
+  ['assets/vendor/leaflet.LICENSE.txt', ['node_modules/leaflet/LICENSE']],
+  ['assets/vendor/pmtiles.LICENSE.txt', ['site/vendor/pmtiles.LICENSE.txt', 'node_modules/fflate/LICENSE']],
+];
+
+/** The scripts of other makers in a build that have no text of a licence beside them. */
+export function unlicensed(files: Iterable<string>, read: (file: string) => string): string[] {
+  const all = new Set(files);
+  return [...all].filter((f) => /^assets\/vendor\/.*\.m?js$/.test(f)).filter((f) => {
+    const beside = f.replace(/\.m?js$/, '.LICENSE.txt');
+    return !all.has(beside) || !/Redistribution and use in source and binary forms|Permission is hereby granted/.test(read(beside));
+  }).sort();
+}
 /** Removes comments and needless space from CSS. Strings are kept as they are. It renames and reorders nothing. */
 export function squeezeCss(css: string): string {
   const strings: string[] = [];
@@ -74,6 +89,9 @@ export function buildAssets(store: Store, out: Out): void {
     // The source maps are not served, so the lines that name them are taken out.
     if (to.endsWith('.js')) body = Buffer.from(body.toString('utf8').replace(/\n\/\/# sourceMappingURL=\S+\s*$/, '\n'));
     out.write(to, body);
+  }
+  for (const [to, from] of VENDOR_LICENCES) {
+    out.write(to, from.map((f) => readFileSync(join(ROOT, f), 'utf8').trim()).join(`\n\n${'-'.repeat(78)}\n\nThis script also holds fflate, under this licence:\n\n`) + '\n');
   }
   for (const f of walk(join(SITE, 'fonts'))) {
     if (f.endsWith('.woff2')) out.write(`assets/fonts/${f}`, readFileSync(join(SITE, 'fonts', f)));

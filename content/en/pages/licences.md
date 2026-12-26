@@ -38,7 +38,10 @@ The atlas in the hall Land lies on a picture of the land that the museum drew fr
 
 The rivers of the atlas are a layer of their own, from [Natural Earth](https://www.naturalearthdata.com/) at the scale of 1:10 million. Its licence says: "All versions of Natural Earth raster + vector map data found on this website are in the public domain." It asks for no credit and offers this one: Made with Natural Earth. The atlas shows some of the great rivers, not all: the source has the Moulouya, the Oum Er-Rbia, the Sebou and the Sous. It does not have the Draa, the Tensift, the Ziz, the Bou Regreg and the Loukkos. Seen from near, a line can lie some way beside the water.
 
-The atlas is shown with two open programs, Leaflet and PMTiles, which the museum serves itself.
+The atlas is shown with two open programs, which the museum serves itself, each with the text of its licence:
+
+- [Leaflet](https://leafletjs.com/), under the BSD 2-Clause License ([the text](/assets/vendor/leaflet.LICENSE.txt)).
+- [PMTiles](https://github.com/protomaps/PMTiles), under the BSD 3-Clause License ([the text](/assets/vendor/pmtiles.LICENSE.txt)). Its script holds a third program, fflate, under the MIT License; that text is in the same file.
 
 The small map and the atlas draw no boundary line. A map of the museum that draws one names the source and the date of the line beside it.
 
