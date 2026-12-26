@@ -5,7 +5,7 @@ import { isHumanRemains, isHumanRemainsCaption, prophetWords, prophetWordsInHead
 import { closedHolder, closedNamed, holderWhy } from './closed.ts';
 import { tidy } from './jsonl.ts';
 import { country } from './country.ts';
-import { lineLicence, normaliseLicence } from './licence.ts';
+import { addressLicence, lineLicence, normaliseLicence } from './licence.ts';
 import type { Fact, Rec } from './types.ts';
 
 export type Sidecar = {
@@ -198,24 +198,32 @@ export function commonsLicence(s: Sidecar, elsewhere?: string): CommonsLicence {
 export type FromManifest = { line: { license?: string; license_class?: string }; classes: Record<string, { copy: boolean; attribution?: boolean; share_alike?: boolean }> };
 
 /**
- * The sidecar with the licence that stands, or the reason why the file is refused. The file page (the sidecar) and the line of the
- * manifest each say a licence, and they can differ. When one of the two is not open, the file is refused, and the reason holds both. When
- * both are open, the one that asks for more stands: the same licence before the credit, the credit before nothing.
+ * Why the licence of a file does not let the museum copy it, or undefined. Up to three statements speak of one file: the name of the
+ * licence on the file page, the address of the licence there (`license_url`), and the line of the harvest manifest. Every one of them
+ * must be open, and all must name one licence: the same class, and the same version where they give one. When two differ, nobody knows
+ * which one holds, so the file is refused, and the reason lists them all. A file page without an address says nothing by it.
  */
-export function standingLicence(s: Sidecar, m: FromManifest, elsewhere?: string): { side: Sidecar } | { why: string } {
-  const page = commonsLicence(s, elsewhere);
-  const read = lineLicence(m.line, m.classes);
-  // The words of the line are read as those of the page are: with a version, and with the ground of the public domain.
-  const words = m.line.license?.trim() ? commonsLicence({ ...s, license: m.line.license }, elsewhere) : undefined;
-  const line = read.copy && words && !words.copy ? words : { ...read, why: undefined };
-  const refuse = (why?: string) => ({ why: `${why ? `${why}; ` : ''}the file page says "${plain(s.license)}" (${page.cls}) and the manifest line "${plain(m.line.license)}" (${line.cls})` });
-  if (!page.copy) return refuse(page.why);
-  if (!line.copy) return refuse(line.why ?? 'the manifest line is not open');
-  const asks = (cls: string): number => (m.classes[cls]?.share_alike ? 2 : m.classes[cls]?.attribution ? 1 : 0);
-  if (asks(line.cls) <= asks(page.cls)) return { side: s };
-  // A class without words of its own names no licence that the record could give.
-  if (words?.cls !== line.cls) return refuse('the class of the manifest line asks for more than its words and the file page say');
-  return { side: { ...s, license: m.line.license, license_url: undefined } };
+export function licenceWhy(s: Sidecar, m?: FromManifest, elsewhere?: string): string | undefined {
+  type Said = { cls: string; copy: boolean; why?: string; version?: string };
+  const versionOf = (name?: string): string | undefined => normaliseLicence(name).version;
+  const page: Said = { ...commonsLicence(s, elsewhere), version: versionOf(s.license) };
+  const all: [text: string, said: Said][] = [[`the file page says "${plain(s.license)}"`, page]];
+  if (s.license_url && (typeof s.license_url !== 'string' || s.license_url.trim())) {
+    all.push([`its address "${plain(String(s.license_url))}"`, { why: 'the address of the licence is not open, or not one that the museum knows', ...addressLicence(s.license_url) }]);
+  }
+  if (m) {
+    const read = lineLicence(m.line, m.classes);
+    // The words of the line are read as those of the page are: with a version, and with the ground of the public domain.
+    const words = m.line.license?.trim() ? commonsLicence({ ...s, license: m.line.license }, elsewhere) : undefined;
+    all.push([`the manifest line "${plain(m.line.license)}"`, read.copy && words && !words.copy ? words : { why: 'the manifest line is not open', ...read, version: versionOf(m.line.license) }]);
+  }
+  const shut = all.find(([, said]) => !said.copy)?.[1];
+  const versions = new Set(all.flatMap(([, { cls, version }]) => (cls.startsWith('cc-by') && version ? [version] : [])));
+  if (!shut && versions.size < 2 && new Set(all.map(([, { cls }]) => cls)).size === 1) return undefined;
+  const why = shut?.why ?? 'the statements on its licence do not agree';
+  if (all.length === 1) return why;
+  const texts = all.map(([text, { cls }]) => `${text} (${cls})`);
+  return `${why}; ${texts.slice(0, -1).join(', ')} and ${texts.at(-1)}`;
 }
 
 /**
@@ -293,21 +301,19 @@ export function commonsFlags(s: Sidecar): string[] {
  * The media record, or the reason why there is none. `picture` is the size from the probe index and the widths
  * to make; `at` is the month of the harvest; `look` gives the flags after a person looked at the picture (the
  * flags of the words, without those that the look cleared and with those that it added: `MediaReview.apply`). `manifest` is the
- * line of the file: its licence counts beside the one of the file page.
+ * line of the file: its licence counts beside the two statements of the file page (`licenceWhy`).
  */
 export function commonsMediaRecord(
-  file: Sidecar, picture: { base: string; w: number[]; ow: number; oh: number; fmt: string }, at?: string,
+  s: Sidecar, picture: { base: string; w: number[]; ow: number; oh: number; fmt: string }, at?: string,
   look: (flags: string[]) => string[] = (flags) => flags, elsewhere?: string, manifest?: FromManifest,
 ): { rec: Rec } | { why: string } {
-  const id = String(file.pageid ?? '');
+  const id = String(s.pageid ?? '');
   if (!/^\d+$/.test(id)) return { why: 'no page id' };
-  const holder = closedHolder([file, manifest?.line]);
+  const holder = closedHolder([s, manifest?.line]);
   if (holder) return { why: holderWhy(holder) };
-  const stands = manifest ? standingLicence(file, manifest, elsewhere) : { side: file };
-  if ('why' in stands) return stands;
-  const s = stands.side;
+  const shut = licenceWhy(s, manifest, elsewhere);
+  if (shut) return { why: shut };
   const lic = commonsLicence(s, elsewhere);
-  if (!lic.copy) return { why: lic.why! };
   const ai = aiMade(s);
   if (ai) return { why: `made or changed by an AI tool ("${ai}")` };
   if (!s.description_url || !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(s.description_url)) return { why: 'no file page' };

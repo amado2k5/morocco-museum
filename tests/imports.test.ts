@@ -6,7 +6,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync,
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
-import { importsFileProblems, licenceProblems, linkProblems, listProblems, noLineProblems, pathsOf, pictureLineProblems, recordProblems } from '../tools/check/imports.ts';
+import { importsFileProblems, licenceProblems, linkProblems, listProblems, noLineProblems, pathsOf, pictureAddressProblems, pictureLineProblems, recordProblems } from '../tools/check/imports.ts';
 import { closedSites } from '../tools/ingest/lib/closed.ts';
 import { LISTS, mustFile, mustText } from '../tools/ingest/lib/must.ts';
 import { importsFile, linksOf, noManifestFor, planOf, readImports, rowOf, STATE, stateProblems, takenOf, writeImports, type Imports, type Link, type State, type Taken } from '../tools/ingest/lib/imports.ts';
@@ -396,6 +396,16 @@ test('a picture whose manifest line is closed, or stricter than the picture says
   assert.match(says('cc-by', 'No restrictions', 'unknown'), /is no-known-restrictions/);
   assert.match(says('cc-by', 'CC BY-SA 4.0', 'cc-by-sa'), /is cc-by-sa/);
   assert.match(readFileSync(join(ROOT, 'tools/check/imports.ts'), 'utf8'), /\.\.\.pictureLineProblems\(allRecords\(\['media'\]\)/);
+});
+
+test('a picture whose licence address is not open, not known, or of another class than the picture says, is a problem', () => {
+  const says = (lic: string, licence_url?: unknown) => pictureAddressProblems([{ id: 'media/commons-1', lic, x: { licence_url } }]).join();
+  for (const none of [undefined, '']) assert.equal(says('cc-by', none), '');
+  assert.equal(says('cc-by', 'https://creativecommons.org/licenses/by/4.0/'), '');
+  assert.match(says('cc-by', 'https://creativecommons.org/licenses/by-nc/4.0'), /^media\/commons-1 has the class cc-by, and the address of its licence is nc: "https:\/\/creativecommons\.org\/licenses\/by-nc\/4\.0"$/);
+  assert.match(says('pd', 'https://creativecommons.org/licenses/by-sa/4.0'), /is cc-by-sa/);
+  assert.match(says('cc-by', 'https://example.org/terms'), /is unknown/);
+  assert.match(readFileSync(join(ROOT, 'tools/check/imports.ts'), 'utf8'), /\.\.\.pictureAddressProblems\(allRecords\(\['media'\]\)/);
 });
 
 test('both writers make the same list, sorted by path, and refuse a file of another tool', () => {

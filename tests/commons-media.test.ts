@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, localPd, lookedProblems, originOf, plain, unusableWhy, usGroundProblems } from '../tools/ingest/lib/commons-media.ts';
+import { addressLicence } from '../tools/ingest/lib/licence.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { HOLDER_FORMS } from './holder-fixture.ts';
 
@@ -384,7 +385,7 @@ test('a file whose record would name a site that says no gets no record, so the 
 });
 
 const classes = (JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')) as { classes: Record<string, { copy: boolean; attribution?: boolean; share_alike?: boolean }> }).classes;
-const both = (page: string, line: object, more: object = {}, us?: string) => commonsMediaRecord({ ...side, license: page, license_url: 'https://creativecommons.org/x', ...more }, picture, undefined, undefined, us, { line, classes });
+const both = (page: string, line: object, more: object = {}, us?: string) => commonsMediaRecord({ ...side, license: page, ...more }, picture, undefined, undefined, us, { line, classes });
 
 test('the file page and the manifest line each say a licence: when one of them is not open the file is refused with both statements', () => {
   for (const [page, line, of] of [
@@ -400,12 +401,33 @@ test('the file page and the manifest line each say a licence: when one of them i
   assert.match('why' in made ? made.why : 'a record', /closed holder/);
 });
 
-test('two open statements that differ: the stricter one stands on the record, with its own words', () => {
-  const rec = (page: string, line: object) => { const made = both(page, line); assert.ok('rec' in made, JSON.stringify(made)); return made.rec; };
-  const sa = rec('CC BY 4.0', { license: 'CC BY-SA 3.0', license_class: 'cc-by-sa' });
-  assert.deepEqual([sa.lic, sa.credit, sa.facts!.find((f) => f.k === 'licence')!.v, sa.x!.licence_url], ['cc-by-sa', 'Félix Bonfils, CC BY-SA 3.0, via Wikimedia Commons', 'CC BY-SA 3.0', undefined]);
-  assert.equal(rec('CC BY-SA 4.0', { license: 'CC BY 4.0' }).lic, 'cc-by-sa');
-  assert.equal(rec('Public domain', { license: 'CC BY 4.0' }).lic, 'cc-by');
-  assert.deepEqual([rec('CC BY 4.0', { license: 'CC BY 4.0', license_class: 'cc-by' }).lic, rec('CC BY 4.0', { license: 'CC BY 4.0' }).x!.licence_url], ['cc-by', 'https://creativecommons.org/x']);
+const why = (made: ReturnType<typeof both>): string => ('why' in made ? made.why : 'a record');
+const CCA = 'https://creativecommons.org/licenses/';
+
+test('two open statements of different classes are a disagreement: the file is refused with every statement', () => {
+  assert.match(why(both('CC BY 4.0', { license: 'CC BY-SA 3.0', license_class: 'cc-by-sa' })), /do not agree; the file page says "CC BY 4\.0" \(cc-by\) and the manifest line "CC BY-SA 3\.0" \(cc-by-sa\)$/);
+  for (const [page, line] of [['CC BY-SA 4.0', { license: 'CC BY 4.0' }], ['Public domain', { license: 'CC BY 4.0' }], ['CC0', { license: 'Public domain' }], ['CC BY 4.0', { license: 'CC BY 4.0', license_class: 'cc-by-sa' }]] as [string, object][]) assert.match(why(both(page, line)), /do not agree/, page);
+  assert.ok('rec' in both('CC BY 4.0', { license: 'CC BY 4.0', license_class: 'cc-by' }));
   assert.ok('rec' in both('Public domain', { license: 'Public domain', license_class: 'pd' }, { categories: 'PD France' }, 'It was printed before 1931, so it is free in the United States.'));
+});
+
+test('the address of the licence is a statement too: a file is refused when it is not open, not known, or of another class', () => {
+  const of = (page: string, address: string, line?: string) => why(line === undefined ? commonsMediaRecord({ ...side, license: page, license_url: address }, picture) : both(page, { license: line }, { license_url: address }));
+  // With the line of the manifest and without it.
+  for (const line of ['CC BY 4.0', undefined]) {
+    assert.match(of('CC BY 4.0', `${CCA}by-nc/4.0`, line), /the file page says "CC BY 4\.0" \(cc-by\).* its address "https:\/\/creativecommons\.org\/licenses\/by-nc\/4\.0" \(nc\)/);
+    assert.match(of('CC BY 4.0', `${CCA}by-sa/4.0`, line), /do not agree;.*\(cc-by\).*\(cc-by-sa\)/);
+    assert.match(of('CC BY 4.0', 'https://example.org/terms', line), /its address "https:\/\/example\.org\/terms" \(unknown\)/);
+    assert.match(of('CC BY 4.0', `${CCA}by/3.0`, line), /do not agree/, 'another version is another licence');
+    assert.equal(of('CC BY 4.0', `${CCA}by/4.0`, line), 'a record');
+  }
+  assert.match(of('CC BY 4.0', `${CCA}by-nc/4.0`, 'CC BY 4.0'), /says "CC BY 4\.0" \(cc-by\), its address ".*" \(nc\) and the manifest line "CC BY 4\.0" \(cc-by\)$/, 'all three are listed');
+  assert.match(of('Public domain', `${CCA}by-sa/4.0`, 'Public domain'), /do not agree;.*"Public domain" \(pd\).*\(cc-by-sa\)/);
+  assert.match(of('CC BY-SA 3.0', `${CCA}by-sa/3.0`, 'CC BY-SA 4.0'), /do not agree/, 'the version of the line');
+  // No address is no statement: a file in the public domain mostly has none.
+  for (const none of ['', '  ']) assert.equal(of('Public domain', none, 'Public domain'), 'a record');
+  assert.equal(of('Public domain', 'https://creativecommons.org/publicdomain/mark/1.0/deed.en', 'Public domain'), 'a record');
+  const kept = both('CC BY 4.0', { license: 'CC BY 4.0' }, { license_url: `${CCA}by/4.0` });
+  assert.ok('rec' in kept && kept.rec.x!.licence_url === `${CCA}by/4.0`);
+  assert.equal(addressLicence(`${CCA}by/4.0`).cls, 'cc-by');
 });
