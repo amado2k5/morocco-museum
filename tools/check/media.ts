@@ -181,6 +181,7 @@ export const licences: Check = {
     const links = readLinks();
     const flagsOfMedia = new Map(media.map((m) => [m.rec.id, m.rec.flags ?? []]));
     const setsOfMedia = new Map(media.map((m) => [m.rec.id, [m.rec.x?.set, ...(Array.isArray(m.rec.x?.sets) ? m.rec.x.sets : [])].filter((s): s is string => typeof s === 'string')]));
+    const prints = new Map(media.flatMap((m) => (typeof m.rec.x?.sha256 === 'string' ? [[m.rec.id, m.rec.x.sha256] as const] : [])));
     let refused: Refused[] = [];
     let added: Added[] = [];
     const ofRefused: Problem[] = [];
@@ -197,7 +198,7 @@ export const licences: Check = {
     } catch (e) { ofRefused.push({ file: REFUSED_FILE, message: (e as Error).message }); }
     const ofLinks: Problem[] = [...ofRefused, ...linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id), refused, added, {
       sets: (JSON.parse(readFileSync(join(ROOT, 'schema', 'commons-places.json'), 'utf8')) as { sets?: [string, string][] }).sets,
-      setsOf: (id) => setsOfMedia.get(id) ?? [], stands: ownPictures(),
+      setsOf: (id) => setsOfMedia.get(id) ?? [], stands: ownPictures(), fileOf: (id) => prints.get(id),
     })];
     for (const l of links) pictures.push({ file: l.file, line: l.line, id: l.id, img: l.img, flags: linkable.get(l.id) ?? [] });
     const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;

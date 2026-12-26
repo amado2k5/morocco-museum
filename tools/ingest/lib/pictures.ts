@@ -35,8 +35,10 @@ export const LINK_DIR = 'derived/pictures';
 /** One picture of Commons, as the linker sees it. */
 export type Picture = {
   id: string;
-  /** The file names on Commons under which this picture is known, without "File:". */
+  /** The file names on Commons under which this picture is known: the name of today first, then the names that it had. */
   titles: string[];
+  /** The fingerprint of the file (sha256), where the lists of the harvest give one. */
+  sha?: string;
   categories: string[];
   /** The sets of the harvest that hold it: a set may tie its pictures to one record (`sets` in schema/commons-places.json). */
   sets?: string[];
@@ -83,31 +85,78 @@ export type Target = {
  * record that it belongs to. A person read the category or the file page: who, and on which day.
  */
 export type Owner = { cat?: string; file?: string; id: string; read: string; at: string };
-/** A category or a file that several records state. */
-export type Shared = { kind: 'category' | 'file'; name: string; ids: string[] };
-const statement = (kind: Shared['kind'], name: string): string => `${kind} ${commonsName(name)}`;
-const ownerKey = (o: Owner): string => (o.cat !== undefined ? statement('category', o.cat) : statement('file', o.file!));
+/** A category or a file that several records state. `names`: the names that they use for one file, where they are not the same. */
+export type Shared = { kind: 'category' | 'file'; name: string; ids: string[]; names?: string[] };
 
-/** Every category and every file of a picture statement that two records or more state, with the records. A category that names a class of things ties nothing and is left out. */
-export function sharedStatements(targets: readonly Target[]): Map<string, Shared> {
-  const all = new Map<string, Shared>();
+type Named = Pick<Picture, 'id' | 'titles' | 'sha'>;
+/** A file under any of its names: `key` is the same for one file, `name` is its name of today. */
+export type FileNames = (name: string) => { key: string; name: string };
+/**
+ * What a file is. Its fingerprint says it, where the lists give one; else the name to which the lists lead an older name. A name that is
+ * the name of one file today and was the name of another is the file of today. A file that no list knows is its name.
+ */
+export function fileNames(files: readonly Named[]): FileNames {
+  const known = new Map<string, { key: string; name: string }>();
+  const title = new Map<string, string>();
+  const sorted = [...files].sort((a, b) => (a.id < b.id ? -1 : 1));
+  const one = (p: Named) => {
+    const today = commonsName(p.titles[0] ?? p.id), key = p.sha ? `sha256 ${p.sha}` : `name ${today}`;
+    if (!title.has(key)) title.set(key, today);
+    return { key, name: title.get(key)! };
+  };
+  for (const now of [true, false]) for (const p of sorted) for (const t of now ? p.titles.slice(0, 1) : p.titles.slice(1)) if (!known.has(commonsName(t))) known.set(commonsName(t), one(p));
+  return (name) => known.get(commonsName(name)) ?? { key: `name ${commonsName(name)}`, name: commonsName(name) };
+}
+const statement = (kind: Shared['kind'], name: string, of: FileNames): string => (kind === 'file' ? `file ${of(name).key}` : `category ${commonsName(name)}`);
+const ownerKey = (o: Owner, of: FileNames): string => (o.cat !== undefined ? statement('category', o.cat, of) : statement('file', o.file!, of));
+
+/** Files with the same bytes are one picture, with all their names, categories and sets, and with the strictest flags. It has the id that a person used (`asked`), else the lowest. */
+function onePerFile(pictures: readonly Picture[], asked: ReadonlySet<string>): { pictures: Picture[]; idOf: (id: string) => string } {
+  const groups = new Map<string, Picture[]>();
+  for (const p of [...pictures].sort((a, b) => (a.id < b.id ? -1 : 1))) { const key = p.sha ?? p.id, g = groups.get(key); if (g) g.push(p); else groups.set(key, [p]); }
+  const ids = new Map<string, string>();
+  const all = (g: Picture[], f: (p: Picture) => string[] | undefined): string[] => [...new Set(g.flatMap((p) => f(p) ?? []))];
+  const out = [...groups.values()].map((g) => {
+    const first = g.find((p) => asked.has(p.id)) ?? g[0]!;
+    if (g.length === 1) return first;
+    for (const p of g) ids.set(p.id, first.id);
+    const order = [first, ...g.filter((p) => p !== first)];
+    return { ...first, titles: all(order, (p) => p.titles), categories: all(order, (p) => p.categories), sets: all(order, (p) => p.sets), flags: all(order, (p) => p.flags) };
+  });
+  return { pictures: out, idOf: (id) => ids.get(id) ?? id };
+}
+
+/**
+ * Every category and every file of a picture statement that two records or more state, with the records. `files` are the files that the
+ * lists know: with them a file is one file under its old and its new name. A category that names a class of things ties nothing and is left out.
+ */
+export function sharedStatements(targets: readonly Target[], files: readonly Named[] = []): Map<string, Shared> {
+  const of = fileNames(files);
+  const all = new Map<string, Shared & { said: Set<string> }>();
   for (const t of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     if (!LINK_CLASSES.includes(t.cls) || HAND_ONLY.includes(t.cls)) continue;
     const said: [Shared['kind'], string][] = t.p18.map((f) => ['file', commonsName(f)]);
     if (t.commonscat !== undefined && !WIDE.test(commonsName(t.commonscat))) said.push(['category', commonsName(t.commonscat)]);
     for (const [kind, name] of said) {
-      const key = statement(kind, name), row = all.get(key) ?? { kind, name, ids: [] };
+      const key = statement(kind, name, of), row = all.get(key) ?? { kind, name: kind === 'file' ? of(name).name : name, ids: [], said: new Set<string>() };
       if (!row.ids.includes(t.id)) row.ids.push(t.id);
+      row.said.add(name);
       all.set(key, row);
     }
   }
-  return new Map([...all].filter(([, s]) => s.ids.length > 1).sort(([a], [b]) => (a < b ? -1 : 1)));
+  const order = (s: Shared): string => `${s.kind} ${s.name}`;
+  return new Map([...all].filter(([, s]) => s.ids.length > 1).sort(([, a], [, b]) => (order(a) < order(b) ? -1 : 1))
+    .map(([key, { said, ...s }]) => [key, said.size > 1 ? { ...s, names: [...said].sort() } : s]));
 }
 
-/** The rows of `owners` that settle nothing: the statement is not shared, or the record does not state it. */
-export function ownerProblems(owners: readonly Owner[], shared: ReadonlyMap<string, Shared>): string[] {
+/** The rows of `owners` that settle nothing: the statement is not shared, or the record does not state it, or two rows name one file. `files`: as for `sharedStatements`. */
+export function ownerProblems(owners: readonly Owner[], shared: ReadonlyMap<string, Shared>, files: readonly Named[] = []): string[] {
+  const of = fileNames(files), seen = new Map<string, Owner>();
   return owners.flatMap((o) => {
-    const s = shared.get(ownerKey(o)), what = o.cat !== undefined ? `the category "${o.cat}"` : `the file "${o.file}"`;
+    const key = ownerKey(o, of), before = seen.get(key);
+    seen.set(key, o);
+    if (before) return [`"owners": "${before.file ?? before.cat}" and "${o.file ?? o.cat}" are one file under two names, or one category; one row is enough`];
+    const s = shared.get(key), what = o.cat !== undefined ? `the category "${o.cat}"` : `the file "${o.file}"`;
     return !s ? [`"owners": ${what} is not shared by two records; take the row out`] : s.ids.includes(o.id) ? [] : [`"owners": ${what} is given to ${o.id}, which does not state it; it is stated by ${s.ids.join(', ')}`];
   });
 }
@@ -405,6 +454,8 @@ export type LinkOptions = {
   sets?: [string, string][];
   /** The one record of a category or a file that several records state. */
   owners?: Owner[];
+  /** Every file that the lists know, with its names, also one that may not be shown: a statement can name it. Without it, the pictures. */
+  files?: readonly Pick<Picture, 'id' | 'titles' | 'sha'>[];
   /** The record on which a picture already stands by the record's own list (`img` in data/). */
   stands?: ReadonlyMap<string, string>;
   /** At most so many pictures for a record, and never more than MAX_PICTURES. */
@@ -516,7 +567,8 @@ function oneLeadEach(found: Found[], bump: (k: string) => void, left: { id: stri
  * (`inOrder`); a map or a plan that is the image statement stands behind the views too. At most MAX_PICTURES. A second
  * copy of a picture of the same record is left out.
  *
- * One file, one record (order 11, rule 3). A category or a file that two records or more state ties none of them, until a row of `owners` names
+ * One file, one record (order 11, rule 3). A file is known by its fingerprint, and without one by the names that the lists give it
+ * (`fileNames`): a renamed file is one file, and so are two uploads of the same bytes. A category or a file that two records or more state ties none of them, until a row of `owners` names
  * the one that it belongs to. Where several records have a tie to one picture, the picture goes to the record that a person gave it to or chose it
  * for, then to the one whose image statement it is. Of the others each record first gets one picture to lead its page, if there is one
  * (`oneLeadEach`), and what is left goes to the most important record. Every other tie is refused, with the record that has the picture.
@@ -532,13 +584,16 @@ function oneLeadEach(found: Found[], bump: (k: string) => void, left: { id: stri
  * A picture flagged `human-remains` is never the lead picture: it comes after every other picture, and a record
  * that would have only such pictures gets none. The page shows it behind the notice, like every such picture.
  */
-export function linkPictures(pictures: Picture[], targets: Target[], refused: Refused[] = [], leads: Lead[] = [], plates: Plate[] = [], added: Added[] = [], media: Picture[] = [], o: LinkOptions = {}): LinkResult {
+export function linkPictures(all: Picture[], targets: Target[], refused: Refused[] = [], leads: Lead[] = [], plates: Plate[] = [], added: Added[] = [], media: Picture[] = [], o: LinkOptions = {}): LinkResult {
+  const fileOf = fileNames(o.files ?? all);
+  const { pictures, idOf } = onePerFile(all, new Set([...added, ...leads].map((x) => x.img)));
   const stats: Record<string, number> = {};
   const bump = (k: string, n = 1) => { stats[k] = (stats[k] ?? 0) + n; };
   const left: { id: string; why: string }[] = [];
   const no: LinkResult['refused'] = [];
-  const shared = sharedStatements(targets);
-  const ownerOf = new Map((o.owners ?? []).map((x) => [ownerKey(x), x.id]));
+  const shared = sharedStatements(targets, o.files ?? all);
+  const ownerOf = new Map((o.owners ?? []).map((x) => [ownerKey(x, fileOf), x.id]));
+  const stands = new Map([...(o.stands ?? [])].map(([img, id]) => [idOf(img), id]));
   const setOf = new Map<string, Set<string>>();
   for (const [set, id] of o.sets ?? []) setOf.set(id, (setOf.get(id) ?? new Set()).add(set));
   const most = Math.min(MAX_PICTURES, o.most ?? MAX_PICTURES);
@@ -554,7 +609,8 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
 
   const byId = new Map<string, Picture>();
   for (const p of [...media, ...plates.map((x) => ({ ...x, titles: [x.title] }))]) if (!isHidden(p)) byId.set(p.id, p);
-  const byTitle = new Map<string, Picture>();
+  /** The pictures by what their file is (`fileNames`), so by any name that a statement may use. */
+  const byFile = new Map<string, Picture>();
   const byCat = new Map<string, Picture[]>();
   const bySet = new Map<string, Picture[]>();
   for (const p of [...pictures].sort((a, b) => (a.id < b.id ? -1 : 1))) {
@@ -569,16 +625,16 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
       continue;
     }
     byId.set(p.id, p);
-    for (const x of titles) if (!byTitle.has(x)) byTitle.set(x, p);
+    if (titles[0] !== undefined && !byFile.has(fileOf(titles[0]).key)) byFile.set(fileOf(titles[0]).key, p);
     for (const c of new Set(cats)) { const list = byCat.get(c); if (list) list.push(p); else byCat.set(c, [p]); }
     for (const s of new Set(p.sets ?? [])) { const list = bySet.get(s); if (list) list.push(p); else bySet.set(s, [p]); }
   }
 
-  const not = new Set(refused.filter((r) => r.img).map((r) => `${r.id} ${r.img}`));
-  const notCat = new Map(refused.filter((r) => r.cat).map((r) => [`${r.id} ${commonsName(r.cat!)}`, new Set(r.but ?? [])]));
-  const chosen = new Map(leads.map((l) => [l.id, l.img]));
+  const not = new Set(refused.filter((r) => r.img).map((r) => `${r.id} ${idOf(r.img!)}`));
+  const notCat = new Map(refused.filter((r) => r.cat).map((r) => [`${r.id} ${commonsName(r.cat!)}`, new Set((r.but ?? []).map(idOf))]));
+  const chosen = new Map(leads.map((l) => [l.id, idOf(l.img)]));
   const given = new Map<string, string[]>();
-  for (const a of added) given.set(a.id, [...(given.get(a.id) ?? []), a.img]);
+  for (const a of added) given.set(a.id, [...new Set([...(given.get(a.id) ?? []), idOf(a.img)])]);
   const found: Found[] = [];
   for (const x of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     if (!LINK_CLASSES.includes(x.cls)) continue;
@@ -587,20 +643,20 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
     if (handOnly && !given.has(x.id)) continue;
     // A category or a file that several records state is no tie, until a person says whose it is.
     const lost = (kind: Shared['kind'], name: string, matched: Picture[]): boolean => {
-      const s = shared.get(statement(kind, name)), of = ownerOf.get(statement(kind, name));
+      const s = shared.get(statement(kind, name, fileOf)), of = ownerOf.get(statement(kind, name, fileOf));
       if (!s || of === x.id) return false;
       const why = of ? `the ${kind} "${s.name}" belongs to ${of} (schema/commons-places.json)` : `the ${kind} "${s.name}" is shared by ${s.ids.length} records: ${s.ids.join(', ')}`;
       for (const p of matched) no.push({ id: x.id, img: p.id, why });
       return true;
     };
-    const named = (f: string): Picture[] => { const p = byTitle.get(commonsName(f)); return p ? [p] : []; };
+    const named = (f: string): Picture[] => { const p = byFile.get(fileOf(f).key); return p ? [p] : []; };
     const t: Target = handOnly ? { ...x, p18: [], commonscat: undefined } : {
       ...x, p18: x.p18.filter((f) => !lost('file', f, named(f))),
       commonscat: x.commonscat !== undefined && lost('category', x.commonscat, BY_NAME_ONLY.includes(x.cls) ? [] : byCat.get(commonsName(x.commonscat)) ?? []) ? undefined : x.commonscat,
     };
     // A link that a person looked at and refused is not made again.
     const allowed = (p: Picture): boolean => {
-      const at = o.stands?.get(p.id);
+      const at = stands.get(p.id);
       if (at !== undefined && at !== t.id) { no.push({ id: t.id, img: p.id, why: onOther(at) }); return false; }
       if (!not.has(`${t.id} ${p.id}`)) return true;
       bump('link refused after a look');
@@ -623,7 +679,7 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
     given.delete(t.id);
     const first: Picture[] = [];
     for (const f of t.p18) {
-      const p = byTitle.get(commonsName(f));
+      const p = byFile.get(fileOf(f).key);
       if (p && !first.includes(p) && !hand.includes(p) && fits(p)) first.push(p);
     }
     const wide = !BY_NAME_ONLY.includes(t.cls) && t.commonscat !== undefined && WIDE.test(commonsName(t.commonscat));
@@ -785,18 +841,19 @@ export function readLinks(dir = join(ROOT, LINK_DIR), name = LINK_DIR): LinkLine
 /**
  * The problems of the link files themselves. Pure. `flagsOf` gives the flags of a record of a link class, or
  * undefined when no such record exists; `picture` gives the flags of a media record, or undefined. `stands` gives the record that
- * names a picture of Commons in its own list, `setsOf` the sets of the harvest that hold a picture.
+ * names a picture of Commons in its own list, `setsOf` the sets of the harvest that hold a picture, `fileOf` the fingerprint of its file.
  */
 export function linkProblems(
   links: LinkLine[], flagsOf: (id: string) => string[] | undefined, picture: (id: string) => string[] | undefined,
-  refused: Refused[] = [], added: Added[] = [], o: { sets?: [string, string][]; setsOf?: (id: string) => string[]; stands?: ReadonlyMap<string, string> } = {},
+  refused: Refused[] = [], added: Added[] = [], o: { sets?: [string, string][]; setsOf?: (id: string) => string[]; stands?: ReadonlyMap<string, string>; fileOf?: (id: string) => string | undefined } = {},
 ): { file: string; line: number; message: string }[] {
   const out: { file: string; line: number; message: string }[] = [];
   const not = new Set(refused.filter((r) => r.img).map((r) => `${r.id} ${r.img}`));
   const notCat = new Map(refused.filter((r) => r.cat).map((r) => [r.id, { cat: r.cat!, but: r.but ?? [] }]));
   const hand = new Set(added.map((a) => `${a.id} ${a.img}`));
   const setsOf = (id: string): string[] => (o.sets ?? []).filter(([, of]) => of === id).map(([set]) => set);
-  const on = new Map(o.stands ?? []);
+  const file = (m: string): string => o.fileOf?.(m) ?? m;
+  const on = new Map([...(o.stands ?? [])].map(([m, id]) => [file(m), id]));
   const seen = new Set<string>();
   let prev = '';
   let prevFile = '';
@@ -819,7 +876,7 @@ export function linkProblems(
     if (l.by.includes('set') && !setsOf(l.id).length) bad('has a picture by its set of the harvest, and no row of "sets" in schema/commons-places.json names the record');
     if (HAND_ONLY.includes(cls) && l.by.some((b) => b !== 'hand')) bad(`a record of the class ${cls} gets a picture from the linker only by hand`);
     else l.img.forEach((m, i) => { if (l.by[i] === 'set' && !setsOf(l.id).some((s) => o.setsOf?.(m).includes(s))) bad(`${m} is given by a set of the harvest, and it is in no set that names the record`); });
-    for (const m of new Set(l.img)) { if ((on.get(m) ?? l.id) !== l.id) bad(`${m} stands on ${on.get(m)} too; one file stands on one record`); else on.set(m, l.id); }
+    for (const m of new Set(l.img)) { const at = on.get(file(m)) ?? l.id; if (at !== l.id) bad(`${m} stands on ${at} too; one file stands on one record`); else on.set(file(m), l.id); }
     l.img.forEach((m, i) => { if (l.by[i] === 'hand' && !hand.has(`${l.id} ${m}`)) bad(`${m} is given by hand and does not stand under "add" (${REFUSED_FILE})`); });
     const away = notCat.get(l.id);
     if (away && l.img.some((m, i) => l.by[i] === 'category' && !away.but.includes(m))) bad(`the category "${away.cat}" was refused after a look (${REFUSED_FILE})`);
