@@ -12,13 +12,15 @@
 //
 // Output: $MUSEUM_WORK/wd/compact.jsonl, $MUSEUM_WORK/wd/types.json (type → count), $MUSEUM_WORK/wd/refs.json
 // (every entity id that a kept claim points to and that is not in the dump, with a count), and
-// $MUSEUM_WORK/wd/compact.meta.json (the qualifiers that this run kept: the next step reads it and stops when the
+// $MUSEUM_WORK/wd/blocked.json (ids only: the entities that the hard block dropped, and those that a statement ties to
+// one of them; no tool makes a record or a row of them), and $MUSEUM_WORK/wd/compact.meta.json (the qualifiers and the properties that this run kept: the next step reads it and stops when the
 // file was made by an older form of this tool).
 import { createWriteStream, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { readJsonl } from './lib/jsonl.ts';
 import { RAW, WORK } from './lib/paths.ts';
+import { blockedTies, wordsOfEntity } from './lib/blocked-ties.ts';
 import { labelsOf, moreEntities } from './lib/wd.ts';
 
 // Properties kept. The comment gives the Wikidata label.
@@ -30,6 +32,7 @@ const WANT = new Set([
   'P571', 'P576', 'P580', 'P582', 'P585', 'P575', 'P1249', 'P2031', 'P2032', 'P1317', 'P2348', 'P2596', // time
   'P361', 'P527', 'P138', 'P1705', 'P1559', 'P1448', 'P1476', 'P2561', 'P1813', 'P7383', // part of, names
   'P214', 'P646', 'P1566', 'P1584', 'P402', 'P227', 'P244', 'P345', 'P757', // identifiers
+  'P1120', 'P945', 'P241', 'P1416', // number of deaths, allegiance, military branch, affiliation
   'P2044', 'P1082', 'P36', 'P1376', 'P150', 'P1435', 'P2046', 'P2048', 'P2043', 'P2049', // geography figures
   'P84', 'P170', 'P112', 'P88', 'P127', 'P195', 'P217', 'P189', 'P180', 'P149', 'P186', 'P608', // monuments, objects
   'P50', 'P57', 'P58', 'P161', 'P162', 'P86', 'P577', 'P136', 'P364', 'P407', 'P495', 'P921', 'P179', // works
@@ -93,6 +96,7 @@ const parts = [...dirs.flatMap((dir) => readdirSync(dir).filter((f) => /^part-\d
 const types = new Map<string, number>();
 const refs = new Map<string, number>();
 const have = new Set<string>();
+const ties = blockedTies();
 let n = 0;
 let blocked = 0;
 
@@ -109,7 +113,9 @@ for (const part of parts) {
     const l: Record<string, string> = {};
     for (const lang of LANGS) { const t = clean(e.labels?.[lang]?.value as string | undefined); if (t) l[lang] = t; }
     // The hard block: an entity that names a listed organisation is not carried into the museum at all.
-    if (findBlocked([en, ar, den, dar, ...aen, ...aar].filter(Boolean).join(' \n ')).length) { blocked++; continue; }
+    if (findBlocked([en, ar, den, dar, ...aen, ...aar].filter(Boolean).join(' \n ')).length) { blocked++; ties.drop(e); continue; }
+    // Its words in every other language are read too: such an entity stays in the copy, and no list and no record names it.
+    ties.read(e, findBlocked(wordsOfEntity(e)).length > 0);
     have.add(e.id);
     const c: Record<string, unknown[]> = {};
     for (const [p, claims] of Object.entries<any[]>(e.claims ?? {})) {
@@ -173,9 +179,11 @@ for (const rec of readJsonl<any>(join(WORK, 'wd', 'compact.jsonl'))) {
     }
   }
 }
+const { dropped, tied } = ties.done();
+writeFileSync(join(WORK, 'wd', 'blocked.json'), JSON.stringify({ dropped, tied }) + '\n');
 const sorted = (m: Map<string, number>) => Object.fromEntries([...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)));
 writeFileSync(join(WORK, 'wd', 'types.json'), JSON.stringify(sorted(types)));
 writeFileSync(join(WORK, 'wd', 'refs.json'), JSON.stringify(sorted(refs)));
-writeFileSync(join(WORK, 'wd', 'compact.meta.json'), JSON.stringify({ quals: [...QUAL].sort(), entities: n }) + '\n');
-console.log(`entities kept ${n}; dropped by the hard block ${blocked}; distinct types ${types.size}; ` +
+writeFileSync(join(WORK, 'wd', 'compact.meta.json'), JSON.stringify({ quals: [...QUAL].sort(), props: [...WANT].sort(), entities: n }) + '\n');
+console.log(`entities kept ${n}; dropped by the hard block ${blocked}, tied to such an entity ${tied.length}; distinct types ${types.size}; ` +
   `referenced ids outside the dump ${refs.size}`);

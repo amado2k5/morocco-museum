@@ -14,9 +14,9 @@ import { recordKeys } from '../check/gaps.ts';
 import { residueOf } from '../check/residue.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { gapsFile } from './lib/gaps.ts';
-import { gapsText, itemsOf, LISTS, mustText, openItems, OWN_REASONS, verdictOf, type Item, type Must } from './lib/must.ts';
+import { gapsText, itemsOf, LISTS, mustFile, mustText, openItems, OWN_REASONS, verdictOf, type Item, type Must } from './lib/must.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
-import { classify, wdEntities, type WdEntity } from './lib/wd.ts';
+import { blockedIds, classify, wdEntities, type WdEntity } from './lib/wd.ts';
 
 const MARK = 'residue-ok: the name stands in the harvested list, and this row leaves it out';
 const COPIES = join(WORK, 'must');
@@ -38,16 +38,21 @@ const recordOf = (q: string): string | undefined => keys.byWikidata.get(q) ?? ke
 const entities = new Map<string, WdEntity>();
 for (const e of wdEntities()) if (items.has(e.q)) entities.set(e.q, e);
 
+const blocked = blockedIds();
 const due: Must['due'] = [], left: string[][] = [];
 const counts: Record<string, number> = {};
 const bump = (k: string) => { counts[k] = (counts[k] ?? 0) + 1; };
 const gaps = gapsFile();
-const byHand = gaps.left.filter((r) => !OWN_REASONS.includes(r[2]!));
+// A person who is tied to an organisation of the hard block, or whom a reader left out: counted, and named nowhere, also not in a row by hand.
+const before = [...mustFile().due, ...gaps.left].filter((r) => blocked.has(r[0]!)).length;
+if (before) console.log(`rows that the hard block takes out of schema/must.json and schema/gaps.json: ${before}`);
+const byHand = gaps.left.filter((r) => !OWN_REASONS.includes(r[2]!) && !blocked.has(r[0]!));
 const handled = new Set([...gaps.subjects, ...byHand].map((r) => r[0]!));
 for (const x of items.values()) {
   const e = entities.get(x.id);
   // The words of the entity pass the content-safety patterns first. A hit is counted and named nowhere.
   if (findBlocked([x.en, e?.en, e?.den, ...(e?.aen ?? []), e?.ar, ...(e?.aar ?? [])].filter(Boolean).join(' \n ')).length) { bump('left out: content safety'); continue; }
+  if (blocked.has(x.id)) { bump('left out: the hard block (tied to a listed organisation, or left out by a reader)'); continue; }
   if (handled.has(x.id)) { bump('has a line by hand in schema/gaps.json'); continue; }
   const name = e?.en ?? x.en ?? e?.ar ?? x.id;
   const v = recordOf(x.id) ? { due: 'record' } : verdictOf(e, x.list, recordOf, e ? classify(e) : null);
