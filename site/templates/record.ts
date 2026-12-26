@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Fact } from '../../tools/ingest/lib/types.ts';
-import { careNotice, hasCare } from '../lib/care.ts';
+import { careNotice } from '../lib/care.ts';
+import { underCaution } from '../../tools/media/lib/published.ts';
 import { CLASS_INDEX, OWN_PAGES } from '../lib/class-index.ts';
 import { officeWords } from '../lib/calendar.ts';
 import { bounded, date, hijriYears, isBound } from '../lib/dates.ts';
@@ -201,7 +202,7 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
   const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
   // The class of an official document says in its own note what the museum does; the other notes are for the makers.
-  if (rights) row(t('rec.rights'), document && rights.note ? `${rights.label}. ${rights.note}` : t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
+  if (rights) row(t('rec.rights'), document && rights.note ? `${rights.label}. ${rights.note}` : t(rights.copy ? 'rec.rights.open' : rights.data ? 'rec.rights.data' : 'rec.rights.closed', rights.label));
   // The offices that the record gives with a date, each with the source of the statement. The connections below
   // name the same offices without their years.
   const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
@@ -546,8 +547,8 @@ ${sourcesSection(store, r, notes)}
 </article>`;
 
   const leadMedia = pictures[0] ? store.byId.get(pictures[0]) : undefined;
-  // A flagged picture gives no preview card, and neither does a page with the care notice.
-  const image = leadMedia?.file && !leadMedia.flags?.length && !hasCare(r)
+  // A flagged picture gives no preview card, and neither does a page under a caution (painful history, a contested matter).
+  const image = leadMedia?.file && !leadMedia.flags?.length && !underCaution(r)
     ? `/media/${leadMedia.file.base}-${leadMedia.file.w.find((w) => w >= 960) ?? leadMedia.file.w[leadMedia.file.w.length - 1]}.${leadMedia.file.fmt}` : undefined;
   const name = fullName(store, r);
   // A search engine shows this line under the title. An object says where it was found and who keeps it.

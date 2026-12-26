@@ -116,6 +116,12 @@ jobs:
             node tools/check/launch.ts --list
           } >> "$GITHUB_STEP_SUMMARY"
 
+      # islam.museum cleans the same buckets. Its script must spare the folder of this museum, or the files would be deleted
+      # some weeks later. When its list cannot be read, the run stops. It needs no secret.
+      - name: Check that the cleanup of islam.museum spares the folder of the museum
+        continue-on-error: ${{ inputs.plan_only }}
+        run: node tools/deploy/protected-folder.mjs
+
       # Pages name media by address. A page must not go live before its pictures are in the bucket.
       # In a plan-only run a missing file is reported and the plan is still printed. The check is never left out:
       # a commit without the index of the media stops in the step "Check that the commit holds the files that the
@@ -137,6 +143,24 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: node tools/deploy/publish-tiles.mjs --environment production --require-complete
 
+      # A picture that was taken off the pages stays in the bucket, and its old address still answers. This step names such
+      # files in the run summary; a person deletes them. It reads and changes nothing.
+      - name: List the media that no page names any more
+        continue-on-error: ${{ inputs.plan_only }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node tools/deploy/hidden-media.mjs --environment production --dist dist --min-pages 4000
+
+      # Both Workers are bundled here, before anything is published: a mistake in one of them stops the run while the host
+      # still shows the old version. A dry run holds no secret and asks Cloudflare nothing.
+      - name: Bundle both Workers without a deploy
+        run: |
+          set -euo pipefail
+          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle-graph" --config workers/graph/wrangler.production.toml
+          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle-site" --config workers/site/wrangler.preview.toml
+
       - name: Publish the changed files to R2 (or print the plan)
         id: publish
         env:
@@ -145,27 +169,23 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           PLAN_ONLY: ${{ inputs.plan_only }}
           MAX_WRITES: ${{ inputs.max_writes }}
+          # The fewest pages of a whole build. The build writes its count to dist/_meta/build.json (`pages`). It rises with the museum.
+          MIN_PAGES: "4000"
           ALLOW_DELETES: ${{ inputs.allow_deletes }}
         run: |
           set -euo pipefail
           args=(--environment production --dist dist --max-writes "$MAX_WRITES")
+          args+=(--min-pages "$MIN_PAGES")
           args+=(--commit "$GITHUB_SHA" --time "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --run "$GITHUB_RUN_ID")
           args+=(--changed-out "$RUNNER_TEMP/changed-pages.txt")
           if [ "$PLAN_ONLY" = "true" ]; then args+=(--plan-only); fi
           if [ "$ALLOW_DELETES" = "true" ]; then args+=(--allow-deletes); fi
           node tools/deploy/publish.mjs "${args[@]}"
 
-      # The graph Worker comes before the site Worker, which binds it by name: a binding to a Worker that
-      # does not exist makes the deploy of the site Worker fail. It has no address of its own.
-      - name: Deploy the graph Worker
-        if: ${{ !inputs.plan_only }}
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: npx wrangler deploy --config workers/graph/wrangler.production.toml
-
       # The four values go to Wrangler as JSON on standard input: never on a command line, never in a file.
       # The state of the database does not matter here: a deploy passes while it is empty or paused.
+      # They are set before the deploy, so that no new version of the Worker runs without them. For a Worker that does not
+      # exist yet, Wrangler first makes an empty one: outside a terminal it answers its own question with yes.
       - name: Set the graph Worker's secrets (the Neo4j connection)
         if: ${{ !inputs.plan_only }}
         env:
@@ -182,6 +202,15 @@ jobs:
           done
           node -e 'process.stdout.write(JSON.stringify({ NEO4J_URI: process.env.NEO4J_URI, NEO4J_USERNAME: process.env.NEO4J_USERNAME, NEO4J_PASSWORD: process.env.NEO4J_PASSWORD, NEO4J_DATABASE: process.env.NEO4J_DATABASE }))' \
             | npx wrangler secret bulk --config workers/graph/wrangler.production.toml
+
+      # The graph Worker comes before the site Worker, which binds it by name: a binding to a Worker that
+      # does not exist makes the deploy of the site Worker fail. It has no address of its own.
+      - name: Deploy the graph Worker
+        if: ${{ !inputs.plan_only }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler deploy --config workers/graph/wrangler.production.toml
 
       # The Custom Domain is in the configuration, so the first deploy creates the DNS record and
       # the certificate of morocco.islam.museum. The preview configuration is the production one with

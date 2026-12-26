@@ -101,7 +101,9 @@ function samplePages(): string[] {
     '/period/first-people/', '/period/almohads/', '/period/morocco-today/', '/land/rif/', '/land/sahara-oued-noun-to-oued-eddahab/', '/door/medina/', '/at/fez-meknes-sais/marinids/',
     // The search page with results that the script wrote, a query that finds nothing, and the search for places
     // only, as the form "Find your town" of the home page sends it.
-    '/search/?q=almohads', '/search/?q=zzzz+qqqq', '/search/?q=rif&in=place',
+    '/search/#q=almohads', '/search/#q=zzzz+qqqq', '/search/#q=rif&in=place',
+    // An old link: the page moves the words behind the "#" and searches.
+    '/search/?q=almohads',
     // The Connections explorer: the first view, and a question. The server of this check has no graph service, so
     // the second page is measured as a visitor sees it when the service is away.
     '/connections/', '/connections/?id=period/almohads',
@@ -221,7 +223,7 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
   }
   // A page that a script fills is measured when the script has finished. A script that does not finish is a finding.
   if (js) {
-    const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/connections/') ? '#cx[data-ready]' : url.startsWith(ATLAS) ? '#atlas[data-ready]' : '';
+    const filled = url.startsWith('/search/#') ? '#results li, #results .find-note' : url.startsWith('/connections/') ? '#cx[data-ready]' : url.startsWith(ATLAS) ? '#atlas[data-ready]' : '';
     if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => add('script', `the script of the page did not finish in 60 s (no ${filled})`));
   }
   // A show fits its text 200 ms after a change of size (site/scripts/show.js); a measure before that sees the old text.

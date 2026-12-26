@@ -7,7 +7,7 @@
 // --require-complete, which writes nothing. The tests use an S3 held in memory.
 //
 //   node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list derived/tiles/tiles.json]
-//        [--plan-only] [--require-complete] [--commit <sha>] [--time <ISO time>]
+//        [--plan-only] [--require-complete] [--max-writes 20000] [--commit <sha>] [--time <ISO time>]
 //   Environment variables: CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
 //
 // What it does, in order: reads the list and, from the bucket, morocco/_meta/tiles-manifest.json (one read); finds the
@@ -25,14 +25,14 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { META_PREFIX, TILES_PREFIX, contentType } from '../../workers/site/src/route.js';
-import { isMain, parseArgs } from './lib/args.mjs';
+import { isMain, parseArgs, wholeNumber } from './lib/args.mjs';
 import { environment } from './lib/environments.mjs';
 import { assertKey } from './lib/guard.mjs';
 import { createS3, r2Endpoint } from './lib/s3.mjs';
 import { classAOf, createStore } from './lib/store.mjs';
 import { byCodeUnit } from './manifest.mjs';
 import { hashOf, releaseDownloader } from './publish-media.mjs';
-import { CLASS_A_DOLLARS_PER_MILLION } from './publish.mjs';
+import { CLASS_A_DOLLARS_PER_MILLION, DEFAULT_MAX_WRITES } from './publish.mjs';
 
 export const TILES_MANIFEST_KEY = `${META_PREFIX}tiles-manifest.json`;
 /** Where the list is, unless --list says otherwise. */
@@ -101,8 +101,13 @@ export function formatTilePlan(plan, { environmentName, bucket } = {}) {
   return lines;
 }
 
-/** One sentence for each archive that has other bytes under a name that the bucket has already. */
-export function tileRefusals({ changed }) {
+/** The guards, one sentence each: other bytes under a name that the bucket has already, and more writes than the limit. */
+export function tileRefusals({ changed, classA = 0 }, { maxWrites = DEFAULT_MAX_WRITES } = {}) {
+  const out = changedArchives(changed);
+  if (classA > maxWrites) out.push(`this upload needs ${classA} Class A operations, more than max_writes (${maxWrites}): if that number is expected, start again with max_writes of at least ${classA}`);
+  return out;
+}
+function changedArchives(changed) {
   return changed.map((a) => `${a.name} is in the bucket with other bytes: browsers keep the old parts for a year, so give the new archive a new name in ${TILES_LIST} and in site/templates/atlas.ts`);
 }
 
@@ -111,7 +116,7 @@ export function tileRefusals({ changed }) {
  * refused }. With `requireComplete`, nothing is written and the run fails when an archive is not in the bucket.
  */
 export async function publishTiles({
-  store, archives, download, environmentName = 'uat', planOnly = false, requireComplete = false, commit = null,
+  store, archives, download, environmentName = 'uat', planOnly = false, requireComplete = false, maxWrites = DEFAULT_MAX_WRITES, commit = null,
   time = new Date().toISOString(), workDir = null, log = console.log,
 }) {
   const live = await store.readJson(TILES_MANIFEST_KEY);
@@ -120,10 +125,12 @@ export async function publishTiles({
   }
   const plan = makeTilePlan({ archives, live });
   for (const line of formatTilePlan(plan, { environmentName, bucket: store.bucket })) log(line);
-  const refused = tileRefusals(plan);
+  const refused = tileRefusals(plan, { maxWrites });
 
   if (requireComplete) {
-    if (plan.missing.length || refused.length) throw new Error(`the land under the atlas is not complete in the bucket (${[...plan.missing.map((a) => `${a.name} is missing`), ...refused].join('; ')}). The atlas would show places on an empty ground: run the Media workflow for ${environmentName} first, then start this again`);
+    // It writes nothing, so the limit of the writes does not concern it.
+    const changed = changedArchives(plan.changed);
+    if (plan.missing.length || changed.length) throw new Error(`the land under the atlas is not complete in the bucket (${[...plan.missing.map((a) => `${a.name} is missing`), ...changed].join('; ')}). The atlas would show places on an empty ground: run the Media workflow for ${environmentName} first, then start this again`);
     log('Every archive of the land is in the bucket.');
     return { published: false, plan, refused: [] };
   }
@@ -183,11 +190,11 @@ export async function publishTiles({
   return { published: true, plan, refused: [] };
 }
 
-const USAGE = `usage: node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list ${TILES_LIST}] [--plan-only] [--require-complete] [--commit <sha>] [--time <ISO time>]`;
+const USAGE = `usage: node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list ${TILES_LIST}] [--plan-only] [--require-complete] [--max-writes ${DEFAULT_MAX_WRITES}] [--commit <sha>] [--time <ISO time>]`;
 
 /** The command line. `makeStore`, `download` and `env` are replaced in tests. */
 export async function main(argv, { env = process.env, log = console.log, makeStore = null, download = null } = {}) {
-  const options = parseArgs(argv, { values: ['environment', 'list', 'commit', 'time'], flags: ['plan-only', 'require-complete'] });
+  const options = parseArgs(argv, { values: ['environment', 'list', 'max-writes', 'commit', 'time'], flags: ['plan-only', 'require-complete'] });
   if (!options.environment) throw Object.assign(new Error('--environment is needed'), { usage: true });
   const target = environment(options.environment);
   const archives = await loadTileList(options.list ?? TILES_LIST);
@@ -201,6 +208,7 @@ export async function main(argv, { env = process.env, log = console.log, makeSto
   const result = await publishTiles({
     store, archives, download: download ?? releaseDownloader({ log }), environmentName: target.name,
     planOnly: Boolean(options['plan-only']), requireComplete: Boolean(options['require-complete']),
+    maxWrites: wholeNumber(options['max-writes'], 'max-writes', { fallback: DEFAULT_MAX_WRITES }),
     commit: options.commit ?? null, time: options.time ?? new Date().toISOString(), log,
   });
   if (env.GITHUB_STEP_SUMMARY) {

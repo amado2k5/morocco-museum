@@ -27,10 +27,10 @@ export function landsPanel(store: Store, opts: { counts?: boolean } = {}): Raw {
   })}</div></div>`;
 }
 
-/** The field of "Find your place". Without a script it sends the words to the search page. */
+/** The field of "Find your place". Its field has no name, so no form sends the words; without a script it leads to the lists of the search page. */
 export function findPlace(id: string): Raw {
-  return h`<form class="find find-big" action="/search/" role="search" aria-label="${t('find.place.name')}"><label for="${id}">${t('find.place.label')}</label>
-<div><input id="${id}" name="q" type="search" placeholder="${t('find.place.placeholder')}" autocomplete="off" spellcheck="false" aria-describedby="${id}-hint"><input type="hidden" name="in" value="place"><button type="submit">${t('find.place.button')}</button></div>
+  return h`<form class="find find-big" action="/search/" data-in="place" role="search" aria-label="${t('find.place.name')}"><label for="${id}">${t('find.place.label')}</label>
+<div><input id="${id}" type="search" placeholder="${t('find.place.placeholder')}" autocomplete="off" spellcheck="false" aria-describedby="${id}-hint"><button type="submit">${t('find.place.button')}</button></div>
 <p class="find-hint" id="${id}-hint">${raw(t('find.place.hint'))}</p></form>`;
 }
 
