@@ -17,6 +17,7 @@ import { slideCount } from './story.ts';
 import { findPlace, homePage, landsPanel, ways, type Way } from './home.ts';
 import { turnsStrip } from './axes.ts';
 import { doorsHall } from './doors.ts';
+import { faiths, families, rulersByState, SCRIPTS_URL, scriptsPage, sourceLists } from './hall-lists.ts';
 import { ATLAS_URL } from './atlas.ts';
 
 /** A capital at the start of a line. "c." before a year stays small. */
@@ -157,7 +158,7 @@ ${regions.length ? h`<section aria-labelledby="h-regions">${countHead(2, t('hall
   const seenSlug = new Set<string>();
   const occPages = occList.filter(([name]) => { const s = occSlug(name); if (!s || seenSlug.has(s)) return false; seenSlug.add(s); return true; });
   for (const [name, list] of occPages) {
-    pages += listPages(store, out, { base: `/people/occupation/${occSlug(name)}/`, title: t('hall.people.occ.title', name), items: list.slice().sort(byImportance),
+    pages += listPages(store, out, { base: `/people/profession/${occSlug(name)}/`, title: t('hall.people.occ.title', name), items: list.slice().sort(byImportance),
       crumbs: [['/people/', t('nav.people')]], hall: 'people', intro: t('hall.people.occ.intro', name) });
   }
   const topPeople = peopleToStartWith(store);
@@ -169,9 +170,12 @@ ${regions.length ? h`<section aria-labelledby="h-regions">${countHead(2, t('hall
     h`${topPeople.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">${t('hall.people.wall')}</h2><p>${counts('people.wall.note', topPeople.length)}</p>${faces(store, topPeople)}</section>` : ''}
 <section aria-labelledby="h-more"><h2 id="h-more">${t('hall.people.more')}</h2>${ways([
       classWay(store, 'person', t('hall.people.persons')), classWay(store, 'group', t('hall.people.groups'))])}</section>
+${rulersByState(store)}
 ${gk.size > 1 ? h`<section aria-labelledby="h-gk"><h2 id="h-gk">${t('hall.people.groupKinds')}</h2><ul class="tally">${[...gk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/people/groups/kind/${k}/">${cap(store.schema.kinds.group?.[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
 ${people.length ? h`<section aria-labelledby="h-chap"><h2 id="h-chap">${t('hall.byChapter')}</h2>${tally('person')}</section>` : ''}
-${occPages.length ? h`<section aria-labelledby="h-occ"><h2 id="h-occ">${t('hall.people.occ')}</h2><ul class="tally">${occPages.slice(0, 120).map(([name, l]) => h`<li><a href="/people/occupation/${occSlug(name)}/">${cap(name)}</a> <span class="count">${num(l.length)}</span></li>`)}</ul></section>` : ''}`);
+${families(store)}
+${faiths(store)}
+${occPages.length ? h`<section aria-labelledby="h-occ"><h2 id="h-occ">${t('hall.people.occ')}</h2><ul class="tally">${occPages.slice(0, 120).map(([name, l]) => h`<li><a href="/people/profession/${occSlug(name)}/">${cap(name)}</a> <span class="count">${num(l.length)}</span></li>`)}</ul></section>` : ''}`);
 
   // Collection.
   const objects = store.byClass.get('object') ?? [];
@@ -199,11 +203,15 @@ ${objects.length ? h`<section aria-labelledby="h-chap"><h2 id="h-chap">${t('hall
   const sources = store.byClass.get('source') ?? [];
   const sk = new Map<string, number>();
   for (const x of sources) sk.set(x.kind, (sk.get(x.kind) ?? 0) + 1);
+  const lists = sourceLists(store, out);
+  pages += lists.pages + scriptsPage(store, out);
   hall('/library/', 'library', t('hall.library.lede'),
     h`<section aria-labelledby="h-more"><h2 id="h-more">${t('hall.library.more')}</h2>${ways([
       classWay(store, 'work', t('hall.library.works')),
-      classWay(store, 'source', t('hall.library.sources'))])}</section>
-${sk.size > 1 ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.library.kinds')}</h2><ul class="tally">${[...sk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/library/sources/kind/${k}/">${cap(store.schema.kinds.source?.[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}`);
+      classWay(store, 'source', t('hall.library.sources')),
+      [SCRIPTS_URL, t('scripts.title'), t('scripts.way')]])}</section>
+${sk.size > 1 ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.library.kinds')}</h2><ul class="tally">${[...sk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/library/sources/kind/${k}/">${cap(store.schema.kinds.source?.[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
+${lists.html}`);
 
   // Stories.
   const { all: storyList, shown: stories } = storiesOf(store);

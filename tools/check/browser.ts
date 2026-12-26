@@ -129,6 +129,11 @@ function samplePages(): string[] {
   first(/^\/land\/arabic\/$/);
   first(/^\/land\/arabic\/\d+\/$/);
   first(/^\/land\/arabic\/[a-z]+\/$/);
+  // The ways of the People hall and the Library hall (decision D74).
+  first(/^\/people\/profession\/[^/]+\/$/);
+  first(/^\/library\/sources\/language\/[^/]+\/$/);
+  first(/^\/library\/sources\/century\/[^/]+\/$/);
+  first(/^\/library\/scripts\/$/);
   first(/^\/collection\/named\/[^/]+\/$/);
   // Records chosen because they are long, hold much text in mixed scripts, or stand behind a notice. A later set adds
   // its own pages here when it adds the records.
