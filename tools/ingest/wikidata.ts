@@ -3,6 +3,7 @@
 // - Their rulers: every person with a statement of rule over a listed state (schema/rulers.json).
 // - The monuments of the lands that the places tool has read, where they belong to the time of a listed state: the
 //   date of the monument lies in the years of the state, or a ruler of the state founded or commissioned it.
+// - The monuments that schema/listed-monuments.json takes by name.
 // People, events, works and the other monuments come with the later rule sets; the report counts what waits.
 // See docs/engineering/05-ingest.md, section 6.
 //
@@ -11,7 +12,7 @@
 //   node tools/ingest/wikidata.ts --list                   also prints one line for each record
 //
 // Reads $MUSEUM_WORK/wd/compact.jsonl (tools/ingest/wikidata-compact.ts makes it), the place records, and
-// schema/states.json, rulers.json, lands.json, record-fixes.json and no-depiction.json.
+// schema/states.json, rulers.json, lands.json, listed-monuments.json, record-fixes.json and no-depiction.json.
 // Writes data/state/wikidata-NN.jsonl, data/person/wikidata-NN.jsonl and data/monument/wikidata-NN.jsonl.
 // Needs no network.
 import { readFileSync } from 'node:fs';
@@ -19,9 +20,11 @@ import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { fixesFile } from './lib/fixes.ts';
-import { allRecords, writeShards } from './lib/jsonl.ts';
+import { allRecords, ownedByIm, writeShards } from './lib/jsonl.ts';
+import { listedMonuments, type ListedMonument } from './lib/listed-monuments.ts';
 import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
+import { country } from './lib/country.ts';
 import { ROOT } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleFile } from './lib/rule.ts';
@@ -88,6 +91,8 @@ const provincesRead = new Set(LANDS.filter((l) => lands.has(l.id)).flatMap((l) =
 const stateRows = new Map(STATES.line.map((row) => [row[1]!, row]));
 const labelOf = new Map<string, string>();
 const parents = new Map<string, string[]>();
+const LISTED = new Map(listedMonuments().map((m) => [m.wikidata, m]));
+const listedEntities = new Map<string, WdEntity>();
 const stateEntities = new Map<string, WdEntity>();
 const people = new Map<string, WdEntity>();
 const inUnits: { e: WdEntity; c: ReturnType<typeof classify> }[] = [];
@@ -96,6 +101,7 @@ for (const e of wdEntities()) {
   const up = parentsOfToday(e);
   if (up.length) parents.set(e.q, up);
   if (stateRows.has(e.q)) { stateEntities.set(e.q, e); continue; }
+  if (LISTED.has(e.q)) listedEntities.set(e.q, e);
   const c = classify(e);
   const cls = c && c !== 'skip' ? c.cls : undefined;
   if (cls === 'state') { bump('typed as a state and not on the list of schema/states.json: waits for the set of the states'); continue; }
@@ -138,6 +144,12 @@ const states = new Map<string, State>();
 const idOf = new Map<string, string>();
 const labelAt = new Map<string, string>();
 for (const p of placeOf.values()) labelAt.set(p.id, p.label);
+// A person or a monument whose record islam.museum owns has the label of islam.museum in every line of this tool.
+const imLabel = new Map<string, string>();
+{
+  const owned = new Set(ownedByIm().values());
+  for (const r of allRecords(['state', 'person', 'monument'])) if (r.own === 'im' && owned.has(r.id)) imLabel.set(r.id, r.label);
+}
 for (const [id, q, label, kind] of STATES.line as [string, string, string, string][]) {
   const e = stateEntities.get(q);
   if (!e) throw new Error(`schema/states.json lists ${q} (${label}); the stored Wikidata has no such entity`);
@@ -194,13 +206,13 @@ for (const r of rulers) {
   const year = first(r);
   const id = registry.mint('person', slugsOf(r.e.en!, [houseWord(state.label, state.kindWord) ?? state.label, ...(Number.isFinite(year) ? [String(year)] : [])]), [`wikidata:${r.e.q}`]);
   idOf.set(r.e.q, id);
-  labelAt.set(id, r.e.en!);
+  labelAt.set(id, imLabel.get(id) ?? r.e.en!);
 }
 /** The states that each ruler ruled, by the Wikidata id of the person. */
 const ruledBy = new Map(rulers.map((r) => [r.e.q, new Set(r.rules.map((s) => s.over))]));
 
 // 6. The monuments of the lands, where they belong to the time of a listed state.
-type Monument = { e: WdEntity; kind: string; start?: DateV; up: Place };
+type Monument = { e: WdEntity; kind: string; start?: DateV; up?: Place; row?: ListedMonument };
 const monuments: Monument[] = [];
 const up = (q: string) => parents.get(q) ?? [];
 const inLand = (q: string) => { const p = placeOf.get(q); return p?.prov !== undefined && provincesRead.has(p.prov); };
@@ -229,12 +241,25 @@ for (const { e, c } of inUnits) {
   if (findBlocked([e.en, e.ar, ...(e.aen ?? []), ...(e.aar ?? [])].filter(Boolean).join(' \n ')).length) { bump('skip: content-safety (the words of the entity)'); continue; }
   monuments.push(kept);
 }
+// The monuments that the list takes by name. The stored file must hold each under its label, in the country, with the kind of the list.
+const mediaThere = new Set([...allRecords(['media'])].map((r) => r.id));
+for (const row of LISTED.values()) {
+  const e = listedEntities.get(row.wikidata);
+  const c = e ? classify(e) : undefined;
+  if (!e || e.en !== row.label) throw new Error(`schema/listed-monuments.json calls ${row.wikidata} "${row.label}"; the stored Wikidata calls it "${e?.en ?? '(no entity)'}"`);
+  if (!c || c === 'skip' || c.cls !== 'monument' || c.kind !== row.kind) throw new Error(`${row.wikidata} (${row.label}): the kind of the list is "${row.kind}"; schema/wikidata-types.json gives ${JSON.stringify(c)}`);
+  if (!ids(e, 'P17').includes(country().wikidata)) throw new Error(`${row.wikidata} (${row.label}): the stored Wikidata does not place it in ${country().name}`);
+  if (monuments.some((m) => m.e.q === e.q)) throw new Error(`${row.wikidata} (${row.label}): the rules of this tool take it already; take it out of schema/listed-monuments.json`);
+  const above = nearestAbove(e.q, up, (q) => placeOf.has(q));
+  const start = dateOf(e, ABOUT, 'P571');
+  monuments.push({ e, kind: c.kind, row, ...(start ? { start } : {}), ...(above ? { up: placeOf.get(above)! } : {}) });
+}
 // The monument with more articles takes the plain name; the other one takes the name with its place.
 monuments.sort((a, b) => b.e.nsl - a.e.nsl || number(a.e.q) - number(b.e.q));
 for (const m of monuments) {
-  const id = registry.mint('monument', slugsOf(m.e.en!, [m.up.label]), [`wikidata:${m.e.q}`]);
+  const id = registry.mint('monument', slugsOf(m.e.en!, m.up ? [m.up.label] : []), [`wikidata:${m.e.q}`]);
   idOf.set(m.e.q, id);
-  labelAt.set(id, m.e.en!);
+  labelAt.set(id, imLabel.get(id) ?? m.e.en!);
 }
 
 // 7. Make the records.
@@ -382,7 +407,8 @@ for (const m of monuments) {
   const id = idOf.get(e.q)!;
   const { names, odd } = namesOf(e, e.en!);
   if (odd) bump('Tifinagh name with other signs: not shown');
-  const rel: Rel[] = [['located_in', m.up.id, { s: 0 }]];
+  const rel: Rel[] = m.up ? [['located_in', m.up.id, { s: 0 }]] : [];
+  const src = [srcOf(e.q)];
   const by: Record<string, string[]> = {};
   for (const [p, pred] of [['P88', 'commissioned_by'], ['P112', 'founded_by'], ['P84', 'designed_by'], ['P138', 'named_after']] as const) {
     for (const item of best(e, p)) {
@@ -400,14 +426,18 @@ for (const m of monuments) {
   const chapter = m.start ? chapterForDate(m.start, yearFor(m.start))?.id : undefined;
   const ofFounders = new Set(rel.filter((x) => x[0] === 'commissioned_by' || x[0] === 'founded_by').map((x) => chapterOfPerson.get(x[1])));
   if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]);
+  else if (m.row?.chapter) rel.push(['in_period', m.row.chapter, { s: src.push(m.row.src!) - 1, by: 'source' }]);
   else if (ofFounders.size === 1 && [...ofFounders][0]) { rel.push(['in_period', [...ofFounders][0]!, { s: 0, by: 'founder' }]); bump('monument with no date: the chapter of the ruler who founded it'); }
   const at = positionOf(e);
   if ('why' in at) bump(at.why === 'none' ? 'monument with no position' : 'position outside the frame of the maps: not kept');
+  // A picture of the list is there after commons-media.ts has run; until then the page has none, and the report says so.
+  const img = (m.row?.img ?? []).filter((x) => mediaThere.has(x));
+  if (img.length < (m.row?.img?.length ?? 0)) bump('listed monument whose picture has no record yet: run tools/ingest/commons-media.ts, then this tool again');
   const kindWord = KINDS.monument?.[m.kind]?.[0];
   if (!kindWord) throw new Error(`${e.q} (${e.en}): schema/wikidata-types.json gives the kind "${m.kind}", which schema/kinds.json does not have for a monument`);
   push('monument', {
-    id, kind: m.kind, label: e.en!, names, desc: lineOfMonument(m.kind, kindWord, m.up.label, m.start, { founded: by.founded_by, commissioned: by.commissioned_by }),
-    ...(m.start ? { start: m.start } : {}), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, src: [srcOf(e.q)], prov: PROV,
+    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, m.start, { founded: by.founded_by, commissioned: by.commissioned_by }),
+    ...(m.start ? { start: m.start } : {}), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
     imp: e.nsl >= 15 ? 2 : 3,
   }, e);
 }
@@ -422,7 +452,7 @@ const alive = new Set(Object.values(recs).flatMap((l) => l.map((r) => r.id)));
 const minted = new Set(idOf.values());
 for (const l of Object.values(recs)) for (const r of l) r.rel = (r.rel ?? []).filter(([, target]) => alive.has(target) || (!minted.has(target) && registry.has(target)));
 // Two monuments that share a label get a word more (lib/tellapart.ts).
-for (const r of recs.monument) labelAt.set(r.id, r.label);
+for (const r of recs.monument) labelAt.set(r.id, imLabel.get(r.id) ?? r.label);
 for (const c of tellApart('monument', recs.monument, (id) => labelAt.get(id))) {
   bump('a label that two monuments share gets a word more');
   console.log(`  ${c.id}: "${c.to}"`);

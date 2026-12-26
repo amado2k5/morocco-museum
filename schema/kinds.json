@@ -88,6 +88,7 @@
     "place": {
       "ancient-city": ["ancient city", "ancient cities"],
       "ancient-place": ["ancient place", "ancient places"],
+      "archaeological-site": ["archaeological site", "archaeological sites"],
       "arrondissement": ["arrondissement", "arrondissements"],
       "bay": ["bay", "bays"],
       "beach": ["beach", "beaches"],
@@ -465,6 +466,7 @@
     "story": {
       "exhibit": ["exhibit", "exhibits"],
       "long-view": ["long view", "long views"],
+      "perspectives": ["perspectives", "perspectives"],
       "tour": ["tour", "tours"],
       "walk": ["walk", "walks"]
     }

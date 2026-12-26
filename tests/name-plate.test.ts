@@ -32,3 +32,8 @@ test('no later rule puts the forms of a name plate back in one row', () => {
     }
   }
 });
+
+test('the keys of the letters stand in columns of the page, not in a row that wraps with the font', () => {
+  for (const selector of ['.az ul', '.az-words ul']) assert.match(rule('parts.css', selector), /grid-template-columns:\s*repeat\(auto-fill/, selector);
+  assert.match(rule('parts.css', '.az ul'), /display:\s*grid/);
+});

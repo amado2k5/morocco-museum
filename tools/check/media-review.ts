@@ -13,13 +13,16 @@
 //   5. A published picture whose title or file name has a word of human remains ("Mummy of Katebet, British
 //      Museum.jpg") or names a prophet in a scene ("Yaqub embraces Yusuf square.jpg") carries the flag of that
 //      word, or a decision stands beside it: an entry under `clear` for the picture or for its object.
+//   6. In a set whose file has a line for each picture (`pictures`), every published picture has one, and every line
+//      `ok` or `veil` is the line of a published picture. A preview card in the pack index is the card of a picture
+//      with a line `ok`, in every set (decision D71).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { MediaReview, REVIEW_DIR, setOfMedia } from '../ingest/lib/media-review.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { isHumanRemains, isHumanRemainsCaption, prophetWords, prophetWordsInHeading } from '../ingest/lib/flags.ts';
 import { readIndex } from '../media/lib/pack-index.ts';
-import { baseOf, baseOfKey, isHidden } from '../media/lib/published.ts';
+import { baseOf, baseOfKey, isHidden, shareKey } from '../media/lib/published.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const DATA = join(ROOT, 'data');
@@ -118,6 +121,21 @@ export function reviewProblems(
     const l = looked.get(set);
     if (l === undefined) problems.push({ file: LIST, message: `the set "${set}": ${n} pictures are published and the list does not say that anybody looked at them` });
     else if (l < n) problems.push({ file: LIST, message: `the set "${set}": ${n} pictures are published and the list says of ${l} that they were looked at` });
+  }
+
+  // 6. A line for each picture, and no card without one.
+  for (const m of media) {
+    if (!m.rec.file || isHidden(m.rec) || !review.linedSets.has(setOfMedia(m.rec))) continue;
+    if (!review.lineOf(m.rec.id)) problems.push({ file: m.file, line: m.line, message: `${m.rec.id}: is published and has no line under "pictures" in ${LIST}` });
+  }
+  for (const id of review.lined()) {
+    if (review.lineOf(id)!.say !== 'hide' && !byId.get(id)?.rec.file) problems.push({ file: LIST, message: `the line of ${id}: there is no picture with this id; take the line out` });
+  }
+  const cardOf = new Map(media.map((m) => [shareKey(m.rec), m.rec.id]));
+  for (const k of indexKeys) {
+    if (!k.startsWith('share/')) continue;
+    const id = cardOf.get(k);
+    if (!id || review.lineOf(id)?.say !== 'ok') problems.push({ file: 'derived/media/packs.json', message: `${k} is a preview card, and the list has no line "ok" for its picture${id ? ` ${id}` : ''}` });
   }
 
   // 5. A word in the title or in the file name asks for a flag or for a decision.

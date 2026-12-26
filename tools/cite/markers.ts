@@ -50,6 +50,24 @@ const strip = (s: string): string => s.replace(/^ +| +$/g, '');
 const isLetter = (ch: string): boolean => ch.toLowerCase() !== ch.toUpperCase();
 const isLower = (ch: string): boolean => ch !== ch.toUpperCase() && ch === ch.toLowerCase();
 
+// Words of grammar in the languages of the library, in small letters. A part of a hint that holds only such
+// words, or only words of one or two letters or digits, proves nothing: "de" is on every French page, and "12" is
+// a page number. `tools/cite/citelib.py` holds the same list; tests/cite/vectors.json holds both to one rule.
+const HINT_STOP = new Set(`
+and are for from the was with that this not but his her its
+aux ces dans des est les par pour que qui sur une avec son ses
+del los las con por una
+der die das und von den dem
+ibn bin ben abu abi ila ala min
+\u0641\u064a \u0645\u0646 \u0639\u0646 \u0639\u0644\u0649 \u0625\u0644\u0649 \u0627\u0644\u0649 \u0628\u0646 \u0627\u0628\u0646
+`.split(/\s+/).filter(Boolean));
+
+/** True for a part of a hint without a word of three letters or digits that is not a word of grammar. */
+export function weakHint(part: string): boolean {
+  const words = part.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  return !words.some((w) => [...w].length >= 3 && !HINT_STOP.has(w));
+}
+
 /** Reads the inside of a marker (the text between `{cite:` and `}`). */
 export function parseMarker(body: string): Pick<Marker, 'slug' | 'volume' | 'page' | 'locator' | 'hint' | 'loc' | 'error'> {
   let rest = strip(body);
@@ -59,6 +77,8 @@ export function parseMarker(body: string): Pick<Marker, 'slug' | 'volume' | 'pag
     rest = strip(quoted[1]);
     hint = quoted[2].split('|').map(strip).filter(Boolean);
     if (hint.length === 0) return { slug: '', loc: '', error: 'the hint is empty' };
+    const weak = hint.find(weakHint);
+    if (weak !== undefined) return { slug: '', loc: '', error: `the hint "${weak}" proves nothing: a hint needs a word of three letters or more that is not a word of grammar` };
   } else if (/["\u201c\u201d]/.test(rest)) {
     return { slug: '', loc: '', error: 'a quotation mark is not closed' };
   }
@@ -190,6 +210,27 @@ export function findMarkers(source: string): Marker[] {
     }
   }
   return out;
+}
+
+/** Every text "says" of a file of perspectives, in the order of the file. Each one is a paragraph of its own. */
+export function saysOf(value: unknown): string[] {
+  if (Array.isArray(value)) return value.flatMap(saysOf);
+  if (typeof value !== 'object' || value === null) return [];
+  return Object.entries(value).flatMap(([key, v]) => (key === 'says' && typeof v === 'string' ? [v] : saysOf(v)));
+}
+
+/** True for a file of perspectives (`<slug>.views.json`, docs/engineering/17-perspectives.md). */
+export const isViewsFile = (file: string): boolean => file.endsWith('.views.json');
+
+/** The texts "says" of the source of a .views.json file, each with the line of the file where it stands. */
+export function saysWithLines(source: string): { text: string; line: number }[] {
+  const lines = [...source.matchAll(/(?<!\\)"says"\s*:\s*"/g)].map((m) => source.slice(0, m.index).split('\n').length);
+  return saysOf(JSON.parse(source)).map((text, i) => ({ text: text.replace(/\s*\n\s*/g, ' '), line: lines[i] ?? 1 }));
+}
+
+/** Every citation marker of a .views.json file. A marker has the line of its text "says". */
+export function findViewMarkers(source: string): Marker[] {
+  return saysWithLines(source).flatMap(({ text, line }) => findMarkers(text).map((m) => ({ ...m, line })));
 }
 
 /** The text of a prose file without its markers: what a reader sees before the generator adds the notes. */

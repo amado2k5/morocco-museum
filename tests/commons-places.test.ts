@@ -64,3 +64,13 @@ test('the file of the museum has its two lists, and nothing but words in them', 
 test('the word lists of the museum have no problem when the museum has pictures of Commons', waitForSource('media', 'commons'), () => {
   assert.deepEqual(placesProblems(real()), []);
 });
+
+test('known cases of the harvest: a set named after Morocco holds many pictures of Europe', () => {
+  const read = placeReader(real() as Places);
+  assert.equal(read(['Stone tools from Jebel Irhoud', 'Middle Stone Age artefacts']).cls, 'home');
+  assert.equal(read(['Specialised bone tool in the Aterian Middle Stone Age of North Africa 90,000 year-old Dar es-Soltan', 'Aterian artefacts']).cls, 'home');
+  assert.equal(read(['Venus of Tan-Tan', 'Paleolithic sculpture']).cls, 'home');
+  assert.equal(read(['Bell Beakers from England', 'Bellbeaker culture']).cls, 'elsewhere');
+  assert.equal(read(['British barrows (Page 241) BHL18753384', 'Bellbeaker culture']).cls, 'elsewhere');
+  assert.equal(read(['Silbury 1', 'Bellbeaker culture']).cls, 'neither');
+});

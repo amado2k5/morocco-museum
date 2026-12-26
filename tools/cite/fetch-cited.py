@@ -27,6 +27,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -34,6 +35,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / 'scripts'))
+import common  # noqa: E402  (the guard of the harvest: scripts/common.py)
 AGENT = 'islam.museum research (https://islam.museum)'
 FORBIDS = re.compile(r'text and data mining|without (?:prior |express )?(?:written )?permission|ai[- ]?input\s*=\s*no|artificial intelligence|'
                      r'large language model|not permitted|prohibited', re.I)
@@ -130,8 +133,10 @@ def reader(kind: str):
 def ask(url: str) -> tuple[int, str, bytes]:
     try:
         url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")  # an address with Arabic letters
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=25) as r:
+        with common.open_url(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=25) as r:
             return r.status, r.headers.get('content-type', ''), r.read(40_000_000)
+    except PermissionError as e:  # the guard: this address, or one it redirects to, is closed
+        return -1, str(e), b''
     except urllib.error.HTTPError as e:
         return e.code, '', b''
     except Exception as e:  # a name that does not resolve, a certificate, a timeout
@@ -142,22 +147,23 @@ def cited(since: str | None) -> dict[str, dict]:
     """The cited web pages: address, and the texts that cite them."""
     if since:
         run = subprocess.run(['git', '-C', str(ROOT), 'diff', '--name-only', '--diff-filter=AM', since, '--', 'content/en'], capture_output=True, text=True, check=True)
-        files = [ROOT / f for f in run.stdout.split() if f.endswith('.md') and (ROOT / f).is_file()]
+        files = [ROOT / f for f in run.stdout.split() if f.endswith(('.md', '.views.json')) and (ROOT / f).is_file()]
     else:
-        files = sorted((ROOT / 'content' / 'en').rglob('*.md'))
+        files = sorted([*(ROOT / 'content' / 'en').rglob('*.md'), *(ROOT / 'content' / 'en').rglob('*.views.json')])
     rows = {x['id'][7:]: x for x in json.loads((ROOT / 'schema' / 'sources.json').read_text(encoding='utf-8'))['sources']}
     out: dict[str, dict] = {}
     for file in files:
         for slug in set(re.findall(r'\{cite:([a-z0-9-]+)', file.read_text(encoding='utf-8'))):
             row = rows.get(slug, {})
             if row.get('kind') in ('web-page', 'article') and row.get('url'):
-                out.setdefault(slug, {'url': row['url'], 'texts': []})['texts'].append(str(file.relative_to(ROOT / 'content' / 'en'))[:-3])
+                out.setdefault(slug, {'url': row['url'], 'texts': []})['texts'].append(str(file.relative_to(ROOT / 'content' / 'en').with_suffix('')))
     return out
 
 
 def visit(host: str, pages: list[tuple[str, str]], out: Path) -> tuple[str, str, int]:
-    status, _, body = ask(f'https://{host}/robots.txt')
-    robots = body.decode('utf-8', 'replace') if status == 200 else ''
+    status, text = common.robots_txt(host)
+    status = status or 0
+    robots = text if status == 200 else ''
     if '<html' in robots[:600].lower():
         robots = ''
     if status in (0, 401, 403, 429) or status >= 500:
@@ -169,6 +175,9 @@ def visit(host: str, pages: list[tuple[str, str]], out: Path) -> tuple[str, str,
         parts = urllib.parse.urlsplit(url)
         if not allowed(robots, parts.path + ('?' + parts.query if parts.query else '')):
             notes.append(f'closed path {parts.path}')
+            continue
+        if no := common.allowed(url, ua=AGENT):
+            notes.append(f'{slug}: {no}')
             continue
         time.sleep(wait)
         status, kind, body = ask(url)

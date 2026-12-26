@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { flagHolders } from '../tools/ingest/lib/frame.ts';
-import { holderProblems, MARK, territoryProblems } from '../tools/check/territory.ts';
+import { holderProblems, MARK, recordProblems, strayNotes, territoryProblems } from '../tools/check/territory.ts';
 import { territoryParts } from '../site/templates/territory.ts';
 
 const WITH = `<aside class="notice territory" aria-labelledby="h-territory"><h2 ${MARK}>Western Sahara</h2></aside>`;
@@ -88,3 +88,21 @@ test('the note names the part of a unit that lies in the territory, and names no
   assert.deepEqual(territoryParts({ byClass: new Map([['place', whole]]) } as never, whole[0] as never), []);
 });
 
+test('a point south of the parallel needs the flag', () => {
+  const line = "Commune of Morocco's administrative division of 2015, in Aousserd Province.";
+  assert.deepEqual(recordProblems([{ id: 'place/a', geo: [23.7, -15.9], desc: line, ...FLAGGED }, { id: 'place/tah', geo: [27.67198, -12.95], desc: 'x' }, { id: 'place/fez', geo: [34, -5], desc: 'x' }]), []);
+  const found = recordProblems([{ id: 'place/a', geo: [23.7, -15.9], desc: line }]);
+  assert.match(found[0]!.message, /lies south of the parallel of 27°40′, and the record has not the flag/);
+});
+
+test('the line of a flagged record names the owner of the division', () => {
+  const line = (desc: string) => recordProblems([{ id: 'place/a', geo: [27.15, -13.2], desc, ...FLAGGED }]).length;
+  // The lines that the fresh review of Set 4 quotes.
+  for (const old of ['City in Laâyoune Province; a commune of the administrative division.', 'Settlement in Laâyoune Province.', "Province of Morocco's administrative division, in the region of Guelmim-Oued Noun."]) assert.equal(line(old), 1, old);
+  assert.equal(line("Settlement in Laâyoune Province of Morocco's administrative division of 2015."), 0);
+});
+
+test('a page with the note whose record has no flag is a problem; the page of the marked land is not', () => {
+  const [pages] = site({ 'place/fez/': WITH, 'place/meknes/': '<h1>Meknes</h1>', [`${LAND}/`]: WITH });
+  assert.deepEqual(strayNotes(['place/fez', 'place/meknes', 'place/no-page', LAND], [LAND], pages).map((p) => p.file), ['dist/place/fez/index.html']);
+});

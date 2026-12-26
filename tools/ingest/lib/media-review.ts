@@ -8,6 +8,9 @@
 //   flag     a flag that the words did not give
 //   clear    a flag that the words gave wrongly
 //   drop     a record that the museum leaves out
+//   pictures one line for each picture: what it shows (`shows`) and what follows (`say`): `ok`, `veil` (human remains:
+//            it stands behind the notice) or `hide` (it gets no media record), the last two with the reason (`why`).
+//            No preview card is made of a picture that has no line `ok` (decision D71).
 //
 // An entry names a picture (`media/…`) or an object (`object/…`). An entry for an object holds for the object
 // and for every picture of it; an entry for a picture holds for that picture alone and is read after the
@@ -25,10 +28,12 @@ export const REVIEW_FLAGS = ['human-remains', 'prophet-depiction'];
 export type Looked = { set: string; pictures: number; how: string; at: string };
 export type FlagEntry = { id: string; flag: string; why: string };
 export type DropEntry = { id: string; why: string };
-export type ReviewFile = { about: string; looked: Looked[]; flag: FlagEntry[]; clear: FlagEntry[]; drop: DropEntry[] };
+export type PictureLine = { id: string; shows: string; say: 'ok' | 'veil' | 'hide'; why?: string };
+export type ReviewFile = { about: string; looked: Looked[]; flag: FlagEntry[]; clear: FlagEntry[]; drop: DropEntry[]; pictures?: PictureLine[] };
 export type ReviewEntry = { file: string; list: 'flag' | 'clear' | 'drop'; id: string; flag?: string; why: string };
 
-const ID = /^(?:media|object)\/[a-z0-9]+(?:-[a-z0-9]+)+$/;
+// The id of a picture begins with its source; the id of an object may be one word ("object/burnus").
+const ID = /^(?:media\/[a-z0-9]+(?:-[a-z0-9]+)+|object\/[a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && v === v.trim();
 const keysAre = (o: object, keys: string[]) => Object.keys(o).sort().join(',') === [...keys].sort().join(',');
 
@@ -37,9 +42,9 @@ export function reviewShapeProblems(file: string, data: unknown): string[] {
   const out: string[] = [];
   if (!data || typeof data !== 'object' || Array.isArray(data)) return [`${file}: is not an object`];
   const d = data as Record<string, unknown>;
-  if (!keysAre(d, ['about', 'looked', 'flag', 'clear', 'drop'])) out.push(`${file}: the keys must be about, looked, flag, clear and drop`);
+  if (!keysAre(d, ['about', 'looked', 'flag', 'clear', 'drop', ...(d.pictures === undefined ? [] : ['pictures'])])) out.push(`${file}: the keys must be about, looked, flag, clear and drop, and pictures where each picture has a line`);
   if (!isText(d.about)) out.push(`${file}: "about" must say in words what the file is`);
-  for (const k of ['looked', 'flag', 'clear', 'drop']) if (!Array.isArray(d[k])) out.push(`${file}: "${k}" must be a list`);
+  for (const k of ['looked', 'flag', 'clear', 'drop', ...(d.pictures === undefined ? [] : ['pictures'])]) if (!Array.isArray(d[k])) out.push(`${file}: "${k}" must be a list`);
   if (out.length) return out;
   (d.looked as unknown[]).forEach((e, i) => {
     const at = `${file}: looked[${i}]`;
@@ -67,6 +72,15 @@ export function reviewShapeProblems(file: string, data: unknown): string[] {
     if (!isText(f.id) || !ID.test(f.id)) out.push(`${at}: "${String(f.id)}" is not the id of a picture or of an object`);
     if (!isText(f.why)) out.push(`${at}: "why" must give the reason`);
   });
+  ((d.pictures ?? []) as unknown[]).forEach((e, i) => {
+    const at = `${file}: pictures[${i}]`;
+    const l = e as PictureLine;
+    if (!e || typeof e !== 'object' || !keysAre(e, ['id', 'shows', 'say', ...(l.say === 'ok' ? [] : ['why'])])) return void out.push(`${at}: the keys must be id, shows and say, and why where say is not "ok"`);
+    if (!isText(l.id) || !ID.test(l.id) || !l.id.startsWith('media/')) out.push(`${at}: "${String(l.id)}" is not the id of a picture`);
+    if (!isText(l.shows)) out.push(`${at}: "shows" must say what the picture shows`);
+    if (!['ok', 'veil', 'hide'].includes(l.say)) out.push(`${at}: "say" must be ok, veil or hide`);
+    if (l.say !== 'ok' && !isText(l.why)) out.push(`${at}: "why" must give the reason`);
+  });
   return out;
 }
 
@@ -92,6 +106,9 @@ export class MediaReview {
   private cleared = new Map<string, Set<string>>();
   private drops = new Map<string, string>();
   private used = new Set<string>();
+  private lines = new Map<string, PictureLine>();
+  /** The sets whose file has a line for each picture. */
+  readonly linedSets = new Set<string>();
 
   /** The list from the parsed files, by file name. Throws when a file has the wrong shape or two entries disagree. */
   constructor(files: Record<string, unknown>) {
@@ -116,7 +133,19 @@ export class MediaReview {
         this.cleared.set(e.id, (this.cleared.get(e.id) ?? new Set()).add(e.flag));
         this.entries.push({ file, list: 'clear', ...e });
       }
-      for (const e of d.drop) {
+      if (d.pictures) for (const l of d.looked) this.linedSets.add(l.set);
+      for (const l of d.pictures ?? []) {
+        once(`${l.id} line`, `the line of ${l.id}`);
+        this.lines.set(l.id, l);
+      }
+      // A line `veil` is the flag of human remains, and a line `hide` leaves the picture out.
+      const veiled = (d.pictures ?? []).filter((l) => l.say === 'veil').map((l) => ({ id: l.id, flag: 'human-remains', why: l.why! }));
+      for (const e of veiled) {
+        once(`${e.id} ${e.flag}`, `${e.id} with ${e.flag}`);
+        this.flagged.set(e.id, (this.flagged.get(e.id) ?? new Set()).add(e.flag));
+        this.entries.push({ file, list: 'flag', ...e });
+      }
+      for (const e of [...d.drop, ...(d.pictures ?? []).filter((l) => l.say === 'hide').map((l) => ({ id: l.id, why: l.why! }))]) {
         once(`${e.id} drop`, `the drop of ${e.id}`);
         this.drops.set(e.id, e.why);
         this.entries.push({ file, list: 'drop', ...e });
@@ -137,6 +166,16 @@ export class MediaReview {
       }
     }
     return new MediaReview(files);
+  }
+
+  /** The line of a picture: what a person saw in it, and what follows. */
+  lineOf(id: string): PictureLine | undefined {
+    return this.lines.get(id);
+  }
+
+  /** The ids of the pictures that have a line. */
+  lined(): string[] {
+    return [...this.lines.keys()];
   }
 
   /** The reason why the list leaves this record out, or undefined. */
@@ -178,9 +217,12 @@ export class MediaReview {
     return { object: [...object].sort(), media };
   }
 
-  /** The entries for records of one source that no call has met since the list was loaded. */
+  /**
+   * The entries for records of one source that no call has met since the list was loaded. An object whose id does not
+   * name its source belongs to the source whose file names it (`met.json`).
+   */
   unused(source: string): ReviewEntry[] {
-    return this.entries.filter((e) => sourceOfId(e.id) === source && !this.used.has(e.id));
+    return this.entries.filter((e) => (sourceOfId(e.id) === source || (e.id.startsWith('object/') && e.file === `${source}.json`)) && !this.used.has(e.id));
   }
 
   /** The sets that the list names under `looked`, with the number of pictures looked at in each. */

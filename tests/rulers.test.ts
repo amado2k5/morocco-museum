@@ -165,7 +165,7 @@ test('the page of the rulers: a chapter names the rulers of its years who stand 
     assert.match(c, /<p class="reign-else">Rulers of these years who stand under the chapter <a href="#c-marinids">The Marinids<\/a>: <a href="\/person\//, slug);
     assert.doesNotMatch(c, /<span class="says">The museum has no record of the rulers of this chapter yet\.<\/span>/, slug);
   }
-  assert.match(chapter('wattasids-portuguese-coast'), /Abd al-Haqq II<\/a> \(1420 to 1465\)/);
+  assert.match(chapter('wattasids-portuguese-coast'), /Abd al-Haqq II al-Marinid<\/a> \(1420 to 1465\)/);
   assert.doesNotMatch(chapter('marinids'), /reign-else/);
   assert.match(html, /The other chapter then names them and points to their rows\./);
 });

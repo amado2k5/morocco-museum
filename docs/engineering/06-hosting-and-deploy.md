@@ -374,7 +374,8 @@ The checks of the host:
 - up to 5 preview cards that the pages name;
 - a 404 for an unknown address and for `/_meta/manifest.json`; a 301 for a page without its slash; a 301 for the
   first former address of the redirect table;
-- `/assets/site.css` and **every other stylesheet and script** of the build, byte for byte. When 1 differs, the test
+- `/assets/site.css` and **every other stylesheet and script** in the manifest of the build (`.css`, `.js`, `.mjs`, in
+  any folder), byte for byte. When 1 differs, the test
   asks with HEAD, which the Worker answers from the bucket, and says which is old: the file in the bucket or the copy
   at the edge;
 - a font that is kept for a year; a few media files, whole and in a part; the IndexNow key file when the key is set.
@@ -385,7 +386,7 @@ The checks of the host:
 | Part | What is asked | Needs |
 |---|---|---|
 | `atlas` | the page `/land/atlas/`, `/atlas/index.json`, 2 files of points, the first and last part of each tile archive | `derived/tiles/tiles.json` (Set 8) |
-| `media` | 1 picture of each pack family, 1 3D model, 1 film and 1 sound (`MEDIA_KINDS`) | `derived/media/` (Set 7) |
+| `media` | 1 picture of each pack family; the museum holds no other kind of media (`MEDIA_KINDS` is empty, D71) | `derived/media/` (Set 7) |
 | `texts` | `/search/text/index.json`, a search for the word "Atlas", the passage found and its page | texts in the build |
 | `graph` | `/api/graph/health`, and the fixed question `neighbours?id=period/almoravids&limit=5` | the graph Worker |
 

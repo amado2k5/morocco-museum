@@ -7,6 +7,7 @@ import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/c
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
+import { sortKey } from './sort-key.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
 import { t } from './strings.ts';
 import { rulerRules, succession } from './succession.ts';
@@ -79,7 +80,7 @@ export type Store = {
     classes: Record<string, { label: string; plural: string; hall: string; page: boolean }>;
     kinds: Record<string, Record<string, [string, string]>>;
     predicates: Record<string, { out: string; in: string; sym?: boolean }>;
-    licences: Record<string, { label: string; copy: boolean; url?: string; attribution?: boolean; share_alike?: boolean }>;
+    licences: Record<string, { label: string; copy: boolean; url?: string; attribution?: boolean; share_alike?: boolean; note?: string }>;
   };
   site: Record<string, any>;
 };
@@ -87,10 +88,7 @@ export type Store = {
 const DATA = join(ROOT, 'data');
 const readJson = (...parts: string[]) => JSON.parse(readFileSync(join(ROOT, ...parts), 'utf8'));
 
-export function sortKey(label: string): string {
-  return label.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
-    .replace(/^(the|al-|el-|a|an) /, '').replace(/[^a-z0-9]+/g, ' ').trim();
-}
+export { sortKey };
 
 /** Orders records for a list: the most important first, then by name. */
 export function byImportance(a: R, b: R): number {

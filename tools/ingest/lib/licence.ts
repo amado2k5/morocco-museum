@@ -3,7 +3,8 @@
 
 export type Licence = { cls: string; version?: string; copy: boolean };
 
-const COPY = new Set(['pd', 'cc0', 'cc-by', 'cc-by-sa', 'ogl', 'odbl', 'official', 'open-attribution']);
+// The classes that schema/licences.json marks `copy: true`; tests/licence.test.ts holds the two together.
+export const COPY: ReadonlySet<string> = new Set(['pd', 'cc0', 'cc-by', 'cc-by-sa', 'ogl', 'us-gov', 'odbl', 'official', 'open-attribution']);
 
 export function normaliseLicence(raw: string | undefined | null): Licence {
   const s = (raw ?? '').trim();
