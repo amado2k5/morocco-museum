@@ -13,6 +13,12 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { projectData } from '../graph/project.ts';
+import { allRecords } from '../ingest/lib/jsonl.ts';
+import { mayBeLiving } from '../ingest/lib/living.ts';
+import { ruleYears } from '../../site/lib/calendar.ts';
+import { load } from '../../site/lib/store.ts';
+import { arabicGroups } from '../../site/templates/arabic.ts';
+import { rulersOf } from '../../site/templates/calendar.ts';
 import { ROOT, trackedFiles, type Problem } from './lib.ts';
 
 /** Classes that a hall or a page family of the museum shows. Each must have a record. */
@@ -20,6 +26,40 @@ const CLASSES = ['period', 'land', 'door', 'place', 'person', 'state', 'event', 
   'topic', 'group', 'holder', 'route', 'story'];
 /** The least number of stories, of subject guides of the search, of people to start with, and of typed queries that the search check asks. */
 const FLOORS = { stories: 20, guides: 50, people: 40, typed: 12 };
+/**
+ * The floors of the people (decision D47). `rulerSteps`: the rulers of the page /time/rulers/ who have a ruler after
+ * them; the groundwork's list of the sultans of Morocco alone has 42 names, which give 41 steps. `living`: the
+ * people who may be living and went through the guard; 919 people of the groundwork's list of 1,500 people have no
+ * year of death and were born in 1915 or later, and the floor leaves room for those whom the rules leave out.
+ */
+export const PEOPLE_FLOORS = { rulerSteps: 41, living: 800 };
+/** The state of today, as Wikidata numbers it: the Kingdom of Morocco. The page of the states must have it. */
+export const STATE_OF_TODAY = 'Q1028';
+/** The first words that very many place names of the country share. Each has a list of its own in the Arabic list. */
+export const FIRST_WORD_LISTS = ['oulad', 'ait', 'sidi', 'douar', 'ksar'];
+
+/** What the records hold of the things that point 10 counts. */
+export interface Fullness { rulerSteps: number; living: number; today: boolean; words: Set<string> }
+let counted: Fullness | undefined;
+/** The counts of point 10, read from the records once. */
+export function fullness(): Fullness {
+  if (counted) return counted;
+  const store = load();
+  const { reigns } = rulersOf(store);
+  let rulerSteps = 0;
+  for (const id of new Set(reigns.map((x) => x.person))) {
+    if (reigns.some((x) => x.person === id && x.kind === 'office' && ruleYears(x)) && store.byId.get(id)?.nb?.l) rulerSteps++;
+  }
+  let living = 0;
+  for (const r of allRecords(['person'])) if (mayBeLiving(r as never)) living++;
+  const named = (store.byClass.get('place') ?? []).filter((p) => p.names?.some((n) => n.lang === 'ar'));
+  counted = {
+    rulerSteps, living,
+    today: (store.byClass.get('state') ?? []).some((r) => r.ext?.wikidata === STATE_OF_TODAY),
+    words: new Set(arabicGroups(named).words.map((w) => w.slug)),
+  };
+  return counted;
+}
 
 /**
  * The list of the media packs. tools/media/pack.ts writes it with the index of the media. A deploy stops before it
@@ -54,12 +94,14 @@ export function count(cls: string): number {
 
 /**
  * Every point that keeps the museum from its launch. `dist` is the built site, or null to leave its points out.
- * `has` says whether a file of the repository is there; a test replaces it.
+ * `has` says whether a file of the repository is there, `record` whether a record is, and `full` what the records
+ * hold of the people and the places; a test replaces them.
  */
 export function launchPoints(
   dist: string | null = join(ROOT, 'dist'),
   has: (file: string) => boolean = (file) => existsSync(join(ROOT, file)),
   record: (id: string) => boolean = hasRecord,
+  full: Fullness = fullness(),
 ): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string, line?: number) => { out.push({ file, message, line }); };
@@ -110,7 +152,16 @@ export function launchPoints(
   if (!has(TERRITORY_NOTE)) say(TERRITORY_NOTE, 'the sourced text of the standing note on Western Sahara is not written: the pages say the rule of the museum only');
   if (!record(TERRITORY_STORY)) say('data/story/', `the story "${TERRITORY_STORY}", which sets the three positions side by side with their dates and sources, is not written`);
 
-  // 9. The built site.
+  // 9. The people and the places are there in their numbers (D47). The tests hold the rules for each record; how
+  // many records there must be is a matter of fullness.
+  if (full.rulerSteps < PEOPLE_FLOORS.rulerSteps) say('data/person/', `${full.rulerSteps} rulers have a ruler after them on the page of the rulers; the floor is ${PEOPLE_FLOORS.rulerSteps}`);
+  if (full.living < PEOPLE_FLOORS.living) say('data/person/', `${full.living} people who may be living are in the museum; the floor is ${PEOPLE_FLOORS.living}`);
+  if (!full.today) say('data/state/', `the states have no state of today: the Kingdom of Morocco (Wikidata ${STATE_OF_TODAY}) has no record`);
+  for (const slug of FIRST_WORD_LISTS) {
+    if (!full.words.has(slug)) say('data/place/', `the list of places by Arabic name has no list of its own for the names that begin with "${slug}"`);
+  }
+
+  // 10. The built site.
   if (dist) {
     if (!existsSync(join(dist, 'index.html'))) say('dist/', 'the site is not built; run `npm run build`');
     else {

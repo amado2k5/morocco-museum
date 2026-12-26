@@ -31,9 +31,10 @@ script.
   river). A record whose position the museum doubts has no map.
 - **The words** under the map say the same as the picture: "In Fez Prefecture." On a page that carries the
   standing note on Western Sahara: "In Laâyoune Province, a unit of Morocco’s administrative division."
-- **The colours** are custom properties that the page sets, one value for each theme. They are registered with
-  `@property` so that they pass into the drawing as finished colours (a lesson of the sister museum: WebKit works
-  out `light-dark()` again inside the other file). Higher ground is darker in Limewash and lighter in Night.
+- **The colours** are custom properties that the page sets and that pass into the drawing through `<use>`. Each is
+  a plain value: Limewash in the rule `.pm`, Night twice (the device asks for a dark page; the visitor chose Night),
+  as `tokens.css` writes its colours (decision D13). `tests/locator.test.ts` holds that both sets of Night are the
+  same and that no value needs `light-dark()`. Higher ground is darker in Limewash and lighter in Night.
 - **No boundary line.** The test fails when the drawing has an outline on the land, a line that is no river, or
   any shape that the tool does not name; and when the template adds a path.
 - **Credits** are on `/about/licences/#a-maps`; the line under the map links there.

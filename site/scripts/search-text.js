@@ -46,7 +46,8 @@ export function termsOf(query) {
 }
 
 /** The address of the file that holds a word, and of the file that holds a passage. */
-export const wordUrl = (word) => `/search/text/w/${fileOf([...word].slice(0, 2).join(''))}.json`;
+export const wordFile = (word) => fileOf([...word].slice(0, 2).join(''));
+export const wordUrl = (word) => `/search/text/w/${wordFile(word)}.json`;
 export const passageUrl = (n, per) => `/search/text/p/${Math.floor(n / per)}.json`;
 
 /** A word that only begins like the word of the query counts less than the word itself. */
@@ -65,7 +66,9 @@ const PER_PAGE = 2;
 export async function textLookup(q, index, load) {
   const terms = termsOf(q);
   if (!terms.length) return { terms, hits: [], all: true };
-  const files = await Promise.all(terms.map((t) => load(wordUrl(t.s))));
+  // A word whose file the index does not name is in no text: the file is not asked for (it would be a 404).
+  const made = index.w ? new Set(index.w) : null;
+  const files = await Promise.all(terms.map((t) => (made && !made.has(wordFile(t.s)) ? null : load(wordUrl(t.s)))));
   const found = new Map();
   terms.forEach((t, i) => {
     const words = files[i]?.w ?? {};

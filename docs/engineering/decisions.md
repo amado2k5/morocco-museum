@@ -344,6 +344,17 @@ pixels with a wide font).
 
 <!-- D43 to D47 are kept for the review fixes of Set 2, which land first. -->
 
+**D47 · How many rulers, living people and word lists there must be is asked at launch, not in a test.**
+Four tests of the engine held a floor of the sister museum: more than 250 rulers with a ruler after them, more than
+1,000 people who may be living, the state of today on the page of the states, and a list of its own for five first
+words of the Arabic place names. A floor is fullness (D24), so the four moved to point 9 of
+`tools/check/launch.ts`; the tests keep the rule for each record. The floors are this museum's own, each from a
+count of the groundwork lists (`index/must-not-miss/`, read on 26 December 2026): 41 steps, because the list of
+the sultans of Morocco alone has 42 names; 800 living people, because 919 people of the list of 1,500 have no
+year of death and a year of birth from 1915, the first year of the guard, and the rules may leave some of them
+out; the Kingdom of Morocco (Wikidata Q1028); the words `oulad`, `ait`, `sidi`, `douar` and `ksar`. The set that
+gathers the rulers and the people (Set 5) raises the two numbers to what it measures.
+
 **D48 · A place carries the key of its province and of its region, and a land lists its provinces by key.**
 The key is the Wikidata id of the unit (`x.prov`, `x.region`). `schema/lands.json` names the 75 provinces and
 prefectures of the 14 lands by the same id, each with the label that the id has in the stored Wikidata; the places

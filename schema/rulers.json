@@ -22,7 +22,7 @@
         "label": "circa"
       }
     ],
-    "checked": "The compact copy of Wikidata (index/wikidata/compact.jsonl.gz) keeps no qualifier of this kind and holds no entity Q5727902, so the label here is not read back from it. The harvested entities (wikidata/entities and wikidata/entities-extra) were read on 25 December 2026: Q5727902 is the value of the qualifier P1480 in 162 statements, more than any other value. The label is the one that the sister museum wrote; a test compares it as soon as a harvest of labels holds the id (tests/calendar.test.ts). Read back on 26 December 2026 from the Wikidata API (wbgetentities, English label): Q5727902 is \"circa\"."
+    "checked": "The compact copy of Wikidata that the groundwork made (index/wikidata/compact.jsonl.gz) keeps no qualifier of this kind and holds no entity Q5727902, so the label here is not read back from it. The compact file that the museum makes itself (tools/ingest/wikidata-compact.ts) keeps every value of the qualifier P1480, and the ingest reads it there. The harvested entities (wikidata/entities and wikidata/entities-extra) were read on 25 December 2026: Q5727902 is the value of the qualifier P1480 in 162 statements, more than any other value. The label is the one that the sister museum wrote; a test compares it as soon as a harvest of labels holds the id (tests/calendar.test.ts). Read back on 26 December 2026 from the Wikidata API (wbgetentities, English label): Q5727902 is \"circa\"."
   },
   "office_facts": [],
   "generic_offices": [

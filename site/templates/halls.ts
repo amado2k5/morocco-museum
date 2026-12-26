@@ -97,6 +97,8 @@ function searchClasses(store: Store): Record<string, string> {
   return out;
 }
 
+// A hall lists the kinds of a class only when the class has more than one kind: the build makes the pages
+// /<list>/kind/<kind>/ on the same condition (site/build.ts), and one kind alone is the list itself.
 export function hallPages(store: Store, out: Out): number {
   let pages = 0;
   // Each hall can open with one large picture, chosen by hand (site/config/openings.json).
@@ -164,7 +166,7 @@ ${regions.length ? h`<section aria-labelledby="h-regions">${countHead(2, t('hall
     h`${topPeople.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">${t('hall.people.wall')}</h2><p>${t('people.wall.note', num(topPeople.length))}</p>${faces(store, topPeople)}</section>` : ''}
 <section aria-labelledby="h-more"><h2 id="h-more">${t('hall.people.more')}</h2>${ways([
       classWay(store, 'person', t('hall.people.persons')), classWay(store, 'group', t('hall.people.groups'))])}</section>
-${gk.size ? h`<section aria-labelledby="h-gk"><h2 id="h-gk">${t('hall.people.groupKinds')}</h2><ul class="tally">${[...gk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/people/groups/kind/${k}/">${cap(store.schema.kinds.group?.[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
+${gk.size > 1 ? h`<section aria-labelledby="h-gk"><h2 id="h-gk">${t('hall.people.groupKinds')}</h2><ul class="tally">${[...gk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/people/groups/kind/${k}/">${cap(store.schema.kinds.group?.[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
 ${people.length ? h`<section aria-labelledby="h-chap"><h2 id="h-chap">${t('hall.byChapter')}</h2>${tally('person')}</section>` : ''}
 ${occPages.length ? h`<section aria-labelledby="h-occ"><h2 id="h-occ">${t('hall.people.occ')}</h2><ul class="tally">${occPages.slice(0, 120).map(([name, l]) => h`<li><a href="/people/occupation/${occSlug(name)}/">${cap(name)}</a> <span class="count">${num(l.length)}</span></li>`)}</ul></section>` : ''}`);
 
@@ -186,7 +188,7 @@ ${occPages.length ? h`<section aria-labelledby="h-occ"><h2 id="h-occ">${t('hall.
       ...(shapes(store).length || pieces(store).length ? [[AV_URL, t('av.title'), t('av.door')] as [string, string, string]] : [])])}</section>
 ${cities.size ? h`<section aria-labelledby="h-far"><h2 id="h-far">${t('hall.collection.far')}</h2><p>${t('hall.collection.far.lede')}</p><ul class="tally">${[...cities].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([city, c]) => h`<li>${city} <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
 ${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">${t('hall.collection.where')}</h2><p>${keepersLine(store)}</p><ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
-${kinds.size ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.collection.kinds')}</h2><ul class="tally">${[...kinds].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/collection/all/kind/${k}/">${cap(store.schema.kinds.object[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
+${kinds.size > 1 ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.collection.kinds')}</h2><ul class="tally">${[...kinds].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/collection/all/kind/${k}/">${cap(store.schema.kinds.object[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
 ${objects.length ? h`<section aria-labelledby="h-chap"><h2 id="h-chap">${t('hall.byChapter')}</h2>${tally('object')}</section>` : ''}`);
 
   // Library.
@@ -197,7 +199,7 @@ ${objects.length ? h`<section aria-labelledby="h-chap"><h2 id="h-chap">${t('hall
     h`<section aria-labelledby="h-more"><h2 id="h-more">${t('hall.library.more')}</h2>${ways([
       classWay(store, 'work', t('hall.library.works')),
       classWay(store, 'source', t('hall.library.sources'))])}</section>
-${sk.size ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.library.kinds')}</h2><ul class="tally">${[...sk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/library/sources/kind/${k}/">${cap(store.schema.kinds.source?.[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}`);
+${sk.size > 1 ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.library.kinds')}</h2><ul class="tally">${[...sk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/library/sources/kind/${k}/">${cap(store.schema.kinds.source?.[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}`);
 
   // Stories.
   const { all: storyList, shown: stories } = storiesOf(store);
@@ -212,7 +214,7 @@ ${sk.size ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.libr
     h`${storyGroups.map(({ k, list }) => h`<section aria-labelledby="h-${k}">${countHead(2, cap(store.schema.kinds.story[k]![1]), list.length, `h-${k}`)}${cards(store, list, { pic: k !== LONG_VIEW })}</section>`)}
 ${storyList.length ? '' : h`<p>${t('hall.stories.none')}</p>`}
 <section aria-labelledby="h-more"><h2 id="h-more">${t('hall.stories.more')}</h2>${ways([classWay(store, 'topic', t('hall.stories.topics'))])}</section>
-${tk.size ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.stories.kinds')}</h2><ul class="tally">${[...tk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/stories/subjects/kind/${k}/">${cap(store.schema.kinds.topic[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
+${tk.size > 1 ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.stories.kinds')}</h2><ul class="tally">${[...tk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/stories/subjects/kind/${k}/">${cap(store.schema.kinds.topic[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
 ${stories.length ? h`<section class="teach" aria-labelledby="h-teach"><h2 id="h-teach">${t('story.teach')}</h2><p>${t('story.teach.lede')}</p><ul class="cards">${stories.map((s) => {
       return h`<li class="card"><a href="${s.url}show/">${s.label}</a><span class="meta">${kindLabel(store, s)} · ${t('story.teach.meta', num(slideCount(store, store.stories.get(s.slug)!)))}</span></li>`;
     })}</ul></section>` : ''}`);

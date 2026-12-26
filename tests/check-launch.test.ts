@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { MEDIA_PACKS, TERRITORY_NOTE, TERRITORY_STORY, count, hasRecord, launchPoints } from '../tools/check/launch.ts';
+import { FIRST_WORD_LISTS, MEDIA_PACKS, PEOPLE_FLOORS, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, count, fullness, hasRecord, launchPoints } from '../tools/check/launch.ts';
 import { PERSPECTIVES } from '../site/templates/territory.ts';
 
 // The deploy tools are plain scripts without type declarations, so this one is loaded by its path.
@@ -76,4 +76,21 @@ test('the built site is asked only when a folder is given', () => {
   const missing = launchPoints(join(ROOT, 'no-such-dist')).filter((p) => p.file.startsWith('dist/'));
   assert.equal(missing.length, 1);
   assert.match(missing[0]!.message, /not built/);
+});
+
+test('too few rulers and living people, no state of today and a missing word list are each a point', () => {
+  const about = (points: { file: string; message: string }[]) => points.filter((p) => /rulers have a ruler after them|who may be living|no state of today|no list of its own/.test(p.message));
+  const empty = about(launchPoints(null, () => true, () => true, { rulerSteps: 0, living: 0, today: false, words: new Set() }));
+  assert.equal(empty.length, 3 + FIRST_WORD_LISTS.length);
+  assert.ok(empty.some((p) => p.message === `0 rulers have a ruler after them on the page of the rulers; the floor is ${PEOPLE_FLOORS.rulerSteps}`));
+  assert.ok(empty.some((p) => p.message.includes(`Wikidata ${STATE_OF_TODAY}`)));
+  // At the floors, with the state and every list, nothing of this is open; one under a floor is a point again.
+  const full = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS) };
+  assert.deepEqual(about(launchPoints(null, () => true, () => true, full)), []);
+  assert.equal(about(launchPoints(null, () => true, () => true, { ...full, living: PEOPLE_FLOORS.living - 1 })).length, 1);
+  assert.equal(about(launchPoints(null, () => true, () => true, { ...full, words: new Set(FIRST_WORD_LISTS.slice(1)) })).length, 1);
+  // The museum itself is counted from its records, and the count is what the check reports.
+  const now = fullness();
+  assert.equal(about(launchPoints(null)).length,
+    Number(now.rulerSteps < PEOPLE_FLOORS.rulerSteps) + Number(now.living < PEOPLE_FLOORS.living) + Number(!now.today) + FIRST_WORD_LISTS.filter((w) => !now.words.has(w)).length);
 });

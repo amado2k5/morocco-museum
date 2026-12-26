@@ -2,6 +2,7 @@
 // class of a scan, and grouping scans into books. The tool that uses them is tools/ingest/library.ts.
 import { normaliseLicence } from './licence.ts';
 import { slugify } from './slug.ts';
+import { findBlocked } from '../../safety/blocked.ts';
 
 /** One scan (one PDF or one text) as tools/ingest/library_export.py writes it. */
 export type Scan = {
@@ -361,6 +362,15 @@ export function licenceOf(scan: Scan, classes: Record<string, unknown>): { cls: 
 }
 
 /** The last year of print whose books count as public domain by the year alone (the rule of the harvest lists: "printed before 1931"). */
+/**
+ * True when the words of a finished record match the content-safety list (tools/safety/blocked.ts). Such a record
+ * is not written, also when the match is the title of a scholar's book that uses the words in another sense: the
+ * list is the founder's, and only the founder adds a phrase to its "looks alike" part.
+ */
+export function heldForSafety(rec: unknown): boolean {
+  return findBlocked(JSON.stringify(rec)).length > 0;
+}
+
 export const LAST_OPEN_YEAR = 1930;
 
 /**

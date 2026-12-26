@@ -6,11 +6,7 @@ import { join } from 'node:path';
 import { chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { DateV } from '../../tools/ingest/lib/types.ts';
-import {
-  allDays, calendarOf, centuriesOf, centuryUrl, centuryYears, chaptersIn, dayKey, dayName, dayNeighbours, dayUrl, DAYS_IN,
-  isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignWords, reignYears, ruleYears, rulersByChapter, surpriseList, whenWords,
-  yearsWords, yearUrl, CALENDAR_CLASSES, SPAN_CLASSES, type Calendar, type DayEntry, type Reign, type RulerRules,
-} from '../lib/calendar.ts';
+import { allDays, calendarOf, centuriesOf, centuryUrl, centuryYears, chaptersIn, dayKey, dayName, dayNeighbours, dayUrl, DAYS_IN, isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignWords, reignYears, ruleYears, rulersByChapter, surpriseList, whenWords, yearsWords, yearUrl, CALENDAR_CLASSES, SPAN_CLASSES, type Calendar, type DayEntry, type Reign, type RulerRules, namedChapter } from '../lib/calendar.ts';
 import { centuryName, centuryOf, hijriYears, year } from '../lib/dates.ts';
 import { h, join as joinParts, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
@@ -319,8 +315,11 @@ ${monthLists()}</div>`;
 export function rulersOf(store: Store): { got: ReturnType<typeof rulersByChapter>; reigns: Reign[]; rules: RulerRules } {
   const { reigns, rules } = indexOf(store);
   const person = (x: Reign) => store.byId.get(x.person)!;
+  // A ruler of a state that a chapter is named for stands under that chapter only. The chapters overlap where one
+  // power rose while another still stood: the first Marinid emirs ruled in the years of the Almohad chapter, and
+  // they are no Almohads.
+  const houseOf = (x: Reign) => (x.via === 'ruler_of' ? namedChapter(store.byId.get(x.officeId ?? '')) : undefined);
   // A ruler with no years stands under the chapter of the person, or under the chapter of the ruling house.
-  const houseOf = (_x: Reign) => undefined;
   const placeOf = (x: Reign) => person(x).chapter ?? (x.house ? store.byId.get(x.house)?.chapter : undefined);
   const houseOrder = (id?: string) => { const s = id ? store.byId.get(id) : undefined; return s ? s.ty ?? 99999 : 100000; };
   const byHouse = reigns.slice().sort((p, q) => houseOrder(p.house) - houseOrder(q.house) || (person(p).ty ?? 99999) - (person(q).ty ?? 99999) || person(p).sort.localeCompare(person(q).sort));

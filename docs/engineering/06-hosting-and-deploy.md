@@ -541,6 +541,32 @@ What differs from the live host: there is no edge cache, the Worker's memory is 
 text is not compressed. [`graph-local.mjs`](../../tools/dev/graph-local.mjs) gives a graph service on the same
 machine ([09-graph-service.md](09-graph-service.md), section 10).
 
+### 9a. The proof of the whole path
+
+```
+npm run build
+npm run prove                 # node tools/dev/prove-path.mjs --record state/marinid-sultanate
+```
+
+[`prove-path.mjs`](../../tools/dev/prove-path.mjs) runs every tool of a deploy in its order, on one machine, with
+the stand-ins of the tests in place of the bucket and the database. It calls no service and reads no secret.
+
+| Step | What it proves | The tool of a deploy that it runs |
+|---|---|---|
+| 1 | The build is one that the publisher accepts | `loadBuild` of `tools/deploy/publish.mjs` |
+| 2 | A plan-only run writes nothing; the stand-in bucket counts its objects | `publish`, `planOnly: true` |
+| 3 | A real run writes every file, and every key begins with `morocco/` | `publish` |
+| 4 | A second run of the same build has nothing to write and nothing to delete | `publish`, `planOnly: true` |
+| 5 | The records project into a graph, the sync loads it, the graph Worker's code answers | `tools/dev/graph-local.mjs` (`tools/graph/project.ts`, `sync.ts`, `workers/graph`) |
+| 6 | The site Worker's code serves what the publisher wrote | `workers/site` through `tools/dev/serve.mjs` |
+| 7 | The smoke test of a deploy passes, with the parts `texts` and `graph` | `tools/deploy/smoke.mjs` |
+| 8 | One record of the museum answers as a page, and the graph service behind the site gives its links | the site Worker and the graph Worker together |
+| 9 | With `--media <folder>`: a picture comes from the bucket with its full length | the site Worker |
+
+The workflow `validate` runs it after the build, so every commit proves the path. The real Workers runtime is not
+part of it: `tests/workers/site-workerd.test.js` starts both Workers in that runtime from their configuration
+files. A deploy to the test host is the only step that this proof cannot stand for, and the founder starts it.
+
 ## 10. The runbook: who starts what, and what to do when a deploy fails
 
 This section holds what the code requires today. Set 15 tests the workflows and completes it.
