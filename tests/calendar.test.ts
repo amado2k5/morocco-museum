@@ -75,6 +75,8 @@ test('year pages: two moments for a life, one year for a thing, no year for a sp
 });
 
 test('century pages: the century of each moment, every century of a state, a short span of making', () => {
+  // An object of "early 19th century", 1800 to 1825, is on the page of the 19th century and not on that of the 18th.
+  assert.deepEqual(centuriesOf(item('object', { start: { y: 1800, p: 'circa' }, end: { y: 1825, p: 'circa' } })), [19]);
   assert.deepEqual(centuriesOf(item('person', { start: { y: 1250, p: 'circa' }, end: { y: 1310, p: 'year' } })), [13, 14]);
   assert.deepEqual(centuriesOf(item('person', { start: { y: 1890, p: 'year' }, end: { y: 1899, p: 'year' } })), [19]);
   // A person is not listed in the centuries between birth and death.

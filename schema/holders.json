@@ -1,5 +1,5 @@
 {
-  "about": "The museums and collections that hold the objects shown here. Each becomes a `holder/…` record. `wikidata` is read from the stored copy of Wikidata with its label, never typed. `licence` is the statement of the holder on its open access, in the words of the harvest manifest.",
+  "about": "The museums and collections that hold the objects shown here. Each becomes a `holder/…` record. `wikidata` is read from the stored copy of Wikidata with its label, never typed. `licence` is the statement of the holder on its open access, in plain words, after the harvest manifest.",
   "holders": [
     {
       "id": "holder/the-metropolitan-museum-of-art",
@@ -7,7 +7,7 @@
       "city": "New York",
       "country": "United States",
       "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
-      "licence": "CC0 1.0 (The Met Open Access, isPublicDomain=true)",
+      "licence": "The Met marks these pictures as open access (public domain). Licence: CC0 1.0.",
       "source": "source/met-open-access"
     }
   ]

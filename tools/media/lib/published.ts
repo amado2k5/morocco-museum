@@ -57,6 +57,15 @@ export function publishedKeys(rec: Pick<Rec, 'file' | 'play' | 'flags'>): string
   return keys;
 }
 
+/** The keys that may enter a pack: none of a picture that no person has looked at, or that the review hides. */
+export function packKeys(rec: Pick<Rec, 'id' | 'file' | 'play' | 'flags'>, review: { lineOf(id: string): { say: string } | undefined }): string[] {
+  const say = review.lineOf(rec.id)?.say;
+  return say === 'ok' || say === 'veil' ? publishedKeys(rec) : [];
+}
+
+/** A card stands only while the picture that it was made from is the same: `from` is the hash then, `now` the hash today. */
+export const cardStands = (exists: boolean, from: string | undefined, now: string | undefined): boolean => exists && from !== undefined && from === now;
+
 /** True when a key of the index belongs to the picture with this base: `met/5-960.avif` belongs to `met/5`. */
 export function keyOfBase(key: string, base: string): boolean {
   return key === `share/${base}.jpg` || key.startsWith(base + '-') && /^(?:\d+|veil)\.[a-z0-9]+$/.test(key.slice(base.length + 1));

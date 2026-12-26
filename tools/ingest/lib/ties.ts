@@ -74,14 +74,17 @@ export function addTies(rec: { ext?: Rec['ext']; label: string; facts: Fact[]; r
 //   d  the object is a picture, and its title names the country or a place of the museum
 //   e  every place field is empty, and the holder gives the culture as a word of `culture` (schema/ties.json) and no more
 //
-// An object without an answer is left out and counted. A tie keeps the doubt of the source ("probably", "or").
+// An object without an answer is left out and counted. The line of a tie is the statement of the holder, in its words
+// and with its doubt ("probably", "or", "attributed"): the museum adds no certainty.
 
 export type TieLetter = 'a' | 'b' | 'c' | 'd' | 'e';
 export type ObjectTie = {
   letter: TieLetter;
   tie: string;
   /** An edge to a place of the museum that the words name, with the doubt of the source. */
-  edge?: { p: 'made_in' | 'found_at' | 'depicts'; id: string; cert?: string };
+  edge?: { p: 'made_in' | 'found_at' | 'related_to' | 'depicts'; id: string; cert?: string };
+  /** The tie as a part of a sentence ("attributed to Fez, Morocco"), where it can be one. */
+  where?: string;
   /** Rule b: the state. Rule c: the person. */
   of?: string;
 };
@@ -91,6 +94,8 @@ export type ObjectTies = { capital: { word: string; why: string }[]; /** Rule e:
 export type TieFields = {
   /** The name of the holder, for the line of rule e. */
   holder?: string;
+  /** The short name of the holder, for the lines of the other rules: "The Met". */
+  called?: string;
   /** The words before the place: "Made in", "Attributed to", "From". */
   placeType?: string;
   country?: string; region?: string; subregion?: string; locale?: string; locus?: string; excavation?: string;
@@ -167,46 +172,78 @@ export class TieNames {
   /** The whole field is the word: "Spanish or Moroccan (?)" and "possibly Moroccan" are a doubt and no tie. */
   culture(text: string | undefined): string | undefined { const t = line(text); return this.cultures.has(t) ? t : undefined; }
 
+  /** The text holds the word for the culture of the country, alone or beside another. */
+  namesCulture(text: string): boolean { const t = ` ${fold(text).toLowerCase()} `; return [...this.cultures].some((w) => t.includes(` ${fold(w).toLowerCase()} `)); }
+
   person(q: string): { id: string; label: string } | undefined { return this.people.get(q); }
 }
 
 const DOUBT = /^(probably|possibly|perhaps)\s+/i;
 const PICTURE = /\b(?:paintings?|drawings?|prints?|photographs?|watercolou?rs?)\b/i;
+const cap = (s: string): string => s[0]!.toUpperCase() + s.slice(1);
 const line = (s: string | undefined): string => (s ?? '').replace(/\s+/g, ' ').trim();
 
+/** A name inside a text of the holder, in the spelling of the museum: "Sale" gives "Salé" where the place is that record. */
+function ownSpelling(text: string, place: Named): string {
+  if (fold(text).toLowerCase() === fold(place.words).toLowerCase()) return place.label;
+  const parts = text.split(/(\s*,\s*)/);
+  return parts.map((x) => (fold(x).toLowerCase() === fold(place.words).toLowerCase() ? place.label : x)).join('');
+}
+
 /**
- * The tie of an object, or undefined. A field of the country that names only other countries is not outvoted by the
- * name of a small place: a town can have the name of a town elsewhere.
+ * The tie of an object, or undefined. The line is the statement of the holder, in its words and with its doubt; the
+ * museum adds no certainty. A field of the country that names only other countries is not outvoted by the name of a
+ * small place: a town can have the name of a town elsewhere.
  */
 export function objectTie(o: TieFields, names: TieNames): ObjectTie | undefined {
+  const holder = o.called ?? o.holder ?? 'The holder';
+  const inside = holder.replace(/^The /, 'the ');
   const fields = [o.excavation, o.locus, o.locale, o.city, o.county, o.state, o.subregion, o.region, o.country].map(line);
   const own = names.in(o.country).some((n) => !n.id);
   const found = line(o.country) && !own ? [] : fields.flatMap((f) => names.in(f));
   if (found.length) {
-    let doubt = '';
-    const words: string[] = [];
+    const place = fields.some((f) => /\bor\b/i.test(f)) ? undefined : found.find((n) => n.id);
+    const parts: { text: string; doubt?: string }[] = [];
     for (const f of fields) {
-      const d = DOUBT.exec(f);
-      if (d && !doubt) doubt = d[1]!.toLowerCase();
-      const w = f.replace(DOUBT, '').replace(/^(?=(?:Mosque|Tomb|Palace|Madrasa|Medersa) of )/, 'the ');
-      if (w && !words.some((x) => x.toLowerCase() === w.toLowerCase())) words.push(w);
+      const doubt = DOUBT.exec(f)?.[1]?.toLowerCase();
+      const bare = f.replace(DOUBT, '').replace(/^(?=(?:Mosque|Tomb|Palace|Madrasa|Medersa) of )/, 'the ');
+      const text = place ? ownSpelling(bare, place) : bare;
+      if (text && !parts.some((x) => x.text.toLowerCase() === text.toLowerCase())) parts.push({ text, ...(doubt ? { doubt } : {}) });
     }
-    const where = words.join(', ');
     const type = line(o.placeType);
-    const made = /\b(?:made in|country of origin|attributed to)$/i.test(type);
+    const attributed = /\battributed to$/i.test(type);
+    const origin = /\bcountry of origin$/i.test(type);
+    const made = attributed || origin || /\bmade in$/i.test(type);
     const dug = /\b(?:found|excavated)\b/i.test(type) || Boolean(line(o.excavation));
-    if (/^(?:probably|possibly|perhaps)\b/i.test(type)) doubt ||= DOUBT.exec(`${type} `)?.[1]?.toLowerCase() ?? '';
-    // Without a word of the source on how the place belongs to the thing, the tie claims no more than "from".
-    const verb = made ? 'made in' : dug ? 'found at' : 'from';
-    const said = `${doubt ? `${doubt} ` : ''}${verb} ${where}${/attributed/i.test(type) ? ', by attribution' : ''}`;
-    const place = /\bor\b/i.test(where) ? undefined : found.find((n) => n.id);
-    const p = made ? 'made_in' as const : dug || /\bfrom$/i.test(type) ? 'found_at' as const : undefined;
-    const cert = [doubt, /attributed/i.test(type) ? 'attributed' : ''].filter(Boolean).join(', ');
-    return { letter: 'a', tie: said[0]!.toUpperCase() + said.slice(1), ...(p && place ? { edge: { p, id: place.id!, ...(cert ? { cert } : {}) } } : {}) };
+    const typeDoubt = DOUBT.exec(`${type} `)?.[1]?.toLowerCase();
+    // A doubt stands at the part that it is about: "Morocco, probably Fez". A doubt about the whole goes to the verb.
+    const whole = parts.at(-1)!.doubt;
+    const said = (x: { text: string; doubt?: string }) => (x.doubt ? `${x.doubt} ${x.text}` : x.text);
+    const where = parts.some((x) => x.doubt) ? [...parts].reverse().map(said).join(', ') : parts.map((x) => x.text).join(', ');
+    const after = whole ? [...parts].reverse().map((x, i) => (i ? said(x) : x.text)).join(', ') : where;
+    const verb = (past: string, prep: string) => cap(`${typeDoubt ? `${typeDoubt} ` : ''}${past}${whole ? `, ${whole},` : ''} ${prep} ${after}`);
+    const what = parts.length === 1 && line(o.country) ? 'country' : 'place';
+    // The culture is a part of the statement when it names another people than the country, or doubts.
+    const culture = line(o.culture);
+    const differs = own && culture !== '' && (!names.namesCulture(culture) || DOUBT.test(culture));
+    const cultureWords = DOUBT.test(culture) ? culture[0]!.toLowerCase() + culture.slice(1) : culture;
+    const phrase = attributed ? verb('attributed', 'to') : dug ? verb('found', 'at') : made && !origin ? verb('made', 'in') : undefined;
+    const tie = phrase ? `${phrase}${differs ? `; ${inside} gives its culture as ${cultureWords}` : ''}`
+      : differs ? `${holder} gives its ${what} as ${where} and its culture as ${cultureWords}`
+        : origin ? `${holder} gives its ${what} of origin as ${where}`
+          : /\bfrom$/i.test(type) ? `${holder} gives its place as ${typeDoubt ? `${typeDoubt} ` : ''}from ${where}` : `${holder} gives its ${what} as ${where}`;
+    // "From" and a field with no word before it do not say what the place is to the object: the edge says only that.
+    const p = made ? 'made_in' as const : dug ? 'found_at' as const : 'related_to' as const;
+    const doubt = [...new Set([typeDoubt, ...parts.map((x) => x.doubt)])].filter(Boolean);
+    const cert = [...doubt, attributed ? 'attributed' : ''].filter(Boolean).join(', ');
+    return {
+      letter: 'a', tie, ...(phrase && !dug && !differs ? { where: phrase[0]!.toLowerCase() + phrase.slice(1) } : {}),
+      ...(place ? { edge: { p, id: place.id!, ...(cert ? { cert } : {}) } } : {}),
+    };
   }
-  for (const f of [o.culture, o.dynasty, o.period, o.reign]) {
-    const s = names.stateIn(f);
-    if (s) return { letter: 'b', tie: `Of the ${s.house} time`, of: s.id };
+  for (const k of ['culture', 'dynasty', 'period', 'reign'] as const) {
+    const s = names.stateIn(o[k]);
+    if (s) return { letter: 'b', tie: `${holder} gives its ${k} as ${line(o[k])}`, of: s.id };
   }
   for (const q of o.makers ?? []) {
     const m = names.person(q);

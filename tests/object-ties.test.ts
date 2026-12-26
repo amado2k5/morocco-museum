@@ -22,23 +22,48 @@ const names = new TieNames([
 ], file);
 const tie = (o: Parameters<typeof objectTie>[0]) => objectTie(o, names);
 
-test('a: a place field names the country, Western Sahara, a place or a land of the museum', () => {
-  assert.deepEqual(tie({ placeType: 'Made in', country: 'Morocco' }), { letter: 'a', tie: 'Made in Morocco' });
-  assert.equal(tie({ placeType: 'Country of Origin', country: 'Western Sahara' })?.tie, 'Made in Western Sahara');
-  assert.deepEqual(tie({ placeType: 'Made in', city: 'Fès' }), { letter: 'a', tie: 'Made in Fès', edge: { p: 'made_in', id: 'place/fez' } });
-  assert.equal(tie({ region: 'Rif' })?.tie, 'From Rif');
+test('a: a place field names the country, Western Sahara, a place or a land of the museum; the line is the statement of the holder', () => {
+  assert.deepEqual(tie({ placeType: 'Made in', country: 'Morocco' }), { letter: 'a', tie: 'Made in Morocco', where: 'made in Morocco' });
+  assert.equal(tie({ called: 'The Met', placeType: 'Country of Origin', country: 'Western Sahara' })?.tie, 'The Met gives its country of origin as Western Sahara');
+  assert.deepEqual(tie({ placeType: 'Made in', city: 'Fez' }), { letter: 'a', tie: 'Made in Fez', where: 'made in Fez', edge: { p: 'made_in', id: 'place/fez' } });
+  assert.equal(tie({ called: 'The Met', region: 'Rif' })?.tie, 'The Met gives its place as Rif');
   assert.deepEqual(tie({ placeType: 'Found', country: 'Morocco', city: 'Fez' })?.edge, { p: 'found_at', id: 'place/fez' });
   assert.equal(tie({ country: 'Morocco', excavation: 'Trench 4' })?.tie, 'Found at Trench 4, Morocco');
   // The town of a catalogue is no prefecture: the tie stands and makes no edge.
-  assert.deepEqual(tie({ placeType: 'Made in', country: 'Morocco', city: 'Rabat' }), { letter: 'a', tie: 'Made in Rabat, Morocco' });
+  assert.deepEqual(tie({ placeType: 'Made in', country: 'Morocco', city: 'Rabat' }), { letter: 'a', tie: 'Made in Rabat, Morocco', where: 'made in Rabat, Morocco' });
 });
 
-test('a: the doubt of the source stays in the tie and on the edge', () => {
+test('a: "From" and a bare place field are no findspot and no place of making', () => {
+  assert.deepEqual(tie({ called: 'The Met', placeType: 'From', country: 'Morocco', city: 'Fez' }),
+    { letter: 'a', tie: 'The Met gives its place as from Fez, Morocco', edge: { p: 'related_to', id: 'place/fez' } });
+  assert.deepEqual(tie({ called: 'The Met', country: 'Morocco', city: 'Fez' }),
+    { letter: 'a', tie: 'The Met gives its place as Fez, Morocco', edge: { p: 'related_to', id: 'place/fez' } });
+  assert.equal(tie({ called: 'The Met', country: 'Morocco' })?.tie, 'The Met gives its country as Morocco');
+});
+
+test('a: the doubt of the source stays in the tie, at the word that it is about, and on the edge', () => {
   assert.deepEqual(tie({ placeType: 'Attributed to', country: 'Morocco', city: 'probably  Fez' }),
-    { letter: 'a', tie: 'Probably made in Fez, Morocco, by attribution', edge: { p: 'made_in', id: 'place/fez', cert: 'probably, attributed' } });
-  assert.deepEqual(tie({ placeType: 'Made in', country: 'Algeria or Morocco', city: 'Fez' }), { letter: 'a', tie: 'Made in Fez, Algeria or Morocco' });
-  // The source does not say how the place belongs to the thing: the tie does not say it either.
-  assert.deepEqual(tie({ country: 'Morocco', city: 'Fez' }), { letter: 'a', tie: 'From Fez, Morocco' });
+    { letter: 'a', tie: 'Attributed to Morocco, probably Fez', where: 'attributed to Morocco, probably Fez', edge: { p: 'made_in', id: 'place/fez', cert: 'probably, attributed' } });
+  assert.equal(tie({ placeType: 'Attributed to', country: 'probably Morocco' })?.tie, 'Attributed, probably, to Morocco');
+  assert.deepEqual(tie({ placeType: 'Attributed to', country: 'Morocco', city: 'Fez' })?.edge, { p: 'made_in', id: 'place/fez', cert: 'attributed' });
+});
+
+test('a: alternatives stand in full, and make no edge', () => {
+  assert.deepEqual(tie({ placeType: 'Made in', country: 'Algeria or Morocco', city: 'Fez' }), { letter: 'a', tie: 'Made in Fez, Algeria or Morocco', where: 'made in Fez, Algeria or Morocco' });
+  assert.equal(tie({ placeType: 'Made in', country: 'Algeria, Tunisia, or Morocco' })?.tie, 'Made in Algeria, Tunisia, or Morocco');
+  assert.deepEqual(tie({ called: 'The Met', country: 'Algeria or Morocco', culture: 'Algerian or Moroccan' }), { letter: 'a', tie: 'The Met gives its country as Algeria or Morocco' });
+});
+
+test('a: a culture that disagrees with the country, or doubts it, is told, and nothing is "made in" the country', () => {
+  const met = { called: 'The Met', placeType: 'Country of Origin', country: 'Morocco' };
+  assert.deepEqual(tie({ ...met, culture: 'Algerian, Kabyle' }), { letter: 'a', tie: 'The Met gives its country as Morocco and its culture as Algerian, Kabyle' });
+  assert.equal(tie({ ...met, placeType: '', culture: 'Possibly Moroccan' })?.tie, 'The Met gives its country as Morocco and its culture as possibly Moroccan');
+  assert.equal(tie({ ...met, culture: 'Moroccan, of the south' })?.tie, 'The Met gives its country of origin as Morocco');
+});
+
+test('a: a joined place has the spelling of the museum', () => {
+  const sale = new TieNames([{ id: 'place/sale', kind: 'city', label: 'Salé' }], file);
+  assert.equal(objectTie({ placeType: 'Attributed to', country: 'Morocco', city: 'Sale' }, sale)?.tie, 'Attributed to Salé, Morocco');
 });
 
 test('a: whole words only, and a town of another country is no town of the museum', () => {
@@ -48,7 +73,7 @@ test('a: whole words only, and a town of another country is no town of the museu
 });
 
 test('b: the culture, the dynasty, the period or the reign names a listed state or its house', () => {
-  assert.deepEqual(tie({ dynasty: 'Marinid dynasty (1244–1465)' }), { letter: 'b', tie: 'Of the Marinid time', of: 'state/marinid-sultanate' });
+  assert.deepEqual(tie({ dynasty: 'Marinid dynasty (1244–1465)' }), { letter: 'b', tie: 'The holder gives its dynasty as Marinid dynasty (1244–1465)', of: 'state/marinid-sultanate' });
   assert.equal(tie({ period: 'époque mérinides' })?.letter, 'b');
 });
 
