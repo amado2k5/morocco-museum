@@ -115,7 +115,7 @@
     "source/copernicus-dem": {"path": "datasets/elevation/copernicus-dem-glo30/"},
     "source/esa-worldcover": {"path": "datasets/landcover/esa-worldcover-2021/"},
     "source/pleiades": {"path": "places/pleiades/"},
-    "source/morocco-museum": {"settled": "the museum's own work; its licence is the one the repository's LICENSE files and the data page state", "says": [["LICENSE.md", "Data (`scripts/countries/`, `catalogue/`, `manifests/`, `sources-raw/`): CC0 1.0."], ["content/en/pages/data.md", "The museum's own work on them is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)."]]}
+    "source/morocco-museum": {"settled": "the museum's own work; its licence is the one the repository's LICENSE files and the data page state", "says": [["LICENSE.md", "The museum's records (`data/`, `schema/`, `index/`, `derived/`): the museum's own work on them is CC0 1.0."], ["content/en/pages/data.md", "The museum's own work on them is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)."]]}
   },
   "noManifest": [
     ["index/", ["library_export.py", "citelib.py", "must.ts"], "the book index, which the ground work builds from the books (`bookIndex` names the file), and its lists of what the museum must not miss"],
