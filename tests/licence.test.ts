@@ -249,14 +249,45 @@ test('a sentence that a person has read opens by its exact text, and nothing els
   assert.equal(read('CC BY-NC 4.0', [{ ...row, text: 'CC BY-NC 4.0' }]).cls, 'nc');
 });
 
+test('a slot of a row takes the reference of one item, and nothing that is a word', () => {
+  const row = (text: string): Statement => ({ text, cls: 'cc-by', version: '4.0', by: 'A reader', on: '2026-12-26' });
+  const one = [row('cc-by-4.0 (Zenodo record {ref}, DOI 10.5281/zenodo.{ref})')];
+  const at = (a: string, b = '15755570') => read(`cc-by-4.0 (Zenodo record ${a}, DOI 10.5281/zenodo.${b})`, one).copy;
+  for (const ref of ['15755570', '7', 'RM.23959', 'RL.28186-131R', '5jcg5vfx58', 'a/b_c-1.2']) assert.equal(at(ref), true, ref);
+  // No digit, a space, a bracket, a sign or a letter of another kind, nothing at all.
+  for (const ref of ['', 'images', 'sauf', 'RM.', 'RM. 23959', '1 of 2', '12 sauf images', '12)', '(12', '12)(', '12;', '12,', '12:', '12\u00e9', '\u0661\u0662', '12\u200b', '12\n', '{ref}', '12*', '12?']) {
+    assert.equal(at(ref), false, JSON.stringify(ref));
+    assert.equal(at('15755570', ref), false, JSON.stringify(ref));
+  }
+  // A restricting word in the place of a reference is read before any row.
+  for (const ref of ['by-nc-4.0', '12-non-commercial', 'all-rights-reserved-2020']) assert.equal(at(ref), false, ref);
+  // The rest of the text is exact: no sign of it is a pattern, and nothing stands around it.
+  assert.equal(read('CC BY 4.0 (a.c 12)', [row('CC BY 4.0 (a.c {ref})')]).copy, true);
+  for (const s of ['CC BY 4.0 (abc 12)', 'CC BY 4.0 (a.c 12) images', 'x CC BY 4.0 (a.c 12)', 'cc by 4.0 (a.c 12)']) assert.equal(read(s, [row('CC BY 4.0 (a.c {ref})')]).copy, false, s);
+  assert.equal(read('CC BY 4.0 (abc2)', [row('CC BY 4.0 ({ref}2)')]).copy, false, 'the digit is in the reference, not behind it');
+  assert.equal(read('CC BY 4.0 (12)', [row('CC BY 4.0 ({id})')]).copy, false, 'no other name is a slot');
+  assert.equal(read('CC BY 4.0 (12)', [{ ...row('CC BY 4.0 ({ref})'), on: undefined }]).copy, false, 'a row that nobody signed');
+});
+
+test('a row may give a class that nobody copies', () => {
+  const row: Statement = { text: 'Public domain (the library says so)', cls: 'stated-pd', by: 'A reader', on: '2026-12-26' };
+  assert.deepEqual(read(row.text, [row]), { cls: 'stated-pd', copy: false });
+});
+
 test('the list of the statements that a person has read holds what it says', () => {
   const rows = readStatements();
   assert.equal(new Set(rows.map((r) => r.text)).size, rows.length, `${STATEMENTS_FILE} has a text twice`);
   for (const r of rows) {
-    assert.ok(classes[r.cls]?.copy, `${r.text}: ${r.cls} is no class that may be copied`);
+    assert.ok(Object.hasOwn(classes, r.cls), `${r.text}: ${r.cls} is no class of the museum`);
     assert.equal(r.text, r.text.trim(), r.text);
     // The grammar opens what it can: a row is for a sentence that it leaves unknown. A closed sentence can have no row.
-    assert.equal(normaliseLicence(r.text).cls, 'unknown', r.text);
+    const text = r.text.replaceAll('{ref}', 'RM.23959');
+    assert.equal(read(text, []).cls, 'unknown', r.text);
+    if (r.by) assert.deepEqual([read(text).cls, read(text).copy], [r.cls, classes[r.cls]!.copy], r.text);
+    else assert.equal(read(text).copy, false, r.text);
+    // A row that is not signed says why, and a refused row is never signed.
+    assert.equal(Boolean(r.by), !r.why, `${r.text}: signed, or a reason`);
+    assert.ok(!(r.by && r.proposed === 'refused'), r.text);
     // Signed by both or by neither.
     assert.equal(Boolean(r.by), Boolean(r.on), `${r.text}: who read it, and when`);
     if (r.on) assert.match(r.on, /^\d{4}-\d{2}-\d{2}$/, r.text);
@@ -286,10 +317,15 @@ test('the open licence of the French state keeps its own name', () => {
   assert.equal(normaliseLicence('CC BY 4.0').name, undefined);
 });
 
-test('a line with a sentence and a class: the four rules, and every difference is said', () => {
+test('a line with a sentence and a class: the sentence decides, and every difference is said', () => {
   const of = (license: string | undefined, license_class?: string) => { const l = lineLicence({ license, license_class }, classes); return [l.cls, l.copy, l.differs !== undefined]; };
-  // The sentence gives none: the class of the line, when it is a class of the museum.
-  assert.deepEqual(of('some unknown terms', 'cc-by'), ['cc-by', true, false]);
+  // A sentence that is not open closes the line, whatever class the line carries.
+  assert.deepEqual(of('some unknown terms', 'cc-by'), ['unknown', false, true]);
+  for (const s of leftOver) for (const cls of COPY) assert.equal(of(s, cls)[1], false, `${s} on a line of the class ${cls}`);
+  for (const s of ['CC BY sauf images', 'CC BY safe for work', '\u200b', '?', 'Copyright status unknown', 'May be CC BY 4.0']) assert.deepEqual(of(s, 'cc-by').slice(1), [false, true], s);
+  assert.deepEqual(of('some unknown terms', 'official-cite'), ['official-cite', false, false], 'a class that closes stays');
+  // A line without a sentence keeps its class.
+  for (const s of [undefined, '', '  ']) assert.deepEqual(of(s, 'cc-by'), ['cc-by', true, false], JSON.stringify(s));
   assert.deepEqual(of(undefined, 'official-cite'), ['official-cite', false, false]);
   assert.deepEqual(of('some unknown terms', 'no-such-class'), ['unknown', false, false]);
   assert.deepEqual(of('some unknown terms', 'toString'), ['unknown', false, false]);
@@ -297,9 +333,15 @@ test('a line with a sentence and a class: the four rules, and every difference i
   // Only one of them forbids copying: that one.
   assert.deepEqual(of('CC BY 4.0', 'read-only'), ['read-only', false, true]);
   assert.deepEqual(of('CC BY-NC 4.0', 'cc-by'), ['nc', false, true]);
-  // Both forbid it: the class of the line. Both allow it: the class of the sentence.
+  // Both forbid it: the class of the line. Both allow it: the stricter, the same licence before the credit and the credit
+  // before nothing; the sentence where they ask for the same.
   assert.deepEqual(of('In copyright', 'official-cite'), ['official-cite', false, true]);
   assert.deepEqual(of('CC BY-SA 4.0', 'cc-by'), ['cc-by-sa', true, true]);
+  assert.deepEqual(of('CC BY 4.0', 'cc-by-sa'), ['cc-by-sa', true, true]);
+  assert.deepEqual(of('Public domain', 'cc-by'), ['cc-by', true, true]);
+  assert.deepEqual(of('CC BY 4.0', 'cc0'), ['cc-by', true, true]);
+  assert.deepEqual(of('Public domain', 'us-gov'), ['pd', true, true]);
+  assert.deepEqual(of('CC0', 'pd'), ['cc0', true, true]);
   assert.deepEqual(of('CC BY 4.0', 'cc-by'), ['cc-by', true, false]);
   assert.match(lineLicence({ license: 'CC BY 4.0', license_class: 'read-only' }, classes).differs!, /the sentence gives cc-by and the line read-only: read-only stands/);
 });

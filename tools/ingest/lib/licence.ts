@@ -176,34 +176,49 @@ function open(s: string): Licence | null {
 
 /**
  * A row of schema/licence-statements.json: the exact text of a statement that a person has read, and the class that the
- * person gave it. `by` and `on` say who and when. A row without them is a proposal, and opens nothing.
+ * person gave it, which may be one that nobody copies. `by` and `on` say who and when. A row without them gives nothing,
+ * and `why` says what it waits for. `{ref}` in a text stands for the reference of one item.
  */
-export type Statement = { text: string; cls: string; version?: string; name?: string; by?: string; on?: string; note?: string; proposed?: string; seen?: Record<string, number> };
+export type Statement = { text: string; cls: string; version?: string; name?: string; by?: string; on?: string; why?: string; proposed?: string; seen?: Record<string, number> };
 export const STATEMENTS_FILE = 'schema/licence-statements.json';
 export const readStatements = (): Statement[] => (JSON.parse(readFileSync(join(ROOT, STATEMENTS_FILE), 'utf8')) as { statements: Statement[] }).statements;
 const REVIEWED: readonly Statement[] = readStatements();
 
+/** The reference of an item: letters without accents, digits and four signs, no space, at least one digit. The one pattern of a row. */
+const REF = '[A-Za-z._/-]*[0-9][A-Za-z0-9._/-]*';
+const patterns = new Map<string, RegExp>();
+function says(text: string, s: string): boolean {
+  if (!text.includes('{ref}')) return text === s;
+  let re = patterns.get(text);
+  if (!re) patterns.set(text, re = new RegExp(`^${text.split('{ref}').map((t) => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join(REF)}$`));
+  return re.test(s);
+}
+
 function reviewedStatement(s: string, list: readonly Statement[]): Licence | null {
-  const row = list.find((r) => r.text === s && r.by && r.on);
+  const row = list.find((r) => r.by && r.on && says(r.text, s));
   return row ? { ...done(row.cls, row.version), ...(row.name ? { name: row.name } : {}) } : null;
 }
 
+type ClassRow = { copy: boolean; attribution?: boolean; share_alike?: boolean };
 /** The class of a line of the harvest manifest, and how its sentence and its own class differ, for the report of the tool. */
 export type LineLicence = Licence & { differs?: string };
 
 /**
  * A line has a sentence (`license`) and mostly a class of the ground work (`license_class`). The rule (decision D75):
- * a sentence that gives no class leaves the class of the line, when that is a class of the museum; where both give one and
- * only one forbids copying, that one stands; where both forbid copying, the class of the line; where both allow it, the
- * class of the sentence. `classes` is the list of schema/licences.json.
+ * the sentence decides. When it is not open, by the grammar or by a signed row, the line is not open, whatever class the
+ * line carries. Where only the class of the line forbids copying, that class stands; where both forbid it, the class of the
+ * line; where both allow it, the stricter (the same licence before the credit, the credit before nothing), and the sentence
+ * where they ask for the same. A line without any sentence keeps its class. `classes` is the list of schema/licences.json.
  */
-export function lineLicence(line: { license?: string; license_class?: string }, classes: Record<string, { copy: boolean }>): LineLicence {
+export function lineLicence(line: { license?: string; license_class?: string }, classes: Record<string, ClassRow>): LineLicence {
   const said = normaliseLicence(line.license);
   const cls = line.license_class;
   if (cls === undefined || !Object.hasOwn(classes, cls) || cls === 'unknown') return said;
   const own: Licence = { cls, copy: classes[cls]!.copy };
-  if (said.cls === 'unknown') return own;
+  if (!line.license?.trim()) return own;
   if (said.cls === cls) return said;
-  const stands = said.copy ? (own.copy ? said : own) : own.copy ? said : own;
+  if (said.cls === 'unknown' && !own.copy) return own;
+  const asks = (c: string): number => (classes[c]?.share_alike ? 2 : classes[c]?.attribution ? 1 : 0);
+  const stands = said.copy ? (own.copy && asks(said.cls) >= asks(cls) ? said : own) : own.copy ? said : own;
   return { ...stands, differs: `the sentence gives ${said.cls} and the line ${cls}: ${stands.cls} stands` };
 }
