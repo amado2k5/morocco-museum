@@ -594,6 +594,39 @@ side by side, and a program holds the rules that a tired writer forgets. The fra
 Set aside: cards inside the Markdown of an account, because a program could not hold the rules of each field. To
 reverse: take the files `*.views.json` away; no other page depends on them.
 
+**D68 · The atlas draws terrain and the museum's points; an overlay needs a source and a date, and version 1 has none.**
+The commission says that a map starts from the terrain and the settlements, and that a boundary carries its source and
+its date. The atlas is where a visitor would look for a border first. What follows from that:
+
+1. The page is `/land/atlas/`. Without scripts it is the list of the 14 lands and the 12 regions, each with a small
+   still map. With scripts it is Leaflet over the museum's own picture of the land, read in parts from two PMTiles
+   archives, one for each theme. Every file comes from this site.
+2. The picture is drawn from two sources only: the heights of the Copernicus DEM GLO-30 and the land cover of ESA
+   WorldCover 2021. It holds the shading of the hills, five kinds of ground, and water. The ground on both sides of
+   every border in the frame is drawn in one way. The coast is the water of WorldCover, not a line of a data set.
+3. The picture holds no name, no road and no line. The names are text over it, in the colour of the text of the page.
+4. The rivers are a layer of their own, with their own file, source and credit, never a part of the picture of the
+   land. Version 1 draws the named rivers of Natural Earth 1:10m (`data/_atlas/rivers.json`): the Moulouya, the Oum
+   Er-Rbia, the Sebou and the Sous. The other five great rivers are rows of `schema/gaps.json` until an open source is
+   found, and the page says that it shows some of the great rivers, not all. The file of OpenStreetMap rivers was cut
+   from the Geofabrik extract (D64) and is withdrawn. No river is drawn by hand.
+5. An overlay is a line that a visitor can switch on. `schema/map-overlays.json` lists them. Each needs a source with
+   its address, and a date; without them the build stops. It is off when the page opens. The legend shows the source
+   and the date beside the switch, with the sentence "The line is the source’s. The museum draws no border of its
+   own." Version 1 has no overlay.
+6. The points are the records with a position, in one file for each land. Below zoom 8 the page asks for the best-known
+   points only, and for the land that the visitor chose. A place in Western Sahara opens with the line of the standing
+   note that its page shows.
+7. A name of an archive never means other bytes. The name ends with its edition: `limewash-proof-4.pmtiles` now, and
+   another edition for the full build.
+8. The box of the map has the shape of the frame of D53 in Web Mercator, computed in the code. The first view fills it, and
+   no visitor moves or zooms out past it: a map with empty ground around it reads as a map that failed to load. North of
+   36 degrees, where the sources of the picture end, the plain land of Natural Earth goes on under the tiles to the edge.
+   Without scripts the same box shows a still picture of the whole frame.
+9. The heights are under the programme's own licence, which has a class of its own, `copernicus-dem`. Its credit
+   (Article 6(b)) and its notice (6(c)) are fixed words. They are copied from the file of the licence into
+   `tests/fixtures/copernicus-dem-licence.json`, and a test holds every place that prints them to that copy.
+
 **D69 · The harvest helper reads the robots.txt of every address before it asks for it.**
 A list of closed hosts knows only the sites that someone has read. A model of phase B must not need judgment to
 fetch. So `scripts/common.py` decides, before each request and each redirect:

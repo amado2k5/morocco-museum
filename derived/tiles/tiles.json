@@ -1,0 +1,15 @@
+{
+ "v": 1,
+ "archives": [
+  {
+   "name": "limewash-proof-4.pmtiles",
+   "sha256": "e987a436276fb2b33040aee2e927a162a7e8ffb040382f3fa823fee59cf56405",
+   "bytes": 2725397
+  },
+  {
+   "name": "night-proof-4.pmtiles",
+   "sha256": "f8fa1f24e6bf283a2ee1f6a92477b755a52ff7733ffe329a55c5fbae35c5bb8e",
+   "bytes": 2368442
+  }
+ ]
+}
