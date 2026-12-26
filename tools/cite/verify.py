@@ -7,6 +7,8 @@ Prose carries markers at the end of a sentence:
     {cite:<source-slug> v.<volume> p.<page>}      a page of one volume
     {cite:<source-slug>}                          the source as a whole
     {cite:<source-slug> <locator>}                a source that is not a book: an object number, a Wikidata id
+    {cite:<source-slug> <series> <year>}          a figure of a table of the documents shelf: a number of the sentence is
+                                                  the figure of that series and year, as far as the sentence prints it
     {cite:<source-slug> p.<page> "word|word"}     a hint: words that the page must show
 
 For a book whose full text is in the library index, or an official document of the documents shelf, the tool reads
@@ -34,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -105,6 +108,10 @@ class Books:
             self.db = citelib.open_index(self.path)
         return self.db
 
+    def figure(self, slug: str, series: str, year: str) -> str | None:
+        row = self._open().execute('select value from figures where book_id = ? and series = ? and year = ?', (slug, series, int(year))).fetchone()
+        return row[0] if row else None
+
     def volume(self, folder: str):
         """(volume id, number of pages of the scan) or None when the index does not hold the folder."""
         return citelib.volume_row(self._open(), folder)
@@ -158,6 +165,16 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
     if source is None:
         return done('source-missing', f'there is no record {sid} in data/source/')
     books = books.of(source)
+    if source.get('table'):
+        at = re.match(r'^(\S+) (\d{4})$', marker['loc'])
+        if not at or 'page' in marker:
+            return done('page-missing', f'a table is cited by the code of the series and the year: {{cite:{marker["slug"]} SP.POP.TOTL 2024}}')
+        value = books.figure(marker['slug'], at.group(1), at.group(2))
+        if value is None:
+            return done('page-missing', f'the table has no figure for the series {at.group(1)} in {at.group(2)}')
+        if citelib.says_figure(marker['sentence'], value, at.group(2)):
+            return done('verified', f'the figure of the table is {value}', by='table', leaf=source['page'])
+        return done('terms-missing', f'the figure of the table is {value}, and no number of the sentence is that figure', leaf=source['page'])
     vols = source['vols']
     indexed = [v for v in vols if v.get('f')]
     page = marker.get('page')
