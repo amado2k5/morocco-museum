@@ -12,6 +12,8 @@ html:not([data-js]) .atlas :is(.atlas-controls, .atlas-map, .atlas-key, .atlas-i
 [data-js]:not([data-broken]) .atlas:not([data-set], [data-off]) .atlas-side { visibility: hidden; }
 [data-js]:not([data-broken]) .atlas:not([data-ready], [data-off]) :is(.atlas-inview, .atlas-note) { visibility: hidden; }
 [data-js]:not([data-broken]) .atlas:not([data-ready], [data-off]) ~ :is(section, aside) { visibility: hidden; }
+/* The foot of the page waits too: a visitor who is at the end before the list comes would see it pushed away. */
+[data-js]:not([data-broken]) body:has(.atlas:not([data-ready], [data-off])) .site-foot { visibility: hidden; }
 .atlas {
   margin: var(--s-5) 0;
   --g-bare: #efe7d3; --g-scrub: #e3e0c4; --g-crops: #d3dcb4; --g-forest: #b9cea9; --g-built: #dccdbd; --g-water: #c9d9e0; --g-river: #2f6580;
