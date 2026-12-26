@@ -369,6 +369,7 @@ test('schema/imports.json has no fault, and each fault is found', () => {
   const cases: [Partial<Imports>, RegExp][] = [
     [{ order: [...real.order, 'nowhere'] }, /the order names the step nowhere/], [{ order: ['base'] }, /is not in the order/],
     [{ steps: { ...real.steps, base: { run: ['node tools/none.ts'] } } }, /is no tool of this repository/], [{ steps: { ...real.steps, ancient: { run: [] } } }, /names no work order/],
+    [{ steps: { ...real.steps, base: { ...real.steps.base!, held: { 'node tools/none.ts': 'a hole' } } } }, /holds back/], [{ steps: { ...real.steps, base: { ...real.steps.base!, held: { [real.steps.base!.run[0]!]: ' ' } } } }, /gives no reason/],
     [{ tools: { ...real.tools, ghost: 'base' } }, /does not run the tool ghost/], [{ rows: [...real.rows, real.rows[0]!] }, /has two rows/],
     [{ rows: [{ path: 'x/' }] }, /must have a tool/], [{ rows: [{ path: 'x/', tool: 'ghost' }] }, /not in "tools"/],
     [{ noManifest: [] }, /the book index .* has no manifest line/], [{ noManifest: [['index/', [], '']] }, /names no tool or no reason/],
@@ -378,4 +379,13 @@ test('schema/imports.json has no fault, and each fault is found', () => {
 
 test('the lists in git and the records agree', async () => {
   assert.deepEqual(await importsCheck.run(), []);
+});
+
+test('import:new stops before must.ts, names the known hole, and runs nothing after it', () => {
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('a/x')] });
+  // The stop stands before the branch of the dry run, so a dry run proves it and can write nothing if it is lost.
+  const run = spawnSync(process.execPath, ['tools/ingest/import-new.ts', '--from', 'measures', '--dry-run'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_WORK: '/nonexistent' } });
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /stopped before "node tools\/ingest\/must\.ts": it has a known hole: a run would drop four rivers/);
+  assert.doesNotMatch(run.stdout, /must\.ts|coverage\.ts/);
 });

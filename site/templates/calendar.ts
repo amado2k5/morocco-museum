@@ -9,12 +9,13 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { DateV } from '../../tools/ingest/lib/types.ts';
 import { allDays, calendarOf, centuriesOf, centuryUrl, centuryYears, chaptersIn, dayKey, dayName, dayNeighbours, dayUrl, DAYS_IN, isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignWords, reignYears, ruleYears, rulersByChapter, surpriseList, whenWords, yearsWords, yearUrl, CALENDAR_CLASSES, SPAN_CLASSES, type Calendar, type DayEntry, type Reign, type RulerRules, namedChapter } from '../lib/calendar.ts';
 import { centuryName, centuryOf, hijriYears, year } from '../lib/dates.ts';
+import { counts } from '../lib/claims.ts';
 import { h, join as joinParts, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { inOrder, namedBefore, rulerRules, type Place } from '../lib/succession.ts';
-import { cards, countHead, crumbs, kindLabel, pager, PER_PAGE, thumb } from './parts.ts';
+import { cards, countHead, crumbs, kindLabel, link, pager, PER_PAGE, thumb } from './parts.ts';
 import { TIME_CSS } from './axes.ts';
 import { emptyList } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
@@ -74,7 +75,7 @@ export function calendarLink(store: Store, r: R, d: DateV): Raw | '' {
 function entry(store: Store, r: R, o: { pic?: boolean; desc?: boolean; lead?: Raw | '' } = {}): Raw {
   const kind = r.kind === r.cls ? '' : kindLabel(store, r);
   const when = whenWords(r);
-  return h`<li class="card">${o.pic ? thumb(store, r) : ''}${o.lead ?? ''}<a href="${r.url}">${r.label}</a><span class="meta">${kind}${kind && when ? ' · ' : ''}${when}</span>${o.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
+  return h`<li class="card">${o.pic ? thumb(store, r) : ''}${o.lead ?? ''}${link(r)}<span class="meta">${kind}${kind && when ? ' · ' : ''}${when}</span>${o.desc !== false && r.desc ? h`<div class="desc">${r.desc}</div>` : ''}</li>`;
 }
 
 /** The two steps at the foot of a page of the calendar. With no step in either direction it prints nothing: no empty landmark. */
@@ -92,12 +93,12 @@ function chapterList(store: Store, list: Chapter[]): Raw {
  * The words of a record about the rule of a person: the office, and the ruling house. The house is left out where
  * the row stands under a heading that names it.
  */
-function officeWords(store: Store, x: Reign, withHouse = true, linkHouse = true): Raw {
+export function officeWords(store: Store, x: Reign, withHouse = true, linkHouse = true): Raw {
   const office = x.officeId ? store.byId.get(x.officeId) : undefined;
   const house = withHouse && x.house ? store.byId.get(x.house) : undefined;
-  const label = x.via === 'ruler_of' ? h`${store.schema.predicates.ruler_of.out}: ${office ? h`<a href="${office.url}">${office.label}</a>` : ''}`
+  const label = x.via === 'ruler_of' ? h`${store.schema.predicates.ruler_of.out}: ${office ? link(office) : ''}`
     : x.kind === 'word' ? h`${t('cal.rulers.word', x.office)}` : h`${x.office}`;
-  return h`${label}${house ? h` · ${linkHouse ? h`<a href="${house.url}">${house.label}</a>` : house.label}` : ''}`;
+  return h`${label}${house ? h` · ${linkHouse ? link(house) : house.label}` : ''}`;
 }
 
 /** Words that a row of the page of rulers says already: the office, the country, the dynasty and its number. */
@@ -109,7 +110,7 @@ export const saysMore = (desc: string): boolean => (desc.match(/[\p{L}\p{N}]+/gu
 function reignList(store: Store, list: Reign[]): Raw {
   return h`<ol class="reigns brief">${list.map((x) => {
     const p = store.byId.get(x.person)!;
-    return h`<li><span class="when">${reignWords(x)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x)}</span></span></li>`;
+    return h`<li><span class="when">${reignWords(x)}</span> <span class="what">${link(p)} <span class="meta">${officeWords(store, x)}</span></span></li>`;
   })}</ol>`;
 }
 
@@ -148,7 +149,7 @@ ${pager(url, p, count)}</div>`;
         out.page(at, page(store, { url: at, title: count > 1 ? `${title}, page ${p}` : title, desc: t('cal.group.desc', plural.toLowerCase(), o.name), chapter: o.chapter, hall: 'time', layout: 'p-list' }, body));
         pages++;
       }
-      more = h`<p class="more">${t('cal.group.shown', num(shown.length), num(all.length))} <a href="${url}">${t('cal.group.all', num(all.length), plural.toLowerCase(), o.name)}</a></p>`;
+      more = h`<p class="more">${counts('cal.group.shown', shown.length, all.length)} <a href="${url}">${counts('cal.group.all', all.length, plural.toLowerCase(), o.name)}</a></p>`;
     }
     html.push(h`<section aria-labelledby="h-${cls}">${countHead(2, plural, all.length, `h-${cls}`)}<ul class="cards">${shown.map((r) => entry(store, r, { pic: cls === 'object' }))}</ul>${more}</section>`);
   }
@@ -172,7 +173,7 @@ function centuryPages(store: Store, out: Out): number {
     const prev = centuries[i - 1];
     const next = centuries[i + 1];
     const body = h`<div class="list-page cal">${crumbs(trail)}
-<header class="list-head"><h1>${cap(name)}</h1><p class="list-count">${yearsWords(a, b)} · ${t('cal.count', num(list.length))}</p>
+<header class="list-head"><h1>${cap(name)}</h1><p class="list-count">${yearsWords(a, b)} · ${counts('cal.count', list.length)}</p>
 <p class="lede">${t('cal.century.lede')}</p></header>
 ${chapters.length ? h`<section aria-labelledby="h-chapters"><h2 id="h-chapters">${t('cal.chapters.head')}</h2>${chapterList(store, chapters)}</section>` : ''}
 ${rulersSection(store, a, b, t('cal.rulers.none.century'))}
@@ -206,7 +207,7 @@ function yearPages(store: Store, out: Out): number {
     const prev = years[i - 1];
     const next = years[i + 1];
     const body = h`<div class="list-page cal">${crumbs(trail)}
-<header class="list-head"><h1>${year(y)}</h1><p class="list-count">${t('cal.count', num(list.length))}${hy ? h` · <span class="derived">${t('rec.hijri', hy)}</span>` : ''}</p>
+<header class="list-head"><h1>${year(y)}</h1><p class="list-count">${counts('cal.count', list.length)}${hy ? h` · <span class="derived">${t('rec.hijri', hy)}</span>` : ''}</p>
 <p class="lede">${t('cal.year.lede', year(y))}</p></header>
 <div class="notice"><p>${t('cal.year.rule1')}</p><p>${t('cal.year.rule2')} <a href="${centuryUrl(c)}">${cap(`the ${centuryName(c)}`)}</a></p></div>
 ${chapters.length ? h`<section aria-labelledby="h-chapters"><h2 id="h-chapters">${t('cal.chapters.head')}</h2>${chapterList(store, chapters)}</section>` : ''}
@@ -270,11 +271,12 @@ function dayPages(store: Store, out: Out): number {
     // Where a day has more than the cap, the best-known stay. They are shown in the order of the years.
     const shown = list.slice().sort((p, q) => byImportance(p.r, q.r) || p.y - q.y).slice(0, DAY_CAP).sort((p, q) => p.y - q.y || p.r.sort.localeCompare(q.r.sort));
     return h`<section aria-labelledby="h-${id}">${countHead(2, head, list.length, `h-${id}`)}<ul class="cards by-year">${shown.map(line)}</ul>${
-      list.length > shown.length ? h`<p class="more">${t('cal.group.shown', num(shown.length), num(list.length))}</p>` : ''}</section>`;
+      list.length > shown.length ? h`<p class="more">${counts('cal.group.shown', shown.length, list.length)}</p>` : ''}</section>`;
   };
   for (const [m, d] of allDays()) {
     const url = dayUrl(m, d);
     const list = cal.days.get(dayKey(m, d)) ?? [];
+    if (!list.length) out.unlisted.add(url);
     const title = t('cal.day.title', dayName(m, d), country);
     // Every day has a step to the day before and to the day after. The calendar is a ring of 366 days: 29 February
     // stands between 28 February and 1 March, and 1 January follows 31 December.
@@ -285,7 +287,7 @@ function dayPages(store: Store, out: Out): number {
       .filter(([day, by]) => day && dayKey(...day) !== dayKey(...by) && dayKey(...day) !== dayKey(m, d))
       .map(([day, _by, words]) => h`${t(words)}: <a href="${dayUrl(...day!)}">${dayName(...day!)}</a>.`);
     const body = h`<div class="list-page cal">${crumbs(trail)}
-<header class="list-head"><h1>${title}</h1><p class="list-count">${t('cal.count', num(list.length))}</p>
+<header class="list-head"><h1>${title}</h1><p class="list-count">${counts('cal.count', list.length)}</p>
 <p class="lede">${t('cal.day.lede')}</p></header>
 ${list.length ? h`${section('events', t('cal.day.events'), list.filter((e) => e.r.cls === 'event'))}
 ${section('births', t('cal.day.births'), list.filter((e) => e.r.cls === 'person' && e.what === 'start'))}
@@ -363,7 +365,7 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const life = whenWords(p);
     // A date of rule that the source gives to the decade, the century or the millennium is no year: it is said in words.
     const coarse = reignWords(x);
-    return h`<li><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<span class="desc">${p.desc}</span>` : ''}</li>`;
+    return h`<li>${link(p)} <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<div class="desc">${p.desc}</div>` : ''}</li>`;
   };
   // The name of a house is a link in its first row of a chapter: the page is long, and the rows after it say the same.
   const datedRow = (x: Reign, linkHouse = true) => {
@@ -373,7 +375,7 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const all = reignYears(x);
     const counts = ruleYears(x);
     const cut = all && counts && (all[0] !== counts[0] || all[1] !== counts[1]) ? h` · ${t('cal.rulers.cut', yearsWords(counts[0], counts[1]))}` : '';
-    return h`<li><span class="when">${reignWords(x)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, true, linkHouse)}${cut}</span></span></li>`;
+    return h`<li><span class="when">${reignWords(x)}</span> <span class="what">${link(p)} <span class="meta">${officeWords(store, x, true, linkHouse)}${cut}</span></span></li>`;
   };
   // A reign that stands under two chapters is one row of the count.
   const counted = new Set<Reign>(got.unplaced);
@@ -387,19 +389,19 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const linked = new Set<string>();
     const firstOf = (x: Reign) => { const first = !linked.has(x.house ?? ''); linked.add(x.house ?? ''); return first; };
     const dated = c.rows.length ? h`<ol class="reigns">${c.rows.map((r) => {
-      if (r.gap) return h`<li class="gap"><span class="when">${yearsWords(r.gap[0], r.gap[1])}</span> <span class="what">${t(r.open ? 'cal.rulers.gap.open' : 'cal.rulers.gap')}</span></li>`;
+      if (r.gap) return h`<li class="gap"><span class="when">${yearsWords(r.gap[0], r.gap[1])}</span> <div class="what">${t(r.open ? 'cal.rulers.gap.open' : 'cal.rulers.gap')}</div></li>`;
       return datedRow(r.reign, firstOf(r.reign));
     })}</ol>` : '';
     const undated = c.undated.length ? h`<h3 id="u-${slug}">${t('cal.rulers.undated')}</h3>${!c.rows.length ? h`<p>${t('cal.rulers.noyears')}</p>` : ''}${c.undated.map(([house, list]) => {
       const s = house ? store.byId.get(house) : undefined;
-      return h`<h4>${s ? h`<a href="${s.url}">${s.label}</a>` : t('cal.rulers.nohouse')}</h4><ul class="reigns undated">${list.map((x) => undatedRow(x, true))}</ul>`;
+      return h`<h4>${s ? link(s) : t('cal.rulers.nohouse')}</h4><ul class="reigns undated">${list.map((x) => undatedRow(x, true))}</ul>`;
     })}` : '';
     // Rulers of these years who stand under the chapter that their state is named for: the chapter points to them.
     const others = new Map<string, Reign[]>();
     for (const e of c.elsewhere) others.set(e.under, [...(others.get(e.under) ?? []), e.reign]);
     const elsewhere = [...others].map(([under, list]) => {
       const to = store.chapters.find((x) => x.id === under)!;
-      return h`<p class="reign-else">${t('cal.rulers.elsewhere')} <a href="#c-${slugOf(to.id)}">${to.label}</a>: ${joinParts(list.map((x) => { const [a, b] = ruleYears(x)!; return h`<a href="${person(x).url}">${person(x).label}</a> (${yearsWords(a, b)})`; }), '; ')}.</p>`;
+      return h`<p class="reign-else">${t('cal.rulers.elsewhere')} <a href="#c-${slugOf(to.id)}">${to.label}</a>: ${joinParts(list.map((x) => { const [a, b] = ruleYears(x)!; return h`${link(person(x))} (${yearsWords(a, b)})`; }), '; ')}.</p>`;
     });
     const people = c.rows.filter((r) => r.reign).map((r) => r.reign!);
     const all = new Set([...people, ...c.undated.flatMap(([, l]) => l)].map((x) => x.person));
@@ -412,25 +414,25 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const says = deep ? t('cal.rulers.deep') : pointsTo ? `${t('cal.rulers.none')} ${t('cal.rulers.elsewhere.says', pointsTo)}` : !from ? t('cal.rulers.none') : `${to && to !== from ? t('cal.rulers.from', from, to) : from}${c.gaps.length ? ` · ${c.gaps.length === 1 ? t('cal.rulers.gap.one') : t('cal.rulers.gap.many', num(c.gaps.length))}` : ''}`;
     // Each chapter is folded: its line says who it holds, and the lines together are the menu of the page.
     return h`<details class="reign-ch" data-c="${slug}"><summary><span class="n">${ch.n}</span> <h2 id="c-${slug}">${ch.label}</h2> <span class="y">${cap(chapterYears(ch))}</span>${deep ? '' : h` <span class="count">${
-      all.size === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(all.size))}</span>`} <span class="says">${says}</span>${reignLine(c, ch)}</summary>
+      all.size === 1 ? counts('cal.rulers.one', all.size) : counts('cal.rulers.many', all.size)}</span>`} <span class="says">${says}</span>${reignLine(c, ch)}</summary>
 <div class="reign-in"><p class="to-ch"><a href="/${ch.id}/">${t('cal.rulers.read', ch.label)}</a></p>${dated}${elsewhere}${undated}</div></details>`;
   });
-  const lost = got.unplaced.length ? h`<details class="reign-ch"><summary><h2 id="c-none">${t('cal.rulers.unplaced')}</h2> <span class="count">${got.unplaced.length === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(got.unplaced.length))}</span></summary><div class="reign-in"><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></div></details>` : '';
+  const lost = got.unplaced.length ? h`<details class="reign-ch"><summary><h2 id="c-none">${t('cal.rulers.unplaced')}</h2> <span class="count">${got.unplaced.length === 1 ? counts('cal.rulers.one', got.unplaced.length) : counts('cal.rulers.many', got.unplaced.length)}</span></summary><div class="reign-in"><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></div></details>` : '';
   const rows = counted.size;
   const url = '/time/rulers/';
   const body = h`<div class="list-page cal rulers">${crumbs([['/time/', 'Time']])}
-<header class="list-head"><h1>${t('cal.rulers.title')}</h1><p class="list-count">${t('cal.rulers.count', num(rows), store.chapters.length)}</p>
+<header class="list-head"><h1>${t('cal.rulers.title')}</h1><p class="list-count">${counts('cal.rulers.count', rows, store.chapters.length)}</p>
 <p class="lede">${t('cal.rulers.lede', country)}</p></header>
 <p class="cal-note">${t('cal.rulers.key')}</p>
 <div class="reign-chs" data-fold="${t('cal.rulers.open')}|${t('cal.rulers.close')}">${sections}${lost}</div>
-<section class="reign-how" aria-labelledby="h-how"><h2 id="h-how">${t('cal.rulers.how')}</h2><p>${t('cal.rulers.rule1')}</p><p>${t('cal.rulers.rule2')}</p><p>${t('cal.rulers.rule3', num(rules.exclude.length))}</p></section></div>`;
+<section class="reign-how" aria-labelledby="h-how"><h2 id="h-how">${t('cal.rulers.how')}</h2><p>${t('cal.rulers.rule1')}</p><p>${t('cal.rulers.rule2')}</p><p>${counts('cal.rulers.rule3', rules.exclude.length)}</p></section></div>`;
   out.page(url, page(store, { url, title: t('cal.rulers.title'), desc: t('cal.rulers.lede', country), hall: 'time', layout: 'p-list', head: TIME_CSS, scripts: ['/assets/fold.js'] }, body));
   return { pages: 1, rows, gaps };
 }
 
 /** The records that "Surprise me" can lead to. A sample build makes their pages too, so that no visitor of it meets a 404. */
 export function surprises(store: Store): R[] {
-  const usable = (r: R) => thumb(store, r) !== '' && store.schema.classes[r.cls]?.page === true;
+  const usable = (r: R) => !r.below && thumb(store, r) !== '' && store.schema.classes[r.cls]?.page === true;
   const hasText = (r: R) => existsSync(join(ROOT, 'content', 'en', `${r.id}.md`));
   return surpriseList(store.byId.values(), usable, hasText);
 }
@@ -439,7 +441,7 @@ function surprisePage(store: Store, out: Out): { pages: number; count: number } 
   const list = surprises(store);
   const url = '/surprise/';
   const body = h`<div class="list-page cal">${crumbs([])}
-<header class="list-head"><h1>${t('cal.surprise.title')}</h1><p class="list-count">${t('cal.surprise.count', num(list.length))}</p>
+<header class="list-head"><h1>${t('cal.surprise.title')}</h1><p class="list-count">${counts('cal.surprise.count', list.length)}</p>
 <p class="lede">${t('cal.surprise.lede')}</p></header>
 ${list.length ? h`<div data-surprise>${cards(store, list.slice().sort(byTime), { pic: true })}</div>` : h`<p>${t('cal.surprise.none')}</p>`}</div>`;
   out.page(url, page(store, { url, title: t('cal.surprise.title'), desc: t('cal.surprise.desc'), layout: 'p-list', scripts: ['/assets/surprise.js'] }, body));

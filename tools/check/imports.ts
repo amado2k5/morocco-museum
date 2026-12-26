@@ -19,6 +19,7 @@ export function importsFileProblems(f: Imports): string[] {
   for (const [s, step] of Object.entries(f.steps)) {
     if (!f.order.includes(s)) out.push(`the step ${s} is not in the order`);
     if (!step.run.length && !step.waits) out.push(`the step ${s} has no command and names no work order that brings one`);
+    for (const [c, why] of Object.entries(step.held ?? {})) if (!step.run.includes(c) || !why?.trim()) out.push(`the step ${s} holds back "${c}", which it does not run, or gives no reason`);
     for (const c of step.run) {
       const script = c.split(' ').find((w) => w.startsWith('tools/'));
       if (!script || !existsSync(join(ROOT, script))) out.push(`the step ${s} runs "${c}", which is no tool of this repository`);
