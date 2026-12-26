@@ -9,8 +9,8 @@ Prose carries markers at the end of a sentence:
     {cite:<source-slug> <locator>}                a source that is not a book: an object number, a Wikidata id
     {cite:<source-slug> p.<page> "word|word"}     a hint: words that the page must show
 
-For a book whose full text is in the library index the tool reads the page and looks for the distinctive terms
-of the sentence (proper names and numbers). The page must show half of them. A hint of two or more parts decides in
+For a book whose full text is in the library index, or an official document of the documents shelf, the tool reads
+the page and looks for the distinctive terms of the sentence (proper names and numbers). The page must show half of them. A hint of two or more parts decides in
 their place: the page must show every part, and the terms are not counted. A hint of one part adds proof: the page
 must show it and also half of the terms (decision D65). The page before and the page after are read too, but only to
 help the writer: a marker whose words are on a page beside the cited one gets the status neighbour-page, which fails.
@@ -82,11 +82,20 @@ def leaf_of(source: dict, vol: dict, page: int | None) -> str | None:
 
 
 class Books:
-    """Reads pages of the library index."""
+    """Reads pages of the library index. `of` gives the reader of the index that holds a source."""
 
-    def __init__(self, index: Path | None):
+    def __init__(self, index: Path | None, docs_index: Path | None = None):
         self.path = index or citelib.index_path()
+        self.docs_index = docs_index
+        self.documents: Books | None = None
         self.db = None
+
+    def of(self, source: dict) -> Books:
+        if not citelib.on_documents_shelf(source):
+            return self
+        if self.documents is None:
+            self.documents = Books(citelib.index_of(source, docs_index=self.docs_index))
+        return self.documents
 
     def _open(self):
         if self.db is None:
@@ -145,6 +154,7 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
     source = sources.get(sid)
     if source is None:
         return done('source-missing', f'there is no record {sid} in data/source/')
+    books = books.of(source)
     vols = source['vols']
     indexed = [v for v in vols if v.get('f')]
     page = marker.get('page')
@@ -179,7 +189,8 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
         row = books.volume(vol['f'])
         if row is None:
             raise SystemExit(f'The index does not hold {vol["f"]}. Is this the index that the source records '
-                             f'were made from? Run tools/ingest/library_export.py and library.ts again.')
+                             f'were made from? Run tools/ingest/library_export.py and library.ts again, or for '
+                             'the documents shelf tools/library/documents.py.')
         vol_id, count = row
         if count is not None and page > count:  # a few books came without a page count
             name = f'volume {vol["v"]}' if many else 'the book'
@@ -276,11 +287,12 @@ def main() -> int:
     ap.add_argument('--check', action='store_true', help='write nothing; fail when a stored result would change')
     ap.add_argument('--verbose', action='store_true', help='also show the markers that pass')
     ap.add_argument('--index', type=Path, help='the library index (default: $MUSEUM_INDEX, then the LaCie)')
+    ap.add_argument('--docs-index', type=Path, help='the index of the documents shelf (default: $MUSEUM_DOCS_INDEX, then the work folder)')
     args = ap.parse_args()
 
     sources = citelib.load_sources()
     variants = citelib.load_variants()
-    books = Books(args.index)
+    books = Books(args.index, args.docs_index)
     counts = dict.fromkeys(STATUSES, 0)
     malformed = stale = 0
     for file in prose_files(args.files):
