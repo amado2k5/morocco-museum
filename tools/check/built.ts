@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { isFileName } from '../../site/lib/pictext.ts';
+import { linkBack, LOCK, lockFaults, lockLines, ownAddresses, pageClasses, readLock } from './addresses.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 import { unlicensed } from '../../site/lib/assets.ts';
 
@@ -13,7 +14,7 @@ export const LIMITS = { page: 200_000, css: 60_000, firstScripts: 35_000 };
 /** Folders of the site that this build does not make: media and tiles are in R2, /api/ is a Worker. */
 const NOT_BUILT = ['/media/', '/tiles/', '/api/'];
 
-type Found = Record<'html' | 'links' | 'empty' | 'images' | 'weight' | 'shell' | 'sitemaps' | 'manifest', Problem[]>;
+type Found = Record<'html' | 'links' | 'empty' | 'images' | 'weight' | 'shell' | 'sitemaps' | 'manifest' | 'locked', Problem[]>;
 let cache: Found | undefined;
 
 function walk(dir: string, base: string, out: string[]): void {
@@ -265,10 +266,10 @@ export function sitemapProblems(pages: string[], emptyDays: ReadonlySet<string>,
 
 function scan(): Found {
   if (cache) return cache;
-  const found: Found = { html: [], links: [], empty: [], images: [], weight: [], shell: [], sitemaps: [], manifest: [] };
+  const found: Found = { html: [], links: [], empty: [], images: [], weight: [], shell: [], sitemaps: [], manifest: [], locked: [] };
   if (!existsSync(join(DIST, 'index.html')) || !existsSync(join(DIST, '_meta', 'manifest.json'))) {
     const missing = [{ file: 'dist/', message: 'the site is not built; run `npm run build` first' }];
-    cache = { html: missing, links: missing, empty: missing, images: missing, weight: missing, shell: missing, sitemaps: missing, manifest: missing };
+    cache = { html: missing, links: missing, empty: missing, images: missing, weight: missing, shell: missing, sitemaps: missing, manifest: missing, locked: missing };
     return cache;
   }
   const files: string[] = [];
@@ -362,6 +363,11 @@ function scan(): Found {
     if (have.has(`${from.slice(1)}index.html`)) found.links.push({ file: 'dist/_meta/redirects.json', message: `${from} is both a page and a redirect` });
   }
 
+  // The addresses of the pages that are no record.
+  const own = ownAddresses(pages, pageClasses(), (url, before) => linkBack(readFileSync(join(DIST, url, 'index.html'), 'utf8'), before));
+  for (const message of lockFaults(lockLines(readLock() ?? ''), own.addresses, new Set(pages), redirects)) found.locked.push({ file: LOCK, message });
+  lockedCheck.note = `${own.addresses.length} addresses; ${own.later} later pages of lists are not held`;
+
   // Styles and scripts.
   const sizeOf = (f: string) => (have.has(f) ? statSync(join(DIST, f)).size : 0);
   const css = sizeOf('assets/site.css');
@@ -405,4 +411,5 @@ export const weightCheck: Check = { name: 'weight', about: 'pages, the styleshee
 export const shellCheck: Check = { name: 'shell', about: 'the header and the footer are the same on every page', run: () => scan().shell };
 export const sitemapsCheck: Check = { name: 'sitemaps', about: 'every page is in one sitemap and open to every crawler; a day of the calendar without a record is a page in no sitemap', run: () => scan().sitemaps };
 export const manifestCheck: Check = { name: 'manifest', about: 'the manifest names every built file with its size and hash', run: () => scan().manifest };
-export const BUILT: Check[] = [htmlCheck, linksCheck, emptyCheck, imagesCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck];
+export const lockedCheck: Check = { name: 'locked', about: `every address of ${LOCK} is a page or leads to one, and every page that is no record is in it`, run: () => scan().locked };
+export const BUILT: Check[] = [htmlCheck, linksCheck, emptyCheck, imagesCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck, lockedCheck];

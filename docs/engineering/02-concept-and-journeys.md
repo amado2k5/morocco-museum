@@ -133,6 +133,8 @@ slug as an alias that redirects.
 Crossing pages are built from land and time: `/at/<land>/<period>/` ("the Tafilalt under the Marinids").
 Calendar pages: `/century/<n>/`, `/year/<n>/`, `/day/<mm-dd>/`.
 
+These addresses, and those of the landing pages and the lists, are permanent too. They stand in `site/addresses.lock`.
+
 ### 4c. The anatomy of a record page
 
 In reading order, which is also the order without styles or scripts:
