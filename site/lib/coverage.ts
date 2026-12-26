@@ -30,7 +30,8 @@ export function coverageTables(): string {
   const rows = coverageRows(c);
   const head = (first: string) => `<thead><tr>${[first, ...['records', 'pages', 'below', 'accounts', 'im', 'pictures'].map((k) => t(`coverage.${k}`))].map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead>`;
   const n = Object.values(c.classes).filter((x) => x.records).length;
-  const table = (caption: string, first: string, list: string[]) => `\n\n<div class="table-wrap"><table><caption>${esc(caption)}</caption>${head(first)}<tbody>${list.join('')}</tbody></table></div>\n\n`;
+  // Seven columns are wider than a phone: the keyboard can reach the box and scroll it.
+  const table = (caption: string, first: string, list: string[]) => `\n\n<div class="table-wrap" role="region" tabindex="0" aria-label="${esc(caption)}"><table><caption>${esc(caption)}</caption>${head(first)}<tbody>${list.join('')}</tbody></table></div>\n\n`;
   return table(t('coverage.classes'), t('coverage.class'), rows.slice(0, n)) + table(t('coverage.chapters'), t('coverage.chapter'), rows.slice(n));
 }
 /** All records below the floor. */
