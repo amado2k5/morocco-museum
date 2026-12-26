@@ -207,7 +207,8 @@ predicates that the projection knows. It decides nothing about the load.
 Removals come first, so the database never holds the old rows and the new rows at once. A run that stops half way
 leaves hashes that do not match and the mark `loading`, and the next run finishes the work. While the mark is there the
 graph Worker answers 503, "The graph is being loaded.", and stores nothing: a visitor never gets a part of the old
-graph and a part of the new. A second run on the same commit writes no node and no relationship.
+graph and a part of the new. A second run on the same commit
+writes no node and no relationship.
 
 A value travels only as a parameter. Only a class label or a relationship type is written into a statement text,
 after `ident()` has checked it. The run summary holds counts only: no record text, no address, no credential.
@@ -276,3 +277,281 @@ carries this museum's stamp.
    database is empty".
 2. **Dry run.** Start "Neo4j sync" on `main` and leave `dry_run` set. The run reads the database and prints the plan.
    The summary shows the projection, the load limit, the Free limit and what would be written.
+3. **The real run.** Start "Neo4j sync" on `main` with `dry_run` cleared. The summary then shows what the database
+   holds after the run.
+4. **Look.** "Neo4j connection check" now names the last sync. Once a graph Worker is deployed, `/api/graph/health`
+   on the host says `"status": "ok"` and gives the counts. No new deploy is needed: the Worker reads the new revision
+   within 1 minute.
+
+After that, the database stays current when the founder starts "Neo4j sync" again after the records changed. A
+later run that would remove many nodes stops and asks for `allow_large_delete`.
+
+The first sync does not depend on a deploy, and a deploy does not depend on it (section 8). Before a graph Worker is
+deployed, nothing writes the daily heartbeat: see section 9.
+
+## 7. The Worker
+
+The entry [`index.js`](../../workers/graph/src/index.js) exports 2 handlers and nothing else: `fetch` and
+`scheduled`. The Worker has no route, no `workers.dev` address and no preview address. The site Worker passes
+`/api/graph/*` to it through the service binding `GRAPH`, so a visitor only ever talks to the host of the museum.
+The same paths also answer without the prefix (`endpointOf()` in
+[`route.js`](../../workers/graph/src/route.js)).
+
+### 7a. The endpoints
+
+All take GET and HEAD. A record id has the form `class/slug`: `^[a-z]+\/[a-z0-9-]{1,96}$` (`ID` in `params.js`).
+
+| Endpoint | Parameters | Limits |
+|---|---|---|
+| `/api/graph/` | none | asks the database nothing |
+| `/api/graph/health` | none | |
+| `/api/graph/search` | `q`: text | at most 200 characters as sent; folded and cut to 80; at least 2 letters or digits; 20 results |
+| `/api/graph/neighbours` | `id`; `limit` (optional) | `limit` from 1 to 100, default 25, for each group |
+| `/api/graph/path` | `from`, `to`: 2 different ids | at most 6 steps; 3 paths |
+| `/api/graph/lineage` | `id`; `dir`: `back`, `forward` or `both` (default) | at most 40 steps; 200 records for each type and direction |
+| `/api/graph/provenance` | `id` | 50 links; the way upward: at most 8 steps, 200 rows for each link |
+
+A text that fails its check is a 400 that names the parameter. A number outside its range is moved to the nearest
+end of the range. A value that is not a whole number gives the default.
+
+**The front door** lists the endpoints with an example of each.
+
+**`health`** works on an empty database. It gives `status` (`ok` or `not-synced`), the counts of nodes and
+relationships, the Free limits with the share that is used, what was synced (`rev`, `commit`, `synced`, `records`,
+`edges`) and the time of the last heartbeat.
+
+**`search`** finds records whose folded label starts with the text, or holds a word that starts with it. An exact
+match comes first, then a label that starts with the text, then the more important record.
+
+**`neighbours`** gives the record and its edges in groups, 1 group for each predicate and direction (`out` or `in`).
+Each group has its total and its first `limit` records, the more important first.
+
+**`path`** gives the shortest paths between 2 records. It asks in 2 rounds:
+
+1. along the types that tie 2 records together. Left out are the hub types (`IN_PERIOD`, `IN_LAND`,
+   `NAMESAKE_NEAR`, `EXAMPLE_OF`, `MADE_OF`) and `HELD_BY`: thousands of records share a chapter, a land or a museum,
+   so such a path says little. `HELD_BY` is allowed when 1 of the 2 records is itself a holder;
+2. only when round 1 finds nothing: along every type. The answer then says `"via": "shared"`; else `"direct"`.
+
+The Worker asks the database for 12 paths, drops those that say the same thing, and returns the first 3. The answer
+has `found`. When a path is found it also has `via`, `length`, and for each path its records and its steps.
+
+**`lineage`** follows 3 types: `SUCCESSOR_OF`, `FOLLOWS`, `CHILD_OF`. `back` follows the edges as git writes them: to
+the predecessor, to what came before, to the parent. `forward` goes the other way. Each chain lists its records with
+their depth, and `truncated` is true when the chain reached 200 records.
+
+**`provenance`** follows `FOUND_AT`, `MADE_IN`, `HELD_BY` and `LOCATED_IN` from the record. For each target it adds
+the way upward through `LOCATED_IN` and `PART_OF`, each place once at its shortest distance. `truncated` is true when a limit was reached.
+
+Every answer of the 5 questions also carries `endpoint`, `query` (the question in its fixed form), `graph` (`rev`,
+`commit`, `at` of the last sync) and `licence` (the address of the licences page).
+
+### 7b. Other answers
+
+| Status | When | Notes |
+|---|---|---|
+| 400 | a parameter is missing or wrong | before any call to the database; `error.param` names it |
+| 403 | the `Origin` is not allowed | before any call to the database |
+| 404 | no such endpoint; or no record with that id in the graph | |
+| 405 | a method other than GET, HEAD, OPTIONS | `allow: GET, HEAD, OPTIONS` |
+| 429 | too many requests from 1 address | `retry-after: 60` |
+| 500 | a failure the Worker does not know | the fixed text "The graph service failed." |
+| 503 | the database is not configured, its address is not of this museum's instance, it refused the login, did not answer, is not available, reported an error, or is empty | `retry-after: 120` |
+| 504 | the database cut the statement off | a statement may run 10 seconds |
+
+Every failure is JSON, `{"error": {"status", "message"}}`, with `cache-control: no-store`. What the database said
+never goes on to a visitor: each message is a fixed text (`SAYS` in
+[`neo4j.js`](../../workers/graph/src/neo4j.js)).
+
+Every JSON answer carries `x-content-type-options: nosniff`, `x-robots-tag: noindex`,
+`referrer-policy: no-referrer` and `vary: Origin`.
+
+### 7c. The order of work
+
+`handleRequest()` in [`service.js`](../../workers/graph/src/service.js) goes in this order, and stops at the first
+step that answers:
+
+1. the origin (403);
+2. the endpoint (404); OPTIONS (204); the method (405);
+3. the front door; `health`;
+4. check the question (400);
+5. read the revision of the graph;
+6. look in the cache;
+7. count the request against the rate limit (429);
+8. ask the database;
+9. read the revision again. When a sync ended meanwhile, go back to step 5, once. When a sync is at work, 503;
+10. store the answer and send it.
+
+### 7d. The cache
+
+- **The revision.** The Worker reads `rev` from the node `Meta {id: 'sync'}` at most once a minute in 1 running
+  copy (`REVISION_MS`). If the database does not answer and an older value is known, the older value is used for 1
+  more minute, so stored answers are still served.
+- **The key** is `cacheKey()`: the museum, the environment, the revision, the endpoint and the question with its
+  parameters in order. A sync changes the revision, so every stored answer of the old graph is left behind without a
+  purge. The museum is in the key because Workers of more than 1 museum run in the same account and zone. The
+  environment is in the key because UAT and production read the same instance.
+- **The stored copy** may stay 86,400 seconds (`EDGE_SECONDS`). It carries no origin, so 1 copy serves every allowed
+  origin.
+- **The browser** is told `public, max-age=<CACHE_SECONDS>`. The configuration says 300. With 0 the answer is
+  `no-store` and nothing is stored.
+- The header `x-graph-cache` says `hit` or `miss`.
+- `health` is never stored; a browser may keep it 60 seconds. The front door may be kept 3,600 seconds.
+
+### 7e. Other origins
+
+`ALLOWED_ORIGINS` holds the 2 hosts of the museum and the word `localhost` (`cors()` in `route.js`). The word allows
+any port of the developer's own computer over http. A request with no `Origin` header is not a cross-origin request
+and passes. Any other origin gets 403, "This service answers the pages of the museum only."
+
+### 7f. The rate limit
+
+The binding `RATE_LIMITER` allows 60 requests in 60 seconds for each address
+(`simple = { limit = 60, period = 60 }`). Production and UAT have their own counters (`namespace_id` 7321 and 7322),
+so they count apart.
+
+- Only a request that reaches the database is counted. A stored answer is not counted, and it is still served to a
+  visitor over the limit. A bad question is still a 400. `health` is always counted.
+- The key is the header `cf-connecting-ip`. The Worker stores no address: Cloudflare keeps the count.
+- Without the binding, or without that header, there is no limit. A limiter that fails does not stop the answer.
+
+### 7g. What the Worker keeps
+
+No log of a request, no cookie, no address. The configuration switches `logpush` and `observability` off. The 1 log
+line is the heartbeat's, once a day, with no visitor data in it: a scheduled event has no request.
+
+## 8. The deploy, and what the site shows when the service is away
+
+**The deploy.** The 2 deploy workflows deploy the graph Worker before the site Worker, because the site Worker binds
+it by name. Then they copy the 4 secrets `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE` to the
+Worker with `wrangler secret bulk`, as JSON on standard input
+([06-hosting-and-deploy.md](06-hosting-and-deploy.md), section 8). The database name is a secret too: the code never
+guesses it. A deploy passes while the database is empty or paused; the smoke test prints a warning. A Worker whose
+address names another instance makes the smoke test red. The museum has 1 instance, so UAT reads the same graph as
+production.
+
+**When the service is away.** Only 1 page asks the service: the Connections explorer. Every other page is complete
+without it.
+
+| State | What `/api/graph/…` answers | What the explorer says |
+|---|---|---|
+| The site Worker has no binding `GRAPH` (also: the local server without `--graph`) | 503, `{"error":"graph_unavailable", …}`, `retry-after: 300` ([`handler.js`](../../workers/site/src/handler.js)) | the service is resting |
+| The graph Worker has no secrets | 503, "The graph database is not configured." | the service is resting |
+| `NEO4J_URI` names another instance, or the Worker has no `GRAPH_INSTANCE` | 503, "The NEO4J_URI secret does not name this museum's instance." The database is asked nothing | the service is resting |
+| The instance is paused or does not answer | 503 | the service is resting |
+| The database is empty: no sync yet | `health`: 200 with `"status": "not-synced"`; a question: 503 | the service is resting |
+| A sync changes the rows, or one broke off | 503, "The graph is being loaded." | the service is resting |
+| Too many requests | 429 | wait 1 minute |
+| The record is not in the graph | 404 as JSON | the graph has no such record |
+
+The sentence for a resting service also says that nothing is lost: every record page lists the connections of its
+record ([16-connections.md](16-connections.md), section 7). On a closed host the site Worker adds
+`x-robots-tag: noindex, nofollow` to the answers of the graph service.
+
+## 9. The limits of AuraDB Free: a full, a paused or a deleted instance
+
+**Size.** 200,000 nodes and 400,000 relationships. The projection stops at 170,000 nodes and 340,000 relationships
+(`LOAD_LIMIT`, section 3), and the sync refuses a projection above the Free limits. `health`, "Neo4j connection check" and the summary of a sync all
+show how full the instance is.
+
+**Pause.** The code states 2 rules of a Free instance: it pauses after 72 hours without activity, and it is deleted
+when it stays paused for more than 30 days (`RESTING` in `instance.mjs`; the comment of the cron in
+`wrangler.production.toml`).
+
+### The keep-awake job
+
+1 small write a day keeps the instance active: `MERGE (m:Meta {id: 'heartbeat'}) SET m.at = $at` (`HEARTBEAT` in
+`statements.js`). It changes 1 property of 1 node, always the same node, so the database does not grow. Before the
+write, the address and the stamp are checked (section 2): the heartbeat is never written into the database of
+another museum.
+
+| Who writes it | When |
+|---|---|
+| The production graph Worker (`scheduled()`, cron `23 4 * * *`) | once a day, when it is deployed |
+| The UAT graph Worker (cron `53 4 * * *`) | once a day, half an hour later, when it is deployed |
+| [`neo4j-awake.yml`](../../.github/workflows/neo4j-awake.yml), "Neo4j keep awake" | by hand only, by the owner or an admin |
+
+- The workflow covers the time when no graph Worker is deployed, and a cron of Cloudflare that stops. It runs
+  `node tools/graph/instance.mjs awake`.
+- It has no timer, and the file holds no recipe for one. A timer is a decision of the owner; it needs a change of
+  the file and of its tests (decision D37).
+- A sync does not keep the instance awake: the founder starts one when the records changed, not every 72 hours.
+- **So before the first deploy, the heartbeat is written only when the owner or an admin starts "Neo4j keep awake".
+  Without a start in every 72 hours, the instance pauses.**
+- The smoke test of a deploy warns when the last heartbeat is older than 48 hours (`HEARTBEAT_HOURS`).
+
+### When the instance is paused
+
+Signs: `/api/graph/health` answers 503; the explorer says that the service is resting; "Neo4j keep awake" or "Neo4j
+connection check" fails. The failed run prints what to do:
+
+1. Open the Aura console (`console.neo4j.io`) and look at the state of the instance.
+2. Resume it when it is paused. Wait until it runs.
+3. Start the workflow again.
+
+No new deploy is needed. A refused login, a missing secret, a wrong database name, an address of another instance or
+the stamp of another museum is not a pause, and the tool says so in other words.
+
+### When the instance is deleted
+
+The records are in git, so nothing is lost but the copy. No tool restores a deleted instance. What follows from the
+code: a new instance is needed; the 4 `NEO4J_` secrets of the repository get its values; section 6 runs again (the
+new database is empty, so the first load is by hand); and a deploy runs, because only the deploy workflows copy the
+secrets to the graph Workers.
+
+## 10. A graph service on a developer's machine
+
+```
+node tools/dev/graph-local.mjs [--port 8787] [--nodes 25000]
+node tools/dev/serve.mjs --dist dist --graph http://127.0.0.1:8787
+```
+
+[`graph-local.mjs`](../../tools/dev/graph-local.mjs) runs the Worker's own code over the stand-in database of the
+tests ([`tests/graph-fake.ts`](../../tests/graph-fake.ts)). The real sync loads it with the records of `data/`, the
+most important first (`--nodes`, 25,000 when not given). Nothing there touches Cloudflare or the real instance. The
+local server accepts only a loopback address for `--graph`.
+
+## 11. Tests
+
+| File | What it holds |
+|---|---|
+| [`tests/graph-projection.test.ts`](../../tests/graph-projection.test.ts) | rows, hashes, the order of the load, the limits and the cut of whole nodes, the report |
+| [`tests/graph-sync.test.ts`](../../tests/graph-sync.test.ts) | first sync, second sync, a run that stopped half way, every guard, an address of another instance, retries, no secret in any line |
+| [`tests/graph-worker.test.js`](../../tests/graph-worker.test.js) | every endpoint, every failure, the cache, other origins, the rate limit, the statements against the schema, an address of another instance, the stamp of another museum, the 3 places of the instance id |
+| [`tests/graph-instance.test.js`](../../tests/graph-instance.test.js) | `check` and `awake`; a paused instance; another instance; another stamp; no connection value printed |
+| [`tests/graph-workflow.test.ts`](../../tests/graph-workflow.test.ts) | the sync and the keep-awake workflow: by hand only, no timer and no recipe for one, who may start them, when the sync writes |
+| [`tests/graph-live.test.js`](../../tests/graph-live.test.js) | the stand-in against a real Neo4j; skipped unless a Neo4j on the same machine is named |
+| [`tests/workers/site-workerd.test.js`](../../tests/workers/site-workerd.test.js) | both Workers in the local Workers runtime: the binding with no connection, an empty, a loaded and a paused database; the heartbeat |
+| [`tests/workers/site-worker.test.js`](../../tests/workers/site-worker.test.js) | the site Worker with and without the binding |
+| [`tests/deploy/smoke-parts.test.js`](../../tests/deploy/smoke-parts.test.js) | the part `graph` of the smoke test |
+
+The records of the tests are invented ([`tests/graph-fixture.ts`](../../tests/graph-fixture.ts)). The test "the
+sync workflow accepts the projection of the records in git" waits while the projection is under `MIN_NODES`
+(decision D22).
+
+## 12. Decisions
+
+Entries in [decisions.md](decisions.md):
+
+- **D16**: the graph is sized against relationships first; a cut removes whole nodes with their relationships.
+- **D20**: the builder does not start the sync workflow, a dry run included.
+- **D22**, **D24**: a floor that came with the engine is not kept as this museum's own; the test waits and the launch
+  check holds the point.
+
+Reasons that the code gives. Decisions **D37** (no timer) and **D40** keep them:
+
+- **Fixed, parameterised statements only**: a visitor can never send a statement.
+- **The HTTP Query API and no driver**: no package of another author beside the secrets.
+- **A Worker with no address of its own**, behind a service binding: a visitor only talks to the host of the museum.
+- **The museum, the environment and the revision are in the cache key**: no answer of another museum or of an older
+  graph is ever given.
+- **The rate limit counts only requests that reach the database.**
+- **1 instance for production and UAT.**
+- **The id of the instance, the stamp and the foreign-node guard**: another museum's instance must never be read
+  or written to by mistake. Every connection checks the id; every write and every answer checks the stamp.
+- **Neither the sync nor the keep-awake workflow has a timer**, and neither holds a recipe for one (D37). A timer
+  is a decision of the owner.
+- **`--no-first-load`** stays an argument of `sync.ts`: a run with it keeps a synced database current and never
+  fills an empty one. No workflow passes it.
+- **Hub types and `HELD_BY` are tried last in a path search**: a path through a chapter, a land or a museum says
+  little.
