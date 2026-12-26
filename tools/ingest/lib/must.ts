@@ -2,9 +2,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { belongFile } from './belong.ts';
-import type { Gaps } from './gaps.ts';
 import { ROOT } from './paths.ts';
 import { ids, type WdEntity } from './wd.ts';
+/** The one writer of schema/gaps.json, which keeps the rows `texts` and `chapters` too. tools/ingest/must.ts takes it from here. */
+export { gapsText } from './gaps.ts';
 
 /** The seven lists of index/must-not-miss/, in the order in which an item of two lists is counted. */
 export const LISTS = ['states-and-dynasties', 'rulers-by-state', 'people-top-1500', 'places-top-1000', 'buildings-and-sites-top-800', 'events-top-800', 'works-top-500'];
@@ -55,8 +56,7 @@ export const openItems = (must: Pick<Must, 'due'>, recordOf: (q: string) => stri
 
 const rows = (list: string[][]): string => list.map((r) => `    ${JSON.stringify(r).replace(/","/g, '", "')}`).join(',\n');
 const listOf = (name: string, list: string[][]): string => (list.length ? `  "${name}": [\n${rows(list)}\n  ]` : `  "${name}": []`);
-/** The two files, one row to a line. */
+/** The file of the due items, one row to a line. */
 export const mustText = Object.assign((m: Must): string => `{\n  "about": ${JSON.stringify(m.about)},\n${listOf('due', m.due)}\n}\n`, {
   about: "What the museum must not miss (target T1 of docs/engineering/plan.md). Written by tools/ingest/must.ts from the seven lists of index/must-not-miss/, never by hand. 'due' are the items with a tie to Morocco by the rules: the Wikidata id, the name in the stored Wikidata, the list, and the property that gives the tie ('record' when the museum has a record already). A due item without a record is an open point of the launch check. The other items have a line with their reason in schema/gaps.json.",
 });
-export const gapsText = (g: Gaps): string => `{\n  "about": ${JSON.stringify(g.about)},\n${listOf('subjects', g.subjects)},\n${listOf('left', g.left)}\n}\n`;

@@ -89,8 +89,9 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           ALLOW_LARGE_DELETE: ${{ inputs.allow_large_delete }}
           # The sync refuses a projection with fewer nodes than this: a sign that records are missing from the
-          # checkout. Raise it as the museum grows.
-          MIN_NODES: '15000'
+          # checkout. 80 percent of the measured nodes, rounded down to a thousand: `npm run graph:min-nodes`
+          # prints it, and the launch check compares the two. Never type it from memory.
+          MIN_NODES: '1000'
         run: |
           args=(--min-nodes "$MIN_NODES" --summary "$GITHUB_STEP_SUMMARY")
           write=false

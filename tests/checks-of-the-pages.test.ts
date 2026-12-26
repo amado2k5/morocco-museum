@@ -4,11 +4,11 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { statedNumbers, typedFigures } from '../tools/check/claims.ts';
 import { differences, volatileLines } from '../tools/check/deterministic.ts';
-import { doorPoints, duePoints, unseenBooks } from '../tools/check/launch.ts';
-import { facesOf, scriptProblems } from '../tools/check/scripts.ts';
+import { DOOR_EXAMPLES, doorPictures, duePoints, isScan, unseenScans } from '../tools/check/launch.ts';
+import { scriptProblems, subsets } from '../tools/check/scripts.ts';
 import { flagProblems } from '../tools/check/territory.ts';
-import { gapsFile } from '../tools/ingest/lib/gaps.ts';
-import { gapsText, itemsOf, mustFile, mustText, OWN_REASONS, verdictOf } from '../tools/ingest/lib/must.ts';
+import { gapsFile, gapsText } from '../tools/ingest/lib/gaps.ts';
+import { itemsOf, mustFile, mustText, OWN_REASONS, verdictOf } from '../tools/ingest/lib/must.ts';
 import { markScripts } from '../site/lib/html.ts';
 import { Notes } from '../site/lib/prose.ts';
 import { comparedLine } from '../site/templates/record.ts';
@@ -21,6 +21,8 @@ test('claims: a typed figure is refused, a token is not, and the fixed parts mus
   assert.match(say('The museum has 3,176 records.'), /"3,176 records" is a figure that is typed/);
   assert.match(say('It holds 128 fine objects.'), /typed/);
   assert.match(say('It holds twelve books.'), /typed/);
+  assert.match(say('Four events and five old monuments.'), /"Four events" .*"five old monuments"/);
+  assert.equal(say('Two books and three events.'), '', 'plain speech');
   assert.equal(say('The museum has {{n:all}} records and {0} places.'), '');
   assert.equal(say('The eight doors and the twenty-one chapters.'), '');
   assert.match(say('The nine doors.'), /the museum has 8 doors/);
@@ -36,16 +38,16 @@ test('claims: the numbers for machines are those of the records', () => {
   assert.match(statedNumbers(counts, llms, { files: [{ class: 'event', records: 150 }] }, FIXED)[0]!.message, /open data has 150/);
 });
 
-const FACES = facesOf('@font-face { font-family: "Noto Naskh Arabic"; unicode-range: U+0600-06FF; } @font-face { font-family: "Noto Serif Hebrew"; unicode-range: U+0590-05FF; } @font-face { font-family: "Noto Sans Tifinagh"; unicode-range: U+2D30-2D65, U+2D6F; }');
+const FACES = subsets('@font-face { font-family: "Noto Naskh Arabic"; unicode-range: U+0600-06FF; } @font-face { font-family: "Noto Serif Hebrew"; unicode-range: U+0590-05FF; } @font-face { font-family: "Noto Sans Tifinagh"; unicode-range: U+2D30-2D65, U+2D6F; }');
 const AR = '\u0641\u0627\u0633', TF = '\u2d30\u2d33\u2d30\u2d37\u2d49\u2d54';
 test('scripts: each word has its language, its direction, its brackets and its typeface', () => {
   const say = (body: string) => scriptProblems(`<html lang="en"><body>${body}</body></html>`, FACES).join('\n');
   assert.equal(say(`<p>Fez (<bdi lang="ar" dir="rtl">${AR}</bdi>), <bdi lang="zgh" dir="ltr">${TF}</bdi></p>`), '');
-  assert.match(say(`<p>${AR}</p>`), /Arabic .* no element with its language \(lang=""\)/);
-  assert.match(say(`<span lang="zgh">${TF}</span>`), /Tifinagh .* no element with its direction/);
+  assert.match(say(`<p>${AR}</p>`), /Arabic .* no element that names its language \(lang="en"\)/);
+  assert.match(say(`<span lang="zgh">${TF}</span>`), /Tifinagh .* no element that names its direction/);
   assert.match(say(`<span lang="ar" dir="rtl">${AR}</span>`), /not isolated/);
-  assert.match(say(`<bdi lang="ar" dir="rtl">${AR} (${AR}</bdi>)`), /one bracket of a pair inside/);
-  assert.match(say('<bdi lang="zgh" dir="ltr">\u2d7f</bdi>'), /has not the character U\+2D7F/);
+  assert.match(say(`<bdi lang="ar" dir="rtl">${AR} (${AR}</bdi>)`), /holds one bracket of a pair and not the other/);
+  assert.match(say('<bdi lang="zgh" dir="ltr">\u2d7f</bdi>'), /the character U\+2D7F .* is not in the subset/);
   assert.equal(say(`<select><option>${AR}</option></select>`), '', 'an option takes no markup');
 });
 
@@ -53,6 +55,9 @@ test('scripts: the closing bracket of an Arabic run stays inside it, and a brack
   const run = (s: string) => `<bdi lang="ar" dir="rtl">${s}</bdi>`;
   assert.equal(markScripts(`${AR} (${AR} 17 ${AR} 2026)`), run(`${AR} (${AR} 17 ${AR} 2026)`));
   assert.equal(markScripts(`${AR} ([${AR}]); Fas`), `${run(`${AR} ([${AR}])`)}; Fas`);
+  assert.equal(markScripts(`${AR} «${AR} 17»`), run(`${AR} «${AR} 17»`));
+  assert.equal(markScripts(`${TF} (${TF} 17)`), `<bdi lang="zgh" dir="ltr">${TF} (${TF} 17)</bdi>`);
+  assert.equal(markScripts(`Fez «${AR}»`), `Fez «${run(AR)}»`);
   assert.equal(markScripts(`Fez (${AR})`), `Fez (${run(AR)})`);
   assert.equal(markScripts(`${AR} (x`), `${run(AR)} (x`);
 });
@@ -62,8 +67,8 @@ test('deterministic: the generator reads no clock and no chance, and two builds 
   assert.equal(volatileLines('site/lib/x.ts', 'Math.random()').length, 1);
   assert.equal(volatileLines('site/lib/x.ts', "new Date('2026-01-01') // new Date()").length, 0);
   assert.equal(volatileLines('site/scripts/x.ts', 'Date.now()').length, 0);
-  const a = new Map([['a', '1'], ['b', '1'], ['_meta/manifest.json', '1']]), b = new Map([['a', '1'], ['b', '2'], ['c', '1']]);
-  assert.deepEqual(differences(a, b).map((p) => [p.file, p.message.slice(0, 22)]), [['dist/b', 'a second build writes '], ['dist/c', 'a second build makes t']]);
+  const a = new Map([['a', '1'], ['b', '1']]), b = new Map([['a', '1'], ['b', '2'], ['c', '1']]);
+  assert.deepEqual(differences(a, b), ['b: the bytes differ', 'c: only the second build made it']);
 });
 
 test('territory: the flag `spanish-city` has its three sentences with their sources, and `outside` its state and its tie', () => {
@@ -112,10 +117,11 @@ test('launch: due items without a record, doors without pictures and scans that 
   const must = { about: '', due: [['Q1', 'A', 'works-top-500', 'P50'], ['Q2', 'B', 'works-top-500', 'record']] };
   assert.deepEqual(duePoints(must, (q) => (q === 'Q2' ? 'work/b' : undefined)), ['1 of the 2 due items of the list "works-top-500" have no record yet: A (Q1)']);
   assert.deepEqual(duePoints(must, () => 'x'), []);
-  const door = (n: number) => ({ doors: [{ id: 'door/ksar', label: 'The ksar' }], inDoor: new Map([['door/ksar', Array.from({ length: n }, () => ({ img: ['media/a'] }))]]) }) as never;
-  assert.deepEqual(doorPoints(door(3)), []);
-  assert.match(doorPoints(door(2))[0]!, /"The ksar" has 2 examples with a picture; the floor is 3/);
-  assert.equal(unseenBooks([['source/a', '1', '2026-12-26', 'x']], [{ id: 'source/a', x: { vols: [] } }, { id: 'source/b', x: { vols: [] } }, { id: 'source/c' }]), 1);
+  const door = (n: number) => doorPictures([{ id: 'door/ksar', label: 'The ksar' }], new Map([['door/ksar', Array.from({ length: n }, () => ({ img: ['media/a'] })) as never]]), (r) => Boolean(r.img?.length));
+  assert.deepEqual([door(3), door(2)].map(([d]) => d!.pictures < DOOR_EXAMPLES), [false, true]);
+  assert.deepEqual([{ prov: { by: 'ingest/library' } }, { prov: { by: 'ingest/documents' }, x: { vols: [] } }, { prov: { by: 'ingest/documents' } }].map((r) => isScan(r as never)), [true, true, false]);
+  const scan = (id: string) => ({ id, x: { vols: [{ v: '1' }] } });
+  assert.deepEqual(unseenScans([scan('source/a'), scan('source/b')], [['source/a', '1', '2026-12-26', 'x']]).unseen, ['source/b']);
 });
 
 test('the rulers of a state: the list says whether it was compared with a printed one', () => {
