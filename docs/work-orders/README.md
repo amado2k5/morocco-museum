@@ -81,7 +81,7 @@ Every file has these parts, in this order.
 ## The list
 
 The order is the order of the numbers. Work orders with the same letter can run at the same time, each in its
-own worktree. The list is filled as phase A settles each part; a line without a file is not written yet.
+own worktree. Each order from 00 to 26 has its file.
 
 | No. | Work order | After | Group |
 |---|---|---|---|
@@ -103,7 +103,7 @@ own worktree. The list is filled as phase A settles each part; a line without a 
 | 14 | Roads and crossings | 01, 07 | D |
 | 15 | Time: centuries, years and days; the Turns for every chapter | 03, 06, 08 | E |
 | 16 | Accounts, round 1: chapters, lands, doors, dynasties, rulers | 03 to 06, 08 | F |
-| 17 | Accounts, round 2: regions, provinces, cornerstone people, monuments, events, subjects | 16 | G |
+| 17 | Accounts, round 2: towns, regions, provinces, cornerstone people, rulers of importance 3, monuments, events, subjects | 16 | G |
 | 18 | The cards of the register of contested matters | 16 | G |
 | 19 | Stories, walks and the pages for a class | 17 | H |
 | 20 | Search guides, the list of names, the sitemaps | 17 | H |
