@@ -6,7 +6,7 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync,
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
-import { importsFileProblems, licenceProblems, linkProblems, listProblems, noLineProblems, pathsOf, recordProblems } from '../tools/check/imports.ts';
+import { importsFileProblems, licenceProblems, linkProblems, listProblems, noLineProblems, pathsOf, pictureLineProblems, recordProblems } from '../tools/check/imports.ts';
 import { closedSites } from '../tools/ingest/lib/closed.ts';
 import { LISTS, mustFile, mustText } from '../tools/ingest/lib/must.ts';
 import { importsFile, linksOf, noManifestFor, planOf, readImports, rowOf, STATE, stateProblems, takenOf, writeImports, type Imports, type Link, type State, type Taken } from '../tools/ingest/lib/imports.ts';
@@ -384,6 +384,18 @@ test('the statement of a holder is confirmed by the latest year of print of the 
   // The year confirms the statement of a holder and opens nothing else.
   assert.match(says({ start: year(1900) }, 'a/closed.json'), /is read-only/);
   assert.match(says({ start: year(1900) }, 'a/nc.json'), /is nc/);
+});
+
+test('a picture whose manifest line is closed, or stricter than the picture says, is a problem, so no link to it passes', () => {
+  const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
+  const says = (lic: string, l: string, c = '') => pictureLineProblems([{ id: 'media/commons-1', lic, x: { sha256: '1'.padEnd(64, '0') } }], new Map([['commons-media', [taken('images/commons/a/1.jpg', h16('1'), { l, c })]]]), classes).join();
+  assert.equal(says('cc-by', 'CC BY 4.0', 'cc-by'), '');
+  assert.equal(says('cc-by-sa', 'CC BY 4.0', 'cc-by'), '');
+  assert.match(says('cc-by', 'All rights reserved'), /^media\/commons-1 has the class cc-by, and the manifest line of images\/commons\/a\/1\.jpg is read-only: "All rights reserved"$/);
+  assert.match(says('cc-by', 'CC BY 4.0', 'read-only'), /is read-only/);
+  assert.match(says('cc-by', 'No restrictions', 'unknown'), /is no-known-restrictions/);
+  assert.match(says('cc-by', 'CC BY-SA 4.0', 'cc-by-sa'), /is cc-by-sa/);
+  assert.match(readFileSync(join(ROOT, 'tools/check/imports.ts'), 'utf8'), /\.\.\.pictureLineProblems\(allRecords\(\['media'\]\)/);
 });
 
 test('both writers make the same list, sorted by path, and refuse a file of another tool', () => {
