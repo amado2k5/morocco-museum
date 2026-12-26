@@ -1,0 +1,4 @@
+{
+  "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
+  "records": []
+}

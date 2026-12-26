@@ -1,0 +1,82 @@
+/* Design tokens. Two themes: Limewash (light) and Night (dark). See docs/engineering/03-design-system.md.
+   Each colour is written once as light-dark(limewash, night). The plain values before the @supports block are
+   the Limewash theme for a browser that does not know light-dark(). */
+:root {
+  color-scheme: light dark;
+  --bg: #f7f3ea;
+  --bg-raised: #fffdf8;
+  --bg-sunken: #ece5d6;
+  --text: #1d1b18;
+  --text-muted: #5a544a;
+  --heading: #14263d;
+  --link: #1a4e8a;
+  --link-hover: #0f3566;
+  --line: #d9cfbb;
+  --line-strong: #7a705d;
+  --focus: #b0531f;
+  --q-north: #1f4f9a;
+  --q-ocean: #0f6b70;
+  --q-capitals: #6a2f5b;
+  --q-mountains: #2c6a45;
+  --q-south: #8a5a00;
+  --q-east: #a03a22;
+  --ok: #2c6a45;
+  --warn: #8a5a00;
+
+  --serif: "Source Serif 4", "Source Serif 4 Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Source Sans 3", "Source Sans 3 Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --arabic: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Scheherazade New", serif;
+  --tifinagh: "Noto Sans Tifinagh", "Ebrima", sans-serif;
+  --hebrew: "Noto Serif Hebrew", "Times New Roman", serif;
+
+  --t--1: clamp(.875rem, .86rem + .08vw, .9375rem);
+  --t-0: clamp(1.0625rem, 1.03rem + .16vw, 1.1875rem);
+  --t-1: clamp(1.2rem, 1.15rem + .25vw, 1.4rem);
+  --t-2: clamp(1.45rem, 1.36rem + .44vw, 1.8rem);
+  --t-3: clamp(1.75rem, 1.59rem + .81vw, 2.4rem);
+  --t-4: clamp(2.1rem, 1.78rem + 1.63vw, 3.4rem);
+  --t-5: clamp(2.6rem, 2rem + 3vw, 5rem);
+
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem;
+  --s-9: 6rem; --s-10: 8rem;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --measure: 36em;
+  --d-1: 120ms; --d-2: 200ms; --d-3: 360ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  /* The right end of a strip that scrolls sideways fades, which says that there is more. */
+  --fade: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+  /* The colour of the land of the page. Without a land it is the colour of the headings. */
+  --land: var(--heading);
+}
+@supports (color: light-dark(#000, #fff)) {
+  :root {
+    --bg: light-dark(#f7f3ea, #0f1420);
+    --bg-raised: light-dark(#fffdf8, #171d2c);
+    --bg-sunken: light-dark(#ece5d6, #0a0e17);
+    --text: light-dark(#1d1b18, #ece6d8);
+    --text-muted: light-dark(#5a544a, #a9a595);
+    --heading: light-dark(#14263d, #f4efe2);
+    --link: light-dark(#1a4e8a, #8fb8f0);
+    --link-hover: light-dark(#0f3566, #bdd5f7);
+    --line: light-dark(#d9cfbb, #2a3246);
+    --line-strong: light-dark(#7a705d, #6f7a94);
+    --focus: light-dark(#b0531f, #ffb454);
+    --q-north: light-dark(#1f4f9a, #7fa8ee);
+    --q-ocean: light-dark(#0f6b70, #5cc7c4);
+    --q-capitals: light-dark(#6a2f5b, #d39ac8);
+    --q-mountains: light-dark(#2c6a45, #7fc797);
+    --q-south: light-dark(#8a5a00, #e8c36a);
+    --q-east: light-dark(#a03a22, #f09a7e);
+    --ok: light-dark(#2c6a45, #7fc797);
+    --warn: light-dark(#8a5a00, #e8c36a);
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="light"] { color-scheme: light; }
+}
+/* The six quarters. An element that names a quarter takes its colour; the name of the land always stands beside it. */
+[data-q="north"] { --land: var(--q-north); }
+[data-q="ocean"] { --land: var(--q-ocean); }
+[data-q="capitals"] { --land: var(--q-capitals); }
+[data-q="mountains"] { --land: var(--q-mountains); }
+[data-q="south"] { --land: var(--q-south); }
+[data-q="east"] { --land: var(--q-east); }

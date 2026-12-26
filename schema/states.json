@@ -1,0 +1,8 @@
+{
+  "about": "The states of the museum. `line` is the line of the states and dynasties that ruled Morocco or the greater part of it: the record id, the Wikidata id, the label. A test holds that each has a record. `dynasties` is not used here and stays empty. `eras` are names of times that are in use for Morocco. `others` are states and ruling houses abroad, or inside a part of the country (the emirate of Nekor, the republic of Salé, the Rif Republic), each with what ties it to Morocco. The Wikidata tool makes a state only of an entity on this list; a new one stops the run, and a person decides. `out` are entities that Wikidata types as a state and that are none.",
+  "line": [],
+  "dynasties": [],
+  "eras": [],
+  "others": [],
+  "out": []
+}

@@ -1,0 +1,4 @@
+{
+  "about": "Volumes of the library for sources of islam.museum whose scans carry no usable title (\"Encyclopaedia_of_Islam_vol_11_W Z\"), so that tools/ingest/library.ts cannot find the book by itself. It adds them to derived/library/im-sources.jsonl. 'n' is the number of pages of the scan; the page of a citation is the page of the scan.",
+  "books": []
+}

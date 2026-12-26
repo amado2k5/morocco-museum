@@ -1,0 +1,448 @@
+// The page of one record. The order of the parts is the reading order of docs/engineering/02, section 4c.
+import { calendarLink } from './calendar.ts';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
+import { officeWords } from '../lib/calendar.ts';
+import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
+import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
+import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
+import { licenceOf } from '../lib/licence.ts';
+import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
+import { volumeAndPage } from '../lib/scan.ts';
+import { byImportance, byName, type R, type Store } from '../lib/store.ts';
+import { hasString, t } from '../lib/strings.ts';
+import { partsOf } from '../lib/texts.ts';
+import { listWay } from '../lib/ways.ts';
+import { citedName, fullName } from '../lib/titles.ts';
+import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
+import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, keptBy, picturesOf, years } from './parts.ts';
+import { exploreLink } from './connections.ts';
+import { exhibitSection } from './exhibit.ts';
+import { filmSection } from './av.ts';
+import { librarySection } from './library.ts';
+import { modelSection } from './model.ts';
+import { cardOf, chapterYears, page } from './shell.ts';
+import { inTerritory, territoryNote } from './territory.ts';
+
+/** How many related records a group shows on the record page before it links to its own list. */
+export const GROUP_CAP = 12;
+/** How many pictures the gallery of a record page shows after the lead picture. */
+export const GALLERY_CAP = 11;
+/** How many provinces a region page shows, how many communes a province page, and how many places a commune page. */
+export const UNIT_CAP = 150;
+
+const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
+const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
+
+// Where the list of all records of a class is, and what the hall calls it.
+export const CLASS_INDEX: Record<string, string> = {
+  person: '/people/all/', group: '/people/groups/', place: '/land/places/', monument: '/doors/monuments/', route: '/land/routes/',
+  object: '/collection/all/', holder: '/collection/holders/', state: '/time/states/', event: '/time/events/',
+  work: '/library/works/', source: '/library/sources/', topic: '/stories/subjects/',
+  story: '/stories/', period: '/time/', land: '/land/', door: '/doors/',
+};
+/** Classes whose pages another template makes: they have no list from A to Z and no record page of the common kind. */
+export const OWN_PAGES = ['period', 'land', 'door', 'story'];
+
+export type Group = {
+  key: string; title: string; list: R[];
+  /** The doubt of the source about a connection, by the id of the other record: "possibly", "said to be". */
+  cert: Map<string, string>;
+  /** How many records the page shows, when not GROUP_CAP. */
+  cap?: number;
+};
+
+/** The related records of a record, in groups: its own edges first, then the edges that point to it. */
+/** Links whose name says already what stands at the other end. */
+const ALONE = new Set(['born_in', 'died_in', 'buried_in', 'lived_in', 'worked_in', 'travelled_to', 'educated_at', 'occurred_at', 'near', 'found_at', 'made_in', 'minted_at', 'signed_at', 'ruler_of', 'member_of']);
+/** The order of the groups on the page of a place, by the class of what they hold. */
+const PLACE_ORDER = ['monument', 'object', 'person', 'group', 'event', 'place', 'route', 'holder', 'work', 'state', 'topic'];
+/** A province or a prefecture: the second level of the administrative units. */
+const isProvince = (r: R) => r.kind === 'province' || r.kind === 'prefecture';
+
+export function connections(store: Store, r: R): Group[] {
+  const groups = new Map<string, Group>();
+  const add = (key: string, title: string, id: string, cert?: unknown) => {
+    const x = store.byId.get(id);
+    if (!x || x.cls === 'media' || x.cls === 'period' || x.cls === 'land' || x.cls === 'door') return;
+    let g = groups.get(key);
+    // "Spouse" reads the same in both directions, and "Written by" is the other side of "author of": one list.
+    g ??= [...groups.values()].find((o) => o.title === title);
+    if (!g) { g = { key, title, list: [], cert: new Map() }; groups.set(key, g); }
+    // Two statements of one connection: the one without a doubt counts.
+    if (!g.list.includes(x)) { g.list.push(x); if (typeof cert === 'string') g.cert.set(id, cert); }
+    else if (typeof cert !== 'string') g.cert.delete(id);
+  };
+  for (const e of r.rel ?? []) {
+    const p = store.schema.predicates[e[0]];
+    if (p) add(`o-${e[0]}`, p.out, e[1], e[2]?.cert);
+  }
+  for (const e of r.inb) {
+    const p = store.schema.predicates[e[0]];
+    if (!p) continue;
+    const x = store.byId.get(e[1]);
+    if (!x) continue;
+    // An edge that reads the same in both directions (two places with a like name beside each other): one list.
+    if (p.sym) { add(`o-${e[0]}`, p.out, e[1]); continue; }
+    // A region lists its provinces and prefectures, a province its communes, and a commune its towns, villages and
+    // quarters, in full.
+    if (r.cls === 'place' && x.cls === 'place' && (e[0] === 'located_in' || e[0] === 'part_of') && (r.kind === 'region' || isProvince(r) || r.kind === 'commune')) {
+      if (r.kind === 'region' && isProvince(x)) add('i-provinces', t('rec.group.provinces'), e[1]);
+      else if (isProvince(r) && x.kind === 'commune') add('i-communes', t('rec.group.communes'), e[1]);
+      else if (r.kind === 'commune') add('i-unit-places', t('rec.group.unitPlaces'), e[1]);
+      else add('i-wide-places', t('rec.group.widePlaces'), e[1]);
+      continue;
+    }
+    // A place or a holder gathers many kinds of record; name the group by what the records are.
+    const many = r.cls === 'place' || r.cls === 'holder' || r.cls === 'state' || r.cls === 'topic';
+    const plural = store.schema.classes[x.cls]?.plural ?? x.cls;
+    // "Monuments and sites here" on the page of a place; "Born here" needs no "people" after it.
+    const title = !many ? p.in : r.cls === 'place' && e[0] === 'located_in' ? t('rec.group.here', sentence(plural)) : ALONE.has(e[0]) ? p.in : `${p.in}: ${plural}`;
+    add(`i-${e[0]}${many ? '-' + x.cls : ''}`, title, e[1], e[2]?.cert);
+  }
+  const out = [...groups.values()];
+  for (const g of out) {
+    if (g.key === 'i-provinces' || g.key === 'i-communes' || g.key === 'i-unit-places') { g.cap = UNIT_CAP; g.list.sort(g.key === 'i-unit-places' ? byImportance : byName); }
+    else g.list.sort(byImportance);
+  }
+  // The units of a region, a province or a commune come first: they are what the visitor of such a page looks for.
+  // On the page of a place follow the monuments, the finds, the people and the events; what holds the place comes last.
+  const first = (g: Group) => (g.key === 'i-provinces' || g.key === 'i-communes' ? 0 : g.key === 'i-unit-places' || g.key === 'i-wide-places' ? 1
+    : r.cls !== 'place' ? 2 : g.key.startsWith('o-') ? 20 : 2 + ((PLACE_ORDER.indexOf(g.key.split('-').pop()!) + 1) || 12));
+  out.sort((a, b) => first(a) - first(b));
+  return out;
+}
+
+export function groupSlug(key: string): string {
+  return key.replace(/_/g, '-');
+}
+
+function factRows(store: Store, r: R, notes: Notes): Raw[] {
+  const rows: Raw[] = [];
+  const mark = (s?: number) => (r.src[s ?? 0] ? notes.mark(r.src[s ?? 0]) : '');
+  const row = (k: string, v: Raw | string, m: Raw | '' = '') => rows.push(h`<div><dt>${k}</dt><dd>${v}${m}</dd></div>`);
+  // A century or a decade has no Hijri year of its own, so none is worked out from it.
+  const hijri = ({ y, m, d, p }: NonNullable<R['start']>) => {
+    if (p === 'century' || p === 'millennium' || p === 'decade') return '';
+    const c = r.chapter ? store.chapters.find((x) => x.id === r.chapter) : undefined;
+    // The Hijri year stands beside a date from the first Muslim armies in the country to the treaty of Fes.
+    const hy = c && c.n >= 7 && c.n <= 18 ? hijriYears(y, p === 'day' || p === 'month' ? m : undefined, p === 'day' ? d : undefined) : null;
+    return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
+  };
+  const dated = (key: string, d: NonNullable<R['start']>) =>
+    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
+  if (r.cls === 'person') {
+    if (r.start) dated('rec.born', r.start);
+    if (r.end) dated('rec.died', r.end);
+  } else if (r.cls !== 'period') {
+    if (r.start && r.end) { dated('rec.from', r.start); dated('rec.until', r.end); }
+    else if (r.start) dated('rec.dated', r.start);
+    else if (r.end) dated(isBound(r.end) ? 'rec.dated' : 'rec.until', r.end);
+  }
+  // Facts with the same key share a row.
+  const byKey = new Map<string, Fact[]>();
+  for (const f of r.facts ?? []) {
+    if (f.k === 'website' || f.k === 'note') continue;
+    // A height is a fact of sport. For a person of long ago no source can know it.
+    if (f.k === 'height' && r.cls === 'person' && (r.end ?? r.start ?? { y: 2000 }).y < 1850) continue;
+    const l = byKey.get(f.k);
+    if (l) l.push(f); else byKey.set(f.k, [f]);
+  }
+  for (const [k, list] of byKey) {
+    const values = list.map((f) => {
+      const v = typeof f.v === 'number' ? num(f.v) : f.v;
+      const at = f.at ? ` (${f.at.replace(/^(-?\d+)\/(-?\d+)$/, '$1–$2').replace(/^(-?\d+)\/$/, 'from $1').replace(/^\/(-?\d+)$/, 'until $1')})` : '';
+      return `${v}${f.u ? ' ' + f.u : ''}${at}`;
+    });
+    row(sentence(k), values.join('; '), mark(list[0].s));
+  }
+  // The offices that the record gives with a date, each with the source of the statement. The connections below
+  // name the same offices without their years.
+  const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
+  if (offices.length) {
+    row(t('rec.offices'), joinParts(offices.map((e) => h`${link(store.byId.get(e[1])!)}, ${officeWords(e[2])}${mark(typeof e[2]?.s === 'number' ? e[2].s : undefined)}`), '; '));
+  }
+  const note = r.facts?.find((f) => f.k === 'note');
+  if (note) row('Note', String(note.v), mark(note.s));
+  const site = r.facts?.find((f) => f.k === 'website');
+  if (site) row('Website', h`<a href="${String(site.v)}" rel="external">${String(site.v).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a>`, mark(site.s));
+  if (r.geo) {
+    const [la, lo] = r.geo;
+    const text = `${Math.abs(la).toFixed(4)}° ${la >= 0 ? 'N' : 'S'}, ${Math.abs(lo).toFixed(4)}° ${lo >= 0 ? 'E' : 'W'}`;
+    // What kind of point it is, said plainly: the centre of a unit, a rough position, or a point that does not agree with the stated unit.
+    const kindOfPoint = r.flags?.includes('doubtful-position') ? t('rec.geo.doubt') : r.flags?.includes('rough-position') ? t('rec.geo.rough') : r.geop === 'centroid' ? t('rec.geo.centroid') : '';
+    row(t('rec.coords'), h`${text}${kindOfPoint ? h` <span class="derived">${kindOfPoint}</span>` : ''}`, mark(typeof r.x?.gs === 'number' ? r.x.gs : undefined));
+  }
+  if (r.flags?.includes('snapped')) row(t('rec.note'), t('rec.flag.snapped'));
+  // A dataset or a collection that the museum takes data from: its licence, the exact one where the museum has read it.
+  if (r.cls === 'source' && (r.kind === 'dataset' || r.kind === 'museum-collection')) {
+    const lic = licenceOf(store, r);
+    if (lic) row(t('rec.licence'), lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : lic.label);
+  }
+  return rows;
+}
+
+/**
+ * The name plate: under the English name, the Arabic form and the Tifinagh form, each with its Latin form. The Latin
+ * form of the Arabic is the one that a source gives (`tr`); the museum does not guess vowels. The Latin form of the
+ * Tifinagh is computed letter by letter, and the plate says so. A form that no source gives is absent.
+ */
+function namePlate(r: R, notes: Notes): Raw | '' {
+  const names = (r.names ?? []).filter((n) => n.type !== 'variant' && n.type !== 'old' && n.type !== 'ancient');
+  const ar = names.find((n) => n.lang === 'ar');
+  const tf = names.find((n) => /^(zgh|ber|shi|rif|tzm)$/.test(n.lang) && /[\u2d30-\u2d7f]/.test(n.t));
+  if (!ar && !tf) return '';
+  const mark = (n: { s?: number }) => (typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : '');
+  const tfLatin = tf ? tf.tr ?? tifinaghToLatin(tf.t) : undefined;
+  return h`<p class="plate">${ar ? h`<span class="plate-form">${foreign(ar.t, 'ar')}${ar.tr ? h` <span class="lg" lang="ar-Latn">${ar.tr}</span>` : ''}${mark(ar)}</span>` : ''}${
+    tf ? h` <span class="plate-form"><bdi lang="zgh" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
+    tf && !tf.tr && tfLatin ? h` <span class="plate-note">${t('rec.plate.computed')}</span>` : ''}</p>`;
+}
+
+/** Every form of the name: the form, its language, who used it and the source. */
+function namesSection(r: R, notes: Notes): Raw | '' {
+  const names = r.names ?? [];
+  if (!names.length && !r.flags?.includes('romanised')) return '';
+  const row = (n: NonNullable<R['names']>[number]) => {
+    const typeKey = n.type ? `rec.name.${n.type}` : '';
+    const what = joinParts([langName(n.lang), n.type && n.type !== 'native' && hasString(typeKey) ? t(typeKey) : ''], ', ');
+    return h`<tr><td>${foreign(n.t, n.lang)}${n.tr ? h` <span class="lg">${n.tr}</span>` : ''}</td><td>${what}</td><td>${n.by ?? ''}</td><td>${typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : ''}</td></tr>`;
+  };
+  return h`<section class="names" aria-labelledby="h-names"><h2 id="h-names">${t('rec.names')}</h2>${names.length ? h`<div class="table-wrap"><table><thead><tr><th scope="col">${t('rec.names.form')}</th><th scope="col">${t('rec.names.lang')}</th><th scope="col">${t('rec.names.by')}</th><th scope="col">${t('rec.names.src')}</th></tr></thead><tbody>${names.map(row)}</tbody></table></div>` : ''}${
+    r.flags?.includes('romanised') ? h`<p class="variants note-own">${t('rec.flag.romanised')}</p>` : ''}</section>`;
+}
+
+/** "This land through time": for a place, the line of every chapter, with the link to the crossing of its land. */
+function throughTime(store: Store, r: R): Raw | '' {
+  if (r.cls !== 'place' || !r.land) return '';
+  const land = store.lands.find((l) => l.id === r.land);
+  if (!land) return '';
+  const rows = store.chapters.map((c) => {
+    const n = store.inCrossing.get(`${land.id}|${c.id}`)?.length ?? 0;
+    const name = h`<span class="n">${c.n}</span> ${c.label} <span class="y">${chapterYears(c)}</span>`;
+    return n ? h`<li><a href="/at/${slugOf(land.id)}/${slugOf(c.id)}/">${name}</a> <span class="count">${num(n)}</span></li>` : h`<li><span class="none">${name}</span> <span class="count">0</span></li>`;
+  });
+  return h`<section class="along" aria-labelledby="h-through"><h2 id="h-through">${t('rec.through')}</h2><p class="tally-note">${t('rec.through.note', land.label)}</p><ol class="tally">${rows}</ol></section>`;
+}
+
+/** The day on which a source was read, or the version of islam.museum that a record was copied from. */
+function readWords(at?: string): Raw | '' {
+  if (!at) return '';
+  const version = IM_VERSIONS[at];
+  return h` <span class="derived">(${version ? t('src.version', dayWords(version)) : t('src.read', dayWords(at))})</span>`;
+}
+
+/** The numbered sources of a page, one list item for each: the name, the place in it, and the link to it. */
+export function sourceItems(store: Store, notes: Notes): Raw[] {
+  return notes.list.map((s: Src, i) => {
+    const rec = store.byId.get(s.id);
+    const name = rec ? link(rec) : s.id.replace(/^source\//, '');
+    return h`<li id="src-${i + 1}">${name}${s.loc ? h`, <span class="loc">${volumeAndPage(s.loc) ? locWords(s.loc) : s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
+      s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}${readWords(s.at)}</li>`;
+  });
+}
+
+function sourcesSection(store: Store, r: R, notes: Notes): Raw {
+  // Every source of the record is listed, used by a mark or not.
+  for (const s of r.src) notes.add(s);
+  const items = sourceItems(store, notes);
+  return h`<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>
+<p>${t('rec.sources.intro')}</p><ol class="src-list">${items}</ol>
+<h3>${t('rec.cite')}</h3>${citeLine(store, citedName(store, r), r.url)}</section>`;
+}
+
+function identifiers(r: R): Raw | '' {
+  const ext = r.ext ?? {};
+  const rows: Raw[] = [];
+  const add = (label: string, href: string, text: string) => rows.push(h`<li>${label}: <a href="${href}" rel="external">${text}</a></li>`);
+  if (ext.wikidata) add('Wikidata', `https://www.wikidata.org/wiki/${ext.wikidata}`, ext.wikidata);
+  if (ext.enwiki) add('Wikipedia (English)', `https://en.wikipedia.org/wiki/${encodeURIComponent(ext.enwiki.replace(/ /g, '_'))}`, ext.enwiki);
+  if (ext.arwiki) rows.push(h`<li>Wikipedia (Arabic): <a href="https://ar.wikipedia.org/wiki/${encodeURIComponent(ext.arwiki.replace(/ /g, '_'))}" rel="external">${foreign(ext.arwiki, 'ar')}</a></li>`);
+  if (ext.pleiades) add('Pleiades', `https://pleiades.stoa.org/places/${ext.pleiades}`, ext.pleiades);
+  if (ext.geonames) add('GeoNames', `https://www.geonames.org/${ext.geonames}`, ext.geonames);
+  if (ext.viaf) add('VIAF', `https://viaf.org/viaf/${ext.viaf}`, ext.viaf);
+  if (ext.whs) add('UNESCO World Heritage', `https://whc.unesco.org/en/list/${ext.whs}`, ext.whs);
+  if (ext.im && r.own !== 'im') add(t('rec.also'), `https://islam.museum/en/${ext.im}/`, ext.im);
+  return rows.length ? h`<section class="ids"><h3>${t('rec.ids')}</h3><ul>${rows}</ul></section>` : '';
+}
+
+function compass(store: Store, r: R): Raw | '' {
+  const nb = r.nb ?? {};
+  const item = (key: 'e' | 'l', word: string, rel?: string) => {
+    const x = nb[key] ? store.byId.get(nb[key]!) : undefined;
+    return x ? h`<li class="go-${key}"><a href="${x.url}" data-go="${key}"${rel ? raw(` rel="${rel}"`) : ''}><span class="dir">${word}</span> <span class="to">${fullName(store, x)}</span></a></li>` : '';
+  };
+  const items = [item('e', t('compass.earlier'), 'prev'), item('l', t('compass.later'), 'next')];
+  if (items.some(Boolean)) return h`<nav class="compass" aria-label="${t('compass.label')}"><ul>${items}</ul></nav>`;
+  // No neighbour in time: the list that the record stands in.
+  const index = CLASS_INDEX[r.cls];
+  if (!index) return '';
+  const way = listWay(store, r, index);
+  const step = (key: string, word: string, url: string, label: string, rel = '') =>
+    h`<li class="go-${key}"><a href="${url}" data-go="${key}"${rel ? raw(` rel="${rel}"`) : ''}><span class="dir">${word}</span> <span class="to">${label}</span></a></li>`;
+  return h`<nav class="compass" aria-label="${t('way.label')}"><ul>${way.prev ? step('e', t('way.prev'), way.prev.url, fullName(store, way.prev), 'prev') : ''}${
+    way.next ? step('l', t('way.next'), way.next.url, fullName(store, way.next), 'next') : ''}${step('u', t(r.cls === 'place' && r.within?.length ? 'way.in' : 'way.list'), way.up.url, way.up.label)}</ul></nav>`;
+}
+
+const LD_TYPE: Record<string, string> = {
+  person: 'Person', place: 'Place', monument: 'LandmarksOrHistoricalBuildings', object: 'VisualArtwork', event: 'Event',
+  work: 'CreativeWork', group: 'Organization', holder: 'Museum', state: 'Thing', topic: 'Thing', route: 'Place',
+  source: 'CreativeWork', story: 'Article', period: 'Thing', land: 'Place', door: 'Thing',
+};
+
+function jsonLd(store: Store, r: R, image: string | undefined): Raw {
+  const o: Record<string, unknown> = {
+    '@context': 'https://schema.org', '@type': LD_TYPE[r.cls] ?? 'Thing', name: r.label,
+    url: `${store.site.origin}${r.url}`,
+  };
+  if (r.desc) o.description = stripCites(r.desc);
+  if (image) o.image = `${store.site.origin}${cardOf(image)}`;
+  const alt = (r.names ?? []).map((n) => n.t);
+  if (alt.length) o.alternateName = alt;
+  const same: string[] = [];
+  if (r.ext?.wikidata) same.push(`https://www.wikidata.org/wiki/${r.ext.wikidata}`);
+  if (r.own === 'im' && r.ext?.im) same.push(`https://islam.museum/en/${r.ext.im}/`);
+  if (same.length) o.sameAs = same;
+  const holder = r.within?.length ? store.byId.get(r.within[r.within.length - 1]) : undefined;
+  if (holder) o.containedInPlace = { '@type': 'Place', name: holder.label, url: `${store.site.origin}${holder.url}` };
+  if (r.geo && (r.cls === 'place' || r.cls === 'monument')) o.geo = { '@type': 'GeoCoordinates', latitude: r.geo[0], longitude: r.geo[1] };
+  // The closing tag of a script can not appear in JSON text once "<" is escaped.
+  return raw(`<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`);
+}
+
+/** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. */
+function account(store: Store, r: R, notes: Notes): Raw | '' {
+  const take = (html: string) => { store.texts.push({ url: r.url, title: r.label, kind: sentence(kindLabel(store, r)), parts: partsOf(html, 'h-account') }); };
+  const rel = `content/en/${r.cls}/${r.slug}.md`;
+  const file = join(ROOT, rel);
+  if (existsSync(file)) {
+    const cites = file.replace(/\.md$/, '.cites.json');
+    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null, take);
+  }
+  const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
+  if (summary && summary !== r.desc) {
+    const html = plain(summary, notes);
+    take(html.s);
+    return h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${html}</section>`;
+  }
+  return '';
+}
+
+export type RecordPage = { html: string; groups: Group[] };
+
+/**
+ * Credit for text and data that keep their own terms. A description that is the text of a source (`x.ds` is the
+ * index of that source) is credited under the licence of the source. A record made from OpenStreetMap carries
+ * the credit that the ODbL asks for.
+ */
+function descCredit(store: Store, r: R, hidden: boolean): Raw | '' {
+  const lines: Raw[] = [];
+  const at = typeof r.x?.ds === 'number' ? r.x.ds : undefined;
+  const source = at !== undefined && r.desc && !hidden && r.src[at] ? store.byId.get(r.src[at]!.id) : undefined;
+  if (source) {
+    const lic = licenceOf(store, source);
+    const name = h`<a href="${source.url}">${source.label}</a>`;
+    const licence = lic ? (lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : h`${lic.label}`) : h``;
+    if (lic) lines.push(h`<p class="credit">${raw(t('rec.desc.by', String(name), String(licence)))}</p>`);
+  }
+  if (r.src.some((x) => x.id === 'source/openstreetmap')) lines.push(h`<p class="credit">${t('rec.osm.credit')}</p>`);
+  return lines.length ? h`${lines}` : '';
+}
+
+export function recordPage(store: Store, r: R): RecordPage {
+  const notes = new Notes();
+  const cls = store.schema.classes[r.cls];
+  const hall = cls?.hall;
+  const hallLabel = hall ? t(`nav.${hall}`) : '';
+  const chapter = r.chapter ? store.byId.get(r.chapter) : undefined;
+  const land = r.land ? store.lands.find((l) => l.id === r.land) : undefined;
+  const door = r.door ? store.doors.find((d) => d.id === r.door) : undefined;
+  // What it is, where and when: the kind, the land with its tile, the chapter.
+  const kicker = joinParts([sentence(kindLabel(store, r)), land ? h`<a href="/${land.id}/"><span class="tile"></span>${land.short}</a>` : '',
+    chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>` : ''], ' · ');
+  const when = years(r);
+  // The museum that holds an object, and its number there: many objects share a name.
+  const kept = r.cls === 'object' ? keptBy(store, r) : '';
+  // The account comes first, so its sources have the first numbers.
+  const body = account(store, r, notes);
+  const plate = namePlate(r, notes);
+  const territory = inTerritory(store, r) ? territoryNote(store, notes) : '';
+  const facts = factRows(store, r, notes);
+  const groups: Group[] = connections(store, r);
+  // The pictures: the lead picture under the head, the others in the gallery. A person who is never shown has none.
+  const pictures = picturesOf(r);
+  const lead = pictures[0] ? figure(store, pictures[0], true, r) : '';
+  const more = pictures.slice(1, 1 + GALLERY_CAP).map((m) => figure(store, m, false, r));
+  const desc = r.desc ? stripCites(r.desc) : '';
+  // The line under the title is left out when the account opens with the same words.
+  const repeated = desc !== '' && body !== '' && opensWith(String(body), desc);
+  const ids = identifiers(r);
+  // What ties a person or a thing from elsewhere to the country, in one line.
+  const tie = typeof r.tie === 'string' ? r.tie : '';
+
+  const conn = groups.map((g) => {
+    const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
+    const rest = g.list.length - shown.length;
+    return h`<section class="group">${countHead(3, g.title, g.list.length)}${cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
+      rest > 0 ? h`<p class="more"><a href="${r.url}${groupSlug(g.key)}/">${t('rec.seeAll', num(g.list.length))}</a></p>` : ''}</section>`;
+  });
+
+  // The way back: the hall, then the list of the class, or for a place the units that hold it.
+  const holders = (r.within ?? []).map((id) => store.byId.get(id)).filter((x): x is R => Boolean(x));
+  const trail: [string, string][] = [
+    ...(hall ? [[`/${hall}/`, hallLabel] as [string, string]] : []),
+    ...(holders.length ? holders.map((x) => [x.url, x.label] as [string, string])
+      : CLASS_INDEX[r.cls] && CLASS_INDEX[r.cls] !== `/${hall}/` ? [[CLASS_INDEX[r.cls]!, sentence(cls!.plural) === hallLabel ? t('crumb.all', cls!.plural) : sentence(cls!.plural)] as [string, string]] : []),
+  ];
+  const main = h`<article class="rec rec-${r.cls}"${land ? h` data-q="${land.quarter}"` : ''}>
+${crumbs(trail)}
+<header class="rec-head">
+<p class="kicker">${kicker}</p>
+<h1>${r.label}</h1>
+${kept ? h`<p class="rec-no">${kept}</p>` : ''}
+${plate}
+${when ? h`<p class="when">${when}</p>` : ''}
+${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
+${descCredit(store, r, repeated)}
+${tie ? h`<p class="tie"><span class="k">${t('rec.tie', String(store.site.country?.name ?? ''))}</span> ${tie}</p>` : ''}
+${door ? h`<p class="door-link">${raw(t('rec.door', String(h`<a href="/${door.id}/">${door.label}</a>`)))}</p>` : ''}
+</header>
+${territory}
+${exhibitSection(store, r)}
+${lead}
+${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
+${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
+<div class="rec-cols${facts.length || ids ? '' : ' no-side'}">
+${body ? h`<div class="rec-story">${body}</div>` : ''}
+${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
+<div class="rec-main">
+${more.length ? h`<section class="gallery">${more}</section>` : ''}
+${modelSection(store, r)}
+${filmSection(store, r)}
+${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
+${throughTime(store, r)}
+${namesSection(r, notes)}
+${librarySection(store, r.id)}
+</div></div>
+${compass(store, r)}
+${sourcesSection(store, r, notes)}
+</article>`;
+
+  const leadMedia = pictures[0] ? store.byId.get(pictures[0]) : undefined;
+  const image = leadMedia?.file && !leadMedia.flags?.length
+    ? `/media/${leadMedia.file.base}-${leadMedia.file.w.find((w) => w >= 960) ?? leadMedia.file.w[leadMedia.file.w.length - 1]}.${leadMedia.file.fmt}` : undefined;
+  const name = fullName(store, r);
+  // A search engine shows this line under the title. An object says where it was found and who keeps it.
+  const found = r.cls === 'object' ? r.rel?.find((e) => e[0] === 'found_at')?.[1] : undefined;
+  const plainLine = `${sentence(kindLabel(store, r))}${found && store.byId.has(found) ? `, found at ${store.byId.get(found)!.label}` : ''}${when ? ', ' + when : ''}.`;
+  const line = `${desc ? `${desc}${/[.!?…]$/.test(desc) ? '' : '.'}` : plainLine}${kept ? ` ${kept}.` : name !== r.label ? ` ${name}.` : ''}`;
+  const html = page(store, {
+    url: r.url, title: name, desc: line,
+    chapter: r.chapter, land: r.land, hall, head: jsonLd(store, r, image), image, layout: 'p-record',
+  }, main);
+  return { html, groups };
+}
+
+export { slugOf };

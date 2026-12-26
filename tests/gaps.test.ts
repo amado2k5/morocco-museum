@@ -1,0 +1,56 @@
+// The well-known subjects (schema/gaps.json): a record or a written reason, and never a silent loss.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { country } from '../tools/ingest/lib/country.ts';
+import { gapProblems, gapReader, gapsFile, isWellKnown, WELL_KNOWN, type Gaps, type RecordKeys } from '../tools/ingest/lib/gaps.ts';
+import type { WdEntity } from '../tools/ingest/lib/wd.ts';
+
+// The subjects of these tests are made up: the ids name nothing.
+const keys = (): RecordKeys => ({
+  ids: new Set(['topic/a-coin-of-the-country', 'topic/a-figure-of-tales', 'object/stela']),
+  byWikidata: new Map([['Q1', 'topic/a-coin-of-the-country'], ['Q2', 'topic/a-figure-of-tales']]),
+  joined: new Map([['Q3', 'object/stela']]),
+});
+const list = (subjects: string[][], left: string[][] = []): Gaps => ({ about: '', subjects, left });
+
+test('a subject has its record, by its own Wikidata id or by a join', () => {
+  assert.deepEqual(gapProblems(list([['Q1', 'A coin of the country', 'topic/a-coin-of-the-country'], ['Q3', 'Stela', 'object/stela']], [['Q9', 'Foie gras', 'A French dish by its description']]), keys()), []);
+});
+
+test('a subject that has lost its record is a problem', () => {
+  const k = keys(); k.ids.delete('topic/a-figure-of-tales'); k.byWikidata.delete('Q2');
+  assert.match(gapProblems(list([['Q2', 'A figure of tales', 'topic/a-figure-of-tales']]), k).join(), /there is no record topic\/a-figure-of-tales/);
+  // The record is there, and it is the record of something else.
+  assert.match(gapProblems(list([['Q7', 'A curved sword', 'topic/a-figure-of-tales']]), keys()).join(), /does not carry this Wikidata id/);
+  assert.deepEqual(gapProblems(list([['Q7', 'A curved sword', 'topic/a-figure-of-tales', 'made from books']]), keys()), []);
+});
+
+test('a subject that is left out has a reason and no record, and no subject has two rows', () => {
+  assert.match(gapProblems(list([], [['Q9', 'Foie gras', '']]), keys()).join(), /no reason/);
+  assert.match(gapProblems(list([], [['Q1', 'A coin of the country', 'A reason that is long enough']]), keys()).join(), /is its record/);
+  assert.match(gapProblems(list([['Q1', 'A coin of the country', 'topic/a-coin-of-the-country'], ['Q1', 'A coin of the country', 'topic/a-coin-of-the-country']]), keys()).join(), /two rows/);
+  assert.match(gapProblems(list([['1', 'No id', 'topic/a-coin-of-the-country']]), keys()).join(), /a row has a Wikidata id and a name/);
+});
+
+test('the ingest names a well-known subject of the country that has no class and no reason', () => {
+  const home = country().wikidata;
+  const e = (q: string, nsl: number, p17: string) => ({ q, en: q, nsl, sl: {}, c: { P17: [p17] } }) as unknown as WdEntity;
+  assert.equal(isWellKnown(e('Q5', WELL_KNOWN, home)), true);
+  assert.equal(isWellKnown(e('Q5', WELL_KNOWN - 1, home)), false);
+  assert.equal(isWellKnown(e('Q5', 60, 'Q90000001')), false);
+  // The country can have more than one id in the source: the country of today and what the source calls it in other times.
+  assert.equal(isWellKnown(e('Q5', 60, 'Q90000001'), new Set([home, 'Q90000001'])), true);
+  const r = gapReader({ left: [['Q9', 'Foie gras', 'why']] });
+  for (const x of [e('Q5', 60, home), e('Q9', 60, home), e('Q6', 3, home)]) r.meet(x);
+  assert.equal(r.unknown().length, 1);
+  assert.match(r.unknown()[0]!, /^Q5 /);
+});
+
+test('the list of the museum is well formed', () => {
+  const f = gapsFile();
+  assert.ok(f.about.length > 40);
+  for (const r of f.subjects) assert.ok(/^Q\d+$/.test(r[0]!) && r[1]!.trim() && /^[a-z]+\/[a-z0-9-]+$/.test(r[2]!), r.join(' | '));
+  for (const r of f.left) assert.ok(/^Q\d+$/.test(r[0]!) && r[1]!.trim() && (r[2] ?? '').trim().length >= 12, r.join(' | '));
+  const qs = [...f.subjects, ...f.left].map((r) => r[0]);
+  assert.equal(new Set(qs).size, qs.length);
+});

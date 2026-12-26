@@ -1,0 +1,139 @@
+/* Parts used on many pages: breadcrumbs, cards, lists, tallies, ways, pagers, figures, notices, the compass.
+   Shapes: a square, and a square turned by 45 degrees. Lines are 1 or 2 px and corners are square. */
+.crumbs ol { list-style: none; margin: 0 0 var(--s-4); padding: 0; display: flex; flex-wrap: wrap; font: 400 var(--t--1)/1.4 var(--sans); }
+.crumbs li + li::before { content: "/"; content: "/" / ""; margin: 0 .55em; color: var(--text-muted); }
+.crumbs a { display: inline-block; padding: .3rem 0; }
+
+/* A heading of a section: a hair line above it and one tile before it, in the colour of the land of the page. */
+:is(.rec, .hall, .list-page, .home) h2 { margin-top: var(--s-7); padding-top: var(--s-3); border-top: 1px solid var(--line-strong); font-size: var(--t-2); }
+:is(.rec, .hall, .list-page, .home) h2::before {
+  content: ""; display: inline-block; width: .42em; height: .42em; margin-inline-end: .55em; vertical-align: .16em;
+  background: var(--land); transform: rotate(45deg);
+}
+.count { font: 500 var(--t--1)/1 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* Cards: tiles of one size on a grid, each with a 1 px line. */
+.cards { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.card { min-width: 0; padding: var(--s-3) var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); }
+.card:has(> a:is(:hover, :focus-visible)) { border-color: var(--line-strong); }
+.card::after { content: ""; display: block; clear: both; }
+.card > a { font-size: var(--t-0); line-height: 1.3; }
+.card .meta { display: block; margin-top: .2rem; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.card .meta:first-child { display: inline; }
+.card .meta .tile { margin-inline-end: .45em; }
+.card .desc { display: block; margin-top: .25rem; font-size: var(--t--1); line-height: 1.45; }
+.card .when { margin: 0; font: 600 var(--t--1)/1.4 var(--sans); color: var(--heading); }
+.card .thumb { float: right; width: 4.5rem; height: 4.5rem; object-fit: cover; object-position: 50% 20%; margin: 0 0 var(--s-2) var(--s-3); background: var(--bg-sunken); border: 1px solid var(--line); }
+.more { font: 500 var(--t--1)/1.4 var(--sans); }
+.more a { display: inline-block; padding: .4rem 0; }
+@media (min-width: 45em) { .card .thumb { width: 5.5rem; height: 5.5rem; } }
+
+/* A tally: names with their numbers. */
+.tally { list-style: none; margin: 0 0 var(--s-5); padding: 0; columns: 15rem auto; column-gap: var(--s-6); }
+.tally li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding: .5rem 0; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.tally .none, .tally-note { color: var(--text-muted); }
+.tally-note { font: 400 var(--t--1)/1.45 var(--sans); max-width: var(--measure); }
+.tally.years { columns: 7rem auto; }
+.tally .n { display: inline-block; min-width: 1.7em; font: 500 var(--t--1)/1 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.tally .y { margin-inline-start: .4em; font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); white-space: nowrap; }
+
+/* Ways in: a few large choices, each with one line of words. */
+.ways { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.ways li { padding: var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); border-top: 2px solid var(--heading); }
+.ways a { display: block; margin-bottom: var(--s-2); font-size: var(--t-1); line-height: 1.25; }
+.ways .d { display: block; font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
+
+/* The chapters as a full list: the number of each stands in the star. */
+.chapters { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: grid; gap: 0 var(--s-6); grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr)); }
+.chapters li { display: grid; grid-template-columns: 2.75rem minmax(0, 1fr) auto; gap: 0 var(--s-3); padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+.chapters li > a { grid-column: 1 / 3; display: grid; grid-template-columns: subgrid; align-items: center; font-size: var(--t-1); line-height: 1.25; text-decoration: none; }
+.chapters li > a .t { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: .15em; }
+.chapters .n { position: relative; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; font: 600 var(--t--1)/1 var(--sans); color: var(--heading); font-variant-numeric: tabular-nums; }
+.chapters .n::before, .chapters .n::after { content: ""; position: absolute; inset: .36rem; border: 1px solid var(--line-strong); }
+.chapters .n::after { transform: rotate(45deg); }
+.chapters .y { grid-column: 2; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.chapters .d { grid-column: 2; font-size: var(--t--1); line-height: 1.45; }
+.chapters .count { grid-column: 3; grid-row: 1; align-self: center; }
+
+/* A wall of people: a portrait, or the name in large letters where there is none. */
+.faces { list-style: none; margin: 0 0 var(--s-6); padding: 0; display: grid; gap: var(--s-5) var(--s-4); grid-template-columns: repeat(auto-fill, minmax(min(45%, 8.5rem), 1fr)); }
+.faces li { min-width: 0; }
+.faces a { display: block; line-height: 1.25; text-decoration: none; }
+.faces .t { text-decoration: underline; text-decoration-thickness: from-font; text-underline-offset: .15em; }
+.faces a:is(:hover, :focus-visible) .face { border-color: var(--link-hover); }
+.faces .face { display: grid; place-items: center; aspect-ratio: 4 / 5; margin-bottom: var(--s-2); overflow: hidden; background: var(--bg-raised); border: 1px solid var(--line); border-top: 2px solid var(--land); }
+.faces .thumb { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+.faces .face-name { padding: var(--s-3); text-align: center; text-wrap: balance; font-size: var(--t-2); line-height: 1.6; color: var(--text); }
+.faces .face-name.long { font-size: var(--t-0); }
+.faces .meta { display: block; margin-top: .15rem; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+
+/* Letters, pages and days: square keys of 44 px. */
+.az ul, .pager ol, .days { list-style: none; margin: 0 0 var(--s-5); padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1); }
+.az a, .pager a, .days a {
+  display: flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 var(--s-2);
+  border: 1px solid var(--line-strong); text-decoration: none; background: var(--bg-raised);
+  font: 500 var(--t--1)/1 var(--sans); font-variant-numeric: tabular-nums;
+}
+.az a:hover, .pager a:hover, .days a:hover { background: var(--bg-sunken); }
+.az .count { margin-inline-start: .4em; }
+.pager { margin-top: var(--s-6); }
+.pager p { margin: 0 0 var(--s-2); font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.pager a[aria-current] { background: var(--heading); border-color: var(--heading); color: var(--bg); font-weight: 700; }
+.pager .gap { align-self: center; padding: 0 var(--s-1); color: var(--text-muted); }
+.days { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); }
+/* The Arabic alphabet reads from the right; the letters are larger than Latin ones at the same size. */
+.az-ar ul { justify-content: flex-start; }
+.az-ar a bdi { font-size: 1.25em; line-height: 1; }
+
+/* A picture in its frame. */
+.fig { margin: 0 0 var(--s-5); background: var(--bg-sunken); border: 1px solid var(--line); }
+.fig > a { display: block; }
+/* No `width: auto` here: a picture that has not arrived would have no size, and the text under it would jump. The width
+   comes from the attribute; `contain` keeps the shape where the height is cut. */
+.fig img { display: block; margin: 0 auto; max-width: min(100%, 46rem); max-height: 80vh; object-fit: contain; }
+.fig figcaption { padding: var(--s-3) var(--s-4); border-top: 1px solid var(--line); background: var(--bg-raised); font: 400 var(--t--1)/1.45 var(--sans); }
+.fig .cap { display: block; color: var(--text); }
+.fig .credit { color: var(--text-muted); }
+.veil summary { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-4); cursor: pointer; border: 2px solid var(--warn); font: 500 var(--t--1)/1.4 var(--sans); }
+.veil summary img { width: 4rem; height: auto; margin: 0; }
+.veil-open { margin: 0; padding: var(--s-3) var(--s-4); font: 500 var(--t--1)/1.4 var(--sans); }
+.veil-note { margin: 0; padding: var(--s-2) var(--s-4); font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+
+/* A notice: a small box beside the text. Its heading is a label, and not the largest line of the page. */
+.notice { margin: 0 0 var(--s-5); padding: var(--s-3) var(--s-4); max-width: var(--measure); background: var(--bg-raised); border: 1px solid var(--line-strong); border-inline-start: .25rem solid var(--warn); font-size: var(--t--1); line-height: 1.5; }
+.notice h2 { margin: 0 0 var(--s-1); padding: 0; border: 0; font: 600 var(--t--1)/1.3 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text); }
+.notice h2::before { content: none; }
+.notice p:last-child { margin-bottom: 0; }
+/* The standing note of a place in Western Sahara: the same words on every such page, in the colour of the text. */
+.notice.territory { border-inline-start-color: var(--heading); }
+.notice.kept { border-inline-start-color: var(--line-strong); }
+
+/* The compass: earlier and later, and on a crossing the land before and the next land. */
+.compass { margin: var(--s-7) 0 var(--s-5); padding-top: var(--s-4); border-top: 2px solid var(--heading); clear: both; }
+.compass ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr)); }
+.compass a { display: block; height: 100%; min-height: 3.5rem; padding: var(--s-3) var(--s-4); text-decoration: none; background: var(--bg-raised); border: 1px solid var(--line-strong); }
+.compass a:hover { background: var(--bg-sunken); }
+.compass .dir { display: block; margin-bottom: .2rem; font: 600 var(--t--1)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.compass .to { display: block; font-size: var(--t-0); line-height: 1.25; text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .18em; }
+/* The arrows are set in the text face, which has them. */
+.compass .dir::before, .compass .dir::after { font-family: var(--serif); }
+.go-e .dir::before { content: "← "; content: "← " / ""; }
+.go-l .dir::after { content: " →"; content: " →" / ""; }
+.go-u .dir::before { content: "↑ "; content: "↑ " / ""; }
+.go-d .dir::before { content: "↓ "; content: "↓ " / ""; }
+.go-l a { text-align: right; }
+
+/* The regions with their provinces, in the Land hall. */
+.unit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+.unit-list h3 { margin: 0 0 var(--s-2); font-size: var(--t-1); }
+.unit-list .cards { margin: 0; }
+/* A note of the museum about a name: its own spelling. */
+.note-own { margin-top: var(--s-2); font-style: normal; }
+.plain { list-style: none; margin: 0; padding: 0; }
+.derived { font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); max-width: var(--measure); }
+.pair { display: grid; gap: 0 var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+.pair h3 { margin-top: 0; }
+@media (forced-colors: active) {
+  :is(.rec, .hall, .list-page, .home) h2::before { background: CanvasText; }
+  .pager a[aria-current] { background: Highlight; color: HighlightText; border-color: Highlight; }
+}

@@ -1,0 +1,7 @@
+{
+  "about": "Records that are made from the harvest of labels. The stored copy of Wikidata holds the entities of the harvest in full; for every other entity that one of them names, the harvest kept only the label, the Arabic label, the description and the types. A subject that the story of Morocco needs and that is known only so is a record with its names and its description, and with the relations that the stored entities state. It has no date and no point, because the harvest has none: nothing is taken from the words of a description. 'rules', 'records', 'out' and 'same' are the hand lists of the tool (tools/ingest/lib/labelonly.ts).",
+  "rules": [],
+  "records": [],
+  "out": [],
+  "same": []
+}

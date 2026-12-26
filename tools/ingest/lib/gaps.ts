@@ -1,0 +1,65 @@
+// The well-known subjects of the country (schema/gaps.json): each is a record of the museum, or a written reason says why it is not.
+//
+// An entity whose type is in no table is left out without a word. In this way a museum can lack the money of its country,
+// a weapon that every book shows, or a figure that every child knows. Two things stop that. The ingest stops when the stored
+// copy holds a subject of the country that many languages write about, with no class and no reason. The check `gaps`
+// (tools/check/gaps.ts) fails when a subject of the list has lost its record.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { belongFile } from './belong.ts';
+import { ROOT } from './paths.ts';
+import { ids, type WdEntity } from './wd.ts';
+
+export type Gaps = {
+  about: string;
+  /** The Wikidata id, the name, and the record. A fourth field says why the record does not carry the Wikidata id. */
+  subjects: string[][];
+  /** The Wikidata id, the name, and the reason why the museum has no record of it. */
+  left: string[][];
+};
+export const gapsFile = (): Gaps => JSON.parse(readFileSync(join(ROOT, 'schema', 'gaps.json'), 'utf8'));
+
+/** Articles in this many languages, or more: many people know the subject. */
+export const WELL_KNOWN = 20;
+/** The country and what the source calls it in other times: the list `country` of schema/belong.json. */
+const homeIds = (): Set<string> => new Set(belongFile().country.map((r) => r[0]!));
+/** The country, the country of origin, the culture, the seat: what the source says of a subject of the country. */
+const TIES = ['P17', 'P495', 'P2596', 'P159'];
+/** `home` are the Wikidata ids of the country; without it the list of schema/belong.json is read. */
+export const isWellKnown = (e: WdEntity, home: { has(q: string): boolean } = homeIds()): boolean =>
+  e.nsl >= WELL_KNOWN && TIES.some((p) => ids(e, p).some((q) => home.has(q)));
+
+/** The well-known subjects that no table gives a class, and that the list does not know. */
+export function gapReader(gaps: Pick<Gaps, 'left'>, home: { has(q: string): boolean } = homeIds()): { meet: (e: WdEntity) => void; unknown: () => string[] } {
+  const left = new Set(gaps.left.map((r) => r[0]!));
+  const news: string[] = [];
+  return {
+    meet: (e) => { if (isWellKnown(e, home) && !left.has(e.q)) news.push(`${e.q} ${e.en ?? ''} (${e.nsl} languages): ${e.den ?? ''}`); },
+    unknown: () => news,
+  };
+}
+
+/** What a record of today is to a Wikidata id: the id that it carries, or the ids that a table joins to it. */
+export type RecordKeys = { ids: Set<string>; byWikidata: Map<string, string>; joined: Map<string, string> };
+
+/** The problems of the list. Pure, for the test. */
+export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const r of [...gaps.subjects, ...gaps.left]) {
+    const [q, name] = r;
+    if (!/^Q\d+$/.test(q ?? '') || !name?.trim()) out.push(`${r.join(' | ')}: a row has a Wikidata id and a name`);
+    if (seen.has(q!)) out.push(`${q} ${name}: two rows`);
+    seen.add(q!);
+  }
+  for (const [q, name, id, why] of gaps.subjects) {
+    if (!recs.ids.has(id ?? '')) { out.push(`${q} ${name}: there is no record ${id}. A well-known subject keeps its record; when it must go, write the reason in "left"`); continue; }
+    if (recs.byWikidata.get(q!) !== id && recs.joined.get(q!) !== id && !why?.trim()) out.push(`${q} ${name}: the record ${id} does not carry this Wikidata id, and no table joins the two`);
+  }
+  for (const [q, name, why] of gaps.left) {
+    if ((why ?? '').trim().length < 12) out.push(`${q} ${name}: no reason`);
+    const id = recs.byWikidata.get(q!) ?? recs.joined.get(q!);
+    if (id) out.push(`${q} ${name}: the list says that it is left out, and ${id} is its record`);
+  }
+  return out;
+}

@@ -1,0 +1,6 @@
+{
+  "about": "Places that need a hand-written rule in the places ingest (tools/ingest/places.ts). 'units': rules for a unit of the administrative list ('same' joins it to an entry of another source that the name rules do not join; 'kind' and 'desc' replace the values that the rules give; 'note' is shown on the page with its source). 'districts' keeps the name that the engine reads: rules for a province or prefecture. 'entities' are rules for one Wikidata entity or one row of the gazetteer, each with the reason.",
+  "units": {},
+  "districts": {},
+  "entities": {}
+}

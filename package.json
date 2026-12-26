@@ -1,0 +1,36 @@
+{
+  "name": "morocco-museum",
+  "version": "1.0.0",
+  "private": true,
+  "description": "morocco.islam.museum: a free, open, all-digital museum of the whole history of Morocco",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "node site/build.ts && node tools/deploy/manifest.mjs dist",
+    "check": "node tools/check/run.ts",
+    "check:data": "node tools/check/run.ts hygiene encoding residue safety honorifics quran ids addresses gaps closed schema sources values rawtext lives licences reviewed cites accounts textlinks doclinks contrast",
+    "check:built": "node tools/check/run.ts html links images weight shell sitemaps manifest search texts",
+    "check:browser": "node tools/check/browser.ts",
+    "check:launch": "node tools/check/launch.ts",
+    "serve": "node tools/dev/serve.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --test \"tests/**/*.test.ts\" \"tests/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@types/markdown-it": "14.2.0",
+    "@types/node": "26.6.12",
+    "aws4fetch": "1.0.20",
+    "leaflet": "1.9.4",
+    "markdown-it": "15.2.1",
+    "pagefind": "1.6.0",
+    "playwright": "1.66.1",
+    "pmtiles": "4.5.0",
+    "sharp": "0.35.6",
+    "typescript": "7.1.2",
+    "wrangler": "4.177.0"
+  }
+}

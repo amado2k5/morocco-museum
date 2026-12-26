@@ -91,8 +91,10 @@ Reason: this session has no image model. A plan of a medina or the section of a 
 useful and honest. Each carries "Drawn for this museum by an AI model, from the sources named".
 
 **D16 · The graph is sized against relationships first, with a ceiling of 85% of each Free limit.**
-Reason: Egypt's instance reached 85.4% of the relationship limit at 61.6% of the node limit. Villages, sources and
-media are not loaded; the projection prints what it left out.
+Reason: Egypt's instance reached 85.4% of the relationship limit at 61.6% of the node limit. Sources and media are
+never loaded. Villages and douars are loaded last and cut first, so they fill the room that is left and never push
+out a record of more weight; the projection prints what it left out (`LOAD_LIMIT` and `NODE_STEPS` in
+`tools/graph/project.ts`). Changed on 26 December: the first text said that villages are not loaded at all.
 
 **D17 · Records of islam.museum are copied read-only at a recorded commit and never edited.** **F** (25 December
 2026).
@@ -107,3 +109,176 @@ folder, read with `stat` (26 December 2026, 02:00:16 UTC).
 **D20 · The builder does not start deploy, media or Neo4j sync workflows, plan-only runs included.** **F** (prompt,
 section 9). The deploy path is proved locally instead: the publisher in plan-only mode against a local stand-in for
 the bucket, the Worker in the local Workers runtime, and the smoke test against the local server (T20).
+
+## Set 2 · The engine (26 December 2026)
+
+**D21 · The fork: Egypt's code trees are copied whole, then each module takes one of three roads.**
+The code of `site/`, `tools/`, `workers/`, `tests/` and `.github/` was copied from the Egypt repository at the commit
+that is live. Modules that belong to Egypt alone were deleted (the river and its reaches, the hieroglyphs, the plates
+of one book, the 3D tool). Modules that need Morocco's data were set aside and come back in the set that brings the
+data (the atlas and the map modules in the maps set, the media tools in the media set). Every other module was
+adapted. Reason: a copy keeps the proved behaviour and its tests; a rewrite loses both. Set aside: a shared package
+for the two museums (two repositories would have to change together, and the Egypt repository is not the builder's
+to change). Reverse: nothing to reverse; each module can be rewritten on its own.
+
+**D22 · A test of the fork takes one of three roads, and never a fourth.**
+*Adapt*: the same rule, on Morocco's model and with Morocco's fixtures. *Wait*: a test that needs records, tiles or
+media that the museum does not hold yet is skipped with a plain reason, and the reason is a condition that the test
+reads from the files, so the test turns itself on when the files arrive. *Set aside*: a test of a fact of Egypt is
+removed, and what the Morocco version must assert is written in the plan. A test is never weakened to pass, and a
+number that was Egypt's (at least 50 guides, at least 40 people, at least 20 stories, at least 15,000 nodes) is never
+kept as if it were Morocco's: it moves to the launch check (D24). Reason: the founder's rule "never weaken a check",
+and a skipped test with no condition is forgotten.
+
+**D23 · The residue check: no word of the sister museum's model, and none of its places on the network.**
+`tools/check/residue.ts` reads every tracked text file. In code, lists and workflows it refuses the words of the
+other museum's model (its river, its script, its units of government, its numbered dynasties) and the word "Egypt"
+itself. Everywhere, tests and texts included, it refuses the other museum's repository, test host, bucket folder and
+secret names: a request or a write there is the worst error this fork can make. The host of the sister museum may
+stand only where this museum links to it (`site/config/site.json`, the about pages, the strings). An account of a
+record may tell of Egypt in any words, because Morocco's history does. A line that must name the other museum says
+why (`residue-ok: <reason>`); `tools/safety/blocked.ts` is exempt because the content-safety list names what it
+names. Reason: target T18, and Egypt's own lesson that a copied museum carries its parent's words into places nobody
+reads. Set aside: a list of allowed files (it grows without thought). Reverse: remove the check from
+`tools/check/run.ts`.
+
+**D24 · Two kinds of check: rules run on every commit, fullness runs before a launch.**
+`npm run check` holds rules ("no record without a source"); a rule is true of one record as of a million, so
+`validate` is green on a small museum. `npm run check:launch` (`tools/check/launch.ts`) holds fullness: no hall
+without records, no `verify-at-launch` note left in a page, the Turns statement of every chapter of history, the
+floors of stories (20), subject guides (50), people to start with (40) and typed queries (12), a measured coverage
+file, a graph that the sync workflow accepts, a page of chance with records. The deploy workflow of the public host
+runs it and stops; a plan-only run prints the points and goes on; the test host may show an unfinished museum and
+lists the points in its run summary, as `validate` does. Reason: the plan said that every target runs on every set,
+which cannot be true of a target of fullness while the museum is being filled; a check that is red for weeks teaches
+everyone to ignore red. The floors are the museum's own numbers, chosen on 26 December 2026; a change is a decision.
+Reverse: move a point into `tools/check/run.ts`.
+
+**D25 · The long view: at least twelve chapters, in time order, and no chapter with more than a quarter of the parts.**
+`site/config/site.json` (`long_view`) holds the two numbers and `site/lib/story.ts` (`longViewFaults`) applies them.
+Reason: Egypt's long views leaned on its famous chapters; this rule makes a story that claims the whole of time walk
+through it. Every story, a long view too, lives in the Stories hall.
+
+**D26 · Arabic first words and unit words come from a count of the gazetteer, not from memory.**
+The first words that the Arabic index of places groups by (`site/templates/arabic.ts`) and the unit words that the
+search drops from a query (`site/lib/search.ts`, `site/scripts/search-keys.js`) were counted in
+`index/gazetteer/morocco-places.jsonl` (62,527 Arabic names) and in the Arabic labels of the stored Wikidata.
+Reason: the founder's rule that identifiers and labels come from tools.
+
+**D27 · Themes are "Night" and "Limewash"; scripts read the names from the page.**
+The names stand once, in the strings; `theme.js` and the show read them from `data-dark` and `data-light`.
+
+**D28 · An empty answer keeps the page as long as it was.**
+When a search or a question to the graph finds nothing, the lists below come up to the visitor, and the script holds
+the height of `<main>` so that the foot of the page does not jump under a visitor who scrolled while the page waited
+(`site/scripts/search.js`, `connections.js`: `data-empty`). Reason: the browser check measured a layout shift of 0.15
+on an empty answer at 1440 × 900; Egypt's list of test pages had no empty answer, so its check never saw it.
+
+**D29 · In Room mode the right arrow on the home page starts the walk through the chapters.**
+The page names its next page in `data-next` (`site/templates/shell.ts`, `PageOpts.next`). Egypt's walk went along
+its river; Morocco's goes through time, because the chapters are the one line that every land shares.
+
+**D30 · The names of the environment: `MUSEUM_RAW`, `MUSEUM_WORK`, `MUSEUM_INDEX`, `MUSEUM_JOINS`, `MUSEUM_FRESH`,
+`MUSEUM_BASE_REF`.** No variable carries the name of a country, so the next museum needs no rename.
+
+**D31 · `dist/` may be a link to a folder on the internal disk.**
+The build image stands on a disk that other sessions load heavily; a build took 0.4 s on a quiet disk and 42 s on a
+busy one. `dist` is ignored by git, so a link changes nothing for CI.
+
+**D32 · The Latin form beside a Tifinagh word is computed letter for letter by the IRCAM alphabet, and the page says
+so.** `tools/ingest/lib/tifinagh.ts` holds 32 letters. Each was checked against its name in the Unicode Character
+Database and against the stored Wikidata: 2,337 entities carry a label in Tifinagh (`zgh`) and a label in Latin
+letters (`shi`); 2,221 pairs have the same length; of their 36,574 letter pairs, 36,428 agree with the table
+(counted again on 26 December 2026). The pairs that differ are labels that are not the same word, or a plain letter
+written for an emphatic one. A word with a letter outside the table (a Tuareg letter) gets no Latin form: the
+museum does not guess. The Latin form is marked `lang="ber-Latn"`. A Tifinagh form itself is shown only when a
+source gives it (D11). Reverse: remove the computed form from the name plate.
+
+**D33 · The tile map: fourteen squares in a grid of five by six, with no coast and no boundary.**
+Each land is one square at a fixed place (`schema/lands.json`), coloured by its quarter. The map says which lands a
+power held and nothing about their edges, so it can show the Sahara lands without drawing a line that would be a
+verdict (D9, D10). It is small enough to stand twenty-one times on one screen (the Turns) and to be the locator on
+every page of a land. Set aside: a silhouette of the country (it draws a boundary), a hexagon map (harder to read
+at 20 pixels). Reverse: the places of the squares are data; the drawing is one function (`site/lib/turns.ts`).
+
+**D34 · The line "where and when" replaces the sister museum's ribbon.**
+Under the header every page has one line: the land of the page and the chapter of the page, each a `<details>` that
+opens the list of all lands or all chapters, and the two steps earlier and later. It works without scripts. On a
+phone the steps take a row of their own and name the chapters; on a phone held sideways the line is one row. No
+heading stands in the panel, so the first heading of the page is its `h1`.
+
+**D35 · Chapters 17 and 18 meet in 1844.**
+Chapter 17 ("From Sidi Mohammed ben Abdallah to Isly") ends and chapter 18 ("The nineteenth-century crises") begins
+in the year of the battle of Isly and the bombardment of Mogador (Wikidata Q348998 and Q4940505, read from the stored
+copy). The first draft cut at the French landing in Algiers in 1830, an event outside the country; 1844 is the year
+in which the war reached Morocco's own army and coast. The account of the chapter must cite the books for it.
+Reverse: two numbers in
+`schema/periods.json`; the check `addresses` keeps the addresses of the chapters.
+
+**D36 · The card for link previews and the two icons are drawn by one tool from the running home page.**
+`tools/dev/share-card.ts` reads the name, the scripts and the tile map from the home page and writes
+`site/static/share.jpg` (1200 × 630, JPEG), `apple-touch-icon.png` and `favicon.ico`; `favicon.svg` is the star of
+two squares. A record page without a picture of its own uses this card. Reason: the card cannot go out of step with
+the page, and no image model is needed.
+
+**D37 · The Neo4j sync has no timer until the founder's first load, and the keep-awake workflow has none until the
+founder asks.** The engine came with a sync every Monday. On `main` it would start a sync workflow that only the
+founder may start (D20), and it would end red every week while the projection is smaller than `MIN_NODES`. So
+`neo4j-sync.yml` starts by hand only; its head says how the timer is added, and the script of its step already knows
+a scheduled run (it writes, and it never does the first load). `neo4j-awake.yml` starts by hand only for the same
+reason. The cost: before the first deploy nothing writes the heartbeat unless the founder starts "Neo4j keep awake",
+and a Free instance pauses after 72 hours without activity. The runbook asks the founder once for both timers.
+Reverse: add `schedule:` to either file; `tests/graph-workflow.test.ts` accepts a Monday timer and then asks for the
+condition on the guard step.
+
+**D38 · Examples, hints and start lists are this museum's own, and a comment cites this museum's decisions.**
+The copied code held the sister museum's records as start lists ("Try: …" in the Connections explorer), its names
+as examples in comments, and its decision numbers. A visitor would have met the first; the next agent would have
+looked up the last in the wrong file. So: a list of records to start with is data (`schema/search-guides.json`,
+`start`), empty until the records exist, and the launch check holds the point; a hint in the page is made from that
+list; an example in a comment is of this country and is computed where it claims a result; a comment cites a
+decision of this file, or gives the reason in words. The check `residue` refuses names that belong to Egypt's
+history alone and decision numbers that this file does not have. Names that both histories share (Cairo,
+Alexandria, the Fatimids, Ptolemy of Mauretania) are allowed.
+
+**D39 · The hosting rules that came with the engine are kept.** Each was read in the code and is described in
+`06-hosting-and-deploy.md`:
+- a second configuration file for UAT, not a Wrangler environment, so nothing is inherited by mistake;
+- no `workers.dev` address and no preview address: they would be second hosts with the same pages;
+- the manifest is the inventory: the tools never list the bucket, so they cannot see or touch another folder, and
+  every key is checked against the prefix `morocco/` before a request leaves;
+- marks are written first and the manifest last, so a run that is killed at any moment can be continued;
+- a run deletes at most 2% of the live site files without `allow_deletes`, and stops before the first write when the
+  plan is larger than the write budget;
+- media and tiles are never deleted, and a name never means other bytes; this is why the pictures are reviewed
+  before the first media upload;
+- `ROBOTS` must be exactly `allow`: a mistake closes the host and never opens it;
+- a failure of IndexNow, and an empty or resting graph database, are warnings in a deploy: the pages are live and
+  complete either way.
+
+**D40 · The graph service rules that came with the engine are kept.** Described in `09-graph-service.md`:
+- the Worker holds fixed, parameterised statements only; a visitor can never send a statement (the one exception to
+  "no AI and no database at runtime" that the commission allows);
+- the HTTP Query API and no driver, so no package of another author runs beside the secrets;
+- the graph Worker has no address of its own; the site Worker reaches it through a service binding;
+- the museum, the environment and the synced revision are in the cache key;
+- the rate limit counts only requests that reach the database, and the counters are this museum's own (7321, 7322);
+- one instance serves production and UAT: the Free plan gives one;
+- the sync stamps the database with the museum's name and refuses a database that holds another museum's nodes;
+- a path search tries the hub types (chapter, land, door, holder) last: a way through them says little.
+
+**D41 · The Connections explorer rules that came with the engine are kept.** Described in `16-connections.md`: the
+address is the state, so a view can be shared and the Back button works; the form is hidden until a script shows it;
+the drawing is an extra and the lists say the same in words; a service that does not answer is "resting", not an
+error, because every record page lists the same connections from the same data.
+
+**D42 · A bare year from Wikidata is exact from 264 BCE on, and "about" before it.**
+The engine made every Wikidata year before the first sure year of the chapters approximate. Here that year is 40 CE
+(the Roman province), and the rule would have turned the day of a battle of the Roman civil wars into "about". A
+chapter boundary is a convention; a battle is not. So events and lives have their own boundary, `FIRST_DATED_YEAR`
+in `tools/ingest/lib/chronology.ts`: the year in which the first war between Rome and Carthage began. From then on
+the Roman record dates the events of the western Mediterranean to the year. Before it, a year in Wikidata is a
+tradition (the founding of Carthage, of Lixus) or a scholar's estimate, and the page says "about". A date from a
+museum or a book is never changed by this rule. Set 5 reads samples of the dates on both sides of the boundary and
+moves it if they show another line. Reverse: one number.
+

@@ -1,0 +1,182 @@
+// The pages of a story: the reading page /story/<slug>/ and the show /story/<slug>/show/, which is the same
+// story as full-screen slides for a classroom screen, a television or a kiosk. Design: docs/engineering/15-stories.md.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { date, span } from '../lib/dates.ts';
+import { h, raw, type Raw } from '../lib/html.ts';
+import type { Out } from '../lib/out.ts';
+import { leavesOf, Notes, prose, type Leaves } from '../lib/prose.ts';
+import type { R, Store } from '../lib/store.ts';
+import { longViewFaults, type LongViewRule, type Part, type Story } from '../lib/story.ts';
+import { t } from '../lib/strings.ts';
+import { plainOf } from '../lib/texts.ts';
+import { landTiles } from '../lib/turns.ts';
+import { citeLine, crumbs, figure, kindLabel, link } from './parts.ts';
+import { sourceItems } from './record.ts';
+import { page } from './shell.ts';
+
+const STORY_CSS = raw('<link rel="stylesheet" href="/assets/story.css">');
+
+/** The record of a part's place, and the land that it lies in. */
+function placeOf(store: Store, p: Part): { rec: R; land?: R } | undefined {
+  const rec = p.place ? store.byId.get(p.place) : undefined;
+  if (!rec) return undefined;
+  return { rec, land: rec.land ? store.byId.get(rec.land) : undefined };
+}
+
+/** When and where a part is: its period with the years, its place with its land. */
+function whereLine(store: Store, p: Part): Raw | '' {
+  const at = placeOf(store, p);
+  const when = p.period ? store.byId.get(p.period) : undefined;
+  if (!at && !when) return '';
+  return h`<p class="where">${when ? h`<span class="when"><span class="k">${t('story.when')}</span> ${link(when)} <span class="years">${span(when.start, when.end)}</span></span>` : ''}${
+    when && at ? ' ' : ''}${at ? h`<span class="at"><span class="k">${t('story.where')}</span> ${link(at.rec)}${at.land ? h` · <a href="${at.land.url}">${at.land.label}</a>` : ''}</span>` : ''}</p>`;
+}
+
+function seeLine(store: Store, p: Part): Raw | '' {
+  const recs = p.see.map((id) => store.byId.get(id)).filter((r): r is R => Boolean(r));
+  if (!recs.length) return '';
+  return h`<p class="see"><span class="k">${t('story.see')}</span> ${recs.map((r, i) => h`${i ? ' · ' : ''}${link(r)}`)}</p>`;
+}
+
+/** The accounts of a matter that is told in more than one way: side by side, each with its label, and no verdict. */
+function views(p: Part, notes: Notes, leaves: Leaves, level: number): Raw | '' {
+  if (!p.views.length) return '';
+  return h`<div class="views" role="group" aria-label="${t('story.views')}">${p.views.map((v) =>
+    raw(`<section class="view"><h${level}>${h`${v.label}`.s}</h${level}>${prose(v.text, notes, level - 1, leaves).s}</section>`))}</div>
+<p class="views-note">${t('story.views.note')}</p>`;
+}
+
+/** The stops of a story that has places, in the order of the story. */
+function stopsOf(store: Store, story: Story): { n: number; title: string; rec: R; land?: R }[] {
+  return story.parts.flatMap((p) => { const at = placeOf(store, p); return at ? [{ n: p.n, title: p.title, ...at }] : []; });
+}
+
+/** The stops of a story as a list, each with its land. The map of the stops comes with the maps of the museum. */
+function sawSection(store: Store, story: Story, level: 2 | 3, hrefOf: (n: number) => string): Raw | '' {
+  const stops = stopsOf(store, story);
+  if (stops.length < 3) return '';
+  const list = h`<ol class="stops">${stops.map((s) => h`<li value="${s.n}"><a href="${hrefOf(s.n)}">${s.title}</a>${s.land ? h` <span class="meta">${s.land.label}</span>` : ''}</li>`)}</ol>`;
+  return raw(`<h${level} id="h-saw">${h`${t('story.saw')}`.s}</h${level}><div class="saw">${list.s}</div>`);
+}
+
+function writtenLine(story: Story): Raw {
+  return h`<p class="written">${[t('story.written', story.front.by, date(story.front.written)), ...(story.front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on)))].join(' ')} <a href="/about/method/">${t('rec.written.how')}</a>.</p>`;
+}
+
+function leavesFor(story: Story): Leaves {
+  const f = join(ROOT, story.file.replace(/\.md$/, '.cites.json'));
+  return leavesOf(existsSync(f) ? readFileSync(f, 'utf8') : null);
+}
+
+
+/** The reading page: the whole story as one page, with a link to the show. */
+function readingPage(store: Store, story: Story, r: R): string {
+  const notes = new Notes();
+  const leaves = leavesFor(story);
+  const kind = kindLabel(store, r);
+  const stops = stopsOf(store, story);
+  const home = 'stories';
+  const intro = prose(story.intro, notes, 1, leaves);
+  const texts = plainOf(intro.s) ? [{ id: '', heading: '', html: intro.s }] : [];
+  const partsHtml = story.parts.map((p) => {
+    const text = `${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}`;
+    texts.push({ id: `s-${p.n}`, heading: p.title, html: text.replace(t('story.views.note'), '') });
+    const body = raw(`<section class="story-part" id="s-${p.n}" aria-labelledby="h-s-${p.n}"><h2 id="h-s-${p.n}"><span class="n">${p.n}</span> ${h`${p.title}`.s}</h2>
+${whereLine(store, p) ? (whereLine(store, p) as Raw).s : ''}
+<div class="part-cols">${p.picture ? `<div class="part-pic">${(figure(store, p.picture) || raw('')).s}</div>` : ''}<div class="part-text">${text}${(seeLine(store, p) || raw('')).s}</div></div></section>`);
+    return body;
+  });
+  store.texts.push({ url: r.url, title: story.title, kind: kind.charAt(0).toUpperCase() + kind.slice(1), parts: texts });
+  const saw = sawSection(store, story, 2, (n) => `#s-${n}`);
+  const body = h`<article class="story" data-kind="${story.kind}">${crumbs([[`/${home}/`, t(`nav.${home}`)]])}
+<header class="story-head"><p class="eyebrow">${kind.charAt(0).toUpperCase() + kind.slice(1)} · ${stops.length >= 3 ? t('story.count.stops', String(story.parts.length)) : t('story.count.parts', String(story.parts.length))}</p>
+<h1>${story.title}</h1><p class="lede">${story.line}</p>
+<p class="to-show"><a class="btn" href="${r.url}show/">${t('story.show')}</a> <span class="hint">${t('story.show.hint')}</span></p></header>
+<div class="story-intro">${intro}</div>
+<nav class="story-nav" aria-label="${t('story.nav')}"><ol>${story.parts.map((p) => h`<li><a href="#s-${p.n}">${p.title}</a></li>`)}</ol></nav>
+${partsHtml}
+${saw ? h`<section class="story-saw" aria-labelledby="h-saw">${saw}</section>` : ''}
+<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>
+<p>${t('story.sources.intro')}</p><ol class="src-list">${sourceItems(store, notes)}</ol>
+${writtenLine(story)}
+<h3>${t('rec.cite')}</h3>${citeLine(store, r.label, r.url)}</section></article>`;
+  return page(store, { url: r.url, title: story.title, desc: story.line, hall: home, layout: 'p-story', head: STORY_CSS,
+    ...(lead(store, story) ? { image: lead(store, story) } : {}) }, body);
+}
+
+/** The address of the first picture of a story, for link previews. */
+function lead(store: Store, story: Story): string | undefined {
+  for (const p of story.parts) {
+    const m = p.picture ? store.byId.get(p.picture) : undefined;
+    if (m?.file && !m.flags?.includes('human-remains') && !m.flags?.includes('prophet-depiction')) {
+      const w = m.file.w.find((x: number) => x >= 960) ?? m.file.w[m.file.w.length - 1];
+      return `/media/${m.file.base}-${w}.${m.file.fmt}`;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * The show: one slide for the title, one for each part, one for the stops of a tour, and one for the sources.
+ * The slides are sections of a plain page that snap as the visitor scrolls, so the down key, the space bar and
+ * a remote control work without a script. The script adds left and right, the count and the timed advance.
+ */
+/** The number of slides of a story's show: the title, one for each part, what you saw (when it has stops), the sources. */
+export function slideCount(store: Store, story: Story): number {
+  return 1 + story.parts.length + (sawSection(store, story, 2, (n) => `#s-${n}`) ? 1 : 0) + 1;
+}
+
+function showPage(store: Store, story: Story, r: R): string {
+  const notes = new Notes();
+  const leaves = leavesFor(story);
+  const stops = stopsOf(store, story);
+  const intro = prose(story.intro, notes, 1, leaves);
+  const slides = story.parts.map((p) => {
+    const at = placeOf(store, p);
+    // A stop without a picture shows where it lies: its land on the tile map.
+    const map = !p.picture && at?.rec.land && !p.views.length ? landTiles(store, at.rec.land, 'tm-big') : '';
+    return raw(`<section class="slide${p.picture || map ? ' has-pic' : ''}${p.views.length ? ' has-views' : ''}" id="s-${p.n}" aria-labelledby="h-s-${p.n}" data-slide>
+<div class="slide-text"><h2 id="h-s-${p.n}">${h`${p.title}`.s}</h2>
+${(whereLine(store, p) || raw('')).s}${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}</div>
+${p.picture || map ? `<div class="slide-pic">${(p.picture ? figure(store, p.picture) || raw('') : (map as Raw)).s}</div>` : ''}</section>`);
+  });
+  const saw = sawSection(store, story, 2, (n) => `#s-${n}`);
+  const address = `${String(store.site.origin).replace(/^https?:\/\//, '')}${r.url}`;
+  const body = h`<div class="show" data-show data-play="${t('story.play')}" data-pause="${t('story.pause')}" data-dark="${t('switch.theme.dark')}" data-light="${t('switch.theme.light')}">
+<p class="show-bar"><a class="leave" href="${r.url}">${t('story.leave')}</a> <span class="show-title">${story.title}</span> <span class="show-count" data-show-count>${t('story.teach.meta', String(slideCount(store, story)))}</span></p>
+<section class="slide slide-title" id="s-0" aria-labelledby="h-s-0" data-slide><div class="slide-text"><p class="eyebrow">${t('site.title')}</p>
+<h1 id="h-s-0">${story.title}</h1><p class="lede">${story.line}</p>${intro}<p class="keys">${t('story.keys')}</p></div></section>
+${slides}
+${saw ? h`<section class="slide slide-saw" id="s-saw" aria-labelledby="h-saw" data-slide><div class="slide-text">${saw}</div></section>` : ''}
+<section class="slide slide-end" id="s-end" aria-labelledby="h-sources" data-slide><div class="slide-text"><h2 id="h-sources">${t('rec.sources')}</h2>
+<ol class="src-list">${sourceItems(store, notes)}</ol>
+<p class="short-address"><span class="k">${t('story.address')}</span> <a href="${r.url}">${address}</a></p>
+${writtenLine(story)}<p class="end-links"><a href="${r.url}">${t('story.read')}</a> · <a href="/stories/">${t('story.more')}</a> · <a href="/about/licences/">${t('foot.licences')}</a></p></div></section>
+</div>`;
+  return page(store, { url: `${r.url}show/`, title: `${story.title}: ${t('story.show.title')}`, desc: story.line, hall: 'stories', layout: 'p-show',
+    head: STORY_CSS, scripts: ['/assets/show.js'] }, body);
+}
+
+/** Writes the pages of every story. Returns the number of pages. */
+export function storyPages(store: Store, out: Out): number {
+  let n = 0;
+  for (const [slug, story] of store.stories) {
+    const r = store.byId.get(`story/${slug}`)!;
+    if (!store.schema.kinds.story?.[story.kind]) throw new Error(`${story.file}: "${story.kind}" is not a kind of story (schema/kinds.json)`);
+    const faults = longViewFaults(story, (id) => store.byId.get(id)?.start?.y, store.site.long_view as LongViewRule);
+    if (faults.length) throw new Error(faults.join('\n'));
+    // A story shows a picture on a classroom screen: the picture must be one that the museum shows to everyone.
+    for (const p of story.parts) {
+      if (!p.picture) continue;
+      const m = store.byId.get(p.picture);
+      if (!m?.file) throw new Error(`${story.file}: the picture ${p.picture} of the part "${p.title}" has no file in the museum`);
+      if (m.flags?.length) throw new Error(`${story.file}: the picture ${p.picture} of the part "${p.title}" has the flag "${m.flags.join(', ')}"; a story does not use it`);
+    }
+    out.page(r.url, readingPage(store, story, r));
+    out.page(`${r.url}show/`, showPage(store, story, r));
+    n += 2;
+  }
+  return n;
+}

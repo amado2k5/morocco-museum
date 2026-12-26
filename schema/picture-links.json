@@ -1,0 +1,7 @@
+{
+  "about": "What a person decided about picture links after a look. Under \"add\" the pictures that a person gave to a record, from any source of the museum: they stand before the others, in the order of this list. Under \"lead\" the picture that leads the page of a record, chosen among the pictures that the rules give it; under \"not\" the links that are refused; under \"none\" the people, events and monuments of the first rank (schema/first-rank.json) for which no free picture was found, with the reason. The linker (tools/ingest/pictures.ts) gives a record the pictures of its category on Wikimedia Commons; a category also holds pictures that do not show the thing itself. An entry with \"img\" keeps one picture away from one record, an entry with \"cat\" the whole category (except the pictures under \"but\"); the pictures stay in the museum and may belong to other records. One picture leads one page only. The check `licences` holds derived/pictures/ to all this.",
+  "add": [],
+  "lead": [],
+  "not": [],
+  "none": []
+}

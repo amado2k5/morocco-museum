@@ -1,0 +1,8 @@
+{
+  "about": "What the section In the library must know about a book and cannot read from its record. Read by the tool that finds the pages of the open books that name a record; this museum does not have that tool yet. leave_out: books that are not offered as reading on a subject, with the reason; they stay in the library and can still be cited where the text is about them. written: the last year that the text of a book can know of, where the record gives the year of a later print. common_words: words that are the whole name of a place and that a book uses for other things (al-Qasr, \"the palace\"), written without the article; no place is looked for by them. years: the year of a book that the catalogue of the scan has wrong, read in the book itself (tools/ingest/lib/library.ts). not_searched: records whose name is a common word, so that a search for it finds other things. Every list is empty until the library of this museum is read.",
+  "leave_out": [],
+  "written": [],
+  "common_words": [],
+  "not_searched": [],
+  "years": []
+}

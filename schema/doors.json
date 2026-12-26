@@ -1,0 +1,13 @@
+{
+  "about": "The eight doors: kinds of place through which a visitor walks into history. `kinds` lists the kinds of the classes monument and place that stand behind the door (schema/kinds.json). `line` is the one sentence under the name. `wikidata` is the entity of the idea, read with its label; `ar` is its Arabic label from that entity. A door whose entity was not read yet has no Arabic form here: a name is never typed from memory (the labels are read in the set that reads the labels of Wikidata).",
+  "doors": [
+    {"order": 1, "id": "door/medina", "label": "The medina", "plural": "medinas", "kinds": ["medina"], "line": "The walled city: gates, streets, quarters and the great mosque."},
+    {"order": 2, "id": "door/kasbah", "label": "The kasbah", "plural": "kasbahs", "kinds": ["kasbah", "fortress", "borj"], "line": "The stronghold of a ruler, a governor or a great family."},
+    {"order": 3, "id": "door/mellah", "label": "The mellah", "plural": "mellahs", "kinds": ["mellah", "synagogue"], "line": "The Jewish quarter and its houses of prayer.", "wikidata": "Q1331767", "ar": "الملاح"},
+    {"order": 4, "id": "door/zawiya", "label": "The zawiya", "plural": "zawiyas", "kinds": ["zawiya", "shrine", "mausoleum", "ribat"], "line": "The lodge of a saint or an order: teaching, shelter and power."},
+    {"order": 5, "id": "door/ksar", "label": "The ksar", "plural": "ksour", "kinds": ["ksar"], "line": "The walled village of earth in the valleys and oases of the south."},
+    {"order": 6, "id": "door/souk", "label": "The souk", "plural": "souks", "kinds": ["souk", "funduq", "tannery"], "line": "The market: the weekly souk of the country and the trades of the city."},
+    {"order": 7, "id": "door/agadir", "label": "The agadir", "plural": "igoudar", "kinds": ["agadir"], "line": "The collective granary: a village's store, kept by its own law.", "wikidata": "Q389984", "ar": "إيكودار", "ar_note": "The Arabic label of the entity is the plural form."},
+    {"order": 8, "id": "door/harbour", "label": "The harbour", "plural": "harbours", "kinds": ["harbour", "lighthouse", "arsenal"], "line": "The port: trade, corsairs, fishing and the way to other shores."}
+  ]
+}

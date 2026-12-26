@@ -1,0 +1,12 @@
+{
+ "about": "Forms that the books of the library use for one name. The citation checker reads this list: a page that shows one form of a line shows the name. A line holds other spellings, other transcriptions and the Greek form of one name, never a different name for the same person or place. Each line starts with a form that writers use today. Every older form was on 5 pages or more of the library index of this museum (190,834 pages) on 26 December 2026. The lines that are here are names that the books of this museum share with the books of the sister museum. The names of this museum's own history are added in the same way: a form goes in when it is on 5 pages or more of the index.",
+ "names": [
+  ["Ptolemy", "Ptolemaeus", "Ptolemee"],
+  ["Herodotus", "Herodot", "Hérodote"],
+  ["Saladin", "Salah ad-Din"],
+  ["Mamluk", "Mameluke", "Mamlouk", "Mamelouk"],
+  ["Fatimid", "Fatimite", "Fatemite", "Fatimide"],
+  ["Cairo", "Kahira", "Qahira", "Kairo", "Le Caire", "El Kahira"],
+  ["Fustat", "Fostat"]
+ ]
+}

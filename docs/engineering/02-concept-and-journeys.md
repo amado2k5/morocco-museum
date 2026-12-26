@@ -172,7 +172,7 @@ entities of the states, each read back with its label). The working list:
 7. The Arab conquest and the great revolt  8. The Idrisids and the first emirates  9. Between Cordoba and Cairo: the
 Zenata emirates  10. The Almoravids  11. The Almohads  12. The Marinids  13. The Wattasids and the Portuguese coast
 14. The Saadians  15. Zawiyas, corsairs and the first 'Alawis  16. Moulay Ismail and his successors  17. From Sidi
-Mohammed ben Abdallah to the French in Algiers  18. The nineteenth-century crises  19. The protectorates  20. Independence and the reign of Hassan II  21. Morocco today
+Mohammed ben Abdallah to Isly  18. The nineteenth-century crises  19. The protectorates  20. Independence and the reign of Hassan II  21. Morocco today
 
 Chapter boundaries overlap where history did. Moroccan Jewish history, Amazigh history, the Andalusi and the
 sub-Saharan strands run through every chapter and also have their own pages under People and Stories.
