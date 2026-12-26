@@ -67,7 +67,8 @@ Its page: `/person/abu-al-salim-al-marini/`.
 6. **Aliases.** An alias of Wikidata is a name only after the name guard. Its lists are empty: fill them with what
    reading finds, and give each row its reason.
 7. **Living people.** A living person is kept with a public office, a published work, or a record in sport or
-   the arts (frame 7). The page tells the office, the work or the record, and nothing of private life, health, family, belief or wealth. A person
+   the arts (frame 7). The page tells the office, the work or the record, and nothing of private life, health, family, belief
+   or wealth. A person
    known for a trial, a protest or as a victim has no page and is not named (frame 7; `schema/living.json`,
    `schema/caution.json`). Who may be alive is decided by `lib/living.ts`.
 8. The hard block runs before a record is made (`tools/safety/blocked.ts`). A name that only looks like a blocked one is
@@ -83,7 +84,8 @@ Its page: `/person/abu-al-salim-al-marini/`.
 12. No text gives a person a people, a faith or a rank that no source states (`frames.md`, section 4). The word is
     "profession", never "occupation", in an address or a string.
 13. **The trial list.** A bulk run has no fixed number at which it stops. It first writes its trial list to the work folder
-    (`$MUSEUM_WORK/trial/people.jsonl`): id, label, kind, tie, and the rule that brought the record. The counts by rule go into the pull
+    (`$MUSEUM_WORK/trial/people.jsonl`): id, label, kind, tie, and the rule that brought the record. The counts by rule go
+    into the pull
     request. For each rule, 200 records of its list are read, taken at even steps (all of them where there are fewer). A rule with
     more than 5 wrong records in its sample is not written: it goes to `QUESTIONS.md` with the wrong records. The other rules are
     written.
@@ -128,7 +130,8 @@ environments are used, each set in the same command as the tool:
 - New tests: a citizen without another tie is left out; the same citizen on a list is kept; an office after the death is
   dropped; two people of one name and other years stay two; an alias that names another person does not become a name.
 - Numbers to reach: rows that have a record + rows with a reason = all rows of the lists (1,500, and the 126 people of
-  the checklist); 800 or more people who may be living and passed the guard (`PEOPLE_FLOORS.living`, D47); no chapter from the Arab conquest on without a person.
+  the checklist); 800 or more people who may be living and passed the guard (`PEOPLE_FLOORS.living`, D47); no chapter from
+  the Arab conquest on without a person.
 
 ## 8. Read what you made
 
@@ -140,7 +143,8 @@ environments are used, each set in the same command as the tool:
 
 ## 9. Done when
 
-The pull request shows the numbers by branch of the tie rule with the sample of each (read, wrong, written or not), by chapter, before and after 1800, living and dead, with a page
+The pull request shows the numbers by branch of the tie rule with the sample of each (read, wrong, written or not), by
+chapter, before and after 1800, living and dead, with a page
 and below the floor; the rows of the lists with a record and with a reason; the new rows of the name guard; the list of
 changed records; checks and tests as printed. More than 500 records and living people: a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the

@@ -141,7 +141,8 @@ environments are used, each set in the same command as the tool:
 - Numbers to reach: rows on pages = the lines of the input that the tool counted (33,189 on 26 December). Records: the
   probe found 1,121 with commune, name, position and English label; rules 5 and 7 may move this a little; the
   pull request explains the difference.
-  There can never be more than the entities with a position (2,460). The launch check wants lists for the first words oulad, ait, sidi, douar and ksar
+  There can never be more than the entities with a position (2,460). The launch check wants lists for the first words oulad,
+  ait, sidi, douar and ksar
   (D47); say which of them the names now fill.
 
 ## 8. Read what you made

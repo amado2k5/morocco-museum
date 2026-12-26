@@ -100,7 +100,8 @@ Its page: `/source/a-j-dawson-things-seen-in-morocco/`.
     message to `ground-work`.
 13. **Two articles are left out:** PMC11531600 and PMC8478944. The list that names them came from a closed host, so its line is not
     live. Each gets a row in `schema/gaps.json` with that reason, and no link.
-14. **The class of an official text** on the shelf is `official-cite`, whatever its manifest line says, except a line of the class `pd` or
+14. **The class of an official text** on the shelf is `official-cite`, whatever its manifest line says, except a line of the
+    class `pd` or
     `us-gov`, which keeps its class. An article keeps its own licence. An official text is cited by page and never copied.
 
 ## 6. Steps
@@ -126,7 +127,8 @@ environments are used, each set in the same command as the tool:
 8. Bring `library-matches.py` and its tests over, make it this museum's own, then INGEST `python3 -I
    tools/ingest/library-matches.py --explain <id>` for five records that you know, then the whole run.
 9. The papers of the shelf (rules 12 to 14): make the page texts, add the rows to `schema/documents.json` as text, INGEST
-   `python3 -I tools/library/documents.py`, then INGEST `node tools/ingest/documents.ts`. Read three pages of each paper beside the file.
+   `python3 -I tools/library/documents.py`, then INGEST `node tools/ingest/documents.ts`. Read three pages of each paper
+   beside the file.
 10. INGEST `python3 -I tools/cite/verify.py --verbose <file>` for every account in `content/`: a changed reading must break
    no citation.
 11. Land it:
@@ -157,7 +159,8 @@ environments are used, each set in the same command as the tool:
 ## 9. Done when
 
 The pull request shows volumes with text before and after; the folders that still wait for the index; the scans looked at,
-with what was changed and why; how many records still have no row in `seen`; the papers of the shelf with their pages and class; the numbers of "In the library" by class; what the ground work answered about the index; the changed
+with what was changed and why; how many records still have no row in `seen`; the papers of the shelf with their pages and
+class; the numbers of "In the library" by class; what the ground work answered about the index; the changed
 records; checks and tests as printed; and, when more than 500 records change, a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
 faults are repaired; both CI jobs pass.

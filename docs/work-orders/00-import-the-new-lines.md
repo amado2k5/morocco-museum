@@ -15,7 +15,8 @@ The order runs three times: first in phase B and alone; again after each answere
 
 ## 2. Before you start
 
-- Merged: Set 4 (in `main` since 26 December, pull request 10), and the pull request of the branch `phase-a-imports` (decision D75). On 26 December 2026 that branch
+- Merged: Set 4 (in `main` since 26 December, pull request 10), and the pull request of the branch `phase-a-imports`
+  (decision D75). On 26 December 2026 that branch
   was not on GitHub: `import:plan`, `import:new`, `schema/imports.json`, `data/_imports/` and the check `imports` are
   designed, not built.
 - Read: `docs/HANDOFF-PHASE-B.md`, sections 3, 4 and 4a; `docs/engineering/19-source-shapes.md`, the last section
@@ -45,7 +46,8 @@ a hash or a size, 892 of a closed host. The robots state is in `schema/closed-si
 line as a sentence, from which `tools/ingest/lib/licence.ts` makes the class; 1,719 live lines have no class of their own
 (rule 12). Three more manifests came after that count, `harvest_manifest-requests-lists.jsonl` (2 lines: two pages of the mission
 MINURSO), `harvest_manifest-requests-monuments.jsonl` (1 line: the French names of protected monuments), and
-`harvest_manifest-requests-books.jsonl` (2 lines: one book); the pattern of rule 4 finds all three. The table by source is `harvest-inventory.md`.
+`harvest_manifest-requests-books.jsonl` (2 lines: one book); the pattern of rule 4 finds all three. The table by source is
+`harvest-inventory.md`.
 
 ## 4. Output
 
@@ -83,7 +85,8 @@ MINURSO), `harvest_manifest-requests-monuments.jsonl` (1 line: the French names 
    objects, commons, roads, library, documents. The second pass makes the joins between Wikidata and islam.museum.
 8. **A withdrawn line.** The tools build from live lines only, so a record whose only origin was withdrawn is no longer
    written. Its address goes to the list `gone` of `schema/former.json`, with the date and the reason "withdrawn by the provider" in
-   one line, and is answered with 410 and a plain page. It never gets a redirect. A record with another origin keeps its page and loses only
+   one line, and is answered with 410 and a plain page. It never gets a redirect. A record with another origin keeps its page
+   and loses only
    the facts, names and pictures of that line (same section, point 3).
 9. A tool without its input stops with an error. It never writes an empty shard over a full one (`README.md`, "Rules
    from the sister museum"). If a run would do so, that is a fault of the tool: stop.
@@ -120,7 +123,8 @@ environments are used, each set in the same command as the tool:
 3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
 4. INGEST `npm run import:plan`. Save the output in your scratch folder. Then the same with `--json`
    (`npm run import:plan -- --json`).
-5. Write the "no tool" lines into `QUESTIONS.md` (rule 13). Write down, for each tool, the four numbers and the reason for each number that is not nought.
+5. Write the "no tool" lines into `QUESTIONS.md` (rule 13). Write down, for each tool, the four numbers and the reason for
+   each number that is not nought.
 6. INGEST `npm run import:new`. It is one long run on a slow disk: start it in the background, one at a time.
 7. INGEST `npm run import:plan` again. New, changed and withdrawn must be nought for every tool. The big manifest may have
    grown while you worked: lines whose `timestamp_utc` is later than the start of step 6 are named in the pull
@@ -158,7 +162,8 @@ At FINAL the steps are the same. The launch check then has its point: the state 
 ## 9. Done when
 
 The pull request shows the first plan and the last plan as printed; the tools that ran; the numbers of records by class
-before and after; the list of gone addresses with the reason of each; the "no tool" lines; the differences of licence class; the list of changed records; the state line of
+before and after; the list of gone addresses with the reason of each; the "no tool" lines; the differences of licence class;
+the list of changed records; the state line of
 `HARVEST-STATUS.md`; checks and tests as printed. If the run adds more than 500 records, a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
 faults are repaired; both CI jobs pass.
