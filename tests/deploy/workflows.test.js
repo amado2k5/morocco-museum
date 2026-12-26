@@ -165,6 +165,7 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
     'Build the site',
     'Run the checks of the built site',
     'Run the launch check',
+    'Check that the cleanup of islam.museum spares the folder of the museum',
     'Check that every media file of the index is in the bucket',
     'Check that the land under the atlas is in the bucket',
     'List the media that no page names any more',
@@ -322,6 +323,7 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
     'Build the site',
     'Run the checks of the built site',
     'List what stands between the museum and its launch',
+    'Check that the cleanup of islam.museum spares the folder of the museum',
     'Check that every media file of the index is in the bucket',
     'Check that the land under the atlas is in the bucket',
     'List the media that no page names any more',
@@ -354,6 +356,16 @@ test('deploy.yml never names UAT, and each workflow has its own queue', () => {
   assert.match(WORKFLOWS['media.yml'], /group: media-\$\{\{ inputs\.environment \}\}\n/);
 });
 
+test('every workflow that writes to a bucket first asks whether the cleanup of islam.museum spares the folder', () => {
+  for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml', 'media.yml']) {
+    const steps = stepsOf(WORKFLOWS[file]);
+    const asks = steps.findIndex((s) => s.name === 'Check that the cleanup of islam.museum spares the folder of the museum');
+    assert.equal(steps[asks]?.run.trim(), 'node tools/deploy/protected-folder.mjs', file);
+    assert.ok(asks < steps.findIndex((s) => /secrets\./.test(s.text)), `${file}: before the first step with a secret`);
+    assert.doesNotMatch(steps[asks].text, /secrets\.|if:/);
+  }
+});
+
 test('media.yml: the inputs, the guard for production, and the two tools', () => {
   const text = WORKFLOWS['media.yml'];
   const head = headOf(text);
@@ -369,6 +381,7 @@ test('media.yml: the inputs, the guard for production, and the two tools', () =>
     'Fetch the published version',
     'Run the checks of the records and the sources',
     'Run the tests',
+    'Check that the cleanup of islam.museum spares the folder of the museum',
     'Upload the land under the atlas (or print the plan)',
     'Upload the media that the bucket does not hold (or print the plan)',
   ]);
