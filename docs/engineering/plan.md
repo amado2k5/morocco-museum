@@ -39,12 +39,12 @@ decision with a reason.
 
 | # | Target | Check |
 |---|---|---|
-| T1 | Every item of `index/must-not-miss/` has a record, or a written reason in `schema/gaps.json` | `gaps` |
+| T1 | Every item of `index/must-not-miss/` has a record, or a written reason in `schema/gaps.json`; an item that is due (`schema/must.json`) and has no record is a point of the launch check | `gaps`, `check:launch` |
 | T2 | All 12 regions, all 75 provinces and prefectures and every commune of the administrative list have a page with: an English and an Arabic name (Tifinagh where a source gives one), a position on the map, and a line for every chapter of history | `places-complete` |
 | T3 | Prose and picture coverage is measured for every class and every chapter, written to `derived/coverage.json`, and printed on the method page from that file | `coverage` |
 | T4 | Floors of written accounts: every chapter has its long account (1,000 words or more, 25 citations or more); every land, region, province, prefecture, door and listed state has an account; every ruler of a Moroccan state has an account; cornerstone records (importance 1) 100%, major records (importance 2) 80% or more | `coverage` |
 | T5 | Balance: no chapter from "the Arab conquest" on has fewer than 40 records with a written account; chapters of antiquity have 25 or more; the two chapters of prehistory have 12 or more | `coverage` |
-| T6 | A page exists only when it has something to read or see. A person, object, monument, event, work or group gets a page only with an account, an open picture, or two or more connections to other records, and with a stated tie to Morocco. A record below the floor stays in the lists, the search and the open data | `floor` |
+| T6 | A page exists only when it has something to read or see: a name in English and a line of its own; a stated tie to Morocco; and an account, a picture, three or more sourced facts or links of different kinds, or for a place its position (`18-page-types.md`, section 2; decision D72). A record below the floor is a row on the page of its parent, and stays in the search and the open data | `floor`, `ties` |
 | T7 | No raw Wikidata description is the opening line of a page: a description is written or edited by the museum, or the line is left out | `ledes` |
 | T8 | Addresses: no slug repeats a word, carries a Wikidata number or a source's internal number, or is cut off; no label is a placeholder ("Dynasty 00", "unnamed") | `ids` |
 | T9 | Positions: no cluster of unrelated records on one identical point; every position lies inside the frame of the map; latitude and longitude are never swapped (two known places are tested in each direction) | `positions` |
@@ -122,25 +122,26 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 
 | Module | Comes back in | What the Morocco version must do |
 |---|---|---|
-| The atlas (`site/templates/atlas.ts`, `site/scripts/atlas.js`, the Leaflet and PMTiles vendoring, `tools/maps/`) | Set 8 | Terrain first, no boundary by default; each boundary line with its source and date; the address is `/land/atlas/` (the smoke test asks for it there) |
+| The atlas (`site/templates/atlas.ts`, `site/scripts/atlas.js`, the Leaflet and PMTiles vendoring, `tools/maps/`) | back (D68) | Built, with the tiles of one land as proof. The full build of the land is open (`tools/maps/README.md`) |
 | The locator map and the static maps of a record | Sets 4 and 8 | One projection for every static map; a test of two known places in each direction (T9) |
-| The media tools (`tools/media/`: derive, pack, cards, review) | Set 7 | Picture review before the first upload; no card for human remains or hidden pictures |
-| The 3D tool (`tools/media/models.py`) | not planned | The surveys found no open 3D data of Morocco; `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` still names model, film and sound and must be set to what the museum holds in Set 7 |
+| The media tools (`tools/media/`: probe, derive, pack, cards, review) | **back** (D71) | Every picture has a line of the review; no card for human remains or hidden pictures: `13-media.md` |
+| The objects of a holder (`tools/ingest/objects/`), the pictures of Commons that a list names (`commons-media.ts`) | **back** (D71), with the Metropolitan Museum of Art | Phase B adds one tool for each open holder and its row in `schema/holders.json` |
+| The picture linker (`tools/ingest/pictures.ts`) | Set 7 | Links whole sets of Commons to records; not needed while each picture is named by its record |
+| The 3D tool (`tools/media/models.py`) | not planned | The surveys found no open 3D data of Morocco; `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` is empty: pictures only (D71) |
 | The plates gallery of one book | not planned | A gallery of early pictures only if a set of open plates of Morocco is on the drive |
 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
 is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
 of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail.
 On the branch of Set 4, with that state merged in and the repairs of its review made: 1,504 tests, 1,485 pass, 19 wait, 0 fail.
-They wait for:
+On the branch `phase-a-objects` (D71), with Set 4 and the records of islam.museum merged in: 1,566 tests, 1,556 pass, 10 wait, 0 fail.
+On the branch of the atlas, with that state merged in and the tests of the tile list awake: 1,654 tests, 1,647 pass, 7 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
-| `derived/tiles/tiles.json` (the land under the atlas) | `tests/deploy/publish-tiles.test.js` (1), `tests/workers/site-workerd.test.js` (1) | 8 |
-| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 1,815 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
-| `derived/media/` (the index of the media packs) | `tests/deploy/smoke-parts.test.js` (1), `tests/media-pack-reader.test.js` (1) | 7 |
-| Records of the classes object, media, holder and work; pictures from Wikimedia Commons | 8 tests of titles, captions, sizes, word lists and the way an object is cited | 5, 7 |
-| The search guides, the list of names, the stories | 4 tests (`guides`, `arabic`, `story`, the page state) | 11, 12 |
+| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 1,961 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
+| Records of the class work | 1 test of sizes | 5, 6 |
+| The search guides, the list of names | 3 tests (`guides`, `arabic`, the page state) | 11, 12 |
 | The harvest of labels on this machine (`schema/rulers.json`) | 1 test | 5 |
 | A local Neo4j (`GRAPH_TEST_NEO4J_URI`) | 1 test; it never runs in CI | not planned |
 
@@ -159,11 +160,11 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   and Qunaytira, Ksar and Qasr, Oujda and Wagda; it does not join Djebel and Jebel, Tanger and Tanja, Guercif and
   Jarsif, Essaouira and Sawira. Set 12 measures it against the alternative names of the gazetteer and adds the
   French forms (dj, the soft c, the final -er, the article es-), each with a test.
-- Code comments name engineering documents that their sets still have to write: 07 (maps), 10 (library and
-  citations), 11 (search), 13 (media), 14 (calendar), 15 (stories).
-- The deploy workflows check the tile archives of the atlas without a condition; a deploy before Set 8 would stop
-  there. `MEDIA_KINDS` and the start records of the Connections explorer (`schema/search-guides.json`,
-  `start.connections`) are empty lists to fill.
+- Code comments name engineering documents that their sets still have to write: 10 (library and
+  citations), 11 (search), 14 (calendar), 15 (stories).
+- The deploy workflows check the tile archives of the atlas without a condition; a deploy stops there until the
+  archives of `derived/tiles/tiles.json` are in the release and in the bucket. The start records of the Connections
+  explorer (`schema/search-guides.json`, `start.connections`) are an empty list to fill.
 - The ingest library: what was set aside, the empty lists and the open points of Sets 4 to 9 are in `05-ingest.md`, sections 2, 3 and 5.
 - Firefox and WebKit runs of the browser check before the launch (`PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install webkit firefox`).
 - From the fresh review of Set 2 (26 December). The launch check now has two points for Western Sahara: the
@@ -190,8 +191,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - The small map of a record has no rivers. Set 8 adds them from OpenStreetMap, with the credit. The notice of
     the Copernicus elevation data on the licences page is compared word for word with the licence before launch.
     A place outside the frame of the maps (Cordoba, Timbuktu) needs a flag `off-map` when it arrives (Set 4).
-  - The museum has no object and no picture after decision D63. Set 7 takes the coins of the dynasties from
-    holders whose hosts allow the harvest: the Met and Cleveland (open access files on the drive), Wikimedia
+  - The museum has 128 objects of the Met (D71) and no coin. Phase B takes the coins of the dynasties from
+    holders whose hosts allow the harvest: Cleveland (open access files on the drive), Wikimedia
     Commons, and Berlin's coin cabinet (ikmk.smb.museum) once its robots.txt and that of its picture host are
     read. Before Set 7 reads a folder of the harvest, the robots.txt of the host of its pages and of the host of
     its files is read for all robots, for the harvest's own name and for the agents of Claude; the result is a
@@ -208,7 +209,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     names; the museum's own source is written "Morocco.islam.museum". Set 6 repairs the three.
   - The proof of the path (`npm run prove`) showed what a deploy of today would meet: no text of the museum has
     the word "Atlas", which the smoke test looks up after it has published (the text of the land Atlas, Set 10);
-    the index of the media lists no 3D model, film or sound (Set 7 decides the kinds); the list of the tile
+    the list of the tile
     archives is not in git (Set 8). Each is a point of the launch check now. The launch check stops the deploy
     of the public host only; the deploy of the test host prints the points and goes on, and its smoke test would
     then fail after it has published. So the founder is asked for a deploy, of either host, only when

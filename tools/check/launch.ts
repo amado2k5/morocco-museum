@@ -14,13 +14,16 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { projectData } from '../graph/project.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
+import { shortOf } from '../ingest/lib/coverage.ts';
+import { mustFile, openItems, LISTS, type Must } from '../ingest/lib/must.ts';
 import { mayBeLiving } from '../ingest/lib/living.ts';
 import { ruleYears } from '../../site/lib/calendar.ts';
-import { load } from '../../site/lib/store.ts';
+import { load, type R, type Store } from '../../site/lib/store.ts';
 import { arabicGroups } from '../../site/templates/arabic.ts';
 import { rulersOf } from '../../site/templates/calendar.ts';
 import { REFUSED_FILE, readLeads } from '../ingest/lib/pictures.ts';
 import { termsOf, wordFile } from '../../site/scripts/search-text.js';
+import { recordKeys } from './gaps.ts';
 import { ROOT, trackedFiles, type Problem } from './lib.ts';
 
 /** Classes that a hall or a page family of the museum shows. Each must have a record. */
@@ -40,10 +43,10 @@ export const STATE_OF_TODAY = 'Q1028';
 /** The first words that very many place names of the country share. Each has a list of its own in the Arabic list. */
 export const FIRST_WORD_LISTS = ['oulad', 'ait', 'sidi', 'douar', 'ksar'];
 
-/** What the records hold of the things that point 10 counts. */
+/** What the records hold of the things that point 11 counts. */
 export interface Fullness { rulerSteps: number; living: number; today: boolean; words: Set<string>; pictures: number; leads: number; media: Set<string>; families: Set<string> }
 let counted: Fullness | undefined;
-/** The counts of point 10, read from the records once. */
+/** The counts of point 11, read from the records once. */
 export function fullness(): Fullness {
   if (counted) return counted;
   const store = load();
@@ -72,14 +75,16 @@ export function fullness(): Fullness {
  * with the ending of its files (MEDIA_KINDS of tools/deploy/smoke-parts.mjs; a test holds that the two lists name
  * the same kinds). A kind that this museum never has is taken out there and here.
  */
-export const DEPLOY_MEDIA: Record<string, string> = { model: '.glb', film: '.mp4', sound: '.m4a' };
-/** The kinds of DEPLOY_MEDIA that the index of the media in this folder lists a file of. */
+export const DEPLOY_MEDIA: Record<string, string> = {};
+/** The endings of every file of the media that is no picture, whether the museum holds the kind or not. */
+export const MEDIA_ENDINGS: Record<string, string> = { model: '.glb', film: '.mp4', sound: '.m4a' };
+/** The kinds of MEDIA_ENDINGS that the index of the media in this folder lists a file of. */
 export function mediaKinds(dir: string = join(ROOT, 'derived', 'media')): Set<string> {
   const found = new Set<string>();
   if (!existsSync(dir)) return found;
   for (const name of readdirSync(dir).filter((f) => /^files-[A-Za-z0-9]+\.jsonl$/.test(f))) {
     const text = readFileSync(join(dir, name), 'utf8');
-    for (const [kind, ending] of Object.entries(DEPLOY_MEDIA)) if (text.includes(`${ending}","h":`)) found.add(kind);
+    for (const [kind, ending] of Object.entries(MEDIA_ENDINGS)) if (text.includes(`${ending}","h":`)) found.add(kind);
   }
   return found;
 }
@@ -88,10 +93,10 @@ export function mediaKinds(dir: string = join(ROOT, 'derived', 'media')): Set<st
  * The families of pictures that the smoke test of a deploy looks at, one picture of each, with what each holds. The
  * family of a picture is the first part of the name of its pack ("share-0001.tar"). A whole museum has all of them:
  * a family that the index lacks is a point of the launch check, so that the question is not lost while the museum
- * is filled. The family "av" goes when MEDIA_KINDS of tools/deploy/smoke-parts.mjs is empty.
+ * is filled. The family "av" (the stills of films, sounds and
+ * 3D models) is not here while MEDIA_KINDS of tools/deploy/smoke-parts.mjs is empty.
  */
 export const DEPLOY_FAMILIES: Record<string, string> = {
-  av: 'the stills of the films, the sounds and the 3D models',
   pack: 'the pictures of the records',
   share: 'the preview cards of the pages',
 };
@@ -99,7 +104,7 @@ export const DEPLOY_FAMILIES: Record<string, string> = {
 export function pictureFamilies(dir: string = join(ROOT, 'derived', 'media')): Set<string> {
   const found = new Set<string>();
   if (!existsSync(dir)) return found;
-  const media = Object.values(DEPLOY_MEDIA);
+  const media = Object.values(MEDIA_ENDINGS);
   for (const name of readdirSync(dir).filter((f) => /^files-[A-Za-z0-9]+\.jsonl$/.test(f))) {
     for (const line of readFileSync(join(dir, name), 'utf8').split('\n')) {
       if (!line.trim()) continue;
@@ -154,6 +159,30 @@ export function hasRecord(id: string): boolean {
   const mark = `"id":"${id}"`;
   return shards(id.slice(0, id.indexOf('/'))).some((f) => readFileSync(f, 'utf8').split('\n').some((line) => line.includes(mark) && (JSON.parse(line) as { id?: string }).id === id));
 }
+/** One line for each list with a due item that has no record; `node tools/ingest/must.ts --open` names them all. */
+export function duePoints(must: Must, recordOf: (q: string) => string | undefined): string[] {
+  const open = openItems(must, recordOf);
+  return LISTS.flatMap((l) => {
+    const rows = open.filter((r) => r[2] === l);
+    return rows.length ? [`${rows.length} of the ${must.due.filter((r) => r[2] === l).length} due items of the list "${l}" have no record yet: ${rows.slice(0, 5).map((r) => `${r[1]} (${r[0]})`).join(', ')}${rows.length > 5 ? ' …' : ''}`] : [];
+  });
+}
+/** The least number of examples with a picture on the page of a door. */
+export const DOOR_PICTURES = 3;
+/** The doors that have fewer, by name. */
+export function doorPoints(store: Pick<Store, 'doors' | 'inDoor'>): string[] {
+  return store.doors.flatMap((d) => {
+    const n = (store.inDoor.get(d.id) ?? []).filter((r: Pick<R, 'img'>) => r.img?.length).length;
+    return n < DOOR_PICTURES ? [`the door "${d.label}" has ${n} examples with a picture; the floor is ${DOOR_PICTURES}`] : [];
+  });
+}
+/** The records of the library with a scan of which nobody has looked at the title page. A row of `seen` begins with the record. */
+export function unseenBooks(seen: string[][], sources: Iterable<{ id: string; x?: Record<string, unknown> }>): number {
+  const known = new Set(seen.map((r) => r[0]));
+  let n = 0;
+  for (const r of sources) if (Array.isArray(r.x?.vols) && !known.has(r.id)) n++;
+  return n;
+}
 /** The number of records of a class: the lines of its files that are not empty. */
 export function count(cls: string): number {
   let n = 0;
@@ -164,13 +193,14 @@ export function count(cls: string): number {
 /**
  * Every point that keeps the museum from its launch. `dist` is the built site, or null to leave its points out.
  * `has` says whether a file of the repository is there, `record` whether a record is, and `full` what the records
- * hold of the people and the places; a test replaces them.
+ * hold of the people and the places; `asks` what a deploy asks the index of the media for. A test replaces them.
  */
 export function launchPoints(
   dist: string | null = join(ROOT, 'dist'),
   has: (file: string) => boolean = (file) => existsSync(join(ROOT, file)),
   record: (id: string) => boolean = hasRecord,
   full: Fullness = fullness(),
+  asks: { media: Record<string, string>; families: Record<string, string> } = { media: DEPLOY_MEDIA, families: DEPLOY_FAMILIES },
 ): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string, line?: number) => { out.push({ file, message, line }); };
@@ -206,20 +236,31 @@ export function launchPoints(
 
   // 5. What the museum says about itself is measured (targets T3 to T5 of the plan).
   if (!existsSync(join(ROOT, 'derived', 'coverage.json'))) say('derived/coverage.json', 'the coverage of the classes and the chapters is not yet measured (targets T3 to T5)');
+  // What is short of the floors of the accounts and of the chapters (T4 and T5).
+  for (const short of shortOf(load().byId, json('schema/states.json').line.map((r: string[]) => r[0]!))) say('derived/coverage.json', short);
 
-  // 6. The graph: the sync workflow refuses a projection under its floor (a guard against a build that lost its
+  // 6. What the museum must not miss (target T1): the due items of each list that have no record yet.
+  const keys = recordKeys();
+  for (const p of duePoints(mustFile(), (q) => keys.byWikidata.get(q) ?? keys.joined.get(q))) say('schema/must.json', p);
+
+  // 7. The doors and the library.
+  for (const p of doorPoints(load())) say('schema/doors.json', p);
+  const unseen = unseenBooks(json('schema/library-books.json').seen, allRecords(['source']));
+  if (unseen) say('schema/library-books.json', `${unseen} records of the library have no row in "seen": nobody has looked at the title page of the scan`);
+
+  // 8. The graph: the sync workflow refuses a projection under its floor (a guard against a build that lost its
   // records). The floor is set from the measured graph in the set that fills it.
   const floor = Number(/MIN_NODES: '(\d+)'/.exec(readFileSync(join(ROOT, '.github', 'workflows', 'neo4j-sync.yml'), 'utf8'))?.[1]);
   const nodes = projectData().nodes.length;
   if (!(nodes >= floor)) say('.github/workflows/neo4j-sync.yml', `the graph of the records has ${nodes} nodes; the sync workflow refuses fewer than ${floor}`);
 
-  // 7. The media. Every deploy asks its host for the media, and it stops before it publishes while the index of
+  // 9. The media. Every deploy asks its host for the media, and it stops before it publishes while the index of
   // the media packs is not in git.
   if (!has(MEDIA_PACKS)) say(MEDIA_PACKS, 'the index of the media packs is not in git, so a deploy stops before it publishes; tools/media/pack.ts writes it');
-  for (const [kind, ending] of Object.entries(DEPLOY_MEDIA)) {
+  for (const [kind, ending] of Object.entries(asks.media)) {
     if (has(MEDIA_PACKS) && !full.media.has(kind)) say(MEDIA_PACKS, `the index of the media lists no ${kind} (a file that ends in ${ending}); the smoke test of a deploy asks for one, until the kind is taken out of MEDIA_KINDS in tools/deploy/smoke-parts.mjs`);
   }
-  for (const [family, holds] of Object.entries(DEPLOY_FAMILIES)) {
+  for (const [family, holds] of Object.entries(asks.families)) {
     if (has(MEDIA_PACKS) && !full.families.has(family)) say(MEDIA_PACKS, `the index of the media lists no picture of the family "${family}" (${holds}); the smoke test of a deploy looks at one picture of each family`);
   }
   // Each picture is looked at before the first upload of the media, because the publisher deletes nothing. The
@@ -227,13 +268,13 @@ export function launchPoints(
   if (full.pictures > 0 && full.leads === 0) say(REFUSED_FILE, `the museum has ${full.pictures} pictures, and the review of the pictures has chosen no lead picture yet`);
   if (!has(TILES_LIST)) say(TILES_LIST, 'the list of the tile archives of the atlas is not in git, so a deploy stops before it publishes; tools/maps/tile-list.mjs writes it');
 
-  // 8. Western Sahara. The standing note has its sourced text, and the story of the three positions is written.
+  // 10. Western Sahara. The standing note has its sourced text, and the story of the three positions is written.
   if (!has(TERRITORY_NOTE)) say(TERRITORY_NOTE, 'the sourced text of the standing note on Western Sahara is not written: the pages say the rule of the museum only');
   // A story is made from its text: its record is no line of data/. It is written when its text and its cards are there.
   const storyFiles = [`content/en/${TERRITORY_STORY}.md`, `content/en/${TERRITORY_STORY}.views.json`];
   if (!record(TERRITORY_STORY) && !storyFiles.every(has)) say('content/en/story/', `the story "${TERRITORY_STORY}", which sets the three positions side by side with their dates and sources, is not written`);
 
-  // 9. The people and the places are there in their numbers (D47). The tests hold the rules for each record; how
+  // 11. The people and the places are there in their numbers (D47). The tests hold the rules for each record; how
   // many records there must be is a matter of fullness.
   if (full.rulerSteps < PEOPLE_FLOORS.rulerSteps) say('data/person/', `${full.rulerSteps} rulers have a ruler after them on the page of the rulers; the floor is ${PEOPLE_FLOORS.rulerSteps}`);
   if (full.living < PEOPLE_FLOORS.living) say('data/person/', `${full.living} people who may be living are in the museum; the floor is ${PEOPLE_FLOORS.living}`);
@@ -242,7 +283,7 @@ export function launchPoints(
     if (!full.words.has(slug)) say('data/place/', `the list of places by Arabic name has no list of its own for the names that begin with "${slug}"`);
   }
 
-  // 10. The built site.
+  // 12. The built site.
   if (dist) {
     if (!existsSync(join(dist, 'index.html'))) say('dist/', 'the site is not built; run `npm run build`');
     else {

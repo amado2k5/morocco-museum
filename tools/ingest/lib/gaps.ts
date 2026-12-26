@@ -14,7 +14,7 @@ export type Gaps = {
   about: string;
   /** The Wikidata id, the name, and the record. A fourth field says why the record does not carry the Wikidata id. */
   subjects: string[][];
-  /** The Wikidata id, the name, and the reason why the museum has no record of it. */
+  /** The Wikidata id (or `<holder>:<number>` for an object without one), the name, and the reason why the museum has no record of it. A fourth field is the mark of the check `residue`. */
   left: string[][];
 };
 export const gapsFile = (): Gaps => JSON.parse(readFileSync(join(ROOT, 'schema', 'gaps.json'), 'utf8'));
@@ -40,15 +40,15 @@ export function gapReader(gaps: Pick<Gaps, 'left'>, home: { has(q: string): bool
 }
 
 /** What a record of today is to a Wikidata id: the id that it carries, or the ids that a table joins to it. */
-export type RecordKeys = { ids: Set<string>; byWikidata: Map<string, string>; joined: Map<string, string> };
+export type RecordKeys = { ids: Set<string>; byWikidata: Map<string, string>; joined: Map<string, string>; /** `met:141587` → the object with this number of its holder. */ byNumber?: Map<string, string> };
 
 /** The problems of the list. Pure, for the test. */
 export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
   const out: string[] = [];
   const seen = new Set<string>();
-  for (const r of [...gaps.subjects, ...gaps.left]) {
+  for (const [i, r] of [...gaps.subjects, ...gaps.left].entries()) {
     const [q, name] = r;
-    if (!/^Q\d+$/.test(q ?? '') || !name?.trim()) out.push(`${r.join(' | ')}: a row has a Wikidata id and a name`);
+    if (!(i < gaps.subjects.length ? /^Q\d+$/ : /^(?:Q\d+|[a-z]+:\d+)$/).test(q ?? '') || !name?.trim()) out.push(`${r.join(' | ')}: a row has a Wikidata id and a name`);
     if (seen.has(q!)) out.push(`${q} ${name}: two rows`);
     seen.add(q!);
   }
@@ -58,7 +58,7 @@ export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
   }
   for (const [q, name, why] of gaps.left) {
     if ((why ?? '').trim().length < 12) out.push(`${q} ${name}: no reason`);
-    const id = recs.byWikidata.get(q!) ?? recs.joined.get(q!);
+    const id = recs.byWikidata.get(q!) ?? recs.joined.get(q!) ?? recs.byNumber?.get(q!);
     if (id) out.push(`${q} ${name}: the list says that it is left out, and ${id} is its record`);
   }
   return out;
