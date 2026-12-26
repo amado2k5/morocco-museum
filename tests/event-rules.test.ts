@@ -1,10 +1,14 @@
 // The rules of an event (tools/ingest/lib/event-rules.ts), the reach of the hard block, and the check on both sides.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { leftOutProblems } from '../tools/check/records.ts';
 import { partyProblems } from '../tools/check/territory.ts';
+import { fixesFile } from '../tools/ingest/lib/fixes.ts';
+import { WORK } from '../tools/ingest/lib/paths.ts';
 import { allRecords } from '../tools/ingest/lib/jsonl.ts';
-import { blockedTies } from '../tools/ingest/lib/blocked-ties.ts';
+import { blockedTies, historyIn, wordsOfEntity, type Why } from '../tools/ingest/lib/blocked-ties.ts';
 import { allOrNone, careOfEvent, datesOfEvent, dayInWords, elsewhere, inherited, insideWhole, MASSACRE, partiesAmong, type Sort } from '../tools/ingest/lib/event-rules.ts';
 import { dateOf } from '../tools/ingest/lib/rule.ts';
 import { unnamedParties } from '../tools/ingest/lib/wd-slice.ts';
@@ -60,8 +64,13 @@ test('the two battles of Bou Hmara name both sides', () => {
     const r = recs.get(id)!;
     const named = [...(r.facts ?? []).filter((f) => f.k === 'participant').map((f) => String(f.v)), ...(r.rel ?? []).filter(([p]) => p === 'had_participant').map(([, to]) => to)];
     assert.equal(named.length, 2, id);
-    assert.match(r.desc ?? '', /, between Bou Hmara and the Sharifian Empire\.$/);
+    assert.match(r.desc ?? '', /; Bou Hmara and the Sharifian Empire took part\.$/);
   }
+});
+
+test('two participants of one side are not set against each other', () => {
+  const r = [...allRecords(['event'])].find((x) => x.id === 'event/battle-of-bou-yahia');
+  assert.equal(r?.desc, 'Battle of 1918 at Azilal; the French Third Republic and the French protectorate in Morocco took part; the source names no other party.');
 });
 
 test('an event outside the years of a war is no part of it', () => {
@@ -118,16 +127,47 @@ test('a part of the war without the flag fails: its page would carry no standing
   assert.match(found[0]!.message, /has not the flag itself/);
 });
 
+const claim = (id: string) => ({ mainsnak: { datavalue: { value: { id } } } });
+const at = (time: string) => ({ mainsnak: { datavalue: { value: { time } } } });
 test('the hard block reaches a member and a founder, and one step only', () => {
-  const claim = (id: string) => ({ mainsnak: { datavalue: { value: { id } } } });
   const t = blockedTies();
-  t.drop({ id: 'Q10', claims: { P112: [claim('Q13')] } });
+  assert.equal(t.read({ id: 'Q10', claims: { P571: [at('+1999-00-00')], P112: [claim('Q13')] } }, true), true);
   t.read({ id: 'Q11', claims: { P463: [claim('Q10')] } }, false);
   t.read({ id: 'Q12', claims: { P108: [claim('Q11')] } }, false);
   t.read({ id: 'Q13' }, false);
   t.read({ id: 'Q14', claims: { P463: [{ rank: 'deprecated', ...claim('Q10') }] } }, false);
-  t.read({ id: 'Q15' }, true);
-  assert.deepEqual(t.done(), { dropped: ['Q10'], tied: ['Q11', 'Q13', 'Q15'], names: [] });
+  const got = t.done();
+  assert.deepEqual([got.dropped, got.tied], [['Q10'], ['Q11', 'Q13']]);
+  assert.deepEqual(got.why, [{ q: 'Q10', why: 'its own words', year: 1999 }, { q: 'Q11', why: 'P463' }, { q: 'Q13', why: 'P112 of an organisation' }]);
+});
+
+test('the hard block never drops history: not by a word, not by a tie', () => {
+  const t = blockedTies();
+  // A medieval battle and a medieval organisation whose words meet the list, and a member of that organisation.
+  assert.equal(t.read({ id: 'Q392538', claims: { P31: [claim('Q178561')], P585: [at('+1086-10-23')] } }, true), false);
+  assert.equal(t.read({ id: 'Q75613', claims: { P571: [at('+1040-00-00')] } }, true), false);
+  t.read({ id: 'Q21', claims: { P463: [claim('Q75613')] } }, false);
+  // An organisation of the present, and a founder who died before 1900: a statement that cannot be right blocks nobody.
+  t.read({ id: 'Q22', claims: { P571: [at('+1990-00-00')], P112: [claim('Q23')] } }, true);
+  t.read({ id: 'Q23', claims: { P31: [claim('Q5')], P570: [at('+1106-00-00')] } }, false);
+  const got = t.done();
+  assert.deepEqual([got.dropped, got.tied], [['Q22'], []]);
+  assert.deepEqual(historyIn([...got.why, { q: 'Q1', why: 'its own words', year: 1086 }]).map((w) => w.q), ['Q1']);
+});
+
+test('the list is held against the languages of the museum only', () => {
+  const words = wordsOfEntity({ id: 'Q1', labels: { en: { value: 'one' }, ca: { value: 'two' } }, aliases: { fr: [{ value: 'three' }], es: [{ value: 'four' }] }, sitelinks: { arwiki: { title: 'five' }, cawiki: { title: 'six' } } });
+  assert.deepEqual(words.split(/\s+/), ['one', 'five', 'three']);
+});
+
+test('the dropped set of the last run holds nothing dated before 1900, and Sagrajas has its record', () => {
+  const file = join(WORK, 'wd', 'blocked.json');
+  if (existsSync(file)) assert.deepEqual(historyIn((JSON.parse(readFileSync(file, 'utf8')) as { why: Why[] }).why), []);
+  const left = new Set(fixesFile().leave_out.map((r) => r[0]));
+  assert.ok(left.has('Q20666279') && !left.has('Q392538') && !left.has('Q75613'));
+  assert.ok(fixesFile().leave_out.every((r) => r.length === 2 && r[1] === 'hard block'));
+  const battle = [...allRecords(['event'])].find((r) => r.ext?.wikidata === 'Q392538');
+  assert.equal(battle?.start?.y, 1086);
 });
 
 test('a tracked list that holds an id or a name of the hard block fails, and the message names nobody', () => {

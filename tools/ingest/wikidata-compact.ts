@@ -20,7 +20,7 @@ import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { readJsonl } from './lib/jsonl.ts';
 import { RAW, WORK } from './lib/paths.ts';
-import { blockedTies, wordsOfEntity } from './lib/blocked-ties.ts';
+import { blockedTies, historyIn, wordsOfEntity } from './lib/blocked-ties.ts';
 import { labelsOf, moreEntities } from './lib/wd.ts';
 
 // Properties kept. The comment gives the Wikidata label.
@@ -112,10 +112,9 @@ for (const part of parts) {
     const aar = (e.aliases?.ar ?? []).map((a: any) => clean(a.value as string));
     const l: Record<string, string> = {};
     for (const lang of LANGS) { const t = clean(e.labels?.[lang]?.value as string | undefined); if (t) l[lang] = t; }
-    // The hard block: an entity that names a listed organisation is not carried into the museum at all.
-    if (findBlocked([en, ar, den, dar, ...aen, ...aar].filter(Boolean).join(' \n ')).length) { blocked++; ties.drop(e); continue; }
-    // Its words in every other language are read too: such an entity stays in the copy, and no list and no record names it.
-    ties.read(e, findBlocked(wordsOfEntity(e)).length > 0);
+    // The hard block: an entity of the present that names a listed organisation, in a language that the museum keeps, is not
+    // carried into the museum at all. Nothing dated before 1900 is ever dropped (lib/blocked-ties.ts).
+    if (ties.read(e, findBlocked([en, ar, den, dar, ...aen, ...aar, wordsOfEntity(e)].filter(Boolean).join(' \n ')).length > 0)) { blocked++; continue; }
     have.add(e.id);
     const c: Record<string, unknown[]> = {};
     for (const [p, claims] of Object.entries<any[]>(e.claims ?? {})) {
@@ -179,8 +178,12 @@ for (const rec of readJsonl<any>(join(WORK, 'wd', 'compact.jsonl'))) {
     }
   }
 }
-const { dropped, tied, names } = ties.done();
-writeFileSync(join(WORK, 'wd', 'blocked.json'), JSON.stringify({ dropped, tied, names }) + '\n');
+const { dropped, tied, names, why } = ties.done();
+const reasons = new Map<string, number>();
+for (const w of why) reasons.set(w.why, (reasons.get(w.why) ?? 0) + 1);
+console.log(`the hard block, by reason: ${[...reasons].map(([r, k]) => `${r} ${k}`).join(', ')}; dated before 1900: ${historyIn(why).length}; with no date: ${why.filter((w) => w.year === undefined).length}`);
+if (historyIn(why).length) throw new Error(`the hard block drops an entity dated before 1900: ${historyIn(why).map((w) => w.q).join(', ')}`);
+writeFileSync(join(WORK, 'wd', 'blocked.json'), JSON.stringify({ dropped, tied, names, why }) + '\n');
 const sorted = (m: Map<string, number>) => Object.fromEntries([...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)));
 writeFileSync(join(WORK, 'wd', 'types.json'), JSON.stringify(sorted(types)));
 writeFileSync(join(WORK, 'wd', 'refs.json'), JSON.stringify(sorted(refs)));

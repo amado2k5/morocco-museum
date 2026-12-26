@@ -528,15 +528,18 @@ const inSentence = (p: Party): string => (p.id?.startsWith('state/') || (!/^(?:p
 
 /**
  * The line under the name of an event, from its statements: "Battle of 1437 at Tangier.", "Battle of 1921 at X,
- * between A and B." The two sides are named only when the source names two and both have a name: with one of
+ * between A and B." The word "between" needs two sides (`sides`); a list of two participants says that both took part. Two are named only when the source names two and both have a name: with one of
  * three missing, "between" would be wrong. `parties` are all that the source names. `sides` are the two sides of a war, from a page
  * that was read (schema/record-fixes.json, `parties`).
  */
-export function lineOfEvent(kind: string, kindWord: string, start: DateV | undefined, end: DateV | undefined, places: LinePlace[], parties: (Party | undefined)[], sides?: Party[][]): string {
+export function lineOfEvent(kind: string, kindWord: string, start: DateV | undefined, end: DateV | undefined, places: LinePlace[], parties: (Party | undefined)[], sides?: Party[][] | 'opposed' | 'allied'): string {
   // A law is known by its day.
   const when = kind === 'law' && start && !doubtful(start) ? dateInWords(start) : span(start, end), where = whereOf(kind, places);
   const known = parties.filter((p): p is Party => p !== undefined);
-  const between = sides?.length === 2 ? `, between ${listed(sides[0]!.map(inSentence))} on one side and ${listed(sides[1]!.map(inSentence))} on the other` : parties.length === 2 && known.length === 2 ? `, between ${inSentence(known[0]!)} and ${inSentence(known[1]!)}` : '';
+  const both = parties.length === 2 && known.length === 2;
+  const between = Array.isArray(sides) && sides.length === 2 ? `, between ${listed(sides[0]!.map(inSentence))} on one side and ${listed(sides[1]!.map(inSentence))} on the other`
+    : both && sides === 'opposed' ? `, between ${inSentence(known[0]!)} and ${inSentence(known[1]!)}`
+      : both ? `; ${inSentence(known[0]!)} and ${inSentence(known[1]!)} took part${sides === 'allied' ? '; the source names no other party' : ''}` : '';
   const states = known.filter((p) => p.id?.startsWith('state/'));
   const told = !between && !where && states.length ? `; ${listed(states.map(inSentence))} took part` : '';
   const signed = kind === 'treaty' && where ? `, signed ${where.replace(/^in /, 'in ')}` : where ? ` ${where}` : '';

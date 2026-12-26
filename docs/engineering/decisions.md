@@ -703,8 +703,8 @@ morocco leather, objects of other countries); a review by samples; cards for all
    work whose author or subject is a record. A topic, a ruling house and a law only from a list (`schema/topics.json`,
    `groups.json`, `works.json`). "Country: Morocco" alone is no tie. Elections, protests, summits, censuses, accidents and the groups of
    the present are counted and left out. The rules are in `tools/ingest/lib/wd-slice.ts`, each with a test.
-2. *The line and the clause.* Both are built from statements. "Between A and B" is written only when the source names two sides and
-   both have a name. A party without a name in the stored copy is a fact of the page: "one more party, for which the
+2. *The line and the clause.* Both are built from statements. "Between A and B" is written only when the source puts the two
+   on opposite sides; for two participants without sides the line says that both took part. A party without a name in the stored copy is a fact of the page: "one more party, for which the
    museum's copy of the source has no name". It is never guessed. On contested ground the page names both sides or none:
    the check `territory` fails for an event of Western Sahara that names one side alone, or that lacks the flag of its war.
 3. *The tie.* A person, object, monument, event, work or group that lies in no place of the museum has the field `tie`. The check
