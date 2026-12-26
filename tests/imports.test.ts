@@ -490,7 +490,10 @@ test('import:new runs must.ts and coverage.ts at its end; with nothing new the l
   put(keep);
   writeFileSync(join(work, 'wd', 'compact.jsonl'), keep.map((r) => JSON.stringify({ q: r[0], en: r[1], nsl: 5, c: { P17: ['Q1028'] } }) + '\n').join(''));
   writeFileSync(join(work, 'wd', 'blocked.json'), JSON.stringify({ dropped: [], tied: [] }));
-  const run = (...args: string[]) => spawnSync(process.execPath, ['tools/ingest/import-new.ts', ...args], { cwd: copy, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_WORK: work, MUSEUM_IMPORTS: join(raw, 'lists') } });
+  // A made-up private list: no test reads the real one, and the build machine has none.
+  const hidden = join(raw, 'hidden.json');
+  writeFileSync(hidden, JSON.stringify(Array.from({ length: 450 }, (_, i) => `Q${900000000 + i}`)));
+  const run = (...args: string[]) => spawnSync(process.execPath, ['tools/ingest/import-new.ts', ...args], { cwd: copy, encoding: 'utf8', env: { ...process.env, MUSEUM_HARD_BLOCK_IDS: hidden, MUSEUM_RAW: raw, MUSEUM_WORK: work, MUSEUM_IMPORTS: join(raw, 'lists') } });
   const nothing = run();
   assert.deepEqual([nothing.status, nothing.stdout.trim()], [0, 'nothing to run'], nothing.stderr);
   for (const _ of [1, 2]) {
@@ -501,6 +504,13 @@ test('import:new runs must.ts and coverage.ts at its end; with nothing new the l
     assert.equal(readFileSync(file, 'utf8'), text);
     assert.ok(existsSync(join(copy, 'derived', 'coverage.json')));
   }
+  // Without the private list of the hard block the run stops and writes nothing.
+  rmSync(hidden);
+  const without = run('--from', 'measures');
+  assert.notEqual(without.status, 0);
+  assert.match(without.stderr, /the private list of the hard block .* is missing/);
+  assert.equal(readFileSync(file, 'utf8'), text);
+  writeFileSync(hidden, JSON.stringify(Array.from({ length: 450 }, (_, i) => `Q${900000000 + i}`)));
   // An item that would vanish stops the run: it is named, nothing is written, and coverage.ts does not run.
   const more = mustText({ about: mustText.about, due: [...keep, ['Q999999999', 'A vanished item', 'works-top-500', 'P50']] });
   writeFileSync(file, more);
