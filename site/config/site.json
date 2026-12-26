@@ -13,8 +13,9 @@
   "short_title": "Morocco",
   "tagline": "A free and open museum of the whole history of Morocco: every place, every age and every people, from Jebel Irhoud to today.",
   "mark": {
-    "about": "The name of the country in the three scripts of the museum, as the home page shows it. The Arabic and the Tifinagh form are the labels of the entity in the stored copy of Wikidata (read on 26 December 2026); the Latin form of the Tifinagh is computed (tools/ingest/lib/tifinagh.ts). The home page gives no Latin form of the Arabic until a cited page gives one.",
+    "about": "The name of the country in the three scripts of the museum, as the home page shows it. The Arabic and the Tifinagh form are the labels of the entity in the stored copy of Wikidata (read on 26 December 2026); the Latin form of the Tifinagh is computed (tools/ingest/lib/tifinagh.ts). The Latin form of the Arabic (`ar_latn`) is not computed: the same entity in the same stored copy gives the name \"al-Maġrib\" among its other names, and the museum writes its sound \"ġ\" with the two letters \"gh\". No vowel is guessed.",
     "ar": "المغرب",
+    "ar_latn": "al-Maghrib",
     "zgh": "ⵍⵎⵖⵔⵉⴱ",
     "source": "source/wikidata",
     "loc": "Q1028"

@@ -1,11 +1,14 @@
 // The keys of the names index and the lookup of the search page (site/scripts/search-keys.js, site/lib/search.ts).
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { ROOT } from '../tools/check/lib.ts';
 import { indexName, nameGroups, namesOf, provincesOf, shards, COMMON_ABOVE, GROUP_ABOVE, NAME_MAX, SPLIT_ABOVE } from '../site/lib/search.ts';
 import { typedForms } from '../tools/check/search.ts';
 import { museumNumber } from '../site/templates/parts.ts';
 import type { R } from '../site/lib/store.ts';
-import { cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, shardOf, inProvince, skeleton, skeletonsOf, untitled, type Index, type IndexFile } from '../site/scripts/search-keys.js';
+import { classOf, cut, fileOf, idKeys, idUrl, keysOf, lookup, norm, score, scoreLoose, scopeOf, scriptOf, shardOf, inProvince, skeleton, skeletonsOf, statusOf, untitled, within, type Index, type IndexFile } from '../site/scripts/search-keys.js';
 
 test('the plain form: no accents, no vowel marks, one form of alef, ya and ta marbuta', () => {
   assert.equal(norm('Al-Qāhirah'), 'al qahirah');
@@ -360,3 +363,103 @@ test('a village is found with its province behind it, in English, in French and 
   assert.equal((await find('Ait Ouallal')).province, undefined);
   assert.deepEqual((await find('Ait Ouallal, Chichaoua')).hits, []);
 });
+
+// The form "Find your town" of the home page sends `in=place` with the name.
+test('a search for places only: the address says it, and the answer keeps the places alone', async () => {
+  const asked = (address: string) => scopeOf(new URL(address, 'https://museum.example').searchParams);
+  assert.equal(asked('/search/?q=tafraout&in=place'), 'place');
+  assert.equal(asked('/search/?in=place&q=tafraout'), 'place');
+  // No word, another word and a word of another case limit nothing: the page then searches the whole museum.
+  for (const address of ['/search/?q=tafraout', '/search/?q=tafraout&in=', '/search/?q=tafraout&in=person', '/search/?q=tafraout&in=Place', '/search/?q=place']) assert.equal(asked(address), '', address);
+
+  assert.equal(classOf('/place/tafraout/'), 'place');
+  assert.equal(classOf('/object/photo/'), 'object');
+  assert.equal(classOf('/collection/pictures/early/'), 'pictures');
+
+  const { find } = build([
+    rec('place/tafraout', 'Tafraout', ['تافراوت'], 3, { hint: 'Town' }), rec('object/photo', 'Tafraout, a street', [], 3, { hint: 'Photograph' }),
+    rec('person/tafraouti', 'Ahmad al-Tafraouti', [], 2), rec('place/tafraout-el-mouloud', 'Tafraout El Mouloud', [], 3, { hint: 'Commune' }),
+    rec('monument/kasbah', 'Kasbah of Tafrawt', [], 3), rec('place/tafrawt', 'Tafrawt', [], 3),
+  ]);
+  const all = await find('Tafraout');
+  // A word of the query may be the beginning of a word of the name: the person is an answer too.
+  assert.deepEqual(all.hits.map((h) => h.url).sort(), ['/object/photo/', '/person/tafraouti/', '/place/tafraout-el-mouloud/', '/place/tafraout/']);
+  const places = within({ q: 'Tafraout', ...all, guide: ['Where to begin', [['/land/', 'Land', '']]] }, 'place');
+  assert.deepEqual(places.hits.map((h) => h.url), ['/place/tafraout/', '/place/tafraout-el-mouloud/']);
+  assert.equal(places.guide, null, 'a guide lists pages of every kind');
+  assert.equal(places.q, 'Tafraout');
+  // The similar spellings are limited in the same way.
+  const similar = await find('Tafrawet');
+  assert.ok(similar.loose.some((h) => !h.url.startsWith('/place/')) && similar.loose.some((h) => h.url.startsWith('/place/')), 'the test needs similar names of two kinds');
+  assert.ok(within(similar, 'place').loose.length > 0);
+  assert.ok(within(similar, 'place').loose.every((h) => h.url.startsWith('/place/')));
+  // A name that only another kind of record has gives no place, and says so of the query as it was.
+  const none = within({ ...(await find('Ahmad')), q: 'Ahmad' }, 'place');
+  assert.deepEqual([none.hits, none.loose], [[], []]);
+  // No limit: the answer is the same object, untouched.
+  assert.equal(within(all, ''), all);
+  // What the answer says of the query stays: too short, or more letters needed.
+  assert.equal(within({ hits: [], loose: [], short: true }, 'place').short, true);
+});
+
+test('the line for the screen reader: the number of results, the query, and the one kind that is shown', () => {
+  const S = { one: '{0} result for “{1}”', many: '{0} results for “{1}”', none: 'Nothing found for “{0}”', short: 'Type two letters or more.', failed: 'The search index did not load.',
+    similarOnly: 'No name is written “{0}”. These names are written in a similar way', textsOnly: 'No record has the name “{0}”, but the texts use your words.',
+    scope: 'Only places are shown.', scopeNone: 'No place found for “{0}”' };
+  const hit = { url: '/place/fes/' };
+  const base = { q: 'fes', hits: [] as unknown[], loose: [] as unknown[], done: true };
+  assert.equal(statusOf({ ...base, hits: Array(23).fill(hit) }, S, ''), '23 results for “fes”');
+  assert.equal(statusOf({ ...base, hits: [hit] }, S, ''), '1 result for “fes”');
+  assert.equal(statusOf({ ...base, hits: [hit, hit] }, S, 'place'), '2 results for “fes”. Only places are shown.');
+  // The query as the page read it, when it left a title out.
+  assert.equal(statusOf({ ...base, q: 'Sultan Ismail', as: 'Ismail', hits: [hit] }, S, ''), '1 result for “Ismail”');
+  assert.equal(statusOf({ ...base, loose: [hit] }, S, ''), 'No name is written “fes”. These names are written in a similar way.');
+  assert.equal(statusOf({ ...base, loose: [hit] }, S, 'place'), 'No name is written “fes”. These names are written in a similar way. Only places are shown.');
+  assert.equal(statusOf({ ...base, texts: { hits: [4] } }, S, ''), 'No record has the name “fes”, but the texts use your words.');
+  assert.equal(statusOf({ ...base, guide: ['Mosques: where to begin', []] }, S, ''), 'Mosques: where to begin');
+  assert.equal(statusOf(base, S, ''), 'Nothing found for “fes”');
+  assert.equal(statusOf(base, S, 'place'), 'No place found for “fes”. Only places are shown.');
+  // Until the texts are looked up the page does not say "nothing"; an empty box says nothing at all.
+  assert.equal(statusOf({ ...base, done: false }, S, ''), '');
+  assert.equal(statusOf({ ...base, q: '  ' }, S, ''), '');
+  assert.equal(statusOf({ ...base, q: 'f', short: true }, S, ''), 'Type two letters or more.');
+  assert.equal(statusOf({ ...base, failed: true }, S, ''), 'The search index did not load.');
+});
+
+test('a name in a result takes its language mark from its letters', () => {
+  assert.deepEqual(scriptOf('فاس'), { lang: 'ar', dir: 'rtl' });
+  assert.deepEqual(scriptOf('ⴼⴰⵙ'), { lang: 'zgh', dir: 'ltr' });
+  assert.deepEqual(scriptOf('פאס'), { lang: 'he', dir: 'rtl' });
+  assert.deepEqual(scriptOf('Φέζ'), { lang: 'el', dir: 'ltr' });
+  // A name in Latin letters can be of any language: the mark says "not known" and gives no direction.
+  assert.deepEqual(scriptOf('Fès'), { lang: 'und', dir: undefined });
+  assert.deepEqual(scriptOf('Fez 1912'), { lang: 'und', dir: undefined });
+  // Letters decide, not the digits or the brackets beside them.
+  assert.deepEqual(scriptOf('ⴼⴰⵙ (1912)'), { lang: 'zgh', dir: 'ltr' });
+});
+
+test('the search page: every word that the script says is given, no live list, and a line without scripts', () => {
+  const script = readFileSync(join(ROOT, 'site', 'scripts', 'search.js'), 'utf8');
+  const keys = readFileSync(join(ROOT, 'site', 'scripts', 'search-keys.js'), 'utf8');
+  const halls = readFileSync(join(ROOT, 'site', 'templates', 'halls.ts'), 'utf8');
+  const strings = JSON.parse(readFileSync(join(ROOT, 'site', 'strings', 'en.json'), 'utf8')) as Record<string, string>;
+  const given = new Set(/function searchStrings\(\)[^\n]*\n\s*const keys = \[([^\]]*)\]/.exec(halls)![1].split(',').map((k) => k.trim().replace(/'/g, '')));
+  const used = new Set<string>();
+  for (const m of `${script}\n${keys.slice(keys.indexOf('export function statusOf'))}`.matchAll(/\bS\.([A-Za-z][A-Za-z0-9]*)/g)) used.add(m[1]);
+  assert.deepEqual([...used].filter((k) => !given.has(k)), [], 'the script reads a word that the page does not give');
+  assert.deepEqual([...given].filter((k) => !used.has(k)), [], 'the page gives a word that the script does not read');
+  for (const k of given) assert.ok((strings[`search.${k}`] ?? '').trim().length > 0, `search.${k}`);
+  // The list of the results is no live region: it is built again at every letter. One short line is.
+  const page = halls.slice(halls.indexOf("hall('/search/', 'search'"));
+  assert.doesNotMatch(/<div id="results"[^>]*>/.exec(page)![0], /aria-live|role="(?:status|alert|log)"/);
+  assert.match(page, /<p id="find-status" class="vh" role="status"><\/p>/);
+  assert.match(script, /getElementById\('find-status'\)/);
+  // Without scripts the page says that it did not look the word up, and where every list is.
+  assert.match(page, /<noscript><p class="find-off">\$\{t\('hall\.search\.noscript'\)\}<\/p><\/noscript>/);
+  assert.match(strings['hall.search.noscript'], /needs a script/);
+  assert.match(strings['hall.search.noscript'], /halls in the header/);
+  // The name of a result is marked by its letters, and no longer "und" for every script but Arabic.
+  assert.match(script, /scriptOf\(hit\.name\)/);
+  assert.doesNotMatch(script, /'und'/);
+});
+

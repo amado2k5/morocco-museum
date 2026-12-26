@@ -418,3 +418,68 @@ export async function answer(q, index, load, file) {
   const hits = [...first.map(([url, label, hint]) => ({ url, label, name: label, hint })), ...names.hits.filter((h) => !have.has(h.url))];
   return { ...names, hits, loose: first.length ? [] : names.loose, guide: own.guide ?? more.guide, ...(own.first.length ? { as: undefined } : {}) };
 }
+
+// The early pictures are the one kind of result whose address does not begin with its class.
+/** The class of a result, read from its address: "/place/fes/" is a place. */
+export const classOf = (url) => (url.startsWith('/collection/pictures/') ? 'pictures' : url.split('/')[1]);
+
+/** The classes that a form can limit the search to: the form "Find your town" of the home page sends `in=place`. */
+export const SCOPES = ['place'];
+
+/** The class that the address limits the search to, or "" for the whole museum. `params` is a URLSearchParams. */
+export function scopeOf(params) {
+  const asked = params.get('in') ?? '';
+  return SCOPES.includes(asked) ? asked : '';
+}
+
+/**
+ * An answer limited to one class: only its records stay, among the names and among the similar spellings. The guide
+ * is a list of pages of every kind, so it goes. What the answer says about the query itself (too short, read
+ * without its title, more letters needed) stays as it is.
+ */
+export function within(found, cls) {
+  if (!cls) return found;
+  const keep = (hits) => (hits ?? []).filter((h) => classOf(h.url) === cls);
+  return { ...found, hits: keep(found.hits), loose: keep(found.loose), guide: null };
+}
+
+// The ranges are those of site/lib/html.ts, which marks the same scripts on the built pages.
+const SCRIPT_OF = [
+  [/[\u0590-\u05ff\ufb1d-\ufb4f]/, 'he', 'rtl'],
+  [/[\u0600-\u06ff\u0750-\u077f\u08a0-\u08ff\ufb50-\ufdff\ufe70-\ufeff]/, 'ar', 'rtl'],
+  [/[\u2d30-\u2d7f]/, 'zgh', 'ltr'],
+  [/[\u0370-\u03ff\u1f00-\u1fff]/, 'el', 'ltr'],
+];
+
+/**
+ * The language mark of a name in a result, by its letters: Arabic letters are "ar", Hebrew letters "he", Tifinagh
+ * "zgh", each with its direction. The index does not keep the language of a name, and a name in Latin letters can
+ * be of any language: it is "und" (not known), with no direction.
+ */
+export function scriptOf(name) {
+  for (const [letters, lang, dir] of SCRIPT_OF) if (letters.test(name)) return { lang, dir };
+  return { lang: 'und', dir: undefined };
+}
+
+/**
+ * The one short line that a screen reader hears when an answer is on the page: how many results, for what, and
+ * that only one kind is shown. `S` holds the sentences of the page; `scope` is the class of `scopeOf`.
+ */
+export function statusOf(last, S, scope) {
+  const q = (last.q ?? '').trim();
+  if (!q) return '';
+  const say = (text, ...args) => text.replace(/\{(\d)\}/g, (_, i) => String(args[Number(i)]));
+  // The sentences for headings have no full stop: the line adds it before the words on the one kind.
+  const only = scope ? `. ${S.scope}` : '';
+  if (last.failed) return S.failed;
+  if (last.short) return S.short;
+  const n = last.hits.length;
+  if (n) return say(n === 1 ? S.one : S.many, n, last.as ?? q) + only;
+  if (last.loose.length) return say(S.similarOnly, q) + (only || '.');
+  if (last.texts?.hits.length) return say(S.textsOnly, q);
+  if (last.guide) return last.guide[0];
+  // The texts are looked up after the names: until they are here, the page does not say that it found nothing.
+  if (!last.done) return '';
+  return say(scope ? S.scopeNone : S.none, q) + only;
+}
+

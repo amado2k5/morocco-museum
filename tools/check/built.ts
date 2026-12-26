@@ -12,7 +12,7 @@ export const LIMITS = { page: 200_000, css: 60_000, firstScripts: 35_000 };
 /** Folders of the site that this build does not make: media and tiles are in R2, /api/ is a Worker. */
 const NOT_BUILT = ['/media/', '/tiles/', '/api/'];
 
-type Found = Record<'html' | 'links' | 'images' | 'weight' | 'shell' | 'sitemaps' | 'manifest', Problem[]>;
+type Found = Record<'html' | 'links' | 'empty' | 'images' | 'weight' | 'shell' | 'sitemaps' | 'manifest', Problem[]>;
 let cache: Found | undefined;
 
 function walk(dir: string, base: string, out: string[]): void {
@@ -150,6 +150,77 @@ export function pictureRules(root = ROOT): PictureRules {
   return rules;
 }
 
+const EMPTY_TAG = /<(\/?)(nav|ul|ol|dl|li|dt|dd|a)\b[^>]*>/g;
+/**
+ * The landmarks and lists of a page that hold nothing: a `<nav>` with no link, a `<ul>` or an `<ol>` with no `<li>`,
+ * a `<dl>` with no `<dt>` or `<dd>`. A screen reader announces each of them ("navigation", "list, 0 items") and
+ * then has nothing to read. A template that has nothing to list prints no list: it says so in a sentence, or it
+ * prints nothing. Returns the opening tag of each empty element.
+ */
+export function emptyProblems(html: string): string[] {
+  const out: string[] = [];
+  const stack: { tag: string; has: boolean; open: string }[] = [];
+  // An item belongs to the nearest list that is open; a link counts for every `<nav>` around it.
+  const fill = (tags: string[], all = false) => {
+    for (let i = stack.length - 1; i >= 0; i--) if (tags.includes(stack[i].tag)) { stack[i].has = true; if (!all) return; }
+  };
+  for (const m of html.replace(/<script\b[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '').matchAll(EMPTY_TAG)) {
+    const [whole, close, tag] = m;
+    if (tag === 'li') { if (!close) fill(['ul', 'ol']); continue; }
+    if (tag === 'dt' || tag === 'dd') { if (!close) fill(['dl']); continue; }
+    if (tag === 'a') { if (!close && /\shref="/.test(whole)) fill(['nav'], true); continue; }
+    if (!close) { stack.push({ tag, has: false, open: whole }); continue; }
+    // The closing tag ends the nearest open element of its name.
+    let at = stack.length - 1;
+    while (at >= 0 && stack[at].tag !== tag) at--;
+    if (at < 0) continue;
+    const [top] = stack.splice(at, 1);
+    if (!top.has) out.push(`${top.open} holds ${tag === 'nav' ? 'no link' : tag === 'dl' ? 'no term and no value' : 'no item'}: print no empty ${tag === 'nav' ? 'landmark' : 'list'}`);
+  }
+  return out;
+}
+
+/** The links of a page that lead to a place inside another page, or inside itself by its full address: the address and the place, each pair once. */
+export function fragmentLinks(html: string): [path: string, fragment: string][] {
+  const seen = new Set<string>();
+  const out: [string, string][] = [];
+  for (const m of html.matchAll(/\shref="(\/[^"#?]*)(?:\?[^"#]*)?#([^"]+)"/g)) {
+    // A fragment that begins with ":~:" asks the browser to find words on the page: it names no element.
+    if (m[2].startsWith(':~:') || seen.has(`${m[1]}#${m[2]}`)) continue;
+    seen.add(`${m[1]}#${m[2]}`);
+    let fragment = m[2].replace(/&amp;/g, '&');
+    try { fragment = decodeURIComponent(fragment); } catch { /* The fragment stays as it is written, and no element has such an id. */ }
+    out.push([m[1], fragment]);
+  }
+  return out;
+}
+
+/** The ids of a page: the places that a link can lead to. */
+export function idsOf(html: string): Set<string> {
+  const ids = new Set<string>();
+  for (const m of html.matchAll(/\sid="([^"]*)"/g)) ids.add(m[1]);
+  return ids;
+}
+
+/**
+ * The links that lead to a place which its page does not have ("/land/#h-regions" when the Land hall has no list
+ * of regions). `idsOfFile` gives the ids of a built file ("land/index.html"), or undefined when the build did not
+ * make it: a missing page is reported by the check of the addresses, once.
+ */
+export function fragmentProblems(links: { file: string; path: string; fragment: string }[], redirects: Record<string, string>, idsOfFile: (file: string) => Set<string> | undefined): Problem[] {
+  const problems: Problem[] = [];
+  for (const { file, path, fragment } of links) {
+    const fileOf = (address: string) => (address.endsWith('/') ? `${address.slice(1)}index.html` : address.slice(1));
+    // An address that is a redirect leads to another page: the place must be on that page.
+    const to = idsOfFile(fileOf(path)) === undefined && path in redirects ? redirects[path] : path;
+    // A file that is no page has no places inside it, and the folders that this build does not make are not read.
+    if (NOT_BUILT.some((x) => to.startsWith(x)) || !fileOf(to).endsWith('.html')) continue;
+    const ids = idsOfFile(fileOf(to));
+    if (ids && !ids.has(fragment)) problems.push({ file, message: `a link to ${path}#${fragment}, and the page ${to} has no element with the id "${fragment}": print the link only when its target is built` });
+  }
+  return problems;
+}
+
 /**
  * The pictures of a page that break a rule: a picture of a prophet or a Companion stands on no page, in no form;
  * a picture of human remains stands only inside its notice, which the visitor opens. Its blurred preview can stand anywhere.
@@ -172,10 +243,10 @@ export function pictureProblems(html: string, rules: PictureRules): string[] {
 
 function scan(): Found {
   if (cache) return cache;
-  const found: Found = { html: [], links: [], images: [], weight: [], shell: [], sitemaps: [], manifest: [] };
+  const found: Found = { html: [], links: [], empty: [], images: [], weight: [], shell: [], sitemaps: [], manifest: [] };
   if (!existsSync(join(DIST, 'index.html')) || !existsSync(join(DIST, '_meta', 'manifest.json'))) {
     const missing = [{ file: 'dist/', message: 'the site is not built; run `npm run build` first' }];
-    cache = { html: missing, links: missing, images: missing, weight: missing, shell: missing, sitemaps: missing, manifest: missing };
+    cache = { html: missing, links: missing, empty: missing, images: missing, weight: missing, shell: missing, sitemaps: missing, manifest: missing };
     return cache;
   }
   const files: string[] = [];
@@ -195,6 +266,8 @@ function scan(): Found {
   };
   const rules = pictureRules();
   const pages: string[] = [];
+  // The links that lead to a place inside a page: the page that links, the page it leads to, and the place there.
+  const fragments: { file: string; path: string; fragment: string }[] = [];
   // Two pages with one title are two tabs, two bookmarks and two answers of a search engine that nobody can tell apart.
   const titles = new Map<string, string>();
   let footer: string | undefined;
@@ -222,6 +295,8 @@ function scan(): Found {
     if (twin) found.html.push({ file, message: `the title "${title.slice(0, 120)}" is also the title of ${twin}` });
     else titles.set(title, file);
     for (const message of pictureProblems(html, rules)) found.images.push({ file, message });
+    for (const message of emptyProblems(html)) found.empty.push({ file, message });
+    for (const [path, fragment] of fragmentLinks(html)) fragments.push({ file, path: String(path), fragment: String(fragment) });
     if (buf.length > LIMITS.page) found.weight.push({ file, message: `the page is ${buf.length} bytes; the limit is ${LIMITS.page}` });
     const seen = new Set<string>();
     for (const m of html.matchAll(/\s(?:href|src)="(\/[^"#?]*)[^"]*"/g)) {
@@ -243,6 +318,13 @@ function scan(): Found {
     else if (foot !== footer) found.shell.push({ file, message: `the footer differs from the footer of ${footerFile}` });
     else if (head !== header) found.shell.push({ file, message: `the header differs from the header of ${footerFile}` });
   }
+  // A link to a place inside a page ("/land/#h-regions") leads there only when the page has an element with that id.
+  // The pages that such links lead to are few: each is read once more, and only its ids are kept.
+  const idsOfPage = new Map<string, Set<string> | undefined>();
+  found.links.push(...fragmentProblems(fragments, redirects, (target) => {
+    if (!idsOfPage.has(target)) idsOfPage.set(target, have.has(target) ? idsOf(readFileSync(join(DIST, target), 'utf8')) : undefined);
+    return idsOfPage.get(target);
+  }));
   for (const f of Object.keys(manifest)) if (!have.has(f)) found.manifest.push({ file: `dist/${f}`, message: 'the manifest names a file that is not there' });
   for (const [from, to] of Object.entries(redirects)) {
     if (!exists(to)) found.links.push({ file: 'dist/_meta/redirects.json', message: `${from} redirects to ${to}, which the build did not make` });
@@ -285,10 +367,11 @@ function scan(): Found {
 }
 
 export const htmlCheck: Check = { name: 'html', about: 'every built page is well formed: a title of its own, one h1, headings in order, alt text, no inline code', run: () => scan().html };
-export const linksCheck: Check = { name: 'links', about: 'every link inside the site leads to a page that the build made', run: () => scan().links };
+export const linksCheck: Check = { name: 'links', about: 'every link inside the site leads to a page that the build made, and to a place that the page has', run: () => scan().links };
+export const emptyCheck: Check = { name: 'empty', about: 'no built page holds an empty landmark or list: a nav without a link, a list without an item', run: () => scan().empty };
 export const imagesCheck: Check = { name: 'images', about: 'no picture of a prophet or a Companion is shown; human remains stand behind their notice', run: () => scan().images };
 export const weightCheck: Check = { name: 'weight', about: 'pages, the stylesheet and the scripts are inside their budgets', run: () => scan().weight };
 export const shellCheck: Check = { name: 'shell', about: 'the header and the footer are the same on every page', run: () => scan().shell };
 export const sitemapsCheck: Check = { name: 'sitemaps', about: 'every page is in one sitemap and open to every crawler', run: () => scan().sitemaps };
 export const manifestCheck: Check = { name: 'manifest', about: 'the manifest names every built file with its size and hash', run: () => scan().manifest };
-export const BUILT: Check[] = [htmlCheck, linksCheck, imagesCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck];
+export const BUILT: Check[] = [htmlCheck, linksCheck, emptyCheck, imagesCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck];
