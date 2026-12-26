@@ -115,6 +115,8 @@ picture with a flag. The picture itself stays on the page.
 
 The ingest gives a record its kinds: an event has them from its type (`careOfEvent`), and a record of any class has them
 from a row `care` in `schema/record-fixes.json` (`withCare`; `wikidata.ts` for its classes, `places.ts` for places). The
+row begins with the Wikidata id. A chapter has none, so its row begins with the id of the record
+(`period/morocco-today`); `base.ts` reads those rows (`withCareById`) and stops when one names no chapter. The
 front part of an account names them too: `care: violence, famine`. So a writer adds the line to the account and the row to
 the table, and runs the ingest tool of the class.
 
