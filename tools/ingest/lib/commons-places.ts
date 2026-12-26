@@ -73,6 +73,9 @@ export function placesProblems(p: unknown): string[] {
   return out;
 }
 
+/** The record that a set of the harvest shows, where the list names one. */
+export const recordOfSet = (p: Places, set: string): string | undefined => p.sets?.find((r) => r[0] === set)?.[1];
+
 /** A reader of place words: give it the title and the categories of a picture. */
 export function placeReader(p: Places): (texts: string[]) => { cls: PlaceClass; home?: string; elsewhere?: string } {
   const home = wordPattern(p.home);

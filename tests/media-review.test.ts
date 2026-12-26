@@ -1,11 +1,12 @@
 // The picture review list: its shape, and how its entries change the flags that the words gave.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { cardOf, packKeys } from '../tools/media/lib/published.ts';
 import { uploadRule } from '../tools/media/lib/withheld.ts';
 import { printLines } from '../tools/media/review-prints.ts';
-import type { ReviewFile } from '../tools/ingest/lib/media-review.ts';
-import { MediaReview, reviewShapeProblems, setOfMedia, sourceOfId } from '../tools/ingest/lib/media-review.ts';
+import { MediaReview, REVIEW_DIR, reviewShapeProblems, setOfMedia, sourceOfId, type PictureLine, type ReviewFile, type WaitEntry } from '../tools/ingest/lib/media-review.ts';
 
 const file = (more: Record<string, unknown> = {}) => ({
   about: 'What the looking decided for the pictures of a test museum.',
@@ -181,4 +182,36 @@ test('the tool writes a fingerprint from the file, never over one that differs, 
   assert.deepEqual(f.pictures!.map((l) => l.sha256), [a, a, b, undefined, undefined]);
   // After a new look the line takes the file of today.
   assert.deepEqual(printLines(f, () => a, () => undefined, new Set(['media/test-3'])).written, ['media/test-3', 'media/test-4', 'media/test-5']);
+});
+
+const LINE = { id: 'media/test-1', shows: 'A tile with writing.', say: 'hide', why: 'for a reader of Arabic: the holder does not say what the writing is' };
+const WAIT = { id: 'media/test-1', since: '2026-12-26' };
+const READ = { by: 'A Reader', at: '2027-01-02', says: 'the name of the maker' };
+
+test('a picture that waits for a reader of Arabic is never shown until a line of the reader releases it', () => {
+  const make = (waits: unknown[], lines: unknown[]) => new MediaReview({ 't.json': file({ waits, pictures: lines }) });
+  const ok = { id: LINE.id, shows: LINE.shows, say: 'ok' };
+  assert.equal(make([WAIT], [LINE]).dropped(LINE.id), LINE.why);
+  assert.throws(() => make([WAIT], [ok]), /media\/test-1: waits for a reader of Arabic, so its line says "hide" until a reader has read it/);
+  assert.throws(() => make([WAIT], [{ ...LINE, say: 'veil' }]), /waits for a reader of Arabic/);
+  assert.throws(() => make([WAIT], []), /waits for a reader of Arabic/);
+  // A line that says that it waits, and stands not under `waits`, would not be held.
+  assert.throws(() => make([], [LINE]), /media\/test-1: its reason says that it waits for a reader of Arabic; it needs a row under "waits"/);
+  // The reader releases it; without a name, a day and what was read there is no release.
+  assert.equal(make([{ ...WAIT, read: READ }], [ok]).lineOf(LINE.id)?.say, 'ok');
+  for (const k of ['by', 'at', 'says']) assert.throws(() => make([{ ...WAIT, read: { ...READ, [k]: '' } }], [ok]), /waits\[0\]/, k);
+  // The reader is a person.
+  assert.throws(() => make([{ ...WAIT, read: { ...READ, by: 'Claude Opus' } }], [ok]), /waits\[0\]: "by" names a person who reads Arabic/);
+});
+
+test('the four pictures of the Met that wait: `ok` in the list of today makes the whole list unusable, so no pack is made', () => {
+  const met = (): ReviewFile => JSON.parse(readFileSync(join(REVIEW_DIR, 'met.json'), 'utf8'));
+  for (const n of ['31753', '141592', '446880', '453659']) {
+    const id = `media/met-${n}`, data = met();
+    const row = data.waits?.find((w: WaitEntry) => w.id === id);
+    assert.ok(row, `${id} stands under "waits"`);
+    if (row.read) continue;
+    data.pictures = data.pictures!.map((l): PictureLine => (l.id === id ? { id, shows: l.shows, say: 'ok' } : l));
+    assert.throws(() => new MediaReview({ 'met.json': data }), new RegExp(`${id}: waits for a reader of Arabic`));
+  }
 });

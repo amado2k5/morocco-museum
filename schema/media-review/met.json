@@ -11,6 +11,24 @@
   "flag": [],
   "clear": [],
   "drop": [],
+  "waits": [
+    {
+      "id": "media/met-31753",
+      "since": "2026-12-26"
+    },
+    {
+      "id": "media/met-141592",
+      "since": "2026-12-26"
+    },
+    {
+      "id": "media/met-446880",
+      "since": "2026-12-26"
+    },
+    {
+      "id": "media/met-453659",
+      "since": "2026-12-26"
+    }
+  ],
   "pictures": [
     {
       "id": "media/met-12065",
@@ -88,7 +106,7 @@
       "id": "media/met-31753",
       "shows": "A curved dagger with a panel of Arabic writing in gold on the blade, and its sheath.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic",
+      "why": "for a reader of Arabic: the holder's record does not say what the writing on the blade is",
       "sha256": "e741c2073dc91b28b079fb47ebd4ac61ee785b4e8ba9ceabe75827a621edb686"
     },
     {
@@ -177,16 +195,15 @@
     },
     {
       "id": "media/met-141591",
-      "shows": "A collar of small silver tubes with a fringe of pendants and worn coins.",
-      "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic: the worn coins may carry some",
+      "shows": "A collar of small silver tubes on a woven band, with a fringe of pendants and worn coins.",
+      "say": "ok",
       "sha256": "06f526ad42595f66659a31e733ed1dfda9db631784ab78b935102d8da95c651a"
     },
     {
       "id": "media/met-141592",
       "shows": "A wire necklace with pendants of stone and metal, small bells and small stamped plates.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic: the small plates may carry some",
+      "why": "for a reader of Arabic: the small plates may carry writing, the photograph is too small to say, and the holder's record says nothing of it",
       "sha256": "95f7ddcd432607488b69ef26b15a3417b557fdeb5c1de7ad5905efe10305580a"
     },
     {
@@ -346,7 +363,7 @@
       "id": "media/met-423127",
       "shows": "A printed card: a cartoon of a girl in a thin veil who holds a large coin.",
       "say": "hide",
-      "why": "a caricature that demeans a people: shown only inside an account that says what it is; the Arabic writing on the coin is not yet read either",
+      "why": "a caricature that demeans a people: shown only inside an account that says what it is",
       "sha256": "b06d5712efa8ba6c9742b3d59bd7df0f3d9ce407267ee217cbf37c1d8e429977"
     },
     {
@@ -449,7 +466,7 @@
       "id": "media/met-446880",
       "shows": "A tile with large dark letters or parts of letters on white, with leaf ornament.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic",
+      "why": "for a reader of Arabic: a loose tile whose whole subject is the writing, and the holder's record does not say what it is",
       "sha256": "ef3972a6b278865da4babb1b1c550bf21821810467e083067e374c77f365c5ff"
     },
     {
@@ -606,7 +623,7 @@
       "id": "media/met-453659",
       "shows": "Four tiles in a row with one line of large Arabic writing in relief.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic",
+      "why": "for a reader of Arabic: loose tiles whose whole subject is the writing; the holder's record says that it is Arabic calligraphy and not what it says",
       "sha256": "0b07d6f94e1d1ec3e5b86b6007874d585194f464c5283d1e8d0d393e261d138d"
     },
     {
