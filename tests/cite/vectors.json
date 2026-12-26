@@ -421,5 +421,55 @@
    "text": "A text with {braces} and no citation.\n",
    "want": []
   }
+ ],
+ "verdicts": [
+  {
+   "name": "a hint of two parts on the cited page, and no term of the sentence",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.3 \"obelisks|sixteenth\"}",
+   "status": "verified",
+   "by": "hint"
+  },
+  {
+   "name": "the same hint, and the marker names the page after",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.4 \"obelisks|sixteenth\"}",
+   "status": "neighbour-page"
+  },
+  {
+   "name": "the same hint, and the marker names the page before",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.2 \"obelisks|sixteenth\"}",
+   "status": "neighbour-page"
+  },
+  {
+   "name": "a hint of two parts, and one part is not on the page",
+   "text": "The greater obelisk of Hatshepsut at Karnak was set up at the Sed festival. {cite:petrie-history p.3 \"obelisks|pyramid\"}",
+   "status": "terms-missing"
+  },
+  {
+   "name": "a hint of one part without the quota of the terms",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.3 \"obelisks\"}",
+   "status": "terms-missing"
+  },
+  {
+   "name": "a hint of one part with the quota of the terms",
+   "text": "The greater obelisk of Hatshepsut at Karnak was set up at the Sed festival. {cite:petrie-history p.3 \"obelisks\"}",
+   "status": "verified",
+   "by": "terms"
+  },
+  {
+   "name": "a hint with a weak part",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.3 \"obelisks|of the\"}",
+   "refused": true
+  },
+  {
+   "name": "no hint, and the quota of the terms",
+   "text": "The greater obelisk of Hatshepsut at Karnak was set up at the Sed festival. {cite:petrie-history p.3}",
+   "status": "verified",
+   "by": "terms"
+  },
+  {
+   "name": "no hint, and small numbers alone",
+   "text": "The reign lasted 54 years. {cite:petrie-history p.4}",
+   "status": "terms-missing"
+  }
  ]
 }

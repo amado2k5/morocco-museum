@@ -172,8 +172,8 @@ allows most to the one that allows least: the classes that allow a copy, then `n
 `stated-pd`, `morocco-pd`, `read-only`, `nc`, `link-only`, `unknown`, `withdrawn`. A test holds `RANK` against the
 schema, so a new class cannot stay without a place.
 
-`licenceOfBook` (same file) holds decision D54: "public domain" on the word of the holder alone is not enough to
-copy text. The year that decides is the latest year in which a volume can have been printed (`lastPrintYear`,
+`licenceOfBook` (same file) holds decision D54, as decision D66 amends it: "public domain" on the word of the
+holder alone is not enough to copy text. The year that decides is the latest year in which a volume can have been printed (`lastPrintYear`,
 `latestYear`). Every cited volume is read. For "1930 to 1933 or 1934" the year is 1934; for "between 1917 and
 1930" it is 1930. An open date ("1930-"), a year with a question mark, a Hijri year alone and no date give no known
 year. Of the 447 records of Arabic Collections Online, 138 are `pd`. 309 are `stated-pd`: 211 printed after 1930,
@@ -212,8 +212,8 @@ when a new reading arrives, the old one stays cited, unless a person moves the b
 - One volume: `{cite:al-nasiri-kitab-el-istiqca-tome-4 p.181}`. Several volumes need `v.<label>`:
   `{cite:ibn-khaldun-histoire-des-berberes v.4 p.64}`.
 - The checker takes the names (words with a capital, not the author's name) and the numbers of two digits or more
-  from the sentence. Half of them must be on the cited page (`citelib.needed`). Numbers of one or two digits alone
-  prove nothing: a page number is on most pages.
+  from the sentence. Without a hint, half of them must be on the cited page (`citelib.needed`). Numbers of one or
+  two digits alone prove nothing: a page number is on most pages.
 - The page before and the page after are read too, to help the writer. Words that are only there give the status
   `neighbour-page`, and the run fails: read that page, and put it in the marker if it is the page of the sentence.
 - A French page seldom shows English names. Numbers pass as they are. Close spellings pass by rule (Yaqub and
@@ -221,14 +221,18 @@ when a new reading arrives, the old one stays cited, unless a person moves the b
   goes in when it is on 5 pages or more of the index.
 - Where the page uses another word, the marker gives words of the page as a hint:
   `{cite:ibn-khaldun-histoire-des-berberes v.4 p.64 "Maroc|668|septembre 1269"}`. De Slane writes "Maroc" for the
-  town of Marrakesh: that belongs in a hint, not in the list of forms. The cited page must show every word of the
-  hint and also half of the terms of the sentence. A hint adds proof; it does not stand in for the terms. Only a
-  sentence without a name and without a number is judged by its hint alone.
+  town of Marrakesh: that belongs in a hint, not in the list of forms.
+- A hint of two or more parts decides (decision D65): the cited page must show every part, and the terms of the
+  sentence are not counted. The accounts are English and most sources are French or Arabic, so the terms are often
+  not on the page that supports the sentence. A hint of one part adds proof only: the cited page must show it and
+  also half of the terms. So a sentence without a name and without a number needs a hint of two parts.
 - A part of a hint needs a word of three letters or digits that is not a word of grammar: "de", "de la" and "12"
   are refused as a fault of the marker (`weak_hint` in `citelib.py`, `weakHint` in `markers.ts`).
 - Statuses: `verified`, `unverifiable-by-index` (the volume has no text: a person must open the leaf),
   `page-missing`, `terms-missing`, `neighbour-page`, `source-missing`. The last four fail the run and the check
-  `cites`.
+  `cites`. A `verified` result says in `by` what verified it: `hint` or `terms`.
+- The checker proves that the words are on the page. It does not prove that the page says what the sentence says.
+  Before a set of accounts merges, a fresh reader reads a sample of its citations against the text of the pages.
 
 ## Open for Set 6
 

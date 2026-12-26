@@ -10,11 +10,12 @@ Prose carries markers at the end of a sentence:
     {cite:<source-slug> p.<page> "word|word"}     a hint: words that the page must show
 
 For a book whose full text is in the library index the tool reads the page and looks for the distinctive terms
-of the sentence (proper names and numbers). The page must show half of them. With a hint the page must show every
-word of the hint and also half of the terms: a hint adds proof, it does not stand in for the terms. The page before
-and the page after are read too, but only to help the writer: a marker whose words are on a page beside the cited
-one gets the status neighbour-page, which fails. The page number is the number that the index uses: the scan leaf,
-counted from 1. The result goes to <file>.cites.json beside the prose file.
+of the sentence (proper names and numbers). The page must show half of them. A hint of two or more parts decides in
+their place: the page must show every part, and the terms are not counted. A hint of one part adds proof: the page
+must show it and also half of the terms (decision D65). The page before and the page after are read too, but only to
+help the writer: a marker whose words are on a page beside the cited one gets the status neighbour-page, which fails.
+The page number is the number that the index uses: the scan leaf, counted from 1. The result goes to
+<file>.cites.json beside the prose file; `by` says whether the hint or the terms verified it.
 
 Run (Python standard library only):
 
@@ -44,21 +45,32 @@ STATUSES = ('verified', 'unverifiable-by-index') + BAD
 OFFSETS = (0, 1, -1)
 
 
+def hint_decides(hint: list[str]) -> bool:
+    """A hint of two or more parts decides alone; a hint of one part only adds proof to the terms."""
+    return len(hint) >= 2
+
+
 def judge(terms: list[str], hint: list[str], page: citelib.Page, variants: dict) -> dict:
     """
-    What one page shows of the terms. The page must show the quota of the terms of the sentence
-    (`citelib.needed`). With a hint it must also show every word of the hint: the hint adds proof and never
-    replaces the terms. A sentence without a term is judged by its hint alone. Without a hint, numbers of one or
-    two digits alone prove nothing: a page number or the number of a line is on most pages.
+    What one page shows of the hint and of the terms, and what verifies it (`by`; decision D65).
+    A hint of two or more parts decides: the page shows every part, and the terms are not counted. The accounts are
+    English and most sources are not, so the terms are often not on the page that supports the sentence. (A weak
+    part never comes here: `citelib.weak_hint` refuses the marker.) A hint of one part adds proof: the page shows it
+    and also the quota of the terms (`citelib.needed`), so a sentence without a term needs a second part. Without a
+    hint the quota decides, and numbers of one or two digits alone prove nothing: a page number or the number of a
+    line is on most pages.
     """
     found = [t for t in terms if page.has(t, variants)]
     hint_found = [h for h in hint if page.has(h, variants)]
-    quota = len(found) >= citelib.needed(len(terms))
-    if hint:
+    quota = bool(terms) and len(found) >= citelib.needed(len(terms))
+    by = 'hint' if hint_decides(hint) else 'terms'
+    if by == 'hint':
+        ok = len(hint_found) == len(hint)
+    elif hint:
         ok = len(hint_found) == len(hint) and quota
     else:
-        ok = bool(terms) and quota and any(not citelib.small_number(t) for t in found)
-    return {'ok': ok, 'found': found, 'hint_found': hint_found, 'score': (len(hint_found), len(found))}
+        ok = quota and any(not citelib.small_number(t) for t in found)
+    return {'ok': ok, 'by': by, 'found': found, 'hint_found': hint_found, 'score': (len(hint_found), len(found))}
 
 
 def leaf_of(source: dict, vol: dict, page: int | None) -> str | None:
@@ -192,20 +204,24 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
         count = f'{len(j["found"])} of {len(terms)} terms'
         if passed and offset == 0:
             if hint:
-                return done('verified', f'the hint is on page {page}' + (f'; {count} of the sentence' if terms else ''), **more)
-            return done('verified', f'{count} on page {page}', **more)
+                return done('verified', f'the hint is on page {page}' + (f'; {count} of the sentence' if terms else ''),
+                            by=j['by'], **more)
+            return done('verified', f'{count} on page {page}', by=j['by'], **more)
         if passed:
             return done('neighbour-page', f'page {page} does not show it; page {page + offset} shows '
                         + ('the hint and ' if hint else '') + f'{count}. Read page {page + offset}: if it is the page '
                         'of the sentence, put it in the marker', **more)
         say = (f'page {page + offset} shows {len(j["found"])} of {len(terms)} terms'
-               + (f' and {len(j["hint_found"])} of {len(hint)} words of the hint' if hint else '')
-               + f'; {citelib.needed(len(terms))} of the terms are needed')
+               + (f' and {len(j["hint_found"])} of {len(hint)} parts of the hint' if hint else '')
+               + ('; every part of the hint is needed' if hint_decides(hint)
+                  else f'; {citelib.needed(len(terms))} of the terms are needed'))
+        if len(hint) == 1 and not terms:
+            say += '. The sentence has no name and no number, and a hint of one part adds proof only: add a second part'
         if not hint and terms and all(citelib.small_number(t) for t in terms):
             say += '. A number of one or two digits alone proves nothing: add a hint'
         better = best_page(books, [vol], terms, hint, variants)
         if better and better[2]['ok']:
-            say += f'. The terms are on {where(better[0], better[1], many)}: is that the page?'
+            say += f'. The {"hint is" if hint_decides(hint) else "terms are"} on {where(better[0], better[1], many)}: is that the page?'
         return done('terms-missing', say, **more)
     # No page: the whole volume, or the whole book.
     pool = [vol] if vol is not None else indexed
@@ -221,13 +237,17 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
         'leaf': leaf_of(source, found_vol, number if paged else None),
     }
     if j['ok']:
-        return done('verified', f'{len(j["found"])} of {len(terms)} terms on {where(found_vol, number, many)}'
-                    + ('; put this page in the marker' if paged else ''), **more)
+        return done('verified', ('the hint and ' if hint else '')
+                    + f'{len(j["found"])} of {len(terms)} terms on {where(found_vol, number, many)}'
+                    + ('; put this page in the marker' if paged else ''), by=j['by'], **more)
+    if hint_decides(hint):
+        return done('terms-missing', f'no page of the book shows every part of the hint; the best page shows '
+                    f'{len(j["hint_found"])} of {len(hint)}', **more)
     return done('terms-missing', f'no page of the book shows enough of the terms; the best page shows '
                 f'{len(j["found"])} of {len(terms)}', **more)
 
 
-ORDER = ('s', 'loc', 'hash', 'status', 'terms', 'missing', 'hint', 'hint_missing', 'offset', 'found', 'leaf')
+ORDER = ('s', 'loc', 'hash', 'status', 'by', 'terms', 'missing', 'hint', 'hint_missing', 'offset', 'found', 'leaf')
 
 
 def render(entries: list[dict]) -> str:
@@ -286,7 +306,7 @@ def main() -> int:
             if args.verbose or entry['status'] in BAD:
                 print(f'{shown}:{marker["line"]}  {entry["status"]}  {marker["raw"]}  {say}')
                 if args.verbose:
-                    for key in ('terms', 'missing', 'hint', 'hint_missing', 'leaf'):
+                    for key in ('by', 'terms', 'missing', 'hint', 'hint_missing', 'leaf'):
                         if key in entry:
                             value = entry[key] if isinstance(entry[key], str) else ', '.join(entry[key])
                             print(f'    {key}: {value}')
