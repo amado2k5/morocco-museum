@@ -112,6 +112,9 @@ test('the local server serves the built site as the Worker does', async (t) => {
 test('the smoke test passes against the local server', async (t) => {
   // The home page names its preview card, and the card is there.
   const files = siteFiles();
+  // A record that left the museum and has no heir: its page, and its address in the table.
+  files['410.html'] = files['404.html'].replaceAll('This address is not in the museum', 'This page has left the museum');
+  files['_meta/redirects.json'] = '{"v":1,"map":{"/place/santa-cruz/":"/place/agadir/"},"gone":["/source/no-heir/"]}\n';
   files['index.html'] = files['index.html'].replace('</head>', '<meta property="og:image" content="https://morocco.islam.museum/share.jpg"></head>');
   files['share.jpg'] = bytesOf(900, 8);
   const site = await served(t, { serverOptions: { indexNowKey: KEY }, files });
