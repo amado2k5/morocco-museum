@@ -16,10 +16,13 @@
 // "media-packs".
 //
 // What it does, in order: reads the index and, from the bucket, morocco/_meta/media-manifest.json (one read); finds
-// the keys that are missing or whose bytes changed; prints the plan; applies the guards (--max-writes, and any key
-// outside morocco/media/); then, one pack at a time: downloads the pack, checks its SHA-256, uploads the members that
+// the keys that are missing; prints the plan; applies the guards (--max-writes, any key outside morocco/media/, and any
+// file that the bucket holds under the same name with other bytes); then, one pack at a time: downloads the pack, checks its SHA-256, uploads the members that
 // are needed (each checked against its own SHA-256), and saves the media manifest.
 // It never deletes: a file that left the index stays in the bucket, and the plan says how many there are.
+//
+// A name never means other bytes. Browsers and the edge keep a media file for a year, so after an overwrite some
+// readers would see the old picture and some the new one. A changed file stops the run until it has a new name.
 import { createHash } from 'node:crypto';
 import { appendFileSync, createReadStream, createWriteStream } from 'node:fs';
 import { mkdtemp, readFile, readdir, rm } from 'node:fs/promises';
@@ -109,14 +112,14 @@ export function makeMediaPlan({ index, live = null, classA = classAOf }) {
   const held = live?.files ?? {};
   const byPack = new Map();
   let missing = 0;
-  let changed = 0;
+  const changedFiles = [];
   let writeBytes = 0;
   let fileOps = 0;
   for (const [k, entry] of index.files) {
     const there = held[k];
     if (there?.h === entry.h) continue;
-    if (there) changed += 1;
-    else missing += 1;
+    if (there) { changedFiles.push(k); continue; }
+    missing += 1;
     writeBytes += entry.n;
     fileOps += classA(entry.n);
     if (!byPack.has(entry.p)) byPack.set(entry.p, []);
@@ -136,8 +139,8 @@ export function makeMediaPlan({ index, live = null, classA = classAOf }) {
     first: !live,
     index: { files: index.files.size, packs: index.packs.size, bytes: [...index.files.values()].reduce((sum, e) => sum + e.n, 0) },
     liveFiles: Object.keys(held).length,
-    missing, changed, extra, miscounted,
-    writes: missing + changed,
+    missing, changed: changedFiles.length, changedFiles: changedFiles.sort(byCodeUnit), extra, miscounted,
+    writes: missing,
     writeBytes,
     packs,
     downloadBytes: packs.reduce((sum, p) => sum + p.bytes, 0),
@@ -146,9 +149,13 @@ export function makeMediaPlan({ index, live = null, classA = classAOf }) {
   };
 }
 
+/** The sentence about the files that the bucket holds under the same name with other bytes. It names the first ten. */
+const changedNames = (plan) => `${plan.changed} media file(s) are in the bucket with other bytes (${plan.changedFiles.slice(0, 10).join(', ')}${plan.changed > 10 ? ', ...' : ''}): browsers and the edge keep the old bytes for a year, so each of them needs a new name in the index and in its record`;
+
 /** The guards. Returns one sentence for each guard that the plan breaks. */
 export function mediaRefusals(plan, { maxWrites = DEFAULT_MAX_WRITES } = {}) {
   const out = [];
+  if (plan.changed) out.push(changedNames(plan));
   if (plan.classA > maxWrites) out.push(`this upload needs ${plan.classA} Class A operations, more than max_writes (${maxWrites}): if that number is expected, start again with max_writes of at least ${plan.classA}`);
   return out;
 }
@@ -161,10 +168,10 @@ export function formatMediaPlan(plan, { environmentName, bucket } = {}) {
   lines.push(`Media plan for ${environmentName} (bucket ${bucket}, folder ${MEDIA_PREFIX})`);
   lines.push(`  index:     ${count(plan.index.files)} files in ${count(plan.index.packs)} packs, ${megabytes(plan.index.bytes)}`);
   lines.push(plan.first ? '  live:      nothing. There is no media manifest in the bucket: this is the FIRST UPLOAD, and every file is uploaded.' : `  live:      ${count(plan.liveFiles)} files in the media manifest`);
-  lines.push(`  to upload: ${count(plan.writes)} files (${count(plan.missing)} missing, ${count(plan.changed)} changed), ${megabytes(plan.writeBytes)}`);
+  lines.push(`  to upload: ${count(plan.writes)} files, ${megabytes(plan.writeBytes)}`);
   lines.push(`  packs to download: ${count(plan.packs.length)} of ${count(plan.index.packs)}, ${megabytes(plan.downloadBytes)}${plan.packs.length ? `: ${plan.packs.slice(0, 8).map((p) => p.name).join(', ')}${plan.packs.length > 8 ? ', ...' : ''}` : ''}`);
   lines.push(`  Class A operations: ${count(plan.classA)} (about $${plan.dollars.toFixed(2)} at $${CLASS_A_DOLLARS_PER_MILLION.toFixed(2)} for a million, before the free million of the month)`);
-  if (plan.changed) lines.push(`  WARNING: ${count(plan.changed)} file(s) are in the bucket under the same name with other bytes. A media name must never mean other bytes: browsers and the edge keep a media file for a year. They are uploaded again; give a changed file a new name next time.`);
+  if (plan.changed) lines.push(`  CHANGED under an old name: ${count(plan.changed)} file(s). None of them is uploaded: a changed file needs a new name.`);
   if (plan.extra) lines.push(`  note: ${count(plan.extra)} file(s) of the media manifest are no longer in the index. They stay in the bucket: this tool never deletes media.`);
   for (const m of plan.miscounted) lines.push(`  note: ${m}`);
   return lines;
@@ -223,7 +230,8 @@ export async function publishMedia({
   for (const line of formatMediaPlan(plan, { environmentName, bucket: store.bucket })) log(line);
 
   if (requireComplete) {
-    if (plan.writes > 0) throw new Error(`${plan.writes} media file(s) of the index are not in the bucket (${plan.missing} missing, ${plan.changed} changed). Pages would show broken pictures: run the Media workflow for ${environmentName} first, then start this again`);
+    if (plan.changed) throw new Error(changedNames(plan));
+    if (plan.writes > 0) throw new Error(`${plan.writes} media file(s) of the index are not in the bucket. Pages would show broken pictures: run the Media workflow for ${environmentName} first, then start this again`);
     log('Every media file of the index is in the bucket.');
     return { published: false, plan, refused: [] };
   }
