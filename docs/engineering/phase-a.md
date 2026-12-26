@@ -140,7 +140,7 @@ The ground-work session harvests and reads (OCR); this session ingests, writes a
 
 | Point | State | Where |
 |---|---|---|
-| 1. The storage folder; the clean-up script of islam.museum | On `main` of `amado2k5/islam-museum` the script protects `games`, `dive`, `university`, `school` and `_r2-sync` only: `morocco/` is not on its list, and no open pull request was listed on 26 December. The founder is told at the checkpoint, and does not run the clean-up before it is | the runbook; work order 26 opens no pull request for it |
+| 1. The storage folder; the clean-up script of islam.museum | Right since 26 December 2026: islam.museum's pull request 11996 (the Egypt session's) is merged, `morocco/` is on the script's list on `main`, and an unknown top-level folder stops the script before it deletes anything. This museum opened no pull request there | `scripts/r2-cleanup.mjs` of `amado2k5/islam-museum`, read on `main` |
 | 2. Old stylesheets and scripts at the edge | The Worker already gave each stored copy its own time. One gap closed: the smoke test compares every stylesheet and script of the manifest, in whatever folder (Egypt's still compares only `assets/`) | pull request 11, D76 |
 | 3. The focus outline of the search field | The fault was here too. Fixed; the browser check reads the ring from the pixels | pull request 11, D76 |
 | 4. A hidden picture is not a deleted file | Pictures are reviewed before the first upload; what is refused never enters a pack; the list of files to delete goes to the founder | work order 12; the runbook |
