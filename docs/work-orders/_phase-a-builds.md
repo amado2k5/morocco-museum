@@ -20,12 +20,12 @@ orders name them.
 
 | No. | File | The exact change | For | State on 26 December 2026 |
 |---|---|---|---|---|
-| 8 | `tools/ingest/lib/licence.ts`, `normaliseLicence`, and `tests/licence.test.ts` | "Licence Ouverte" gives `cc-by`, and the licence's own name stays on the record (329 live lines of Commons on 26 December gave `unknown`). "Official document, read and cited" and "Official page, read and cited" give `official-cite`; today the words "read and cite" make both `read-only` | 00, 09, 11 | built: `tools/ingest/lib/licence.ts`, `tests/licence.test.ts`; `engine-repairs` works on it further |
+| 8 | `tools/ingest/lib/licence.ts`, `normaliseLicence`, and `tests/licence.test.ts` | "Licence Ouverte" gives `cc-by`, and the licence's own name stays on the record (329 live lines of Commons on 26 December gave `unknown`). "Official document, read and cited" and "Official page, read and cited" give `official-cite`; today the words "read and cite" make both `read-only` | 00, 09, 11 | built: `tools/ingest/lib/licence.ts`, `schema/licence-statements.json`, `tests/licence.test.ts` |
 | 9 | `tools/ingest/lib/licence.ts` or `lib/manifest.ts`, a new function for one manifest line | The sentence gives no class: the line's `license_class`, if `schema/licences.json` has it. Both give one and only one forbids copying: that one. Both forbid: the line's. Both allow: the sentence's. Each difference goes into the report | 00 | built: `lineLicence` in `tools/ingest/lib/licence.ts` |
 | 10 | `import:plan` | The line "no tool" for each new file that no row of document 19 names | 00 | built: `tools/ingest/import-plan.ts`; it goes by the rows of `schema/imports.json` |
 | 11 | `tools/library/documents.py` | A second root. The original is read where its manifest line says; the constant `SHELF` and the test of `file` allow only `documents/official/<slug>/original.*` today. The page texts are looked for on the drive first, then in `$MUSEUM_WORK/documents-pages/<slug>/pages/NNNN.txt`; the texts that the museum makes are written there and never on the drive (`--store` writes on the drive today) | 08, 09 | built: `tools/library/documents.py` |
 | 12 | `schema/documents.json` (`about`), `tools/ingest/lib/official-documents.ts`, `tools/ingest/documents.ts`, the check `sources` | Files outside `documents/official/`; the kind `article` of a record beside `document`; forms of file beside PDF and web page: wikitext, the HTML of Wikisource with several pages, and XML; a web page may have more than one page. The class: `official-cite` for an official text, `pd` or `us-gov` where the line has it, an article's own licence | 08, 09 | built: `schema/documents.json`, `tools/ingest/lib/official-documents.ts` |
-| 13 | `tools/ingest/islam-museum.ts`, with the lists of `tools/check/voice.ts` (`phase-a-cards`) | A report of what `voice` would have said about the texts with `own: "im"`. The check itself reads `content/en/` and the strings only, so it passes by these records already; a test should hold that | 02 | not on `main` yet; phase A builds it, and no branch on GitHub holds it |
+| 13 | `tools/ingest/islam-museum.ts`, with the lists of `tools/check/voice.ts` (`phase-a-cards`) | A report of what `voice` would have said about the texts with `own: "im"`. The check itself reads `content/en/` and the strings only, so it passes by these records already; a test should hold that | 02 | being built on `phase-a-tools` |
 | 14 | the guard for hosts, and its list | One row for `thumb.wikimedia.org`: "no robots.txt of its own; the addresses came from the API of Commons" | 09, 11 | built: `schema/api-roads.json` |
 
 ## Pages
@@ -34,8 +34,8 @@ orders name them.
 |---|---|---|---|---|
 | 15 | The rulers of a state | Three sentences by a field of the state (compared or not, first and last printed page, the source with its scan page): "Compared with the list of S. Lane-Poole (1894), pp. N–N." with a citation; for a state with rulers after 1893 also "The rulers after 1893 have not been compared with a printed list."; else "This list has not yet been compared with a printed list of rulers." | 03 | built: `site/strings/en.json`, `tests/checks-of-the-pages.test.ts` |
 | 16 | The list of states | One line about Western Sahara with a link to `/story/western-sahara-perspectives/`. The words, and no others: "The status of Western Sahara is disputed, and this list names no state for the territory after the end of Spain's rule. The story 'Western Sahara: the positions, side by side' gives each position with its dates and sources." | 03 | built: `site/build.ts`, `site/strings/en.json` |
-| 17 | A province | The part "Protected sites of this province, from the official list", from `derived/protected/<province>.json`: Arabic name, kind in English with the Arabic word at its first use, act, date, source | 05 | not on `main` yet; phase A builds it, and no branch on GitHub holds it |
-| 18 | The method page | In the list of words: "classified" for الترتيب and "listed" for التقييد are the museum's translation | 05 | not on `main` yet; phase A builds it, and no branch on GitHub holds it |
+| 17 | A province | The part "Protected sites of this province, from the official list", from `derived/protected/<province>.json`: Arabic name, kind in English with the Arabic word at its first use, act, date, source | 05 | being built on `phase-a-pages` |
+| 18 | The method page | In the list of words: "classified" for الترتيب and "listed" for التقييد are the museum's translation | 05 | being built on `phase-a-pages` |
 | 19 | A door | The slide show stands only when the door has three examples with a picture | 05 | being built on `phase-a-pages` |
 
 ## Checks
@@ -52,7 +52,7 @@ orders name them.
 | No. | Where | The exact change | For | State on 26 December 2026 |
 |---|---|---|---|---|
 | 24 | The generator's floor and the check `floor` | The one exception of `18-page-types.md`, section 2: a monument whose only Latin-letter name in a source is French passes the condition of the label, with that name tagged `fr` | 05 | built: `site/lib/floor.ts`, `tests/floor.test.ts` |
-| 25 | The method page | One sentence: "The museum marks a commune by the position of its seat; it holds no outlines of communes, so a commune whose ground crosses the parallel of 27°40′ north is marked by its seat alone." | 01 | not on `main` yet; phase A builds it, and no branch on GitHub holds it |
+| 25 | The method page | One sentence: "The museum marks a commune by the position of its seat; it holds no outlines of communes, so a commune whose ground crosses the parallel of 27°40′ north is marked by its seat alone." | 01 | being built on `phase-a-pages` |
 
 ## Notes of the builder that lie outside the repository
 
