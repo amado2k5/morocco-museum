@@ -9,7 +9,7 @@ import { read, trackedFiles, type Check, type Problem } from './lib.ts';
 const BAD = new Set(['page-missing', 'terms-missing', 'neighbour-page', 'source-missing']);
 const STATUSES = new Set(['verified', 'unverifiable-by-index', ...BAD]);
 // What verified a citation (decision D65): a hint of two or more parts, or the terms of the sentence.
-const BY = new Set(['hint', 'terms']);
+const BY = new Set(['hint', 'terms', 'table']);
 const RUN = 'run `uv run python tools/cite/verify.py` on the Mac';
 
 /** A pair of single braces that does not begin with "cite:" is a marker with a slip in it, and a visitor would read it as it stands. `{{name}}` belongs to the page templates. */
@@ -59,7 +59,7 @@ export function citeProblems(file: string, prose: string, stored: string | null,
     }
     if (e.status === 'verified' && !(typeof e.by === 'string' && BY.has(e.by))) {
       const what = e.by === undefined ? 'does not say what verified' : `has the unknown value "${String(e.by)}" of "by" for`;
-      problems.push({ file: results, message: `${what} ${String(e.s)} ${String(e.loc)} (by: hint or terms); ${RUN}` });
+      problems.push({ file: results, message: `${what} ${String(e.s)} ${String(e.loc)} (by: hint, terms or table); ${RUN}` });
     }
     byKey.set(key(e.s, e.loc, e.hash), e);
   }

@@ -122,7 +122,7 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 1 | `node tools/ingest/wikidata-compact.ts` | `wikidata/entities`, `wikidata/entities-extra` of the harvest | `$MUSEUM_WORK/wd/compact.jsonl` and three small lists |
 | 2 | `node tools/ingest/base.ts` | `schema/periods.json`, `lands.json`, `doors.json` | chapters, lands, doors, the first sources |
 | 3a | `python3 -I tools/ingest/census_export.py` | the two lists of the census on the harvest drive | `$MUSEUM_WORK/census/units-2024.jsonl`, `douars-2024.jsonl` |
-| 3b | `python3 -I tools/ingest/osm_admin_fetch.py`, once; then `python3 -I tools/ingest/osm_admin_export.py` | the Overpass API of OpenStreetMap, one query (D64); then the stored answer | `$MUSEUM_WORK/osm/overpass-admin.json` with its `.meta.json`; then `$MUSEUM_WORK/osm/admin-units.jsonl` |
+| 3b | `python3 -I tools/ingest/osm_admin_fetch.py --fetch`, once; then `python3 -I tools/ingest/osm_admin_export.py` | the Overpass API of OpenStreetMap, one query (D64); then the stored answer | `$MUSEUM_WORK/osm/overpass-admin.json` with its `.meta.json`; then `$MUSEUM_WORK/osm/admin-units.jsonl` |
 | 3c | `node tools/ingest/places.ts` | the compact file, the two files above, `schema/lands.json` | `data/place/census-units-NN.jsonl`, `data/place/wikidata-places-NN.jsonl` |
 | 4a | `python3 -I tools/ingest/im_export.py` | `existing-museum/morocco-records.jsonl` of the harvest, the local clone of islam.museum (read only) | `$MUSEUM_WORK/im/`: `records.jsonl`, `targets.jsonl`, `meta.json` |
 | 4b | `node tools/ingest/islam-museum.ts` | that copy, the records that the other steps wrote, `$MUSEUM_WORK/im/joins/`, the compact file | `data/<class>/im-NN.jsonl`, `$MUSEUM_WORK/im/report.json` |
@@ -131,7 +131,7 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 6a | `node tools/ingest/objects/run.ts` (one holder: `… run.ts met`; `node tools/ingest/objects/met.ts --list` prints each kept object with its rule) | `met-open-access/` of the harvest and its lines in the manifest, the place records, `schema/ties.json`, `holders.json`, `media-review/met.json` | `data/object/met-NN.jsonl`, `data/media/met-NN.jsonl` |
 | 6b | `node tools/ingest/commons-media.ts`, then step 5 again | the pictures of Wikimedia Commons that a list names | `data/media/commons-NN.jsonl` |
 | 7 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
-| 8 | `node tools/ingest/documents.ts` | `schema/documents.json` | `data/source/documents-00.jsonl` |
+| 8 | `node tools/ingest/documents.ts` (after `tools/library/documents.py`) | `schema/documents.json` | `data/source/documents-00.jsonl` |
 | 9 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
 | 10 | `node tools/ingest/must.ts` (the first time with `MUSEUM_RAW` on the harvest) | the seven lists of `index/must-not-miss/`, then their copies in `$MUSEUM_WORK/must/`; the compact file; the records | `schema/must.json`, rows of `schema/gaps.json` |
 | 11 | `node tools/ingest/coverage.ts` | the records, the pictures, the accounts | `derived/coverage.json` |
@@ -583,18 +583,61 @@ The groundwork used four of them. The builder draws the line like this, until th
 
 ### The harvest helper asks first
 
-`fetch` of `scripts/common.py` asks `allowed` before every request and every redirect. A refusal raises
+The museum's own three tools ask `tools/lib/guard.py`; the scripts of the ground work ask `scripts/common.py`, which it
+was copied from (decision D75). `tests/harvest-closed.test.ts` asks both the same questions. `fetch` of
+`scripts/common.py` and `open_url` of both ask `allowed` before every request and every redirect. A refusal raises
 `PermissionError` with the reason. The rules, in this order:
 
 - **a. A closed host is refused** (`schema/closed-sites.json`). Nothing changes that. So is an address that is not
   http or https or has no host, and one whose host holds `%` or whose path holds `.` or `..` segments.
 - **b. A published API may be asked.** A row of `schema/api-roads.json` passes one host and one path prefix.
+  A row of its list `hosts` passes a host that has no robots.txt of its own; it states the reason.
 - **c. Else the robots.txt of the host decides.** It is read once per host and run, over https. No file (404, 410):
   the request may go. Another status, no answer, or a web page in its place: refused. A file: `*`, the name that
   the script sends and the five agents of Claude may all fetch the address, or it is refused.
 - **d. A page that is only cited counts too.** Ask before you open it:
-  `python3 -I scripts/common.py --may-fetch <url>` prints `yes` or `no: <reason>` and ends with 0 or 1.
+  `python3 -I tools/lib/guard.py --may-fetch <url>` prints `yes` or `no: <reason>` and ends with 0 or 1.
 
-Every request of a script in `scripts/`, of `tools/cite/fetch-cited.py` and of `tools/fonts/fetch-text.py` passes
-this guard (`fetch`, `open_url`, `allowed` or `--may-fetch`), and `tests/harvest-guard.test.ts` fails on one that
+Every request of a script in `scripts/`, of `tools/cite/fetch-cited.py`, of `tools/fonts/fetch-text.py` and of
+`tools/ingest/osm_admin_fetch.py` passes a guard (`fetch`, `open_url`, `allowed` or `--may-fetch`), and `tests/harvest-guard.test.ts` fails on one that
 does not.
+
+## 11. The import by manifest
+
+Decision D75. The ground work writes one line for each file that it has finished. The museum takes a file only through
+such a line, and writes down which lines it took.
+
+    MUSEUM_RAW=/Volumes/LaCie/morocco-museum-raw npm run import:plan             # what is new; `-- --json` names every path. Ends with 1 when something imported is gone
+    MUSEUM_RAW=… MUSEUM_WORK=/Volumes/morocco-build/work npm run import:new      # runs what has something new, and all after it
+    … npm run import:new -- --from library                                       # after a change of a rule; `--dry-run` only prints
+
+- **`schema/imports.json`** holds the order of the steps, the commands of each step, and one row for each folder of the
+  harvest: the tool that takes it, or the work order that it waits for, or why the museum does not need it. The longest
+  path that fits a file counts. `bookIndex` names the book index; `$MUSEUM_INDEX` names another one for one run.
+- **The readers.** `liveLines`, `liveLine` and `rawFile` in `tools/ingest/lib/manifest.ts`; `live_lines`, `live_line` and
+  `raw_file` in `tools/ingest/lib/manifest.py`. `tests/imports.test.ts` gives both the same lines.
+- **When two lines name one file** the later time counts, in whatever file it stands. A withdrawal without a time, or with
+  the same time, counts. A file that was made from another (`derived_from`, `cut_from`, `made_from`, `copied_from`) is live
+  only while that one is, over any number of steps. A copy from the folder of another museum asks
+  the manifests of that folder; when they cannot be read the line is unfinished.
+- **A list line** holds the path, 16 signs of the sha256, the licence with the rights, the class, the status and the time.
+  A change of any but the time is "changed", and the tool runs again. An e-mail address in a licence is left out.
+- **`data/_imports/_state.json`** is what the last plan saw: the hash of each manifest, and per tool the hash of its list
+  and the number of new, changed and gone lines. `import:plan` writes it, and `import:new` ends with a plan.
+  `check:launch` holds a point for each tool whose list is not the one compared, or has a line open.
+- **The check `imports`** needs no drive. It reads the records of every class: a file that a record names, the file or folder
+  of a source that it names (`origins` in `schema/imports.json`), or the sha256 of a picture must stand in a list. It also
+  fails when the class of a source allows copying and the licence of its manifest line does not.
+- **A new tool** asks for its lines, gives those that it took to `writeImports` (`write_imports`) at the end of its run, and
+  gets its rows and its step in `schema/imports.json`.
+- **A trial.** `MUSEUM_IMPORTS=<folder>` sends the lists elsewhere, so that a run on a private work folder leaves git alone.
+- **A harvested JSON file is read once.** `loadJsonFiles` keeps the fields with the hash of the manifest line, and reads the
+  file again when the line has another hash.
+- **The media tools** (`tools/media/`) open an original through its live line too. They write no list: their index
+  `derived/media/` says already what they made and from which bytes.
+- **An input without a line** stands in `noManifest`: the book index and the lists of what must not be missed beside it, the harvest lists `scripts/countries/`, two lists
+  that the ground work made by hand, and two answers of an API in the work folder.
+- **What stays "new" in the plan.** A tool may own a folder and take only a part of it. A file that it does not take
+  stays "new", so that nobody forgets it. The Met's tool takes every
+  record and picture of its two folders, because it decides on each. Of Wikimedia Commons one picture is taken, by a row
+  of its own; the other sets wait for a look at every picture (D71).

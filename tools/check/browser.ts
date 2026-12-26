@@ -93,7 +93,7 @@ function sitemapUrls(): string[] {
  */
 function samplePages(): string[] {
   const pages = ['/', '/time/', '/land/', '/doors/', '/people/', '/collection/', '/library/', '/stories/', '/search/', '/search/subjects/',
-    '/about/', '/about/method/', '/about/licences/', '/about/data/', '/about/privacy/', '/404.html', '/day/', '/day/07-30/',
+    '/about/', '/about/method/', '/about/licences/', '/about/data/', '/about/privacy/', '/404.html', '/410.html', '/day/', '/day/07-30/',
     // A chapter of deep time, a chapter with states, a land, the land that carries the standing note on Western Sahara,
     // a door, and a land in a chapter.
     '/period/first-people/', '/period/almohads/', '/land/rif/', '/land/sahara-oued-noun-to-oued-eddahab/', '/door/medina/', '/at/fez-meknes-sais/marinids/',
@@ -186,7 +186,7 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
   // A new fragment on the same page is no new load: leave the page first.
   if (url.includes('#')) await page.goto('about:blank');
   const res = await page.goto(base + url, { waitUntil: 'load' });
-  if (!res || (res.status() !== 200 && url !== '/404.html')) return add('load', `the page answered ${res?.status()}`);
+  if (!res || (res.status() !== 200 && url !== '/404.html' && url !== '/410.html')) return add('load', `the page answered ${res?.status()}`);
   // A museum with no record to show (before the first ingest) says so on the page of chance, and sends nobody on.
   // The launch check refuses that state.
   if (js && SENDS_ON[url] && !(url === '/surprise/' && await page.locator('[data-surprise]').count() === 0)) {
@@ -536,7 +536,7 @@ try {
   }
   // The pages over a slow network. The two pages that send the visitor on are measured as pages of their own kind.
   if (engine === 'chromium') {
-    const list = pages.filter((u) => !SENDS_ON[u] && !u.endsWith('/show/') && u !== '/404.html');
+    const list = pages.filter((u) => !SENDS_ON[u] && !u.endsWith('/show/') && u !== '/404.html' && u !== '/410.html');
     let at = 0;
     pictureWait = 500;
     await Promise.all(Array.from({ length: Math.min(VISITORS, list.length) }, async () => {

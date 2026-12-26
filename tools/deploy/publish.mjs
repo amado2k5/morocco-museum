@@ -80,7 +80,7 @@ export function groupOf(path) {
 
 /**
  * The address of a page, from the path of its file: "place/sijilmasa/index.html" is "/place/sijilmasa/". Null for a file
- * that is not a page with an address of its own (a stylesheet, the 404 page).
+ * that is not a page with an address of its own (a stylesheet, the 404 and the 410 page).
  */
 export function pageAddress(path) {
   if (path === 'index.html') return '/';

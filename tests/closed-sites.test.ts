@@ -1,12 +1,12 @@
 // Sites whose robots.txt says no (schema/closed-sites.json): the museum takes nothing from them (decision D63).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { closedCheck, closedFiles, closedProblems, closedRecords, closedSite, roadProblems } from '../tools/check/closed-sites.ts';
+import { closedCheck, closedFiles, closedProblems, closedRecords, closedSite, hostProblems, roadProblems } from '../tools/check/closed-sites.ts';
 import { closedNamed, closedSites } from '../tools/ingest/lib/closed.ts';
-import { closedPaths, leftOutClosed, manifestFor, openLine } from '../tools/ingest/lib/manifest.ts';
+import { ledger, liveLines } from '../tools/ingest/lib/manifest.ts';
 import { SOURCES } from '../tools/media/lib/originals.ts';
 
 const sites = [['example.com', 'Closed to all robots', '2026-12-24'], ['pictures.example.org', 'Names ClaudeBot', '2026-12-26']];
@@ -36,6 +36,15 @@ test('a source on a closed site is a problem, and so is a faulty row of the list
   assert.deepEqual(closedProblems([{ id: 'source/y', url: 'https://other.org/' }, { id: 'source/book' }], sites), []);
   assert.match(closedProblems([], [['example.com', 'why', '']]).join(), /without a host, a reason or a day/);
   assert.match(closedProblems([], [...sites, ['example.com', 'again', '2026-12-26']]).join(), /the host example\.com has two rows/);
+});
+
+test('a host without a robots.txt of its own has a reason and a day, and no row opens a closed host', () => {
+  const row = ['thumb.example.net', 'no robots.txt of its own', '2026-12-26'];
+  assert.deepEqual(hostProblems([row], sites), []);
+  assert.match(hostProblems([['www.example.com', ...row.slice(1)]], sites).join(), /is closed/);
+  assert.match(hostProblems([[row[0]!, ' ', row[2]!]], sites).join(), /has no reason/);
+  assert.match(hostProblems([[row[0]!, row[1]!, 'today']], sites).join(), /has no date/);
+  assert.match(hostProblems([['https://x', row[1]!, row[2]!]], sites).join(), /no host name/);
 });
 
 test('a row of the API roads has four sound parts and never opens a closed host', () => {
@@ -79,7 +88,8 @@ test('a list of the schema or a line of the picture index that names a closed ho
 
 test('the reader of the manifest leaves out every file of a closed host, and counts it', () => {
   const dir = mkdtempSync(join(tmpdir(), 'closed-'));
-  const file = join(dir, 'harvest_manifest.jsonl');
+  mkdirSync(join(dir, 'manifests'));
+  const file = join(dir, 'manifests', 'harvest_manifest.jsonl');
   const host = closedSites()[0]![0]!;
   writeFileSync(file, [
     { source: 'a', local_path: 'museums/a/images/1.jpg', source_url: `https://${host}/1.jpg` },
@@ -87,13 +97,11 @@ test('the reader of the manifest leaves out every file of a closed host, and cou
     { source: 'a', local_path: 'museums/a/images/3.jpg', source_url: 'https://open.example.net/3.jpg' },
     { source: 'a', local_path: 'museums/a/images/4.jpg' },
     { source: 'b', local_path: 'museums/b/records.jsonl', source_url: `https://${host}/data.jsonl` },
-  ].map((l) => JSON.stringify(l)).join('\n') + '\n');
-  leftOutClosed.clear();
-  assert.deepEqual([...manifestFor(['museums/a/'], file).keys()], ['museums/a/images/3.jpg', 'museums/a/images/4.jpg']);
-  assert.deepEqual([...leftOutClosed], [[host, 2]]);
-  assert.deepEqual([...closedPaths(file)].sort(), ['museums/a/images/1.jpg', 'museums/a/images/2.jpg', 'museums/b/records.jsonl']);
-  assert.equal(openLine({ source_url: 'https://open.example.net/3.jpg' }), true);
-  assert.equal(openLine({}), true);
+  ].map((l) => JSON.stringify({ ...l, sha256: 'ab'.repeat(32), file_size_bytes: 1 })).join('\n') + '\n');
+  assert.deepEqual([...liveLines(['museums/a/'], dir).keys()], ['museums/a/images/3.jpg', 'museums/a/images/4.jpg']);
+  const { out, closedHosts } = ledger(dir);
+  assert.deepEqual([...closedHosts], [[host, 3]]);
+  assert.deepEqual([...out].filter(([, why]) => why === 'closed').map(([path]) => path).sort(), ['museums/a/images/1.jpg', 'museums/a/images/2.jpg', 'museums/b/records.jsonl']);
 });
 
 test('the two hosts of 26 December are on the list, and no tool lists their pictures', () => {

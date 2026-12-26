@@ -212,9 +212,13 @@ export function ownedByIm(recs: Iterable<Rec> = imRecords()): Map<string, string
   return out;
 }
 
+/** The class folders of `data/`, in order. A folder whose name begins with `_` holds no records (data/_imports/, decision D75). */
+export function classFolders(data = DATA): string[] {
+  return existsSync(data) ? readdirSync(data).filter((d) => !/^[._]/.test(d)).sort() : [];
+}
+
 function* imRecords(): Generator<Rec> {
-  if (!existsSync(DATA)) return;
-  for (const cls of readdirSync(DATA).sort()) {
+  for (const cls of classFolders()) {
     for (const f of readdirSync(join(DATA, cls)).sort()) if (/^im-\d\d\.jsonl$/.test(f)) yield* readJsonl<Rec>(join(DATA, cls, f));
   }
 }
@@ -277,8 +281,7 @@ export function writeShards(cls: string, source: string, all: Rec[], shardsWante
 
 /** Every record in `data/`, optionally of some classes only. */
 export function* allRecords(classes?: string[]): Generator<Rec> {
-  if (!existsSync(DATA)) return;
-  for (const cls of readdirSync(DATA).sort()) {
+  for (const cls of classFolders()) {
     if (classes && !classes.includes(cls)) continue;
     const dir = join(DATA, cls);
     for (const f of readdirSync(dir).sort()) {
