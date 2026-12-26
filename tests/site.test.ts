@@ -374,7 +374,7 @@ test('a script of another maker travels with the text of its licence', () => {
   // The faulty cases: a script with no file beside it, and one whose file holds no licence.
   assert.deepEqual(unlicensed([...made.keys(), 'assets/vendor/other.js'], read), ['assets/vendor/other.js']);
   assert.deepEqual(unlicensed(made.keys(), (f) => (f.includes('leaflet') ? 'to be written' : read(f))), ['assets/vendor/leaflet.js']);
-  assert.match(read('assets/vendor/leaflet.LICENSE.txt'), /Copyright \(c\) 2010-2023, Volodymyr Agafonkin\n/);
+  assert.match(read('assets/vendor/leaflet.LICENSE.txt'), /Copyright \(c\) 2010-2023, Volodymyr Agafonkin\r?\n/);
   // The text for PMTiles was written from its package.json: a new version is read again, also for a licence file.
   const pack = JSON.parse(readFileSync(pathOf(ROOT, 'node_modules', 'pmtiles', 'package.json'), 'utf8')) as Record<string, string>;
   const text = read('assets/vendor/pmtiles.LICENSE.txt');
