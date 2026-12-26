@@ -750,19 +750,20 @@ morocco leather, objects of other countries); a review by samples; cards for all
 4. *The floor.* A page needs a name in English and a line; a stated tie, its own or that of a record that it links to; and an account, a picture,
    three facts or links of different kinds, or for a place its position. A clause of a tie or a text of islam.museum counts as the
    line. A chapter that was worked out from the date alone is no tie and no kind of link. The country of a topic is its tie, because the
-   list of the topics is chosen by hand. A state is outside the floor for the same reason.
-5. *The floor is worked out at each build* (`tools/ingest/lib/floor.ts`) and no tool writes it into the data: an account lifts a record
-   without an ingest. Below it a record is a row on the page of its place, state, person or chapter, else on the list of its class. The search
-   leads to the row, the old address leads to that page, and the graph has no node. The check is `floor`.
+   list of the topics is chosen by hand. A state is outside the floor for the same reason. The one function of the rule is
+   `site/lib/floor.ts` (D77, item 1).
+5. *The row.* Below the floor a record is a row in the part "Also recorded here" on the page of its parent, else on the list
+   of its class, with its name, its line and its sources. The row has an anchor. A name in a text that would lead to such a record
+   stands without a link. The check is `floor`. (An earlier form of this set linked to the row, and decided the floor in a second function.)
 6. *The measure.* `derived/coverage.json` is the only place of the numbers. The check `coverage` compares it with the records. What is short
-   of T4 and T5 is a point of the launch check, not a failure.
+   of T4 and T5 is a point of the launch check, not a failure. The build writes the file, and git does not hold it (D77, item 2).
 7. *What must not be missed.* `tools/ingest/must.ts` asks of each item of the seven lists whether its entity has a tie. The due items
    are in `schema/must.json`, the others in `schema/gaps.json` with a reason. A due item without a record is a point of the launch check.
 8. *The chapter of a person who held an office* is the chapter of the office. "Ten years before the death" had put the first
    Idrisid before the Idrisids; that rule stands for a person without an office.
 9. *A year of the lists of the rulers is the year of the commit*, not that of the build (check `deterministic`).
 
-Set aside: a flag `below-floor` in the data, which goes stale with the first account; a page for every record; a tie by the country alone;
+Set aside: a flag `below-floor` in the data, which goes stale with the first account (the check `floor` refuses it); a page for every record; a tie by the country alone;
 the due items as a failure of `npm run check`, which would be red until the museum is full.
 
 **D75 · Every import is by manifest, and can be repeated.**
@@ -837,6 +838,100 @@ Set aside: a time stamp of the last run, which cannot say what changed or left; 
 which shows half a file as a file; and a file `schema/gone.json`, because `schema/former.json` had the list already.
 To reverse it: let the tools list the folders again, and take out the lists, the plan and the check.
 
+**D77 · The checks that the work orders rest on: a rule stops a commit, and what is not yet full is a point with a name.**
+Many hands fill the museum now. After every piece of work
+they run `npm run check`, which passes on a museum that is still being filled and fails on a fault. What is only not
+yet full is a point of `npm run check:launch`, by name.
+
+1. **A page (T6).** One function, `site/lib/floor.ts`, decides whether a record has a page; the generator, the graph
+   and the check `floor` ask it. The rule is that of D72, item 4, which stands whole: a state is outside the floor, and a page needs a
+   line of its own. This item says how the conditions are read. A monument whose one Latin name is French passes with the tag `fr`. The name of
+   a place or a person is the same word in both languages, so its tag says nothing. The clause of a tie, an account or a text of islam.museum counts as the line
+   where there is none; the raw description of a source is a fault beside any of them. The fact `note` and the land of a record are no kinds, and a chapter that a tool gave
+   by any rule (`by`: a date, a founder, a state, a name) is none. A tie counts once, whichever of the two records states it. A fact or a tie that names no source does not
+   count; it counts when one of its statements names one. A date without `s` counts where the record has one source, or where its
+   chapter was worked out from the date of a source that it names (`by: "date"`, with `s`). A record below the floor is a row of its
+   parent's page (D72, item 5), an entry of the search and a line of the open
+   data; its address leads to the parent with 302, never 301, because the record may rise above the floor; and it is no node of the
+   graph. No page links to it: a name in a text that would lead to it is printed without the link, and the check `floor` reads every link. A source always has its page, because
+   a citation leads to it; the chapters, lands, doors and stories are the museum's own.
+2. **What is written (T3 to T5).** The build measures the museum and writes `derived/coverage.json`, and the check `coverage` compares the file
+   with the records: a record that changed after the build is found. So the check stands among those of the built site. A text under the
+   floor of its kind is a fault, unless a row of `schema/gaps.json` gives the reason (12 words or more, and not those of another row) and three
+   different places that were searched (a source record, a harvest of the manifests, or an address). Only the prose counts:
+   no heading, no text for a picture, no card of the perspectives; two markers for one page of a source are one citation. `npm run coverage` writes the figures of the rows, and nobody else does. A chapter with such a row says
+   on its page that the open sources carry fewer records for its time. The shares of T4 and the chapters without a row
+   are launch points. An account is a text of the museum, or a text of islam.museum with the words of such a text.
+3. **Figures (T19).** A page prints a figure about the museum by its key (`site/lib/claims.ts`), which marks the element. The
+   build writes the keys to `derived/claims.json`, with the counts that each page states of its own lists, and the check
+   `claims` compares pages, file and data. No number is typed into a function that prints a figure. A number in digits, or a
+   number word above twelve, beside a noun of the museum's stock (the names of the classes and of the kinds among them) is a
+   fault in every string and template and on every built page, in its text and its attributes; in the strings and templates
+   so is a share of the stock ("half the records"). In the strings, the pages about the museum and the change log
+   a number word from four to twelve beside the plural of such a noun is a fault too: "twelve books" is a count of the museum and goes through the claim
+   helper, and no row excuses it. "Two records" and "three doors" are plain speech: a rule that asked for a row for them would teach the workers to add rows. A row of `schema/claims.json` holds a true fixed fact: it names the string or
+   the page, and gives the source or the decision. The fourteen lands are one: `schema/lands.json` fixes them by design. On a page,
+   the words of the prose and of the records are what their sources say. A text may type the number of the chapters, the lands, the
+   quarters and the doors, and it is the number of the schema, and the two files that state the numbers for machines (`llms.txt`, the index of the open data) say what the records say.
+4. **Scripts (T13).** On the built pages every run of Arabic, Tifinagh and Hebrew names its language and direction (`dir="rtl"` or `dir="ltr"`, never `auto`),
+   is isolated from the words beside it (`<bdi>`, or a block of its own), has both brackets of a pair or none, and is in the subset typeface.
+5. **Two builds (T17).** The check `deterministic`, the last of `npm run check`, builds the site once more in another time zone and
+   compares every byte with `dist/`; it also refuses a clock and chance in the code of the generator. `npm run check:deterministic`
+   builds twice, compares the files of `derived/` too and says where two files part. It is a step of `validate`.
+6. **People without a date of death.** There is no number of them to reach (this replaces a floor of D47). Each has a
+   source whose `kind` is an official text (`document`, `official-journal`, `treaty-collection`) or an academic study
+   (`book`, `journal`, `article`, `thesis`, `encyclopedia`).
+7. **First words.** A list of its own is asked for a word with which the names of 100 records or more begin.
+   Items 6 and 7 replace two launch points of D47 on purpose, and no rule was lost: the quota of 800 people who may be living, because frame 7 gives a
+   living person a page only for a public office, a published work or a record in sport or the arts, and a number to reach pulls the other way; and the fixed list of
+   five first words, because the count of the records decides which word needs a list.
+8. **`MIN_NODES`** of the sync workflow is 80 percent of the measured nodes, rounded down to a thousand, and never
+   below 1,000. `npm run graph:min-nodes` prints it, and the launch check compares the two.
+9. **The Turns.** Since 1956 no Turn marks a land or a place of Western Sahara in any way: not as reached, in whole or in part,
+   and not as a seat, a rise or a site. The map draws such a land hatched, "not drawn", and says so in its key and in its words,
+   because an empty square would say that it was not held. The
+   Turn of such a chapter shows the standing note, which links to the positions side by side.
+10. **The launch.** `schema/standing.json` lists the resolutions of the Security Council on Western Sahara, read from the
+    mission's own list. One that is newer than the newest on the shelf of documents is a point, and so are a reading older than
+    90 days, an empty list, and a document of the Council on the shelf that is dated after the last change of the list
+    (`list_updated`): the list may be behind, and somebody looks for a resolution of that meeting. An older one that the shelf lacks is none. A scan is seen when a row names its record, its volume, a day and what the title page says. A record made
+    from Wikidata carries the hash of the stored description (`x.dh`), so the check `ledes` finds a copied line in CI too; it
+    computes the hash again where the descriptions are stored, and elsewhere refuses one that is no hash of a description: one repeated
+    character, or one that more than 20 records share, unless `schema/shared-descriptions.json` has its text. A record without the hash is a point.
+11. **Sitemaps.** The page of a day without a record stays, open to every crawler, and no sitemap names it. It is the
+    one exception, and no page gets `noindex`.
+12. **Two forms of one check.** `floor`, `coverage`, `claims`, `scripts` and `deterministic` were written twice, for D72 and here. The joined
+    check holds every rule of both; where the two contradict, the stricter one stands, unless a decision says otherwise in words. It is stricter
+    than the form of D72 (a), than the first form of this decision (b), or than both (c) in these places:
+    - `floor` (a): a fact, a link or a date counts only with a source, and the country of a topic is a tie only with one.
+    - `floor` (a): a tie that both records state is one kind, not two.
+    - `floor` (a): a position is something to see for a place alone.
+    - `floor` (a): a picture counts only when the museum may show it, and a text of islam.museum only when it says more than the line.
+    - `floor` (a): a chapter from a founder, a state or a name is no kind of link, as one from a date is none.
+    - `floor` (a): a link in an account is no tie.
+    - `floor` (a): the raw description of a source is a fault beside a tie or an account too.
+    - `floor` (a): a holder stands under the floor.
+    - `floor` (a): no page links to a record without a page, and the record is in the search and in the open data.
+    - `floor` (b): a page needs a line of its own.
+    - `floor` (b): a note and a land are no kinds, and `x.labelLang` is honoured.
+    - `floor` (b): a row has its anchor, its parent is a place, a state, a person, a monument or a chapter, and no record has the flag `below-floor`.
+    - `coverage` (a): a text meets the floor of its kind or has a row with the reason, and a short text of islam.museum is no account.
+    - `coverage` (b): `derived/coverage.json` is compared with the records.
+    - `coverage` (c): a harvest that a row names as searched has a live line, read by the one reader of the manifests (D75, item 3).
+    - `claims` (a): templates and built pages are read, a mark is compared with the data, and a typed share of the stock is a fault.
+    - `claims` (b): number words from four to twelve, wrong numbers of the fixed parts, `llms.txt` and the index of the open data.
+    - `claims` (c): the change log is read for counts by both readers, and the method page must print every figure of the measure.
+    - `scripts` (a): titles and attributes are read, square brackets too, and the tag of a Latin form is no tag of the script.
+    - `scripts` (b): a direction in words for each script, and a `<bdi>` or a block of its own round a right-to-left run.
+    - `scripts` (c): a `<bdi>` without `dir`, or with `auto`, is a fault inside a right-to-left block too.
+    - `deterministic` (a): the second build runs in another time zone and with another locale.
+    - `deterministic` (b): it is a check of `npm run check`, and the code of the generator reads no clock and no chance.
+    - `check:launch` (a): a scan is seen by volume, with a day and words, and the picture of a door must be one that may be shown.
+    - `check:launch` (b): every source that lists volumes is a scan, whichever tool made it.
+
+Set aside: a floor that `npm run check` asks of a chapter, because no first commit could pass it; `has` typed by the
+writer, because a typed figure is wrong after the next edit; the two derived files in git, because every commit would
+change them. To reverse it: each rule is one file named above, and its check is one line of `tools/check/run.ts`.
 
 **D78 · A production preview: the founder may show the unfinished museum on its own host, closed to search engines.**
 On 26 December 2026 the founder asked for a first deploy to production, to test and review the progress. The

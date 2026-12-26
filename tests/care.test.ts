@@ -6,10 +6,11 @@ import { test } from 'node:test';
 import { CARE_KINDS, careFaults, careNotice } from '../site/lib/care.ts';
 import type { Out } from '../site/lib/out.ts';
 import type { R, Store } from '../site/lib/store.ts';
+import { accountSection, Notes } from '../site/lib/prose.ts';
 import { parseStory, storyRecord } from '../site/lib/story.ts';
 import { recordPage } from '../site/templates/record.ts';
 import { storyPages } from '../site/templates/story.ts';
-import { careCheck, carePageProblems, triggerProblems } from '../tools/check/care.ts';
+import { agreeProblems, careCheck, carePageProblems, careProblems, triggerProblems, viewTriggerProblems, type World } from '../tools/check/care.ts';
 import { flagProblems } from '../tools/check/records.ts';
 import { CHAPTERS } from '../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
@@ -41,7 +42,7 @@ test('the flag and its kinds stand together', () => {
 });
 
 test('an account with a trigger word needs the flag', () => {
-  const hits = (s: string, rec: { flags?: string[] } | undefined = {}) => triggerProblems(FILE, s, rec);
+  const hits = (s: string, rec: { flags?: string[]; x?: Record<string, unknown> } | undefined = {}) => triggerProblems(FILE, s, rec);
   for (const s of ['A massacre.', 'Enslaved people.', 'The slavery of the time.', 'A slave.', 'Torture.', 'He was executed.', 'An execution.', 'The three were beheaded.', 'A famine.', 'The plague.', 'An epidemic.',
     'Poison gas.', 'A forced conversion.', 'A pogrom.', 'A mass grave.', 'The earthquake of 1770 killed 300 people.', 'About three hundred people died when the earthquake came.', 'An earthquake struck. It left 40 dead.']) assert.equal(hits(s).length, 1, s);
   assert.deepEqual(hits('An earthquake broke the wall in 1770. The well stayed.'), []);
@@ -50,8 +51,78 @@ test('an account with a trigger word needs the flag', () => {
   assert.equal(hits('They called it a “massacre”.').length, 1);
   assert.deepEqual([hits('One.\n\nA famine.')[0]!.line, hits('A famine.')[0]!.file], [3, FILE]);
   assert.match(hits('A famine.')[0]!.message, /the kind is "famine"/);
-  assert.deepEqual(hits('A famine.', { flags: ['care'] }), []);
+  assert.deepEqual(hits('A famine.', { flags: ['care'], x: { care: ['famine'] } }), []);
+  // Another kind on the record does not cover this one.
+  assert.match(hits('A famine.', { flags: ['care'], x: { care: ['violence'] } })[0]!.message, /for violence alone; the kind is "famine"/);
+  assert.deepEqual(hits('A massacre, a famine and slavery.', { flags: ['care'], x: { care: ['violence'] } }).length, 2);
   assert.match(triggerProblems(FILE, 'A famine.', undefined)[0]!.message, /has no record/);
+});
+
+test('each kind has its words, and their innocent senses ask for nothing', () => {
+  const kinds = (s: string) => [...new Set(triggerProblems(FILE, s, {}).map((p) => /the kind is "(\w+)"/.exec(p.message)![1]!))];
+  const asks: Record<string, string[]> = {
+    violence: ['He was put to death.', 'The garrison was put to the sword.', 'Three men were hanged.', 'Women were raped.', 'Mustard gas.', 'All had accepted Islam, willingly or by force.', 'They were forced to convert.', 'By force he baptised them.'],
+    slavery: ['The slavers of the coast.', 'The captives were sold at the port.', 'Friars ransomed the captives.'],
+    famine: ['Starvation.', 'Many starved to death.', 'They died of hunger.', 'Disease and hunger killed many.'],
+    epidemic: ['Disease and hunger killed many.', 'The great mortality of 5318.', 'The mortality of 1558.', 'Cholera came.', 'The Black Death.'],
+    earthquake: ['The earthquake killed many.'],
+  };
+  assert.deepEqual(Object.keys(asks).sort(), [...CARE_KINDS].sort(), 'every kind of the list has words');
+  for (const [kind, list] of Object.entries(asks)) for (const s of list) assert.ok(kinds(s).includes(kind), `${kind}: ${s}`);
+  for (const s of ['The lamp hung over the gate.', 'The water rose by force of the current.', 'He took the gate by force.', 'He converted the mill, which had turned by hand; the door was opened by force.', 'She accepted the post.',
+    'A captive balloon.', 'The captives went home.', 'The school was starved of funds.', 'A hunger for books.', 'A disease of the date palm.', 'The disease killed most of the palms.', 'The mortality of 12 in a hundred.', 'The mortality of 120 per thousand.',
+    'A vaccine against typhus.', 'The smallpox vaccine.', 'The earthquake moved the wall.']) assert.deepEqual(kinds(s), [], s);
+});
+
+test('the cards of a page are read as its account is', () => {
+  const file = 'content/en/event/the-siege-of-tarn.views.json';
+  const source = JSON.stringify({ cards: [{ matter: 'What happened?', views: [{ label: 'The town', says: 'A wall.\nFamine came. {cite:the-plague p.3 "slavery"}' }] }] }, null, 2);
+  const got = viewTriggerProblems(file, source, { flags: ['care'], x: { care: ['violence'] } });
+  assert.deepEqual(got.map((p) => [p.file, p.line]), [[file, 8]]);
+  assert.match(got[0]!.message, /the kind is "famine"/);
+  assert.deepEqual(viewTriggerProblems(file, source, { flags: ['care'], x: { care: ['famine'] } }), []);
+  assert.match(viewTriggerProblems(file, '{', {})[0]!.message, /is not JSON/);
+});
+
+const account = (care: string) => `---\nby: a model\nwritten: 2026-12-26\n${care}---\n\nThe town was held for a year.\n`;
+
+test('the front part of an account and its record name the same kinds', () => {
+  const rec = (...care: string[]) => (care.length ? { flags: ['care'], x: { care } } : {});
+  const said = (care: string, r: { flags?: string[]; x?: Record<string, unknown> } | undefined) => agreeProblems(FILE, account(care), r).map((p) => p.message);
+  assert.deepEqual(said('care: violence, famine\n', rec('famine', 'violence')), [], 'the order does not count');
+  assert.deepEqual(said('', rec()), []);
+  // The text has a kind that the record lacks.
+  assert.match(said('care: famine\n', rec())[0]!, /says "care: famine", and the record has not this kind/);
+  assert.match(said('care: famine\n', undefined)[0]!, /the record has not this kind/);
+  assert.deepEqual(said('care: violence, famine\n', rec('violence')).length, 1);
+  // The record has a kind that the text lacks.
+  assert.match(said('', rec('famine'))[0]!, /does not say "care: famine"/);
+  assert.match(said('care: violence\n', rec('violence', 'famine'))[0]!, /kind "famine"/);
+  // One kind in the place of another is wrong on both sides.
+  assert.equal(said('care: slavery\n', rec('famine')).length, 2);
+  assert.match(said('care: sadness\n', rec('famine'))[0]!, /unknown kind "sadness"/);
+});
+
+test('the page of an account takes the line "care:", shows it not as text, and refuses an unknown kind', () => {
+  const html = accountSection(account('care: famine\n'), FILE, new Notes()).s;
+  assert.match(html, /The town was held for a year/);
+  assert.doesNotMatch(html, /care:/);
+  assert.throws(() => accountSection(account('care: sadness\n'), FILE, new Notes()), /unknown kind "sadness"/);
+});
+
+test('the check itself compares the account, reads its words and its cards, and reads the page', () => {
+  const world = (care: string, kinds: string[], more: Partial<World> & { cards?: string } = {}): World => ({
+    files: [FILE, ...(more.cards ? [FILE.replace('.md', '.views.json')] : [])], read: (f) => (f === FILE ? account(care) : more.cards!),
+    records: [{ id: 'event/the-siege-of-tarn', ...(kinds.length ? { flags: ['care'], x: { care: kinds } } : {}) }], built: false, page: () => undefined, ...more,
+  });
+  const said = (w: World) => careProblems(w).problems.map((p) => p.message);
+  assert.deepEqual(said(world('care: famine\n', ['famine'])), []);
+  // Only the comparison finds these two: the text has no trigger word.
+  assert.match(said(world('care: famine\n', [])).join(), /the record has not this kind/);
+  assert.match(said(world('', ['famine'])).join(), /does not say "care: famine"/);
+  assert.match(said(world('care: violence\n', ['violence'], { read: () => `${account('care: violence\n')}\nA famine.\n` })).join(), /the kind is "famine"/);
+  assert.match(said(world('', [], { cards: '{"says": "A famine."}' })).join(), /the kind is "famine"/);
+  assert.match(said(world('care: famine\n', ['famine'], { page: () => '<p></p>' })).join(), /does not say so/);
 });
 
 test('the built page of a flagged record is read', () => {

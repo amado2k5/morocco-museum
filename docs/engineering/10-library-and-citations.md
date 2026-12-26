@@ -203,6 +203,20 @@ index page 120 of `histoiredelafriq01merc_0` is printed page 79, and `/page/n116
 under a record:
 when a new reading arrives, the old one stays cited, unless a person moves the book in the hand list.
 
+## The front part of an account
+
+An account `content/en/<class>/<slug>.md` begins with a front part between two lines of `---`. `splitFront`
+(`site/lib/prose.ts`) reads it, and a line that is not in this table stops the build.
+
+| Line | What it says |
+|---|---|
+| `by:` | Who wrote the text; for a model, the name of the model. Always there |
+| `written:` | The day, as `2026-12-24`. Always there |
+| `revised:` | Who changed the text later, and the day: `Claude Opus 5.6, 2026-12-24`. One line for each change |
+| `care:` | The kinds of the care notice, with commas: `violence, famine`. Only where the account tells of painful history (`docs/editorial/frames.md`, frame 4). The record must have the same kinds: the check `care` compares them (`17-perspectives.md`, section 7) |
+
+A story has the lines `title:`, `kind:` and `line:` too.
+
 ## How a writer cites and checks
 
     python3 tools/cite/find.py "Tarifa Safer" --book ibn-khaldun-histoire-des-berberes   # which page says it
