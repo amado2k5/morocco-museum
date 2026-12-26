@@ -125,5 +125,17 @@ one the hosting side and one the site. Every check was green on that commit. The
 Lesson: `a-fresh-review-finds-what-green-checks-pass`. Two helpers made the repairs in worktrees of their own
 (41 and 36 files); each report was checked against its commit before the merge.
 
+**What GitHub found that the Mac did not.** With the repairs merged, every check passed on the Mac: 33 checks,
+the browser check on 42 pages at 14 sizes. The run on GitHub for the same commit failed on one point: the home
+page on a phone moved while it loaded (0.13; the limit is 0.1). The name plate held the Arabic and the Tifinagh
+name in one row. With the web fonts the row had 18 pixels to spare; the Linux machine drew the first paint with a
+wider font, in two lines, and the page moved up by 46 pixels when the web fonts arrived. Now each script has a
+line of its own at every width, on the home page and on every record (D46), and a test holds the rule in the style
+sheets. Lesson: `a-wrap-that-depends-on-the-font-moves-the-page`. The other way round, one test file failed on the
+Mac and passed on GitHub: the local Workers runtime needed 412 seconds to start on the shared disk (its limit is
+180), and 0.8 seconds on GitHub. The limit was not raised. The residue check, which now also refuses the name of
+a collection of the sister museum, found that name in seven lines of the media tools; the folder of the 3D scans
+is now named for what it holds.
+
 **Open for the founder** (asked once, with the runbook): the name that is missing from the block list; a contact
 address; the two timers of the graph database; the starts of the media, sync and deploy workflows.
