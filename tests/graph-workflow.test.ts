@@ -10,6 +10,7 @@ import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { RECORD_CHECKS } from '../tools/check/records-only.ts';
 import { SECRET_NAMES } from '../tools/graph/neo4j.ts';
 import { LOAD_LIMIT, projectData } from '../tools/graph/project.ts';
 import { parseArgs } from '../tools/graph/sync.ts';
@@ -19,10 +20,9 @@ const workflow = readFileSync(join(ROOT, '.github', 'workflows', 'neo4j-sync.yml
 const awake = readFileSync(join(ROOT, '.github', 'workflows', 'neo4j-awake.yml'), 'utf8');
 const validate = readFileSync(join(ROOT, '.github', 'workflows', 'validate.yml'), 'utf8');
 const uses = (text: string): string[] => [...text.matchAll(/^\s*uses:\s*(\S+)/gm)].map((m) => m[1]);
-/** The shell script of a step, without its indent. The workflow has two scripts: who may start it, and the sync. */
+/** The shell script of a step, without its indent. */
 const scriptOf = (step: string): string => {
   const lines = workflow.split('\n');
-  assert.equal(lines.filter((line) => /^ {8}run: /.test(line)).length, 2, 'the workflow has two scripts');
   const at = lines.indexOf(`      - name: ${step}`);
   assert.ok(at > 0, `the workflow has the step "${step}"`);
   const start = lines.findIndex((line, i) => i > at && /^ {8}run: \|$/.test(line));
@@ -36,6 +36,12 @@ const scriptOf = (step: string): string => {
   return body.join('\n');
 };
 const script = scriptOf('Sync');
+const GUARD = 'Only the repository owner or an admin may start this workflow';
+const REFUSE = 'Refuse a run that writes and is not on main';
+/** The steps of the job, in order: the name and the whole text of each, without the comments. */
+const steps = workflow.slice(workflow.indexOf('    steps:\n')).replace(/^\s*#.*\n/gm, '').split(/\n {6}- name: /).slice(1).map((text) => ({ name: text.split('\n')[0], text }));
+/** The one condition of the workflow. The input is compared as the text that the start form sends, so a run without it is no write. */
+const WRITES = "if: ${{ github.event.inputs.dry_run == 'false' && github.ref == 'refs/heads/main' }}";
 const minNodes = Number(/^\s*MIN_NODES: '(\d+)'$/m.exec(workflow)?.[1]);
 
 /** The events that start a workflow: the keys of its `on:` block. */
@@ -83,8 +89,9 @@ test('only the owner or an admin starts the sync or the keep-awake run, and no c
     assert.match(steps, /^ {4}steps:\n(?: {6}#.*\n)* {6}- name: Only the repository owner or an admin may start this workflow\n {8}env:\n/, name);
     const guard = steps.split(/\n {6}- name: /)[1];
     assert.ok(!/^\s*(if|continue-on-error):/m.test(guard), `${name}: the guard can be skipped or passed over`);
-    // No job and no step has a condition, so none runs after a guard that failed, and none leaves the guard out.
-    assert.ok(!/^\s*(-\s+)?(if|continue-on-error):/m.test(text), `${name}: a condition`);
+    // No condition but the one that keeps the secrets out of a dry run: no step runs after a guard that failed, and none
+    // leaves the guard out.
+    assert.deepEqual([...text.matchAll(/^\s*(?:-\s+)?(?:if|continue-on-error):.*$/gm)].map((m) => m[0].trim()), name === 'neo4j-sync.yml' ? [WRITES] : [], `${name}: a condition`);
     assert.ok(!/always\(\)|failure\(\)|cancelled\(\)/.test(text), `${name}: a step that runs after a failure`);
     // One job: no second job runs beside the guard.
     assert.equal([...text.matchAll(/^ {4}runs-on:/gm)].length, 1, name);
@@ -107,6 +114,52 @@ test('only the owner or an admin starts the sync or the keep-awake run, and no c
     assert.equal(r.status, 1, `${actor}, then ${again}`);
     assert.match(r.stdout, /::error::.* may not start this workflow/);
   }
+});
+
+test('a dry run holds no secret, and the records pass their checks before the step that writes', () => {
+  assert.deepEqual(steps.map((s) => s.name), [GUARD, REFUSE, 'Check out the commit', 'Set up Node', 'Print the plan', 'Run the checks of the records', 'Sync']);
+  // One step names the secrets, and its condition is that the run writes, on main.
+  assert.deepEqual(steps.filter((s) => s.text.includes('secrets.')).map((s) => s.name), ['Sync']);
+  assert.ok(steps.at(-1)!.text.startsWith(`Sync\n        ${WRITES}\n        env:\n`));
+  // The plan is made against an empty store, with the same floor: it asks no database.
+  assert.equal(scriptOf('Print the plan').trim(), 'node tools/graph/sync.ts --dry-run --offline --min-nodes "$MIN_NODES" --summary "$GITHUB_STEP_SUMMARY"');
+  assert.deepEqual([...workflow.matchAll(/^\s*MIN_NODES: '(\d+)'$/gm)].map((m) => Number(m[1])), [minNodes, minNodes]);
+  assert.match(steps[5].text, /^Run the checks of the records\n {8}run: node tools\/check\/records-only\.ts$/m);
+});
+
+test('a run that writes from another branch is refused before anything is fetched', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'graph-refuse-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(join(dir, 'refuse.sh'), scriptOf(REFUSE));
+  const run = (dry: string, ref: string) => spawnSync('bash', ['-e', join(dir, 'refuse.sh')], { encoding: 'utf8', env: { PATH: '/usr/bin:/bin', DRY_RUN: dry, REF: ref } });
+  assert.equal(run('false', 'refs/heads/main').status, 0);
+  for (const ref of ['refs/heads/set-graph-service', 'refs/tags/main', 'main', '']) {
+    const r = run('false', ref);
+    assert.equal(r.status, 1, ref);
+    assert.match(r.stdout, /::error::A sync that writes runs on main only/);
+    assert.equal(run('true', ref).status, 0, `a dry run on ${ref}`);
+  }
+});
+
+test('the checks of the records need Node alone, and they are the checks of `npm run check`', () => {
+  // The job that holds the secrets installs no package. Every file that the tool loads imports files of the museum and Node.
+  const seen = new Set<string>();
+  const load = (file: string): void => {
+    if (seen.has(file)) return;
+    seen.add(file);
+    for (const m of readFileSync(file, 'utf8').matchAll(/^\s*(?:import|export)\s(?!type\b)[^;'"]*?from\s+['"]([^'"]+)['"]|^\s*import\s+['"]([^'"]+)['"]|\bimport\(['"]([^'"]+)['"]\)/gm)) {
+      const from = (m[1] ?? m[2] ?? m[3])!;
+      if (from.startsWith('.')) { if (/\.(ts|js|mjs)$/.test(from)) load(join(file, '..', from)); } else assert.match(from, /^node:/, `${file} needs the package ${from}`);
+    }
+  };
+  load(join(ROOT, 'tools', 'check', 'records-only.ts'));
+  assert.ok(seen.size > 5);
+  const names = RECORD_CHECKS.map((c) => c.name);
+  assert.equal(new Set(names).size, names.length);
+  for (const name of ['safety', 'schema', 'sources', 'ids', 'imports', 'reviewed', 'honorifics', 'quran', 'lives']) assert.ok(names.includes(name), name);
+  // The same checks, under the same names.
+  const all = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).scripts['check:data'].split(' ');
+  for (const name of names) assert.ok(all.includes(name), `${name} is no check of the data`);
 });
 
 test('the four secrets reach one step through its environment and are never written into a script', () => {
