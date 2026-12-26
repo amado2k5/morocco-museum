@@ -89,6 +89,7 @@ test('the rule of the upload decides which picture may be linked, and a licence 
   assert.match(why(media({ flags: ['prophet-depiction'] }))!, /it is hidden/);
   const closed = (JSON.parse(readFileSync(join(ROOT, 'schema', 'closed-sites.json'), 'utf8')) as { sites: string[][] }).sites[0]![0];
   assert.match(why(media({ page: `https://${closed}/1` }))!, /its host is closed/);
+  for (const x of [{ credit: 'American Numismatic Society' }, { x: { said: 'Smithsonian Institution' } }, { src: [{ id: 'source/wikimedia-commons', url: 'https://africa.si.edu/1' }] }]) assert.match(why(media(x))!, /closed holder/);
   const nobody = { facts: [{ k: 'author', v: 'Unknown author', s: 0 }] };
   assert.match(why(media(nobody))!, /names none/);
   assert.equal(why(media({ ...nobody, lic: 'pd' })), undefined, 'the public domain asks for no name');
@@ -98,7 +99,7 @@ test('the rule of the upload decides which picture may be linked, and a licence 
 test('a trial takes the pictures that wait for a look, by the same rules', () => {
   const c: Candidate = { id: 'media/commons-7', set: 'one', sets: ['one'], title: 'A gate', names: ['File:A gate.jpg'], cats: ['Fez'], desc: '', place: 'home', flags: [], lic: 'cc-by-sa', author: 'A. Person', ow: 10, oh: 20 };
   assert.deepEqual(candidateOf(c), { id: c.id, titles: ['File:A gate.jpg'], categories: ['Fez'], sets: ['one'], desc: '', flags: [], pixels: 200, size: '10x20' });
-  for (const [x, says] of [[{ drop: 'a reason' }, /after a look: a reason/], [{ flags: ['prophet-depiction'] }, /hidden/], [{ place: 'elsewhere', elsewhere: 'spain' }, /elsewhere \("spain"\)/], [{ author: 'Unknown author' }, /names none/], [{ author: undefined }, /names none/]] as const) {
+  for (const [x, says] of [[{ drop: 'a reason' }, /after a look: a reason/], [{ flags: ['prophet-depiction'] }, /hidden/], [{ place: 'elsewhere', elsewhere: 'spain' }, /elsewhere \("spain"\)/], [{ author: 'Unknown author' }, /names none/], [{ desc: 'Courtesy of the American Numismatic\nSociety' }, /closed holder/], [{ author: undefined }, /names none/]] as const) {
     const got = candidateOf({ ...c, ...x } as Candidate);
     assert.match('why' in got ? got.why : 'taken', says);
   }
