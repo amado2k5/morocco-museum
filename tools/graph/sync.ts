@@ -23,7 +23,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT } from '../ingest/lib/paths.ts';
 import { Neo4jClient, configFrom, museumStamp, splitStatements, type QueryResult } from './neo4j.ts';
-import { FREE_TIER, PROJECTION_VERSION, numberArg, projectData, reportLines, type GraphNode, type GraphRel, type Projection } from './project.ts';
+import { FREE_TIER, PROJECTION_VERSION, numberArg, plannedNodes, projectData, recordsInCommit, recordsOnDisk, reportLines, type GraphNode, type GraphRel, type Projection } from './project.ts';
 
 export type Db = { run(statement: string, parameters?: Record<string, unknown>): Promise<QueryResult> };
 
@@ -159,12 +159,30 @@ export class SyncSkipped extends Error {
   }
 }
 
+/**
+ * The floor of a first load. A later run is held by what it would remove; an empty database has nothing to lose, and
+ * `--min-nodes` alone would let half a graph in. So a first load holds what the plan counts from the records, whole, and
+ * the files hold every record of the commit.
+ */
+function refuseHalf(want: Projection, o: SyncOptions): void {
+  if (o.records && o.records.read < o.records.committed) {
+    throw new SyncRefused(`a first load needs the whole checkout: the files hold ${o.records.read} records, and the commit holds ${o.records.committed}. Nothing was written.`);
+  }
+  const nodes = plannedNodes(want.report);
+  if (want.nodes.length !== nodes || want.rels.length !== want.report.rels) {
+    throw new SyncRefused(`a first load writes the whole plan: the projection has ${want.nodes.length} nodes and ${want.rels.length} relationships, ` +
+      `and the plan counts ${nodes} and ${want.report.rels} from the records. Nothing was written.`);
+  }
+}
+
 // ---------- the run ----------
 
 export type SyncOptions = {
   dryRun: boolean;
   allowLargeDelete: boolean;
   minNodes: number;
+  /** The records in the files, and those that the commit holds. A first load stops when files are missing. */
+  records?: { read: number; committed: number };
   /** Rows in one write statement. */
   batch: number;
   /** Records in one page of the read. */
@@ -243,8 +261,9 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
       throw new SyncSkipped('the database has never been synced, and a run with --no-first-load does not do the first load. ' +
         'Start the first sync without that argument (docs/engineering/09-graph-service.md, section 6). Nothing was written.');
     }
+    if (!meta.rev) refuseHalf(want, o);
     stored = await readStored(db, o.page);
-  }
+  } else refuseHalf(want, o);
 
   const todo = plan(want, stored);
   const result: SyncResult = {
@@ -421,6 +440,7 @@ async function main(): Promise<number> {
   const stamp = args.stamp ?? museumStamp();
   const options: SyncOptions = {
     dryRun: args.dryRun, allowLargeDelete: args.allowLargeDelete, firstLoad: args.firstLoad, minNodes: args.minNodes, batch: args.batch, page: args.page,
+    records: { read: recordsOnDisk(), committed: recordsInCommit() },
     commit: commitOf(args, process.env), at: () => args.at ?? new Date().toISOString(), stamp,
     schema: splitStatements(readFileSync(join(ROOT, 'tools', 'graph', 'schema.cypher'), 'utf8')),
     log: (line) => console.log(line),

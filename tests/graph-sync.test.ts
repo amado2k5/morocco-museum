@@ -1,11 +1,13 @@
 // The sync against a stand-in for Neo4j's Query API: the difference, the guards, the batches, the retries, and
 // the rule that no connection value is ever printed. No test here uses a network.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { NOT_THIS_MUSEUM, Neo4jClient, Neo4jError, configFrom, museumInstance, museumStamp, namesInstance, networkCause, queryUrl, retryDelayMs, splitStatements } from '../tools/graph/neo4j.ts';
-import { project, type Projection } from '../tools/graph/project.ts';
+import { plannedNodes, project, recordsInCommit, type Projection } from '../tools/graph/project.ts';
 import {
   SyncRefused, SyncSkipped, largeDelete, parseArgs, commitOf, plan, readStored, summary, sync, COUNT_RELS, MARK_LOADING, READ_PAGE, WRITE_META, type SyncOptions, type SyncResult,
 } from '../tools/graph/sync.ts';
@@ -276,6 +278,51 @@ test('the sync refuses a projection that is too small, before it reads anything'
   assert.match(e.message, /22 nodes, fewer than --min-nodes 23/);
   assert.equal(fake.calls.length, 0);
   await sync(client, want(), options({ minNodes: 22 }));
+});
+
+test('a first load writes every record that the plan counts, or nothing; a later run has the guard on what it removes', async () => {
+  const half = (): Projection => { const p = want(); return { ...p, nodes: p.nodes.slice(0, 11), rels: [] }; };
+  const { fake, client, options } = setup();
+  assert.equal(plannedNodes(want().report), 22);
+  // The least number of nodes lets half of the graph through; the count of the plan does not.
+  const e = await rejects(sync(client, half(), options()));
+  assert.ok(e instanceof SyncRefused);
+  assert.match(e.message, /first load.*11 nodes and 0 relationships.*22 and 34/);
+  assert.equal(fake.nodes.size, 0);
+  assert.ok(!fake.calls.some((c) => /UNWIND|MERGE|CREATE/.test(c.statement)), 'nothing was written');
+  // A lost relationship counts as much, and the dry run says the same before anybody starts the load.
+  assert.ok(await rejects(sync(client, { ...want(), rels: want().rels.slice(1) }, options())) instanceof SyncRefused);
+  assert.ok(await rejects(sync(null, half(), options({ dryRun: true }))) instanceof SyncRefused);
+  // A checkout that lost records: the plan counts what it can read, so the commit is asked how many it holds.
+  const lost = await rejects(sync(client, want(), options({ records: { read: 22, committed: 40 } })));
+  assert.match(lost.message, /first load.*22 records.*40/);
+  assert.equal(fake.nodes.size, 0);
+  // A limit leaves records out and says so: the plan counts without them.
+  const cut = want(fixture(), { maxNodes: 10 });
+  assert.equal(plannedNodes(cut.report), 10);
+  // A load that broke off is still a first load. Afterwards the guard on what a run removes holds, as before.
+  fake.meta.set('sync', { id: 'sync', stamp: 'test-museum', loading: 'x' });
+  assert.ok(await rejects(sync(client, half(), options())) instanceof SyncRefused);
+  await sync(client, want(), options({ records: { read: 40, committed: 40 } }));
+  assert.equal(fake.nodes.size, 22);
+  assert.match((await rejects(sync(client, half(), options()))).message, /^the plan removes 11 of 22 stored nodes/);
+});
+
+test('the records of a commit are counted in git, and a checkout that lost a file has fewer', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'museum-commit-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const git = (...args: string[]) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.test', '-c', 'commit.gpgsign=false', ...args], { cwd: dir });
+  for (const [file, text] of [['data/place/a.jsonl', '{"id":"place/a"}\n{"id":"place/b"}\n'], ['data/person/a.jsonl', '{"id":"person/a"}'], ['data/_imports/x.jsonl', '{"id":"no/record"}\n']] as const) {
+    mkdirSync(join(dir, file, '..'), { recursive: true });
+    writeFileSync(join(dir, file), text);
+  }
+  git('init', '-q'); git('add', '-A'); git('commit', '-q', '-m', 'x');
+  rmSync(join(dir, 'data/place/a.jsonl'));
+  assert.equal(recordsInCommit(dir), 3);
+  assert.throws(() => recordsInCommit(join(dir, 'none')));
+  // The museum itself: what the command reads is what the commit holds, unless the records are being changed right now.
+  assert.ok(recordsInCommit() > 1000);
+  assert.match(readFileSync(join(ROOT, 'tools', 'graph', 'sync.ts'), 'utf8'), /\n    records: \{ read: recordsOnDisk\(\), committed: recordsInCommit\(\) \},\n/);
 });
 
 test('the sync refuses a database that it does not own', async () => {
