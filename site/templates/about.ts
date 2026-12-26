@@ -72,8 +72,8 @@ function sourcesTable(store: Store): string {
   const used = (s: { id: string }): number => uses.get(s.id) ?? 0;
   const rows = (store.byClass.get('source') ?? []).filter((s) => s.prov.by === 'ingest/base' && !SINGLE.has(s.kind ?? '')).sort((a, b) => used(b) - used(a) || byName(a, b)).map((s) => {
     const lic = licenceOf(store, s);
-    // Some licences give the words of the credit; they stand here as the licence has them.
-    const credit = s.lic ? store.schema.licences[s.lic]?.credit : undefined;
+    // Some sources, and some licences, give the words of the credit; they stand here as they are given.
+    const credit = (s.x as { credit?: string } | undefined)?.credit ?? (s.lic ? store.schema.licences[s.lic]?.credit : undefined);
     const pub = s.facts?.find((f) => f.k === 'publisher')?.v ?? '';
     return `<tr><th scope="row"><a href="${s.url}">${markScripts(esc(s.label))}</a></th><td>${markScripts(esc(String(pub)))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}${credit ? `. Credit: ${markScripts(esc(credit))}` : ''}</td><td class="num">${num(used(s))}</td></tr>`;
   });

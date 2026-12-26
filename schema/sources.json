@@ -1,5 +1,5 @@
 {
-  "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
+  "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory; `credit` is the line of credit in the words that the source asks for. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
       "id": "source/morocco-museum",
@@ -67,6 +67,17 @@
       "terms": "Copernicus DEM licence",
       "terms_url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
       "desc": "A model of the heights of the ground, with one height for about every 30 metres. The museum works out from it the shading of the hills in the atlas and the high ground of the small map of a place."
+    },
+    {
+      "id": "source/esa-worldcover",
+      "kind": "dataset",
+      "label": "ESA WorldCover 2021",
+      "publisher": "European Space Agency (ESA) and the ESA WorldCover consortium",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "lic": "cc-by",
+      "terms": "CC BY 4.0",
+      "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "desc": "A map of the land cover of the world for 2021, with one value for every 10 metres. The museum takes the kinds of ground, the water and the coast of the atlas from it."
     },
     {
       "id": "source/pleiades",

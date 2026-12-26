@@ -8,6 +8,7 @@ import { hex, quarterTokens, ratio, readTokens } from '../tools/check/contrast.t
 import { MAP_FRAME } from '../tools/ingest/lib/frame.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { load } from '../site/lib/store.ts';
+import { t } from '../site/lib/strings.ts';
 import { atlasBody, GROUND, TILES } from '../site/templates/atlas.ts';
 
 const read = (...parts: string[]) => readFileSync(join(ROOT, ...parts), 'utf8');
@@ -35,10 +36,32 @@ test('the tool draws the frame of the museum, and its ground is the ground of th
   assert.deepEqual([...kinds[1]!.matchAll(/"([a-z]+)": \(/g)].map((m) => m[1]), [...GROUND]);
 });
 
+test('the land cover has a source record, and its credit is the same line in the table, on the atlas and in the archives', () => {
+  const source = load().byId.get('source/esa-worldcover')!;
+  const { credit, terms } = source.x as { credit: string; terms: string };
+  assert.deepEqual([source.lic, terms], ['cc-by', 'CC BY 4.0']);
+  assert.equal(t('atlas.credit.cover'), `Land cover: ${credit}, CC BY 4.0.`);
+  const written = tool.slice(tool.indexOf('ATTRIBUTION = ('), tool.indexOf('\n)', tool.indexOf('ATTRIBUTION = ('))).replace(/"\n\s*"/g, '');
+  assert.ok(written.includes(`Land cover: ${credit}, CC BY 4.0.`));
+  assert.ok(read('content', 'en', 'pages', 'licences.md').includes(`The credit of the source: ${credit}.`));
+});
+
+/** What a drawing tool reads or draws beside the heights and the land cover. An empty list is the rule of D68. */
+function beyondTheGround(source: string): string[] {
+  const folders = [...source.matchAll(/["']((?:datasets|places|requests)\/[^"']+)["']/g)].map((m) => m[1]!);
+  const words = source.match(/shapefile|shapely|fiona|osmium|geojson|natural-?earth|admin|ImageDraw|ImageFont|urllib|requests|https?:/gi) ?? [];
+  return [...folders.filter((f) => !['datasets/elevation/copernicus-dem-glo30', 'datasets/landcover/esa-worldcover-2021'].includes(f)), ...words];
+}
+
 test('the tool reads the heights and the land cover and nothing else: no boundary, no road, no name can be in the picture', () => {
   const folders = [...tool.matchAll(/^[A-Z]+ = "(datasets\/[^"]+)"$/gm)].map((m) => m[1]);
   assert.deepEqual(folders, ['datasets/elevation/copernicus-dem-glo30', 'datasets/landcover/esa-worldcover-2021']);
-  assert.doesNotMatch(tool, /shapefile|shapely|fiona|osmium|geojson|natural-?earth|admin|ImageDraw|ImageFont|urllib|requests|https?:/i);
+  assert.deepEqual(beyondTheGround(tool), []);
+  // The faulty cases: the same tool with a file of boundaries, a third folder, a drawn line, a name and a download.
+  for (const [what, line] of Object.entries({
+    'a file of boundaries': 'BORDERS = "datasets/boundaries/adm1.gpkg"', 'the borders of Natural Earth': 'read("places/natural-earth-git/10m_cultural")', 'a GeoJSON file': 'json.load(open("line.geojson"))',
+    'a drawn line': 'from PIL import ImageDraw', 'a written name': 'from PIL import ImageFont', 'a download': 'urlopen("https://example.org/tiles")',
+  })) assert.notDeepEqual(beyondTheGround(`${tool}\n${line}\n`), [], what);
 });
 
 test('the names on the map are readable on every ground, in both themes, and a point stands out from it', () => {
