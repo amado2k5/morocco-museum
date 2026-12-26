@@ -8,7 +8,7 @@ import { NOT_THIS_MUSEUM, Neo4jClient, museumInstance, museumStamp, namesInstanc
 import { project, schemaPredicates } from '../tools/graph/project.ts';
 import { READ_META, sync } from '../tools/graph/sync.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
-import { ENDPOINTS, FREE_TIER, NEIGHBOURS_DEFAULT, NEIGHBOURS_MAX, PATH_FETCH, PATH_LIMIT, SEARCH_LIMIT } from '../workers/graph/src/handlers.js';
+import { ENDPOINTS, FREE_TIER, NEIGHBOURS_DEFAULT, NEIGHBOURS_MAX, PATH_FETCH, PATH_LIMIT, PROVENANCE_CHAIN, PROVENANCE_LINKS, SEARCH_LIMIT } from '../workers/graph/src/handlers.js';
 import worker from '../workers/graph/src/index.js';
 import { GraphUnavailable, SAYS, connect, namesInstance, queryUrl } from '../workers/graph/src/neo4j.js';
 import { BadRequest, ID, clamp, oneOf, recordId, searchText } from '../workers/graph/src/params.js';
@@ -77,7 +77,7 @@ test('every statement is a constant text: no function makes Cypher, and a value 
     'LINEAGE_FORWARD', 'LINEAGE_EDGES', 'PROVENANCE', 'STAMP', 'HEARTBEAT']);
   const parameters = {
     REVISION: [], HEALTH: [], SEARCH: ['limit', 'q', 'word'], RECORDS: ['ids'], NEIGHBOURS: ['id', 'limit'], PATH_DIRECT: ['from', 'limit', 'to'], PATH_HOLDER: ['from', 'limit', 'to'],
-    PATH_ANY: ['from', 'limit', 'to'], LINEAGE_BACK: ['id', 'limit'], LINEAGE_FORWARD: ['id', 'limit'], LINEAGE_EDGES: ['ids'], PROVENANCE: ['id'], STAMP: [], HEARTBEAT: ['at'],
+    PATH_ANY: ['from', 'limit', 'to'], LINEAGE_BACK: ['id', 'limit'], LINEAGE_FORWARD: ['id', 'limit'], LINEAGE_EDGES: ['ids'], PROVENANCE: ['chain', 'id', 'limit'], STAMP: [], HEARTBEAT: ['at'],
   };
   for (const [name, text] of Object.entries(S.STATEMENTS)) {
     assert.equal(typeof text, 'string', name);
@@ -417,10 +417,30 @@ test('provenance gives the findspot, the place of making and the holder, each wi
   assert.equal(a.links[2].from, 1905);
   assert.deepEqual(a.links[2].chain[0], { id: 'place/reedtown', cls: 'place', kind: 'city', label: 'Reedtown', imp: 3, lat: 26.2, lon: 32.8, depth: 1 });
   assert.deepEqual(a.counts, { links: 3 });
+  assert.equal(a.truncated, false);
   // A holder has its own place; a person has none of the four edges.
   assert.deepEqual((await w.body('/provenance?id=holder/reed-museum')).links.map((l) => [l.predicate, l.target.id]), [['located_in', 'place/reedtown']]);
   assert.deepEqual((await w.body('/provenance?id=person/meret')).links, []);
   assert.equal((await w.get('/provenance?id=object/nothing')).status, 404);
+});
+
+test('provenance has a limit: a record with many links gives the first of them and says that there are more', async () => {
+  const w = await world();
+  // Eighty holders for one object, as a record with a fault or a hoard spread over the world has them.
+  const holders = Array.from({ length: 80 }, (_, i) => `holder/test-${String(i).padStart(2, '0')}`);
+  const records = fixture().map((r) => (r.id === 'object/loose-bead' ? { ...r, rel: [...(r.rel ?? []), ...holders.map((id) => ['held_by', id])] } : r))
+    .concat(holders.map((id) => ({ id, kind: 'museum', label: id, src: [{ id: 'source/test-notes' }], prov: { by: 'test', v: 1 }, imp: 4 })));
+  await load(w.fake, records);
+  forgetRevision();
+  const mark = w.mark();
+  const a = await w.body('/provenance?id=object/loose-bead');
+  assert.deepEqual([PROVENANCE_LINKS, PROVENANCE_CHAIN], [50, 200]);
+  assert.equal(a.links.length, PROVENANCE_LINKS);
+  assert.deepEqual([a.counts.links, a.truncated], [PROVENANCE_LINKS, true]);
+  assert.deepEqual(w.sent(mark).at(-1).parameters, { id: 'object/loose-bead', limit: PROVENANCE_LINKS, chain: PROVENANCE_CHAIN });
+  // The database itself stops at the limits: both are in the statement, before the way upward is looked for.
+  assert.match(squeeze(S.PROVENANCE), /ORDER BY type\(r\), t\.id, r\.h LIMIT \$limit RETURN /);
+  assert.match(squeeze(S.PROVENANCE), /depth: length\(p\)\}\]\[\.\.\$chain\]/);
 });
 
 test('health reports the counts against the Free limits, the last sync and the last heartbeat', async () => {
