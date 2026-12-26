@@ -144,6 +144,48 @@ def where(vol: dict, page: int | None, many: bool) -> str:
     return ' '.join(parts) or 'the text'
 
 
+def figure_of(marker: dict, sources: dict, books: Books) -> tuple[str, str] | None:
+    """(the figure, its year) of a marker of a table, or None."""
+    source, at = sources.get('source/' + marker['slug']), citelib.TABLE_LOC.match(marker['loc'])
+    if not source or not source.get('table') or not at:
+        return None
+    value = books.of(source).figure(marker['slug'], at.group(1), at.group(2))
+    return None if value is None else (value, at.group(2))
+
+
+def page_of(marker: dict, sources: dict, books: Books, variants: dict) -> str | None:
+    """The text of the page that verifies a marker, or None: a marker that no page verifies vouches for no number."""
+    source = sources.get('source/' + marker['slug'])
+    if not source or source.get('table') or marker['slug'] == 'quran':
+        return None
+    entry, _ = verify_marker(marker, sources, books, variants)
+    if entry['status'] != 'verified':
+        return None
+    page = marker.get('page') or int((re.search(r'p\.(\d+)', entry.get('found', '')) or [0, 1])[1])
+    label = marker.get('volume') or (re.search(r'v\.(\S+)', entry.get('found', '')) or [None, None])[1]
+    vol = next((v for v in source['vols'] if v.get('f') and (label is None or v['v'] == label)), None)
+    row = vol and books.of(source).volume(vol['f'])
+    return books.of(source).pages(row[0], page, page).get(page) if row else None
+
+
+def loose_numbers(marker: dict, sources: dict, books: Books, variants: dict) -> list[str]:
+    """
+    The numbers of the sentence of a figure that no marker of the sentence answers for. A number is a cited figure, or the
+    year of one, or it stands on the page of another marker of the same sentence.
+    """
+    beside = marker.get('beside', [])
+    figures = [f for f in (figure_of(m, sources, books) for m in [marker, *beside]) if f]
+    years = {year for _, year in figures}
+    left = [n for n in citelib.numbers_of(citelib.strip_markup(marker.get('whole', marker['sentence'])))
+            if not (n[3] and n[0] in years) and not any(citelib.rounds_to(n, value) for value, _ in figures)]
+    for other in beside if left else []:
+        text = page_of(other, sources, books, variants)
+        if text:
+            said, page = citelib.numbers_of(text), citelib.Page(text)
+            left = [n for n in left if not any(citelib.rounds_to(n, s[1]) for s in said) and not (n[3] and page.has(n[0], variants))]
+    return [n[0] for n in left]
+
+
 def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> tuple[dict, str]:
     """The stored result of one marker and a line that says what happened."""
     sid = 'source/' + marker['slug']
@@ -166,13 +208,16 @@ def verify_marker(marker: dict, sources: dict, books: Books, variants: dict) -> 
         return done('source-missing', f'there is no record {sid} in data/source/')
     books = books.of(source)
     if source.get('table'):
-        at = re.match(r'^(\S+) (\d{4})$', marker['loc'])
+        at = citelib.TABLE_LOC.match(marker['loc'])
         if not at or 'page' in marker:
             return done('page-missing', f'a table is cited by the code of the series and the year: {{cite:{marker["slug"]} SP.POP.TOTL 2024}}')
         value = books.figure(marker['slug'], at.group(1), at.group(2))
         if value is None:
             return done('page-missing', f'the table has no figure for the series {at.group(1)} in {at.group(2)}')
         if citelib.says_figure(marker['sentence'], value, at.group(2)):
+            loose = loose_numbers(marker, sources, books, variants)
+            if loose:
+                return done('terms-missing', f'the figure of the table is {value}; no marker of the sentence answers for: {", ".join(loose)}', missing=loose, leaf=source['page'])
             return done('verified', f'the figure of the table is {value}', by='table', leaf=source['page'])
         return done('terms-missing', f'the figure of the table is {value}, and no number of the sentence is that figure', leaf=source['page'])
     vols = source['vols']

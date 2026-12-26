@@ -152,6 +152,15 @@ except PermissionError as e:
     print('refused')
 `);
   assert.deepEqual(got, ['yes', 'yes', 'yes', "['a.example', 'b.example']", 'refused', 'refused', 'refused']);
+  // The helper of the harvest has a second way out, `fetch`, and it asks as well.
+  assert.deepEqual(answers(`
+common._robots['a.example'] = (200, ROBOTS)
+for url in ['https://a.example/w/x', 'https://numismatics.org/x']:
+    try:
+        common.fetch(url, common.RateLimiter(1000))
+    except PermissionError as e:
+        print('refused')
+`, GUARDS[1]), ['refused', 'refused']);
 });
 
 for (const [dir, module] of GUARDS) test(`the command --may-fetch of ${dir}/${module}.py prints yes or no and exits 0 or 1`, () => {

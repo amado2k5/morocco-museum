@@ -42,6 +42,8 @@ def docs_index_path() -> Path:
 MARKER = re.compile(r'\{cite:([^{}\n]*)\}')
 SLUG = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
 VOLUME = re.compile(r'^v\.([0-9A-Za-z][0-9A-Za-z-]{0,23})$')
+# A figure of a table: the code of the series and the year.
+TABLE_LOC = re.compile(r'^(\S+) (\d{4})$')
 PAGE = re.compile(r'^p\.([1-9][0-9]{0,4})$')
 LINE_START = re.compile(r'^ *(?:[-*+] +|[0-9]{1,3}[.)] +|#{1,6} +|> ?|\|)')
 ABBREVIATIONS = {'ca', 'cf', 'st', 'dr', 'mr', 'mrs', 'ms', 'prof', 'vol', 'vols', 'no', 'nos', 'pp', 'fig', 'figs',
@@ -181,7 +183,12 @@ def sentence_before(before: str) -> str:
     lines[first] = LINE_START.sub('', lines[first], count=1)
     text = MARKER.sub(' ', ' '.join(lines[first:]))
     text = re.sub(r' ([.,;:!?])', r'\1', re.sub(' +', ' ', text)).strip(' ')
-    start = 0
+    return text[([0] + sentence_starts(text))[-1]:].strip(' ')
+
+
+def sentence_starts(text: str) -> list[int]:
+    """Where each sentence after the first begins."""
+    starts = []
     for i, ch in enumerate(text):
         if ch not in '.!?\u2026':
             continue
@@ -204,8 +211,22 @@ def sentence_before(before: str) -> str:
                 continue
         if not _has_word(text[j + 1:]):
             continue
-        start = j + 1
-    return text[start:].strip(' ')
+        starts.append(j + 1)
+    return starts
+
+
+def whole_sentence(before: str, after: str) -> str:
+    """The sentence of a marker with what follows the marker: to its end, or to the next item of a list or a table."""
+    begun = sentence_before(before)
+    lines = after.split('\n')
+    rest = [lines[0]]
+    for line in lines[1:]:
+        if LINE_START.match(line):
+            break
+        rest.append(line)
+    text = MARKER.sub(' ', begun + ' ' + ' '.join(rest))
+    text = re.sub(r' ([.,;:!?])', r'\1', re.sub(' +', ' ', text)).strip(' ')
+    return text[:(sentence_starts(text) + [len(text)])[0]].strip(' ')
 
 
 def find_markers(source: str) -> list[dict]:
@@ -227,6 +248,7 @@ def find_markers(source: str) -> list[dict]:
         blocks.append((block_start, len(text)))
     for start, end in blocks:
         block = text[start:end]
+        here = []
         for m in MARKER.finditer(block):
             marker = {'raw': m.group(0), 'line': text.count('\n', 0, start + m.start()) + 1}
             marker.update(parse_marker(m.group(1)))
@@ -234,7 +256,13 @@ def find_markers(source: str) -> list[dict]:
             marker['hash'] = sentence_hash(marker['sentence'])
             if 'error' not in marker and not _has_word(marker['sentence']):
                 marker['error'] = 'the marker follows no sentence'
+            here.append((whole_sentence(block[:m.start()], block[m.end():]), marker))
             out.append(marker)
+        # A figure of a table answers for its whole sentence, so it knows the sentence and the markers that share it.
+        for whole, marker in here:
+            if TABLE_LOC.match(marker.get('loc') or ''):
+                marker['whole'] = whole
+                marker['beside'] = [other for text_, other in here if other is not marker and text_ == whole and 'error' not in other]
     return out
 
 
@@ -517,8 +545,40 @@ def open_index(path: Path | None = None) -> sqlite3.Connection:
     return sqlite3.connect(f'file:{path}?mode=ro', uri=True)
 
 
-NUMBER = re.compile(r'(?<![\w.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s+(thousand|million|billion)\b)?')
+NUMBER = re.compile(r'(?<![\w.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:[\s-]+(thousand|million|billion)\b)?', re.I)
 SCALES = {'thousand': 10 ** 3, 'million': 10 ** 6, 'billion': 10 ** 9}
+_ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+SPELLED = {**{w: n for n, w in enumerate(_ONES)}, **{w: 10 * n for n, w in enumerate('twenty thirty forty fifty sixty seventy eighty ninety'.split(), 2)}, 'a': 1, 'half': Decimal('0.5')}
+_WORD = '(?:' + '|'.join(sorted(SPELLED, key=len, reverse=True)) + '|hundred|and)'
+IN_WORDS = re.compile(rf'(?<![\w-])({_WORD}(?:[\s-]+{_WORD})*)[\s-]+(thousand|million|billion|per\s?cent)\b', re.I)
+
+
+def numbers_of(text: str) -> list[tuple[str, Decimal, Decimal, bool]]:
+    """
+    The numbers of a text: (the words, the value, half of the last digit that is printed, whether it can be a year). A
+    number in letters counts before thousand, million, billion and percent: "forty-five million" is a figure like 45 million.
+    """
+    out = []
+    for m in NUMBER.finditer(text):
+        number, scale = m.group(1).replace(',', ''), SCALES.get((m.group(2) or '').lower(), 1)
+        half = Decimal(5).scaleb(-len(number.partition('.')[2]) - 1) * scale
+        out.append((m.group(0), Decimal(number) * scale, half, not m.group(2)))
+    for m in IN_WORDS.finditer(text):
+        parts = [w for w in re.split(r'[\s-]+', m.group(1).lower()) if w != 'and']
+        scale = SCALES.get(m.group(2).lower(), 1)
+        n = Decimal(0)
+        for w in parts:
+            n = max(n, Decimal(1)) * 100 if w == 'hundred' else n + SPELLED[w]
+        if parts[:2] == ['half', 'a']:
+            n = Decimal('0.5')
+        if parts:
+            out.append((m.group(0), n * scale, Decimal('0.5') * (scale if n >= 1 else scale // 10), False))
+    return out
+
+
+def rounds_to(number: tuple[str, Decimal, Decimal, bool], value: str | Decimal) -> bool:
+    """True when the number is the value, rounded to the last digit that the number prints ("38.4 million" for 38430770)."""
+    return abs(number[1] - Decimal(value)) <= number[2]
 
 
 def says_figure(sentence: str, value: str, year: str) -> bool:
@@ -526,14 +586,7 @@ def says_figure(sentence: str, value: str, year: str) -> bool:
     True when the sentence gives the figure of a table: one of its numbers is the value, rounded to the last digit that
     the sentence prints ("38.4 million" for 38430770). The year of the figure is no such number.
     """
-    for m in NUMBER.finditer(strip_markup(sentence)):
-        number, scale = m.group(1).replace(',', ''), SCALES.get(m.group(2) or '', 1)
-        if number == year and not m.group(2):
-            continue
-        half = Decimal(5).scaleb(-len(number.partition('.')[2]) - 1) * scale
-        if abs(Decimal(number) * scale - Decimal(value)) <= half:
-            return True
-    return False
+    return any(rounds_to(n, value) for n in numbers_of(strip_markup(sentence)) if not (n[3] and n[0] == year))
 
 
 def folder_forms(folder: str) -> list[str]:

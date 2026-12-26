@@ -143,7 +143,8 @@ class LiveLines(unittest.TestCase):
             self.assertEqual([t['p'].removeprefix('books-public-domain/') for t in taken],
                              ['aco/test_aco000001/test_aco000001_hi.pdf', 'aco/test_aco000001/test_aco000001_marcxml.xml',
                               f'archive-org/{IDENT}/_meta.json', f'archive-org/{IDENT}/{IDENT}.pdf'])
-            self.assertEqual(taken[0], {'p': taken[0]['p'], 'h': 'ab' * 8, 't': '2026-12-26T10:00:00Z'})
+            self.assertEqual(taken[0], {
+                'p': taken[0]['p'], 'h': 'ab' * 8, 'l': 'Public domain (ask (e-mail)) | Contact <a href="mailto:(e-mail)">(e-mail)</a> for reuse', 'c': '', 's': '', 't': '2026-12-26T10:00:00Z'})
 
     def test_a_file_whose_line_is_withdrawn_or_missing_is_not_opened(self):
         with tempfile.TemporaryDirectory() as tmp:

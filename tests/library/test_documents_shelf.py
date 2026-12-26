@@ -252,6 +252,34 @@ class Shelf(unittest.TestCase):
                     ('In 2024 there were many people. {cite:a-table SP.POP.TOTL 2024}', 'terms-missing'),
                     ('In 2023 there were 38,081,173 people. {cite:a-table SP.POP.TOTL 2023}', 'page-missing')):
                 self.assertEqual(self.check(prose)['status'], status, prose)
+            # Every number of the sentence has a marker that answers for it, before the marker and after it.
+            pop, life = '{cite:a-table SP.POP.TOTL 2024}', '{cite:a-table SP.DYN.LE00.IN 2023}'
+            report = '{cite:a-report p.2 "lighthouses|breakwater"}'
+            for prose, loose in (
+                    (f'In 2024 there were 45 million people, and 38.1 million. {pop}', ['45 million']),
+                    (f'In 2024 there were 38.1 million people {pop}, and 45 million a year later.', ['45 million']),
+                    (f'In 2024 there were forty-five million people, and 38.1 million. {pop}', ['forty-five million']),
+                    (f'In 2024 there were 38.1 million people, a rise of 12%. {pop}', ['12']),
+                    (f'In 2024 there were 38.1 million people, ninety percent of them in towns. {pop}', ['ninety percent']),
+                    (f'In 2014 there were fewer than the 38.1 million of 2024. {pop}', ['2014']),
+                    # Another marker answers only for what its own page or its own series says.
+                    (f'In 2024 there were 38.1 million people {pop}, and 77 lighthouses. {report}', ['77']),
+                    (f'In 2024 there were 38.1 million people {pop}, who lived 80.1 years in 2023. {life}', ['80.1']),
+                    # The words of a marker that fails prove nothing.
+                    (f'In 2024 there were 38.1 million people {pop}, and 45 more. {{cite:a-report p.1 "lighthouses|breakwater"}}', ['45'])):
+                entry = self.check(prose)
+                self.assertEqual((entry['status'], entry.get('missing')), ('terms-missing', loose), prose)
+            for prose in (f'In 2024 there were 38.1 million people {pop}, who lived 75.3 years in 2023. {life}',
+                          f'In 2024 there were thirty-eight million people. {pop}',
+                          f'There were 45 million visitors. In 2024 there were 38.1 million people. {pop} There were 12 towns.'):
+                self.assertEqual(self.check(prose)['status'], 'verified', prose)
+
+    def test_a_number_of_another_marker_is_looked_for_on_its_page(self):
+        marker = {'slug': 'a-table', 'loc': 'SP.POP.TOTL 2024', 'sentence': 'x', 'whole': 'On 8 September 2023, 2,946 people of 38.1 million died, 7 percent.', 'beside': [{'slug': 'other', 'loc': 'p.1', 'sentence': 'x'}]}
+        with mock.patch.object(verify, 'figure_of', lambda m, *_: ('38081173', '2024') if m['slug'] == 'a-table' else None):
+            for text, loose in (('8 September 2023: 2,946 dead', ['7']), ('8 September 2023: 2,946 dead, 7 percent', []), (None, ['8', '2023', '2,946', '7'])):
+                with mock.patch.object(verify, 'page_of', lambda *_, text=text: text):
+                    self.assertEqual(verify.loose_numbers(marker, {}, None, {}), loose)
 
     def test_words_that_forbid_copying_stand_against_an_open_class(self):
         hcp = "allow reuse of the indicators under CC BY 4.0, but forbid other reproduction without prior written permission"

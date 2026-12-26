@@ -4,8 +4,9 @@
 Each file is pinned to one commit of the Google Fonts repository and to one SHA-256. A file that is present with
 the right hash is not fetched again. A file with a wrong hash is deleted and the run fails.
 
-Run:    uv run python tools/fonts/fetch-text.py
-Repin:  uv run python tools/fonts/fetch-text.py --print-hashes   (change COMMIT first, then copy the hashes)
+Look:   python3 -I tools/fonts/fetch-text.py                           says which files are missing; asks nobody
+Run:    python3 -I tools/fonts/fetch-text.py --fetch                   fetches them
+Repin:  python3 -I tools/fonts/fetch-text.py --fetch --print-hashes    (change COMMIT first, then copy the hashes)
 
 All five families are under the SIL Open Font License 1.1 (the OFL.txt of each is fetched with it):
 - Source Serif 4, by Frank Grießhammer for Adobe: reading text and headings.
@@ -17,6 +18,7 @@ All five families are under the SIL Open Font License 1.1 (the OFL.txt of each i
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import sys
 import time
@@ -54,7 +56,17 @@ def sha256(path: Path) -> str:
 
 
 def main() -> int:
-    print_hashes = "--print-hashes" in sys.argv
+    ap = argparse.ArgumentParser(description="The text typefaces: says which files are missing, and fetches them only with --fetch.")
+    ap.add_argument("--fetch", action="store_true", help="ask the network for the files that are missing or have another hash")
+    ap.add_argument("--print-hashes", action="store_true", help="with --fetch: fetch every file and print its hash, to pin another commit")
+    args = ap.parse_args()
+    if args.print_hashes and not args.fetch:
+        ap.error("--print-hashes fetches every file: add --fetch")
+    print_hashes = args.print_hashes
+    if not args.fetch:
+        missing = [name for name, _, want in FILES if not (DEST / name).exists() or sha256(DEST / name) != want]
+        print(f"{len(FILES) - len(missing)} of {len(FILES)} files are there" + (f"; to fetch with --fetch: {', '.join(missing)}" if missing else ""))
+        return 0
     DEST.mkdir(parents=True, exist_ok=True)
     failed = False
     for name, path, want in FILES:
