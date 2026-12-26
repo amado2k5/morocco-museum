@@ -168,6 +168,10 @@ test('a date that the museum marks as approximate or doubts is never stored as a
   assert.deepEqual(readSpan('Late Period, Dynasty 26–31 (?) (664–332 BCE)', -664, -332, 'numbers').span, { start: { y: -664, p: 'circa' }, end: { y: -332, p: 'circa' } });
   assert.deepEqual(readSpan('Late Period, Dynasty 26 or later (664–525 BCE)', -664, -525, 'numbers').span, { start: { y: -664, p: 'circa' }, end: { y: -525, p: 'circa' } });
   assert.deepEqual(readSpan('c. 1985–1773 BCE', -1985, -1773, 'numbers').span, { start: { y: -1985, p: 'circa' }, end: { y: -1773, p: 'circa' } });
+  // Numbers that say more than the words of a century stand, and "1850s-80s" is read whole.
+  assert.deepEqual(readSpan('early 19th century', 1800, 1825, 'numbers').span, { start: { y: 1800, p: 'circa' }, end: { y: 1825, p: 'circa' } });
+  assert.deepEqual(readSpan('1850s–80s').span, { start: { y: 1850, p: 'decade' }, end: { y: 1889, p: 'decade' } });
+  assert.deepEqual(readSpan('1850s–1880s').span, { start: { y: 1850, p: 'decade' }, end: { y: 1889, p: 'decade' } });
   // The text is garbled, the numbers are used, and the "ca." of the text still counts.
   assert.deepEqual(readSpan('ca. 853c664 BCE', -872, -664).span, { start: { y: -872, p: 'circa' }, end: { y: -664, p: 'circa' } });
   // "or later": only the start, with the word of the source.

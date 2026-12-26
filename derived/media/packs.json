@@ -1,0 +1,41 @@
+{
+ "v": 1,
+ "packs": [
+  {
+   "name": "pack-0001.tar",
+   "sha256": "a6784872a3cea88723844f0d2489ff7122a0c289e036711cbf8a42830306b13f",
+   "bytes": 21482496,
+   "files": 216
+  },
+  {
+   "name": "pack-0002.tar",
+   "sha256": "c17b16182a79f615a4887d32dbb9601082f32916182c9cde5cfec1fec94e12a8",
+   "bytes": 8929280,
+   "files": 51
+  },
+  {
+   "name": "pack-0003.tar",
+   "sha256": "f39522e0f66359ccde34b9f93a4b9f767d11a60bd80fe2e11ee47a1aea304164",
+   "bytes": 172544,
+   "files": 8
+  },
+  {
+   "name": "share-0001.tar",
+   "sha256": "e866a1d69d2a4e8e6645eddf8d5dbcf78c9e64a9692c92fbdea8deb4317ecf3d",
+   "bytes": 4671488,
+   "files": 89
+  },
+  {
+   "name": "share-0002.tar",
+   "sha256": "fd9190d49841899b31ab1a0a8026a8b9faa97af6ead631042cb4a7ab441604d4",
+   "bytes": 1618432,
+   "files": 17
+  },
+  {
+   "name": "share-0003.tar",
+   "sha256": "6b9e07b3a9a1b19015735dfcfd8ff0f04041cb42cdbb55a3446f0cf37ef91321",
+   "bytes": 130560,
+   "files": 4
+  }
+ ]
+}

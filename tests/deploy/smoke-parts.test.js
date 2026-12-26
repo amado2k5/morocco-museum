@@ -34,7 +34,9 @@ const MEDIA = {
 };
 const PACK_OF = (k) => (k.startsWith('met/') ? 'pack-0001.tar' : k.startsWith('cards/') ? 'share-0001.tar' : 'av-0001.tar');
 // PAGE-FAMILY: the pack families of this museum's media, as tools/media/pack.ts names them in derived/media/packs.json.
-const FAMILIES = ['av', 'pack', 'share'];
+const FAMILIES = ['pack', 'share'];
+/** The invented museum of these tests holds every kind of media, so that the code for each kind is proved. */
+const ALL_KINDS = ['model', 'film', 'sound'];
 /** The word of the smoke test as the texts file it, and the file that holds it. */
 const WORD = stem(TEXTS_WORD.toLowerCase());
 const WORD_FILE = wordUrl(WORD).slice(1);
@@ -105,7 +107,7 @@ async function museum(t, { without = [], graph = null, build = wholeSite() } = {
   const summary = join(fx.root, 'summary.md');
   const run = async (options = []) => {
     const out = [];
-    const code = await smokeMain(['--origin', site.origin, '--dist', fx.dist, '--media-index', index, '--tiles', tiles, '--parts', PARTS.join(','), ...options], { env: { GITHUB_STEP_SUMMARY: summary }, log: (line) => out.push(line) });
+    const code = await smokeMain(['--origin', site.origin, '--dist', fx.dist, '--media-index', index, '--tiles', tiles, '--parts', PARTS.join(','), ...options], { env: { GITHUB_STEP_SUMMARY: summary }, log: (line) => out.push(line), mediaKinds: ALL_KINDS });
     return { code, text: out.join('\n'), failures: out.filter((line) => line.startsWith('FAIL')), warnings: out.filter((line) => line.startsWith('::warning::')), summary: existsSync(summary) ? await readFile(summary, 'utf8') : '' };
   };
   return { ...fx, index, tilesList: tiles, origin: site.origin, run };
@@ -302,7 +304,8 @@ test('the fixed question names a chapter of the schema, and the atlas is asked f
   assert.ok(chapters.includes(GRAPH_RECORD), `${GRAPH_RECORD} is not a chapter of schema/periods.json`);
   assert.equal(GRAPH_QUESTION, `/api/graph/neighbours?id=${GRAPH_RECORD}&limit=5`);
   assert.equal(ATLAS_PAGE, '/land/atlas/');
-  assert.deepEqual([...MEDIA_KINDS], ['model', 'film', 'sound']);
+  // The museum holds pictures only (decision D71).
+  assert.deepEqual([...MEDIA_KINDS], []);
   // The record of the fixed question is a record of the museum.
   assert.ok([...allRecords([GRAPH_RECORD.slice(0, GRAPH_RECORD.indexOf('/'))])].some((r) => r.id === GRAPH_RECORD), `${GRAPH_RECORD} is not in data/`);
 });
@@ -340,8 +343,11 @@ test('an index that lacks a kind of media is found', async () => {
   try {
     await writeFile(join(dir, 'files-00.jsonl'), `${JSON.stringify({ k: 'met/1-960.avif', h: 'a'.repeat(64), n: 1, p: 'pack-0001.tar' })}\n`);
     const few = await mediaParts(dir);
-    const { checks } = await partChecks({ parts: ['media'], get: async () => new Response('x', { headers: { 'content-type': 'image/avif' } }), media: few });
+    const { checks } = await partChecks({ parts: ['media'], get: async () => new Response('x', { headers: { 'content-type': 'image/avif' } }), media: few, kinds: ALL_KINDS });
     assert.deepEqual(checks.filter((c) => !c.ok && c.name.startsWith('media:')).map((c) => c.name), ['media: the index lists a 3D model', 'media: the index lists a film', 'media: the index lists a sound']);
+    // A museum of pictures only does not ask for them.
+    const usual = await partChecks({ parts: ['media'], get: async () => new Response('x', { headers: { 'content-type': 'image/avif' } }), media: few });
+    assert.deepEqual(usual.checks.filter((c) => !c.ok && c.name.startsWith('media:')), []);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

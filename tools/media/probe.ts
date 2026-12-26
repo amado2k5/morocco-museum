@@ -2,6 +2,7 @@
 // A picture that is in the index already is not read again (the harvest writes a file once).
 //
 //   node tools/media/probe.ts [source …]        (the sources are the names of SOURCES in tools/media/lib/originals.ts)
+//   node tools/media/probe.ts --only <base>     one picture, by its base (`commons/59703169`), without the rest of its source
 import { appendFileSync, mkdirSync, statSync } from 'node:fs';
 import sharp from 'sharp';
 import { rawFile } from '../ingest/lib/manifest.ts';
@@ -11,11 +12,16 @@ import { loadProbe, MEDIA_WORK, PROBE_FILE, type Probe } from './lib/probe.ts';
 // Four lanes inside this one process. Each reads the header of a picture only, so the memory in use stays small.
 const WORKERS = 4;
 sharp.cache(false);
-const wanted = process.argv.slice(2);
+const args = process.argv.slice(2);
+const at = args.indexOf('--only');
+const only = at < 0 ? undefined : new Set((args[at + 1] ?? '').split(',').filter(Boolean));
+if (only && !only.size) throw new Error('--only takes the bases of pictures, with commas between them');
+if (only) args.splice(at, 2);
+const wanted = only && !args.length ? [...new Set([...only].map((b) => b.slice(0, b.indexOf('/'))))] : args;
 for (const w of wanted) if (!(SOURCES as readonly string[]).includes(w)) throw new Error(`Unknown source ${w}`);
 mkdirSync(MEDIA_WORK, { recursive: true });
 const known = loadProbe();
-const todo = [...originals(wanted.length ? wanted : SOURCES)].filter((o) => !known.has(o.base));
+const todo = [...originals(wanted.length ? wanted : SOURCES)].filter((o) => !known.has(o.base) && (!only || only.has(o.base)));
 console.log(`in the index ${known.size}, to read ${todo.length}`);
 let done = 0;
 let bad = 0;

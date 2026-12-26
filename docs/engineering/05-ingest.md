@@ -114,7 +114,7 @@ folder, and the tests `leftout` and `calendar` then compare every label.
 
 ## 6. The tools of the thin slice, and the order to run them
 
-Each tool reads the work folder and writes shards under `data/`. Only steps 1, 3a, 4a and 7
+Each tool reads the work folder and writes shards under `data/`. Only steps 1, 3a, 4a, 6a, 6b and 9
 need the harvest drive. Only the fetch of step 3b needs the network. A second run writes the same bytes.
 
 | Order | Command | Reads | Writes |
@@ -128,6 +128,8 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 4b | `node tools/ingest/islam-museum.ts` | that copy, the records that the other steps wrote, `$MUSEUM_WORK/im/joins/`, the compact file | `data/<class>/im-NN.jsonl`, `$MUSEUM_WORK/im/report.json` |
 | 5 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
 | 6 | step 4b, then step 5, once more, on a first build | the same | the record that another tool made of a thing of islam.museum leaves `data/` |
+| 6a | `node tools/ingest/objects/run.ts` (one holder: `… run.ts met`; `node tools/ingest/objects/met.ts --list` prints each kept object with its rule) | `met-open-access/` of the harvest and its lines in the manifest, the place records, `schema/ties.json`, `holders.json`, `media-review/met.json` | `data/object/met-NN.jsonl`, `data/media/met-NN.jsonl` |
+| 6b | `node tools/ingest/commons-media.ts`, then step 5 again | the pictures of Wikimedia Commons that a list names | `data/media/commons-NN.jsonl` |
 | 7 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
 | 8 | `node tools/ingest/documents.ts` (after `tools/library/documents.py`) | `schema/documents.json` | `data/source/documents-00.jsonl` |
 | 9 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
@@ -197,6 +199,60 @@ rules; three monuments with a founder and no date had no chapter. Known to be mi
 the Banu Marin (their office names no jurisdiction in the source), the Marinid Tombs (no date and no founder in the
 source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub" has two rules, 1358 and 1362 to
 1366: Set 5 compares every list of rulers with a printed list before it is shown as complete.
+
+**What `objects/met.ts` does (rule set 1, D71).** The Metropolitan Museum of Art, Open Access, CC0. The code of the tie
+is `lib/ties.ts` and its words are in `schema/ties.json`; the tests are `tests/object-ties.test.ts` and
+`tests/objects-met.test.ts`.
+
+- An object is kept by the first rule that holds: (a) a field of its place names Morocco, Western Sahara, a land or a
+  place of the museum; (b) its culture, dynasty, period or reign names a listed state; (c) its maker is a person of the
+  museum; (d) it is a picture and its title names one of these; (e) the Met names no place at all and gives the culture
+  as "Moroccan", and that word is the whole field. The page prints the tie in words.
+- The line of a tie is the statement of the Met in its own words, with its doubt; the museum adds no certainty. "Attributed
+  to Fez, Morocco"; "Attributed to Morocco, probably Fez"; "The Met gives its place as from the Mosque of Mulai Idris, Fez,
+  Morocco"; "The Met gives its country as Morocco and its culture as Algerian, Kabyle" where the two disagree or the culture
+  is doubted. "Algeria or Morocco" stands in full and makes no edge.
+- The begin and end years of the Met decide, and its words are the date that the page prints: "early 19th century" is 1800
+  to 1825. Where the years are those of the whole centuries that the words name (1800 to 1899), the date is
+  stored as 1801–1900, the convention of the museum for a whole century. An open bound ("by 1673") is read from the words, because the numbers of the Met make it an exact year.
+- Each person and house of a record keeps the role that the Met gives (the table `ROLE` in `met.ts`): "printed by",
+  "published by". Only an artist or a maker follows "by" and stands in the fact `maker`. An unknown role keeps its word.
+- The label is the title as the Met gives it, with its square brackets (the sign for a title that the Met supplied). A title
+  with a word of the list `never` of `schema/voice.json` stands in curly quotation marks; the address has the bare words.
+  The check `voice` reads the labels.
+- The line of tie (d) is "Its title names Tangier": the title says no more than that. The place is printed as the Met gives
+  it; where the Met has no word before it, the tool adds none.
+- The page says whose title it prints (`x.titled`), and why a picture is held back (`x.held_back`, from the review).
+- The line of tie (e) is "The Metropolitan Museum of Art gives its culture as Moroccan". The fact `culture` holds the word
+  with its source. No place is named, so there is no `made_in` edge and none of the fourteen lands; the object stands in
+  the lists of the collection, of its holder and of its chapter, like every object whose place is "Morocco" and no more.
+  A culture with a doubt or a second name ("possibly Moroccan", "Spanish or Moroccan (?)") is no tie.
+- "Fez" and "Morocco" count only with a capital: a fez is a hat and morocco is a leather. "Oriental" never counts.
+- In a title, the name of a commune or a quarter alone is no tie: "Berger" is a quarter, a word and a surname. A city, a
+  town or an ancient city is enough.
+- An edge to a place is written only when the source says what the place is to the object: `made_in` ("Made in",
+  "Attributed to"), `found_at` ("Found", "Excavated"), `depicts` (a title). For "From", or a town with no word before it, the edge is `related_to`. The doubt of the source is the certainty.
+- The label is the title; a title that only names the thing gets the date ("Band, 18th century"). The number of the
+  holder is never in the address. The line under the name is built from the fields.
+- A kind that `schema/kinds.json` does not have is `artefact`, and the tool counts it.
+- A joined place prints the label of the museum ("Salé"). "Chechaouen" (450569, 450570) and "Mogador" (337389) join no place:
+  no name of the place records has that spelling.
+- `out` in `schema/ties.json` holds single objects whose tie is wrong or doubted, with the reason. One without a Wikidata id
+  stands in `schema/gaps.json` by the number of its holder (`met:141587`).
+
+**Read after the first run (26 December 2026).** 625 records read, 130 kept: 81 by (a), none by (b) or (c), 41 by (d), 8 by
+(e). 493 have no tie and 2 are in the list `out`. All 130 were read. Put right after the read: "by Probably by A. Chauffy" (the
+words of the Met for the part of a maker now stay); with the places of the census the first run took "Le Berger" and
+"Lulu Berger" for a quarter of a town (the rule on small places). The five objects of no kind are spurs, stirrups and a
+bridle band.
+
+**Repaired after a fresh reader compared all records with the stored files (26 December 2026).** 128 kept: 81 by (a), 41 by
+(d), 6 by (e); 493 have no tie and 4 are in the list `out`. The faults: "early" and "late" lost, "1850s–80s" read as ten years,
+"From" read as a findspot, printers and publishers called makers, a country printed as sure where the culture spoke against it.
+
+**A monument by name.** `schema/listed-monuments.json` lets `wikidata.ts` take a monument that its rules do not reach.
+The first is Jebel Irhoud: the source gives it no province and no date, so its chapter comes from the file page of its
+picture.
 
 ## 7. The places: the census list is the spine (rule set 2, Set 4)
 
