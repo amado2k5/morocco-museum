@@ -135,6 +135,16 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: node tools/deploy/publish-tiles.mjs --environment production --require-complete
 
+      # A picture that was taken off the pages stays in the bucket, and its old address still answers. This step names such
+      # files in the run summary; a person deletes them. It reads and changes nothing.
+      - name: List the media that no page names any more
+        continue-on-error: ${{ inputs.plan_only }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: node tools/deploy/hidden-media.mjs --environment production --dist dist --min-pages 4000
+
       # Both Workers are bundled here, before anything is published: a mistake in one of them stops the run while the host
       # still shows the old version. A dry run holds no secret and asks Cloudflare nothing.
       - name: Bundle both Workers without a deploy

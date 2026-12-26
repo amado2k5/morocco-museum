@@ -357,6 +357,10 @@ checked against its own SHA-256, and saves the media manifest.
 - `--plan-only` prints the plan and changes nothing.
 - `--require-complete` writes nothing and fails when a file of the index that may be uploaded is not in the bucket. The deploy workflows
   use it, so that no page goes live before its pictures.
+- **What no page names any more.** [`hidden-media.mjs`](../../tools/deploy/hidden-media.mjs) compares the media manifest of
+  the bucket with every text file of the build, and names the files that nothing names, with their addresses. The three deploy
+  workflows run it and print the list in the run summary. It deletes nothing: a person deletes the objects in the Cloudflare dashboard
+  and purges the addresses.
 - **The release must be public.** The tool's message for a 404 says that GitHub gives no file of a draft release.
 
 ### 6d. The tile archives
@@ -516,7 +520,7 @@ missing file, so a green plan does not prove that a real run will pass: read its
 5. the media check (`publish-media.mjs --require-complete`) and the tile check
    (`publish-tiles.mjs --require-complete`). The media check also fails while the bucket holds a file that the records
    withhold; it deletes nothing. Neither is ever skipped: no step of a deploy depends on whether a file
-   exists;
+   exists. Then `hidden-media.mjs` names the media that no page names any more (section 6c).
    Then both Workers are bundled with `wrangler deploy --dry-run`, without a secret, so that a mistake in one of them
    stops the run before the first file is published;
 6. the publisher. **A plan-only run ends here**: every later step has `if: ${{ !inputs.plan_only }}`, and no step up
