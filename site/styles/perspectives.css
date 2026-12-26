@@ -17,10 +17,19 @@
 .view-src .k { margin: 0; }
 .view-src ol { margin: 0; padding-inline-start: 1.8em; font: 400 var(--t--1)/1.5 var(--sans); }
 .view-src li { max-width: none; overflow-wrap: anywhere; }
+/* Each source is a target of its own for a finger: 24 px high or more (WCAG 2.2, 2.5.8). */
+.view-src li a { display: inline-block; padding-block: .25rem; }
 .persp .views-note { margin: 0; font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); max-width: var(--measure); }
-/* On a slide the text of the card follows the size of the slide, and never goes under 13 px. */
-.slide .card-order, .slide .view-by, .slide .view-terms, .slide .view-src ol, .slide .view-src .k, .slide .view-terms .k { font-size: max(.62em, .8125rem); }
-.slide .view-terms .k, .slide .view-src ol .k { font-size: 1em; }
-.slide .card-record { margin: 0; font-size: max(.82em, .8rem); }
-.slide .view p, .slide .card-record p { max-width: none; }
+/* In the show a card is a run of slides (cardSlides() of site/templates/perspectives.ts). Its text follows the size of the
+   slide, and never goes under 13 px. */
+.slide .card-order, .slide .view-by, .slide .view-terms, .slide .view-terms .k { font-size: max(.72em, .8125rem); }
+.slide .view-terms .k { font-size: 1em; }
+.slide .card-holders { margin: 0 0 1em; padding: 0; list-style: none; font-size: 1.15em; }
+.slide .card-holders li { margin: 0 0 .35em; padding-inline-start: .7em; border-inline-start: 2px solid var(--heading); }
+.slide .card-follow { margin: 0 0 .6em; }
+.card-views h2, .card-record-slide h2 { max-width: none; font-size: 1.35em; }
+.card-views .views { margin: 0; font-size: max(.74em, .8125rem); }
+.card-views .view p { max-width: none; }
+.card-views .view > :last-child { margin-bottom: 0; }
+.card-record-slide .card-says p { max-width: 44em; }
 @media print { .persp .view, .card-record { break-inside: avoid; } }

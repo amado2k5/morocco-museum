@@ -6,8 +6,9 @@ card), frame 4 (the care notice) and section 6 (the word lists). This document s
 
 ## Status
 
-**In the repository now**: the reader of the data, the part of the record page, the kind of story, the three checks and
-their tests. **Not yet**: no card is written, no record has the flag `contested` or `care`, and no tool of the ingest
+**In the repository now**: the reader of the data, the part of the record page, the kind of story with its show, the
+three checks and their tests, and one story with two cards (`content/en/story/western-sahara-perspectives.md`). **Not
+yet**: no record page has a card, no record has the flag `contested` or `care`, and no tool of the ingest
 sets one of these two flags.
 
 ## 1. The files
@@ -18,6 +19,7 @@ sets one of these two flags.
 | `content/en/<class>/<slug>.views.cites.json` | What the citation checker found, written by `tools/cite/verify.py` |
 | `site/lib/views.ts` | The types, the reader `cardsOf(id)` and the rules of the data `viewsFaults()` |
 | `site/templates/perspectives.ts` | The card, for the record page, the story and the show |
+| `site/lib/card-slides.ts` | The rules that cut a card into slides of the show, with their three numbers |
 | `site/styles/perspectives.css` | Its styles. Only a page with a card links the file |
 | `site/lib/care.ts` | The care notice and the rules of its flag |
 | `schema/voice.json` | The two word lists |
@@ -38,7 +40,8 @@ The part "Perspectives" stands after the account. The order in the HTML is the o
 
 The line about the model stands before the cards, because frame 2 says that nothing follows a card. The numbers of the
 citations are the numbers of the list of sources of the page. The columns have equal width; a view without room goes
-under the others, and a phone has one column. The card uses the present tokens and adds no colour.
+under the others, and a phone has one column. Each link of the list of sources under a view is 24 px high or more, so a
+finger can hit it (WCAG 2.2, 2.5.8). The card uses the present tokens and adds no colour.
 
 Each view is a passage of its own in the text search, with the holder in its heading.
 
@@ -49,8 +52,30 @@ refuses a file of cards there.
 
 The story is two files: `content/en/story/<slug>.md`, with the front part and an opening, and
 `content/en/story/<slug>.views.json`. It has no `##` parts: its body is its cards. The page shows the opening, the list
-of questions and the cards. In the show each card is one slide. When a card is taller than the screen, the script of the
-show divides it as it divides every tall slide.
+of questions and the cards.
+
+In the show a card is a run of slides, in this order:
+
+1. **The question** as the heading, the names of the holders in the order of the card, and what follows. This slide has
+   the id `p-<id>`, so the links to a card lead to it.
+2. **The positions.** Two positions stand side by side on one slide when the longest has at most 200 words. If not, or
+   when there are more than two, each has a slide of its own with the line "Position 1 of 2". All are treated the same.
+3. **The record**, on as many slides as it needs. A cut stands only at the end of a sentence that has its citation, and
+   a slide has at most 150 words. The heading of a later slide says "(continued, 2 of 4)". The last slide of the card
+   has the fixed last line.
+
+A slide of a card has no list of sources. The numbers of the notes lead to the slides "Sources" at the end of the show:
+ten sources on each, and the last one also has the address of the story and the lines about who wrote it.
+
+The rules read words, so the build needs no browser. The numbers were measured on 26 December 2026 with the text made
+longer until it no longer fitted, at the four sizes of the browser check for a show (1920 × 1080, 1280 × 720, 1366 × 768,
+1024 × 768). The smallest result was at 1280 × 720: two positions of 225 words each at 15 px, and 150 words of a record
+at 29 px without smaller type. At 1024 × 768 positions of 245 words still fitted, at 13.6 px. The longest passage of the present
+record without a citation inside has 150 words. A longer one stops the build: the writer cites nearer to the statement.
+
+`slideCount()` gives the number of the slides that are built. On a screen where a slide is still too tall, the script of
+the show divides it, and the counter shows the slides as they then stand. The long opening of the page on Western Sahara
+is divided so on every screen of the check: that adds one slide, or two at 1280 × 720.
 
 ## 4. The citations of a card
 
@@ -95,5 +120,5 @@ records: the notice, its place, and the preview card.
 ## 8. Tests
 
 `tests/perspectives.test.ts`, `tests/voice.test.ts` and `tests/care.test.ts`. The matter of the fixtures is invented: two
-towns that both claim one well. The browser check reads the built site and cannot build a page from a fixture, so no
-page with a card is on its list yet. Add the page of the first real card to `tools/check/browser.ts`.
+towns that both claim one well. One test reads the cards on Western Sahara and holds the show to them word for word. The
+browser check takes the first story of the sitemap and every show, so the page on Western Sahara and its show are on its list.
