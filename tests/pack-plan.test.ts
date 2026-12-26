@@ -37,11 +37,11 @@ test('a media record publishes its widths, a veil for human remains, and nothing
   assert.equal(baseOfKey('share/met/5.jpg'), 'met/5');
   assert.ok(keyOfBase('share/met/5.jpg', 'met/5') && !keyOfBase('share/met/5.jpg', 'met/55'));
   // A model, a film and a sound publish their own file beside the still.
-  assert.deepEqual(publishedKeys({ file, play: { key: 'petrie/uc1.glb', n: 5 } }), ['met/5-400.avif', 'met/5-960.avif', 'share/met/5.jpg', 'petrie/uc1.glb']);
+  assert.deepEqual(publishedKeys({ file, play: { key: 'model/a1.glb', n: 5 } }), ['met/5-400.avif', 'met/5-960.avif', 'share/met/5.jpg', 'model/a1.glb']);
   assert.deepEqual(publishedKeys({ play: { key: 'sound/a.m4a', n: 5 } }), ['sound/a.m4a']);
   assert.deepEqual(publishedKeys({ file, play: { key: 'film/a.mp4', n: 5 }, flags: ['prophet-depiction'] }), []);
-  assert.ok(!keyOfBase('petrie/uc1.glb', 'petrie/uc1'));
-  assert.equal(baseOfKey('petrie/uc1.glb'), 'petrie/uc1.glb');
+  assert.ok(!keyOfBase('model/a1.glb', 'model/a1'));
+  assert.equal(baseOfKey('model/a1.glb'), 'model/a1.glb');
   assert.equal(baseOfKey('walters/10062-3-1920.avif'), 'walters/10062-3');
   assert.ok(keyOfBase('met/5-960.avif', 'met/5'));
   assert.ok(keyOfBase('met/5-veil.avif', 'met/5'));
