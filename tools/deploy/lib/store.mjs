@@ -1,4 +1,4 @@
-// What the publishers know of the bucket: a store with five calls. Every call is checked by the guard before it
+// What the publishers know of the bucket: a store with six calls. Every call is checked by the guard before it
 // goes to the S3 client, so no code above it can read, write or delete a key outside morocco/. The store also counts
 // the Class A operations (the writes that R2 bills) that it has made.
 import { createHash } from 'node:crypto';
@@ -38,6 +38,7 @@ async function readRange(file, offset, length) {
 /**
  * Wraps an S3 client (lib/s3.mjs, or a stand-in) as a store:
  *   readJson(key)                      the parsed object, or null when the key is not there
+ *   readBytes(key)                     the bytes of an object, or null when the key is not there
  *   writeJson(key, value)              one write
  *   uploadFile(key, source, options)   source = { file, offset, size, sha256 }: a file, or a part of one (a member
  *                                      of a tar pack). The bytes are checked against sha256 before they leave.
@@ -57,6 +58,9 @@ export function createStore(s3, { multipartBytes = MULTIPART_BYTES, partBytes = 
       } catch {
         throw new FinalError(`${key} is in the bucket and is not JSON: look at it before publishing over it`);
       }
+    },
+    async readBytes(key) {
+      return s3.getObject(assertKey(key));
     },
     async writeJson(key, value) {
       const bytes = Buffer.from(JSON.stringify(value));
