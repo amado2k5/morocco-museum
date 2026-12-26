@@ -2,7 +2,7 @@
 // missed, and the sentence under the rulers of a state.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { countsIn, partProblems, statedNumbers } from '../tools/check/claims.ts';
+import { statedNumbers, typedFigures } from '../tools/check/claims.ts';
 import { differences, volatileLines } from '../tools/check/deterministic.ts';
 import { DOOR_EXAMPLES, doorPictures, duePoints, unseenScans } from '../tools/check/launch.ts';
 import { scriptProblems, subsets } from '../tools/check/scripts.ts';
@@ -17,11 +17,12 @@ import { clause, outsideNote, spanishNote, spanishSources } from '../site/templa
 const FIXED = { chapters: 21, lands: 14, quarters: 6, doors: 8 };
 
 test('claims: a typed figure is refused, a token is not, and the fixed parts must have their number', () => {
-  const say = (s: string) => [...countsIn(s).filter((x) => !/(?:chapters|lands|quarters|doors)$/.test(x)), ...partProblems('f', s, FIXED).map((p) => p.message)].join();
-  assert.equal(say('The museum has 3,176 records.'), '3,176 records');
-  assert.equal(say('It holds 128 fine objects.'), '128 fine objects');
-  assert.equal(say('It holds twenty books.'), 'twenty books');
-  assert.equal(say('It holds twelve books.'), '', 'a number word from two to twelve is plain speech (decision D77)');
+  const say = (s: string) => typedFigures('f', s, FIXED).map((p) => p.message).join();
+  assert.match(say('The museum has 3,176 records.'), /"3,176 records" is a figure that is typed/);
+  assert.match(say('It holds 128 fine objects.'), /typed/);
+  assert.match(say('It holds twelve books.'), /typed/);
+  assert.match(say('Four events and five old monuments.'), /"Four events" .*"five old monuments"/);
+  assert.equal(say('Two books and three events.'), '', 'plain speech');
   assert.equal(say('The museum has {{n:all}} records and {0} places.'), '');
   assert.equal(say('The eight doors and the twenty-one chapters.'), '');
   assert.match(say('The nine doors.'), /the museum has 8 doors/);

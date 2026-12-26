@@ -1,8 +1,8 @@
 // Finds the counts that a text states of the museum's own stock: "two hundred records", "over 300 rulers",
 // "Records: 1,726", "the fourteen lands". The check `claims` (tools/check/claims.ts) uses it on every string and template of
 // the site and on every built page. The rule: a number in digits, or a number word above twelve, that stands beside a noun
-// of the stock is a count. A number word from two to twelve is none ("two records", "eight doors"): it is how a sentence
-// speaks. "A dozen" and "dozens" are counts. In the strings and templates a share of the stock ("half the records",
+// of the stock is a count. A number word from two to twelve is none here ("two records"): on a page of records it is how a
+// sentence speaks. In the strings, the pages and the change log the check reads those from four to twelve itself (`typedFigures`). "A dozen" and "dozens" are counts. In the strings and templates a share of the stock ("half the records",
 // "most pictures", "a third of the objects") is one too.
 
 /** The nouns of the stock beside the labels of the classes and of their kinds. */
