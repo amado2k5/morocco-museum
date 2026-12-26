@@ -108,6 +108,11 @@ jobs:
       - name: Run the tests
         run: npm test
 
+      # islam.museum cleans the same buckets. Its script must spare the folder of this museum, or the files would be deleted
+      # some weeks later. When its list cannot be read, the run stops. It needs no secret.
+      - name: Check that the cleanup of islam.museum spares the folder of the museum
+        run: node tools/deploy/protected-folder.mjs
+
       # Two files, so it comes first: a release that is still a draft stops the run here, within a minute.
       - name: Upload the land under the atlas (or print the plan)
         env:

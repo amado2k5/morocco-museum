@@ -523,7 +523,10 @@ missing file, so a green plan does not prove that a real run will pass: read its
 4. the launch check, `npm run check:launch` ([`tools/check/launch.ts`](../../tools/check/launch.ts), decision D24).
    It holds the points of fullness: no hall without records, no claim that still waits to be verified, the index of
    the media packs in git, and others. An open point stops the deploy;
-5. the media check (`publish-media.mjs --require-complete`) and the tile check
+5. the question whether the cleanup of islam.museum spares the folder `morocco/` of the shared buckets
+   ([`protected-folder.mjs`](../../tools/deploy/protected-folder.mjs)): it reads the list in that script on GitHub, and an
+   answer that it cannot read stops the run. "Media" asks the same before its first upload. Then
+   the media check (`publish-media.mjs --require-complete`) and the tile check
    (`publish-tiles.mjs --require-complete`). The media check also fails while the bucket holds a file that the records
    withhold; it deletes nothing. Neither is ever skipped: no step of a deploy depends on whether a file
    exists. Then `hidden-media.mjs` names the media that no page names any more (section 6c).
