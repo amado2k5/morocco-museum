@@ -130,6 +130,7 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 6 | step 4b, then step 5, once more, on a first build | the same | the record that another tool made of a thing of islam.museum leaves `data/` |
 | 6a | `node tools/ingest/objects/run.ts` (one holder: `… run.ts met`; `node tools/ingest/objects/met.ts --list` prints each kept object with its rule) | `met-open-access/` of the harvest and its lines in the manifest, the place records, `schema/ties.json`, `holders.json`, `media-review/met.json` | `data/object/met-NN.jsonl`, `data/media/met-NN.jsonl` |
 | 6b | `node tools/ingest/commons-media.ts`, then step 5 again | the pictures of Wikimedia Commons that a list names | `data/media/commons-NN.jsonl` |
+| 6c | `node tools/ingest/pictures.ts --most 3 --total 3000` (a trial: `--trial <set>`; `13-media.md`, section 9) | the media records, the records with their statements P18 and P373, `sets` of `schema/commons-places.json`, `schema/picture-links.json`, the compact file | `derived/pictures/<class>.jsonl`, `$MUSEUM_WORK/pictures/links.json` |
 | 7 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
 | 8 | `node tools/ingest/documents.ts` (after `tools/library/documents.py`) | `schema/documents.json` | `data/source/documents-00.jsonl` |
 | 9 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |

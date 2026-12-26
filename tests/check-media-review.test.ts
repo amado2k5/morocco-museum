@@ -120,15 +120,20 @@ test('every published picture belongs to a set that the list names under looked'
 
 test('a set with a line for each picture: a picture without a line, and a line without a picture, are problems', () => {
   const lines = (pictures: unknown[]) => list({ pictures });
-  const ok = (n: number) => ({ id: `media/test-${n}`, shows: 'A bowl.', say: 'ok' });
+  const print = 'a'.repeat(64);
+  const ok = (n: number, more: object = { sha256: print }) => ({ id: `media/test-${n}`, shows: 'A bowl.', say: 'ok', ...more });
   assert.deepEqual(messages(lines([ok(1), ok(2)]), [media('media/test-1'), media('media/test-2')], new Map(), []), []);
   assert.match(messages(lines([ok(1)]), [media('media/test-1'), media('media/test-2')], new Map(), []).join(), /media\/test-2: is published and has no line/);
   assert.match(messages(lines([ok(1), ok(2)]), [media('media/test-1')], new Map(), []).join(), /the line of media\/test-2: there is no picture/);
+  // The line has the fingerprint of the file that was looked at, and the file is still that one.
+  assert.match(messages(lines([ok(1, {})]), [media('media/test-1')], new Map(), []).join(), /^the line of media\/test-1 has no fingerprint/);
+  assert.deepEqual(messages(lines([ok(1)]), [media('media/test-1', { x: { sha256: print } })], new Map(), []), []);
+  assert.match(messages(lines([ok(1)]), [media('media/test-1', { x: { sha256: 'b'.repeat(64) } })], new Map(), []).join(), /^media\/test-1: its file has changed since a person looked at it/);
 });
 
 test('a preview card needs the line "ok" of its picture, in every set', () => {
   const two = [media('media/test-1'), media('media/test-2', { flags: ['human-remains'] })];
-  const r = list({ pictures: [{ id: 'media/test-1', shows: 'A bowl.', say: 'ok' }, { id: 'media/test-2', shows: 'A skull.', say: 'veil', why: 'a skull' }] });
+  const r = list({ pictures: [{ id: 'media/test-1', shows: 'A bowl.', say: 'ok', sha256: 'a'.repeat(64) }, { id: 'media/test-2', shows: 'A skull.', say: 'veil', why: 'a skull', sha256: 'a'.repeat(64) }] });
   assert.deepEqual(messages(r, two, new Map(), ['share/test/1.jpg']), []);
   assert.match(messages(r, two, new Map(), ['share/test/2.jpg']).join(), /no line "ok" for its picture/);
   assert.match(messages(list(), [media('media/test-1')], new Map(), ['share/test/1.jpg']).join(), /no line "ok" for its picture media\/test-1/);

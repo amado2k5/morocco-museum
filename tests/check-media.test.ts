@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { licenceProblems } from '../tools/check/media.ts';
+import { licenceProblems, livingProblems } from '../tools/check/media.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 import { shareKey } from '../tools/media/lib/published.ts';
 
@@ -112,4 +112,17 @@ test('each family of packs has its own order, and a file stands in a pack of its
   assert.deepEqual(wrong, ['description/1-400.avif is of the family "plates" and is in pack-0001.tar']);
   const torn = messages([...m, media('media/met-2')], [], { packs: [packs(2)[0], both[1]], lines: [met, plate, line('met/2-400.avif')] }, licences);
   assert.deepEqual(torn, ['the lines of the family "main" do not stand together at met/2-400.avif']);
+});
+
+test('a picture on a person who may be living needs a line of the review that a reader judged it', () => {
+  const rows = [{ file: 'f', line: 1, id: 'person/a', img: ['media/commons-1', 'media/commons-2'], flags: [] }, { file: 'f', line: 2, id: 'person/b', img: ['media/commons-3'], flags: [] }];
+  const got = livingProblems(rows, new Set(['person/a']), (id, img) => id === 'person/a' && img === 'media/commons-1');
+  assert.deepEqual(got.map((p) => p.message), ['person/a: may be living and has the picture media/commons-2, and no line of schema/media-review/ says that a reader judged it (`living`)']);
+});
+
+test('the picture statement of a person who may be living needs that line on every record that shows it', () => {
+  const rows = [{ file: 'f', line: 1, id: 'place/x', img: ['media/commons-1', 'media/commons-2'] }];
+  const stated = (img: string): string[] => (img === 'media/commons-1' ? ['person/a'] : []);
+  assert.deepEqual(livingProblems(rows, new Set(['person/a']), () => false, stated).map((p) => p.message), ['place/x: has the picture media/commons-1, the picture statement (P18) of person/a, who may be living, and no line of schema/media-review/ says that a reader judged it (`living`)']);
+  assert.deepEqual(livingProblems(rows, new Set(['person/a']), (person, img) => person === 'person/a' && img === 'media/commons-1', stated), []);
 });

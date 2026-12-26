@@ -67,6 +67,39 @@ export function openRecords(records: Iterable<One>): <T extends { id: string }>(
 }
 
 /**
+ * The one list of what is hidden. Returns a function that gives the reason why a file of the media (a picture of any width, its veil,
+ * its card, a film) is a file of a hidden picture, or nothing. A picture is hidden by its flag, by a record of which no picture is
+ * shown, or by the list of looks, which speaks for a picture without a record too. Three tools read this and nothing else: the upload
+ * (`uploadRule`), the files in the work folder (tools/media/hidden-files.ts) and the files in the bucket (tools/deploy/hidden-media.mjs).
+ * A file that is not hidden may still be kept from the bucket, by its licence for example.
+ */
+export function hiddenRule(records: Iterable<One>, review: MediaReview): (key: string) => string | undefined {
+  const all = [...records];
+  const hidden = hiddenPictures(all);
+  const bases = new Map<string, { id: string; why: string | undefined; remains: boolean }>();
+  const played = new Map<string, string | undefined>();
+  /** What the list of looks says of a picture, with or without a record. */
+  const byReview = (id: string): string | undefined => review.dropped(id) !== undefined ? `${id}: the list of looks leaves it out`
+    : review.apply(id, []).includes('prophet-depiction') ? `${id}: the list of looks gives it the flag prophet-depiction` : undefined;
+  for (const m of all) {
+    if (!m.id.startsWith('media/')) continue;
+    const gone = (m.rel ?? []).find((e) => e[0] === 'depicts' && review.dropped(e[1]) !== undefined)?.[1];
+    const why = hidden.get(m.id)?.why ?? byReview(m.id) ?? (gone ? `${m.id}: the list of looks leaves out ${gone}, which it shows` : undefined);
+    const base = baseOf(m);
+    // Two records can name one file: the one that hides it wins.
+    if (base && !bases.get(base)?.why) bases.set(base, { id: m.id, why, remains: Boolean(m.flags?.includes('human-remains')) });
+    if (m.play) played.set(m.play.key, played.get(m.play.key) ?? why);
+  }
+  return (key) => {
+    if (played.has(key)) return played.get(key);
+    const m = bases.get(baseOfKey(key));
+    const id = m?.id ?? mediaIdOfKey(key);
+    const why = m ? m.why : byReview(id);
+    return why ?? (key.startsWith('share/') && (m ? m.remains : review.apply(id, []).includes('human-remains')) ? `${id}: ${NO_CARD}` : undefined);
+  };
+}
+
+/**
  * Returns a function that gives the reason why a key of the media index may not be uploaded, or nothing. A file goes to
  * the bucket only when a media record publishes it, the licence class of that record may be copied, no flag of the picture
  * or of a record that it stands with withholds it, and a person looked at it and let it through (schema/media-review/).
@@ -77,46 +110,32 @@ export function uploadRule(
 ): (key: string) => string | undefined {
   const all = [...records];
   const media = all.filter((r) => r.id.startsWith('media/'));
-  const hidden = hiddenPictures(all);
+  const hidden = hiddenRule(all, review);
 
   const no = (m: One): string | undefined => {
-    const never = hidden.get(m.id);
-    if (never) return never.why;
-    const shows = (m.rel ?? []).filter((e) => e[0] === 'depicts').map((e) => e[1]);
     if (!licences[m.lic ?? '']?.copy) return `${m.id}: the licence class "${m.lic ?? ''}" does not allow copying`;
-    if (review.dropped(m.id) !== undefined) return `${m.id}: the list of looks leaves it out`;
-    const gone = shows.find((id) => review.dropped(id) !== undefined);
-    if (gone) return `${m.id}: the list of looks leaves out ${gone}, which it shows`;
     const lost = review.apply(m.id, m.flags ?? []).find((f) => !m.flags?.includes(f));
     if (lost) return `${m.id}: the list of looks gives it the flag ${lost} and the record does not carry it`;
     // The packer has the same rule (decision D71): without a line `ok` or `veil` nothing is published.
-    if (publishedKeys(m).length && !packKeys(m, review).length) return `${m.id}: no person has looked at it (no line in schema/media-review/)`;
+    if (publishedKeys(m).length && !packKeys(m, review).length) return review.changed(m.id, m.x?.sha256) ? `${m.id}: its file has changed since a person looked at it` : `${m.id}: no person has looked at it (no line in schema/media-review/)`;
     return undefined;
   };
 
   const why = new Map<string, string | undefined>();
-  const bases = new Map<string, { id: string; no: string | undefined; remains: boolean }>();
+  const bases = new Map<string, { id: string; no: string | undefined }>();
   // Two records can name one file: the one that withholds it wins.
-  const put = (key: string, reason: string | undefined) => why.set(key, why.get(key) ?? reason);
   for (const m of media) {
     const reason = no(m);
     const base = baseOf(m);
-    if (base && !bases.get(base)?.no) bases.set(base, { id: m.id, no: reason, remains: Boolean(m.flags?.includes('human-remains')) });
-    for (const k of publishedKeys(m)) put(k, reason);
+    if (base && !bases.get(base)?.no) bases.set(base, { id: m.id, no: reason });
+    for (const k of publishedKeys(m)) why.set(k, why.get(k) ?? reason);
   }
-  /** What the list of looks alone says of a file whose picture has no record: a hidden picture gets none (docs/engineering/13-media.md). */
-  const byReview = (key: string): string | undefined => {
-    const id = mediaIdOfKey(key);
-    if (review.dropped(id) !== undefined) return `${id}: the list of looks leaves it out`;
-    const flags = review.apply(id, []);
-    if (flags.includes('prophet-depiction')) return `${id}: the list of looks gives it the flag prophet-depiction`;
-    return flags.includes('human-remains') && key.startsWith('share/') ? `${id}: ${NO_CARD}` : undefined;
-  };
   return (key) => {
+    const never = hidden(key);
+    if (never) return never;
     const m = bases.get(baseOfKey(key));
     if (m?.no) return m.no;
     if (why.has(key)) return why.get(key);
-    if (m) return m.remains && key.startsWith('share/') ? `${m.id}: ${NO_CARD}` : `${m.id} publishes no file of this name`;
-    return byReview(key) ?? 'no media record names it';
+    return m ? `${m.id} publishes no file of this name` : 'no media record names it';
   };
 }

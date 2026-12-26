@@ -14,7 +14,7 @@
 //      Museum.jpg") or names a prophet in a scene ("Yaqub embraces Yusuf square.jpg") carries the flag of that
 //      word, or a decision stands beside it: an entry under `clear` for the picture or for its object.
 //   6. In a set whose file has a line for each picture (`pictures`), every published picture has one, and every line
-//      `ok` or `veil` is the line of a published picture. A preview card in the pack index is the card of a picture
+//      `ok` or `veil` is the line of a published picture and has the fingerprint of the file that was looked at. A preview card in the pack index is the card of a picture
 //      with a line `ok`, in every set (decision D71).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -126,9 +126,11 @@ export function reviewProblems(
   // 6. A line for each picture, and no card without one.
   for (const m of media) {
     if (!m.rec.file || isHidden(m.rec) || !review.linedSets.has(setOfMedia(m.rec))) continue;
-    if (!review.lineOf(m.rec.id)) problems.push({ file: m.file, line: m.line, message: `${m.rec.id}: is published and has no line under "pictures" in ${LIST}` });
+    if (review.changed(m.rec.id, m.rec.x?.sha256)) problems.push({ file: m.file, line: m.line, message: `${m.rec.id}: its file has changed since a person looked at it; look again, then run node tools/media/review-prints.ts --again ${m.rec.id}` });
+    else if (!review.lineOf(m.rec.id)) problems.push({ file: m.file, line: m.line, message: `${m.rec.id}: is published and has no line under "pictures" in ${LIST}` });
   }
   for (const id of review.lined()) {
+    if (review.lineOf(id)!.say !== 'hide' && !review.lineOf(id)!.sha256) problems.push({ file: LIST, message: `the line of ${id} has no fingerprint of the file; run node tools/media/review-prints.ts` });
     if (review.lineOf(id)!.say !== 'hide' && !byId.get(id)?.rec.file) problems.push({ file: LIST, message: `the line of ${id}: there is no picture with this id; take the line out` });
   }
   const cardOf = new Map(media.map((m) => [shareKey(m.rec), m.rec.id]));

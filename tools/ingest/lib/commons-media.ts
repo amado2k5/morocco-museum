@@ -2,9 +2,10 @@
 // Pure functions: no file access. The record names the author, the licence and the file page, as the licences ask.
 // It carries no edge: linking a picture to a monument, a place or a person is the work of tools/ingest/pictures.ts.
 import { isHumanRemains, isHumanRemainsCaption, prophetWords, prophetWordsInHeading } from './flags.ts';
+import { closedHolder, closedNamed, holderWhy } from './closed.ts';
 import { tidy } from './jsonl.ts';
 import { country } from './country.ts';
-import { normaliseLicence } from './licence.ts';
+import { addressLicence, lineLicence, normaliseLicence } from './licence.ts';
 import type { Fact, Rec } from './types.ts';
 
 export type Sidecar = {
@@ -25,6 +26,16 @@ export const clip = (s: string, max: number): string => {
 /** Text of a sidecar field with no markup, on one line. */
 export function plain(s: string | undefined): string {
   return tidy((s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
+}
+
+/** The description of the file page as the linker reads it, in a trial and in a real run. */
+export const saidOf = (s: Sidecar): string => [...plain(s.description).replace(/[\u202a-\u202e\u2066-\u2069]/g, '')].slice(0, 300).join('').trim();
+
+/** Why a file of the harvest gives no picture. `probed`: the probe index holds it. */
+export function unusableWhy(title: string, probed: boolean): string {
+  const ending = /\.([a-z0-9]+)$/i.exec(title)?.[1]?.toLowerCase();
+  if (ending && !/^(?:jpe?g|png|tiff?|gif|webp|svg)$/.test(ending)) return `a ${ending} file, and only pictures are taken`;
+  return probed ? 'no usable picture (too small, unreadable, or failed)' : 'its size is not known: run tools/media/probe.ts commons';
 }
 
 /** The title of a file without "File:" and without the ending: "File:Volubilis (a studio).jpg" gives "Volubilis (a studio)". */
@@ -183,6 +194,38 @@ export function commonsLicence(s: Sidecar, elsewhere?: string): CommonsLicence {
   return { cls: lic.cls, copy: true, name };
 }
 
+/** The line of the harvest manifest for a file, and the classes of schema/licences.json. */
+export type FromManifest = { line: { license?: string; license_class?: string }; classes: Record<string, { copy: boolean; attribution?: boolean; share_alike?: boolean }> };
+
+/**
+ * Why the licence of a file does not let the museum copy it, or undefined. Up to three statements speak of one file: the name of the
+ * licence on the file page, the address of the licence there (`license_url`), and the line of the harvest manifest. Every one of them
+ * must be open, and all must name one licence: the same class, and the same version where they give one. When two differ, nobody knows
+ * which one holds, so the file is refused, and the reason lists them all. A file page without an address says nothing by it.
+ */
+export function licenceWhy(s: Sidecar, m?: FromManifest, elsewhere?: string): string | undefined {
+  type Said = { cls: string; copy: boolean; why?: string; version?: string };
+  const versionOf = (name?: string): string | undefined => normaliseLicence(name).version;
+  const page: Said = { ...commonsLicence(s, elsewhere), version: versionOf(s.license) };
+  const all: [text: string, said: Said][] = [[`the file page says "${plain(s.license)}"`, page]];
+  if (s.license_url && (typeof s.license_url !== 'string' || s.license_url.trim())) {
+    all.push([`its address "${plain(String(s.license_url))}"`, { why: 'the address of the licence is not open, or not one that the museum knows', ...addressLicence(s.license_url) }]);
+  }
+  if (m) {
+    const read = lineLicence(m.line, m.classes);
+    // The words of the line are read as those of the page are: with a version, and with the ground of the public domain.
+    const words = m.line.license?.trim() ? commonsLicence({ ...s, license: m.line.license }, elsewhere) : undefined;
+    all.push([`the manifest line "${plain(m.line.license)}"`, read.copy && words && !words.copy ? words : { why: 'the manifest line is not open', ...read, version: versionOf(m.line.license) }]);
+  }
+  const shut = all.find(([, said]) => !said.copy)?.[1];
+  const versions = new Set(all.flatMap(([, { cls, version }]) => (cls.startsWith('cc-by') && version ? [version] : [])));
+  if (!shut && versions.size < 2 && new Set(all.map(([, { cls }]) => cls)).size === 1) return undefined;
+  const why = shut?.why ?? 'the statements on its licence do not agree';
+  if (all.length === 1) return why;
+  const texts = all.map(([text, { cls }]) => `${text} (${cls})`);
+  return `${why}; ${texts.slice(0, -1).join(', ')} and ${texts.at(-1)}`;
+}
+
 /**
  * What a person found on the status in the United States of files that Commons holds as public domain by the law of one
  * country only: `schema/commons-us-grounds.json`. Each entry names one file and says why it is free there too.
@@ -257,16 +300,20 @@ export function commonsFlags(s: Sidecar): string[] {
 /**
  * The media record, or the reason why there is none. `picture` is the size from the probe index and the widths
  * to make; `at` is the month of the harvest; `look` gives the flags after a person looked at the picture (the
- * flags of the words, without those that the look cleared and with those that it added: `MediaReview.apply`).
+ * flags of the words, without those that the look cleared and with those that it added: `MediaReview.apply`). `manifest` is the
+ * line of the file: its licence counts beside the two statements of the file page (`licenceWhy`).
  */
 export function commonsMediaRecord(
   s: Sidecar, picture: { base: string; w: number[]; ow: number; oh: number; fmt: string }, at?: string,
-  look: (flags: string[]) => string[] = (flags) => flags, elsewhere?: string,
+  look: (flags: string[]) => string[] = (flags) => flags, elsewhere?: string, manifest?: FromManifest,
 ): { rec: Rec } | { why: string } {
   const id = String(s.pageid ?? '');
   if (!/^\d+$/.test(id)) return { why: 'no page id' };
+  const holder = closedHolder([s, manifest?.line]);
+  if (holder) return { why: holderWhy(holder) };
+  const shut = licenceWhy(s, manifest, elsewhere);
+  if (shut) return { why: shut };
   const lic = commonsLicence(s, elsewhere);
-  if (!lic.copy) return { why: lic.why! };
   const ai = aiMade(s);
   if (ai) return { why: `made or changed by an AI tool ("${ai}")` };
   if (!s.description_url || !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/.test(s.description_url)) return { why: 'no file page' };
@@ -288,24 +335,25 @@ export function commonsMediaRecord(
   const cats = categoriesOf(s);
   // The other names of the file: the linker knows a picture by each of them.
   const also = [...new Set((s.asked ?? []).map((t) => plain(t)).filter((t) => /^File:/.test(t) && t.replace(/_/g, ' ') !== plain(s.title).replace(/_/g, ' ')))];
-  return {
-    rec: {
-      id: `media/commons-${id}`, kind: 'image', label: clip(label, 90),
-      // The description of the file is the alternative text when it is in Latin letters and says what the picture
-      // shows; otherwise the title is.
-      desc: clip(desc && LATIN.test(desc) ? desc : label, 240),
-      facts,
-      ...(hidden ? {} : { file: { base: picture.base, w: picture.w, ow: picture.ow, oh: picture.oh, fmt: picture.fmt } }),
-      lic: lic.cls, credit: creditLine(s), page: s.description_url,
-      // The data does not hand out what the museum does not show: a hidden picture gives the address of its file page
-      // only, not of the picture.
-      src: [{ id: 'source/wikimedia-commons', loc: plain(s.title), url: (hidden ? s.description_url : s.file_url ?? s.description_url).split('?')[0], ...(at ? { at } : {}) }],
-      prov: { by: 'ingest/commons-media', v: 1 },
-      ...(flags.length ? { flags } : {}),
-      x: {
-        ...(hidden ? { base: picture.base } : {}), ...(s.set ? { set: s.set } : {}), ...(s.license_url ? { licence_url: s.license_url } : {}),
-        ...(cats.length ? { categories: cats } : {}), ...(also.length ? { also } : {}),
-      },
+  const rec: Rec = {
+    id: `media/commons-${id}`, kind: 'image', label: clip(label, 90),
+    // The description of the file is the alternative text when it is in Latin letters and says what the picture
+    // shows; otherwise the title is.
+    desc: clip(desc && LATIN.test(desc) ? desc : label, 240),
+    facts,
+    ...(hidden ? {} : { file: { base: picture.base, w: picture.w, ow: picture.ow, oh: picture.oh, fmt: picture.fmt } }),
+    lic: lic.cls, credit: creditLine(s), page: s.description_url,
+    // The data does not hand out what the museum does not show: a hidden picture gives the address of its file page
+    // only, not of the picture.
+    src: [{ id: 'source/wikimedia-commons', loc: plain(s.title), url: (hidden ? s.description_url : s.file_url ?? s.description_url).split('?')[0], ...(at ? { at } : {}) }],
+    prov: { by: 'ingest/commons-media', v: 1 },
+    ...(flags.length ? { flags } : {}),
+    x: {
+      ...(hidden ? { base: picture.base } : {}), ...(s.set ? { set: s.set } : {}), ...(s.license_url ? { licence_url: s.license_url } : {}),
+      ...(cats.length ? { categories: cats } : {}), ...(also.length ? { also } : {}),
     },
   };
+  // The check `closed` fails on a record that names such a site anywhere, and the tool puts the words of the file page into the record too.
+  const site = closedNamed(JSON.stringify([rec, saidOf(s)]))[0];
+  return site ? { why: `its record would name ${site[0]}, whose robots.txt says no (schema/closed-sites.json)` } : { rec };
 }

@@ -2,8 +2,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, localPd, lookedProblems, originOf, plain, usGroundProblems } from '../tools/ingest/lib/commons-media.ts';
+import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, localPd, lookedProblems, originOf, plain, unusableWhy, usGroundProblems } from '../tools/ingest/lib/commons-media.ts';
+import { addressLicence } from '../tools/ingest/lib/licence.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
+import { HOLDER_FORMS } from './holder-fixture.ts';
 
 const picture = { base: 'commons/123', w: [400, 960], ow: 1500, oh: 1000, fmt: 'avif' };
 const side = {
@@ -355,4 +357,77 @@ test('a set enters only when the list says that exactly its pictures were looked
   assert.match(lookedProblems(looked, { bonfils: 4 })[0], /has 4 pictures and the list says that 3 were looked at/);
   assert.match(lookedProblems(looked, { bonfils: 2 })[0], /has 2 pictures and the list says that 3/);
   assert.match(lookedProblems(looked, { bonfils: 3, 'history-of-cairo': 10 })[0], /"history-of-cairo" has 10 pictures and the list does not say that anyone looked/);
+});
+
+test('a file that gives no picture is counted with its reason, and a PDF is never taken', () => {
+  assert.equal(unusableWhy('File:A book of 1920.PDF', false), 'a pdf file, and only pictures are taken');
+  assert.equal(unusableWhy('File:A book of 1920.pdf', true), 'a pdf file, and only pictures are taken');
+  assert.match(unusableWhy('File:A gate.jpg', false), /its size is not known: run tools\/media\/probe\.ts/);
+  assert.match(unusableWhy('File:A gate.tif', true), /too small, unreadable, or failed/);
+});
+
+test('a file whose page names a closed holder gets no record, whatever its licence', () => {
+  assert.ok('rec' in commonsMediaRecord(side, picture));
+  for (const [what, text] of HOLDER_FORMS) for (const field of ['credit', 'artist', 'description', 'categories', 'title'] as const) {
+    const made = commonsMediaRecord({ ...side, license: 'CC0', [field]: text }, picture);
+    assert.match('why' in made ? made.why : 'a record', /^its page names (?:the American Numismatic Society|the Smithsonian), a closed holder/, `${what}, in ${field}`);
+  }
+  const made = commonsMediaRecord({ ...side, file_url: 'https://ids.si.edu/1.jpg' }, picture);
+  assert.match('why' in made ? made.why : 'a record', /closed holder/);
+});
+
+test('a file whose record would name a site that says no gets no record, so the check `closed` never meets one', () => {
+  const made = commonsMediaRecord({ ...side, credit: 'https://www.britishmuseum.org/collection/1' }, picture);
+  assert.match('why' in made ? made.why : 'a record', /^its record would name britishmuseum\.org, whose robots\.txt says no/);
+  // The words of the file page go into the record too (`x.said`).
+  const said = commonsMediaRecord({ ...side, description: `${'A temple at the river. '.repeat(11)}See britishmuseum.org.` }, picture);
+  assert.match('why' in said ? said.why : 'a record', /would name britishmuseum/);
+});
+
+const classes = (JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')) as { classes: Record<string, { copy: boolean; attribution?: boolean; share_alike?: boolean }> }).classes;
+const both = (page: string, line: object, more: object = {}, us?: string) => commonsMediaRecord({ ...side, license: page, ...more }, picture, undefined, undefined, us, { line, classes });
+
+test('the file page and the manifest line each say a licence: when one of them is not open the file is refused with both statements', () => {
+  for (const [page, line, of] of [
+    ['CC BY 4.0', { license: 'All rights reserved' }, /the file page says "CC BY 4\.0" \(cc-by\) and the manifest line "All rights reserved" \(read-only\)/],
+    ['All rights reserved', { license: 'CC BY 4.0', license_class: 'cc-by' }, /says "All rights reserved" \(read-only\) and the manifest line "CC BY 4\.0" \(cc-by\)/],
+    ['CC BY 4.0', { license: 'CC BY 4.0', license_class: 'read-only' }, /the manifest line "CC BY 4\.0" \(read-only\)/],
+    ['CC BY 4.0', { license: 'CC BY' }, /names no version/], ['CC BY 4.0', { license: 'CC BY-NC 4.0' }, /\(nc\)/], ['CC BY 4.0', { license: 'CC BY 4.0 for the text' }, /\(unknown\)/],
+    ['CC BY 4.0', {}, /the manifest line "" \(unknown\)/], ['CC BY 4.0', { license: '', license_class: 'unknown' }, /the manifest line "" \(unknown\)/],
+    ['No restrictions', { license: 'No restrictions', license_class: 'unknown' }, /says "No restrictions" \(no-known-restrictions\) and the manifest line "No restrictions" \(no-known-restrictions\)/],
+    ['CC BY 4.0', { license: 'CC BY 4.0', license_class: 'cc-by-sa' }, /the manifest line "CC BY 4\.0" \(cc-by-sa\)/],
+  ] as [string, object, RegExp][]) { const made = both(page, line); assert.match('why' in made ? made.why : 'a record', of, `${page} and ${JSON.stringify(line)}`); }
+  const made = both('CC BY 4.0', { license: 'CC BY 4.0', credit: 'Smithsonian Institution' });
+  assert.match('why' in made ? made.why : 'a record', /closed holder/);
+});
+
+const why = (made: ReturnType<typeof both>): string => ('why' in made ? made.why : 'a record');
+const CCA = 'https://creativecommons.org/licenses/';
+
+test('two open statements of different classes are a disagreement: the file is refused with every statement', () => {
+  assert.match(why(both('CC BY 4.0', { license: 'CC BY-SA 3.0', license_class: 'cc-by-sa' })), /do not agree; the file page says "CC BY 4\.0" \(cc-by\) and the manifest line "CC BY-SA 3\.0" \(cc-by-sa\)$/);
+  for (const [page, line] of [['CC BY-SA 4.0', { license: 'CC BY 4.0' }], ['Public domain', { license: 'CC BY 4.0' }], ['CC0', { license: 'Public domain' }], ['CC BY 4.0', { license: 'CC BY 4.0', license_class: 'cc-by-sa' }]] as [string, object][]) assert.match(why(both(page, line)), /do not agree/, page);
+  assert.ok('rec' in both('CC BY 4.0', { license: 'CC BY 4.0', license_class: 'cc-by' }));
+  assert.ok('rec' in both('Public domain', { license: 'Public domain', license_class: 'pd' }, { categories: 'PD France' }, 'It was printed before 1931, so it is free in the United States.'));
+});
+
+test('the address of the licence is a statement too: a file is refused when it is not open, not known, or of another class', () => {
+  const of = (page: string, address: string, line?: string) => why(line === undefined ? commonsMediaRecord({ ...side, license: page, license_url: address }, picture) : both(page, { license: line }, { license_url: address }));
+  // With the line of the manifest and without it.
+  for (const line of ['CC BY 4.0', undefined]) {
+    assert.match(of('CC BY 4.0', `${CCA}by-nc/4.0`, line), /the file page says "CC BY 4\.0" \(cc-by\).* its address "https:\/\/creativecommons\.org\/licenses\/by-nc\/4\.0" \(nc\)/);
+    assert.match(of('CC BY 4.0', `${CCA}by-sa/4.0`, line), /do not agree;.*\(cc-by\).*\(cc-by-sa\)/);
+    assert.match(of('CC BY 4.0', 'https://example.org/terms', line), /its address "https:\/\/example\.org\/terms" \(unknown\)/);
+    assert.match(of('CC BY 4.0', `${CCA}by/3.0`, line), /do not agree/, 'another version is another licence');
+    assert.equal(of('CC BY 4.0', `${CCA}by/4.0`, line), 'a record');
+  }
+  assert.match(of('CC BY 4.0', `${CCA}by-nc/4.0`, 'CC BY 4.0'), /says "CC BY 4\.0" \(cc-by\), its address ".*" \(nc\) and the manifest line "CC BY 4\.0" \(cc-by\)$/, 'all three are listed');
+  assert.match(of('Public domain', `${CCA}by-sa/4.0`, 'Public domain'), /do not agree;.*"Public domain" \(pd\).*\(cc-by-sa\)/);
+  assert.match(of('CC BY-SA 3.0', `${CCA}by-sa/3.0`, 'CC BY-SA 4.0'), /do not agree/, 'the version of the line');
+  // No address is no statement: a file in the public domain mostly has none.
+  for (const none of ['', '  ']) assert.equal(of('Public domain', none, 'Public domain'), 'a record');
+  assert.equal(of('Public domain', 'https://creativecommons.org/publicdomain/mark/1.0/deed.en', 'Public domain'), 'a record');
+  const kept = both('CC BY 4.0', { license: 'CC BY 4.0' }, { license_url: `${CCA}by/4.0` });
+  assert.ok('rec' in kept && kept.rec.x!.licence_url === `${CCA}by/4.0`);
+  assert.equal(addressLicence(`${CCA}by/4.0`).cls, 'cc-by');
 });

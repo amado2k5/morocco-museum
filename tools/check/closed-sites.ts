@@ -5,7 +5,7 @@
 // A record that is copied from islam.museum (`own: "im"`) is not ours to judge: it is copied read-only.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { closedNamed, closedSite, closedSites, type ClosedRow } from '../ingest/lib/closed.ts';
+import { closedHolder, closedNamed, closedSite, closedSites, type ClosedRow } from '../ingest/lib/closed.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
@@ -62,12 +62,14 @@ export function hostProblems(hosts: string[][], sites: ClosedRow[]): string[] {
   });
 }
 
-/** The records that name a closed host in any of their values. */
+/** The records that name a closed host in any of their values, and the pictures that name a closed holder, by its host or by its name (`holders`). */
 export function closedRecords(recs: Iterable<{ id: string; own?: string }>, sites: ClosedRow[]): string[] {
   const out: string[] = [];
   for (const r of recs) {
     if (r.own === 'im') continue;
     for (const row of closedNamed(JSON.stringify(r), sites)) out.push(`${r.id} names ${row[0]}, whose robots.txt says no (${row[1]}). The museum takes nothing from that host: take the record out, or take its material from a holder that allows it.`);
+    const holder = r.id.startsWith('media/') ? closedHolder(r) : undefined;
+    if (holder) out.push(`${r.id} names ${holder[1]}, whose pictures the museum takes from nobody (schema/closed-sites.json, "holders"): take the record out`);
   }
   return out;
 }
@@ -88,7 +90,7 @@ export function closedFiles(files: [string, string][], sites: ClosedRow[]): Prob
 
 export const closedCheck: Check = {
   name: 'closed',
-  about: 'no record, source, holder, list of the schema or picture of the museum comes from a site whose robots.txt says no (schema/closed-sites.json), no harvest list asks for it, and no API road opens one (schema/api-roads.json)',
+  about: 'no record, source, holder, list of the schema or picture of the museum comes from a site whose robots.txt says no (schema/closed-sites.json), no picture names a closed holder, no harvest list asks for it, and no API road opens one (schema/api-roads.json)',
   run: (): Problem[] => {
     const sites = closedSites();
     const { sources } = JSON.parse(readFileSync(join(ROOT, 'schema/sources.json'), 'utf8')) as { sources: Source[] };

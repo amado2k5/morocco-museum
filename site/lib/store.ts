@@ -172,7 +172,8 @@ export function applyPictureLinks(byId: Map<string, Pick<R, 'id' | 'img'> & { cl
   return n;
 }
 
-export function load(): Store {
+/** Every record of the museum with what the pages need. `links`: the picture links; the linker itself asks for the museum without any. */
+export function load(links: Link[] = readLinks()): Store {
   const byId = new Map<string, R>();
   const byClass = new Map<string, R[]>();
   const unnamed = new Set<string>();
@@ -222,7 +223,7 @@ export function load(): Store {
     byClass.set('story', [...(byClass.get('story') ?? []), r].sort(byName));
     stories.set(s.slug, s);
   }
-  applyPictureLinks(byId, readLinks());
+  applyPictureLinks(byId, links);
   // A picture whose source gave it a file name and nothing else takes the name of the record that it shows. One that
   // no record shows takes the words of the interface string `fig.unnamed`: a raw file name is never a caption.
   if (unnamed.size) {

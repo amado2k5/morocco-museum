@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { linksIn, MAIL, importsFile, noManifestFor, readImports, rowOf, TAKEN_KEYS, type Imports, type Link, type Taken } from '../ingest/lib/imports.ts';
 import { allRecords, classFolders } from '../ingest/lib/jsonl.ts';
-import { latestPrintYear, lineLicence } from '../ingest/lib/licence.ts';
+import { addressLicence, latestPrintYear, lineLicence } from '../ingest/lib/licence.ts';
 import { DATA } from '../ingest/lib/paths.ts';
 import type { Problem } from './lib.ts';
 import { ROOT, type Check } from './lib.ts';
@@ -132,6 +132,32 @@ export function licenceProblems(recs: Iterable<{ id: string; lic?: string; x?: u
 }
 
 /**
+ * The pictures whose manifest line does not allow copying, or asks for more than the class of the record says. The line is found by
+ * the sha256 of the file. A link of derived/pictures/ and an `img` of a record lead to such a record, so none of them passes either.
+ */
+export function pictureLineProblems(recs: Iterable<{ id: string; lic?: string; x?: unknown }>, lists: Map<string, Taken[]>, classes: Record<string, { copy: boolean; attribution?: boolean; share_alike?: boolean }>): string[] {
+  const byHash = new Map<string, Taken[]>();
+  for (const t of [...lists.values()].flat()) byHash.set(t.h, [...(byHash.get(t.h) ?? []), t]);
+  const asks = (cls = ''): number => (classes[cls]?.share_alike ? 2 : classes[cls]?.attribution ? 1 : 0);
+  return [...recs].flatMap((r) => {
+    const sha = (r.x as { sha256?: unknown } | undefined)?.sha256;
+    const lines = typeof sha === 'string' ? byHash.get(sha.slice(0, 16)) ?? [] : [];
+    return lines.map((t) => ({ t, cls: lineLicence({ license: t.l, license_class: t.c }, classes) })).filter(({ cls }) => !cls.copy || asks(cls.cls) > asks(r.lic))
+      .map(({ t, cls }) => `${r.id} has the class ${r.lic}, and the manifest line of ${t.p} is ${cls.cls}: "${t.l.slice(0, 160)}"`);
+  });
+}
+
+/** The pictures of Commons that carry the address of a licence which is not open, not known, or of another class than the record says. */
+export function pictureAddressProblems(recs: Iterable<{ id: string; lic?: string; x?: unknown }>): string[] {
+  return [...recs].flatMap((r) => {
+    const url = (r.x as { licence_url?: unknown } | undefined)?.licence_url;
+    if (!r.id.startsWith('media/commons-') || url === undefined || url === '') return [];
+    const { cls, copy } = addressLicence(url);
+    return copy && cls === r.lic ? [] : [`${r.id} has the class ${r.lic}, and the address of its licence is ${cls}: "${String(url).slice(0, 160)}"`];
+  });
+}
+
+/**
  * The records whose class allows copying and that stand on no line of the manifests, so that nobody can say where the class
  * comes from. A record stands on the files and items that it names, on the sha256 of its picture, or, when it names none, on
  * the file or folder of a source (`origins`). A file that schema/imports.json settles with a reason passes. A record that
@@ -187,7 +213,7 @@ export function linkProblems(recs: Iterable<{ id: string; lic?: string }>, lists
 
 export const importsCheck: Check = {
   name: 'imports',
-  about: 'every file of the harvest that a record of any class stands on was taken through a live line of the manifests (data/_imports/), no list holds a file of a source that the museum does not take, no source has a more open licence class than the manifest line of its file, and no record of a class that allows copying lacks a line',
+  about: 'every file of the harvest that a record of any class stands on was taken through a live line of the manifests (data/_imports/), no list holds a file of a source that the museum does not take, no source and no picture has a more open licence class than the manifest line of its file, and no record of a class that allows copying lacks a line',
   run(): Problem[] {
     const f = importsFile();
     const lists = readImports(join(DATA, '_imports'));
@@ -198,6 +224,8 @@ export const importsCheck: Check = {
       ...listProblems(lists, f),
       ...recordProblems(allRecords(classFolders()), lists, f).map((message) => ({ file: 'data/', message })),
       ...licenceProblems(allRecords(['source']), lists, classes).map((message) => ({ file: 'data/source', message })),
+      ...pictureLineProblems(allRecords(['media']), lists, classes).map((message) => ({ file: 'data/media', message })),
+      ...pictureAddressProblems(allRecords(['media'])).map((message) => ({ file: 'data/media', message })),
       ...linkProblems(allRecords(['source']), lists, linksIn(join(DATA, '_imports')), f, classes, (file) => (existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), 'utf8') : '')).map((message) => ({ file: NAME, message })),
       ...noLineProblems(allRecords(classFolders()), lists, f, classes).map((message) => ({ file: 'data/', message })),
     ];
