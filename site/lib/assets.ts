@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { frameRatio } from './atlas-frame.ts';
 import type { Out } from './out.ts';
 import type { Store } from './store.ts';
 
@@ -56,7 +57,8 @@ export function buildAssets(store: Store, out: Out): void {
   if (unknown.length) throw new Error(`Style files not in STYLE_ORDER or OWN_FILES of site/lib/assets.ts: ${unknown.join(', ')}`);
   // A tool that writes a style file names its fonts from the source folder (../fonts/); the site serves them
   // under /assets/fonts/.
-  const served = (css: string) => css.replaceAll('url(../fonts/', 'url(/assets/fonts/');
+  // The box of the atlas has the shape of the frame of the maps, which is computed. The site allows no style in a page.
+  const served = (css: string) => css.replaceAll('url(../fonts/', 'url(/assets/fonts/').replaceAll('FRAME_RATIO', frameRatio().toFixed(5));
   for (const f of OWN_FILES) if (have.includes(f)) out.write(`assets/${f}`, squeezeCss(served(readFileSync(join(dir, f), 'utf8'))));
   let css = '';
   for (const f of STYLE_ORDER) if (have.includes(f)) css += readFileSync(join(dir, f), 'utf8') + '\n';

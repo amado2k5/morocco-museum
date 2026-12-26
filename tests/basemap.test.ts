@@ -42,7 +42,7 @@ test('the tool reads the heights and the land cover and nothing else: no boundar
 
 test('the names on the map are readable on every ground, in both themes, and a point stands out from it', () => {
   for (const s of [styles.limewash, styles.night]) {
-    assert.equal(s.background, tokens.bg![s.theme], 'the drawing fades into the colour of the page');
+    assert.equal(s.background, tokens.bg![s.theme], 'the archive names the colour of the page');
     for (const [what, colour] of groundOf(s)) {
       const r = contrast(tokens.text![s.theme], colour);
       assert.ok(r >= 4.5, `${s.theme}: a name on ${what} is ${r.toFixed(2)}:1; it needs 4.5:1`);
@@ -75,6 +75,16 @@ test('an archive has the name of its style and an edition, and the page asks for
   const edition = (name: string, style: string) => new RegExp(`^/tiles/${style}-([a-z0-9-]+)\\.pmtiles$`).exec(name)?.[1];
   assert.ok(edition(TILES.light, 'limewash'));
   assert.equal(edition(TILES.light, 'limewash'), edition(TILES.dark, 'night'));
+});
+
+test('no edge of the drawing lies in the frame but the one in the north, and there the tiles become clear', () => {
+  const drawn = /^DRAWN = (\{.*\})$/m.exec(tool);
+  assert.ok(drawn);
+  const d = JSON.parse(drawn[1]!) as Record<'west' | 'south' | 'east' | 'north', number>;
+  assert.ok(d.west < MAP_FRAME.west && d.south < MAP_FRAME.south && d.east > MAP_FRAME.east);
+  assert.equal(d.north, 36);
+  assert.match(tool, /np\.concatenate\(\[out, seen\], axis=2\)/);
+  assert.match(read('site', 'scripts', 'atlas.js'), /createPane\('ground'\)\.style\.zIndex = 150/, 'the plain land goes on under the clear part');
 });
 
 test('the edges of the tiles add up, so that no straight line stands on the ground between two whole zooms', () => {

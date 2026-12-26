@@ -598,8 +598,12 @@ its date. The atlas is where a visitor would look for a border first. What follo
 6. The points are the records with a position, in one file for each land. Below zoom 8 the page asks for the best-known
    points only, and for the land that the visitor chose. A place in Western Sahara opens with the line of the standing
    note that its page shows.
-7. A name of an archive never means other bytes. The name ends with its edition: `limewash-proof-2.pmtiles` now, and
+7. A name of an archive never means other bytes. The name ends with its edition: `limewash-proof-3.pmtiles` now, and
    another edition for the full build.
+8. The box of the map has the shape of the frame of D53 in Web Mercator, computed in the code. The first view fills it, and
+   no visitor moves or zooms out past it: a map with empty ground around it reads as a map that failed to load. North of
+   36 degrees, where the sources of the picture end, the plain land of Natural Earth goes on under the tiles to the edge.
+   Without scripts the same box shows a still picture of the whole frame.
 
 **D69 · The harvest helper reads the robots.txt of every address before it asks for it.**
 A list of closed hosts knows only the sites that someone has read. A model of phase B must not need judgment to

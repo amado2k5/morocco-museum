@@ -1,7 +1,8 @@
 // The atlas: the map of every place and monument with a point, on the museum's own drawing of the land
 // (tools/maps/build_basemap.py). Without scripts the page is the list of the fourteen lands and of the regions, each
 // with a small still map and its link. Design: docs/engineering/07-maps.md, section 3; decision D68.
-import { GROUPS } from '../lib/atlas.ts';
+import { GROUPS, pointOf } from '../lib/atlas.ts';
+import { STILL_FILE, STILL_H, STILL_W, stillXY } from '../lib/atlas-frame.ts';
 import { h, num, type Raw } from '../lib/html.ts';
 import { MAP_FILE, MAP_GROUP, MAP_H, MAP_W, mapXY } from '../lib/locator.ts';
 import type { Out } from '../lib/out.ts';
@@ -17,7 +18,7 @@ export const ATLAS_URL = '/land/atlas/';
  * The archives of the land, one for each theme. The last part of a name is the edition: a name never means other
  * bytes (tools/deploy/publish-tiles.mjs), so a new drawing has a new edition here and in derived/tiles/tiles.json.
  */
-export const TILES = { light: '/tiles/limewash-proof-2.pmtiles', dark: '/tiles/night-proof-2.pmtiles' } as const;
+export const TILES = { light: '/tiles/limewash-proof-3.pmtiles', dark: '/tiles/night-proof-3.pmtiles' } as const;
 
 /** The address of the atlas at one point: zoom, latitude, longitude. */
 export const atlasAt = (lat: number, lon: number, zoom = 10): string => `${ATLAS_URL}?at=${zoom}/${lat.toFixed(4)}/${lon.toFixed(4)}`;
@@ -59,21 +60,34 @@ function cards(store: Store): { lands: Raw; regions: Raw; n: number } {
   };
 }
 
+/** The whole frame as a still picture, with the best-known places as dots in the colour of the family of their land. */
+function stillMap(store: Store): Raw {
+  const lands = store.lands.map((l) => l.id);
+  const dots = new Map<string, Set<string>>();
+  for (const r of [...(store.byClass.get('place') ?? []), ...(store.byClass.get('monument') ?? [])]) {
+    const p = pointOf(r, lands);
+    if (!p || p[5] > 2) continue;
+    const q = store.lands[p[8]]!.quarter;
+    dots.set(q, (dots.get(q) ?? new Set()).add(stillXY(p[0], p[1]).map(Math.round).join(' ')));
+  }
+  return h`<div class="pm atlas-still"><svg viewBox="0 0 ${STILL_W} ${STILL_H}" role="img" aria-label="${t('atlas.stillLabel')}"><use href="${STILL_FILE}#${MAP_GROUP}"/>${
+    [...dots].sort().map(([q, at]) => h`<path class="atlas-dots" data-q="${q}" d="${[...at].map((p) => `M${p}h0`).join('')}"/>`)}</svg></div>`;
+}
+
 export function atlasBody(store: Store, points: number, overlays: Overlay[]): Raw {
   const still = cards(store);
   const slug = (id: string) => id.slice(id.indexOf('/') + 1);
   return h`<div class="hall hall-land atlas-page">${crumbs([['/land/', t('nav.land')]])}<header class="hall-head"><div><h1>${t('atlas.title')}</h1><p class="lede">${t('atlas.lede', num(points))}</p></div></header>
-<p class="atlas-plain">${t('atlas.plain', still.n)}</p>
-<div class="atlas" id="atlas" hidden data-index="/atlas/index.json" data-tiles-light="${TILES.light}" data-tiles-dark="${TILES.dark}" data-strings="${JSON.stringify(atlasStrings())}">
-<div class="atlas-tools" role="group" aria-label="${t('atlas.tools')}"><p class="atlas-goto"><label for="atlas-land">${t('atlas.goto')}</label> <select id="atlas-land" autocomplete="off"><option value="">${t('atlas.goto.all')}</option>${
+<div class="atlas" id="atlas" data-land="${STILL_FILE}" data-index="/atlas/index.json" data-tiles-light="${TILES.light}" data-tiles-dark="${TILES.dark}" data-strings="${JSON.stringify(atlasStrings())}">
+<div class="atlas-grid"><div class="atlas-controls"><div class="atlas-tools" role="group" aria-label="${t('atlas.tools')}"><p class="atlas-goto"><label for="atlas-land">${t('atlas.goto')}</label> <select id="atlas-land" autocomplete="off"><option value="">${t('atlas.goto.all')}</option>${
     store.lands.map((l) => h`<option value="${slug(l.id)}">${l.label}</option>`)}</select></p>${
     GROUPS.map((g) => h`<label class="atlas-g"><input type="checkbox" autocomplete="off" data-g="${g}" checked> <svg class="atlas-shape" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${SHAPES[g]}</svg> ${t(`atlas.g.${g}s`)}</label>`)}</div>
-${overlaySwitches(overlays)}<div class="atlas-map" id="atlas-map" role="region" aria-label="${t('atlas.mapLabel')}"></div>
-<p class="atlas-note" id="atlas-note" role="status"></p><p class="atlas-note" id="atlas-base-note" hidden>${t('atlas.noBase')}</p>
-<details class="atlas-key"><summary>${t('atlas.key')}</summary><p>${t('atlas.key.land')}</p><ul>${store.quarters.map((q) => h`<li data-q="${q.id}"><span class="tile"></span>${q.label}</li>`)}</ul><p>${t('atlas.key.ground')}</p><ul>${
+${overlaySwitches(overlays)}</div>
+<div class="atlas-frame">${stillMap(store)}<div class="atlas-map" id="atlas-map" role="region" aria-label="${t('atlas.mapLabel')}"></div><div class="atlas-notes"><p class="atlas-note" id="atlas-note" role="status"></p><p class="atlas-note" id="atlas-base-note" hidden>${t('atlas.noBase')}</p></div></div>
+<div class="atlas-side"><p class="atlas-plain">${t('atlas.plain', still.n)}</p><details class="atlas-key"><summary>${t('atlas.key')}</summary><p>${t('atlas.key.land')}</p><ul>${store.quarters.map((q) => h`<li data-q="${q.id}"><span class="tile"></span>${q.label}</li>`)}</ul><p>${t('atlas.key.ground')}</p><ul>${
     GROUND.map((k) => h`<li><span class="atlas-swatch atlas-swatch-${k}"></span>${t(`atlas.ground.${k}`)}</li>`)}<li><span class="atlas-river-key"></span>${t('atlas.rivers')}</li></ul></details>
-<p class="atlas-credit">${t('atlas.noLine')}</p><p class="atlas-credit">${t('atlas.credit')} <a href="/about/licences/#a-maps">${t('atlas.creditMore')}</a></p>
-<section aria-labelledby="h-inview"><h2 id="h-inview">${t('atlas.inView')}</h2><p class="atlas-count" id="atlas-count" aria-live="polite"></p><div id="atlas-list"></div></section>
+<p class="atlas-credit">${t('atlas.noLine')}</p><p class="atlas-credit">${t('atlas.credit')} <a href="/about/licences/#a-maps">${t('atlas.creditMore')}</a></p></div></div>
+<section class="atlas-inview" aria-labelledby="h-inview"><h2 id="h-inview">${t('atlas.inView')}</h2><p class="atlas-count" id="atlas-count" aria-live="polite"></p><div id="atlas-list"></div></section>
 </div>
 <section aria-labelledby="h-atlas-lands"><h2 id="h-atlas-lands">${t('atlas.lands')}</h2><p>${t('atlas.lands.lede')}</p>${still.lands}</section>
 ${still.regions}

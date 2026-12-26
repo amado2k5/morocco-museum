@@ -24,24 +24,25 @@ Zoom 5 to 7 for the whole frame, zoom 8 to 10 for the land "Fez, Meknes and the 
 places of that land (5.794 to 3.729 west, 33.513 to 34.817 north) with a margin.
 
     uv run tools/maps/build_basemap.py --raw /Volumes/LaCie/morocco-museum-raw \
-      --work /Volumes/morocco-build/work/maps/basemap --out /Volumes/morocco-build/work/maps/tiles-proof-2 \
-      --edition proof-2 --frame-zooms 5-7 --box-zooms 8-10 --box=-5.95,33.35,-3.55,35.0
-    node tools/maps/tile-list.mjs --from /Volumes/morocco-build/work/maps/tiles-proof-2
+      --work /Volumes/morocco-build/work/maps/basemap --out /Volumes/morocco-build/work/maps/tiles-proof-3 \
+      --edition proof-3 --frame-zooms 5-7 --box-zooms 8-10 --box=-5.95,33.35,-3.55,35.0
+    node tools/maps/tile-list.mjs --from /Volumes/morocco-build/work/maps/tiles-proof-3
 
 | Archive | Tiles | Bytes |
 |---|---|---|
-| `limewash-proof-2.pmtiles` | 175 | 2,719,529 |
-| `night-proof-2.pmtiles` | 175 | 2,363,222 |
+| `limewash-proof-3.pmtiles` | 175 | 2,725,218 |
+| `night-proof-3.pmtiles` | 175 | 2,368,264 |
 
-Both were drawn in one run of 337 seconds. The first proof (edition `proof`) took 708 seconds for the same tiles, byte
-for byte, on a busier drive: 79 of them were work of the processor. The second edition differs in the credit line that
-the archive carries. The table below keeps the slower rates of the first run.
+Both were drawn in one run of 344 seconds. The first proof (edition `proof`) took 708 seconds for as many tiles on a busier
+drive: 79 of them were work of the processor. The second edition differed in the credit line of the archive. The third has
+no fade at the edges of the frame, and is clear north of the sources (36 degrees), where the page draws the plain land.
+The table below keeps the slower rates of the first run.
 
 To see it:
 
     npm run build
-    node tools/dev/serve.mjs --dist dist --tiles /Volumes/morocco-build/work/maps/tiles-proof-2
-    npm run prove -- --tiles /Volumes/morocco-build/work/maps/tiles-proof-2
+    node tools/dev/serve.mjs --dist dist --tiles /Volumes/morocco-build/work/maps/tiles-proof-3
+    npm run prove -- --tiles /Volumes/morocco-build/work/maps/tiles-proof-3
 
 ## The full build (not made)
 

@@ -1,11 +1,16 @@
 /* The atlas. Linked only on the atlas page, after the stylesheet of the site and the stylesheet of Leaflet. The names,
    the points and the controls take the tokens of the theme. The colours of the ground are those of
    tools/maps/styles.json (tests/basemap.test.ts compares them); the script writes data-style. */
-.atlas[hidden] { display: none; }
-/* With scripts the frame of the map stands from the first paint, so that nothing moves when the map comes. */
-[data-js]:not([data-broken]) .atlas[hidden]:not([data-off]) { display: block; }
-[data-js]:not([data-broken]) .atlas-plain:not(:has(~ .atlas[data-off])) { display: none; }
-/* The list of the places in view fills late. What comes after it waits, so that nobody sees it come and go. */
+/* Without scripts, or when they stop, the box shows its still picture, and the parts that need the script are away. With
+   scripts they stand from the first paint, so that nothing moves when the map comes. */
+html:not([data-js]) .atlas :is(.atlas-controls, .atlas-map, .atlas-key, .atlas-inview),
+[data-broken] .atlas :is(.atlas-controls, .atlas-map, .atlas-key, .atlas-inview),
+.atlas[data-off] :is(.atlas-controls, .atlas-map, .atlas-key, .atlas-inview) { display: none; }
+[data-js]:not([data-broken]) .atlas:not([data-off]) .atlas-plain { display: none; }
+/* The script opens the legend on a wide screen, and fills the list of the places in view late. What moves waits, so that
+   nobody sees it move. */
+[data-js]:not([data-broken]) .atlas:not([data-set], [data-off]) .atlas-side { visibility: hidden; }
+[data-js]:not([data-broken]) .atlas:not([data-ready], [data-off]) :is(.atlas-inview, .atlas-note) { visibility: hidden; }
 [data-js]:not([data-broken]) .atlas:not([data-ready], [data-off]) ~ :is(section, aside) { visibility: hidden; }
 .atlas {
   margin: var(--s-5) 0;
@@ -14,23 +19,39 @@
 .atlas[data-style="dark"] {
   --g-bare: #262d3c; --g-scrub: #253136; --g-crops: #203b2f; --g-forest: #184233; --g-built: #403c41; --g-water: #0a1422; --g-river: #7fb2cf;
 }
-/* The drawing fades into the page at its edges, so the box has the colour of the page. */
-.atlas-map { height: min(72vh, 46rem); min-height: 22rem; border: 1px solid var(--line-strong); background: var(--bg); font: inherit; z-index: 0; }
+/* The box of the map has the shape of the frame of the maps: --frame is its width divided by its height on the Mercator
+   map; the build computes the number (frameRatio in site/lib/atlas-frame.ts). It is never taller than 82 hundredths of the screen; then it is narrower. */
+.atlas-grid { --frame: FRAME_RATIO; display: grid; gap: var(--s-4) var(--s-6); }
+.atlas-frame { position: relative; width: min(100%, 82vh * var(--frame)); aspect-ratio: var(--frame); margin: 0 auto; outline: 1px solid var(--line-strong); }
+.atlas-map { position: absolute; inset: 0; background: none; font: inherit; z-index: 0; }
+.atlas[data-ready] .atlas-map { background: var(--bg); }
+.atlas[data-ready][data-ground] .atlas-map { background: var(--g-water); }
+.atlas .atlas-still { position: absolute; inset: 0; max-width: none; margin: 0; }
+.atlas-still svg { width: 100%; height: 100%; border: 0; }
+.atlas[data-ready] .atlas-still { visibility: hidden; }
+@media (min-width: 900px) {
+  .atlas-grid { grid-template: auto 1fr / minmax(0, calc(82vh * var(--frame))) minmax(18rem, 1fr); }
+  .atlas-frame { grid-area: 1 / 1 / 3 / 2; width: 100%; align-self: start; }
+  .atlas-controls, .atlas-side { grid-column: 2; }
+  .atlas-grid .atlas-tools { flex-direction: column; align-items: flex-start; }
+}
 .atlas-map:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.atlas-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-5); margin: 0 0 var(--s-3); font: 500 var(--t--1)/1.3 var(--sans); }
+.atlas-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-5); margin: 0; font: 500 var(--t--1)/1.3 var(--sans); }
 .atlas-goto { margin: 0; max-width: 100%; }
 .atlas-goto select { min-height: 2.75rem; max-width: 100%; padding: 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: 0; background: var(--bg-raised); color: var(--text); font: inherit; }
 .atlas-g { display: inline-flex; align-items: center; gap: .4em; min-height: 2.75rem; cursor: pointer; }
 .atlas-g input, .atlas-lines input { width: 1.25rem; height: 1.25rem; accent-color: var(--link); }
 .atlas-shape { width: 1rem; height: 1rem; fill: var(--text); }
 .atlas-shape .open { fill: none; stroke: var(--text); stroke-width: 2; }
-.atlas-lines { margin: 0 0 var(--s-3); border: 1px solid var(--line-strong); font: 400 var(--t--1)/1.5 var(--sans); }
+.atlas-lines { margin: var(--s-3) 0 0; border: 1px solid var(--line-strong); font: 400 var(--t--1)/1.5 var(--sans); }
 .atlas-lines p { margin: 0; }
 .atlas-lines label { display: inline-flex; align-items: center; gap: .4em; min-height: 2.75rem; font-weight: 600; }
-.atlas-count, .atlas-note, .atlas-credit { max-width: 60rem; margin: var(--s-2) 0 0; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }
-.atlas-note { color: var(--text); font-weight: 600; }
+.atlas-count, .atlas-credit { max-width: 60rem; margin: var(--s-2) 0 0; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }
+/* What the map has to say about itself stands on its lower edge, so that nothing moves when it comes. */
+.atlas-notes { position: absolute; inset: auto 0 0; z-index: 1; background: var(--bg-raised); }
+.atlas-note { margin: 0; padding: var(--s-2) var(--s-3); color: var(--text); font: 600 var(--t--1)/1.5 var(--sans); }
 .atlas-note:empty, .atlas-note[hidden] { display: none; }
-.atlas-key { margin-top: var(--s-2); font: 400 var(--t--1)/1.5 var(--sans); }
+.atlas-key { font: 400 var(--t--1)/1.5 var(--sans); }
 .atlas-key summary { min-height: 2.75rem; align-content: center; cursor: pointer; font-weight: 600; }
 .atlas-key p { margin: 0 0 var(--s-1); }
 .atlas-key ul { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); margin: 0 0 var(--s-3); padding: 0; list-style: none; }
@@ -55,6 +76,8 @@
 .atlas-map .leaflet-popup-content { margin: var(--s-4) 2.75rem var(--s-3) var(--s-4); font: 400 var(--t-0)/1.4 var(--serif); }
 .atlas-map .leaflet-popup-content a { color: var(--link); font-weight: 600; }
 .atlas-map.leaflet-container a.leaflet-popup-close-button { width: 2.75rem; height: 2.75rem; color: var(--text); font-size: 1.5rem; line-height: 2.75rem; }
+/* A popup beside its usual place has no tip: the tip would not point at the point. */
+.atlas-moved .leaflet-popup-tip-container { visibility: hidden; }
 .atlas-pop .meta { display: block; margin-top: .15rem; color: var(--text-muted); font: 400 var(--t--1)/1.4 var(--sans); }
 .atlas-map .atlas-pop-note { margin: 0 0 var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); }
 /* Between two whole zooms the edges of two tiles share a pixel, and the page would shine through as a thin straight line
@@ -66,7 +89,6 @@
 .atlas-river { font-style: italic; font-weight: 500; }
 .atlas-river-key { width: 1.5rem; height: 2px; background: var(--g-river); }
 .atlas-label::before { display: none; }
-html[data-room] .atlas-map { height: 80vh; }
 html[data-room] .atlas-label { font-size: 1.1rem; }
 @media (forced-colors: active) { .atlas-swatch, .atlas-river-key, .atlas-key .tile { forced-color-adjust: none; } }
 @media print { .atlas { display: none; } }

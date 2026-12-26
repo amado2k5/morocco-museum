@@ -2,14 +2,14 @@
  "v": 1,
  "archives": [
   {
-   "name": "limewash-proof-2.pmtiles",
-   "sha256": "183c91d50329cd63d47eac34bace9b54d50effd8c9782f06f407511cc32a6c84",
-   "bytes": 2719529
+   "name": "limewash-proof-3.pmtiles",
+   "sha256": "73e14f0cbaa415c0674bd5ee64e5194cacab0ff8f0108d12d6ebb1d8443e5b43",
+   "bytes": 2725218
   },
   {
-   "name": "night-proof-2.pmtiles",
-   "sha256": "8a3691d4d062f814aff5fd00d8ac2275dfa4f682b2437c93096b8016b58dec53",
-   "bytes": 2363222
+   "name": "night-proof-3.pmtiles",
+   "sha256": "08290da3293b773599fc4955b53281cc5dcf7b79b746efe7b995e5b1a9931d69",
+   "bytes": 2368264
   }
  ]
 }
