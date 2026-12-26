@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { recordLine, unfitDescription } from '../tools/ingest/lib/jsonl.ts';
-import { guardNames, holdsInsult, related, wordHash } from '../tools/ingest/lib/names-guard.ts';
+import { guardNames, holdsInsult, related, wordHash, words } from '../tools/ingest/lib/names-guard.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 
@@ -46,6 +46,34 @@ test('the words of the list are found in a name, also with vowel marks and besid
   // The words themselves do not stand in the repository: the test takes a harmless word and its hash.
   assert.equal(wordHash('الكِتاب'), wordHash('الكتاب'));
   assert.ok(!holdsInsult('محمد عبد الوهاب', true));
+});
+
+test('a name is cut into its words in every script, and no letter is lost', () => {
+  for (const [name, want] of [
+    ['Şükrü Saraçoğlu', ['şükrü', 'saraçoğlu']], ['İnönü', ['inönü']], ['Lālla Fāṭima', ['lālla', 'fāṭima']],
+    ['خواجہ معین الدین چشتی', ['خواجہ', 'معین', 'الدین', 'چشتی']], ['ڈاکٹر شاہ نواز', ['ڈاکٹر', 'شاہ', 'نواز']],
+    ['شێخ مەحموودی', ['شێخ', 'مەحموودی']], ['ⵎⵓⵃⵎⵎⴷ ⴰⵎⵖⴰⵔ', ['ⵎⵓⵃⵎⵎⴷ', 'ⴰⵎⵖⴰⵔ']], ["Ma'arif", ['ma', 'arif']], ['مُحَمَّد بن القاسم', ['محمد', 'بن', 'القاسم']],
+    // A mark that the eye does not see cuts no word in two.
+    ['مح\u200cمد', ['محمد']], ['no\u200bbody', ['nobody']],
+  ] as const) assert.deepEqual(words(name), want, name);
+  // One letter as one character, and as a letter with its mark.
+  assert.deepEqual(words('Şükrü'.normalize('NFD')), words('Şükrü'));
+});
+
+test('a word of the list is found beside a name of any script, and in the letters of either keyboard', () => {
+  // A harmless word stands for the insults of the list.
+  const list = { insults: new Set(['zzword', 'كلمه', 'zzone zztwo'].map(wordHash)), slurs: new Set<string>() };
+  for (const name of ['Şükrü', 'خواجہ', 'شێخ', 'ⵎⵓⵃⵎⵎⴷ', 'محمد']) {
+    assert.ok(holdsInsult(`${name} zzword`, false, list), name);
+    assert.ok(holdsInsult(`${name} zzone zztwo`, false, list), name);
+    assert.ok(!holdsInsult(name, true, list), name);
+  }
+  for (const typed of ['كلمة', 'کلمہ', 'کلمه', 'كل\u200dمه']) assert.ok(holdsInsult(`محمد ${typed}`, false, list), typed);
+  // A longer word that holds the word is another word.
+  assert.ok(!holdsInsult('şzzwordğ', false, list));
+  const names = ['نواز شریف', 'میاں نواز شریف', 'نواز شريف'];
+  assert.deepEqual(person(names), names);
+  assert.ok(related('شێخ مەحموود', 'شيخ محمود'));
 });
 
 test('a description in Arabic letters, or one that calls a home a slum, is not shown', () => {
