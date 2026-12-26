@@ -767,7 +767,7 @@ for (const v of events) {
   const spanish = FRAMES.spanish_city.length === 3 && ids(e, 'P276').some((q) => SPANISH.has(q));
   const care = careOfEvent(e, kind, CARE.get(e.q));
   const flags = [...(matter ? ['western-sahara'] : []), ...(spanish ? ['spanish-city'] : []), ...(care.length ? ['care'] : [])];
-  const tie = places.length ? undefined : TIED.get(e.q)?.[2] ?? tieOfEvent(parties);
+  const tie = places.length ? undefined : TIED.get(e.q)?.[2] ?? tieOfEvent(parties) ?? (sides?.flat().some((p) => p.label === country().name) ? `${country().name} was one of the parties.` : undefined);
   push('event', {
     id, kind, label, names: namesWith(e, label),
     desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : []), parties, sides),

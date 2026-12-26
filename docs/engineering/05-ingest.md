@@ -232,7 +232,7 @@ calls some conquests "Battle of …"; the label stays that of the source.
   description contradicts is left out. No mark of doubt (P1480) is lost: "about", or the word of the source in the note. The last rule
   reaches the rulers too, and two of them have an "about" now.
 - *Places.* An event with no place of the museum says where it took place, and the state of today where the source gives one. Three have no
-  named place in the copy (Getares, Guadalmesi, the dahir of 1930), and five wars name none. Jerez, Miliana and Djidioua have no state in it.
+  named place in the copy (Getares, Guadalmesi, the dahir of 1930), and three wars name none. Jerez, Miliana and Djidioua have no state in it.
 - *Ceuta.* Its six events name the town and no state, and have not the flag `spanish-city`: the statutes, the constitution and the two
   declarations are on the drive and not on the documents shelf of this branch. When `spanish_city` in `schema/frames.json` has its three
   sources, the next run sets the flag (`spanish_places`).
