@@ -24,7 +24,9 @@ plaster, and any picture that the museum does not hold with a licence.
 
 ## 2. Colour tokens
 
-Each colour is written once as `light-dark(limewash, night)`.
+Each colour is a plain value in each theme, so the theme switch works in a browser without `light-dark()`
+(decision D13). `site/styles/tokens.css` holds the set of Limewash once and the set of Night twice (by the device,
+by the switch); the check `contrast` keeps the two sets of Night the same.
 
 | Token | Limewash | Night | Use |
 |---|---|---|---|
@@ -127,7 +129,7 @@ autoplay, no moving background.
 | Where-and-when line | Land (tile and name) · chapter (number and name) · earlier / later |
 | Name plate | English name; Arabic and Tifinagh forms with their Latin forms; the one-line description; kind and dates |
 | Find field | The field of "Find your place", with its list of answers; a plain form that leads to the lists without scripts |
-| Turns strip | The procession of small maps, one a chapter: rose, sat, reached. A list of chapters without styles |
+| Turns strip | The procession of small maps, one a chapter: rose, sat, reached. The maps stand in a grid that wraps (cells of at least 7.75rem), so every chapter is on the screen at every width and nothing scrolls sideways. A list of chapters without styles |
 | Locator map | An inline picture of the coast and the mountains with one point; no script and no political line |
 | Picture frame | The picture with fixed room before it loads, its caption, credit, licence and links to the holder and the file |
 | Veil | The notice and the blurred preview for human remains; opens by choice |
@@ -141,14 +143,15 @@ autoplay, no moving background.
 | In the library | Automatic matches in the books, marked as automatic, with links to the scans |
 | Sources and "How to cite" | The numbered sources of the page and a ready citation |
 | Door plan | The labelled drawing of a door, made by code, with its label as an AI drawing |
-| Rosette | The eight doors as the eight points of the star, each a link; a list without styles |
+| Rosette | The eight doors as the eight points of the star, each a link; on a wide screen a grid of three by three round the star, on a phone a list of two columns; a list without styles |
 | Footer | The legal family, the open data, the sister museums |
 
 ## 8. Key screens
 
-- **Home.** The title in three scripts. The Find field. Under it the night (or day) map of the land with every
-  place as a point of light. Then the rosette of the eight doors, the Turns, "Far from home" (objects by the city
-  that keeps them), "This day", the stories, and the ways in for a child, a teacher and a traveller.
+- **Home.** The title in three scripts. The Find field. Then the rosette of the eight doors, the Turns, the tile
+  map of the fourteen lands, "Far from home" (objects by the city that keeps them), "This day", the stories, and the
+  ways in for a child, a teacher and a traveller. The map of the land with every place as a point of light comes
+  with the atlas (Set 8); until then the tile map stands in its place.
 - **A place.** Where-and-when line, name plate, locator map, the chain commune → province → region → land, the
   facts, the account where one is written, "This land through time", what is here (monuments, people, objects that
   left), the villages of a commune, the names table, the library, the sources.

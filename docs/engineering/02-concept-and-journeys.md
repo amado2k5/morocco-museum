@@ -160,6 +160,13 @@ scrolls, so the keys of a keyboard or a remote work without scripts. Scripts add
 timed advance for a kiosk and a bright-room switch. Any other page can be read in Room view: a switch in the header
 enlarges the type, hides the side column and keeps a safe area of 5% at each edge.
 
+In Room view the header is the same on every page: the mark, a link to the search page and the two switches, then
+the seven halls, then the line "where and when". A visitor with a remote control (four arrows, Enter and Back)
+reaches every hall and the search from every page. In the search box the arrows left and right move in the text;
+the arrow up or down, or Escape, leaves the box. An open list of the line "where and when" stays on the screen
+above the line of the keys, and Back closes it (`site/scripts/room.js`, `site/styles/room.css`; the browser check
+walks this way on a record page).
+
 ## 5. Scope decisions that shape the content
 
 ### 5a. The chapters
@@ -172,7 +179,7 @@ entities of the states, each read back with its label). The working list:
 7. The Arab conquest and the great revolt  8. The Idrisids and the first emirates  9. Between Cordoba and Cairo: the
 Zenata emirates  10. The Almoravids  11. The Almohads  12. The Marinids  13. The Wattasids and the Portuguese coast
 14. The Saadians  15. Zawiyas, corsairs and the first 'Alawis  16. Moulay Ismail and his successors  17. From Sidi
-Mohammed ben Abdallah to the French in Algiers  18. The nineteenth-century crises  19. The protectorates  20. Independence and the reign of Hassan II  21. Morocco today
+Mohammed ben Abdallah to Isly  18. The nineteenth-century crises  19. The protectorates  20. Independence and the reign of Hassan II  21. Morocco today
 
 Chapter boundaries overlap where history did. Moroccan Jewish history, Amazigh history, the Andalusi and the
 sub-Saharan strands run through every chapter and also have their own pages under People and Stories.

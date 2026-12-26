@@ -1,0 +1,17 @@
+{
+  "about": "The handling flags of a record (`flags[]`). A flag is set by an ingest tool from the words or the statements of the source; each one changes what a page shows. The check `schema` refuses a flag that is not in this list. `classes` names the classes that may carry the flag.",
+  "flags": {
+    "human-remains": {"classes": ["media", "object"], "about": "The picture shows, or the object is, the remains of a person. The page shows it only behind a notice and a blurred preview that the visitor chooses to open."},
+    "prophet-depiction": {"classes": ["media", "object"], "about": "A figurative depiction of a prophet or of a Companion of the Prophet Muhammad. The picture has no file and is never shown; the record keeps its text."},
+    "no-depiction": {"classes": ["person", "topic", "event", "object"], "about": "A prophet, a Companion or a member of the household of the Prophet Muhammad, or a figure of the stories of the prophets; or a subject, an event or an object whose pictures show such a person (an icon with Jesus). No tool gives this record a picture, and no page shows one as its picture. The marks that give the flag are in schema/no-depiction.json."},
+    "contested": {"classes": ["person", "event", "topic", "work", "group", "monument", "state", "object", "place"], "about": "islam.museum marks the record as sensitive or as told from several perspectives."},
+    "rough-position": {"classes": ["place", "monument"], "about": "The point is a rough position, not a surveyed one."},
+    "doubtful-position": {"classes": ["place", "monument"], "about": "The sources disagree about the point, or the point cannot be right. The page says so, and the point takes no part in the lists of what is near."},
+    "snapped": {"classes": ["place", "monument"], "about": "The point of the source lay outside its province and was moved into it."},
+    "romanised": {"classes": ["place"], "about": "The English name was romanised by the museum from the Arabic name."},
+    "ar-spaced": {"classes": ["place"], "about": "The Arabic name of the administrative list had run-together words; the museum put the spaces back."},
+    "needs-english-name": {"classes": ["source"], "about": "The title of the source is in Arabic letters; it has no English title yet."},
+    "western-sahara": {"classes": ["land", "place", "monument", "event", "route", "group", "state", "topic", "work", "object", "person"], "about": "The record lies in, or is about, Western Sahara. The page carries the standing note on the territory: the position of Morocco, the position of the Polisario Front and the record of the United Nations, each labelled, dated and sourced, with no verdict of the museum. No tool writes a country into such a record."},
+    "below-floor": {"classes": ["person", "object", "monument", "event", "work", "group", "topic", "route"], "about": "The record has too little for a page of its own (no account, no open picture, fewer than two connections or no tie to Morocco). It makes no page; it stays a row in lists and in the search. The floor is target T6 of docs/engineering/plan.md."}
+  }
+}

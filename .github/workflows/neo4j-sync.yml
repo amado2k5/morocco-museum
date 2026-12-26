@@ -1,0 +1,104 @@
+name: Neo4j sync
+
+# Loads the graph of the museum into the AuraDB Free instance (docs/engineering/09-graph-service.md).
+#
+# The records in git are the truth; the database is a read copy for the graph query service. The sync reads the
+# hashes that the database holds, compares them with the projection of data/, and writes only what is new, changed
+# or removed. A second run on the same commit writes nothing.
+#
+# It starts by hand only, and only the repository owner or an admin may start it. It is a dry run unless the box is
+# cleared: it reads the database, prints the plan and writes nothing. A run that writes must run on main.
+#
+# It has no timer. A timer is a decision of the owner, and it needs a change of this file and of its tests
+# (tests/graph-workflow.test.ts and tests/deploy/workflows.test.js).
+#
+# The four secrets are read from the environment of one step and are never printed. The database name always
+# comes from its secret: an Aura database is named after its instance. The sync refuses an address that does not
+# name this museum's instance, and a database that carries the stamp of another museum.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Dry run - read the database, print the plan, write nothing
+        type: boolean
+        default: true
+      allow_large_delete:
+        description: Allow a run that removes more than 2% of the stored nodes, or more than 500
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One sync at a time. A run that is writing is never cancelled.
+concurrency:
+  group: neo4j-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Project the records and sync them
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # github.actor is who started the run; github.triggering_actor is who started this attempt
+      # (it differs when another person re-runs the run). Both must be allowed.
+      - name: Only the repository owner or an admin may start this workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          ACTOR: ${{ github.actor }}
+          TRIGGERING_ACTOR: ${{ github.triggering_actor }}
+        run: |
+          set -euo pipefail
+          allowed() {
+            if [ "$1" = "$OWNER" ]; then return 0; fi
+            perm=$(gh api "repos/$GH_REPO/collaborators/$1/permission" --jq .permission 2>/dev/null || echo unknown)
+            [ "$perm" = "admin" ]
+          }
+          for who in "$ACTOR" "$TRIGGERING_ACTOR"; do
+            if ! allowed "$who"; then
+              echo "::error::$who may not start this workflow: only the repository owner or an admin may."
+              exit 1
+            fi
+          done
+          echo "Started by $TRIGGERING_ACTOR."
+
+      - name: Check out the commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+
+      # The projection and the sync use Node's own modules only, so nothing is installed: no package of another
+      # author runs in the job that holds the database secrets.
+      - name: Sync
+        env:
+          NEO4J_URI: ${{ secrets.NEO4J_URI }}
+          NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
+          NEO4J_PASSWORD: ${{ secrets.NEO4J_PASSWORD }}
+          NEO4J_DATABASE: ${{ secrets.NEO4J_DATABASE }}
+          # The script lets only a run that a person started, with the box cleared, write. Any other run is a dry run.
+          EVENT: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          ALLOW_LARGE_DELETE: ${{ inputs.allow_large_delete }}
+          # The sync refuses a projection with fewer nodes than this: a sign that records are missing from the
+          # checkout. Raise it as the museum grows.
+          MIN_NODES: '15000'
+        run: |
+          args=(--min-nodes "$MIN_NODES" --summary "$GITHUB_STEP_SUMMARY")
+          write=false
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$DRY_RUN" = "false" ]; then write=true; fi
+          if [ "$EVENT" = "workflow_dispatch" ] && [ "$ALLOW_LARGE_DELETE" = "true" ]; then args+=(--allow-large-delete); fi
+          if [ "$write" = "true" ] && [ "$GITHUB_REF" != "refs/heads/main" ]; then
+            echo "::error::A sync that writes runs on main only. This run is on $GITHUB_REF. Start it on main, or keep the dry run box set."
+            exit 1
+          fi
+          if [ "$write" = "true" ]; then echo "This run writes."; else args+=(--dry-run); echo "This run is a dry run."; fi
+          node tools/graph/sync.ts "${args[@]}"

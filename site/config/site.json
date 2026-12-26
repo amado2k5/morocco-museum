@@ -1,0 +1,90 @@
+{
+  "about": "Everything about this museum that is specific to its country. A museum of another country changes this file, the files of schema/ and the harvest lists; the generator, the checks and the Workers stay as they are.",
+  "country": {
+    "name": "Morocco",
+    "wikidata": "Q1028",
+    "iso": "MA"
+  },
+  "host": "morocco.islam.museum",
+  "origin": "https://morocco.islam.museum",
+  "uat_origin": "https://uat-morocco.islam.museum",
+  "lang": "en",
+  "title": "Morocco: the whole story",
+  "short_title": "Morocco",
+  "tagline": "A free and open museum of the whole history of Morocco: every place, every age and every people, from Jebel Irhoud to today.",
+  "mark": {
+    "about": "The name of the country in the three scripts of the museum, as the home page shows it. The Arabic and the Tifinagh form are the labels of the entity in the stored copy of Wikidata (read on 26 December 2026); the Latin form of the Tifinagh is computed (tools/ingest/lib/tifinagh.ts). The Latin form of the Arabic (`ar_latn`) is not computed: the same entity in the same stored copy gives the name \"al-Maġrib\" among its other names, and the museum writes its sound \"ġ\" with the two letters \"gh\". No vowel is guessed.",
+    "ar": "المغرب",
+    "ar_latn": "al-Maghrib",
+    "zgh": "ⵍⵎⵖⵔⵉⴱ",
+    "source": "source/wikidata",
+    "loc": "Q1028"
+  },
+  "parent": {
+    "name": "islam.museum",
+    "url": "https://islam.museum/"
+  },
+  "sisters": [
+    {
+      "name": "islam.museum",
+      "url": "https://islam.museum/"
+    },
+    {
+      "name": "egypt.islam.museum",
+      "url": "https://egypt.islam.museum/"
+    }
+  ],
+  "repository": "https://github.com/amado2k5/morocco-museum",
+  "graph": {
+    "about": "The graph database of this museum: one AuraDB instance, named here by its id. The id is public: it is the first part of the host name of the instance. The address, the user name, the password and the database name are secrets and are never written here. The tools (tools/graph/neo4j.ts) and the graph Worker (GRAPH_INSTANCE in workers/graph/wrangler.*.toml) refuse a connection whose address does not begin with this id.",
+    "instance": "e2acaa1c"
+  },
+  "themes": {
+    "dark": "Night",
+    "light": "Limewash"
+  },
+  "halls": [
+    {
+      "id": "time",
+      "path": "/time/",
+      "label": "Time"
+    },
+    {
+      "id": "land",
+      "path": "/land/",
+      "label": "Land"
+    },
+    {
+      "id": "doors",
+      "path": "/doors/",
+      "label": "Doors"
+    },
+    {
+      "id": "people",
+      "path": "/people/",
+      "label": "People"
+    },
+    {
+      "id": "collection",
+      "path": "/collection/",
+      "label": "Collection"
+    },
+    {
+      "id": "library",
+      "path": "/library/",
+      "label": "Library"
+    },
+    {
+      "id": "stories",
+      "path": "/stories/",
+      "label": "Stories"
+    }
+  ],
+  "long_view": {
+    "about": "A long view is a story of one subject through all ages. It names at least `min_chapters` chapters, and no chapter has more than the share `max_share` of its parts: no age is the whole story.",
+    "min_chapters": 12,
+    "max_share": 0.25
+  },
+  "data_licence": "CC0 1.0",
+  "text_licence": "CC BY-SA 4.0"
+}

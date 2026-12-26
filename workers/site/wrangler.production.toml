@@ -1,0 +1,41 @@
+# The host of morocco.islam.museum (production). Deployed only by .github/workflows/deploy.yml, which the founder
+# starts. No agent deploys it. The Worker reads objects under morocco/ in the bucket and nothing else: the bucket
+# is shared with other museums, and their folders are never read.
+#
+# Production: https://morocco.islam.museum, Worker morocco-museum, bucket islam-museum-search (folder morocco/).
+# The UAT twin is wrangler.uat.toml: a second file, not a wrangler environment, so nothing is inherited by mistake.
+# tools/deploy/lib/environments.mjs names the same Worker, host and bucket; tests/deploy/guard.test.js fails
+# if the two ever differ.
+name = "morocco-museum"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+# A Custom Domain: the first deploy creates the DNS record and the certificate on the islam.museum zone.
+routes = [{ pattern = "morocco.islam.museum", custom_domain = true }]
+# The museum answers at its own name only: no workers.dev address and no preview addresses, which would be second
+# hosts with the same pages.
+workers_dev = false
+preview_urls = false
+# No log of any request leaves the Worker: not to a log store, not to a tail consumer. The Worker itself writes no
+# log line either (tests/workers/site-worker.test.js).
+logpush = false
+
+[observability]
+enabled = false
+
+[[r2_buckets]]
+binding = "SITE_BUCKET"
+bucket_name = "islam-museum-search"
+
+[vars]
+# "allow" or "noindex". Only the exact word "allow" opens the museum to search engines: every answer then carries
+# X-Robots-Tag: all and /robots.txt is the build's own. Any other value closes it.
+ROBOTS = "allow"
+
+# The IndexNow key is not here. It is the Worker secret INDEXNOW_KEY, set by the deploy workflow from the repository
+# secret MOROCCO_INDEXNOW_KEY (wrangler secret bulk, on standard input). A variable of the same name here would clash.
+
+# The graph service is a second Worker (workers/graph/). This Worker passes /api/graph/* to it. A binding to a Worker
+# that does not exist makes the deploy fail, so deploy.yml deploys the graph Worker first, in the same run.
+[[services]]
+binding = "GRAPH"
+service = "morocco-museum-graph"
