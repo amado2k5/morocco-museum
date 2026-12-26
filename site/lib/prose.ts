@@ -6,10 +6,10 @@ import MarkdownIt from 'markdown-it';
 import { careOfFront } from './care.ts';
 import { date } from './dates.ts';
 import { FORMULA, honorify, newHonState, SIGN } from './honorific.ts';
-import { esc, raw, type Raw, markScripts } from './html.ts';
+import { esc, num, raw, type Raw, markScripts } from './html.ts';
 import { partAt } from './source-parts.ts';
 import { t } from './strings.ts';
-import type { Src } from '../../tools/ingest/lib/types.ts';
+import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
 
 const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
 // A wide table scrolls inside its own frame, and not the page.
@@ -250,18 +250,41 @@ export function opensWith(account: string, line: string): boolean {
   return words(first).startsWith(/…\s*$/.test(line) ? said.slice(0, -4) : said);
 }
 
+/** The facts of a record that an account may name, as `{{fact:urban-population}}`. Each is a count of the census. */
+const TEXT_FACTS = new Set(['population', 'households', 'urban population', 'rural population']);
+const FACT = /\{\{([^{}]*)\}\}/g;
+type Told = { id: string; facts?: Fact[]; src: Src[] };
+/**
+ * Fills the tokens of an account with the facts of its own record: "{{fact:population}}" gives the number and its day,
+ * "1,234 (2024)", with the source of the fact as a citation. Nobody types such a number. A token that the record cannot
+ * fill stops the build. `leaves` gets the address of the source.
+ */
+export function fillFacts(text: string, file: string, rec: Told | undefined, leaves?: Leaves): string {
+  return text.replace(FACT, (all, inside: string) => {
+    const key = /^fact:([a-z]+(?:-[a-z]+)*)$/.exec(inside)?.[1]?.replace(/-/g, ' ');
+    if (!key || !TEXT_FACTS.has(key)) throw new Error(`${file}: unknown token ${all}; an account has {{fact:…}} with ${[...TEXT_FACTS].map((x) => x.replace(/ /g, '-')).join(', ')}`);
+    const f = rec?.facts?.find((x) => x.k === key);
+    const s = f?.s === undefined ? undefined : rec!.src[f.s];
+    if (typeof f?.v !== 'number' || !f.at || !s) throw new Error(`${file}: ${rec?.id ?? 'the page'} has no "${key}" with its day and its source for the token ${all}`);
+    const loc = s.loc ?? '';
+    if (/[{}"]/.test(loc)) throw new Error(`${file}: the place in the source of ${all} cannot stand in a citation: ${loc}`);
+    if (s.url) leaves?.set(`${s.id}|${loc}`, s.url);
+    return `${num(f.v)} (${f.at}){cite:${s.id.slice('source/'.length)}${loc ? ` ${loc}` : ''}}`;
+  });
+}
+
 /**
  * The section "The account" of a page, from the text of a prose file of a record: the heading, the prose, and
  * the line that says who wrote it and when. Every page that shows an account uses this function, so no page can
  * show the front part as text or leave the line out. `take` gets the HTML of the text alone, for the text search.
  */
-export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null, take?: (html: string) => void): Raw {
+export function accountSection(text: string, file: string, notes: Notes, cites: string | null = null, take?: (html: string) => void, rec?: Told): Raw {
   const { front, body, fields } = splitFront(text, file, ['care']);
   careOfFront(fields, file);
   const leaves = leavesOf(cites);
   const who = [t('rec.written', front.by, date(front.written)),
     ...(front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on))), t('rec.written.check')].join(' ');
-  const html = anchorHeadings(prose(body, notes, 1, leaves).s);
+  const html = anchorHeadings(prose(fillFacts(body, file, rec, leaves), notes, 1, leaves).s);
   take?.(html);
   const line = `<p class="written">${esc(who)} <a href="/about/method/">${esc(t('rec.written.how'))}</a>.</p>`;
   return raw(`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${esc(t('rec.account'))}</h2>${html}${line}</section>`);

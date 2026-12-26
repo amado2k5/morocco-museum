@@ -1,13 +1,14 @@
 // Shared helpers for the checks. A check is a function that returns a list of problems; an empty list passes.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, statSync } from 'node:fs';
+import { readFileSync, lstatSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export const ROOT = resolve(import.meta.dirname, '..', '..');
 
 export type Problem = { file: string; line?: number; message: string };
-/** `note` is what a run found out that a reader of the result needs ("compared with commit 1234567"). */
-export type Check = { name: string; about: string; note?: string; run: () => Problem[] | Promise<Problem[]> };
+/** `note` is what a run found out that a reader of the result needs ("compared with commit 1234567").
+ * `lines` is a list that is printed when the check is asked for by itself: it is too long for a run of all checks. */
+export type Check = { name: string; about: string; note?: string; lines?: string[]; run: () => Problem[] | Promise<Problem[]> };
 
 /** Every file that git tracks or would track (not ignored), relative to the repository root. */
 export function trackedFiles(): string[] {
@@ -26,9 +27,14 @@ export function size(file: string): number {
   return statSync(resolve(ROOT, file)).size;
 }
 
+/** True for a link itself, wherever it leads. */
+export function isLink(file: string): boolean {
+  return lstatSync(resolve(ROOT, file), { throwIfNoEntry: false })?.isSymbolicLink() ?? false;
+}
+
 const TEXT_EXT = new Set([
   'md', 'json', 'jsonl', 'ts', 'js', 'mjs', 'css', 'html', 'yml', 'yaml', 'toml', 'py', 'sh', 'txt', 'svg', 'csv',
-  'tsv', 'xml', 'cypher', 'gitignore', 'gitattributes', 'editorconfig', 'nvmrc',
+  'tsv', 'xml', 'geojson', 'ndjson', 'vtt', 'srt', 'mdx', 'cjs', 'jsx', 'tsx', 'htm', 'wikitext', 'webmanifest', 'cypher', 'gitignore', 'gitattributes', 'editorconfig', 'nvmrc',
 ]);
 
 export function isText(file: string): boolean {

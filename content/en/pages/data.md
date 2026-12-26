@@ -15,6 +15,12 @@ Each file is gzip-compressed JSON Lines: one record on each line.
 
 A list of the files for programs is at [/data/index.json](/data/index.json).
 
+## The records by century
+
+The table counts the records by the date at which they begin. An object, a monument or a work begins when it was made, a person at birth, a state or a group when it was founded, a source when it was published. The table has no column for a class without a date.
+
+{{century-table}}
+
 ## What a record holds
 
 | Field | Meaning |
@@ -29,6 +35,7 @@ A list of the files for programs is at [/data/index.json](/data/index.json).
 | `rel` | Links to other records, each with a named relation |
 | `facts` | Other facts, each tied to one of the sources |
 | `stops` | For a road or a crossing: its stops in order |
+| `stretches` | For a net of roads: each stretch with its two ends, its length, how sure the source is of it, and its line |
 | `src` | The sources of the record |
 | `ext` | Identifiers of the same thing elsewhere (Wikidata, Pleiades, GeoNames, museum numbers) |
 | `own` | `im` when the record is kept by islam.museum |

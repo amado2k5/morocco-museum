@@ -3,33 +3,35 @@ import { calendarLink } from './calendar.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
-import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
+import type { Fact } from '../../tools/ingest/lib/types.ts';
 import { careNotice } from '../lib/care.ts';
 import { underCaution } from '../../tools/media/lib/published.ts';
 import { CLASS_INDEX, OWN_PAGES } from '../lib/class-index.ts';
 import { officeWords } from '../lib/calendar.ts';
-import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
-import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
+import { bounded, date, hijriYears, isBound } from '../lib/dates.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { dataSources, licenceOf } from '../lib/licence.ts';
 import { placeMapOf } from '../lib/locator.ts';
-import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
-import { volumeAndPage } from '../lib/scan.ts';
+import { accountSection, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
 import { byImportance, byName, type Land, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { partsOf, type TextPage } from '../lib/texts.ts';
 import { cardsOf, type PageCards } from '../lib/views.ts';
 import { listWay } from '../lib/ways.ts';
+import { lengthClass, plateNames } from '../lib/plate.ts';
 import { citedName, fullName } from '../lib/titles.ts';
 import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
 import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, latinTag, link, notShownNotice, keptBy, picturesOf, rowsSection, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
+import { sourceItems } from './source-items.ts';
 import { exhibitSection } from './exhibit.ts';
 import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
 import { placeMap } from './locator.ts';
 import { modelSection } from './model.ts';
 import { cardTexts, PERSPECTIVES_CSS, perspectivesSection } from './perspectives.ts';
+import { roadSection } from './route.ts';
+import { hereByKind, neighboursSection, protectedSection, seeSection, thurayyaLine, villageRows, villagesSection } from './place-parts.ts';
 import { cardOf, chapterYears, page } from './shell.ts';
 import { inTerritory, outsideNote, spanishNote, territoryNote } from './territory.ts';
 
@@ -101,7 +103,7 @@ export function connections(store: Store, r: R): Group[] {
     const many = r.cls === 'place' || r.cls === 'holder' || r.cls === 'state' || r.cls === 'topic';
     const plural = store.schema.classes[x.cls]?.plural ?? x.cls;
     // "Monuments and sites here" on the page of a place; "Born here" needs no "people" after it.
-    const title = !many ? p.in : r.cls === 'place' && e[0] === 'located_in' ? t('rec.group.here', sentence(plural)) : ALONE.has(e[0]) ? p.in : `${p.in}: ${plural}`;
+    const title = !many ? p.in : r.cls === 'place' && e[0] === 'located_in' ? x.cls === 'monument' ? t('place.here') : t('rec.group.here', sentence(plural)) : ALONE.has(e[0]) ? p.in : `${p.in}: ${plural}`;
     add(`i-${e[0]}${many ? '-' + x.cls : ''}`, title, e[1], e[2]?.cert);
   }
   const out = [...groups.values()];
@@ -235,14 +237,16 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
  * it as a name of that language, and a word of Tamazight is set in the typeface that has all its letters.
  */
 function namePlate(r: R, notes: Notes): Raw | '' {
-  const names = (r.names ?? []).filter((n) => n.type !== 'variant' && n.type !== 'old' && n.type !== 'ancient');
-  const ar = names.find((n) => n.lang === 'ar');
-  const tf = names.find((n) => /^(zgh|ber|shi|rif|tzm)$/.test(n.lang) && /[\u2d30-\u2d7f]/.test(n.t));
+  const { ar, tf } = plateNames(r);
   if (!ar && !tf) return '';
   const mark = (n: { s?: number }) => (typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : '');
   const tfLatin = tf ? tf.tr ?? tifinaghToLatin(tf.t) : undefined;
-  return h`<p class="plate">${ar ? h`<span class="plate-form">${foreign(ar.t, 'ar')}${ar.tr ? h` <span class="lg" lang="ar-Latn">${ar.tr}</span>` : ''}${mark(ar)}</span>` : ''}${
-    tf ? h` <span class="plate-form"><bdi lang="${tf.lang}" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg" lang="ber-Latn">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
+  // On a phone the name has a line of its own and its Latin form stands below it. A name of many signs keeps two lines from
+  // the first paint, and the title of a book the lines that it needs, whatever font the device has (decision D74).
+  const form = (script: 'ar' | 'tf', n: { t: string; s?: number }, name: Raw, latin?: Raw) => h`<span class="plate-form"><span class="plate-name plate-${script}${lengthClass(script, n.t) ? ` ${lengthClass(script, n.t)}` : ''}">${name}${latin ? '' : mark(n)}</span>${
+    latin ? h` <span class="plate-latin">${latin}${mark(n)}</span>` : ''}</span>`;
+  return h`<p class="plate">${ar ? form('ar', ar, foreign(ar.t, 'ar'), ar.tr ? h`<span class="lg" lang="ar-Latn">${ar.tr}</span>` : undefined) : ''}${
+    tf ? h` ${form('tf', tf, h`<bdi lang="${tf.lang}" dir="ltr">${tf.t}</bdi>`, tfLatin ? h`<span class="lg" lang="ber-Latn">${tfLatin}</span>` : undefined)}` : ''}${
     tf && !tf.tr && tfLatin ? h` <span class="plate-note">${t('rec.plate.computed')}</span>` : ''}</p>`;
 }
 
@@ -250,12 +254,14 @@ function namePlate(r: R, notes: Notes): Raw | '' {
 function namesSection(r: R, notes: Notes): Raw | '' {
   const names = r.names ?? [];
   if (!names.length && !r.flags?.includes('romanised')) return '';
+  // Who used a form is a column only where a source says it of one of the forms.
+  const used = names.some((n) => n.by);
   const row = (n: NonNullable<R['names']>[number]) => {
     const typeKey = n.type ? `rec.name.${n.type}` : '';
     const what = joinParts([langName(n.lang), n.type && n.type !== 'native' && hasString(typeKey) ? t(typeKey) : ''], ', ');
-    return h`<tr><td>${foreign(n.t, n.lang)}${n.tr ? h` <span class="lg" lang="${latinTag(n.lang)}">${n.tr}</span>` : ''}</td><td>${what}</td><td>${n.by ?? ''}</td><td>${typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : ''}</td></tr>`;
+    return h`<tr><td>${foreign(n.t, n.lang)}${n.tr ? h` <span class="lg" lang="${latinTag(n.lang)}">${n.tr}</span>` : ''}</td><td>${what}</td>${used ? h`<td>${n.by ?? ''}</td>` : ''}<td>${typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : ''}</td></tr>`;
   };
-  return h`<section class="names" aria-labelledby="h-names"><h2 id="h-names">${t('rec.names')}</h2>${names.length ? h`<div class="table-wrap"><table><thead><tr><th scope="col">${t('rec.names.form')}</th><th scope="col">${t('rec.names.lang')}</th><th scope="col">${t('rec.names.by')}</th><th scope="col">${t('rec.names.src')}</th></tr></thead><tbody>${names.map(row)}</tbody></table></div>` : ''}${
+  return h`<section class="names" aria-labelledby="h-names"><h2 id="h-names">${t('rec.names')}</h2>${names.length ? h`<div class="table-wrap"><table><thead><tr><th scope="col">${t('rec.names.form')}</th><th scope="col">${t('rec.names.lang')}</th>${used ? h`<th scope="col">${t('rec.names.by')}</th>` : ''}<th scope="col">${t('rec.names.src')}</th></tr></thead><tbody>${names.map(row)}</tbody></table></div>` : ''}${
     r.flags?.includes('romanised') ? h`<p class="variants note-own">${t('rec.flag.romanised')}</p>` : ''}</section>`;
 }
 
@@ -299,23 +305,6 @@ function throughTime(store: Store, r: R): Raw | '' {
     return n ? h`<li><a href="/at/${slugOf(land.id)}/${slugOf(c.id)}/">${name}</a> <span class="count">${num(n)}</span></li>` : h`<li><span class="none">${name}</span> <span class="count">0</span></li>`;
   });
   return h`<section class="along" aria-labelledby="h-through"><h2 id="h-through">${t('rec.through')}</h2><p class="tally-note">${t('rec.through.note', land.label)}</p><ol class="tally">${rows}</ol></section>`;
-}
-
-/** The day on which a source was read, or the version of islam.museum that a record was copied from. */
-function readWords(at?: string): Raw | '' {
-  if (!at) return '';
-  const version = IM_VERSIONS[at];
-  return h` <span class="derived">(${version ? t('src.version', dayWords(version)) : t('src.read', dayWords(at))})</span>`;
-}
-
-/** The numbered sources of a page, one list item for each: the name, the place in it, and the link to it. */
-export function sourceItems(store: Store, notes: Notes): Raw[] {
-  return notes.list.map((s: Src, i) => {
-    const rec = store.byId.get(s.id);
-    const name = rec ? link(rec) : s.id.replace(/^source\//, '');
-    return h`<li id="src-${i + 1}">${name}${s.loc ? h`, <span class="loc">${volumeAndPage(s.loc) ? locWords(s.loc) : s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
-      s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}${readWords(s.at)}</li>`;
-  });
 }
 
 function sourcesSection(store: Store, r: R, notes: Notes): Raw {
@@ -396,7 +385,7 @@ function account(store: Store, r: R, notes: Notes, parts: TextPage['parts']): Ra
   const file = join(ROOT, rel);
   if (existsSync(file)) {
     const cites = file.replace(/\.md$/, '.cites.json');
-    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null, take);
+    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null, take, r);
   }
   const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
   if (summary && summary !== r.desc) {
@@ -503,7 +492,7 @@ export function recordPage(store: Store, r: R, views: PageCards | undefined = ca
     const scans = g.key === 'o-edition' ? g.list.filter((x) => x.page) : [];
     const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
     const rest = g.list.length - shown.length;
-    return h`<section class="group">${countHead(3, g.title, g.list.length)}${g.key === 'i-ruler_of-person' ? comparedLine(store, r, notes) : ''}${cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
+    return h`<section class="group">${countHead(3, g.title, g.list.length)}${g.key === 'i-ruler_of-person' ? comparedLine(store, r, notes) : ''}${g.key === 'i-located_in-monument' && r.cls === 'place' ? hereByKind(store, shown, { from: r.id, cert: g.cert }) : cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
       scans.length ? h`<ul class="scans">${scans.map((x) => h`<li><a href="${String(x.page)}" rel="external">${t('rec.scan', x.label)}</a></li>`)}</ul>` : ''}${
       rest > 0 ? h`<p class="more"><a href="${r.url}${groupSlug(g.key)}/">${t('rec.seeAll', num(g.list.length))}</a></p>` : ''}</section>`;
   });
@@ -541,8 +530,14 @@ ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${modelSection(store, r)}
 ${filmSection(store, r)}
-${rowsSection(store, r.id)}
+${roadSection(store, r, notes)}
+${seeSection(store, r)}
+${villagesSection(store, r, notes)}
+${protectedSection(r, notes)}
+${rowsSection(store, r.id, villageRows(store, r))}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
+${thurayyaLine(store, r, notes)}
+${neighboursSection(store, r)}
 ${throughTime(store, r)}
 ${namesSection(r, notes)}
 ${librarySection(store, r.id)}

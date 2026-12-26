@@ -8,6 +8,8 @@
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /land/rif/,/people/]
 //                                          [-- --visitors 4] [-- --engine webkit]
 //
+// The Connections explorer is looked at in its three states: an answer, an empty answer, and the service away.
+//
 // --visitors is the number of pages that are open at the same time.
 // --only looks at the named pages alone, after a repair. A merge needs the whole list.
 // --engine is chromium, webkit (the engine of Safari and of every browser on an iPhone) or firefox. CI runs chromium; run
@@ -20,6 +22,10 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, firefox, webkit, type Page } from 'playwright';
 import sharp from 'sharp';
+import { trialPages } from './trial-pages.ts';
+import { longestPlates } from '../../site/lib/plate.ts';
+import { load } from '../../site/lib/store.ts';
+import { graphService } from '../dev/graph-service.mjs';
 import { ROOT } from './lib.ts';
 
 const option = (name: string): string | undefined => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
@@ -47,11 +53,16 @@ const remember = (html: string): void => {
     if (w && h) for (const [url] of tag.matchAll(/\/media\/[^\s"]+/g)) if (!pictures.has(url)) pictures.set(url, [w, h]);
   }
 };
+// The kinds of page that the museum has no record for yet, built in memory on invented records and served beside dist/.
+const store = load();
+const trials = trialPages(store);
 const server = createServer((req, res) => {
   let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
-  // No graph service stands behind this check: the address answers as the site Worker does when the service is away.
+  // The address answers as the site Worker does when the graph service is away. The other states: lookAtConnections.
   if (path.startsWith('/api/graph/')) { res.writeHead(503, { 'content-type': 'application/json' }); res.end('{"error":"the graph service is away"}'); return; }
   if (path.endsWith('/')) path += 'index.html';
+  const trial = trials.get(path.replace(/index\.html$/, ''));
+  if (trial) { remember(trial); res.writeHead(200, { 'content-type': TYPES['.html']! }); res.end(trial); return; }
   const file = join(DIST, normalize(path));
   const size = pictures.get(path);
   if (size && !existsSync(file)) {
@@ -129,12 +140,28 @@ function samplePages(): string[] {
   first(/^\/land\/arabic\/$/);
   first(/^\/land\/arabic\/\d+\/$/);
   first(/^\/land\/arabic\/[a-z]+\/$/);
+  // The ways of the People hall and the Library hall (decision D74).
+  // A prefecture with the part "What to see", and a city with monuments by kind and with its neighbours.
+  first(/^\/time\/deep\/$/);
+  first(/^\/door\/[^/]+\/show\/$/);
+  for (const u of ['/door/mellah/', '/place/fez-prefecture/', '/place/fez/', '/place/ternata/', '/land/fez-meknes-sais/']) first(new RegExp(`^${u}$`));
+  first(/^\/collection\/all\/chapter\/[^/]+\/$/);
+  first(/^\/collection\/holders\/$/);
+  first(/^\/people\/profession\/[^/]+\/$/);
+  first(/^\/library\/sources\/language\/[^/]+\/$/);
+  first(/^\/library\/sources\/century\/[^/]+\/$/);
+  first(/^\/library\/scripts\/$/);
   first(/^\/collection\/named\/[^/]+\/$/);
+  pages.push(...trials.keys());
   // Records chosen because they are long, hold much text in mixed scripts, or stand behind a notice. A later set adds
   // its own pages here when it adds the records.
   for (const u of PAGES_TO_KEEP) if (urls.includes(u) && !pages.includes(u)) pages.push(u);
+  // The name plates: the longest English label, the longest Arabic name and the longest Tifinagh name of a place.
+  for (const u of PLATES) if (urls.includes(u) && !pages.includes(u)) pages.push(u);
   return quick ? pages.slice(0, 6) : pages;
 }
+/** The pages whose name plate is measured with a font of the device that is narrower and wider: the three longest, and the page where the fault was found. */
+const PLATES = [...longestPlates(store), '/place/aarab-sebbah-gheris/'];
 /** Pages of records that the check always looks at, once the museum has them. */
 const PAGES_TO_KEEP: string[] = [
   // Set 3. A state with the museum's own account and its notes; a city with the small map and many records that
@@ -215,11 +242,18 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     await page.waitForTimeout(400);
     await page.waitForSelector('[data-fitting]', { state: 'detached', timeout: 30_000 }).catch(() => add('script', 'the slides of the show did not come to rest in 30 s'));
   };
+  // The number of slides that the page names is the number that the show has at this size: the script divides no slide.
+  const slides = async (at: string) => {
+    if (!js || !url.endsWith('/show/')) return;
+    const [named, has] = await page.evaluate("[Number(document.querySelector('[data-show]').dataset.slides), document.querySelectorAll('[data-slide]').length]") as [number, number];
+    if (named !== has) add(at, `the page names ${named} slides and the show has ${has}`);
+  };
   // Without JavaScript four sizes are enough: the layout is the same, less the two switches.
   const sizes = js ? SIZES : SIZES.filter(([, w]) => w === 320 || w === 740 || w === 768 || w === 1920);
   for (const [label, w, hgt] of sizes) {
     await page.setViewportSize({ width: w, height: hgt });
     await settled();
+    await slides(`${w}×${hgt} (${label})`);
     for (const message of await layoutProblems(page)) add(`${w}×${hgt} (${label})${js ? '' : ', no JavaScript'}`, message);
     // On a low screen the header leaves room for the page: its heading begins in the upper half.
     const top = hgt < 480 ? await page.evaluate("document.querySelector('h1')?.getBoundingClientRect().top + scrollY") as number : 0;
@@ -232,6 +266,7 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
     await page.setViewportSize({ width: w, height: hgt });
     await page.evaluate("document.documentElement.setAttribute('data-room', '')");
     await settled();
+    await slides(`${w}×${hgt}, Room mode`);
     for (const message of await layoutProblems(page)) add(`${w}×${hgt}, Room mode`, message);
     await page.evaluate("document.documentElement.removeAttribute('data-room')");
   }
@@ -261,9 +296,10 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
  */
 const STILL = 0.1;
 const STILL_ATLAS = 0.05; // the atlas fills late, so it is measured at every size, with a limit of its own
+const STILL_PLATE = 0.05; // a name plate with a stand-in font (decision D74)
 async function lookAtMovement(page: Page, url: string, state = 'a slow network'): Promise<void> {
   const atlas = url.startsWith(ATLAS);
-  const limit = atlas ? STILL_ATLAS : STILL;
+  const limit = atlas ? STILL_ATLAS : PLATES.includes(url) ? STILL_PLATE : STILL;
   for (const [w, hgt] of atlas ? SIZES.map(([, a, b]) => [a, b] as const) : [[390, 844], [1440, 900]] as const) {
     await page.setViewportSize({ width: w, height: hgt });
     await page.goto('about:blank');
@@ -281,21 +317,24 @@ const WATCH = `window.__moves = []; new PerformanceObserver((l) => { for (const 
 
 /**
  * The font of the device differs from machine to machine, so a wrap that depends on it can hide on one and show on another.
- * Here every machine has the same one: until the Arabic web font arrives, late, its letters stand in a copy of the same
- * face, drawn at `scale` per cent of its size. See docs/engineering/lessons/a-wrap-that-depends-on-the-font-moves-the-page.md.
+ * Here every machine has the same one: until the Arabic and the Tifinagh web fonts arrive, late, their letters stand in copies
+ * of the same faces, drawn at `scale` per cent of its size. See docs/engineering/lessons/a-wrap-that-depends-on-the-font-moves-the-page.md.
  */
 const DEVICE_SCALES = [80, 125];
-async function withDeviceArabic(page: Page, scale: number): Promise<void> {
+async function withDeviceFonts(page: Page, scale: number): Promise<void> {
   await page.route('**/assets/site.css', async (route) => {
     const answer = await route.fetch();
     const css = await answer.text();
-    const file = /url\("([^"]*noto-naskh-arabic[^"]*)"\)/.exec(css)?.[1];
-    const stack = /--arabic:\s*"Noto Naskh Arabic"\s*,/;
-    if (!file || !stack.test(css)) throw new Error('the style sheet has no Arabic web font, or no --arabic that begins with it');
-    await route.fulfill({ response: answer, body: `${css.replace(stack, '$&"Device Arabic",')}
-@font-face { font-family: "Device Arabic"; font-weight: 400 700; font-display: block; size-adjust: ${scale}%; src: url("${file}?device") format("woff2"); }` });
+    let body = css;
+    for (const [name, face, token] of [['Arabic', 'noto-naskh-arabic', /--arabic:\s*"Noto Naskh Arabic"\s*,/], ['Tifinagh', 'noto-sans-tifinagh', /--tifinagh:\s*"Noto Sans Tifinagh"\s*,/]] as const) {
+      const file = new RegExp(`url\\("([^"]*${face}[^"]*)"\\)`).exec(css)?.[1];
+      if (!file || !token.test(css)) throw new Error(`the style sheet has no ${name} web font, or no token that begins with it`);
+      body = `${body.replace(token, `$&"Device ${name}",`)}
+@font-face { font-family: "Device ${name}"; font-weight: 400 700; font-display: block; size-adjust: ${scale}%; src: url("${file}?device") format("woff2"); }`;
+    }
+    await route.fulfill({ response: answer, body });
   });
-  await page.route(/noto-naskh-arabic[^?]*$/, async (route) => { await new Promise((done) => setTimeout(done, 600)); await route.continue(); });
+  await page.route(/noto-(?:naskh-arabic|sans-tifinagh)[^?]*$/, async (route) => { await new Promise((done) => setTimeout(done, 600)); await route.continue(); });
 }
 
 /** A show in a classroom: on a screen that people sit in front of, no slide but the last is taller than the screen, and no word is small. */
@@ -312,6 +351,29 @@ async function lookAtShow(page: Page, url: string): Promise<void> {
     })`) as string[];
     for (const message of bad) findings.push({ page: url, where: `${w}×${hgt}, the show`, message });
   }
+}
+
+/**
+ * "What to see" on paper: at the width of A4 less its margins, opened by its own address, the page shows the list and its map
+ * alone, and nothing is wider than the paper. A place in Western Sahara keeps its standing note with the list.
+ */
+const A4 = { width: 718, height: 1047 };
+async function lookOnPaper(page: Page, url: string): Promise<void> {
+  await page.setViewportSize(A4);
+  await page.emulateMedia({ media: 'print' });
+  await page.goto(`${base}${url}#see`, { waitUntil: 'load' });
+  const add = (message: string) => { findings.push({ page: url, where: 'A4 paper, #see', message }); };
+  const got = await page.evaluate(`(() => {
+    const see = document.querySelector('#see');
+    const seen = [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden'; });
+    return { wide: Math.round(document.documentElement.scrollWidth - innerWidth), map: Boolean(see.querySelector('.pm-many')?.getBoundingClientRect().height), rows: see.querySelectorAll('li').length,
+      note: [...document.querySelectorAll('.territory')].every((e) => seen.includes(e)), other: seen.filter((e) => !see.contains(e) && !e.contains(see) && !e.closest('.territory') && !e.querySelector('.territory')).slice(0, 3).map((e) => e.tagName.toLowerCase() + '.' + e.className) };
+  })()`) as { wide: number; map: boolean; rows: number; note: boolean; other: string[] };
+  if (got.wide > 0) add(`the page is ${got.wide}px wider than the paper`);
+  if (!got.map) add('the map is not on the paper');
+  if (!got.rows) add('the list is not on the paper');
+  if (!got.note) add('the standing note of the place is not on the paper');
+  if (got.other.length) add(`something else of the page is on the paper: ${got.other.join(', ')}`);
 }
 
 /**
@@ -520,6 +582,94 @@ async function lookAtRings(page: Page, url: string): Promise<void> {
   if (!seen) findings.push({ page: url, where: 'the focus', message: 'the page has no search field to look at' });
 }
 
+/**
+ * The three states of the Connections, as a visitor meets them. The answers come from the real code of the graph Worker over
+ * the stand-in database of the tests, which holds the most important records of data/; the words come from the strings of the
+ * site. Each page is also looked at as every other page is (sizes, themes, axe). Returns the lines that name what was seen.
+ */
+const CONNECTIONS = '/connections/';
+const GRAPH_NODES = 2000; // the stand-in grows slow with the number of relationships
+async function lookAtConnections(): Promise<string[]> {
+  const words = JSON.parse(readFileSync(join(ROOT, 'site', 'strings', 'en.json'), 'utf8')) as Record<string, string>;
+  const say = (key: string, ...args: string[]): string => words[key]!.replace(/\{(\d)\}/g, (_, i) => args[Number(i)] ?? '');
+  /** The part of a string before its first gap: "The graph holds ". */
+  const start = (key: string): string => words[key]!.split('{')[0]!;
+  type Service = (request: Request) => Promise<Response>;
+  const full = await graphService(GRAPH_NODES), empty = await graphService(0);
+  const away: Service = async () => new Response('{"error":"the graph service is away"}', { status: 503, headers: { 'content-type': 'application/json' } });
+  const linked = new Map<string, number>();
+  for (const { a, b } of full.want.rels) for (const id of [a, b]) linked.set(id, (linked.get(id) ?? 0) + 1);
+  const cls = (id: string): string => id.split('/')[0]!;
+  // The record with the most links, and one that the graph holds without a link. Both have a page in this build.
+  const known = full.want.nodes.map((n) => n.id).filter((id) => existsSync(join(DIST, id, 'index.html')));
+  const most = known.filter((id) => linked.has(id)).sort((a, b) => linked.get(b)! - linked.get(a)! || (a < b ? -1 : 1))[0];
+  const lone = known.find((id) => !linked.has(id) && cls(id) !== 'door') ?? known.find((id) => !linked.has(id));
+  const nobody = 'person/no-such-record';
+  const at = (id: string): string => `${CONNECTIONS}?id=${id}`;
+  // `offers`: what the visitor can start with is on the page. `groups`: the page lists links.
+  type State = { state: string; url: string; service: Service; status: string; on: string[]; offers: boolean; groups: boolean };
+  const states: State[] = [
+    { state: 'an answer', url: CONNECTIONS, service: full.answer, status: '', on: [start('cx.graph')], offers: true, groups: false },
+    ...(most ? [{ state: 'an answer', url: at(most), service: full.answer, status: '', on: [words['cx.links']!, start('cx.graph')], offers: false, groups: true }] : []),
+    ...(lone ? [{ state: 'an empty answer', url: at(lone), service: full.answer, status: '', on: [words['cx.noLinks']!], offers: false, groups: false }] : []),
+    { state: 'an empty answer', url: at(nobody), service: full.answer, status: say('cx.missing', nobody), on: [], offers: true, groups: false },
+    { state: 'the service away', url: CONNECTIONS, service: away, status: words['cx.away']!, on: [], offers: true, groups: false },
+    { state: 'the service away', url: at(most ?? nobody), service: away, status: words['cx.away']!, on: [], offers: true, groups: false },
+    { state: 'the service away (its database is empty)', url: CONNECTIONS, service: empty.answer, status: words['cx.away']!, on: [], offers: true, groups: false },
+  ];
+  const seen: string[] = [];
+  for (const need of ['an answer with links', 'a record without a link']) {
+    if (need.startsWith('an') ? !most : !lone) findings.push({ page: CONNECTIONS, where: 'the states of the connections', message: `the graph of data/ holds no record for the state "${need}"` });
+  }
+  for (const s of states) {
+    const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    const from = findings.length;
+    const add = (message: string): void => { findings.push({ page: s.url, where: 'words', message }); };
+    // The first answers wait until the page before them is measured.
+    let open = (): void => {};
+    const measured = new Promise<void>((done) => { open = done; });
+    await page.route('**/api/graph/**', async (route) => {
+      await measured;
+      const res = await s.service(new Request(route.request().url(), { headers: { accept: 'application/json' } }));
+      await route.fulfill({ status: res.status, headers: Object.fromEntries(res.headers), body: await res.text() }).catch(() => {});
+    });
+    // The browser itself writes a line for each answer that is not 200; that line is no fault of the page.
+    page.on('console', (m) => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) add(`the console has an error: ${m.text().slice(0, 200)}`); });
+    page.on('pageerror', (e) => add(`the script stopped with an error: ${e.message.slice(0, 200)}`));
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(base + s.url, { waitUntil: 'load' });
+      const height = 'document.documentElement.scrollHeight';
+      const before = await page.evaluate(height) as number;
+      open();
+      await page.waitForSelector('#cx[data-ready]', { state: 'attached', timeout: 60_000 });
+      await page.waitForFunction(`document.getElementById('cx-status')?.textContent === ${JSON.stringify(s.status)}`, undefined, { timeout: 15_000 })
+        .catch(async () => add(`the line of the page says "${await page.locator('#cx-status').textContent()}" and not "${s.status}"`));
+      for (const text of s.on) await page.getByText(text).first().waitFor({ state: 'visible', timeout: 15_000 }).catch(() => add(`the page does not say "${text}"`));
+      const after = await page.evaluate(height) as number;
+      if (after < before) add(`the page grew shorter when the answer came: ${before}px, then ${after}px`);
+      // What stands under the view comes up again. The examples are among it when the museum holds a record of them.
+      if (s.offers) {
+        const under = page.locator('#cx ~ section, .cx-try a');
+        if (!await under.count()) add('nothing to start with stands under the view');
+        for (const part of await under.all()) if (!await part.isVisible()) { add('what the visitor can start with is not visible under the view'); break; }
+      }
+      const groups = await page.locator('.cx-groups .cx-items li').count();
+      if ((groups > 0) !== s.groups) add(s.groups ? 'the page lists no link' : `the page lists ${groups} links, and there is none`);
+      // Every link of the answer to a page of the museum.
+      const links = await page.evaluate("[...new Set([...document.querySelectorAll('#cx a')].map((a) => new URL(a.getAttribute('href'), location.href).pathname))].filter((p) => p !== '/connections/')") as string[];
+      if (s.groups && !links.length) add('no link leads to the page of a record');
+      for (const path of links) if ((await context.request.get(base + path)).status() !== 200) add(`the link to ${path} finds no page`);
+      await look(page, s.url, true);
+    } catch (e) { add(`the check could not finish: ${String(e).split('\n')[0]}`); }
+    for (const f of findings.slice(from)) f.where = `the connections, ${s.state}: ${f.where}`;
+    seen.push(`the connections, ${s.state}: ${s.url}`);
+    await context.close();
+  }
+  return seen;
+}
+
 // Several visitors at a time, each with a browser context of its own, take the next page from one list. A page that
 // cannot be looked at (it does not load, the browser loses it) is a finding and does not end the check.
 const VISITORS = Math.max(1, Number(option('--visitors') ?? 4));
@@ -558,21 +708,21 @@ try {
       }
       await context.close();
     }));
-    // The indexes of Arabic names and the atlas, once more with a font of the device narrower, and wider, than the web font.
-    const arabic = list.filter((u) => u.startsWith('/land/arabic/') || u.startsWith(ATLAS));
+    // The indexes of Arabic names, the atlas and the name plates, once more with a font of the device narrower, and wider, than the web font.
+    const arabic = list.filter((u) => u.startsWith('/land/arabic/') || u.startsWith(ATLAS) || PLATES.includes(u));
     for (const scale of arabic.length ? DEVICE_SCALES : []) {
       const context = await browser.newContext({ colorScheme: 'dark' });
       const page = await context.newPage();
       await page.addInitScript(WATCH);
-      await withDeviceArabic(page, scale);
-      const state = `an Arabic font of the device at ${scale}%, then the web font`;
+      await withDeviceFonts(page, scale);
+      const state = `fonts of the device for Arabic and Tifinagh at ${scale}%, then the web fonts`;
       for (const url of arabic) await lookAtMovement(page, url, state).catch((e) => { findings.push({ page: url, where: state, message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
       await context.close();
     }
   }
   pictureWait = 0;
   // Every show, and the way through the museum with a remote control.
-  const shows = quick ? [] : (only ?? sitemapUrls()).filter((u) => /^\/story\/[^/]+\/show\/$/.test(u));
+  const shows = quick ? [] : (only ?? [...sitemapUrls(), ...trials.keys()]).filter((u) => /^(?:\/trial)?\/(?:story|door)\/[^/]+\/show\/$/.test(u));
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(VISITORS, shows.length) }, async () => {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
@@ -585,10 +735,19 @@ try {
     await lookAtRings(await context.newPage(), url).catch((e) => { findings.push({ page: url, where: 'the focus', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
     await context.close();
   }
+  const htmlOf = (u: string) => trials.get(u) ?? (existsSync(join(DIST, u, 'index.html')) ? readFileSync(join(DIST, u, 'index.html'), 'utf8') : '');
+  for (const url of pages.filter((u) => htmlOf(u).includes(' id="see"'))) {
+    const context = await browser.newContext();
+    await lookOnPaper(await context.newPage(), url).catch((e) => { findings.push({ page: url, where: 'A4 paper, #see', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
+    await context.close();
+  }
   if (!only || only.includes('/')) {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
     await lookWithRemote(await context.newPage()).catch((e) => { findings.push({ page: '/', where: 'remote control', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
     await context.close();
+  }
+  if (only ? only.some((u) => u.startsWith(CONNECTIONS)) : !quick) {
+    for (const line of await lookAtConnections().catch((e) => { findings.push({ page: CONNECTIONS, where: 'the states of the connections', message: `the check could not finish: ${String(e).split('\n')[0]}` }); return []; })) console.log(line);
   }
   if (!only || only.includes(ATLAS)) {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
