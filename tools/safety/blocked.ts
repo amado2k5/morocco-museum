@@ -6,7 +6,7 @@
 //
 // The patterns are written for the normal form of a text (normalise.ts): small letters without accents, one space for
 // every hyphen, underscore, slash, apostrophe and line break. A place where an apostrophe may stand is written ` ?`.
-import { normalise, readings, type Normal } from './normalise.ts';
+import { normalise, readings, type Normal, plainForms } from './normalise.ts';
 
 type Source = {
   label: string;
@@ -99,12 +99,13 @@ export const NON_MATCHES: NonMatch[] = [
 ];
 
 /**
- * Titles of scholarly books that a person read. Unlike a non-match, a row is no pattern: only the exact string is free, letter by letter.
+ * Titles of scholarly books that a person read. Unlike a non-match, a row is no pattern: only the exact string is free, letter by letter, as the
+ * lists of the library give it (author, title, year and note), and only where it is the whole of a line or of a value.
  * Another edition, another spelling, a slug or a part of it stays caught. Only the founder decides on a row.
  */
 export const REVIEWED: readonly { exact: string; why: string; read: string; decided: string; day: string }[] = [
   {
-    exact: 'The Berbers and the Islamic State: the Marinid Experience in Pre-Protectorate Morocco',
+    exact: 'Maya Shatzmiller, The Berbers and the Islamic State: the Marinid Experience in Pre-Protectorate Morocco (2000; IA lending)',
     why: 'A scholarly book of the year 2000 on the Marinid state of the Middle Ages, in the lists of the library',
     read: 'Claude Fable 5.2, who proposed the row',
     decided: 'the founder',
@@ -328,8 +329,10 @@ function withoutNonMatches(n: Normal): Normal {
   return out;
 }
 
+/** The whole of a string: a line, or a value between two quotation marks. With one sign before or after it, it is another string. */
+const alone = (exact: string): RegExp => new RegExp(`(?<=^|["\\n])${exact.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|["\\n])`, 'g');
 /** The reviewed titles become signs of the same length, so every place stays where it is. */
-const withoutReviewed = (source: string): string => REVIEWED.reduce((s, r) => s.replaceAll(r.exact, '\ufffc'.repeat(r.exact.length)), source);
+const withoutReviewed = (source: string): string => REVIEWED.reduce((s, r) => s.replace(alone(r.exact), '\ufffc'.repeat(r.exact.length)), source);
 
 /** Every reading of a text that may name an entry, without the non-matches. */
 function* suspects(source: string): Generator<Normal> {
@@ -352,7 +355,8 @@ export function findBlocked(source: string): Hit[] {
 }
 
 /** The entries that the title of a source names. The bare words of an article, free in prose, are caught here when they are the whole title. */
-export function findBlockedTitle(title: string): Hit[] {
+export function findBlockedTitle(given: string): Hit[] {
+  const title = plainForms(given);
   const hits = findBlocked(title);
   if (!ARABIC.test(title) || !QUALIFIED.test(title)) return hits;
   const bare = normalise(title.replace(/[([].*$/su, '')).text.trim();

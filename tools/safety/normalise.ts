@@ -92,11 +92,20 @@ function small(cased: string): string {
   return text.length === cased.length ? text : Array.from({ length: cased.length }, (_, i) => { const c = cased[i]!.toLowerCase(); return c.length === 1 ? c : cased[i]!; }).join('');
 }
 
+const FORMS = new Map<string, string>();
+/** Full-width, small and raised signs as the plain sign of ASCII that NFKC makes of them (`＇` is `'`, `／` is `/`), one for one, so that every place stays. */
+export const plainForms = (s: string): string => s.replace(/[\u00b2\u00b3\u00b9\u2000-\u2bff\ufe50-\ufe6f\uff01-\uff5e]/g, (c) => {
+  let to = FORMS.get(c);
+  if (to === undefined) { const k = c.normalize('NFKC'); FORMS.set(c, to = /^[!-~]$/.test(k) ? k : c); }
+  return to;
+});
+
 /**
  * The normal form of a text. `join` says what becomes of a zero-width character, of an apostrophe and of a hyphen at the
  * end of a line: a space, or nothing. Both readings are right somewhere ("Qa'ida", "l'État"), so the block tries both.
  */
-export function normalise(source: string, { join = false, tags = false, brackets = false, glue = false }: Options = {}): Normal {
+export function normalise(given: string, { join = false, tags = false, brackets = false, glue = false }: Options = {}): Normal {
+  const source = plainForms(given);
   let cased = '';
   let exact = '';
   let slug = '';
@@ -121,7 +130,8 @@ export function normalise(source: string, { join = false, tags = false, brackets
   };
   const open = (i: number, what = ' ') => { if (gap < 0) gap = i; sort += what; };
   /** One character of the text as a reader sees it; `next` is what follows it. */
-  const put = (ch: string, i: number, next: string) => {
+  const put = (sign: string, i: number, next: string) => {
+    const ch = sign > '\u00ff' ? plainForms(sign) : sign;
     if (ZERO_WIDTH.test(ch)) { if (!join) open(i); return; }
     if (APOSTROPHE.test(ch)) { if (!join || /^s(?![\p{L}])/u.test(next)) open(i); return; }
     if (ch === '\n') { open(i, ''); breaks++; return; }
