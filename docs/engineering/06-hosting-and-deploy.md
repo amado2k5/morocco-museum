@@ -450,6 +450,7 @@ and `github.triggering_actor`, so a re-run by another person is tested too. The 
 | Workflow | Starts | Guard | Inputs (default) |
 |---|---|---|---|
 | [`deploy.yml`](../../.github/workflows/deploy.yml), "Deploy production" | by hand | owner or admin, and only from `main` | `plan_only` (false), `max_writes` ("20000"), `allow_deletes` (false), `announce_all` (false) |
+| [`deploy-preview.yml`](../../.github/workflows/deploy-preview.yml), "Deploy production preview" | by hand | owner or admin, and only from `main` | `plan_only` (false), `max_writes` ("20000"), `allow_deletes` (false) |
 | [`deploy-uat.yml`](../../.github/workflows/deploy-uat.yml), "Deploy UAT" | by hand | owner or admin, any branch | `plan_only` (false), `max_writes` ("20000"), `allow_deletes` (false) |
 | [`media.yml`](../../.github/workflows/media.yml), "Media" | by hand | owner or admin; production only from `main` | `environment` (uat), `plan_only` (false), `max_writes` ("20000") |
 | [`neo4j-sync.yml`](../../.github/workflows/neo4j-sync.yml), "Neo4j sync" | by hand only | owner or admin; a run that writes only on `main` | `dry_run` (true), `allow_large_delete` (false) |
@@ -462,9 +463,22 @@ The 3 Neo4j workflows are described in [09-graph-service.md](09-graph-service.md
 
 No workflow that holds a secret has a timer, and none holds a recipe for one. In each of them `workflow_dispatch` is
 the only trigger, the guard of the owner or an admin is the first step, and no condition skips that step. The tests
-hold this for all 7 (`tests/deploy/workflows.test.js`; for the sync and the keep-awake run also
+hold this for all 8 (`tests/deploy/workflows.test.js`; for the sync and the keep-awake run also
 `tests/graph-workflow.test.ts`). A timer is a decision of the owner; it needs a change of the workflow and of its
 tests (decision D37).
+
+### The production preview
+
+While the museum is being built, the founder can show it at `https://morocco.islam.museum` with "Deploy production
+preview" (decision D78). It is the production deploy with three differences: the launch check lists its open points
+and does not stop the run; the site Worker is deployed with
+[`wrangler.preview.toml`](../../workers/site/wrangler.preview.toml), the production file with `ROBOTS = "noindex"`,
+so every answer says `noindex, nofollow` and `/robots.txt` closes the site; no IndexNow key is set and nothing is
+announced. The smoke test asks for a closed host. It writes to the production folder and deploys the production
+Worker, so it shares the queue `deploy-production` with the production deploy.
+
+The museum opens with one run of "Deploy production": it deploys `wrangler.production.toml` over the preview, and
+the launch check must pass. Start that run with `announce_all`, because no page was announced before it.
 
 ### The steps of a deploy
 
@@ -588,7 +602,7 @@ prepare the run, say which workflow and which inputs, and ask (decision D20). Th
    repository. The release must be public, not a draft: the tools get a 404 for every file of a draft.
 3. **Media first.** Start "Media" for the environment. It uploads the tiles, then the media. The deploy workflow
    stops when a file of the index is not in the bucket.
-4. **A plan-only run first.** "Deploy production" with `plan_only` prints what a deploy would write and delete and
+4. **A plan-only run first.** "Deploy production" (or, before the launch, "Deploy production preview") with `plan_only` prints what a deploy would write and delete and
    whether a guard would refuse it. The first deploy writes every file, so read the number of Class A operations in
    the plan and give `max_writes` at least that number.
 5. **The graph database can wait.** A deploy passes while the database is empty; the smoke test prints a warning.
