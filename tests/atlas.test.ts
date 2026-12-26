@@ -108,6 +108,15 @@ test('the filters are named from the strings file, one for each group', () => {
   for (const g of GROUPS) assert.ok(body().includes(`data-g="${g}" checked> `) && body().includes(t(`atlas.g.${g}s`)), g);
 });
 
+test('the legend alone explains a mark: the five shapes, each different, with the words of the checkboxes', () => {
+  const html = body();
+  const legend = /<ul class="atlas-key-shapes">(.*?)<\/ul>/.exec(html)![1]!;
+  const rows = [...legend.matchAll(/<li>(<svg .*?<\/svg>)(.*?)<\/li>/g)];
+  assert.deepEqual(rows.map((m) => m[2]), GROUPS.map((g) => t(`atlas.g.${g}s`)));
+  assert.equal(new Set(rows.map((m) => m[1])).size, GROUPS.length);
+  GROUPS.forEach((g, i) => assert.ok(html.includes(`data-g="${g}" checked> ${rows[i]![1]} ${rows[i]![2]}</label>`), g));
+});
+
 test('the address of a point on the atlas', () => {
   assert.equal(atlasAt(34.04333, -5.00333), `${ATLAS_URL}?at=10/34.0433/-5.0033`);
 });

@@ -160,6 +160,7 @@
   "atlas.credit": "Rivers: Made with Natural Earth. Places: the sources that each record names. Map software: Leaflet, PMTiles.",
   "atlas.creditMore": "Licences and credits",
   "atlas.key": "The colours and the shapes",
+  "atlas.key.shape": "The shape of a point says what the place is. The popup of a point and the list of the places in view say it in words.",
   "atlas.key.land": "The colour of a point is the colour of the family of its land.",
   "atlas.key.ground": "The colours of the ground",
   "atlas.ground.bare": "Bare ground and sand",

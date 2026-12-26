@@ -57,6 +57,8 @@ html:not([data-js]) .atlas :is(.atlas-controls, .atlas-map, .atlas-key, .atlas-i
 .atlas-key ul { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-5); margin: 0 0 var(--s-3); padding: 0; list-style: none; }
 .atlas-key li { display: inline-flex; align-items: center; gap: .5em; }
 .atlas-swatch { width: 1.25rem; height: 1.25rem; border: 1px solid var(--line-strong); }
+/* A plain square of colour: the small turned tile of the other pages is the shape of a monument here. */
+.atlas-swatch-land { background: var(--land); }
 .atlas-swatch-bare { background: var(--g-bare); } .atlas-swatch-scrub { background: var(--g-scrub); } .atlas-swatch-crops { background: var(--g-crops); }
 .atlas-swatch-forest { background: var(--g-forest); } .atlas-swatch-built { background: var(--g-built); } .atlas-swatch-water { background: var(--g-water); }
 
@@ -90,5 +92,5 @@ html:not([data-js]) .atlas :is(.atlas-controls, .atlas-map, .atlas-key, .atlas-i
 .atlas-river-key { width: 1.5rem; height: 2px; background: var(--g-river); }
 .atlas-label::before { display: none; }
 html[data-room] .atlas-label { font-size: 1.1rem; }
-@media (forced-colors: active) { .atlas-swatch, .atlas-river-key, .atlas-key .tile { forced-color-adjust: none; } }
+@media (forced-colors: active) { .atlas-swatch, .atlas-river-key { forced-color-adjust: none; } }
 @media print { .atlas { display: none; } }

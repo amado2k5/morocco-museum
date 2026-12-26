@@ -38,6 +38,8 @@ const SHAPES: Record<(typeof GROUPS)[number], Raw> = {
   m: h`<path d="M8 1l7 7-7 7-7-7z"/>`, n: h`<path d="M3 3h10v10H3z"/>`,
 };
 
+const shape = (g: (typeof GROUPS)[number]): Raw => h`<svg class="atlas-shape" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${SHAPES[g]}</svg>`;
+
 /** A small still map with one dot for each town and commune, in the shared drawing of the locator. No line is added. */
 function dotMap(places: R[], label: string): Raw {
   const at = [...new Set(places.filter((p) => p.geo && inFrame(p.geo[0], p.geo[1]) && !p.flags?.includes('doubtful-position')).map((p) => mapXY(p.geo![0], p.geo![1]).join(' ')))];
@@ -81,10 +83,10 @@ export function atlasBody(store: Store, points: number, overlays: Overlay[]): Ra
 <div class="atlas" id="atlas" data-land="${STILL_FILE}" data-index="/atlas/index.json" data-tiles-light="${TILES.light}" data-tiles-dark="${TILES.dark}" data-strings="${JSON.stringify(atlasStrings())}">
 <div class="atlas-grid"><div class="atlas-controls"><div class="atlas-tools" role="group" aria-label="${t('atlas.tools')}"><p class="atlas-goto"><label for="atlas-land">${t('atlas.goto')}</label> <select id="atlas-land" autocomplete="off"><option value="">${t('atlas.goto.all')}</option>${
     store.lands.map((l) => h`<option value="${slug(l.id)}">${l.label}</option>`)}</select></p>${
-    GROUPS.map((g) => h`<label class="atlas-g"><input type="checkbox" autocomplete="off" data-g="${g}" checked> <svg class="atlas-shape" viewBox="0 0 16 16" aria-hidden="true" focusable="false">${SHAPES[g]}</svg> ${t(`atlas.g.${g}s`)}</label>`)}</div>
+    GROUPS.map((g) => h`<label class="atlas-g"><input type="checkbox" autocomplete="off" data-g="${g}" checked> ${shape(g)} ${t(`atlas.g.${g}s`)}</label>`)}</div>
 ${overlaySwitches(overlays)}</div>
 <div class="atlas-frame">${stillMap(store)}<div class="atlas-map" id="atlas-map" role="region" aria-label="${t('atlas.mapLabel')}"></div><div class="atlas-notes"><p class="atlas-note" id="atlas-note" role="status"></p><p class="atlas-note" id="atlas-base-note" hidden>${t('atlas.noBase')}</p></div></div>
-<div class="atlas-side"><p class="atlas-plain">${t('atlas.plain', still.n)}</p><details class="atlas-key"><summary>${t('atlas.key')}</summary><p>${t('atlas.key.land')}</p><ul>${store.quarters.map((q) => h`<li data-q="${q.id}"><span class="tile"></span>${q.label}</li>`)}</ul><p>${t('atlas.key.ground')}</p><ul>${
+<div class="atlas-side"><p class="atlas-plain">${t('atlas.plain', still.n)}</p><details class="atlas-key"><summary>${t('atlas.key')}</summary><p>${t('atlas.key.shape')}</p><ul class="atlas-key-shapes">${GROUPS.map((g) => h`<li>${shape(g)}${t(`atlas.g.${g}s`)}</li>`)}</ul><p>${t('atlas.key.land')}</p><ul>${store.quarters.map((q) => h`<li data-q="${q.id}"><span class="atlas-swatch atlas-swatch-land"></span>${q.label}</li>`)}</ul><p>${t('atlas.key.ground')}</p><ul>${
     GROUND.map((k) => h`<li><span class="atlas-swatch atlas-swatch-${k}"></span>${t(`atlas.ground.${k}`)}</li>`)}<li><span class="atlas-river-key"></span>${t('atlas.rivers')}</li></ul></details>
 <p class="atlas-credit">${t('atlas.noLine')}</p><p class="atlas-credit">${t('atlas.credit.relief', store.schema.licences['copernicus-dem']!.credit!)}</p><p class="atlas-credit">${t('atlas.credit.cover')}</p><p class="atlas-credit">${t('atlas.credit')} <a href="/about/licences/#a-maps">${t('atlas.creditMore')}</a></p></div></div>
 <section class="atlas-inview" aria-labelledby="h-inview"><h2 id="h-inview">${t('atlas.inView')}</h2><p class="atlas-count" id="atlas-count" aria-live="polite"></p><div id="atlas-list"></div></section>
