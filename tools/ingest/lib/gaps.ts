@@ -14,7 +14,7 @@ export type Gaps = {
   about: string;
   /** The Wikidata id, the name, and the record. A fourth field says why the record does not carry the Wikidata id. */
   subjects: string[][];
-  /** The Wikidata id (or `<holder>:<number>` for an object without one), the name, and the reason why the museum has no record of it. */
+  /** The Wikidata id (or `<holder>:<number>` for an object without one), the name, and the reason why the museum has no record of it. A fourth field is the mark of the check `residue`. */
   left: string[][];
 };
 export const gapsFile = (): Gaps => JSON.parse(readFileSync(join(ROOT, 'schema', 'gaps.json'), 'utf8'));

@@ -694,3 +694,34 @@ back with the first holder whose road is open, the Metropolitan Museum of Art. T
 
 Set aside: every object that the holder's search gives for "Morocco" or "Fez" (most of the 625: fezzes, shoes of
 morocco leather, objects of other countries); a review by samples; cards for all pictures, looked at later.
+
+**D72 · Events, groups, works and topics: what brings a record in, the tie, and the floor of a page.**
+
+1. *What brings a record in.* An event of ten kinds (battle, siege, war, treaty, rising, congress, earthquake, epidemic, famine,
+   law) with a place of the museum, a state of the museum that took part, or a row of `schema/ties.json`. A group of history (tribe,
+   confederation, people, Sufi order, community, family) with a seat, an origin or a home in a place of the museum. A
+   work whose author or subject is a record. A topic, a ruling house and a law only from a list (`schema/topics.json`,
+   `groups.json`, `works.json`). "Country: Morocco" alone is no tie. Elections, protests, summits, censuses, accidents and the groups of
+   the present are counted and left out. The rules are in `tools/ingest/lib/wd-slice.ts`, each with a test.
+2. *The line and the clause.* Both are built from statements. "Between A and B" is written only when the source names two sides and
+   both have a name. A party without a name in the stored copy is a fact of the page: "one more party, for which the
+   museum's copy of the source has no name". It is never guessed.
+3. *The tie.* A person, object, monument, event, work or group that lies in no place of the museum has the field `tie`. The check
+   `ties` fails without it.
+4. *The floor.* A page needs a name in English and a line; a stated tie, its own or that of a record that it links to; and an account, a picture,
+   three facts or links of different kinds, or for a place its position. A clause of a tie or a text of islam.museum counts as the
+   line. A chapter that was worked out from the date alone is no tie and no kind of link. The country of a topic is its tie, because the
+   list of the topics is chosen by hand. A state is outside the floor for the same reason.
+5. *The floor is worked out at each build* (`tools/ingest/lib/floor.ts`) and no tool writes it into the data: an account lifts a record
+   without an ingest. Below it a record is a row on the page of its place, state, person or chapter, else on the list of its class. The search
+   leads to the row, the old address leads to that page, and the graph has no node. The check is `floor`.
+6. *The measure.* `derived/coverage.json` is the only place of the numbers. The check `coverage` compares it with the records. What is short
+   of T4 and T5 is a point of the launch check, not a failure.
+7. *What must not be missed.* `tools/ingest/must.ts` asks of each item of the seven lists whether its entity has a tie. The due items
+   are in `schema/must.json`, the others in `schema/gaps.json` with a reason. A due item without a record is a point of the launch check.
+8. *The chapter of a person who held an office* is the chapter of the office. "Ten years before the death" had put the first
+   Idrisid before the Idrisids; that rule stands for a person without an office.
+9. *A year of the lists of the rulers is the year of the commit*, not that of the build (check `deterministic`).
+
+Set aside: a flag `below-floor` in the data, which goes stale with the first account; a page for every record; a tie by the country alone;
+the due items as a failure of `npm run check`, which would be red until the museum is full.

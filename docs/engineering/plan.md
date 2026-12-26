@@ -39,12 +39,12 @@ decision with a reason.
 
 | # | Target | Check |
 |---|---|---|
-| T1 | Every item of `index/must-not-miss/` has a record, or a written reason in `schema/gaps.json` | `gaps` |
+| T1 | Every item of `index/must-not-miss/` has a record, or a written reason in `schema/gaps.json`; an item that is due (`schema/must.json`) and has no record is a point of the launch check | `gaps`, `check:launch` |
 | T2 | All 12 regions, all 75 provinces and prefectures and every commune of the administrative list have a page with: an English and an Arabic name (Tifinagh where a source gives one), a position on the map, and a line for every chapter of history | `places-complete` |
 | T3 | Prose and picture coverage is measured for every class and every chapter, written to `derived/coverage.json`, and printed on the method page from that file | `coverage` |
 | T4 | Floors of written accounts: every chapter has its long account (1,000 words or more, 25 citations or more); every land, region, province, prefecture, door and listed state has an account; every ruler of a Moroccan state has an account; cornerstone records (importance 1) 100%, major records (importance 2) 80% or more | `coverage` |
 | T5 | Balance: no chapter from "the Arab conquest" on has fewer than 40 records with a written account; chapters of antiquity have 25 or more; the two chapters of prehistory have 12 or more | `coverage` |
-| T6 | A page exists only when it has something to read or see. A person, object, monument, event, work or group gets a page only with an account, an open picture, or two or more connections to other records, and with a stated tie to Morocco. A record below the floor stays in the lists, the search and the open data | `floor` |
+| T6 | A page exists only when it has something to read or see: a name in English and a line of its own; a stated tie to Morocco; and an account, a picture, three or more sourced facts or links of different kinds, or for a place its position (`18-page-types.md`, section 2; decision D72). A record below the floor is a row on the page of its parent, and stays in the search and the open data | `floor`, `ties` |
 | T7 | No raw Wikidata description is the opening line of a page: a description is written or edited by the museum, or the line is left out | `ledes` |
 | T8 | Addresses: no slug repeats a word, carries a Wikidata number or a source's internal number, or is cut off; no label is a placeholder ("Dynasty 00", "unnamed") | `ids` |
 | T9 | Positions: no cluster of unrelated records on one identical point; every position lies inside the frame of the map; latitude and longitude are never swapped (two known places are tested in each direction) | `positions` |

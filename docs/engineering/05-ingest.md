@@ -133,6 +133,8 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 7 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
 | 8 | `node tools/ingest/documents.ts` | `schema/documents.json` | `data/source/documents-00.jsonl` |
 | 9 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
+| 10 | `node tools/ingest/must.ts` (the first time with `MUSEUM_RAW` on the harvest) | the seven lists of `index/must-not-miss/`, then their copies in `$MUSEUM_WORK/must/`; the compact file; the records | `schema/must.json`, rows of `schema/gaps.json` |
+| 11 | `node tools/ingest/coverage.ts` | the records, the pictures, the accounts | `derived/coverage.json` |
 
 The compact file (step 1) keeps the property ids (`P31`, `P131`), the labels in eleven more languages (`l`), the
 links to five wikis and the day of the last change. On 26 December 2026 it held 176,493 entities; the hard block
@@ -199,6 +201,29 @@ rules; three monuments with a founder and no date had no chapter. Known to be mi
 the Banu Marin (their office names no jurisdiction in the source), the Marinid Tombs (no date and no founder in the
 source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub" has two rules, 1358 and 1362 to
 1366: Set 5 compares every list of rulers with a printed list before it is shown as complete.
+
+**What `wikidata.ts` does (rule set 2, D72).** Events, groups, works and topics.
+
+- A type that the table does not hold is read through the types above it (`kindAbove`, four steps).
+- Written: 150 events, 12 groups, 2 works, 5 topics, and three states with their rulers (13 persons more).
+- Left out, by the count of the run: 965 works with no author and no subject among the records; 312 events with no place and no
+  state; 298 government bodies; 216 elections; 201 football clubs; 174 universities; 108 military operations; 81 groups with no place;
+  65 parties; 34 musical groups; 30 institutes; 24 sports clubs; 21 conquests; 18 accidents; 15 protests; 12 raids; 12 cabinets; 9
+  gatherings; 7 censuses; 7 summits; 7 armies; 6 events with no nearer kind; 3 with a tie and no English name.
+- A book of the library is an edition of a work when its title names the author and the work, or a spelling of the work that a person read
+  (`schema/works.json`). Rawd al-Qirtas has four.
+
+**Read after the first run (26 December 2026).** Every record of the four classes was read: 150 events, 12 groups, 2 works, 5 topics.
+Put right after the read: a region named beside its own province; a date with a doubt in the line; "the" before a state; words of the
+source that the museum does not use (`schema/record-fixes.json`, `words`). Known: 87 events name a party that has no name in the stored
+copy. The types earthquake (Q7944) and Sufi order (Q816321) have no entity there, so their labels could not be read back. The source
+calls some conquests "Battle of …"; the label stays that of the source.
+
+**Below the floor after the run:** 46 events, 11 groups, 5 topics and 10 places. They are rows until an account, a picture or a link lifts them.
+
+**What `must.ts` does (D72).** It copies the seven lists of `index/must-not-miss/` into `$MUSEUM_WORK/must/` once (with `MUSEUM_RAW` on the
+harvest), and then needs no drive. 5,638 rows, 4,987 items: 371 have a record, 3,366 are due and have none, 1,249 have no tie and a reason in
+`schema/gaps.json`. Run it after each ingest of `wikidata.ts`, and `coverage.ts` after it. `--open` prints the due items.
 
 **What `objects/met.ts` does (rule set 1, D71).** The Metropolitan Museum of Art, Open Access, CC0. The code of the tie
 is `lib/ties.ts` and its words are in `schema/ties.json`; the tests are `tests/object-ties.test.ts` and

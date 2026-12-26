@@ -395,3 +395,20 @@ After it: 128 objects (81, 41 and 6), 110 pictures shown, 18 hidden.
 
 **Measures.** 3,931 pages (7,016 files), with the records of islam.museum merged in. All 37 checks pass. 1,566 tests:
 1,556 pass, 10 wait, none fails.
+
+## 26 December 2026 · Events, groups, works and subjects, and the floor of a page
+
+The Wikidata tool learned four more classes: 150 events, 12 groups, 2 works and 5 subjects. Most of what the harvest offers stayed out, and the
+run says how many of each kind and why (`05-ingest.md`, section 6; decision D72).
+
+**A page must have something to read.** The first build made a page of every battle that has a name and a year. Now a record below the floor
+is a row on the page of its town or its state, and an account lifts it again without a run of any tool.
+
+**What the new checks found on their first run.**
+- Jebel Irhoud lay in no place of the museum, and nothing on its page said why it is there.
+- The lists of the rulers used the year of the day of the build: two builds on two sides of a New Year would have differed.
+- 1,023 pages printed Tifinagh without its direction, and five Arabic lines had one bracket of a pair outside.
+- The method page promised measured numbers and had none. It has two tables now, from one file.
+
+**What the lists of the harvest are worth.** Of the 4,987 items of the seven lists "must not miss", 922 have no tie in the source at all: the lists
+were made by links between pages, and Aristotle and Paris stand in them.

@@ -121,6 +121,23 @@ export function connections(store: Store, r: R): Group[] {
   return out;
 }
 
+/**
+ * What the page of a state says about its list of rulers. No list is called complete before a person compared it with a
+ * printed one: the field `x.compared` of the state (written from schema/states.json) holds the printed pages of the
+ * comparison and the number of its source on the record.
+ */
+export function comparedLine(store: Pick<Store, 'byId'>, r: Pick<R, 'cls' | 'inb' | 'src' | 'x' | 'id'>, notes: Notes): Raw | '' {
+  if (r.cls !== 'state') return '';
+  const rulers = r.inb.filter((e) => e[0] === 'ruler_of');
+  if (!rulers.length) return '';
+  const c = r.x?.compared as { from: number; to: number; s: number } | undefined;
+  if (!c) return h`<p class="derived">${t('rec.rulers.open')}</p>`;
+  const late = rulers.some((e) => { const q = e[2] as { from?: number; to?: number } | undefined; return Math.max(q?.from ?? -9999, q?.to ?? -9999) > LANE_POOLE; });
+  return h`<p class="derived">${t('rec.rulers.compared', c.from === c.to ? `p. ${c.from}` : `pp. ${c.from}–${c.to}`)}${r.src[c.s] ? notes.mark(r.src[c.s]!) : ''}${late ? ` ${t('rec.rulers.late')}` : ''}</p>`;
+}
+/** The last year that the printed list of 1894 can know of. */
+const LANE_POOLE = 1893;
+
 export function groupSlug(key: string): string {
   return key.replace(/_/g, '-');
 }
@@ -486,9 +503,12 @@ export function recordPage(store: Store, r: R, views: PageCards | undefined = ca
   const tie = typeof r.tie === 'string' ? r.tie : '';
 
   const conn = groups.map((g) => {
+    // The editions of a work: each with the way to its scan, where the library has one.
+    const scans = g.key === 'o-edition' ? g.list.filter((x) => x.page) : [];
     const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
     const rest = g.list.length - shown.length;
-    return h`<section class="group">${countHead(3, g.title, g.list.length)}${cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
+    return h`<section class="group">${countHead(3, g.title, g.list.length)}${g.key === 'i-ruler_of-person' ? comparedLine(store, r, notes) : ''}${cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
+      scans.length ? h`<ul class="scans">${scans.map((x) => h`<li><a href="${String(x.page)}" rel="external">${t('rec.scan', x.label)}</a></li>`)}</ul>` : ''}${
       rest > 0 ? h`<p class="more"><a href="${r.url}${groupSlug(g.key)}/">${t('rec.seeAll', num(g.list.length))}</a></p>` : ''}</section>`;
   });
 
