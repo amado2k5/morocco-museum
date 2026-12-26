@@ -1,5 +1,5 @@
 {
-  "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
+  "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory; `credit` is the line of credit in the words that the source asks for. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
       "id": "source/morocco-museum",
@@ -46,6 +46,38 @@
       "lic": "odbl",
       "terms": "ODbL 1.0",
       "desc": "The free map of the world, made by its contributors."
+    },
+    {
+      "id": "source/natural-earth",
+      "kind": "dataset",
+      "label": "Natural Earth",
+      "publisher": "Tom Patterson, Nathaniel Vaughn Kelso and contributors",
+      "url": "https://www.naturalearthdata.com/",
+      "lic": "pd",
+      "terms": "Public domain",
+      "desc": "A map of the world at small scales, made for map makers. The museum takes the rivers of the atlas from it, and the land and the rivers of the small map of a place."
+    },
+    {
+      "id": "source/copernicus-dem",
+      "kind": "dataset",
+      "label": "Copernicus DEM GLO-30",
+      "publisher": "European Union and ESA, for the Copernicus programme; the provider of the model is Airbus Defence and Space GmbH",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "lic": "copernicus-dem",
+      "terms": "Copernicus DEM licence",
+      "terms_url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "desc": "A model of the heights of the ground, with one height for about every 30 metres. The museum works out from it the shading of the hills in the atlas and the high ground of the small map of a place."
+    },
+    {
+      "id": "source/esa-worldcover",
+      "kind": "dataset",
+      "label": "ESA WorldCover 2021",
+      "publisher": "European Space Agency (ESA) and the ESA WorldCover consortium",
+      "url": "https://esa-worldcover.org/en/data-access",
+      "lic": "cc-by",
+      "terms": "CC BY 4.0",
+      "credit": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
+      "desc": "A map of the land cover of the world for 2021, with one value for every 10 metres. The museum takes the kinds of ground, the water and the coast of the atlas from it."
     },
     {
       "id": "source/pleiades",
@@ -107,6 +139,15 @@
       "url": "https://aco.dlib.nyu.edu/",
       "lic": "link-only",
       "desc": "A digital library of books in Arabic. The museum links to each volume and takes the words of its catalogue record. Each volume keeps its own rights status, which the record of the book states."
+    },
+    {
+      "id": "source/met-open-access",
+      "kind": "museum-collection",
+      "label": "The Metropolitan Museum of Art: Open Access",
+      "publisher": "The Metropolitan Museum of Art, New York",
+      "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "lic": "cc0",
+      "desc": "Records and pictures of works in the public domain, released under CC0. The museum harvested the records that a search for Morocco and its places gave in December 2026."
     }
   ]
 }

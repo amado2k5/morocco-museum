@@ -1,6 +1,7 @@
 // check:voice. The museum's own voice does not use the words of schema/voice.json (docs/editorial/frames.md, section 6).
-// It reads the texts of content/en/**/*.md and the interface strings of site/strings/en.json. A word may stand in
-// quotation marks, in the title of a work in italics, and in a view, under the name of its holder: there it is not the
+// It reads the texts of content/en/**/*.md, the interface strings of site/strings/en.json and the labels of the records
+// in data/, but not those of sources and works: such a label is the title of a work. A word may stand in
+// quotation marks (the ingest puts them around a title of a holder), in the title of a work in italics, and in a view, under the name of its holder: there it is not the
 // museum that speaks. The perspectives cards (*.views.json) are read by the check `perspectives`. Words of time are read
 // in accounts only: not in the strings, and not in the pages about the museum (content/en/pages/). The check never
 // reads docs/, where the lists themselves stand.
@@ -101,12 +102,23 @@ export function stringProblems(file: string, source: string): Problem[] {
   });
 }
 
+/** The problems of the labels of a shard. The label of a source or a work is a title that somebody else gave. */
+export function labelProblems(file: string, source: string): Problem[] {
+  return source.split('\n').flatMap((l, i) => {
+    if (!l) return [];
+    const r = JSON.parse(l) as { id: string; label?: string };
+    if (!r.label || /^(?:source|work)\//.test(r.id)) return [];
+    return wordHits(outsideQuotations(r.label), EVERYWHERE).map((h) => ({ file, line: i + 1, message: `the label of ${r.id}: ${words(h)}; a title of a holder stands in quotation marks` }));
+  });
+}
+
 export const voiceCheck: Check = {
   name: 'voice',
   about: "the museum's own voice uses no word of judgment, of one party or of an unnamed present (schema/voice.json)",
   run(): Problem[] {
     return [
       ...trackedFiles().filter((f) => f.startsWith('content/en/') && f.endsWith('.md')).flatMap((f) => voiceProblems(f, read(f).toString('utf8'))),
+      ...trackedFiles().filter((f) => /^data\/.+\.jsonl$/.test(f)).flatMap((f) => labelProblems(f, read(f).toString('utf8'))),
       ...stringProblems(STRINGS, read(STRINGS).toString('utf8')),
     ];
   },

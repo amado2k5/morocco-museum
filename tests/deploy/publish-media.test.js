@@ -405,3 +405,17 @@ test('the command line reads derived/media by default and goes to the bucket of 
     await assert.rejects(main(argv, { env: {}, log: () => {}, makeStore, download: fx.download }), (error) => error.usage === true, argv.join(' '));
   }
 });
+
+// The guard of the shared bucket, on the index that this museum has in git and not only on an invented one.
+test('the plan for the media of the museum has every file of the index, all under morocco/media/, and writes nothing', async () => {
+  const index = await loadMediaIndex(new URL('../../derived/media', import.meta.url).pathname);
+  const s3 = fakeS3();
+  const run = await publishMedia({ store: testStore(s3), index, download: async () => assert.fail('a plan downloads nothing'), planOnly: true, ...quiet });
+  const keys = run.plan.packs.flatMap((pack) => pack.files.map((f) => mediaKey(f.k)));
+  assert.equal(keys.length, index.files.size);
+  assert.ok(keys.length > 0);
+  assert.deepEqual(keys.filter((key) => !key.startsWith('morocco/media/')), []);
+  assert.deepEqual(run.refused, []);
+  assert.deepEqual(s3.ops.map((op) => [op.op, op.key]), [['get', MEDIA_MANIFEST_KEY]]);
+  assert.equal(s3.objects.size, 0);
+});

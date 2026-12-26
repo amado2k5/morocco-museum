@@ -1,6 +1,7 @@
 // The calendar of the Time hall: the pages of the centuries, the years and the 366 days, "Today", the rulers in
 // order, and "Surprise me". The rules that put a record on a page are pure functions in site/lib/calendar.ts.
 // Every line of these pages comes from a record. See docs/engineering/14-calendar.md.
+import { editionYear } from '../lib/edition.ts';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
@@ -34,7 +35,7 @@ let cache: { store: Store; index: Index } | undefined;
 /** The calendar of the store. It is made once: the record pages ask for it before the calendar pages are written. */
 function indexOf(store: Store): Index {
   if (cache?.store === store) return cache.index;
-  const cal = calendarOf(store.byId.values(), new Date().getUTCFullYear());
+  const cal = calendarOf(store.byId.values(), editionYear());
   const rules = rulerRules(ROOT, store.chapters);
   for (const o of rules.offices) {
     const r = store.byId.get(o.id);
@@ -323,7 +324,7 @@ export function rulersOf(store: Store): { got: ReturnType<typeof rulersByChapter
   const placeOf = (x: Reign) => person(x).chapter ?? (x.house ? store.byId.get(x.house)?.chapter : undefined);
   const houseOrder = (id?: string) => { const s = id ? store.byId.get(id) : undefined; return s ? s.ty ?? 99999 : 100000; };
   const byHouse = reigns.slice().sort((p, q) => houseOrder(p.house) - houseOrder(q.house) || (person(p).ty ?? 99999) - (person(q).ty ?? 99999) || person(p).sort.localeCompare(person(q).sort));
-  const got = rulersByChapter(byHouse, store.chapters, (y) => chapterForYear(y)?.id, placeOf, new Date().getUTCFullYear(), houseOf);
+  const got = rulersByChapter(byHouse, store.chapters, (y) => chapterForYear(y)?.id, placeOf, editionYear(), houseOf);
   // The page and the steps "Earlier" and "Later" of the rulers keep one order (succession.ts).
   const said = namedBefore(store.byClass.get('person') ?? [], rules);
   const at = (r: (typeof got.chapters)[number]['rows'][number]): Place => {

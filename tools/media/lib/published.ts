@@ -34,6 +34,15 @@ export function shareKey(rec: Pick<Rec, 'file' | 'flags'>): string | undefined {
 }
 
 /**
+ * The key of the card that the card tool may make now: nothing for a picture that gets none, and `no line` for a
+ * picture that no person has looked at (no line `ok` in schema/media-review/, decision D71).
+ */
+export function cardOf(rec: Pick<Rec, 'id' | 'file' | 'flags'>, review: { lineOf(id: string): { say: string } | undefined }): string | 'no line' | undefined {
+  const key = shareKey(rec);
+  return key && review.lineOf(rec.id)?.say !== 'ok' ? 'no line' : key;
+}
+
+/**
  * The keys of the files that a media record publishes: one for each width of its picture, the veil for human
  * remains, the preview card, and the model, film or sound itself. A hidden picture publishes nothing.
  */
@@ -47,6 +56,15 @@ export function publishedKeys(rec: Pick<Rec, 'file' | 'play' | 'flags'>): string
   if (rec.play) keys.push(rec.play.key);
   return keys;
 }
+
+/** The keys that may enter a pack: none of a picture that no person has looked at, or that the review hides. */
+export function packKeys(rec: Pick<Rec, 'id' | 'file' | 'play' | 'flags'>, review: { lineOf(id: string): { say: string } | undefined }): string[] {
+  const say = review.lineOf(rec.id)?.say;
+  return say === 'ok' || say === 'veil' ? publishedKeys(rec) : [];
+}
+
+/** A card stands only while the picture that it was made from is the same: `from` is the hash then, `now` the hash today. */
+export const cardStands = (exists: boolean, from: string | undefined, now: string | undefined): boolean => exists && from !== undefined && from === now;
 
 /** True when a key of the index belongs to the picture with this base: `met/5-960.avif` belongs to `met/5`. */
 export function keyOfBase(key: string, base: string): boolean {

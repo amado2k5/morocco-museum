@@ -270,9 +270,9 @@ morocco/_meta/deploys/<id>.json   the record of each deploy
 - **Locator** on every record with a position: an inline SVG of the coast, the relief and the main rivers with one
   point, in a fixed frame of north-west Africa. No script, no political line, one shared drawing file.
 - **The atlas**: Leaflet over a raster basemap drawn for this museum in both themes and stored as PMTiles: hill
-  shading from the Copernicus 30 m model, land cover from ESA WorldCover (irrigated land, forest, bare ground, sand),
-  rivers and the coast from OpenStreetMap and Natural Earth. Points load by land, so a phone never loads every place
-  at once. Boundaries are overlays, off by default, each with its source and date.
+  shading from the Copernicus 30 m model, land cover and the coast from ESA WorldCover (bare ground and sand, scrub, cropped land,
+  forest, built land, water). Points load by land, so a phone never loads every place at once. Boundaries are
+  overlays, off by default, each with its source and date; version 1 has none (D68, `07-maps.md`).
 - **The Turns**: small static SVG maps built from `schema/periods.json`.
 - Without scripts the atlas page is the list of lands and regions with their static maps.
 
@@ -295,6 +295,7 @@ template that has nothing to list says so in a sentence.
 |---|---|---|
 | `validate.yml` | every pull request and push to main | type check, checks of the records, tests, the full build, checks of the built site, two builds compared; a second job runs the browser check |
 | `deploy.yml` | by hand, owner or admin only, from main | build, publish the difference to R2 (plan-only mode, write budget), deploy the graph Worker then the site Worker, smoke test, deploy record, IndexNow (`announce_all` input) |
+| `deploy-preview.yml` | by hand, owner or admin only, from main | the production deploy while the museum is being built: the launch check only lists, the host is closed to search engines, nothing is announced (D78) |
 | `deploy-uat.yml` | by hand, owner or admin only | the same against the UAT bucket and host, never indexed, never announced |
 | `media.yml` | by hand, owner or admin only | upload missing media packs and the tile archives to R2 |
 | `neo4j-sync.yml` | by hand, owner or admin only | load the graph from git into AuraDB |
