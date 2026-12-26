@@ -147,3 +147,10 @@ test('a place lies near the commune that is said to hold it, and does not show t
   assert.deepEqual(unitMessages(city, near, low('place/p', 'سجلماسة')), []);
   assert.match(unitMessages(city, near, low('place/p', 'الرشيدية'))[0]!, /is the name of place\/errachidia, a unit with another label/);
 });
+
+test('Volubilis shows its Arabic name, which is also that of the commune Oualili, by a row by hand; no other place does', () => {
+  const oualili = commune('oualili', [34.05, -5.55], [34.05, -5.55], undefined, { label: 'Oualili', names: [{ t: 'وليلي', lang: 'ar', s: 0 }] });
+  const low = (q: string) => at('low', 'ancient-city', [34.04, -5.56], { label: 'Volubilis', names: [{ t: 'وليلي', lang: 'ar', s: 0 }], x: { prov: 'Q1' }, ext: { wikidata: q } });
+  assert.deepEqual(unitMessages(oualili, low('Q391215')), []);
+  assert.match(unitMessages(oualili, low('Q1'))[0]!, /is the name of place\/oualili, a unit with another label/);
+});

@@ -41,7 +41,7 @@ test('a former id leads to a record of today, once', () => {
 
 test('every row of the table has its evidence', () => {
   const f = fixesFile();
-  for (const [name, at] of [['leftOut', 4], ['labels', 3], ['descs', 4], ['texts', 3], ['wikidataOf', 4], ['imSame', 3], ['onePerson', 3], ['pleiadesOf', 4], ['tifinagh', 3]] as const) {
+  for (const [name, at] of [['leftOut', 4], ['labels', 3], ['descs', 4], ['texts', 3], ['wikidataOf', 4], ['imSame', 3], ['onePerson', 3], ['pleiadesOf', 4], ['tifinagh', 3], ['arabic', 3]] as const) {
     for (const row of f[name] as string[][]) assert.ok((row[at] ?? '').length >= 10, `${name}: ${row[0]} has no evidence`);
   }
   for (const row of [...f.dates, ...f.rels]) assert.ok(row.src.loc && row.says.length > 10, `${row.wikidata}: no page or no words of the page`);

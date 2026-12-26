@@ -17,12 +17,13 @@
 //      - a place that is no unit lies within PROVINCE_NEAR_KM of a commune of its province, and is not a second record
 //        of a unit: within SAME_PLACE_KM, with the names of the unit, or anywhere in the province with the words of its label;
 //      - a commune that holds such a place lies within HOLDER_NEAR_KM of it;
-//      - such a place does not show the Arabic name of a unit with another label.
+//      - such a place does not show the Arabic name of a unit with another label, unless schema/record-fixes.json (arabic) keeps it.
 //
 // The frame is a frame for drawing (tools/ingest/lib/frame.ts). It is no border.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { km, SEAT_NEAR_KM } from '../ingest/lib/census.ts';
+import { fixesFile } from '../ingest/lib/fixes.ts';
 import { inFrame } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import type { Rec } from '../ingest/lib/types.ts';
@@ -98,7 +99,7 @@ const SLACK_KM = 0.05;
 export type UnitPoints = Record<string, { seat?: Point; points?: Point[] }>;
 const unitPoints = (): UnitPoints => (JSON.parse(readFileSync(resolve(ROOT, 'schema', 'unit-points.json'), 'utf8')) as { units: UnitPoints }).units;
 /** The problems of the positions of the units of the census, and of the places that are no unit. */
-export function unitPositionProblems(recs: Placed[], known: UnitPoints): { id: string; message: string }[] {
+export function unitPositionProblems(recs: Placed[], known: UnitPoints, kept: Map<string, string> = new Map(fixesFile().arabic.map((r) => [r[0]!, r[2]!]))): { id: string; message: string }[] {
   const out: { id: string; message: string }[] = [];
   const say = (id: string, message: string) => out.push({ id, message });
   const places = recs.filter((r) => r.id.startsWith('place/'));
@@ -140,7 +141,7 @@ export function unitPositionProblems(recs: Placed[], known: UnitPoints): { id: s
     const twins = isOwnThing(r.kind) ? [] : sameWords(r.label, labelled.filter((u) => u.prov === r.x!.prov));
     if (twins.length === 1) say(r.id, `the label "${r.label}" has the words of ${twins[0]!.id}, a unit of the same province: one place has two records`);
     for (const n of r.names ?? []) {
-      const other = n.lang === 'ar' ? arabicOfAnother(n.t, r.label, arabic) : undefined;
+      const other = n.lang === 'ar' && kept.get(r.ext?.wikidata ?? '') !== n.t ? arabicOfAnother(n.t, r.label, arabic) : undefined;
       if (other) say(r.id, `the Arabic name ${n.t} is the name of ${other.id}, a unit with another label`);
     }
     if (!r.geo) continue;

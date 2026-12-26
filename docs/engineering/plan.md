@@ -110,7 +110,7 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   1,425 tests 1,406 pass, 19 wait and none fails, in the working copy on the internal disk (D55). Decisions
   D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is done in a working copy on the internal disk.
   After the fresh review (the same day): 1,726 place records, with 81 cities, 139 towns, 1,282 rural communes, one urban
-  commune with a starred count, and 95 other places; 1,503 tests, 1,484 pass, 19 wait and none fails.
+  commune with a starred count, and 95 other places; 1,504 tests, 1,485 pass, 19 wait and none fails.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -128,7 +128,7 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
 is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
 of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail.
-On the branch of Set 4, with that state merged in and the repairs of its review made: 1,503 tests, 1,484 pass, 19 wait, 0 fail.
+On the branch of Set 4, with that state merged in and the repairs of its review made: 1,504 tests, 1,485 pass, 19 wait, 0 fail.
 They wait for:
 
 | What is missing | Tests that wait | Set |
@@ -256,8 +256,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - `place/karia` is "in El Jadida Province" and lies 2.4 km from Sidi Bennour, in another province; communes of El Jadida
     lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
     which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
-  - Volubilis, Taznakht and Amtoudi lost an Arabic name because a commune with another label has the same one. For
-    Volubilis (وليلي) it is a true name; a row by hand can give it back.
+  - Taznakht and Amtoudi lost an Arabic name because a commune with another label has the same one.
   - The communes near the parallel (Tah lies 0.6 km north of it) are tested again when the shapes of the communes come
     (rule set 3): a commune is an area, and not its point.
   - The check `places-complete` does not test the lines for the chapters: 1,034 pages have none until Set 5 fills the lands.

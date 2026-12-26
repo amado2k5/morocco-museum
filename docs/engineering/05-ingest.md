@@ -332,7 +332,7 @@ reach a province (95: old cities, quarters, settlements), now for every land. Se
 - *Its holder is near.* When the commune that the source states lies more than 25 km away, the province of that commune
   holds the place (Sijilmasa, 74 km from Errachidia; Douar Aghroud, 28 km from Agadir).
 - *Its Arabic name is its own.* A name that is also the Arabic name of a unit with another label is not shown on the place
-  (Volubilis, Taznakht, Amtoudi).
+  (Taznakht, Amtoudi). Volubilis keeps وليلي by a row in `schema/record-fixes.json` (`arabic`): it is the name of both.
 - *Its line* names the unit it lies in, and in Western Sahara also the owner of the division.
 
 **Read after the run.** Samples of every kind, and the special cases: Casablanca, Fez, La Güera, Mijik, the Médina
