@@ -13,9 +13,11 @@
 //      each unit (OpenStreetMap), and the points of an entity that has several, are in schema/unit-points.json:
 //      - of several points of an entity the one nearest to the seat is taken;
 //      - a commune lies within SEAT_NEAR_KM of its seat, and not nearer to the seat of another commune;
-//      - a region, a province or a prefecture lies within WIDE_NEAR_KM of one of its communes, or on its own seat;
+//      - a region, a province or a prefecture stands at its seat; without a known seat, within WIDE_NEAR_KM of a commune;
 //      - a place that is no unit lies within PROVINCE_NEAR_KM of a commune of its province, and is not a second record
-//        of a unit: within SAME_PLACE_KM, with the names of the unit.
+//        of a unit: within SAME_PLACE_KM, with the names of the unit, or anywhere in the province with the words of its label;
+//      - a commune that holds such a place lies within HOLDER_NEAR_KM of it;
+//      - such a place does not show the Arabic name of a unit with another label.
 //
 // The frame is a frame for drawing (tools/ingest/lib/frame.ts). It is no border.
 import { readFileSync } from 'node:fs';
@@ -24,7 +26,7 @@ import { km, SEAT_NEAR_KM } from '../ingest/lib/census.ts';
 import { inFrame } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import type { Rec } from '../ingest/lib/types.ts';
-import { isOwnThing, nearestKm, PROVINCE_NEAR_KM, sameUnit, WIDE_NEAR_KM, type NamedPoint, type Point } from '../ingest/lib/unit-rules.ts';
+import { arabicOfAnother, HOLDER_NEAR_KM, isOwnThing, nearestKm, PROVINCE_NEAR_KM, sameUnit, sameWords, WIDE_NEAR_KM, type NamedPoint, type Point } from '../ingest/lib/unit-rules.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 type Spot = Pick<Rec, 'id' | 'kind' | 'geo' | 'flags' | 'rel'>;
@@ -109,9 +111,17 @@ export function unitPositionProblems(recs: Placed[], known: UnitPoints): { id: s
   const isCommune = new Set(communes);
   for (const r of units) {
     const seat = seatOf(r);
-    if (!r.geo || !seat) continue;
+    if (!r.geo) continue;
+    if (WIDE.has(r.kind) && !seat) {
+      const holder = (c: Placed) => c.rel?.find((e) => e[0] === 'located_in')?.[1];
+      const provinces = new Set(units.filter((p) => holder(p) === r.id).map((p) => p.id));
+      const near = nearestKm(r.geo, communes.filter((c) => c.geo && (holder(c) === r.id || provinces.has(holder(c) ?? ''))).map((c) => c.geo!));
+      if (near > WIDE_NEAR_KM) say(r.id, `the point of the ${r.kind} lies ${Number.isFinite(near) ? `${Math.round(near)} km` : 'far'} from the nearest of its communes; more than ${WIDE_NEAR_KM} km is the point of something else`);
+    }
+    if (!seat) continue;
     const own = km(r.geo, seat);
     if (own <= SLACK_KM) continue;
+    if (WIDE.has(r.kind)) { say(r.id, `the ${r.kind} stands ${own.toFixed(1)} km from its seat; a wide unit stands at its seat when one is known`); continue; }
     const better = (known[String(r.ext?.hcp)]?.points ?? []).filter((p) => km(p, seat) < own - SLACK_KM).sort((a, b) => km(a, seat) - km(b, seat))[0];
     if (better && r.kind !== 'arrondissement') say(r.id, `the point lies ${own.toFixed(1)} km from the seat of the unit, and its source has another point, ${better.join(', ')}, that lies ${km(better, seat).toFixed(1)} km from it`);
     if (isCommune.has(r)) {
@@ -119,16 +129,23 @@ export function unitPositionProblems(recs: Placed[], known: UnitPoints): { id: s
       const other = seats.filter((s) => s.id !== r.id && km(r.geo!, s.seat) < own - SLACK_KM)[0];
       if (other) say(r.id, `the point lies nearer to the seat of ${other.id} (${km(r.geo, other.seat).toFixed(1)} km) than to its own (${own.toFixed(1)} km)`);
     }
-    if (WIDE.has(r.kind)) {
-      const holder = (c: Placed) => c.rel?.find((e) => e[0] === 'located_in')?.[1];
-      const provinces = new Set(units.filter((p) => holder(p) === r.id).map((p) => p.id));
-      const near = nearestKm(r.geo, communes.filter((c) => c.geo && (holder(c) === r.id || provinces.has(holder(c) ?? ''))).map((c) => c.geo!));
-      if (near > WIDE_NEAR_KM) say(r.id, `the point of the ${r.kind} lies ${Number.isFinite(near) ? `${Math.round(near)} km` : 'far'} from the nearest of its communes; more than ${WIDE_NEAR_KM} km is the point of something else`);
-    }
   }
   const named: NamedPoint[] = units.filter((r) => r.geo && !WIDE.has(r.kind)).map((r) => ({ id: r.id, geo: r.geo!, names: [r.label, ...(r.names ?? []).filter((n) => n.type !== 'variant').flatMap((n) => (n.tr ? [n.t, n.tr] : [n.t]))] }));
+  const small = units.filter((r) => !WIDE.has(r.kind));
+  const labelled = small.map((r) => ({ id: r.id, prov: r.x?.prov, labels: [r.label, ...(r.names ?? []).filter((n) => n.type === 'official').map((n) => n.t)] }));
+  const arabic = small.flatMap((r) => { const ar = r.names?.find((n) => n.lang === 'ar')?.t; return ar ? [{ id: r.id, label: r.label, ar }] : []; });
+  const byId = new Map(communes.map((r) => [r.id, r]));
   for (const r of places) {
-    if (!r.geo || r.ext?.hcp !== undefined || typeof r.x?.prov !== 'string') continue;
+    if (r.ext?.hcp !== undefined || typeof r.x?.prov !== 'string') continue;
+    const twins = isOwnThing(r.kind) ? [] : sameWords(r.label, labelled.filter((u) => u.prov === r.x!.prov));
+    if (twins.length === 1) say(r.id, `the label "${r.label}" has the words of ${twins[0]!.id}, a unit of the same province: one place has two records`);
+    for (const n of r.names ?? []) {
+      const other = n.lang === 'ar' ? arabicOfAnother(n.t, r.label, arabic) : undefined;
+      if (other) say(r.id, `the Arabic name ${n.t} is the name of ${other.id}, a unit with another label`);
+    }
+    if (!r.geo) continue;
+    const up = byId.get(r.rel?.find((e) => e[0] === 'located_in')?.[1] ?? '');
+    if (up?.geo && km(up.geo, r.geo) > HOLDER_NEAR_KM) say(r.id, `the place lies ${Math.round(km(up.geo, r.geo))} km from ${up.id}, which is said to hold it; more than ${HOLDER_NEAR_KM} km, and the province holds it`);
     const same = isOwnThing(r.kind) ? undefined : sameUnit([r.label, r.names?.find((n) => n.lang === 'ar')?.t].filter((n): n is string => !!n), r.geo, named);
     if (same) say(r.id, `the place lies ${km(r.geo, same.geo).toFixed(1)} km from ${same.id} and has its name: one place has two records`);
     const near = nearestKm(r.geo, communes.filter((c) => c.geo && c.x?.prov === r.x!.prov).map((c) => c.geo!));

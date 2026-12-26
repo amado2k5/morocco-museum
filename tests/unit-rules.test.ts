@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Unit } from '../tools/ingest/lib/census.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
-import { communeKind, communePoint, communesWithDouars, giveUpTifinagh, isRural, lowerKind, pointOf, sameUnit, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, type Point } from '../tools/ingest/lib/unit-rules.ts';
+import { arabicOfAnother, communeKind, communePoint, communesWithDouars, giveUpTifinagh, isRural, lowerKind, pointOf, sameUnit, sameWords, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, wordsOf, type Point } from '../tools/ingest/lib/unit-rules.ts';
 
 const unit = (code: string, kind: Unit['kind'], parent: string | null, population: number, more: Partial<Unit> = {}): Unit =>
   ({ code, kind, fr: code, ar: 'اسم', moroccans: population, foreigners: 0, population, households: 1, parent, ...more });
@@ -105,11 +105,29 @@ test('the point of a commune: the nearest of its entity, or its seat', () => {
   assert.equal(communePoint([], undefined, []), undefined);
 });
 
-test('the point of a wide unit: that of its entity, unless every commune lies far from it', () => {
-  const seat: Point = [22.55, -14.33], c: Point = [23.7, -15.9];
-  assert.deepEqual(widePoint([[23.6, -15.8]], seat, [c]), { at: 'entity', geo: [23.6, -15.8] });
-  assert.deepEqual(widePoint([[20.8331, -17.1]], seat, [c]), { at: 'seat', geo: seat, why: 'far' });
-  assert.deepEqual(widePoint([[20.8331, -17.1]], undefined, [c]), { at: 'entity', geo: [20.8331, -17.1] });
+test('a wide unit stands at its seat: Aousserd Province does not stand beside La Güera', () => {
+  const seat: Point = [22.567, -14.312906], corner: Point = [20.83306, -17.1];
+  assert.deepEqual(widePoint([corner], seat), { at: 'seat', geo: seat, why: 'wide' });
+  // Al Haouz has no known seat: the point of its entity.
+  assert.deepEqual(widePoint([corner], undefined), { at: 'entity', geo: corner });
+  assert.equal(widePoint([], undefined), undefined);
+});
+
+test('the words of a label: two orders, accents, apostrophes and the article are one label', () => {
+  const units = [{ id: 'hay', labels: ['Hay Hassani'] }, { id: 'sahel', labels: ['Sahel Oulad H\'Riz'] }];
+  assert.deepEqual(sameWords('Hay El Hassani', units).map((u) => u.id), ['hay']);
+  assert.deepEqual(sameWords('Oulad Hriz Sahel', units).map((u) => u.id), ['sahel']);
+  assert.equal(wordsOf("Sahel Oulad H’riz"), wordsOf("OULÂD H'Riz  sahel"));
+  assert.deepEqual(sameWords('Oulad Hriz', units), []);
+  // Nothing but an article has no words, and is the same as nothing.
+  assert.deepEqual(sameWords('El', [{ labels: ['Al'] }]), []);
+});
+
+test('an Arabic name of a unit with another label is the name of the unit', () => {
+  const units = [{ label: 'Amtdi', ar: 'أمطضي' }, { label: 'Imlil', ar: 'إمليل' }];
+  assert.equal(arabicOfAnother('أمطضي', 'Amtoudi', units)?.label, 'Amtdi');
+  assert.equal(arabicOfAnother('إمليل', 'Imlil', units), undefined);
+  assert.equal(arabicOfAnother('أنوال', 'Annual', units), undefined);
 });
 
 test('a place is the unit beside it when each of its names agrees', () => {
@@ -126,4 +144,7 @@ test('the kind of a place that is no unit passes over "city" and "town"', () => 
   assert.equal(lowerKind(['town']), 'settlement');
   assert.equal(lowerKind(['town', 'quarter']), 'quarter');
   assert.equal(lowerKind(['settlement', 'ancient-city']), 'ancient-city');
+  // Sijilmasa has the types settlement and archaeological site; Banasa is an ancient city too.
+  assert.equal(lowerKind(['settlement'], true), 'archaeological-site');
+  assert.equal(lowerKind(['settlement', 'ancient-city'], true), 'ancient-city');
 });

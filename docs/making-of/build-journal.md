@@ -299,14 +299,14 @@ them; a form is now shown only when its consonants agree with a name of the plac
 1,131. Bni Chiker was titled "Tangier", an error of the source; 7 labels and their addresses changed. The line of every
 unit now names Morocco's administrative division of 2015, also where the line travels without the note on Western Sahara.
 The older counts of Wikidata stood under the marker of the census; they are gone from the units until the official files
-are read, and each value of a row points to its own source, on the pages of every class. 59 communes and two regions take
-the point of their seat, four second records of one place joined their unit, and three places whose point and province
-disagree have no position. The rules that had no test are in a library with tests, and the checks `places-complete`,
+are read, and each value of a row points to its own source, on the pages of every class. 59 communes and every region, province and
+prefecture but one take the point of their seat, six second records of one place joined their unit, and one place whose
+point and province disagree has no position. The rules that had no test are in a library with tests, and the checks `places-complete`,
 `positions` and `territory` hold them. What waits is in `plan.md`, section 4b. Lesson:
 `a-code-is-not-the-word-you-read-into-it`.
 
-**Measures** (after the repairs of the review). 1,728 place records (12 regions, 62 provinces, 13 prefectures, 81
-cities, 139 towns, 1,283 other communes, 41 arrondissements, 97 other places); 1,012 units have a Tifinagh name from a
+**Measures** (after the repairs of the review). 1,726 place records (12 regions, 62 provinces, 13 prefectures, 81
+cities, 139 towns, 1,283 other communes, 41 arrondissements, 95 other places); 1,012 units have a Tifinagh name from a
 source. The build writes 3,584 pages (6,557 files) from 2,652 records. All 36 checks pass, the new
 `places-complete` (target T2) among them; 1,457 tests, of which 1,438 pass and 19 wait for records or files that a later set brings; none fails. (Counted
 after the coins were taken out of Set 3 and that state was merged in, decision D63.) Lessons: `start-from-the-list-that-adds-up`,
