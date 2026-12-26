@@ -14,7 +14,8 @@ words, the tests, and 2 addresses in the browser check. The build writes the pag
 - The 2 lists of records to start with (`ONE` and `TWO` in the template) name ids that this museum does not hold.
   The template leaves out an id that the store does not have, so the 2 sections "Start with one record" and "Or
   find the way between two" are not on the page today. The 2 placeholders of the boxes (`cx.tryA`, `cx.tryB`) wait
-  for names of this museum too.
+  for names of this museum too. Work order 20, rule 7, fills the lists (`start.connections` in
+  `schema/search-guides.json`).
 - No graph Worker is deployed and no sync has run. Until both are done, the page says that the service is resting
   (section 7). On a developer's machine it can be tried with
   [`graph-local.mjs`](../../tools/dev/graph-local.mjs) ([09-graph-service.md](09-graph-service.md), section 10).
