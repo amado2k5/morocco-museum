@@ -25,6 +25,9 @@ export const ENVIRONMENTS = Object.freeze({
     origin: 'https://morocco.islam.museum',
     worker: 'morocco-museum',
     config: 'workers/site/wrangler.production.toml',
+    // The same Worker, host and bucket, closed to search engines, while the museum is still being built
+    // (.github/workflows/deploy-preview.yml, decision D78).
+    previewConfig: 'workers/site/wrangler.preview.toml',
     graphWorker: 'morocco-museum-graph',
     graphConfig: 'workers/graph/wrangler.production.toml',
     robots: 'allow',
