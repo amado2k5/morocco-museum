@@ -237,7 +237,9 @@ export function parseRange(header, size) {
 // Redirects of former addresses
 
 /**
- * Reads the redirect table that the build writes: {"v":1,"map":{"/old/path/":"/new/path/"}}. Returns a Map, or
+ * Reads the redirect table that the build writes: {"v":1,"map":{"/old/path/":"/new/path/"},"temporary":
+ * ["/old/path/"]}. `temporary` names the addresses that may become a page again (a record below the floor of a page): the
+ * Worker answers them with 302. Returns a Map with that set as its property `temporary`, or
  * null for anything that is not a well-formed table. An entry is kept only when both sides are safe paths of this
  * host, so a damaged file can never send a visitor to another site.
  */
@@ -253,6 +255,7 @@ export function parseRedirects(text) {
   for (const [from, to] of Object.entries(data.map)) {
     if (typeof to === 'string' && from !== to && safeSegments(from) && safeSegments(to)) map.set(from, to);
   }
+  map.temporary = new Set(Array.isArray(data.temporary) ? data.temporary.filter((from) => map.has(from)) : []);
   return map;
 }
 
@@ -261,6 +264,13 @@ export function redirectFor(map, pathname) {
   if (!map || typeof pathname !== 'string') return null;
   const other = pathname.endsWith('/') ? pathname.slice(0, -1) : `${pathname}/`;
   return map.get(pathname) ?? map.get(other) ?? null;
+}
+
+/** The status of the redirect of `redirectFor`: 302 where the address may become a page again, else 301. */
+export function redirectStatus(map, pathname) {
+  const other = pathname.endsWith('/') ? pathname.slice(0, -1) : `${pathname}/`;
+  const from = map.has(pathname) ? pathname : other;
+  return map.temporary?.has(from) ? 302 : 301;
 }
 
 // ---------------------------------------------------------------------------------------------------------------

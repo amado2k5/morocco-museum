@@ -7,7 +7,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { holdingsLine } from './holdings.ts';
 import { num } from './html.ts';
 import type { Out } from './out.ts';
-import type { Store } from './store.ts';
+import type { R, Store } from './store.ts';
 import { CLASS_INDEX } from '../templates/record.ts';
 import { dataFiles, dataTermsLine, licenceName } from './licence.ts';
 import { TEXTS_FILE, TEXTS_LICENCE, writings } from './writings.ts';
@@ -65,16 +65,19 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   for (const [cls, base] of Object.entries(CLASS_INDEX)) if (!out.has(`${cls}/index.html`)) redirects[`/${cls}/`] = base;
   // A record below the floor has no page: its address leads to the page that has its row, and becomes a page when the
   // record rises above the floor.
-  for (const r of store.byId.values()) if (r.below) redirects[`/${r.id}/`] = r.url;
-  const heir = new Map<string, string>();
-  for (const r of store.byId.values()) for (const a of r.aliases ?? []) { redirects[`/${a}/`] = r.url; heir.set(a, r.url); }
+  // For as long as that lasts: the Worker answers 302 and not 301, because a browser may keep a 301 for good.
+  const temporary = new Set<string>();
+  const lead = (from: string, r: R) => { redirects[from] = r.url; if (r.below) temporary.add(from); };
+  for (const r of store.byId.values()) if (r.below) lead(`/${r.id}/`, r);
+  const heir = new Map<string, R>();
+  for (const r of store.byId.values()) for (const a of r.aliases ?? []) { lead(`/${a}/`, r); heir.set(a, r); }
   // The records that left when two were joined (tools/ingest/former.ts). In a part build the heir may be missing.
   const former = JSON.parse(readFileSync(join(ROOT, 'schema', 'former.json'), 'utf8')).former as Record<string, string>;
   for (const [from, to] of Object.entries(former)) {
-    const url = store.byId.get(to)?.url ?? heir.get(to);
-    if (url) redirects[`/${from}/`] = url;
+    const r = store.byId.get(to) ?? heir.get(to);
+    if (r) lead(`/${from}/`, r);
   }
-  out.write('_meta/redirects.json', JSON.stringify({ v: 1, map: Object.fromEntries(Object.entries(redirects).sort()) }));
+  out.write('_meta/redirects.json', JSON.stringify({ v: 1, map: Object.fromEntries(Object.entries(redirects).sort()), temporary: [...temporary].sort() }));
 
   // The open data: the records of each class as one gzipped file, and a second file for the records under the
   // ODbL. The terms of each file come from the data sources of its records (site/lib/licence.ts).

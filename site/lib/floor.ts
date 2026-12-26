@@ -79,15 +79,27 @@ export function hasTie(store: Look, r: R): boolean {
   return false;
 }
 
-/** The different kinds of sourced facts and links of a record, for the third condition. */
-export function kindsOf(r: R): Set<string> {
+/**
+ * A chapter that a tool gave by a rule (`by`): from a date, a founder, a state or the name. It says nothing that the
+ * record does not say already. `by: "source"` is no rule: a source names the chapter.
+ */
+const ruled = (name: string, q?: Record<string, unknown>): boolean => name === 'in_period' && q?.by !== undefined && q.by !== 'source';
+
+/**
+ * The different kinds of sourced facts and links of a record, for the third condition. A fact or a link that names no
+ * source does not count. A tie counts once, whichever of the two records states it. The source of a tie that comes in is
+ * one of the other record.
+ */
+export function kindsOf(store: Look, r: R): Set<string> {
   const kinds = new Set<string>();
-  const sourced = (s: unknown) => Boolean(r.src[typeof s === 'number' ? s : 0]);
-  if ((r.start && sourced(r.start.s)) || (r.end && sourced(r.end.s))) kinds.add('date');
+  const named = (x: Pick<R, 'src'> | undefined, s: unknown) => typeof s === 'number' && Boolean(x?.src[s]);
+  const sourced = (s: unknown) => named(r, s);
+  // A date has no place for its source in most records: it is that of a record with one source, and in doubt with more.
+  const dated = (d: R['start']) => Boolean(d) && (d!.s === undefined ? r.src.length === 1 : sourced(d!.s));
+  if (dated(r.start) || dated(r.end)) kinds.add('date');
   for (const f of r.facts ?? []) if (sourced(f.s)) kinds.add(`fact:${f.k}`);
-  // The chapter of a year is worked out from the date, and is no second fact.
-  for (const e of r.rel ?? []) if (e[2]?.by !== 'date' && sourced(e[2]?.s)) kinds.add(`link:${e[0]}`);
-  for (const e of r.inb ?? []) kinds.add(`from:${e[0]}`);
+  for (const e of r.rel ?? []) if (!ruled(e[0], e[2]) && sourced(e[2]?.s)) kinds.add(`link:${e[0]}`);
+  for (const e of r.inb ?? []) if (!ruled(e[0], e[2]) && named(store.byId.get(e[1]), e[2]?.s)) kinds.add(`link:${e[0]}`);
   return kinds;
 }
 
@@ -96,7 +108,7 @@ export function hasMore(store: Look, r: R, has: (r: R) => boolean = written): bo
   if (r.cls === 'place' && r.geo) return true;
   if (has(r) || (typeof r.x?.summary === 'string' && r.x.summary.trim() !== '' && r.x.summary !== r.desc)) return true;
   if (!r.flags?.includes('no-depiction') && (r.img ?? []).some((id) => { const m = store.byId.get(id); return Boolean(m?.file) && !m!.flags?.includes('prophet-depiction'); })) return true;
-  return kindsOf(r).size >= KINDS;
+  return kindsOf(store, r).size >= KINDS;
 }
 
 /** What a record lacks for a page of its own. An empty list: it has a page. */
@@ -138,4 +150,17 @@ export function applyFloor(store: Pick<Store, 'byId' | 'schema'>, has?: (r: R) =
     if (l.length) { r.below = l; low.push(r); }
   }
   for (const r of low) r.url = parentOf(store, r, store.schema.predicates)?.url ?? CLASS_INDEX[r.cls] ?? '/';
+}
+
+/** The step to the earlier and the later record passes over a record without a page, to the next one that has a page. */
+export function stepOver(byId: ReadonlyMap<string, Pick<R, 'below' | 'nb'>>): void {
+  for (const r of byId.values()) {
+    if (!r.nb) continue;
+    for (const way of ['e', 'l'] as const) {
+      const passed = new Set<string>();
+      let id = r.nb[way];
+      while (id !== undefined && byId.get(id)?.below && !passed.has(id)) { passed.add(id); id = byId.get(id)!.nb?.[way]; }
+      if (id === undefined || byId.get(id)?.below) delete r.nb[way]; else r.nb[way] = id;
+    }
+  }
 }

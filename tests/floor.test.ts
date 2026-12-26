@@ -1,10 +1,11 @@
 // The floor of a page (target T6, decision D77): the rule, its one exception, and the check that finds a fault.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyFloor, hasEnglishLabel, hasNoRawLine, hasTie, lacks } from '../site/lib/floor.ts';
+import { applyFloor, hasEnglishLabel, hasNoRawLine, hasTie, kindsOf, lacks, stepOver } from '../site/lib/floor.ts';
 import type { R, Store } from '../site/lib/store.ts';
-import { card, link } from '../site/templates/parts.ts';
-import { floorProblems, type Built, type Low } from '../tools/check/floor.ts';
+import { officeWords } from '../site/templates/calendar.ts';
+import { anchor, card, faces, link } from '../site/templates/parts.ts';
+import { floorProblems, lowLinks, type Built, type Low } from '../tools/check/floor.ts';
 
 const SRC = [{ id: 'source/a-book' }];
 const rec = (id: string, more: Partial<R> = {}): R => ({
@@ -13,7 +14,7 @@ const rec = (id: string, more: Partial<R> = {}): R => ({
 } as unknown as R);
 const storeOf = (...list: R[]) => {
   const byId = new Map(list.map((r) => [r.id, r]));
-  for (const r of list) for (const e of r.rel ?? []) byId.get(e[1])?.inb.push([e[0], r.id]);
+  for (const r of list) for (const e of r.rel ?? []) byId.get(e[1])?.inb.push([e[0], r.id, e[2]]);
   const page = (hall: string) => ({ label: '', plural: '', hall, page: true });
   const schema = { classes: { place: page('land'), monument: page('doors'), person: page('people'), source: page('library'), media: { ...page('collection'), page: false } }, predicates: { located_in: {}, born_in: {}, child_of: {} }, kinds: {}, licences: {} };
   return { byId, schema } as unknown as Store;
@@ -34,11 +35,29 @@ test('a record has a page only when the label, the tie and something to read or 
   // Two facts of one kind are one kind, and a chapter worked out from the date is no fact of its own.
   assert.deepEqual(lacks(s, { ...two, start: undefined, facts: [{ k: 'material', v: 'stone', s: 0 }, { k: 'material', v: 'clay', s: 0 }] } as R, no), ['more']);
   assert.deepEqual(lacks(s, { ...two, rel: [...two.rel!, ['in_period', 'period/x', { s: 0, by: 'date' }]] } as R, no), ['more']);
-  // A fact whose source is not there does not count.
+  // Nor is one that a rule gave from a founder, a state or a name. One that a source names is a fact like any other.
+  for (const by of ['founder', 'state', 'name']) assert.deepEqual(lacks(s, { ...two, rel: [...two.rel!, ['in_period', 'period/x', { s: 0, by }]] } as R, no), ['more'], by);
+  assert.deepEqual(lacks(s, { ...two, rel: [...two.rel!, ['in_period', 'period/x', { s: 0, by: 'source' }]] } as R, no), []);
+  // A fact without a source, or with one that is not there, does not count.
+  assert.deepEqual(lacks(s, { ...two, facts: [{ k: 'material', v: 'stone' }] } as R, no), ['more']);
   assert.deepEqual(lacks(s, { ...two, facts: [{ k: 'material', v: 'stone', s: 7 }] } as R, no), ['more']);
   // A position is enough for a place, and for a place alone.
   assert.deepEqual(lacks(s, fez(), no), []);
   assert.deepEqual(lacks(s, { ...two, geo: [34, -5] } as R, no), ['more']);
+});
+
+test('a tie counts once, whichever side states it, and only with its source', () => {
+  const a = rec('person/a', { rel: [['sibling_of', 'person/b', { s: 0 }], ['born_in', 'place/a-town', { s: 0 }]] } as Partial<R>);
+  const b = rec('person/b', { rel: [['sibling_of', 'person/a', { s: 0 }], ['child_of', 'person/a', {}]] } as Partial<R>);
+  const s = storeOf(fez(), a, b);
+  assert.deepEqual([...kindsOf(s, a)].sort(), ['link:born_in', 'link:sibling_of'], 'the same tie from both sides is one, and one without a source is none');
+  assert.deepEqual(lacks(s, a, no), ['more']);
+  // The number of a source in a tie that comes in is one of the other record.
+  const c = rec('person/c', { src: [...SRC, { id: 'source/b-book' }], rel: [['child_of', 'person/a', { s: 1 }]] } as unknown as Partial<R>);
+  assert.ok(kindsOf(storeOf(a, c), a).has('link:child_of'));
+  // A date is that of the one source; with two sources and none named, it is in doubt.
+  assert.ok(kindsOf(s, { ...a, start: { y: 1300, p: 'year' } } as R).has('date'));
+  assert.ok(!kindsOf(s, { ...a, src: [...SRC, ...SRC], start: { y: 1300, p: 'year' } } as R).has('date'));
 });
 
 test('the label: English, or for a monument a French name that is tagged as one', () => {
@@ -91,7 +110,27 @@ test('a record below the floor takes the address of its parent, and its name is 
   assert.equal(lost.url, '/people/all/', 'without a parent, the list of the class');
   assert.equal(s.byId.get('source/a-book')!.below, undefined, 'a source has a page always: a citation leads to it');
   assert.equal(String(link(gate)), '<span class="nopage" data-record="monument/a-gate">A name</span>');
+  assert.equal(String(anchor(gate, 'x')), '<span class="nopage" data-record="monument/a-gate">x</span>');
+  assert.ok(!/<a /.test(String(faces(s, [gate]))) && /<a href="\/place\/a-town\/">/.test(String(faces(s, [s.byId.get('place/a-town')!]))), 'the wall of pictures');
+  const reign = { person: 'person/x', officeId: 'monument/a-gate', house: 'monument/a-gate', via: 'ruler_of', kind: 'dated' } as unknown as Parameters<typeof officeWords>[1];
+  const words = String(officeWords({ ...s, schema: { predicates: { ruler_of: { out: 'Ruler of' } } } } as unknown as Store, reign));
+  assert.ok(!words.includes('<a ') && words.split('class="nopage"').length === 3, words);
   assert.match(String(card(s, gate)), /^<li class="card"><span class="nopage" data-record="monument\/a-gate">/);
+});
+
+test('the step to the next record passes over one without a page', () => {
+  const low = { below: ['more' as const] };
+  const byId = new Map<string, Pick<R, 'below' | 'nb'>>([['a', { nb: { l: 'b' } }], ['b', { ...low, nb: { e: 'a', l: 'c' } }], ['c', { ...low, nb: { e: 'b', l: 'd' } }], ['d', { nb: { e: 'c', l: 'z' } }], ['z', { ...low, nb: { e: 'd' } }]]);
+  stepOver(byId);
+  assert.deepEqual([byId.get('a')!.nb, byId.get('d')!.nb], [{ l: 'd' }, { e: 'a' }]);
+});
+
+test('a link to a record without a page is a fault: to its address, or with its name to its parent', () => {
+  const low = new Map([['/place/a-town/', [{ id: 'monument/a-gate', label: 'A gate' }]]]);
+  const said = (html: string) => lowLinks('dist/x/index.html', html, { '/monument/a-gate/': '/place/a-town/' }, low).map((p) => p.message);
+  assert.match(said('<a class="t" href="/monument/a-gate/#h">a gate</a>')[0]!, /has no page and redirects to \/place\/a-town\//);
+  assert.match(said('<a href="/place/a-town/"><span>Picture</span> <span class="t">A gate</span></a>')[0]!, /is a link to \/place\/a-town\//);
+  assert.deepEqual(said('<a href="/place/a-town/">A town</a> <span class="nopage" data-record="monument/a-gate">A gate</span>'), []);
 });
 
 test('the check finds each fault of a built site', () => {

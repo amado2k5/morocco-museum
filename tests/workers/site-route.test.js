@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import {
   CONTENT_TYPES, EDGE_SECONDS, FILE_CSP, IMMUTABLE, MAX_PATH, NO_CACHE, PAGE_CSP, PERMISSIONS_POLICY, YEAR_SECONDS,
   cachePolicy, contentType, etagMatches, indexNowKey, indexingAllowed, isServableFile, isShadowed, kindOf, parseRange,
-  parseRedirects, redirectFor, resolve, safeSegments, securityHeaders,
+  parseRedirects, redirectFor, redirectStatus, resolve, safeSegments, securityHeaders,
 } from '../../workers/site/src/route.js';
 
 test('a page address is the index.html of its folder', () => {
@@ -182,6 +182,13 @@ test('a range outside the file is invalid, and what is not one range is ignored'
   assert.equal(parseRange('bytes=0-1,5-9', 1000), null);
   assert.equal(parseRange('items=0-1', 1000), null);
   assert.equal(parseRange('bytes=a-b', 1000), null);
+});
+
+test('an address that may become a page again is temporary: 302, with or without the slash; every other one 301', () => {
+  const map = parseRedirects('{"v":1,"map":{"/person/low/":"/people/all/","/old/":"/new/"},"temporary":["/person/low/","/not-in-the-map/"]}');
+  assert.deepEqual(['/person/low/', '/person/low', '/old/', '/old'].map((p) => redirectStatus(map, p)), [302, 302, 301, 301]);
+  assert.deepEqual([...map.temporary], ['/person/low/']);
+  assert.equal(redirectStatus(parseRedirects('{"v":1,"map":{"/old/":"/new/"},"temporary":"/old/"}'), '/old/'), 301, 'a damaged list says nothing');
 });
 
 test('the redirect table keeps only safe paths of this host', () => {

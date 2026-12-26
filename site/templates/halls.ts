@@ -6,7 +6,7 @@ import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
-import { cards, countHead, crumbs, faces, kindLabel, openingFigure } from './parts.ts';
+import { cards, countHead, crumbs, faces, kindLabel, link, openingFigure } from './parts.ts';
 import { listPages } from './lists.ts';
 import { CLASS_INDEX } from './record.ts';
 import { chapterYears, page } from './shell.ts';
@@ -71,7 +71,7 @@ export function regionList(store: Store): Raw {
   }
   return h`<ol class="unit-list">${regions.map((region) => {
     const mine = provinces.filter((g) => g.x?.region === region.x?.region).sort(byName);
-    return h`<li><h3><a href="${region.url}">${region.label}</a></h3><ul class="cards">${mine.map((g) => {
+    return h`<li><h3>${link(region)}</h3><ul class="cards">${mine.map((g) => {
       const c = inProv.get(String(g.x?.prov ?? '')) ?? { communes: 0, places: 0 };
       const ar = g.names?.find((x) => x.lang === 'ar')?.t;
       const land = store.lands.find((l) => l.id === g.land);
@@ -188,7 +188,7 @@ ${occPages.length ? h`<section aria-labelledby="h-occ"><h2 id="h-occ">${t('hall.
       ...(shapes(store).length || pieces(store).length ? [[AV_URL, t('av.title'), t('av.door')] as [string, string, string]] : [])])}</section>
 ${objects.length ? '' : h`<p>${t('hall.collection.none')}</p>`}
 ${cities.size ? h`<section aria-labelledby="h-far"><h2 id="h-far">${t('hall.collection.far')}</h2><p>${t('hall.collection.far.lede')}</p><ul class="tally">${[...cities].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([city, c]) => h`<li>${city} <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
-${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">${t('hall.collection.where')}</h2><p>${keepersLine(store)}</p><ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
+${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">${t('hall.collection.where')}</h2><p>${keepersLine(store)}</p><ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li>${link(o.x)} <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
 ${kinds.size > 1 ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.collection.kinds')}</h2><ul class="tally">${[...kinds].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/collection/all/kind/${k}/">${cap(store.schema.kinds.object[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
 ${objects.length ? h`<section aria-labelledby="h-chap"><h2 id="h-chap">${t('hall.byChapter')}</h2>${tally('object')}</section>` : ''}`);
 

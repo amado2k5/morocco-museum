@@ -4,6 +4,8 @@
 //   1. a record below the floor has no page, and a record at or above it has one;
 //   2. a record below the floor is not lost: it is a row of its parent's page (or of the full list that this page
 //      leads to; without a parent, of the list of its class), an entry of the search, and a line of the open data.
+//   3. no page links to a record below the floor: neither to its own address, which redirects, nor with its name to the
+//      page of its parent. Its name stands without a link.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -39,6 +41,25 @@ export function floorProblems(high: Iterable<string>, low: Low[], built: Built):
     if (!built.data.has(r.id)) say('the record is no line of the open data');
   }
   return out;
+}
+
+/** The words of a piece of HTML, for the comparison with a name. */
+const words = (html: string): string => html.replace(/<[^>]*>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+/**
+ * The links of one page that lead a reader to a record without a page. `moved`: the addresses that redirect. `low`: the
+ * records below the floor, by the address that their name would lead to. Pure, for the test.
+ */
+export function lowLinks(file: string, html: string, moved: Record<string, string>, low: Map<string, Pick<Low, 'id' | 'label'>[]>): { file: string; message: string }[] {
+  const out = new Map<string, { file: string; message: string }>();
+  for (const m of html.matchAll(/<a\b[^>]*?\shref="([^"#?]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const href = m[1]!;
+    if (Object.hasOwn(moved, href)) out.set(href, { file, message: `a link leads to ${href}, which has no page and redirects to ${moved[href]}` });
+    const here = low.get(href);
+    if (!here) continue;
+    const said = words(m[2]!);
+    for (const r of here) if (said === r.label || said.endsWith(` ${r.label}`)) out.set(r.id, { file, message: `the name of ${r.id}, which is below the floor, is a link to ${href}; print it with \`link\` or \`anchor\` (site/templates/parts.ts)` });
+  }
+  return [...out.values()];
 }
 
 /** "monument 5, person 5": how many records stand below the floor in each class. */
@@ -100,6 +121,14 @@ export const floorCheck: Check = {
       if (lack.length) low.push({ id: r.id, cls: r.cls, label: r.label, url: r.url, lack }); else high.push(r.id);
     }
     floorCheck.note = `below the floor: ${countLow(low)}`;
-    return floorProblems(high, low, builtSite(dist, low.length > 0));
+    const moved = (JSON.parse(readFileSync(join(dist, '_meta', 'redirects.json'), 'utf8')) as { map: Record<string, string> }).map;
+    const names = new Map<string, Low[]>();
+    for (const r of low) {
+      // A parent with the same name is named by its own link.
+      if ([...store.byId.values()].some((x) => x.url === r.url && !x.below && x.label === r.label)) continue;
+      const list = names.get(r.url);
+      if (list) list.push(r); else names.set(r.url, [r]);
+    }
+    return [...floorProblems(high, low, builtSite(dist, low.length > 0)), ...files(dist, '.html').flatMap((f) => lowLinks(f.slice(ROOT.length + 1), readFileSync(f, 'utf8'), moved, names))];
   },
 };

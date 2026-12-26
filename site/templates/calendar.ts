@@ -92,12 +92,12 @@ function chapterList(store: Store, list: Chapter[]): Raw {
  * The words of a record about the rule of a person: the office, and the ruling house. The house is left out where
  * the row stands under a heading that names it.
  */
-function officeWords(store: Store, x: Reign, withHouse = true, linkHouse = true): Raw {
+export function officeWords(store: Store, x: Reign, withHouse = true, linkHouse = true): Raw {
   const office = x.officeId ? store.byId.get(x.officeId) : undefined;
   const house = withHouse && x.house ? store.byId.get(x.house) : undefined;
-  const label = x.via === 'ruler_of' ? h`${store.schema.predicates.ruler_of.out}: ${office ? h`<a href="${office.url}">${office.label}</a>` : ''}`
+  const label = x.via === 'ruler_of' ? h`${store.schema.predicates.ruler_of.out}: ${office ? link(office) : ''}`
     : x.kind === 'word' ? h`${t('cal.rulers.word', x.office)}` : h`${x.office}`;
-  return h`${label}${house ? h` · ${linkHouse ? h`<a href="${house.url}">${house.label}</a>` : house.label}` : ''}`;
+  return h`${label}${house ? h` · ${linkHouse ? link(house) : house.label}` : ''}`;
 }
 
 /** Words that a row of the page of rulers says already: the office, the country, the dynasty and its number. */
@@ -393,7 +393,7 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     })}</ol>` : '';
     const undated = c.undated.length ? h`<h3 id="u-${slug}">${t('cal.rulers.undated')}</h3>${!c.rows.length ? h`<p>${t('cal.rulers.noyears')}</p>` : ''}${c.undated.map(([house, list]) => {
       const s = house ? store.byId.get(house) : undefined;
-      return h`<h4>${s ? h`<a href="${s.url}">${s.label}</a>` : t('cal.rulers.nohouse')}</h4><ul class="reigns undated">${list.map((x) => undatedRow(x, true))}</ul>`;
+      return h`<h4>${s ? link(s) : t('cal.rulers.nohouse')}</h4><ul class="reigns undated">${list.map((x) => undatedRow(x, true))}</ul>`;
     })}` : '';
     // Rulers of these years who stand under the chapter that their state is named for: the chapter points to them.
     const others = new Map<string, Reign[]>();

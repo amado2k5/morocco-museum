@@ -3,6 +3,7 @@
 // says that every object names its holder.
 import { claim, here } from './claims.ts';
 import { h, num, type Raw } from './html.ts';
+import { link } from '../templates/parts.ts';
 import { byName, type R, type Store } from './store.ts';
 
 export type Holdings = {
@@ -58,6 +59,6 @@ export function keepersLine(store: Store): Raw {
   const unnamed = s.objects - s.named;
   const all = s.inHolders === s.objects ? h`All ${claim(store, 'n:object')} objects` : h`${here(s.inHolders)} of the ${claim(store, 'n:object')} objects`;
   return h`${all} are in ${keepersWords(s.holders)}.${
-    rest ? h` Another ${here(rest)} ${rest === 1 ? 'is' : 'are'} in ${others.length === 1 ? h`<a href="${others[0].url}">${others[0].label}</a>` : 'other places'}.` : ''}${
+    rest ? h` Another ${here(rest)} ${rest === 1 ? 'is' : 'are'} in ${others.length === 1 ? link(others[0]) : 'other places'}.` : ''}${
     unnamed ? h` For ${here(unnamed)} the sources of this museum name no keeper.` : ''}`;
 }
