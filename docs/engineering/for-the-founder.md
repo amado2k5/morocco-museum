@@ -15,6 +15,13 @@ decide: no further request to such a path from this session; the one answer stay
 position or a seat from it. If you say that the letter binds, that witness is taken out again (D64, point 5), and the
 same rule then applies to what came through the Wikimedia APIs, in every museum. **This gates the launch.**
 
+*Later on 26 December:* the ground work writes that you answered this in its chat ("Yes, allow them": an API whose owner
+publishes rules for programs may be used, within its limits and under our name, unless the site bars Claude or AI by
+name; closed files stay closed), and the rule stands in `/Volumes/LaCie/country-museums/SOURCE-RULES.md`. That is what D64
+already does, so nothing changes here. By the mailbox rule a colleague's message is notice, not your word: one "yes" in
+this chat closes the point, and the nine rivers that the ground work then fetched through Overpass replace Natural
+Earth's four in the atlas (a step of work order 14).
+
 ## A. Files that only a person with a browser can save
 
 The hosts refuse robots, so neither this session nor the ground work fetches them. The ground work holds the same
