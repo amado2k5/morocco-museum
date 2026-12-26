@@ -173,6 +173,15 @@ test('a former address redirects to the address of today, with or without the sl
   }
 });
 
+test('the address of a record without a page leads to its parent with 302, because the record may get its page', async () => {
+  const bucket = site({ 'morocco/_meta/redirects.json': '{"v":1,"map":{"/person/low/":"/people/all/"},"temporary":["/person/low/"]}' });
+  for (const path of ['/person/low/', '/person/low']) {
+    const response = await ask(production(bucket), path);
+    assert.equal(response.status, 302, path);
+    assert.equal(response.headers.get('location'), '/people/all/');
+  }
+});
+
 test('a redirect location is a path, never another host', async () => {
   const bucket = site({ 'morocco/_meta/redirects.json': '{"v":1,"map":{"/go/":"https://evil.example/","/go2/":"//evil.example/","/ok/":"/place/agadir/"}}' });
   assert.equal((await ask(production(bucket), '/go/')).status, 404);
@@ -674,4 +683,12 @@ test('the entry file exports the handler and nothing else', async () => {
   const entry = await import('../../workers/site/src/index.js');
   assert.deepEqual(Object.keys(entry), ['default']);
   assert.deepEqual(Object.keys(entry.default), ['fetch']);
+});
+
+test('one table holds both kinds: the address of a row answers 302, a former address 301, and one that is gone 410', async () => {
+  const bucket = site({ 'morocco/_meta/redirects.json': '{"v":1,"map":{"/person/low/":"/people/all/","/person/old/":"/people/all/"},"temporary":["/person/low/"],"gone":["/person/left/"]}' });
+  for (const [path, status] of [['/person/low/', 302], ['/person/old/', 301], ['/person/left/', 410], ['/person/never/', 404]]) {
+    const response = await ask(production(bucket), path);
+    assert.equal(response.status, status, path);
+  }
 });
