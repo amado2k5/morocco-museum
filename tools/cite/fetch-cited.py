@@ -147,16 +147,16 @@ def cited(since: str | None) -> dict[str, dict]:
     """The cited web pages: address, and the texts that cite them."""
     if since:
         run = subprocess.run(['git', '-C', str(ROOT), 'diff', '--name-only', '--diff-filter=AM', since, '--', 'content/en'], capture_output=True, text=True, check=True)
-        files = [ROOT / f for f in run.stdout.split() if f.endswith('.md') and (ROOT / f).is_file()]
+        files = [ROOT / f for f in run.stdout.split() if f.endswith(('.md', '.views.json')) and (ROOT / f).is_file()]
     else:
-        files = sorted((ROOT / 'content' / 'en').rglob('*.md'))
+        files = sorted([*(ROOT / 'content' / 'en').rglob('*.md'), *(ROOT / 'content' / 'en').rglob('*.views.json')])
     rows = {x['id'][7:]: x for x in json.loads((ROOT / 'schema' / 'sources.json').read_text(encoding='utf-8'))['sources']}
     out: dict[str, dict] = {}
     for file in files:
         for slug in set(re.findall(r'\{cite:([a-z0-9-]+)', file.read_text(encoding='utf-8'))):
             row = rows.get(slug, {})
             if row.get('kind') in ('web-page', 'article') and row.get('url'):
-                out.setdefault(slug, {'url': row['url'], 'texts': []})['texts'].append(str(file.relative_to(ROOT / 'content' / 'en'))[:-3])
+                out.setdefault(slug, {'url': row['url'], 'texts': []})['texts'].append(str(file.relative_to(ROOT / 'content' / 'en').with_suffix('')))
     return out
 
 

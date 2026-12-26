@@ -3,6 +3,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { cardSlideCount, sourceSlides } from '../lib/card-slides.ts';
+import { careNotice, hasCare } from '../lib/care.ts';
 import { date, span } from '../lib/dates.ts';
 import { h, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
@@ -13,6 +15,7 @@ import { t } from '../lib/strings.ts';
 import { plainOf } from '../lib/texts.ts';
 import { landTiles } from '../lib/turns.ts';
 import { citeLine, crumbs, figure, kindLabel, link } from './parts.ts';
+import { cardBody, cardSlides, cardsWritten, cardTexts, PERSPECTIVES_CSS } from './perspectives.ts';
 import { sourceItems } from './record.ts';
 import { page } from './shell.ts';
 
@@ -65,6 +68,16 @@ function writtenLine(story: Story): Raw {
   return h`<p class="written">${[t('story.written', story.front.by, date(story.front.written)), ...(story.front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on)))].join(' ')} <a href="/about/method/">${t('rec.written.how')}</a>.</p>`;
 }
 
+/** The styles of a story, and those of the cards when it has cards. */
+const styles = (story: Story): Raw => (story.cards ? h`${STORY_CSS}${PERSPECTIVES_CSS}` : STORY_CSS);
+
+/** "3 questions" for a story of positions, "5 stops" for a tour, "6 parts" for the others. */
+function countWords(story: Story, stops: number): string {
+  const n = story.cards?.cards.length;
+  if (n !== undefined) return n === 1 ? t('story.count.card') : t('story.count.cards', String(n));
+  return t(stops >= 3 ? 'story.count.stops' : 'story.count.parts', String(story.parts.length));
+}
+
 function leavesFor(story: Story): Leaves {
   const f = join(ROOT, story.file.replace(/\.md$/, '.cites.json'));
   return leavesOf(existsSync(f) ? readFileSync(f, 'utf8') : null);
@@ -88,22 +101,25 @@ ${whereLine(store, p) ? (whereLine(store, p) as Raw).s : ''}
 <div class="part-cols">${p.picture ? `<div class="part-pic">${(figure(store, p.picture) || raw('')).s}</div>` : ''}<div class="part-text">${text}${(seeLine(store, p) || raw('')).s}</div></div></section>`);
     return body;
   });
+  const cards = story.cards ? story.cards.cards.map((c) => h`<section class="story-part persp" id="p-${c.id}" aria-labelledby="h-p-${c.id}"><h2 id="h-p-${c.id}">${c.matter}</h2>
+${cardBody(store, c, notes, story.cards!.leaves, 3)}</section>`) : [];
+  if (story.cards) texts.push(...cardTexts(story.cards, notes));
   store.texts.push({ url: r.url, title: story.title, kind: kind.charAt(0).toUpperCase() + kind.slice(1), parts: texts });
   const saw = sawSection(store, story, 2, (n) => `#s-${n}`);
   const body = h`<article class="story" data-kind="${story.kind}">${crumbs([[`/${home}/`, t(`nav.${home}`)]])}
-<header class="story-head"><p class="eyebrow">${kind.charAt(0).toUpperCase() + kind.slice(1)} · ${stops.length >= 3 ? t('story.count.stops', String(story.parts.length)) : t('story.count.parts', String(story.parts.length))}</p>
+<header class="story-head"><p class="eyebrow">${kind.charAt(0).toUpperCase() + kind.slice(1)} · ${countWords(story, stops.length)}</p>
 <h1>${story.title}</h1><p class="lede">${story.line}</p>
 <p class="to-show"><a class="btn" href="${r.url}show/">${t('story.show')}</a> <span class="hint">${t('story.show.hint')}</span></p></header>
-<div class="story-intro">${intro}</div>
-<nav class="story-nav" aria-label="${t('story.nav')}"><ol>${story.parts.map((p) => h`<li><a href="#s-${p.n}">${p.title}</a></li>`)}</ol></nav>
-${partsHtml}
+${careNotice(r)}<div class="story-intro">${intro}</div>
+<nav class="story-nav" aria-label="${t('story.nav')}"><ol>${story.parts.map((p) => h`<li><a href="#s-${p.n}">${p.title}</a></li>`)}${story.cards?.cards.map((c) => h`<li><a href="#p-${c.id}">${c.matter}</a></li>`)}</ol></nav>
+${partsHtml}${cards}
 ${saw ? h`<section class="story-saw" aria-labelledby="h-saw">${saw}</section>` : ''}
 <section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2>
 <p>${t('story.sources.intro')}</p><ol class="src-list">${sourceItems(store, notes)}</ol>
-${writtenLine(story)}
+${writtenLine(story)}${story.cards ? cardsWritten(story.cards) : ''}
 <h3>${t('rec.cite')}</h3>${citeLine(store, r.label, r.url)}</section></article>`;
-  return page(store, { url: r.url, title: story.title, desc: story.line, hall: home, layout: 'p-story', head: STORY_CSS,
-    ...(lead(store, story) ? { image: lead(store, story) } : {}) }, body);
+  return page(store, { url: r.url, title: story.title, desc: story.line, hall: home, layout: 'p-story', head: styles(story),
+    ...(lead(store, story) && !hasCare(r) ? { image: lead(store, story) } : {}) }, body);
 }
 
 /** The address of the first picture of a story, for link previews. */
@@ -119,15 +135,25 @@ function lead(store: Store, story: Story): string | undefined {
 }
 
 /**
- * The show: one slide for the title, one for each part, one for the stops of a tour, and one for the sources.
+ * The number of slides of a story's show: the title, one for each part, the run of each card, what you saw (when it has
+ * stops), the sources. The script can add some on a small screen, because it divides a slide that is too tall.
+ */
+export function slideCount(store: Store, story: Story): number {
+  const cards = story.cards?.cards ?? [];
+  const notes = new Notes();
+  for (const text of [story.intro, ...story.parts.flatMap((p) => [p.text, ...p.views.map((v) => v.text), p.after]),
+    ...cards.flatMap((c) => [...c.views.map((v) => v.says), c.record?.says])]) if (text) prose(text, notes, 1);
+  return 1 + story.parts.length + cards.reduce((n, c) => n + cardSlideCount(c), 0) + (sawSection(store, story, 2, (n) => `#s-${n}`) ? 1 : 0)
+    + sourceSlides(notes.list.length).length;
+}
+
+/**
+ * The show: one slide for the title, one for each part, a run of slides for each card of positions
+ * (cardSlides() of perspectives.ts), one for the stops of a tour, and one or more
+ * for the sources.
  * The slides are sections of a plain page that snap as the visitor scrolls, so the down key, the space bar and
  * a remote control work without a script. The script adds left and right, the count and the timed advance.
  */
-/** The number of slides of a story's show: the title, one for each part, what you saw (when it has stops), the sources. */
-export function slideCount(store: Store, story: Story): number {
-  return 1 + story.parts.length + (sawSection(store, story, 2, (n) => `#s-${n}`) ? 1 : 0) + 1;
-}
-
 function showPage(store: Store, story: Story, r: R): string {
   const notes = new Notes();
   const leaves = leavesFor(story);
@@ -142,21 +168,30 @@ function showPage(store: Store, story: Story, r: R): string {
 ${(whereLine(store, p) || raw('')).s}${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}</div>
 ${p.picture || map ? `<div class="slide-pic">${(p.picture ? figure(store, p.picture) || raw('') : (map as Raw)).s}</div>` : ''}</section>`);
   });
+  const cards = story.cards ? story.cards.cards.flatMap((c) => cardSlides(store, c, notes, story.cards!.leaves)) : [];
   const saw = sawSection(store, story, 2, (n) => `#s-${n}`);
   const address = `${String(store.site.origin).replace(/^https?:\/\//, '')}${r.url}`;
+  // The list of the sources, on as many slides as it needs. The last slide holds the address and who wrote the story too.
+  const items = sourceItems(store, notes);
+  const lists = sourceSlides(items.length);
+  const sources = lists.map(([from, to], k) => {
+    const last = k === lists.length - 1;
+    const id = `h-sources${k ? `-${k + 1}` : ''}`;
+    return h`<section class="slide ${last ? 'slide-end' : 'slide-sources'}" id="${last ? 's-end' : `s-sources${k ? `-${k + 1}` : ''}`}" aria-labelledby="${id}" data-slide><div class="slide-text"><h2 id="${id}">${k ? t('story.show.continued', t('rec.sources'), k + 1, lists.length) : t('rec.sources')}</h2>
+<ol class="src-list" start="${from}">${items.slice(from - 1, to)}</ol>${last ? h`
+<p class="short-address"><span class="k">${t('story.address')}</span> <a href="${r.url}">${address}</a></p>
+${writtenLine(story)}${story.cards ? cardsWritten(story.cards) : ''}<p class="end-links"><a href="${r.url}">${t('story.read')}</a> · <a href="/stories/">${t('story.more')}</a> · <a href="/about/licences/">${t('foot.licences')}</a></p>` : ''}</div></section>`;
+  });
   const body = h`<div class="show" data-show data-play="${t('story.play')}" data-pause="${t('story.pause')}" data-dark="${t('switch.theme.dark')}" data-light="${t('switch.theme.light')}">
 <p class="show-bar"><a class="leave" href="${r.url}">${t('story.leave')}</a> <span class="show-title">${story.title}</span> <span class="show-count" data-show-count>${t('story.teach.meta', String(slideCount(store, story)))}</span></p>
 <section class="slide slide-title" id="s-0" aria-labelledby="h-s-0" data-slide><div class="slide-text"><p class="eyebrow">${t('site.title')}</p>
-<h1 id="h-s-0">${story.title}</h1><p class="lede">${story.line}</p>${intro}<p class="keys">${t('story.keys')}</p></div></section>
-${slides}
+<h1 id="h-s-0">${story.title}</h1><p class="lede">${story.line}</p>${careNotice(r)}${intro}<p class="keys">${t('story.keys')}</p></div></section>
+${slides}${cards}
 ${saw ? h`<section class="slide slide-saw" id="s-saw" aria-labelledby="h-saw" data-slide><div class="slide-text">${saw}</div></section>` : ''}
-<section class="slide slide-end" id="s-end" aria-labelledby="h-sources" data-slide><div class="slide-text"><h2 id="h-sources">${t('rec.sources')}</h2>
-<ol class="src-list">${sourceItems(store, notes)}</ol>
-<p class="short-address"><span class="k">${t('story.address')}</span> <a href="${r.url}">${address}</a></p>
-${writtenLine(story)}<p class="end-links"><a href="${r.url}">${t('story.read')}</a> · <a href="/stories/">${t('story.more')}</a> · <a href="/about/licences/">${t('foot.licences')}</a></p></div></section>
+${sources}
 </div>`;
   return page(store, { url: `${r.url}show/`, title: `${story.title}: ${t('story.show.title')}`, desc: story.line, hall: 'stories', layout: 'p-show',
-    head: STORY_CSS, scripts: ['/assets/show.js'] }, body);
+    head: styles(story), scripts: ['/assets/show.js'] }, body);
 }
 
 /** Writes the pages of every story. Returns the number of pages. */

@@ -212,6 +212,27 @@ export function findMarkers(source: string): Marker[] {
   return out;
 }
 
+/** Every text "says" of a file of perspectives, in the order of the file. Each one is a paragraph of its own. */
+export function saysOf(value: unknown): string[] {
+  if (Array.isArray(value)) return value.flatMap(saysOf);
+  if (typeof value !== 'object' || value === null) return [];
+  return Object.entries(value).flatMap(([key, v]) => (key === 'says' && typeof v === 'string' ? [v] : saysOf(v)));
+}
+
+/** True for a file of perspectives (`<slug>.views.json`, docs/engineering/17-perspectives.md). */
+export const isViewsFile = (file: string): boolean => file.endsWith('.views.json');
+
+/** The texts "says" of the source of a .views.json file, each with the line of the file where it stands. */
+export function saysWithLines(source: string): { text: string; line: number }[] {
+  const lines = [...source.matchAll(/(?<!\\)"says"\s*:\s*"/g)].map((m) => source.slice(0, m.index).split('\n').length);
+  return saysOf(JSON.parse(source)).map((text, i) => ({ text: text.replace(/\s*\n\s*/g, ' '), line: lines[i] ?? 1 }));
+}
+
+/** Every citation marker of a .views.json file. A marker has the line of its text "says". */
+export function findViewMarkers(source: string): Marker[] {
+  return saysWithLines(source).flatMap(({ text, line }) => findMarkers(text).map((m) => ({ ...m, line })));
+}
+
 /** The text of a prose file without its markers: what a reader sees before the generator adds the notes. */
 export function withoutMarkers(source: string): string {
   return source.replace(/ ?\{cite:[^{}\n]*\}/g, '');
