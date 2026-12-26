@@ -58,6 +58,22 @@ test('an account with a trigger word needs the flag', () => {
   assert.match(triggerProblems(FILE, 'A famine.', undefined)[0]!.message, /has no record/);
 });
 
+test('each kind has its words, and their innocent senses ask for nothing', () => {
+  const kinds = (s: string) => [...new Set(triggerProblems(FILE, s, {}).map((p) => /the kind is "(\w+)"/.exec(p.message)![1]!))];
+  const asks: Record<string, string[]> = {
+    violence: ['He was put to death.', 'The garrison was put to the sword.', 'Three men were hanged.', 'Women were raped.', 'Mustard gas.', 'All had accepted Islam, willingly or by force.', 'They were forced to convert.', 'By force he baptised them.'],
+    slavery: ['The slavers of the coast.', 'The captives were sold at the port.', 'Friars ransomed the captives.'],
+    famine: ['Starvation.', 'Many starved to death.', 'They died of hunger.', 'Disease and hunger killed many.'],
+    epidemic: ['Disease and hunger killed many.', 'The great mortality of 5318.', 'The mortality of 1558.', 'Cholera came.', 'The Black Death.'],
+    earthquake: ['The earthquake killed many.'],
+  };
+  assert.deepEqual(Object.keys(asks).sort(), [...CARE_KINDS].sort(), 'every kind of the list has words');
+  for (const [kind, list] of Object.entries(asks)) for (const s of list) assert.ok(kinds(s).includes(kind), `${kind}: ${s}`);
+  for (const s of ['The lamp hung over the gate.', 'The water rose by force of the current.', 'He took the gate by force.', 'He converted the mill, which had turned by hand; the door was opened by force.', 'She accepted the post.',
+    'A captive balloon.', 'The captives went home.', 'The school was starved of funds.', 'A hunger for books.', 'A disease of the date palm.', 'The disease killed most of the palms.', 'The mortality of 12 in a hundred.', 'The mortality of 120 per thousand.',
+    'A vaccine against typhus.', 'The smallpox vaccine.', 'The earthquake moved the wall.']) assert.deepEqual(kinds(s), [], s);
+});
+
 test('the cards of a page are read as its account is', () => {
   const file = 'content/en/event/the-siege-of-tarn.views.json';
   const source = JSON.stringify({ cards: [{ matter: 'What happened?', views: [{ label: 'The town', says: 'A wall.\nFamine came. {cite:the-plague p.3 "slavery"}' }] }] }, null, 2);
