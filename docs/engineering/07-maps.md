@@ -133,7 +133,13 @@ page of a place links to its point.
 
 The file is GeoJSON with lines only. The build stops when the source, its address or the date is missing. The switch is
 off when the page opens; the source and the date stand beside it, with the sentence that the line is the source's. The
-list is empty in version 1. A line also needs its credit on the licences page.
+list is empty in version 1. A line also needs its credit on the licences page. An overlay without a source or without a
+date is refused: the build stops, and `tests/atlas.test.ts` holds it.
+
+**How an overlay is drawn** is fixed in `site/scripts/atlas.js`, for every overlay alike: a dashed line (6 pixels drawn, 5
+left out), 2 pixels wide, in the colour of the text of the theme, over the rivers, with no fill and no name on the map. So no boundary
+looks more certain than another, none looks like a river (whole, in the colour of water), and none colours the ground on one side.
+The list has no field for a colour or a style: a change of the style is a change for all of them, with a decision.
 
 **The licence of the heights** was read in the file `datasets/elevation/licence/copernicus-dem-licences-2025-02-21.pdf` of the
 harvest, page 23 (GLO-30, Article 6). The credit for adapted data is on the atlas, in the archives, in the table of the
