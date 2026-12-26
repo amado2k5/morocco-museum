@@ -23,6 +23,11 @@ test('the citation tools pass their unit tests on the records of the library', (
   python('tests/library/test_cite_library.py');
 });
 
+// The documents shelf: the build checks every file, and find, page and verify read a document like a book.
+test('the documents shelf passes its unit tests', () => {
+  python('tests/library/test_documents_shelf.py');
+});
+
 // Step 1 of the library ingest: no e-mail address reaches the output, and the output stays under $MUSEUM_WORK.
 test('the export of the library passes its unit tests', () => {
   python('tests/library/test_library_export.py');
