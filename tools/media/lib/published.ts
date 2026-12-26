@@ -7,6 +7,14 @@ export function isHidden(rec: Pick<Rec, 'flags'>): boolean {
   return Boolean(rec.flags?.includes('prophet-depiction'));
 }
 
+/** The flags of a record of which no preview card shows a picture. */
+const CAUTION: readonly string[] = ['prophet-depiction', 'no-depiction', 'human-remains', 'contested', 'care', 'western-sahara', 'spanish-city'];
+/**
+ * True for a record or a picture that no preview card shows, because in a chat no notice stands before it: a person who is never
+ * shown, human remains, a contested subject, painful history, and a place whose page carries a standing note (docs/editorial/frames.md).
+ */
+export const underCaution = (rec: Pick<Rec, 'flags'>): boolean => Boolean(rec.flags?.some((f) => CAUTION.includes(f)));
+
 /** The base of a media record's picture: from its file, or, for a hidden picture, from `x.base`. */
 export function baseOf(rec: Pick<Rec, 'file' | 'x'>): string | undefined {
   const x = (rec.x as { base?: unknown } | undefined)?.base;
@@ -30,7 +38,7 @@ export function originalOf(rec: Pick<Rec, 'file' | 'x'>): string | undefined {
  * picture has none, and human remains are never sent into a chat where nobody chose to see them.
  */
 export function shareKey(rec: Pick<Rec, 'file' | 'flags'>): string | undefined {
-  return rec.file?.base && !isHidden(rec) && !rec.flags?.includes('human-remains') ? `share/${rec.file.base}.jpg` : undefined;
+  return rec.file?.base && !underCaution(rec) ? `share/${rec.file.base}.jpg` : undefined;
 }
 
 /**
@@ -70,6 +78,12 @@ export const cardStands = (exists: boolean, from: string | undefined, now: strin
 export function keyOfBase(key: string, base: string): boolean {
   return key === `share/${base}.jpg` || key.startsWith(base + '-') && /^(?:\d+|veil)\.[a-z0-9]+$/.test(key.slice(base.length + 1));
 }
+
+/**
+ * The id of the picture that a key belongs to, from its name alone: `met/546454-960.avif` gives `media/met-546454`. A picture
+ * that the review hides has no record, and its files are found by this name.
+ */
+export const mediaIdOfKey = (key: string): string => `media/${baseOfKey(key).replaceAll('/', '-')}`;
 
 /** The base of a key: `met/546454-960.avif` and `share/met/546454.jpg` give `met/546454`. */
 export function baseOfKey(key: string): string {

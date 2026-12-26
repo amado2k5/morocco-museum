@@ -2,6 +2,7 @@
 // (params.js) and returns the question in one fixed form; it touches no database, so a bad request never gets to
 // Neo4j, and the fixed form is the cache key. `run` sends constant statements (statements.js) with the question
 // as parameters and shapes the rows.
+import { GraphUnavailable, SAYS, assertOwn } from './neo4j.js';
 import * as P from './params.js';
 import * as S from './statements.js';
 
@@ -20,6 +21,9 @@ export const PATH_LIMIT = 3;
 export const PATH_FETCH = 12;
 /** The most records that one lineage chain returns for one type. */
 export const LINEAGE_NODES = 200;
+/** The most links that a provenance returns, and the most steps upward that the database gives for one of them. */
+export const PROVENANCE_LINKS = 50;
+export const PROVENANCE_CHAIN = 200;
 export const DIRECTIONS = Object.freeze(['back', 'forward', 'both']);
 
 /** `LOCATED_IN` gives `located_in`: answers name a predicate as schema/predicates.json does. */
@@ -155,7 +159,7 @@ export const ENDPOINTS = Object.freeze({
       return { id: P.recordId(input.id, 'id') };
     },
     async run(query, ctx) {
-      const [row] = await ctx.db.run(S.PROVENANCE, { id: query.id });
+      const [row] = await ctx.db.run(S.PROVENANCE, { id: query.id, limit: PROVENANCE_LINKS, chain: PROVENANCE_CHAIN });
       if (!row?.record) throw new P.NotFound(`There is no record "${query.id}" in the graph.`);
       const links = (row.links ?? []).map((link) => {
         // More than one way upward can lead to one place. Keep each place once, at its shortest distance.
@@ -171,14 +175,21 @@ export const ENDPOINTS = Object.freeze({
         });
       }).sort((a, b) => S.PROVENANCE_TYPES.indexOf(a.predicate.toUpperCase()) - S.PROVENANCE_TYPES.indexOf(b.predicate.toUpperCase()) ||
         byText(a.target.id, b.target.id));
-      return { record: tidy(row.record), links, counts: { links: links.length } };
+      // True when a limit was reached: the links may not be all, or a way upward may not be whole.
+      const truncated = links.length >= PROVENANCE_LINKS || (row.links ?? []).some((link) => (link.chain ?? []).length >= PROVENANCE_CHAIN);
+      return { record: tidy(row.record), links, counts: { links: links.length }, truncated };
     },
   },
 });
 
-/** GET health: how full the database is, what was synced, and the last heartbeat. Works on an empty database. */
+/**
+ * GET health: how full the database is, what was synced, and the last heartbeat. Works on an empty database. The counts
+ * of another museum's database are not an answer about this one, so its stamp is checked first.
+ */
 export async function health(db, env) {
   const [row] = await db.run(S.HEALTH, {});
+  assertOwn(row, env);
+  if (row?.loading) throw new GraphUnavailable(SAYS.loading);
   const nodes = Number(row?.nodes ?? 0);
   const relationships = Number(row?.rels ?? 0);
   const percent = (n, max) => Math.round((n / max) * 1000) / 10;

@@ -2,6 +2,7 @@
 // which asks for credit keeps that duty, and a record from a database under the ODbL stays under the ODbL. So the terms of a
 // data file follow from the data sources that its records name: nothing here is written by hand, and a new
 // source changes the statement on the day its records arrive.
+import { hiddenPictures } from '../../tools/media/lib/withheld.ts';
 import type { R, Store } from './store.ts';
 
 /** Sources that give data (a dataset, the open data of a museum). A book or an article that a record cites is not one. */
@@ -80,6 +81,7 @@ export function dataFiles(store: Store): DataFile[] {
   if (known) return known;
   const files: DataFile[] = [];
   filesOf.set(store, files);
+  const hidden = hiddenPictures(store.byId.values());
   for (const cls of [...store.byClass.keys()].sort()) {
     // A story is a text file of content/, and not a line of data/: the data files do not hold it.
     if (cls === 'story') continue;
@@ -87,6 +89,8 @@ export function dataFiles(store: Store): DataFile[] {
     const odbl: DataFile = { cls, name: `${cls}-odbl.jsonl.gz`, terms: 'odbl', licence: 'ODbL 1.0', ids: new Set(), credit: [] };
     const count = new Map<DataFile, Map<R, number>>([[main, new Map()], [odbl, new Map()]]);
     for (const r of store.byClass.get(cls)!) {
+      // A picture that no page shows is no line of the open data: the line would give its id, the name of its files and its address.
+      if (hidden.has(r.id)) continue;
       const terms = termsOf(store, r);
       const f = terms === 'odbl' ? odbl : main;
       f.ids.add(r.id);

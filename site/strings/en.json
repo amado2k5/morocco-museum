@@ -150,6 +150,7 @@
   "rec.dated": "Dated",
   "rec.rights": "Rights",
   "rec.rights.open": "{0}. The museum may copy from it, and names it as the source.",
+  "rec.rights.data": "{0}. The museum takes data from it, and names it as the source. It copies no picture and no text from it.",
   "rec.rights.closed": "{0}. The museum reads it and cites it, and copies nothing from it.",
   "rec.born": "Born",
   "rec.died": "Died",

@@ -3,9 +3,9 @@
 // list holds, when a list holds a file that the tool may not take, and when schema/imports.json contradicts itself.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { MAIL, importsFile, noManifestFor, readImports, rowOf, TAKEN_KEYS, type Imports, type Taken } from '../ingest/lib/imports.ts';
+import { linksIn, MAIL, importsFile, noManifestFor, readImports, rowOf, TAKEN_KEYS, type Imports, type Link, type Taken } from '../ingest/lib/imports.ts';
 import { allRecords, classFolders } from '../ingest/lib/jsonl.ts';
-import { lineLicence } from '../ingest/lib/licence.ts';
+import { latestPrintYear, lineLicence } from '../ingest/lib/licence.ts';
 import { DATA } from '../ingest/lib/paths.ts';
 import type { Problem } from './lib.ts';
 import { ROOT, type Check } from './lib.ts';
@@ -19,7 +19,6 @@ export function importsFileProblems(f: Imports): string[] {
   for (const [s, step] of Object.entries(f.steps)) {
     if (!f.order.includes(s)) out.push(`the step ${s} is not in the order`);
     if (!step.run.length && !step.waits) out.push(`the step ${s} has no command and names no work order that brings one`);
-    for (const [c, why] of Object.entries(step.held ?? {})) if (!step.run.includes(c) || !why?.trim()) out.push(`the step ${s} holds back "${c}", which it does not run, or gives no reason`);
     for (const c of step.run) {
       const script = c.split(' ').find((w) => w.startsWith('tools/'));
       if (!script || !existsSync(join(ROOT, script))) out.push(`the step ${s} runs "${c}", which is no tool of this repository`);
@@ -121,29 +120,86 @@ export function foldersOf(lists: Map<string, Taken[]>): Map<string, Taken[]> {
 }
 
 /** The records whose class allows copying while the licence of a manifest line that they stand on does not. */
-export function licenceProblems(recs: Iterable<{ id: string; lic?: string; x?: unknown }>, lists: Map<string, Taken[]>, classes: Record<string, { copy: boolean }>): string[] {
+export function licenceProblems(recs: Iterable<{ id: string; lic?: string; x?: unknown; start?: { y?: number; p?: string; note?: string }; end?: { y?: number; p?: string; note?: string } }>, lists: Map<string, Taken[]>, classes: Record<string, { copy: boolean }>): string[] {
   const byFolder = foldersOf(lists);
   const out: string[] = [];
   for (const r of recs) {
     if (!r.lic || !classes[r.lic]?.copy) continue;
-    const bad = linesOfRecord(r, byFolder).map((t) => ({ t, says: lineLicence({ license: t.l, license_class: t.c }, classes) })).find(({ says }) => !says.copy);
+    const bad = linesOfRecord(r, byFolder).map((t) => ({ t, says: lineLicence({ license: t.l, license_class: t.c }, classes, latestPrintYear(r)) })).find(({ says }) => !says.copy);
     if (bad) out.push(`${r.id} has the class ${r.lic}, which allows copying, and the manifest line of ${bad.t.p} is ${bad.says.cls}: "${(bad.t.l ?? '').slice(0, 160)}"`);
+  }
+  return out;
+}
+
+/**
+ * The records whose class allows copying and that stand on no line of the manifests, so that nobody can say where the class
+ * comes from. A record stands on the files and items that it names, on the sha256 of its picture, or, when it names none, on
+ * the file or folder of a source (`origins`). A file that schema/imports.json settles with a reason passes. A record that
+ * `records` of that file links or settles is held by `linkProblems`. The records of islam.museum come from its Git repository and have no line.
+ */
+export function noLineProblems(recs: Iterable<Named & { lic?: string }>, lists: Map<string, Taken[]>, f: Imports, classes: Record<string, { copy: boolean }>): string[] {
+  const byFolder = foldersOf(lists);
+  const hashes = new Set([...lists.values()].flat().map((t) => t.h));
+  const out: string[] = [];
+  for (const r of recs) {
+    if (!r.lic || !classes[r.lic]?.copy || r.prov?.by === 'islam.museum' || f.records?.[r.id]) continue;
+    const say = (what: string) => out.push(`${r.id} has the class ${r.lic}, which allows copying, and ${what}. Give the file its line, or settle its path with a reason in ${NAME}`);
+    const x = r.x as { sha256?: unknown; ia?: unknown; aco?: unknown } | undefined;
+    const items = (['ia', 'aco'] as const).flatMap((k) => (Array.isArray(x?.[k]) ? x[k] : [x?.[k]]).filter((i) => typeof i === 'string' && i !== '').map((i) => ({ x: { [k]: i }, name: `the item ${i}` })));
+    const files = pathsOf(r).filter((p) => !noManifestFor(p, f.noManifest)).map((p) => ({ x: { vols: [{ f: p }] }, name: p }));
+    if (r.id.startsWith('media/') || typeof x?.sha256 === 'string') {
+      if (typeof x?.sha256 !== 'string' || !hashes.has(x.sha256.slice(0, 16))) say('no line of the manifests has the sha256 of its file');
+    } else if (items.length || files.length) {
+      const bare = [...items, ...files].filter((i) => !linesOfRecord(i, byFolder).length && !rowOf(i.name, f.rows)?.settled);
+      if (bare.length) say(`no line of the manifests is known for ${bare.map((i) => i.name).join(', ')}`);
+    } else {
+      const paths = (r.src ?? []).flatMap((s) => (f.origins?.[s.id] ? [(s.loc ? f.origins[s.id]!.replace('{loc}', s.loc) : f.origins[s.id]!.replace(/\{loc\}.*$/, '')).normalize('NFC')] : []));
+      if (!paths.some((p) => byFolder.has(p.replace(/\/$/, '')))) say('it names no file, no item and no path of the harvest');
+    }
+  }
+  return out;
+}
+
+/**
+ * The faults of `records` of schema/imports.json: each record is there, describes one path or gives one reason, and has the
+ * very class that the lines under its path have by the reader of the licences. The lines are those of the lists, or those
+ * that the last plan saw (`links` of data/_imports/_state.json). `says` stands for lines that do not exist, and its sentence is
+ * in the file that it names.
+ */
+export function linkProblems(recs: Iterable<{ id: string; lic?: string }>, lists: Map<string, Taken[]>, links: Record<string, Link>, f: Imports, classes: Record<string, { copy: boolean }>, text: (file: string) => string): string[] {
+  const byFolder = foldersOf(lists);
+  const lic = new Map([...recs].filter((r) => f.records?.[r.id]).map((r) => [r.id, r.lic]));
+  const out: string[] = [];
+  for (const [id, r] of Object.entries(f.records ?? {})) {
+    const own = lic.get(id);
+    if (!lic.has(id)) { out.push(`${id} has a link and is no record`); continue; }
+    if (Boolean(r.path) === Boolean(r.settled?.trim())) { out.push(`${id} must have the path that it describes, or the reason why it has none, and only one of them`); continue; }
+    const seen = links[id]?.path === r.path ? links[id]?.says ?? [] : [];
+    const lines = r.path ? [...(byFolder.get(r.path.normalize('NFC').replace(/\/$/, '')) ?? []).map((t) => ({ l: t.l, c: t.c })), ...seen] : [];
+    for (const [file, sentence] of r.says ?? []) if (!sentence.trim() || !text(file).includes(sentence)) out.push(`${id}: ${file} does not say "${sentence}"`);
+    if (!lines.length && !r.says?.length) out.push(`${id}: no line under ${r.path} is known and no file states its licence; run \`npm run import:plan\` on the machine with the drive`);
+    if (!lines.length && r.path && r.says?.length && !noManifestFor(r.path, f.noManifest)) out.push(`${id}: ${r.path} has no known line, and "noManifest" does not say why`);
+    const wrong = new Map([...lines, ...(r.says ?? []).map(([, l]) => ({ l, c: undefined }))].map((s) => [s.l, lineLicence({ license: s.l, license_class: s.c }, classes).cls] as const).filter(([, cls]) => cls !== own));
+    for (const [l, cls] of wrong) out.push(`${id} has the class ${own}, and what it stands on is ${cls}: "${l.slice(0, 200)}"`);
   }
   return out;
 }
 
 export const importsCheck: Check = {
   name: 'imports',
-  about: 'every file of the harvest that a record of any class stands on was taken through a live line of the manifests (data/_imports/), no list holds a file of a source that the museum does not take, and no source has a more open licence class than the manifest line of its file',
+  about: 'every file of the harvest that a record of any class stands on was taken through a live line of the manifests (data/_imports/), no list holds a file of a source that the museum does not take, no source has a more open licence class than the manifest line of its file, and no record of a class that allows copying lacks a line',
   run(): Problem[] {
     const f = importsFile();
     const lists = readImports(join(DATA, '_imports'));
+    const classes = (JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')) as { classes: Record<string, { copy: boolean }> }).classes;
     return [
       ...importsFileProblems(JSON.parse(readFileSync(join(ROOT, NAME), 'utf8')) as Imports).map((message) => ({ file: NAME, message })),
       ...Object.keys(f.tools).filter((t) => !lists.has(t)).map((t) => ({ file: `data/_imports/${t}.jsonl`, message: 'the list is missing: the tool has not run since decision D75' })),
       ...listProblems(lists, f),
       ...recordProblems(allRecords(classFolders()), lists, f).map((message) => ({ file: 'data/', message })),
-      ...licenceProblems(allRecords(['source']), lists, (JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')) as { classes: Record<string, { copy: boolean }> }).classes).map((message) => ({ file: 'data/source', message })),
+      ...licenceProblems(allRecords(['source']), lists, classes).map((message) => ({ file: 'data/source', message })),
+      ...linkProblems(allRecords(['source']), lists, linksIn(join(DATA, '_imports')), f, classes, (file) => (existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), 'utf8') : '')).map((message) => ({ file: NAME, message })),
+      ...noLineProblems(allRecords(classFolders()), lists, f, classes).map((message) => ({ file: 'data/', message })),
     ];
   },
 };
