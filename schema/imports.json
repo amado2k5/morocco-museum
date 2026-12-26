@@ -1,5 +1,5 @@
 {
-  "about": "What the museum imports from the harvest drive, and in which order (decision D75; the rows follow docs/engineering/19-source-shapes.md). `bookIndex`: the book index under MUSEUM_RAW that the library and the citation tools read. `order`: the steps of the ingest; a step that stands twice runs twice. `steps`: the commands of each step, or the work order that brings its tool (`waits`). `tools`: the tools that take lines of the manifests, each with its step; each writes data/_imports/<tool>.jsonl. `rows`: what the files under a path are for; the longest path that fits a file counts. A row has the tool that takes the files, or the work order that they wait for (`waits`), or the reason why they need no tool (`settled`). A new file that no row fits is a new source: the plan prints it, and the builder decides. `origins`: for a source that records of the museum name, the file or the folder of the harvest that such a record stands on (`{loc}` is the `loc` of the record's reference); the check `imports` asks the lists for it. `noManifest`: inputs that have no line in a manifest by their nature: the path, the tools that read it, the reason. tests/imports.test.ts holds this list to its names.",
+  "about": "What the museum imports from the harvest drive, and in which order (decision D75; the rows follow docs/engineering/19-source-shapes.md). `bookIndex`: the book index under MUSEUM_RAW that the library and the citation tools read. `order`: the steps of the ingest; a step that stands twice runs twice. `steps`: the commands of each step, or the work order that brings its tool (`waits`). `tools`: the tools that take lines of the manifests, each with its step; each writes data/_imports/<tool>.jsonl. `rows`: what the files under a path are for; the longest path that fits a file counts. A row has the tool that takes the files, or the work order that they wait for (`waits`), or the reason why they need no tool (`settled`). A new file that no row fits is a new source: the plan prints it, and the builder decides. `origins`: for a source that records of the museum name, the file or the folder of the harvest that such a record stands on (`{loc}` is the `loc` of the record's reference); the check `imports` asks the lists for it. `records`: a record that names no file of its own, with the path of the harvest that it describes, or with the reason why it has none (`settled`). Its licence class must be the one of the lines under that path; where no line can say it, `says` names a file of the repository and the sentence in it that states the licence. `noManifest`: inputs that have no line in a manifest by their nature: the path, the tools that read it, the reason. tests/imports.test.ts holds this list to its names.",
   "bookIndex": "index/books-2026-12-26.sqlite",
   "order": ["base", "places", "atlas", "wikidata", "islam-museum", "wikidata", "islam-museum", "ancient", "lists", "objects", "commons", "wikidata", "roads", "library", "documents", "measures"],
   "steps": {
@@ -106,6 +106,16 @@
     "source/hcp-census-2024": "modern/census/hcp/rgph-2024-population-legale.xlsx",
     "source/wikidata": "wikidata/entities/",
     "source/natural-earth": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.shp"
+  },
+  "records": {
+    "source/openstreetmap": {"path": "$MUSEUM_WORK/osm/overpass-admin.json", "says": [["tools/ingest/osm_admin_fetch.py", "ODbL 1.0, © OpenStreetMap contributors"]]},
+    "source/islam-museum": {"path": "existing-museum/morocco-records.jsonl", "says": [["content/en/pages/licences.md", "The descriptions and the summaries of records kept by islam.museum (the fields `desc` and `x.summary`) are text of islam.museum, under CC BY-SA 4.0."]]},
+    "source/periodo": {"path": "periods/periodo/"},
+    "source/wikimedia-commons": {"path": "images/commons/stone-age-in-morocco/59703169.jpg"},
+    "source/copernicus-dem": {"path": "datasets/elevation/copernicus-dem-glo30/"},
+    "source/esa-worldcover": {"path": "datasets/landcover/esa-worldcover-2021/"},
+    "source/pleiades": {"path": "places/pleiades/"},
+    "source/morocco-museum": {"settled": "the museum's own work; its licence is the one the repository's LICENSE files and the data page state", "says": [["LICENSE.md", "Data (`scripts/countries/`, `catalogue/`, `manifests/`, `sources-raw/`): CC0 1.0."], ["content/en/pages/data.md", "The museum's own work on them is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)."]]}
   },
   "noManifest": [
     ["index/", ["library_export.py", "citelib.py", "must.ts"], "the book index, which the ground work builds from the books (`bookIndex` names the file), and its lists of what the museum must not miss"],

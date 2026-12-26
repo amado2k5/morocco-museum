@@ -6,10 +6,10 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync,
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
-import { importsFileProblems, licenceProblems, listProblems, noLineProblems, pathsOf, recordProblems } from '../tools/check/imports.ts';
+import { importsFileProblems, licenceProblems, linkProblems, listProblems, noLineProblems, pathsOf, recordProblems } from '../tools/check/imports.ts';
 import { closedSites } from '../tools/ingest/lib/closed.ts';
 import { LISTS, mustFile, mustText } from '../tools/ingest/lib/must.ts';
-import { importsFile, noManifestFor, planOf, readImports, rowOf, STATE, stateProblems, takenOf, writeImports, type Imports, type State, type Taken } from '../tools/ingest/lib/imports.ts';
+import { importsFile, linksOf, noManifestFor, planOf, readImports, rowOf, STATE, stateProblems, takenOf, writeImports, type Imports, type Link, type State, type Taken } from '../tools/ingest/lib/imports.ts';
 import { ledger, liveLine, liveLines, manifestFiles, rawFile, type ManifestLine } from '../tools/ingest/lib/manifest.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { importsCheck } from '../tools/check/imports.ts';
@@ -324,7 +324,7 @@ test('a record that may be copied while the licence of its manifest line forbids
 
 test('a record that may be copied and stands on no line of the manifests is a problem, unless its path is settled with a reason', () => {
   const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
-  const f: Imports = { ...IMPORTS, origins: { ...IMPORTS.origins, 'source/own': 'index/own', 'source/closed': 'c/', 'source/later': 'b/' } };
+  const f: Imports = { ...IMPORTS, origins: { ...IMPORTS.origins, 'source/own': 'index/own', 'source/closed': 'c/', 'source/later': 'b/' }, records: { 'source/linked': { path: 'b/' } } };
   const lists = new Map([['first', [taken('books-public-domain/archive-org/item/item.pdf', h16('1')), taken('books-public-domain/aco/vol/vol_marcxml.xml', h16('2')), taken('a/met/7.json', h16('3')), taken('a/x.pdf', h16('4'))]]]);
   const says = (r: object) => noLineProblems([{ id: 'source/x', lic: 'cc-by', ...r }], lists, f, classes).join();
   const file = (p: string) => ({ x: { vols: [{ f: p }] } });
@@ -333,11 +333,35 @@ test('a record that may be copied and stands on no line of the manifests is a pr
     [{ x: { ia: ['item', 'absent'] } }, /known for the item absent\./], [{ x: { aco: ['vol'] } }, /the item vol/], [file('index/text-of-a-book'), /names no file/],
     [{ id: 'media/x', x: { sha256: 'f'.repeat(64) } }, /sha256 of its file/], [{ id: 'media/x', src: [{ id: 'source/met', loc: '7' }] }, /sha256 of its file/],
     [{ src: [{ id: 'source/met', loc: '8' }] }, /names no file/], [{ src: [{ id: 'source/later' }] }, /names no file/],
+    [{ src: [{ id: 'source/own' }] }, /names no file/], [{ src: [{ id: 'source/closed' }] }, /names no file/],
   ] as [object, RegExp][]) assert.match(says(r), why, JSON.stringify(r));
   for (const r of [file('a/x.pdf'), file('c/x.pdf'), { x: { ia: ['item'], vols: [{ f: 'index/text' }] } }, { id: 'media/x', x: { sha256: '4'.padEnd(64, '0') } }, { src: [{ id: 'source/met', loc: '7' }] },
-    { src: [{ id: 'source/own' }] }, { src: [{ id: 'source/closed' }] }, { lic: 'read-only' }, { lic: undefined }, { prov: { by: 'islam.museum' } }]) assert.equal(says(r), '', JSON.stringify(r));
+    { id: 'source/linked' }, { lic: 'read-only' }, { lic: undefined }, { prov: { by: 'islam.museum' } }]) assert.equal(says(r), '', JSON.stringify(r));
   // The importer of the library asks the same rule before it writes.
   assert.match(readFileSync(join(ROOT, 'tools/ingest/library.ts'), 'utf8'), /noLineProblems\(recs, [\s\S]*?throw new Error[\s\S]*?writeShards\('source', 'library', recs\)/);
+});
+
+test('a record that names no file has a link or a reason of its own, and the class of what it is linked to', () => {
+  const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
+  const live = new Map([['b/1', { license: 'CC BY 4.0', license_class: 'cc-by' }], ['b/2', { license: 'CC BY 4.0', license_class: 'cc-by' }], ['bb/1', { license: 'CC0' }]].map(([p, l]) => [p as string, line(p as string, l as Partial<ManifestLine>)]));
+  const links = linksOf(live, { 'source/x': { path: 'b/' }, 'source/y': { settled: 'x' }, 'source/z': { path: 'none/' } });
+  assert.deepEqual(links, { 'source/x': { path: 'b/', lines: 2, says: [{ l: 'CC BY 4.0', c: 'cc-by' }] } });
+  const lists = new Map([['first', [taken('a/x.jpg', h16('1'), { l: 'CC BY-SA 2.0', c: 'cc-by-sa' })]]]);
+  const text = (file: string) => (file === 'LICENSE.md' ? '- Data: CC0 1.0.' : '');
+  const says = (lic: string, link: object, known: Record<string, Link> = links) => linkProblems([{ id: 'source/x', lic }], lists, known, { ...IMPORTS, records: { 'source/x': link } }, classes, text).join('\n');
+  const own = { settled: 'its own work', says: [['LICENSE.md', 'Data: CC0 1.0.']] };
+  for (const [lic, link] of [['cc-by', { path: 'b/' }], ['cc-by-sa', { path: 'a/x.jpg' }], ['cc0', own], ['cc0', { ...own, settled: undefined, path: 'index/x' }]] as [string, object][]) assert.equal(says(lic, link), '', JSON.stringify(link));
+  assert.match(says('cc0', { path: 'b/' }), /has the class cc0, and what it stands on is cc-by: "CC BY 4\.0"/);
+  assert.match(says('cc-by', { path: 'a/x.jpg' }), /stands on is cc-by-sa/);
+  assert.match(says('cc-by', own), /stands on is cc0/);
+  assert.match(says('cc-by', { path: 'b/' }, { 'source/x': { path: 'b/', lines: 1, says: [{ l: 'A licence that nobody knows', c: 'read-only' }] } }), /stands on is read-only/);
+  assert.match(says('cc-by', { path: 'b/' }, {}), /no line under b\/ is known/);
+  assert.match(says('cc-by', { path: 'b/' }, { 'source/x': { path: 'old/', lines: 1, says: [{ l: 'CC BY 4.0', c: '' }] } }), /no line under b\/ is known/);
+  assert.match(says('cc0', { ...own, says: [['LICENSE.md', 'Data: CC0 2.0.']] }), /LICENSE\.md does not say/);
+  assert.match(says('cc0', { settled: 'its own work' }), /no file states its licence/);
+  assert.match(says('cc0', { ...own, settled: undefined, path: 'b/' }, {}), /"noManifest" does not say why/);
+  for (const bad of [{}, { path: 'b/', settled: 'x' }, { settled: ' ' }]) assert.match(says('cc-by', bad), /only one of them/);
+  assert.match(linkProblems([], lists, links, { ...IMPORTS, records: { 'source/x': own as never } }, classes, text).join(), /is no record/);
 });
 
 test('both writers make the same list, sorted by path, and refuse a file of another tool', () => {
