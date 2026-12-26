@@ -6,9 +6,9 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
-import { importsFileProblems, listProblems, pathsOf, recordProblems } from '../tools/check/imports.ts';
+import { importsFileProblems, licenceProblems, listProblems, pathsOf, recordProblems } from '../tools/check/imports.ts';
 import { closedSites } from '../tools/ingest/lib/closed.ts';
-import { importsFile, noManifestFor, planOf, readImports, rowOf, takenOf, writeImports, type Imports, type Taken } from '../tools/ingest/lib/imports.ts';
+import { importsFile, noManifestFor, planOf, readImports, rowOf, STATE, stateProblems, takenOf, writeImports, type Imports, type State, type Taken } from '../tools/ingest/lib/imports.ts';
 import { ledger, liveLine, liveLines, manifestFiles, rawFile, type ManifestLine } from '../tools/ingest/lib/manifest.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { importsCheck } from '../tools/check/imports.ts';
@@ -200,6 +200,7 @@ const IMPORTS: Imports = {
   steps: { one: { run: [] }, two: { run: [] }, three: { run: [] } }, tools: { first: 'one', second: 'two' },
   rows: [{ path: 'a/', tool: 'first' }, { path: 'a/deep/', tool: 'second' }, { path: 'b/', waits: 'work order 9' }, { path: 'c/', settled: 'the host is closed' }],
   noManifest: [['index/', ['first'], 'the index']],
+  origins: { 'source/met': 'a/met/{loc}.json', 'source/items': 'a/books/{loc}/', 'source/census': 'a/census.xlsx' },
 };
 const taken = (p: string, h: string, more: Partial<Taken> = {}): Taken => ({ p, h, l: '', c: '', s: '', ...more, t: '2026-12-26T10:00:00Z' });
 const live = (...paths: [string, string][]): Map<string, ManifestLine> => new Map(paths.map(([p, h]) => [p, line(p, { sha256: h.padEnd(64, '0') })]));
@@ -238,7 +239,7 @@ test('the same bytes under another licence, class, rights or status are a change
   assert.deepEqual(planOf(new Map([['a/x', line('a/x', before)]]), old, IMPORTS).tools[0]!.changed, ['a/x']);
 });
 
-test('the plan is printed as a table and as JSON, and always ends with the code 0', () => {
+test('the plan is printed as a table and as JSON', () => {
   const raw = harvest({ 'harvest_manifest.jsonl': [line('wikidata/entities/part-1.jsonl.gz'), line('a/unknown-source.csv'), line('images/commons/x.jpg')] });
   const run = (...args: string[]) => spawnSync(process.execPath, ['tools/ingest/import-plan.ts', ...args], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_IMPORTS: join(raw, 'none') } });
   const table = run();
@@ -251,6 +252,73 @@ test('the plan is printed as a table and as JSON, and always ends with the code 
   const away = spawnSync(process.execPath, ['tools/ingest/import-plan.ts'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: '/nonexistent' } });
   assert.equal(away.status, 0);
   assert.match(away.stdout, /Nothing was compared/);
+});
+
+test('a file that was imported and is withdrawn ends the plan with the code 1; a new or changed file does not', () => {
+  const path = 'wikidata/entities/part-1.jsonl.gz';
+  const run = (raw: string, lists: string) => spawnSync(process.execPath, ['tools/ingest/import-plan.ts'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_IMPORTS: lists } });
+  const first = line(path, { timestamp_utc: '2026-12-26T09:00:00Z' });
+  const raw = harvest({ 'harvest_manifest.jsonl': [first] });
+  const lists = join(raw, 'lists');
+  assert.match(stateProblems(lists, ['wikidata-compact']).join(), /nobody has compared/);
+  writeImports('wikidata-compact', [first], lists);
+  assert.equal(run(raw, lists).status, 0);
+  assert.deepEqual(stateProblems(lists, ['wikidata-compact']), []);
+  // Another licence on the same bytes, then the withdrawal: the launch check says so without the drive.
+  const manifest = join(raw, 'manifests', 'harvest_manifest.jsonl');
+  const hash = () => (JSON.parse(readFileSync(join(lists, STATE), 'utf8')) as State).manifests['harvest_manifest.jsonl'];
+  const before = hash();
+  writeFileSync(manifest, [first, { ...first, license: 'All rights reserved', timestamp_utc: '2026-12-26T11:00:00Z' }].map((l) => JSON.stringify(l) + '\n').join(''));
+  assert.equal(run(raw, lists).status, 0);
+  assert.notEqual(hash(), before);
+  assert.match(stateProblems(lists, ['wikidata-compact']).join(), /older than the newest manifests: 1 changed/);
+  writeFileSync(manifest, [first, { ...first, withdrawn: true, timestamp_utc: '2026-12-26T12:00:00Z' }].map((l) => JSON.stringify(l) + '\n').join(''));
+  const gone = run(raw, lists);
+  assert.equal(gone.status, 1);
+  assert.match(gone.stderr, /^1 imported files are withdrawn or gone/);
+  assert.match(stateProblems(lists, ['wikidata-compact']).join(), /1 gone/);
+  // A list that was written after the plan has not been compared; a tool that the plan did not know has no answer.
+  writeImports('wikidata-compact', [], lists);
+  assert.match(stateProblems(lists, ['wikidata-compact']).join(), /is not the one that the last plan compared/);
+  assert.match(stateProblems(lists, ['ghost']).join(), /did not know the tool ghost/);
+  assert.equal(run(raw, lists).status, 0);
+  assert.deepEqual(stateProblems(lists, ['wikidata-compact']), []);
+});
+
+test('a record of any class that stands on a file outside every list is a problem', () => {
+  const lists = new Map([['first', [taken('a/met/7.json', h16('1')), taken('a/met/7.jpg', h16('2')), taken('a/books/item/x.pdf', h16('3')), taken('a/census.xlsx', h16('4'))]]]);
+  const good = [
+    { id: 'object/a', src: [{ id: 'source/met', loc: '7' }] }, { id: 'media/a', x: { sha256: '2'.padEnd(64, '0') } }, { id: 'source/a', src: [{ id: 'source/items', loc: 'item' }] },
+    { id: 'place/a', src: [{ id: 'source/census', loc: 'code 1' }, { id: 'source/other', loc: 'x' }] }, { id: 'holder/a', src: [{ id: 'source/met' }] },
+    { id: 'person/a', src: [{ id: 'source/met', loc: '9' }], prov: { by: 'islam.museum' } },
+  ];
+  assert.deepEqual(recordProblems(good, lists, IMPORTS), []);
+  const says = (...r: Parameters<typeof recordProblems>[0] extends Iterable<infer T> ? T[] : never) => recordProblems(r, lists, IMPORTS).join('\n');
+  assert.match(says({ id: 'object/b', src: [{ id: 'source/met', loc: '9' }] }), /^object\/b stands on source\/met 9, and no list of data\/_imports\/ holds a\/met\/9\.json$/);
+  assert.match(says({ id: 'media/b', x: { sha256: 'f'.repeat(64) } }), /^media\/b was made from a file with the sha256 f{16}…/);
+  assert.match(says({ id: 'source/b', src: [{ id: 'source/items', loc: 'it' }] }), /holds a\/books\/it$/);
+  assert.match(recordProblems([{ id: 'place/b', src: [{ id: 'source/census' }] }], new Map(), IMPORTS).join(), /^place\/b stands on source\/census/);
+  assert.match(says({ id: 'work/b', x: { vols: [{ f: 'a/none' }] } }), /names a\/none/);
+});
+
+test('a record that may be copied while the licence of its manifest line forbids it is a problem', () => {
+  const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
+  const HCP = "terms allow reuse of the indicators 'conformément aux dispositions de la licence CC BY 4.0', but forbid other reproduction without prior written permission";
+  const lists = new Map([['first', [
+    taken('a/census/note.pdf', h16('1'), { l: HCP, c: 'cc-by' }), taken('a/open.pdf', h16('2'), { l: 'CC BY 4.0' }), taken('a/closed.pdf', h16('3'), { l: 'CC BY 4.0', c: 'read-only' }), taken('a/none.pdf', h16('4')),
+    taken('books-public-domain/archive-org/item/item.pdf', h16('5'), { l: 'Public domain', c: 'pd' }), taken('books-public-domain/archive-org/nc/nc.pdf', h16('6'), { l: 'CC BY-NC 4.0' }),
+    taken('books-public-domain/aco/vol/vol_marcxml.xml', h16('7'), { l: 'CC BY-NC-SA 4.0' }), taken('books-public-domain/aco/vol/vol_hi.pdf', h16('8'), { l: 'Public domain', c: 'pd' }),
+  ]]]);
+  const says = (lic: string, x: object) => licenceProblems([{ id: 'source/x', lic, x }], lists, classes).join();
+  const file = (f: string) => ({ vols: [{ f }] });
+  assert.match(says('cc-by', file('a/census/note.pdf')), /^source\/x has the class cc-by, which allows copying, and the manifest line of a\/census\/note\.pdf is read-only/);
+  assert.match(says('cc-by', file('a/closed.pdf')), /is read-only/);
+  assert.match(says('pd', file('a/none.pdf')), /is unknown/);
+  assert.match(says('pd', { ia: ['nc'] }), /is nc/);
+  // A book read by OCR names a folder of the index: its item says which lines it stands on. The catalogue data say nothing of the book.
+  for (const [lic, x] of [['cc-by', file('a/open.pdf')], ['pd', { ia: ['item'], vols: [{ f: 'ocr/item__item' }] }], ['pd', { aco: ['vol'] }], ['read-only', file('a/census/note.pdf')], ['official-cite', file('a/none.pdf')]] as [string, object][]) {
+    assert.equal(says(lic, x), '', JSON.stringify(x));
+  }
 });
 
 test('both writers make the same list, sorted by path, and refuse a file of another tool', () => {

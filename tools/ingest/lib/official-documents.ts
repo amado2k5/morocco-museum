@@ -14,11 +14,10 @@ export interface OfficialDocument {
   type?: string;
   /** Who issued it; for an article the journal. */
   body: string;
-  /** Articles only: the authors, the volume with the pages, the identifier, the address of the licence, the XML that says all this. */
+  /** Articles only: the authors, the volume with the pages, the identifier, the XML that says all this. */
   authors?: string[];
   volume?: string;
   doi?: string;
-  licence_url?: string;
   xml?: string;
   /** The record that the document belongs to. */
   of?: string;
@@ -41,10 +40,15 @@ export interface OfficialDocument {
   sha256: string;
   pages: number;
   lic: string;
+  /** The licence statement of the manifest line, word for word, and the address that the line or the XML gives for it. */
+  basis?: string;
+  licence_url?: string;
   note?: string;
 }
 
 export const SHELF = 'documents';
+/** What a record says when the manifest line names no address of the holder's statement. */
+export const NO_ADDRESS = '; the manifest line gives no address of the statement of the holder';
 const ENDINGS: Record<OfficialDocument['kind'], RegExp> = { pdf: /\.pdf$/, 'web-page': /\.html?$/, wikitext: /\.wikitext$/, xml: /\.xml$/, geojson: /\.geojson$/, table: /\.zip$/ };
 const MONTHS = 'January February March April May June July August September October November December'.split(' ');
 /** Bodies whose name stands without "the". */
@@ -117,6 +121,7 @@ export function officialRecord(d: OfficialDocument, by: string): Rec {
     x: {
       shelf: SHELF, vols: [{ v: '1', f: folderOf(d.file), ...(d.kind === 'pdf' ? { pdf: true } : {}) }],
       indexed: true, ...(d.kind === 'table' ? { table: true } : { pages: d.pages }), locator: LOCATOR[d.kind === 'table' ? 'table' : d.kind === 'pdf' ? 'pdf' : d.parts ? 'parts' : d.pages > 1 ? 'marks' : 'html'],
+      ...(d.basis ? { basis: `harvest manifest: ${d.basis}${d.licence_url ? '' : NO_ADDRESS}` } : {}),
     },
     src: [{ id, url: d.url, at: d.read }], prov: { by, v: 1 }, imp: 3,
   };
@@ -156,6 +161,8 @@ export function listProblems(list: OfficialDocument[], licences: Record<string, 
     if (!/^[0-9a-f]{64}$/.test(d.sha256 ?? '')) bad('sha256 is not 64 hex digits');
     if (!Number.isInteger(d.pages) || (d.kind === 'table' ? d.pages !== 0 : d.pages < 1) || (d.kind !== 'pdf' && d.kind !== 'xml' && d.kind !== 'table' && !d.cut && d.pages !== 1)) bad(`"pages" is not right: ${d.pages}`);
     if (!Object.hasOwn(licences, d.lic)) bad(`"${d.lic}" is not a licence class`);
+    if (d.lic !== 'official-cite' && !d.basis?.trim()) bad('no basis: copy the licence statement of the manifest line');
+    if (d.licence_url !== undefined && !/^https?:\/\/\S+$/.test(d.licence_url)) bad(`the address of the licence is not an address: ${d.licence_url}`);
   }
   return out;
 }

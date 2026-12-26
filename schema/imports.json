@@ -1,5 +1,5 @@
 {
-  "about": "What the museum imports from the harvest drive, and in which order (decision D75; the rows follow docs/engineering/19-source-shapes.md). `bookIndex`: the book index under MUSEUM_RAW that the library and the citation tools read. `order`: the steps of the ingest; a step that stands twice runs twice. `steps`: the commands of each step, or the work order that brings its tool (`waits`). `tools`: the tools that take lines of the manifests, each with its step; each writes data/_imports/<tool>.jsonl. `rows`: what the files under a path are for; the longest path that fits a file counts. A row has the tool that takes the files, or the work order that they wait for (`waits`), or the reason why they need no tool (`settled`). A new file that no row fits is a new source: the plan prints it, and the builder decides. `noManifest`: inputs that have no line in a manifest by their nature: the path, the tools that read it, the reason. tests/imports.test.ts holds this list to its names.",
+  "about": "What the museum imports from the harvest drive, and in which order (decision D75; the rows follow docs/engineering/19-source-shapes.md). `bookIndex`: the book index under MUSEUM_RAW that the library and the citation tools read. `order`: the steps of the ingest; a step that stands twice runs twice. `steps`: the commands of each step, or the work order that brings its tool (`waits`). `tools`: the tools that take lines of the manifests, each with its step; each writes data/_imports/<tool>.jsonl. `rows`: what the files under a path are for; the longest path that fits a file counts. A row has the tool that takes the files, or the work order that they wait for (`waits`), or the reason why they need no tool (`settled`). A new file that no row fits is a new source: the plan prints it, and the builder decides. `origins`: for a source that records of the museum name, the file or the folder of the harvest that such a record stands on (`{loc}` is the `loc` of the record's reference); the check `imports` asks the lists for it. `noManifest`: inputs that have no line in a manifest by their nature: the path, the tools that read it, the reason. tests/imports.test.ts holds this list to its names.",
   "bookIndex": "index/books-2026-12-26.sqlite",
   "order": ["base", "places", "wikidata", "islam-museum", "wikidata", "islam-museum", "ancient", "lists", "objects", "commons", "wikidata", "roads", "library", "documents"],
   "steps": {
@@ -94,6 +94,13 @@
     {"path": "museums/penn/", "settled": "the host is closed"},
     {"path": "museums/rijksmuseum/", "settled": "the host of the pictures is closed"}
   ],
+  "origins": {
+    "source/met-open-access": "met-open-access/metadata/{loc}.json",
+    "source/internet-archive": "books-public-domain/archive-org/{loc}/",
+    "source/arabic-collections-online": "books-public-domain/aco/{loc}/",
+    "source/hcp-census-2024": "modern/census/hcp/rgph-2024-population-legale.xlsx",
+    "source/wikidata": "wikidata/entities/"
+  },
   "noManifest": [
     ["index/", ["library_export.py", "citelib.py"], "the book index, which the ground work builds from the books; `bookIndex` names the file"],
     ["ocr/", ["library_export.py", "citelib.py"], "folders inside the book index with the texts that were read by OCR; no folder of the drive"],

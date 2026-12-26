@@ -5,6 +5,8 @@
 //   ... npm run import:new -- --from <step>    from this step on, also when nothing is new (after a change of a rule)
 //   ... npm run import:new -- --dry-run        prints the commands
 //
+// At the end the plan runs again and writes what it sees (data/_imports/_state.json).
+//
 // The first tool that fails stops the run. The run can then be started again: the lists of the tools that ended are
 // written, and the plan goes on from the first one that is not up to date.
 import { spawnSync } from 'node:child_process';
@@ -33,4 +35,8 @@ for (const name of todo) {
       process.exit(1);
     }
   }
+}
+if (todo.length && !args.includes('--dry-run')) {
+  console.log('\n== the plan after the run');
+  process.exitCode = spawnSync(process.execPath, ['tools/ingest/import-plan.ts'], { cwd: ROOT, stdio: 'inherit' }).status ?? 1;
 }

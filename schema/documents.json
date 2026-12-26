@@ -1,5 +1,5 @@
 {
-  "about": "The documents shelf (decisions D70 and D75): official documents and open articles that the museum cites as sources with pages. Each becomes the record source/<slug> (tools/ingest/documents.ts), and tools/library/documents.py builds the index that the citation checker reads and holds every value against the file and its manifest line; `--entry <file>` prints what the harvest and the file say of a new one. `label` is the title of the document in English, or the title of an article as printed, with its number or its publisher where the title alone does not tell it apart. `record` is the kind of the record: article, official-text or dataset; without it the record is a document. `type` says what the document is (report, resolution, constitution, article, dataset); a web page that is nothing else has none. `body` is who issued it, for an article the journal or the archive that gives it. `authors`, `volume` and `doi` are of an article, as its XML (`xml`) or its first pages give them. `symbol` is its official number, or null. `date` is the day, the month or the year printed on the document, or null when it prints none; `date_is` is \"last updated\" where a web page prints the day of its last change and not a date of its own. `read` is the day the file was fetched. `kind` is the form of the file: pdf, web-page, wikitext, xml, geojson, or table for a data file whose figures are cited by series and year, without pages. `cut` says how a web page of more than one page is cut, `ends` gives the last words of the document in wikitext, and `parts` names the pages of a text that is cut by its titles. `url` is the address as fetched, or one that the file names. `file` is the path on the harvest drive, below MUSEUM_RAW; it must have a live line in a manifest. `sha256` and `pages` are those of that file; the file is never in git. `lic` is a class of schema/licences.json and the class of the manifest line, and `licence_url` the licence that an article names. `of` is the record that a document belongs to. `note` is what a reader must know.",
+  "about": "The documents shelf (decisions D70 and D75): official documents and open articles that the museum cites as sources with pages. Each becomes the record source/<slug> (tools/ingest/documents.ts), and tools/library/documents.py builds the index that the citation checker reads and holds every value against the file and its manifest line; `--entry <file>` prints what the harvest and the file say of a new one. `label` is the title of the document in English, or the title of an article as printed, with its number or its publisher where the title alone does not tell it apart. `record` is the kind of the record: article, official-text or dataset; without it the record is a document. `type` says what the document is (report, resolution, constitution, article, dataset); a web page that is nothing else has none. `body` is who issued it, for an article the journal or the archive that gives it. `authors`, `volume` and `doi` are of an article, as its XML (`xml`) or its first pages give them. `symbol` is its official number, or null. `date` is the day, the month or the year printed on the document, or null when it prints none; `date_is` is \"last updated\" where a web page prints the day of its last change and not a date of its own. `read` is the day the file was fetched. `kind` is the form of the file: pdf, web-page, wikitext, xml, geojson, or table for a data file whose figures are cited by series and year, without pages. `cut` says how a web page of more than one page is cut, `ends` gives the last words of the document in wikitext, and `parts` names the pages of a text that is cut by its titles. `url` is the address as fetched, or one that the file names. `file` is the path on the harvest drive, below MUSEUM_RAW; it must have a live line in a manifest. `sha256` and `pages` are those of that file; the file is never in git. `lic` is a class of schema/licences.json and the class of the manifest line, `basis` is the licence statement of the manifest line, word for word, and `licence_url` the address of the statement or of the licence that the line or the XML of an article names; without one the record says that there is none. `of` is the record that a document belongs to. `note` is what a reader must know.",
   "documents": [
     {
       "slug": "bergmann-2022-relevance-late-msa-mandibles",
@@ -27,7 +27,8 @@
       "sha256": "035dfaa9417654616b934bacc2e150956286ba8ff185b58ee15e8a8a6bb20bf2",
       "pages": 13,
       "lic": "cc-by",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "basis": "CC BY (PMC Open Access dataset, PMC9133045.1; Sci Rep. 2022 May 25;12:8841. doi: 10.1038/s41598-022-12607-5)"
     },
     {
       "slug": "constitution-of-morocco-2011-fr",
@@ -63,6 +64,7 @@
         "the introduction of the transcriber"
       ],
       "lic": "read-only",
+      "basis": "Official text, excluded from protection by Moroccan Law 2-00 Art. 8; transcription by the Digithèque MJP (Jean-Pierre Maury, Université de Perpignan); site terms not stated, so the transcription is read and cited, the text itself is official",
       "note": "The text was transcribed by the Digithèque MJP of the University of Perpignan. Page 1 is the preamble and each title of the constitution is one page. Page 16 is the introduction of the transcriber and is not part of the official text; it says that the French text was printed in the Bulletin officiel, edition of official translation, no. 5952 bis, of 17 June 2011, and that the constitution was adopted by referendum on 1 July 2011."
     },
     {
@@ -100,7 +102,8 @@
       "sha256": "a428ba8f2ddc93d15b3db15f00c8b4d0376bd55b49c97e34e6a6d8261e8eee01",
       "pages": 15,
       "lic": "cc-by",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "basis": "CC BY (PMC Open Access dataset, PMC7075909.1; Sci Rep. 2020 Mar 16;10:4761. doi: 10.1038/s41598-020-61580-4)"
     },
     {
       "slug": "hcp-census-2024-main-results-fr",
@@ -115,9 +118,10 @@
       "file": "modern/census/hcp/rgph-2024-note-de-synthese-fr.pdf",
       "sha256": "2ef3271b4d899b565bd5a0d6f84fcb6647791fefc42a9ced4af8ac59b7ae4142",
       "pages": 24,
-      "lic": "cc-by",
+      "lic": "read-only",
       "of": "source/hcp-census-2024",
-      "note": "The terms of use of hcp.ma allow the reuse of its figures under CC BY 4.0 and not the copying of its documents: the museum takes figures and copies nothing else."
+      "basis": "Haut-Commissariat au Plan: its Conditions générales d'utilisation allow free download and reuse of the indicators of hcp.ma 'conformément aux dispositions de la licence CC BY 4.0', but forbid other reproduction without prior written permission 'ou conformément aux principes Open Access': cite HCP; republish figures, not the documents",
+      "note": "The terms of use of hcp.ma, as the manifest line of the file quotes them, allow the reuse of its indicators \"conformément aux dispositions de la licence CC BY 4.0\" and forbid other reproduction without prior written permission \"ou conformément aux principes Open Access\". The line gives no address of these terms. So the museum reads and cites this document and copies nothing from it."
     },
     {
       "slug": "hublin-2017-new-fossils-jebel-irhoud",
@@ -149,6 +153,7 @@
       "sha256": "361f11f473376e42ff555ceae1a348984520984a1d7d2f8b6129c0a8a065c128",
       "pages": 42,
       "lic": "read-only",
+      "basis": "author accepted manuscript, no open licence seen: read and cite only",
       "note": "This is the authors' accepted manuscript from the Kent Academic Repository, not the printed version: a page number here is a page of the manuscript file. The repository gives its licence as unspecified, so the museum cites it and tells it in its own words."
     },
     {
@@ -200,7 +205,8 @@
       "sha256": "ef14dc18cb86f796deec5fbe32b47dc3b7303eccefa680457d95dc9e6601c616",
       "pages": 28,
       "lic": "cc-by",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "basis": "CC BY (PMC Open Access dataset, PMC12823423.1; Nature. 2026 Jan 7;649(8098):902–8. doi: 10.1038/s41586-025-09914-y)"
     },
     {
       "slug": "icj-western-sahara-overview",
@@ -239,6 +245,7 @@
       "sha256": "6e805af9afc9f94e3657d2697bd822198f7e937f94ff74312454af94a2fc7ff2",
       "pages": 14,
       "lic": "cc-by",
+      "basis": "{'id': 'cc-by-4.0'}",
       "note": "The file was taken from its deposit on Zenodo and does not name the publication that it was printed in. The year is the one in the name of the deposited file. The pages of the file also print numbers of their own."
     },
     {
@@ -343,6 +350,7 @@
         "Extended data figures and tables"
       ],
       "lic": "read-only",
+      "basis": "all rights reserved (Nature); read and cite only, local copy, never in a repository",
       "note": "The text is the page of the journal as the Internet Archive kept it on 20 September 2017. The cells of the tables and the supplement are not in it. The page has no page breaks, so a citation names a section. All rights are reserved: the museum cites the article and tells it in its own words."
     },
     {
@@ -372,7 +380,8 @@
       "sha256": "1652f8c3612c0c1d5d4ea760849a37ee56b5280aadc0a24160a6644ef354789d",
       "pages": 19,
       "lic": "cc-by",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "basis": "CC BY (PMC Open Access dataset, PMC11845900.1; Am J Biol Anthropol. 2025 Feb 22;186(2):e70015. doi: 10.1002/ajpa.70015)"
     },
     {
       "slug": "sedrati-2024-late-pleistocene-hominin-footprint",
@@ -406,7 +415,8 @@
       "sha256": "6953f78d2aa29bf37cadcb2019dea83f60861fb85b18cffafa42298a9e5bf00a",
       "pages": 14,
       "lic": "cc-by",
-      "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "basis": "CC BY (PMC Open Access dataset, PMC10806055.1; Sci Rep. 2024 Jan 23;14:1962. doi: 10.1038/s41598-024-52344-5)"
     },
     {
       "slug": "un-dppa-decolonization",
@@ -621,6 +631,8 @@
       "sha256": "7398db19ba983090a6035da30adff49a3355fc52063a4197fb3a26a3b682071f",
       "pages": 1,
       "lic": "pd",
+      "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "basis": "Public domain (U.S. Geological Survey: 'USGS-authored or produced data and information are considered to be in the U.S. Public Domain', https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)",
       "note": "The page holds the title, the time, the place, the strength and the depth of the earthquake and the text on its effects, each copied from the data file of the event as it was fetched. The catalogue may change later."
     },
     {
@@ -639,6 +651,7 @@
       "sha256": "f6d229e550757007c39e1935d08675c73b26d5ba16b20bcffb2233c9f64c91d1",
       "pages": 0,
       "lic": "cc-by",
+      "basis": "CC BY 4.0 (World Bank)",
       "note": "A figure of this table is cited by the code of its series and its year. The World Bank puts figures of many producers together and changes earlier years when it updates the table."
     }
   ]

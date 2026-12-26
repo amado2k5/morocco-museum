@@ -29,6 +29,9 @@ const cases: [string, string, boolean][] = [
   ["Public domain in Morocco by the author's death (Law 2-00 as amended by Law 34-05); US status not checked: read and cite, republish only after checking", 'morocco-pd', false],
   ['Edition may be in copyright: read and cite only, never republish', 'read-only', false],
   ['Historic Hansard (UK Parliament); read and cite', 'read-only', false],
+  // The Haut-Commissariat au Plan opens its figures and closes its documents.
+  ["Haut-Commissariat au Plan: its Conditions générales d'utilisation allow free download and reuse of the indicators of hcp.ma 'conformément aux dispositions de la licence CC BY 4.0', but forbid other reproduction without prior written permission 'ou conformément aux principes Open Access': cite HCP; republish figures, not the documents", 'read-only', false],
+  ['Free to read; no copying without the prior written permission of the library', 'read-only', false],
   ['CC BY-NC-SA 4.0', 'nc', false],
   ['CC BY-NC-ND', 'nc', false],
   ['Licence Ouverte 1.0', 'cc-by', true],
