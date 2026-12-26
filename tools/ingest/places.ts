@@ -1,6 +1,6 @@
 // The places of the museum. Rule set 2.
 //
-//   node tools/ingest/places.ts [--land <slug>]...
+//   node tools/ingest/places.ts [--land <slug>]... [--give-up <id>]...
 //
 // The spine is the official list of the census of 1 September 2024 (lib/census.ts): the twelve regions, the
 // provinces and prefectures, the 1,503 communes and the arrondissements of the six divided cities have a record
@@ -27,7 +27,7 @@ import { placeLabel, unitName } from './lib/place-label.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
-import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, urbanSumProblems } from './lib/unit-rules.ts';
+import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, unitLabel, urbanSumProblems } from './lib/unit-rules.ts';
 import { best, classify, HARVESTED, ids, quals, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const PROV = { by: 'ingest/places', v: 2 };
@@ -44,9 +44,16 @@ const NAMED_KIND: [RegExp, string][] = [[/^Medina of /, 'medina'], [/^Mellah of 
 type LandRow = { id: string; provinces: { wikidata: string; label: string }[] };
 const lands = (JSON.parse(readFileSync(join(ROOT, 'schema', 'lands.json'), 'utf8')) as { lands: LandRow[] }).lands;
 const wanted = new Set<string>();
+/**
+ * Ids of the run before that are given up: the record gets a new id from its label, or is no longer written. Only for
+ * an id that no published version has. An id of the published version is permanent: it needs a row in
+ * schema/former.json, and the check `addresses` finds its loss.
+ */
+const givenUp = new Set<string>();
 for (let i = 2; i < process.argv.length; i++) {
   if (process.argv[i] === '--land' && process.argv[i + 1]) wanted.add(`land/${process.argv[++i]}`);
-  else throw new Error(`Unknown argument ${process.argv[i]}. Use: --land <slug> (once for each land), or no argument for every land.`);
+  else if (process.argv[i] === '--give-up' && process.argv[i + 1]) givenUp.add(process.argv[++i]!);
+  else throw new Error(`Unknown argument ${process.argv[i]}. Use: --land <slug> (once for each land), or no argument for every land; --give-up <id> for an address that no published version has.`);
 }
 for (const id of wanted) if (!lands.some((l) => l.id === id)) throw new Error(`schema/lands.json has no land ${id}`);
 if (wanted.size === 0) for (const l of lands) wanted.add(l.id);
@@ -214,11 +221,22 @@ const seatIn = new Map<string, string>();
 type Chosen = Place & { prov: string; label: string };
 const chosen: Chosen[] = [];
 const fixedLabels = new Map(fixesFile().labels.map((r) => [r[0]!, r]));
-const cleanLabel = (e: WdEntity, prov: string): string => {
+/** The label that schema/record-fixes.json gives to the entity. */
+const handLabel = (e: WdEntity): string | undefined => {
   const fix = fixedLabels.get(e.q);
   if (fix && fix[1] !== e.en) throw new Error(`schema/record-fixes.json (labels) calls ${e.q} "${fix[1]}"; the stored Wikidata calls it "${e.en}"`);
+  return fix?.[2];
+};
+const labelOfUnit = (u: Unit, e: WdEntity | undefined): string => {
+  const { label, rule } = unitLabel(e?.en, u, e && handLabel(e));
+  bump(`label of a commune or an arrondissement from: ${rule}`);
+  if (e?.en && rule !== 'the source') console.log(`  label: ${u.code} "${e.en}" is "${label}" (${rule})`);
+  return label;
+};
+const cleanLabel = (e: WdEntity, prov: string): string => {
+  const hand = handLabel(e);
   const unitsOf = [places.get(prov)!.e.en!, places.get(regionOf(places.get(prov)!))!.e.en!];
-  const cleaned = fix ? { label: fix[2]!, rule: 'by hand' } : placeLabel(e.en!, unitsOf);
+  const cleaned = hand ? { label: hand, rule: 'by hand' } : placeLabel(e.en!, unitsOf);
   if (cleaned.rule) bump(`label repaired (${cleaned.rule})`);
   return cleaned.label;
 };
@@ -278,7 +296,7 @@ function unitPosition(u: Unit, e: WdEntity | undefined): Position {
 }
 
 // 5. Make the records.
-const registry = Registry.load((rec) => rec.prov.by === PROV.by, { remember: true });
+const registry = Registry.load((rec) => rec.prov.by === PROV.by, { remember: true, forget: givenUp });
 const idOf = new Map<string, string>();
 const mint = (key: string, label: string, also?: string, alsoFirst = false): string => {
   const plain = slugify(label), full = also ? [slugify(`${label} ${unitName(also)}`)] : [];
@@ -347,7 +365,8 @@ function unitParts(u: Unit, label: string): Pick<Rec, 'names' | 'facts' | 'ext' 
   // Arabic; "Casablanca" is another name of الدار البيضاء, and no reading of it.
   const out: Name[] = [{ t: u.ar, lang: 'ar', ...(readsAs(u.ar, u.fr) ? { tr: u.fr } : {}), s: 0 }];
   if (e) out.push(...tifinagh(e, [u.ar, u.fr], 1));
-  if (fold(u.fr) !== fold(label)) out.push({ t: u.fr, lang: 'fr', type: 'official', s: 0 });
+  // The French name of the list stands on every record: as the Latin form of the Arabic, or as a name of its own.
+  if (fold(u.fr) !== fold(label) || out[0]!.tr === undefined) out.push({ t: u.fr, lang: 'fr', type: 'official', s: 0 });
   if (e?.l?.fr && fold(e.l.fr) !== fold(label) && fold(e.l.fr) !== fold(u.fr)) out.push({ t: e.l.fr, lang: 'fr', s: 1 });
   const facts: Fact[] = [
     { k: 'population', v: u.population, at: String(CENSUS_YEAR), s: 0 },
@@ -408,7 +427,7 @@ for (const u of units.filter((x) => x.kind === 'commune')) {
   // The kind is the museum's word, and the census decides it. The types of the source are not asked: they call places
   // of a thousand people cities.
   const kind = communeKind(u, rural(u));
-  const label = e?.en && /\p{Script=Latin}/u.test(e.en) ? cleanLabel(e, prov.q) : u.fr;
+  const label = labelOfUnit(u, e);
   const arrondissements = u.divided ? units.filter((x) => x.kind === 'arrondissement' && (x.parent === u.code || unitBy.get(x.parent!)?.parent === u.code)) : [];
   const desc = kind === 'commune'
     ? (cercle ? `Rural commune in the cercle of ${cercle.fr}, ${prov.label}.` : `${rural(u) ? 'Rural' : 'Urban'} commune in ${prov.label}.`)
@@ -433,7 +452,7 @@ for (const u of units.filter((x) => x.kind === 'arrondissement')) {
   const prov = provinceRecord(u);
   const group = unitBy.get(u.parent!)!.kind === 'prefecture-of-arrondissements' ? unitBy.get(u.parent!)! : undefined;
   const city = group ? unitBy.get(group.parent!)! : unitBy.get(u.parent!)!;
-  const label = e?.en && /\p{Script=Latin}/u.test(e.en) ? cleanLabel(e, prov.q) : u.fr;
+  const label = labelOfUnit(u, e);
   below.push({
     key: keyOf(u), nsl: e?.nsl ?? 0, q: e ? Number(e.q.slice(1)) : Number(u.code), label, province: labelOf.get(keyOf(city))!,
     // The name of an arrondissement is often the name of a quarter, of a gate or of a person. Its address says which city it is of, unless its name does.

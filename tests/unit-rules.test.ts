@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Unit } from '../tools/ingest/lib/census.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
-import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, urbanSumProblems } from '../tools/ingest/lib/unit-rules.ts';
+import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, unitLabel, urbanSumProblems } from '../tools/ingest/lib/unit-rules.ts';
 
 const unit = (code: string, kind: Unit['kind'], parent: string | null, population: number, more: Partial<Unit> = {}): Unit =>
   ({ code, kind, fr: code, ar: 'اسم', moroccans: population, foreigners: 0, population, households: 1, parent, ...more });
@@ -63,4 +63,18 @@ test('of two places with one Tifinagh form, the one whose Arabic name it reads l
   assert.deepEqual(giveUpTifinagh([at('aguelmous', 'أكلموس', 'ⴰⴳⵍⵎⵓⵙ'), at('sijilmasa', 'سجلماسة', 'ⴰⴳⵍⵎⵓⵙ')]), ['sijilmasa']);
   // Neither reads it: both give it up.
   assert.deepEqual(giveUpTifinagh([at('a', 'بني درار', 'ⵣⵎⴰⵎⵔⴰ'), at('b', 'بني وكيل', 'ⵣⵎⴰⵎⵔⴰ')]), ['a', 'b']);
+});
+
+test('the label of a unit is the English label of its entity only when it is the name of the unit', () => {
+  const label = (en: string | undefined, fr: string, ar: string, hand?: string) => unitLabel(en, { fr, ar }, hand).label;
+  assert.equal(label('Tangier', 'Bni Chiker', 'بني شيكر'), 'Bni Chiker');
+  assert.equal(label('Ajdir Province de Taza', 'Aknoul', 'أكنول'), 'Aknoul');
+  assert.equal(label('Imlil, Tadla-Azilal', 'Imlil', 'امليل'), 'Imlil');
+  assert.equal(label('Sidi Ghanem, Chichaoua Province', 'Sidi Ghanem', 'سيدي غانم'), 'Sidi Ghanem');
+  assert.equal(label('Al-Gharbiyyah Commune', 'Lgharbia', 'الغربية'), 'Al-Gharbiyyah');
+  assert.equal(label('Médiouna Casablanca', 'Mediouna', 'مديونة'), 'Mediouna');
+  assert.equal(label('Fez', 'Fès', 'فاس'), 'Fez');
+  assert.equal(label('Tazarine (Taza)', 'Tazarine', 'تزارين'), 'Tazarine');
+  assert.equal(label(undefined, 'Mijik', 'ميجك'), 'Mijik');
+  assert.equal(label('Ras Kebdana', 'Ras-El-Ma', 'رأس الماء', 'Ras Kebdana'), 'Ras Kebdana');
 });

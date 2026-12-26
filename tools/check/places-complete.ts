@@ -20,7 +20,7 @@ import { fixesFile } from '../ingest/lib/fixes.ts';
 import { inFrame } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import type { Rec } from '../ingest/lib/types.ts';
-import { beginsWithUnitWord, sharedTifinagh } from '../ingest/lib/unit-rules.ts';
+import { beginsWithUnitWord, carriesUnitWord, sharedTifinagh } from '../ingest/lib/unit-rules.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 export type UnitRec = Pick<Rec, 'id' | 'kind' | 'label' | 'names' | 'geo' | 'facts' | 'ext' | 'rel' | 'x'>;
@@ -144,6 +144,8 @@ const TIFINAGH = /[\u2d30-\u2d7f]/u;
 /**
  * The problems of the names of the places. A Tifinagh form has the tag of its language, begins with no word for a kind
  * of unit, agrees with the Arabic or the French name of the place, and stands on no place with another Arabic name.
+ * The label of a unit of the list agrees with one of the two names of the list, or is a label of
+ * schema/record-fixes.json; and no label of a commune or an arrondissement carries a word for a unit.
  */
 export function placeNameProblems(recs: UnitRec[], hand: ByHand): { id: string; message: string }[] {
   const out: { id: string; message: string }[] = [];
@@ -154,6 +156,14 @@ export function placeNameProblems(recs: UnitRec[], hand: ByHand): { id: string; 
     const names = (r.names ?? []).filter((x) => x.lang === 'ar' || x.lang === 'fr').flatMap((x) => (x.tr ? [x.t, x.tr] : [x.t]));
     if (!r.ext?.hcp) names.push(r.label);
     if (hand.tifinagh.get(r.ext?.wikidata ?? '') !== n.t && !names.some((x) => sameName(n.t, x))) out.push({ id: r.id, message: `the consonants of the Tifinagh name ${n.t} agree with no name of the place (${names.join(', ')})` });
+  }
+  for (const r of recs) {
+    if (r.ext?.hcp === undefined) continue;
+    const wide = r.kind === 'region' || r.kind === 'province' || r.kind === 'prefecture';
+    const label = wide ? r.label.replace(/ (Province|Prefecture)$/, '') : r.label;
+    if (!wide && carriesUnitWord(label)) out.push({ id: r.id, message: `the label "${label}" carries a word that says what or where the unit is` });
+    const names = (r.names ?? []).filter((x) => x.s === 0 && !TIFINAGH.test(x.t)).flatMap((x) => (x.tr ? [x.t, x.tr] : [x.t]));
+    if (hand.labels.get(r.ext.wikidata ?? '') !== r.label && !names.some((x) => sameName(label, x))) out.push({ id: r.id, message: `the label "${r.label}" agrees with no name of the list (${names.join(', ')}); take the name of the list, or write a row in schema/record-fixes.json (labels)` });
   }
   const spelled = recs.flatMap((r) => (r.names ?? []).filter((n) => TIFINAGH.test(n.t)).map((n) => ({ id: r.id, tifinagh: n.t, ar: r.names!.find((x) => x.lang === 'ar')?.t, label: r.label })));
   for (const g of sharedTifinagh(spelled)) out.push({ id: g[0]!.id, message: `one Tifinagh name, ${g[0]!.tifinagh}, stands on places with other Arabic names: ${g.map((x) => `${x.id} (${x.ar ?? 'none'})`).join(', ')}` });
@@ -168,7 +178,7 @@ export function landsOfProvinces(): Map<string, string> {
 
 export const placesCompleteCheck: Check = {
   name: 'places-complete',
-  about: 'every region, province, prefecture and commune of the census list has a record with both names, a position, its unit above and a land; the sums of the list hold, the urban people of each province among them; a count says its year; a Tifinagh name agrees with the name of its place (T2)',
+  about: 'every region, province, prefecture and commune of the census list has a record with both names, a position, its unit above and a land; the sums of the list hold, the urban people of each province among them; a count says its year; a label and a Tifinagh name agree with the names of the list (T2)',
   run(): Problem[] {
     const recs = [...allRecords(['place'])];
     return [...placesCompleteProblems(recs, landsOfProvinces()), ...placeNameProblems(recs, byHand())].map((p) => ({ file: 'data/place', message: `${p.id}: ${p.message}` }));
