@@ -1,7 +1,10 @@
 # Work order 00 · Import the new lines
 
-State: draft, 26 December 2026. "OPEN" with a number names a point of `OPEN.md` that no document decides. The
-builder answers it before this order is given out. A step that hangs on such a point says so.
+**To be read against the built tools.** The tools of this order were a design when it was written. The builder reads it again
+when the branch `phase-a-imports` is merged, and then takes this line out.
+
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal
 
@@ -13,9 +16,8 @@ The order runs three times: first in phase B and alone; again after each answere
 ## 2. Before you start
 
 - Merged: Set 4 (in `main` since 26 December, pull request 10), and the pull request of the branch `phase-a-imports` (decision D75). On 26 December 2026 that branch
-  was not on GitHub: `import:plan`, `import:new`, `schema/imports.json`, `schema/gone.json`, `data/_imports/` and the
-  check `imports` are designed, not built. This order is written against the design. Hold it against the tools' own
-  heads before you run it (OPEN 00-1).
+  was not on GitHub: `import:plan`, `import:new`, `schema/imports.json`, `data/_imports/` and the check `imports` are
+  designed, not built.
 - Read: `docs/HANDOFF-PHASE-B.md`, sections 3, 4 and 4a; `docs/engineering/19-source-shapes.md`, the last section
   ("Who harvests, and how the museum imports"), points 3 and 5; `docs/engineering/05-ingest.md`, section 6;
   `/Volumes/LaCie/country-museums/harvest-requests/morocco-answers.md`.
@@ -41,14 +43,17 @@ at 14:34 UTC. The Commons job still wrote to the big file, so the numbers of you
 By the rule of the design the six manifests gave 37,059 paths: 33,847 live, 2,091 withdrawn by the list, 229 without
 a hash or a size, 892 of a closed host. The robots state is in `schema/closed-sites.json`. The licence stands on each
 line as a sentence, from which `tools/ingest/lib/licence.ts` makes the class; 1,719 live lines have no class of their own
-(OPEN 00-4); the table by source is `harvest-inventory.md`.
+(rule 12). Three more manifests came after that count, `harvest_manifest-requests-lists.jsonl` (2 lines: two pages of the mission
+MINURSO), `harvest_manifest-requests-monuments.jsonl` (1 line: the French names of protected monuments), and
+`harvest_manifest-requests-books.jsonl` (2 lines: one book); the pattern of rule 4 finds all three. The table by source is `harvest-inventory.md`.
 
 ## 4. Output
 
 - `data/_imports/<tool>.jsonl`, one file for each ingest tool: one line for each manifest line that the tool took,
   sorted by `p`. Fields: `p` the `local_path`; `h` the first 16 signs of `sha256`; `t` the `timestamp_utc`.
 - The shards of `data/` that the tools write again.
-- `schema/gone.json`: the addresses of records whose only origin was withdrawn.
+- Rows of the list `gone` in `schema/former.json`: the addresses of records whose only origin was withdrawn. The list exists; its
+  form is `"<class>/<slug>": "<the reason>"`.
 - No list of this kind exists yet, so there is no real one to copy. The form, worked out from the real line of the
   rivers in `harvest_manifest-rivers.jsonl`:
 
@@ -56,7 +61,7 @@ line as a sentence, from which `tools/ingest/lib/licence.ts` makes the class; 1,
 {"p":"places/osm/morocco-rivers.geojson","h":"6e075ce53c8b73f8","t":"2026-12-26T14:23:44Z"}
 ```
 
-- The built page to look at: the page of any record that changed, and one address of `schema/gone.json` if there is one.
+- The built page to look at: the page of any record that changed, and one address of the list `gone` if there is a new one.
 
 ## 5. Rules
 
@@ -73,18 +78,32 @@ line as a sentence, from which `tools/ingest/lib/licence.ts` makes the class; 1,
    another `h`; *withdrawn or gone*, a path of the list with no live line today; *unchanged*. The plan always ends with exit
    code 0, so read the table and not the code (`briefs/ledger.md`, point 3).
 7. Every *new* or *changed* number above nought means: that tool runs, and then every later tool of the fixed order
-   (D75; `README.md`, "Ingest order"). The documents give the order in three forms (OPEN 00-2).
+   (D75). The order is the list `order` of `schema/imports.json`, and no document repeats it as a rule. On the day of
+   writing it is: base, places, wikidata, islam-museum, wikidata (second pass), islam-museum (second pass), ancient, lists,
+   objects, commons, roads, library, documents. The second pass makes the joins between Wikidata and islam.museum.
 8. **A withdrawn line.** The tools build from live lines only, so a record whose only origin was withdrawn is no longer
-   written. Its address goes to `schema/gone.json` with the date and the reason "withdrawn by the provider", and is
-   answered with 410 and a plain page. It never gets a redirect. A record with another origin keeps its page and loses only
+   written. Its address goes to the list `gone` of `schema/former.json`, with the date and the reason "withdrawn by the provider" in
+   one line, and is answered with 410 and a plain page. It never gets a redirect. A record with another origin keeps its page and loses only
    the facts, names and pictures of that line (same section, point 3).
 9. A tool without its input stops with an error. It never writes an empty shard over a full one (`README.md`, "Rules
    from the sister museum"). If a run would do so, that is a fault of the tool: stop.
 10. Answers of the ground work have fixed uses: the documents in work order 09; the river lines as a layer of their
     own; Natural Earth and al-Thurayya only from the `-git` folders; `thumb.wikimedia.org` is open (`19-source-shapes.md`,
-    last section, point 5). A new line whose use no document names is not imported (OPEN 00-3).
+    last section, point 5). That document was written before the last three
+    manifests: the two pages of the mission are for work order 09, the names of monuments for 05, the book for 03 and 08.
 11. Nothing is written on the LaCie drive, and nothing of the ground work is stopped, started or edited (handoff,
     section 4).
+12. **The licence class** comes from the licence sentence of the line (`normaliseLicence` in `tools/ingest/lib/licence.ts`). The file
+    `harvest_manifest.classified.jsonl` is not read.
+    - The sentence gives no class: the `license_class` of the line stands, if it is a class of `schema/licences.json`.
+    - Both give a class, and only one of them forbids copying: the one that forbids copying stands.
+    - Both forbid copying: the class of the line stands. Both allow it: the class of the sentence stands.
+    - "Licence Ouverte", the open licence of the French state, is `cc-by`; the record keeps the licence's own name.
+    - An official document of the United Nations is `official-cite`.
+    Every difference between the sentence and the line is printed in the tool's report.
+13. **A new file that no row of `19-source-shapes.md` names.** The plan prints a line "no tool" for it. It is not imported, and the
+    work goes on. The lines go into the pull request and into `docs/work-orders/QUESTIONS.md`: a new source is the builder's
+    decision.
 
 ## 6. Steps
 
@@ -101,7 +120,7 @@ environments are used, each set in the same command as the tool:
 3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
 4. INGEST `npm run import:plan`. Save the output in your scratch folder. Then the same with `--json`
    (`npm run import:plan -- --json`).
-5. Write down, for each tool, the four numbers and the reason for each number that is not nought.
+5. Write the "no tool" lines into `QUESTIONS.md` (rule 13). Write down, for each tool, the four numbers and the reason for each number that is not nought.
 6. INGEST `npm run import:new`. It is one long run on a slow disk: start it in the background, one at a time.
 7. INGEST `npm run import:plan` again. New, changed and withdrawn must be nought for every tool. The big manifest may have
    grown while you worked: lines whose `timestamp_utc` is later than the start of step 6 are named in the pull
@@ -139,7 +158,7 @@ At FINAL the steps are the same. The launch check then has its point: the state 
 ## 9. Done when
 
 The pull request shows the first plan and the last plan as printed; the tools that ran; the numbers of records by class
-before and after; the list of gone addresses with the reason of each; the list of changed records; the state line of
+before and after; the list of gone addresses with the reason of each; the "no tool" lines; the differences of licence class; the list of changed records; the state line of
 `HARVEST-STATUS.md`; checks and tests as printed. If the run adds more than 500 records, a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
 faults are repaired; both CI jobs pass.
@@ -148,6 +167,6 @@ faults are repaired; both CI jobs pass.
 
 - `import:plan` or `import:new` does not exist, or does another thing than section 5 says.
 - A tool would write an empty shard, or a class loses records without a withdrawn line.
-- A new line has a source or a licence class that `19-source-shapes.md` and `schema/licences.json` do not hold.
+- The sentence and the class of a line contradict each other in a way that rule 12 does not hold.
 - A record of importance 1, or one that a written account cites, rests only on a withdrawn line.
 - A manifest file has a name that the pattern does not find, or a shape without `local_path`.

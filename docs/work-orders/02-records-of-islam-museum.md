@@ -1,7 +1,7 @@
 # Work order 02 · The records of islam.museum that touch Morocco, read-only
 
-State: draft, 26 December 2026. "OPEN" with a number names a point of `OPEN.md` that no document decides. The
-builder answers it before this order is given out. A step that hangs on such a point says so.
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal
 
@@ -10,11 +10,12 @@ stands here, unchanged, with the words "Kept by islam.museum" and a link to its 
 
 ## 2. Before you start
 
-- Merged: Set 4, work order 00, and the branch `phase-a-im` (`38264d7` on 26 December), which holds the tools, the check
-  `im` and decision D73. That branch was made before Set 4: its order of the tools and its counts are of the old places.
-- The gazetteer and the states must be complete before the whole list runs (`05-ingest.md`, section 7, "Open for phase
-  B"). The list of `README.md` puts this order before the states (03). OPEN 02-1 asks which holds.
-- Read: `05-ingest.md`, section 7; decision D73; `19-source-shapes.md`, section 2, the row "The records of islam.museum";
+- Merged: Set 4, work order 00, and the records of islam.museum of phase A (in `main` since 26 December, pull request 12):
+  the tools, the check `im` and decision D73. Read the counts of the tool on the day, not the ones of that pull request.
+- **This order runs twice.** First now, after Set 4: it takes the records that link to a place. Then again after work orders 03, 04
+  and 05 (the line "02 again" in the list of `README.md`), when the states, the people and the monuments are there to be linked to.
+  The second run is steps 4 and 6 to 10, with a pull request of its own.
+- Read: `05-ingest.md`, section 8; decision D73; `19-source-shapes.md`, section 2, the row "The records of islam.museum";
   `docs/editorial/frames.md`, sections 2 and 5.
 - Lessons: `two-places-that-decide-one-thing-drift-apart.md`, `a-fresh-review-finds-what-green-checks-pass.md`.
 
@@ -48,7 +49,7 @@ before the rule of the link and the hard block.
 | `src` | first `source/islam-museum` with the id, the address there and the commit |
 | `tie` | one clause, for person, object, event, work and group |
 
-The model, from `origin/phase-a-im`, a ruler joined with the record of Wikidata:
+The model, from `origin/main`, a ruler joined with the record of Wikidata:
 
 ```json
 {"id":"person/abd-al-haqq-ii-marinid","kind":"person","label":"Abd al-Haqq II al-Marinid","names":[{"t":"عبد الحق الثاني المريني","lang":"ar","s":0},{"t":"السلطان عبد الحق بن أبي سعيد المريني","lang":"ar","type":"full","s":0},{"t":"Abd al-Haqq II","lang":"en","type":"variant","s":3}],"desc":"Abd al-Haqq II ibn Abi Sa'id, Marinid sultan of Fez; died Ramadan 869.","start":{"y":1419,"p":"year","cal":"julian"},"end":{"y":1465,"p":"circa","cal":"julian","note":"about May 1465; AH 869"},"rel":[["ruler_of","place/fez",{"s":1}],["ruler_of","state/marinid-sultanate",{"s":3,"from":1420,"to":1465}],["successor_of","person/abu-said-uthman-iii",{"s":3}],["child_of","person/abu-said-uthman-iii",{"s":3,"role":"father"}],["died_in","place/fez",{"s":3}],["in_period","period/marinids",{"s":3,"by":"state"}]],"facts":[{"k":"occupation","v":"sultan","s":0}],"ext":{"im":"person/abd-al-haqq-ii-marinid","wikidata":"Q307564"},"x":{"summary":"Abd al-Haqq II ibn Abi Sa'id, Marinid sultan of Fez; died Ramadan 869 {cite:shadharat-dhahab p. 310}.","ds":0,"joined":["name: Abd al-Haqq II","rel: ruler_of state/marinid-sultanate","rel: successor_of person/abu-said-uthman-iii","rel: child_of person/abu-said-uthman-iii","rel: died_in place/fez","rel: in_period period/marinids","tie","imp"]},"src":[{"id":"source/islam-museum","loc":"person/abd-al-haqq-ii-marinid","url":"https://islam.museum/en/person/abd-al-haqq-ii-marinid/","at":"d61cb85f13d"},{"id":"source/shadharat-dhahab"},{"id":"source/wikidata"},{"id":"source/wikidata","loc":"Q307564","url":"https://www.wikidata.org/wiki/Q307564","at":"2026-12"}],"prov":{"by":"islam.museum","v":1},"own":"im","imp":2,"aliases":["person/abd-al-haqq-ii"],"tie":"Marinid sultan, ruled 1420 to 1465."}
@@ -64,7 +65,7 @@ Its page here: `/person/abd-al-haqq-ii-marinid/`. Its page there:
    right there (D73, points 1 and 2).
 2. **Drafts stay out.** Only a published record is copied. The run lists the drafts that it left out (D73, point 6).
 3. A record is imported only when one of its own links names a place, a state or a person of this museum. The list does
-   not say why a record touches Morocco (`05-ingest.md`, section 7, "Which records").
+   not say why a record touches Morocco (`05-ingest.md`, section 8, "Which records").
 4. A source comes only with a record that cites it (same place).
 5. Not imported: passage, exhibit, question, invention, job, course, media, quote, screen, journey, practice, listing,
    figure (same place; 1,032 records of the list).
@@ -79,7 +80,8 @@ Its page here: `/person/abd-al-haqq-ii-marinid/`. Its page there:
 11. The list of people who are never shown runs before any record is made. A prophet, a Companion or a member of the
     Prophet's household gets no picture here (`19-source-shapes.md`, section 3; frame 5; `schema/no-depiction.json`).
     Every person with a death before 750 CE is read by hand for this mark.
-12. Whether a published concept becomes a topic is OPEN 02-2: two parts of document 19 differ.
+12. **Concepts.** A published concept becomes a topic only when it has a line in `schema/topics.json` (phase A makes that file). The
+    others are printed in the report as leads for the list of topics; that list is the builder's.
 13. The code writes only the set of phase A (`reasonsOfPhaseA` in `tools/ingest/lib/im.ts`: Fez, Meknes and the Marinid
     state). There is no option for the whole list. Widening it to rule 3 is the code change of this order; the tool
     already counts that set as "named".
@@ -101,7 +103,7 @@ environments are used, each set in the same command as the tool:
    because the clone is at another commit, see section 10.
 5. Change `tools/ingest/islam-museum.ts` and `lib/im.ts` so that rule 3 decides, with its tests in `tests/im.test.ts`.
 6. INGEST `node tools/ingest/wikidata.ts`, then INGEST `node tools/ingest/islam-museum.ts --list`, then both once more.
-   The first round makes the joins in `$MUSEUM_WORK/im/joins/`; the second reads them (`05-ingest.md`, section 7). When
+   The first round makes the joins in `$MUSEUM_WORK/im/joins/`; the second reads them (`05-ingest.md`, section 8). When
    the tool stops and prints a row for `former`, put the row into `schema/record-fixes.json` by hand, as text, and run
    again.
 7. Run every later tool of the fixed order that exists by then.
@@ -124,11 +126,13 @@ environments are used, each set in the same command as the tool:
 
 - `im` (it compares each record with the copy, so run it once with INGEST: `node tools/check/run.ts im`), `quran`,
   `honorifics`, `safety`, `lives`, `addresses`, `ids`, `sources`, `cites`, `textlinks`, `ledes`, `gaps`.
-- `voice`, from the branch `phase-a-cards`, reads the museum's own words. Whether it reads the text of islam.museum is
-  OPEN 02-3.
+- `voice` holds the museum's own words and passes by records with `own: "im"`. The tool prints what `voice` would have said about
+  them, as a report for islam.museum; the pull request carries it, and the builder gives it to the founder. No text is changed.
+- The hard block, the Qur'an rule and the picture rules still read every record. A record that fails one of them is left out (D73).
 - New tests: a published record with one link is written; a draft with ten links is not; a record that links to nothing
   here is not; a pair whose years agree and whose descriptions do not stays two.
-- Numbers to reach: more than the 87 records of phase A (person 23, event 2, monument 1, source 61). In the report,
+- Numbers to reach: more than the 87 records of phase A (person 23, event 2, monument 1, source 61); the second run gives
+  no fewer than the first. In the report,
   written + left out by each reason = 4,059.
 
 ## 8. Read what you made
@@ -144,7 +148,7 @@ environments are used, each set in the same command as the tool:
 
 The pull request shows the tool's report as printed; records by class; the drafts left out, by class; the pairs, joined and
 not joined, with the reason; the records left out for typed words of the Qur'an or for the hard block, as a number only;
-the commit of islam.museum; checks and tests as printed. This is a subject of faith: a fresh helper that had no part in the work reads the records and
+the concepts printed as leads; the report of `voice`; the commit of islam.museum; checks and tests as printed. This is a subject of faith: a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
 faults are repaired; both CI jobs pass.
 

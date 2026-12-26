@@ -1,7 +1,7 @@
 # Work order 09 · What arrived by request, and the research data on the drive, item by item
 
-State: draft, 26 December 2026. "OPEN" with a number names a point of `OPEN.md` that no document decides. The
-builder answers it before this order is given out. A step that hangs on such a point says so.
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal
 
@@ -13,7 +13,7 @@ drive has one written answer: used, and how, or not used, and why. Nothing is fe
 - Merged: work order 00.
 - Read: `19-source-shapes.md`, section 2 (documents, articles, Commons), section 5 (last row) and the last section, point 5;
   `harvest-leads.md`, part 3; `10-library-and-citations.md`, "The documents shelf"; decisions D63, D69, D70; `frames.md`,
-  frames 2, 3, 5 and 7;
+  frames 2, 3, 5 and 7; the second root of the documents shelf (a change of phase A; rule 14);
   `/Volumes/LaCie/country-museums/harvest-requests/morocco-answers.md`.
 - Lessons: `a-statement-of-a-holder-is-not-the-museums-check.md`, `a-robots-file-can-name-the-agent.md`.
 
@@ -27,6 +27,7 @@ All under `/Volumes/LaCie/morocco-museum-raw/`; lines and classes from the manif
 |---|---|---|
 | `documents/official/` (14 folders) | 120 lines | `official-cite` |
 | `documents/official/wikisource/` | 3 files: resolution 1514 (XV) of the General Assembly (HTML), 380 and 1754 of the Security Council (wikitext) | `official-cite` |
+| `documents/official/minurso-lists/` (`harvest_manifest-requests-lists.jsonl`) | 2 pages of the mission MINURSO: "Security Council resolutions and statements" and "Secretary-General reports" | `official-cite` |
 | `articles/plos/journal.pone.0202021.xml`, `journal.pone.0162280.xml` | 2 files | `cc-by` |
 | `datasets/licences/` | 2 pages kept as proof | `read-only` |
 | `places/natural-earth-git/` | 50 lines, seven layers | `public-domain`; the code makes it `pd` |
@@ -35,17 +36,18 @@ All under `/Volumes/LaCie/morocco-museum-raw/`; lines and classes from the manif
 
 **B. Research data**: `datasets/zenodo/` 5 folders, 10 lines; `datasets/mendeley/` 15 folders, 88 lines;
 `datasets/huggingface/` 4 folders, 14 lines. 24 items. The table with what each is, its licence and its path is
-`harvest-leads.md`, part 3, sources 42 to 44; the answers are asked in `OPEN.md`, 09-1. No host of these three is on the
+`harvest-leads.md`, part 3, sources 42 to 44; the answers are in rule 12. No host of these three is on the
 closed list.
 
-**C. Open articles from before**: `articles/pmc/`, 20 folders with one PDF, one XML and one JSON each, `cc-by`. See OPEN 08-5.
+**C. Open articles from before**: `articles/pmc/`, 20 folders with one PDF, one XML and one JSON each, `cc-by`. They are work order 08, except the two
+of rule 5.
 
 ## 4. Output
 
-- `schema/documents.json`: three rows for the resolutions. `data/source/documents-00.jsonl` from `tools/ingest/documents.ts`,
+- `schema/documents.json`: three rows for the resolutions and two for the pages of the mission. `data/source/documents-00.jsonl` from `tools/ingest/documents.ts`,
   and the index `$MUSEUM_WORK/index/documents.sqlite` from `tools/library/documents.py`.
 - Two source records of the kind `article` on the documents shelf.
-- For each item of B: what the answer to OPEN 09-1 says; else one row in `schema/gaps.json` with the reason.
+- For the items of B: two source records, four links in the sources of a page, and 18 rows in `schema/gaps.json` (rule 12).
 
 | Field of a document | Rule |
 |---|---|
@@ -76,8 +78,9 @@ Its page: `/source/icj-western-sahara-overview/`.
 4. The cards on Western Sahara cite the three where they now cite a report (same place). Changing a card's text is
    work order 18; here only the source stands ready. No sentence is written here.
 5. The two articles are sources of the chapter of deep time, on the documents shelf as open articles (same place). The same two
-   works lie already under `articles/pmc/` (PMC6169849 and PMC5031315): one work is one record. Which copy is cited is
-   OPEN 09-2. The shelf's list takes documents under `documents/official/` only, and no article: OPEN 09-3.
+   works lie already under `articles/pmc/` (PMC6169849 and PMC5031315): one work is one record. The
+   copy whose manifest line is live is cited; when both are live, the PMC copy, because it has pages. The shelf takes articles, as the
+   kind `article`, through its second root (rule 14).
 6. `thumb.wikimedia.org` is open: the guard gets one row with the reason "no robots.txt of its own; the addresses came from the
    API of Commons" (same place; built with D75). The pictures are work order 11.
 7. Natural Earth: the `-git` folder replaces the six old files, which stay unused; the locator map may use it. The drawing is
@@ -88,10 +91,37 @@ Its page: `/source/icj-western-sahara-overview/`.
 10. The licence pages are proof. The credit of the height model quotes the provider's own page; the museum states no years
     for it (same place).
 11. Not coming: the two lending books of the Internet Archive (cited by link) and the pictures of Minneapolis (same place).
-12. The research data are decided item by item (section 5 of the document), and no document holds the answers. Do not answer
-    in the builder's place. Before the answer, no item is imported.
-13. Whatever the answer: an item is used only with an open licence that its own page or file states; an item about living
+12. **The research data, item by item** (folders under `datasets/`).
+    - *A source record, cited where an account uses it:* `zenodo/arab-andalusian-metadata`;
+      `zenodo/eastern-rif-medieval-archaeology` (an article in Spanish, on the shelf).
+    - *A link only, in the sources of one page:* `zenodo/irhoud-11-mandible-3d` on the page of Jebel Irhoud (no model is shown: frame
+      5); `zenodo/medafricarbon` in the chapter of deep time; `mendeley/western-high-atlas-paleomaps` in the same chapter;
+      `mendeley/hassani-folktale-asmaimee-enda` on the subject page about Hassani letters, if that page is written.
+    - *Not used,* one row each in `schema/gaps.json`. The reason "living people":
+      `mendeley/casablanca-real-estate-heritage-survey`, `mendeley/moroccan-video-its`, `mendeley/northern-morocco-students-sport`,
+      `mendeley/oasis-household-survey-2026`, `huggingface/commonvoice-tamazight-zgh`, `huggingface/darijacs-asr-eval`. The reason
+      "no page type of version 1 shows it": `zenodo/times-mage-energy-scenarios`, `mendeley/arekmane-shoreline-1984-2024`,
+      `mendeley/avo-airdb-uav`, `mendeley/casablanca-traffic`, `mendeley/moroccan-seismic-activity`,
+      `mendeley/morocco-equity-risk-2015-2024`, `mendeley/morocco-processed-food-nutrition`, `mendeley/morocco-regional-indicators`,
+      `mendeley/morocco-unit-labour-costs`, `mendeley/souss-massa-agrometeorology`, `huggingface/amawal`,
+      `huggingface/tashelhit-tifinagh-latin-tatoeba`.
+    A link waits in the row of its page until the page is written; the pull request lists the four.
+13. An item is used only with an open licence that its own page or file states; an item about living
     private persons (surveys, pupils, voices) follows frame 7; human remains follow frame 5.
+14. **Where page texts go.** The museum writes nothing on the drive. The original stays where the ground work put it. The page texts that
+    the museum makes (the three resolutions, the two pages of the mission) go to
+    `$MUSEUM_WORK/documents-pages/<slug>/pages/NNNN.txt`. The index step looks on the drive first, then there. Phase A builds this
+    into `tools/library/documents.py`.
+15. **The Security Council after 2021.** The mission's own page lists four resolutions after 2602 (2021): 2654 (2022), 2703 (2023), 2756
+    (2024) and 2797 (2025). The page goes on the shelf and is cited for the numbers of the resolutions and the dates of the mandate
+    only.
+    - The museum does not hold the texts of the four. The founder is asked to save them with a browser. Until they are on the shelf,
+      nobody states what 2797 says from a secondary source, the one line on this page included.
+    - Nobody writes that nothing was adopted after 2797. A page that states the Council's position gives the document and its date.
+    - The page has a notice above the list: the mandate was not renewed, and the mission ceased its operations on 1 November 2026. It
+      stands beside the last mandate date in every use of the list.
+    - The list has slips: its entry for 28 April 2017 prints the number 2531, which is higher than those it prints for 2018. A
+      number is cited from this page only when it fits the order of its neighbours or a second document of the shelf has it.
 
 ## 6. Steps
 
@@ -106,14 +136,14 @@ environments are used, each set in the same command as the tool:
 2. Make the branch and the worktree, from the working clone:
    `git fetch origin && git worktree add -b wo-09-requests ../int-wo-09 origin/main && cp -Rc node_modules ../int-wo-09/node_modules`
 3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
-4. Read the three files of Wikisource whole. Make the page texts by rule 3. Where they are written is OPEN 09-4, because
-   the shelf reads them from the drive and the museum writes nothing there.
-5. Add the three rows to `schema/documents.json`, as text, each value read from the file or from its manifest line. The
-   address is the one with `oldid`.
+4. Read the three files of Wikisource whole. Make the page texts by rule 3. Write them to the place of rule 14.
+   Do the same for the two pages of the mission, one page text each.
+5. Add the five rows to `schema/documents.json`, as text, each value read from the file or from its manifest line. The
+   address of a resolution is the one with `oldid`.
 6. INGEST `python3 -I tools/library/documents.py`, then INGEST `node tools/ingest/documents.ts`.
-7. INGEST `python3 -I tools/cite/find.py "<words of a paragraph>" --book <slug>` for each of the three.
-8. The two articles, by the answers to OPEN 09-2 and 09-3.
-9. The 24 items of B, by the answers to OPEN 09-1. An item that is not used gets its row in `schema/gaps.json`.
+7. INGEST `python3 -I tools/cite/find.py "<words of a paragraph>" --book <slug>` for each of the five.
+8. The two articles, by rule 5.
+9. The 24 items of B, by rule 12.
 10. Land it:
 
 - Compare with the published version: `git fetch origin main`, then
@@ -130,19 +160,20 @@ environments are used, each set in the same command as the tool:
 - `sources`, `licences`, `closed`, `cites`, `gaps`, `safety`, `ids`, `hygiene`, `territory`.
 - New tests: 1514 has seven pages; 380 and 1754 have one; the page of 1754 does not hold what stands after paragraph 9; no
   page text holds a template or a link mark.
-- Numbers to reach: 17 documents on the shelf (14 on `main` and three), and the two articles when OPEN 09-3 is answered.
-  Items used + rows in `gaps.json` = 24.
+- Numbers to reach: 19 documents on the shelf (14 on `main`, three resolutions, two pages of the mission), and three articles (the two
+  of PLOS ONE and the Spanish one). Items used or linked + rows in `gaps.json` = 24.
 
 ## 8. Read what you made
 
-- The three resolutions, every page text beside the file, in full. The pages of the three sources in the browser.
+- The three resolutions and the two pages of the mission, every page text beside the file, in full. The pages of the five sources in
+  the browser.
 - Each record or fact that came from an item of B, in full.
 - That the 14 documents are the same as on `main`, byte for byte.
 
 ## 9. Done when
 
 The pull request shows the documents of the shelf with their pages as the tool prints them; the table of the 24 items with
-the answer to each and where it was given; the rows of `gaps.json`; checks and tests as printed. The resolutions are on a
+what was done with each; the rows of `gaps.json`; checks and tests as printed. The resolutions are on a
 sensitive subject: a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
 faults are repaired; both CI jobs pass.

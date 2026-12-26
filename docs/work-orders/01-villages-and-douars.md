@@ -1,7 +1,7 @@
 # Work order 01 · Villages and douars
 
-State: draft, 26 December 2026. "OPEN" with a number names a point of `OPEN.md` that no document decides. The
-builder answers it before this order is given out. A step that hangs on such a point says so.
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal
 
@@ -32,22 +32,21 @@ and `kind`; it has no name in Latin letters and no position.
 Not inputs: GeoNames, the gazetteer and `gazetteer/positions.jsonl` in the work folder, which was made from them, and the
 OpenStreetMap extract of Geofabrik (closed roads; `19-source-shapes.md`, section 5). The answer of the Overpass API
 (`osm/overpass-admin.json`) holds the relations of the units without geometry, so there are no commune shapes on
-hand (OPEN 01-1).
+hand, and none are asked for (rule 14).
 
 ## 4. Output
 
 1. `derived/villages/<commune>.json`, one compact file for each commune with douars, in the shape that the reader of
-   `phase-a-pages` expects: name, Arabic name when given, people (`briefs/pages.md`, point 10). Read the reader before
-   you write the file; it did not exist on 26 December. The brief names a second source for the same rows, records with
-   the flag `below-floor` (OPEN 01-5).
+   `phase-a-pages` expects: name, Arabic name when given, people. Read the reader before you write the file; it did
+   not exist on 26 December. These files are the only source of the rows (rule 15).
 2. Records of the class `place`, kind `douar` (or `village`, as the source types it; both are in `schema/kinds.json`),
    for the douars that rule 3 lets in, written by `tools/ingest/places.ts` with `writeShards`. File: a shard of the
-   places tool, `data/place/census-douars-NN.jsonl` (the name is a proposal: OPEN 01-6).
+   places tool, `data/place/census-douars-NN.jsonl` (rule 16).
 
 | Field | Rule |
 |---|---|
 | `id` | `place/<slug>`, slug from the English label by `lib/slug.ts`; two of one name get their commune (`Registry`) |
-| `label` | the English label of the Wikidata entity; none is made (D59; OPEN 01-2) |
+| `label` | the English label of the Wikidata entity; none is made (D59, rule 7) |
 | `names` | the Arabic name of the census, with `lang` `ar`; Tifinagh only where a source gives it |
 | `desc` | built by the tool: "Douar in the commune of X." |
 | `geo`, `geop` | the position of Wikidata, `approx`, tested with `framed()` |
@@ -77,21 +76,29 @@ Its page: `/place/aarab-sebbah-gheris/`.
    parent of the fraction is the commune. A join by the direct parent alone finds almost none. A probe with a simple
    folding of the Arabic letters gave: 31,260 entities reach a commune of the census in two steps; for 17,214 commune and
    name agree with a row; for 7,745 the name of the fraction agrees too; 1,356 agree and have a position, 1,354 of them
-   with one row only, 1,121 of these 1,356 with an English label. Which two witnesses count is OPEN 01-3.
-5. One entity joins one row. Two rows of one name in one commune (152 such names) are joined only when a further witness
-   tells them apart; else none is joined.
+   with one row only, 1,121 of these 1,356 with an English label. (Rule 5 says how they join.)
+5. **The witnesses.** Commune and name are the two witnesses, and one entity joins one row. Where two rows of one commune share the
+   name (152 such names), a third witness is asked: the name of the fraction, or, where that does not decide, the count of
+   people. A row that still cannot be told apart stays a row, and no entity joins it.
 6. Names are compared folded, as `readsAs` of the places tool does it. The Arabic name is written as the census has it.
-7. The museum makes no Latin form of an Arabic name (D59). A row on the commune's page may stand with the Arabic name alone.
+7. The museum makes no Latin form of an Arabic name (D59). A douar without an English label at Wikidata gets no record, even when it
+   has a position: it stays a row of its commune's page, with the name as the census prints it, tagged with its language. A
+   French label does not stand in for the English one. The flag `romanised` is not used for places.
 8. A position outside the frame, or with its two numbers in the wrong order, is never used; the tool stops on the second
    (D53).
 9. A douar south of 27°40′ north gets the flag `western-sahara`; the units above it take the flag too (D53, D60). No
    text names a country for the ground (D43).
 10. The word is "douar" or "village" as the source types it. "City" and "town" are the census's words (D58).
-11. `population` never sums over split douars: `kind` "split" means that the list gives a douar in parts. How such rows are
-    shown is OPEN 01-4.
+11. `population` never sums over split douars: `kind` "split" means that the list gives a douar in parts. Each line of the
+    census is one row, as printed; rows of one name are not put together and not added up.
 12. Douars go last into the graph, within the limit of the free instance (D16). This order starts no sync.
 13. Guard against wrong names: an alias of Wikidata is never taken as a name without the name guard
     (`tools/ingest/names-guard.ts`).
+14. **No shapes.** The commune of a douar comes from the census list and from the parents at Wikidata. No boundary of a commune is
+    used, fetched or asked for.
+15. **The rows come from the compact files only** (`derived/villages/`). No douar without a page gets a record in `data/`, and the flag
+    `below-floor` is not set on a place.
+16. The work is a rule set of `tools/ingest/places.ts`, not a tool of its own; its shard is `census-douars-NN`.
 
 ## 6. Steps
 
@@ -111,8 +118,8 @@ environments are used, each set in the same command as the tool:
 5. Add the rule set to `tools/ingest/places.ts`: the reader of the douar list, the two-step parent, the join, the report
    (joined; no name; two rows; no position; no English label; outside the frame). Raise the tool's `v`.
 6. INGEST `node tools/ingest/places.ts`. Read the report before you go on.
-7. Run every later tool of the fixed order: `node tools/ingest/islam-museum.ts`, `node tools/ingest/wikidata.ts`, and the
-   others that exist by then (`05-ingest.md`, section 6). A monument may now find a nearer place.
+7. Run every later tool of the fixed order (`order` in `schema/imports.json`: `wikidata.ts`, `islam-museum.ts`, both once
+   more, and the others that exist by then). A monument may now find a nearer place.
 8. Land it:
 
 - Compare with the published version: `git fetch origin main`, then
@@ -132,7 +139,8 @@ environments are used, each set in the same command as the tool:
   the tool's report; a douar joins through its fraction; two rows of one name join nothing; a douar without a
   position makes no record.
 - Numbers to reach: rows on pages = the lines of the input that the tool counted (33,189 on 26 December). Records: the
-  probe found 1,121 with commune, name, position and English label; the answers to OPEN 01-2 and 01-3 fix the floor.
+  probe found 1,121 with commune, name, position and English label; rules 5 and 7 may move this a little; the
+  pull request explains the difference.
   There can never be more than the entities with a position (2,460). The launch check wants lists for the first words oulad, ait, sidi, douar and ksar
   (D47); say which of them the names now fill.
 
