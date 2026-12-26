@@ -112,6 +112,19 @@ export function quranRef(locator: string): { loc: string; url: string } {
   };
 }
 
+let documentKinds: Map<string, string> | undefined;
+/**
+ * The place in an official document of the documents shelf (schema/documents.json), in words: "page 20 of the PDF".
+ * A web page is one page for the citation checker, so its note names no page. Undefined for any other source.
+ */
+function documentWords(slug: string, locator: string): string | undefined {
+  documentKinds ??= new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8')) as { documents: { slug: string; kind: string }[] }).documents.map((d) => [d.slug, d.kind]));
+  const kind = documentKinds.get(slug);
+  if (!kind) return undefined;
+  const page = /^(?:v\.1 )?p\.(\d+)$/.exec(locator)?.[1];
+  return kind === 'pdf' && page ? t('rec.note.pdfPage', page) : '';
+}
+
 function withCites(html: string, notes: Notes, leaves?: Leaves): string {
   return html.replace(CITE, (_m, slug: string, loc?: string) => {
     // The words in quotation marks are a hint for the citation checker, not a part of the locator. In prose the
@@ -125,7 +138,7 @@ function withCites(html: string, notes: Notes, leaves?: Leaves): string {
     if (part) return notes.mark({ ...part, ...(part.url || leaf ? { url: part.url ?? leaf } : {}) }).s;
     // Only a marker of prose is reworded: the locator of a record can be a printed page, and stays as it is.
     // The text of an e-book has no pages: the note says so, because its address opens the book and not a passage.
-    const words = locator ? locWords(locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '';
+    const words = documentWords(slug, locator ?? '') ?? (locator ? locWords(locator) : leaf?.startsWith('https://www.gutenberg.org/') ? t('rec.note.ebook') : '');
     return notes.mark({ id: `source/${slug}`, ...(words ? { loc: words } : {}), ...(leaf ? { url: leaf } : {}) }).s;
   });
 }

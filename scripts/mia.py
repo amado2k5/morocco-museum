@@ -9,6 +9,7 @@ Morocco (country, culture, title, text...). The image is saved only when rights_
 """
 import json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
+from common import open_url
 from openmuseum import polite, get_json, morocco_terms, screen, Saver, year_of, MAX_IMAGES
 
 SEARCH = "https://search.artsmia.org/"
@@ -22,8 +23,11 @@ FIELDS = ("title", "country", "culture", "nationality", "continent", "descriptio
 def reachable(url):
     import urllib.request
     try:
-        urllib.request.urlopen(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "islam.museum research (https://islam.museum)"}), timeout=20)
+        open_url(urllib.request.Request(url, method="HEAD", headers={"User-Agent": "islam.museum research (https://islam.museum)"}), timeout=20)
         return True
+    except PermissionError as e:
+        print(e, flush=True)
+        return False
     except urllib.error.HTTPError:
         return True
     except Exception:

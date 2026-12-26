@@ -159,6 +159,36 @@
   {
    "body": "",
    "error": true
+  },
+  {
+   "body": "a p.1 \"de\"",
+   "error": true
+  },
+  {
+   "body": "a p.1 \"Fez|de la\"",
+   "error": true
+  },
+  {
+   "body": "a p.1 \"12\"",
+   "error": true
+  },
+  {
+   "body": "a p.1 \"ibn|في\"",
+   "error": true
+  },
+  {
+   "body": "a p.1 \"Fez|nov. 1358|citadelle de Fez|El-Arka\"",
+   "want": {
+    "slug": "a",
+    "page": 1,
+    "loc": "p.1",
+    "hint": [
+     "Fez",
+     "nov. 1358",
+     "citadelle de Fez",
+     "El-Arka"
+    ]
+   }
   }
  ],
  "files": [
@@ -392,5 +422,55 @@
    "want": []
   }
  ],
-  "views": {"text": "{\n  \"by\": \"a model\", \"written\": \"2026-12-26\",\n  \"cards\": [\n    {\n      \"id\": \"well\",\n      \"record\": { \"label\": \"The \\\"says\\\": record\", \"says\": \"In 1911 the council voted. {cite:council-book p.4}\" },\n      \"views\": [\n        { \"label\": \"One\", \"says\": \"Upper Tarn holds the well. {cite:tarn-letters v.2 p.7} It names a mason. {cite:tarn-letters}\" },\n        { \"label\": \"Two\", \"says\": \"Lower Tarn holds the well {cite:tarn-letters p.9 \\\"well\\\"}.\" }\n      ]\n    }\n  ]\n}\n", "want": [{"line": 6, "slug": "council-book", "loc": "p.4", "sentence": "In 1911 the council voted."}, {"line": 8, "slug": "tarn-letters", "loc": "v.2 p.7", "sentence": "Upper Tarn holds the well."}, {"line": 8, "slug": "tarn-letters", "loc": "", "sentence": "It names a mason."}, {"line": 9, "slug": "tarn-letters", "loc": "p.9", "sentence": "Lower Tarn holds the well"}]}
+  "views": {"text": "{\n  \"by\": \"a model\", \"written\": \"2026-12-26\",\n  \"cards\": [\n    {\n      \"id\": \"well\",\n      \"record\": { \"label\": \"The \\\"says\\\": record\", \"says\": \"In 1911 the council voted. {cite:council-book p.4}\" },\n      \"views\": [\n        { \"label\": \"One\", \"says\": \"Upper Tarn holds the well. {cite:tarn-letters v.2 p.7} It names a mason. {cite:tarn-letters}\" },\n        { \"label\": \"Two\", \"says\": \"Lower Tarn holds the well {cite:tarn-letters p.9 \\\"well\\\"}.\" }\n      ]\n    }\n  ]\n}\n", "want": [{"line": 6, "slug": "council-book", "loc": "p.4", "sentence": "In 1911 the council voted."}, {"line": 8, "slug": "tarn-letters", "loc": "v.2 p.7", "sentence": "Upper Tarn holds the well."}, {"line": 8, "slug": "tarn-letters", "loc": "", "sentence": "It names a mason."}, {"line": 9, "slug": "tarn-letters", "loc": "p.9", "sentence": "Lower Tarn holds the well"}]},
+ "verdicts": [
+  {
+   "name": "a hint of two parts on the cited page, and no term of the sentence",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.3 \"obelisks|sixteenth\"}",
+   "status": "verified",
+   "by": "hint"
+  },
+  {
+   "name": "the same hint, and the marker names the page after",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.4 \"obelisks|sixteenth\"}",
+   "status": "neighbour-page"
+  },
+  {
+   "name": "the same hint, and the marker names the page before",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.2 \"obelisks|sixteenth\"}",
+   "status": "neighbour-page"
+  },
+  {
+   "name": "a hint of two parts, and one part is not on the page",
+   "text": "The greater obelisk of Hatshepsut at Karnak was set up at the Sed festival. {cite:petrie-history p.3 \"obelisks|pyramid\"}",
+   "status": "terms-missing"
+  },
+  {
+   "name": "a hint of one part without the quota of the terms",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.3 \"obelisks\"}",
+   "status": "terms-missing"
+  },
+  {
+   "name": "a hint of one part with the quota of the terms",
+   "text": "The greater obelisk of Hatshepsut at Karnak was set up at the Sed festival. {cite:petrie-history p.3 \"obelisks\"}",
+   "status": "verified",
+   "by": "terms"
+  },
+  {
+   "name": "a hint with a weak part",
+   "text": "The reign of Ramesses at Kadesh began in the year 1279. {cite:petrie-history p.3 \"obelisks|of the\"}",
+   "refused": true
+  },
+  {
+   "name": "no hint, and the quota of the terms",
+   "text": "The greater obelisk of Hatshepsut at Karnak was set up at the Sed festival. {cite:petrie-history p.3}",
+   "status": "verified",
+   "by": "terms"
+  },
+  {
+   "name": "no hint, and small numbers alone",
+   "text": "The reign lasted 54 years. {cite:petrie-history p.4}",
+   "status": "terms-missing"
+  }
+ ]
 }
