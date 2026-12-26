@@ -51,6 +51,12 @@ card exists for a picture whose line is not `ok`.
 writing that nobody of the museum has read is hidden until a reader has read it. A picture that may show one of these
 stops the work for that picture, and the person who looked says so.
 
+**What waits for an account:** a demeaning caricature, a staged "type" photograph of a person, or a picture whose caption
+in the source uses a slur. It is `hide` until an account on the page frames it and says what it is. The review lists
+each. A drawn or printed figure in costume that demeans nobody is shown.
+
+`picture-review.md` lists every picture that is hidden or left out, with the reason, and the files to delete.
+
 ## 4. Human remains
 
 The proof is `/monument/jebel-irhoud/`, with one picture of Wikimedia Commons (a reconstruction of a skull).
@@ -72,9 +78,10 @@ first visit); the 5 pictures above 230 KB at 960 pixels can pass it on a large s
 
 ## 6. The first run (26 December 2026)
 
-120 pictures: 119 of the Metropolitan Museum of Art and 1 of Wikimedia Commons. 122 pictures of the Met were looked at,
-119 are `ok` and 3 are hidden because of Arabic writing that waits for a reader (`met-31753`, `met-446880`,
-`met-453659`). 119 cards. Four packs.
+117 pictures: 116 of the Metropolitan Museum of Art and 1 of Wikimedia Commons. 130 pictures of the Met were looked at,
+116 are `ok` and 14 are hidden (`picture-review.md`). 116 cards. Six packs.
+
+Eight of the 130 objects are here by the word of the Met for their culture alone (tie `e`, `05-ingest.md`, section 6).
 
 ## 7. The publisher
 

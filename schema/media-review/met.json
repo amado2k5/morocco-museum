@@ -3,7 +3,7 @@
   "looked": [
     {
       "set": "met",
-      "pictures": 122,
+      "pictures": 130,
       "how": "every picture, on sheets of six made from the derivatives; the manuscripts, the tiles and the things with writing also alone at 1,500 pixels",
       "at": "2026-12-26"
     }
@@ -76,7 +76,7 @@
       "id": "media/met-31753",
       "shows": "A curved dagger with a panel of Arabic writing in gold on the blade, and its sheath.",
       "say": "hide",
-      "why": "Arabic writing is on it that nobody of the museum has read yet, and the text of the Qur’an is never shown; it waits for a reader"
+      "why": "writing not yet read by a person who reads Arabic"
     },
     {
       "id": "media/met-31754",
@@ -141,6 +141,38 @@
     {
       "id": "media/met-85620",
       "shows": "A hooded cloak with red and white stripes on a dress stand.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-141587",
+      "shows": "A silver necklace with a triangle and a tube set with red and yellow stones, and chains that end in small drops.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-141589",
+      "shows": "Two clip earrings, each with a carved red bead above a striped metal ball.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-141590",
+      "shows": "A silver necklace: a large lozenge with five red stones, and chains that end in leaf shapes.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-141591",
+      "shows": "A collar of small silver tubes with a fringe of pendants and worn coins.",
+      "say": "hide",
+      "why": "writing not yet read by a person who reads Arabic: the worn coins may carry some"
+    },
+    {
+      "id": "media/met-141592",
+      "shows": "A wire necklace with pendants of stone and metal, small bells and small stamped plates.",
+      "say": "hide",
+      "why": "writing not yet read by a person who reads Arabic: the small plates may carry some"
+    },
+    {
+      "id": "media/met-141593",
+      "shows": "A collar of dark metal plates with a fringe of red beads and curved pendants, and a small sun shape in the middle.",
       "say": "ok"
     },
     {
@@ -266,7 +298,8 @@
     {
       "id": "media/met-423127",
       "shows": "A printed card: a cartoon of a girl in a thin veil who holds a large coin of the year 1299 of the Hijra.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a caricature that demeans a people: shown only inside an account that says what it is; the Arabic writing on the coin is not yet read either"
     },
     {
       "id": "media/met-444420",
@@ -352,7 +385,7 @@
       "id": "media/met-446880",
       "shows": "A tile with large dark letters or parts of letters on white, with leaf ornament.",
       "say": "hide",
-      "why": "Arabic writing is on it that nobody of the museum has read yet, and the text of the Qur’an is never shown; it waits for a reader"
+      "why": "writing not yet read by a person who reads Arabic"
     },
     {
       "id": "media/met-446881",
@@ -483,7 +516,7 @@
       "id": "media/met-453659",
       "shows": "Four tiles in a row with one line of large Arabic writing in relief.",
       "say": "hide",
-      "why": "Arabic writing is on it that nobody of the museum has read yet, and the text of the Qur’an is never shown; it waits for a reader"
+      "why": "writing not yet read by a person who reads Arabic"
     },
     {
       "id": "media/met-454664",
@@ -536,6 +569,11 @@
       "say": "ok"
     },
     {
+      "id": "media/met-501886",
+      "shows": "A frame drum with a worn skin and a hole for the thumb in the frame, in black and white.",
+      "say": "ok"
+    },
+    {
       "id": "media/met-501888",
       "shows": "A long-necked lute with a round gourd body, in black and white.",
       "say": "ok"
@@ -561,6 +599,11 @@
       "say": "ok"
     },
     {
+      "id": "media/met-501897",
+      "shows": "A wooden wind instrument with a wide bell, a metal disc under the mouthpiece and a red cord.",
+      "say": "ok"
+    },
+    {
       "id": "media/met-501925",
       "shows": "A frame drum seen from the inside, with small brass discs and an old number tag.",
       "say": "ok"
@@ -583,42 +626,50 @@
     {
       "id": "media/met-753824",
       "shows": "A French newspaper cartoon of 1860: a man in a turban holds a torn umbrella against a rain of cannon balls, with a caricature of an attendant behind him.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a caricature that demeans a people: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-764830",
       "shows": "A studio photograph of a seated man in a white cloak and a small turban, nineteenth century.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-764831",
       "shows": "A studio photograph of a standing man with a long gun, nineteenth century.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-764832",
       "shows": "A studio photograph of a young man in a hooded cloak, nineteenth century.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-764833",
       "shows": "A studio photograph of a man in a white hooded cloak, from the side, nineteenth century.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-764834",
       "shows": "A studio photograph of a veiled woman in a wide straw hat, nineteenth century.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-764835",
       "shows": "A studio photograph of a veiled woman, nineteenth century, with a line in English by hand below.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-764836",
       "shows": "A studio photograph of a veiled woman in a wide straw hat, seen from the front, nineteenth century.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a staged photograph of a person as a type, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-901386",

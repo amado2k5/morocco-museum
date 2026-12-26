@@ -336,17 +336,39 @@ after the coins were taken out of Set 3 and that state was merged in, decision D
 the stored Wikidata that reach no province; the words of the eight doors in Arabic and Tifinagh. A place page
 shows its lines for the chapters only where its land has records, which is one land today.
 
+## Phase A · The records of islam.museum (26 December 2026)
+
+**What it was.** The road by which a record of islam.museum stands in this museum: the copy (`im_export.py`), the tool
+(`islam-museum.ts`), the check `im`, and the notice "Kept by islam.museum" in the head of the page. The road was proved
+on 26 records of Fez, Meknes and the Marinid state, with the 61 sources that they cite.
+
+**What was found.**
+
+- The list of the harvest does not say why a record touches Morocco, and names no commit. The links of the record give
+  the reason. The commit was found by comparing every id, label and status of the list with the clone.
+- Two thirds of the set (68 of 95) are drafts at islam.museum. A copy would publish them here, so they wait there.
+- Four sultans had a record from Wikidata already. They are one record each now, and one old address leads to the new one.
+
+**What went wrong, and was put right.**
+
+- The writer of the lines changed words in every record. A record of islam.museum goes past those rules now.
+- A first sentence that was too long stood cut, with "…", as the line under the name. Now there is no line, and the text stands.
+- A page number of islam.museum was shown as a "page of the scan", which is true only for the library of this museum.
+- The licence of the text stood on the page only when the line under the name was shown. It stands in the notice now.
+
+**Decision.** D73.
 
 ## Phase A · Objects, holders and pictures, through every layer (26 December 2026)
 
 **What it was.** The museum had no object and no picture since the coins were taken out (D63). One holder, the
-Metropolitan Museum of Art, now goes the whole road: 122 objects, 119 pictures, preview cards, packs, pages, search,
+Metropolitan Museum of Art, now goes the whole road: 130 objects, 116 pictures, preview cards, packs, pages, search,
 the graph and the plan of the publisher. The modules are complete, so a later holder is a tool, a row and a review.
 The harvest inventory of phase A read both hosts of the files (`collectionapi` and `images.metmuseum.org`): neither has
 a robots.txt. No request was made for this set.
 
 **The decision** is D71. A tie to Morocco decides, and the page prints it. Of the 625 records of the harvest, 81 name
-Morocco as the place of the object and 41 in the title of a picture; 501 have no tie; 2 are left out by hand.
+Morocco as the place of the object, 41 in the title of a picture, and 8 have the culture "Moroccan" and no place; 493
+have no tie; 2 are left out by hand.
 
 **What reading and looking found.**
 - "The Emperor of Morocco" in one print is an insect, and the man who hunts it is Joseph Banks.
@@ -354,8 +376,12 @@ Morocco as the place of the object and 41 in the title of a picture; 501 have no
   also a shepherd and a surname, and "Saâda" is a commune and also a woman. A small place alone in a title is no tie now.
 - A line read "by Probably by A. Chauffy". The words of the source for the part of a maker now stay as they are.
 - The line of the review is written by somebody who looked, so it became the alternative text of the picture.
-- Three objects carry Arabic writing that nobody has read yet. Their pictures wait for a reader.
+- Three objects carry Arabic writing that nobody has read yet, and two necklaces may carry some. Their pictures wait for a
+  reader.
+- Two caricatures and seven studio photographs of people as "types" wait for an account that says what they are
+  (`docs/engineering/picture-review.md`: 14 hidden pictures in all).
 
 **Human remains.** Jebel Irhoud has its page, and its picture stands behind the notice: no card, no thumbnail.
 
-**Measures.** 3,788 pages (6,811 files). All 36 checks pass. 1,551 tests: 1,541 pass, 10 wait, none fails.
+**Measures.** 3,931 pages (7,016 files), with the records of islam.museum merged in. All 37 checks pass. 1,566 tests:
+1,556 pass, 10 wait, none fails.

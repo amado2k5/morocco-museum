@@ -136,7 +136,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
   };
   const dated = (key: string, d: NonNullable<R['start']>) =>
-    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
+    // The year of the Hijra that the source gives stands alone; the computed one is for a date without it.
+    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${/\bAH \d/.test(d.note ?? '') ? '' : hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
   if (r.cls === 'person') {
     if (r.start) dated('rec.born', r.start);
     if (r.end) dated('rec.died', r.end);
@@ -376,11 +377,22 @@ function account(store: Store, r: R, notes: Notes): Raw | '' {
   }
   const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
   if (summary && summary !== r.desc) {
-    const html = plain(summary, notes);
+    // A link inside the text names a record of islam.museum. It leads to the record of this museum where there is one (`x.links`).
+    const here = new Map(Object.entries((r.x?.links ?? {}) as Record<string, string>).flatMap(([im, id]) => { const to = store.byId.get(id); return to ? [[im, to.url] as [string, string]] : []; }));
+    const html = plain(summary, notes, here);
     take(html.s);
     return h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${html}</section>`;
   }
   return '';
+}
+
+/** The text of a record of islam.museum has the licence of islam.museum, on the line and in the account alike. */
+function imCredit(store: Store, r: R): Raw | '' {
+  const source = store.byId.get('source/islam-museum');
+  const lic = source && (r.desc || r.x?.summary) ? licenceOf(store, source) : undefined;
+  if (!source || !lic) return '';
+  const licence = lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : h`${lic.label}`;
+  return h`<p class="credit">${raw(t('rec.desc.by', String(h`<a href="${source.url}">${source.label}</a>`), String(licence)))}</p>`;
 }
 
 export type RecordPage = { html: string; groups: Group[] };
@@ -471,15 +483,15 @@ ${kept ? h`<p class="rec-no">${kept}</p>` : ''}
 ${plate}
 ${when ? h`<p class="when">${when}</p>` : ''}
 ${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
-${descCredit(store, r, repeated)}
+${descCredit(store, r, repeated || r.own === 'im')}
 ${tie ? h`<p class="tie"><span class="k">${t('rec.tie', String(store.site.country?.name ?? ''))}</span> ${tie}</p>` : ''}
 ${door ? h`<p class="door-link">${raw(t('rec.door', String(h`<a href="/${door.id}/">${door.label}</a>`)))}</p>` : ''}
+${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p>${imCredit(store, r)}</aside>` : ''}
 </header>
 ${territory}
 ${exhibitSection(store, r)}
 ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
-${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
 <div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
 ${body ? h`<div class="rec-story">${body}</div>` : ''}
 ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}

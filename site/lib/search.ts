@@ -101,6 +101,8 @@ export function hintOf(store: Store, r: R): string {
   if (r.cls === 'object') { const kept = keptBy(store, r); if (kept) parts.push(kept); }
   const y = years(r);
   if (y) parts.push(y);
+  // A record that another museum owns says so in the list of results too.
+  if (r.own === 'im') parts.push('islam.museum');
   return parts.join(' · ');
 }
 
