@@ -117,7 +117,7 @@ test('the two hosts of 26 December are on the list, and no tool lists their pict
 
 test('a text names a closed holder by a host or by its name, in any letters, in French and over two lines', () => {
   for (const [what, text] of HOLDER_FORMS) assert.ok(closedHolder({ credit: 'Own work', deep: [{ words: text }] }), what);
-  for (const text of ['Own work', 'A numismatic society in America', 'Smithson Street', 'https://example.si.education/x', 'https://numismatics.org.example/x', 'Société française de numismatique', 'visi.edu', '100% wool']) assert.equal(closedHolder(text), undefined, text);
+  for (const text of ['Own work', 'A numismatic society in America', 'Smithson Street', 'https://example.si.education/x', 'https://numismatics.org.example/x', 'Société française de numismatique', 'visi.edu', '100% wool', 'Smithson &amp; Sons', 'Soci&eacute;t&eacute; fran&ccedil;aise de numismatique', '&section; &#0; &#xffffff; %E9 & <', 'https://example.net/?a=1&num=2&si.education']) assert.equal(closedHolder(text), undefined, text);
   assert.equal(closedHolder({ title: 'American', credit: 'Numismatic Society' }), undefined, 'two fields are not one name');
 });
 
