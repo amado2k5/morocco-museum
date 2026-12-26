@@ -143,11 +143,14 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           PLAN_ONLY: ${{ inputs.plan_only }}
           MAX_WRITES: ${{ inputs.max_writes }}
+          # The fewest pages of a whole build. A build of 26 December 2026 had 4,288. It rises with the museum.
+          MIN_PAGES: "4000"
           ALLOW_DELETES: ${{ inputs.allow_deletes }}
           ANNOUNCE_ALL: ${{ inputs.announce_all }}
         run: |
           set -euo pipefail
           args=(--environment production --dist dist --max-writes "$MAX_WRITES")
+          args+=(--min-pages "$MIN_PAGES")
           args+=(--commit "$GITHUB_SHA" --time "$(date -u +%Y-%m-%dT%H:%M:%SZ)" --run "$GITHUB_RUN_ID")
           args+=(--changed-out "$RUNNER_TEMP/changed-pages.txt")
           if [ "$PLAN_ONLY" = "true" ]; then args+=(--plan-only); fi
