@@ -130,14 +130,14 @@ test('the linker stops, and says at what', () => {
 });
 
 /** A set of the harvest: each picture with its sidecar, its line in the manifest and its line in the probe index. */
-function harvest(c: Copy, set: string, files: { n: number; side?: Json | string; manifest?: boolean; path?: string }[]): void {
+function harvest(c: Copy, set: string, files: { n: number; side?: Json | string; manifest?: boolean; path?: string; line?: Json }[]): void {
   const lines: Json[] = [], probe: Json[] = [];
-  for (const { n, side = {}, manifest = true, path = `images/commons/${set}/${n}.jpg` } of files) {
+  for (const { n, side = {}, manifest = true, line = {}, path = `images/commons/${set}/${n}.jpg` } of files) {
     c.put(join(c.raw, `images/commons/${set}/${n}.json`), typeof side === 'string' ? side : {
       title: `File:View ${n}.jpg`, pageid: String(n), file_url: `https://upload.wikimedia.org/${n}.jpg`, description_url: `https://commons.wikimedia.org/wiki/File:View_${n}.jpg`,
       license: 'CC BY 4.0', license_url: 'https://creativecommons.org/licenses/by/4.0', artist: 'A. Person', credit: 'Own work', date: '1990', description: 'A gate in Morocco.', categories: 'Zz A', ...side,
     });
-    lines.push({ source: 'commons', local_path: `images/commons/${set}/${n}.jpg`, source_url: `https://upload.wikimedia.org/${n}.jpg`, sha256: n.toString(16).padStart(64, '0'), file_size_bytes: 10, timestamp_utc: '2026-12-26T10:00:00Z' });
+    lines.push({ source: 'commons', local_path: `images/commons/${set}/${n}.jpg`, source_url: `https://upload.wikimedia.org/${n}.jpg`, sha256: n.toString(16).padStart(64, '0'), file_size_bytes: 10, timestamp_utc: '2026-12-26T10:00:00Z', license: 'CC BY 4.0', license_class: 'cc-by', ...line });
     if (!manifest) lines.at(-1)!.sha256 = undefined;
     probe.push({ base: `commons/${n}`, path, source: 'commons', bytes: 10, ow: 800 + (n % 1000), oh: 600, format: 'jpeg' });
   }
@@ -175,6 +175,7 @@ test('the media records of a set: each file that stays out has its reason, and a
     { n: 9004, side: { categories: 'Views of Lisbon, Portugal', description: 'A gate.' } }, { n: 9005 }, { n: 9006, manifest: false }, { n: 9007, side: { description: `A ${WORD} gate.` } },
     { n: 9008, side: '{ half' }, { n: 9009, path: 'images/commons/zz-other/9009.jpg' }, { n: 9010, side: { license: 'All rights reserved', license_url: '' } }, { n: 9011 },
     { n: 9012, side: { credit: 'Société américaine\nde numismatique' } }, { n: 9013, side: { artist: 'Photo: <a href="https://ids.si.edu/x">museum</a>' } },
+    { n: 9014, line: { license: 'All rights reserved', license_class: 'unknown' } },
   ]);
   const print = (n: number): string => n.toString(16).padStart(64, '0');
   const list = c.run('commons-media.ts', '--list', 'zz-set');
@@ -186,7 +187,8 @@ test('the media records of a set: each file that stays out has its reason, and a
   assert.ok(refused['9010']);
   assert.match(refused['9012'], /names the American Numismatic Society, a closed holder/);
   assert.match(refused['9013'], /names the Smithsonian, a closed holder/);
-  assert.deepEqual(Object.keys(refused), ['9007', '9008', '9009', '9010', '9012', '9013']);
+  assert.deepEqual(Object.keys(refused), ['9007', '9008', '9009', '9010', '9012', '9013', '9014']);
+  assert.match(refused['9014'], /the file page says "CC BY 4\.0" \(cc-by\) and the manifest line "All rights reserved" \(read-only\)/);
   assert.deepEqual((c.read(join(c.work, 'objects', 'commons-candidates-zz-set.json')) as Json[]).map((r) => r.id.slice(-4)), ['9001', '9002', '9003', '9004', '9005', '9011']);
 
   // The trial, before anybody has looked. It writes no link and no fingerprint.
