@@ -254,8 +254,9 @@ export function objectTie(o: TieFields, names: TieNames): ObjectTie | undefined 
     const shown = said.some((n) => n.label === country().name) ? said : said.filter((n) => !n.small);
     if (shown.length) {
       const place = shown.find((n) => n.id) ?? shown.find((n) => n.label !== country().name);
-      const all = [...new Set([place?.label, shown.some((n) => n.label === country().name) || place?.id ? country().name : undefined].filter(Boolean))];
-      return { letter: 'd', tie: `Shows ${all.join(', ')}, by its title`, ...(place?.id ? { edge: { p: 'depicts', id: place.id } } : {}) };
+      // The title names it; whether the picture shows it is not said. The country stands here only when the title names it too.
+      const all = [...new Set([place?.label, shown.some((n) => n.label === country().name) ? country().name : undefined].filter(Boolean))];
+      return { letter: 'd', tie: `Its title names ${all.join(', ')}`, ...(place?.id ? { edge: { p: 'depicts', id: place.id } } : {}) };
     }
   }
   // The holder names no place at all: the tie says whose word it is, and there is no edge.

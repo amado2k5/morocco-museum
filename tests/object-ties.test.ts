@@ -83,8 +83,8 @@ test('c: the maker is a person of the museum, by the Wikidata id', () => {
 });
 
 test('d: a picture whose title names the country or a place, and nothing but a picture', () => {
-  assert.deepEqual(tie({ name: 'Print', title: 'A gate of Fez' }), { letter: 'd', tie: 'Shows Fez, Morocco, by its title', edge: { p: 'depicts', id: 'place/fez' } });
-  assert.deepEqual(tie({ classification: 'Photographs', title: '[Man, Morocco]' }), { letter: 'd', tie: 'Shows Morocco, by its title' });
+  assert.deepEqual(tie({ name: 'Print', title: 'A gate of Fez' }), { letter: 'd', tie: 'Its title names Fez', edge: { p: 'depicts', id: 'place/fez' } });
+  assert.deepEqual(tie({ classification: 'Photographs', title: '[Man, Morocco]' }), { letter: 'd', tie: 'Its title names Morocco' });
   assert.equal(tie({ name: 'Bowl', title: 'Bowl with a view of Fez' }), undefined);
   assert.equal(tie({ name: 'Print', title: 'A Moroccan rider' }), undefined);
 });
@@ -101,7 +101,7 @@ test('d: the name of a commune or a quarter alone is no tie: it is also a word a
   const print = (title: string) => objectTie({ classification: 'Prints', title }, small);
   assert.equal(print('Le Berger Jouant de la Flute'), undefined);
   assert.equal(print('Saada, the Wife of a Merchant'), undefined);
-  assert.equal(print('Saada, a Woman of Tangier')?.tie, 'Shows Tangier, Morocco, by its title');
+  assert.equal(print('Saada, a Woman of Tangier')?.tie, 'Its title names Tangier');
   assert.equal(print('The quarter Berger, Morocco')?.edge?.id, 'place/berger');
 });
 
