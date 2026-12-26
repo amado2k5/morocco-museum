@@ -50,6 +50,28 @@ export function verdictOf(e: Pick<WdEntity, 'c' | 'q'> | undefined, list: string
   return thing ? { why: WHY.country } : { due: land! };
 }
 
+/** What the tool finds of one item: the property that ties it (or "record"), or why it is not due. */
+export type Verdict = { due: string } | { why: string };
+/**
+ * The due items, the items that need a row of the tool in schema/gaps.json, and the tied items that a row by hand keeps out.
+ * A row by hand takes no item off the list (`before`): it can say something else, that the atlas cannot draw a river yet. It
+ * also brings none in: a person who wrote why there is no record, before the item was ever on the list, has settled it.
+ */
+export function sortItems<T extends { id: string }>(items: Iterable<T>, before: ReadonlySet<string>, byHand: ReadonlySet<string>, judge: (x: T) => Verdict): { due: [T, string][]; left: [T, string][]; settled: [T, string][] } {
+  const due: [T, string][] = [], left: [T, string][] = [], settled: [T, string][] = [];
+  for (const x of items) {
+    const v = judge(x);
+    if ('due' in v) (v.due === 'record' || before.has(x.id) || !byHand.has(x.id) ? due : settled).push([x, v.due]);
+    else if (!byHand.has(x.id)) left.push([x, v.why]);
+  }
+  return { due, left, settled };
+}
+/** The rows of the list of before that a run would lose: no longer due, no record, and no row in schema/gaps.json. */
+export const lostItems = (before: string[][], due: string[][], gapRows: string[][], recordOf: (q: string) => string | undefined): string[][] => {
+  const kept = new Set([...due, ...gapRows].map((r) => r[0]!));
+  return before.filter((r) => !kept.has(r[0]!) && !recordOf(r[0]!));
+};
+
 export const mustFile = (): Must => JSON.parse(readFileSync(join(ROOT, 'schema', 'must.json'), 'utf8'));
 /** The due items that have no record yet. */
 export const openItems = (must: Pick<Must, 'due'>, recordOf: (q: string) => string | undefined): string[][] => must.due.filter((r) => !recordOf(r[0]!));

@@ -420,7 +420,7 @@ series and year.
 **What went wrong, and was put right.**
 - A tool was started with `--help` to read its options. It has none, and it ran: it fetched eleven font files into a folder
   that git ignores. They were removed. Read how a tool takes its arguments before you start it. Both tools that worked
-  this way ask the network only with `--fetch` now, and a test runs `--help` of each under a guard that ends it at the first socket.
+  this way (`fetch-text.py`, `osm_admin_fetch.py`) ask the network only with `--fetch` now; `fetch-cited.py` always had its options and asks unless `--plan` is given, and a test runs `--help` of each under a guard that ends it at the first socket.
 - A fresh reader of the branch found that a change of licence on the same bytes went unnoticed, that a cut of a cut of a
   closed file was live, and that the census note was `cc-by` although its holder opens the figures only. All three are repaired.
 - The lists then held the rights sentence of each line, and with it would have come the e-mail addresses of librarians. An
