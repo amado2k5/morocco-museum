@@ -21,7 +21,7 @@ const SITE = join(ROOT, 'site');
 const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'parts.css', 'record.css', 'placemap.css',
   'turns.css', 'pages.css', 'calendar.css', 'room.css', 'print.css'];
 // Style files that are served on their own, to the pages that need them.
-const OWN_FILES = ['story.css', 'connections.css', 'av.css', 'time.css'];
+const OWN_FILES = ['story.css', 'connections.css', 'av.css', 'time.css', 'perspectives.css'];
 // Files of other makers that a page loads, as their packages give them: [address, file]. The list is empty until
 // the atlas comes with the maps of the museum (Leaflet and PMTiles, and the museum's own basemap layer).
 const VENDOR: [string, string][] = [];

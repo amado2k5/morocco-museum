@@ -105,6 +105,8 @@
 .notice h2::before { content: none; }
 .notice p:last-child { margin-bottom: 0; }
 /* The standing note of a place in Western Sahara: the same words on every such page, in the colour of the text. */
+/* The care notice: a plain line before the account of painful history. */
+.notice.care { border-inline-start-color: var(--line-strong); }
 .notice.territory { border-inline-start-color: var(--heading); }
 .notice.kept { border-inline-start-color: var(--line-strong); }
 

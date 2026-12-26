@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { careNotice } from '../lib/care.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { partsOf } from '../lib/texts.ts';
@@ -171,7 +172,7 @@ export function axisPages(store: Store, out: Out): number {
 <p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
 ${jumpNav(jump)}</header>
 ${turn}
-<div class="rec-cols">${story ? h`<div class="rec-story">${story}</div>` : ''}
+<div class="rec-cols">${story ? h`<div class="rec-story">${careNotice(rec)}${story}</div>` : ''}
 <div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl></section>
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.lands')}</h2><p class="tally-note">${t('along.note')}</p><ul class="tally">${through}</ul></section></div></div>
 ${secs.html}
@@ -213,7 +214,7 @@ ${sourcesList(store, notes)}</article>`;
       l.soft ? h`<p class="derived">${l.soft}</p>` : ''}<p class="derived">${t('land.own')}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : h`<div class="open-pic open-tiles">${landTiles(store, l.id, 'tm-big')}</div>`}
 ${jumpNav(jump)}</header>
 ${territory}
-${story ? h`<div class="rec-cols"><div class="rec-story">${story}</div><div class="rec-side">${along}</div><div class="rec-main">${units}</div></div>` : h`${along}${units}`}
+${story ? h`<div class="rec-cols"><div class="rec-story">${careNotice(rec)}${story}</div><div class="rec-side">${along}</div><div class="rec-main">${units}</div></div>` : h`${along}${units}`}
 ${secs.html}
 <nav class="compass" aria-label="${t('land.round')}"><ul>${step('e', t('land.prev'), prev && `/${prev.id}/`, prev?.label)}${step('l', t('land.next'), next && `/${next.id}/`, next?.label)}</ul></nav>
 ${sourcesList(store, notes)}</article>`;

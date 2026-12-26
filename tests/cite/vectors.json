@@ -391,5 +391,6 @@
    "text": "A text with {braces} and no citation.\n",
    "want": []
   }
- ]
+ ],
+  "views": {"text": "{\n  \"by\": \"a model\", \"written\": \"2026-12-26\",\n  \"cards\": [\n    {\n      \"id\": \"well\",\n      \"record\": { \"label\": \"The \\\"says\\\": record\", \"says\": \"In 1911 the council voted. {cite:council-book p.4}\" },\n      \"views\": [\n        { \"label\": \"One\", \"says\": \"Upper Tarn holds the well. {cite:tarn-letters v.2 p.7} It names a mason. {cite:tarn-letters}\" },\n        { \"label\": \"Two\", \"says\": \"Lower Tarn holds the well {cite:tarn-letters p.9 \\\"well\\\"}.\" }\n      ]\n    }\n  ]\n}\n", "want": [{"line": 6, "slug": "council-book", "loc": "p.4", "sentence": "In 1911 the council voted."}, {"line": 8, "slug": "tarn-letters", "loc": "v.2 p.7", "sentence": "Upper Tarn holds the well."}, {"line": 8, "slug": "tarn-letters", "loc": "", "sentence": "It names a mason."}, {"line": 9, "slug": "tarn-letters", "loc": "p.9", "sentence": "Lower Tarn holds the well"}]}
 }
