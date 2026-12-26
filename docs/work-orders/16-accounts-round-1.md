@@ -1,6 +1,6 @@
 # Work order 16 · Accounts, round 1: chapters, lands, doors, dynasties, rulers
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules, and what is still open is in `OPEN-4.md`. A
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A
 question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
 10).
 
@@ -13,8 +13,7 @@ Each sentence stands on a page that the writer opened. Where the library is shor
 
 - Merged: work orders 03 to 06 and 08; the checkpoint of phase A with the four example texts (section 4) and the checks `care`,
   `perspectives` and `voice`.
-- There: the rows 10 and 11 of `_phase-a-builds-3.md`. Do not start step 5 until the check `coverage` runs, and do not write a text
-  with a care notice until row 11 is there (OPEN-4, point 16-2).
+- There: the rows 10 and 11 of `_phase-a-builds-3.md`. Do not start step 5 until the check `coverage` runs.
 - Read, whole: `docs/editorial/writing.md` (the method; it binds every step here) and `docs/editorial/frames.md` (the seven frames,
   the strands, the register, the word lists); `18-page-types.md`, the rows of the five classes; decisions D17, D43, D59, D60, D73.
 - Read as models: the four texts of section 4 with their `.cites.json`, and the packets
@@ -41,7 +40,7 @@ No order reads the web for an account. A missing source is one line in
 - `content/en/<class>/<slug>.md` with `<slug>.cites.json` beside it, for the classes `period`, `land`, `door`, `state`, `person`.
 - Rows of `schema/gaps.json` for texts below their floor (rule 12); rows of `schema/record-fixes.json` for records that a page proves
   wrong (rule 11).
-- The packets, outside git, in `$MUSEUM_WORK/packets/<class>/<slug>.md` (OPEN-4, point 16-3). `$MUSEUM_WORK` is
+- The packets, outside git, in `$MUSEUM_WORK/packets/<class>/<slug>.md`. `$MUSEUM_WORK` is
   `/Volumes/morocco-build/work`. They quote books that the museum may only read, so they never enter the repository.
 
 The models, on the branch `phase-a-examples`:
@@ -90,8 +89,7 @@ The rules 1 to 13 bind the orders 17, 18 and 19 too.
 5. **From what.** The writer uses the packet and the pages that they open themselves, and nothing else: no memory, no encyclopedia.
    The writer reads, themselves, every page behind a sentence about killing, slavery, forced conversion, the standing of a faith or
    the name of a people. Then come steps 7 to 9 of `writing.md`, section 1.
-6. **The second reader** is always a fresh helper that has seen neither the packet nor the notes. In this order every text has one
-   (OPEN-4, point 16-5). For a page with a care notice or a card the reader reads every cited page. The reader answers three
+6. **The second reader** is always a fresh helper that has seen neither the packet nor the notes. In this order every text has one. For a page with a care notice or a card the reader reads every cited page. The reader answers three
    questions:
    - Which sentence says more than its page?
    - Which hard fact does the page tell, and the text leaves out?
@@ -119,18 +117,20 @@ The rules 1 to 13 bind the orders 17, 18 and 19 too.
     differ", names both, and the pull request lists it for the founder. The first case is Idris I
     (`person/idris-ibn-abdallah`): islam.museum's record says that he died in Meknes. Read the chronicles on it.
 12. **A floor that cannot be reached.** The check `coverage` holds the floors below. A text whose pages in the library do not carry
-    its floor is merged short, with a row in `schema/gaps.json` (`_phase-a-builds-3.md`, row 10; OPEN-4, point 16-1): the id
-    of the text, the floor, what it has (written by the tool), one sentence of reason, and at least three entries of sources and
-    words that were searched. A true short text is right. No sentence is written to reach a number.
+    its floor is merged short, with a row in `schema/gaps.json` (`_phase-a-builds-3.md`, row 10): the id (`text`) of the record,
+    the floor, what it has (written by the tool), one sentence of reason, and at least three entries of sources and words that
+    were searched. No fixed line stands on the page. A true short text is right. No sentence is written to reach a number.
 13. **Care.** An account that tells of killing, a siege with famine, slavery, torture, forced conversion, an epidemic or an
     earthquake with its dead carries the line `care:` with its kinds (`violence`, `slavery`, `famine`, `epidemic`, `earthquake`). It
-    names the dead as people, gives no detail of a body, and puts the words of the doer into quotation marks (frame 4).
+    names the dead as people, gives no detail of a body, and puts the words of the doer into quotation marks (frame 4). The line
+    gives the notice on that page, for every class: a chapter, a land, a door and a record of islam.museum too. The check `care`
+    accepts it for a record without the flag, and refuses a text whose record has the flag when the text has no line.
 
 The rules of this order alone:
 
 14. **The sequence.** The 21 chapters in the order of `periods.json`; the 14 lands by id; the 8 doors by id; the states and dynasties
     by their first year; the rulers of importance 1 and 2 by the same order of states, and in each by the first year of rule.
-    Rulers of importance 3 are not in this order (OPEN-4, point 16-6).
+    Rulers of importance 3 are not in this order: order 17 writes them, as batches of their own.
     `state/marinid-sultanate` and `state/idrisid-dynasty` have their accounts from phase A and are not written again.
 15. **Three chapters wait** for documents that order 00 or 08 puts on the shelf. You go on with the next chapter.
     - `period/first-people` and `period/herders-farmers-rock-art` wait for the open articles in `articles/pmc/`: PMC9133045,
@@ -160,7 +160,7 @@ The rules of this order alone:
     study by a Moroccan historian, where the library holds one (`frames.md`, section 4). The first says in its first sentences what
     a protectorate was. The years of lead, the Rif of 1958 and the leaving of the Jews are matters of the register: rule 10.
 21. **A ruler whose record is a copy from islam.museum** gets an account of this museum like the others. It stands on the page in the
-    place of the copied text; the record and its credit stay as they are (OPEN-4, point 16-4).
+    place of the copied text. The copy stays in the record, with its credit, and the link to islam.museum stays on the page.
 22. **Jewish and Amazigh history, and the history of enslaved people, stand in every chapter** where the packet has pages on them,
     and not only on pages of their own. The packet of each chapter has one point for each strand of `frames.md`, section 4, or says
     "nothing found", with the words that were searched.
