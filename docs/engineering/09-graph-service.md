@@ -305,7 +305,7 @@ All take GET and HEAD. A record id has the form `class/slug`: `^[a-z]+\/[a-z0-9-
 | `/api/graph/neighbours` | `id`; `limit` (optional) | `limit` from 1 to 100, default 25, for each group |
 | `/api/graph/path` | `from`, `to`: 2 different ids | at most 6 steps; 3 paths |
 | `/api/graph/lineage` | `id`; `dir`: `back`, `forward` or `both` (default) | at most 40 steps; 200 records for each type and direction |
-| `/api/graph/provenance` | `id` | the way upward: at most 8 steps |
+| `/api/graph/provenance` | `id` | 50 links; the way upward: at most 8 steps, 200 rows for each link |
 
 A text that fails its check is a 400 that names the parameter. A number outside its range is moved to the nearest
 end of the range. A value that is not a whole number gives the default.
@@ -337,7 +337,7 @@ the predecessor, to what came before, to the parent. `forward` goes the other wa
 their depth, and `truncated` is true when the chain reached 200 records.
 
 **`provenance`** follows `FOUND_AT`, `MADE_IN`, `HELD_BY` and `LOCATED_IN` from the record. For each target it adds
-the way upward through `LOCATED_IN` and `PART_OF`, each place once at its shortest distance.
+the way upward through `LOCATED_IN` and `PART_OF`, each place once at its shortest distance. `truncated` is true when a limit was reached.
 
 Every answer of the 5 questions also carries `endpoint`, `query` (the question in its fixed form), `graph` (`rev`,
 `commit`, `at` of the last sync) and `licence` (the address of the licences page).

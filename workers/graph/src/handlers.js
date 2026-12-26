@@ -21,6 +21,9 @@ export const PATH_LIMIT = 3;
 export const PATH_FETCH = 12;
 /** The most records that one lineage chain returns for one type. */
 export const LINEAGE_NODES = 200;
+/** The most links that a provenance returns, and the most steps upward that the database gives for one of them. */
+export const PROVENANCE_LINKS = 50;
+export const PROVENANCE_CHAIN = 200;
 export const DIRECTIONS = Object.freeze(['back', 'forward', 'both']);
 
 /** `LOCATED_IN` gives `located_in`: answers name a predicate as schema/predicates.json does. */
@@ -156,7 +159,7 @@ export const ENDPOINTS = Object.freeze({
       return { id: P.recordId(input.id, 'id') };
     },
     async run(query, ctx) {
-      const [row] = await ctx.db.run(S.PROVENANCE, { id: query.id });
+      const [row] = await ctx.db.run(S.PROVENANCE, { id: query.id, limit: PROVENANCE_LINKS, chain: PROVENANCE_CHAIN });
       if (!row?.record) throw new P.NotFound(`There is no record "${query.id}" in the graph.`);
       const links = (row.links ?? []).map((link) => {
         // More than one way upward can lead to one place. Keep each place once, at its shortest distance.
@@ -172,7 +175,9 @@ export const ENDPOINTS = Object.freeze({
         });
       }).sort((a, b) => S.PROVENANCE_TYPES.indexOf(a.predicate.toUpperCase()) - S.PROVENANCE_TYPES.indexOf(b.predicate.toUpperCase()) ||
         byText(a.target.id, b.target.id));
-      return { record: tidy(row.record), links, counts: { links: links.length } };
+      // True when a limit was reached: the links may not be all, or a way upward may not be whole.
+      const truncated = links.length >= PROVENANCE_LINKS || (row.links ?? []).some((link) => (link.chain ?? []).length >= PROVENANCE_CHAIN);
+      return { record: tidy(row.record), links, counts: { links: links.length }, truncated };
     },
   },
 });

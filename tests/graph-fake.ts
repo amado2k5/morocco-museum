@@ -303,9 +303,9 @@ export class FakeNeo4j {
         const up = (id: string) => this.#touching(id).filter((t) => t.dir === 'out' && lists.UPWARD_TYPES.includes(t.rel.type)).map((t) => t.other);
         const links = this.#touching(p.id).filter((t) => t.dir === 'out' && lists.PROVENANCE_TYPES.includes(t.rel.type))
           .sort((x, y) => order([x.rel.type, y.rel.type], [x.other, y.other], [x.rel.props.h, y.rel.props.h]))
-          .map((t) => ({
+          .slice(0, p.limit).map((t) => ({
             type: t.rel.type, from: t.rel.props.from ?? null, to: t.rel.props.to ?? null, role: t.rel.props.role ?? null, target: this.#card(t.other),
-            chain: [...this.#depths(t.other, 8, up)].map(([id, depth]) => {
+            chain: [...this.#depths(t.other, 8, up)].slice(0, p.chain).map(([id, depth]) => {
               const { cls, kind, label, imp, lat, lon } = this.#card(id);
               return { id, cls, kind, label, imp, lat, lon, depth };
             }),
