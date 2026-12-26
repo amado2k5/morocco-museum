@@ -16,7 +16,7 @@ const report: DocScan = {
   kind: 'document', year: 2011, body: 'Congressional Research Service', author: 'A. Writer', lang: 'en',
   covers: 'A report for the United States Congress.', slug: 'report-r0001-a-country-2011-01-28', how: 'pdf',
   url: 'https://example.org/files/20110128_R0001.pdf',
-  licence: 'Congressional Research Service report: US government work (17 USC 105)', licence_from: 'harvest manifest',
+  licence: 'US government work', licence_from: 'harvest manifest',
   indexed: true, folder: 'modern/report-r0001-2011-01-28', pages: 32, text_pages: 32,
 };
 
@@ -44,7 +44,7 @@ test('the record of a document: address, licence, one volume in the index', () =
   assert.equal(x.indexed, true);
   assert.equal(x.pages, 32);
   assert.equal(x.locator, LOCATOR.pdf);
-  assert.equal(x.basis, 'harvest manifest: Congressional Research Service report: US government work (17 USC 105)');
+  assert.equal(x.basis, 'harvest manifest: US government work');
   assert.deepEqual(rec.facts!.map((f) => [f.k, f.v, f.s]), [
     ['author', 'A. Writer', 0], ['year', 2011, 0], ['publisher', 'Congressional Research Service', 0], ['language', 'en', 0], ['pages', 32, 0],
   ]);
@@ -82,11 +82,14 @@ test('the licence class is read from the sentence of the harvest; an unknown sen
   assert.equal(cls('OGL'), 'ogl');
   assert.equal(cls('PD'), 'pd');
   assert.equal(cls('gov-work'), 'pd');
-  assert.equal(cls('CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)'), 'cc0');
-  assert.equal(cls('CC BY 4.0 (PLOS ONE)'), 'cc-by');
+  assert.equal(cls('CC0 1.0'), 'cc0');
+  assert.equal(cls('CC BY 4.0'), 'cc-by');
+  // More words than the name of the licence: a person reads the sentence first (schema/licence-statements.json).
+  assert.equal(cls('CC0 1.0 (US Department of State, Office of the Historian; LICENSE.md checked 23 Dec 2026)'), 'unknown');
+  assert.equal(cls('CC BY 4.0 (PLOS ONE)'), 'unknown');
   assert.equal(cls('Historic Hansard (UK Parliament); read and cite'), 'read-only');
-  assert.equal(cls('Parliamentary copyright, Open Parliament Licence v3.0'), 'ogl');
-  assert.equal(cls('Official text, excluded from protection by Moroccan Law 2-00 Art. 8'), 'official');
+  assert.equal(cls('Parliamentary copyright, Open Parliament Licence v3.0'), 'unknown');
+  assert.equal(cls('Official text, excluded from protection by Moroccan Law 2-00 Art. 8'), 'unknown');
   assert.equal(cls('Official text, excluded from protection by Moroccan Law 2-00 Art. 8; PDF prepared by the Constitute Project (its terms not checked)'), 'read-only');
   assert.equal(cls('UN official record: the UN does not seek copyright (ST/AI/189/Add.9/Rev.2)'), 'unknown');
   assert.equal(cls(undefined), 'unknown');
