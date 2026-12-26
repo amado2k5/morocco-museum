@@ -57,6 +57,10 @@
 .atlas-map.leaflet-container a.leaflet-popup-close-button { width: 2.75rem; height: 2.75rem; color: var(--text); font-size: 1.5rem; line-height: 2.75rem; }
 .atlas-pop .meta { display: block; margin-top: .15rem; color: var(--text-muted); font: 400 var(--t--1)/1.4 var(--sans); }
 .atlas-map .atlas-pop-note { margin: 0 0 var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); }
+/* Between two whole zooms the edges of two tiles share a pixel, and the page would shine through as a thin straight line
+   over the ground: a line that looks like a border. The two halves add up instead (Leaflet does it for tiles that are
+   images). tests/basemap.test.ts holds the rule. */
+.atlas-map canvas.leaflet-tile { mix-blend-mode: plus-lighter; }
 /* A name on the map: the colour of the text, with a halo in the colour of the page. */
 .atlas-label { padding: 0; border: 0; background: none; box-shadow: none; color: var(--text); font: 600 .875rem/1.2 var(--sans); text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 2px var(--bg), 0 0 1px var(--bg); }
 .atlas-label::before { display: none; }
