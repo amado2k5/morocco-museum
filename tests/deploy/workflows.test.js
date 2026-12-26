@@ -43,6 +43,35 @@ function stepsOf(text) {
   });
 }
 
+/**
+ * Every command of a workflow that puts a Worker on the network: `wrangler deploy` and `wrangler versions upload` or `deploy`, whatever
+ * options stand before or after the word. A long command is one line, and a comment is none. A dry run is not in the list.
+ */
+function deploysIn(text) {
+  return text.replace(/\\\n\s*/g, ' ').split('\n').filter((line) => !line.trim().startsWith('#'))
+    .flatMap((line) => line.split(/&&|\|\||[;|](?!$)/)).map((line) => line.trim().replace(/^run: /, ''))
+    .filter((line) => /\bwrangler(?:@\S+)?["']?\s(?:.*\s)?["']?(?:deploy|publish|versions\s+(?:.*\s)?(?:upload|deploy))\b/.test(line) && !/^npx wrangler deploy --dry-run --outdir "\$RUNNER_TEMP\/bundle-(?:graph|site)" --config \S+$/.test(line));
+}
+/** What each workflow deploys, in this order: the graph Worker, then the site. Every other workflow deploys nothing. */
+const DEPLOYS = {
+  'deploy.yml': [ENVIRONMENTS.production.graphConfig, ENVIRONMENTS.production.config],
+  'deploy-preview.yml': [ENVIRONMENTS.production.graphConfig, ENVIRONMENTS.production.previewConfig],
+  'deploy-uat.yml': [ENVIRONMENTS.uat.graphConfig, ENVIRONMENTS.uat.config],
+};
+
+test('a workflow deploys the Workers of its own list and no other, however the command is written', () => {
+  for (const file of readdirSync(new URL('../../.github/workflows/', import.meta.url)).filter((f) => /\.ya?ml$/.test(f))) {
+    assert.deepEqual(deploysIn(read(file)), (DEPLOYS[file] ?? []).map((config) => `npx wrangler deploy --config ${config}`), file);
+  }
+  const other = 'workers/site/wrangler.production.toml';
+  for (const line of [`npx wrangler deploy --minify --config ${other}`, `npx wrangler deploy -c ${other}`, 'npx wrangler deploy', `npx wrangler --config ${other} deploy`, `npx wrangler@4 deploy --config ${other}`,
+    `npx wrangler versions upload --config ${other}`, 'npx wrangler versions deploy --yes', `npx wrangler deploy \\\n            --config ${other}`, `echo ok && npx wrangler deploy --config ${other}`,
+    `npx wrangler deploy --dry-run=false --config ${other}`]) {
+    const text = WORKFLOWS['deploy-uat.yml'].replace(/\n        run: npx wrangler deploy --config \S+\n/, (step) => `${step}\n      - name: One more\n        run: |\n          ${line}\n`);
+    assert.equal(deploysIn(text).length, 3, line);
+  }
+});
+
 /** The part of a workflow before its jobs, without comment lines. */
 const headOf = (text) => text.slice(0, text.indexOf('\njobs:\n')).split('\n').filter((line) => !line.trim().startsWith('#')).join('\n');
 
@@ -269,7 +298,7 @@ test('both Workers are bundled before anything is published, without a secret, f
     assert.doesNotMatch(bundle.text, /\n\s*(if|continue-on-error|env):|secrets\./, file);
     assert.match(bundle.run, /^\|\n\s+set -euo pipefail\n/);
     const bundled = [...bundle.run.matchAll(/npx wrangler deploy --dry-run --outdir "\$RUNNER_TEMP\/bundle-(?:graph|site)" --config (\S+)$/gm)].map((m) => m[1]);
-    const deployed = steps.flatMap((s) => [...s.run.matchAll(/npx wrangler deploy --config (\S+)/g)].map((m) => m[1]));
+    const deployed = deploysIn(WORKFLOWS[file]).map((line) => line.replace('npx wrangler deploy --config ', ''));
     assert.equal(bundled.length, 2, file);
     assert.deepEqual(bundled, deployed, file);
   }
@@ -340,7 +369,7 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
   assert.equal(steps.find((s) => s.name === 'Fetch the published version').run.trim(), 'git fetch --no-tags --depth=1 origin main:refs/remotes/origin/main');
   // The only secrets that UAT sets are the four of its own graph Worker.
   assert.deepEqual([...text.matchAll(/wrangler secret (.*)$/gm)].map((m) => m[1]), [`bulk --config ${ENVIRONMENTS.uat.graphConfig}`]);
-  assert.deepEqual([...text.matchAll(/npx wrangler deploy (--config .*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.uat.graphConfig}`, `--config ${ENVIRONMENTS.uat.config}`]);
+  assert.deepEqual(deploysIn(text), [`npx wrangler deploy --config ${ENVIRONMENTS.uat.graphConfig}`, `npx wrangler deploy --config ${ENVIRONMENTS.uat.config}`]);
   assert.match(steps.find((s) => s.name === 'Smoke test the live site').run.trim(), EVERY_PART);
   assert.match(text, /args=\(--environment uat --dist dist --max-writes "\$MAX_WRITES"\)/);
   assert.match(text, /args=\(--origin https:\/\/uat-morocco\.islam\.museum --robots noindex --dist dist --wait-seconds 600\)/);
@@ -504,7 +533,7 @@ test('deploy-preview.yml: the museum stays closed to search engines, and nothing
   assert.doesNotMatch(code, /indexnow|INDEXNOW|announce|--robots allow|check:launch/i);
   // The only site configuration it deploys is the closed one; the open one is deployed by deploy.yml alone.
   assert.doesNotMatch(code, /workers\/site\/wrangler\.production\.toml|wrangler\.uat\.toml|--environment uat|uat-morocco/);
-  assert.deepEqual([...text.matchAll(/npx wrangler deploy (--config .*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.production.graphConfig}`, `--config ${ENVIRONMENTS.production.previewConfig}`]);
+  assert.deepEqual(deploysIn(text), [`npx wrangler deploy --config ${ENVIRONMENTS.production.graphConfig}`, `npx wrangler deploy --config ${ENVIRONMENTS.production.previewConfig}`]);
   assert.doesNotMatch(code, /wrangler deploy .*--var|--var\b/, 'a value given on the command line cannot be read in a file');
   assert.match(stepsOf(text).find((s) => s.name === 'Smoke test the live site').run.trim(), EVERY_PART);
   // A preview and a production deploy never run side by side: they write to the same folder and the same Worker.

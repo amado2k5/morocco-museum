@@ -10,7 +10,8 @@ import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { RECORD_CHECKS } from '../tools/check/records-only.ts';
+import { pathToFileURL } from 'node:url';
+import { RECORD_CHECKS, runRecordChecks } from '../tools/check/records-only.ts';
 import { SECRET_NAMES } from '../tools/graph/neo4j.ts';
 import { LOAD_LIMIT, projectData } from '../tools/graph/project.ts';
 import { parseArgs } from '../tools/graph/sync.ts';
@@ -36,6 +37,26 @@ const scriptOf = (step: string): string => {
   return body.join('\n');
 };
 const script = scriptOf('Sync');
+
+test('a check of the records that finds a problem stops the sync: it is counted, it is named, and the run ends with the code 1', async () => {
+  const check = (name: string, n: number) => ({ name, about: '', run: () => Array.from({ length: n }, (_, i) => ({ file: 'data/x.jsonl', line: i + 1, message: `fault ${i + 1}` })) });
+  const said: string[] = [];
+  assert.equal(await runRecordChecks([check('good', 0), check('bad', 2), check('worse', 1)], (line) => said.push(line)), 2);
+  assert.deepEqual(said, ['ok    good', 'FAIL  bad: 2 problem(s)', '      data/x.jsonl:1: fault 1', '      data/x.jsonl:2: fault 2', 'FAIL  worse: 1 problem(s)', '      data/x.jsonl:1: fault 1',
+    '\n2 of 3 checks of the records failed.']);
+  assert.equal(await runRecordChecks([check('good', 0)], () => {}), 0);
+  // The command itself, with each check of the list answered here: the code is what the workflow reads.
+  const file = join(ROOT, 'tools', 'check', 'records-only.ts');
+  const run = (faults: number) => {
+    const names = [...readFileSync(file, 'utf8').matchAll(/^import \{ ([^}]+) \} from '\.\/([\w-]+\.ts)';$/gm)];
+    const preload = names.map((m, i) => `import * as m${i} from ${JSON.stringify(pathToFileURL(join(ROOT, 'tools', 'check', m[2])).href)};`).join('\n') +
+      `\nlet left = ${faults};\nfor (const m of [${names.map((_, i) => `m${i}`)}]) for (const c of Object.values(m)) if (c && typeof c === 'object' && typeof c.run === 'function' && c.name) c.run = () => (left-- > 0 ? [{ file: 'x', message: 'a fault' }] : []);`;
+    const r = spawnSync(process.execPath, ['--import', `data:text/javascript,${encodeURIComponent(preload)}`, file], { encoding: 'utf8' });
+    return [r.status, r.stdout.trim().split('\n').at(-1)];
+  };
+  assert.deepEqual(run(0), [0, `All ${RECORD_CHECKS.length} checks of the records passed.`]);
+  assert.deepEqual(run(1), [1, `1 of ${RECORD_CHECKS.length} checks of the records failed.`]);
+});
 const GUARD = 'Only the repository owner or an admin may start this workflow';
 const REFUSE = 'Refuse a run that writes and is not on main';
 /** The steps of the job, in order: the name and the whole text of each, without the comments. */

@@ -359,6 +359,15 @@ test('the smoke test knows the pages "not found" and "gone" by their bytes, and 
     return response.status === 404 && !init?.method ? new Response((await response.text()).replace('</head>', `${tag}</head>`), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } }) : response;
   };
   assert.deepEqual((await smoke({ origin: site.origin, dist: site.dist, fetch: edge })).checks.filter((c) => !c.ok), []);
+  // The right bytes under another type are no page, and the edge adds one tag, not two.
+  const refused = async (change) => (await smoke({ origin: site.origin, dist: site.dist, fetch: async (url, init) => {
+    const response = await fetch(url, init);
+    return [404, 410].includes(response.status) && !init?.method && !url.includes('_meta') ? change(response.status, await response.text(), response.headers) : response;
+  } })).checks.filter((c) => /page of this build$/.test(c.name) && !c.ok).map((c) => c.detail);
+  assert.deepEqual(await refused((status, body) => new Response(body, { status, headers: { 'content-type': 'text/plain; charset=utf-8' } })),
+    Array(2).fill('content-type: text/plain; charset=utf-8; the bytes agree'));
+  assert.deepEqual(await refused((status, body) => new Response(body.replace('</head>', `${tag}${tag}</head>`), { status, headers: { 'content-type': 'text/html; charset=utf-8' } })),
+    Array(2).fill('content-type: text/html; charset=utf-8; the bytes differ from the built file'));
   // The live host has another build: each of them is named.
   const next = await makeFixture({ files: { ...files, '404.html': files['404.html'].replace('Nothing is kept here', 'Nothing stands here'), '410.html': files['410.html'].replace('Nothing is kept here', 'Nothing stands here'),
     'search/index.json': '{"v":2}\n', 'search/new.json': '{}\n' } });
