@@ -25,6 +25,7 @@ can continue without asking. **After a compaction, or when you take the work ove
 | `18-page-types.md` | The type of page of each class, and the floor of a page |
 | `19-source-shapes.md` | The sources on the drive: what each one becomes, and how the museum imports |
 | `for-the-founder.md` | Everything that waits for the founder, in one list |
+| `18-page-types-built.md` | The parts of the page types: the code of each, and a real page that shows it |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson a file, with a one-line summary at the top. Read the folder again after every compaction |
 

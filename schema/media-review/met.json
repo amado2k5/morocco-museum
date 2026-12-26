@@ -11,6 +11,24 @@
   "flag": [],
   "clear": [],
   "drop": [],
+  "waits": [
+    {
+      "id": "media/met-31753",
+      "since": "2026-12-26"
+    },
+    {
+      "id": "media/met-141592",
+      "since": "2026-12-26"
+    },
+    {
+      "id": "media/met-446880",
+      "since": "2026-12-26"
+    },
+    {
+      "id": "media/met-453659",
+      "since": "2026-12-26"
+    }
+  ],
   "pictures": [
     {
       "id": "media/met-12065",
@@ -76,7 +94,7 @@
       "id": "media/met-31753",
       "shows": "A curved dagger with a panel of Arabic writing in gold on the blade, and its sheath.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic"
+      "why": "for a reader of Arabic: the holder's record does not say what the writing on the blade is"
     },
     {
       "id": "media/met-31754",
@@ -150,15 +168,14 @@
     },
     {
       "id": "media/met-141591",
-      "shows": "A collar of small silver tubes with a fringe of pendants and worn coins.",
-      "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic: the worn coins may carry some"
+      "shows": "A collar of small silver tubes on a woven band, with a fringe of pendants and worn coins.",
+      "say": "ok"
     },
     {
       "id": "media/met-141592",
       "shows": "A wire necklace with pendants of stone and metal, small bells and small stamped plates.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic: the small plates may carry some"
+      "why": "for a reader of Arabic: the small plates may carry writing, the photograph is too small to say, and the holder's record says nothing of it"
     },
     {
       "id": "media/met-141593",
@@ -292,7 +309,7 @@
       "id": "media/met-423127",
       "shows": "A printed card: a cartoon of a girl in a thin veil who holds a large coin.",
       "say": "hide",
-      "why": "a caricature that demeans a people: shown only inside an account that says what it is; the Arabic writing on the coin is not yet read either"
+      "why": "a caricature that demeans a people: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-444420",
@@ -378,7 +395,7 @@
       "id": "media/met-446880",
       "shows": "A tile with large dark letters or parts of letters on white, with leaf ornament.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic"
+      "why": "for a reader of Arabic: a loose tile whose whole subject is the writing, and the holder's record does not say what it is"
     },
     {
       "id": "media/met-446881",
@@ -509,7 +526,7 @@
       "id": "media/met-453659",
       "shows": "Four tiles in a row with one line of large Arabic writing in relief.",
       "say": "hide",
-      "why": "writing not yet read by a person who reads Arabic"
+      "why": "for a reader of Arabic: loose tiles whose whole subject is the writing; the holder's record says that it is Arabic calligraphy and not what it says"
     },
     {
       "id": "media/met-454664",

@@ -26,6 +26,12 @@
 .pm svg { display: block; width: 100%; height: auto; background: var(--pm-sea); border: 1px solid var(--line-strong); }
 .pm-dot { fill: var(--pm-mark); stroke: var(--pm-halo); stroke-width: 5; }
 .pm-ring { fill: none; stroke: var(--pm-mark); stroke-width: 6; paint-order: stroke; }
+.pm-many { max-width: 26rem; }
+.pm-many svg svg { border: 0; background: none; }
+.pm-way { fill: none; stroke: var(--pm-mark); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.pm-lead { stroke: var(--pm-mark); stroke-width: 2px; }
+.pm-tag { fill: var(--pm-mark); stroke: var(--pm-halo); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.pm-no { fill: var(--pm-halo); font-family: var(--sans); font-weight: 600; text-anchor: middle; }
 .pm figcaption { padding-top: var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); }
 .pm figcaption p { margin: 0 0 var(--s-1); }
 .pm .credit a { color: var(--text-muted); }
@@ -34,12 +40,17 @@
   /* The three selectors: a rule of Night must not win over the colours of the system. */
   .pm, :root:not([data-theme="light"]) .pm, :root[data-theme="dark"] .pm { --pm-land: Canvas; --pm-h1: Canvas; --pm-h2: Canvas; --pm-h3: Canvas; --pm-h4: Canvas; --pm-river: GrayText; }
   .pm-dot { fill: Highlight; stroke: Canvas; }
-  .pm-ring { stroke: Highlight; }
+  .pm-ring, .pm-way, .pm-lead { stroke: Highlight; }
+  .pm-tag { fill: Highlight; stroke: Canvas; }
+  .pm-no { fill: HighlightText; }
 }
 /* On paper: black, white and greys, whatever theme the reader has chosen. */
 @media print {
   .pm { --pm-land: #f4f4f4; --pm-h1: #e6e6e6; --pm-h2: #d2d2d2; --pm-h3: #b8b8b8; --pm-h4: #999; --pm-river: #444; max-width: 7cm; break-inside: avoid; }
   .pm svg { background: #fff; border-color: #555; }
   .pm-dot { fill: #000; stroke: #fff; }
-  .pm-ring { stroke: #000; }
+  .pm-ring, .pm-way, .pm-lead { stroke: #000; }
+  .pm-many { max-width: 11cm; }
+  .pm-tag { fill: #000; stroke: #fff; }
+  .pm-no { fill: #fff; }
 }

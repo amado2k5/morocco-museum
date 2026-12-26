@@ -153,7 +153,8 @@ record may tell of Egypt in any words, because Morocco's history does. A line th
 museum's model says why (`residue-ok: <reason>`). The mark excuses a word and never a place on the network: a guard
 test that needs the folder of the sister museum builds its name from the site configuration.
 `tools/safety/blocked.ts` is exempt because the content-safety list names what it
-names. Reason: target T18, and Egypt's own lesson that a copied museum carries its parent's words into places nobody
+names. The check `safety` reads every tracked text file and exempts two exact paths, that file and its test; it prints how many
+binary files and files over 32 MB it did not read, and names an entry by its number only. Reason: target T18, and Egypt's own lesson that a copied museum carries its parent's words into places nobody
 reads. Set aside: a list of allowed files (it grows without thought). Reverse: remove the check from
 `tools/check/run.ts`.
 
@@ -734,6 +735,14 @@ back with the first holder whose road is open, the Metropolitan Museum of Art. T
 8. A monument that the rules do not reach can be taken by name (`schema/listed-monuments.json`), with its source. The
    first is Jebel Irhoud, whose picture proves the notice for human remains.
 
+Item 2 extended on the same day (order 10, rule 14). The ruler or the state in whose name a coin was struck is a firm tie,
+like a maker, and it is tie `c` too. The holder's field for the authority decides, never the person whom the coin shows, and the ruler
+or the state must have a record, found by its Wikidata id. The line is "Issued by …; struck at …", with the mint in the
+words of the holder and with the holder's doubt. The mint makes no edge to a place. No object gained a tie on that day: the only
+coins of the harvest with such a field are the eight denarii of Juba II in Berlin, and Juba II has no record yet. With that record
+all eight are tied. The holder also gives their findspot, Banasa in Morocco: a tool that reads that field ties them by rule
+`a` already, which comes first.
+
 Set aside: every object that the holder's search gives for "Morocco" or "Fez" (most of the 625: fezzes, shoes of
 morocco leather, objects of other countries); a review by samples; cards for all pictures, looked at later.
 
@@ -745,6 +754,11 @@ morocco leather, objects of other countries); a review by samples; cards for all
    work whose author or subject is a record. A topic, a ruling house and a law only from a list (`schema/topics.json`,
    `groups.json`, `works.json`). "Country: Morocco" alone is no tie. Elections, protests, summits, censuses, accidents and the groups of
    the present are counted and left out. The rules are in `tools/ingest/lib/wd-slice.ts`, each with a test.
+   Added on 26 December 2026: a political party founded before 1956 is a group of history and is admitted by its founding year
+   in the source. This is the one exception that order 06, rule 10, names. A party without a founding year, or founded in 1956
+   or later, stays out. A date is judged by the latest year that it can mean: a decade or a century by its last year, and
+   "about 1955" by its decade. The sentence prints the date only as exactly as the source gives it. No party is left out by
+   name.
 2. *The line and the clause.* Both are built from statements. "Between A and B" is written only when the source puts the two
    on opposite sides; for two participants without sides the line says that both took part. A party without a name in the stored copy is a fact of the page: "one more party, for which the
    museum's copy of the source has no name". It is never guessed. On contested ground the page names both sides or none:
@@ -971,6 +985,41 @@ search engines. Asked which host, the founder chose a production preview. So:
 Set aside: an input `preview` on `deploy.yml` (one file, but the open and the closed deploy would differ by a
 condition that no test can read as a whole); `wrangler deploy --var` (the value would stand nowhere); a banner on
 every page (it changes every page, and every page would be uploaded again to take it away).
+
+**D74 · The page types of the concept are complete; the head is final.**
+The concept names what each kind of page holds. On 26 December 2026 the parts that were missing were built, so that the
+work orders that follow fill pages and change no template. `18-page-types-built.md` lists each part with its code and an example.
+
+1. **A part without a record is left out.** No page prints an empty part or "coming soon". Where no record exists yet, the part
+   is tested on a fixture, and the list says so.
+2. **The name plate** of a record is final: the English name, the names in other scripts, the kind and the time. A long name takes a smaller
+   size by its length, set at build time. A source title in Arabic of more than forty signs stands in the size of the text and
+   keeps the room of the lines that it needs with a wide font (`lengthClass` in `site/lib/plate.ts`), so the page does not move. It
+   begins at the right edge of a plate of the full width. An empty line can stand under it; that is accepted.
+3. **Neighbours are towns and villages.** A region, a province or a prefecture is never a neighbour and has none: no source of the
+   museum lists which units touch, and a distance between two centres would not say it.
+4. **A distance is "as the crow flies"** and is computed from two positions. A stop of a road without a position has no distance,
+   and the line on the map breaks there. Straight lines join the stops, and the caption says that they do not show the road.
+5. **The stretches of a road** are a field of their own, `stretches[]`, beside `stops[]`. How sure a stretch is stands in the word
+   of its source. An end that names a record which is not there stops the build.
+6. **A door has a show** from three examples with a picture. It uses the frame of the show of a story.
+7. **A walk is a story whose parts are stops.** Each stop names a place or a monument. Without a picture of its own it shows the lead picture
+   of that record. The museum has no walk yet, and this decision writes none.
+8. **Deep time has a page and one scale.** On the scale each step of the same height is the same number of times older. An even scale
+   would press the later chapter into a thin line at the top. Only sites with a date are marks; the others stand in the list.
+   A date in thousands of years is printed with "about" or "c.", never as an exact year.
+9. **A chapter without one leading power** has its places on the tile map, under a heading of its own. "Traces" is a word of deep time.
+10. **"What to see" prints alone** only through its own address, `#see`. The rest of the page can still be printed.
+    The standing note of a place in Western Sahara is printed with the list.
+11. **The opening of a story has slides of its own,** cut by the build at the end of a paragraph. The number of slides is the same at every size.
+12. **The atlas has no filter by chapter** in the first version.
+13. **A vote is written by hand with its evidence.** A row of `derived/elections.json` has the id of its source, the place in it and the
+    source's own words. The check `sources` refuses a row without them, and the page prints the source beside the vote.
+
+Set aside: a row for "nothing here yet" in each part (it fills pages with the museum's own gaps); neighbours of a province by the
+distance of the centres (it would state a border that no source gives); an even scale for deep time; a show for a door with one or two pictures;
+a drawn course between two stops (a claim about the ground without a source). To reverse it: each part is one function
+named in `18-page-types-built.md`, called once by the template of its page.
 
 **D79 · The founder's three decisions of 26 December 2026 on the safety check, and what follows from them.**
 

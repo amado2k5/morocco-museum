@@ -2,6 +2,7 @@
 // under the Marinids"). The calendar pages (centuries, years, days) are in calendar.ts.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { chapterForDate } from '../../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { careNotice } from '../lib/care.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
@@ -12,8 +13,11 @@ import { accountSection, Notes } from '../lib/prose.ts';
 import { byName, byTime, type Land, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
-import { openQuestion, landTiles, silentWords, tileMap, turns, turnTiles, type TurnMark } from '../lib/turns.ts';
-import { cards, countHead, crumbs, link, openingFigure, hasThumb, rowsSection } from './parts.ts';
+import { openQuestion, landTiles, silentWords, tileMap, turns, turnTiles, type Turn, type TurnMark } from '../lib/turns.ts';
+import { DEEP_URL } from './deep.ts';
+import { listDate, listDay, seeSection } from './place-parts.ts';
+import { elections, type Elections } from '../lib/derived.ts';
+import { cards, citeLine, countHead, crumbs, link, openingFigure, hasThumb, rowsSection } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
@@ -67,14 +71,15 @@ function contentFile(cls: string, slug: string, ending = '.md'): string | undefi
   return existsSync(f) ? readFileSync(f, 'utf8') : undefined;
 }
 
-function sourcesList(store: Store, notes: Notes): Raw | '' {
-  if (!notes.list.length) return '';
+/** The sources of a page. `cite`: the line "How to cite this page", as a record has it. */
+function sourcesList(store: Store, notes: Notes, cite?: Raw): Raw | '' {
+  if (!notes.list.length) return cite ? h`<section class="sources" aria-labelledby="h-cite"><h2 id="h-cite">${t('rec.cite')}</h2>${cite}</section>` : '';
   return h`<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2><ol class="src-list">${
     notes.list.map((s, i) => {
       const rec = store.byId.get(s.id);
       return h`<li id="src-${i + 1}">${rec ? link(rec) : s.id.replace(/^source\//, '')}${s.loc ? h`, <span class="loc">${s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
         s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}</li>`;
-    })}</ol></section>`;
+    })}</ol>${cite ? h`<h3>${t('rec.cite')}</h3>${cite}` : ''}</section>`;
 }
 
 /**
@@ -103,22 +108,21 @@ export function turnsStrip(store: Store, opts: { land?: string } = {}): Raw {
   const drawnCount = store.chapters.filter((c) => turnTiles(store, c.id).drawn).length;
   const deep = store.chapters.filter((c) => c.deep);
   const rest = store.chapters.filter((c) => !c.deep);
-  return h`<div class="turns">${deep.length ? h`<section class="turns-deep" aria-labelledby="h-deep"><h3 id="h-deep">${t('turns.deep')}</h3><p class="tally-note">${t('turns.deep.note')}</p><ol>${deep.map(item)}</ol></section>` : ''}
+  return h`<div class="turns">${deep.length ? h`<section class="turns-deep" aria-labelledby="h-deep"><h3 id="h-deep">${t('turns.deep')}</h3><p class="tally-note">${t('turns.deep.note')}</p><ol>${deep.map(item)}</ol><p><a href="${DEEP_URL}">${t('turns.deep.link')}</a></p></section>` : ''}
 <section class="turns-line" aria-labelledby="h-line"><h3 id="h-line">${t('turns.line')}</h3><ol start="${rest[0]?.n ?? 1}">${rest.map(item)}</ol></section>
 ${drawnCount < store.chapters.length ? h`<p class="turns-progress">${claims(store, 'turns.progress', 'n:turns-drawn', 'n:chapters')}</p>` : ''}
 <p class="turns-key">${raw(t('turns.key'))}</p></div>`;
 }
 
-/** The heading of the Turn of a chapter: who held which land, or, in deep time, where traces are known. */
-const turnTitle = (c: { deep?: boolean }): string => t(c.deep ? 'turn.title.deep' : 'turn.title');
+/** The heading of the Turn of a chapter: who held which land; in deep time where traces are known; and in a chapter of history that has `sites` alone, its places. */
+export const turnTitle = (c: { id: string; deep?: boolean }, turn: Pick<Turn, 'sites'> | undefined = turns().get(c.id)): string => t(c.deep ? 'turn.title.deep' : turn?.sites ? 'turn.title.sites' : 'turn.title');
 
 /** The Turn of one chapter in words, each statement with its source. */
-function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): Raw {
-  const turn = turns().get(c.id);
-  const { opts, drawn } = turnTiles(store, c.id);
+export function turnSection(store: Store, c: Store['chapters'][number], notes: Notes, turn: Turn | undefined = turns().get(c.id)): Raw {
+  const { opts, drawn } = turnTiles(store, c.id, turn);
   const map = tileMap(store, { ...opts, cls: `tm-big${opts.cls ? ' ' + opts.cls : ''}`, decor: !drawn });
   // Deep time has no powers: its map shows where traces are known.
-  const title = turnTitle(c);
+  const title = turnTitle(c, turn);
   // The status of Western Sahara is an open question since 1956: the note says why the map is silent about it.
   const open = openQuestion(c) ? territoryNote(store, notes) : '';
   const quiet = open ? h`<p class="tally-note">${silentWords(store, c)}</p>` : '';
@@ -129,13 +133,29 @@ function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): 
     const years = m.from !== undefined || m.to !== undefined ? ` (${m.from ?? ''}–${m.to ?? ''})` : '';
     return h`${place ? link(place) : ''}${place && land ? ', ' : ''}${land ? h`<a href="/${land.id}/">${landName(land)}</a>` : ''}${years}${notes.mark(m.s)}`;
   };
-  const row = (key: string, list: TurnMark[] | undefined) => (list?.length ? h`<div><dt>${t(`turn.${key}`)}</dt><dd><ul class="plain">${list.map((m) => h`<li>${name(m)}</li>`)}</ul></dd></div>` : '');
+  const row = (key: string, list: TurnMark[] | undefined, word = `turn.${key}`) => (list?.length ? h`<div><dt>${t(word)}</dt><dd><ul class="plain">${list.map((m) => h`<li>${name(m)}</li>`)}</ul></dd></div>` : '');
   const who = (turn.who ?? []).map((id) => store.byId.get(id)).filter((x): x is R => Boolean(x));
   return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${title}</h2><div class="turn-cols">${map}<dl class="facts">${
     who.length ? h`<div><dt>${t('turn.who')}</dt><dd>${who.map((x, i) => h`${i ? ', ' : ''}${link(x)}`)}</dd></div>` : ''}${
-    row('sites', turn.sites)}${row('rose', turn.rose)}${row('sat', turn.sat)}${row('reached', turn.reached)}${row('partly', turn.partly)}${
+    row('sites', turn.sites, c.deep ? 'turn.sites' : 'turn.sites.history')}${row('rose', turn.rose)}${row('sat', turn.sat)}${row('reached', turn.reached)}${row('partly', turn.partly)}${
     turn.beyond?.length ? h`<div><dt>${t('turn.beyond')}</dt><dd>${turn.beyond.map((b, i) => h`${i ? ' ' : ''}${b.text}${notes.mark(b.s)}`)}</dd></div>` : ''}</dl></div>
-<p class="tally-note">${t('turn.note')}</p>${quiet}${open}</section>`;
+<p class="tally-note">${t(turn.sites && !c.deep ? 'turn.note.sites' : 'turn.note')}</p>${quiet}${open}</section>`;
+}
+
+/** The chapters whose page has the table of the votes: those since 1956. */
+const VOTING = ['period/independence-hassan-ii', 'period/morocco-today'];
+/** The part "Elections and referendums" of a chapter: the votes of the whole country in its years, each with its source beside it. */
+export function electionsSection(store: Pick<Store, 'byId'>, c: Pick<Store['chapters'][number], 'id'>, notes: Notes, file: Elections | undefined = VOTING.includes(c.id) ? elections() : undefined): Raw | '' {
+  if (!VOTING.includes(c.id)) return '';
+  const rows = (file?.rows ?? []).filter((x) => chapterForDate(listDay(x.date))?.id === c.id).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  if (!rows.length) return '';
+  const from = (x: (typeof rows)[number]): Raw => {
+    const s = store.byId.get(x.source);
+    if (!s) throw new Error(`derived/elections.json: the source ${x.source} does not exist`);
+    return h`${link(s)}, ${x.loc}${notes.mark({ id: x.source, loc: x.loc })}`;
+  };
+  return h`<section class="group elections" aria-labelledby="h-elections">${countHead(2, t('elections.title'), rows.length, 'h-elections')}<p class="tally-note">${t('elections.note')}</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="${t('elections.title')}"><table class="rows"><thead><tr><th scope="col">${t('elections.date')}</th><th scope="col">${t('elections.vote')}</th><th scope="col">${t('elections.source')}</th></tr></thead><tbody>${rows.map((x) => h`<tr><th scope="row">${listDate(x.date)}</th><td>${x.vote}</td><td>${from(x)}</td></tr>`)}</tbody></table></div></section>`;
 }
 
 export function axisPages(store: Store, out: Out): number {
@@ -156,7 +176,7 @@ export function axisPages(store: Store, out: Out): number {
     const text = contentFile('period', slug);
     const cites = contentFile('period', slug, '.cites.json') ?? null;
     // The story stands first on the page, so its sources have the first numbers.
-    const story = text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${c.id}/`, title: c.label, kind: `Chapter ${c.n}`, parts: partsOf(html, 'h-account') })) : '';
+    const story = text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${c.id}/`, title: c.label, kind: `Chapter ${c.n}`, parts: partsOf(html, 'h-account') }), rec) : '';
     const turn = turnSection(store, c, notes);
     // Each boundary year has the source that the record names for it.
     const bounds = rec.src.filter((x) => x.loc);
@@ -175,17 +195,18 @@ export function axisPages(store: Store, out: Out): number {
     const jump: [string, string, number?][] = [['h-turn', turnTitle(c)], ...(story ? [['h-account', t('chapter.story')] as [string, string]] : []), ['h-along', t('chapter.lands.short')], ...secs.here];
     const body = h`<article class="rec rec-period">${crumbs([['/time/', t('nav.time')]])}
 <header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">${t(c.deep ? 'chapter.of.deep' : 'chapter.of', c.n, chapters.length)}</p><h1>${c.label}</h1>
-<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p>${sparse(c.id) ? h`<p class="tally-note sparse">${t('chapter.sparse')}</p>` : ''}</div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
+<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p>${c.deep ? h`<p><a href="${DEEP_URL}">${t('turns.deep.link')}</a></p>` : ''}${sparse(c.id) ? h`<p class="tally-note sparse">${t('chapter.sparse')}</p>` : ''}</div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
 ${jumpNav(jump)}</header>
 ${turn}
 <div class="rec-cols">${story ? h`<div class="rec-story">${careNotice(rec)}${story}</div>` : ''}
 <div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl></section>
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.lands')}</h2><p class="tally-note">${t('along.note')}</p><ul class="tally">${through}</ul></section></div></div>
 ${secs.html}
+${electionsSection(store, c, notes)}
 ${rowsSection(store, c.id)}
 ${librarySection(store, c.id)}
 <nav class="compass" aria-label="${t('compass.label')}"><ul>${step('e', t('compass.earlier'), prev && `/${prev.id}/`, prev?.label, 'prev')}${step('l', t('compass.later'), next && `/${next.id}/`, next?.label, 'next')}</ul></nav>
-${sourcesList(store, notes)}</article>`;
+${sourcesList(store, notes, citeLine(store, c.label, `/${c.id}/`))}</article>`;
     out.page(`/${c.id}/`, page(store, { url: `/${c.id}/`, title: c.label, desc: `${c.long}. ${cap(chapterYears(c))}.`, chapter: c.id, hall: 'time', layout: 'p-record', head: TIME_CSS }, body));
     pages++;
   });
@@ -206,7 +227,7 @@ ${sourcesList(store, notes)}</article>`;
     const notes = new Notes();
     const text = contentFile('land', slug);
     const cites = contentFile('land', slug, '.cites.json') ?? null;
-    const story = text ? accountSection(text, `content/en/land/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${l.id}/`, title: l.label, kind: t('land.kind'), parts: partsOf(html, 'h-account') })) : '';
+    const story = text ? accountSection(text, `content/en/land/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${l.id}/`, title: l.label, kind: t('land.kind'), parts: partsOf(html, 'h-account') }), rec) : '';
     const territory = l.territory_note ? territoryNote(store, notes) : '';
     const pic = openingFigure(store, openings().lands?.[slug]);
     const jump: [string, string, number?][] = [...(story ? [['h-account', t('rec.account')] as [string, string]] : []), ['h-along', t('land.through.short')],
@@ -222,6 +243,7 @@ ${sourcesList(store, notes)}</article>`;
 ${jumpNav(jump)}</header>
 ${territory}
 ${story ? h`<div class="rec-cols"><div class="rec-story">${careNotice(rec)}${story}</div><div class="rec-side">${along}</div><div class="rec-main">${units}</div></div>` : h`${along}${units}`}
+${seeSection(store, rec)}
 ${secs.html}
 <nav class="compass" aria-label="${t('land.round')}"><ul>${step('e', t('land.prev'), prev && `/${prev.id}/`, prev?.label)}${step('l', t('land.next'), next && `/${next.id}/`, next?.label)}</ul></nav>
 ${sourcesList(store, notes)}</article>`;

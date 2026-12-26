@@ -29,6 +29,11 @@ const NO_POINT = new Set(['state', 'topic', 'person', 'work', 'group']);
 export type SpotMark = 'dot' | 'about';
 /** Why the mark is not a plain dot. */
 export type SpotNote = 'wide' | 'rough' | 'one-point';
+/** The epicentre of an earthquake: `x.epicentre` of the event, the index of its source; `geo` is the point. */
+export const epicentreSource = (r: Pick<R, 'cls' | 'kind' | 'geo' | 'x' | 'src'>): R['src'][number] | undefined => {
+  const s = (r.x?.epicentre as { s?: unknown } | undefined)?.s;
+  return r.cls === 'event' && r.geo && typeof s === 'number' ? r.src[s] : undefined;
+};
 
 export interface Spot {
   mark: SpotMark;
@@ -38,6 +43,8 @@ export interface Spot {
   /** True when the standing note on the territory is on the page: the words then say whose unit it is. */
   division: boolean;
   notes: SpotNote[];
+  /** The name of the source that gives this point as the epicentre of the earthquake. */
+  epicentre?: string;
 }
 
 export interface PlaceMap {
@@ -71,6 +78,8 @@ export function spotOf(store: Store, r: R): Spot | null {
   const at = mapXY(lat, lon);
   const division = Boolean(r.flags?.includes('western-sahara'));
   if (NO_POINT.has(r.cls)) return { mark: 'about', at, division, notes: ['one-point'] };
+  const quake = epicentreSource(r);
+  if (quake) return { mark: 'dot', at, unit: unitOf(store, r), division, notes: [], epicentre: store.byId.get(quake.id)?.label ?? quake.id };
   const notes: SpotNote[] = [];
   if (WIDE.has(r.kind)) notes.push('wide');
   if (r.flags?.includes('rough-position')) notes.push('rough');

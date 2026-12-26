@@ -10,8 +10,12 @@
 //   cites:<source id>               the records that cite a source
 //   data:<file>                     the records in a file of the open data
 //   data:<file>:<source id>         those of them that name a source
+//   begun:<class>:<century>         the records of a class that begin in a century (-3 is the 3rd century BCE), `early` before all
+//                                   that have a name, or `none` without a date that names one
 //   coverage:<class or chapter>:<field>   a figure of derived/coverage.json
 import { ACCOUNT_FLOORS, accountFloor, coverageOf, type Row } from './coverage.ts';
+import { knowsCentury } from './calendar.ts';
+import { centuryOf } from './dates.ts';
 import { esc, h, num, raw, type Raw } from './html.ts';
 import { holdingsLine } from './holdings.ts';
 import { dataFiles } from './licence.ts';
@@ -46,6 +50,29 @@ export function citesOfSource(store: Store, id: string): number {
   return uses.get(id) ?? 0;
 }
 
+/** Before this year a century has no name that people use (site/lib/dates.ts). */
+const NAMED_FROM = -3000;
+const beginnings = new WeakMap<Store, Map<string, Map<string, number>>>();
+/** The records of each class by the century in which they begin: "12", "-3", `early`, or `none`. The exhibits are texts and are left out. */
+export function begun(store: Store): Map<string, Map<string, number>> {
+  let all = beginnings.get(store);
+  if (!all) {
+    all = new Map();
+    for (const [cls, list] of store.byClass) {
+      if (cls === 'story' || !list.length) continue;
+      const by = new Map<string, number>();
+      for (const r of list) {
+        const d = r.start;
+        const c = d && d.y < NAMED_FROM ? 'early' : knowsCentury(d) ? String(centuryOf(d.y)) : 'none';
+        by.set(c, (by.get(c) ?? 0) + 1);
+      }
+      all.set(cls, by);
+    }
+    beginnings.set(store, all);
+  }
+  return all;
+}
+
 /** The figure of a key, as a page prints it. An unknown key stops the build. */
 export function claimValue(store: Store, key: string): string {
   const [kind, a = '', b = ''] = key.split(':');
@@ -64,6 +91,7 @@ export function claimValue(store: Store, key: string): string {
     const n = (c.classes[a] ?? c.chapters[a])?.[b as keyof Row];
     if (n !== undefined) return num(n);
   }
+  if (kind === 'begun' && store.byClass.has(a)) return num(begun(store).get(a)?.get(b) ?? 0);
   if (kind === 'floor' && Object.hasOwn(ACCOUNT_FLOORS, a)) return num(ACCOUNT_FLOORS[a as keyof typeof ACCOUNT_FLOORS]);
   throw new Error(`there is no figure "${key}" (site/lib/claims.ts)`);
 }

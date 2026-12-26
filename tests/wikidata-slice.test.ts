@@ -13,7 +13,7 @@ import type { DateV } from '../tools/ingest/lib/types.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
 import {
   chapterOfRuler, houseWord, inTheYears, joinOpenRules, lifeDates, lineOfMonument, lineOfRuler, lineOfState, namesOf, nearestAbove, numberDiffers,
-  innermost, isEdition, keepEvent, keepGroup, keepWork, kindAbove, lineOfEvent, lineOfGroup, lineOfHouse, lineOfWork, stateRulesOf, tieOfEvent, titlesOf, unnamedParties,
+  innermost, isEdition, keepEvent, keepGroup, keepWork, kindAbove, lineOfEvent, lineOfGroup, lineOfHouse, lineOfParty, lineOfWork, stateRulesOf, tieOfEvent, titlesOf, unnamedParties,
   ofTheTime, parentsOfToday, positionOf, ruleOver, rulerOf, rulesInLife, rulesOf, rulesProblems, slugsOf, tieOfRuler, yearsOfDate,
   type Rule, type SliceRules, type Years,
 } from '../tools/ingest/lib/wd-slice.ts';
@@ -351,12 +351,57 @@ test('an event needs a place, a state or a row of the list; a country is no tie,
 });
 
 test('a group needs a kind of history and a place; a work needs its author or its subject', () => {
-  assert.equal(keepGroup('tribe', 1).keep, true);
-  assert.equal(keepGroup('tribe', 0).keep, false);
-  for (const kind of ['football-club', 'university', 'political-party', 'government-body']) assert.equal(keepGroup(kind, 2).keep, false, kind);
+  assert.equal(keepGroup(plain, 'tribe', 1).keep, true);
+  assert.equal(keepGroup(plain, 'tribe', 0).keep, false);
+  for (const kind of ['football-club', 'university', 'government-body']) assert.equal(keepGroup(plain, kind, 2).keep, false, kind);
   assert.equal(keepWork(1, 0).keep, true);
   assert.equal(keepWork(0, 1).keep, true);
   assert.equal(keepWork(0, 0).keep, false);
+});
+
+/** An entity whose words are clean. */
+const plain = { q: 'Q1', en: 'A Group', c: {}, nsl: 0 } as unknown as Parameters<typeof keepGroup>[0];
+test('a political party comes in by its founding date in the source, when the latest year of that date is before 1956', () => {
+  const party = (founded?: DateV, places = 0, here = true) => keepGroup(plain, 'political-party', places, { ...(founded ? { founded } : {}), here });
+  const late = { keep: false, why: 'party founded in 1956 or later, or at a date that can mean it: a group of the present, no record' };
+  assert.equal(party(y(1943), 1, false).keep, true);
+  assert.equal(party(y(1955)).keep, true);
+  assert.equal(party({ y: 1955, m: 12, d: 31, p: 'day' }).keep, true);
+  assert.deepEqual(party(y(1956), 1), late);
+  assert.deepEqual(party({ y: 1956, m: 1, p: 'month' }), late);
+  // A decade and a century are judged by their last year.
+  assert.equal(party({ y: 1940, p: 'decade' }).keep, true);
+  assert.deepEqual(party({ y: 1950, p: 'decade' }), late);
+  assert.deepEqual(party({ y: 1901, p: 'century' }), late);
+  assert.equal(party({ y: 1801, p: 'century' }).keep, true);
+  // "About 1934" is read as its decade, and another year that the source gives beside the date counts too.
+  assert.equal(party({ y: 1934, p: 'circa' }).keep, true);
+  assert.deepEqual(party({ y: 1955, p: 'circa' }), late);
+  assert.deepEqual(party({ y: 1943, p: 'circa', note: 'the source gives a time from 1943 to 1957' }), late);
+  assert.deepEqual(party({ ...y(1943), note: 'the source also gives 1959' }), late);
+  assert.deepEqual(party(undefined, 2), { keep: false, why: 'party with no founding year in the source: no record' });
+  assert.equal(party(y(1943), 0, false).keep, false);
+  // The year and the country bring in no other group of the present.
+  assert.equal(keepGroup(plain, 'university', 1, { founded: y(1943), here: true }).keep, false);
+});
+test('the line of a party gives its date in the precision of the source, and never a year that the source does not give', () => {
+  const line = (start: DateV, seats: string[] = []) => lineOfParty('political party', 'Morocco', start, seats);
+  assert.equal(line(y(1943), ['Rabat']), 'Political party of Morocco, founded in 1943; seated in Rabat.');
+  assert.equal(line({ y: 1934, m: 5, d: 2, p: 'day' }), 'Political party of Morocco, founded in 1934.');
+  assert.equal(line({ y: 1930, p: 'decade' }), 'Political party of Morocco, founded in the 1930s.');
+  assert.equal(line({ y: 1901, p: 'century' }), 'Political party of Morocco, founded in the 20th century.');
+  assert.equal(line({ y: 1934, p: 'circa' }), 'Political party of Morocco, founded about 1934.');
+  // Two years in the source: the page prints them with the note, and the line none.
+  assert.equal(line({ ...y(1943), note: 'the source also gives 1944' }, ['Rabat']), 'Political party of Morocco; seated in Rabat.');
+});
+test('the safety list stops a group before every other rule, a party of 1943 too', () => {
+  // The name is assembled so that this file does not hold it as plain text.
+  const blocked = { ...plain, en: ['Islamic', 'State'].join(' ') };
+  const stop = { keep: false, why: 'skip: content-safety (the words of the entity)' };
+  assert.deepEqual(keepGroup(blocked, 'political-party', 1, { founded: y(1943), here: true }), stop);
+  assert.deepEqual(keepGroup(blocked, 'political-party', 1, { founded: y(1990), here: true }), stop);
+  assert.deepEqual(keepGroup(blocked, 'tribe', 1), stop);
+  assert.deepEqual(keepGroup({ ...plain, dar: blocked.en }, 'tribe', 1), stop);
 });
 
 test('a type is read through the types above it, the nearest first, and a circle ends', () => {

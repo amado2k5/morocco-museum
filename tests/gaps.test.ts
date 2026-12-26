@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { country } from '../tools/ingest/lib/country.ts';
+import { csvRows } from '../tools/ingest/lib/csv.ts';
 import { gapProblems, gapReader, gapsFile, isWellKnown, WELL_KNOWN, type Gaps, type RecordKeys } from '../tools/ingest/lib/gaps.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
 
@@ -60,4 +61,21 @@ test('the list of the museum is well formed', () => {
   for (const r of f.left) assert.ok(/^(?:Q\d+|[a-z]+:\d+)$/.test(r[0]!) && r[1]!.trim() && (r[2] ?? '').trim().length >= 12, r.join(' | '));
   const qs = [...f.subjects, ...f.left].map((r) => r[0]);
   assert.equal(new Set(qs).size, qs.length);
+});
+
+test('a holder that gives no object has a row with its reason, and its figures come from the tool', () => {
+  const recs: RecordKeys = { ids: new Set(), byWikidata: new Map(), joined: new Map(), byNumber: new Map([['met:1', 'object/a']]) };
+  const of = (h: object) => gapProblems({ about: '', subjects: [], left: [], holders: [{ holder: 'a-holder', name: 'A Holder', has: { rows: 5, tied: 0, pictures: 0 }, reason: 'No row is tied by a rule.', ...h }] }, recs);
+  assert.deepEqual(of({}), []);
+  assert.match(of({ reason: '' })[0]!, /no reason/);
+  assert.match(of({ has: undefined })[0]!, /figures are missing/);
+  assert.match(of({ has: { rows: 5, tied: 2, pictures: 0 } })[0]!, /needs a tool of its own/);
+  assert.match(of({ holder: 'met' })[0]!, /has one of it/);
+  assert.ok(gapsFile().holders?.some((h) => h.holder === 'walters'));
+});
+
+test('a comma-separated file: quotes, commas and line ends inside a field, and a cut file stops', () => {
+  assert.deepEqual(csvRows('\ufeffa,b\r\n1,"x, ""y""\nz"\r\n2,\r\n'), [{ a: '1', b: 'x, "y"\nz' }, { a: '2', b: '' }]);
+  assert.throws(() => csvRows('a,b\n1,"x'), /cut/);
+  assert.throws(() => csvRows('a,b\n1'), /1 fields/);
 });

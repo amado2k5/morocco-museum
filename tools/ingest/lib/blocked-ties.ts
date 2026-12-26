@@ -44,6 +44,18 @@ export const isPast = (e: Pick<WdEntity, 'q' | 'c'>): boolean => {
   const types = ids(e as WdEntity, 'P31');
   return past(yearOf((p) => (e.c[p] ?? []).flatMap((x) => { const t = val<{ t?: string } | undefined>(x)?.t; return t ? [t] : []; }), types.includes(HUMAN)), types);
 };
+/**
+ * The last look at a finished record, as a whole. History is never dropped by a pattern: a name of it that meets the list is left out alone
+ * (`cut` counts them), and when its other words meet the list the run stops, so that a person looks. A record of the present that names an entry is no record.
+ */
+export function lastLook<T extends { names?: { t: string }[] }>(rec: T, q: string, history: boolean): { rec: T | undefined; cut: number } {
+  const names = history ? rec.names?.filter((n) => !findBlocked(n.t).length) : rec.names;
+  const cut = (rec.names?.length ?? 0) - (names?.length ?? 0);
+  const left = cut ? { ...rec, names } : rec;
+  if (!findBlocked(JSON.stringify(left)).length) return { rec: left, cut };
+  if (history) throw new Error(`${q}: the record is history, and its words meet the content-safety list. Look at the entity.`);
+  return { rec: undefined, cut };
+}
 /** Whether the words of an entity of the copy stop it. History is never stopped. */
 export const stopsByWords = (e: WdEntity, more: (string | undefined)[] = []): boolean => !isPast(e) && findBlocked([...more, e.en, e.ar, e.den, e.dar, ...(e.aen ?? []), ...(e.aar ?? [])].filter(Boolean).join(' \n ')).length > 0;
 
