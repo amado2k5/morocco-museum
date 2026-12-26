@@ -14,7 +14,7 @@ sources. No text of this order says anything that a merged account does not say.
 
 - Merged: work orders 16 and 17, and work order 14 for the walks. Work order 12 for the pictures: only a picture with the word `ok`
   in `schema/media-review/` stands in a story.
-- There: the rows 13, 14 and 15 of `_phase-a-builds-3.md`. Do not start step 7 (the walks) until row 14 is there, nor step 9 (the
+- There: the rows 14 and 15 of `_phase-a-builds-3.md`. Do not start step 7 (the walks) until row 14 is there, nor step 9 (the
   introductions) until row 15 is there.
 - Read, whole: `docs/editorial/writing.md`; `docs/editorial/frames.md`, frames 2, 4 and 5; work order 16, rules 1 to 13, which
   bind here; `site/lib/story.ts`, the head and `parseStory`; `02-concept-and-journeys.md`, sections 3 and 4.
