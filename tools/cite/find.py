@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
-"""Find the page to cite: a search in the full text of the library.
+"""Find the page to cite: a search in the full text of the library and of the documents shelf.
 
     uv run python tools/cite/find.py "<words>" [--book <slug>] [--category <name>] [--limit 20]
 
 Prints, for each page found, the title of the book, the slug of its source record, the volume and the page as
-the index counts it, a line of the text around the words, the marker to put in the prose, and the address of
-the page in the reader of the Internet Archive. All words must be on the page; --phrase wants them side by side.
-Only volumes that a source record names are shown, because only those can be cited; --all shows the others too.
+the index counts it, the shelf (library: a book; documents: an official document), a line of the text around the
+words, the marker to put in the prose, and the address of the page: in the reader of the Internet Archive, or on the
+site of the publisher of the document. All words must be on the page; --phrase wants them side by side.
+The two shelves are two indexes, and their ranks cannot be compared: the pages of the library come first, then the
+pages of the documents, at most --limit of each. Only volumes that a source record names are shown, because only
+those can be cited; --all shows the others too.
 Python standard library only. See docs/engineering/10-library-and-citations.md.
 """
 from __future__ import annotations
@@ -106,24 +109,12 @@ def search(db, query: str, spans: list[tuple[int, int]] | None, limit: int) -> l
     return sorted(found)[:limit]
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description='Find the page to cite.')
-    ap.add_argument('words', help='the words to look for, in quotation marks')
-    ap.add_argument('--book', metavar='SLUG', help='only this book: the slug of its source record')
-    ap.add_argument('--category', help='only this category of the index')
-    ap.add_argument('--limit', type=int, default=20, help='the number of pages to show (default 20)')
-    ap.add_argument('--phrase', action='store_true', help='the words must stand side by side, in this order')
-    ap.add_argument('--all', action='store_true', help='also show volumes that no source record names')
-    ap.add_argument('--index', type=Path, help='the library index (default: $MUSEUM_INDEX, then the LaCie)')
-    args = ap.parse_args()
-
-    t0 = time.time()
-    try:
-        db = citelib.open_index(args.index)
-    except FileNotFoundError as err:
-        print(err, file=sys.stderr)
-        return 2
-    sources = citelib.load_sources()
+def search_shelf(shelf: str, path: Path, sources: dict, args: argparse.Namespace, first: int) -> tuple[int, str | None]:
+    """
+    Prints the pages that one index holds for the query, numbered from `first`. Returns their number, and a
+    message when the search cannot be made in this index.
+    """
+    db = citelib.open_index(path)
     by_folder = {}
     for sid, source in sources.items():
         for vol in source['vols']:
@@ -134,28 +125,25 @@ def main() -> int:
 
     volumes = {}  # volume id -> folder, of the volumes in scope
     if args.book:
-        source = sources.get('source/' + args.book)
-        if source is None:
-            print(f'There is no record source/{args.book}.', file=sys.stderr)
-            return 1
+        source = sources['source/' + args.book]
         folders = [name for v in source['vols'] if v.get('f') for name in citelib.folder_forms(v['f'])]
         if not folders:
-            print(f'The full text of source/{args.book} is not in the index.', file=sys.stderr)
-            return 1
+            return 0, f'The full text of source/{args.book} is not in the index.'
         marks = ','.join('?' * len(folders))
         volumes = dict(db.execute(f'select vol_id, folder from volumes where folder in ({marks})', folders))
-    elif args.category or (CATEGORIES and not args.all):
+        if not volumes:  # without this the search would go through every volume and show other books
+            return 0, f'{path} does not hold source/{args.book}. Is it the index that the source records were made from?'
+    elif shelf == 'library' and (args.category or (CATEGORIES and not args.all)):
         cats = [args.category] if args.category else list(CATEGORIES)
         marks = ','.join('?' * len(cats))
         volumes = dict(db.execute('select v.vol_id, v.folder from volumes v join books b on b.book_id = v.book_id '
                                   f'where b.category in ({marks})', cats))
         if not volumes:
             known = ', '.join(r[0] for r in db.execute('select distinct category from books order by 1'))
-            print(f'The index has no category "{args.category}". It has: {known}', file=sys.stderr)
-            return 1
+            return 0, f'The index has no category "{args.category}". It has: {known}'
     spans = None
     if volumes:
-        by_volume = citelib.volume_spans(db, sorted(volumes), args.index)
+        by_volume = citelib.volume_spans(db, sorted(volumes), path)
         spans = merge(list(by_volume.values()))
     # More rows than the limit are read, because rows of volumes that cannot be cited are dropped afterwards.
     rows = search(db, query, spans, args.limit if args.all else args.limit * 3 + 10)
@@ -177,8 +165,8 @@ def main() -> int:
             paged = not vol.get('pg')
             place = ' '.join(([f'v.{vol["v"]}'] if many else []) + ([f'p.{page}'] if paged else []))
             marker = '{cite:' + slug + (' ' + place if place else '') + '}'
-            print(f'{shown}. {source["label"]}')
-            print(f'   {slug}  {place or "(a text without pages)"}')
+            print(f'{first + shown - 1}. {source["label"]}')
+            print(f'   {slug}  {place or "(a text without pages)"}  shelf: {shelf}')
             print(f'   {snippet}')
             try:
                 leaf = citelib.leaf_address(source, vol, page if paged else None)
@@ -188,12 +176,50 @@ def main() -> int:
                 print('   (the reader of the Internet Archive does not show this leaf: do not cite it)')
         else:
             title = db.execute('select title from books where book_id = ?', (book_id,)).fetchone()[0]
-            print(f'{shown}. {title or book_id}')
-            print(f'   (no source record names this volume: {folder})  p.{page}')
+            print(f'{first + shown - 1}. {title or book_id}')
+            print(f'   (no source record names this volume: {folder})  p.{page}  shelf: {shelf}')
             print(f'   {snippet}')
         if shown >= args.limit:
             break
-    print(f'{shown} pages shown for {query} in {time.time() - t0:.1f} s')
+    return shown, None
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description='Find the page to cite.')
+    ap.add_argument('words', help='the words to look for, in quotation marks')
+    ap.add_argument('--book', metavar='SLUG', help='only this book or document: the slug of its source record')
+    ap.add_argument('--category', help='only this category of the library index (the documents shelf has none)')
+    ap.add_argument('--limit', type=int, default=20, help='the number of pages to show of each shelf (default 20)')
+    ap.add_argument('--phrase', action='store_true', help='the words must stand side by side, in this order')
+    ap.add_argument('--all', action='store_true', help='also show volumes that no source record names')
+    ap.add_argument('--index', type=Path, help='the library index (default: $MUSEUM_INDEX, then the LaCie)')
+    ap.add_argument('--docs-index', type=Path, help='the index of the documents shelf (default: $MUSEUM_DOCS_INDEX, then the work folder)')
+    args = ap.parse_args()
+
+    t0 = time.time()
+    sources = citelib.load_sources()
+    if args.book:
+        source = sources.get('source/' + args.book)
+        if source is None:
+            print(f'There is no record source/{args.book}.', file=sys.stderr)
+            return 1
+        shelves = ['documents' if citelib.on_documents_shelf(source) else 'library']
+    else:
+        shelves = ['library'] if args.category else ['library', 'documents']
+    paths = {'library': args.index or citelib.index_path(), 'documents': args.docs_index or citelib.docs_index_path()}
+    shown = 0
+    for shelf in shelves:
+        try:
+            count, fault = search_shelf(shelf, paths[shelf], sources, args, shown + 1)
+        except FileNotFoundError as err:
+            # A search of one shelf only must not look like a search of both.
+            print(err, file=sys.stderr)
+            return 2
+        if fault:
+            print(fault, file=sys.stderr)
+            return 1
+        shown += count
+    print(f'{shown} pages shown for {fts_query(args.words, args.phrase)} in {time.time() - t0:.1f} s')
     return 0 if shown else 1
 
 
