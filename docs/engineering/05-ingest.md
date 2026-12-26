@@ -245,7 +245,8 @@ calls some conquests "Battle of …"; the label stays that of the source.
   is not counted: 57 in the two sieges of Ceuta of 1419, whose pages say that the source names more participants than the museum shows.
 - *The hard block reaches further than words, and never into history.* `wikidata-compact.ts` writes `$MUSEUM_WORK/wd/blocked.json`: the
   entities that the block drops, and those that a statement ties to one of them (member, allegiance, branch, party, employer, founder, leader),
-  each with its reason and its year. `leave_out` in `record-fixes.json` adds the ids of a reader. No record, list or row names them.
+  each with its reason and its year. No record, list or row names them, and no file of the repository marks an id as left out: whom a
+  reader leaves out goes to the ground work for its private list.
   A third part is the private list of the ground work (`lib/private-ids.ts`): people whose tie stands only in words, so that neither a
   pattern nor a statement finds them. The list is on the drive and in no repository. `blockedIds` reads it into memory; without it, or with a
   file of fewer than 400 ids, none of the tools that make a record or a list row of an entity runs (`wikidata.ts`, `islam-museum.ts`,
@@ -259,7 +260,7 @@ calls some conquests "Battle of …"; the label stays that of the source.
 - *Two names of Tlemcen.* "Kingdom of Tlemcen" (Q17030701) and "Abd al-Wadid (Zayyanid) kingdom of Tlemcen" (Q307697) both stand: the
   stored copy has no entity of either, so nothing in it says that the two are one.
   The rows went from the tracked lists of `index/must-not-miss/` too (its `summary.json` keeps the counts of the ground work), and the check
-  `safety` fails when one comes back: it knows the ids of `leave_out` everywhere, and with the work folder every id and name of the block.
+  `safety` fails when one comes back: on the Mac of the ingest, where the work folder and the private list are, it knows every id and name of the block.
 - *Open: the proclaimed republic* stands by its label only, until the story on Western Sahara has a cited clause on who proclaimed it and when.
 - *Open: `group/polisario-front`* is below the floor of a page and is a row until its account is written (it is in the first round of accounts).
 
