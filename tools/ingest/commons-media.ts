@@ -85,6 +85,7 @@ function main(): void {
   const notOfHome: string[] = [];
   const dropped: string[] = [];
   const cleared: string[] = [];
+  const unseen: string[] = [];
   for (const set of sets) {
     const dir = join(root, set);
     if (!existsSync(dir) && set !== HAND) throw new Error(`There is no Commons set "${set}" in the harvest`);
@@ -143,6 +144,7 @@ function main(): void {
         notOfHome.push(`${row} | because of: ${place.elsewhere}`);
         continue;
       }
+      if (!drop && !review.lineOf(id)) { bump('no line of the review'); unseen.push(row); continue; }
       if (drop) { bump('left out after a look'); dropped.push(`${row} | because: ${drop}`); continue; }
       for (const { flag, why } of words) {
         if (made.rec.flags?.includes(flag)) continue;
@@ -167,6 +169,7 @@ function main(): void {
     console.log(`commons: ${listed.length} pictures of ${named.join(', ')} listed in ${file}; no record written`);
     return;
   }
+  if (unseen.length) console.log(`commons: pictures without a line in schema/media-review/, no record:\n  ${unseen.join('\n  ')}`);
   // No set enters the museum with a picture that nobody looked at.
   const problems = lookedProblems(review.lookedSets(), candidates);
   // An entry that met no picture is a misspelt id, or the picture leaves by a rule and needs no entry.

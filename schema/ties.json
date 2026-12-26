@@ -18,6 +18,10 @@
       {
         "word": "Moroccan",
         "why": "The holder names no place and gives the culture alone. The tie says that it is the word of the holder."
+      },
+      {
+        "word": "Morrocan",
+        "why": "The same word as the Metropolitan Museum of Art spells it on three records."
       }
     ],
     "never": [
@@ -36,6 +40,16 @@
         "key": "met:441373",
         "label": "Girl in a Courtyard, Algiers (formerly Courtyard in Tangier)",
         "why": "The title of today places the courtyard in Algiers; Tangier is the title that the holder gave up."
+      },
+      {
+        "key": "met:141587",
+        "label": "Necklace",
+        "why": "The holder's culture is doubted in review; the object awaits a specialist (schema/gaps.json)."
+      },
+      {
+        "key": "met:141590",
+        "label": "Necklace",
+        "why": "The holder's culture is doubted in review; the object awaits a specialist (schema/gaps.json)."
       }
     ]
   }

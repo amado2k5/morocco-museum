@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { allRecords } from '../lib/jsonl.ts';
 import { manifestFor, type ManifestLine } from '../lib/manifest.ts';
 import { RAW } from '../lib/paths.ts';
+import { parseDateText } from '../lib/object-date.ts';
 import { loadJsonFolder } from '../lib/rawcache.ts';
 import { objectOut, objectTie, TieNames, type ObjectTie } from '../lib/ties.ts';
 import { nameHead, ObjectRun, plain, type ObjIn } from './lib.ts';
@@ -57,27 +58,57 @@ export function address(url: string | undefined): string | undefined {
   return url?.trim().replace(/ /g, '%20');
 }
 
-/** "Eugène Delacroix (Artist); Imprimerie Lemercier (Printer)": every maker with the part that they had. */
-export function makersOf(m: Pick<Met, 'constituents' | 'artistDisplayName' | 'artistRole'>): string | undefined {
+type Constituent = { name: string; role: string };
+
+/** The people and houses of a record, each with the role that the Met gives, in its order. */
+function constituentsOf(m: Pick<Met, 'constituents' | 'artistDisplayName' | 'artistRole'>): Constituent[] {
   const all = m.constituents?.length ? m.constituents : [{ name: m.artistDisplayName, role: m.artistRole }];
-  const list = all.filter((c) => c.name && !/^unknown$/i.test(c.name)).map((c) => `${c.name}${c.role ? ` (${c.role})` : ''}`);
-  return list.length ? [...new Set(list)].join('; ') : undefined;
+  const out: Constituent[] = [];
+  for (const c of all) {
+    const x = { name: plain(c.name), role: plain(c.role) };
+    if (x.name && !/^unknown$/i.test(x.name) && !out.some((o) => o.name === x.name && o.role === x.role)) out.push(x);
+  }
+  return out;
+}
+
+/** The roles of the Met for the one who made the thing. A record without a role names its artist. */
+const MAKER = new Set(['', 'artist', 'maker']);
+/** What the others did, in words. A role that is not here keeps the word of the Met: "A Friend (Dedicatee)". */
+const ROLE: Record<string, string> = {
+  publisher: 'published by', printer: 'printed by', engraver: 'engraved by', etcher: 'etched by', lithographer: 'lithographed by',
+  designer: 'designed by', author: 'written by', editor: 'edited by', translator: 'translated by', illustrator: 'illustrated by',
+  binder: 'bound by', decorator: 'decorated by', manufacturer: 'manufactured by', manufactory: 'manufactured by',
+};
+const isMaker = (role: string | undefined) => MAKER.has(plain(role).toLowerCase());
+
+/** The makers alone: "Eugène Delacroix (Artist)". A printer or a publisher is no maker and has a fact of its own (`othersOf`). */
+export function makersOf(m: Pick<Met, 'constituents' | 'artistDisplayName' | 'artistRole'>): string | undefined {
+  const list = constituentsOf(m).filter((c) => isMaker(c.role)).map((c) => `${c.name}${c.role ? ` (${c.role})` : ''}`);
+  return list.length ? list.join('; ') : undefined;
+}
+
+/** Everybody who is no maker, as a fact under the role that the Met gives: "publisher", "printer". */
+export function othersOf(m: Pick<Met, 'constituents' | 'artistDisplayName' | 'artistRole'>): { k: string; v: string }[] {
+  return constituentsOf(m).filter((c) => !isMaker(c.role)).map((c) => ({ k: c.role.toLowerCase(), v: c.name }));
 }
 
 /**
- * The makers inside a sentence. The Met writes the part of a maker before the name ("Issued by Allen & Ginter",
- * "After Eugène Delacroix", "Probably by A. Chauffy"); these words stay, and only a plain name gets "by".
+ * Everybody of the record inside a sentence, each with the part that they had. Where the Met writes the part before
+ * the name ("Issued by Allen & Ginter", "After Eugène Delacroix", "Probably by A. Chauffy") these words stay. Else the
+ * role decides: only a maker gets the bare "by".
  */
-export function makersClause(names: string[]): string {
-  const parts: string[] = [];
-  for (const name of [...new Set(names)].slice(0, 2)) {
+export function makersClause(list: { name: string; role?: string }[]): string {
+  const parts: { how: string; names: string[] }[] = [];
+  for (const { name, role = '' } of list) {
     const said = /^((?:Plates used from original issue|Issued|Probably|Possibly|Model and cast|Published|Printed|Designed|Probably designed|Design) by|After(?: a model by)?|Attributed to|Manner of|Possibly after a model by|Chez)\s+(.+)$/i.exec(name);
     const shop = /^Workshop of (.+)$/i.exec(name);
-    if (said) parts.push(`${said[1]!.toLowerCase()} ${said[2]}`);
-    else if (shop) parts.push(`by the workshop of ${shop[1]}`);
-    else parts.push(parts.at(-1)?.startsWith('by ') ? name : `by ${name}`);
+    const how = said ? `${/^plates/i.test(name) ? 'from ' : ''}${said[1]!.toLowerCase()}` : isMaker(role) ? 'by' : ROLE[role.toLowerCase()] ?? '';
+    const who = said ? said[2]! : shop ? `the workshop of ${shop[1]}` : how ? name : `${name} (${role})`;
+    const last = parts.at(-1);
+    if (last && last.how === how) last.names.push(who); else parts.push({ how, names: [who] });
   }
-  return parts.length ? ` ${/^plates/.test(parts[0]!) ? 'from ' : ''}${parts.join(' and ')}` : '';
+  const and = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l.join(''));
+  return parts.length ? ` ${and(parts.map((p) => `${p.how} ${and(p.names)}`.trim()))}` : '';
 }
 
 /**
@@ -102,46 +133,28 @@ export function isMinor(m: Pick<Met, 'objectName' | 'title'>): boolean {
   return /\b(?:fragments?|sherds?|beads?|strips?|buttons?|weights?)\b/i.test(`${m.objectName ?? ''} ${m.title ?? ''}`);
 }
 
-const ORDINAL = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth',
-  'thirteenth', 'fourteenth', 'fifteenth', 'sixteenth', 'seventeenth', 'eighteenth', 'nineteenth', 'twentieth'];
-
-/** The date of the source inside a sentence: "late 18th century" gives "of the late eighteenth century", "ca. 1800" gives "of about 1800". */
-export function dateClause(text: string | undefined): string {
-  const t = plain(text).replace(/^by (\d{4})$/, 'before or in $1');
-  if (!t) return '';
-  const doubt = /^(probably|possibly) /i.exec(t)?.[1]?.toLowerCase();
-  const bare = doubt ? t.slice(doubt.length + 1) : t;
-  const lead = doubt ? `${doubt} of` : 'of';
-  if (/century$/i.test(bare)) return `${lead} the ${bare.replace(/(\d+)(?:st|nd|rd|th)/g, (_, n) => ORDINAL[Number(n)] ?? `${n}th`).replace(/\s*[–-]\s*/g, ' to ')}`;
-  if (/^\d{4}s/.test(bare)) return `${lead} the ${bare}`;
-  const day = /^([A-Z][a-z]+) (\d{1,2}), (\d{4})$/.exec(bare);
-  if (day) return `${lead} ${day[2]} ${day[1]} ${day[3]}`;
-  if (/^(?:[A-Z][a-z]+ )?\d{4}(?:[–-]\d{2,4})?$/.test(bare)) return `${lead} ${bare}`;
-  const about = /^ca?\. ?(\d{4}(?:[–-]\d{2,4})?)$/.exec(bare);
-  return about ? `${lead} about ${about[1]}` : `(${bare})`;
-}
-
 const PICTURE = /^(?:print|photograph|painting|watercolou?r|carte-de-visite)$/i;
 
-/** One sentence from the fields: the thing, its material, its time, its maker, its place, and where it is kept. Nothing is copied from a text of the Met. */
-export function sentenceOf(m: Met, tie: Pick<ObjectTie, 'letter' | 'tie'>): string {
+/**
+ * One sentence from the fields: the thing, its material, who had a part in it, its place, and where it is kept. Nothing
+ * is copied from a text of the Met. The date is not in it: the page prints it at its head.
+ */
+export function sentenceOf(m: Met, tie: Pick<ObjectTie, 'where'>): string {
   const full = plain(m.objectName).replace(/\s*\([^)]*\)/g, '');
   const name = (/, and /.test(full) ? full : nameHead(full)) || 'object';
   const music = m.department === 'Musical Instruments';
   const medium = plain(m.medium).replace(/\s*\([^)]*\)/g, '').replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase());
   const one = /^[a-z]+$/i.test(medium) && !PICTURE.test(name) && !music;
   const what = one ? `${medium} ${name.toLowerCase()}` : `${name}${music ? ', a musical instrument' : ''}${medium && medium.length <= 80 && !/[.:]\s/.test(medium) ? ` (${medium})` : ''}`;
-  const makers = (m.constituents?.length ? m.constituents.map((c) => c.name) : [m.artistDisplayName]).filter((x): x is string => Boolean(x) && !/^unknown$/i.test(x!));
-  const by = makersClause(makers);
-  const when = dateClause(m.objectDate);
-  const where = tie.letter === 'a' ? `, ${tie.tie[0]!.toLowerCase()}${tie.tie.slice(1)}` : '';
-  return `${what[0]!.toUpperCase()}${what.slice(1)}${when ? ` ${when}` : ''}${by}${where}; in the Metropolitan Museum of Art, New York.`;
+  const by = makersClause(constituentsOf(m));
+  const where = tie.where ? `, ${tie.where}` : '';
+  return `${what[0]!.toUpperCase()}${what.slice(1)}${by}${where}; in the Metropolitan Museum of Art, New York.`;
 }
 
 /** The fields of a record under the names that the rules of the tie read. */
 export const tieFields = (m: Met) => ({
-  ...m, holder: 'The Metropolitan Museum of Art', placeType: m.geographyType, name: m.objectName,
-  makers: (m.constituents ?? []).map((c) => /Q\d+$/.exec(c.constituentWikidata_URL ?? '')?.[0]).filter((q): q is string => Boolean(q)),
+  ...m, holder: 'The Metropolitan Museum of Art', called: 'The Met', placeType: m.geographyType, name: m.objectName,
+  makers: (m.constituents ?? []).filter((c) => isMaker(c.role)).map((c) => /Q\d+$/.exec(c.constituentWikidata_URL ?? '')?.[0]).filter((q): q is string => Boolean(q)),
 });
 
 const dayOf = (l: ManifestLine | undefined): string | undefined => l?.timestamp_utc?.slice(0, 10);
@@ -157,9 +170,11 @@ export function mapMet(m: Met, tie: ObjectTie, image?: ManifestLine, record?: Ma
     descText: sentenceOf(m, tie), tie: tie.tie, ...(tie.edge ? { placed: [tie.edge] } : {}), at: dayOf(record),
     // The prophet rule reads the Met's subject terms as it reads a title; the title of a picture says what it shows.
     subjects: m.tags, ...(tie.letter === 'd' && m.title ? { captions: [m.title] } : {}),
-    dateText: m.objectDate, begin: m.objectBeginDate, end: m.objectEndDate,
+    // The begin and end years of the Met say more than its words ("early 19th century" is 1800 to 1825). An open bound
+    // ("by 1673") is only in the words: its numbers would make it an exact year.
+    dateText: m.objectDate, begin: m.objectBeginDate, end: m.objectEndDate, trustDates: parseDateText(m.objectDate)?.open ? 'text' : 'numbers',
     period: m.period, dynasty: m.dynasty, reign: m.reign, culture: m.culture,
-    dimensions: m.dimensions, accession: m.accessionNumber, creditLine: m.creditLine, maker: makersOf(m),
+    dimensions: m.dimensions, accession: m.accessionNumber, creditLine: m.creditLine, maker: makersOf(m), moreFacts: othersOf(m),
     spot: {
       type: /^\(none/.test(m.geographyType ?? '') ? undefined : m.geographyType, country: m.country, region: m.region, subregion: m.subregion,
       sites: [m.state, m.county, m.city].filter((x): x is string => Boolean(x)), locale: m.locale, locus: m.locus, excavation: m.excavation,

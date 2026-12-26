@@ -25,7 +25,8 @@ import { familyNamed, familyOfKey, familyOfPack } from './lib/pack-family.ts';
 import { readIndex, writeIndex, type PackInfo } from './lib/pack-index.ts';
 import { packNumber, planPacks, type FileEntry, type IndexLine } from './lib/pack-plan.ts';
 import { FORMAT } from './lib/format.ts';
-import { baseOfKey, publishedKeys } from './lib/published.ts';
+import { baseOfKey, packKeys } from './lib/published.ts';
+import { MediaReview } from '../ingest/lib/media-review.ts';
 import { TAR_END, tarHeader, tarPadding } from './lib/tar-write.ts';
 
 const MEDIA_OUT = join(WORK, 'media');
@@ -67,9 +68,10 @@ function onDisk(): string[] {
 function expected(): Set<string> {
   const licences = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;
   const keys = new Set<string>();
+  const review = MediaReview.load();
   for (const rec of allRecords(['media'])) {
     if (!rec.lic || !licences[rec.lic]?.copy) continue;
-    for (const k of publishedKeys(rec)) if (familyOfKey(k) === FAMILY) keys.add(k);
+    for (const k of packKeys(rec, review)) if (familyOfKey(k) === FAMILY) keys.add(k);
   }
   return keys;
 }

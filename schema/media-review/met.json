@@ -3,7 +3,7 @@
   "looked": [
     {
       "set": "met",
-      "pictures": 130,
+      "pictures": 128,
       "how": "every picture, on sheets of six made from the derivatives; the manuscripts, the tiles and the things with writing also alone at 1,500 pixels",
       "at": "2026-12-26"
     }
@@ -144,18 +144,8 @@
       "say": "ok"
     },
     {
-      "id": "media/met-141587",
-      "shows": "A silver necklace with a triangle and a tube set with red and yellow stones, and chains that end in small drops.",
-      "say": "ok"
-    },
-    {
       "id": "media/met-141589",
       "shows": "Two clip earrings, each with a carved red bead above a striped metal ball.",
-      "say": "ok"
-    },
-    {
-      "id": "media/met-141590",
-      "shows": "A silver necklace: a large lozenge with five red stones, and chains that end in leaf shapes.",
       "say": "ok"
     },
     {
@@ -232,27 +222,27 @@
     },
     {
       "id": "media/met-361747",
-      "shows": "A print of a hill beside the sea with the walls and towers of Tangier far off, another copy.",
+      "shows": "A print of a bare hill beside the sea: small figures stand on a path, the walls and a tower of Tangier lie far off, and the title hangs in a scroll in the sky.",
       "say": "ok"
     },
     {
       "id": "media/met-361748",
-      "shows": "A print of the walls of Tangier on their hill, with the harbour mole and ships, another copy.",
+      "shows": "A print of a rocky shore below the walls and towers of Tangier, with a long mole and ships in the bay.",
       "say": "ok"
     },
     {
       "id": "media/met-361749",
-      "shows": "A print of a round gate tower and town walls above the harbour, another copy.",
+      "shows": "A print of a round gate tower with plants on its top at the right, and town walls with a harbour below; two men stand on the road.",
       "say": "ok"
     },
     {
       "id": "media/met-361750",
-      "shows": "A print of long town walls between low hills and a bay, with two riders, another copy.",
+      "shows": "A print of long town walls between low hills and a bay, with two riders in front and a troop of soldiers at the left.",
       "say": "ok"
     },
     {
       "id": "media/met-361751",
-      "shows": "A print of the roofs of a town below a hill with a fort, another copy.",
+      "shows": "A print of the roofs of a town below a hill with a fort, with people and pack animals in the street.",
       "say": "ok"
     },
     {
@@ -262,12 +252,12 @@
     },
     {
       "id": "media/met-361773",
-      "shows": "A print of a round gate tower and town walls above the harbour, a third copy.",
+      "shows": "A print of a harbour with small boats below town walls, a round gate tower at the right and two men on the road.",
       "say": "ok"
     },
     {
       "id": "media/met-399798",
-      "shows": "A dark etching of three men in hooded cloaks who sit before a large broken door.",
+      "shows": "A dark etching: four people in hooded cloaks sit on the ground before a large broken door in a horseshoe arch, and a fifth sits bent on a ledge at the right.",
       "say": "ok"
     },
     {
@@ -278,21 +268,24 @@
     {
       "id": "media/met-408413",
       "shows": "A printed card: a bearded man in a white cloak, a yellow coat and red shoes, with a pistol; the name of the cigarette maker.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-408469",
-      "shows": "The same printed card of a man in a white cloak with a pistol, without the name of the maker.",
-      "say": "ok"
+      "shows": "A printed card with no words on it: a bearded man in a white cloak, a yellow coat and red shoes, with a pistol.",
+      "say": "hide",
+      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-420411",
-      "shows": "A printed card: a man in a red cap who smokes a long pipe.",
-      "say": "ok"
+      "shows": "A printed card with the word Morocco: a bearded man in a red cap and a yellow cloak, who smokes a long pipe.",
+      "say": "hide",
+      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-420529",
-      "shows": "A printed card: the head of a sultan in profile, in a white hood, drawn by the imagination of the maker; the name of the cigarette maker.",
+      "shows": "A printed card with the words Sultan of Morocco: the head of a bearded man in profile, in a white hood; the name of the cigarette maker.",
       "say": "ok"
     },
     {
@@ -530,7 +523,7 @@
     },
     {
       "id": "media/met-456946",
-      "shows": "A long wooden screen with stars of turned and carved wood, the second of two.",
+      "shows": "A long wooden panel of turned and carved wood, with stars and long hexagons in a net.",
       "say": "ok"
     },
     {
@@ -621,7 +614,8 @@
     {
       "id": "media/met-721990",
       "shows": "A printed card: the head and shoulders of a woman in a red head cloth with large earrings.",
-      "say": "ok"
+      "say": "hide",
+      "why": "a printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is"
     },
     {
       "id": "media/met-753824",

@@ -6,11 +6,11 @@ import { Importance, importanceByRule, importanceProblems } from '../tools/inges
 import { objectKind } from '../tools/ingest/lib/object-kind.ts';
 import { parseDateText, titleAgainstDate } from '../tools/ingest/lib/object-date.ts';
 import { ancientOrModern, datesOf, descFor, isGenericTitle, labelDate, labelFor, nameHead, plain, sharedEntities, spotText, tidyTitle } from '../tools/ingest/objects/lib.ts';
-import { address, dateClause, isMinor, isModernMet, isPlaceholder, kindWords, makersClause, makersOf, mapMet, sentenceOf, tieFields, type Met } from '../tools/ingest/objects/met.ts';
+import { address, isMinor, isModernMet, isPlaceholder, kindWords, makersClause, makersOf, mapMet, othersOf, sentenceOf, tieFields, type Met } from '../tools/ingest/objects/met.ts';
 import { SOURCES } from '../tools/ingest/objects/run.ts';
 import { slugsOf } from '../tools/ingest/lib/wd-slice.ts';
 
-const made = { letter: 'a' as const, tie: 'Made in Morocco' };
+const made = { letter: 'a' as const, tie: 'Made in Morocco', where: 'made in Morocco' };
 const shows = { letter: 'd' as const, tie: 'Shows Morocco, by its title' };
 const met = (m: Partial<Met>): Met => ({ objectID: 1, isPublicDomain: true, ...m });
 
@@ -35,26 +35,31 @@ test('the slug comes from the label, then from its date, and never holds the num
   assert.deepEqual(slugsOf('Tile, 14th century', ['14th century']), ['tile-14th-century']);
 });
 
-test('the sentence is built from the fields: material, thing, time, maker, place, holder', () => {
+test('the sentence is built from the fields: material, thing, makers, place, holder; the date stands at the head of the page and not here', () => {
   assert.equal(sentenceOf(met({ objectName: 'Scarf end', medium: 'Wool', objectDate: 'late 18th century' }), made),
-    'Wool scarf end of the late eighteenth century, made in Morocco; in the Metropolitan Museum of Art, New York.');
+    'Wool scarf end, made in Morocco; in the Metropolitan Museum of Art, New York.');
   assert.equal(sentenceOf(met({ objectName: 'Dagger (Jambiya) with sheath', medium: 'Steel, silver, horn (goat)', objectDate: '18th–19th century' }), made),
-    'Dagger with sheath (steel, silver, horn) of the eighteenth to nineteenth century, made in Morocco; in the Metropolitan Museum of Art, New York.');
-  assert.equal(sentenceOf(met({ objectName: 'Painting', medium: 'Oil on wood', objectDate: '1879–80', artistDisplayName: 'A Painter' }), shows),
-    'Painting (oil on wood) of 1879–80 by A Painter; in the Metropolitan Museum of Art, New York.');
-  assert.equal(sentenceOf(met({ objectName: 'Agwel', medium: 'Clay', department: 'Musical Instruments' }), { letter: 'a', tie: 'From Morocco' }),
-    'Agwel, a musical instrument (clay), from Morocco; in the Metropolitan Museum of Art, New York.');
-  // The culture alone names no place: the sentence does not say one.
-  assert.equal(sentenceOf(met({ objectName: 'Necklace', medium: 'Silver', culture: 'Moroccan' }), { letter: 'e', tie: 'The Metropolitan Museum of Art gives its culture as Moroccan' }),
-    'Silver necklace; in the Metropolitan Museum of Art, New York.');
+    'Dagger with sheath (steel, silver, horn), made in Morocco; in the Metropolitan Museum of Art, New York.');
+  assert.equal(sentenceOf(met({ objectName: 'Painting', medium: 'Oil on wood', objectDate: '1879–80', artistDisplayName: 'A Painter' }), {}),
+    'Painting (oil on wood) by A Painter; in the Metropolitan Museum of Art, New York.');
+  // The Met does not say what the place is to the thing: the tie line says it in the words of the Met, and the sentence is silent.
+  assert.equal(sentenceOf(met({ objectName: 'Agwel', medium: 'Clay', department: 'Musical Instruments' }), {}),
+    'Agwel, a musical instrument (clay); in the Metropolitan Museum of Art, New York.');
   assert.equal(sentenceOf(met({ objectName: 'Saddle, bridle, bit, and trappings', medium: 'Warp: wool. Weft: silk.' }), made),
     'Saddle, bridle, bit, and trappings, made in Morocco; in the Metropolitan Museum of Art, New York.');
 });
 
-test('the date inside a sentence keeps every doubt of the source', () => {
-  for (const [from, to] of [['19th century', 'of the nineteenth century'], ['14th–early 15th century', 'of the fourteenth to early fifteenth century'],
-    ['probably 15th century', 'probably of the fifteenth century'], ['ca. 1800', 'of about 1800'], ['ca. 1855–56', 'of about 1855–56'], ['1850s–80s', 'of the 1850s–80s'],
-    ['January 1842', 'of January 1842'], ['March 16, 1860', 'of 16 March 1860'], ['1887', 'of 1887'], ['Marinid', '(Marinid)'], ['', '']] as const) assert.equal(dateClause(from), to);
+test('the begin and end years of the Met decide, and its words are the printed date', () => {
+  const of = (objectDate: string, objectBeginDate: number, objectEndDate: number) => datesOf(mapMet(met({ objectDate, objectBeginDate, objectEndDate }), made));
+  const early = of('early 19th century', 1800, 1825);
+  assert.deepEqual(early.span, { start: { y: 1800, p: 'circa' }, end: { y: 1825, p: 'circa' } });
+  assert.equal(early.fact, 'early 19th century');
+  assert.deepEqual(of('1850s–80s', 1850, 1889).span, { start: { y: 1850, p: 'decade' }, end: { y: 1889, p: 'decade' } });
+  assert.deepEqual(of('late 19th century', 1850, 1900).span, { start: { y: 1850, p: 'circa' }, end: { y: 1900, p: 'circa' } });
+  // A whole century is the century that the words name, by either way of counting.
+  for (const [b, e] of [[1800, 1899], [1801, 1900]] as const) assert.deepEqual(of('19th century', b, e).span, { start: { y: 1801, p: 'century' }, end: { y: 1900, p: 'century' } });
+  // An open bound is only in the words.
+  assert.deepEqual(of('by 1673', 1673, 1673).span, { end: { y: 1673, p: 'circa', note: 'or earlier' } });
 });
 
 test('desc of the shared part: one sentence from the fields, with no word said twice', () => {
@@ -90,11 +95,14 @@ test('the Met: a picture needs its line in the manifest and the mark of the publ
   assert.deepEqual(mapMet({ ...m, isPublicDomain: undefined }, made, line).images, []);
 });
 
-test('the Met: every maker of the record with the part that they had, and their Wikidata ids for the tie', () => {
-  const two = [{ role: 'Artist', name: 'A Painter', constituentWikidata_URL: 'https://www.wikidata.org/wiki/Q1' }, { role: 'Printer', name: 'A Press', constituentWikidata_URL: '' }];
-  assert.equal(makersOf(met({ constituents: two, artistDisplayName: 'A Painter' })), 'A Painter (Artist); A Press (Printer)');
-  assert.equal(makersOf(met({ artistDisplayName: 'A Scribe', artistRole: 'Calligrapher' })), 'A Scribe (Calligrapher)');
+test('the Met: a printer and a publisher are no makers; each is a fact under its own role', () => {
+  const two = [{ role: 'Artist', name: 'A Painter', constituentWikidata_URL: 'https://www.wikidata.org/wiki/Q1' }, { role: 'Printer', name: 'A Press', constituentWikidata_URL: 'https://www.wikidata.org/wiki/Q2' }];
+  assert.equal(makersOf(met({ constituents: two, artistDisplayName: 'A Painter' })), 'A Painter (Artist)');
+  assert.deepEqual(othersOf(met({ constituents: two })), [{ k: 'printer', v: 'A Press' }]);
+  assert.equal(makersOf(met({ artistDisplayName: 'A House', artistRole: 'Publisher' })), undefined);
+  assert.deepEqual(othersOf(met({ artistDisplayName: 'A Scribe', artistRole: 'Calligrapher' })), [{ k: 'calligrapher', v: 'A Scribe' }]);
   assert.equal(makersOf(met({ constituents: [{ role: 'Artist', name: 'Unknown' }] })), undefined);
+  // Only a maker can tie a thing to the country by the rule "Made by".
   assert.deepEqual(tieFields(met({ constituents: two })).makers, ['Q1']);
 });
 
@@ -162,13 +170,19 @@ test('run.ts knows the tools that there are', () => {
   assert.deepEqual(SOURCES, ['met']);
 });
 
-test('the makers in the sentence: the words of the Met for the part of a maker stay, a plain name gets "by"', () => {
-  assert.equal(makersClause([]), '');
-  assert.equal(makersClause(['A Painter']), ' by A Painter');
-  assert.equal(makersClause(['A Painter', 'A Printer']), ' by A Painter and A Printer');
-  assert.equal(makersClause(['Probably by A. Chauffy']), ' probably by A. Chauffy');
-  assert.equal(makersClause(['Issued by Allen & Ginter']), ' issued by Allen & Ginter');
-  assert.equal(makersClause(['After Eugène Delacroix', 'A Printer']), ' after Eugène Delacroix and by A Printer');
-  assert.equal(makersClause(['Workshop of A Weaver']), ' by the workshop of A Weaver');
-  assert.equal(makersClause(['Plates used from original issue by A', 'Issued by B']), ' from plates used from original issue by A and issued by B');
+test('everybody in the sentence has the role that the Met gives; only a maker gets the bare "by"', () => {
+  const c = (...l: [string, string?][]) => makersClause(l.map(([name, role]) => ({ name, role })));
+  assert.equal(c(), '');
+  assert.equal(c(['A Painter']), ' by A Painter');
+  assert.equal(c(['A Painter', 'Artist'], ['A Press', 'Printer'], ['A House', 'Publisher']), ' by A Painter, printed by A Press and published by A House');
+  assert.equal(c(['A House', 'Publisher']), ' published by A House');
+  assert.equal(c(['A', 'Artist'], ['B', 'Artist'], ['C', 'Artist']), ' by A, B and C');
+  // The words that the Met writes before a name come first.
+  assert.equal(c(['Probably by A. Chauffy', 'Artist']), ' probably by A. Chauffy');
+  assert.equal(c(['Issued by Allen & Ginter', 'Publisher']), ' issued by Allen & Ginter');
+  assert.equal(c(['After Eugène Delacroix', 'Artist'], ['A Cutter', 'Engraver']), ' after Eugène Delacroix and engraved by A Cutter');
+  assert.equal(c(['Workshop of A Weaver', 'Maker']), ' by the workshop of A Weaver');
+  assert.equal(c(['Plates used from original issue by A', 'Publisher'], ['Issued by B', 'Publisher']), ' from plates used from original issue by A and issued by B');
+  // A role that the table does not know keeps the word of the Met.
+  assert.equal(c(['A Friend', 'Dedicatee']), ' A Friend (Dedicatee)');
 });

@@ -32,6 +32,13 @@ test('a subject that is left out has a reason and no record, and no subject has 
   assert.match(gapProblems(list([['1', 'No id', 'topic/a-coin-of-the-country']]), keys()).join(), /a row has a Wikidata id and a name/);
 });
 
+test('an object without a Wikidata id stands in the list by the number of its holder, and fails when it comes back', () => {
+  const row: [string, string, string] = ['met:1', 'Necklace', 'A reason that is long enough'];
+  assert.deepEqual(gapProblems(list([], [row]), keys()), []);
+  assert.match(gapProblems(list([], [row]), { ...keys(), byNumber: new Map([['met:1', 'object/necklace']]) }).join(), /is its record/);
+  assert.match(gapProblems(list([['met:1', 'Necklace', 'topic/a-coin-of-the-country']]), keys()).join(), /a row has a Wikidata id/);
+});
+
 test('the ingest names a well-known subject of the country that has no class and no reason', () => {
   const home = country().wikidata;
   const e = (q: string, nsl: number, p17: string) => ({ q, en: q, nsl, sl: {}, c: { P17: [p17] } }) as unknown as WdEntity;
@@ -50,7 +57,7 @@ test('the list of the museum is well formed', () => {
   const f = gapsFile();
   assert.ok(f.about.length > 40);
   for (const r of f.subjects) assert.ok(/^Q\d+$/.test(r[0]!) && r[1]!.trim() && /^[a-z]+\/[a-z0-9-]+$/.test(r[2]!), r.join(' | '));
-  for (const r of f.left) assert.ok(/^Q\d+$/.test(r[0]!) && r[1]!.trim() && (r[2] ?? '').trim().length >= 12, r.join(' | '));
+  for (const r of f.left) assert.ok(/^(?:Q\d+|[a-z]+:\d+)$/.test(r[0]!) && r[1]!.trim() && (r[2] ?? '').trim().length >= 12, r.join(' | '));
   const qs = [...f.subjects, ...f.left].map((r) => r[0]);
   assert.equal(new Set(qs).size, qs.length);
 });

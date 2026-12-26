@@ -110,7 +110,9 @@ export function yearsOf(r: Item): number[] {
 /** The centuries of the century pages that list this record. */
 export function centuriesOf(r: Item): number[] {
   const { start: s, end: e } = r;
-  const cs = knowsCentury(s) ? centuryOf(s.y) : undefined;
+  // A span of making from 1800 to 1825 is one of the 19th century: many sources count a century from its year 00.
+  const from00 = SPAN_CLASSES.has(r.cls) && s && e && s.y > 0 && s.y % 100 === 0 && e.y > s.y;
+  const cs = knowsCentury(s) ? centuryOf(from00 ? s.y + 1 : s.y) : undefined;
   const ce = knowsCentury(e) ? centuryOf(e.y) : undefined;
   if (SPAN_CLASSES.has(r.cls)) {
     if (s && e) {

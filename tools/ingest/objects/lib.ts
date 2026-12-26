@@ -107,7 +107,7 @@ export type ObjIn = {
   /** The line that ties the thing to the country of the museum (`objectTie` in lib/ties.ts). */
   tie?: string;
   /** Edges to places that the tie found, with the doubt of the source. */
-  placed?: { p: 'made_in' | 'found_at' | 'depicts'; id: string; cert?: string }[];
+  placed?: { p: 'made_in' | 'found_at' | 'related_to' | 'depicts'; id: string; cert?: string }[];
   /** The day of the harvest of the record, when the tool knows it; else that of the source. */
   at?: string;
   /** The dates, when the tool has read them itself. Then the text and the numbers are not read. */
@@ -349,7 +349,7 @@ function namesOfTwin(label: string, owner: Owner | undefined, before: Rec | unde
 type Stats = {
   read: number; written: number; skipped: Record<string, number>; kinds: Record<string, number>;
   flags: Record<string, number>; imp: Record<string, number>; labelsBuilt: number;
-  pictures: { objectsWithPicture: number; mediaRecords: number; notUsable: number; licenceNoCopy: number; flaggedNotShown: number; veiled: number };
+  pictures: { objectsWithPicture: number; mediaRecords: number; notUsable: number; licenceNoCopy: number; notReviewed: number; flaggedNotShown: number; veiled: number };
   /** What the picture review list changed: records left out, and flags given to or taken from a picture or an object. */
   review: { objectsDropped: number; picturesDropped: number; flagged: Record<string, number>; cleared: Record<string, number> };
   /**
@@ -419,11 +419,13 @@ export class ObjectRun {
   private refusedDates = new Map<string, number>();
   private periodConflicts = new Map<string, number>();
   private unlinkedReigns = new Map<string, number>();
+  /** Pictures that no person has looked at. */
+  private unseen: string[] = [];
   private duplicates: { mine: string; wikidata: string; duplicate: string }[] = [];
   private flagSamples: Record<string, string[]> = {};
   readonly stats: Stats = {
     read: 0, written: 0, skipped: {}, kinds: {}, flags: {}, imp: {}, labelsBuilt: 0,
-    pictures: { objectsWithPicture: 0, mediaRecords: 0, notUsable: 0, licenceNoCopy: 0, flaggedNotShown: 0, veiled: 0 },
+    pictures: { objectsWithPicture: 0, mediaRecords: 0, notUsable: 0, licenceNoCopy: 0, notReviewed: 0, flaggedNotShown: 0, veiled: 0 },
     review: { objectsDropped: 0, picturesDropped: 0, flagged: {}, cleared: {} },
     wikidata: { given: 0, sameNumber: 0, duplicatesOfWikidataTool: 0, besideMonument: 0, heldByOtherRecord: 0, aliases: 0 },
     findspot: { stated: 0, linked: 0 },
@@ -551,13 +553,17 @@ export class ObjectRun {
     // The pictures that could be shown: usable, with a licence that allows copying, and not left out by the list.
     type Usable = { im: ImageIn; mid: string; p: Probe & { ow: number; oh: number }; cls: string; exact?: { name: string; url?: string } };
     const usable: Usable[] = [];
+    let heldBack: string | undefined;
     for (const im of o.images ?? []) {
       const mid = `media/${im.base.replace('/', '-')}`;
-      if (this.review.dropped(mid) !== undefined) { stats.review.picturesDropped++; continue; }
+      const hold = this.review.dropped(mid);
+      if (hold !== undefined) { stats.review.picturesDropped++; heldBack ??= hold; continue; }
       const p = this.probe.get(im.base);
       if (!p || p.err || !p.ow || !p.oh || Math.max(p.ow, p.oh) < MIN_SIDE || this.failed.has(im.base)) { stats.pictures.notUsable++; continue; }
       const lic = normaliseLicence(im.licence);
       if (!lic.copy) { stats.pictures.licenceNoCopy++; continue; }
+      // Nobody has looked at it: no record, so nothing can make, pack or show it. The run names it.
+      if (!this.review.lineOf(mid)) { stats.pictures.notReviewed++; this.unseen.push(mid); continue; }
       // CC BY and CC BY-SA have several versions, and each has its own text. The caption names the exact one, with
       // the address of that version. A picture whose source does not say which version is not copied.
       const versioned = lic.cls === 'cc-by' || lic.cls === 'cc-by-sa';
@@ -760,7 +766,9 @@ export class ObjectRun {
     stats.kinds[kind] = (stats.kinds[kind] ?? 0) + 1;
     if (kind === 'artefact') stats.noKind++;
     // The words of the source are kept.
-    const x = { ...(o.x ?? {}), ...(o.spot && spotWords ? { findspot: { ...o.spot, text: spotWords } } : {}) };
+    // Who gave the title, and why the page has no picture, for the lines on the page.
+    const titled = !tidyTitle(o.title) ? 'named' : tidyTitle(o.title) === label ? 'holder' : 'dated';
+    const x = { ...(o.x ?? {}), titled, ...(heldBack && !img.length ? { held_back: heldBack } : {}), ...(o.spot && spotWords ? { findspot: { ...o.spot, text: spotWords } } : {}) };
     const desc = descFor(told, kindLabel);
     this.shardOf.set(id, o.shard ?? def.key);
     this.objects.push({
@@ -816,6 +824,7 @@ export class ObjectRun {
       `(not usable ${stats.pictures.notUsable}, licence does not allow a copy ${stats.pictures.licenceNoCopy}), ` +
       `mints linked ${stats.mint.linked} of ${stats.mint.stated}, edges to states ${stats.state.edges}, to rulers ${stats.reign.edges}, ` +
       `of no kind ${stats.noKind}, edges to places ${stats.findspot.linked}, flags ${JSON.stringify(stats.flags)}, review list ${JSON.stringify(stats.review)}`);
+    if (this.unseen.length) console.log(`${def.key}: ${this.unseen.length} pictures have no line in schema/media-review/ and get no record: ${this.unseen.slice(0, 20).join(', ')}${this.unseen.length > 20 ? ' …' : ''}`);
     for (const [why, n] of Object.entries(stats.skipped).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))) {
       console.log(`  ${n.toLocaleString('en-US').padStart(7)}  left out: ${why}`);
     }
