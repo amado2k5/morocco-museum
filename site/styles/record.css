@@ -13,6 +13,27 @@
 .plate-ar { font-size: 1.15em; }
 .plate-tf { font-size: 1.05em; }
 .plate-name > [lang] { font-size: 1em; }
+/* The Arabic title of a book is a sentence, not a name: it stands in the size of the text, and keeps the room of the lines
+   that it needs with a wide font of the device (site/lib/plate.ts). The class counts the lines of a phone; a wider page
+   needs fewer. */
+.plate-ar.title { display: block; font-size: 1rem; line-height: 1.6; min-block-size: calc(var(--lines) * 1.6em); }
+.lines-2 { --lines: 2; }
+.lines-3 { --lines: 3; }
+.lines-4 { --lines: 4; }
+.lines-5 { --lines: 5; }
+.lines-6 { --lines: 6; }
+.lines-7 { --lines: 7; }
+.lines-8 { --lines: 8; }
+@media (min-width: 600px) {
+  .lines-2 { --lines: 1; }
+  .lines-3, .lines-4 { --lines: 2; }
+  .lines-5, .lines-6 { --lines: 3; }
+  .lines-7, .lines-8 { --lines: 4; }
+}
+@media (min-width: 1024px) {
+  .lines-3 { --lines: 1; }
+  .lines-5, .lines-6, .lines-7, .lines-8 { --lines: 2; }
+}
 /* On a phone each name stands on a line of its own and its Latin form below it: whether the two fit side by side depends on
    the font of the device. A name of many signs (site/lib/plate.ts) keeps room for two lines (decision D74), and a
    quarter of an em more: a hyphen comes from another font than the letters, and a line of two fonts is a little higher. */

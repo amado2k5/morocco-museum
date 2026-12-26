@@ -60,3 +60,10 @@ test('the Turn of a chapter of history with `sites` alone speaks of its places, 
   assert.match(String(turnSection(store, deep, new Notes(), { ...turn, chapter: deep.id })), /Lands with known traces/);
   assert.equal(turnTitle(c, undefined), 'Who held which land');
 });
+
+test('a chapter without a site keeps its heading and says nothing of what the museum does not have', () => {
+  const none = pageOf({ ...store, inChapter: new Map() } as Store);
+  assert.equal(none.match(/<h3 id="h-deep-\d">/g)?.length, deepChapters(store).length);
+  assert.doesNotMatch(none, /has no site|<h4>/);
+  assert.doesNotMatch(pageOf(store), /has no site/);
+});

@@ -100,7 +100,7 @@ export function scriptsPage(store: Store, out: Pick<Out, 'page'>): number {
   const ex = scriptExamples(store);
   const part = (id: 'ar' | 'tf' | 'he') => h`<section aria-labelledby="h-${id}"><h2 id="h-${id}">${t(`scripts.${id}`)}</h2><p>${t(`scripts.${id}.how`)}</p>${ex[id].length
     ? h`<div class="table-wrap"><table class="scripts"><thead><tr><th scope="col">${t('scripts.col.name')}</th><th scope="col">${t('scripts.col.latin')}</th><th scope="col">${t('scripts.col.record')}</th></tr></thead><tbody>${ex[id].map((e) =>
-      h`<tr><td>${e.form}</td><td>${e.latin ?? ''}</td><td>${link(e.r)}</td></tr>`)}</tbody></table></div>` : h`<p>${t('scripts.none')}</p>`}</section>`;
+      h`<tr><td>${e.form}</td><td>${e.latin ?? ''}</td><td>${link(e.r)}</td></tr>`)}</tbody></table></div>` : ''}</section>`;
   const body = h`<div class="list-page">${crumbs([['/library/', t('nav.library')]])}
 <header class="list-head"><h1>${t('scripts.title')}</h1><p class="lede">${t('scripts.lede')}</p></header>
 ${part('ar')}

@@ -69,10 +69,18 @@ export function wordSection(rec: R, notes: Notes): Raw | '' {
 export function linkedParts(store: Store, examples: R[]): Raw {
   const own = new Set(examples.map((r) => r.id));
   const linked = new Set<R>();
-  for (const r of examples) for (const e of [...(r.rel ?? []), ...r.inb]) { const x = store.byId.get(e[1]); if (x && !own.has(x.id)) linked.add(x); }
+  // The doubt of the source stands on the card, unless another statement joins the two without a doubt, as on a record page.
+  const cert = new Map<string, string>();
+  for (const r of examples) for (const e of [...(r.rel ?? []), ...r.inb]) {
+    const x = store.byId.get(e[1]);
+    if (!x || own.has(x.id)) continue;
+    const doubt = e[2]?.cert;
+    if (typeof doubt !== 'string') cert.delete(x.id); else if (!linked.has(x)) cert.set(x.id, doubt);
+    linked.add(x);
+  }
   return h`${([['person', 'door.people', 'h-people'], ['object', 'door.objects', 'h-objects'], ['work', 'door.works', 'h-works']] as const).map(([cls, name, id]) => {
     const items = [...linked].filter((x) => x.cls === cls).sort(byImportance);
-    return items.length ? h`<section class="group" aria-labelledby="${id}">${countHead(2, t(name), items.length, id)}${cards(store, items, { desc: false, pic: cls === 'object' })}</section>` : '';
+    return items.length ? h`<section class="group" aria-labelledby="${id}">${countHead(2, t(name), items.length, id)}${cards(store, items, { desc: false, pic: cls === 'object', cert })}</section>` : '';
   })}`;
 }
 

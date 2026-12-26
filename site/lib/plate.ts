@@ -13,6 +13,21 @@ export const signs = (name: string): number => [...name.replace(/\p{M}/gu, '')].
  */
 export const LONGEST_LINE = { ar: 20, tf: 16 } as const;
 
+/**
+ * An Arabic form of more signs than this is the title of a book: it is set in the size of the text, and it keeps the room of
+ * the lines that it needs with a font of the device that is 125% as wide. Measured on 26 December 2026 with the 178
+ * titles of sources of that length in Chromium: the longest one, of 255 signs, takes 6 lines at 390 pixels with the web font, 7
+ * with the wide font, and 8 with it at 360 pixels.
+ */
+export const LONGEST_NAME = 40;
+const TITLE_LINE = 36, MOST_LINES = 8;
+/** The class that a form needs for its length: "" for one line, "long" for two, "title lines-N" for a title. */
+export function lengthClass(script: 'ar' | 'tf', name: string): string {
+  const n = signs(name);
+  if (script === 'ar' && n > LONGEST_NAME) return `title lines-${Math.min(MOST_LINES, Math.ceil(n / TITLE_LINE))}`;
+  return n > LONGEST_LINE[script] ? 'long' : '';
+}
+
 /** The Arabic and the Tifinagh form of the plate. A form that no source gives is absent. */
 export function plateNames(r: Pick<R, 'names'>): { ar?: Name; tf?: Name } {
   const names = (r.names ?? []).filter((n) => n.type !== 'variant' && n.type !== 'old' && n.type !== 'ancient');
@@ -21,7 +36,11 @@ export function plateNames(r: Pick<R, 'names'>): { ar?: Name; tf?: Name } {
   return { ...(ar ? { ar } : {}), ...(tf ? { tf } : {}) };
 }
 
-/** The pages of the places with the longest English label, the longest Arabic name and the longest Tifinagh name: three pages, for the browser check. */
+/**
+ * The pages whose plate the browser check measures: the places with the longest English label, the longest Arabic name and the
+ * longest Tifinagh name; and of the sources the three with the longest Arabic title and the one with the shortest that is
+ * still set as a title.
+ */
 export function longestPlates(store: Store): string[] {
   const places = (store.byClass.get('place') ?? []).filter((r) => !r.below);
   const out: string[] = [];
@@ -29,5 +48,8 @@ export function longestPlates(store: Store): string[] {
     const best = places.filter((r) => name(r) && !out.includes(r.url)).sort((a, b) => signs(name(b)) - signs(name(a)) || (a.id < b.id ? -1 : 1))[0];
     if (best) out.push(best.url);
   }
+  const arabic = (r: R) => signs(plateNames(r).ar?.t ?? '');
+  const titles = (store.byClass.get('source') ?? []).filter((r) => !r.below && arabic(r) > LONGEST_NAME).sort((a, b) => arabic(b) - arabic(a) || (a.id < b.id ? -1 : 1));
+  for (const r of [...titles.slice(0, 3), ...titles.slice(3).slice(-1)]) out.push(r.url);
   return out;
 }

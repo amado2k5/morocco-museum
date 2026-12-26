@@ -37,10 +37,11 @@ export function latinTag(lang: string): string {
   return /^(zgh|ber|shi|rif|tzm|kab|tmh|taq)$/.test(base) ? 'ber-Latn' : `${base}-Latn`;
 }
 
+/** The name of a language, for its code. A code without a string stops the build: no page prints a code as a name. */
 export function langName(lang: string): string {
-  const base = langBase(lang);
-  const key = `rec.lang.${base}`;
-  return hasString(key) ? t(key) : lang;
+  const key = `rec.lang.${langBase(lang)}`;
+  if (!hasString(key)) throw new Error(`the language code "${lang}" has no string ${key} in site/strings/en.json`);
+  return t(key);
 }
 
 /** The kind of a record in words: "pyramid", "city", "person". */

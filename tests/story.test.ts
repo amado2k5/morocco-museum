@@ -155,3 +155,13 @@ const STORY_FILES = existsSync(STORY_DIR) ? readdirSync(STORY_DIR).filter((f) =>
 test('every story of the museum can be read by the build', { skip: STORY_FILES.length === 0 && 'the museum has no stories yet' }, () => {
   assert.equal(loadStories().length, STORY_FILES.length);
 });
+
+test('a question at a stop of a walk stays the question when a citation follows it', () => {
+  const file = join('content/en/story', 'trial-walk.md');
+  const text = readFileSync(resolve(import.meta.dirname, 'fixtures/story/trial-walk.txt'), 'utf8');
+  for (const [end, plain] of [['?{cite:a p. 5}', false], ['?”{cite:a}{cite:b p. 7}', false], ['? {cite:a}', false], ['.{cite:a?}', true]] as const) {
+    const part = parseStory(text.replace('What do you see first?', `What do you see first${end}`), file, 'trial-walk').parts[1]!;
+    assert.equal(part.ask, plain ? undefined : `What do you see first${end}`, end);
+    assert.equal(part.text.includes('see first'), plain, end);
+  }
+});

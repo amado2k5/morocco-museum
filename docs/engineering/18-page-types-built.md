@@ -1,7 +1,8 @@
 # The page types: what is built
 
 Each row is a part of a page, the file that makes it, and a real page that shows it today. "Fixture" means that the museum has
-no record of that kind yet: the part is built and tested on an invented example, and appears by itself with the first record.
+no record of that kind yet: the part is built and tested on an invented example, and appears by itself with the first record. The browser check looks at a road, a net of roads, a walk with its show, the show of a door and a
+place in Western Sahara, which `tools/check/trial-pages.ts` makes in memory.
 The reasons are in `decisions.md`, D74.
 
 ## Halls and lists
@@ -21,7 +22,8 @@ The reasons are in `decisions.md`, D74.
 | Neighbours, and "Here" by kind | `site/lib/neighbours.ts`, `site/templates/place-parts.ts` | `/place/fez/` |
 | Villages and douars of a commune | `place-parts.ts`, `derived/villages/` | `/place/ternata/` |
 | "What to see": the list and the map, also alone on paper | `place-parts.ts`, `locator.ts` | `/place/fez-prefecture/#see`, `/land/fez-meknes-sais/#see` |
-| Protected sites of a province; the roads of al-Thurayya; elections; the mark of an epicentre | `place-parts.ts`, `axes.ts`, `site/lib/derived.ts`, `site/lib/locator.ts` | fixture |
+| Protected sites of a province; the roads of al-Thurayya; the mark of an epicentre | `place-parts.ts`, `site/lib/derived.ts`, `site/lib/locator.ts` | fixture |
+| Elections and referendums. `derived/elections.json` is written by hand in phase B, from a page that was read: `about` says so in the file, and each row has `date`, `vote`, `source` (an id), `loc` (the place in it) and `says` (the source's own words). The check `sources` refuses a row without them | `axes.ts` (`electionsSection`), `site/lib/derived.ts` | fixture |
 | How to cite a chapter | `site/templates/axes.ts` | `/period/marinids/` |
 | Deep time on one scale | `site/templates/deep.ts` | `/time/deep/` |
 | The Turn of a chapter without one leading power | `axes.ts`, `site/lib/turns.ts` | fixture |

@@ -72,8 +72,7 @@ export function deepPage(store: Store, out: Out): number {
   const list = chapters.map((c, i) => {
     const { dated, undated } = deepSites(store, c);
     return h`<section aria-labelledby="h-deep-${i + 1}"><h3 id="h-deep-${i + 1}"><a href="/${c.id}/">${c.label}</a></h3><p class="when">${cap(chapterYears(c))}</p><p>${c.long}</p>${
-      dated.length ? h`<h4>${t('deep.dated')}</h4><ul class="plain">${dated.map(site)}</ul>` : ''}${undated.length ? h`<h4>${t('deep.undated')}</h4><ul class="plain">${undated.map(site)}</ul>` : ''}${
-      dated.length || undated.length ? '' : h`<p class="tally-note">${t('deep.none')}</p>`}</section>`;
+      dated.length ? h`<h4>${t('deep.dated')}</h4><ul class="plain">${dated.map(site)}</ul>` : ''}${undated.length ? h`<h4>${t('deep.undated')}</h4><ul class="plain">${undated.map(site)}</ul>` : ''}</section>`;
   });
   const body = h`<div class="deep-page">${crumbs([['/time/', t('nav.time')]])}<header class="list-head"><h1>${t('turns.deep')}</h1><p class="lede">${t('deep.lede')}</p></header>
 <div class="deep-cols">${deepDrawing(store)}<section aria-labelledby="h-list"><h2 id="h-list">${t('deep.list')}</h2>${list}</section></div>

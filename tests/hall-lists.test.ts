@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { load, type R, type Store } from '../site/lib/store.ts';
 import { rulersByState, rulersOfState, scriptExamples, scriptsPage, sourceGroups, families, faiths } from '../site/templates/hall-lists.ts';
+import { langName } from '../site/templates/parts.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
 const store = load();
@@ -46,12 +47,23 @@ test('the sources by language and by century of print: a web page has no century
   assert.ok(centuries.every(([, l]) => l.every((r) => r.start && r.kind !== 'web-page' && r.kind !== 'dataset')));
 });
 
-test('"Three scripts" shows names of the records, each in its script with its Latin form, and says when there is none', () => {
+test('"Three scripts" shows names of the records, each in its script with its Latin form, and says nothing of a script without one', () => {
   let html = '';
   scriptsPage(store, { page: (_url: string, body: string) => { html = body; } });
   const ex = scriptExamples(store);
   assert.ok(ex.ar.length && ex.tf.length);
   assert.match(html, /<bdi lang="ar" dir="rtl">[\s\S]*<bdi lang="zgh" dir="ltr">/);
   for (const e of [...ex.ar, ...ex.tf]) assert.ok(html.includes(`<a href="${e.r.url}">`));
-  assert.equal(html.includes('No record of the museum has a name in this script yet.'), ex.he.length === 0);
+  assert.equal(html.match(/<table class="scripts">/g)!.length, Object.values(ex).filter((l) => l.length).length);
+  assert.doesNotMatch(html, /in this script yet/);
+});
+
+test('every language code of a record has a name, and a code without one stops the build', () => {
+  for (const r of store.byId.values()) {
+    for (const n of r.names ?? []) assert.notEqual(langName(n.lang), n.lang, r.id);
+    for (const f of r.facts ?? []) if (f.k === 'language') for (const c of String(f.v).split(/,\s*/)) if (/^[a-z]{2,3}(?:-|$)/.test(c)) assert.notEqual(langName(c), c, r.id);
+  }
+  assert.equal(langName('ur'), 'Urdu');
+  assert.equal(langName('ar-Latn'), 'Arabic');
+  assert.throws(() => langName('qqq'), /the language code "qqq" has no string rec\.lang\.qqq/);
 });

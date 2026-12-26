@@ -96,3 +96,24 @@ test('a walk shows at each stop the picture of its place, the text and the quest
   }
   assert.equal(slides(show), slideCount(s, story));
 });
+
+test('a stop whose record has a doubtful position has no point: no distance, no mark, no line to it', () => {
+  const fez = { ...at('place/fez'), flags: ['doubtful-position'] } as R;
+  const s = { ...store, byId: new Map([...store.byId, ['place/fez', fez]]) } as Store;
+  const stops = [{ id: 'place/meknes' }, { id: 'place/fez' }, { id: 'place/sale' }];
+  const html = String(roadSection(s, road({ stops }), new Notes()));
+  assert.doesNotMatch(html, /class="leg"|<polyline/);
+  assert.match(html, /stops that have a position/);
+  assert.equal(String(roadSection(store, road({ stops }), new Notes())).match(/class="leg"/g)?.length, 2);
+  // A position that the road itself gives counts.
+  assert.equal(String(roadSection(s, road({ stops: [stops[0]!, { ...stops[1]!, geo: [34, -5] }, stops[2]!] }), new Notes())).match(/class="leg"/g)?.length, 2);
+});
+
+test('a record that a source joins to an example with a doubt stands with the doubt, unless another statement has none', () => {
+  const [a, b] = store.inDoor.get('door/medina')!;
+  const joined = (r: R, inb: unknown[]) => ({ ...r, rel: [], inb }) as unknown as R;
+  const doubt = ['lived_in', 'person/abu-inan-faris', { cert: 'Uncertain' }];
+  assert.match(String(linkedParts(store, [joined(a!, [doubt])])), /abu-inan-faris[\s\S]*Uncertain/);
+  assert.doesNotMatch(String(linkedParts(store, [joined(a!, [doubt]), joined(b!, [['lived_in', 'person/abu-inan-faris']])])), /Uncertain/);
+  assert.doesNotMatch(String(linkedParts(store, [joined(a!, [['lived_in', 'person/abu-inan-faris'], doubt])])), /Uncertain/);
+});
