@@ -726,3 +726,29 @@ morocco leather, objects of other countries); a review by samples; cards for all
 
 Set aside: a flag `below-floor` in the data, which goes stale with the first account; a page for every record; a tie by the country alone;
 the due items as a failure of `npm run check`, which would be red until the museum is full.
+
+**D78 · A production preview: the founder may show the unfinished museum on its own host, closed to search engines.**
+On 26 December 2026 the founder asked for a first deploy to production, to test and review the progress. The
+production workflow stops at the launch check until the museum is whole (D20, T20), and an open host is announced to
+search engines. Asked which host, the founder chose a production preview. So:
+
+1. A second workflow, `deploy-preview.yml` ("Deploy production preview"), is the production deploy with three
+   differences. The launch check lists its open points in the run summary and does not stop the run. The site Worker
+   is deployed with `workers/site/wrangler.preview.toml`, which is the production file with `ROBOTS = "noindex"`:
+   every answer carries `X-Robots-Tag: noindex, nofollow` and `/robots.txt` closes the whole site. No IndexNow key
+   is set and no page is announced.
+2. `deploy.yml` is unchanged. The launch check still stops an open deploy. The museum opens with one run of
+   "Deploy production" with `announce_all`, since no page was announced before.
+3. The preview is a file and a workflow of its own, not an input of `deploy.yml` and not a value on a command line:
+   what is deployed can then be read, and a test holds the whole difference. `tests/deploy/workflows.test.js` lists
+   every line in which the two workflows differ and fails on a new one; `tests/deploy/guard.test.js` holds the two
+   configuration files together, one line apart.
+4. The preview and the production deploy share one queue, start from `main` only, and are for the owner or an admin.
+   The rule of who starts a deploy does not change: the founder's word for each run.
+5. A visitor who knows the address can read the preview. It says nothing that the museum does not hold: the method
+   page gives the coverage, and every text carries its sources. The door on islam.museum is added only at the launch.
+6. After the launch the preview workflow and its configuration file are removed (work order 25).
+
+Set aside: an input `preview` on `deploy.yml` (one file, but the open and the closed deploy would differ by a
+condition that no test can read as a whole); `wrangler deploy --var` (the value would stand nowhere); a banner on
+every page (it changes every page, and every page would be uploaded again to take it away).
