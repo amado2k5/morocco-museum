@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { INTRO_PAGES } from './intros.ts';
+import { fillFacts } from './prose.ts';
 import type { Store } from './store.ts';
 
 export const TEXTS_FILE = 'texts.jsonl.gz';
@@ -43,7 +44,9 @@ export function writings(store: Store): Writing[] {
       if (!r) continue;
       const { meta, body } = frontOf(readFileSync(join(dir, f), 'utf8'));
       if (!meta.by || !meta.written) continue;
-      out.push({ id: r.id, url: r.url, title: meta.title ?? r.label, by: meta.by, written: meta.written, ...(meta.revised ? { revised: meta.revised } : {}), cites: citesOf(body), text: body });
+      // The tokens are filled here too: a text that is taken away has the numbers of its page.
+      const text = fillFacts(body, `content/en/${cls}/${f}`, store.byId.get(r.id));
+      out.push({ id: r.id, url: r.url, title: meta.title ?? r.label, by: meta.by, written: meta.written, ...(meta.revised ? { revised: meta.revised } : {}), cites: citesOf(text), text });
     }
   }
   cache.set(store, out);

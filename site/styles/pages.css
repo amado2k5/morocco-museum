@@ -113,3 +113,19 @@ table.rows th[scope="row"] { font-weight: 400; }
 @media (min-width: 60em) { .road-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
 .road-stops { padding-left: 2em; }
 .road-stops .leg { display: block; font: 400 var(--t--1)/1.6 var(--sans); color: var(--text-muted); }
+
+/* Deep time (site/templates/deep.ts): the text of the drawing keeps 12 pixels on the smallest phone. */
+.deep { margin: 0 0 var(--s-6); max-width: 30rem; }
+.deep svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+.deep text { fill: var(--text); font-size: 15.5px; }
+.deep .deep-years, .deep .deep-tick text, .deep .deep-head, .deep .deep-older { fill: var(--text-muted); }
+.deep .deep-tick text { text-anchor: end; }
+.deep .deep-name { font-weight: 600; }
+.deep a text { fill: var(--link); text-decoration: underline; }
+.deep rect { fill: var(--bg-raised); stroke: var(--line-strong); }
+.deep .deep-b rect { fill: var(--bg-sunken); }
+.deep path { fill: none; stroke: var(--line-strong); }
+.deep circle { fill: var(--heading); }
+.deep figcaption { padding-top: var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
+.deep-page h4 { margin: var(--s-3) 0 var(--s-2); font: 600 var(--t--1)/1.4 var(--sans); }
+@media (min-width: 60em) { .deep-cols { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: var(--s-7); align-items: start; } }

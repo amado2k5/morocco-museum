@@ -111,7 +111,7 @@ export function viewsFaults(data: unknown): Fault[] {
     if (good.length !== views.length || good.length < 2) return;
     if (card.order === 'parties') {
       for (let k = 1; k < good.length; k++) {
-        if (sortKey(good[k - 1]!.holder) > sortKey(good[k]!.holder)) say(at, `"${good[k]!.holder}" stands after "${good[k - 1]!.holder}"; with the order "parties" the views follow the alphabet of their holders`);
+        if (holderKey(good[k - 1]!.holder) > holderKey(good[k]!.holder)) say(at, `"${good[k]!.holder}" stands after "${good[k - 1]!.holder}"; with the order "parties" the views follow the alphabet of their holders`);
       }
     }
     const counts = good.map((v) => wordCount(v.says));
@@ -120,6 +120,8 @@ export function viewsFaults(data: unknown): Fault[] {
   });
   return out;
 }
+/** The place of a holder in the alphabet. A position that is "As reported by" an author stands under the name of the author. */
+export const holderKey = (holder: string): string => sortKey(holder.replace(/^as reported by\s+/i, ''));
 const sortWords = (s: string): string => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
 /** Reads the text of a .views.json file. A fault stops the build, so a card cannot lose a part in silence. */

@@ -889,7 +889,9 @@ for (const [q, t] of TOPICS) {
 
 // A row of the care notice names a record of this run, or a place, which tools/ingest/places.ts writes.
 const cared = new Set(Object.values(recs).flatMap((l) => l.map((r) => r.ext?.wikidata)));
-for (const [q, row] of CARE) if (!cared.has(q) && !placeOf.has(q)) throw new Error(`schema/record-fixes.json (care): no record is ${q} "${row[1]}"`);
+// The row of a door is for tools/ingest/base.ts.
+const doorIds = new Set((JSON.parse(readFileSync(join(ROOT, 'schema', 'doors.json'), 'utf8')).doors as { wikidata?: string }[]).map((d) => d.wikidata));
+for (const [q, row] of CARE) if (!cared.has(q) && !placeOf.has(q) && !doorIds.has(q)) throw new Error(`schema/record-fixes.json (care): no record is ${q} "${row[1]}"`);
   else if (row[4] && !Object.values(recs).some((l) => l.some((r) => r.id === row[4] && r.ext?.wikidata === q))) throw new Error(`schema/record-fixes.json (care): ${q} is not the entity of ${row[4]}`);
 for (const q of FIXED_DATES.keys()) if (!usedDates.has(q)) throw new Error(`schema/record-fixes.json (dates): no record of this run is ${q}`);
 

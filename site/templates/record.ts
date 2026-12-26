@@ -402,7 +402,7 @@ function account(store: Store, r: R, notes: Notes, parts: TextPage['parts']): Ra
   const file = join(ROOT, rel);
   if (existsSync(file)) {
     const cites = file.replace(/\.md$/, '.cites.json');
-    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null, take);
+    return accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null, take, r);
   }
   const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
   if (summary && summary !== r.desc) {

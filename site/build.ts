@@ -23,6 +23,7 @@ import { CLASS_INDEX, GROUP_CAP, groupSlug, OWN_PAGES, recordPage } from './temp
 import { hallPages, placeWays } from './templates/halls.ts';
 import { doorPages } from './templates/doors.ts';
 import { turnFaults } from './lib/turns.ts';
+import { deepPage } from './templates/deep.ts';
 import { axisPages } from './templates/axes.ts';
 import { calendarPages, surprises } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
@@ -149,6 +150,7 @@ if (!only) {
   }
   lap('indexes');
   bump('page:axis', axisPages(store, out));
+  bump('page:axis', deepPage(store, out));
   lap('chapters, lands and crossings');
   bump('page:door', doorPages(store, out));
   lap('doors');

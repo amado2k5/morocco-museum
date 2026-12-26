@@ -88,7 +88,7 @@ export function doorPages(store: Store, out: Out): number {
     const file = join(ROOT, rel);
     const cites = file.replace(/\.md$/, '.cites.json');
     const story = existsSync(file) ? accountSection(readFileSync(file, 'utf8'), rel, notes, existsSync(cites) ? readFileSync(cites, 'utf8') : null,
-      (html) => store.texts.push({ url: rec.url, title: d.label, kind: t('door.kind'), parts: partsOf(html, 'h-account') })) : '';
+      (html) => store.texts.push({ url: rec.url, title: d.label, kind: t('door.kind'), parts: partsOf(html, 'h-account') }), rec) : '';
     // The Arabic word of the door, with the source that gives it.
     const wd = rec.src.find((x) => x.id === 'source/wikidata');
     const plate = d.ar ? h`<p class="plate-line">${foreign(d.ar, 'ar')}${d.ar_latin ? h` <span class="lg">${foreign(d.ar_latin, 'ar-Latn')}</span>` : ''} <span class="lg">${t('rec.lang.ar')}${d.ar_form ? `, ${d.ar_form}` : ''}</span>${wd ? notes.mark(wd) : ''}</p>` : '';

@@ -183,3 +183,11 @@ test('a story names the kinds in its front part, and both its pages show the not
 test('the accounts of the museum pass the check', async () => {
   assert.deepEqual(await careCheck.run(), []);
 });
+
+test('the page of a land and of a door with the flag says so before its account', () => {
+  // Both pages print the notice through `careNotice`, in front of the account; the check reads the built page of every record with the flag.
+  for (const f of ['axes', 'doors']) {
+    const code = readFileSync(join(ROOT, 'site', 'templates', `${f}.ts`), 'utf8');
+    assert.equal(code.match(/<div class="rec-story">\$\{/g)?.length, code.match(/<div class="rec-story">\$\{careNotice\(rec\)\}\$\{story\}/g)?.length, f);
+  }
+});
