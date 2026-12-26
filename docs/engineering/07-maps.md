@@ -58,7 +58,7 @@ The rule is decision D68. The page is `/land/atlas/`.
 | The layer that reads the tiles | `site/scripts/basemap-layer.js` |
 | The shape of the box, and the still picture `/atlas/land.svg` | `site/lib/atlas-frame.ts` |
 | The styles | `site/styles/atlas.css` |
-| Leaflet and PMTiles, copied from `node_modules` into `assets/vendor/` | `site/lib/assets.ts` |
+| Leaflet and PMTiles, copied from `node_modules` into `assets/vendor/`, each with its licence (`<name>.LICENSE.txt`; the check `manifest` holds it) | `site/lib/assets.ts` |
 | The overlays: the list and its rule | `schema/map-overlays.json`, `site/lib/overlays.ts` |
 | The rivers | `tools/maps/build_rivers.ts`, `data/_atlas/rivers.json` |
 | The land under the points | `tools/maps/build_basemap.py`, `tools/maps/styles.json` |
