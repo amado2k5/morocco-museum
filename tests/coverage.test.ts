@@ -4,9 +4,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { ACCOUNT_FLOORS, ARAB_CONQUEST, accountFloor, coverageOf, measure, reached, shares, sparse, TEXT_FLOORS, under, type Coverage, type TextRow, type WrittenGaps } from '../site/lib/coverage.ts';
+import { ACCOUNT_FLOORS, ARAB_CONQUEST, accountFloor, coverageOf, coverageText, measure, reached, shares, sparse, TEXT_FLOORS, under, type Coverage, type TextRow, type WrittenGaps } from '../site/lib/coverage.ts';
 import { load, type R, type Store } from '../site/lib/store.ts';
-import { coverageProblems, rewritten, searchable } from '../tools/check/coverage.ts';
+import { coverageProblems, measureProblems, rewritten, searchable } from '../tools/check/coverage.ts';
 import { gapsText } from '../tools/ingest/lib/gaps.ts';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -130,4 +130,13 @@ test('the measure counts records, pages, rows, accounts, texts of islam.museum a
   assert.deepEqual(c.chapters[ARAB_CONQUEST], { records: 4, pages: 3, below: 1, accounts: 1, im: 1, pictures: 1, ...none });
   assert.deepEqual([c.chapters.none!.records, c.chapters.none!.below], [2, 1]);
   assert.deepEqual(c.below, { classes: { event: { [ARAB_CONQUEST]: 1, none: 1 } }, conditions: { label: 0, line: 1, tie: 1, more: 1 } });
+});
+
+test('the measured file is compared with the records: a count that is one off and no file are faults', () => {
+  const now = coverageOf(load());
+  assert.deepEqual(measureProblems(coverageText(now), now), []);
+  const old = structuredClone(now);
+  old.classes.event!.below++;
+  assert.match(measureProblems(coverageText(old), now)[0]!.message, /is not the measure of the records of today/);
+  assert.match(measureProblems(undefined, now)[0]!.message, /is missing/);
 });
