@@ -17,6 +17,7 @@ import { slideCount } from './story.ts';
 import { findPlace, homePage, landsPanel, ways, type Way } from './home.ts';
 import { turnsStrip } from './axes.ts';
 import { doorsHall } from './doors.ts';
+import { ATLAS_URL } from './atlas.ts';
 
 /** A capital at the start of a line. "c." before a year stays small. */
 const cap = (s: string) => (s.startsWith('c. ') ? s : s.charAt(0).toUpperCase() + s.slice(1));
@@ -135,6 +136,7 @@ ${states.length ? h`<section aria-labelledby="h-states">${countHead(2, t('hall.t
   hall('/land/', 'land', claims(store, 'hall.land.lede', 'n:lands'),
     h`<section aria-labelledby="h-lands"><h2 id="h-lands">${t('home.lands')}</h2><p>${t('home.lands.lede')}</p>${landsPanel(store, { counts: true })}</section>
 <section aria-labelledby="h-more"><h2 id="h-more">${t('hall.land.more')}</h2>${ways([
+      [ATLAS_URL, t('atlas.title'), t('hall.land.atlas')],
       classWay(store, 'place', t('hall.land.places')),
       ['/land/arabic/', t('land.way.arabic'), t('hall.land.arabic')],
       classWay(store, 'route', t('hall.land.routes'))])}</section>

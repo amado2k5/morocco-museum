@@ -82,7 +82,7 @@ const sources: Rec[] = read('sources.json').sources.map((s: any) => ({
   facts: [...(s.facts ?? []).map(([k, v]: [string, string | number]) => ({ k, v })), { k: 'publisher', v: s.publisher }],
   // The exact licence, as the source states it, where the museum has read it (schema/sources.json, "terms").
   // `terms_url` is the address that the source gives for it; without one the site links the licences that it knows.
-  ...(s.terms ? { x: { terms: s.terms, ...(s.terms_url ? { terms_url: s.terms_url } : {}) } } : {}),
+  ...(s.terms ? { x: { terms: s.terms, ...(s.terms_url ? { terms_url: s.terms_url } : {}), ...(s.credit ? { credit: s.credit } : {}) } } : {}),
   src: [{ id: s.id, url: s.url }], prov: PROV, imp: 2,
 }) satisfies Rec);
 

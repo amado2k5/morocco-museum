@@ -34,6 +34,9 @@ import { emitTexts } from './lib/texts.ts';
 import { avPages } from './templates/av.ts';
 import { storyPages } from './templates/story.ts';
 import { connectionsPage } from './templates/connections.ts';
+import { atlasPage } from './templates/atlas.ts';
+import { emitAtlas } from './lib/atlas.ts';
+import { emitOverlays, registered } from './lib/overlays.ts';
 import { setHonPages } from './lib/honorific.ts';
 
 const NEIGHBOURS = JSON.parse(readFileSync(join(ROOT, 'schema', 'state-neighbours.json'), 'utf8')) as { neighbours: [string, string][] };
@@ -149,6 +152,12 @@ if (!only) {
   lap('calendar');
   bump('page:hall', hallPages(store, out));
   lap('halls and home');
+  const atlas = emitAtlas(store, out);
+  const overlays = registered();
+  emitOverlays(overlays, out);
+  bump('page:atlas', atlasPage(store, out, atlas.points, overlays));
+  console.log(`atlas: ${atlas.points} points in ${atlas.files} files, the largest ${atlas.largest} bytes; ${overlays.length} overlays`);
+  lap('atlas');
   bump('page:story', storyPages(store, out));
   lap('stories');
   bump('page:film-sound', avPages(store, out));

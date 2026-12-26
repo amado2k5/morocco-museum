@@ -122,7 +122,7 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 
 | Module | Comes back in | What the Morocco version must do |
 |---|---|---|
-| The atlas (`site/templates/atlas.ts`, `site/scripts/atlas.js`, the Leaflet and PMTiles vendoring, `tools/maps/`) | Set 8 | Terrain first, no boundary by default; each boundary line with its source and date; the address is `/land/atlas/` (the smoke test asks for it there) |
+| The atlas (`site/templates/atlas.ts`, `site/scripts/atlas.js`, the Leaflet and PMTiles vendoring, `tools/maps/`) | back (D68) | Built, with the tiles of one land as proof. The full build of the land is open (`tools/maps/README.md`) |
 | The locator map and the static maps of a record | Sets 4 and 8 | One projection for every static map; a test of two known places in each direction (T9) |
 | The media tools (`tools/media/`: probe, derive, pack, cards, review) | **back** (D71) | Every picture has a line of the review; no card for human remains or hidden pictures: `13-media.md` |
 | The objects of a holder (`tools/ingest/objects/`), the pictures of Commons that a list names (`commons-media.ts`) | **back** (D71), with the Metropolitan Museum of Art | Phase B adds one tool for each open holder and its row in `schema/holders.json` |
@@ -135,14 +135,13 @@ is printed in the run. The whole suite at the end of Set 3 (26 December, after t
 of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail.
 On the branch of Set 4, with that state merged in and the repairs of its review made: 1,504 tests, 1,485 pass, 19 wait, 0 fail.
 On the branch `phase-a-objects` (D71), with Set 4 and the records of islam.museum merged in: 1,566 tests, 1,556 pass, 10 wait, 0 fail.
-They wait for:
+On the branch of the atlas, with that state merged in and the tests of the tile list awake: 1,654 tests, 1,647 pass, 7 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
-| `derived/tiles/tiles.json` (the land under the atlas) | `tests/deploy/publish-tiles.test.js` (1), `tests/workers/site-workerd.test.js` (1) | 8 |
-| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 1,963 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
+| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 1,961 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
 | Records of the class work | 1 test of sizes | 5, 6 |
-| The search guides, the list of names, the stories | 4 tests (`guides`, `arabic`, `story`, the page state) | 11, 12 |
+| The search guides, the list of names | 3 tests (`guides`, `arabic`, the page state) | 11, 12 |
 | The harvest of labels on this machine (`schema/rulers.json`) | 1 test | 5 |
 | A local Neo4j (`GRAPH_TEST_NEO4J_URI`) | 1 test; it never runs in CI | not planned |
 
@@ -161,11 +160,11 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   and Qunaytira, Ksar and Qasr, Oujda and Wagda; it does not join Djebel and Jebel, Tanger and Tanja, Guercif and
   Jarsif, Essaouira and Sawira. Set 12 measures it against the alternative names of the gazetteer and adds the
   French forms (dj, the soft c, the final -er, the article es-), each with a test.
-- Code comments name engineering documents that their sets still have to write: 07 (maps), 10 (library and
+- Code comments name engineering documents that their sets still have to write: 10 (library and
   citations), 11 (search), 14 (calendar), 15 (stories).
-- The deploy workflows check the tile archives of the atlas without a condition; a deploy before Set 8 would stop
-  there. The start records of the Connections explorer (`schema/search-guides.json`,
-  `start.connections`) are an empty list to fill.
+- The deploy workflows check the tile archives of the atlas without a condition; a deploy stops there until the
+  archives of `derived/tiles/tiles.json` are in the release and in the bucket. The start records of the Connections
+  explorer (`schema/search-guides.json`, `start.connections`) are an empty list to fill.
 - The ingest library: what was set aside, the empty lists and the open points of Sets 4 to 9 are in `05-ingest.md`, sections 2, 3 and 5.
 - Firefox and WebKit runs of the browser check before the launch (`PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install webkit firefox`).
 - From the fresh review of Set 2 (26 December). The launch check now has two points for Western Sahara: the
