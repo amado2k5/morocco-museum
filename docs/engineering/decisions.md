@@ -447,6 +447,10 @@ no other record. The rule: the point of the entity within 10 km of the seat (mos
 median distance is 0), else the seat, with OpenStreetMap as the source of the position. The code alone joins
 nothing; a second witness must agree. OpenStreetMap is under ODbL 1.0: a record that takes its position from it
 names it, and the open data page (Set 13) must say which parts of the records are under that licence.
+After the fresh review (26 December 2026): of several points of an entity the one nearest to the seat is taken, and a
+point that lies nearer to the seat of another commune is not kept. The seat is now the position of 59 communes instead of
+the 65 above: 40 with a point more than 10 km away, 19 with a point at another commune's seat. A region, a province or
+a prefecture takes its seat when its point lies more than 30 km from every one of its communes (two regions).
 
 **D58 · City, town and commune are the museum's words, and the census decides them.**
 A city is an urban commune with 50,000 people or more in the census of 2024, or a commune divided into
@@ -454,6 +458,10 @@ arrondissements. A town is another urban commune. A rural commune is a commune. 
 own line; it is written here so that nobody takes it for a term of the census. The types of the source called a
 commune of 1,019 people a city. A commune whose count the census did not collect itself (four in the south) stays
 a commune.
+After the fresh review (26 December 2026): "urban" was read from the code "in no cercle", and 21 rural communes were
+called cities and towns. The list of the douars decides it now, and the urban population that the list states for each
+province proves it, for all 75. The counts are 81 cities, 139 towns and 1,283 other communes (before: 94, 147 and
+1,262). A place that is no unit of the census is called neither a city nor a town.
 
 **D59 · A Latin form stands beside an Arabic name only when it reads that name.**
 The census gives each unit a French and an Arabic name. For 1,626 of 1,631 units the French name is the Arabic
@@ -461,6 +469,9 @@ name in Latin letters, and the name plate shows it as the Latin form (rule 5c of
 beside the Arabic). For five it is another name or a translation (Casablanca, Oriental). The tool compares the
 consonants of the two names in wide classes and leaves the Latin form out when they do not agree. The museum
 still does not make a transliteration of its own.
+After the fresh review (26 December 2026): the same comparison holds for the label of a unit (7 labels were the name of
+another place, or carried words of the source) and for its Tifinagh name. A Tifinagh form that agrees with no name of
+the place is not shown, and a form keeps the language that its source gives. 1,012 units have one (before: 1,131).
 
 **D60 · A unit that holds a place south of the parallel carries the standing note, and the note names the part.**
 D53 decided the note by the point of a record. A wide unit is not its point: Assa-Zag Province has its point
@@ -472,6 +483,9 @@ museum's rule and no more: "This note stands on the page of every place south of
 part of Assa-Zag Province lies there: Mahbes. The other part lies north of the parallel." The line gives no name
 to the ground and no verdict; the sourced note of Set 11 names the parallel with its source and its date. The
 check `territory` now also fails when a place holds a flagged place and has not the flag.
+After the fresh review (26 December 2026): the check also looks in the other direction. A point south of the parallel
+needs the flag, and a page without the flag carries no note. The line of a place with the flag names "Morocco's
+administrative division of 2015", because the line travels without the note.
 
 **D61 · A date that the source knows to the decade stays a decade, and a second value of the source stands in the note.**
 (The numbers D55 to D60 are the decisions of Set 4, written on its branch on the same day.) The tool reads a

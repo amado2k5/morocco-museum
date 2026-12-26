@@ -108,7 +108,9 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   and 101 other places. Target T2 has its check
   (`places-complete`). With the last state of Set 3 merged in (no coins, decision D63), all 36 checks pass, and of
   1,425 tests 1,406 pass, 19 wait and none fails, in the working copy on the internal disk (D55). Decisions
-  D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is now done in `…/scratchpad/fast/wt-set-04`, a worktree of the clone in the build image.
+  D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is done in a working copy on the internal disk.
+  After the fresh review (the same day): 1,728 place records, with 81 cities, 139 towns, 1,282 rural communes, one urban
+  commune with a starred count, and 97 other places; 1,457 tests, 1,438 pass, 19 wait and none fails.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -126,7 +128,7 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
 is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
 after the coins were taken out): 1,388 tests, 1,369 pass, 19 wait, 0 fail. On the branch of Set 4, with that state
-merged in: 1,425 tests, 1,406 pass, 19 wait, 0 fail. They wait for:
+merged in and the repairs of its review made: 1,457 tests, 1,438 pass, 19 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
@@ -247,6 +249,28 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - The licence line "This record is made from OpenStreetMap data" must say which part (Set 13).
   - A cercle is a fact on its communes. If a later set wants pages for the 213 cercles, the list and the
     relations of level 6 are there.
+- From the fresh review of Set 4 (26 December; the journal names what was repaired in the set):
+  - 13 units have another English form than the unit above them (Marrakech in Marrakesh Prefecture, Laayoune in Laâyoune
+    Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). One house form for each name.
+  - The point of Aousserd Province lies at its far corner, beside La Güera and 347 km from Aousserd. It passes the rule of
+    30 km, because La Güera is one of its communes.
+  - `place/hay-el-hassani` (no position now) and the arrondissement `place/hay-hassani-casablanca` state the same count,
+    537,509, and are probably one place; `place/oulad-hriz-sahel` and the commune `place/sahel-oulad-hriz` too. With no
+    trusted point the rule of 1 km cannot join them.
+  - `place/karia` is "in El Jadida Province" and lies 2 km from Sidi Bennour; `place/sijilmasa` lies 74 km from the city of
+    Errachidia that holds it, and has no kind for an archaeological site; `place/iulia-valentia-banasa` carries the Arabic
+    name of a modern village.
+  - The communes near the parallel (Tah lies 0.6 km north of it) are tested again when the shapes of the communes come
+    (rule set 3): a commune is an area, and not its point.
+  - The check `places-complete` does not test the lines for the chapters: 1,034 pages have none until Set 5 fills the lands.
+  - When a place reaches two provinces through its parents, the first in the order of the source is taken. The tool
+    counts and lists such places now; today none of the 97 is one.
+  - `tools/ingest/lib/townfigures.ts` is used by one test and by no tool, and speaks of units of Egypt: adapt it or take
+    it out.
+  - The Tifinagh form of Talmest ends in a stray letter in the source (that of El Hanchane is not shown any more). Aguinane, Al Oued and Ourika show a
+    form that the loose comparison lets through and that reads like another word. Each needs a source of IRCAM.
+  - `phase-a.md`, which describes the working copies, is on the branch `phase-a` only; link to it from here when it is
+    merged.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 
