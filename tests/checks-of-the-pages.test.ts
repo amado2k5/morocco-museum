@@ -8,7 +8,7 @@ import { DOOR_EXAMPLES, doorPictures, duePoints, isScan, unseenScans } from '../
 import { scriptProblems, subsets } from '../tools/check/scripts.ts';
 import { flagProblems } from '../tools/check/territory.ts';
 import { gapsFile, gapsText } from '../tools/ingest/lib/gaps.ts';
-import { itemsOf, mustFile, mustText, OWN_REASONS, verdictOf } from '../tools/ingest/lib/must.ts';
+import { itemsOf, lostItems, mustFile, mustText, OWN_REASONS, sortItems, verdictOf } from '../tools/ingest/lib/must.ts';
 import { markScripts } from '../site/lib/html.ts';
 import { Notes } from '../site/lib/prose.ts';
 import { comparedLine } from '../site/templates/record.ts';
@@ -102,6 +102,22 @@ test('must: an item is due when a statement ties it; the country alone ties no e
   assert.match((v({ P131: ['Q2'] }, 'buildings-and-sites-top-800', 'skip') as { why: string }).why, /leave this kind of thing out/);
   assert.match((verdictOf(undefined, 'works-top-500', has, null, home) as { why: string }).why, /has no entity of it/);
   assert.deepEqual(itemsOf({ Q5: { rulers: [{ id: 'Q6', en: 'A', position_id: 'Q7' }] } }), [{ id: 'Q6', en: 'A', kind: ['Q7'] }]);
+});
+
+test('must: a row by hand takes no tied item off the list and brings none in; an item that would vanish is named', () => {
+  const items = ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6'].map((id) => ({ id }));
+  const tied: Record<string, string> = { Q1: 'record', Q2: 'P17', Q3: 'P17', Q4: 'P131' };
+  const got = sortItems(items, new Set(['Q1', 'Q2', 'Q9']), new Set(['Q2', 'Q4', 'Q5']), (x) => (tied[x.id] ? { due: tied[x.id]! } : { why: 'no tie' }));
+  const of = (l: [{ id: string }, string][]) => l.map(([x, w]) => `${x.id} ${w}`);
+  assert.deepEqual(of(got.due), ['Q1 record', 'Q2 P17', 'Q3 P17'], 'Q2 is on the list and has a row by hand: it stays');
+  assert.deepEqual(of(got.left), ['Q6 no tie']);
+  assert.deepEqual(of(got.settled), ['Q4 P131']);
+  const before = [['Q2', 'A river'], ['Q8', 'Gone'], ['Q9', 'Has a row'], ['Q10', 'Has a record']];
+  assert.deepEqual(lostItems(before, [['Q2']], [['Q9']], (q) => (q === 'Q10' ? 'place/x' : undefined)), [['Q8', 'Gone']]);
+  // The rivers of the atlas: each is on the list, has no record, and a row says that its line is missing.
+  const due = new Set(mustFile().due.map((r) => r[0])), rows = new Set(gapsFile().left.map((r) => r[0]));
+  for (const q of ['Q486636', 'Q2371903', 'Q207053', 'Q52598']) assert.ok(due.has(q) && rows.has(q), q);
+  assert.ok(!due.has('Q894940') && rows.has('Q894940'), 'the Bou Regreg is on none of the seven lists, and has its row');
 });
 
 test('must: the two files are written as the tool writes them, and no item stands in both', () => {
