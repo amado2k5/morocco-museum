@@ -5,20 +5,22 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterRecords } from './lib/chapters.ts';
+import { withCareOfSchema } from './lib/fixes.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { classOf } from './lib/types.ts';
 import { ROOT } from './lib/paths.ts';
 import type { Rec, Src } from './lib/types.ts';
 
+const splitByClass = (recs: Rec[]): [Rec[], Rec[], Rec[]] => [recs.filter((r) => classOf(r.id) === 'period'), recs.filter((r) => classOf(r.id) === 'land'), recs.filter((r) => classOf(r.id) === 'door')];
 const read = (name: string) => JSON.parse(readFileSync(join(ROOT, 'schema', name), 'utf8'));
 const PROV = { by: 'ingest/base', v: 1 };
 const OWN = 'source/morocco-museum';
 
-const periods: Rec[] = chapterRecords();
+const chapterRecs: Rec[] = chapterRecords();
 
 // The lands.
 const landFile = read('lands.json') as { lands: any[]; quarters: { id: string; label: string }[] };
-const lands: Rec[] = landFile.lands.map((l: any) => ({
+const landRecs: Rec[] = landFile.lands.map((l: any) => ({
   id: l.id, kind: 'land', label: l.label, desc: l.note,
   facts: [{ k: 'quarter', v: landFile.quarters.find((q) => q.id === l.quarter)!.label, s: 0 }],
   x: { order: l.order, short: l.short, quarter: l.quarter, provinces: l.provinces.map((p: { wikidata: string }) => p.wikidata) },
@@ -28,7 +30,7 @@ const lands: Rec[] = landFile.lands.map((l: any) => ({
 }) satisfies Rec);
 
 // The doors.
-const doors: Rec[] = (read('doors.json').doors as any[]).map((d) => ({
+const doorRecs: Rec[] = (read('doors.json').doors as any[]).map((d) => ({
   id: d.id, kind: 'door', label: d.label, desc: d.line,
   ...(d.ar ? { names: [{ t: d.ar as string, lang: 'ar', s: 1 }] } : {}),
   ...(d.wikidata ? { ext: { wikidata: d.wikidata as string } } : {}),
@@ -37,6 +39,9 @@ const doors: Rec[] = (read('doors.json').doors as any[]).map((d) => ({
     ...(d.wikidata ? [{ id: 'source/wikidata', loc: d.wikidata, url: `https://www.wikidata.org/wiki/${d.wikidata}`, ...(d.ar_note ? { note: d.ar_note } : {}) } as Src] : [])],
   prov: PROV, imp: 1,
 }) satisfies Rec);
+
+// One whose account tells of painful history has its row in schema/record-fixes.json (`care`).
+const [periods, lands, doors] = splitByClass(withCareOfSchema([...chapterRecs, ...landRecs, ...doorRecs]));
 
 // The sources.
 const sources: Rec[] = read('sources.json').sources.map((s: any) => ({

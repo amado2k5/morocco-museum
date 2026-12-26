@@ -441,8 +441,8 @@ function surprisePage(store: Store, out: Out): { pages: number; count: number } 
   const list = surprises(store);
   const url = '/surprise/';
   const body = h`<div class="list-page cal">${crumbs([])}
-<header class="list-head"><h1>${t('cal.surprise.title')}</h1><p class="list-count">${counts('cal.surprise.count', list.length)}</p>
-<p class="lede">${t('cal.surprise.lede')}</p></header>
+<header class="list-head"><h1>${t('cal.surprise.title')}</h1>${list.length ? h`<p class="list-count">${counts('cal.surprise.count', list.length)}</p>
+<p class="lede">${t('cal.surprise.lede')}</p>` : ''}</header>
 ${list.length ? h`<div data-surprise>${cards(store, list.slice().sort(byTime), { pic: true })}</div>` : h`<p>${t('cal.surprise.none')}</p>`}</div>`;
   out.page(url, page(store, { url, title: t('cal.surprise.title'), desc: t('cal.surprise.desc'), layout: 'p-list', scripts: ['/assets/surprise.js'] }, body));
   return { pages: 1, count: list.length };

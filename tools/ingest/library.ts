@@ -150,13 +150,13 @@ for (const g of ordered) {
     page = handle ?? first.marc?.url;
     src.push({ id: registry.has(ACO) ? ACO : id, loc: first.aco, ...(first.marc?.url ?? handle ? { url: first.marc?.url ?? handle } : {}),
       note: book.from === 'catalogue' ? 'The catalogue record of Arabic Collections Online names the title, the author, the publisher and the year.'
-        : 'The harvest holds no catalogue record of this volume. The list of the chosen volumes (_selection.jsonl) names the title, the place, the publisher and the year. It names no author.' });
+        : 'The museum holds no catalogue record of this volume. The list of the volumes that it chose names the title, the place, the publisher and the year. It names no author.' });
   }
   const s0 = 0;
   let sWords = s0;
   if (book.from === 'list') {
     sWords = src.length;
-    src.push({ id: OWN, note: `The harvest list of the library (scripts/countries/${first.list!.list}) names the author, the title, the editor or translator, the volume and the year.` });
+    src.push({ id: OWN, note: 'The list that the museum worked from when it gathered its library names the author, the title, the editor or translator, the volume and the year.' });
   }
 
   const facts: Fact[] = [];

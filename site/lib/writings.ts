@@ -4,6 +4,8 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { INTRO_PAGES } from './intros.ts';
+import { fillFacts } from './prose.ts';
 import type { Store } from './store.ts';
 
 export const TEXTS_FILE = 'texts.jsonl.gz';
@@ -31,17 +33,20 @@ export function writings(store: Store): Writing[] {
   const base = join(ROOT, 'content', 'en');
   for (const cls of readdirSync(base).sort()) {
     // The pages about the museum are not texts about the history, and `av` holds the captions of the films.
-    if (cls === 'pages' || cls.startsWith('.') || (cls !== 'gallery' && !store.byClass.has(cls))) continue;
+    if (cls === 'pages' || cls.startsWith('.') || (cls !== 'gallery' && cls !== 'list' && !store.byClass.has(cls))) continue;
     const dir = join(base, cls);
     if (!existsSync(dir)) continue;
     for (const f of readdirSync(dir).filter((x) => x.endsWith('.md') && !x.startsWith('.')).sort()) {
       const slug = f.slice(0, -3);
       // The galleries of early pictures are pages without a record.
-      const r = cls === 'gallery' ? { id: `gallery/${slug}`, url: `/collection/pictures/${slug === 'early-pictures' ? '' : `${slug}/`}`, label: slug } : store.byId.get(`${cls}/${slug}`);
+      const r = cls === 'gallery' ? { id: `gallery/${slug}`, url: `/collection/pictures/${slug === 'early-pictures' ? '' : `${slug}/`}`, label: slug }
+        : cls === 'list' ? (INTRO_PAGES.has(slug) ? { id: `list/${slug}`, url: INTRO_PAGES.get(slug)!, label: slug } : undefined) : store.byId.get(`${cls}/${slug}`);
       if (!r) continue;
       const { meta, body } = frontOf(readFileSync(join(dir, f), 'utf8'));
       if (!meta.by || !meta.written) continue;
-      out.push({ id: r.id, url: r.url, title: meta.title ?? r.label, by: meta.by, written: meta.written, ...(meta.revised ? { revised: meta.revised } : {}), cites: citesOf(body), text: body });
+      // The tokens are filled here too: a text that is taken away has the numbers of its page.
+      const text = fillFacts(body, `content/en/${cls}/${f}`, store.byId.get(r.id));
+      out.push({ id: r.id, url: r.url, title: meta.title ?? r.label, by: meta.by, written: meta.written, ...(meta.revised ? { revised: meta.revised } : {}), cites: citesOf(text), text });
     }
   }
   cache.set(store, out);

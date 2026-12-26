@@ -981,3 +981,38 @@ search engines. Asked which host, the founder chose a production preview. So:
 Set aside: an input `preview` on `deploy.yml` (one file, but the open and the closed deploy would differ by a
 condition that no test can read as a whole); `wrangler deploy --var` (the value would stand nowhere); a banner on
 every page (it changes every page, and every page would be uploaded again to take it away).
+
+**D74 · The page types of the concept are complete; the head is final.**
+The concept names what each kind of page holds. On 26 December 2026 the parts that were missing were built, so that the
+work orders that follow fill pages and change no template. `18-page-types-built.md` lists each part with its code and an example.
+
+1. **A part without a record is left out.** No page prints an empty part or "coming soon". Where no record exists yet, the part
+   is tested on a fixture, and the list says so.
+2. **The name plate** of a record is final: the English name, the names in other scripts, the kind and the time. A long name takes a smaller
+   size by its length, set at build time. A source title in Arabic of more than forty signs stands in the size of the text and
+   keeps the room of the lines that it needs with a wide font (`lengthClass` in `site/lib/plate.ts`), so the page does not move. It
+   begins at the right edge of a plate of the full width. An empty line can stand under it; that is accepted.
+3. **Neighbours are towns and villages.** A region, a province or a prefecture is never a neighbour and has none: no source of the
+   museum lists which units touch, and a distance between two centres would not say it.
+4. **A distance is "as the crow flies"** and is computed from two positions. A stop of a road without a position has no distance,
+   and the line on the map breaks there. Straight lines join the stops, and the caption says that they do not show the road.
+5. **The stretches of a road** are a field of their own, `stretches[]`, beside `stops[]`. How sure a stretch is stands in the word
+   of its source. An end that names a record which is not there stops the build.
+6. **A door has a show** from three examples with a picture. It uses the frame of the show of a story.
+7. **A walk is a story whose parts are stops.** Each stop names a place or a monument. Without a picture of its own it shows the lead picture
+   of that record. The museum has no walk yet, and this decision writes none.
+8. **Deep time has a page and one scale.** On the scale each step of the same height is the same number of times older. An even scale
+   would press the later chapter into a thin line at the top. Only sites with a date are marks; the others stand in the list.
+   A date in thousands of years is printed with "about" or "c.", never as an exact year.
+9. **A chapter without one leading power** has its places on the tile map, under a heading of its own. "Traces" is a word of deep time.
+10. **"What to see" prints alone** only through its own address, `#see`. The rest of the page can still be printed.
+    The standing note of a place in Western Sahara is printed with the list.
+11. **The opening of a story has slides of its own,** cut by the build at the end of a paragraph. The number of slides is the same at every size.
+12. **The atlas has no filter by chapter** in the first version.
+13. **A vote is written by hand with its evidence.** A row of `derived/elections.json` has the id of its source, the place in it and the
+    source's own words. The check `sources` refuses a row without them, and the page prints the source beside the vote.
+
+Set aside: a row for "nothing here yet" in each part (it fills pages with the museum's own gaps); neighbours of a province by the
+distance of the centres (it would state a border that no source gives); an even scale for deep time; a show for a door with one or two pictures;
+a drawn course between two stops (a claim about the ground without a source). To reverse it: each part is one function
+named in `18-page-types-built.md`, called once by the template of its page.

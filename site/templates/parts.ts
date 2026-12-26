@@ -37,10 +37,11 @@ export function latinTag(lang: string): string {
   return /^(zgh|ber|shi|rif|tzm|kab|tmh|taq)$/.test(base) ? 'ber-Latn' : `${base}-Latn`;
 }
 
+/** The name of a language, for its code. A code without a string stops the build: no page prints a code as a name. */
 export function langName(lang: string): string {
-  const base = langBase(lang);
-  const key = `rec.lang.${base}`;
-  return hasString(key) ? t(key) : lang;
+  const key = `rec.lang.${langBase(lang)}`;
+  if (!hasString(key)) throw new Error(`the language code "${lang}" has no string ${key} in site/strings/en.json`);
+  return t(key);
 }
 
 /** The kind of a record in words: "pyramid", "city", "person". */
@@ -170,8 +171,8 @@ export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boo
  * of the list of a class): one row each, with the name, the kind, the years, the line and the sources. Each row has an
  * anchor. No page links to such a record by its name (decisions D72 and D77).
  */
-export function rowsSection(store: Store, key: string): Raw | '' {
-  const list = rowsOf(store, key);
+export function rowsSection(store: Store, key: string, skip: readonly R[] = []): Raw | '' {
+  const list = rowsOf(store, key).filter((r) => !skip.includes(r));
   if (!list.length) return '';
   return h`<section class="also" aria-labelledby="h-also">${countHead(2, t('rows.title'), list.length, 'h-also')}<p class="tally-note">${t('rows.note')}</p><ul class="also-list">${list.map((r) => {
     const kind = kindLabel(store, r);

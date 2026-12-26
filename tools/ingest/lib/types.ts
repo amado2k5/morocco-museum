@@ -20,6 +20,15 @@ export type Rel = [string, string, Record<string, unknown>?];
 /** One stop of a route: a record (`id`) or a named point (`t`, with `geo` as [latitude, longitude]); `s` is an index into the record's `src`. */
 export type Stop = { id?: string; t?: string; geo?: [number, number]; s?: number };
 
+/** An end of a stretch: the words of the source, and the record of the place where one is joined. */
+export type End = { t: string; id?: string };
+/**
+ * One stretch of a road that has no order of stops: its two ends, the lengths that the source gives in kilometres (one, or one for
+ * each segment when they form no chain), the word of the source for how sure it is, the source, and the lines of the
+ * segments as [latitude, longitude].
+ */
+export type Stretch = { from: End; to: End; km?: number[]; cert?: string; s?: number; line?: [number, number][][] };
+
 /** A literal fact that is not an edge. */
 export type Fact = { k: string; v: string | number; u?: string; at?: string; s?: number };
 
@@ -49,6 +58,8 @@ export type Rec = {
   facts?: Fact[];
   /** A route only: its stops in order, each a record or a named point, with the index of the source that names it. */
   stops?: Stop[];
+  /** A route only: the stretches of a net of roads, beside `stops` or in their place. */
+  stretches?: Stretch[];
   ext?: Record<string, string>;
   img?: string[];
   /** Media records only: the stored file. */
