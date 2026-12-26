@@ -556,9 +556,13 @@ such a line, and writes down which lines it took.
 - **A new tool** asks for its lines, gives those that it took to `writeImports` (`write_imports`) at the end of its run, and
   gets its rows and its step in `schema/imports.json`.
 - **A trial.** `MUSEUM_IMPORTS=<folder>` sends the lists elsewhere, so that a run on a private work folder leaves git alone.
+- **A harvested JSON file is read once.** `loadJsonFiles` keeps the fields with the hash of the manifest line, and reads the
+  file again when the line has another hash.
 - **The media tools** (`tools/media/`) open an original through its live line too. They write no list: their index
   `derived/media/` says already what they made and from which bytes.
 - **An input without a line** stands in `noManifest`: the book index, the harvest lists `scripts/countries/`, two lists
   that the ground work made by hand, and two answers of an API in the work folder.
 - **What stays "new" in the plan.** A tool may own a folder and take only a part of it. A file that it does not take
-  stays "new", so that nobody forgets it. NEWTEXT
+  stays "new", so that nobody forgets it. The Met's tool takes every
+  record and picture of its two folders, because it decides on each. Of Wikimedia Commons one picture is taken, by a row
+  of its own; the other sets wait for a look at every picture (D71).
