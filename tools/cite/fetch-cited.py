@@ -27,6 +27,7 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -34,6 +35,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.append(str(ROOT / 'scripts'))
+import common  # noqa: E402  (the guard of the harvest: scripts/common.py)
 AGENT = 'islam.museum research (https://islam.museum)'
 FORBIDS = re.compile(r'text and data mining|without (?:prior |express )?(?:written )?permission|ai[- ]?input\s*=\s*no|artificial intelligence|'
                      r'large language model|not permitted|prohibited', re.I)
@@ -130,8 +133,10 @@ def reader(kind: str):
 def ask(url: str) -> tuple[int, str, bytes]:
     try:
         url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")  # an address with Arabic letters
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=25) as r:
+        with common.open_url(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=25) as r:
             return r.status, r.headers.get('content-type', ''), r.read(40_000_000)
+    except PermissionError as e:  # the guard: this address, or one it redirects to, is closed
+        return -1, str(e), b''
     except urllib.error.HTTPError as e:
         return e.code, '', b''
     except Exception as e:  # a name that does not resolve, a certificate, a timeout
@@ -156,8 +161,9 @@ def cited(since: str | None) -> dict[str, dict]:
 
 
 def visit(host: str, pages: list[tuple[str, str]], out: Path) -> tuple[str, str, int]:
-    status, _, body = ask(f'https://{host}/robots.txt')
-    robots = body.decode('utf-8', 'replace') if status == 200 else ''
+    status, text = common.robots_txt(host)
+    status = status or 0
+    robots = text if status == 200 else ''
     if '<html' in robots[:600].lower():
         robots = ''
     if status in (0, 401, 403, 429) or status >= 500:
@@ -169,6 +175,9 @@ def visit(host: str, pages: list[tuple[str, str]], out: Path) -> tuple[str, str,
         parts = urllib.parse.urlsplit(url)
         if not allowed(robots, parts.path + ('?' + parts.query if parts.query else '')):
             notes.append(f'closed path {parts.path}')
+            continue
+        if no := common.allowed(url, ua=AGENT):
+            notes.append(f'{slug}: {no}')
             continue
         time.sleep(wait)
         status, kind, body = ask(url)

@@ -33,8 +33,8 @@ test('the page of a commune shows its two names, the counts with the census as t
   const html = page('place/bni-mathar');
   // The Arabic name of the list, with the French name of the list as its reading.
   assert.match(html, /<p class="plate">.*بني مطهر.*<span class="lg" lang="ar-Latn">Bni Mathar<\/span>/s);
-  assert.match(html, /Rural commune in the cercle of Ain Bni Mathar, Jerada Province\./);
-  assert.match(html, /<dt>Population<\/dt><dd>10,887 \(2024\); 8,870 \(2014\)/);
+  assert.match(html, /Rural commune of Morocco(&#39;|'|’)s administrative division of 2015, in the cercle of Ain Bni Mathar, Jerada Province\./);
+  assert.match(html, /<dt>Population<\/dt><dd>10,887 \(2024\)<sup[^>]*><a [^>]*href="#src-1"[^>]*>/);
   assert.match(html, /<dt>Households<\/dt><dd>2,223 \(2024\)/);
   assert.match(html, /<li>Geographic code of the census: 22750501<\/li>/);
   assert.match(html, /<li>OpenStreetMap: <a href="https:\/\/www\.openstreetmap\.org\/relation\/4772795" rel="external">relation\/4772795<\/a><\/li>/);
@@ -80,3 +80,15 @@ test('a unit on both sides of the parallel carries the standing note, and the no
   for (const id of ['place/zag', 'place/tarfaya', 'place/souss-massa', 'place/guelmim-province']) assert.equal(note(id), '', id);
 });
 
+test('each value of a row points to its own source, and a run of values with one source shares a marker', wait, () => {
+  const fez = store!.byId.get('place/fez')!;
+  const facts = [{ k: 'population', v: 30, at: '2024', s: 0 }, { k: 'population', v: 20, at: '2014', s: 1 }, { k: 'population', v: 10, at: '2004', s: 1 }, { k: 'population', v: 5, at: '1994', s: 0 }];
+  const html = recordPage(store!, { ...fez, facts, src: fez.src.slice(0, 2) }).html;
+  const row = /<dt>Population<\/dt><dd>(.*?)<\/dd>/s.exec(html)![1]!;
+  // The number of the source in the list of the page stands in the address of each marker.
+  const read = row.replace(/<sup.*?href="#src-(\d+)".*?<\/sup>/gs, '[$1]').replace(/<[^>]+>/g, '');
+  const number = (id: string) => new RegExp(`<li id="src-(\\d+)"><a href="/${id}/"`).exec(html)![1]!;
+  const census = number('source/hcp-census-2024'), wikidata = number('source/wikidata');
+  assert.notEqual(census, wikidata);
+  assert.equal(read, `30 (2024)[${census}]; 20 (2014); 10 (2004)[${wikidata}]; 5 (1994)[${census}]`);
+});

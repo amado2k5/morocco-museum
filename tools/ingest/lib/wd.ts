@@ -151,6 +151,12 @@ const SAYS_MORE = new Set(['tomb', 'temple', 'monastery', 'church', 'mosque', 'f
 /** True for an entity that the source types as an archaeological site, whatever else it is. */
 export const isSite = (e: WdEntity): boolean => ids(e, 'P31').some((t) => TYPE_MAP.get(t)?.[0] === 'monument' && TYPE_MAP.get(t)?.[1] === SAYS_LITTLE);
 
+/** The kinds of place that the types of the entity give, in the order of the table. */
+export const placeKinds = (e: WdEntity): string[] => {
+  const types = ids(e, 'P31');
+  return [...new Set(TYPE_ORDER.filter((t) => types.includes(t) && TYPE_MAP.get(t)![0] === 'place').map((t) => TYPE_MAP.get(t)![1]))];
+};
+
 /** The class and kind of an entity, `'skip'` when one of its types is left out on purpose, or null. */
 export function classify(e: WdEntity): { cls: string; kind: string } | 'skip' | null {
   const named = NAMED.get(e.q);

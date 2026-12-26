@@ -97,10 +97,10 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   (`set-03-thin-slice`): 204 places of one land, one state, 22 rulers, 13 monuments, the small map of a record.
 - **26 Dec 08:39** Set 2 merged (pull request 6, after a fresh review and its repairs; decisions D43 to D46).
 - **26 Dec 09:21** Set 3, the thin slice, on the branch `set-03-thin-slice` with `main` merged in: 204 places, the
-  Marinid sultanate, 22 rulers, 13 monuments, 831 books and journals of the library, and
+  Marinid sultanate, 22 rulers, 13 monuments, 829 books and journals of the library, and
   the museum's first account (20 citations, 16 verified against the pages of two books, 4 to Wikidata). Decisions
-  D47 to D54. The proof of the whole path is `tools/dev/prove-path.mjs`. The slice first held 5 coins of the
-  American Numismatic Society with 10 pictures; they were taken out before the merge, because the robots.txt of the
+  D47 to D54, D61 to D63, D65 and D66. The proof of the whole path is `tools/dev/prove-path.mjs`. The slice first
+  held 5 coins of the American Numismatic Society with 10 pictures; they were taken out before the merge, because the robots.txt of the
   host names ClaudeBot (decision D63).
 - **26 Dec 11:40** Set 4 on the branch `set-04-places` (on top of Set 3): the census of 2024 is the spine of the
   places. 1,732 place records: 12 regions, 62 provinces, 13 prefectures, 1,503 communes (94 cities, 147 towns,
@@ -108,7 +108,9 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   and 101 other places. Target T2 has its check
   (`places-complete`). With the last state of Set 3 merged in (no coins, decision D63), all 36 checks pass, and of
   1,425 tests 1,406 pass, 19 wait and none fails, in the working copy on the internal disk (D55). Decisions
-  D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is now done in `…/scratchpad/fast/wt-set-04`, a worktree of the clone in the build image.
+  D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is done in a working copy on the internal disk.
+  After the fresh review (the same day): 1,726 place records, with 81 cities, 139 towns, 1,282 rural communes, one urban
+  commune with a starred count, and 95 other places; 1,504 tests, 1,485 pass, 19 wait and none fails.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -125,9 +127,10 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
 is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
-after the coins were taken out): 1,388 tests, 1,369 pass, 19 wait, 0 fail. On the branch of Set 4, with that state
-merged in: 1,425 tests, 1,406 pass, 19 wait, 0 fail. On the branch of the atlas, where the two tests of the tile list woke up:
-1,448 tests, 1,431 pass, 17 wait, 0 fail. They wait for:
+of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail.
+On the branch of Set 4, with that state merged in and the repairs of its review made: 1,504 tests, 1,485 pass, 19 wait, 0 fail.
+On the branch of the atlas, where the two tests of the tile list
+woke up: 1,539 tests, 1,522 pass, 17 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
@@ -191,9 +194,9 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     its files is read for all robots, for the harvest's own name and for the agents of Claude; the result is a
     row of `schema/closed-sites.json` or a line in the journal. The harvest still holds files of closed hosts
     (the Society, the Smithsonian's pictures, the Wellcome Collection); the reader of the manifest leaves them out.
-  - The library: 281 volumes of Arabic Collections Online are `stated-pd` (D54); a later set may confirm single
+  - The library: 309 books of Arabic Collections Online are `stated-pd` (D54, D66); a later set may confirm single
     books by the year of death of the author. One handbook of the United States Army (1985) is `pd` by the harvest
-    list and may be `us-gov`; five records have no sentence and five labels read badly (Set 6 reads them in
+    list and may be `us-gov`; four records have no sentence and five labels read badly (Set 6 reads them in
     `10-library-and-citations.md`). `tools/cite/variants.json` gets the
     French forms of names (Mérinide, Youçof, Tanger, Merrakech) so that fewer citations need a hint (Set 6).
   - One book is held back by the content-safety check; see the questions for the founder.
@@ -247,6 +250,25 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - The licence line "This record is made from OpenStreetMap data" must say which part (Set 13).
   - A cercle is a fact on its communes. If a later set wants pages for the 213 cercles, the list and the
     relations of level 6 are there.
+- From the fresh review of Set 4 (26 December; the journal names what was repaired in the set):
+  - 13 units have another English form than the unit above them (Marrakech in Marrakesh Prefecture, Laayoune in Laâyoune
+    Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). One house form for each name.
+  - `place/karia` is "in El Jadida Province" and lies 2.4 km from Sidi Bennour, in another province; communes of El Jadida
+    lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
+    which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
+  - Taznakht and Amtoudi lost an Arabic name because a commune with another label has the same one.
+  - The communes near the parallel (Tah lies 0.6 km north of it) are tested again when the shapes of the communes come
+    (rule set 3): a commune is an area, and not its point.
+  - The check `places-complete` does not test the lines for the chapters: 1,034 pages have none until Set 5 fills the lands.
+  - When a place reaches two provinces through its parents, the first in the order of the source is taken. The tool
+    counts and lists such places now; today none of the 95 is one.
+  - `tools/ingest/lib/townfigures.ts` is used by one test and by no tool, and speaks of units of Egypt: adapt it or take
+    it out.
+  - Tifinagh names that failed the second witness (among them Casablanca, Beni Mellal, Zagora) wait for a source of IRCAM.
+  - The Tifinagh form of Talmest ends in a stray letter in the source (that of El Hanchane is not shown any more). Aguinane, Al Oued and Ourika show a
+    form that the loose comparison lets through and that reads like another word. Each needs a source of IRCAM.
+  - `phase-a.md`, which describes the working copies, is on the branch `phase-a` only; link to it from here when it is
+    merged.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 

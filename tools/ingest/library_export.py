@@ -3,8 +3,9 @@ one JSON line for each scan (one PDF file) into the work folder. Step 2 is tools
 
   python3 -I tools/ingest/library_export.py [out.jsonl]
 
-The default output is $MUSEUM_WORK/library/scans.jsonl. Only the standard library is used. Nothing on the drive is
-changed. The drive is slow: start this in the background.
+The default output is $MUSEUM_WORK/library/scans.jsonl. A name without a folder is a file of that folder; any
+other path must lie under $MUSEUM_WORK. E-mail addresses are removed from every string of every line. Only the
+standard library is used. Nothing on the drive is changed. The drive is slow: start this in the background.
 
 What is read (all read-only):
   - the full-text index  $MUSEUM_RAW/index/books.sqlite  (tables books, volumes; the page count of each volume)
@@ -62,8 +63,52 @@ def clean(v):
         return None
     if isinstance(v, list):
         v = "; ".join(str(x) for x in v if x is not None)
-    v = EMAIL.sub("", str(v)).strip()
+    v = scrub(str(v))
     return v or None
+
+
+def scrub(v):
+    """
+    The same value without e-mail addresses: in a string, in every item of a list and in every value of a dict, at
+    every depth. An uploader or a cataloguer sometimes writes an address into a title, a rights statement or a
+    name. The address of a person does not belong in the records of the museum. `main` calls this on every line
+    before it is written, so no field can be forgotten. An item of a list that held nothing but an address is
+    dropped: a string, or a dict whose values are all empty after the removal.
+    """
+    if isinstance(v, str):
+        if not EMAIL.search(v):
+            return v
+        v = EMAIL.sub("", v).replace("mailto:", "")
+        v = re.sub(r"<\s*>|\(\s*\)|\[\s*\]", "", v)
+        return re.sub(r"\s{2,}", " ", v).strip()
+    if isinstance(v, list):
+        out = []
+        for item in v:
+            x = scrub(item)
+            emptied = x != item and (x == "" or (isinstance(x, dict) and not any(x.values())))
+            if not emptied:
+                out.append(x)
+        return out
+    if isinstance(v, dict):
+        return {k: scrub(x) for k, x in v.items()}
+    return v
+
+
+def out_path_of(arg, work=None):
+    """
+    The file to write. No argument: $MUSEUM_WORK/library/scans.jsonl. A name without a folder is a file of
+    $MUSEUM_WORK/library. Any other path must lie under $MUSEUM_WORK, links followed: the file holds catalogue data
+    of the harvest, and a slip must not write it into the repository or onto another drive.
+    """
+    work = work or WORK
+    base = os.path.join(work, "library")
+    if not arg:
+        return os.path.join(base, "scans.jsonl")
+    path = os.path.join(base, arg) if not os.path.dirname(arg) else os.path.abspath(arg)
+    real, root = os.path.realpath(path), os.path.realpath(work)
+    if os.path.commonpath([real, root]) != root:
+        raise SystemExit(f"{arg}: the output must lie under $MUSEUM_WORK ({work}). Nothing was written.")
+    return path
 
 
 def jsonl(path):
@@ -203,7 +248,7 @@ def document_scans(manifest_path, by_folder):
 
 
 def main():
-    out_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(WORK, "library", "scans.jsonl")
+    out_path = out_path_of(sys.argv[1] if len(sys.argv) > 1 else None)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
 
     # The harvest lists of this repository. The first list that names an item wins (morocco-books.json).
@@ -350,7 +395,7 @@ def main():
     scans.sort(key=key)
     with open(out_path, "w", encoding="utf8") as f:
         for s in scans:
-            f.write(json.dumps(s, ensure_ascii=False, sort_keys=True) + "\n")
+            f.write(json.dumps(scrub(s), ensure_ascii=False, sort_keys=True) + "\n")
     ia = [s for s in scans if s.get("ia")]
     aco = [s for s in scans if s.get("aco")]
     print(f"written {len(scans)} scans to {out_path}: {len(ia)} files of {len(lists)} Internet Archive items "

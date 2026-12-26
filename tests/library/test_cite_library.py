@@ -4,12 +4,14 @@ python3 tests/library/test_cite_library.py
 Two things that the records of this museum's library need from tools/cite:
 - a folder of the index whose name the drive gave with letter and mark apart is found from a record, which writes
   composed letters;
-- the address of a leaf leaves out the leaves that the reader of the Internet Archive does not show (`skip`).
+- the address of a leaf leaves out the leaves that the reader of the Internet Archive does not show (`skip`),
+  and a page that is itself such a leaf is refused.
 
 No drive is needed: the tests build a small index of their own in a temporary folder.
 """
 from __future__ import annotations
 
+import json
 import sqlite3
 import sys
 import tempfile
@@ -97,6 +99,25 @@ class Leaves(unittest.TestCase):
     def test_a_volume_without_hidden_leaves_is_as_before(self):
         vol = {'v': '1', 'ia': 'x', 'f': 'ocr/x__x', 'r': 'vision'}
         self.assertEqual(citelib.leaf_address({'vols': [vol]}, vol, 100), 'https://archive.org/details/x/page/n99')
+
+    def test_a_page_that_is_a_hidden_leaf_is_refused(self):
+        # Before, page 39 gave the address of page 41: the reader would open another page than the cited one.
+        vol = {'v': '1', 'ia': 'histoiredelafriq01merc_0', 'r': 'ia', 'skip': [1, 39, 40, 437, 438, 498]}
+        for page in vol['skip']:
+            with self.assertRaises(ValueError, msg=page):
+                citelib.leaf_address({'vols': [vol]}, vol, page)
+
+    def test_the_shared_cases_of_the_address(self):
+        # site/lib/scan.ts answers the same cases in tests/library-morocco-rules.test.ts.
+        shared = json.loads((ROOT / 'tests' / 'library' / 'leaves.json').read_text(encoding='utf-8'))
+        source = {'vols': shared['volumes']}
+        for case in shared['cases']:
+            vol = next(v for v in shared['volumes'] if v['v'] == case['v'])
+            if case.get('refused'):
+                with self.assertRaises(ValueError, msg=case):
+                    citelib.leaf_address(source, vol, case['page'])
+            else:
+                self.assertEqual(citelib.leaf_address(source, vol, case['page']), case['want'], case)
 
 
 if __name__ == '__main__':
