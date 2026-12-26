@@ -1,0 +1,13 @@
+{
+  "about": "Where to begin: for the words that visitors search most, a short list of pages, shown above the results of the search page. \"words\": what a visitor types, compared without accents, articles and filler words (site/lib/guides.ts). \"ar\": the same words in Arabic, without need of the article. \"title\": the heading. \"lead\": for some of the words, the page of the list that stands first. \"to\": the pages in order: the id of a record, the id of a story with the number of its part, or an address with its name. The build fails on a page that does not exist. \"first\": famous names, exactly as a visitor types them, and the records that stand before all other results. \"start\": the first names that the search page offers before the visitor types. \"typed\": queries that visitors type, each with the page that must come first; the search check asks each one of the built index. The lists are written when the museum has its records, and the check of the launch refuses a museum in which a list is empty. `start.connections` holds the records that the Connections explorer offers to start with: `one` is a list of record ids, `two` a list of pairs for the way between two records. A record that the museum does not hold is left out of the page.",
+  "guides": [],
+  "first": [],
+  "start": {
+    "people": {},
+    "connections": {
+      "one": [],
+      "two": []
+    }
+  },
+  "typed": []
+}

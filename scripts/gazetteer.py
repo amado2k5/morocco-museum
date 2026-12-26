@@ -1,6 +1,7 @@
 """Gazetteer: every settlement and administrative unit of a country, joined from the open place lists on the drive.
 
-Usage: EGYPT_RAW=<root> PYTHONPATH=tools/pylib python3 scripts/gazetteer.py egypt
+Usage: MUSEUM_RAW=<root> PYTHONPATH=tools/pylib python3 scripts/gazetteer.py <country>
+The script stops when MUSEUM_RAW is not set: it reads the place lists of that folder and writes its index there.
 
 Inputs (country settings in scripts/countries/<country>.json, key "gazetteer"):
   - Wikidata: every item in the country whose type is a subclass of human settlement (Q486972), with its English and
@@ -16,7 +17,7 @@ within 3 km. Unmatched records are kept, each with its own source.
 """
 import json, math, os, re, sys, tarfile, time, unicodedata, urllib.parse, urllib.request, zipfile
 
-ROOT = os.environ.get("MUSEUM_RAW") or os.environ.get("EGYPT_RAW") or "."
+ROOT = os.environ.get("MUSEUM_RAW")
 UA = "islam-museum-groundwork/1.0 (https://islam.museum; open-access research archive) python-urllib"
 DEFAULT = {"egypt": {"wikidata_country": "Q79", "geonames": "places/geonames/EG.zip", "geonames_member": "EG.txt",
                      "osm": "places/osm/egypt-latest.osm.pbf",
@@ -139,6 +140,8 @@ def divisions(path):
 
 
 def main():
+    if not ROOT:
+        sys.exit("gazetteer.py: set MUSEUM_RAW to the folder of the harvest.")
     country = sys.argv[1]
     cfg = DEFAULT.get(country, {})
     cpath = os.path.join(ROOT, "scripts", "countries", f"{country}.json")

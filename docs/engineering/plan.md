@@ -30,8 +30,12 @@ Rules of the ground that bind every step:
 
 ## 2. What "done" means: the acceptance targets
 
-Each target is a check that runs on every set (`npm run check`). A target without a check is not a target. The
-numbers were chosen by the builder on 26 December 2026; a change of a number is a decision with a reason.
+Each target is a check. A target without a check is not a target. A target that is a rule ("no record without a
+source") runs on every set in `npm run check`. A target of fullness ("every chapter has its long account") cannot be
+true while the museum is being filled; it runs in `npm run check:launch`, which the deploy workflow of the public
+host runs and which stops a deploy (decision D24). `validate` prints the open points of the launch check in its run
+summary on every commit. The numbers were chosen by the builder on 26 December 2026; a change of a number is a
+decision with a reason.
 
 | # | Target | Check |
 |---|---|---|
@@ -62,8 +66,8 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 
 | Set | What | State |
 |---|---|---|
-| 1 | Design and architecture documents, the plan, the board tool | in work (26 Dec, 02:10) |
-| 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | |
+| 1 | Design and architecture documents, the plan, the board tool | merged 26 Dec (pull request 5) |
+| 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | in work (26 Dec), branch `set-02-engine` |
 | 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | |
 | 4 | Places: the administrative tree joined to the gazetteer; lands; names in three scripts; the locator map | |
 | 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | |
@@ -87,6 +91,73 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   `cloudflare-check` passed on 25 December (runs 51857726074 and 51860617792).
 - **26 Dec 02:05** The build image was made and both repositories were cloned into it.
 - **26 Dec 02:10** Set 1 in work on the branch `set-01-design-docs`.
+- **26 Dec 03:10** Set 1 merged (pull request 5). Set 2 in work on the branch `set-02-engine`.
+- **26 Dec 07:57** (UTC, as every time here) Set 2: a fresh review of the first commit named 21 points; the repairs are on the
+  branch (three commits and two merged helper branches). Set 3, the thin slice, is in work in a worktree of its own
+  (`set-03-thin-slice`): 204 places of one land, one state, 22 rulers, 13 monuments, the small map of a record.
+
+## 4a. What Set 2 set aside, and the set that brings it back
+
+A module of the Egypt engine that needs Morocco's data was taken out of the fork and is copied again from the
+reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its set begins (decision D21).
+
+| Module | Comes back in | What the Morocco version must do |
+|---|---|---|
+| The atlas (`site/templates/atlas.ts`, `site/scripts/atlas.js`, the Leaflet and PMTiles vendoring, `tools/maps/`) | Set 8 | Terrain first, no boundary by default; each boundary line with its source and date; the address is `/land/atlas/` (the smoke test asks for it there) |
+| The locator map and the static maps of a record | Sets 4 and 8 | One projection for every static map; a test of two known places in each direction (T9) |
+| The media tools (`tools/media/`: derive, pack, cards, review) | Set 7 | Picture review before the first upload; no card for human remains or hidden pictures |
+| The 3D tool (`tools/media/models.py`) | not planned | The surveys found no open 3D data of Morocco; `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` still names model, film and sound and must be set to what the museum holds in Set 7 |
+| The plates gallery of one book | not planned | A gallery of early pictures only if a set of open plates of Morocco is on the drive |
+
+Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
+is printed in the run. The whole suite on 26 December: 1,249 tests, 1,220 pass, 29 wait, 0 fail. They wait for:
+
+| What is missing | Tests that wait | Set |
+|---|---|---|
+| `derived/tiles/tiles.json` (the land under the atlas) | `tests/deploy/publish-tiles.test.js` (1), `tests/workers/site-workerd.test.js` (1) | 8 |
+| `derived/media/` (the index of the media packs) | `tests/deploy/smoke-parts.test.js` (1), `tests/media-pack-reader.test.js` (1) | 7 |
+| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 43 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
+| Records of a class (place, person, state, object, work, monument, holder, media) | 18 tests of names, sizes, captions, pictures, rulers, states and early years | 4, 5, 7 |
+| The search guides, the list of names, the stories | 4 tests (`guides`, `arabic`, `story`, the page state) | 11, 12 |
+| The harvest of labels on this machine (`schema/rulers.json`) | 1 test | 5 |
+| A local Neo4j (`GRAPH_TEST_NEO4J_URI`) | 1 test; it never runs in CI | not planned |
+
+To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
+
+## 4b. Open items that a later set must close
+
+- Door words in Arabic and Tifinagh for the eight doors, each from a source (Set 4).
+- The record of the United Nations on Western Sahara: harvest the resolutions and reports, write the standing note and the three labelled positions (Set 11). The flag `western-sahara` on a land is in place.
+- The Turns statements for the nineteen chapters of history, each with book and page (Set 9); the launch check lists the chapters that have none.
+- A title never falls back to a Wikidata number; labels are cleaned of bidirectional marks at ingest (one Arabic label of the stored Wikidata carries U+202B and U+202C) (Set 5).
+- The 24 `verify-at-launch` notes of the about pages (Set 13); the launch check lists each with its file and line. The repository names no contact address for corrections and takedowns: ask the founder with the runbook.
+- `schema/search-guides.json`: subject guides, people to start with and typed queries (Set 12).
+- The loose key of the search (`skeleton()` in `site/scripts/search-keys.js`) came with the engine and was made for
+  another romanisation. Measured on 26 December: it joins Marrakech and Marrakush, Ouarzazate and Warzazat, Kenitra
+  and Qunaytira, Ksar and Qasr, Oujda and Wagda; it does not join Djebel and Jebel, Tanger and Tanja, Guercif and
+  Jarsif, Essaouira and Sawira. Set 12 measures it against the alternative names of the gazetteer and adds the
+  French forms (dj, the soft c, the final -er, the article es-), each with a test.
+- Code comments name engineering documents that their sets still have to write: 07 (maps), 10 (library and
+  citations), 11 (search), 13 (media), 14 (calendar), 15 (stories).
+- The deploy workflows check the tile archives of the atlas without a condition; a deploy before Set 8 would stop
+  there. `MEDIA_KINDS` and the start records of the Connections explorer (`schema/search-guides.json`,
+  `start.connections`) are empty lists to fill.
+- The ingest library: what was set aside, the empty lists and the open points of Sets 4 to 9 are in `05-ingest.md`, sections 2, 3 and 5.
+- Firefox and WebKit runs of the browser check before the launch (`PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install webkit firefox`).
+- From the fresh review of Set 2 (26 December). The launch check now has two points for Western Sahara: the
+  sourced text of the standing note and the story of the three positions (D44); Set 11 closes both. Set 11 also
+  names the source of every statement about which towns lie in the territory. The owner-or-admin guard stands
+  inside the workflow files only: the runbook recommends a GitHub environment with a required reviewer for the
+  secrets (Set 15). The answers of the graph service carry `x-robots-tag: noindex`; that is kept, because the
+  answers are data for the explorer and every record has its own page (`09-graph-service.md`).
+- The harvest scripts in `scripts/` came from the groundwork. The residue check reads them for the places on the
+  network and the environment names of the sister museum only. Their defaults and examples still name the first
+  museum (`official_docs.py`, `--country` in `cleveland.py` and `met.py`, `gazetteer.py`, the list file of
+  `un_docs.sh`); the set that next runs a script cleans it (Sets 6, 7, 11). `tests/library/test_build_index.py`
+  fails 2 of 3 tests against the committed `scripts/build_index.py`; it is not part of `npm test`; Set 6 repairs or
+  removes it.
+- `tools/graph/sync.ts` still has `--no-first-load` although no workflow passes it (D37): it goes when the founder
+  has decided about the timer.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 
@@ -95,3 +166,7 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 | The name of the listed group that is missing from islam.museum's block list (Egypt open point 7) | the `safety` check, before the first deploy | to ask |
 | Whether the full islam.museum checks are wanted for the door pull request | Set 16 | to ask with the pull request |
 | Start of the media, Neo4j sync and deploy workflows; making the media release public | Set 15 | to ask when the runbook is ready |
+| A contact address for corrections and takedown requests (the repository names none) | the report and privacy pages, before the first deploy | to ask with the runbook |
+| Whether "Neo4j keep awake" gets a daily timer, or the founder starts it by hand: the AuraDB Free instance pauses after 72 hours without activity and is deleted after 30 days paused; before the first deploy nothing else writes the heartbeat (D37) | the graph, from now until the first deploy | to ask with the runbook; `neo4j-check` shows whether the instance is awake |
+| Whether "Neo4j sync" gets its Monday timer after the founder's first load (D37) | Set 15, after the first sync | to ask with the runbook |
+| Whether the secrets move into a GitHub environment with the founder as required reviewer, so that the rule "only the owner starts a deploy, a media upload or a sync" also holds outside the workflow files | Set 15 | to recommend in the runbook |

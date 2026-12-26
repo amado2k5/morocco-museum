@@ -1,0 +1,6 @@
+{
+  "about": "The records of the first rank among people, events and monuments, chosen by hand. The first rank decides who stands at the head of a chapter, of a hall and of the search. It is not a count of Wikipedia languages: such a count puts a footballer before a sultan. The list is ordered by time. It asks one question: would a teacher in Morocco miss this record at the head of its chapter? tools/ingest/lib/rank.ts applies it whenever a record is written; every other record of these three classes has the second or the third rank.",
+  "person": [],
+  "event": [],
+  "monument": []
+}

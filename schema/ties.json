@@ -1,0 +1,6 @@
+{
+  "about": "What a person who came from another country, or who ruled Morocco from one, has to do with Morocco, in one line. The page prints it as the fact \"In Morocco\". `offices`: every holder of the office whose years touch the span gets the line. `books`: from a page that was read; `says` holds the words of the page. `im`: from islam.museum's own record; `says` holds the words that stand in it, and the ingest stops when they do not.",
+  "offices": [],
+  "books": [],
+  "im": []
+}

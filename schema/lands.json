@@ -1,0 +1,226 @@
+{
+  "about": "The fourteen lands of the museum in six quarters. A land is a natural and historical region, not an administrative one. Each province or prefecture belongs to one land (`provinces`: the keys that x.prov of a place carries; the places tool fills and checks the list), and a place takes the land of its province. `order` is the order of the lands on every list: around the country from the Strait, down the ocean shore, through the plains and the mountains to the south, and last the east. `quarter` names the family of the land; the colour of a quarter is a token of the design system (docs/engineering/03-design-system.md). `soft` says where the edge of the land is not sharp. The lands and their edges are a choice of this museum (decision D5); the page of each land says so. `tile` is the place of the land on the tile map, a drawing of five columns and six rows in which every land is one square, set roughly where it lies (column 0 is the west, row 0 the north). The tile map draws no coast and no boundary: it shows which lands a power held, and nothing about their size or their edges.",
+  "quarters": [
+    {
+      "id": "north",
+      "label": "The northern shore",
+      "token": "q-north",
+      "glaze": "cobalt"
+    },
+    {
+      "id": "ocean",
+      "label": "The ocean shore",
+      "token": "q-ocean",
+      "glaze": "turquoise"
+    },
+    {
+      "id": "capitals",
+      "label": "The plains of the capitals",
+      "token": "q-capitals",
+      "glaze": "aubergine"
+    },
+    {
+      "id": "mountains",
+      "label": "The mountains",
+      "token": "q-mountains",
+      "glaze": "cedar green"
+    },
+    {
+      "id": "south",
+      "label": "The south",
+      "token": "q-south",
+      "glaze": "honey"
+    },
+    {
+      "id": "east",
+      "label": "The east",
+      "token": "q-east",
+      "glaze": "madder red"
+    }
+  ],
+  "lands": [
+    {
+      "order": 1,
+      "id": "land/strait-and-jbala",
+      "quarter": "north",
+      "label": "The Strait and the Jbala",
+      "short": "Strait and Jbala",
+      "note": "Tangier, Tetouan, Ceuta, Asilah, Larache, Chefchaouen, Ouezzane",
+      "provinces": [],
+      "tile": [
+        3,
+        0
+      ]
+    },
+    {
+      "order": 2,
+      "id": "land/rif",
+      "quarter": "north",
+      "label": "The Rif",
+      "short": "The Rif",
+      "note": "Al Hoceima, Nador, Melilla, the Mediterranean coast and its mountains",
+      "provinces": [],
+      "tile": [
+        4,
+        0
+      ]
+    },
+    {
+      "order": 3,
+      "id": "land/gharb-and-sebou",
+      "quarter": "ocean",
+      "label": "The Gharb and the Sebou",
+      "short": "Gharb and Sebou",
+      "note": "Kenitra, Sidi Kacem, the plain of the lower Sebou",
+      "provinces": [],
+      "tile": [
+        2,
+        1
+      ]
+    },
+    {
+      "order": 4,
+      "id": "land/tamesna-and-chaouia",
+      "quarter": "ocean",
+      "label": "Tamesna and the Chaouia",
+      "short": "Tamesna and Chaouia",
+      "note": "Rabat, Salé, Casablanca, Settat, the coast from the Bou Regreg to the Oum Er-Rbia",
+      "provinces": [],
+      "tile": [
+        1,
+        2
+      ]
+    },
+    {
+      "order": 5,
+      "id": "land/doukkala-abda-haha",
+      "quarter": "ocean",
+      "label": "Doukkala, Abda and the Haha coast",
+      "short": "Doukkala to Haha",
+      "note": "El Jadida, Safi, Essaouira",
+      "provinces": [],
+      "tile": [
+        1,
+        3
+      ]
+    },
+    {
+      "order": 6,
+      "id": "land/fez-meknes-sais",
+      "quarter": "capitals",
+      "label": "Fez, Meknes and the Saïs",
+      "short": "Fez and Meknes",
+      "note": "Fez, Meknes, Volubilis, Moulay Idriss Zerhoun, Sefrou, Taza",
+      "provinces": [],
+      "tile": [
+        3,
+        1
+      ]
+    },
+    {
+      "order": 7,
+      "id": "land/tadla-and-haouz",
+      "quarter": "capitals",
+      "label": "The Tadla and the Haouz of Marrakesh",
+      "short": "Tadla and Haouz",
+      "note": "Marrakesh, Beni Mellal, the plains below the High Atlas",
+      "provinces": [],
+      "tile": [
+        2,
+        2
+      ]
+    },
+    {
+      "order": 8,
+      "id": "land/middle-atlas",
+      "quarter": "mountains",
+      "label": "The Middle Atlas",
+      "short": "Middle Atlas",
+      "note": "Ifrane, Azrou, Khenifra, Midelt, the cedar forests and the upper Moulouya",
+      "provinces": [],
+      "tile": [
+        3,
+        2
+      ]
+    },
+    {
+      "order": 9,
+      "id": "land/high-atlas",
+      "quarter": "mountains",
+      "label": "The High Atlas",
+      "short": "High Atlas",
+      "note": "Toubkal, Tinmel, Azilal, the passes of Tizi n'Test and Tizi n'Tichka",
+      "provinces": [],
+      "tile": [
+        2,
+        3
+      ]
+    },
+    {
+      "order": 10,
+      "id": "land/souss-and-anti-atlas",
+      "quarter": "south",
+      "label": "The Souss and the Anti-Atlas",
+      "short": "Souss and Anti-Atlas",
+      "note": "Agadir, Taroudant, Tiznit, Tafraout, the granaries of the Anti-Atlas",
+      "provinces": [],
+      "tile": [
+        1,
+        4
+      ]
+    },
+    {
+      "order": 11,
+      "id": "land/draa",
+      "quarter": "south",
+      "label": "The Draa",
+      "short": "The Draa",
+      "note": "Ouarzazate, Zagora, the valley of the Draa and its ksour",
+      "provinces": [],
+      "tile": [
+        3,
+        3
+      ]
+    },
+    {
+      "order": 12,
+      "id": "land/tafilalt-and-ziz",
+      "quarter": "south",
+      "label": "The Tafilalt and the Ziz",
+      "short": "Tafilalt and Ziz",
+      "note": "Errachidia, Erfoud, Rissani, Sijilmasa, Tinghir and the Todgha",
+      "provinces": [],
+      "tile": [
+        4,
+        2
+      ]
+    },
+    {
+      "order": 13,
+      "id": "land/sahara-oued-noun-to-oued-eddahab",
+      "quarter": "south",
+      "label": "The Sahara from the Oued Noun to the Oued Eddahab",
+      "short": "The Sahara",
+      "note": "Guelmim, Tan-Tan, Tarfaya, Laayoune, Smara, Boujdour, Dakhla",
+      "provinces": [],
+      "territory_note": true,
+      "tile": [
+        0,
+        5
+      ]
+    },
+    {
+      "order": 14,
+      "id": "land/moulouya-east-figuig",
+      "quarter": "east",
+      "label": "The Moulouya, the eastern steppe and Figuig",
+      "short": "The east",
+      "note": "Oujda, Berkane, Taourirt, Jerada, Bouarfa, Figuig",
+      "provinces": [],
+      "tile": [
+        4,
+        1
+      ]
+    }
+  ]
+}

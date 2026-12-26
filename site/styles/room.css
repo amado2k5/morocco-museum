@@ -1,0 +1,35 @@
+/* Room mode: a television, a projector or a kiosk, read from across a room. It is a choice (the switch in the
+   header, or ?room=1), because a television reports the same size as a desktop screen. */
+/* A television that reports 3840 x 2160 gets the letters of one that reports 1920 x 1080, twice as many points high. */
+html[data-room] { font-size: max(160%, min(1.3334vw, 2.3704vh)); --measure: 30em; --text-muted: var(--text); --gutter: 5vw; }
+html[data-room] body { padding: 4vh 0 calc(4vh + 4.2rem); }
+html[data-room] :focus-visible { outline-width: 6px; outline-offset: 4px; }
+/* The header is the same on every page, so that a remote control reaches every hall and the search from every page:
+   one line with the mark, the link to the search page and the two switches, then one line with the seven halls, then
+   the line "where and when". The search box of the header gives its place to the link: the search page has a large
+   box, and the arrows lead into it (room.js). The arrow keys go earlier and later, and from land to land. */
+html[data-room] .site-head { flex-wrap: wrap; }
+html[data-room] .halls { order: 3; flex: 1 0 100%; margin: 0 calc(-1 * var(--s-3)); }
+html[data-room] .halls ul { flex-wrap: wrap; overflow: visible; -webkit-mask: none; mask: none; padding-right: 0; }
+html[data-room] .halls a { padding: .8rem var(--s-3) .65rem; }
+html[data-room] .site-head .find, html[data-room] .mark-s { display: none; }
+html[data-room] .mark { margin-right: auto; }
+html[data-room] .find-link { display: inline-flex; }
+html[data-room] .site-head .sw[data-switch] { display: inline-flex; }
+/* An open list of the lands or of the chapters hangs under its line and ends above the line of the keys, and above
+   the part of the screen where the remote control stops (82 parts of 100, room.js). The numbers are the upper
+   margin of the page (4vh), the two lines of the header and this line (8.6rem), and the tallest line of the keys
+   (6.4rem). The check in a browser opens both lists at three sizes and measures them. */
+html[data-room] .ww-panel { max-height: min(96vh - 15rem, 78vh - 8.6rem); }
+/* The show has a size of its own, made for a room: it does not grow a second time. */
+html[data-room]:has(body.p-show) { font-size: 100%; }
+html[data-room] body.p-show { padding: 0; }
+/* The keys of the remote control, in one quiet line at the foot of the screen. */
+.room-keys { position: fixed; z-index: 20; inset: auto 0 0; margin: 0; padding: .8rem var(--gutter) calc(.6rem + 1.5vh); display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.8rem; max-height: 6.4rem; overflow: hidden; background: var(--bg-raised); border-top: 1px solid var(--line-strong); font: 500 .75rem/1.5 var(--sans); }
+.room-keys span { max-width: 22rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-keys b { font-weight: 700; }
+.room-keys kbd { display: inline-block; min-width: 1.9em; margin-right: .3em; padding: 0 .4em; border: 1px solid var(--line-strong); text-align: center; font: 600 1em/1.4 var(--serif); }
+html[data-room] .rec-cols { display: block; }
+html[data-room] .rec-side { margin-bottom: var(--s-5); }
+html[data-room] .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+html[data-room] .compass a { min-height: 5rem; border-width: 2px; }

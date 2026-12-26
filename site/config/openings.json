@@ -1,0 +1,7 @@
+{
+  "about": "The picture that opens a chapter, a land, a door and a hall. Every picture is chosen by hand after a look at it: `media` is the id of the picture without \"media/\", `of` the record whose page tells of it, `says` the caption and `alt` the text that stands for the picture. A picture of human remains and a picture of a person who is never shown open no page. The lists start empty and are filled after the picture review.",
+  "chapters": {},
+  "lands": {},
+  "doors": {},
+  "halls": {}
+}

@@ -1,0 +1,5 @@
+{
+  "about": "Parts of a scan that are a work of their own: a translation, or a modern study bound before an old text. A citation keeps the address of the scan (the slug, the volume and the page that the index knows), and the page names the work that stands there. `in` and `v` are the scan; `pages` are its first and last page in that volume, when the part does not fill it; `as` is the source record that is shown; `words` is the place in words, with {p} for the page of the scan; `notes` are lines for the page of the scan itself. `url` is the address of the page, when there is a better one than that of the scan. The list is empty until a scan of the library of this museum is found to hold such a part. Each row is then compared with the pages of the scan before it is written here.",
+  "parts": [],
+  "notes": []
+}

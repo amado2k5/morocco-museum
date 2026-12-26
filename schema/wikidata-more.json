@@ -1,0 +1,4 @@
+{
+  "about": "Entities of Wikidata that the harvest does not hold in full and that a record needs: the Wikidata id, the label, the reason, and for some the id that the record gets. tools/ingest/wikidata-more.ts reads them from the Wikidata API into the work folder, and stops when a label is not the one that stands here.",
+  "entities": []
+}

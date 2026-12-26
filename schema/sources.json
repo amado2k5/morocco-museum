@@ -1,0 +1,80 @@
+{
+  "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
+  "sources": [
+    {
+      "id": "source/morocco-museum",
+      "kind": "museum",
+      "label": "morocco.islam.museum",
+      "publisher": "islam.museum",
+      "url": "https://morocco.islam.museum/",
+      "lic": "cc0",
+      "desc": "This museum. It is the source of its own choices: the chapters, the lands and their quarters, the doors, and the groupings that its tools compute. Each such choice is named as the museum's own on the page that shows it."
+    },
+    {
+      "id": "source/wikidata",
+      "kind": "dataset",
+      "label": "Wikidata",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://www.wikidata.org/",
+      "lic": "cc0",
+      "desc": "The free knowledge base of the Wikimedia projects. The museum harvested the entities linked to Morocco in December 2026."
+    },
+    {
+      "id": "source/wikimedia-commons",
+      "kind": "media-collection",
+      "label": "Wikimedia Commons",
+      "publisher": "Wikimedia Foundation",
+      "url": "https://commons.wikimedia.org/",
+      "lic": "cc-by-sa",
+      "desc": "The media library of the Wikimedia projects. Each file keeps its own licence and credit."
+    },
+    {
+      "id": "source/periodo",
+      "kind": "dataset",
+      "label": "PeriodO",
+      "publisher": "PeriodO project",
+      "url": "https://perio.do/",
+      "lic": "cc0",
+      "desc": "A gazetteer of scholarly definitions of historical periods. Each definition names the authority that made it."
+    },
+    {
+      "id": "source/geonames",
+      "kind": "dataset",
+      "label": "GeoNames",
+      "publisher": "GeoNames",
+      "url": "https://www.geonames.org/",
+      "lic": "cc-by",
+      "terms": "CC BY 4.0",
+      "desc": "A geographical database of place names and coordinates."
+    },
+    {
+      "id": "source/openstreetmap",
+      "kind": "dataset",
+      "label": "OpenStreetMap",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "lic": "odbl",
+      "terms": "ODbL 1.0",
+      "desc": "The free map of the world, made by its contributors."
+    },
+    {
+      "id": "source/pleiades",
+      "kind": "dataset",
+      "label": "Pleiades",
+      "publisher": "Institute for the Study of the Ancient World, New York University, and the Ancient World Mapping Center",
+      "url": "https://pleiades.stoa.org/",
+      "lic": "cc-by",
+      "terms": "CC BY 3.0",
+      "desc": "A gazetteer of ancient places."
+    },
+    {
+      "id": "source/islam-museum",
+      "kind": "museum",
+      "label": "islam.museum",
+      "publisher": "islam.museum",
+      "url": "https://islam.museum/",
+      "lic": "cc-by-sa",
+      "desc": "The parent museum. Records of the Islamic era that it keeps are shown here read-only, with a link to the original."
+    }
+  ]
+}

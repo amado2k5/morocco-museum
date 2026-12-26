@@ -1,0 +1,96 @@
+/* The home page, the halls, the lists, the pages about the museum and the search page. */
+.home-head { margin-bottom: var(--s-6); }
+.home-head h1 { margin: 0 0 var(--s-2); }
+.h-name { display: block; font-size: var(--t-5); letter-spacing: .14em; text-transform: uppercase; line-height: 1; }
+.h-sub { display: block; margin-top: var(--s-2); font-size: var(--t-2); font-style: italic; font-weight: 400; color: var(--text); }
+/* The name of the country in Arabic and in Tifinagh, as text. Each form has a line of its own at every width, as on
+   a road sign of the country. Two forms in one row fit or wrap by the width of their letters, and the letters change
+   when the web font arrives: the page then moves while it loads (decision D46). */
+.home-scripts { display: grid; justify-items: start; gap: var(--s-1); margin: var(--s-3) 0; font-size: var(--t-3); line-height: 1.4; color: var(--heading); }
+.home-scripts .lg { font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); }
+/* A name and its Latin form stay on one line. */
+.home-scripts .h-form { white-space: nowrap; }
+.home .lede { max-width: var(--measure); }
+.home h2 { font-size: var(--t-3); }
+.home section > p { max-width: var(--measure); }
+.find.find-big { display: block; max-width: 40rem; margin: var(--s-5) 0 0; }
+.find-big label { display: block; margin-bottom: var(--s-2); font: 600 var(--t-0)/1.3 var(--sans); color: var(--heading); }
+.find-big > div { display: flex; }
+.find-big input { flex: 1 1 auto; width: auto; min-width: 0; min-height: 3.25rem; font-size: var(--t-0); }
+.find-big button { min-height: 3.25rem; padding: 0 var(--s-5); font-size: var(--t-0); background: var(--heading); border-color: var(--heading); color: var(--bg); }
+.find-big button:hover { background: var(--link-hover); border-color: var(--link-hover); color: var(--bg); }
+.find-hint { margin: var(--s-2) 0 0; font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
+@media (min-width: 64em) and (min-height: 34em) {
+  .home-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 var(--s-7); align-items: end; }
+  .home-head > :is(h1, .home-scripts, .lede) { grid-column: 1; }
+  .home-head > .find { grid-column: 2; grid-row: 1 / span 3; margin: 0; }
+}
+.hall-head, .list-head { margin-bottom: var(--s-5); }
+.hall-head h1 { font-size: var(--t-5); margin-bottom: var(--s-3); }
+.hall-head .fig { margin: var(--s-4) 0 0; column-gap: var(--s-4); background: none; border: 0; }
+.hall-head .fig img { max-height: 26rem; margin: 0; object-position: 0 0; }
+.hall-head .fig figcaption { padding: var(--s-2) 0 0; background: none; border: 0; color: var(--text-muted); }
+.hall-of { margin: var(--s-1) 0 0; font: 400 var(--t--1)/1.45 var(--sans); }
+@media (min-width: 60em) {
+  .hall-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); align-items: center; }
+  .hall-head .fig { margin-top: 0; }
+  .hall-head > div:only-child { grid-column: 1 / -1; }
+}
+.list-head h1 { margin-bottom: var(--s-2); }
+.list-count { margin: 0 0 var(--s-3); font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* A list with no record yet says so in one sentence, in place of a count and an empty list. */
+.list-none { max-width: var(--measure); }
+.doc { max-width: 46rem; }
+.doc h2 { font-size: var(--t-2); }
+.doc h3 { font-size: var(--t-1); }
+.doc li { margin-bottom: var(--s-1); }
+.doc code { font: 400 .9em/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--bg-sunken); padding: .1em .3em; overflow-wrap: anywhere; }
+.doc pre { overflow-x: auto; padding: var(--s-3) var(--s-4); background: var(--bg-sunken); border: 1px solid var(--line); }
+.doc pre code { background: none; padding: 0; }
+@media (min-width: 120em) {
+  /* Very wide screens: the text keeps its measure and the room goes to the margins and the lists. */
+  main { padding-left: max(var(--gutter), calc((100vw - 10.5rem - 96rem) / 3)); }
+  .rec, .list-page, .hall, .home { max-width: 96rem; }
+}
+
+/* The search page: what the script writes into the results. */
+.results:empty { display: none; }
+/* A question in the address: the page keeps room for the answer, and the lists below do not jump. When the answer
+   is empty (data-empty) the lists come up to the visitor; the script keeps the page as long as it was, so that the
+   foot of the page does not jump under a visitor who went down the page while it waited. */
+[data-js][data-asked]:not([data-broken], [data-empty]) .results { display: block; min-height: 70vh; }
+/* The passages come after the names. Until then a visitor who scrolls down fast would see the lists and lose them again. */
+[data-js][data-asked]:not([data-broken], [data-answered]) :is(.results, #cx) ~ section { visibility: hidden; }
+.results { margin-top: var(--s-5); }
+.results h2 { margin-top: var(--s-5); }
+.results .find-note { max-width: 40rem; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }
+.results .find-year a { font-weight: 600; }
+.results .find-scope a { display: inline-block; padding: .2rem 0; font-weight: 600; }
+/* Without scripts the page says that it did not look the word up. */
+.find-off { max-width: 46rem; margin-top: var(--s-4); padding: var(--s-3) var(--s-4); border-inline-start: .25rem solid var(--line-strong); background: var(--bg-raised); font: 400 var(--t--1)/1.5 var(--sans); }
+.results .guide { padding: var(--s-4) var(--s-4) var(--s-3); border: 1px solid var(--line-strong); background: var(--bg-raised); }
+.results .guide h2 { margin-top: 0; }
+.bars .n { display: inline-block; min-width: 4rem; font-variant-numeric: tabular-nums; }
+.bars td { width: 45%; }
+.bars .bar { width: calc(100% - 4.5rem); height: .5rem; vertical-align: middle; }
+.bars .bar rect { fill: var(--heading); }
+.guides { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--s-5) var(--s-6); }
+.guides h2 { font-size: var(--t-1); margin: 0 0 var(--s-2); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--s-1); margin: 0 0 var(--s-4); }
+.chips button, .results .more {
+  display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 var(--s-3);
+  border: 1px solid var(--line-strong); background: var(--bg-raised); color: var(--text);
+  font: 500 var(--t--1)/1 var(--sans);
+}
+.chips button:hover, .results .more:hover { background: var(--bg-sunken); color: var(--link-hover); }
+.chips button[aria-pressed="true"] { background: var(--heading); border-color: var(--heading); color: var(--bg); }
+.chips button[aria-pressed="true"] .count { color: inherit; }
+.chips .count { margin-inline-start: .4em; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.results .aka { color: var(--text-muted); }
+/* A passage of a text that answers: the page and the heading, then the piece of text with the words marked. */
+.passages { list-style: none; margin: 0 0 var(--s-4); padding: 0; max-width: var(--measure); }
+.passages li { padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+.passages li > a { display: inline-block; padding: .2rem 0; font-size: var(--t-0); }
+.passages .meta { display: block; font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.passages p { margin: var(--s-1) 0 0; font-size: var(--t--1); line-height: 1.5; }
+.passages mark { padding: 0 .1em; background: none; color: var(--heading); font-weight: 700; text-decoration: underline; text-decoration-thickness: .08em; text-underline-offset: .18em; }

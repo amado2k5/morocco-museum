@@ -1,0 +1,112 @@
+/* Design tokens. Two themes: Limewash (light) and Night (dark). See docs/engineering/03-design-system.md.
+   Every colour is a plain value, so that both themes are complete in a browser that does not know light-dark()
+   (Safari before 17.5, Chromium before 123, many television browsers). The colours of Limewash stand in the first
+   rule. The colours of Night stand twice, in the same order: once for the visitor who has chosen nothing and whose
+   device asks for a dark page, and once for the visitor who chose Night with the switch (site/scripts/theme.js sets
+   data-theme). The contrast check reads the three sets and refuses two sets of Night that differ. Both sets of
+   Night are for screens: on paper every page takes the colours of print.css. */
+:root {
+  color-scheme: light dark;
+  --bg: #f7f3ea;
+  --bg-raised: #fffdf8;
+  --bg-sunken: #ece5d6;
+  --text: #1d1b18;
+  --text-muted: #5a544a;
+  --heading: #14263d;
+  --link: #1a4e8a;
+  --link-hover: #0f3566;
+  --line: #d9cfbb;
+  --line-strong: #7a705d;
+  --focus: #b0531f;
+  --q-north: #1f4f9a;
+  --q-ocean: #0f6b70;
+  --q-capitals: #6a2f5b;
+  --q-mountains: #2c6a45;
+  --q-south: #8a5a00;
+  --q-east: #a03a22;
+  --ok: #2c6a45;
+  --warn: #8a5a00;
+
+  --serif: "Source Serif 4", "Source Serif 4 Fallback", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: "Source Sans 3", "Source Sans 3 Fallback", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --arabic: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", "Scheherazade New", serif;
+  --tifinagh: "Noto Sans Tifinagh", "Ebrima", sans-serif;
+  --hebrew: "Noto Serif Hebrew", "Times New Roman", serif;
+
+  --t--1: clamp(.875rem, .86rem + .08vw, .9375rem);
+  --t-0: clamp(1.0625rem, 1.03rem + .16vw, 1.1875rem);
+  --t-1: clamp(1.2rem, 1.15rem + .25vw, 1.4rem);
+  --t-2: clamp(1.45rem, 1.36rem + .44vw, 1.8rem);
+  --t-3: clamp(1.75rem, 1.59rem + .81vw, 2.4rem);
+  --t-4: clamp(2.1rem, 1.78rem + 1.63vw, 3.4rem);
+  --t-5: clamp(2.6rem, 2rem + 3vw, 5rem);
+
+  --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem; --s-5: 1.5rem; --s-6: 2rem; --s-7: 3rem; --s-8: 4rem;
+  --s-9: 6rem; --s-10: 8rem;
+  --gutter: clamp(1rem, 4vw, 4rem);
+  --measure: 36em;
+  --d-1: 120ms; --d-2: 200ms; --d-3: 360ms;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  /* The right end of a strip that scrolls sideways fades, which says that there is more. */
+  --fade: linear-gradient(90deg, #000 calc(100% - 2rem), transparent);
+  /* The colour of the land of the page. Without a land it is the colour of the headings. */
+  --land: var(--heading);
+}
+/* Night, for the visitor who has chosen nothing: the device decides. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1420;
+    --bg-raised: #171d2c;
+    --bg-sunken: #0a0e17;
+    --text: #ece6d8;
+    --text-muted: #a9a595;
+    --heading: #f4efe2;
+    --link: #8fb8f0;
+    --link-hover: #bdd5f7;
+    --line: #2a3246;
+    --line-strong: #6f7a94;
+    --focus: #ffb454;
+    --q-north: #7fa8ee;
+    --q-ocean: #5cc7c4;
+    --q-capitals: #d39ac8;
+    --q-mountains: #7fc797;
+    --q-south: #e8c36a;
+    --q-east: #f09a7e;
+    --ok: #7fc797;
+    --warn: #e8c36a;
+  }
+}
+/* Night, for the visitor who chose it. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1420;
+    --bg-raised: #171d2c;
+    --bg-sunken: #0a0e17;
+    --text: #ece6d8;
+    --text-muted: #a9a595;
+    --heading: #f4efe2;
+    --link: #8fb8f0;
+    --link-hover: #bdd5f7;
+    --line: #2a3246;
+    --line-strong: #6f7a94;
+    --focus: #ffb454;
+    --q-north: #7fa8ee;
+    --q-ocean: #5cc7c4;
+    --q-capitals: #d39ac8;
+    --q-mountains: #7fc797;
+    --q-south: #e8c36a;
+    --q-east: #f09a7e;
+    --ok: #7fc797;
+    --warn: #e8c36a;
+  }
+}
+/* Limewash, for the visitor who chose it on a device that asks for a dark page. */
+:root[data-theme="light"] { color-scheme: light; }
+/* The six quarters. An element that names a quarter takes its colour; the name of the land always stands beside it. */
+[data-q="north"] { --land: var(--q-north); }
+[data-q="ocean"] { --land: var(--q-ocean); }
+[data-q="capitals"] { --land: var(--q-capitals); }
+[data-q="mountains"] { --land: var(--q-mountains); }
+[data-q="south"] { --land: var(--q-south); }
+[data-q="east"] { --land: var(--q-east); }

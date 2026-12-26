@@ -1,0 +1,28 @@
+{
+  "about": "Why a record of the Wikidata tool is in this museum (tools/ingest/lib/belong.ts). The harvest holds every entity that names Morocco in any statement, and many of them only pass by. An event, a person or a subject keeps its record only when one line can say what it has to do with Morocco. 'country' is the country of today and what Wikidata calls it in other times: the first row must be the country of site/config/site.json, and a test compares the two. 'words' are parts of regular expressions: one of them in the label, in another English name or in the description is a reason. The list begins with the name of the country; the names of its towns, lands and ruling houses are added by the set that reads Wikidata. 'names' are those of the words that are also names of people: in the name of a person they say nothing. 'words_ar' are the same words in Arabic, without the article, and 'places_im' the ids of the places of the country at islam.museum: the tool that reads the records of islam.museum uses both. 'statements' are the properties whose value is a reason when it is one of 'country', a place or a monument of the country with a record, an office of rule, or has one of the words in its label. For the properties of 'through' a value also counts when its own country is the country (a club, a university). 'wide' are labels of values that say nothing, because they are larger than the country. 'union' names states that held the country and another land together: a citizenship, a birth or a death in one of these 'states' says nothing about a person who also has a citizenship of the 'other' land, or whose description has that word. 'many': a country counts as one of a list no longer than this; a language or a people of many countries is not of this country. 'root' are the properties that make a person one of the country: only such a person carries a reason over to family, teachers and pupils ('kin'). 'took_part': an event counts when this number of people of the country took part in it. 'offices' are offices of a power from outside whose holders were sovereigns of the country in the given years, each with the reason. 'keep' and 'out' are entities that a person looked at and kept, or left out, against the rule; 'out_im' does the same for records of islam.museum; 'lower' and 'first' move a record below or into the first importance. Each row has the id, the label read back from the stored file, and the reason. The lists 'names', 'words_ar', 'places_im', 'union', 'offices', 'keep', 'out', 'out_im', 'lower' and 'first' start empty: the set that reads Wikidata fills them, each row with its evidence.",
+  "country": [["Q1028", "Morocco"]],
+  "words": ["morocc\\w*"],
+  "words_ar": [],
+  "places_im": [],
+  "names": [],
+  "wide": ["Mediterranean Sea", "Southern Mediterranean", "North Africa", "Northern Africa", "Africa", "Sahara", "Maghreb", "Arab world", "Muslim world", "Islamic world", "Roman Empire", "World War I", "World War II", "Berbers"],
+  "statements": {
+    "event": ["P17", "P276", "P131", "P495", "P1001", "P159", "P740", "P361", "P710", "P1344", "P2348", "P138", "P189", "P112", "P921", "P2596"],
+    "person": ["P27", "P19", "P20", "P119", "P551", "P937", "P39", "P97", "P53", "P69", "P108", "P463", "P102", "P106", "P101", "P140", "P607", "P1344", "P800", "P54", "P2348", "P2596", "P172", "P103"],
+    "topic": ["P17", "P276", "P131", "P495", "P1001", "P159", "P740", "P361", "P2348", "P2596", "P279", "P31", "P36", "P112", "P138", "P921", "P366", "P101", "P140", "P127", "P137", "P37", "P155", "P156", "P50", "P86", "P136", "P189", "P195", "P1269", "P1408", "P103", "P180", "P84", "P88", "P176"],
+    "group": ["P17", "P276", "P131", "P495", "P1001", "P159", "P740", "P361", "P2348", "P2596", "P279", "P112", "P127", "P138", "P140", "P463", "P118", "P115", "P155", "P156", "P1365", "P1366", "P921", "P53", "P37", "P2936"],
+    "work": ["P17", "P276", "P131", "P495", "P1001", "P159", "P740", "P361", "P2348", "P2596", "P50", "P57", "P58", "P86", "P98", "P110", "P123", "P161", "P162", "P170", "P175", "P136", "P407", "P1071", "P180", "P189", "P195", "P291", "P840", "P915", "P921", "P144", "P941", "P179", "P272", "P138", "P84", "P88", "P112", "P37", "P7937"]
+  },
+  "through": ["P19", "P20", "P39", "P54", "P69", "P102", "P108", "P119", "P361", "P463", "P551", "P607", "P937", "P1344", "P50", "P57", "P58", "P86", "P98", "P112", "P161", "P162", "P170", "P175", "P272", "P291", "P123", "P118"],
+  "many": 5,
+  "union": [],
+  "root": ["P27", "P19", "P20", "P119", "P551", "P937", "P39", "P97", "P53"],
+  "kin": {"person": ["P22", "P25", "P26", "P40", "P3373", "P1066", "P802"], "event": ["P361"], "group": ["P361", "P279"], "work": ["P361", "P155", "P156"]},
+  "took_part": {"properties": ["P607", "P1344"], "people": 3},
+  "offices": [],
+  "keep": [],
+  "out": [],
+  "out_im": [],
+  "lower": [],
+  "first": []
+}

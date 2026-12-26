@@ -247,8 +247,8 @@ morocco/_meta/deploys/<id>.json   the record of each deploy
 - **Media** travel as packs attached to a GitHub release; the `media` workflow uploads them. The release must be
   public before the workflow can read it (runbook).
 - **The graph**: this museum's own AuraDB Free instance. Relationships run out before nodes: the projection is sized
-  against 400,000 relationships first, with a ceiling of 85% of each limit, and prints what it left out. Villages,
-  sources and media are not loaded. The Worker answers fixed, parameterised questions; a daily trigger keeps the
+  against 400,000 relationships first, with a ceiling of 85% of each limit, and prints what it left out. Sources and
+  media are never loaded; villages and douars are loaded last and cut first. The Worker answers fixed, parameterised questions; a daily trigger keeps the
   instance awake; every page is complete without the service.
 - **islam.museum's records** are copied read-only at a recorded commit, keep their ids, carry `own: "im"` and link
   back. Where both museums could describe one entity, islam.museum's record wins and this museum adds only its edges.
@@ -283,7 +283,9 @@ on the built site `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `man
 browser check with axe, 14 sizes, both themes, Room view, scripts on and off, and layout shift on a slow network).
 New here, one for each promise of the plan (`plan.md`, section 2): `places-complete`, `coverage`, `floor`, `ledes`,
 `positions`, `scripts`, `residue`, `claims`. The check `ids` also refuses a repeated word, a Wikidata number and a
-cut-off slug.
+cut-off slug. On the built site, `links` also refuses a link to a place inside a page (`/land/#h-regions`) when the
+page has no element with that id, and `empty` refuses a `<nav>` without a link and a list without an item: a
+template that has nothing to list says so in a sentence.
 
 ## 11. Workflows
 
