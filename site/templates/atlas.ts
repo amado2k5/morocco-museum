@@ -17,7 +17,7 @@ export const ATLAS_URL = '/land/atlas/';
  * The archives of the land, one for each theme. The last part of a name is the edition: a name never means other
  * bytes (tools/deploy/publish-tiles.mjs), so a new drawing has a new edition here and in derived/tiles/tiles.json.
  */
-export const TILES = { light: '/tiles/limewash-proof.pmtiles', dark: '/tiles/night-proof.pmtiles' } as const;
+export const TILES = { light: '/tiles/limewash-proof-2.pmtiles', dark: '/tiles/night-proof-2.pmtiles' } as const;
 
 /** The address of the atlas at one point: zoom, latitude, longitude. */
 export const atlasAt = (lat: number, lon: number, zoom = 10): string => `${ATLAS_URL}?at=${zoom}/${lat.toFixed(4)}/${lon.toFixed(4)}`;

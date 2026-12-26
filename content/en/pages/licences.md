@@ -28,19 +28,19 @@ The museum draws the lands as a tile map: one square for each land, set roughly 
 The small map on the page of a place shows where the place lies on the ground. It is one drawing for the whole museum, and it has three layers:
 
 - The land and the rivers are from [Natural Earth](https://www.naturalearthdata.com/), at the scale of 1:10 million. Natural Earth is in the public domain. The museum joined the land of the map into one shape, so the drawing has no line inside the land.
-- The high ground (above 500, 1,000, 2,000 and 3,000 metres) is worked out from the Copernicus DEM GLO-30, a model of the heights of the ground. The museum took the mean height of each minute of arc, about 1.9 kilometres, so a narrow summit is lower on the map than on the ground. The notice of the source: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.
+- The high ground (above 500, 1,000, 2,000 and 3,000 metres) is worked out from the Copernicus DEM GLO-30, a model of the heights of the ground. The museum took the mean height of each minute of arc, about 1.9 kilometres, so a narrow summit is lower on the map than on the ground. The [page of the provider](https://copernicus-dem-30m.s3.amazonaws.com/readme.html) says that GLO-30 Public is "available on a free basis for the general public", under the terms of its licence.
 - The mark of the place is the position that the record of the place gives, with its source.
 
 The atlas in the hall Land lies on a picture of the land that the museum drew from two sources:
 
-- The shading of the hills is worked out from the Copernicus DEM GLO-30, under the same notice as above.
-- The kinds of ground and the water, with the coast, are from ESA WorldCover 2021, a map of the land cover at 10 metres, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The museum joined its classes into six and coloured them. The credit of the source: ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+- The shading of the hills is worked out from the Copernicus DEM GLO-30, under the same terms as above.
+- The kinds of ground and the water, with the coast, are from ESA WorldCover 2021, a map of the land cover at 10 metres, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The museum joined its classes into six and coloured them. The credit of the source: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
 
 The atlas is shown with two open programs, Leaflet and PMTiles, which the museum serves itself.
 
 The small map and the atlas draw no boundary line. A map of the museum that draws one names the source and the date of the line beside it.
 
-<!-- verify-at-launch: map credits; compare the notice of the Copernicus DEM word for word with the licence page of the Copernicus Data Space (User Obligations, GLO-30, adapted data): the harvest holds no copy of the licence, and its own note of the notice gives other years for Airbus (2017-2018); the credit of ESA WorldCover is the text that its files carry, compare it with the product page; if the launch build shows any other map layer (rivers of OpenStreetMap, a boundary), name the source, the licence and the credit of each layer here -->
+<!-- verify-at-launch: map credits; the page of the provider of the Copernicus DEM names a licence and links to it, and the harvest holds no copy of that licence: read it (User Obligations, GLO-30, adapted data) and put the notice that it asks for here, on the atlas (atlas.credit) and in tools/maps/build_basemap.py; if the launch build shows any other map layer (rivers, a boundary), name the source, the licence and the credit of each layer here -->
 
 ## Pictures
 
