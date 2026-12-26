@@ -370,7 +370,7 @@ function jsonLd(store: Store, r: R, image: string | undefined): Raw {
 }
 
 /** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. `parts` gets its passages for the text search. */
-function account(r: R, notes: Notes, parts: TextPage['parts']): Raw | '' {
+function account(store: Store, r: R, notes: Notes, parts: TextPage['parts']): Raw | '' {
   const take = (html: string) => { parts.push(...partsOf(html, 'h-account')); };
   const rel = `content/en/${r.cls}/${r.slug}.md`;
   const file = join(ROOT, rel);
@@ -446,7 +446,7 @@ export function recordPage(store: Store, r: R, views: PageCards | undefined = ca
   const kept = r.cls === 'object' ? keptBy(store, r) : '';
   // The account comes first, so its sources have the first numbers.
   const parts: TextPage['parts'] = [];
-  const body = account(r, notes, parts);
+  const body = account(store, r, notes, parts);
   // Part 8, the positions on a contested matter: directly after the account.
   const positions = views ? perspectivesSection(store, views, notes) : '';
   if (views) parts.push(...cardTexts(views, notes));
