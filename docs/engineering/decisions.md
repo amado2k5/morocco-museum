@@ -153,7 +153,8 @@ record may tell of Egypt in any words, because Morocco's history does. A line th
 museum's model says why (`residue-ok: <reason>`). The mark excuses a word and never a place on the network: a guard
 test that needs the folder of the sister museum builds its name from the site configuration.
 `tools/safety/blocked.ts` is exempt because the content-safety list names what it
-names. Reason: target T18, and Egypt's own lesson that a copied museum carries its parent's words into places nobody
+names. The check `safety` reads every tracked text file and exempts two exact paths, that file and its test; it prints how many
+binary files and files over 32 MB it did not read, and names an entry by its number only. Reason: target T18, and Egypt's own lesson that a copied museum carries its parent's words into places nobody
 reads. Set aside: a list of allowed files (it grows without thought). Reverse: remove the check from
 `tools/check/run.ts`.
 

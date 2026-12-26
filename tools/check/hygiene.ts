@@ -1,6 +1,6 @@
 // check:hygiene. Nothing that must stay out of git is in git: no harvested originals, no macOS side files,
 // no file too large to review, no file name that breaks on another file system.
-import { read, size, trackedFiles, type Check, type Problem } from './lib.ts';
+import { isLink, read, size, trackedFiles, type Check, type Problem } from './lib.ts';
 
 // Originals (books, scans, archives, raw media) never enter git. Media reach the site through R2.
 const FORBIDDEN_EXT = new Set([
@@ -75,6 +75,13 @@ export const hygiene: Check = {
     const problems: Problem[] = [];
     const seen = new Map<string, string>();
     for (const file of trackedFiles()) {
+      let bytes: number;
+      try { bytes = size(file); } catch (e) {
+        // A link that leads nowhere is a fault; a file that is deleted and not yet committed is on its way out.
+        if ((e as NodeJS.ErrnoException).code !== 'ENOENT') throw e;
+        if (isLink(file)) problems.push({ file, message: 'is a link that leads nowhere' });
+        continue;
+      }
       const parts = file.split('/');
       const base = parts[parts.length - 1];
       const ext = base.includes('.') ? base.split('.').pop()!.toLowerCase() : '';
@@ -88,7 +95,6 @@ export const hygiene: Check = {
         problems.push({ file, message: 'is a raster image outside the folders that allow one; media go to R2' });
       }
       for (const why of [textFile(file), pageText(file, () => read(file).toString('utf8'))]) if (why) problems.push({ file, message: why });
-      const bytes = size(file);
       const limit = SIZE_EXEMPT[file] ?? MAX_BYTES;
       if (bytes > limit) {
         const mb = (n: number) => (n / 1048576).toFixed(1);
