@@ -283,7 +283,9 @@ on the built site `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `man
 browser check with axe, 14 sizes, both themes, Room view, scripts on and off, and layout shift on a slow network).
 New here, one for each promise of the plan (`plan.md`, section 2): `places-complete`, `coverage`, `floor`, `ledes`,
 `positions`, `scripts`, `residue`, `claims`. The check `ids` also refuses a repeated word, a Wikidata number and a
-cut-off slug.
+cut-off slug. On the built site, `links` also refuses a link to a place inside a page (`/land/#h-regions`) when the
+page has no element with that id, and `empty` refuses a `<nav>` without a link and a list without an item: a
+template that has nothing to list says so in a sentence.
 
 ## 11. Workflows
 

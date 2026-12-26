@@ -7,15 +7,31 @@ import { openingOf, type Opening } from '../lib/openings.ts';
 import { modelFigure } from './model.ts';
 
 const RTL = new Set(['ar', 'ary', 'mey', 'aeb', 'arq', 'arz', 'jrb', 'he', 'yi', 'fa', 'ota', 'ur', 'syr']);
+/**
+ * Languages that run from right to left only where they are written in Hebrew letters. Ladino is printed in Latin
+ * letters today and was written in Hebrew letters before: the letters of the text decide, not the tag alone.
+ */
+const RTL_IN_HEBREW = new Set(['lad']);
+const HEBREW_LETTER = /[\u0590-\u05ff\ufb1d-\ufb4f]/;
 const langBase = (tag: string) => tag.split('-')[0];
 
 /** A string in another script or language, tagged and isolated so that brackets beside it stay in place. */
 export function foreign(text: string, lang: string): Raw {
   const base = langBase(lang);
   const latin = /-Latn$/i.test(lang);
-  if (RTL.has(base) && !latin) return h`<bdi lang="${lang}" dir="rtl">${text}</bdi>`;
+  const rtl = !latin && (RTL.has(base) || (RTL_IN_HEBREW.has(base) && HEBREW_LETTER.test(text)));
+  if (rtl) return h`<bdi lang="${lang}" dir="rtl">${text}</bdi>`;
   if (latin) return h`<i lang="${lang}">${text}</i>`;
   return h`<span lang="${lang}">${text}</span>`;
+}
+
+/**
+ * The language of the Latin form of a name, for `lang`: "ber-Latn" for every Amazigh language, so that a word without
+ * ɛ or ɣ is marked as well as a word with them (site/lib/html.ts marks only those); else the language in Latin letters.
+ */
+export function latinTag(lang: string): string {
+  const base = langBase(lang);
+  return /^(zgh|ber|shi|rif|tzm|kab|tmh|taq)$/.test(base) ? 'ber-Latn' : `${base}-Latn`;
 }
 
 export function langName(lang: string): string {

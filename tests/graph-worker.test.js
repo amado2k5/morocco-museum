@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { Neo4jClient, splitStatements } from '../tools/graph/neo4j.ts';
+import { NOT_THIS_MUSEUM, Neo4jClient, museumInstance, museumStamp, namesInstance as toolNamesInstance, splitStatements } from '../tools/graph/neo4j.ts';
 import { project, schemaPredicates } from '../tools/graph/project.ts';
-import { sync } from '../tools/graph/sync.ts';
+import { READ_META, sync } from '../tools/graph/sync.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { ENDPOINTS, FREE_TIER, NEIGHBOURS_DEFAULT, NEIGHBOURS_MAX, PATH_FETCH, PATH_LIMIT, SEARCH_LIMIT } from '../workers/graph/src/handlers.js';
 import worker from '../workers/graph/src/index.js';
-import { GraphUnavailable, connect, queryUrl } from '../workers/graph/src/neo4j.js';
+import { GraphUnavailable, SAYS, connect, namesInstance, queryUrl } from '../workers/graph/src/neo4j.js';
 import { BadRequest, ID, clamp, oneOf, recordId, searchText } from '../workers/graph/src/params.js';
 import { PREFIX, cacheKey, cors, endpointOf } from '../workers/graph/src/route.js';
 import { DEFAULT_CACHE_SECONDS, EDGE_SECONDS, REVISION_MS, forgetRevision, handleRequest, heartbeat } from '../workers/graph/src/service.js';
@@ -19,7 +19,11 @@ import { FakeCache, FakeNeo4j } from './graph-fake.ts';
 import { PREDICATES, QUESTIONS, fixture } from './graph-fixture.ts';
 
 const SCHEMA = splitStatements(readFileSync(join(ROOT, 'tools', 'graph', 'schema.cypher'), 'utf8'));
-const HOST = 'graph.example.test';
+/** The stand-in for the id of an instance, and a host that begins with it as the host of an instance does. */
+const INSTANCE = '0a1b2c3d';
+const HOST = `${INSTANCE}.graph.example.test`;
+/** The name of the museum in the Worker's configuration. The sync stamps the database with the same name. */
+const MUSEUM = 'morocco-museum';
 const SITE = 'https://uat-morocco.islam.museum';
 const COMMIT = 'c0ffee0123456789c0ffee0123456789c0ffee01';
 const squeeze = (text) => text.replace(/\s+/g, ' ').trim();
@@ -30,7 +34,7 @@ async function load(fake, records, at = '2026-12-24T06:00:00Z') {
   const client = new Neo4jClient({ uri: `neo4j+s://${HOST}`, username: fake.username, password: fake.password, database: fake.database }, { fetch: fake.fetch, sleep: async () => {} });
   const want = project(records, { predicates: PREDICATES });
   await sync(client, want, {
-    dryRun: false, allowLargeDelete: true, minNodes: 1, batch: 2000, page: 5000, commit: COMMIT, at: () => at, stamp: 'graph-test-fixture', schema: SCHEMA, log: () => {},
+    dryRun: false, allowLargeDelete: true, minNodes: 1, batch: 2000, page: 5000, commit: COMMIT, at: () => at, stamp: MUSEUM, schema: SCHEMA, log: () => {},
   });
   return want;
 }
@@ -41,7 +45,8 @@ async function world(options = {}) {
   const fake = new FakeNeo4j({ statements: S.STATEMENTS, lists: S, ...(options.secret ?? {}) });
   const want = options.empty ? null : await load(fake, fixture());
   const env = {
-    MUSEUM: 'morocco-museum', ENVIRONMENT: 'uat', ALLOWED_ORIGINS: 'https://morocco.islam.museum,https://uat-morocco.islam.museum,localhost', CACHE_SECONDS: '300',
+    MUSEUM, ENVIRONMENT: 'uat', ALLOWED_ORIGINS: 'https://morocco.islam.museum,https://uat-morocco.islam.museum,localhost', CACHE_SECONDS: '300',
+    GRAPH_INSTANCE: INSTANCE,
     NEO4J_URI: `neo4j+s://${HOST}`, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database,
   };
   const cache = new FakeCache();
@@ -69,10 +74,10 @@ test('every statement is a constant text: no function makes Cypher, and a value 
   for (const [name, value] of Object.entries(S)) assert.notEqual(typeof value, 'function', name);
   assert.ok(Object.isFrozen(S.STATEMENTS));
   assert.deepEqual(Object.keys(S.STATEMENTS), ['REVISION', 'HEALTH', 'SEARCH', 'RECORDS', 'NEIGHBOURS', 'PATH_DIRECT', 'PATH_HOLDER', 'PATH_ANY', 'LINEAGE_BACK',
-    'LINEAGE_FORWARD', 'LINEAGE_EDGES', 'PROVENANCE', 'HEARTBEAT']);
+    'LINEAGE_FORWARD', 'LINEAGE_EDGES', 'PROVENANCE', 'STAMP', 'HEARTBEAT']);
   const parameters = {
     REVISION: [], HEALTH: [], SEARCH: ['limit', 'q', 'word'], RECORDS: ['ids'], NEIGHBOURS: ['id', 'limit'], PATH_DIRECT: ['from', 'limit', 'to'], PATH_HOLDER: ['from', 'limit', 'to'],
-    PATH_ANY: ['from', 'limit', 'to'], LINEAGE_BACK: ['id', 'limit'], LINEAGE_FORWARD: ['id', 'limit'], LINEAGE_EDGES: ['ids'], PROVENANCE: ['id'], HEARTBEAT: ['at'],
+    PATH_ANY: ['from', 'limit', 'to'], LINEAGE_BACK: ['id', 'limit'], LINEAGE_FORWARD: ['id', 'limit'], LINEAGE_EDGES: ['ids'], PROVENANCE: ['id'], STAMP: [], HEARTBEAT: ['at'],
   };
   for (const [name, text] of Object.entries(S.STATEMENTS)) {
     assert.equal(typeof text, 'string', name);
@@ -90,6 +95,8 @@ test('the Worker reads only: the heartbeat is its one write', () => {
     assert.ok(!writes.test(text), `${name} writes`);
   }
   assert.equal(S.HEARTBEAT, "MERGE (m:Meta {id: 'heartbeat'}) SET m.at = $at RETURN m.at AS at");
+  // The heartbeat asks first whose database it is, with the words of the sync.
+  assert.equal(squeeze(S.STAMP), squeeze(READ_META));
   // The path statements differ only in the hub types and in the type that names the holder of an object.
   assert.ok(!/IN_PERIOD|IN_LAND|HELD_BY/.test(S.PATH_DIRECT));
   assert.ok(!/IN_PERIOD|IN_LAND/.test(S.PATH_HOLDER) && /\|HELD_BY\|/.test(S.PATH_HOLDER));
@@ -697,6 +704,94 @@ test('the Worker calls the Query API of the host in the secret, with the databas
   }
 });
 
+// ---------- whose database it is ----------
+
+test('the id of the instance is in one place for the tools and in the two configuration files of the Worker, and the three agree', () => {
+  const site = JSON.parse(readFileSync(join(ROOT, 'site', 'config', 'site.json'), 'utf8'));
+  const inFile = (name) => /^GRAPH_INSTANCE\s*=\s*"([^"]*)"$/m.exec(readFileSync(join(ROOT, 'workers', 'graph', name), 'utf8'))?.[1] ?? null;
+  const three = [site.graph.instance, inFile('wrangler.production.toml'), inFile('wrangler.uat.toml')];
+  assert.match(three[0], /^[0-9a-f]{8}$/, 'the id of an AuraDB instance');
+  assert.deepEqual(three, [three[0], three[0], three[0]]);
+  assert.equal(museumInstance(), three[0], 'the tools read the id of the site configuration');
+  assert.notEqual(three[0], INSTANCE, 'the stand-in of the tests is not the instance of the museum');
+  // The stamp of the sync is the name of the package, and the Worker knows it as MUSEUM: the heartbeat compares the two.
+  assert.equal(museumStamp(), MUSEUM);
+  const museumOf = (name) => /^MUSEUM\s*=\s*"([^"]*)"$/m.exec(readFileSync(join(ROOT, 'workers', 'graph', name), 'utf8'))?.[1] ?? null;
+  assert.deepEqual([museumOf('wrangler.production.toml'), museumOf('wrangler.uat.toml')], [museumStamp(), museumStamp()]);
+  // Only the id is written. The address, with the name of the host, stays a secret.
+  for (const file of ['site/config/site.json', 'workers/graph/wrangler.production.toml', 'workers/graph/wrangler.uat.toml']) {
+    assert.doesNotMatch(readFileSync(join(ROOT, file), 'utf8'), /databases\.neo4j\.io|neo4j\+s:\/\//, file);
+  }
+});
+
+/** Addresses that do not name the stand-in instance. Some only look as if they did. */
+const OTHER_INSTANCES = [
+  'neo4j+s://ffff0000.graph.example.test', 'neo4j+s://FFFF0000.graph.example.test:7687', `neo4j+s://x${INSTANCE}.graph.example.test`,
+  `neo4j+s://${INSTANCE}-2.graph.example.test`, `neo4j+s://${INSTANCE}`, `neo4j+s://${INSTANCE}:7687`, `neo4j+s://other.${INSTANCE}.graph.example.test`,
+  `neo4j+s://${INSTANCE}.x:pw@ffff0000.graph.example.test`, `https://ffff0000.graph.example.test/${INSTANCE}.`, 'http://127.0.0.1:7474', 'http://[::1]:7474',
+];
+
+test('the Worker and the tools read the instance of an address in the same way', () => {
+  for (const uri of [`neo4j+s://${HOST}`, `neo4j+s://${HOST}:7687`, `NEO4J+S://${HOST.toUpperCase()}`, `neo4j+s://user:pw@${HOST}`, ` https://${HOST}/ `]) {
+    assert.equal(namesInstance(uri, INSTANCE), true, uri);
+    assert.equal(toolNamesInstance(uri, INSTANCE), true, uri);
+  }
+  for (const uri of [...OTHER_INSTANCES, '', 'not an address', `${INSTANCE}.graph.example.test`]) {
+    assert.equal(namesInstance(uri, INSTANCE), false, uri);
+    assert.equal(toolNamesInstance(uri, INSTANCE), false, uri);
+  }
+  // An id that is not one part of a host name matches nothing: an empty id, or one with a dot, must not open the door.
+  for (const id of ['', ' ', '.', `${INSTANCE}.graph`, 'graph.example', '*', undefined, null]) {
+    assert.equal(namesInstance(`neo4j+s://${HOST}`, id), false, String(id));
+    if (typeof id === 'string') assert.equal(toolNamesInstance(`neo4j+s://${HOST}`, id), false, id);
+  }
+});
+
+test('a Worker whose address is of another instance asks nothing, answers 503 and writes no heartbeat', async () => {
+  for (const uri of OTHER_INSTANCES) {
+    const w = await world();
+    w.env.NEO4J_URI = uri;
+    const mark = w.mark();
+    const writes = w.fake.writes;
+    let seen = '';
+    for (const path of ['/search?q=sen', '/neighbours?id=person/sened', '/path?from=person/meret&to=person/sened', '/lineage?id=person/sened', '/provenance?id=object/stela-of-sened', '/health']) {
+      const res = await w.get(path, { headers: { origin: 'https://morocco.islam.museum' } });
+      const text = await res.text();
+      assert.equal(res.status, 503, `${uri} ${path}`);
+      assert.deepEqual(JSON.parse(text), { error: { status: 503, message: "The NEO4J_URI secret does not name this museum's instance." } });
+      assert.equal(res.headers.get('cache-control'), 'no-store');
+      seen += text + JSON.stringify([...res.headers]);
+    }
+    const beat = await heartbeat(w.env, w.deps);
+    assert.deepEqual(beat, { ok: false, error: SAYS.notThisMuseum });
+    seen += JSON.stringify(beat);
+    assert.equal(w.sent(mark).length, 0, `${uri}: a request left the Worker`);
+    assert.equal(w.fake.writes, writes);
+    assert.equal(w.fake.meta.has('heartbeat'), false);
+    assert.equal(w.cache.store.size, 0, 'nothing was stored');
+    // The answer holds no part of the address, nor of the other three secrets.
+    for (const part of [uri, 'ffff0000', 'FFFF0000', 'graph.example', 'example.test', '127.0.0.1', '::1', 'neo4j+s', '7687', '7474', INSTANCE, w.fake.username, w.fake.password, w.fake.database]) {
+      assert.ok(!seen.includes(part), `${uri}: the answer holds "${part}"`);
+    }
+  }
+  // The same words as the tools use.
+  assert.equal(NOT_THIS_MUSEUM, `neo4j: ${SAYS.notThisMuseum[0].toLowerCase()}${SAYS.notThisMuseum.slice(1, -1)}`);
+});
+
+test('a Worker that does not know its instance refuses every connection', async () => {
+  for (const id of [undefined, '', '.', 'ffff0000', `${INSTANCE}.graph`]) {
+    const w = await world();
+    if (id === undefined) delete w.env.GRAPH_INSTANCE; else w.env.GRAPH_INSTANCE = id;
+    const mark = w.mark();
+    const res = await w.get('/search?q=sen');
+    assert.equal(res.status, 503, String(id));
+    assert.equal((await res.json()).error.message, SAYS.notThisMuseum);
+    assert.deepEqual(await heartbeat(w.env, w.deps), { ok: false, error: SAYS.notThisMuseum });
+    assert.equal(w.sent(mark).length, 0);
+    assert.throws(() => connect(w.env, w.deps.fetch), GraphUnavailable);
+  }
+});
+
 // ---------- the heartbeat ----------
 
 test('the heartbeat writes the time on its own Meta node and nothing else', async () => {
@@ -705,7 +800,8 @@ test('the heartbeat writes the time on its own Meta node and nothing else', asyn
   w.clock.now = Date.UTC(2026, 11, 24, 4, 23, 0);
   assert.deepEqual(await heartbeat(w.env, w.deps), { ok: true, at: '2026-12-24T04:23:00.000Z' });
   assert.deepEqual(w.fake.meta.get('heartbeat'), { id: 'heartbeat', at: '2026-12-24T04:23:00.000Z' });
-  assert.deepEqual(w.sent().map((c) => [c.statement, c.parameters]), [[S.HEARTBEAT, { at: '2026-12-24T04:23:00.000Z' }]]);
+  // It asks whose database it is, then it writes. Nothing else is sent.
+  assert.deepEqual(w.sent().map((c) => [c.statement, c.parameters]), [[squeeze(S.STAMP), {}], [S.HEARTBEAT, { at: '2026-12-24T04:23:00.000Z' }]]);
   assert.equal(w.fake.writes, writes + 1);
   assert.equal(w.fake.nodes.size, 22, 'no record was touched');
   assert.equal(w.fake.meta.get('sync').rev, w.want.rev, 'the sync record was not touched');
@@ -713,6 +809,55 @@ test('the heartbeat writes the time on its own Meta node and nothing else', asyn
   // A heartbeat that fails says so and does not throw: the next day tries again.
   w.fake.failures.push({ kind: 'status', status: 503, body: 'paused' });
   assert.deepEqual(await heartbeat(w.env, w.deps), { ok: false, error: 'The graph database is not available. It may be paused or starting.' });
+});
+
+test('the heartbeat writes nothing into a database that carries the stamp of another museum', async () => {
+  // The address is right and the database is not this museum's: the sync of another museum stamped it.
+  for (const stamp of ['another-museum', 'Morocco-Museum', '', undefined]) {
+    const w = await world();
+    const sync = { ...w.fake.meta.get('sync') };
+    if (stamp === undefined) delete sync.stamp; else sync.stamp = stamp;
+    w.fake.meta.set('sync', sync);
+    const writes = w.fake.writes;
+    assert.deepEqual(await heartbeat(w.env, w.deps), { ok: false, error: 'The graph database carries the stamp of another museum.' }, String(stamp));
+    assert.equal(w.fake.writes, writes, 'nothing was written');
+    assert.equal(w.fake.meta.has('heartbeat'), false);
+    assert.deepEqual(w.sent().map((c) => c.statement), [squeeze(S.STAMP)], 'the stamp was read, and the write was not sent');
+  }
+  // A Worker that does not know the name of its museum cannot tell, so it does not write into a stamped database.
+  const nameless = await world();
+  delete nameless.env.MUSEUM;
+  assert.deepEqual(await heartbeat(nameless.env, nameless.deps), { ok: false, error: SAYS.otherStamp });
+  assert.equal(nameless.fake.meta.has('heartbeat'), false);
+  // The scheduled handler says the same in its one log line, and holds no value of the database.
+  const other = await world();
+  other.fake.meta.set('sync', { ...other.fake.meta.get('sync'), stamp: 'another-museum' });
+  const lines = [];
+  const realFetch = globalThis.fetch;
+  const realLog = console.log;
+  globalThis.fetch = other.fake.fetch;
+  console.log = (line) => lines.push(String(line));
+  try {
+    await worker.scheduled({ cron: '23 4 * * *' }, other.env, { waitUntil() {} });
+  } finally {
+    globalThis.fetch = realFetch;
+    console.log = realLog;
+  }
+  assert.deepEqual(lines.map((l) => JSON.parse(l)), [{ event: 'graph-heartbeat', environment: 'uat', ok: false, error: SAYS.otherStamp }]);
+  assert.ok(!lines.join('\n').includes('another-museum'));
+  assert.equal(other.fake.meta.has('heartbeat'), false);
+});
+
+test('before the first sync the database has no stamp, and the heartbeat keeps the instance awake', async () => {
+  const w = await world({ empty: true });
+  assert.equal(w.fake.meta.has('sync'), false);
+  w.clock.now = Date.UTC(2026, 11, 24, 4, 23, 0);
+  assert.deepEqual(await heartbeat(w.env, w.deps), { ok: true, at: '2026-12-24T04:23:00.000Z' });
+  assert.deepEqual([...w.fake.meta.keys()], ['heartbeat']);
+  // The first sync then finds the heartbeat node and goes on: it is not a foreign node.
+  await load(w.fake, fixture());
+  assert.equal(w.fake.meta.get('sync').stamp, MUSEUM);
+  assert.equal((await heartbeat(w.env, w.deps)).ok, true);
 });
 
 test('the scheduled handler runs the heartbeat and writes one log line with no connection value in it', async () => {

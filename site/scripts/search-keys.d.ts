@@ -36,3 +36,17 @@ export type Answer = {
   guide: [string, Shown[]] | null;
 };
 export function answer(q: string, index: Index, load: (url: string) => Promise<IndexFile | null> | IndexFile | null, file: GuideFile | null): Promise<Answer>;
+/** The class of a result, read from its address. */
+export function classOf(url: string): string;
+export const SCOPES: string[];
+/** The class that the address limits the search to, or "" for the whole museum. */
+export function scopeOf(params: { get(name: string): string | null }): string;
+/** An answer limited to one class. */
+export function within<T extends { hits: { url: string }[]; loose?: { url: string }[] }>(found: T, cls: string): T;
+/** The language mark and the direction of a name in a result, by its letters. */
+export function scriptOf(name: string): { lang: string; dir: 'rtl' | 'ltr' | undefined };
+/** The line that a screen reader hears when an answer is on the page. */
+export function statusOf(
+  last: { q?: string; hits: unknown[]; loose: unknown[]; failed?: boolean; short?: boolean; as?: string; done?: boolean; guide?: [string, unknown[]] | null; texts?: { hits: unknown[] } | null },
+  S: Record<string, string>, scope: string): string;
+

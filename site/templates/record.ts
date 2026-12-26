@@ -18,7 +18,7 @@ import { partsOf } from '../lib/texts.ts';
 import { listWay } from '../lib/ways.ts';
 import { citedName, fullName } from '../lib/titles.ts';
 import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
-import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, link, notShownNotice, keptBy, picturesOf, years } from './parts.ts';
+import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, latinTag, link, notShownNotice, keptBy, picturesOf, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
 import { exhibitSection } from './exhibit.ts';
 import { filmSection } from './av.ts';
@@ -192,6 +192,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
  * The name plate: under the English name, the Arabic form and the Tifinagh form, each with its Latin form. The Latin
  * form of the Arabic is the one that a source gives (`tr`); the museum does not guess vowels. The Latin form of the
  * Tifinagh is computed letter by letter, and the plate says so. A form that no source gives is absent.
+ * Each Latin form names its language (`ar-Latn`, `ber-Latn`), whatever letters it holds: a screen reader then reads
+ * it as a name of that language, and a word of Tamazight is set in the typeface that has all its letters.
  */
 function namePlate(r: R, notes: Notes): Raw | '' {
   const names = (r.names ?? []).filter((n) => n.type !== 'variant' && n.type !== 'old' && n.type !== 'ancient');
@@ -201,7 +203,7 @@ function namePlate(r: R, notes: Notes): Raw | '' {
   const mark = (n: { s?: number }) => (typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : '');
   const tfLatin = tf ? tf.tr ?? tifinaghToLatin(tf.t) : undefined;
   return h`<p class="plate">${ar ? h`<span class="plate-form">${foreign(ar.t, 'ar')}${ar.tr ? h` <span class="lg" lang="ar-Latn">${ar.tr}</span>` : ''}${mark(ar)}</span>` : ''}${
-    tf ? h` <span class="plate-form"><bdi lang="zgh" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
+    tf ? h` <span class="plate-form"><bdi lang="zgh" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg" lang="ber-Latn">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
     tf && !tf.tr && tfLatin ? h` <span class="plate-note">${t('rec.plate.computed')}</span>` : ''}</p>`;
 }
 
@@ -212,7 +214,7 @@ function namesSection(r: R, notes: Notes): Raw | '' {
   const row = (n: NonNullable<R['names']>[number]) => {
     const typeKey = n.type ? `rec.name.${n.type}` : '';
     const what = joinParts([langName(n.lang), n.type && n.type !== 'native' && hasString(typeKey) ? t(typeKey) : ''], ', ');
-    return h`<tr><td>${foreign(n.t, n.lang)}${n.tr ? h` <span class="lg">${n.tr}</span>` : ''}</td><td>${what}</td><td>${n.by ?? ''}</td><td>${typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : ''}</td></tr>`;
+    return h`<tr><td>${foreign(n.t, n.lang)}${n.tr ? h` <span class="lg" lang="${latinTag(n.lang)}">${n.tr}</span>` : ''}</td><td>${what}</td><td>${n.by ?? ''}</td><td>${typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : ''}</td></tr>`;
   };
   return h`<section class="names" aria-labelledby="h-names"><h2 id="h-names">${t('rec.names')}</h2>${names.length ? h`<div class="table-wrap"><table><thead><tr><th scope="col">${t('rec.names.form')}</th><th scope="col">${t('rec.names.lang')}</th><th scope="col">${t('rec.names.by')}</th><th scope="col">${t('rec.names.src')}</th></tr></thead><tbody>${names.map(row)}</tbody></table></div>` : ''}${
     r.flags?.includes('romanised') ? h`<p class="variants note-own">${t('rec.flag.romanised')}</p>` : ''}</section>`;

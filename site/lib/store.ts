@@ -52,7 +52,7 @@ export type Land = {
 /** One of the six quarters: a family of lands with one colour of the design system (`token`). */
 export type Quarter = { id: string; label: string; token: string; glaze: string };
 /** One of the eight doors (schema/doors.json). `kinds` are the kinds of monuments and places that stand behind it. */
-export type Door = { id: string; order: number; label: string; plural: string; kinds: string[]; line: string; wikidata?: string; ar?: string; ar_note?: string };
+export type Door = { id: string; order: number; label: string; plural: string; kinds: string[]; line: string; wikidata?: string; ar?: string; ar_latin?: string; ar_form?: string; ar_note?: string };
 
 /** One book that names a record: its source record, the volume and page of the best place, and the pages in all. */
 export type LibraryHit = { s: string; v?: string | number; p?: number; n: number };

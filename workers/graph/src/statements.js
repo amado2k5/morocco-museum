@@ -63,6 +63,13 @@ const quals = (r) => `from: ${r}.from, to: ${r}.to, role: ${r}.role`;
 /** What the database stands for. `rev` is part of every cache key. No parameters. */
 export const REVISION = `OPTIONAL MATCH (m:Meta {id: 'sync'}) RETURN m.rev AS rev, m.commit AS commit, m.at AS at`;
 
+/**
+ * Whose database this is: the stamp that the sync wrote on the node `Meta {id: 'sync'}`. `found` is false before the
+ * first sync. The heartbeat reads it before it writes. The text is the one of the sync (`READ_META` in
+ * tools/graph/sync.ts); tests/graph-worker.test.js fails if the two differ. No parameters.
+ */
+export const STAMP = `OPTIONAL MATCH (m:Meta {id: 'sync'}) RETURN m IS NOT NULL AS found, m.stamp AS stamp, m.commit AS commit, m.rev AS rev`;
+
 /** How full the database is, what was synced, and the last heartbeat. No parameters. */
 export const HEALTH = `
 OPTIONAL MATCH (m:Meta {id: 'sync'})
@@ -155,11 +162,12 @@ RETURN ${card('o')} AS record,
 
 /**
  * The heartbeat: the one write of the Worker. AuraDB Free pauses an instance after 72 hours without activity, so
- * the cron trigger runs this once a day. Parameters: at (the time, as text).
+ * the cron trigger runs this once a day. It is sent only after `STAMP` has shown that the database is this museum's,
+ * or that no sync has stamped it yet (service.js). Parameters: at (the time, as text).
  */
 export const HEARTBEAT = `MERGE (m:Meta {id: 'heartbeat'}) SET m.at = $at RETURN m.at AS at`;
 
 /** Every statement by name. The tests read this to check each text. */
 export const STATEMENTS = Object.freeze({
-  REVISION, HEALTH, SEARCH, RECORDS, NEIGHBOURS, PATH_DIRECT, PATH_HOLDER, PATH_ANY, LINEAGE_BACK, LINEAGE_FORWARD, LINEAGE_EDGES, PROVENANCE, HEARTBEAT,
+  REVISION, HEALTH, SEARCH, RECORDS, NEIGHBOURS, PATH_DIRECT, PATH_HOLDER, PATH_ANY, LINEAGE_BACK, LINEAGE_FORWARD, LINEAGE_EDGES, PROVENANCE, STAMP, HEARTBEAT,
 });

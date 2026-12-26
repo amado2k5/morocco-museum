@@ -92,6 +92,9 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 - **26 Dec 02:05** The build image was made and both repositories were cloned into it.
 - **26 Dec 02:10** Set 1 in work on the branch `set-01-design-docs`.
 - **26 Dec 03:10** Set 1 merged (pull request 5). Set 2 in work on the branch `set-02-engine`.
+- **26 Dec 07:57** (UTC, as every time here) Set 2: a fresh review of the first commit named 21 points; the repairs are on the
+  branch (three commits and two merged helper branches). Set 3, the thin slice, is in work in a worktree of its own
+  (`set-03-thin-slice`): 204 places of one land, one state, 22 rulers, 13 monuments, the small map of a record.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -141,6 +144,20 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   `start.connections`) are empty lists to fill.
 - The ingest library: what was set aside, the empty lists and the open points of Sets 4 to 9 are in `05-ingest.md`, sections 2, 3 and 5.
 - Firefox and WebKit runs of the browser check before the launch (`PLAYWRIGHT_SKIP_BROWSER_GC=1 npx playwright install webkit firefox`).
+- From the fresh review of Set 2 (26 December). The launch check now has two points for Western Sahara: the
+  sourced text of the standing note and the story of the three positions (D44); Set 11 closes both. Set 11 also
+  names the source of every statement about which towns lie in the territory. The owner-or-admin guard stands
+  inside the workflow files only: the runbook recommends a GitHub environment with a required reviewer for the
+  secrets (Set 15). The answers of the graph service carry `x-robots-tag: noindex`; that is kept, because the
+  answers are data for the explorer and every record has its own page (`09-graph-service.md`).
+- The harvest scripts in `scripts/` came from the groundwork. The residue check reads them for the places on the
+  network and the environment names of the sister museum only. Their defaults and examples still name the first
+  museum (`official_docs.py`, `--country` in `cleveland.py` and `met.py`, `gazetteer.py`, the list file of
+  `un_docs.sh`); the set that next runs a script cleans it (Sets 6, 7, 11). `tests/library/test_build_index.py`
+  fails 2 of 3 tests against the committed `scripts/build_index.py`; it is not part of `npm test`; Set 6 repairs or
+  removes it.
+- `tools/graph/sync.ts` still has `--no-first-load` although no workflow passes it (D37): it goes when the founder
+  has decided about the timer.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 
@@ -152,3 +169,4 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
 | A contact address for corrections and takedown requests (the repository names none) | the report and privacy pages, before the first deploy | to ask with the runbook |
 | Whether "Neo4j keep awake" gets a daily timer, or the founder starts it by hand: the AuraDB Free instance pauses after 72 hours without activity and is deleted after 30 days paused; before the first deploy nothing else writes the heartbeat (D37) | the graph, from now until the first deploy | to ask with the runbook; `neo4j-check` shows whether the instance is awake |
 | Whether "Neo4j sync" gets its Monday timer after the founder's first load (D37) | Set 15, after the first sync | to ask with the runbook |
+| Whether the secrets move into a GitHub environment with the founder as required reviewer, so that the rule "only the owner starts a deploy, a media upload or a sync" also holds outside the workflow files | Set 15 | to recommend in the runbook |

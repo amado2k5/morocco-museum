@@ -8,6 +8,10 @@ The memory is shared too. With 5.1 of 6.1 GB of swap in use by all sessions, the
 local runtime (`tests/workers/site-workerd.test.js`) took more than its limit of 180 s in one run and 40 s in the
 next; a probe showed 42 s for one write to the stand-in bucket, then no delay at all.
 
+Later on the same day the start took 412 s, measured with no limit (83 s to load the runtime's own code from the
+disk, then 330 s until the four Workers listened). The test failed ten times on the Mac for that reason alone. On
+GitHub the same commit started the runtime in 0.8 s and the test passed. The limit of the test was not raised.
+
 How to apply:
 - A time-out is not a failed test. Run the file alone, and a second time, before you read anything into it.
 - Before a heavy command, read `sysctl vm.swapusage` and `memory_pressure`; with less than 1 GB of free swap run one

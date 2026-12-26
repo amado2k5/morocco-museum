@@ -3,10 +3,10 @@
 // entry module that exports anything else (a number, a text). Everything that a test needs to import is here.
 // See docs/engineering/09-graph-service.md.
 import { ENDPOINTS, health } from './handlers.js';
-import { GraphUnavailable, connect } from './neo4j.js';
+import { GraphUnavailable, SAYS, connect } from './neo4j.js';
 import { BadRequest, NotFound } from './params.js';
 import { PREFIX, cacheKey, cors, endpointOf } from './route.js';
-import { HEARTBEAT, REVISION } from './statements.js';
+import { HEARTBEAT, REVISION, STAMP } from './statements.js';
 
 /** How long the synced revision is kept in memory, and how long an answer stays in the Workers cache. */
 export const REVISION_MS = 60_000;
@@ -162,11 +162,22 @@ export async function handleRequest(request, env, ctx, deps = {}) {
   }
 }
 
-/** The daily write that keeps the instance active. Returns what happened; it never throws. */
+/**
+ * The daily write that keeps the instance active. Returns what happened; it never throws.
+ *
+ * It writes only into this museum's database. Two things are checked first. `connect` refuses an address that does
+ * not name this museum's instance. Then the stamp of the last sync is read: a database that the sync of another
+ * museum stamped gets no mark. The stamp of this museum is its name, the variable MUSEUM (the sync writes the name
+ * of the package, and tests/deploy/guard.test.js holds the two together). A database with no stamp yet, before the
+ * first sync, is allowed: the instance must stay awake until the first load.
+ */
 export async function heartbeat(env, deps = {}) {
   try {
+    const db = connect(env, deps.fetch ?? ((url, init) => fetch(url, init)));
+    const [meta] = await db.run(STAMP, {});
+    if (meta?.found === true && (!env.MUSEUM || meta.stamp !== env.MUSEUM)) throw new GraphUnavailable(SAYS.otherStamp);
     const at = new Date((deps.now ?? Date.now)()).toISOString();
-    const [row] = await connect(env, deps.fetch ?? ((url, init) => fetch(url, init))).run(HEARTBEAT, { at });
+    const [row] = await db.run(HEARTBEAT, { at });
     return { ok: true, at: row?.at ?? null };
   } catch (e) {
     return { ok: false, error: e instanceof GraphUnavailable ? e.message : 'The heartbeat failed.' };

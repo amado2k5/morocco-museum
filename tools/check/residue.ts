@@ -6,7 +6,11 @@
 // pages that describe this museum, and for the word "Egypt" only in code and lists. The accounts of the records may
 // tell of Egypt in any words; only the other museum's places on the network are refused there. A test of a rule of
 // text (how a caption is cleaned, how a citation is matched) may keep its example strings: the rule does not depend
-// on the country, and the test is read for its network places only.
+// on the country, and the test is read for its network places only. So are the harvest scripts in scripts/.
+//
+// What the check reads: the tracked text files under site/, workers/, tools/, schema/, .github/, content/,
+// changelog.d/, tests/ and scripts/, and package.json and tsconfig.json. It does not read docs/, data/ or any other
+// file. A place on the network is refused on every line that is read: no mark excuses it.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { isText, read, trackedFiles, type Check, type Problem } from './lib.ts';
@@ -19,7 +23,9 @@ const MODEL: [RegExp, string][] = [
   [/governorate/i, 'a governorate'],
   [/\bnomarch|\bnomes?\b/i, 'a nome'],
   [/\bpapyrus theme|black land\b/i, 'a theme of the other museum'],
-  [/\b(?:rec-reach|in_reach|reaches\.json|\.river\b|\.ribbon\b)/, 'the river and the ribbon'],
+  // A class of the other museum's pages, wherever it stands: after a word ("page.river") and at the start of a
+  // selector (".site-head a, .ribbon li a"). A check that selects such a class finds nothing here and passes for no reason.
+  [/\b(?:rec-reach|in_reach|reaches\.json)|\.(?:river|ribbon)\b/, 'the river and the ribbon'],
   [/dynasty 0\b|dynasty 00/i, 'a dynasty number'],
 ];
 /**
@@ -27,7 +33,7 @@ const MODEL: [RegExp, string][] = [
  * ("Try: Hatshepsut"), and a visitor of this museum would meet them. Names that Morocco's history shares are not
  * here: Cairo, Alexandria, the Fatimids, the Mamluks, Ptolemy and Cleopatra Selene of Mauretania.
  */
-const NAMES = /hatshepsut|rames+es|ramses|thutmose|tutankhamun|imhotep|karnak|\bgiza\b|luxor|aswan|rosetta|saqqara|umm[- ]kulthum|akhenaten|nefertiti|khufu|djoser|abu simbel|zagazig|\bqena\b|\bKV\d+\b|coptic|khedive|\bnubia/i;
+const NAMES = /hatshepsut|rames+es|ramses|thutmose|tutankhamun|imhotep|karnak|\bgiza\b|luxor|aswan|rosetta|saqqara|umm[- ]kulthum|akhenaten|nefertiti|khufu|djoser|petrie|abu simbel|zagazig|\bqena\b|\bKV\d+\b|coptic|khedive|\bnubia/i;
 /** The other museum's places on the network. A request or a write there is the worst error this fork can make. */
 const NETWORK: [RegExp, string][] = [
   [/egypt-museum/i, "the other museum's repository"],
@@ -60,7 +66,18 @@ const SELF = ['tools/check/residue.ts', 'tests/check-residue.test.ts', 'tools/sa
  * these files only the other museum's places on the network are refused.
  */
 const FROM_SOURCES = ['schema/values.json', 'schema/quran-grams.json'];
-/** A line that must name the other museum says why: `residue-ok: <reason>`. A guard test needs a foreign folder to refuse. */
+/**
+ * The harvest scripts. They were written for the first museum of the family and take the country as an argument, so
+ * their comments and their word lists tell of that harvest. They run on a developer's machine and are no part of the
+ * built museum. Only what could send a run to the other museum is refused there: its places on the network, and the
+ * names of its environment variables.
+ */
+const HARVEST = ['scripts/'];
+/**
+ * A line that must use a word of the other museum's model says why: `residue-ok: <reason>`. The mark excuses a word.
+ * It never excuses a place on the network: a guard test that needs a foreign folder builds its name, and does not
+ * spell it out.
+ */
 const MARK = /residue-ok: \S.{8,}/;
 
 export function residueOf(file: string, text: string): Problem[] {
@@ -70,13 +87,15 @@ export function residueOf(file: string, text: string): Problem[] {
   const inAbout = ABOUT.some((p) => file.startsWith(p));
   const inTexts = inAbout || TEXTS.some((p) => file.startsWith(p));
   const inTests = TESTS.some((p) => file.startsWith(p));
-  if (!inCode && !inTexts && !inTests) return problems;
+  const networkOnly = FROM_SOURCES.includes(file) || HARVEST.some((p) => file.startsWith(p));
+  if (!inCode && !inTexts && !inTests && !networkOnly) return problems;
   const lines = text.split('\n');
   lines.forEach((line, i) => {
-    if (MARK.test(line)) return;
     const say = (what: string) => problems.push({ file, line: i + 1, message: `names ${what}: "${line.trim().slice(0, 90)}"` });
+    // The places on the network come before the mark: a line with a mark is read for them like any other line.
     for (const [re, what] of NETWORK) if (re.test(line)) say(what);
     if (HOST.test(line) && !HOST_OK.some((p) => file.startsWith(p))) say("the other museum's host");
+    if (MARK.test(line)) return;
     // A comment that cites a decision cites one of this museum (docs/engineering/decisions.md). The sister museum
     // numbers its decisions D1 to D358 and its hosting decisions H1 to H26; a number that was copied leads the next
     // reader to the wrong file. Only a line that says "decision", or gives the number in brackets, is read: "H1" is
@@ -86,7 +105,7 @@ export function residueOf(file: string, text: string): Problem[] {
         if (m[1] === 'H' || Number(m[2]) > LAST_DECISION) say(`a decision that this museum does not have (${m[1]}${m[2]})`);
       }
     }
-    if (inTests || (inTexts && !inAbout) || FROM_SOURCES.includes(file)) return;
+    if (inTests || (inTexts && !inAbout) || networkOnly) return;
     for (const [re, what] of MODEL) if (re.test(line)) say(what);
     const name = NAMES.exec(line);
     if (name) say(`a name of Egypt's history ("${name[0]}")`);
