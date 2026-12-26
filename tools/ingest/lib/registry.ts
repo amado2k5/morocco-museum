@@ -4,7 +4,8 @@
 // A tool leaves its own records out when it loads the registry, because it is about to write them again. With
 // `remember` the registry still knows which id each of them had: the entity gets the same id again, and no other
 // entity gets it, even when the first one is gone. An id in `aliases` is taken for good as well: it is an old
-// address of the record that carries it. So is an id that a join took away (schema/record-fixes.json, `former`).
+// address of the record that carries it. `forget` names ids that the tool gives up, because no published version has
+// them: they are free again. An id is taken for good too that a join took away (schema/record-fixes.json, `former`).
 import { formerIdsOfFixes } from './fixes.ts';
 import { allRecords } from './jsonl.ts';
 import { isSlug } from './slug.ts';
@@ -24,11 +25,11 @@ export class Registry {
   /** Lower-cased ids that a record carries as an alias. */
   private aliasIds = new Set<string>();
 
-  static load(skipSource?: (rec: Rec) => boolean, opts: { remember?: boolean } = {}): Registry {
+  static load(skipSource?: (rec: Rec) => boolean, opts: { remember?: boolean; forget?: Set<string> } = {}): Registry {
     return Registry.fromRecords(allRecords(), skipSource, opts);
   }
 
-  static fromRecords(recs: Iterable<Rec>, skipSource?: (rec: Rec) => boolean, opts: { remember?: boolean } = {}): Registry {
+  static fromRecords(recs: Iterable<Rec>, skipSource?: (rec: Rec) => boolean, opts: { remember?: boolean; forget?: Set<string> } = {}): Registry {
     const r = new Registry();
     // An id that a join took away is taken for good, and what the old record of it held belongs to its heir.
     const former = formerIdsOfFixes();
@@ -36,7 +37,7 @@ export class Registry {
     const heirs: [string, string[]][] = [];
     for (const rec of recs) {
       const own = skipSource?.(rec) ?? false;
-      if (own && !opts.remember) continue;
+      if (own && (!opts.remember || opts.forget?.has(rec.id))) continue;
       const heir = former.get(rec.id);
       // The heir can be a record of the calling tool ("monument/a-site" of another tool leads to "place/a-site"): then the
       // tool gives that id again, and it must not find it taken.

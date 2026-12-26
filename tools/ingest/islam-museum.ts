@@ -5,7 +5,7 @@
 //
 //   node tools/ingest/islam-museum.ts [--list]
 //
-// Run it after `places` and `wikidata`, and then run `wikidata` once more: see docs/engineering/05-ingest.md, section 7.
+// Run it after `places`, then `wikidata`; on a first build both once more: see docs/engineering/05-ingest.md, sections 6 and 8.
 // The list of the harvest does not say why a record touches Morocco. So a record is imported only when one of its own
 // links names a place, a state or a person of this museum. Phase A writes the records of Fez, Meknes and the Marinid
 // state (`reasonsOfPhaseA`); the counts are of the whole list.
