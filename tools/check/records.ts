@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { elections } from '../../site/lib/derived.ts';
 import { blockedInWork } from '../ingest/lib/blocked-ties.ts';
+import { privateIdsIfThere } from '../ingest/lib/private-ids.ts';
 import { classFolders, recordLine } from '../ingest/lib/jsonl.ts';
 import { listProblems, pairProblems, type OfficialDocument } from '../ingest/lib/official-documents.ts';
 import { WORK } from '../ingest/lib/paths.ts';
@@ -270,6 +271,8 @@ export const sourcesCheck: Check = {
   },
 };
 
+/** Where an id can stand for an entity of the museum: the lists, the records and what is made from them. */
+const LISTS_OF_IDS = ['index/', 'schema/', 'data/', 'derived/'];
 /** The one place that may hold an id of the hard block: the list `leave_out` itself, which has ids and no name. */
 const LEAVE_OUT = 'schema/record-fixes.json';
 /**
@@ -295,10 +298,10 @@ export const safetyCheck: Check = {
   run() {
     const { problems, note } = readTracked();
     this.note = note;
-    // Without the work folder the ids of the readers are known; with it, every id that the ingest drops.
+    // Without the work folder the ids of the readers are known; with it, every id that the ingest drops; on the Mac of the ingest the private list too.
     const ids = blockedInWork(WORK, (schema('record-fixes.json') as { leave_out: string[][] }).leave_out.map((r) => r[0]!));
-    const lists = trackedFiles().filter((f) => (f.startsWith('index/') || f.startsWith('schema/')) && isText(f));
-    problems.push(...leftOutProblems(lists.map((f): [string, string] => [f, read(f).toString('utf8')]), ids.ids, ids.names));
+    const lists = trackedFiles().filter((f) => LISTS_OF_IDS.some((d) => f.startsWith(d)) && isText(f));
+    problems.push(...leftOutProblems(lists.map((f): [string, string] => [f, read(f).toString('utf8')]), [...ids.ids, ...privateIdsIfThere()], ids.names));
     return problems;
   },
 };

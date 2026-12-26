@@ -246,6 +246,10 @@ calls some conquests "Battle of …"; the label stays that of the source.
 - *The hard block reaches further than words, and never into history.* `wikidata-compact.ts` writes `$MUSEUM_WORK/wd/blocked.json`: the
   entities that the block drops, and those that a statement ties to one of them (member, allegiance, branch, party, employer, founder, leader),
   each with its reason and its year. `leave_out` in `record-fixes.json` adds the ids of a reader. No record, list or row names them.
+  A third part is the private list of the ground work (`lib/private-ids.ts`): people whose tie stands only in words, so that neither a
+  pattern nor a statement finds them. The list is on the drive and in no repository. `blockedIds` reads it into memory; without it, or with a
+  file of fewer than 400 ids, no import of Wikidata runs; no tool writes or prints an id of it. The check `safety` holds the tracked lists and
+  records against it where the list is. It does not find everybody: the opening of a person's article is read before the person has a page.
   The list is about organisations of today: nothing dated before 1900 is dropped or blocks anybody, and the run stops if it would be. The words
   are read in the languages of the museum only (English, Arabic, French, Tifinagh). The first form of this rule had read every
   language, and a Catalan spelling of the battle of 1086 took Sagrajas out of the museum. It has its record, by a row of `schema/ties.json`.
