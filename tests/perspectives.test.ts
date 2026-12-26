@@ -70,10 +70,12 @@ test('each text has a citation, and quotes one short phrase at most', () => {
 });
 
 test('the views have equal room: the markers do not count', () => {
-  const text = (n: number) => `${Array.from({ length: n }, () => 'word').join(' ')}. {cite:tarn-letters p.9 "many|words|in|the|hint"}`;
+  const text = (n: number) => `${Array.from({ length: n }, () => 'word').join(' ')}. {cite:tarn-letters p.9 "many|words|inside|every|longer|hint"}`;
   const room = (a: number, b: number) => faults((c) => { c.views[0].says = text(a); c.views[1].says = text(b); });
   assert.equal(room(15, 10), '');
   assert.match(room(16, 10), /the longest view has 16 words and the shortest 10/);
+  // A marker with a hint that proves nothing (D65) is no citation.
+  assert.match(faults((c) => { c.record.says = 'The council voted. {cite:council-book "in|the"}'; }), /has no citation/);
 });
 
 test('the order is stated and kept', () => {
@@ -134,8 +136,10 @@ test('the check `cites` covers a card: each citation needs its result in <slug>.
   const none = citeProblems(FILE, text, null, sources);
   assert.equal(none.length, 3);
   assert.match(text.split('\n')[none[0]!.line! - 1]!, /"says"/, 'the line is that of the text');
-  const cites = findViewMarkers(text).map((m) => ({ s: `source/${m.slug}`, loc: m.loc, hash: sentenceHash(m.sentence), status: 'verified' }));
+  const cites = findViewMarkers(text).map((m) => ({ s: `source/${m.slug}`, loc: m.loc, hash: sentenceHash(m.sentence), status: 'verified', by: (m.hint?.length ?? 0) >= 2 ? 'hint' : 'terms' }));
   assert.deepEqual(citeProblems(FILE, text, JSON.stringify({ v: 1, cites }), sources), []);
+  const unsaid = cites.map(({ by, ...rest }) => rest);
+  assert.match(citeProblems(FILE, text, JSON.stringify({ v: 1, cites: unsaid }), sources)[0]!.message, /does not say what verified source\/tarn-letters p\.7/);
   cites[0]!.status = 'terms-missing';
   assert.match(citeProblems(FILE, text, JSON.stringify({ v: 1, cites }), sources)[0]!.message, /terms-missing/);
   assert.match(citeProblems(FILE, JSON.stringify({ says: 'A town. {tarn-letters p.7}' }), null, sources)[0]!.message, /is the word "cite:" missing/);
