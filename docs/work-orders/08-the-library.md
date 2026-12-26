@@ -23,8 +23,8 @@ The museum itself reads no book by OCR.
 
 | Input | Count, read on 26 December 2026 | Licence and robots |
 |---|---|---|
-| `/Volumes/LaCie/morocco-museum-raw/index/books.sqlite`, opened read only | 444 books, 478 volumes, 190,834 pages | the ground work's index; the class stands on each record |
-| `/Volumes/LaCie/morocco-museum-raw/ocr/` | 205 folders with `pages.json`; **64 of them are in the index**, so 141 wait for the ground work's own index run | the same |
+| `/Volumes/LaCie/morocco-museum-raw/index/books-2026-12-26.sqlite`, opened read only | 590 books, 624 volumes, 230,841 pages; 209 volumes are the ground work's own reading. The old file `books.sqlite` is not read | the ground work's index; the class stands on each record |
+| `/Volumes/LaCie/morocco-museum-raw/ocr/` | 214 folders with `pages.json`, 209 of them in the index; the reading goes on | the same |
 | `/Volumes/LaCie/morocco-museum-raw/ocr/queue2.tsv` | 449 lines; two workers were running | read only |
 | `/Volumes/LaCie/morocco-museum-raw/books-public-domain/archive-org/` | 1,381 live lines: `pd` 1,052, `read-only` 329 | allowed (inventory, block 15) |
 | `/Volumes/LaCie/morocco-museum-raw/books-public-domain/aco/` | 1,697 live lines, class `pd` in the manifest; the museum's class is another (rule 4) | allowed (inventory, block 16) |
@@ -68,10 +68,10 @@ Its page: `/source/a-j-dawson-things-seen-in-morocco/`.
 1. **The museum runs no OCR** and starts, stops or edits no job, queue or script of the ground work, `index_ocr.py` included
    (`HARVEST-STATUS.md`; `19-source-shapes.md`, last section, points 1 and 2). `tools/library/ocr-queue.py` and
    `ocr-vision.py` of this repository are not run.
-2. A volume is ready when its pages are in `books.sqlite`. A folder of `ocr/` that is not in the index waits; there is one
-   index, the ground work's, and the museum keeps no copy and loads nothing into it. The builder has asked the ground work to load the
-   folders that are read; the answer was still open on 26 December. Do the other parts of this order first. Export again (step 4)
-   when the answer is there.
+2. **The index is the dated file** that `bookIndex` of `schema/imports.json` names, today `index/books-2026-12-26.sqlite`. When a message
+   of the ground work names a newer dated file, change that one line and say so in the pull request. A volume is ready when its
+   pages are in this index. A folder of `ocr/` that is not in it waits for the next dated file; there is one
+   index, the ground work's, and the museum keeps no copy and loads nothing into it.
 3. A reading never changes under a record. When a new reading arrives the old one stays cited, unless a person moves the
    book in the hand list (`10-library-and-citations.md`, "What a page number means"). Ids, volume labels and readings of the
    829 records stay as they are.
@@ -147,7 +147,7 @@ environments are used, each set in the same command as the tool:
 - `cites` (once with INGEST: `node tools/check/run.ts cites`), `licences`, `sources`, `ids`, `addresses`, `rawtext`, `safety`,
   `residue`, `hygiene`, `encoding`; `npm test` with the tests of the library.
 - New tests: those of `library-matches.py`, with cases of this museum; the ids of the 829 records are the ids of `main`.
-- Numbers to reach: 829 records or more, with the same ids; pages in the index never fewer than 190,834; every book of round 1
+- Numbers to reach: 829 records or more, with the same ids; pages in the index never fewer than 230,841; every book of round 1
   has its row in `seen`; every volume that is in the index has its `f`, `n` and `r`.
 
 ## 8. Read what you made
@@ -160,7 +160,7 @@ environments are used, each set in the same command as the tool:
 
 The pull request shows volumes with text before and after; the folders that still wait for the index; the scans looked at,
 with what was changed and why; how many records still have no row in `seen`; the papers of the shelf with their pages and
-class; the numbers of "In the library" by class; what the ground work answered about the index; the changed
+class; the numbers of "In the library" by class; the name of the index file that was read; the changed
 records; checks and tests as printed; and, when more than 500 records change, a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
 faults are repaired; both CI jobs pass.

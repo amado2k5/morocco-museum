@@ -28,7 +28,7 @@ in the order of their rules, each with the years of the source, and the steps "E
 | `/Volumes/morocco-build/work/wd/compact.jsonl` | 176,493 lines | CC0; published API (D63) |
 | `schema/states.json`, `schema/rulers.json` | today one state (Q582861) and two jurisdictions | the museum's own |
 | `data/source/library-00.jsonl` | 829 books. None names Bosworth or his *New Islamic Dynasties* (search for the name) | by record |
-| `/Volumes/LaCie/morocco-museum-raw/books-public-domain/archive-org/mohammedandynast00lane/` | Stanley Lane-Poole, *The Mohammedan dynasties: chronological and genealogical tables with historical introductions*, 1894, 424 images (its `_meta.json`). It came on 26 December (`harvest_manifest-requests-books.jsonl`); no page of it was in the index yet | the line says public domain, published 1894 |
+| `/Volumes/LaCie/morocco-museum-raw/books-public-domain/archive-org/mohammedandynast00lane/` | Stanley Lane-Poole, *The Mohammedan dynasties: chronological and genealogical tables with historical introductions*, 1894, 424 images (its `_meta.json`). In `/Volumes/LaCie/morocco-museum-raw/index/books-2026-12-26.sqlite` as the book `mohammedandynast00lane`: 424 pages, with the printed page numbers in `printed_page` | the line says public domain, published 1894 |
 
 The list of 123 holds four sorts of thing: states of this ground; foreign powers (France, Germany, Malta); tribes (more
 than half of it); and families of other countries (the houses of Orléans and of Pourtalès).
@@ -109,11 +109,20 @@ and is not edited (D73).
 10. The steps follow the rules and not the persons (D62). A coarse date stays coarse; the page writes "the 1380s" (D61).
 11. Aliases of Wikidata pass the name guard before they become names (`tools/ingest/names-guard.ts`; its lists are empty
     and are filled here with what the run finds wrong).
-12. **The printed list.** No page says that a list of rulers is complete before it was compared with a printed list. Until an
-    account of the state cites such a list, the page of a state's rulers says: "This list has not yet been compared with a printed
-    list of rulers." The library does not hold Bosworth. The ground work was asked for a printed list, and Lane-Poole's book of 1894
-    came (section 3). Use it to find differences when its pages are in the index. It is old: where it differs from Wikidata, write the
-    difference down and change nothing by it alone. The sentence on the page stays until an account cites the list.
+12. **The printed list.** No page says that a list of rulers is complete before it was compared with a printed list. The printed list is
+    S. Lane-Poole, *The Mohammadan Dynasties* (1894; section 3).
+    - *Where to look* (printed pages; the index has the number of the scan too, 37 higher here): Idrisids 35, Almoravids 41, Almohads
+      45, Marinids 57, Sharifs 60, Hasani Sharifs 61, Filali Sharifs 63. Find the Wattasids in the index, and read where each list ends.
+    - The text is the Internet Archive's OCR and has errors in names and numbers. Check every name and every date against the page
+      image of the PDF before you compare it.
+    - A difference from the museum's list goes into the pull request as a question and into `QUESTIONS.md`. The museum's list is
+      never corrected to the book.
+    - When the comparison of a state is done, its rulers' page says "Compared with the list of S. Lane-Poole (1894), pp. N–N.", with the
+      printed pages and a citation. The marker of the citation takes the number of the scan (`10-library-and-citations.md`). It needs
+      the source record of the book: when `data/source/` has none yet, run the library tools first (work order 08, step 4).
+    - For a state with rulers after 1893 the page adds: "The rulers after 1893 have not been compared with a printed list."
+    - A state that is not compared, or that the book does not list, says: "This list has not yet been compared with a printed list of
+      rulers."
 13. The Wikipedia lists are read to find a missing or a doubtful name. They are no source of a fact.
 14. The seat gets its years from a source, and the line then says them (`plan.md`, section 4b).
 15. The chapter of a ruler comes from the years of the office, and for a founder from the first year of the state (D72, in
@@ -127,9 +136,10 @@ and is not edited (D73).
     record either. Both are told, dated and sourced, on the story "Western Sahara: the positions, side by side"
     (`/story/western-sahara-perspectives/`). The Polisario Front is a group record (work order 06). Each of the two gets a row in
     `schema/gaps.json` with the reason "a contested status: see the story".
-20. The page of the list of states carries one line that says this and links to the story. Phase A builds the place for the line;
-    its words are: "The status of Western Sahara is contested. This list gives no state for the territory after the Spanish colony. The
-    story 'Western Sahara: the positions, side by side' tells the positions, with their dates and sources." Any other doubt on
+20. The page of the list of states carries one line that says this and links to the story. Phase A builds the place for the line. Its words are:
+    "The status of Western Sahara is disputed, and this list names no state for the territory
+    after the end of Spain's rule. The story 'Western Sahara: the positions, side by side' gives each position with its dates and
+    sources." No other sentence stands there. Any other doubt on
     this ground goes to `QUESTIONS.md`.
 
 ## 6. Steps
@@ -152,8 +162,7 @@ environments are used, each set in the same command as the tool:
 7. Repair the known cases, each by a row of `schema/record-fixes.json` with its evidence (`plan.md`, section 4b): the four
    early Marinid emirs whose records name no state; `person/muhammad-ben-yaqub`, whose entity mixes two rulers; the birth of
    `person/abu-bakr-ibn-faris`; the birth of Abu Zayyan Muhammad IV, about 1382, against a rule from 1386.
-8. When the printed list is in the index, compare each list of rulers with it (rule 12) and write the differences down. When it is
-   not, say so in the pull request and go on.
+8. Compare the rulers of each state with Lane-Poole (rule 12), page image beside the list, and write the differences down.
 9. INGEST `node tools/ingest/wikidata.ts`, `node tools/ingest/islam-museum.ts`, and both once more (the joins); then every
    later tool of the fixed order.
 10. Raise the floors of D47 in `tools/check/launch.ts` to what you measured (`plan.md`, section 4b, "From Set 3").
@@ -173,9 +182,8 @@ environments are used, each set in the same command as the tool:
 - `schema`, `values`, `lives`, `ledes`, `ids`, `addresses`, `sources`, `gaps`, `residue`, `safety`; `ties` and `floor` when
   `phase-a-classes` has brought them. `npm test`: the tests of the rulers, the states and the Wikidata slice.
 - New tests: named rulers that must and must not stand on the page `/time/rulers/`, and named neighbours on the steps
-  (`05-ingest.md`, section 2, row 1). Read each name from the compact file or from the printed list, not from memory. A test
-  holds the sentence of
-  rule 12 on a page of rulers whose state has no account that cites a printed list.
+  (`05-ingest.md`, section 2, row 1). Read each name from the compact file or from the printed list, not from memory. A test holds the three
+  sentences of rule 12: a state that was compared, one with rulers after 1893, and one that the book does not list.
 - Numbers to reach: 41 or more rulers with a ruler after them (`PEOPLE_FLOORS.rulerSteps`, D47); the state Q1028 has its
   record; records + rows of `gaps.json` for the list = 123.
 
@@ -189,7 +197,7 @@ environments are used, each set in the same command as the tool:
 ## 9. Done when
 
 The pull request shows the table of the 123; states and rulers by state, as the tool prints them; for each state the
-differences from the printed list with the page, or the words "not compared"; each candidate of rule 3 with its source, or left out;
+pages of Lane-Poole and the differences, as questions, or the words "not compared"; each candidate of rule 3 with its source, or left out;
 the four entities of rule 4; the repaired cases with their evidence; the launch floors, old and
 new; the list of changed records; checks and tests as printed. The subject is sensitive (the Sahara, the Idrisids, the
 Barghawata, the protectorates): a fresh helper that had no part in the work reads the records and
@@ -201,5 +209,5 @@ faults are repaired; both CI jobs pass.
 - A state needs a kind or a relation that the schema does not have.
 - An item of the list touches Western Sahara and rules 3 and 17 to 20 do not name it.
 - A power that rule 3 does not name ruled a part of this ground.
-- A printed list and Wikidata differ on who ruled, and no page of the library settles it.
+- The page image of the printed list cannot be read, or a state has two lists in the book.
 - An entity mixes two rulers and no other entity stands for the second.

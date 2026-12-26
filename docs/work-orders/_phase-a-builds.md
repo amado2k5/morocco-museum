@@ -7,9 +7,9 @@ changed in code, in `schema/` or in `data/` by the drafter. A row that is built 
 
 | No. | File | The exact change | For |
 |---|---|---|---|
-| 1 | `schema/imports.json` (new, with `phase-a-imports`) | `"order": ["base", "places", "wikidata", "islam-museum", "wikidata", "islam-museum", "ancient", "lists", "objects", "commons", "roads", "library", "documents"]`. The second `wikidata` and the second `islam-museum` are the pass that makes the joins. `import:new` runs this list and nothing else | 00, all |
+| 1 | `schema/imports.json` (new, with `phase-a-imports`) | `"order": ["base", "places", "wikidata", "islam-museum", "wikidata", "islam-museum", "ancient", "lists", "objects", "commons", "roads", "library", "documents"]`. The second `wikidata` and the second `islam-museum` are the pass that makes the joins. `import:new` runs this list and nothing else. A second field, `"bookIndex": "index/books-2026-12-26.sqlite"`: `tools/ingest/library_export.py` and `tools/cite/citelib.py` read the path from it (both have `index/books.sqlite` as their default today; `MUSEUM_INDEX` still wins) | 00, all |
 | 2 | `schema/flags.json` | Two new flags. `outside`: the record lies outside Morocco and Western Sahara and is kept because a source ties it to them (frame 3 of `frames.md` has the words); classes `place` and `monument` at least. `spanish-city`: the record is, or lies in, Ceuta, Melilla or one of the smaller Spanish places (frame 3); classes as frame 3 needs them | 07; frame 3 |
-| 3 | `schema/flags.json`, `below-floor` | The text in brackets, "(no account, no open picture, fewer than two connections or no tie to Morocco)", becomes "(no English label or no line of its own; no tie to Morocco; or no account, no picture and fewer than three sourced facts or links of different kinds)". The last sentence becomes "The floor is in docs/engineering/18-page-types.md, section 2." The flag stays off the class `place` | 01, 04, 05 |
+| 3 | `schema/flags.json`, `below-floor` | The text in brackets, "(no account, no open picture, fewer than two connections or no tie to Morocco)", becomes "(no English label, with the one exception of row 24, or no line of its own; no tie to Morocco; or no account, no picture and fewer than three sourced facts or links of different kinds)". The last sentence becomes "The floor is in docs/engineering/18-page-types.md, section 2." The flag stays off the class `place` | 01, 04, 05 |
 | 4 | `schema/flags.json`, `romanised` | Not used for places (D59). Take it out, or say so in its text | 01 |
 | 5 | `schema/library-books.json` | A new list `"seen": []`, and in `about`: "seen: one row for each scan whose title page was looked at: [record, volume, day, what the page says]." | 08, 23 |
 | 6 | `schema/topics.json` (new) | The list of subjects (`19-source-shapes.md`, section 3, "Topic"). Order 02 needs the file, even with few lines | 02, 06 |
@@ -31,8 +31,8 @@ changed in code, in `schema/` or in `data/` by the drafter. A row that is built 
 
 | No. | Page | The exact change | For |
 |---|---|---|---|
-| 15 | The rulers of a state | The sentence "This list has not yet been compared with a printed list of rulers." until an account of the state cites a printed list. The template needs a field that says so: name it when it is built | 03 |
-| 16 | The list of states | One line about Western Sahara with a link to `/story/western-sahara-perspectives/`. Rule 20 of order 03 has a proposed wording (`OPEN.md`, 03-5) | 03 |
+| 15 | The rulers of a state | Three sentences by a field of the state (compared or not, first and last printed page, the source with its scan page): "Compared with the list of S. Lane-Poole (1894), pp. N–N." with a citation; for a state with rulers after 1893 also "The rulers after 1893 have not been compared with a printed list."; else "This list has not yet been compared with a printed list of rulers." | 03 |
+| 16 | The list of states | One line about Western Sahara with a link to `/story/western-sahara-perspectives/`. The words, and no others: "The status of Western Sahara is disputed, and this list names no state for the territory after the end of Spain's rule. The story 'Western Sahara: the positions, side by side' gives each position with its dates and sources." | 03 |
 | 17 | A province | The part "Protected sites of this province, from the official list", from `derived/protected/<province>.json`: Arabic name, kind in English with the Arabic word at its first use, act, date, source | 05 |
 | 18 | The method page | In the list of words: "classified" for الترتيب and "listed" for التقييد are the museum's translation | 05 |
 | 19 | A door | The slide show stands only when the door has three examples with a picture | 05 |
@@ -45,6 +45,13 @@ changed in code, in `schema/` or in `data/` by the drafter. A row that is built 
 | 21 | `browser` | No new check: the command `npm run check:browser` | all |
 | 22 | `tools/check/launch.ts` | Two points: each door with fewer than three examples with a picture, by name; the number of library records without a row in `seen` | 05, 08, 23 |
 | 23 | `tools/check/launch.ts` | One point: the texts of the Security Council resolutions 2654, 2703, 2756 and 2797 are not on the shelf | 09, 18 |
+
+## Added after the second answers
+
+| No. | Where | The exact change | For |
+|---|---|---|---|
+| 24 | The generator's floor and the check `floor` | The one exception of `18-page-types.md`, section 2: a monument whose only Latin-letter name in a source is French passes the condition of the label, with that name tagged `fr` | 05 |
+| 25 | The method page | One sentence: "The museum marks a commune by the position of its seat; it holds no outlines of communes, so a commune whose ground crosses the parallel of 27°40′ north is marked by its seat alone." | 01 |
 
 ## Notes of the builder that lie outside the repository
 

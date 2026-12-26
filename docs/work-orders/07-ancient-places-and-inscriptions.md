@@ -73,13 +73,19 @@ Its page: `/place/volubilis/`.
 1. **Which places are taken.** The point lies inside the frame (17.6 to 0.6 west, 20.4 to 36.6 north; D53), the type is one
    that makes a
    place record (rule 14), and the closest place record of the census (`census-units-NN.jsonl`) lies within 40 km. Its `near`
-   names that record. A place farther away is taken only when a source ties it to Tingitana or to a record of the museum; it then
-   carries the flag `outside` (frame 3; phase A adds the flag to `schema/flags.json`). The others are counted and left out.
-   *What the rule gave in a trial on 26 December:* of the 329 places, 152 are built places within 40 km, 64 are built places
-   farther away, 17 are peoples only, 22 are roads and 74 are of the other types.
-   *A circle knows no water and no border:* 12 of the 152 lie on the north shore of the Strait (the houses and the theatre of
-   Baelo, Carteia, Mellaria and others), and 7 lie east of 1.95 west. The tool prints these two groups as lists of their own, and
-   the pull request shows them.
+   names that record.
+   - **The circle does not cross the sea or the border.** It keeps no place north of 35.95° north. For a place east of 1.95° west, read
+     the record's own text on its modern location: the field `details` in `pleiades-places-latest.json.gz` ("The Barrington Atlas
+     Directory notes: …"; the tables in CSV do not have it). Where it names a place in Algeria, the circle does not keep the place.
+     Read the country of that name from a source, not from memory.
+   - A place that the circle does not keep is kept only when a source ties it to Tingitana or to a record of the museum. It then
+     carries the flag `outside` (frame 3; phase A adds the flag to `schema/flags.json`). The others are counted, listed by name in
+     the pull request, and left out.
+   - A place east of the Moulouya that lies in today's Morocco is kept without a flag. The museum is about this ground, whatever
+     Roman province it lay in.
+   - *What a trial gave on 26 December:* of the 329 places, 216 are built places, 17 are peoples only, 22 are roads and 74 are of the
+     other types. Of the 216, 152 lie within 40 km: 12 of them north of 35.95° north (Baelo, Carteia, Mellaria and others), 7 east of
+     1.95° west and to be read one by one, and 133 kept.
 2. `same_as` a place of the museum only when the Wikidata entity of that place carries the Pleiades id. Else the page says
    "near", with the distance to the nearest commune seat (same row). A like name is no proof.
 3. All 293 inscriptions become objects (same section, the row of the database).
@@ -141,7 +147,7 @@ environments are used, each set in the same command as the tool:
 4. Write `tools/ingest/ancient.ts` and its lists in `schema/`, with tests in `tests/`. It reads through `liveLines` (D75).
 5. INGEST `node tools/ingest/ancient.ts`. The report: places in the frame, by type; joined, near, with the flag `outside`,
    leads, left out
-   with the reason; the two lists of rule 1;
+   with the reason and the name;
    inscriptions by find place, with and without an id, with and without a date.
 6. Run every later tool of the fixed order. Then `places.ts` is **not** run again: `ancient` stands after it.
 7. Land it:
@@ -161,8 +167,7 @@ environments are used, each set in the same command as the tool:
   `texts`; `floor` and `ties` when they exist.
 - New tests: a row of Sala stands at the Sala of Morocco; a row of Lixus stands at the town; a place without the id at
   Wikidata gets `near` and no `same_as`; a river, a road and a people make no place; a place 41 km from the closest record
-  and without a tie is left
-  out; the text keeps its marks (`/`, brackets, the sign of the centurion).
+  and without a tie is left out; a place north of 35.95° north and without a tie is left out, however close it is; the text keeps its marks (`/`, brackets, the sign of the centurion).
 - Numbers to reach: 293 inscriptions, all of them records; joined + near + leads + left out = the places in the frame that the
   tool counts (329 on 26 December); no fewer than the 41 with an entity are held against a record.
 
@@ -174,7 +179,8 @@ environments are used, each set in the same command as the tool:
 
 ## 9. Done when
 
-The pull request shows the tool's report; the list of the joined pairs; the list of the inscriptions without a place; three
+The pull request shows the tool's report; the list of the joined pairs; the list of the inscriptions without a place; the built places left
+out, by name; the text on the modern location of each place east of 1.95° west; three
 pages at 390 and at 1440 (a town, an inscription, a place that is only "near"); the changed records; checks and tests as
 printed. If more than 500 records are added, or any account is written, a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the

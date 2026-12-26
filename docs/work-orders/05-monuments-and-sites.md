@@ -49,7 +49,7 @@ with an empty row, and many cells are merged.
 | Field | Rule |
 |---|---|
 | `kind` | from the type of the source through `schema/wikidata-types.json`; for a protected site, as the type allows |
-| `label` | the English label of Wikidata; for a monument that comes from the names file, its French label, tagged `fr` (rule 3) |
+| `label` | the English label of Wikidata; for a monument that comes from the names file, rule 3 |
 | `desc` | built: "Madrasa in Fez, commissioned by Abu Sa'id Uthman II." |
 | `rel` | `located_in` the nearest place of the museum; `commissioned_by`; `in_period` by the date |
 | `geo`, `geop` | from Wikidata, tested by `framed()` |
@@ -74,7 +74,9 @@ Its page: `/monument/al-attarine-madrasa/`.
      record. It then adds its facts to that record.
 3. **The French names.** A row that finds no record is looked up in `monument-names-fr.jsonl`.
    - It joins a line of that file only by the Arabic name **and** the town. A name alone is no join, because names repeat.
-   - The French label is then the name of the record, tagged `fr`. The English label is a variant where it differs.
+   - The label of the record is the English label of the file, where it has one (470 of the 471 lines); the French label is a
+     variant tagged `fr`. Where the file has only a French label, that is the label of the record, tagged `fr`, and it passes the
+     floor (`18-page-types.md`, section 2, the one exception).
    - A generic label ("Médina") is read by hand before it is used. A label or an alias with broken letters is not used.
    - That a monument stands in this file is no proof of protection. The act and its date come from the ministry's list only.
    - Every identifier is read back with its label in the same step.
