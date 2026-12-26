@@ -338,7 +338,9 @@ index of the packs is in git:
 
 [`publish-media.mjs`](../../tools/deploy/publish-media.mjs) uploads the files of the index that the bucket does not
 hold. In order: it reads the index and `morocco/_meta/media-manifest.json`; it finds the files that are
-missing; it prints the plan; it applies the guards (`--max-writes`, and no changed file under an old name). Then, 1 pack at a time, it downloads
+missing; it prints the plan; it applies the guards (`--max-writes`, and no changed file under an old name; a plan-only run
+with such a file ends red). It looks in the bucket for each file that the manifest does not name: right bytes are taken
+into the manifest, other bytes stop the run before the first write. Then, 1 pack at a time, it downloads
 the pack from the release (4 attempts), checks its size and SHA-256, uploads the members that are needed, each
 checked against its own SHA-256, and saves the media manifest.
 
@@ -509,7 +511,8 @@ missing file, so a green plan does not prove that a real run will pass: read its
    It holds the points of fullness: no hall without records, no claim that still waits to be verified, the index of
    the media packs in git, and others. An open point stops the deploy;
 5. the media check (`publish-media.mjs --require-complete`) and the tile check
-   (`publish-tiles.mjs --require-complete`). Neither is ever skipped: no step of a deploy depends on whether a file
+   (`publish-tiles.mjs --require-complete`). The media check also fails while the bucket holds a file that the records
+   withhold; it deletes nothing. Neither is ever skipped: no step of a deploy depends on whether a file
    exists;
 6. the publisher. **A plan-only run ends here**: every later step has `if: ${{ !inputs.plan_only }}`, and no step up
    to this one holds the API token. In a plan-only run, steps 2, 4 and 5 report what they find and the run goes on
