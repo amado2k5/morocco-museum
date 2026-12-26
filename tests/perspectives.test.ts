@@ -248,3 +248,11 @@ test('the page of the story shows its opening and then its cards, and the show g
 test('the link "How this card was made" leads to a paragraph of the method page', () => {
   assert.match(readFileSync(join(ROOT, 'content', 'en', 'pages', 'method.md'), 'utf8'), /^## Perspectives$/m);
 });
+
+test('a note for the launch check is no part of a story, and the lines keep their numbers', () => {
+  const text = '---\ntitle: A\nkind: perspectives\nline: One line.\nby: Claude Fable 5.2\nwritten: 2026-12-26\n---\n\nAn opening.\n\n<!-- verify-at-launch: the newest\nresolution is cited -->\n\nA second paragraph.\n';
+  const story = parseStory(text, 'content/en/story/a.md', 'a');
+  assert.ok(!story.intro.includes('verify-at-launch'));
+  assert.ok(!story.intro.includes('resolution is cited'));
+  assert.ok(story.intro.includes('A second paragraph.'));
+});
