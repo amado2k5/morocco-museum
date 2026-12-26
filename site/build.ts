@@ -27,7 +27,7 @@ import { calendarPages, surprises } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
 import { CLAIMS_FILE, claimsFile } from './lib/claims.ts';
-import { COVERAGE_FILE, coverageOf } from './lib/coverage.ts';
+import { COVERAGE_FILE, coverageOf, coverageText } from './lib/coverage.ts';
 import { firstNames, guideFile, guides } from './lib/guides.ts';
 import { emitIds, emitSearch, nameGroups } from './lib/search.ts';
 import { emitTexts } from './lib/texts.ts';
@@ -198,7 +198,7 @@ const whole = !only && sample === Infinity && limit === Infinity;
 const derivedDir = arg('--derived') ?? (whole && !arg('--out') ? join(ROOT, 'derived') : undefined);
 if (derivedDir) {
   mkdirSync(derivedDir, { recursive: true });
-  writeFileSync(join(derivedDir, COVERAGE_FILE), JSON.stringify(coverageOf(store), null, 1) + '\n');
+  writeFileSync(join(derivedDir, COVERAGE_FILE), coverageText(coverageOf(store)));
   writeFileSync(join(derivedDir, CLAIMS_FILE), JSON.stringify(claimsFile(store, out.counted), null, 1) + '\n');
 }
 lap('coverage and claims');

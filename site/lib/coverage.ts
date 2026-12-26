@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { hasThumb } from '../templates/parts.ts';
 import { rulersOf } from '../templates/calendar.ts';
-import { accountFile } from './floor.ts';
+import { accountFile, type Lack } from './floor.ts';
 import { wordCount } from './prose.ts';
 import { STORY_CLASSES, type R, type Store } from './store.ts';
 import { frontOf } from './writings.ts';
@@ -44,7 +44,9 @@ export type Row = { records: number; pages: number; below: number; accounts: num
 /** The row of the records of STORY_CLASSES that belong to no chapter, among the chapters. */
 export const NO_CHAPTER = 'none';
 export type TextRow = { id: string; kind: TextKind } & Measure;
-export type Coverage = { v: 1; about: string; classes: Record<string, Row>; chapters: Record<string, Row>; texts: TextRow[] };
+export type Coverage = { v: 1; about: string; classes: Record<string, Row>; chapters: Record<string, Row>; texts: TextRow[];
+  /** The records below the floor: by class and chapter (NO_CHAPTER for none), and by what they lack. */
+  below: { classes: Record<string, Record<string, number>>; conditions: Record<Lack, number> } };
 
 // The source, and the place in it; the words in quotation marks after them are a hint for the citation checker.
 const CITE = /\{cite:([a-z0-9-]+)([^}"]*)/g;
@@ -102,7 +104,8 @@ export function accountIds(store: Store): Set<string> {
   return withAccount.get(store)!;
 }
 
-export function coverageOf(store: Store): Coverage {
+/** `own` gives the text that the museum wrote for a record; a test gives its own. */
+export function coverageOf(store: Store, own: (r: R) => Measure | undefined = ownText): Coverage {
   const hit = known.get(store);
   if (hit) return hit;
   const empty = (): Row => ({ records: 0, pages: 0, below: 0, accounts: 0, im: 0, pictures: 0, words: 0, citations: 0 });
@@ -111,9 +114,9 @@ export function coverageOf(store: Store): Coverage {
   const rowOf = new Map<string, TextRow>();
   for (const r of store.byId.values()) {
     if (!store.schema.classes[r.cls]?.page) continue;
-    const own = ownText(r);
-    if (own) {
-      const row = { id: r.id, kind: textKind(store, r), ...own };
+    const text = own(r);
+    if (text) {
+      const row = { id: r.id, kind: textKind(store, r), ...text };
       texts.push(row);
       rowOf.set(r.id, row);
       accounts.add(r.id);
@@ -141,15 +144,24 @@ export function coverageOf(store: Store): Coverage {
   }
   const loose = chapters[NO_CHAPTER] = empty();
   for (const cls of STORY_CLASSES) for (const r of store.byClass.get(cls) ?? []) if (!r.chapter) add(loose, r);
+  const below: Coverage['below'] = { classes: {}, conditions: { label: 0, line: 0, tie: 0, more: 0 } };
+  for (const cls of Object.keys(classes)) for (const c of [...store.chapters.map((x) => x.id), NO_CHAPTER]) {
+    const n = (store.byClass.get(cls) ?? []).filter((r) => r.below && (r.chapter ?? NO_CHAPTER) === c).length;
+    if (n) (below.classes[cls] ??= {})[c] = n;
+  }
+  for (const r of store.byId.values()) for (const l of r.below ?? []) below.conditions[l]++;
   const out: Coverage = {
     v: 1,
     about: 'Written by the build (site/lib/coverage.ts). accounts: records with a text of the museum, or with a text of islam.museum that has the words of such a text; im: the second kind. below: records without a page of their own. words and citations: the texts of the museum alone. A chapter counts the records that belong to it, and not its own text, which stands under texts.',
-    classes, chapters, texts: texts.sort((a, b) => (a.id < b.id ? -1 : 1)),
+    classes, chapters, texts: texts.sort((a, b) => (a.id < b.id ? -1 : 1)), below,
   };
   withAccount.set(store, accounts);
   known.set(store, out);
   return out;
 }
+
+/** The text of derived/coverage.json. The build and `npm run coverage` write it, and the check `coverage` compares it. */
+export const coverageText = (c: Coverage): string => `${JSON.stringify(c, null, 1)}\n`;
 
 /** The groups of T4: who must have an account, which share of them, and who lacks it. */
 export type Share = { name: string; share: number; all: string[]; lack: string[] };
