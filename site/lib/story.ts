@@ -7,7 +7,7 @@ import { CARE_FLAG, careFaults } from './care.ts';
 import { cardsOf, type PageCards } from './views.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
-import { splitFront, wordCount, type Written } from './prose.ts';
+import { dropLaunchNotes, splitFront, wordCount, type Written } from './prose.ts';
 
 export const STORY_DIR = join(ROOT, 'content', 'en', 'story');
 
@@ -72,6 +72,7 @@ const RECORD_LINK = /\]\(\/((?!about\/)[a-z]+\/[a-z0-9][a-z0-9-]*)\/\)/g;
  * A mistake stops the build with the file and the line, so a story cannot lose a part in silence.
  */
 export function parseStory(text: string, file: string, slug: string): Story {
+  text = dropLaunchNotes(text);
   const { front, body, fields } = splitFront(text, file, ['title', 'kind', 'line', 'care']);
   const need = (k: string) => { const v = fields.get(k); if (!v) throw new Error(`${file}: the front part needs "${k}:"`); return v; };
   const story: Story = { slug, file, title: need('title'), kind: need('kind'), line: need('line'), front, intro: '', parts: [], care: (fields.get('care') ?? '').split(',').map((x) => x.trim()).filter(Boolean) };

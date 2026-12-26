@@ -191,7 +191,16 @@ function dayOf(s: string | undefined): Day | null {
  * When another model changes the text later, a line `revised:` names it with its day ("Claude Opus 5.6,
  * 2026-12-24"); there can be more than one such line.
  */
+/**
+ * A written text without its notes for the launch check (`<!-- verify-at-launch: … -->`). A note is for the builders
+ * and the check `launch`; it is never a part of a page, of the search index or of a show. The lines keep their numbers.
+ */
+export function dropLaunchNotes(text: string): string {
+  return text.replace(/<!--\s*verify-at-launch:[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ''));
+}
+
 export function splitFront(text: string, file: string, more: readonly string[] = []): { front: Written; body: string; fields: Map<string, string> } {
+  text = dropLaunchNotes(text);
   const m = /^---\n([\s\S]*?)\n---\n/.exec(text);
   if (!m) throw new Error(`${file}: the prose needs a front part between two lines of --- with "by:" and "written:"`);
   const fields = new Map<string, string>();
