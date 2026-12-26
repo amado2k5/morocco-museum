@@ -3,9 +3,20 @@
 // The order is the rule. What restricts is read first: no commercial use, no changes, all rights reserved, in copyright, fair
 // use, a permission that is needed, a claim of copyright beside a CC0, a doubt ("unknown", "may be", "?"), and every form of
 // "not": "not public domain", "not CC0", "hors domaine public". One such word
-// wins over any open word beside it. Only a statement without one is read for an open licence. A statement that maps to no
-// class is `unknown`, and unknown material is never copied. Statements in English and in French are read, the rights
-// statements of rightsstatements.org and of Europeana, and the addresses of the licences.
+// wins over any open word beside it.
+//
+// Then what opens. A statement is open only when the WHOLE of it is an open statement: the name or the address of one open
+// licence, its version, its port and the few words that belong to its name (`GRAMMAR`). One word more, and the statement is
+// `unknown`: "CC BY sauf images" is not open, and no pattern has to know the word "sauf". So a restriction that nobody has
+// thought of closes by construction. An honest sentence with more words in it ("CC0 1.0 (Cleveland Museum of Art Open
+// Access)") is opened by a person who has read it: its exact text is a row of schema/licence-statements.json. The grammar is
+// never widened for one sentence.
+//
+// Unknown material is never copied. Statements in English and in French are read, the rights statements of
+// rightsstatements.org and of Europeana, and the addresses of the licences.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from './paths.ts';
 
 /** `name`: the name of a licence that has its own beside the class. A record keeps it (`x.terms`). */
 export type Licence = { cls: string; version?: string; name?: string; copy: boolean };
@@ -43,16 +54,13 @@ const OPENS = '(?:public domain|publicdomain|domaine public|cc ?0|cc ?by|cc (?:l
  */
 const NEGATED = new RegExp(`\\b(?:not|non|never|neither|nor|cannot|isn t|aren t|wasn t|no longer|without|except(?:ing)?|excluding|other than|outside|hors|pas|jamais|n est plus|ne releve plus|ni|sans|sauf|excepte|hormis) (?:\\w+ ){0,8}?${OPENS}`
   + `|\\bno (?:cc|public domain|creative commons)\\b`
+  + `|${OPENS}(?: sa)?(?: \\d(?:\\.\\d)?)?[ :(\\[]+(?:not?|non|pas|sans|sauf|excepte?|excluding|hormis|hors)\\b`
+  + `|\\bexclue?s? (?:\\w+ ){0,3}?${OPENS}`
   + `|${OPENS}(?: sa)?(?: \\d\\.\\d)?(?: \\w+){0,2} (?:(?:does|do|did|is|are|was) not|doesn t|isn t|no longer|not (?:apply|applicable|valid|granted)|withdrawn|revoked|void|ne s applique|n est (?:pas|plus)|retiree?)\\b`);
 /** Commercial use and a ban, a condition or an exception, in either order. */
 const NO_TRADE = /\bcommercial(?:e|es|ly|s)?\b (?:\w+ ){0,4}?(?:prohibited|forbidden|not|excluded|restricted|reserved|requires?|interdite?s?|exclue?s?|reservee?s?|soumise?s?|payante?s?|proscrite?s?|pas)\b|\b(?:prohibit\w*|forbid\w*|interdi\w*|no|not|non|sans|without|hors|pas|sauf|except|excluding|excepte) (?:\w+ ){0,5}?commercial/;
 /** A claim of copyright: the sign, "(c) 2020", "copyright 2019", "copyright by". */
 const CLAIM = /©|\(c\) ?\w|\bcopyright (?:\d{4}|by|of)\b/;
-/** A clause about the description of a work and not the work: "metadata CC0". */
-const OF_METADATA = /\b(?:meta ?(?:data|donnees?)|catalog(?:ue|uing|ing)? (?:records?|data|entry)|notices?)\b/;
-/** A word with letters of two alphabets: the reader does not see what the eye sees. */
-const TWO_ALPHABETS = /[a-z][\u0370-\u052f]|[\u0370-\u052f][a-z]/;
-
 const NON_COMMERCIAL = /\bby ?nc|\bnc(?: ?(?:nd|sa))?(?=\b|\d)|\bby (?:sa )?n c\b|\bnon ?com(?:m|merciale?s?|mercially)?\b|\bno[nt]? (?:for )?commercial|\bpas d utilisations? commerciales?|\b(?:utilisation|usage|fins?|reutilisation)s? (?:non|a but non) (?:commercial|lucrati)|\bnon lucrati|\b(?:personal|private|educational|research|study|editorial|scholarly) (?:use|purposes?|study)\b|\busage (?:prive|personnel|pedagogique|scolaire|editorial)\b|\bnoc nc\b/;
 const NO_DERIVATIVES = /\bnd(?=\b|\d)|\bno ?deriv|\bsans deriv|\bpas (?:d oeuvres? derivees?|de modifications?|de travaux derives)|\bno (?:changes|modifications?|adaptations?)\b/;
 const NO_KNOWN = /\bno known (?:copyright|rights?|restrictions?|legal)(?: restrictions?)?|\bno copyright restrictions?|\b(?:unaware|not aware) of any (?:copyright|rights?|restrictions?)|\bno restrictions?\b|\baucune? (?:restriction|droits?|protection)[a-z ]{0,30}\bconnue?s?\b|\bpas de (?:restriction|droit)s?[a-z ]{0,30}\bconnue?s?\b|\baucune restriction\b|\bvocab nkc\b|flickr\.com commons usage/;
@@ -66,7 +74,7 @@ const RESERVED = /\ball rights reserved|(?<!\b(?:some|no) )\brights? reserved|(?
 const IN_ONE_COUNTRY = /public domain in (?!the (?:united states|usa?\b|public domain)|united states|usa?\b|its|their|most|many|all|every)[a-z]|domaine public (?:en|au|aux) (?!raison\b|vertu\b|etats unis\b|titre\b|motif\b|usa\b)[a-z]|public domain (?:in )?(?:the )?(?:united states|usa?) only/;
 
 /** What a statement says of the rights, as a class. */
-export function normaliseLicence(raw: string | undefined | null): Licence {
+export function normaliseLicence(raw: string | undefined | null, reviewed: readonly Statement[] = REVIEWED): Licence {
   const s = (raw ?? '').trim();
   const l = plain(s);
   if (!l) return done('unknown');
@@ -90,37 +98,94 @@ export function normaliseLicence(raw: string | undefined | null): Licence {
   if (IN_ONE_COUNTRY.test(l)) return done('read-only');
   if (UNKNOWN.test(l) || MAY_BE.test(l)) return done('unknown');
 
-  if (TWO_ALPHABETS.test(l)) return done('unknown');
   // A holder that knows of no right does not say that there is none: a class of its own, which nobody copies.
   if (noKnown) return done('no-known-restrictions');
 
-  // 2. What is open. A clause about the description of the work opens the description only.
-  const work = !OF_METADATA.test(l) ? l : l.split(/[,;]|\. |\.$/).filter((clause) => !OF_METADATA.test(clause)).join(';').trim();
-  const lic = open(work, s);
-  // Whoever claims a copyright may give a licence (CC BY). A CC0 or a public domain beside the claim is about something else.
-  if (CLAIM.test(l) && (!lic.copy || lic.cls === 'pd' || lic.cls === 'cc0')) return done('read-only');
-  return lic;
+  // 2. What is open: the whole statement, or a sentence that a person has read.
+  const lic = open(s) ?? reviewedStatement(s, reviewed);
+  if (lic) return lic;
+  // A claim of copyright beside a CC0 or a public domain: the open word is about something else.
+  if (CLAIM.test(l) && !/\bcc ?by\b|\bodbl\b|\bogl\b|licence ouverte|\battribution\b/.test(l)) return done('read-only');
+  return done('unknown');
 }
 
 const done = (cls: string, version?: string): Licence => ({ cls, ...(version ? { version } : {}), copy: COPY.has(cls) });
 
-/** The open licence that a statement names, or `unknown`. `l` has no word that restricts; `s` is the statement as it was written. */
-function open(l: string, s: string): Licence {
-  const rest = l.replace(FREE_OF_COPYRIGHT, ' pd-free ');
-  // The open licence of the French state asks for the credit, as CC BY does.
-  if (/licence ouverte/.test(l)) return { ...done('cc-by'), name: /licence ouverte(?:\s*(?:v|version)?\s*\d(?:\.\d)?)?/i.exec(s)?.[0].trim() ?? 'Licence Ouverte' };
-  const ver = /(?<![\d.])([1-4]\.\d)(?!\d|\.\d)/.exec(l)?.[1];
-  if (/\bodbl\b|open database licen[cs]e|opendatacommons\.org licenses odbl/.test(l)) return done('odbl', '1.0');
-  if (/\bcc ?0\b|creative commons zero|public domain dedication|publicdomain zero/.test(l)) return done('cc0', '1.0');
-  if (/\bcc ?by ?sa|\blicen[cs]es by sa\b|\b(?:attribution|paternite) share ?alike|\b(?:attribution|paternite) partage (?:dans les memes conditions|a l identique)/.test(l)) return done('cc-by-sa', ver);
-  if (/\bcc ?by\b|\blicen[cs]es by\b|creative commons (?:attribution|paternite)\b|\b(?:attribution|paternite) \d/.test(l)) return done('cc-by', ver);
-  if (/\bogl\b|open government licen[cs]e|open parliament licen[cs]e/.test(l)) return done('ogl', ver);
-  if (/official document|excluded (?:from protection )?by moroccan law|treaty text/.test(l)) return done('official');
-  // The height model has a licence of its own, with fixed words of credit.
-  if (/copernicus (?:world)?dem/.test(l)) return done('copernicus-dem');
-  if (/copernicus/.test(l)) return done('open-attribution');
-  if (/public domain|publicdomain mark|domaine public|^pd(?=$|[,.;:]| \()|\bpdm\b|pd-free|\bgov work\b|\b(?:united states|us|federal) government work\b|^government work\b|\bpd (?:old|us|usgov|art|mark|self|author|user|ineligible|textlogo|shape|expired)\b/.test(rest)) return done('pd');
-  return done('unknown');
+// ---------- the open statements ----------
+
+const FLAVOUR = '(?:international|unported|generic|universal)';
+// The ports of Creative Commons that a name carries after its version, as two letters. "No" (Norway) and "in" (India) are left
+// out: they are words.
+const PORT = '(?:igo|ar|at|au|be|br|ca|ch|cl|cn|co|cr|cz|de|dk|ec|ee|eg|es|fi|fr|gr|gt|hk|hr|hu|ie|il|it|jp|kr|lu|mk|mt|mx|my|nl|nz|pe|ph|pl|pr|pt|ro|rs|se|sg|si|th|tw|ua|ug|uk|us|ve|vn|za)';
+const CC = '(?:cc|creative commons)';
+const SA = '(?:share ?alike|partage (?:dans les memes conditions|a l identique))';
+/** The end of a name of CC BY and CC BY-SA. The version, once it is there, may be followed by a port. */
+const ccEnd = '(?: licen[cs]e)?(?: (?:v|version )?(?:1\\.0|2\\.0|2\\.1|2\\.5|3\\.0|4\\.0)(?: ' + FLAVOUR + ')?(?: ' + PORT + ')?)?(?: licen[cs]e)?(?: deed)?';
+const ONE = '(?: (?:v|version )?1\\.0)?';
+/**
+ * The names of the open licences, each in the form of `flat`: small letters, no accents, no punctuation. A name stands for
+ * the whole statement, so nothing here may match a word that is not a part of the name.
+ */
+const GRAMMAR: [string, string][] = [
+  ['pd', `(?:(?:${CC} )?public ?domain mark${ONE}(?: ${FLAVOUR})?(?: deed)?|public domain|publicdomain|domaine public|pdm${ONE}|pd)`],
+  ['cc0', `(?:${CC} ?0${ONE}|${CC} zero${ONE})(?: ${FLAVOUR})?(?: public domain dedication)?(?: licen[cs]e)?(?: deed)?|public domain dedication`],
+  ['cc-by-sa', `(?:${CC} ?by ?sa|(?:${CC} )?(?:attribution|paternite) ${SA})${ccEnd}`],
+  ['cc-by', `(?:${CC} ?by|${CC} (?:attribution|paternite))${ccEnd}|(?:attribution|paternite)(?: licen[cs]e)? (?:1\\.0|2\\.0|2\\.1|2\\.5|3\\.0|4\\.0)(?: ${FLAVOUR})?(?: ${PORT})?`],
+  ['ogl', '(?:ogl|open government licen[cs]e)(?: ?(?:v|version )?[123](?:\\.0)?)?'],
+  ['odbl', `(?:odbl|(?:open data commons )?open database licen[cs]e)${ONE}`],
+  // The open licence of the French state asks for the credit, as CC BY does. Its full name is "Licence Ouverte / Open Licence".
+  ['licence-ouverte', '(?:licence ouverte)(?: open licen[cs]e)?(?: (?:v|version )?[12](?:\\.0)?)?(?: etalab)?'],
+  // A work of the government of the United States: the words of schema/licences.json, of Flickr and of the harvest.
+  ['us-gov', '(?:(?:united states|us) government work|work of the united states government|gov work)'],
+  ['open-attribution', 'copernicus sentinel data licen[cs]e'],
+  ['copernicus-dem', 'copernicus dem(?: glo 30)? licen[cs]e'],
+];
+// A statement may say the name of its licence again: "Attribution 4.0 International (CC BY 4.0)", or the name and the address.
+const WHOLE: [string, RegExp][] = GRAMMAR.map(([cls, name]) => [cls, new RegExp(`^(?:${name})(?: (?:${name})){0,2}$`)]);
+
+/** The addresses of the open licences, whole, with nothing before the host and nothing behind the deed. */
+const ADDRESS = /(?<![^\s(<\[,;])<?(?:https?:\/\/)?(?:www\.)?(?:creativecommons\.org\/(?:licenses\/(by|by-sa)\/(\d\.\d)(?:\/([a-z]{2,3}))?|publicdomain\/(zero|mark)\/1\.0)|(opendatacommons\.org\/licenses\/odbl)(?:\/1[-.]0)?|nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/([123]))(?:\/(?:deed|legalcode)(?:\.[a-z]{2})?)?\/?(?:\?ref=chooser[\w-]*)?>?(?=$|[\s),;\].])/gi;
+/** Signs that strike a letter through or enclose it: the eye sees a word that is crossed out. */
+const STRUCK = /[\u0334-\u0338\u20d0-\u20f0]/;
+
+/** The statement as the grammar reads it: addresses as names, a leading "Licence:" taken off, no punctuation. */
+function flat(s: string): string {
+  let t = s;
+  try { t = decodeURIComponent(s); } catch { /* a percent sign that is no code */ }
+  t = t.replace(ADDRESS, (_all, by?: string, ver?: string, port?: string, pub?: string, odbl?: string, ogl?: string) =>
+    ` ${pub ? (pub.toLowerCase() === 'zero' ? 'CC0 1.0' : 'Public Domain Mark 1.0') : odbl ? 'ODbL 1.0' : ogl ? `OGL ${ogl}.0` : `CC ${by} ${ver}${port ? ` ${port}` : ''}`} `)
+    .replace(/^\s*licen[cs]e\s*:/i, ' ');
+  return plain(t).replace(/(?<!\d)\.|\.(?!\d)|[,;:()[\]]/g, ' ').replace(/ +/g, ' ').trim();
+}
+
+/** The open licence that is the whole of the statement, or null. */
+function open(s: string): Licence | null {
+  if (STRUCK.test(s.normalize('NFKD'))) return null;
+  const f = flat(s);
+  const cls = WHOLE.find(([, whole]) => whole.test(f))?.[0];
+  if (!cls) return null;
+  const versions = new Set(f.match(/\d\.\d/g) ?? []);
+  // Two versions are two licences: which one holds is for a person to say.
+  if (versions.size > 1) return null;
+  const ver = [...versions][0];
+  if (cls === 'licence-ouverte') return { ...done('cc-by'), name: /licence ouverte(?:\s*(?:v|version)?\s*\d(?:\.\d)?)?/i.exec(s)?.[0].trim() ?? 'Licence Ouverte' };
+  if (cls === 'us-gov') return done('pd');
+  if (cls === 'cc0' || cls === 'odbl') return done(cls, '1.0');
+  return done(cls, cls === 'cc-by' || cls === 'cc-by-sa' || cls === 'ogl' ? ver : undefined);
+}
+
+/**
+ * A row of schema/licence-statements.json: the exact text of a statement that a person has read, and the class that the
+ * person gave it. `by` and `on` say who and when. A row without them is a proposal, and opens nothing.
+ */
+export type Statement = { text: string; cls: string; version?: string; name?: string; by?: string; on?: string; note?: string };
+export const STATEMENTS_FILE = 'schema/licence-statements.json';
+export const readStatements = (): Statement[] => (JSON.parse(readFileSync(join(ROOT, STATEMENTS_FILE), 'utf8')) as { statements: Statement[] }).statements;
+const REVIEWED: readonly Statement[] = readStatements();
+
+function reviewedStatement(s: string, list: readonly Statement[]): Licence | null {
+  const row = list.find((r) => r.text === s && r.by && r.on);
+  return row ? { ...done(row.cls, row.version), ...(row.name ? { name: row.name } : {}) } : null;
 }
 
 /** The class of a line of the harvest manifest, and how its sentence and its own class differ, for the report of the tool. */
