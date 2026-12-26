@@ -213,10 +213,15 @@ is `lib/ties.ts` and its words are in `schema/ties.json`; the tests are `tests/o
   Morocco"; "The Met gives its country as Morocco and its culture as Algerian, Kabyle" where the two disagree or the culture
   is doubted. "Algeria or Morocco" stands in full and makes no edge.
 - The begin and end years of the Met decide, and its words are the date that the page prints: "early 19th century" is 1800
-  to 1825. Where the years are those of the whole centuries that the words name (1800 to 1899), the museum keeps the
-  century. An open bound ("by 1673") is read from the words, because the numbers of the Met make it an exact year.
+  to 1825. Where the years are those of the whole centuries that the words name (1800 to 1899), the date is
+  stored as 1801–1900, the convention of the museum for a whole century. An open bound ("by 1673") is read from the words, because the numbers of the Met make it an exact year.
 - Each person and house of a record keeps the role that the Met gives (the table `ROLE` in `met.ts`): "printed by",
   "published by". Only an artist or a maker follows "by" and stands in the fact `maker`. An unknown role keeps its word.
+- The label is the title as the Met gives it, with its square brackets (the sign for a title that the Met supplied). A title
+  with a word of the list `never` of `schema/voice.json` stands in curly quotation marks; the address has the bare words.
+  The check `voice` reads the labels.
+- The line of tie (d) is "Its title names Tangier": the title says no more than that. The place is printed as the Met gives
+  it; where the Met has no word before it, the tool adds none.
 - The page says whose title it prints (`x.titled`), and why a picture is held back (`x.held_back`, from the review).
 - The line of tie (e) is "The Metropolitan Museum of Art gives its culture as Moroccan". The fact `culture` holds the word
   with its source. No place is named, so there is no `made_in` edge and none of the fourteen lands; the object stands in

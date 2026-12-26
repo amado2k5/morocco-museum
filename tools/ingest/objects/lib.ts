@@ -6,6 +6,7 @@
 // by the address that the source gives to it) and passes the record ids. The words of a place (country, region, site)
 // stay a fact; they make an edge only where the tie of the object names a place of the museum (`objectTie` in
 // lib/ties.ts, decision D71).
+import { EVERYWHERE, outsideQuotations, wordHits } from '../../check/voice.ts';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterForYear, chapterNear, periodChapters } from '../lib/chronology.ts';
@@ -208,10 +209,13 @@ export function clip(s: string, max: number): string {
   return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,;:.(-]+$/, '')}…`;
 }
 
-/** A title as a label: one line, no full stop at the end, no wrapping quotes or square brackets. */
+/**
+ * A title as a label: one line, no full stop at the end, no wrapping quotes. Square brackets stay: they are the sign of
+ * the holder for a title that it supplied itself.
+ */
 export function tidyTitle(title: string | undefined): string {
   let t = plain(title);
-  t = t.replace(/\s+([,;.])/g, '$1').replace(/\.$/, '').replace(/^\[(.*)\]$/, '$1').replace(/^"(.*)"$/, '$1').trim();
+  t = t.replace(/\s+([,;.])/g, '$1').replace(/\.$/, '').replace(/^"(.*)"$/, '$1').trim();
   return clip(t, 180);
 }
 
@@ -244,7 +248,21 @@ export function labelFor(o: Pick<ObjIn, 'title' | 'name' | 'dateText'>, kindLabe
   return date && date.length <= 60 ? `${base}, ${date}` : base;
 }
 
-/** The parts of a findspot joined as a reader would say them: "From Morocco, Fez-Meknes, Volubilis, House of Orpheus". */
+/**
+ * The label as the museum prints it. A name of the holder with a word that the museum's own voice does not use
+ * (`never` in schema/voice.json) stands in curly quotation marks, so that every place that prints the label shows whose word
+ * it is. A date that the museum added stays outside: “Moorish bowl”, 14th century.
+ */
+export function voicedLabel(label: string, title?: string): string {
+  if (!wordHits(outsideQuotations(label), EVERYWHERE).length) return label;
+  const name = title && label.startsWith(title) ? title : label;
+  return `“${name.replace(/“/g, '‘').replace(/”/g, '’')}”${label.slice(name.length)}`;
+}
+
+/**
+ * The parts of a place joined as a reader would say them, after the words of the holder for what the place is: "Made in
+ * Morocco, Fez". Where the holder gives no such words, the place stands alone: the tool adds none.
+ */
 export function spotText(f: SpotIn): string {
   const parts: string[] = [];
   for (const p of [f.country, f.region, f.subregion, f.site, ...(f.sites ?? []), f.locale, f.locus, f.excavation]) {
@@ -254,8 +272,7 @@ export function spotText(f: SpotIn): string {
     if (t && !parts.some((x) => x.toLowerCase() === t.toLowerCase())) parts.push(t);
   }
   if (parts.length === 0) return '';
-  const type = tidy(f.type ?? '') || 'From';
-  return `${type} ${parts.join(', ')}`;
+  return [tidy(f.type ?? ''), parts.join(', ')].filter(Boolean).join(' ');
 }
 
 /** One plain sentence from the fields of the source. Nothing is added that the source does not say. */
@@ -275,7 +292,7 @@ export function descFor(o: ObjIn, kindLabel: string): string {
     when.push(t);
   }
   const where = o.spot ? spotText({ ...o.spot, locus: undefined, excavation: undefined }) : '';
-  const parts = [head, when.join(', '), where ? lowerFirst(where) : ''].filter(Boolean);
+  const parts = [head, when.join(', '), where && tidy(o.spot?.type ?? '') ? lowerFirst(where) : where].filter(Boolean);
   // With no object name and nothing else from the source there is nothing to say: no sentence is better than
   // the bare word of the kind.
   if (!nameHead(o.name) && parts.length === 1) return '';
@@ -496,9 +513,11 @@ export class ObjectRun {
     const when = datesOf(o);
     // The label and the sentence speak for the museum, so they state no date that was refused.
     const told: ObjIn = { ...o, dateText: when.shown };
-    const label = labelFor(told, kindLabel, (when.span.end ?? when.span.start)?.y !== undefined && (when.span.end ?? when.span.start)!.y < 0);
-    if (!label || !/[A-Za-z]/.test(label)) return this.skip('no English label');
-    if (tidyTitle(o.title) !== label) stats.labelsBuilt++;
+    const bare = labelFor(told, kindLabel, (when.span.end ?? when.span.start)?.y !== undefined && (when.span.end ?? when.span.start)!.y < 0);
+    if (!bare || !/[A-Za-z]/.test(bare)) return this.skip('no English label');
+    // The address is made from the bare words; everything that is printed takes `label`.
+    const label = voicedLabel(bare, tidyTitle(o.title));
+    if (tidyTitle(o.title) !== bare) stats.labelsBuilt++;
 
     // A record of another tool (not the Wikidata tool) with the same Wikidata id is the same object: no second record.
     const given = o.wikidata && /^Q\d+$/.test(o.wikidata) ? o.wikidata : undefined;
@@ -517,7 +536,7 @@ export class ObjectRun {
       return this.skip(`a record of ${owner.by || 'another tool'} has the same Wikidata id`);
     }
     this.seen.add(part);
-    const slugs = def.ids === 'label' ? slugsOf(label, [when.shown, o.spot?.site, o.maker].filter((x): x is string => Boolean(x))) : [part];
+    const slugs = def.ids === 'label' ? slugsOf(bare, [when.shown, o.spot?.site, o.maker].filter((x): x is string => Boolean(x))) : [part];
     if (!slugs.length) return this.skip('no usable id');
     const id = this.registry.mint('object', slugs, [key]);
     // The picture review list leaves the record out: no object and no picture of it.
@@ -712,7 +731,7 @@ export class ObjectRun {
     fact('credit line', o.creditLine);
     fact('provenance', o.provenance, 2000);
     // The place in the words of the source, whole.
-    fact('place', spotWords, 600);
+    fact('place, as the holder gives it', spotWords, 600);
     for (const f of o.moreFacts ?? []) if (tidy(String(f.v))) facts.push({ ...f, s: 0 });
 
     rel.push(...exampleEdges({ kind, label, names, desc: descFor(told, kindLabel), facts, ...span }, (x) => this.registry.has(x)));
@@ -731,7 +750,7 @@ export class ObjectRun {
       const x = { ...(hidden ? { base: im.base } : {}), ...(exact?.url ? { licence_url: exact.url } : {}), ...(im.sha256 ? { sha256: im.sha256 } : {}) };
       this.shardOf.set(mid, o.shard ?? def.key);
       this.media.push({
-        id: mid, kind: 'image', label: clip(im.label ?? label, 90), desc: clip(alt, 240),
+        id: mid, kind: 'image', label: voicedLabel(clip(im.label ?? bare, 88)), desc: clip(alt, 240),
         rel: [['depicts', id, { s: 0 }]],
         ...(exact ? { facts: [{ k: 'licence', v: exact.name, s: 0 }] } : {}),
         // A picture that must not be shown has no `file`: nothing can show it by mistake. Its base is kept so
@@ -767,7 +786,7 @@ export class ObjectRun {
     if (kind === 'artefact') stats.noKind++;
     // The words of the source are kept.
     // Who gave the title, and why the page has no picture, for the lines on the page.
-    const titled = !tidyTitle(o.title) ? 'named' : tidyTitle(o.title) === label ? 'holder' : 'dated';
+    const titled = !tidyTitle(o.title) ? 'named' : tidyTitle(o.title) === bare ? 'holder' : 'dated';
     const x = { ...(o.x ?? {}), titled, ...(heldBack && !img.length ? { held_back: heldBack } : {}), ...(o.spot && spotWords ? { findspot: { ...o.spot, text: spotWords } } : {}) };
     const desc = descFor(told, kindLabel);
     this.shardOf.set(id, o.shard ?? def.key);

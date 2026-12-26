@@ -17,7 +17,7 @@ All are of the Metropolitan Museum of Art (Met). The number is the number of the
 | Met 408413 | `/object/morocco-from-the-natives-in-costume-series-n16-for-allen-and-ginter/` | A printed card: a bearded man in a white cloak, a yellow coat and red shoes, with a pistol; the name of the cigarette maker. | A printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is. |
 | Met 408469 | `/object/morocco-from-the-natives-in-costume-series-n16-teofani-issue-for-allen/` | A printed card with no words on it: a bearded man in a white cloak, a yellow coat and red shoes, with a pistol. | A printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is. |
 | Met 420411 | `/object/morocco-from-worlds-smokers-series-n33-for-allen-and-ginter-cigarettes/` | A printed card with the word Morocco: a bearded man in a red cap and a yellow cloak, who smokes a long pipe. | A printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is. |
-| Met 423127 | `/object/morocco-2-1-2-dirhem-from-the-series-coins-of-all-nations-n72-variation/` | A printed card: a cartoon of a girl in a thin veil who holds a large coin of the year 1299 of the Hijra. | A caricature that demeans a people: shown only inside an account that says what it is; the Arabic writing on the coin is not yet read either. |
+| Met 423127 | `/object/morocco-2-1-2-dirhem-from-the-series-coins-of-all-nations-n72-variation/` | A printed card: a cartoon of a girl in a thin veil who holds a large coin. | A caricature that demeans a people: shown only inside an account that says what it is; the Arabic writing on the coin is not yet read either. |
 | Met 446880 | `/object/tile-14th-century/` | A tile with large dark letters or parts of letters on white, with leaf ornament. | Writing not yet read by a person who reads Arabic. |
 | Met 453659 | `/object/panel-of-four-calligraphic-tiles/` | Four tiles in a row with one line of large Arabic writing in relief. | Writing not yet read by a person who reads Arabic. |
 | Met 721990 | `/object/moorish-woman-of-tangier-from-types-of-nationalities-n240-issued-by/` | A printed card: the head and shoulders of a woman in a red head cloth with large earrings. | A printed card that shows a person as the type of a people, without a name: shown only inside an account that says what it is. |
@@ -74,31 +74,4 @@ describes the ornament, and neither page holds a word of the text.
 The 50 files that this section named (the cards of the coins that were taken out, and the files of the first 14 hidden
 pictures) are deleted: none remain on 26 December 2026.
 
-Later on that day four more pictures were hidden and two necklaces left. Their 21 files still lie in the work folder, below
-`/Volumes/morocco-build/work/media/`. No pack and no line of the index holds one of them.
-
-```
-met/141587-400.avif
-met/141587-486.avif
-met/141590-400.avif
-met/141590-626.avif
-met/408413-1582.avif
-met/408413-400.avif
-met/408413-960.avif
-met/408469-1654.avif
-met/408469-400.avif
-met/408469-960.avif
-met/420411-1631.avif
-met/420411-400.avif
-met/420411-960.avif
-met/721990-400.avif
-met/721990-493.avif
-share/met/141587.jpg
-share/met/141590.jpg
-share/met/408413.jpg
-share/met/408469.jpg
-share/met/420411.jpg
-share/met/721990.jpg
-```
-
-After the deletion, run `npm run check` with the work folder: `reviewed` then names no file.
+Later on that day four more pictures were hidden and two necklaces left. Their 21 files are deleted as well: none remain.

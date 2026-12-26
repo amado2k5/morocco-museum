@@ -5,13 +5,13 @@ import { test } from 'node:test';
 import { Importance, importanceByRule, importanceProblems } from '../tools/ingest/lib/object-importance.ts';
 import { objectKind } from '../tools/ingest/lib/object-kind.ts';
 import { parseDateText, titleAgainstDate } from '../tools/ingest/lib/object-date.ts';
-import { ancientOrModern, datesOf, descFor, isGenericTitle, labelDate, labelFor, nameHead, plain, sharedEntities, spotText, tidyTitle } from '../tools/ingest/objects/lib.ts';
+import { ancientOrModern, datesOf, descFor, isGenericTitle, labelDate, labelFor, nameHead, plain, sharedEntities, spotText, tidyTitle, voicedLabel } from '../tools/ingest/objects/lib.ts';
 import { address, isMinor, isModernMet, isPlaceholder, kindWords, makersClause, makersOf, mapMet, othersOf, sentenceOf, tieFields, type Met } from '../tools/ingest/objects/met.ts';
 import { SOURCES } from '../tools/ingest/objects/run.ts';
 import { slugsOf } from '../tools/ingest/lib/wd-slice.ts';
 
 const made = { letter: 'a' as const, tie: 'Made in Morocco', where: 'made in Morocco' };
-const shows = { letter: 'd' as const, tie: 'Shows Morocco, by its title' };
+const shows = { letter: 'd' as const, tie: 'Its title names Morocco' };
 const met = (m: Partial<Met>): Met => ({ objectID: 1, isPublicDomain: true, ...m });
 
 test('label: the title, or the object name with the date when the title is empty or generic', () => {
@@ -27,7 +27,15 @@ test('label: the title, or the object name with the date when the title is empty
   assert.equal(plain('Wood (<em>Cedrus atlantica</em>?)'), 'Wood (Cedrus atlantica?)');
   assert.equal(labelFor({ name: undefined, title: undefined }, 'artefact'), 'Artefact');
   assert.ok(isGenericTitle('Textile fragment'));
-  assert.equal(tidyTitle('[Man, Morocco]'), 'Man, Morocco');
+  assert.equal(tidyTitle('[Man, Morocco]'), '[Man, Morocco]');
+});
+
+test('a title with a word that the museum does not use stands in quotation marks, and its slug does not change', () => {
+  assert.equal(voicedLabel('Moorish, Woman of a Town'), '“Moorish, Woman of a Town”');
+  assert.equal(voicedLabel('Native bowl, 14th century', 'Native bowl'), '“Native bowl”, 14th century');
+  assert.equal(voicedLabel('The “Rebel”, a Moorish print'), '“The ‘Rebel’, a Moorish print”');
+  assert.equal(voicedLabel('Bowl, 14th century', 'Bowl'), 'Bowl, 14th century');
+  assert.deepEqual(slugsOf('[Man, Morocco]'), ['man-morocco']);
 });
 
 test('the slug comes from the label, then from its date, and never holds the number of the holder', () => {
@@ -69,6 +77,8 @@ test('desc of the shared part: one sentence from the fields, with no word said t
   assert.equal(descFor({ ...o, name: 'textile', period: 'Marinid period', dateText: 'Marinid period (1244–1465), 14th century' }, 'textile'), 'Textile, Marinid period (1244–1465), 14th century.');
   assert.equal(descFor({ ...o, name: 'Band', medium: 'Warp: S-spun linen. Wefts: S-spun wool.' }, 'textile'), 'Band.');
   assert.equal(spotText({ type: 'Made in', country: 'Morocco', sites: ['Fez'] }), 'Made in Morocco, Fez');
+  // The holder gives no word for what the place is: the tool adds none.
+  assert.equal(spotText({ country: 'Morocco', sites: ['Tangier'] }), 'Morocco, Tangier');
   assert.equal(spotText({}), '');
 });
 
