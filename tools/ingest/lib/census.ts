@@ -69,7 +69,7 @@ export const OSM_LEVELS: Record<string, UnitKind[]> = {
 type OsmLine = { code: string; relation: number; level: string; name?: string; fr?: string; ar?: string; en?: string; wikidata?: string; population?: string; population_date?: string; tifinagh?: string; seat?: OsmUnit['seat'] };
 /** The units of OpenStreetMap by their code. One code can stand on two relations of different levels. */
 export function osmUnits(file: string = OSM_FILE): Map<string, OsmUnit[]> {
-  if (!existsSync(file)) throw new Error(`${file} is not there. Run \`uv run --with osmium==4.4.0 python -I tools/ingest/osm_admin_export.py\` first: it reads the extract of OpenStreetMap from the harvest drive.`);
+  if (!existsSync(file)) throw new Error(`${file} is not there. Run \`python3 -I tools/ingest/osm_admin_export.py\` first: it reads the answer of the Overpass API that tools/ingest/osm_admin_fetch.py keeps in the work folder.`);
   const out = new Map<string, OsmUnit[]>();
   for (const l of readJsonl<OsmLine>(file)) {
     const kinds = OSM_LEVELS[l.level];

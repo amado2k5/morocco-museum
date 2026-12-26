@@ -269,6 +269,10 @@ in another province. Every check of the museum had passed those points. The seat
 commune, with OpenStreetMap named as its source (D57). The same code found the entity of La Güera, which has no
 parent in Wikidata, and showed that nine communes have their seat in the commune beside them; their pages say so.
 
+**Another road to the same witness.** The tool first read the boundaries from the extract of Geofabrik. The robots.txt
+of that host closes such files to robots, so the tool now reads the answer to one query of the Overpass API. The two
+lists of 1,656 units are the same, line for line, and no place record changed (D64).
+
 **What reading the pages found.**
 - A place of 1,019 people was a "city", because the source types it so. The museum's words are now decided by the
   census: a city is an urban commune of 50,000 people or more, or one divided into arrondissements (D58).
@@ -290,7 +294,7 @@ build in under 2 (D55). The checks are the same; the place of the files was the 
 **Measures.** 1,732 place records (12 regions, 62 provinces, 13 prefectures, 94 cities, 147 towns, 1,262 other
 communes, 41 arrondissements, 101 other places); 1,131 units have a Tifinagh name from a source. The build writes
 3,588 pages (6,580 files) from 2,656 records. All 36 checks pass, the new `places-complete` (target T2) among them;
-1,422 tests, of which 1,403 pass and 19 wait for records or files that a later set brings; none fails. (Counted
+1,425 tests, of which 1,406 pass and 19 wait for records or files that a later set brings; none fails. (Counted
 after the coins were taken out of Set 3 and that state was merged in, decision D63.) Lessons: `start-from-the-list-that-adds-up`,
 `a-point-on-the-map-needs-a-second-witness`, and the measurements in `a-shared-disk-stalls-without-warning`.
 

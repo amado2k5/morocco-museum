@@ -513,3 +513,25 @@ said no to it under any name. What follows from that:
 
 The manifest of the groundwork folder is not changed by this museum: the groundwork session marks those lines as
 withdrawn there. The files stay on the drive and are not read.
+
+**D64 · The units of OpenStreetMap come through the Overpass API, with one query by the census tag. The Geofabrik extract is not read.**
+The third witness of the places (D57) needs the boundary relations of OpenStreetMap that carry the code of the
+census. Set 4 first read them from the extract of Geofabrik on the harvest drive. The robots.txt of
+download.geofabrik.de says `Disallow: *.osm.pbf` for all robots except `pyosmium`, and a file path that robots.txt
+closes is closed (D63 and the table of hosts in `05-ingest.md`). The Overpass API gives the same relations. It is a
+published API with a usage policy for programs, and the builder reads that as an invitation. Its robots.txt, read on
+26 December 2026, names no agent of Claude; it says `Disallow: /api/` for all robots, and the query goes to a path
+under `/api/`. What follows from that:
+
+1. `tools/ingest/osm_admin_fetch.py` sends one query, under the harvest's own name. The query selects by the tag
+   `ref:MA:HCP` and names no area, so no boundary of a country decides what is found. The tool tries three times at
+   most, waits 60 seconds or more between two tries, and does not ask again when it has an answer.
+2. The answer is stored in the work folder as it came, with its query, the time of the fetch, the time of the
+   OpenStreetMap data, its size, its sha256 and the licence (ODbL 1.0). A line with the same facts waits for the
+   manifest of the harvest.
+3. `tools/ingest/osm_admin_export.py` reads the stored answer only. It does not open the extract, and it does not
+   need osmium. The extract stays on the drive and is not read.
+4. The units of the answer were compared with the units of the extract: 1,656 relations in both, and no line
+   differs. No record of a place changed.
+5. The founder was asked whether the letter of robots.txt binds a published API too (`plan.md`, section 5). If he
+   decides that it does, this witness is taken out again, with every position and seat that came from it.

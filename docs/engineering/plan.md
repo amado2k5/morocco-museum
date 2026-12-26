@@ -107,8 +107,8 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   1,261 rural communes and one urban commune whose count the census did not collect itself), 41 arrondissements
   and 101 other places. Target T2 has its check
   (`places-complete`). With the last state of Set 3 merged in (no coins, decision D63), all 36 checks pass, and of
-  1,422 tests 1,403 pass, 19 wait and none fails, in the working copy on the internal disk (D55). Decisions
-  D55 to D60. The work is now done in `…/scratchpad/fast/wt-set-04`, a worktree of the clone in the build image.
+  1,425 tests 1,406 pass, 19 wait and none fails, in the working copy on the internal disk (D55). Decisions
+  D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is now done in `…/scratchpad/fast/wt-set-04`, a worktree of the clone in the build image.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -126,7 +126,7 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
 is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
 after the coins were taken out): 1,388 tests, 1,369 pass, 19 wait, 0 fail. On the branch of Set 4, with that state
-merged in: 1,422 tests, 1,403 pass, 19 wait, 0 fail. They wait for:
+merged in: 1,425 tests, 1,406 pass, 19 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
