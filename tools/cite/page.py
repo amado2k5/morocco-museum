@@ -42,8 +42,8 @@ def main() -> int:
     def size(vol: dict) -> int | None:
         if not vol.get('f'):
             return None
-        row = db.execute('select pages from volumes where folder = ?', (vol['f'],)).fetchone()
-        return row[0] if row else None
+        row = citelib.volume_row(db, vol['f'])
+        return row[1] if row else None
 
     volume = page = None
     for part in args.locator:
@@ -78,7 +78,7 @@ def main() -> int:
     if not vol.get('f'):
         print('The text of this volume is not in the index.', file=sys.stderr)
         return 1
-    row = db.execute('select vol_id, pages from volumes where folder = ?', (vol['f'],)).fetchone()
+    row = citelib.volume_row(db, vol['f'])
     if row is None:
         print(f'The index does not hold {vol["f"]}.', file=sys.stderr)
         return 1
@@ -92,7 +92,11 @@ def main() -> int:
     many = len(vols) > 1
     for n in range(first, last + 1):
         where = (f'v.{vol["v"]} ' if many else '') + f'p.{n}'
-        print(f'── {source["label"]}, {where}  {citelib.leaf_address(source, vol, n) or ""}')
+        try:
+            leaf = citelib.leaf_address(source, vol, n) or ''
+        except ValueError:
+            leaf = '(the reader of the Internet Archive does not show this leaf: do not cite it)'
+        print(f'── {source["label"]}, {where}  {leaf}')
         print((texts.get(n) or '(no text on this page in the index)').strip())
         print()
     return 0

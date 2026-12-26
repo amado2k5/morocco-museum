@@ -5,9 +5,10 @@ export function stem(word: string): string;
 export function wordsOf(text: string): string[];
 export function termsOf(query: string): Term[];
 export function wordUrl(word: string): string;
+export function wordFile(word: string): string;
 export function passageUrl(n: number, per: number): string;
 /** `n` passages; `per` in one file; `len` the words of each; `page` the number of the page that each belongs to. */
-export type TextIndex = { v: number; n: number; per: number; avg: number; len: number[]; page: number[]; pages: number };
+export type TextIndex = { v: number; n: number; per: number; avg: number; len: number[]; page: number[]; pages: number; w?: string[] };
 /** A word of the index to its passages: number, times, number, times. */
 export type WordFile = { v: number; w: Record<string, number[]> };
 /** Address with the anchor, title of the page, kind of the page, heading of the passage, text. */

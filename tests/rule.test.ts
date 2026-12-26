@@ -1,7 +1,7 @@
 // Tests of the reading of a statement of rule from the stored Wikidata (tools/ingest/lib/rule.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { describedAsNoKing, officeDates, officeStatements, ruleFile, ruleReader, samePerson, withoutBareRepeats, type RuleFile }
+import { dateOf, describedAsNoKing, officeDates, officeStatements, otherYears, ruleFile, ruleReader, samePerson, withoutBareRepeats, type RuleFile }
   from '../tools/ingest/lib/rule.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
 
@@ -28,6 +28,50 @@ test('the dates of an office are never sharper than the source', () => {
   assert.deepEqual(officeDates({ v: 'Q9', q: { P1365: 'Q5' } }, ABOUT), {});
   assert.deepEqual(officeDates('Q9', ABOUT), {});
   assert.deepEqual(officeDates({ v: 'Q9', q: { P580: { t: 'somevalue', p: 9 }, P582: time('-1545-00-00', 9) } }, ABOUT), { to: -1545 });
+});
+
+test('a date to the decade is read with what the source says beside it, and never becomes its first year', () => {
+  const born = (...items: unknown[]) => dateOf(entity({ P569: items }), ABOUT, 'P569');
+  const normal = (t: string, p: number) => ({ v: time(t, p), n: 1 });
+  // "The 1380s, not before 23 October 1387", and a second value "1387": the year is 1387.
+  assert.deepEqual(born({ v: time('+1380-00-00', 8), q: { P1319: time('+1387-10-23', 11) } }, normal('+1387-00-00', 9)), { y: 1387, p: 'year' });
+  // Of two values for one year the sharper one is the date.
+  assert.deepEqual(born(time('+1380-00-00', 8), normal('+1387-00-00', 9), normal('+1387-10-23', 11)), { y: 1387, m: 10, d: 23, p: 'day' });
+  // A second value outside the decade, or before the earliest date, is no reading of the decade.
+  assert.deepEqual(born(time('+1380-00-00', 8), normal('+1391-00-00', 9)), { y: 1380, p: 'decade' });
+  assert.deepEqual(born({ v: time('+1380-00-00', 8), q: { P1319: time('+1387-00-00', 9) } }, normal('+1384-00-00', 9)),
+    { y: 1380, p: 'decade', note: 'the source gives 1387 as the earliest date' });
+  // Two second values with two years decide nothing.
+  assert.deepEqual(born(time('+1380-00-00', 8), normal('+1384-00-00', 9), normal('+1387-00-00', 9)), { y: 1380, p: 'decade' });
+  // An earliest and a latest date: "about" the first, and the note names both.
+  assert.deepEqual(born({ v: time('+1350-00-00', 8), q: { P1319: time('+1355-00-00', 9), P1326: time('+1356-00-00', 9) } }),
+    { y: 1355, p: 'circa', note: 'the source gives a time from 1355 to 1356' });
+  assert.deepEqual(born({ v: time('+1350-00-00', 8), q: { P1319: time('+1355-00-00', 9), P1326: time('+1355-00-00', 9) } }), { y: 1355, p: 'year' });
+  // One bound alone: the decade or the century stays, with the bound in its note.
+  assert.deepEqual(born({ v: time('+1340-00-00', 8), q: { P1319: time('+1346-00-00', 9) } }),
+    { y: 1340, p: 'decade', note: 'the source gives 1346 as the earliest date' });
+  assert.deepEqual(born({ v: time('+1400-00-00', 7), q: { P1326: time('+1351-00-00', 9) } }),
+    { y: 1400, p: 'century', note: 'the source gives 1351 as the latest date' });
+  // A decade with nothing beside it stays a decade.
+  assert.deepEqual(born(time('+1230-00-00', 8)), { y: 1230, p: 'decade' });
+});
+
+test('a second value of the source stands in the note of the date, of the same rank or of the rank below', () => {
+  const died = (...items: unknown[]) => dateOf(entity({ P570: items }), ABOUT, 'P570');
+  const normal = (t: string, p: number) => ({ v: time(t, p), n: 1 });
+  // Another year, of the rank below the preferred value.
+  assert.equal(died(time('+1361-00-00', 9), normal('+1362-00-00', 9))?.note, 'the source also gives 1362');
+  // The same year and another month: ten months lie between the two.
+  const d = died(time('+1358-01-10', 11), normal('+1358-01-01', 9), normal('+1358-11-24', 11), normal('+1358-11-27', 11));
+  assert.equal(d?.note, 'the source also gives November 1358');
+  assert.deepEqual([d?.y, d?.m, d?.d], [1358, 1, 10]);
+  // The same year alone, or a value to the decade, is no second value.
+  assert.equal(died(time('+1358-01-10', 11), normal('+1358-00-00', 9), normal('+1350-00-00', 8))?.note, undefined);
+  // The years of a note are read back by the check that compares a rule with a life.
+  assert.deepEqual(otherYears('the source also gives 1362'), [1362]);
+  assert.deepEqual(otherYears('the source also gives November 1358 and 1359'), [1358, 1359]);
+  assert.deepEqual(otherYears('the source gives 1346 as the earliest date'), []);
+  assert.deepEqual(otherYears(undefined), []);
 });
 
 test('the mark of an approximate date is carried over, from one value or from a list', () => {

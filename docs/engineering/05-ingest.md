@@ -111,3 +111,120 @@ folder, and the tests `leftout` and `calendar` then compare every label.
   `flags.ts` (scenes of a prophet in art; taking them out would change what the depiction rule finds), the list
   `LOCAL_PD` in `commons-media.ts` (countries whose law alone is no ground for a copy), the salt of the hashes in
   `names-guard.ts` (another salt needs every word again, and no file holds the words).
+
+## 6. The tools of the thin slice, and the order to run them
+
+Each tool reads the work folder and writes shards under `data/`. No tool needs the harvest drive, except the first
+one. A second run writes the same bytes.
+
+| Order | Command | Reads | Writes |
+|---|---|---|---|
+| 1 | `node tools/ingest/wikidata-compact.ts` | `wikidata/entities`, `wikidata/entities-extra` of the harvest | `$MUSEUM_WORK/wd/compact.jsonl` and three small lists |
+| 2 | `node tools/ingest/base.ts` | `schema/periods.json`, `lands.json`, `doors.json` | chapters, lands, doors, the first sources |
+| 3 | `node tools/ingest/places.ts --land fez-meknes-sais` | the compact file, `schema/lands.json` | `data/place/wikidata-places-NN.jsonl` |
+| 4 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
+| 5 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
+
+The compact file (step 1) keeps the property ids (`P31`, `P131`), the labels in eleven more languages (`l`), the
+links to five wikis and the day of the last change. On 26 December 2026 it held 176,493 entities; the hard block
+dropped 11.
+
+**What `places.ts` does (rule set 1).**
+
+- It writes all 12 regions and all 75 provinces and prefectures, whatever land is named. Below the province it
+  reads only the lands named with `--land`. Set 4 reads all of them.
+- The region of a province is its parent of today: a statement with an end date is not followed.
+- A place belongs to the province that the chain of its parents reaches. A parent may be no place of the museum
+  (a fraction, a cercle); the chain passes through it.
+- Kinds: see D49. Kept below the province in this rule set: commune, city, town, ancient city, quarter, settlement,
+  former settlement, oasis, medina, mellah, kasbah. A douar, a cercle, a mountain, a cave, a river, a reservoir
+  and a protected area wait for the gazetteer (Set 4), which knows more of them and names them better.
+- The label is the English label of the source without the words that only say where the place lies
+  (`lib/place-label.ts`): "Ajdir Province de Taza" gives "Ajdir". Words after a comma or in brackets go only when
+  they name a unit of the place.
+- Names: Arabic; Tifinagh only when every letter is in the IRCAM alphabet; French when it differs from the label.
+  An Arabic name that two communes of one province share is shown on neither: one of the two is wrong.
+- Two entities for one commune (same label, same province): the one with more wiki links stays.
+- The position is checked against the frame (`lib/frame.ts`, D53). The tool stops on a position with latitude and
+  longitude in the wrong order.
+- The population is a fact with its year. The line under the name is built from statements (D51).
+- The tool ends with a count of every reason for which it left a place out.
+
+**Read after the first run (26 December 2026).** 204 places: 12 regions, 62 provinces, 13 prefectures, 4 cities,
+18 towns, 91 communes, 4 others. Samples read: a region, two provinces, Fez, Meknes, Volubilis, the Mellah of Fez,
+the Medina of Meknes, a rural commune, Ajdir. Faults found and put right: the letters "â" and "é" were taken out
+of "Laâyoune" and "Drâa-Tafilalet" (D50); a city had no line under its name; the mellah and the medina were
+"quarter" and "settlement".
+
+**Open for Set 4.** 58,255 places of the compact file reach no province through their parents, and need the
+boundary shapes (geoBoundaries ADM2 is on the drive). 2,101 douars and 17 cercles of the slice land wait for the
+gazetteer. Three settlements and one commune have no English name. Volubilis lies "in Oualili", which is the
+commune of the same ancient name: the page should say so in words.
+
+**What `wikidata.ts` does (rule set 1).** The code of the rules is `lib/wd-slice.ts`; the tests are
+`tests/wikidata-slice.test.ts`.
+
+- A state is written only when `schema/states.json` lists it (`line`: id, Wikidata id, label, kind). The label of
+  the list wins over the label of the source ("Marinid dynasty" is the house; the record is the state, "Marinid
+  Sultanate"), and `schema/record-fixes.json` holds the reason. The first run lists one state.
+- A ruler is a person with a statement of office (P39) that names the state as its jurisdiction (P1001), or that
+  names the seat of the state inside the years of the state (`schema/rulers.json`, `jurisdictions`). A member of
+  the house with no such statement gets no record in this rule set.
+- The years of a rule are the years of the statement (P580, P582), never the years of the life. A rule that begins
+  outside the life that the source gives is left out. An open statement ("from 1259") and the next statement of
+  the same office over the same state ("from 1269 to 1286") are one rule, "from 1259 to 1286" (`joinOpenRules`).
+- A birth and a death that contradict each other: the sharper date stays, and the tool says which one went.
+- The chapter of a ruler is the chapter of the state when every year of the rule lies in it; chapters overlap
+  where two states did (the first Marinid amir ruled while the Almohads held Marrakesh).
+- A monument of the land is kept when its date lies in the years of the state, or when a ruler of the state founded
+  or commissioned it. A date wholly outside the years, beside a ruler as founder, is left out: nobody knows which
+  of the two is wrong. A monument with no date takes the chapter of the ruler who founded it.
+- The line under the name is built from the statements: "Marinid sultan from 1286 to 1307, after Abu Yusuf Yaqub."
+  "Madrasa in Fez, commissioned by Abu Inan Faris." No description of the source is copied (target T7, check `ledes`).
+- An Arabic name whose regnal number differs from the number of the English label is not shown.
+- The hard block and the list of people who are never shown run on every entity before a record is made.
+
+**Read after the first run (26 December 2026).** One state, 22 rulers, 13 monuments of the land of Fez and Meknes.
+All 22 lines and all 13 lines were read. Put right after the read: a rule given as two statements read as two
+rules; three monuments with a founder and no date had no chapter. Known to be missing: the first four leaders of
+the Banu Marin (their office names no jurisdiction in the source), the Marinid Tombs (no date and no founder in the
+source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub" has two rules, 1358 and 1362 to
+1366: Set 5 compares every list of rulers with a printed list before it is shown as complete.
+
+## The hosts of the harvest and their robots.txt (read on 26 December 2026)
+
+Decision D63 closes a host that says no. After it, the builder read the robots.txt of all 62 hosts that the
+harvest manifest names (36,234 lines with an address on that day; the Commons job still adds lines), with the
+harvest's own user agent, and judged each for all robots, for the harvest's name and for the agents of Claude. A
+set reads the file of a host again before its tool is written.
+
+| Host | Lines | What its robots.txt says | What follows |
+|---|---|---|---|
+| numismatics.org, images.numismatics.org | 2,050 | Names ClaudeBot, `Disallow: /` | Closed. The coins left Set 3 |
+| ids.si.edu | 41 | Names a few search engines; `Disallow: /` for all others | Closed. The Smithsonian's open data (its bucket on AWS, no robots.txt) stays, without pictures |
+| iiif.micr.io | 668 | Names ClaudeBot, Claude-Web and anthropic-ai, `Disallow: /` | Closed. The pictures of the Rijksmuseum are not used |
+| api.wellcomecollection.org, iiif.wellcomecollection.org | 566 | The site above them names ClaudeBot (a row of the list since 24 December) | Closed with the site |
+| europepmc.org | 1 | Names ClaudeBot, Claude-Web and anthropic-ai (a row of the list since 24 December) | Closed |
+| download.geonames.org | 3 | `Disallow: /` for all robots | Closed. No record took anything from these files; the source record of GeoNames is gone. An id of GeoNames that Wikidata states stays an outward link |
+| download.geofabrik.de | 1 | Allows `pyosmium`; for all others `Disallow: *.osm.pbf` | The extract of OpenStreetMap is such a file. Set 4 read it for the third witness of the places. **Open, see below** |
+| github.com | 573 | `Disallow: /*/raw/` and `/*/archive/` for all robots | The harvest took files by such addresses. The same bytes are at `raw.githubusercontent.com` (no robots.txt) or come with `git clone`. No record of today uses them; a set that does fetches them again by an allowed road |
+| www.wikidata.org | 354 | `Disallow: /w/` for all robots; `Allow: /wiki/Special:EntityData/` | The whole stored Wikidata came through `/w/api.php`. **Open, see below** |
+| naciscdn.org, images-assets.nasa.gov | 182 | The request for robots.txt was refused (403) | Not used yet. Read again in Set 8 (Natural Earth) and Set 7 (NASA); a host that refuses the request is treated as closed until it answers |
+| id.rijksmuseum.nl, media.artmuseum.princeton.edu | 997 | The request failed (400 and 500) | Not used yet. Read again in Set 7 |
+| thumb.wikimedia.org, images.nasa.gov | 1,164 | Answer with a web page where the robots.txt should be | Not used yet. Read again in Set 7 |
+| the other 45 hosts | 29,634 | Allow the harvest for all three names, or have no robots.txt | Used as before |
+
+**What the audit leaves open (asked of the founder once; `plan.md`, section 5).** A robots.txt speaks to
+crawlers. Some services close a path to all robots there and offer the same path to programs on their own pages.
+The groundwork used four of them. The builder draws the line like this, until the founder says otherwise:
+
+- *A published API with a policy for programs is an invitation.* The Action API of Wikidata (`/w/api.php`; the
+  Wikimedia user-agent policy and the API etiquette say how a bot uses it) and the Overpass API of OpenStreetMap
+  (its usage policy) are of this kind. The stored Wikidata stays. If the founder reads the letter of robots.txt
+  as binding here too, the same entities are fetched again through `Special:EntityData`, which the robots.txt of
+  Wikidata allows by name; a work order of phase B holds the steps.
+- *A file path that robots.txt closes is closed.* The extract of Geofabrik (`*.osm.pbf`), the dump files of
+  GeoNames and the `/raw/` and `/archive/` addresses of github.com are of this kind. Nothing in Set 3 comes from
+  them. Set 4 read the administrative units of OpenStreetMap from the Geofabrik extract; before Set 4 merges,
+  the same relations are fetched through the Overpass API. A file of a GitHub repository comes from
+  `raw.githubusercontent.com` (no robots.txt) or with `git clone`.

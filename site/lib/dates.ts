@@ -63,11 +63,13 @@ const BOUNDS = new Set(['after', 'before', 'or later', 'or earlier']);
 export const isBound = (d?: DateV): boolean => !!d?.note && BOUNDS.has(d.note);
 
 /**
- * The words of a date that is known only to its century or its millennium ("11th century", "3rd millennium BCE"),
- * or nothing. The sources write such a date as one year (1050, 1100), and that year must never stand on a page.
+ * The words of a date that is known only to its decade, its century or its millennium ("1380s", "11th century",
+ * "3rd millennium BCE"), or nothing. The sources write such a date as one year (1380, 1050, 1100), and that year
+ * must never stand on a page: "c. 1380" for "the 1380s" names a year that the source does not give.
  * Before 3000 BCE a century has no name that people use: "75th century BCE" stays "c. 7500".
  */
 function coarse(d: DateV | undefined): string | undefined {
+  if (d?.p === 'decade') return date(d).slice('the '.length);
   if (d?.p === 'century' && d.y > -3000) return centuryName(centuryOf(d.y));
   if (d?.p === 'millennium' && d.y > -20000) return date(d).slice('the '.length);
   return undefined;

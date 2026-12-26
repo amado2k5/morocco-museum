@@ -87,13 +87,10 @@ test('the table of the museum is well formed: no list names a value twice, and a
 });
 
 test('every record of a person in the museum went through the guard', waitFor('person'), () => {
-  let living = 0;
   for (const r of allRecords(['person'])) {
     if (!mayBeLiving(r as never)) continue;
-    living++;
     const line = JSON.stringify(r);
     assert.equal(recordLine(JSON.parse(line)), line, r.id);
   }
-  // The floor is the count of the sister museum. Set it from the count of this museum when its people are there.
-  assert.ok(living > 1000, `${living} people may be living`);
+  // How many such people the museum must hold is a matter of fullness: the launch check counts them (D47).
 });

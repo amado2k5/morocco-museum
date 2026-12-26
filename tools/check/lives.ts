@@ -8,6 +8,7 @@
 // and then a man stands among the brothers of a girl who lived 150 years after him, and every statement has its source.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { otherYears } from '../ingest/lib/rule.ts';
 import type { DateV, Rec } from '../ingest/lib/types.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
@@ -49,9 +50,28 @@ export function notAtOneTime(pred: string, a: Life, b: Life): string | undefined
   return undefined;
 }
 
+/**
+ * Why the years of a rule or an office cannot be, against the life of the person: or nothing. A person does not rule
+ * before the birth or after the death. Where the source has a second value for the birth or the death, the date
+ * carries it in its note, and that value counts too: "died 1361, the source also gives 1362" allows a rule to 1362.
+ */
+export function ruleOutsideLife(r: Pick<Rec, 'start' | 'end' | 'rel'>): string | undefined {
+  const [born, died] = [year(r.start), year(r.end)];
+  const first = born === undefined ? undefined : Math.min(born, ...otherYears(r.start?.note));
+  const last = died === undefined ? undefined : Math.max(died, ...otherYears(r.end?.note));
+  for (const [pred, to, q] of r.rel ?? []) {
+    const [a, b] = [q?.from, q?.to].map((v) => (typeof v === 'number' ? v : undefined));
+    if (a === undefined && b === undefined) continue;
+    if (last !== undefined && (a ?? b)! > last) return `${pred} ${to} begins in ${a ?? b}, after the death (${died})`;
+    if (last !== undefined && b !== undefined && b > last) return `${pred} ${to} ends in ${b}, after the death (${died})`;
+    if (first !== undefined && (a ?? b)! < first) return `${pred} ${to} begins in ${a ?? b}, before the birth (${born})`;
+  }
+  return undefined;
+}
+
 export const livesCheck: Check = {
   name: 'lives',
-  about: 'people who are tied to each other or to an event lived at one time',
+  about: 'people who are tied to each other or to an event lived at one time, and no rule lies outside the life of the ruler',
   run() {
     const problems: Problem[] = [];
     const life = new Map<string, Life>();
@@ -69,10 +89,14 @@ export const livesCheck: Check = {
         });
       }
     }
-    for (const { file, line, rec } of people) for (const [pred, to] of rec.rel ?? []) {
-      const other = life.get(to);
-      const why = other && notAtOneTime(pred, rec, other);
-      if (why) problems.push({ file, line, message: `${rec.id} ${pred} ${to}: ${rec.label} ${why}` });
+    for (const { file, line, rec } of people) {
+      for (const [pred, to] of rec.rel ?? []) {
+        const other = life.get(to);
+        const why = other && notAtOneTime(pred, rec, other);
+        if (why) problems.push({ file, line, message: `${rec.id} ${pred} ${to}: ${rec.label} ${why}` });
+      }
+      const outside = ruleOutsideLife(rec);
+      if (outside) problems.push({ file, line, message: `${rec.id}: ${outside}` });
     }
     return problems;
   },

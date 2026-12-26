@@ -8,7 +8,8 @@ import { officeWords } from '../lib/calendar.ts';
 import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
 import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
-import { licenceOf } from '../lib/licence.ts';
+import { dataSources, licenceOf } from '../lib/licence.ts';
+import { placeMapOf } from '../lib/locator.ts';
 import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
 import { volumeAndPage } from '../lib/scan.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
@@ -22,6 +23,7 @@ import { exploreLink } from './connections.ts';
 import { exhibitSection } from './exhibit.ts';
 import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
+import { placeMap } from './locator.ts';
 import { modelSection } from './model.ts';
 import { cardOf, chapterYears, page } from './shell.ts';
 import { inTerritory, territoryNote } from './territory.ts';
@@ -61,6 +63,8 @@ const ALONE = new Set(['born_in', 'died_in', 'buried_in', 'lived_in', 'worked_in
 const PLACE_ORDER = ['monument', 'object', 'person', 'group', 'event', 'place', 'route', 'holder', 'work', 'state', 'topic'];
 /** A province or a prefecture: the second level of the administrative units. */
 const isProvince = (r: R) => r.kind === 'province' || r.kind === 'prefecture';
+/** A commune of the administrative division. A commune that is a city or a town has that kind, and says in `x.commune` that it is a commune too. */
+const isCommune = (r: R) => r.kind === 'commune' || typeof r.x?.commune === 'string';
 
 export function connections(store: Store, r: R): Group[] {
   const groups = new Map<string, Group>();
@@ -88,10 +92,10 @@ export function connections(store: Store, r: R): Group[] {
     if (p.sym) { add(`o-${e[0]}`, p.out, e[1]); continue; }
     // A region lists its provinces and prefectures, a province its communes, and a commune its towns, villages and
     // quarters, in full.
-    if (r.cls === 'place' && x.cls === 'place' && (e[0] === 'located_in' || e[0] === 'part_of') && (r.kind === 'region' || isProvince(r) || r.kind === 'commune')) {
+    if (r.cls === 'place' && x.cls === 'place' && (e[0] === 'located_in' || e[0] === 'part_of') && (r.kind === 'region' || isProvince(r) || isCommune(r))) {
       if (r.kind === 'region' && isProvince(x)) add('i-provinces', t('rec.group.provinces'), e[1]);
-      else if (isProvince(r) && x.kind === 'commune') add('i-communes', t('rec.group.communes'), e[1]);
-      else if (r.kind === 'commune') add('i-unit-places', t('rec.group.unitPlaces'), e[1]);
+      else if (isProvince(r) && isCommune(x)) add('i-communes', t('rec.group.communes'), e[1]);
+      else if (isCommune(r)) add('i-unit-places', t('rec.group.unitPlaces'), e[1]);
       else add('i-wide-places', t('rec.group.widePlaces'), e[1]);
       continue;
     }
@@ -145,6 +149,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   const byKey = new Map<string, Fact[]>();
   for (const f of r.facts ?? []) {
     if (f.k === 'website' || f.k === 'note') continue;
+    // The year of a book stands in the row of its date already.
+    if (f.k === 'year' && (r.start || r.end)) continue;
     // A height is a fact of sport. For a person of long ago no source can know it.
     if (f.k === 'height' && r.cls === 'person' && (r.end ?? r.start ?? { y: 2000 }).y < 1850) continue;
     const l = byKey.get(f.k);
@@ -152,12 +158,17 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   }
   for (const [k, list] of byKey) {
     const values = list.map((f) => {
-      const v = typeof f.v === 'number' ? num(f.v) : f.v;
+      // A year is no quantity: it gets no separator. A language is named, not shown as its code.
+      const v = f.k === 'year' ? String(f.v) : typeof f.v === 'number' ? num(f.v)
+        : f.k === 'language' ? String(f.v).split(/,\s*/).map((c) => (/^[a-z]{2,3}(?:-[A-Za-z]+)?$/.test(c) ? langName(c) : c)).join(', ') : f.v;
       const at = f.at ? ` (${f.at.replace(/^(-?\d+)\/(-?\d+)$/, '$1–$2').replace(/^(-?\d+)\/$/, 'from $1').replace(/^\/(-?\d+)$/, 'until $1')})` : '';
       return `${v}${f.u ? ' ' + f.u : ''}${at}`;
     });
     row(sentence(k), values.join('; '), mark(list[0].s));
   }
+  // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
+  const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
+  if (rights) row(t('rec.rights'), t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
   // The offices that the record gives with a date, each with the source of the statement. The connections below
   // name the same offices without their years.
   const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
@@ -221,8 +232,11 @@ function throughTime(store: Store, r: R): Raw | '' {
   if (r.cls !== 'place' || !r.land) return '';
   const land = store.lands.find((l) => l.id === r.land);
   if (!land) return '';
-  const rows = store.chapters.map((c) => {
-    const n = store.inCrossing.get(`${land.id}|${c.id}`)?.length ?? 0;
+  const counts = store.chapters.map((c) => store.inCrossing.get(`${land.id}|${c.id}`)?.length ?? 0);
+  // A list of chapters that are all empty says nothing about the place: the block waits for the first record.
+  if (!counts.some((n) => n > 0)) return '';
+  const rows = store.chapters.map((c, i) => {
+    const n = counts[i]!;
     const name = h`<span class="n">${c.n}</span> ${c.label} <span class="y">${chapterYears(c)}</span>`;
     return n ? h`<li><a href="/at/${slugOf(land.id)}/${slugOf(c.id)}/">${name}</a> <span class="count">${num(n)}</span></li>` : h`<li><span class="none">${name}</span> <span class="count">0</span></li>`;
   });
@@ -350,6 +364,13 @@ function descCredit(store: Store, r: R, hidden: boolean): Raw | '' {
     if (lic) lines.push(h`<p class="credit">${raw(t('rec.desc.by', String(name), String(licence)))}</p>`);
   }
   if (r.src.some((x) => x.id === 'source/openstreetmap')) lines.push(h`<p class="credit">${t('rec.osm.credit')}</p>`);
+  // Every other database under the ODbL asks for a notice on what is made from it, in the words of its own licence.
+  for (const s of dataSources(store, r)) {
+    if (s.lic !== 'odbl' || s.id === 'source/openstreetmap') continue;
+    const lic = licenceOf(store, s);
+    const licence = lic ? (lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : h`${lic.label}`) : h``;
+    lines.push(h`<p class="credit">${raw(t('rec.data.by', String(h`<a href="${s.url}">${s.label}</a>`), String(licence)))}</p>`);
+  }
   return lines.length ? h`${lines}` : '';
 }
 
@@ -361,9 +382,12 @@ export function recordPage(store: Store, r: R): RecordPage {
   const chapter = r.chapter ? store.byId.get(r.chapter) : undefined;
   const land = r.land ? store.lands.find((l) => l.id === r.land) : undefined;
   const door = r.door ? store.doors.find((d) => d.id === r.door) : undefined;
-  // What it is, where and when: the kind, the land with its tile, the chapter.
+  // What it is, where and when: the kind, the land with its tile, the chapter. A source names no chapter: the year
+  // in which a book was printed says nothing about the time that it tells of.
+  // A chapter that the source gives with a doubt says so here too: the head line states no more than the record.
+  const chapterDoubt = chapter ? (r.rel ?? []).find((e) => e[0] === 'in_period' && e[1] === chapter.id)?.[2]?.cert : undefined;
   const kicker = joinParts([sentence(kindLabel(store, r)), land ? h`<a href="/${land.id}/"><span class="tile"></span>${land.short}</a>` : '',
-    chapter && r.cls !== 'period' ? h`<a href="${chapter.url}">${chapter.label}</a>` : ''], ' · ');
+    chapter && r.cls !== 'period' && r.cls !== 'source' ? h`<a href="${chapter.url}">${chapter.label}</a>${typeof chapterDoubt === 'string' ? ` (${t('rec.cert', chapterDoubt)})` : ''}` : ''], ' · ');
   const when = years(r);
   // The museum that holds an object, and its number there: many objects share a name.
   const kept = r.cls === 'object' ? keptBy(store, r) : '';
@@ -372,6 +396,9 @@ export function recordPage(store: Store, r: R): RecordPage {
   const plate = namePlate(r, notes);
   const territory = inTerritory(store, r) ? territoryNote(store, notes) : '';
   const facts = factRows(store, r, notes);
+  // The small map: where the record lies on the ground, as a mark on the drawing of the land and its mountains.
+  const map = placeMapOf(store, r);
+  const locator = map ? placeMap(map) : '';
   const groups: Group[] = connections(store, r);
   // The pictures: the lead picture under the head, the others in the gallery. A person who is never shown has none.
   const pictures = picturesOf(r);
@@ -416,9 +443,9 @@ ${exhibitSection(store, r)}
 ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
-<div class="rec-cols${facts.length || ids ? '' : ' no-side'}">
+<div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
 ${body ? h`<div class="rec-story">${body}</div>` : ''}
-${facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
+${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
 <div class="rec-main">
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${modelSection(store, r)}

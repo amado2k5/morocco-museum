@@ -128,7 +128,8 @@ def main() -> int:
     for sid, source in sources.items():
         for vol in source['vols']:
             if vol.get('f'):
-                by_folder[vol['f']] = (sid, source, vol)
+                for name in citelib.folder_forms(vol['f']):
+                    by_folder[name] = (sid, source, vol)
     query = fts_query(args.words, args.phrase)
 
     volumes = {}  # volume id -> folder, of the volumes in scope
@@ -137,7 +138,7 @@ def main() -> int:
         if source is None:
             print(f'There is no record source/{args.book}.', file=sys.stderr)
             return 1
-        folders = [v['f'] for v in source['vols'] if v.get('f')]
+        folders = [name for v in source['vols'] if v.get('f') for name in citelib.folder_forms(v['f'])]
         if not folders:
             print(f'The full text of source/{args.book} is not in the index.', file=sys.stderr)
             return 1
@@ -179,8 +180,12 @@ def main() -> int:
             print(f'{shown}. {source["label"]}')
             print(f'   {slug}  {place or "(a text without pages)"}')
             print(f'   {snippet}')
-            leaf = citelib.leaf_address(source, vol, page if paged else None)
-            print(f'   {marker}' + (f'  {leaf}' if leaf else ''))
+            try:
+                leaf = citelib.leaf_address(source, vol, page if paged else None)
+                print(f'   {marker}' + (f'  {leaf}' if leaf else ''))
+            except ValueError:
+                # A leaf that the reader does not show: there is no page to send a reader to, so no marker is offered.
+                print('   (the reader of the Internet Archive does not show this leaf: do not cite it)')
         else:
             title = db.execute('select title from books where book_id = ?', (book_id,)).fetchone()[0]
             print(f'{shown}. {title or book_id}')

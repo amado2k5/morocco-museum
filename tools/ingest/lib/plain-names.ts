@@ -20,8 +20,12 @@ const SEVERAL: [RegExp, string][] = [
 ];
 const MARKS = /[\u0300-\u0302\u0304\u0323\u0327\u0331\u0332\u032e\u0307\u030c\u034f]/g;
 
-/** Marks on the names of villages in the lists of several mappers: a turned comma for the ayn, a circumflex, an acute on a last "a". */
-const VILLAGE = /[\u2018\u2019]|[aiuoAIUO]\u0302|a\u0301|[sS]\u0327/;
+/**
+ * Marks on the names of villages in the lists of several mappers: a turned comma for the ayn, a cedilla under an s.
+ * A circumflex and an acute stay: they are letters of the French and Spanish spellings that Morocco's own lists
+ * use ("Laâyoune", "Drâa-Tafilalet", "Kelâa", "Tétouan").
+ */
+const VILLAGE = /[\u2018\u2019]|[sS]\u0327/;
 
 /** An ayn at the start of a word that was typed as an apostrophe: "'Abd Allah", "Ibn 'Asakir". Not a phrase in quotation marks: "named 'supreme qadi' by the caliph". */
 function typedAyn(label: string): boolean {

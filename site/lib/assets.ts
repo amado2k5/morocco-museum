@@ -18,7 +18,7 @@ export const FIRST_FONTS = ['Source Sans 3', 'Source Serif 4'].map((family) => {
 
 const SITE = join(ROOT, 'site');
 // The order of the style files in the one stylesheet.
-const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'parts.css', 'record.css',
+const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'parts.css', 'record.css', 'placemap.css',
   'turns.css', 'pages.css', 'calendar.css', 'room.css', 'print.css'];
 // Style files that are served on their own, to the pages that need them.
 const OWN_FILES = ['story.css', 'connections.css', 'av.css', 'time.css'];

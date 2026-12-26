@@ -40,9 +40,22 @@ test('a date known to its century or millennium never shows a year', () => {
   assert.equal(span({ y: 400, p: 'century' }, undefined, { from: 'born' }), 'born in the 4th century');
   assert.equal(span(undefined, { y: -1650, p: 'millennium' }, { until: 'died' }), 'died in the 2nd millennium BCE');
   assert.equal(span({ y: -1000, p: 'millennium' }, undefined, { from: '' }), '1st millennium BCE');
-  // A round year long before writing stays a round year; the same rough year twice keeps its "c.".
+  // A round year long before writing stays a round year.
   assert.equal(span({ y: -7500, p: 'century' }, { y: -5500, p: 'century' }), 'c. 7500–c. 5500 BCE');
-  assert.equal(span({ y: 1930, p: 'decade' }, { y: 1930, p: 'decade' }), 'c. 1930');
+});
+
+test('a date known to its decade is written as the decade, never as its first year', () => {
+  // The sources write "the 1380s" as the year 1380. "c. 1380" made a sultan die six years before his rule of 1386.
+  assert.equal(span({ y: 1930, p: 'decade' }, { y: 1930, p: 'decade' }), '1930s');
+  assert.equal(span(undefined, { y: 1380, p: 'decade' }, { until: 'died' }), 'died in the 1380s');
+  assert.equal(span({ y: 1380, p: 'decade' }, undefined, { from: 'born' }), 'born in the 1380s');
+  assert.equal(span({ y: 1340, p: 'decade' }, { y: 1359, p: 'year' }), '1340s – 1359');
+  assert.equal(span({ y: 1340, p: 'decade' }, { y: 1350, p: 'decade' }), '1340s–1350s');
+  assert.equal(span({ y: 640, p: 'decade' }, { y: 705, p: 'year' }), '640s CE – 705 CE');
+  assert.equal(span({ y: -230, p: 'decade' }, { y: -180, p: 'decade' }), '230s–180s BCE');
+  assert.equal(date({ y: 1380, p: 'decade' }), 'the 1380s');
+  // "About" a year stays a year with its "c.": the source gives a year there.
+  assert.equal(span({ y: 1355, p: 'circa' }, { y: 1393, p: 'year' }), 'c. 1355–1393');
 });
 
 test('the order of the records takes the middle of a century, and not its last year', () => {

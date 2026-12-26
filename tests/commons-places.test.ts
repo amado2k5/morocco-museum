@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { placeReader, placesProblems, wordPattern, type Places } from '../tools/ingest/lib/commons-places.ts';
-import { waitFor } from './lib/records.ts';
+import { waitForSource } from './lib/records.ts';
 
 // The lists of these tests are fixtures: a few words for one country and a few for places abroad.
 const places: Places = { home: ['morocc*', 'maroc*', 'tangier', 'ksar el kebir', 'draa'], elsewhere: ['jerusalem', 'holy land', 'palestin*', "souvenirs d'orient, 1878"] };
@@ -60,6 +60,7 @@ test('the file of the museum has its two lists, and nothing but words in them', 
   assert.deepEqual(placesProblems(f).filter((p) => !/is not a list of words$/.test(p)), []);
 });
 
-test('the word lists of the museum have no problem when the museum has pictures', waitFor('media'), () => {
+// The lists are read for the pictures of Wikimedia Commons only: a coin of a museum's catalogue needs no word of them.
+test('the word lists of the museum have no problem when the museum has pictures of Commons', waitForSource('media', 'commons'), () => {
   assert.deepEqual(placesProblems(real()), []);
 });

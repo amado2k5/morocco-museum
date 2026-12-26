@@ -56,6 +56,12 @@ jobs:
       - name: Run the checks of the built site
         run: npm run check:built
 
+      # The whole path on this runner: the publisher against a stand-in bucket, the code of the site Worker over
+      # what the publisher wrote, the graph service with a stand-in database, the smoke test of a deploy, and one
+      # record of the museum with its links. Nothing leaves the runner, and no secret is read.
+      - name: Prove the path from the build to a visitor's request
+        run: npm run prove
+
       # Not a check of this workflow: the list says how far the museum is from its launch. The deploy workflow of the
       # public host runs the same check and does not publish while a point is open.
       - name: List what stands between the museum and its launch

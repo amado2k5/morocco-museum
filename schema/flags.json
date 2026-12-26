@@ -7,6 +7,7 @@
     "contested": {"classes": ["person", "event", "topic", "work", "group", "monument", "state", "object", "place"], "about": "islam.museum marks the record as sensitive or as told from several perspectives."},
     "rough-position": {"classes": ["place", "monument"], "about": "The point is a rough position, not a surveyed one."},
     "doubtful-position": {"classes": ["place", "monument"], "about": "The sources disagree about the point, or the point cannot be right. The page says so, and the point takes no part in the lists of what is near."},
+    "off-map": {"classes": ["place", "monument", "event"], "about": "The record lies outside the frame of the museum's maps (Córdoba, Timbuktu, Cairo). The page has no small map. The frame is a frame for drawing and no border."},
     "snapped": {"classes": ["place", "monument"], "about": "The point of the source lay outside its province and was moved into it."},
     "romanised": {"classes": ["place"], "about": "The English name was romanised by the museum from the Arabic name."},
     "ar-spaced": {"classes": ["place"], "about": "The Arabic name of the administrative list had run-together words; the museum put the spaces back."},

@@ -6,7 +6,6 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { addedProblems, commonsName, firstRankProblems, linkLine, leadProblems, linkPictures, linkProblems, MAX_PICTURES, printDistance, printOf, readAdded, readLeads, readLinks, readRefused, readWaiting, readWithout, refusedProblems, staleEntries, waitingProblems, withoutProblems, type Added, type Lead, type LinkLine, type Picture, type Plate, type Refused, type Target } from '../tools/ingest/lib/pictures.ts';
 import { applyPictureLinks } from '../site/lib/store.ts';
-import { waitFor } from './lib/records.ts';
 
 const pic = (n: number, x: Partial<Picture> = {}): Picture => ({ id: `media/commons-${n}`, titles: [`File:Picture ${n}.jpg`], categories: [], flags: [], pixels: 1000, ...x });
 const target = (id: string, x: Partial<Target> = {}): Target => ({ id, cls: id.slice(0, id.indexOf('/')), label: id, flags: [], p18: [], ...x });
@@ -369,11 +368,8 @@ test('a person can choose the picture that leads a page, among the pictures that
   assert.deepEqual(veiled.links[0].img, ['media/commons-1', 'media/commons-2']);
 });
 
-// A chosen lead picture names a media record, so the list can only have rows when the museum has pictures.
-test('the list of chosen lead pictures has rows', waitFor('media'), () => {
-  assert.ok(readLeads().length > 0);
-});
-
+// That the review of the pictures has chosen lead pictures is a point of the launch check (tools/check/launch.ts,
+// point 7; D47). This test holds the rule for each row.
 test('the list of chosen lead pictures is well formed', () => {
   // The reader stops on a row with a problem, so a list that is read is a list in order.
   assert.ok(Array.isArray(readLeads()));

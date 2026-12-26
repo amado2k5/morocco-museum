@@ -106,3 +106,24 @@ test('the piece that a result shows holds the words, marked, and says where it w
   // A short text is shown whole.
   assert.deepEqual(snippet('Bread and beer.', termsOf('beer')), [['Bread and ', false], ['beer.', true]]);
 });
+
+test('the index names its word files, and a word of no text asks for no file', async () => {
+  const { index, files } = build([page('/story/a/', 'A', ['h-account', '', '<p>The potters of Safi fired their kilns.</p>'])]);
+  const made = [...files.keys()].filter((f) => f.startsWith('/search/text/w/')).map((f) => f.slice('/search/text/w/'.length, -'.json'.length)).sort();
+  assert.ok(made.length > 0);
+  assert.deepEqual(index.w, made);
+  const asked: string[] = [];
+  const load = (url: string) => { asked.push(url); return (files.get(url) ?? null) as WordFile | null; };
+  // A word in Tifinagh that no text holds: nothing is asked for, and nothing is found.
+  assert.deepEqual((await textLookup('ⴼⴰⵙ', index, load)).hits, []);
+  assert.deepEqual(asked, []);
+  // A word of the text is found through its file, and only that file is asked for.
+  assert.equal((await textLookup('potters', index, load)).hits.length, 1);
+  assert.equal(asked.length, 1);
+  assert.ok(files.has(asked[0]!));
+  // An index of an older build has no list: every file is asked for, as before.
+  const old = { ...index, w: undefined };
+  asked.length = 0;
+  await textLookup('ⴼⴰⵙ', old, load);
+  assert.equal(asked.length, 1);
+});

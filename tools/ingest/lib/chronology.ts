@@ -337,6 +337,22 @@ export function yearsInName(label: string): { start: DateV; end?: DateV } | unde
   return to > y && to - y < 100 ? { start: { y, p: 'year', note }, end: { y: to, p: 'year', note } } : undefined;
 }
 
+/**
+ * The first and the last year that a date can mean. A date to the decade is its ten years, a date to the century
+ * its hundred years: the source stores "the 14th century" as one year, and that year is not the date.
+ */
+export function yearsOfDate(d: DateV): [first: number, last: number] {
+  const width = d.p === 'decade' ? 10 : d.p === 'century' ? 100 : d.p === 'millennium' ? 1000 : 0;
+  if (!width) return [d.y, d.y];
+  // The decade "1340s" holds 1340 to 1349. The 14th century holds 1301 to 1400.
+  if (width === 10) {
+    const a = Math.floor(Math.abs(d.y) / 10) * 10;
+    return d.y < 0 ? [-(a + 9), -a] : [a, a + 9];
+  }
+  const n = Math.ceil(Math.abs(d.y) / width);
+  return d.y < 0 ? [-n * width, -((n - 1) * width + 1)] : [(n - 1) * width + 1, n * width];
+}
+
 /** A date in a few words, for a note: "March 1969", "1166 BCE". */
 export const shortDate = (d: DateV): string => `${d.m ? `${MONTH_NAMES[d.m - 1]} ` : ''}${yearText(d.y)}`;
 

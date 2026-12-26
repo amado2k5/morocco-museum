@@ -65,11 +65,16 @@ export function inOrder<T>(list: T[], at: (x: T) => Place, said: Map<string, Set
 }
 
 /**
- * The ruler before and the ruler after each ruler whose years are known, by the id of the person. The rulers stand in
- * one line, in the order of the page of the rulers, and each stands in it once, at the first rule: so a step "Later"
- * and a step "Earlier" lead back to the same page. A governor under an emperor or a sultan is no neighbour of the
- * emperor: such governors have a line of their own. Where the country had no ruler above the governor for most of
- * these years, as under the caliphs of Damascus and Baghdad, the governors are the line.
+ * The ruler before and the ruler after each ruler whose years are known, by the id of the person. The rules stand in
+ * one line, in the order of the page of the rulers. The step "Earlier" leads to the ruler of the rule before the
+ * first rule of the person; the step "Later" leads to the ruler of the rule after the last rule of the person. So
+ * the steps say what the page itself says: a sultan who ruled two times stands in the line two times, and the
+ * ruler between his two rules is the one "Later" of the ruler before, not somebody who came years after.
+ * (Until Set 3 each person stood in the line once, at the first rule. Then the page of Tashfin ibn Ali said
+ * "Succeeded by: Muhammad ben Yaqub" and "Later: Abu Faris Abdul Aziz I" side by side.)
+ * A governor under an emperor or a sultan is no neighbour of the emperor: such governors have a line of their own.
+ * Where the country had no ruler above the governor for most of these years, as under the caliphs of Damascus and
+ * Baghdad, the governors are the line.
  */
 export function succession(people: Iterable<Person>, rules: RulerRules, isHouse: (id: string) => boolean, dynastyOf: (house: string) => number | undefined = () => undefined): Map<string, { e?: string; l?: string }> {
   const all = [...people];
@@ -84,26 +89,30 @@ export function succession(people: Iterable<Person>, rules: RulerRules, isHouse:
   const held = new Set<number>();
   for (const r of list) if (!r.under) for (let y = r.a; y <= r.b; y++) held.add(y);
   const alone = (r: Place) => { let n = 0; for (let y = r.a; y <= r.b; y++) if (!held.has(y)) n++; return n * 2 > r.b - r.a + 1; };
-  const first = [new Map<string, Place>(), new Map<string, Place>()] as const;
+  // A governor who also ruled alone stands in the first line only, with all the rules.
+  const lineOf = new Map<string, 0 | 1>();
+  for (const r of list) if (!(r.under && !alone(r))) lineOf.set(r.person, 0); else if (!lineOf.has(r.person)) lineOf.set(r.person, 1);
   // The last year of all rules of a person: a second reign can reach nearer to the next ruler.
   const last = new Map<string, number>();
-  for (const r of list) {
-    const line = first[r.under && !alone(r) ? 1 : 0];
-    last.set(r.person, Math.max(last.get(r.person) ?? r.b, r.b));
-    const had = line.get(r.person);
-    if (!had || r.a < had.a) line.set(r.person, r);
-  }
-  // A governor who later ruled alone stands in the first line only.
-  for (const id of first[0].keys()) first[1].delete(id);
+  for (const r of list) last.set(r.person, Math.max(last.get(r.person) ?? r.b, r.b));
   const said = namedBefore(all, rules);
   const out = new Map<string, { e?: string; l?: string }>();
-  for (const line of first) {
-    const order = inOrder([...line.values()], (x) => x, said);
-    for (let i = 1; i < order.length; i++) {
-      const [p, q] = [order[i - 1]!, order[i]!];
-      if (q.a - last.get(p.person)! > FAR) continue;
-      out.set(p.person, { ...out.get(p.person), l: q.person });
-      out.set(q.person, { ...out.get(q.person), e: p.person });
+  for (const line of [0, 1] as const) {
+    const order = inOrder(list.filter((r) => lineOf.get(r.person) === line), (x) => x, said);
+    const [firstAt, lastAt] = [new Map<string, number>(), new Map<string, number>()];
+    order.forEach((r, i) => { if (!firstAt.has(r.person)) firstAt.set(r.person, i); lastAt.set(r.person, i); });
+    // The nearest rule of another person, before the first rule and after the last rule.
+    const other = (from: number, step: 1 | -1, person: string): Place | undefined => {
+      for (let i = from + step; i >= 0 && i < order.length; i += step) if (order[i]!.person !== person) return order[i];
+      return undefined;
+    };
+    for (const [person, i] of firstAt) {
+      const before = other(i, -1, person);
+      if (before && order[i]!.a - last.get(before.person)! <= FAR) out.set(person, { ...out.get(person), e: before.person });
+    }
+    for (const [person, i] of lastAt) {
+      const after = other(i, 1, person);
+      if (after && after.a - last.get(person)! <= FAR) out.set(person, { ...out.get(person), l: after.person });
     }
   }
   return out;

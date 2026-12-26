@@ -67,8 +67,8 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 | Set | What | State |
 |---|---|---|
 | 1 | Design and architecture documents, the plan, the board tool | merged 26 Dec (pull request 5) |
-| 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | in work (26 Dec), branch `set-02-engine` |
-| 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | |
+| 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | merged 26 Dec (pull request 6) |
+| 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | in work (26 Dec), branch `set-03-thin-slice` |
 | 4 | Places: the administrative tree joined to the gazetteer; lands; names in three scripts; the locator map | |
 | 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | |
 | 6 | The library: source records, the citation tools, "In the library", the OCR batches in the index | |
@@ -95,6 +95,13 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 - **26 Dec 07:57** (UTC, as every time here) Set 2: a fresh review of the first commit named 21 points; the repairs are on the
   branch (three commits and two merged helper branches). Set 3, the thin slice, is in work in a worktree of its own
   (`set-03-thin-slice`): 204 places of one land, one state, 22 rulers, 13 monuments, the small map of a record.
+- **26 Dec 08:39** Set 2 merged (pull request 6, after a fresh review and its repairs; decisions D43 to D46).
+- **26 Dec 09:21** Set 3, the thin slice, on the branch `set-03-thin-slice` with `main` merged in: 204 places, the
+  Marinid sultanate, 22 rulers, 13 monuments, 829 books and journals of the library, and
+  the museum's first account (20 citations, 16 verified against the pages of two books, 4 to Wikidata). Decisions
+  D47 to D54, D61 to D63, D65 and D66. The proof of the whole path is `tools/dev/prove-path.mjs`. The slice first
+  held 5 coins of the American Numismatic Society with 10 pictures; they were taken out before the merge, because the robots.txt of the
+  host names ClaudeBot (decision D63).
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -110,14 +117,15 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 | The plates gallery of one book | not planned | A gallery of early pictures only if a set of open plates of Morocco is on the drive |
 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
-is printed in the run. The whole suite on 26 December: 1,249 tests, 1,220 pass, 29 wait, 0 fail. They wait for:
+is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
+of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
 | `derived/tiles/tiles.json` (the land under the atlas) | `tests/deploy/publish-tiles.test.js` (1), `tests/workers/site-workerd.test.js` (1) | 8 |
+| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 283 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
 | `derived/media/` (the index of the media packs) | `tests/deploy/smoke-parts.test.js` (1), `tests/media-pack-reader.test.js` (1) | 7 |
-| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 43 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
-| Records of a class (place, person, state, object, work, monument, holder, media) | 18 tests of names, sizes, captions, pictures, rulers, states and early years | 4, 5, 7 |
+| Records of the classes object, media, holder and work; pictures from Wikimedia Commons | 8 tests of titles, captions, sizes, word lists and the way an object is cited | 5, 7 |
 | The search guides, the list of names, the stories | 4 tests (`guides`, `arabic`, `story`, the page state) | 11, 12 |
 | The harvest of labels on this machine (`schema/rulers.json`) | 1 test | 5 |
 | A local Neo4j (`GRAPH_TEST_NEO4J_URI`) | 1 test; it never runs in CI | not planned |
@@ -158,6 +166,59 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   removes it.
 - `tools/graph/sync.ts` still has `--no-first-load` although no workflow passes it (D37): it goes when the founder
   has decided about the timer.
+- From Set 3 (26 December):
+  - The launch check asks for at least 41 rulers with a ruler after them and 800 people who may be living (D47).
+    Set 5 raises both numbers to what it measures. Set 5 also gathers the four early Marinid emirs whose records
+    name no state, checks the lists of rulers against a printed list, and repairs one Wikidata entity that mixes
+    two rulers (the successor that the page of Abu Inan Faris names).
+  - The check `ledes` (T7) compares a description word for word with Wikidata only where the stored Wikidata is on
+    the machine; Set 5 runs it there and writes the result into the journal.
+  - The small map of a record has no rivers. Set 8 adds them from OpenStreetMap, with the credit. The notice of
+    the Copernicus elevation data on the licences page is compared word for word with the licence before launch.
+    A place outside the frame of the maps (Cordoba, Timbuktu) needs a flag `off-map` when it arrives (Set 4).
+  - The museum has no object and no picture after decision D63. Set 7 takes the coins of the dynasties from
+    holders whose hosts allow the harvest: the Met and Cleveland (open access files on the drive), Wikimedia
+    Commons, and Berlin's coin cabinet (ikmk.smb.museum) once its robots.txt and that of its picture host are
+    read. Before Set 7 reads a folder of the harvest, the robots.txt of the host of its pages and of the host of
+    its files is read for all robots, for the harvest's own name and for the agents of Claude; the result is a
+    row of `schema/closed-sites.json` or a line in the journal. The harvest still holds files of closed hosts
+    (the Society, the Smithsonian's pictures, the Wellcome Collection); the reader of the manifest leaves them out.
+  - The library: 309 books of Arabic Collections Online are `stated-pd` (D54, D66); a later set may confirm single
+    books by the year of death of the author. One handbook of the United States Army (1985) is `pd` by the harvest
+    list and may be `us-gov`; four records have no sentence and five labels read badly (Set 6 reads them in
+    `10-library-and-citations.md`). `tools/cite/variants.json` gets the
+    French forms of names (Mérinide, Youçof, Tanger, Merrakech) so that fewer citations need a hint (Set 6).
+  - One book is held back by the content-safety check; see the questions for the founder.
+  - The page of a book, read as a visitor: the publisher of a volume of Arabic Collections Online is the string
+    of the catalogue ("place : publisher"); a title in Latin letters has the language "Arabic" in the table of
+    names; the museum's own source is written "Morocco.islam.museum". Set 6 repairs the three.
+  - The proof of the path (`npm run prove`) showed what a deploy of today would meet: no text of the museum has
+    the word "Atlas", which the smoke test looks up after it has published (the text of the land Atlas, Set 10);
+    the index of the media lists no 3D model, film or sound (Set 7 decides the kinds); the list of the tile
+    archives is not in git (Set 8). Each is a point of the launch check now. The launch check stops the deploy
+    of the public host only; the deploy of the test host prints the points and goes on, and its smoke test would
+    then fail after it has published. So the founder is asked for a deploy, of either host, only when
+    `npm run check:launch` names no point.
+  - The review of the pictures writes its refusals and its chosen lead pictures in `schema/picture-links.json`
+    before the first upload of the media (Set 7, Set 14); the launch check waits for it.
+  - The day pages say "Records: 0" on a day with no record; Set 10 decides what an empty day shows.
+- From the fresh review of Set 3 (26 December; the journal names what was repaired in the set):
+  - Set 5, with the printed list of the rulers: the entity behind `person/muhammad-ben-yaqub` mixes two rulers and
+    its page carries no word of doubt; the source gives "the 1340s, not before 1346" for the birth of Abu Bakr ibn
+    Faris, and the book of the account calls him a child of five in 1358; Abu Zayyan Muhammad IV is born "about
+    1382" and rules in 1386. A second value of the source now stands in the note of a date; where it disagrees with
+    a book, `schema/record-fixes.json` gets the row.
+  - Set 5: the line of a state says "a seat of the state was Fez", because the source gives no years for the seat.
+    When the states are gathered, a seat gets its years from a source, and the line says them.
+  - Set 7: when coins come back, two coins of one type must not share one label, and a label does not carry the
+    holder's spelling of a name that the museum has a record for (the reviewer saw "Ya`qub" and "Tilimsan" on
+    the coins that were taken out with decision D63).
+  - Set 7 and Set 14: the test for captions in another language is a word list for seven languages. A caption in
+    another language is found only by the eye of the picture review.
+  - Set 4: two provinces lie on both sides of the parallel of the standing note (Assa-Zag, Tarfaya); a unit must
+    carry the note when a unit inside it does (D53 decided by the point of the unit alone).
+  - `monument/dar-al-magana` reads "House in Fez": the type of the source is right and says little; the writing
+    sets give the monument its sentence.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 
@@ -169,4 +230,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
 | A contact address for corrections and takedown requests (the repository names none) | the report and privacy pages, before the first deploy | to ask with the runbook |
 | Whether "Neo4j keep awake" gets a daily timer, or the founder starts it by hand: the AuraDB Free instance pauses after 72 hours without activity and is deleted after 30 days paused; before the first deploy nothing else writes the heartbeat (D37) | the graph, from now until the first deploy | to ask with the runbook; `neo4j-check` shows whether the instance is awake |
 | Whether "Neo4j sync" gets its Monday timer after the founder's first load (D37) | Set 15, after the first sync | to ask with the runbook |
+| One academic book of the year 2000 about the Marinid state (Internet Archive item `berbersislamicst0000scha`, read-only) has a title that the content-safety list reads as the name of a listed group. The library ingest leaves it out, and no page names it. islam.museum's list has a part for phrases that look alike, with four such book titles. Whether this title is added there is the founder's decision | the library (Set 6) | to ask with the runbook; the museum is complete without the book |
 | Whether the secrets move into a GitHub environment with the founder as required reviewer, so that the rule "only the owner starts a deploy, a media upload or a sync" also holds outside the workflow files | Set 15 | to recommend in the runbook |
+| Whether the letter of robots.txt binds a published API. The robots.txt of Wikidata closes `/w/` to all robots, and the Action API that every sister museum used lives there; the Overpass API of OpenStreetMap is closed the same way. The builder reads a published API with a policy for programs as an invitation, and treats a closed file path (Geofabrik, the GeoNames dumps, the `/raw/` addresses of github.com) as closed (`05-ingest.md`, the table of hosts; decision D63) | the stored Wikidata, on which every set rests | asked on 26 December with the report of decision D63; the work goes on with the builder's reading, and a work order of phase B fetches the same entities again through `Special:EntityData` if the founder says so |
+

@@ -1,5 +1,5 @@
 {
-  "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
+  "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
       "id": "source/morocco-museum",
@@ -38,16 +38,6 @@
       "desc": "A gazetteer of scholarly definitions of historical periods. Each definition names the authority that made it."
     },
     {
-      "id": "source/geonames",
-      "kind": "dataset",
-      "label": "GeoNames",
-      "publisher": "GeoNames",
-      "url": "https://www.geonames.org/",
-      "lic": "cc-by",
-      "terms": "CC BY 4.0",
-      "desc": "A geographical database of place names and coordinates."
-    },
-    {
       "id": "source/openstreetmap",
       "kind": "dataset",
       "label": "OpenStreetMap",
@@ -75,6 +65,24 @@
       "url": "https://islam.museum/",
       "lic": "cc-by-sa",
       "desc": "The parent museum. Records of the Islamic era that it keeps are shown here read-only, with a link to the original."
+    },
+    {
+      "id": "source/internet-archive",
+      "kind": "archive",
+      "label": "Internet Archive",
+      "publisher": "Internet Archive",
+      "url": "https://archive.org/",
+      "lic": "link-only",
+      "desc": "A digital library that holds scans of books and journals. The museum links to each item and takes the words of its catalogue record. Each item keeps its own rights status, which the record of the book states."
+    },
+    {
+      "id": "source/arabic-collections-online",
+      "kind": "archive",
+      "label": "Arabic Collections Online",
+      "publisher": "New York University and partner libraries",
+      "url": "https://aco.dlib.nyu.edu/",
+      "lic": "link-only",
+      "desc": "A digital library of books in Arabic. The museum links to each volume and takes the words of its catalogue record. Each volume keeps its own rights status, which the record of the book states."
     }
   ]
 }
