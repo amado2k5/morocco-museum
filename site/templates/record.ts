@@ -249,12 +249,14 @@ function namePlate(r: R, notes: Notes): Raw | '' {
 function namesSection(r: R, notes: Notes): Raw | '' {
   const names = r.names ?? [];
   if (!names.length && !r.flags?.includes('romanised')) return '';
+  // Who used a form is a column only where a source says it of one of the forms.
+  const used = names.some((n) => n.by);
   const row = (n: NonNullable<R['names']>[number]) => {
     const typeKey = n.type ? `rec.name.${n.type}` : '';
     const what = joinParts([langName(n.lang), n.type && n.type !== 'native' && hasString(typeKey) ? t(typeKey) : ''], ', ');
-    return h`<tr><td>${foreign(n.t, n.lang)}${n.tr ? h` <span class="lg" lang="${latinTag(n.lang)}">${n.tr}</span>` : ''}</td><td>${what}</td><td>${n.by ?? ''}</td><td>${typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : ''}</td></tr>`;
+    return h`<tr><td>${foreign(n.t, n.lang)}${n.tr ? h` <span class="lg" lang="${latinTag(n.lang)}">${n.tr}</span>` : ''}</td><td>${what}</td>${used ? h`<td>${n.by ?? ''}</td>` : ''}<td>${typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : ''}</td></tr>`;
   };
-  return h`<section class="names" aria-labelledby="h-names"><h2 id="h-names">${t('rec.names')}</h2>${names.length ? h`<div class="table-wrap"><table><thead><tr><th scope="col">${t('rec.names.form')}</th><th scope="col">${t('rec.names.lang')}</th><th scope="col">${t('rec.names.by')}</th><th scope="col">${t('rec.names.src')}</th></tr></thead><tbody>${names.map(row)}</tbody></table></div>` : ''}${
+  return h`<section class="names" aria-labelledby="h-names"><h2 id="h-names">${t('rec.names')}</h2>${names.length ? h`<div class="table-wrap"><table><thead><tr><th scope="col">${t('rec.names.form')}</th><th scope="col">${t('rec.names.lang')}</th>${used ? h`<th scope="col">${t('rec.names.by')}</th>` : ''}<th scope="col">${t('rec.names.src')}</th></tr></thead><tbody>${names.map(row)}</tbody></table></div>` : ''}${
     r.flags?.includes('romanised') ? h`<p class="variants note-own">${t('rec.flag.romanised')}</p>` : ''}</section>`;
 }
 
