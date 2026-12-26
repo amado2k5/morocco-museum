@@ -1,6 +1,7 @@
 // The check `scripts` (target T13, decision D77): Arabic, Tifinagh and Hebrew on the built pages.
 //
-//   1. Every run of these letters stands in an element with the right language, and is read in the right direction.
+//   1. Every run of these letters stands in an element with the right language and the right direction, in words: a <bdi>
+//      without `dir`, or with dir="auto", leaves the direction to the first letter.
 //   2. A parenthesis beside such a run stays where the English sentence put it. On a page the element of the run
 //      isolates it from the words beside it: a `<bdi>`, or a block of its own (a paragraph, a list item, a cell, a heading), so the brackets stand both outside it or both inside. In a text without
 //      markup (a title, a description, an attribute) the brackets stand between U+2066 and U+2069 (`isolate` of
@@ -25,7 +26,7 @@ const RTL = SCRIPTS.filter((s) => s.dir === 'rtl').map((s) => s.letters).join(''
 const BRACKETED = new RegExp(`\\([^()]*[${RTL}][^()]*\\)`, 'gu');
 
 /** Elements that hold a whole run of their own: inside a sentence a run needs a `<bdi>`. */
-const BLOCKS = new Set(['p', 'div', 'blockquote', 'li', 'td', 'th', 'h1', 'h2', 'h3', 'section', 'article']);
+const BLOCKS = new Set(['p', 'div', 'blockquote', 'li', 'td', 'h1', 'h2', 'h3']);
 
 /** The characters of the subset typeface of each family, from the text of site/styles/fonts.css. */
 export function subsets(css: string): Map<string, [number, number][]> {
@@ -104,7 +105,7 @@ export function scriptProblems(html: string, fonts: Map<string, [number, number]
       for (const run of text.matchAll(RUN[i]!)) {
         const said = run[0].length > 40 ? `${run[0].slice(0, 40)}…` : run[0];
         if (!s.langs.test(top.lang)) out.add(`the ${s.name} run "${said}" stands in no element that names its language (lang="${top.lang}")`);
-        else if (top.dir !== s.dir && top.dir !== 'auto') out.add(`the ${s.name} run "${said}" has the direction ${top.dir}; it needs dir="${s.dir}"`);
+        else if (top.dir !== s.dir) out.add(`the ${s.name} run "${said}" has the direction ${top.dir}; it needs dir="${s.dir}"`);
         else if (!top.by || top.by === 'html') out.add(`the ${s.name} run "${said}" stands in no element that names its direction (dir="${s.dir}")`);
         else if (s.dir === 'rtl' && top.by !== 'bdi' && !BLOCKS.has(top.by)) out.add(`the ${s.name} run "${said}" is not isolated from the words beside it (<${top.by}>): use <bdi>`);
         for (const ch of run[0]) {
