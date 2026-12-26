@@ -109,7 +109,7 @@ export function flagProblems(recs: Iterable<{ id: string; flags?: string[]; x?: 
 const UNNAMED = /\bmore part(?:y|ies), for which\b/;
 /** The records and the names that stand for the Sahrawi side of the war of 1975 to 1991. Every other party of it stood on the other side. */
 const WAR = 'event/western-sahara-war';
-const SAHRAWI = /^(?:group\/polisario-front|Sahrawi Arab Democratic Republic|Polisario Front)$/;
+const SAHRAWI = /^(?:group\/polisario-front|Sahrawi Arab Democratic Republic|Sahrawi People's Liberation Army|Polisario Front)$/;
 
 /**
  * Both sides, or none (docs/editorial/frames.md, frame 2). An event of the matter, by its flag or by the event that it is

@@ -21,9 +21,10 @@ import { blockedIds, classify, wdEntities, type WdEntity } from './lib/wd.ts';
 const MARK = 'residue-ok: the name stands in the harvested list, and this row leaves it out';
 const COPIES = join(WORK, 'must');
 const harvest = join(RAW, 'index', 'must-not-miss');
+const blocked = blockedIds();
 if (existsSync(harvest)) {
   mkdirSync(COPIES, { recursive: true });
-  for (const l of LISTS) writeFileSync(join(COPIES, `${l}.json`), `${JSON.stringify(itemsOf(JSON.parse(readFileSync(join(harvest, `${l}.json`), 'utf8'))))}\n`);
+  for (const l of LISTS) writeFileSync(join(COPIES, `${l}.json`), `${JSON.stringify(itemsOf(JSON.parse(readFileSync(join(harvest, `${l}.json`), 'utf8'))).filter((x) => !blocked.has(x.id)))}\n`);
 }
 const items = new Map<string, Item & { list: string }>();
 let rows = 0;
@@ -38,7 +39,6 @@ const recordOf = (q: string): string | undefined => keys.byWikidata.get(q) ?? ke
 const entities = new Map<string, WdEntity>();
 for (const e of wdEntities()) if (items.has(e.q)) entities.set(e.q, e);
 
-const blocked = blockedIds();
 const due: Must['due'] = [], left: string[][] = [];
 const counts: Record<string, number> = {};
 const bump = (k: string) => { counts[k] = (counts[k] ?? 0) + 1; };

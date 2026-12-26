@@ -51,8 +51,8 @@
   },
   "event": {
    "records": 153,
-   "pages": 108,
-   "below": 45,
+   "pages": 109,
+   "below": 44,
    "accounts": 0,
    "im": 2,
    "pictures": 0
@@ -245,8 +245,8 @@
   },
   "period/nineteenth-century-crises": {
    "records": 79,
-   "pages": 73,
-   "below": 6,
+   "pages": 74,
+   "below": 5,
    "accounts": 0,
    "im": 2,
    "pictures": 44
@@ -299,7 +299,7 @@
     "period/zawiyas-corsairs-first-alawis": 3,
     "period/moulay-ismail-successors": 5,
     "period/sidi-mohammed-to-isly": 2,
-    "period/nineteenth-century-crises": 6,
+    "period/nineteenth-century-crises": 5,
     "period/protectorates": 7,
     "period/independence-hassan-ii": 3,
     "period/morocco-today": 4,
@@ -312,7 +312,7 @@
   "conditions": {
    "line": 0,
    "tie": 1,
-   "matter": 71
+   "matter": 70
   }
  }
 }
