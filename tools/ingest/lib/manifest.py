@@ -15,15 +15,16 @@ Only the standard library is used. Nothing on the drive is changed.
 import json
 import os
 import re
-from urllib.parse import urlsplit
+from datetime import datetime, timezone
+from urllib.parse import unquote, urlsplit
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 OLD_COPY = "harvest_manifest.classified.jsonl"
 WHY = {
-    "withdrawn": "its line is withdrawn",
-    "unfinished": "its line has no sha256 or no size, so the file may still be arriving",
-    "closed": "its host is closed (schema/closed-sites.json)",
-    "parent": "it was made from a file that is not live",
+    "withdrawn": "its line is withdrawn, or the line of the file that it was made from",
+    "unfinished": "it has no sha256 or no size, or is a copy without a line at its origin, so the file may still be arriving",
+    "closed": "its host, or the host of the file that it was made from, is closed (schema/closed-sites.json)",
+    "parent": "it was made from a file that has no line, or from itself",
 }
 
 
@@ -50,9 +51,13 @@ def book_index(raw=None):
 
 
 def closed_host(url, hosts):
-    """The host of the list that an address belongs to, or None. A host stands for its subdomains."""
+    """The host of the list that an address belongs to, or None. A host stands for its subdomains; a dot at its end, large
+    letters, escapes and a missing "https:" change nothing."""
+    text = str(url).strip()
+    if not re.match(r"[a-z][a-z0-9+.-]*://", text, re.I):
+        text = "https://" + re.sub(r"^//", "", text)
     try:
-        host = (urlsplit(url).hostname or "").lower()
+        host = unquote(urlsplit(text).hostname or "").lower().rstrip(".")
     except ValueError:
         return None
     return next((h for h in hosts if host == h or host.endswith("." + h)), None)
@@ -81,18 +86,46 @@ def _lines(path):
                 yield line
 
 
-def parent_of(line, known):
-    """What a line says it was made from: a path of the harvest or an address, or None."""
-    named = line.get("derived_from") if line.get("derived_from") is not None else line.get("made_from")
-    if isinstance(named, str) and named:
-        return named
-    if not isinstance(line.get("note"), str):
+def _flat(value):
+    return ("true" if value is True else str(value if value is not None else "")).strip().lower()
+
+
+def withdrawn_line(line):
+    """True when a line says itself that its file is withdrawn."""
+    return (_flat(line.get("withdrawn")) in ("true", "yes", "1") or _flat(line.get("license_class")) == "withdrawn"
+            or _flat(line.get("status")) == "withdrawn")
+
+
+def _time(line):
+    try:
+        at = datetime.fromisoformat(str(line.get("timestamp_utc") or "").replace("Z", "+00:00"))
+    except ValueError:
         return None
+    return at if at.tzinfo else at.replace(tzinfo=timezone.utc)
+
+
+def newer(before, after):
+    """The line of the two that stands: the newest by its time. Without an order in time, the one that withdraws; else the one read last."""
+    a, b = _time(before), _time(after)
+    if a is not None and b is not None and a != b:
+        return before if a > b else after
+    return before if withdrawn_line(before) and not withdrawn_line(after) else after
+
+
+def _list(value):
+    return [v.strip() for v in (value if isinstance(value, list) else [value]) if isinstance(v, str) and v.strip()]
+
+
+def parents_of(line, known):
+    """What a line says it was made from: paths of the harvest or addresses."""
+    named = [v for key in ("derived_from", "made_from", "cut_from") for v in _list(line.get(key))]
+    if named or not isinstance(line.get("note"), str):
+        return named
     for word in re.split(r"[\s\"'()<>,;]+", line["note"]):
         word = re.sub(r"[.:]+$", "", word)
         if "/" in word and word != line["local_path"] and known(word):
-            return word
-    return None
+            return [word]
+    return []
 
 
 def _size(line):
@@ -100,6 +133,74 @@ def _size(line):
         return float(line.get("file_size_bytes") or 0)
     except (TypeError, ValueError):
         return 0
+
+
+_tables = {}
+
+
+def _table(raw):
+    """(files, lines that stand by local path, withdrawn paths, stamp) of a harvest folder. The files are read again only when one changed."""
+    raw = os.path.abspath(raw)
+    listed = os.path.join(raw, "manifests", "withdrawn.jsonl")
+    files = manifest_files(raw)
+    stamp = [(f, os.stat(f).st_size, os.stat(f).st_mtime_ns) for f in [*files, listed] if os.path.exists(f)]
+    if raw in _tables and _tables[raw][3] == stamp:
+        return _tables[raw]
+    lines = {}
+    for path in files:
+        for line in _lines(path):
+            old = lines.get(line["local_path"])
+            stands = newer(old, line) if old else line
+            if stands is old:
+                continue
+            lines.pop(line["local_path"], None)
+            lines[line["local_path"]] = stands
+    barred = {line["local_path"] for line in _lines(listed)} if os.path.exists(listed) else set()
+    _tables[raw] = (files, lines, barred, stamp)
+    return _tables[raw]
+
+
+def _reason(raw, path, hosts, trail=frozenset()):
+    """Why the file of a path is not live, or None. `trail`: the files on the way here; a chain that comes back is a circle."""
+    raw = os.path.abspath(raw)
+    files, lines, barred, _ = _table(raw)
+    line = lines.get(path)
+    if path in barred or (line and withdrawn_line(line)):
+        return "withdrawn"
+    if not line:
+        return "parent" if files else "unfinished"
+    if not line.get("sha256") or not _size(line) > 0:
+        return "unfinished"
+    if line.get("source_url") and closed_host(line["source_url"], hosts):
+        return "closed"
+    if (raw, path) in trail:
+        return "parent"
+    way = trail | {(raw, path)}
+
+    def known(p):
+        return p in lines or p in barred
+
+    def of(parent):
+        if re.match(r"https?://", parent, re.I):
+            return "closed" if closed_host(parent, hosts) else None
+        return _reason(raw, parent, hosts, way)
+
+    for parent in parents_of(line, known):
+        why = of(parent)
+        if why:
+            return why
+    for source in _list(line.get("copied_from")):
+        if re.match(r"https?://", source, re.I) or known(source):
+            why = of(source)
+            if why:
+                return why
+            continue
+        # The folder of another museum, alone or with the path of the file in it.
+        folder, *rest = [p for p in source.split("/") if p] or [".."]
+        why = _reason(os.path.join(os.path.dirname(raw), folder), "/".join(rest) or path, hosts, way) if folder not in (".", "..") else "unfinished"
+        if why:
+            return "unfinished" if why == "parent" else why
+    return None
 
 
 _read = {}
@@ -110,50 +211,22 @@ def ledger(raw=None):
     Two dicts: the live lines by local path, and the reason for every path that is not live. A second call reads the
     files again only when one of them changed.
     """
-    listed = os.path.join(raw_root(raw), "manifests", "withdrawn.jsonl")
-    files = manifest_files(raw)
-    stamp = [(f, os.stat(f).st_size, os.stat(f).st_mtime_ns) for f in [*files, listed] if os.path.exists(f)]
-    if _read.get(raw_root(raw), (None,))[0] != stamp:
-        _read[raw_root(raw)] = (stamp, _ledger(files, listed))
-    return _read[raw_root(raw)][1]
-
-
-def _ledger(files, listed):
-    last = {}
-    for path in files:
-        for line in _lines(path):
-            last.pop(line["local_path"], None)
-            last[line["local_path"]] = line
-    barred = {line["local_path"] for line in _lines(listed)} if os.path.exists(listed) else set()
-    hosts = [row[0] for row in _schema("closed-sites.json")["sites"]]
-
-    def own(line):
-        if (line["local_path"] in barred or line.get("withdrawn") is True or line.get("license_class") == "withdrawn"
-                or line.get("status") == "withdrawn"):
-            return "withdrawn"
-        if not line.get("sha256") or not _size(line) > 0:
-            return "unfinished"
-        return "closed" if line.get("source_url") and closed_host(line["source_url"], hosts) else None
-
-    def parent_gone(line):
-        parent = parent_of(line, lambda p: p in last or p in barred)
-        if not parent:
-            return False
-        if re.match(r"https?://", parent):
-            return closed_host(parent, hosts) is not None
-        return parent not in last or own(last[parent]) is not None
-
-    live, out = {}, {}
-    for path, line in last.items():
-        why = own(line) or ("parent" if parent_gone(line) else None)
-        if why:
-            out[path] = why
-        else:
-            live[path] = line
-    for path in barred:
-        if path not in last:
-            out[path] = "withdrawn"
-    return live, out
+    raw = raw_root(raw)
+    of = _table(raw)
+    if _read.get(raw, (None,))[0] is not of:
+        hosts = [row[0] for row in _schema("closed-sites.json")["sites"]]
+        live, out = {}, {}
+        for path, line in of[1].items():
+            why = _reason(raw, path, hosts)
+            if why:
+                out[path] = why
+            else:
+                live[path] = line
+        for path in of[2]:
+            if path not in of[1]:
+                out[path] = "withdrawn"
+        _read[raw] = (of, (live, out))
+    return _read[raw][1]
 
 
 def live_lines(prefixes=("",), raw=None):
