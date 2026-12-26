@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
+import { careNotice, hasCare } from '../lib/care.ts';
 import { officeWords } from '../lib/calendar.ts';
 import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
 import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
@@ -14,7 +15,8 @@ import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '.
 import { volumeAndPage } from '../lib/scan.ts';
 import { byImportance, byName, type Land, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
-import { partsOf } from '../lib/texts.ts';
+import { partsOf, type TextPage } from '../lib/texts.ts';
+import { cardsOf, type PageCards } from '../lib/views.ts';
 import { listWay } from '../lib/ways.ts';
 import { citedName, fullName } from '../lib/titles.ts';
 import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
@@ -25,6 +27,7 @@ import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
 import { placeMap } from './locator.ts';
 import { modelSection } from './model.ts';
+import { cardTexts, PERSPECTIVES_CSS, perspectivesSection } from './perspectives.ts';
 import { cardOf, chapterYears, page } from './shell.ts';
 import { inTerritory, territoryNote } from './territory.ts';
 
@@ -356,9 +359,9 @@ function jsonLd(store: Store, r: R, image: string | undefined): Raw {
   return raw(`<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`);
 }
 
-/** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. */
-function account(store: Store, r: R, notes: Notes): Raw | '' {
-  const take = (html: string) => { store.texts.push({ url: r.url, title: r.label, kind: sentence(kindLabel(store, r)), parts: partsOf(html, 'h-account') }); };
+/** The prose of a record: the museum's own account in content/, or the summary copied from islam.museum. `parts` gets its passages for the text search. */
+function account(r: R, notes: Notes, parts: TextPage['parts']): Raw | '' {
+  const take = (html: string) => { parts.push(...partsOf(html, 'h-account')); };
   const rel = `content/en/${r.cls}/${r.slug}.md`;
   const file = join(ROOT, rel);
   if (existsSync(file)) {
@@ -402,7 +405,8 @@ function descCredit(store: Store, r: R, hidden: boolean): Raw | '' {
   return lines.length ? h`${lines}` : '';
 }
 
-export function recordPage(store: Store, r: R): RecordPage {
+/** `views` are the perspectives cards of the record; a test gives its own. */
+export function recordPage(store: Store, r: R, views: PageCards | undefined = cardsOf(r.id)): RecordPage {
   const notes = new Notes();
   const cls = store.schema.classes[r.cls];
   const hall = cls?.hall;
@@ -420,7 +424,14 @@ export function recordPage(store: Store, r: R): RecordPage {
   // The museum that holds an object, and its number there: many objects share a name.
   const kept = r.cls === 'object' ? keptBy(store, r) : '';
   // The account comes first, so its sources have the first numbers.
-  const body = account(store, r, notes);
+  const parts: TextPage['parts'] = [];
+  const body = account(r, notes, parts);
+  // Part 8, the positions on a contested matter: directly after the account.
+  const positions = views ? perspectivesSection(store, views, notes) : '';
+  if (views) parts.push(...cardTexts(views, notes));
+  if (parts.length) store.texts.push({ url: r.url, title: r.label, kind: sentence(kindLabel(store, r)), parts });
+  // The care notice stands before the account of painful history.
+  const care = careNotice(r);
   const plate = namePlate(r, notes);
   const territory = inTerritory(store, r) ? territoryNote(store, notes, r) : '';
   const facts = factRows(store, r, notes);
@@ -472,7 +483,7 @@ ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
 <div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
-${body ? h`<div class="rec-story">${body}</div>` : ''}
+${body || positions || care ? h`<div class="rec-story">${care}${body}${positions}</div>` : ''}
 ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}
 <div class="rec-main">
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
@@ -488,7 +499,8 @@ ${sourcesSection(store, r, notes)}
 </article>`;
 
   const leadMedia = pictures[0] ? store.byId.get(pictures[0]) : undefined;
-  const image = leadMedia?.file && !leadMedia.flags?.length
+  // A flagged picture gives no preview card, and neither does a page with the care notice.
+  const image = leadMedia?.file && !leadMedia.flags?.length && !hasCare(r)
     ? `/media/${leadMedia.file.base}-${leadMedia.file.w.find((w) => w >= 960) ?? leadMedia.file.w[leadMedia.file.w.length - 1]}.${leadMedia.file.fmt}` : undefined;
   const name = fullName(store, r);
   // A search engine shows this line under the title. An object says where it was found and who keeps it.
@@ -497,7 +509,7 @@ ${sourcesSection(store, r, notes)}
   const line = `${desc ? `${desc}${/[.!?…]$/.test(desc) ? '' : '.'}` : plainLine}${kept ? ` ${kept}.` : name !== r.label ? ` ${name}.` : ''}`;
   const html = page(store, {
     url: r.url, title: name, desc: line,
-    chapter: r.chapter, land: r.land, hall, head: jsonLd(store, r, image), image, layout: 'p-record',
+    chapter: r.chapter, land: r.land, hall, head: views ? h`${PERSPECTIVES_CSS}${jsonLd(store, r, image)}` : jsonLd(store, r, image), image, layout: 'p-record',
   }, main);
   return { html, groups };
 }

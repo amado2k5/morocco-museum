@@ -43,6 +43,10 @@ A second AI agent, which did not write the text, then reads sentences of the acc
 
 <!-- verify-at-launch: the sourced note on Western Sahara (content/en/note/western-sahara.md) and the page that sets the three positions side by side are written, and every map of the launch build that has a boundary line names the source and the date of the line -->
 
+## Perspectives
+
+Where parties hold positions that exclude each other, the museum shows the positions side by side in a card. Each position stands under the name of its holder, with the year of the document that states it and with its sources. The card says in which order the positions stand. Each position has equal room. The museum gives no verdict.
+
 ## What the museum shows with care
 
 - **Prophets and Companions are not pictured.** The museum shows no figurative depiction of a prophet or of a Companion. This holds for historical art too. Such an object is described and linked, and not shown.
