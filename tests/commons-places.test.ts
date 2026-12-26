@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { placeReader, placesProblems, wordPattern, type Places } from '../tools/ingest/lib/commons-places.ts';
+import { allRecords } from '../tools/ingest/lib/jsonl.ts';
+import { placeReader, placesProblems, recordOfSet, wordPattern, type Places } from '../tools/ingest/lib/commons-places.ts';
 import { waitForSource } from './lib/records.ts';
 
 // The lists of these tests are fixtures: a few words for one country and a few for places abroad.
@@ -50,6 +51,19 @@ test('the word lists are checked: small letters, no word twice or in both lists,
   assert.match(placesProblems({ home: ['fe'], elsewhere: ['jerusalem'] })[0], /shorter than three letters/);
   assert.match(placesProblems({ home: [] })[0], /not a list of words/);
   assert.match(placesProblems({ home: ['tangier'] }).join(), /"elsewhere" is not a list of words/);
+});
+
+test('a set names one place or monument, once, and the record is there', () => {
+  const of = (...sets: unknown[]) => placesProblems({ ...places, sets });
+  assert.deepEqual(of(['a-town', 'place/a-town'], ['a-gate', 'monument/a-gate']), []);
+  assert.match(of(['a-town', 'person/a-ruler'])[0]!, /not a set and the id/);
+  assert.match(of(['A Town', 'place/a-town'])[0]!, /not a set and the id/);
+  assert.match(of(['a-town'])[0]!, /not a set and the id/);
+  assert.match(of(['a-town', 'place/a-town'], ['a-town', 'place/b'])[0]!, /there twice/);
+  assert.equal(recordOfSet(real(), 'volubilis'), 'place/volubilis');
+  assert.equal(recordOfSet(real(), 'morocco-1910s'), undefined);
+  const ids = new Set([...allRecords(['place', 'monument'])].map((r) => r.id));
+  assert.deepEqual((real().sets ?? []).filter(([, id]) => !ids.has(id)), []);
 });
 
 test('the file of the museum has its two lists, and nothing but words in them', () => {

@@ -18,6 +18,7 @@ import { formerIdsOfFixes } from './lib/fixes.ts';
 import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, reasonsOfPhaseA, resolver, sameThing, textLinks, tieOf,
   type Context, type Im, type Target } from './lib/im.ts';
 import { IM_VERSIONS } from './lib/im-version.ts';
+import { voiceReport } from './lib/im-voice.ts';
 import { allRecords, classFolders, JOINS, readJsonl, writeShards } from './lib/jsonl.ts';
 import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
@@ -207,4 +208,5 @@ if (quoted.length) console.log(`left out, words of the Qur'an as typed text: ${q
 if (noLabel.length) console.log(`left out, no English label: ${noLabel.join(', ')}`);
 if (unread.length) console.log(`dates that were not read: ${unread.join(', ')}`);
 if (newWords.length) console.log(`occupations that schema/values.json does not know: ${newWords.join(', ')}`);
+for (const l of voiceReport([...allRecords()])) console.log(l);
 if (list) for (const c of chosen) console.log(`  ${idOf.get(c.im.id)}\t${c.im.label.en}\t${c.reasons.join('; ')}`);
