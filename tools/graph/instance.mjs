@@ -44,7 +44,8 @@ export async function check(db, stamp) {
   return [
     `Connected: the instance answers, and its address names this museum's instance. ${stamped ? "The database carries this museum's stamp." : 'No sync has stamped the database yet.'}`,
     `Nodes: ${whole(row?.nodes)} (${share(row?.nodes, FREE_TIER.nodes)} of the Free limit). Relationships: ${whole(row?.rels)} (${share(row?.rels, FREE_TIER.relationships)}).`,
-    row?.rev ? `Last sync: ${row.synced}, commit ${String(row.commit).slice(0, 12)}, ${whole(row.records)} records and ${whole(row.edges)} links.` : 'Last sync: none. The database is empty: start the workflow "Neo4j sync" on main with "Dry run" off.',
+    ...(row?.loading ? ['A load is at work, or one broke off. If no run of the workflow "Neo4j sync" is at work, start it again on main with "Dry run" off. Until a load ends, the graph Worker answers no question.'] : []),
+    row?.rev ? `Last sync: ${row.synced}, commit ${String(row.commit).slice(0, 12)}, ${whole(row.records)} records and ${whole(row.edges)} links.` : row?.loading ? 'Last sync: none that ended.' : 'Last sync: none. The database is empty: start the workflow "Neo4j sync" on main with "Dry run" off.',
     row?.heartbeat ? `Last heartbeat: ${row.heartbeat}.` : 'Last heartbeat: none yet.',
   ];
 }

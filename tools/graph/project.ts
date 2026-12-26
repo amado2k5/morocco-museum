@@ -6,6 +6,7 @@
 //
 // Pure functions: no database, no network, no clock. The same `data/` always gives the same rows in the same order.
 // Run it to see the counts: `node tools/graph/project.ts`.
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -339,6 +340,24 @@ export function project(records: Iterable<Rec>, options: ProjectOptions = {}): P
 export function projectData(options: ProjectOptions = {}): Projection {
   const below = new Set([...load().byId.values()].filter((r) => r.below).map((r) => r.id));
   return project(withPage(allRecords(), below), options);
+}
+
+/** The nodes that the plan counts from the records: every record that was read, without those that the report names as left out. */
+export function plannedNodes(r: Report): number {
+  return r.records - total(r.left.classNotLoaded) - total(r.left.nodeLimit) - total(r.left.nodeRelLimit);
+}
+
+/** The records in the files of this checkout. */
+export function recordsOnDisk(): number {
+  let n = 0;
+  for (const _ of allRecords()) n++;
+  return n;
+}
+
+/** The records that the commit holds, counted by git and not in the files: a checkout that lost some has fewer. */
+export function recordsInCommit(root = ROOT): number {
+  const lines = execFileSync('git', ['grep', '-c', '^{', 'HEAD', '--', ':(glob)data/[a-z]*/*.jsonl'], { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 });
+  return lines.trim().split('\n').reduce((n, line) => n + Number(line.slice(line.lastIndexOf(':') + 1)), 0);
 }
 
 function* withPage(records: Iterable<Rec>, below: ReadonlySet<string>): Generator<Rec> {

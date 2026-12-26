@@ -60,8 +60,8 @@ const card = (v) => `${v}{.id, .cls, .kind, .label, .imp, .start, .end, .lat, .l
 /** The qualifiers of a relationship. */
 const quals = (r) => `from: ${r}.from, to: ${r}.to, role: ${r}.role`;
 
-/** What the database stands for. `rev` is part of every cache key. No parameters. */
-export const REVISION = `OPTIONAL MATCH (m:Meta {id: 'sync'}) RETURN m.rev AS rev, m.commit AS commit, m.at AS at`;
+/** Whose database it is and what it stands for. `rev` is part of every cache key. No parameters. */
+export const REVISION = `OPTIONAL MATCH (m:Meta {id: 'sync'}) RETURN m IS NOT NULL AS found, m.stamp AS stamp, m.rev AS rev, m.commit AS commit, m.at AS at, m.loading AS loading`;
 
 /**
  * Whose database this is: the stamp that the sync wrote on the node `Meta {id: 'sync'}`. `found` is false before the
@@ -70,12 +70,12 @@ export const REVISION = `OPTIONAL MATCH (m:Meta {id: 'sync'}) RETURN m.rev AS re
  */
 export const STAMP = `OPTIONAL MATCH (m:Meta {id: 'sync'}) RETURN m IS NOT NULL AS found, m.stamp AS stamp, m.commit AS commit, m.rev AS rev`;
 
-/** How full the database is, what was synced, and the last heartbeat. No parameters. */
+/** Whose database it is, how full it is, what was synced, and the last heartbeat. No parameters. */
 export const HEALTH = `
 OPTIONAL MATCH (m:Meta {id: 'sync'})
 OPTIONAL MATCH (b:Meta {id: 'heartbeat'})
-RETURN COUNT { (n) } AS nodes, COUNT { ()-[r]->() } AS rels,
-  m.commit AS commit, m.rev AS rev, m.at AS synced, m.nodes AS records, m.rels AS edges, b.at AS heartbeat`;
+RETURN m IS NOT NULL AS found, m.stamp AS stamp, COUNT { (n) } AS nodes, COUNT { ()-[r]->() } AS rels,
+  m.commit AS commit, m.rev AS rev, m.at AS synced, m.nodes AS records, m.rels AS edges, m.loading AS loading, b.at AS heartbeat`;
 
 /**
  * Records whose folded label, or a word of it, starts with the text. An exact match comes first, then a label
@@ -150,15 +150,15 @@ RETURN type(r) AS type, a.id AS a, b.id AS b, r.from AS from, r.to AS to, r.role
 
 /**
  * Where an object was found and made, who holds it and where it is; and for each of those, the way upward through
- * the places and monuments that contain it. Parameters: id.
+ * the places and monuments that contain it. Parameters: id, limit (links), chain (steps of all the ways upward from one target).
  */
 export const PROVENANCE = `
 MATCH (o:Record {id: $id})
 OPTIONAL MATCH (o)-[r:${types(PROVENANCE_TYPES)}]->(t:Record)
-WITH o, r, t ORDER BY type(r), t.id, r.h
+WITH o, r, t ORDER BY type(r), t.id, r.h LIMIT $limit
 RETURN ${card('o')} AS record,
   collect(CASE WHEN r IS NULL THEN null ELSE {type: type(r), ${quals('r')}, target: ${card('t')},
-    chain: [p = (t)-[:${types(UPWARD_TYPES)}*1..${steps(UPWARD_STEPS)}]->(u:Record) | u{.id, .cls, .kind, .label, .imp, .lat, .lon, depth: length(p)}]} END) AS links`;
+    chain: [p = (t)-[:${types(UPWARD_TYPES)}*1..${steps(UPWARD_STEPS)}]->(u:Record) | u{.id, .cls, .kind, .label, .imp, .lat, .lon, depth: length(p)}][..$chain]} END) AS links`;
 
 /**
  * The heartbeat: the one write of the Worker. AuraDB Free pauses an instance after 72 hours without activity, so

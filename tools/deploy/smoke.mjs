@@ -278,8 +278,17 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
   // Addresses that are not pages.
   const missing = await get('/no-such-page-smoke-test/');
   check('an unknown address answers 404, not 200', missing.status === 404, describe(missing));
-  if (build && Object.hasOwn(build.files, '404.html')) check('the 404 answer is the built 404 page', (header(missing, 'content-type') ?? '').startsWith('text/html'), `content-type: ${header(missing, 'content-type')}`);
-  await missing.body?.cancel();
+  /** The page of a refusal carries no ETag, so its bytes are compared: as they are, or without the one tag of the zone's edge. */
+  const refusalPage = async (response, status) => {
+    const file = `${status}.html`;
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    const bare = withoutEdgeScript(bytes, origin);
+    const same = [bytes, ...(bare.count === 1 ? [bare.bytes] : [])].some((one) => sha256(one) === build.files[file]?.h);
+    const type = header(response, 'content-type') ?? '';
+    check(`the ${status} answer is the ${status} page of this build`, type.startsWith('text/html') && same, build.files[file] ? `content-type: ${type}; the bytes ${same ? 'agree' : 'differ from the built file'}` : `the build has no ${file}`);
+  };
+  if (build) await refusalPage(missing, 404);
+  else await missing.body?.cancel();
   const hidden = await get(`/${MANIFEST_PATH}`);
   check(`/${MANIFEST_PATH} is not served`, hidden.status === 404, describe(hidden));
   await hidden.body?.cancel();
@@ -297,7 +306,8 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
     if (left) {
       const gone = await get(left);
       check(`the address ${left} of a record that left answers 410`, gone.status === 410, describe(gone));
-      await gone.body?.cancel();
+      if (build) await refusalPage(gone, 410);
+      else await gone.body?.cancel();
     }
     const first = Object.entries(table?.map ?? {}).sort(([a], [b]) => byCodeUnit(a, b))[0];
     if (first) {
@@ -338,9 +348,15 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
   // of these files were once old at the edge, and a test that read site.css alone named none (it happened at
   // the sister museum; decision D14). The manifest is asked for all of them, in whatever folder a file stands (D76).
   const code = build ? Object.keys(build.files).filter((path) => /\.(css|m?js)$/.test(path) && path !== 'assets/site.css').sort(byCodeUnit) : [];
-  if (code.length) {
+  // The search reads JSON files, and a wrong or a missing one shows itself to a visitor only: the search finds nothing. The files that it
+  // reads first are all asked for, and a few of the many that hold the words.
+  const lookup = build ? Object.keys(build.files).filter((path) => /^search\/.*\.json$/.test(path)).sort(byCodeUnit) : [];
+  const first = lookup.filter((path) => /^search\/[^/]+$/.test(path));
+  const searched = [...first, ...sampleOf(lookup.filter((path) => !first.includes(path)), 12)];
+  for (const [paths, what] of [[code, `the other stylesheets and scripts (${code.length})`], [searched, `the files of the search (${searched.length} of ${lookup.length})`]]) {
+    if (!paths.length) continue;
     const wrong = [];
-    for (const path of code) {
+    for (const path of paths) {
       const file = await get(`/${path}`);
       const bytes = file.status === 200 ? new Uint8Array(await file.arrayBuffer()) : null;
       if (!bytes) {
@@ -348,7 +364,7 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
         wrong.push(`/${path}: ${describe(file)}`);
       } else if (sha256(bytes) !== build.files[path].h) wrong.push(`/${path}: ${await whoIsOld(`/${path}`, header(file, 'etag'))}`);
     }
-    check(`the other stylesheets and scripts (${code.length}) are those of this build`, wrong.length === 0, wrong.join('; '));
+    check(`${what} are those of this build`, wrong.length === 0, wrong.join('; '));
   }
   const font = build ? Object.keys(build.files).filter((path) => path.startsWith('assets/fonts/')).sort(byCodeUnit)[0] : null;
   if (font) {

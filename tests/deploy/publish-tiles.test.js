@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { MULTIPART_BYTES } from '../../tools/deploy/lib/store.mjs';
+import { DEFAULT_MAX_WRITES } from '../../tools/deploy/publish.mjs';
 import { TILES_LIST, TILES_MANIFEST_KEY, formatTilePlan, loadTileList, main, makeTilePlan, parseTileList, publishTiles, tileKey, tileRefusals } from '../../tools/deploy/publish-tiles.mjs';
 import { memoryBucket } from '../../tools/dev/bucket.mjs';
 import { tileList } from '../../tools/maps/tile-list.mjs';
@@ -196,6 +197,29 @@ test('the check before a deploy, and a plan: nothing is downloaded and nothing i
   const next = await fixture(t, { ...LAND, 'night.pmtiles': archive(90_000, 9) });
   await assert.rejects(run({ archives: next.archives, requireComplete: true }), /night\.pmtiles is in the bucket with other bytes/);
   assert.match(formatTilePlan(makeTilePlan({ archives: fx.archives }), { environmentName: 'uat', bucket: B }).join('\n'), /to upload: 2 of 2 archives, 0\.15 MB\n {2}Class A operations: 3/);
+});
+
+test('an upload that needs more writes than its limit is refused before anything is downloaded', async (t) => {
+  const fx = await fixture(t);
+  const s3 = fakeS3();
+  const lines = [];
+  const run = (options) => publishTiles({ store: testStore(s3), archives: fx.archives, download: fx.download, ...quiet, ...options });
+  await assert.rejects(run({ maxWrites: 2 }), /refused: this upload needs 3 Class A operations, more than max_writes \(2\).*max_writes of at least 3/);
+  assert.ok(s3.ops.every((op) => op.op === 'get') && s3.objects.size === 0 && fx.downloads.length === 0);
+  const plan = await run({ maxWrites: 2, planOnly: true, log: (line) => lines.push(line) });
+  assert.equal(plan.refused.length, 1);
+  assert.match(lines.join('\n'), /A real run would be REFUSED: this upload needs 3 Class A operations/);
+  const makeStore = (target) => testStore(s3, { bucket: target.bucket });
+  const line = (...more) => main(['--environment', 'uat', '--list', fx.file, ...more], { env: {}, log: () => {}, makeStore, download: fx.download });
+  await assert.rejects(line('--max-writes', '2'), /more than max_writes \(2\)/);
+  await assert.rejects(line('--max-writes', 'many'), (error) => error.usage === true);
+  assert.equal(s3.objects.size, 0);
+  // The check before a deploy writes nothing, so no limit stops it: it names what is missing.
+  await assert.rejects(line('--require-complete', '--max-writes', '2'), /limewash\.pmtiles is missing; night\.pmtiles is missing\)/);
+  assert.equal((await line('--max-writes', '3')).published, true);
+  // Without the option the limit is the one of the other publishers.
+  assert.deepEqual(tileRefusals({ changed: [], classA: DEFAULT_MAX_WRITES }), []);
+  assert.equal(tileRefusals({ changed: [], classA: DEFAULT_MAX_WRITES + 1 }).length, 1);
 });
 
 test('the command line goes to the bucket of the environment, and leaves no file behind', async (t) => {

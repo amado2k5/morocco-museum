@@ -15,6 +15,7 @@ export const SAYS = Object.freeze({
   silent: 'The graph database did not answer.',
   resting: 'The graph database is not available. It may be paused or starting.',
   error: 'The graph database reported an error.',
+  loading: 'The graph is being loaded.',
   slow: 'The question took too long to answer.',
 });
 
@@ -24,6 +25,16 @@ export class GraphUnavailable extends Error {
     super(message);
     this.status = status;
   }
+}
+
+/**
+ * Refuses a database that the sync of another museum stamped. `row` is an answer to a statement that reads the node
+ * `Meta {id: 'sync'}`: `found` says whether the node is there, `stamp` is the name that the sync wrote on it. The stamp
+ * of this museum is its name, the variable MUSEUM. A Worker that does not know its name cannot tell, so it refuses too.
+ * A database with no such node, before the first sync, is not refused here. The message holds no value.
+ */
+export function assertOwn(row, env) {
+  if (row?.found === true && (!env.MUSEUM || row.stamp !== env.MUSEUM)) throw new GraphUnavailable(SAYS.otherStamp);
 }
 
 /**

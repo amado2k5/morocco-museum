@@ -1,7 +1,7 @@
 // The search page. It looks a name up in the names index: small files that the build wrote, one for each
 // beginning of a key. Nothing is sent to a server but the requests for those files.
 // Design: docs/engineering/11-search.md. The page works without this script: it then shows the A–Z lists.
-import { answer, classOf, idKeys, idUrl, scopeOf, scriptOf, statusOf, within } from './search-keys.js';
+import { answer, askedBefore, askedIn, classOf, idKeys, idUrl, scopeOf, scriptOf, searchAddress, statusOf, within } from './search-keys.js';
 import { passageUrl, snippet, textLookup } from './search-text.js';
 
 const box = document.getElementById('results');
@@ -14,8 +14,11 @@ if (box && input) start();
 function start() {
   const S = JSON.parse(box.dataset.strings);
   const CLASSES = JSON.parse(box.dataset.classes);
+  // An old link holds its words in the query. They move behind the "#" before anything else reads the address.
+  const old = askedBefore(location);
+  if (old) history.replaceState(null, '', old);
   // The form "Find your town" of the home page asks for places only (`in=place` in the address).
-  const scope = scopeOf(new URL(location.href).searchParams);
+  let scope = scopeOf(askedIn(location.hash));
   const PAGE = 50;
   const TEXTS = 6;
   const files = new Map();
@@ -141,7 +144,7 @@ function start() {
     tell();
     if (!q.trim()) return;
     // The page says in words that it shows one kind only, with the way to the whole museum beside it.
-    if (scope) box.append(el('p', { class: 'find-note find-scope' }, `${S.scope} `, el('a', { href: `/search/?q=${encodeURIComponent(q.trim())}` }, say(S.scopeAll, q.trim()))));
+    if (scope) box.append(el('p', { class: 'find-note find-scope' }, `${S.scope} `, el('a', { href: searchAddress(q.trim()) }, say(S.scopeAll, q.trim()))));
     paintGuide();
     if (last.failed) { box.append(el('p', { class: 'find-note' }, S.failed)); return; }
     if (last.short) { box.append(el('p', { class: 'find-note' }, S.short)); return; }
@@ -216,9 +219,8 @@ function start() {
     shown = PAGE;
     shownTexts = TEXTS;
     paint();
-    const url = new URL(location.href);
-    if (q.trim()) url.searchParams.set('q', q); else url.searchParams.delete('q');
-    if (push) history.replaceState(null, '', url);
+    // The address can be kept and sent on. The words stand behind the "#", which a browser sends to no server.
+    if (push) history.replaceState(null, '', searchAddress(q, scope));
     document.title = q.trim() ? `${q} · ${S.title}` : S.title;
     // The names are on the page; the texts come after them, and only for the query that is still in the box.
     const texts = !scope && q.trim() && !found.short && !found.failed ? await findTexts(q).catch(() => null) : null;
@@ -245,6 +247,17 @@ function start() {
     clearTimeout(timer);
     search(input.value, true);
   });
-  const q = new URL(location.href).searchParams.get('q') ?? '';
-  if (q) { input.value = q; search(q, false); }
+  const asked = () => {
+    const params = askedIn(location.hash);
+    const q = params.get('q');
+    // Another "#" leads to a place on the page ("#main").
+    if (!q) return;
+    scope = scopeOf(params);
+    clearTimeout(timer);
+    input.value = q;
+    search(q, false);
+  };
+  // The quick search in the header of this page, and "the whole museum" beside a search for places, change only this part.
+  addEventListener('hashchange', asked);
+  asked();
 }
