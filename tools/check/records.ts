@@ -3,6 +3,7 @@
 import { forbiddenTies } from '../ingest/lib/living.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { elections } from '../../site/lib/derived.ts';
 import { blockedInWork } from '../ingest/lib/blocked-ties.ts';
 import { classFolders, recordLine } from '../ingest/lib/jsonl.ts';
 import { listProblems, pairProblems, type OfficialDocument } from '../ingest/lib/official-documents.ts';
@@ -219,6 +220,14 @@ export const idsCheck: Check = {
   },
 };
 
+/** derived/elections.json is written by hand: each row has its source, the place in it and the source's words, and the source exists. */
+export function electionProblems(root: string, sources: ReadonlySet<string>): Problem[] {
+  const file = 'derived/elections.json';
+  try {
+    return (elections(root)?.rows ?? []).flatMap((r, i) => (sources.has(r.source) ? [] : [{ file, message: `row ${i + 1}: the source ${r.source} does not exist` }]));
+  } catch (e) { return [{ file, message: (e as Error).message.replace(`${file}: `, '') }]; }
+}
+
 /**
  * The statements of one record that do not say where they come from. A name, a fact, an edge, a stop and a date may leave out
  * the number of its source only when the record has exactly one: with two or more, a page would credit the first one for a
@@ -235,6 +244,8 @@ export function sourceFaults(rec: Rec, known: ReadonlySet<string>): string[] {
   };
   for (const k of ['names', 'facts', 'stops'] as const) (rec[k] ?? []).forEach((x: { s?: unknown }, i: number) => look(x.s, `${k}[${i}]`));
   (rec.rel ?? []).forEach((x, i) => look(x[2]?.s, `rel[${i}]`));
+  // A stretch always names its source: a net of roads is drawn from more than one book.
+  (rec.stretches ?? []).forEach((x, i) => { if (x.s === undefined) out.push(`${rec.id}: stretches[${i}] names no source`); else look(x.s, `stretches[${i}]`); });
   if (rec.start) look(rec.start.s, 'start');
   if (rec.end) look(rec.end.s, 'end');
   return out;
@@ -242,7 +253,7 @@ export function sourceFaults(rec: Rec, known: ReadonlySet<string>): string[] {
 
 export const sourcesCheck: Check = {
   name: 'sources',
-  about: 'every record has a source that exists; with two sources or more, every name, fact, edge, stop and date says which one it comes from; the official documents and their list (schema/documents.json) agree',
+  about: 'every record has a source that exists; with two sources or more, every name, fact, edge, stop and date says which one it comes from; the official documents and their list (schema/documents.json) agree; every vote of derived/elections.json has its source, the place in it and its words',
   run() {
     const problems: Problem[] = [];
     const sources = new Set<string>();
@@ -250,6 +261,7 @@ export const sourcesCheck: Check = {
     eachLine((_f, _n, _t, rec, cls) => { if (cls === 'source' && rec?.id) { sources.add(rec.id); records.push({ id: rec.id, kind: rec.kind, x: rec.x }); } });
     const documents = schema('documents.json').documents as OfficialDocument[];
     for (const message of [...listProblems(documents, schema('licences.json').classes), ...pairProblems(documents, records)]) problems.push({ file: 'schema/documents.json', message });
+    problems.push(...electionProblems(ROOT, sources));
     eachLine((file, line, _t, rec) => {
       if (!rec?.id) return;
       for (const message of sourceFaults(rec, sources)) problems.push({ file, line, message });

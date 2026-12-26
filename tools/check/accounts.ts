@@ -6,6 +6,7 @@
 // but only in the built site, a full build later.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { INTRO_PAGES } from '../../site/lib/intros.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
@@ -23,6 +24,10 @@ export function accountsWithoutRecord(files: string[], ids: Set<string>, heir: M
     if (!m || NO_ACCOUNTS.has(m[1]!)) continue;
     if (m[1] === 'note') {
       if (!NOTES.has(m[2]!)) problems.push({ file, message: `no template prints the note ${m[2]}; the notes are ${[...NOTES].join(', ')}` });
+      continue;
+    }
+    if (m[1] === 'list') {
+      if (!INTRO_PAGES.has(m[2]!)) problems.push({ file, message: `no hall and no list of a class has the name ${m[2]}; the names are ${[...INTRO_PAGES.keys()].join(', ')}` });
       continue;
     }
     const id = `${m[1]}/${m[2]}`;
