@@ -19,7 +19,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusDouars, censusUnits, foldArabic, joinUnit, km, nameAgrees, nameWithin, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
-import { fixesFile } from './lib/fixes.ts';
+import { fixesFile, withCare } from './lib/fixes.ts';
 import { flagHolders, framed, TERRITORY_FLAG, TERRITORY_NORTH } from './lib/frame.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { ROOT } from './lib/paths.ts';
@@ -631,6 +631,12 @@ const isTifinagh = (n: Name): boolean => /[\u2d30-\u2d7f]/u.test(n.t);
 
 // A unit whose point lies north of the parallel of the standing note, with a place south of it: the unit takes the flag.
 for (const id of flagHolders([...unitRecs, ...otherRecs])) { bump('a unit that holds a place with the flag of the standing note took the flag'); console.log(`  the standing note: ${id} holds a place south of the parallel`); }
+
+// The care notice of a place whose account tells of painful history (schema/record-fixes.json, `care`).
+{
+  const rows = new Map((fixesFile().care ?? []).map((r) => [r[0]!, r]));
+  for (const list of [unitRecs, otherRecs]) list.forEach((r, i) => { list[i] = withCare(r, rows.get(r.ext?.wikidata ?? '')); });
+}
 
 const written = new Set([...unitRecs, ...otherRecs].map((r) => r.id));
 const lost = registry.lost(written);
