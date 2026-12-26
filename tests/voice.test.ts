@@ -1,7 +1,7 @@
 // The check `voice`: the words that the museum's own voice does not use (schema/voice.json). The texts are invented.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { CARE, isAccount, NEVER, outsideQuotations, ownVoice, stringProblems, voiceProblems } from '../tools/check/voice.ts';
+import { CARE, isAccount, labelProblems, NEVER, outsideQuotations, ownVoice, stringProblems, voiceProblems } from '../tools/check/voice.ts';
 import { CARE_KINDS } from '../site/lib/care.ts';
 
 const FILE = 'content/en/monument/the-old-well.md';
@@ -55,6 +55,12 @@ test('words of time are read in accounts only', () => {
 test('"still" is a word of time before a verb', () => {
   for (const s of ['The wall still stands.', 'It is still used.', 'They still speak it.', 'The gate still is there.', 'It still regularly floods.']) assert.equal(found(s).length, 1, s);
   for (const s of ['The water was still.', 'He stood still in the court.', 'A still life.', 'It was still higher.', 'It fell still during the night.']) assert.deepEqual(found(s), [], s);
+});
+
+test('a label with a word of the list stands in quotation marks; the title of a book is a title already', () => {
+  const line = (id: string, label: string) => JSON.stringify({ id, label });
+  const p = labelProblems('data/object/x-00.jsonl', [line('object/a', 'A Moorish bowl'), line('object/b', '“A Moorish bowl”, 14th century'), line('source/c', 'The Moors'), ''].join('\n'));
+  assert.deepEqual(p.map((x) => [x.line, /object\/a: "Moorish"/.test(x.message)]), [[1, true]]);
 });
 
 test('the care list names the kinds of the flag', () => {

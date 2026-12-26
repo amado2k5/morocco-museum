@@ -386,7 +386,7 @@ The checks of the host:
 | Part | What is asked | Needs |
 |---|---|---|
 | `atlas` | the page `/land/atlas/`, `/atlas/index.json`, 2 files of points, the first and last part of each tile archive | `derived/tiles/tiles.json` (Set 8) |
-| `media` | 1 picture of each pack family, 1 3D model, 1 film and 1 sound (`MEDIA_KINDS`) | `derived/media/` (Set 7) |
+| `media` | 1 picture of each pack family; the museum holds no other kind of media (`MEDIA_KINDS` is empty, D71) | `derived/media/` (Set 7) |
 | `texts` | `/search/text/index.json`, a search for the word "Atlas", the passage found and its page | texts in the build |
 | `graph` | `/api/graph/health`, and the fixed question `neighbours?id=period/almoravids&limit=5` | the graph Worker |
 
