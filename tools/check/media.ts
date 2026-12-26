@@ -6,7 +6,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { classFolders } from '../ingest/lib/jsonl.ts';
-import { firstRankProblems, LINK_CLASSES, linkProblems, readAdded, readLeads, readLinks, readRefused, readWaiting, readWithout, staleEntries, REFUSED_FILE, type Added, type Refused } from '../ingest/lib/pictures.ts';
+import { fileNames, fileTitlesOf, firstRankProblems, LINK_CLASSES, linkProblems, livingStatements, readAdded, readLeads, readLinks, readRefused, readWaiting, readWithout, staleEntries, REFUSED_FILE, type Added, type Refused } from '../ingest/lib/pictures.ts';
+import { livingForPictures } from '../ingest/lib/living.ts';
+import { MediaReview } from '../ingest/lib/media-review.ts';
+import { ownPictures } from '../ingest/lib/picture-targets.ts';
 import { FIRST } from '../ingest/lib/rank.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { familyOfKey, familyOfPack, type Family } from '../media/lib/pack-family.ts';
@@ -143,14 +146,29 @@ export function licenceProblems(
   return problems;
 }
 
+/**
+ * The pictures on persons who may be living that no reader has judged, and the picture statements (P18) of such persons on any other record
+ * without that judgement. `pictures` holds the pictures that a record names itself and those of the link files; `stated` gives the persons
+ * who may be living and whose picture statement a picture is, as far as the records say it (`x.p18`).
+ */
+export function livingProblems(pictures: { file: string; line: number; id: string; img: string[] }[], living: ReadonlySet<string>, judged: (person: string, img: string) => boolean, stated: (img: string) => string[] = () => []): Problem[] {
+  const none = 'and no line of schema/media-review/ says that a reader judged it (`living`)';
+  return pictures.flatMap((p) => p.img.flatMap((m) => {
+    if (living.has(p.id) && !judged(p.id, m)) return [`${p.id}: may be living and has the picture ${m}, ${none}`];
+    const open = stated(m).filter((id) => !judged(id, m));
+    return open.length ? [`${p.id}: has the picture ${m}, the picture statement (P18) of ${open.join(' and ')}, who may be living, ${none}`] : [];
+  }).map((message) => ({ file: p.file, line: p.line, message })));
+}
+
 export const licences: Check = {
   name: 'licences',
-  about: 'pictures, models, films and sounds have an open licence, a credit and a source address; img and the pack index agree with the media records',
+  about: 'pictures, models, films and sounds have an open licence, a credit and a source address; img and the pack index agree with the media records; a person who may be living has only pictures that a reader judged',
   run() {
     const media: Media[] = [];
     const pictures: { file: string; line: number; id: string; img: string[]; flags: string[] }[] = [];
     // The flags of every record of a class that the picture linker serves, for the test of the link files.
     const linkable = new Map<string, string[]>();
+    const living = new Map<string, string[]>();
     if (existsSync(DATA)) {
       for (const cls of classFolders(DATA)) {
         for (const f of readdirSync(join(DATA, cls)).sort()) {
@@ -161,7 +179,7 @@ export const licences: Check = {
           lines.forEach((text, i) => {
             if (!text) return;
             // Only a media record, a record with pictures or a flagged record matters here.
-            const matters = cls === 'media' || text.includes('"img"') || text.includes('"prophet-depiction"') || text.includes('"no-depiction"');
+            const matters = cls === 'media' || cls === 'person' || text.includes('"img"') || text.includes('"prophet-depiction"') || text.includes('"no-depiction"');
             if (!matters) {
               // The id of a line in the canonical form, without reading the whole record.
               if (linked && text.startsWith('{"id":"')) linkable.set(text.slice(7, text.indexOf('"', 7)), []);
@@ -170,6 +188,7 @@ export const licences: Check = {
             let rec: Rec;
             try { rec = JSON.parse(text) as Rec; } catch { return; }
             if (linked) linkable.set(rec.id, rec.flags ?? []);
+            if (livingForPictures(rec)) living.set(rec.id, typeof rec.x?.p18 === 'string' ? [rec.x.p18] : []);
             if (cls === 'media') media.push({ file, line: i + 1, rec });
             else if (rec.img?.length || rec.flags?.length) pictures.push({ file, line: i + 1, id: rec.id, img: rec.img ?? [], flags: rec.flags ?? [] });
           });
@@ -179,6 +198,8 @@ export const licences: Check = {
     // The picture links: the file itself, and then every link as one more `img` under the rules above.
     const links = readLinks();
     const flagsOfMedia = new Map(media.map((m) => [m.rec.id, m.rec.flags ?? []]));
+    const setsOfMedia = new Map(media.map((m) => [m.rec.id, [m.rec.x?.set, ...(Array.isArray(m.rec.x?.sets) ? m.rec.x.sets : [])].filter((s): s is string => typeof s === 'string')]));
+    const prints = new Map(media.flatMap((m) => (typeof m.rec.x?.sha256 === 'string' ? [[m.rec.id, m.rec.x.sha256] as const] : [])));
     let refused: Refused[] = [];
     let added: Added[] = [];
     const ofRefused: Problem[] = [];
@@ -193,10 +214,20 @@ export const licences: Check = {
       const first = [...FIRST.values()].flatMap((ids) => [...ids]).filter((id) => linkable.has(id));
       ofRefused.push(...firstRankProblems(first, (id) => withPicture.has(id), (id) => linkable.get(id)!.includes('no-depiction'), none, waiting).map((message) => ({ file: REFUSED_FILE, message })));
     } catch (e) { ofRefused.push({ file: REFUSED_FILE, message: (e as Error).message }); }
-    const ofLinks: Problem[] = [...ofRefused, ...linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id), refused, added)];
+    const ofLinks: Problem[] = [...ofRefused, ...linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id), refused, added, {
+      sets: (JSON.parse(readFileSync(join(ROOT, 'schema', 'commons-places.json'), 'utf8')) as { sets?: [string, string][] }).sets,
+      setsOf: (id) => setsOfMedia.get(id) ?? [], stands: ownPictures(), fileOf: (id) => prints.get(id),
+    })];
     for (const l of links) pictures.push({ file: l.file, line: l.line, id: l.id, img: l.img, flags: linkable.get(l.id) ?? [] });
     const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;
-    return [...ofLinks, ...licenceProblems(media, pictures, readIndex(join(ROOT, 'derived', 'media')), classes)];
+    // A list that is not usable has judged nothing; the check `reviewed` says what is wrong with it.
+    let review: MediaReview | undefined;
+    try { review = MediaReview.load(); } catch { /* as above */ }
+    const files = new Map(media.filter((m) => m.rec.id.startsWith('media/commons-')).map((m) => [m.rec.id, { id: m.rec.id, titles: fileTitlesOf(m.rec), sha: prints.get(m.rec.id) }]));
+    const statedOf = livingStatements([...living].map(([id, p18]) => ({ id, p18 })), fileNames([...files.values()]));
+    const stated = (img: string): string[] => { const f = files.get(img) ?? (prints.has(img) ? { titles: [], sha: prints.get(img) } : undefined); return f ? statedOf(f) : []; };
+    const ofLiving = livingProblems(pictures, new Set(living.keys()), (id, img) => review?.judged(id, img, prints.get(img)) ?? false, stated);
+    return [...ofLinks, ...ofLiving, ...licenceProblems(media, pictures, readIndex(join(ROOT, 'derived', 'media')), classes)];
   },
 };
 

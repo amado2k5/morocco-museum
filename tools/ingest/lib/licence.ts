@@ -136,7 +136,7 @@ const GRAMMAR: [string, string][] = [
   ['cc-by', `(?:${CC} ?by|${CC} (?:attribution|paternite))${ccEnd}|(?:attribution|paternite)(?: licen[cs]e)? (?:1\\.0|2\\.0|2\\.1|2\\.5|3\\.0|4\\.0)(?: ${FLAVOUR})?(?: ${PORT})?`],
   ['ogl', '(?:ogl|open government licen[cs]e)(?: ?(?:v|version )?[123](?:\\.0)?)?'],
   ['odbl', `(?:odbl|(?:open data commons )?open database licen[cs]e)${ONE}`],
-  // The open licence of the French state asks for the credit, as CC BY does. Its full name is "Licence Ouverte / Open Licence".
+  // The open licence of the French state asks for the credit: `open-attribution`. Its full name is "Licence Ouverte / Open Licence".
   ['licence-ouverte', '(?:licence ouverte)(?: open licen[cs]e)?(?: (?:v|version )?[12](?:\\.0)?)?(?: etalab)?'],
   // A work of the government of the United States: the words of schema/licences.json, of Flickr and of the harvest.
   ['us-gov', '(?:(?:united states|us) government work|work of the united states government|gov work)'],
@@ -148,6 +148,31 @@ const WHOLE: [string, RegExp][] = GRAMMAR.map(([cls, name]) => [cls, new RegExp(
 
 /** The addresses of the open licences, whole, with nothing before the host and nothing behind the deed. */
 const ADDRESS = /(?<![^\s(<\[,;])<?(?:https?:\/\/)?(?:www\.)?(?:creativecommons\.org\/(?:licenses\/(by|by-sa)\/(\d\.\d)(?:\/([a-z]{2,3}))?|publicdomain\/(zero|mark)\/1\.0)|(opendatacommons\.org\/licenses\/odbl)(?:\/1[-.]0)?|nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/([123]))(?:\/(?:deed|legalcode)(?:\.[a-z]{2})?)?\/?(?:\?ref=chooser[\w-]*)?>?(?=$|[\s),;\].])/gi;
+/** The table of `addressLicence`: the path of an address, without its last slash, and the licence that stands there. */
+const PATHS: ReadonlyMap<string, Licence> = new Map([
+  ...([['by', 'cc-by'], ['by-sa', 'cc-by-sa']] as const).flatMap(([kind, cls]): [string, Licence][] => [
+    ...['1.0', '2.0', '2.5', '3.0', '4.0'].map((v): [string, Licence] => [`licenses/${kind}/${v}`, done(cls, v)]),
+    // The ports to the law of one country: 2.1 has nothing else, and 4.0 has none.
+    ...['2.0', '2.1', '2.5', '3.0'].flatMap((v) => PORT.slice(3, -1).split('|').filter((p) => p !== 'igo' || v === '3.0').map((p): [string, Licence] => [`licenses/${kind}/${v}/${p}`, done(cls, v)])),
+  ]),
+  ['publicdomain/zero/1.0', done('cc0', '1.0')], ['publicdomain/mark/1.0', done('pd')],
+]);
+/** The addresses of the Licence Ouverte (Etalab), each letter for letter as the file pages of Commons give it. Any other page of that host is not known. */
+const ETALAB: ReadonlySet<string> = new Set(['https://www.etalab.gouv.fr/licence-ouverte-open-licence']);
+/**
+ * The licence that an address names, for a field that holds an address and nothing else (`license_url` of a file page). An exact table
+ * of the addresses of Creative Commons and of its two marks of the public domain, by path and version, with the deed or the legal text
+ * behind them, and the address of the Licence Ouverte. A licence that forbids trade or changes is `nc`. An address that the table does not know is `unknown`, which is not open:
+ * a host that looks like the right one, a version that does not exist, a word behind the address. It is stricter than
+ * `normaliseLicence`, which reads a sentence.
+ */
+export function addressLicence(url: unknown): Licence {
+  if (typeof url === 'string' && ETALAB.has(url.trim())) return { ...done('open-attribution'), name: 'Licence Ouverte' };
+  const path = typeof url === 'string' ? /^https?:\/\/(?:www\.)?creativecommons\.org\/([a-z0-9./-]+?)(?:\/(?:deed|legalcode)(?:\.[a-z]{2,3}(?:[-_][a-z]{2,4})?)?)?\/?$/i.exec(url.trim())?.[1]!.toLowerCase() : undefined;
+  if (!path) return done('unknown');
+  if (/^licenses\/(?:[a-z]+-)*n[cd](?:-[a-z]+)*\/\d\.\d(?:\/[a-z]{2,3})?$/.test(path)) return done('nc');
+  return PATHS.get(path) ?? done('unknown');
+}
 /** Marks that are not shown: the controls of the writing direction, joiners, spaces of no width, soft hyphens, fillers. */
 const HIDDEN = /[\p{Cf}\p{Default_Ignorable_Code_Point}]|(?![\t\n\r])\p{Cc}/u;
 /** Signs that strike a letter through or enclose it: the eye sees a word that is crossed out. */
@@ -173,7 +198,7 @@ function open(s: string): Licence | null {
   // Two versions are two licences: which one holds is for a person to say.
   if (versions.size > 1) return null;
   const ver = [...versions][0];
-  if (cls === 'licence-ouverte') return { ...done('cc-by'), name: /licence ouverte(?:\s*(?:v|version)?\s*\d(?:\.\d)?)?/i.exec(s)?.[0].trim() ?? 'Licence Ouverte' };
+  if (cls === 'licence-ouverte') return { ...done('open-attribution'), name: /licence ouverte(?:\s*(?:v|version)?\s*\d(?:\.\d)?)?/i.exec(s)?.[0].trim() ?? 'Licence Ouverte' };
   if (cls === 'us-gov') return done('pd');
   if (cls === 'cc0' || cls === 'odbl') return done(cls, '1.0');
   return done(cls, cls === 'cc-by' || cls === 'cc-by-sa' || cls === 'ogl' ? ver : undefined);
