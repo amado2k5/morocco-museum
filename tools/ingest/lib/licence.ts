@@ -178,7 +178,7 @@ function open(s: string): Licence | null {
  * A row of schema/licence-statements.json: the exact text of a statement that a person has read, and the class that the
  * person gave it. `by` and `on` say who and when. A row without them is a proposal, and opens nothing.
  */
-export type Statement = { text: string; cls: string; version?: string; name?: string; by?: string; on?: string; note?: string };
+export type Statement = { text: string; cls: string; version?: string; name?: string; by?: string; on?: string; note?: string; proposed?: string; seen?: Record<string, number> };
 export const STATEMENTS_FILE = 'schema/licence-statements.json';
 export const readStatements = (): Statement[] => (JSON.parse(readFileSync(join(ROOT, STATEMENTS_FILE), 'utf8')) as { statements: Statement[] }).statements;
 const REVIEWED: readonly Statement[] = readStatements();
