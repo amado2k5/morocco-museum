@@ -65,3 +65,10 @@ engineering docs, and keeps it reversible.
   `morocco/` either until it is fixed in islam.museum.
 - **Pictures marked "no known copyright restrictions"** without a licence (Egypt open point 1, D145): may they be
   shown?
+- **Accounts and keys at collections that refused the groundwork** (none is needed to start): Paris Musées, NYPL,
+  Te Papa, Albert-Kahn, ETH e-pics, the National Library of Israel and DVIDS need an account or an API key; the Library
+  of Congress, Yale, Museums Victoria, Finna and Open Siddur sit behind bot checks, which are not bypassed. The founder
+  decides whether to open accounts or ask the institutions. Reports: `sources-raw/open-museums-harvest-report.md`,
+  `sources-raw/unowned-sources-report.md`.
+- **Mia (Minneapolis) images**: 129 public-domain images were not saved (the image servers did not answer), and Mia's
+  own pages disagree about commercial use. Settle the terms before showing any.

@@ -22,17 +22,23 @@ catalogue, the summaries and these notes. The downloaded books, images, data and
 6. `docs/kickoff/concepts-chatgpt/concepts.md`, `docs/kickoff/digital-morocco-museums-survey.md`.
 7. `docs/groundwork-log.md`: how this ground work was done, step by step (also the playbook for the next country).
 
-## State on 25 December 2026, evening
+## State on 26 December 2026, 01:30 UTC
 
-Some downloads and two OCR workers were still running; their logs are in `logs/`. Every script is resumable.
+Two resumable jobs were still running: the Wikimedia Commons sets (`logs/commons.log`, 35 of 125 sets done) and the
+two Apple Vision OCR workers (`logs/ocr-worker-1.log`, `-2.log`; about 18 hours of ACO volumes left). Everything else
+had finished. Every script is resumable.
 
-- Manifest: 14,149 lines; the classified copy is `manifests/harvest_manifest.classified.jsonl`.
-- Books: 1,810 files, 65 GB (Internet Archive and NYU's Arabic Collections Online); `index/books.sqlite` indexes the
-  Internet Archive books page by page; `ocr/` holds the Apple Vision OCR as it is made.
-- Images: about 12,400 files in `images/commons/` (30 GB); 625 Met and 52 Cleveland objects with images; 645 more
-  images in `museums/`; 270 maps; 221 elevation tiles.
+- Manifest: 24,845 lines; the classified copy `manifests/harvest_manifest.classified.jsonl` gives every line a licence
+  class (pd 8,321, cc-by-sa 6,141, cc0 4,119, odbl 1,745, pdm 1,237, cc-by 1,235, us-gov 757, withdrawn 701,
+  read-only 406, nkcr 194).
+- Books: 3,079 files, 114 GB: 434 Internet Archive items and all 567 ACO volumes. `index/books.sqlite`: 444 books, 478
+  volumes, 190,834 pages, 64 of them Apple Vision OCR (the Arabic-text editions re-OCR'd, the Arabic chronicles).
+- Images: 25,505 files, 48 GB (Commons, DVIDS, ESA, NASA, NGA, Berlin coins); 625 Met and 52 Cleveland objects; 3,857
+  files in `museums/` (Rijksmuseum, ANS coins, Mia, Princeton, Wellcome and others); 379 map files; 221 elevation tiles.
+- Datasets: 755 files, 9.4 GB (elevation, land cover, climate, inscriptions, Roman roads, languages, research data);
+  20 articles; Sefaria texts.
 - Wikidata: 176,504 items in `index/wikidata/compact.jsonl.gz`; must-not-miss lists in `index/must-not-miss/`.
 - Gazetteer: 118,916 places in `index/gazetteer/`.
-- Catalogue: 289 web sources in `catalogue/web-sources.jsonl`.
+- Catalogue: 289 web sources in `catalogue/web-sources.jsonl`; harvest reports in `sources-raw/*-report.md`.
 - Graph database: AuraDB Free instance `morocco-islam-museum` (id `e2acaa1c`), empty.
-- Secrets of `amado2k5/morocco-museum`: check with `gh secret list -R amado2k5/morocco-museum`.
+- Secrets of `amado2k5/morocco-museum`: all nine set and checked on 25 December (`neo4j-check`, `cloudflare-check`).
