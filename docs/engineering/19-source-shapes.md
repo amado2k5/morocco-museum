@@ -13,8 +13,9 @@ section 4a; the fields named here are the fields of the source.
    licence class may be copied (or it is read and cited only), and the host that gave it is not closed and not
    refused by its robots.txt (decisions D63, D69). The manifest reader skips the lines of a closed host; the
    check `closed` fails on a record that names one.
-2. **A host whose robots.txt could not be read is closed until it is read.** Work order 09 reads it again. Until
-   then nothing from it is published: the launch check has a point for it.
+2. **A host whose robots.txt could not be read is closed until it is read.** The ground-work session reads it
+   again (a request in `/Volumes/LaCie/country-museums/harvest-requests/morocco.md`). Until then nothing from it
+   is published: the launch check has a point for it.
 3. **The tie to Morocco** (`schema/ties.json`, check `ties`). A record from a source that was found by a search
    for a word is kept only when one of these holds, in this order, and the record's `tie` says which:
    a. *made or found in*: a place field of the source names Morocco, Western Sahara, or a place, land or state
@@ -106,10 +107,57 @@ Each line goes to `schema/gaps.json` with its reason, and to the method page as 
 | GeoNames (11); the gazetteer made from it (6) | The host of the files is closed to all robots. Villages come from the census and from Wikidata |
 | The OpenStreetMap extract (12) | The host closes the file to robots. The units of OpenStreetMap were asked from the Overpass API (D64) |
 | The American Numismatic Society (24), the Smithsonian (29), the Wellcome Collection (31), the Penn Museum (28), the Rijksmuseum (23) | Closed hosts, or the host of the pictures is closed (D63). A record without its picture adds little; the holder is named on the method page as not used |
-| NASA pictures (36), Natural Earth (10) | The robots.txt of the host could not be read. Work order 09 reads it again; Natural Earth is in the public domain and is taken again by an allowed road, or the locator is drawn from the height model alone |
-| geoBoundaries (13), the list of divisions from GitHub (45), the language data (41), al-Thurayya (9) | Taken through an address of github.com that its robots.txt closes. Work order 09 takes al-Thurayya again by an allowed road for the medieval routes; the other three are not needed (the census is the spine) |
+| NASA pictures (36), Natural Earth (10) | The robots.txt of the host could not be read. A request asks the ground-work session to read it again and to take Natural Earth by an allowed road. Until its answer is in the manifest the locator is drawn from the height model alone |
+| geoBoundaries (13), the list of divisions from GitHub (45), the language data (41), al-Thurayya (9) | Taken through an address of github.com that its robots.txt closes. A request asks the ground-work session to take al-Thurayya again by an allowed road for the medieval routes; until then the routes come from Itiner-e alone. The other three are not needed (the census is the spine) |
 | The layers of the Ancient World Mapping Center (8) | The manifest and the list of the ground work name two different licences; the roads come from Itiner-e |
 | Photographs of DVIDS (34) | Pictures of military exercises; no place in the museum's subjects |
 | Weather of NOAA (48), the travels of the State Department (55), football results (58), the volumes of FRUS (54) | No page type of version 1 shows them. FRUS may be put on the documents shelf later for the years 1942 to 1956 |
-| The catalogue of web sources and the raw answers (61, 62) | Leads, not sources (`docs/work-orders/harvest-leads.md` sorts all 289). Most open ones stand behind a bot check or a refusal. Work order 09 names the few that are fetched by an allowed road; the official documents among them are on the list of files that the founder is asked to save in a browser |
-| Research data of Zenodo, Mendeley and Hugging Face (42 to 44) | Decided item by item in work order 09, from the list of the items |
+| The catalogue of web sources and the raw answers (61, 62) | Leads, not sources (`docs/work-orders/harvest-leads.md` sorts all 289). Most open ones stand behind a bot check or a refusal. The museum fetches none of them: the few that it needs are requests to the ground-work session (the file of requests names them, the official documents on Western Sahara among them) |
+| Research data of Zenodo, Mendeley and Hugging Face (42 to 44) | On the drive. Decided item by item in work order 09, from the list of the items (`docs/work-orders/harvest-leads.md`, part 3); nothing is fetched |
+
+## 4. Who harvests, and how the museum imports (26 December 2026)
+
+The founder's rule (`/Volumes/LaCie/country-museums/HARVEST-STATUS.md`, which binds phase A and phase B): the
+ground-work session finds, downloads and reads (OCR) every source, and keeps `manifests/`, `catalogue/`,
+`sources-raw/`, `index/` and its scripts. The museum's build session owns the ingest: records, links, media
+sizes, graph and search; and the prose and the site.
+
+1. **The museum downloads nothing and reads no book by OCR.** Before a work order names a source it is looked
+   for in the manifests, in `catalogue/web-sources.jsonl` and in `scripts/countries/`, and
+   `zsh /Volumes/LaCie/country-museums/harvest-status.sh morocco` shows what runs. A missing source is one line in
+   `/Volumes/LaCie/country-museums/harvest-requests/morocco.md` (what, why, address); the work goes on without
+   it. A single page that is opened only to cite a fact needs no request; its robots.txt is still read first
+   (`tools/cite/fetch-cited.py`).
+2. **No job, queue or script of the ground work is stopped, started again or edited.** The repository's folder
+   `scripts/` holds copies that the museum does not run, except `scripts/common.py`, whose guard the museum's own
+   three tools use (`tools/cite/fetch-cited.py`, `tools/fonts/fetch-text.py`, `tools/ingest/osm_admin_fetch.py`).
+3. **Every import is by manifest and can be repeated (decision D75).**
+   - *One reader.* `liveLines(prefixes)` of `tools/ingest/lib/manifest.ts` (and the same function in Python for
+     the tools written in Python) reads every file `manifests/harvest_manifest*.jsonl` of `MUSEUM_RAW` in the
+     order of their names. For one `local_path` the last line stands. A line is **live** when it has a `sha256`
+     and a size above 0, is not withdrawn (`"withdrawn": true` or `"license_class": "withdrawn"`), and its host
+     is not closed. No tool reads a manifest in another way, and no tool takes a file of the drive that has no
+     live line: a file without a finished line may still be arriving.
+   - *The list of what was imported.* Each ingest tool writes `data/_imports/<tool>.jsonl` when it ends: one
+     line for each manifest line that it took, `{"p": local_path, "h": the first 16 signs of sha256, "t":
+     timestamp_utc}`, sorted by `p`. The list is in git. It holds no original.
+   - *The plan.* `npm run import:plan` compares the live lines with the lists and prints, for each tool, how
+     many lines are new, changed (another `h`), withdrawn or gone since the last import, and unchanged, and
+     which tools must run. `npm run import:new` runs those tools in the fixed order of the ingest
+     (`05-ingest.md`) and then every tool after them in that order.
+   - *A withdrawn line.* The tools build their records from the live lines only, so a record whose only origin
+     was withdrawn is no longer written. Its address then goes to the list of addresses that are gone
+     (`schema/gone.json`, answered with 410 and a plain page), never to a redirect; a record that keeps another
+     origin loses only the facts, names and pictures of the withdrawn line. The check `imports` (it needs no
+     drive) fails when a record names a `local_path` that is in no list of `data/_imports/`, and when a list
+     holds a path that the repository's own list of withdrawn sources (`schema/closed-sites.json` and the
+     sources named in D63) excludes.
+   - *When.* At the start of phase B (work order 00), after each answer to a request, and once more when
+     `HARVEST-STATUS.md` gives Morocco the state FINAL. The launch check has a point: the state is FINAL and
+     `npm run import:plan` on the Mac reports nothing new.
+4. **What this session had fetched itself before the rule,** and where the one copy is: 14 official documents
+   of the United Nations and of the Court (`documents/official/`, 106 page texts; the ground work holds none of
+   them; a request asks it to take their 120 manifest lines over), and one answer of the Overpass API with the
+   administrative units of OpenStreetMap (`/Volumes/morocco-build/work/osm/overpass-admin.json`, in the build
+   image, not on the drive; the ground work holds the Geofabrik extract, which the museum does not use). The
+   museum has read no book by OCR; the page texts of the 14 documents come from the text layer of their files.
