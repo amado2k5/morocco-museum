@@ -100,7 +100,7 @@ export const NON_MATCHES: NonMatch[] = [
 
 /**
  * Titles of scholarly books that a person read. Unlike a non-match, a row is no pattern: only the exact string is free, letter by letter, as the
- * lists of the library give it (author, title, year and note), and only where it is the whole of a line or of a value.
+ * lists of the library give it (author, title, year and note), and only where the line holds nothing more (`holdsOnly`).
  * Another edition, another spelling, a slug or a part of it stays caught. Only the founder decides on a row.
  */
 export const REVIEWED: readonly { exact: string; why: string; read: string; decided: string; day: string }[] = [
@@ -329,10 +329,28 @@ function withoutNonMatches(n: Normal): Normal {
   return out;
 }
 
-/** The whole of a string: a line, or a value between two quotation marks. With one sign before or after it, it is another string. */
-const alone = (exact: string): RegExp => new RegExp(`(?<=^|["\\n])${exact.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?=$|["\\n])`, 'g');
+const parsedLine = (line: string): unknown => { try { return JSON.parse(line); } catch { return undefined; } };
+/**
+ * Whether a line holds a reviewed title and nothing more: the title itself, or the title as a value of JSON. That is one element of a list, one key
+ * with the title, or a whole object in one line, as the harvest lists have it; the other values of such an object are read like every text.
+ */
+function holdsOnly(line: string, exact: string): boolean {
+  if (line === exact) return true;
+  const quoted = JSON.stringify(exact);
+  if (line.split(quoted).length !== 2) return false;
+  const bare = line.trim().replace(/,$/, '');
+  const whole = parsedLine(bare);
+  if (whole === exact) return true;
+  const value = whole ?? parsedLine(`{${bare}}`);
+  if (!value || typeof value !== 'object') return false;
+  const values: unknown[] = Object.values(value);
+  return values.includes(exact) && (values.length === 1 || (whole !== undefined && !Array.isArray(whole)));
+}
+/** Whether a text holds a reviewed title at all: then its line is read as it is written, and not only value by value. */
+export const holdsReviewed = (source: string): boolean => REVIEWED.some((r) => source.includes(r.exact));
 /** The reviewed titles become signs of the same length, so every place stays where it is. */
-const withoutReviewed = (source: string): string => REVIEWED.reduce((s, r) => s.replace(alone(r.exact), '\ufffc'.repeat(r.exact.length)), source);
+const withoutReviewed = (source: string): string => REVIEWED.reduce((s, r) => (!s.includes(r.exact) ? s
+  : s.split('\n').map((line) => (holdsOnly(line, r.exact) ? line.replace(r.exact, '\ufffc'.repeat(r.exact.length)) : line)).join('\n')), source);
 
 /** Every reading of a text that may name an entry, without the non-matches. */
 function* suspects(source: string): Generator<Normal> {

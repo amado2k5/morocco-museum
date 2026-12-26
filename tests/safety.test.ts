@@ -390,6 +390,14 @@ test('a reviewed title is free as a whole string, and nothing can be added to it
     assert.equal(at(r.exact), 0);
     assert.equal(at(`one\n${r.exact}\ntwo`), 0);
     assert.equal(at(JSON.stringify({ label: r.exact, year: 2000 })), 0);
+    // Lines as the three lists have them: an element of a list, and a value of a whole line of JSON.
+    const q = JSON.stringify(r.exact);
+    for (const line of [`    ${q},`, `  "label": ${q},`, `{"source_id": "x", "label": ${q}, "lang": "en"}`]) assert.equal(at(`one\n${line}\ntwo`), 0);
+    // Anything more on the line, outside the quotation marks or as another element, and the line is read as a whole.
+    for (const line of [`${q} group`, `the ${q}`, `${q}: group`, `${q}, "group"`, `[${q}, "group"]`, `{${q}: "group"}`, `"label": ${q}, group`, `"label": ${q}, "note": "group"`, `{"label": ${q}} group`, `x = ${q};`, `// ${q}`, `${q}, ${q}`]) {
+      assert.ok(at(line) > 0, `more on the line: ${line.replace(q, '…')}`);
+      for (const file of ['a.md', 'a.jsonl', 'a.json']) assert.ok(blockedIn(file, `one\n${line}\ntwo`).length > 0, `${file}: ${line.replace(q, '…')}`);
+    }
     // The lists that made the row necessary hold the string as a whole.
     for (const list of ['manifests/harvest_manifest.jsonl', 'manifests/harvest_manifest.classified.jsonl', 'scripts/countries/morocco-books.json']) assert.ok(readFileSync(new URL(`../${list}`, import.meta.url), 'utf8').includes(`"${r.exact}"`), list);
     // The title without its author and its note, the short title, and anything glued or added.
