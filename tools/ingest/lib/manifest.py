@@ -173,9 +173,17 @@ def live_line(path, raw=None):
 
 def raw_file(path, raw=None):
     """The full path of a file of the harvest that has a live line, or that schema/imports.json (`noManifest`) names."""
-    if not any(path.startswith(name) if name.endswith("/") else path == name for name, *_ in imports_file()["noManifest"]):
+    if not any(no_line(path, name) for name, *_ in imports_file()["noManifest"]):
         live_line(path, raw)
     return os.path.join(raw_root(raw), path)
+
+
+def no_line(path, name):
+    """True when a name of `noManifest` stands for this path: a folder (a slash at its end), files of one type (`folder/*.json`), or one file."""
+    head, star, tail = name.partition("*")
+    if star:
+        return path.startswith(head) and path.endswith(tail)
+    return path.startswith(name) if name.endswith("/") else path == name
 
 
 def row_of(path, rows):

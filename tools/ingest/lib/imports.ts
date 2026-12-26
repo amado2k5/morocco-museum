@@ -42,9 +42,13 @@ export function rowOf(path: string, rows: Row[] = importsFile().rows): Row | und
   return best;
 }
 
-/** True for a file of the drive that has no manifest line by its nature. A path with a slash at its end stands for its folder. */
+/** True for a file of the drive that has no manifest line by its nature. A path with a slash at its end stands for its folder; `folder/*.json` for the files of that type under a folder. */
 export function noManifestFor(path: string, list: Imports['noManifest'] = importsFile().noManifest): boolean {
-  return list.some(([name]) => (name.endsWith('/') ? path.startsWith(name) : path === name));
+  return list.some(([name]) => {
+    const [head, tail] = name.split('*');
+    if (tail !== undefined) return path.startsWith(head!) && path.endsWith(tail);
+    return name.endsWith('/') ? path.startsWith(name) : path === name;
+  });
 }
 
 export function takenOf(line: Pick<ManifestLine, 'local_path' | 'sha256' | 'timestamp_utc'>): Taken {

@@ -45,7 +45,7 @@ import { MANIFEST_PATH, byCodeUnit, parseManifest } from './manifest.mjs';
 import { MEDIA_INDEX } from './publish-media.mjs';
 import { TILES_LIST } from './publish-tiles.mjs';
 import { REDIRECTS_PATH, pageAddress } from './publish.mjs';
-import { PARTS, loadParts, missingPartFiles, partChecks } from './smoke-parts.mjs';
+import { MEDIA_KINDS, PARTS, loadParts, missingPartFiles, partChecks } from './smoke-parts.mjs';
 
 const ORIGINS = Object.values(ENVIRONMENTS).map((e) => e.origin);
 const isLoopback = (url) => url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
@@ -388,7 +388,7 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
  * Runs the checks until they all pass or the wait is over. Returns { ok, checks, notes, warnings, rounds }: a warning
  * is a state that the founder must know and that does not make the deploy fail (smoke-parts.mjs). `fetch`, `pause` and `now` are replaced in tests.
  */
-export async function smoke({ origin, robots = 'allow', dist = null, sample = 20, changedFile = null, mediaIndex = null, parts = [], tilesList = TILES_LIST, marker = null, waitSeconds = 0, indexNowKey = null, fetch: ask = fetch, pause = sleep, now = Date.now, log = () => {} }) {
+export async function smoke({ origin, robots = 'allow', dist = null, sample = 20, changedFile = null, mediaIndex = null, parts = [], tilesList = TILES_LIST, marker = null, waitSeconds = 0, indexNowKey = null, mediaKinds = MEDIA_KINDS, fetch: ask = fetch, pause = sleep, now = Date.now, log = () => {} }) {
   assertOrigin(origin);
   const build = dist ? parseManifest(await readFile(join(dist, MANIFEST_PATH), 'utf8'), join(dist, MANIFEST_PATH)) : null;
   const changed = changedFile && existsSync(changedFile) ? (await readFile(changedFile, 'utf8')).split('\n').map((line) => line.trim()).filter((line) => line.startsWith('/')) : [];
@@ -402,7 +402,7 @@ export async function smoke({ origin, robots = 'allow', dist = null, sample = 20
     let warnings = [];
     try {
       ({ checks, notes } = await hostChecks({ origin, get, robots, build, dist, sample, changed, media, marker, indexNowKey }));
-      const more = await partChecks({ parts, get, build, ...needed });
+      const more = await partChecks({ parts, get, build, kinds: mediaKinds, ...needed });
       checks = checks.concat(more.checks);
       warnings = more.warnings;
     } catch (error) {
@@ -419,7 +419,7 @@ export async function smoke({ origin, robots = 'allow', dist = null, sample = 20
 const USAGE = 'usage: node tools/deploy/smoke.mjs --origin <origin> [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media] [--parts atlas,media,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]\n   or: node tools/deploy/smoke.mjs --files-only [--parts atlas,media,texts,graph] [--media-index derived/media] [--tiles derived/tiles/tiles.json]';
 
 /** The command line. Returns the exit code. */
-export async function main(argv, { env = process.env, log = console.log, fetch: ask = fetch } = {}) {
+export async function main(argv, { env = process.env, log = console.log, fetch: ask = fetch, mediaKinds = MEDIA_KINDS } = {}) {
   const options = parseArgs(argv, { values: ['origin', 'robots', 'dist', 'sample', 'changed', 'media-index', 'parts', 'tiles', 'marker', 'wait-seconds'], flags: ['files-only'] });
   const parts = options.parts === undefined ? [] : options.parts.split(',');
   const unknown = parts.filter((part) => !PARTS.includes(part));
@@ -440,7 +440,7 @@ export async function main(argv, { env = process.env, log = console.log, fetch: 
   if (!['allow', 'noindex'].includes(robots)) throw Object.assign(new Error('--robots is "allow" or "noindex"'), { usage: true });
   const key = /^[A-Za-z0-9-]{8,128}$/.test(env.INDEXNOW_KEY ?? '') ? env.INDEXNOW_KEY : null;
   const hide = (text) => (key ? text.split(key).join('<key>') : text);
-  const { ok, checks, notes, warnings, rounds } = await smoke({
+  const { ok, checks, notes, warnings, rounds } = await smoke({ mediaKinds,
     origin: assertOrigin(options.origin), robots, dist: options.dist ?? null,
     sample: wholeNumber(options.sample, 'sample', { fallback: 20, min: 1 }),
     changedFile: options.changed ?? null, mediaIndex: options['media-index'] ?? null, parts, tilesList: options.tiles ?? TILES_LIST, marker: options.marker ?? null,

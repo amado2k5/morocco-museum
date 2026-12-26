@@ -115,16 +115,18 @@ test('a tool gets the path of a live file, or of an input that the list names', 
 test('the inputs without a manifest line are these and no others', () => {
   assert.deepEqual(importsFile().noManifest.map(([path]) => path), [
     'index/', 'ocr/', 'scripts/countries/', 'books-public-domain/aco/_selection.jsonl', 'existing-museum/morocco-records.jsonl',
-    '$MUSEUM_WORK/osm/overpass-admin.json', '$MUSEUM_WORK/wd/more.jsonl.gz',
+    '$MUSEUM_WORK/osm/overpass-admin.json', '$MUSEUM_WORK/wd/more.jsonl.gz', 'images/commons/*.json',
   ]);
   // Each tool named there is a tool, and it reads that input.
-  const at: Record<string, string> = { 'library_export.py': 'tools/ingest', 'citelib.py': 'tools/cite', 'im_export.py': 'tools/ingest', 'osm_admin_export.py': 'tools/ingest', 'wikidata-compact.ts': 'tools/ingest' };
+  const at: Record<string, string> = { 'library_export.py': 'tools/ingest', 'citelib.py': 'tools/cite', 'im_export.py': 'tools/ingest', 'osm_admin_export.py': 'tools/ingest', 'wikidata-compact.ts': 'tools/ingest', 'commons-media.ts': 'tools/ingest' };
   for (const [path, tools, why] of importsFile().noManifest) {
     assert.ok(why.length > 20, path);
     for (const t of tools) assert.ok(readFileSync(join(ROOT, at[t]!, t), 'utf8').length > 0, t);
   }
   assert.ok(noManifestFor('ocr/a-book'));
   assert.ok(!noManifestFor('ocr'));
+  assert.ok(noManifestFor('images/commons/a-set/1.json'));
+  assert.ok(!noManifestFor('images/commons/a-set/1.jpg'), 'the picture itself needs its line');
   assert.ok(!noManifestFor('books-public-domain/aco/_selection.jsonl.bak'));
 });
 

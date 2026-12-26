@@ -141,10 +141,12 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   const dated = (key: string, d: NonNullable<R['start']>) =>
     // The year of the Hijra that the source gives stands alone; the computed one is for a date without it.
     row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${/\bAH \d/.test(d.note ?? '') ? '' : hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
+  // The date of an object is one row, in the words of its holder, with the way to its years in the calendar.
+  const saidDate = r.cls === 'object' && r.facts?.some((f) => f.k === 'date');
   if (r.cls === 'person') {
     if (r.start) dated('rec.born', r.start);
     if (r.end) dated('rec.died', r.end);
-  } else if (r.cls !== 'period') {
+  } else if (r.cls !== 'period' && !saidDate) {
     if (r.start && r.end) { dated('rec.from', r.start); dated('rec.until', r.end); }
     else if (r.start) dated('rec.dated', r.start);
     else if (r.end) dated(isBound(r.end) ? 'rec.dated' : 'rec.until', r.end);
@@ -175,7 +177,13 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     // Each value points to its own source: a run of values with one source shares one marker, and a value with another
     // source has another one. The first marker of the row does not speak for the rest.
     const last = (i: number) => i === list.length - 1 || (list[i + 1]!.s ?? 0) !== (list[i]!.s ?? 0);
-    row(sentence(k), h`${values.map((v, i) => h`${i ? '; ' : ''}${v}${last(i) ? mark(list[i]!.s) : ''}`)}`);
+    let ways: Raw | '' = '';
+    if (saidDate && k === 'date') {
+      const one = r.start && r.end && r.start.y === r.end.y;
+      const links = [...new Set([r.start, one ? undefined : r.end].filter((d) => d !== undefined).map((d) => String(calendarLink(store, r, d))))];
+      ways = h`${one ? hijri(r.start!) : ''}${raw(links.join(''))}`;
+    }
+    row(sentence(k), h`${values.map((v, i) => h`${i ? '; ' : ''}${v}${last(i) ? mark(list[i]!.s) : ''}`)}${ways}`);
   }
   // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
   const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
@@ -257,8 +265,8 @@ function regionThroughTime(store: Store, r: R): Raw | '' {
     const name = h`<span class="n">${c.n}</span> ${c.label} <span class="y">${chapterYears(c)}</span>`;
     const held = lands.filter((l) => count(l, c.id) > 0);
     return held.length
-      // One box in the row: the names of two or three lands wrap like a sentence, and do not push the page wide.
-      ? h`<li><span>${name}: ${joinParts(held.map((l) => h`<a href="/at/${slugOf(l.id)}/${slugOf(c.id)}/">${l.label}</a> <span class="count">${num(count(l, c.id))}</span>`), '; ')}</span></li>`
+      // Two boxes in the row, so that the names of the lands break into lines on a narrow screen.
+      ? h`<li><span>${name}:</span> <span>${joinParts(held.map((l) => h`<a href="/at/${slugOf(l.id)}/${slugOf(c.id)}/">${l.label}</a> <span class="count">${num(count(l, c.id))}</span>`), '; ')}</span></li>`
       : h`<li><span class="none">${name}</span> <span class="count">0</span></li>`;
   });
   return h`<section class="along" aria-labelledby="h-through"><h2 id="h-through">${t('rec.through.region')}</h2><p class="tally-note">${t('rec.through.region.note', lands.map((l) => `“${l.label}”`).join(', '))}</p><ol class="tally">${rows}</ol></section>`;
@@ -398,6 +406,13 @@ function imCredit(store: Store, r: R): Raw | '' {
   return h`<p class="credit">${raw(t('rec.desc.by', String(h`<a href="${source.url}">${source.label}</a>`), String(licence)))}</p>`;
 }
 
+/** Whose title stands at the head of an object: the words are the holder's, and the museum says so. */
+function titleLine(store: Store, r: R): Raw | '' {
+  const by = r.cls === 'object' && typeof r.x?.titled === 'string' ? store.byId.get(r.rel?.find((e) => e[0] === 'held_by')?.[1] ?? '') : undefined;
+  if (!by) return '';
+  return h`<p class="rec-no">${t(`rec.title.${r.x!.titled as string}`, by.label.replace(/^The /, 'the '))}</p>`;
+}
+
 export type RecordPage = { html: string; groups: Group[] };
 
 /**
@@ -491,8 +506,9 @@ ${crumbs(trail)}
 <p class="kicker">${kicker}</p>
 <h1>${r.label}</h1>
 ${kept ? h`<p class="rec-no">${kept}</p>` : ''}
+${titleLine(store, r)}
 ${plate}
-${when ? h`<p class="when">${when}</p>` : ''}
+${when && !r.label.toLowerCase().endsWith(when.toLowerCase()) ? h`<p class="when">${when}</p>` : ''}
 ${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
 ${descCredit(store, r, repeated || r.own === 'im')}
 ${tie ? h`<p class="tie"><span class="k">${t('rec.tie', String(store.site.country?.name ?? ''))}</span> ${tie}</p>` : ''}
@@ -502,7 +518,7 @@ ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${
 ${territory}
 ${exhibitSection(store, r)}
 ${lead}
-${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
+${lead ? '' : notShownNotice(r.flags, r.src[0]?.url, typeof r.x?.held_back === 'string' ? r.x.held_back : undefined)}
 <div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
 ${body || positions || care ? h`<div class="rec-story">${care}${body}${positions}</div>` : ''}
 ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}

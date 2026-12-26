@@ -9,7 +9,7 @@ import { ROOT, type Check } from './lib.ts';
 
 /** The records of today, by their id and by their Wikidata id. */
 export function recordKeys(): RecordKeys {
-  const keys: RecordKeys = { ids: new Set(), byWikidata: new Map(), joined: new Map() };
+  const keys: RecordKeys = { ids: new Set(), byWikidata: new Map(), joined: new Map(), byNumber: new Map() };
   const data = join(ROOT, 'data');
   for (const cls of classFolders(data)) {
     if (cls === 'media' || cls === 'source') continue;
@@ -19,6 +19,8 @@ export function recordKeys(): RecordKeys {
         const id = /^\{"id":"([^"]+)"/.exec(line)?.[1];
         if (!id) continue;
         keys.ids.add(id);
+        // An object stands in the list by the number of its holder when it has no Wikidata id.
+        if (cls === 'object') for (const [k, v] of Object.entries((JSON.parse(line) as { ext?: Record<string, string> }).ext ?? {})) if (k !== 'wikidata') keys.byNumber!.set(`${k}:${v}`, id);
         // Few lines are read as a whole: only those that hold a Wikidata id of their own.
         const q = line.includes('"wikidata":"Q') ? (JSON.parse(line) as { ext?: { wikidata?: string } }).ext?.wikidata : undefined;
         if (q && !keys.byWikidata.has(q)) keys.byWikidata.set(q, id);

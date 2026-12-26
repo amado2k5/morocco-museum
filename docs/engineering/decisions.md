@@ -663,8 +663,42 @@ Egypt's pull requests 42 and 43 as a whole. Both were read beside the code of th
 Set aside: a check that compares only the stacking order of the two parts, because it cannot see another cause, such
 as a parent that cuts the ring off. To reverse it: take out the rule and `lookAtRings` in `tools/check/browser.ts`.
 
+**D71 · Objects come from open holders, one tool for each; a tie to Morocco decides; a picture is reviewed before any card.**
+(The numbers D72 to D75 are left free on this branch.) The museum had no object and no picture since D63. They come
+back with the first holder whose road is open, the Metropolitan Museum of Art. The rules hold for every holder:
+
+1. One tool for each holder (`tools/ingest/objects/<holder>.ts`), over one library (`lib.ts`). `SOURCES` in `run.ts`
+   names the holders. A holder is a row of `schema/holders.json`, with its licence statement as the manifest gives it.
+2. An object enters by a tie to Morocco and by nothing else. Five rules, in this order: a field of the place of the
+   object (`a`); its state or dynasty (`b`); its maker (`c`); the title of a picture (`d`); the culture, when the holder
+   names no place and writes "Moroccan" and no more (`e`). Tie `e` says whose word it is ("The Metropolitan Museum of Art
+   gives its culture as Moroccan") and makes no edge to a place. The words are data (`schema/ties.json`, `objects`).
+   An object with no tie is counted and left out. The page prints the tie. A search word of the harvest is no tie.
+3. A tie line is the statement of the holder in the words of the holder, with its doubt; the museum adds no certainty.
+   "Possibly", "probably", "attributed" and "or" stay in the line, and the doubt is on the edge. "From" is no findspot: the
+   line is "The Met gives its place as from …" and the edge is `related_to`. Alternatives stand in full and make no edge.
+   Where the culture speaks against the country, the line gives both, and nothing is "made in" the country. An object whose
+   only tie is a doubted culture leaves, with a row in `schema/gaps.json`. The years of the holder decide the date; its
+   words are printed. A printer or a publisher is no maker.
+4. A picture needs its line in the harvest manifest: the licence, the hash and the day. Without the line, no record.
+5. A person looks at every picture, and one line for each says what it shows (`schema/media-review/<holder>.json`).
+   The line says `ok`, `veil` (human remains: behind the notice) or `hide` (no record of the picture). It is the
+   alternative text. A picture without a line gets no record and enters no pack, and no
+   preview card is made without a line `ok`; the check `reviewed` is the second guard.
+6. Arabic writing on an object that nobody of the museum has read is `hide`, because it may be the text of the Qur'an.
+   A page of ornament at the front of a Qur'an shows no text and is `ok`; the alternative text describes the ornament and
+   types no word of the text. A demeaning caricature, a staged "type" photograph of a person, a
+   printed card of a series of "types", nations or "natives in costume", or a picture whose caption
+   in the source uses a slur is `hide` until an account frames it. `picture-review.md` lists each hidden picture.
+7. The museum holds pictures only: `MEDIA_KINDS` is empty. The set that brings a film, a sound or a 3D model names it.
+8. A monument that the rules do not reach can be taken by name (`schema/listed-monuments.json`), with its source. The
+   first is Jebel Irhoud, whose picture proves the notice for human remains.
+
+Set aside: every object that the holder's search gives for "Morocco" or "Fez" (most of the 625: fezzes, shoes of
+morocco leather, objects of other countries); a review by samples; cards for all pictures, looked at later.
+
 **D75 · Every import is by manifest, and can be repeated.**
-(It stands after D76 because it was written later; the numbers D71, D72 and D74 are left free on this branch.) The
+(It stands after D76 because it was written later; the numbers D72 and D74 are left free on this branch.) The
 ground work finds, downloads and reads every source. The museum builds the records. Between the two stands one thing:
 the line that the ground work writes for each file that it has finished. So:
 

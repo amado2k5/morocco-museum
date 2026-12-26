@@ -123,6 +123,13 @@ function parseOne(t: string): Parsed | undefined {
     if (b <= e) return { b, e, p: 'year' };
     return undefined;
   }
+  // "1850s-80s", "1850s to 1880s": from the first ten years to the last.
+  m = /\b(\d{2})(\d)0'?s ?(?:-|to) ?(\d{2})?(\d)0'?s\b(?! ?bce)/.exec(t);
+  if (m) {
+    const b = Number(m[1]! + m[2]!) * 10;
+    const e = Number((m[3] ?? m[1]!) + m[4]!) * 10 + 9;
+    return b <= e ? { b, e, p: 'decade' } : undefined;
+  }
   // "1890's", "1860s": the ten years.
   m = /\b(\d{3})0'?s\b(?! ?bce)/.exec(t);
   if (m) return { b: Number(m[1]) * 10, e: Number(m[1]) * 10 + 9, p: 'decade' };
@@ -181,6 +188,7 @@ function wordPrecision(text: string | undefined): Precision {
   const t = (text ?? '').toLowerCase();
   if (/millenni/.test(t)) return 'millennium';
   if (/centur|\d00s\b/.test(t)) return 'century';
+  if (/\d\d[1-9]0'?s\b/.test(t)) return 'decade';
   // A date that the museum marks as approximate or doubts: "ca.", "c 100", "(?)", "or later".
   return /\b(?:ca?\.|circa|about|around|probably|possibly|perhaps)|\bc ?(?=\d)|\?|\b(?:or|and) (?:later|earlier)\b|\b(?:after|before|post|onwards?)\b/.test(t) ? 'circa' : 'year';
 }
@@ -232,7 +240,11 @@ export function readSpan(text: string | undefined, begin?: unknown, end?: unknow
       if (against) refused = 'numbers-against-text';
       else {
         const p = wordPrecision(text);
-        span = { start: { y: b0, p }, end: { y: e0, p } };
+        // Some sources count the 19th century from 1800 to 1899. Whole centuries stay what the text calls them. Numbers
+        // that say more than the text's centuries ("early 19th century", 1800 to 1825) stand, as approximate years.
+        const same = t?.b !== undefined && t.e !== undefined && t.p === 'century' && t.b > 0 && (b0 === t.b || b0 === t.b - 1) && (e0 === t.e || e0 === t.e - 1);
+        const q = p === 'century' && b0 > 0 && t?.p === 'century' ? 'circa' : p;
+        span = same ? dated(t!) : { start: { y: b0, p: q }, end: { y: e0, p: q } };
       }
     }
   }
