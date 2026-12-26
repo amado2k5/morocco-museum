@@ -169,8 +169,8 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
     'Check that the land under the atlas is in the bucket',
     'Bundle both Workers without a deploy',
     'Publish the changed files to R2 (or print the plan)',
-    'Deploy the graph Worker',
     "Set the graph Worker's secrets (the Neo4j connection)",
+    'Deploy the graph Worker',
     "Set the site Worker's secret (the IndexNow key)",
     'Deploy the site Worker',
     'Smoke test the live site',
@@ -272,6 +272,15 @@ test('both Workers are bundled before anything is published, without a secret, f
   }
 });
 
+test('each Worker has its secrets before its new version is live', () => {
+  for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
+    const steps = stepsOf(WORKFLOWS[file]);
+    const secrets = steps.flatMap((s, i) => [...s.run.matchAll(/wrangler secret bulk --config (\S+)/g)].map((m) => [m[1], i]));
+    assert.ok(secrets.some(([config]) => config.includes('/graph/')), file);
+    for (const [config, i] of secrets) assert.ok(i < steps.findIndex((s) => s.run.trim() === `npx wrangler deploy --config ${config}`), `${file}: ${config} is deployed before its secrets are set`);
+  }
+});
+
 test('a plan-only run stops after the plan: nothing after the publisher runs', () => {
   for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
     const steps = stepsOf(WORKFLOWS[file]);
@@ -315,8 +324,8 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
     'Check that the land under the atlas is in the bucket',
     'Bundle both Workers without a deploy',
     'Publish the changed files to R2 (or print the plan)',
-    'Deploy the graph Worker',
     "Set the graph Worker's secrets (the Neo4j connection)",
+    'Deploy the graph Worker',
     'Deploy the site Worker',
     'Smoke test the live site',
     'Write the deploy record to the run summary',

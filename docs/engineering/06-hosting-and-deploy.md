@@ -519,7 +519,7 @@ missing file, so a green plan does not prove that a real run will pass: read its
 6. the publisher. **A plan-only run ends here**: every later step has `if: ${{ !inputs.plan_only }}`, and no step up
    to this one holds the API token. In a plan-only run, steps 2, 4 and 5 report what they find and the run goes on
    to the plan (`continue-on-error`);
-7. deploy the graph Worker; set its 4 `NEO4J_` secrets (the step fails when 1 is empty);
+7. set the 4 `NEO4J_` secrets of the graph Worker (the step fails when 1 is empty); then deploy it;
 8. set the site Worker's secret `INDEXNOW_KEY` (a warning, and no key, when the repository secret is not set);
 9. deploy the site Worker;
 10. the smoke test with all 4 parts, for up to 600 seconds;
