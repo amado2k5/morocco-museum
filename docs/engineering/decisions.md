@@ -449,8 +449,9 @@ nothing; a second witness must agree. OpenStreetMap is under ODbL 1.0: a record 
 names it, and the open data page (Set 13) must say which parts of the records are under that licence.
 After the fresh review (26 December 2026): of several points of an entity the one nearest to the seat is taken, and a
 point that lies nearer to the seat of another commune is not kept. The seat is now the position of 59 communes instead of
-the 65 above: 40 with a point more than 10 km away, 19 with a point at another commune's seat. A region, a province or
-a prefecture takes its seat when its point lies more than 30 km from every one of its communes (two regions).
+the 65 above: 40 with a point more than 10 km away, 19 with a point at another commune's seat. A region, a province and
+a prefecture stand at their seat whenever a seat is known (86 of 87); the point of the entity is used only for Al Haouz,
+which has no known seat. The point of Aousserd Province lay 347 km from Aousserd, beside La Güera.
 
 **D58 · City, town and commune are the museum's words, and the census decides them.**
 A city is an urban commune with 50,000 people or more in the census of 2024, or a commune divided into
@@ -461,7 +462,8 @@ a commune.
 After the fresh review (26 December 2026): "urban" was read from the code "in no cercle", and 21 rural communes were
 called cities and towns. The list of the douars decides it now, and the urban population that the list states for each
 province proves it, for all 75. The counts are 81 cities, 139 towns and 1,283 other communes (before: 94, 147 and
-1,262). A place that is no unit of the census is called neither a city nor a town.
+1,262). A place that is no unit of the census is called neither a city nor a town; the class
+place has the kind "archaeological site" for one that its source types so.
 
 **D59 · A Latin form stands beside an Arabic name only when it reads that name.**
 The census gives each unit a French and an Arabic name. For 1,626 of 1,631 units the French name is the Arabic

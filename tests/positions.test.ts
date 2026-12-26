@@ -98,22 +98,24 @@ test('a commune lies near its seat, and not nearer to the seat of another commun
   assert.match(unitMessages(commune('oulad-khallouf', [34.7, -1.9], [32.0, -7.4]))[0]!, /more than 10 km is another place/);
 });
 
-test('a wide unit lies near one of its communes, or on its seat', () => {
-  const c = commune('c', [23.7, -15.9], [23.7, -15.9]);
-  known['12'] = { seat: [22.55, -14.33] };
-  const wide = (geo: [number, number]) => at('p', 'province', geo, { ext: { hcp: '12' }, x: { prov: 'Q1' } });
-  assert.deepEqual(unitMessages(c, wide([23.6, -15.8])), []);
-  assert.match(unitMessages(c, wide([20.8331, -17.1]))[0]!, /place\/p: the point of the province lies \d+ km from the nearest of its communes/);
-  assert.deepEqual(unitMessages(c, wide([22.55, -14.33])), []);
+test('a wide unit stands at its seat; without a known seat, near one of its communes', () => {
+  // Aousserd Province: its entity has the point of its far corner, beside La Güera, which is one of its communes.
+  const c = commune('la-guera', [20.83333, -17.09167], [20.83333, -17.09167]);
+  const wide = (code: string, geo: [number, number]) => at('p', 'province', geo, { ext: { hcp: code }, x: { prov: 'Q1' } });
+  known['12'] = { seat: [22.567, -14.312906] };
+  assert.match(unitMessages(c, wide('12', [20.83306, -17.1]))[0]!, /place\/p: the province stands \d+\.\d km from its seat/);
+  assert.deepEqual(unitMessages(c, wide('12', [22.567, -14.312906])), []);
+  assert.deepEqual(unitMessages(c, wide('no-seat', [20.83306, -17.1])), []);
+  assert.match(unitMessages(c, wide('no-seat', [23.7, -15.9]))[0]!, /\d+ km from the nearest of its communes/);
 });
 
 test('a place that is no unit is no second record of a unit', () => {
   const unit = commune('ouaouizeght', [32.1597, -6.3498], [32.1597, -6.3498], undefined, { label: 'Ouaouizeght', names: [{ t: 'واويزغت', lang: 'ar', s: 0 }] });
   const low = (label: string, ar: string, kind = 'settlement') => at('low', kind, [32.15861, -6.355], { label, names: [{ t: ar, lang: 'ar', s: 0 }], x: { prov: 'Q1' } });
-  assert.match(unitMessages(unit, low('Ouaouizert', 'واويزغت'))[0]!, /lies 0\.5 km from place\/ouaouizeght and has its name: one place has two records/);
+  assert.match(unitMessages(unit, low('Ouaouizert', 'واويزغت')).join('\n'), /lies 0\.5 km from place\/ouaouizeght and has its name: one place has two records/);
   assert.deepEqual(unitMessages(unit, low('Bou Assel', 'بوعسل')), []);
   // An ancient city beside the commune of its name is another thing (Volubilis in Oualili).
-  assert.deepEqual(unitMessages(unit, low('Ouaouizert', 'واويزغت', 'ancient-city')), []);
+  assert.deepEqual(unitMessages(unit, low('Ouaouizert', 'واويزغة', 'ancient-city')), []);
 });
 
 test('a place that is no unit lies near a commune of the province that it names', () => {
@@ -127,4 +129,21 @@ test('a place that is no unit lies near a commune of the province that it names'
 test('a commune whose seat the list of points does not hold is a problem', () => {
   const lost = { ...commune('c', [33, -7], [33, -7]), ext: { hcp: 'no-such-code' } };
   assert.match(unitMessages(lost)[0]!, /has no seat for the commune/);
+});
+
+test('a place with the words of a unit of its province is no second record, also without a position', () => {
+  const units = [commune('hay-hassani', [33.57, -7.68], [33.57, -7.68], undefined, { label: 'Hay Hassani' }), commune('sahel', [33.3, -7.8], [33.3, -7.8], undefined, { label: "Sahel Oulad H'Riz" })];
+  const low = (label: string, prov = 'Q1') => ({ ...at('low', 'quarter', [0, 0], { label, x: { prov } }), geo: undefined });
+  assert.match(unitMessages(...units, low('Hay El Hassani'))[0]!, /has the words of place\/hay-hassani, a unit of the same province/);
+  assert.match(unitMessages(...units, low('Oulad Hriz Sahel'))[0]!, /has the words of place\/sahel/);
+  assert.deepEqual(unitMessages(...units, low('Hay El Hassani', 'Q2')), []);
+});
+
+test('a place lies near the commune that is said to hold it, and does not show the Arabic name of another unit', () => {
+  const city = commune('errachidia', [31.93, -4.43], [31.93, -4.43], undefined, { label: 'Errachidia', names: [{ t: 'الرشيدية', lang: 'ar', s: 0 }] });
+  const near = commune('rissani', [31.28, -4.27], [31.28, -4.27], undefined, { label: 'Rissani' });
+  const low = (up: string, ar: string) => at('sijilmasa', 'archaeological-site', [31.28, -4.28], { label: 'Sijilmasa', names: [{ t: ar, lang: 'ar', s: 0 }], x: { prov: 'Q1' }, rel: [['located_in', up, {}]] });
+  assert.match(unitMessages(city, near, low('place/errachidia', 'سجلماسة'))[0]!, /lies 7\d km from place\/errachidia, which is said to hold it/);
+  assert.deepEqual(unitMessages(city, near, low('place/p', 'سجلماسة')), []);
+  assert.match(unitMessages(city, near, low('place/p', 'الرشيدية'))[0]!, /is the name of place\/errachidia, a unit with another label/);
 });

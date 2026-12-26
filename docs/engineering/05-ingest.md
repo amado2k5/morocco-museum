@@ -259,10 +259,11 @@ a code, and nowhere else). The code does three things:
    records are tied. When several communes name one seat, the urban one is its commune; when two are urban, the
    one that has the name of the seat.
 
-A region, a province and a prefecture keep the point of their entity: they are wide, and the point may be anywhere
-in them. But a point more than 30 km from every one of their communes is the point of something else, and the seat is
-taken (`widePoint`): two regions, Laâyoune-Sakia El Hamra and Dakhla-Oued Ed-Dahab. The point of Aousserd Province
-passes this rule and is still poor: it lies beside La Güera, one of its communes, 347 km from Aousserd.
+A region, a province and a prefecture stand at their seat (`widePoint`), with OpenStreetMap as the source. They are wide,
+and the point of the entity may be anywhere in them: that of Aousserd Province lay at its far corner beside La Güera,
+347 km from Aousserd. 86 of the 87 have a known seat. Al Haouz has none and keeps the point of its entity, which must lie
+within 30 km of one of its communes. The precision `geop` stays `approx`: the list has no word for a seat, and `centroid`
+is shown to the reader as "the centre of the unit", which a seat is not.
 
 The seats and the points that the choice was made from are in `schema/unit-points.json`, which the tool writes. The
 check `positions` makes the choice again from that file, without the work folder. The seats stand beside the records
@@ -313,16 +314,25 @@ Morocco's administrative division of 2015, in the cercle of Y, X Province." The 
 shared cards, where no standing note stands beside it (D43).
 
 **Below the commune.** The tool still writes the places that only the stored Wikidata describes and whose parents
-reach a province (97: old cities, quarters, settlements), now for every land. Four rules hold for them:
+reach a province (95: old cities, quarters, settlements), now for every land. Seven rules hold for them:
 
 - *It is no city and no town.* These are words of the census. The kind comes from the other types of the entity
-  (`lowerKind`): settlement, quarter, ancient city.
+  (`lowerKind`): settlement, quarter, ancient city; an entity with the type "archaeological site" that is no ancient city
+  is an archaeological site (Sijilmasa, Mazagan).
 - *It is no second record of a unit.* Within 1 km of a unit, with every one of its names in agreement with a name of
   the unit, it is the unit, and its names join the names of the unit (`sameUnit`): Edchera, Foum el Oued, Maârif,
   Ouaouizert. An ancient city keeps its own record: Volubilis lies in the commune Oualili and has its Arabic name.
+- *It has not the words of a unit.* A label with the same words as the label of one unit of its province is the unit,
+  wherever its point lies. Case, accents, apostrophes and order do not count, nor do "el", "al" and "l" (`sameWords`):
+  Hay El Hassani is Hay Hassani, Oulad Hriz Sahel is Sahel Oulad H'Riz.
 - *It lies near its province.* Farther than 25 km from every commune of the province that it names, its point or its
   province is wrong, and nobody knows which. It has no position, its line names no province, and the tool lists it:
-  Hay El Hassani, Oulad Hriz Sahel, Angarf.
+  Angarf. This also covers a place whose nearest commune is in another province while none of its own lies within 25 km.
+  Karia is not caught: Sidi Bennour is 2.4 km away, but three communes of El Jadida lie within 25 km (19.4, 22.4, 24.1).
+- *Its holder is near.* When the commune that the source states lies more than 25 km away, the province of that commune
+  holds the place (Sijilmasa, 74 km from Errachidia; Douar Aghroud, 28 km from Agadir).
+- *Its Arabic name is its own.* A name that is also the Arabic name of a unit with another label is not shown on the place
+  (Volubilis, Taznakht, Amtoudi).
 - *Its line* names the unit it lies in, and in Western Sahara also the owner of the division.
 
 **Read after the run.** Samples of every kind, and the special cases: Casablanca, Fez, La Güera, Mijik, the Médina

@@ -163,7 +163,7 @@ export type Point = [number, number];
 export const SAME_PLACE_KM = 1;
 /** A place that is no unit lies this near to a commune of the province that it names, or its point or its province is wrong. */
 export const PROVINCE_NEAR_KM = 25;
-/** The point of a region, a province or a prefecture lies this near to one of its communes, or it is the point of something else. */
+/** The point of a region, a province or a prefecture that has no known seat lies this near to one of its communes, or it is the point of something else. */
 export const WIDE_NEAR_KM = 30;
 /** How far the nearest of the points lies. Infinity when there is none. */
 export const nearestKm = (at: Point, points: Iterable<Point>): number => Math.min(Infinity, ...[...points].map((p) => km(at, p)));
@@ -183,11 +183,13 @@ export function communePoint(points: Point[], seat: Point | undefined, others: I
   if (nearestKm(own, others) < far) return { at: 'seat', geo: seat, why: 'another seat' };
   return { at: 'entity', geo: own };
 }
-/** The point of a region, a province or a prefecture: the point of its entity, or its seat when that point lies far from every one of its communes. */
-export function widePoint(points: Point[], seat: Point | undefined, communes: Point[]): { at: 'entity' | 'seat'; geo: Point; why?: 'no point' | 'far' } | undefined {
-  const own = pointOf(points, seat);
-  if (own && (nearestKm(own, communes) <= WIDE_NEAR_KM || !seat)) return { at: 'entity', geo: own };
-  return seat && { at: 'seat', geo: seat, why: own ? 'far' : 'no point' };
+/**
+ * The point of a region, a province or a prefecture: its seat. The point of its entity may lie anywhere in it (that of
+ * Aousserd Province lies at its far corner, 347 km from Aousserd), so it is taken only when no seat is known.
+ */
+export function widePoint(points: Point[], seat: Point | undefined): { at: 'entity' | 'seat'; geo: Point; why?: 'wide' } | undefined {
+  if (seat) return { at: 'seat', geo: seat, why: 'wide' };
+  return points[0] && { at: 'entity', geo: points[0] };
 }
 
 /** A unit as a place below it is compared with it. */
@@ -200,6 +202,27 @@ export type NamedPoint = { id: string; names: string[]; geo: Point };
 export const sameUnit = (names: string[], at: Point, units: NamedPoint[]): NamedPoint | undefined =>
   units.filter((u) => km(at, u.geo) <= SAME_PLACE_KM && names.length > 0 && names.every((n) => u.names.some((x) => sameName(n, x)))).sort((a, b) => km(at, a.geo) - km(at, b.geo))[0];
 /**
+ * The words of a label, in one order and each once: without case, accents and apostrophes, and without the Arabic article
+ * ("el", "al", "l"). "Oulad Hriz Sahel" and "Sahel Oulad H'Riz" have the same words. Empty when nothing is left.
+ */
+export const wordsOf = (label: string): string => [...new Set(label.normalize('NFD').replace(/[\u0300-\u036f'’‘ʼʿʾ`]/g, '').toLowerCase().split(/[^\p{L}\p{N}]+/u))]
+  .filter((w) => w && !['el', 'al', 'l'].includes(w)).sort().join(' ');
+/** The units with the words of a label. `units` are those of the province of the place. */
+export const sameWords = <T extends { labels: string[] }>(label: string, units: T[]): T[] => {
+  const words = wordsOf(label);
+  return words ? units.filter((u) => u.labels.some((l) => wordsOf(l) === words)) : [];
+};
+/** A commune that is stated as the holder of a place lies this near to it, or the place is held by the province of the commune. */
+export const HOLDER_NEAR_KM = 25;
+/**
+ * The unit whose Arabic name a place that is no unit carries under another label. The name is the name of the unit, and is
+ * not shown on the place.
+ */
+export const arabicOfAnother = <T extends { label: string; ar: string }>(ar: string, label: string, units: T[]): T | undefined => {
+  const same = units.filter((u) => u.ar.normalize('NFC') === ar.normalize('NFC'));
+  return same.some((u) => wordsOf(u.label) === wordsOf(label)) ? undefined : same[0];
+};
+/**
  * An ancient city beside or below a commune of its name is another thing than the commune: Volubilis lies in the
  * commune Oualili, whose Arabic name is the same word, and keeps its own record.
  */
@@ -208,9 +231,11 @@ export const isOwnThing = (kind: string): boolean => kind === 'ancient-city';
 /**
  * The kind of a place that is no unit, from the kinds that its types give, in the order of schema/wikidata-types.json.
  * "City" and "town" are words of the census (decision D58), so such a type is passed over. An ancient city is one, also
- * when the source calls it a settlement too.
+ * when the source calls it a settlement or an archaeological site too; `site` says that the entity has the type
+ * "archaeological site" (Q839954).
  */
-export function lowerKind(kinds: string[]): string {
+export function lowerKind(kinds: string[], site = false): string {
   if (kinds.includes('ancient-city')) return 'ancient-city';
+  if (site) return 'archaeological-site';
   return kinds.find((k) => k !== 'city' && k !== 'town') ?? 'settlement';
 }

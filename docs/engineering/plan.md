@@ -109,8 +109,8 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   (`places-complete`). With the last state of Set 3 merged in (no coins, decision D63), all 36 checks pass, and of
   1,425 tests 1,406 pass, 19 wait and none fails, in the working copy on the internal disk (D55). Decisions
   D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is done in a working copy on the internal disk.
-  After the fresh review (the same day): 1,728 place records, with 81 cities, 139 towns, 1,282 rural communes, one urban
-  commune with a starred count, and 97 other places; 1,457 tests, 1,438 pass, 19 wait and none fails.
+  After the fresh review (the same day): 1,726 place records, with 81 cities, 139 towns, 1,282 rural communes, one urban
+  commune with a starred count, and 95 other places; 1,457 tests, 1,438 pass, 19 wait and none fails.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -252,21 +252,19 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
 - From the fresh review of Set 4 (26 December; the journal names what was repaired in the set):
   - 13 units have another English form than the unit above them (Marrakech in Marrakesh Prefecture, Laayoune in Laâyoune
     Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). One house form for each name.
-  - The point of Aousserd Province lies at its far corner, beside La Güera and 347 km from Aousserd. It passes the rule of
-    30 km, because La Güera is one of its communes.
-  - `place/hay-el-hassani` (no position now) and the arrondissement `place/hay-hassani-casablanca` state the same count,
-    537,509, and are probably one place; `place/oulad-hriz-sahel` and the commune `place/sahel-oulad-hriz` too. With no
-    trusted point the rule of 1 km cannot join them.
-  - `place/karia` is "in El Jadida Province" and lies 2 km from Sidi Bennour; `place/sijilmasa` lies 74 km from the city of
-    Errachidia that holds it, and has no kind for an archaeological site; `place/iulia-valentia-banasa` carries the Arabic
-    name of a modern village.
+  - `place/karia` is "in El Jadida Province" and lies 2.4 km from Sidi Bennour, in another province; communes of El Jadida
+    lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
+    which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
+  - Volubilis, Taznakht and Amtoudi lost an Arabic name because a commune with another label has the same one. For
+    Volubilis (وليلي) it is a true name; a row by hand can give it back.
   - The communes near the parallel (Tah lies 0.6 km north of it) are tested again when the shapes of the communes come
     (rule set 3): a commune is an area, and not its point.
   - The check `places-complete` does not test the lines for the chapters: 1,034 pages have none until Set 5 fills the lands.
   - When a place reaches two provinces through its parents, the first in the order of the source is taken. The tool
-    counts and lists such places now; today none of the 97 is one.
+    counts and lists such places now; today none of the 95 is one.
   - `tools/ingest/lib/townfigures.ts` is used by one test and by no tool, and speaks of units of Egypt: adapt it or take
     it out.
+  - Tifinagh names that failed the second witness (among them Casablanca, Beni Mellal, Zagora) wait for a source of IRCAM.
   - The Tifinagh form of Talmest ends in a stray letter in the source (that of El Hanchane is not shown any more). Aguinane, Al Oued and Ourika show a
     form that the loose comparison lets through and that reads like another word. Each needs a source of IRCAM.
   - `phase-a.md`, which describes the working copies, is on the branch `phase-a` only; link to it from here when it is
