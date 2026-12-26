@@ -27,6 +27,13 @@ export function plain(s: string | undefined): string {
   return tidy((s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
 }
 
+/** Why a file of the harvest gives no picture. `probed`: the probe index holds it. */
+export function unusableWhy(title: string, probed: boolean): string {
+  const ending = /\.([a-z0-9]+)$/i.exec(title)?.[1]?.toLowerCase();
+  if (ending && !/^(?:jpe?g|png|tiff?|gif|webp|svg)$/.test(ending)) return `a ${ending} file, and only pictures are taken`;
+  return probed ? 'no usable picture (too small, unreadable, or failed)' : 'its size is not known: run tools/media/probe.ts commons';
+}
+
 /** The title of a file without "File:" and without the ending: "File:Volubilis (a studio).jpg" gives "Volubilis (a studio)". */
 export function fileTitle(title: string | undefined): string {
   return plain((title ?? '').replace(/^File:/i, '').replace(/\.[A-Za-z0-9]{2,5}$/, '').replace(/_/g, ' '));

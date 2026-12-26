@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, localPd, lookedProblems, originOf, plain, usGroundProblems } from '../tools/ingest/lib/commons-media.ts';
+import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, localPd, lookedProblems, originOf, plain, unusableWhy, usGroundProblems } from '../tools/ingest/lib/commons-media.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
 const picture = { base: 'commons/123', w: [400, 960], ow: 1500, oh: 1000, fmt: 'avif' };
@@ -355,4 +355,11 @@ test('a set enters only when the list says that exactly its pictures were looked
   assert.match(lookedProblems(looked, { bonfils: 4 })[0], /has 4 pictures and the list says that 3 were looked at/);
   assert.match(lookedProblems(looked, { bonfils: 2 })[0], /has 2 pictures and the list says that 3/);
   assert.match(lookedProblems(looked, { bonfils: 3, 'history-of-cairo': 10 })[0], /"history-of-cairo" has 10 pictures and the list does not say that anyone looked/);
+});
+
+test('a file that gives no picture is counted with its reason, and a PDF is never taken', () => {
+  assert.equal(unusableWhy('File:A book of 1920.PDF', false), 'a pdf file, and only pictures are taken');
+  assert.equal(unusableWhy('File:A book of 1920.pdf', true), 'a pdf file, and only pictures are taken');
+  assert.match(unusableWhy('File:A gate.jpg', false), /its size is not known: run tools\/media\/probe\.ts/);
+  assert.match(unusableWhy('File:A gate.tif', true), /too small, unreadable, or failed/);
 });
