@@ -66,12 +66,18 @@ test('the browser check measures the plates of the sources too, and a title keep
   const measured = longestPlates(store);
   const titles = store.byClass.get('source')!.filter((r) => !r.below).map((r) => ({ r, t: plateNames(r).ar?.t ?? '' })).filter((x) => signs(x.t) > LONGEST_NAME).sort((a, b) => signs(b.t) - signs(a.t));
   assert.ok(titles.length > 100);
-  assert.equal(measured.filter((u) => u.startsWith('/source/')).length, 4);
+  assert.equal(measured.filter((u) => u.startsWith('/source/')).length, new Set(titles.map((x) => lengthClass('ar', x.t))).size, 'the longest title for each number of lines');
   assert.ok(measured.includes(titles[0]!.r.url));
   for (const { r, t } of titles) {
     const lines = Number(/^title lines-(\d)$/.exec(lengthClass('ar', t))![1]);
-    assert.ok(lines * 36 >= signs(t), `${r.id}: ${lines} lines for ${signs(t)} signs`);
+    assert.ok(lines * 34 >= signs(t), `${r.id}: ${lines} lines for ${signs(t)} signs`);
     assert.ok(css.includes(`.lines-${lines} { --lines: ${lines}; }`), r.id);
   }
+  // The title has the size of the body text at every width: the same token, and no later rule that changes it.
+  const size = (text: string) => /font(?:-size)?:[^;]*?(var\(--t-0\))/.exec(text)?.[1];
+  assert.equal(size(rule('record.css', '.plate-ar.title')), 'var(--t-0)');
+  assert.equal(size(rule('base.css', 'body')), 'var(--t-0)');
+  assert.equal([...css.matchAll(/\.plate-ar\.title[^{]*\{[^}]*font/g)].length, 1);
+  assert.match(css, /\.plate:has\(\.title\) \{ width: auto; justify-items: stretch; \}/, 'the edge where the title begins does not move');
   assert.match(css, /\.plate-ar\.title \{[^}]*min-block-size: calc\(var\(--lines\)/);
 });
