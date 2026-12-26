@@ -95,7 +95,7 @@ test('the page check accepts a good page and names each defect of a bad one', ()
 
 test('built site: a link to a place inside a page needs that place on the page', () => {
   const home = '<a href="/stories/#h-teach">Teach a class</a> <a href="/land/#h-lands">Lands</a> <a href="/land/#h-regions">Regions</a> <a href="/land/#h-lands">again</a>'
-    + ' <a href="/old/#h-lands">moved</a> <a href="/search/?q=fes#results">a query</a> <a href="/gone/#x">gone</a> <a href="/media/a.jpg#t=1">media</a> <a href="/about/#:~:text=open">words</a> <a href="#top">here</a> <a href="https://example.org/#x">out</a>';
+    + ' <a href="/old/#h-lands">moved</a> <a href="/search/?x=1#results">a query</a> <a href="/search/#q=fes&amp;in=place">a search</a> <a href="/gone/#x">gone</a> <a href="/media/a.jpg#t=1">media</a> <a href="/about/#:~:text=open">words</a> <a href="#top">here</a> <a href="https://example.org/#x">out</a>';
   assert.deepEqual(fragmentLinks(home), [['/stories/', 'h-teach'], ['/land/', 'h-lands'], ['/land/', 'h-regions'], ['/old/', 'h-lands'], ['/search/', 'results'], ['/gone/', 'x'], ['/media/a.jpg', 't=1']]);
   assert.deepEqual(fragmentLinks('<a href="/land/#h%C3%A9">x</a>'), [['/land/', 'hé']]);
   const pages: Record<string, string> = {
