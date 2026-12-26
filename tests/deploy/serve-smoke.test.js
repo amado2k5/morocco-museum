@@ -112,6 +112,9 @@ test('the local server serves the built site as the Worker does', async (t) => {
 test('the smoke test passes against the local server', async (t) => {
   // The home page names its preview card, and the card is there.
   const files = siteFiles();
+  // A record that left the museum and has no heir: its page, and its address in the table.
+  files['410.html'] = files['404.html'].replaceAll('This address is not in the museum', 'This page has left the museum');
+  files['_meta/redirects.json'] = '{"v":1,"map":{"/place/santa-cruz/":"/place/agadir/"},"gone":["/source/no-heir/"]}\n';
   files['index.html'] = files['index.html'].replace('</head>', '<meta property="og:image" content="https://morocco.islam.museum/share.jpg"></head>');
   files['share.jpg'] = bytesOf(900, 8);
   const site = await served(t, { serverOptions: { indexNowKey: KEY }, files });
@@ -126,6 +129,7 @@ test('the smoke test passes against the local server', async (t) => {
     '/ answers 200 with a page', 'X-Robots-Tag is "all"', 'pages carry an ETag', '/robots.txt allows every crawler', '/robots.txt names the sitemap',
     '/sitemap.xml answers 200 as XML and parses', '/llms.txt answers 200 as text and is not empty', 'an unknown address answers 404, not 200',
     '/person/ibn-battuta redirects (301) to /person/ibn-battuta/', 'the former address /place/santa-cruz/ redirects (301) to /place/agadir/',
+    'the address /source/no-heir/ of a record that left answers 410',
     '/media/met/1-960.avif answers 200 and is kept for a year', 'a range request for /media/met/1-960.avif answers 206 with the part',
     '/place/agadir/ is the page of this build', 'the preview card /share.jpg answers 200 as a JPEG', 'the IndexNow key file answers with the key', 'the home page contains "The museum of Morocco"',
   ]) assert.ok(text.includes(`ok    ${name}`), `missing check: ${name}\n${text}`);

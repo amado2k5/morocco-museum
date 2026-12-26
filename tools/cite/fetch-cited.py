@@ -35,8 +35,8 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.append(str(ROOT / 'scripts'))
-import common  # noqa: E402  (the guard of the harvest: scripts/common.py)
+sys.path.append(str(ROOT / 'tools' / 'lib'))
+import guard  # noqa: E402
 AGENT = 'islam.museum research (https://islam.museum)'
 FORBIDS = re.compile(r'text and data mining|without (?:prior |express )?(?:written )?permission|ai[- ]?input\s*=\s*no|artificial intelligence|'
                      r'large language model|not permitted|prohibited', re.I)
@@ -133,7 +133,7 @@ def reader(kind: str):
 def ask(url: str) -> tuple[int, str, bytes]:
     try:
         url = urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")  # an address with Arabic letters
-        with common.open_url(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=25) as r:
+        with guard.open_url(urllib.request.Request(url, headers={'User-Agent': AGENT}), timeout=25) as r:
             return r.status, r.headers.get('content-type', ''), r.read(40_000_000)
     except PermissionError as e:  # the guard: this address, or one it redirects to, is closed
         return -1, str(e), b''
@@ -161,7 +161,7 @@ def cited(since: str | None) -> dict[str, dict]:
 
 
 def visit(host: str, pages: list[tuple[str, str]], out: Path) -> tuple[str, str, int]:
-    status, text = common.robots_txt(host)
+    status, text = guard.robots_txt(host)
     status = status or 0
     robots = text if status == 200 else ''
     if '<html' in robots[:600].lower():
@@ -176,7 +176,7 @@ def visit(host: str, pages: list[tuple[str, str]], out: Path) -> tuple[str, str,
         if not allowed(robots, parts.path + ('?' + parts.query if parts.query else '')):
             notes.append(f'closed path {parts.path}')
             continue
-        if no := common.allowed(url, ua=AGENT):
+        if no := guard.allowed(url, ua=AGENT):
             notes.append(f'{slug}: {no}')
             continue
         time.sleep(wait)

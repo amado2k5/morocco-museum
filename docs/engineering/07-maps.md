@@ -100,7 +100,7 @@ archive has no tile, the layer draws the part of a wider tile that covers the sa
 
 **The rivers** are lines over the land and under the points, with their own colour in each theme.
 `node tools/maps/build_rivers.ts` reads the river lines of Natural Earth 1:10m from the harvest drive, checks them against
-the manifest, cuts them to the frame, keeps those with a name, and writes `data/_atlas/rivers.json` (8,182 bytes, four rivers).
+their live lines (step `atlas` of the import, D75), cuts them to the frame, keeps those with a name, and writes `data/_atlas/rivers.json` (8,182 bytes, four rivers).
 The folder `data/_atlas/` holds no records. The build copies the file to `/atlas/rivers.json`. The names are those of the
 source, in italics, from the first view on; a name that would cover a place of importance 1 or 2 waits for a nearer view.
 When the file does not come, the map says so and draws the rest.

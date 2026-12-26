@@ -2,7 +2,7 @@
 // laws, treaties and debates on the modern country. tools/library/modern-documents.json lists them. The export of
 // the library joins that list with the harvest manifest (public address, licence) and with the index (pages).
 // Pure functions, so that the ingest tool and its tests share one definition.
-import { normaliseLicence } from './licence.ts';
+import { lineLicence } from './licence.ts';
 import { isSlug, slugify } from './slug.ts';
 import type { Fact, Name, Rec } from './types.ts';
 
@@ -27,6 +27,8 @@ export interface DocScan {
   /** The licence sentence of the harvest, and where it stands. */
   licence?: string;
   licence_from?: string;
+  /** The class that the line of the harvest manifest gives. */
+  licence_class?: string;
   indexed: boolean;
   folder?: string;
   pages?: number;
@@ -39,6 +41,9 @@ export const LOCATOR: Record<string, string> = {
   frus: 'the printed page of the volume',
   hansard: 'the column of the printed volume of Hansard',
   html: 'the web page is one page: page 1',
+  marks: 'the page of the scan as the transcription marks it, counted from 1',
+  table: 'the code of the series and the year, for example "SP.POP.TOTL 2024"',
+  parts: 'the title or the section of the text, counted from 1',
 };
 
 export function isDocScan(s: object): s is DocScan {
@@ -47,10 +52,11 @@ export function isDocScan(s: object): s is DocScan {
 }
 
 /** The licence class of a document and the sentence it rests on. A sentence that maps to no class is `unknown`. */
-export function documentLicence(s: DocScan, classes: Record<string, unknown>): { cls: string; basis: string } {
+export function documentLicence(s: DocScan, classes: Record<string, unknown>): { cls: string; basis: string; differs?: string } {
   if (!s.licence) return { cls: 'unknown', basis: 'no licence statement in the harvested material' };
-  const cls = classes[s.licence] ? s.licence : normaliseLicence(s.licence).cls;
-  return { cls: classes[cls] ? cls : 'unknown', basis: `${s.licence_from ?? 'harvest'}: ${s.licence}` };
+  const line = lineLicence({ license: s.licence, ...(s.licence_class ? { license_class: s.licence_class } : {}) }, classes as Record<string, { copy: boolean }>);
+  const cls = classes[s.licence] ? s.licence : line.cls;
+  return { cls: classes[cls] ? cls : 'unknown', basis: `${s.licence_from ?? 'harvest'}: ${s.licence}`, ...(line.differs ? { differs: line.differs } : {}) };
 }
 
 /** The slugs to try for the id of a document, the best first. */

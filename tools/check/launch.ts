@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { projectData } from '../graph/project.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
+import { stateProblems } from '../ingest/lib/imports.ts';
 import { shortOf } from '../ingest/lib/coverage.ts';
 import { mustFile, openItems, LISTS, type Must } from '../ingest/lib/must.ts';
 import { mayBeLiving } from '../ingest/lib/living.ts';
@@ -193,7 +194,8 @@ export function count(cls: string): number {
 /**
  * Every point that keeps the museum from its launch. `dist` is the built site, or null to leave its points out.
  * `has` says whether a file of the repository is there, `record` whether a record is, and `full` what the records
- * hold of the people and the places; `asks` what a deploy asks the index of the media for. A test replaces them.
+ * hold of the people and the places; `asks` what a deploy asks the index of the media for; `imports` why the lists of
+ * the import are out of date. A test replaces them.
  */
 export function launchPoints(
   dist: string | null = join(ROOT, 'dist'),
@@ -201,6 +203,7 @@ export function launchPoints(
   record: (id: string) => boolean = hasRecord,
   full: Fullness = fullness(),
   asks: { media: Record<string, string>; families: Record<string, string> } = { media: DEPLOY_MEDIA, families: DEPLOY_FAMILIES },
+  imports: () => string[] = () => stateProblems(join(ROOT, 'data', '_imports')),
 ): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string, line?: number) => { out.push({ file, message, line }); };
@@ -283,7 +286,10 @@ export function launchPoints(
     if (!full.words.has(slug)) say('data/place/', `the list of places by Arabic name has no list of its own for the names that begin with "${slug}"`);
   }
 
-  // 12. The built site.
+  // 12. Every list of imported files is up to date with the newest manifests that the museum knows (D75).
+  for (const message of imports()) say('data/_imports/', message);
+
+  // 13. The built site.
   if (dist) {
     if (!existsSync(join(dist, 'index.html'))) say('dist/', 'the site is not built; run `npm run build`');
     else {

@@ -4,6 +4,7 @@
 // `rawtext`: no mark of a wiki, no word that a program writes for "nothing", no "BC" in a label, a description or a fact.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { classFolders } from '../ingest/lib/jsonl.ts';
 import { plainFact, rawMarks } from '../ingest/lib/house-style.ts';
 import { VALUE_KINDS, valueProblems, valuesFile } from '../ingest/lib/values.ts';
 import type { Rec } from '../ingest/lib/types.ts';
@@ -14,8 +15,7 @@ const DATA = join(ROOT, 'data');
 const HELD = new Set(['office', 'title', 'term']);
 
 function* records(classes?: string[]): Generator<{ file: string; line: number; rec: Rec }> {
-  if (!existsSync(DATA)) return;
-  for (const cls of readdirSync(DATA).sort()) {
+  for (const cls of classFolders(DATA)) {
     if (classes && !classes.includes(cls)) continue;
     for (const f of readdirSync(join(DATA, cls)).sort()) {
       if (!f.endsWith('.jsonl')) continue;

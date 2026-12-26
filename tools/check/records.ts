@@ -4,7 +4,7 @@ import { forbiddenTies } from '../ingest/lib/living.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { blockedInWork } from '../ingest/lib/blocked-ties.ts';
-import { recordLine } from '../ingest/lib/jsonl.ts';
+import { classFolders, recordLine } from '../ingest/lib/jsonl.ts';
 import { listProblems, pairProblems, type OfficialDocument } from '../ingest/lib/official-documents.ts';
 import { WORK } from '../ingest/lib/paths.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
@@ -17,8 +17,7 @@ const schema = (name: string) => JSON.parse(readFileSync(join(ROOT, 'schema', na
 
 /** Calls `fn` for every line of every shard, with the parsed record (or the parse error). */
 function eachLine(fn: (file: string, line: number, text: string, rec: Rec | null, cls: string) => void): void {
-  if (!existsSync(DATA)) return;
-  for (const cls of readdirSync(DATA).sort()) {
+  for (const cls of classFolders(DATA)) {
     const dir = join(DATA, cls);
     for (const f of readdirSync(dir).sort()) {
       if (!f.endsWith('.jsonl')) continue;
@@ -220,8 +219,8 @@ export const sourcesCheck: Check = {
   run() {
     const problems: Problem[] = [];
     const sources = new Set<string>();
-    const records: Pick<Rec, 'id' | 'kind'>[] = [];
-    eachLine((_f, _n, _t, rec, cls) => { if (cls === 'source' && rec?.id) { sources.add(rec.id); records.push({ id: rec.id, kind: rec.kind }); } });
+    const records: Pick<Rec, 'id' | 'kind' | 'x'>[] = [];
+    eachLine((_f, _n, _t, rec, cls) => { if (cls === 'source' && rec?.id) { sources.add(rec.id); records.push({ id: rec.id, kind: rec.kind, x: rec.x }); } });
     const documents = schema('documents.json').documents as OfficialDocument[];
     for (const message of [...listProblems(documents, schema('licences.json').classes), ...pairProblems(documents, records)]) problems.push({ file: 'schema/documents.json', message });
     eachLine((file, line, _t, rec) => {
