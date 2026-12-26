@@ -114,15 +114,15 @@ folder, and the tests `leftout` and `calendar` then compare every label.
 
 ## 6. The tools of the thin slice, and the order to run them
 
-Each tool reads the work folder and writes shards under `data/`. No tool needs the harvest drive, except the first
-one. A second run writes the same bytes.
+Each tool reads the work folder and writes shards under `data/`. Only steps 1, 3a and 5
+need the harvest drive. Only the fetch of step 3b needs the network. A second run writes the same bytes.
 
 | Order | Command | Reads | Writes |
 |---|---|---|---|
 | 1 | `node tools/ingest/wikidata-compact.ts` | `wikidata/entities`, `wikidata/entities-extra` of the harvest | `$MUSEUM_WORK/wd/compact.jsonl` and three small lists |
 | 2 | `node tools/ingest/base.ts` | `schema/periods.json`, `lands.json`, `doors.json` | chapters, lands, doors, the first sources |
 | 3a | `python3 -I tools/ingest/census_export.py` | the two lists of the census on the harvest drive | `$MUSEUM_WORK/census/units-2024.jsonl`, `douars-2024.jsonl` |
-| 3b | `uv run --with osmium==4.4.0 python -I tools/ingest/osm_admin_export.py` | the extract of OpenStreetMap on the harvest drive | `$MUSEUM_WORK/osm/admin-units.jsonl` |
+| 3b | `python3 -I tools/ingest/osm_admin_fetch.py`, once; then `python3 -I tools/ingest/osm_admin_export.py` | the Overpass API of OpenStreetMap, one query (D64); then the stored answer | `$MUSEUM_WORK/osm/overpass-admin.json` with its `.meta.json`; then `$MUSEUM_WORK/osm/admin-units.jsonl` |
 | 3c | `node tools/ingest/places.ts` | the compact file, the two files above, `schema/lands.json` | `data/place/census-units-NN.jsonl`, `data/place/wikidata-places-NN.jsonl` |
 | 4 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
 | 5 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
@@ -235,8 +235,10 @@ that lies in the region and in no province is taken only when both the name and 
 see the third witness. Two entities of the type "commune" that the census does not join are left out.
 
 **The third witness: the code in OpenStreetMap.** The boundary relations of OpenStreetMap carry the tag
-`ref:MA:HCP`. `osm_admin_export.py` reads them (1,656 relations with a code; 1,637 name a seat, the node with the
-role `admin_centre`). Every one of the 1,631 units of the museum has exactly one relation of its level with its
+`ref:MA:HCP`. `osm_admin_fetch.py` asks the Overpass API for them with one query, which selects by the tag and names
+no area, and stores the answer with its query, its time and its hash (decision D64). The data are of 26 December
+2026, 13:08 UTC. `osm_admin_export.py` reads the stored answer (1,656 relations with a code; 1,637 name a seat, the
+node with the role `admin_centre`). Every one of the 1,631 units of the museum has exactly one relation of its level with its
 code. The code alone joins nothing: the name, the count, the entity that the relation names, or the place must
 agree as well (for "Sahel" the name of the relation is "Khemis Sahel": a name inside a longer name counts beside
 a code, and nowhere else). The code does three things:
@@ -323,7 +325,7 @@ set reads the file of a host again before its tool is written.
 | api.wellcomecollection.org, iiif.wellcomecollection.org | 566 | The site above them names ClaudeBot (a row of the list since 24 December) | Closed with the site |
 | europepmc.org | 1 | Names ClaudeBot, Claude-Web and anthropic-ai (a row of the list since 24 December) | Closed |
 | download.geonames.org | 3 | `Disallow: /` for all robots | Closed. No record took anything from these files; the source record of GeoNames is gone. An id of GeoNames that Wikidata states stays an outward link |
-| download.geofabrik.de | 1 | Allows `pyosmium`; for all others `Disallow: *.osm.pbf` | The extract of OpenStreetMap is such a file. Set 4 read it for the third witness of the places. **Open, see below** |
+| download.geofabrik.de | 1 | Allows `pyosmium`; for all others `Disallow: *.osm.pbf` | The extract of OpenStreetMap is such a file. It is not read. Set 4 takes the units for the third witness of the places through the Overpass API (D64), see below |
 | github.com | 573 | `Disallow: /*/raw/` and `/*/archive/` for all robots | The harvest took files by such addresses. The same bytes are at `raw.githubusercontent.com` (no robots.txt) or come with `git clone`. No record of today uses them; a set that does fetches them again by an allowed road |
 | www.wikidata.org | 354 | `Disallow: /w/` for all robots; `Allow: /wiki/Special:EntityData/` | The whole stored Wikidata came through `/w/api.php`. **Open, see below** |
 | naciscdn.org, images-assets.nasa.gov | 182 | The request for robots.txt was refused (403) | Not used yet. Read again in Set 8 (Natural Earth) and Set 7 (NASA); a host that refuses the request is treated as closed until it answers |
@@ -342,6 +344,6 @@ The groundwork used four of them. The builder draws the line like this, until th
   Wikidata allows by name; a work order of phase B holds the steps.
 - *A file path that robots.txt closes is closed.* The extract of Geofabrik (`*.osm.pbf`), the dump files of
   GeoNames and the `/raw/` and `/archive/` addresses of github.com are of this kind. Nothing in Set 3 comes from
-  them. Set 4 read the administrative units of OpenStreetMap from the Geofabrik extract; before Set 4 merges,
-  the same relations are fetched through the Overpass API. A file of a GitHub repository comes from
+  them. Set 4 first read the administrative units of OpenStreetMap from the Geofabrik extract. It now takes them
+  through the Overpass API, and no tool of the ingest opens the extract (decision D64). A file of a GitHub repository comes from
   `raw.githubusercontent.com` (no robots.txt) or with `git clone`.
