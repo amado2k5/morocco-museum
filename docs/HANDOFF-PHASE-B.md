@@ -73,7 +73,7 @@ and build.
   `zsh /Volumes/LaCie/country-museums/harvest-status.sh morocco`.
 - A missing source is one message to `ground-work` (what, why, address; section 4a); go on with other work. Opening a single page to cite a fact needs no request.
 - Never stop, start again or edit a job, a queue or a script of the ground work.
-- Import by manifest only, and repeatably (`docs/engineering/19-source-shapes.md`, section 4): only live lines,
+- Import by manifest only, and repeatably (`docs/engineering/19-source-shapes.md`, section 6): only live lines,
   never a withdrawn line; `npm run import:plan` says what is new. Work order 00 runs first, again after each
   answered request, and once more when `HARVEST-STATUS.md` gives Morocco the state FINAL.
 - To take the harvest over, the status file's steps apply: tell the founder, write the prompt for the

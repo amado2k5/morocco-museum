@@ -8,7 +8,8 @@ The library is the set of scanned books that the museum can cite. Each book is o
 470 PDF files of 434 Internet Archive items and 567 volumes of Arabic Collections Online. They make 830 books and
 volumes; 829 are records, and one is held back (see "Statuses and licence classes"). The records cite 1,004
 volumes, and 32 more scans are kept as other scans of a cited volume. The index
-(`$MUSEUM_RAW/index/books.sqlite`) holds text for 443 of the cited volumes.
+of Set 3 (`$MUSEUM_RAW/index/books.sqlite`) held text for 443 of the cited volumes. The index is a dated file now,
+`index/books-2026-12-26.sqlite`; `bookIndex` in `schema/imports.json` names it, and the old file is not read.
 
 ## The two steps
 
@@ -191,7 +192,8 @@ for names that look alike (`plan.md`, section 5).
 
 `p.<n>` is page `n` of the cited reading of the volume (`x.vols[].r`). It is not the printed page number.
 
-- `r: "vision"`: the museum's own OCR. Page `n` is page `n` of the PDF file. It is cited where the index has it.
+- `r: "vision"`: the reading that the ground work makes with Apple Vision. Page `n` is page `n` of the PDF file. It is cited
+  where the index has it.
 - `r: "ia"`: the text of the Internet Archive. It counts every leaf of the scan from 1, also the leaves that the
   reader and the PDF do not show. `skip` lists those leaves. A text taken from the DjVu file counts the PDF pages.
 
