@@ -419,10 +419,9 @@ const groups: Group[] = [];
 for (const { e, kind } of wanted.group) {
   if (LEFT_BY_NAME.has(e.q)) { bump('left out by name (schema/wikidata-types.json, `out`)'); continue; }
   const said = GROUP_PLACES.map(([p, words]) => ({ words, places: placesIn(e, p) })).find((x) => x.places.length);
-  const got = keepGroup(kind, said?.places.length ?? 0, { founded: dateOf(e, ABOUT, 'P571')?.y, here: ids(e, 'P17').includes(country().wikidata) || TIED.has(e.q) });
+  const got = keepGroup(e, kind, said?.places.length ?? 0, { founded: dateOf(e, ABOUT, 'P571'), here: ids(e, 'P17').includes(country().wikidata) || TIED.has(e.q) });
   if (!got.keep) { bump(got.why); continue; }
   if (!isLatin(e.en)) { bump('group with a tie and no English name'); console.log(`  no English name: ${e.q} (group)`); continue; }
-  if (unsafe(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
   groups.push({ e, kind, words: said?.words ?? '', places: said?.places ?? [] });
 }
 for (const g of byArticles(groups)) {

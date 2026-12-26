@@ -98,6 +98,20 @@ test('c: the ruler or the state in whose name a coin was struck; the mint stands
   assert.equal(tie({ ...coin, country: 'Morocco' })?.letter, 'a');
 });
 
+test('c: an issuer ties by its Wikidata id alone, and never by a name', () => {
+  // Three records with the name of the issuer: two without an id of Wikidata, and one with another id.
+  const same = new TieNames([
+    { id: 'person/a-king', kind: 'person', label: 'A King', names: [{ t: 'Rex', lang: 'la' }] },
+    { id: 'state/a-king', kind: 'sultanate', label: 'A King' },
+    { id: 'person/a-king-2', kind: 'person', label: 'A King', ext: { wikidata: 'Q7' } },
+  ], file);
+  const coin = (q: string) => objectTie({ called: 'The Holder', name: 'Coin', country: 'Algeria', issuers: [{ q }], mint: 'A King' }, same);
+  assert.equal(coin('Q315670'), undefined);
+  // A holder that writes a name, or nothing, where the id should be.
+  for (const q of ['A King', 'Rex', 'person/a-king', '', 'undefined']) assert.equal(coin(q), undefined, q);
+  assert.equal(coin('Q7')?.of, 'person/a-king-2');
+});
+
 test('d: a picture whose title names the country or a place, and nothing but a picture', () => {
   assert.deepEqual(tie({ name: 'Print', title: 'A gate of Fez' }), { letter: 'd', tie: 'Its title names Fez', edge: { p: 'depicts', id: 'place/fez' } });
   assert.deepEqual(tie({ classification: 'Photographs', title: '[Man, Morocco]' }), { letter: 'd', tie: 'Its title names Morocco' });

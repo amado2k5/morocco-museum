@@ -33,7 +33,9 @@ All are of the Metropolitan Museum of Art (Met). The number is the number of the
 423127, 721990, 753824 and 764830 to 764836. The four pictures with writing are in the next part.
 
 **For a reader of Arabic (4).** Writing on a building, on a tile panel in its place or on a coin is shown. A loose object is shown
-when its holder says what the writing is. Of these four the holder does not say it, so a person who reads Arabic looks at them:
+when its holder says what the writing is. Of these four the holder does not say it, so a person who reads Arabic looks at them. They stand
+under `waits` in `schema/media-review/met.json`; the tools refuse any line but `hide` until that row says who read the writing, when,
+and what it is:
 
 - Met 31753, the dagger: the panel in gold on the blade.
 - Met 141592, the necklace with small plates: are the marks on the plates writing? The photograph of the holder is too small to say.
