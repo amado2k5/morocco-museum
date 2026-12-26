@@ -714,7 +714,7 @@ const TERRITORY = inherited(events.filter((v) => territory(v.places, v.states) |
 const imName = new Map<string, { id: string; label: string; listed: boolean }>();
 for (const f of ['targets.jsonl', 'records.jsonl']) for (const r of readJsonl<{ id: string; _listed?: boolean; label?: { en?: string }; ext?: { wikidata?: string }; external_ids?: { wikidata?: string } }>(imFile(WORK, f))) {
   const q = (r.external_ids ?? r.ext)?.wikidata;
-  if (q && r.label?.en) imName.set(q, { id: r.id, label: r.label.en, listed: r._listed === true });
+  if (q && !BLOCKED_IDS.has(q) && r.label?.en) imName.set(q, { id: r.id, label: r.label.en, listed: r._listed === true });
 }
 /** The states of today by their names: Morocco, and those that islam.museum has as places ("Spain"). A state of the past is none. */
 const statesOf = (q: string): string[] => (stateToday.get(q) ?? []).flatMap((s) => (s === country().wikidata ? [country().name] : imName.get(s)?.id.startsWith('place/') ? [imName.get(s)!.label] : []));
