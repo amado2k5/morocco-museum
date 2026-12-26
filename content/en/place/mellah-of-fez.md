@@ -1,7 +1,7 @@
 ---
 by: Claude Fable 5.2
 written: 2026-12-26
-care: violence, famine
+care: violence, famine, epidemic
 ---
 
 In 1879 a rabbi of [Fez](/place/fez/), Abner Hassarfaty, counted his quarter: ten streets, 235 houses, 1,461 rooms and 5,844 people. {cite:hesperis-annual-volume-1934 p.320 "5.844 personnes|dix rues"} {cite:hesperis-annual-volume-1934 p.312 "datant que de 1879|Chronique de Fès"} He was answering questions that leaders of the Jews of Paris and London had sent home with two merchant rabbis of the town. {cite:hesperis-annual-volume-1934 p.313 "voyage d'affaires|Benzimra"} His chronicle is the community's own account of the mellah, the Jewish quarter beside the palace in New Fez. The museum's library holds it in a French retelling of 1934, and the scholar Pierre de Cenival warned that it mixes Jewish chronicles, less certain traditions and Arab historians. {cite:hesperis-vol-5 p.204 "chroniques juives|historiens arabes"}

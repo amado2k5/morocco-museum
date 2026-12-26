@@ -120,7 +120,9 @@ the table, and runs the ingest tool of the class.
 
 The check fails when the front part of an account names a kind that its record has not, and when the record has a kind
 that the front part does not name (`agreeProblems`). The order does not count. A record without an account can have the
-flag alone. The check also fails when an account holds a word of the list `care` and the record has not the flag. A word in quotation
+flag alone. The check also fails when an account or a card (`*.views.json`) holds a word of the list
+`care` and the record has not the kind of that word, whatever other kinds it has. Words that are too common to ask for the
+notice are not on the list, and the reviewer looks for them: killed, murdered, poisoned, sickness, a captive, a concubine. A word in quotation
 marks counts too, because the page tells of it. When the site is built, the check reads the pages of the flagged
 records: the notice, its place, and the preview card.
 

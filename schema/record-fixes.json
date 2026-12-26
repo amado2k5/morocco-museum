@@ -69,7 +69,8 @@
     ["Q766437", "Rif War", "violence, famine", "The account tells of killings, of gas bombs, and of the famine of the last year of the war (docs/editorial/frames.md, frame 4)."],
     ["Q1138460", "Battle of Annual", "violence", "The museum's account of the Rif War tells the dead of this battle from cited pages (docs/editorial/frames.md, frame 4)."],
     ["Q431575", "Idrisid dynasty", "violence", "The account tells of the battle at Fakhkh, of the poisoning that the reports give as the death of Idris I, and of a chief who was put to death (docs/editorial/frames.md, frame 4)."],
-    ["Q92628735", "Mellah of Fez", "violence, famine", "The account tells of the killing of Jews of Fez and of the years of famine that the chronicle of the quarter lists (docs/editorial/frames.md, frame 4)."]
+    ["Q582861", "Marinid dynasty", "violence", "The account tells that the last sultan of the house in Fez was put to death (docs/editorial/frames.md, frame 4)."],
+    ["Q92628735", "Mellah of Fez", "violence, famine, epidemic", "The account tells of the killing of Jews of Fez, of the years of famine that the chronicle of the quarter lists, and of the dead of disease and of the mortality of 1558 (docs/editorial/frames.md, frame 4)."]
   ],
   "eventIn": [
     ["Q766437", "Rif War", "Q275491", "Rif", "land/rif", "The source gives the region of the Rif as the place of the war. The museum has the Rif as a land."],

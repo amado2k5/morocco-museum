@@ -34,7 +34,7 @@ export type FixFile = {
   descs: string[][];
   /** Dates that the stored Wikidata does not have, or has wrong (then `leftOut` names the wrong one), from a book; or the right date for a record of islam.museum (`im`), or `null` where that record has the date of a namesake. */
   dates: { wikidata?: string; im?: string; label: string; start?: DateV | null; end?: DateV | null; src: Src; says: string }[];
-  /** Wikidata id, label of the source, the kinds of the care notice (docs/editorial/frames.md, frame 4), reason. */
+  /** Wikidata id, label of the source, the kinds of the care notice (docs/editorial/frames.md, frame 4), reason; the record, where the entity has two. */
   care?: string[][];
   /** Wikidata id and label of an event, Wikidata id and label of the region that its statement names, the land of the museum, reason. */
   eventIn?: string[][];
@@ -61,10 +61,10 @@ export type FixFile = {
   former: string[][];
 };
 
-/** The record with the kinds of the care notice that its row of `care` names, beside those that it has. */
+/** The record with the kinds of the care notice that its row of `care` names, beside those that it has. A fifth value is the one record that takes them, where an entity has two (a state and its house). */
 export function withCare(rec: Rec, row: string[] | undefined): Rec {
   const more = row?.[2]?.split(',').map((k) => k.trim()).filter(Boolean) ?? [];
-  if (!more.length) return rec;
+  if (!more.length || (row![4] && row![4] !== rec.id)) return rec;
   const had = Array.isArray(rec.x?.care) ? rec.x.care as string[] : [];
   return { ...rec, flags: [...new Set([...(rec.flags ?? []), 'care'])], x: { ...rec.x, care: [...new Set([...had, ...more])] } };
 }
