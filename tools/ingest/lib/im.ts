@@ -150,11 +150,11 @@ export function baseRecord(im: Im, id: string, c: Context): Rec {
   for (const s of (im.sources ?? []) as string[]) if (!at.has(s) && c.hasSource(s)) at.set(s, src.push({ id: s }) - 1);
   const cite = (list: unknown): number => (Array.isArray(list) ? list.map((s) => at.get(s)).find((n) => n !== undefined) : undefined) ?? 0;
 
-  /** A date with the first source that the date itself names there. One that names none has none here either: nobody can say which it is. */
+  /** A date with the first source that the date itself names there. Where it names none, the museum has the value from the record of islam.museum itself, and says so. */
   const dated = (v: any): DateV | undefined => {
     const d = dateOf(v);
     const s = Array.isArray(v?.sources) ? v.sources.map((x: string) => at.get(x)).find((n: number | undefined) => n !== undefined) : undefined;
-    return d && s !== undefined ? { ...d, s } : d;
+    return d && { ...d, s: s ?? src.findIndex((x) => x.id === IM_SOURCE) };
   };
 
   const names: Name[] = [];

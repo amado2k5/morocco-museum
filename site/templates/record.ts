@@ -143,7 +143,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   const mark = (s?: number) => (r.src[s ?? 0] ? notes.mark(r.src[s ?? 0]) : '');
   const row = (k: string, v: Raw | string, m: Raw | '' = '') => rows.push(h`<div><dt>${k}</dt><dd>${v}${m}</dd></div>`);
   // A century or a decade has no Hijri year of its own, so none is worked out from it.
-  const hijri = ({ y, m, d, p }: NonNullable<R['start']>) => {
+  const hijri = ({ y, m, d, p, cal }: NonNullable<R['start']>) => {
+    if (cal === 'hijri') return '';
     if (p === 'century' || p === 'millennium' || p === 'decade') return '';
     const c = r.chapter ? store.chapters.find((x) => x.id === r.chapter) : undefined;
     // The Hijri year stands beside a date from the first Muslim armies in the country to the treaty of Fes.
