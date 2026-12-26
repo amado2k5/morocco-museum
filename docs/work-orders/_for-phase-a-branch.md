@@ -4,6 +4,8 @@ Written on 26 December 2026. The branch `phase-a-wo` was cut from `phase-a`, so 
 `docs/engineering/19-source-shapes.md` too, and both are corrected on it. A merge of `phase-a-wo` into `phase-a` brings every
 correction. This file is for the case that the handoff is edited on `phase-a` first. Delete it after the merge.
 
+**State on 26 December 2026:** done. Section 4 of the handoff names section 6 of `19-source-shapes.md`.
+
 ## `docs/HANDOFF-PHASE-B.md`, section 4, the point "Import by manifest only"
 
 Old:
