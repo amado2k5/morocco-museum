@@ -39,9 +39,13 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 
 ## B. Pictures
 
-4. Three pictures of objects in the Metropolitan Museum carry Arabic writing that no helper could read (object
-   numbers in `docs/engineering/picture-review.md`). They stay hidden until a person who reads Arabic says what the
-   writing is. If it is Qur'an text, say whether the museum shows such a page as a picture of an object.
+4. **A reader of Arabic for the pictures.** The museum never transcribes writing from a picture itself. Writing on a
+   building or a coin is shown and described only as "Arabic writing"; an object whose holder says what its writing is, is
+   shown with the holder's reading. What stays hidden is a leaf or an object where the writing is the whole subject and
+   the holder does not say what it is: five objects of the Metropolitan Museum so far (their numbers are in
+   `docs/engineering/picture-review.md`), and more will come in phase B. Name a person who reads them, or say that they
+   stay hidden. Two Qur'an manuscripts of the Met are shown as objects, as the holder shows them, and no word of their
+   text is typed: say if you want such pages held back.
 5. Pictures that their source marks only "No restrictions": used or not.
 6. Before the first upload: the list "Files to delete" of the picture review (work order 12).
 
