@@ -35,6 +35,10 @@ export function findPlace(id: string): Raw {
 
 export function homePage(store: Store, out: Out): number {
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
+  // "4 states and dynasties, 1 event": the word is the singular for one, and a class without a record is not named.
+  const counted = (...classes: string[]): string[] => classes.filter((cls) => n(cls) > 0).map((cls) => `${num(n(cls))} ${n(cls) === 1 ? store.schema.classes[cls]!.label : store.schema.classes[cls]!.plural}`);
+  const and = (...classes: string[]): string => counted(...classes).map((x) => `, ${x}`).join('');
+  const alone = (...classes: string[]): string => { const list = counted(...classes).join(', '); return list ? `${list}.` : ''; };
   const country = String(store.site.country?.name ?? '');
   // The name of the country in Arabic and in Tifinagh, each with its Latin form beside it. The Latin form of the
   // Arabic is the one that the configuration holds from a source; the Latin form of the Tifinagh is computed.
@@ -68,12 +72,12 @@ ${section('ways', t('home.ways'), ways([
     ['/surprise/', t('home.way.surprise'), t('home.way.surprise.d')],
     ['/about/data/', t('home.way.data'), t('home.way.data.d')]]), 'home-ways')}
 ${section('halls', t('home.halls'), ways([
-    ['/time/', t('nav.time'), t('home.hall.time', store.chapters.length, num(n('state')), num(n('event')))],
-    ['/land/', t('nav.land'), t('home.hall.land', store.lands.length, num(n('place')), num(n('route')))],
-    ['/doors/', t('nav.doors'), t('home.hall.doors', store.doors.length, num(n('monument')))],
-    ['/people/', t('nav.people'), t('home.hall.people', num(n('person')), num(n('group')))],
+    ['/time/', t('nav.time'), t('home.hall.time', store.chapters.length, and('state', 'event'))],
+    ['/land/', t('nav.land'), t('home.hall.land', store.lands.length, and('place', 'route'))],
+    ['/doors/', t('nav.doors'), t('home.hall.doors', store.doors.length, and('monument'))],
+    ['/people/', t('nav.people'), alone('person', 'group')],
     ['/collection/', t('nav.collection'), `${holdingsLine(store)}.`],
-    ['/library/', t('nav.library'), t('home.hall.library', num(n('work')), num(n('source')))],
+    ['/library/', t('nav.library'), alone('work', 'source')],
     ['/stories/', t('nav.stories'), t('home.hall.stories')]]), 'home-halls')}</div>`;
   // In Room mode the right arrow starts the walk through the chapters, from the first one.
   const first = store.chapters[0];
