@@ -65,8 +65,8 @@ In 1879 a rabbi of [Fez](/place/fez/), Abner Hassarfaty, counted his quarter: te
    province (OPEN-4, point 17-1). A text below its floor: rule 12 of order 16.
 5. **A unit** (region, province, prefecture) tells: the seat and the ground; three to five turns of its history, each with a place of
    the unit by link; the count of the census.
-   - The count comes from the dataset by a token that the build fills (`_phase-a-builds-3.md`, row 19; OPEN-4, point 17-2). Nobody types it. Do not
-     start the units until the row is there; begin with the next class, and come back.
+   - The count comes from the dataset by a token that the build fills (`_phase-a-builds-3.md`, row 19; OPEN-4,
+     point 17-2). Nobody types it. Do not start the units until the row is there; begin with the next class, and come back.
    - Many units are younger than their history. The text says which act made the unit only when a source gives it, and speaks of
      "the land that is this province" for older times.
    - Two units never share a paragraph. What belongs to a whole land stands in the account of the land, and the unit links to it.
@@ -135,8 +135,8 @@ the same command as the tool:
 
 ## 7. Checks
 
-- `cites`, `voice`, `care`, `territory`, `lives`, `safety`, `ledes`, `scripts`, `links`, `honorifics`, `quran`, `values`, `closed-sites`;
-  `coverage`, `floor` and `claims` when they exist.
+- `cites`, `voice`, `care`, `territory`, `lives`, `safety`, `ledes`, `links`, `honorifics`, `quran`, `values`, `closed-sites`;
+  `coverage`, `floor`, `claims` and `scripts` when they exist.
 - No new test: this order changes no code.
 - Numbers to reach: 87 units with an account; importance 1 all; importance 2 at 80% or more in each class (T4), and the list goes on to
   its end; 0 markers that are not verified; 0 living persons without a source of rule 7; 0 runs of words in two texts.
