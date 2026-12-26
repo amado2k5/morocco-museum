@@ -17,7 +17,7 @@ desc: The rules that decide what the museum states, what it shows, and where eac
 - **Prehistoric, Phoenician, Roman, Jewish and other non-Islamic Morocco.** The consensus of scholarship is the default.
 - **The Islamic era.** The editorial frame of [islam.museum](https://islam.museum/) applies. Sunni sources come first, then the academic view, then any other view. Each view is labelled.
 - **Contested questions** are shown as labelled perspectives with their sources. The museum gives no verdict.
-- **Opponents, rebels and critics** are told fairly, with their own sources where they exist.
+- **Opponents and critics of a ruler, and those who rose against one,** are told fairly, with their own sources where they exist.
 - **Western Sahara.** The rule of the museum is this. It tells the history in full. It sets the position of Morocco, the position of the Polisario Front and the record of the United Nations side by side, each labelled, dated and sourced, and it gives no verdict. The maps of the museum start from the terrain and the settlements. A boundary line on a map carries its source and its date.
 - **Dates.** The museum writes a date with the precision that its source gives. The page of each chapter gives the years of the chapter, and it names the source of those years where the museum has one.
 

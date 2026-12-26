@@ -100,7 +100,7 @@ The identifiers in this example are left open on purpose: an identifier is never
 | `prov` | Which tool or model wrote the record, and its version |
 | `own` | `"im"` when islam.museum owns the record; such a record is never edited here |
 | `imp` | Importance: 1 cornerstone, 2 major, 3 the rest |
-| `flags[]` | Handling flags from `schema/flags.json`: `human-remains`, `prophet-depiction`, `no-depiction`, `contested`, `western-sahara`, `rough-position`, `romanised`, `below-floor` |
+| `flags[]` | Handling flags from `schema/flags.json`: `human-remains`, `prophet-depiction`, `no-depiction`, `contested`, `care`, `western-sahara`, `rough-position`, `romanised`, `below-floor` |
 
 **JSON Lines in shards, not one file a record.** A shard is a text file of about 8 MB at most, sorted by id, named by
 the source that owns it, and a record's shard is fixed by a hash of its id. More than 100,000 small files would be
@@ -284,7 +284,7 @@ Egypt's checks are kept (`hygiene`, `encoding`, `schema`, `ids`, `addresses`, `g
 on the built site `html`, `links`, `images`, `weight`, `shell`, `sitemaps`, `manifest`, `search`, `texts`, and the
 browser check with axe, 14 sizes, both themes, Room view, scripts on and off, and layout shift on a slow network).
 New here, one for each promise of the plan (`plan.md`, section 2): `places-complete`, `coverage`, `floor`, `ledes`,
-`positions`, `scripts`, `residue`, `claims`. The check `ids` also refuses a repeated word, a Wikidata number and a
+`positions`, `scripts`, `residue`, `claims`, and `perspectives`, `voice` and `care` (`17-perspectives.md`). The check `ids` also refuses a repeated word, a Wikidata number and a
 cut-off slug. On the built site, `links` also refuses a link to a place inside a page (`/land/#h-regions`) when the
 page has no element with that id, and `empty` refuses a `<nav>` without a link and a list without an item: a
 template that has nothing to list says so in a sentence.

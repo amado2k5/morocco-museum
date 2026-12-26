@@ -3,6 +3,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { careNotice } from '../lib/care.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { openings } from '../lib/openings.ts';
@@ -83,7 +84,7 @@ export function doorPages(store: Store, out: Out): number {
 <header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">${t('door.of', d.order, doors.length)}</p><h1>${d.label}</h1>${plate}
 <p class="lede">${d.line}</p><p class="derived">${t('door.kinds', d.kinds.map((k) => store.schema.kinds.monument?.[k]?.[1] ?? store.schema.kinds.place?.[k]?.[1] ?? k).join(', '))}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}</header>
 ${plan}
-${story ? h`<div class="rec-cols no-side"><div class="rec-story">${story}</div></div>` : ''}
+${story ? h`<div class="rec-cols no-side"><div class="rec-story">${careNotice(rec)}${story}</div></div>` : ''}
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('door.through')}</h2><p class="tally-note">${t('door.through.note')}</p><ol class="tally">${through}</ol></section>
 <section aria-labelledby="h-all">${countHead(2, t('door.all', d.plural.charAt(0).toUpperCase() + d.plural.slice(1)), list.length, 'h-all')}${
       list.length ? h`${groups}${nowhere.length ? h`<section class="group"><h3>${t('door.nowhere')} <span class="count">${num(nowhere.length)}</span></h3>${cards(store, nowhere.slice(0, SHOW), { pic: true })}</section>` : ''}` : h`<p>${t('door.empty')}</p>`}</section>

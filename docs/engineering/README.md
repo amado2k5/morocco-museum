@@ -15,6 +15,7 @@ can continue without asking. **After a compaction, or when you take the work ove
 | `07-maps.md` | The maps of the museum: the tile map, the locator on a record page (land, high ground, rivers, no boundary line), how the drawing is made, what the atlas still needs |
 | `09-graph-service.md` | The graph: what is loaded and in which order, the sync and its guards, the graph Worker and its fixed questions, the heartbeat that keeps the Free instance awake |
 | `16-connections.md` | The Connections explorer: the page, its script, what it asks the graph service, what a visitor without a script gets |
+| `17-perspectives.md` | The perspectives card on a record page and in a story, the care notice, and the checks `perspectives`, `voice` and `care` |
 | `decisions.md` | Every decision with its reasons, the options set aside, and how to reverse it |
 | `lessons/` | Working memory: one lesson a file, with a one-line summary at the top. Read the folder again after every compaction |
 
