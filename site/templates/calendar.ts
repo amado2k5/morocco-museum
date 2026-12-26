@@ -413,10 +413,10 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const says = deep ? t('cal.rulers.deep') : pointsTo ? `${t('cal.rulers.none')} ${t('cal.rulers.elsewhere.says', pointsTo)}` : !from ? t('cal.rulers.none') : `${to && to !== from ? t('cal.rulers.from', from, to) : from}${c.gaps.length ? ` · ${c.gaps.length === 1 ? t('cal.rulers.gap.one') : t('cal.rulers.gap.many', num(c.gaps.length))}` : ''}`;
     // Each chapter is folded: its line says who it holds, and the lines together are the menu of the page.
     return h`<details class="reign-ch" data-c="${slug}"><summary><span class="n">${ch.n}</span> <h2 id="c-${slug}">${ch.label}</h2> <span class="y">${cap(chapterYears(ch))}</span>${deep ? '' : h` <span class="count">${
-      all.size === 1 ? counts('cal.rulers.one', 1) : counts('cal.rulers.many', all.size)}</span>`} <span class="says">${says}</span>${reignLine(c, ch)}</summary>
+      all.size === 1 ? counts('cal.rulers.one', all.size) : counts('cal.rulers.many', all.size)}</span>`} <span class="says">${says}</span>${reignLine(c, ch)}</summary>
 <div class="reign-in"><p class="to-ch"><a href="/${ch.id}/">${t('cal.rulers.read', ch.label)}</a></p>${dated}${elsewhere}${undated}</div></details>`;
   });
-  const lost = got.unplaced.length ? h`<details class="reign-ch"><summary><h2 id="c-none">${t('cal.rulers.unplaced')}</h2> <span class="count">${got.unplaced.length === 1 ? counts('cal.rulers.one', 1) : counts('cal.rulers.many', got.unplaced.length)}</span></summary><div class="reign-in"><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></div></details>` : '';
+  const lost = got.unplaced.length ? h`<details class="reign-ch"><summary><h2 id="c-none">${t('cal.rulers.unplaced')}</h2> <span class="count">${got.unplaced.length === 1 ? counts('cal.rulers.one', got.unplaced.length) : counts('cal.rulers.many', got.unplaced.length)}</span></summary><div class="reign-in"><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></div></details>` : '';
   const rows = counted.size;
   const url = '/time/rulers/';
   const body = h`<div class="list-page cal rulers">${crumbs([['/time/', 'Time']])}

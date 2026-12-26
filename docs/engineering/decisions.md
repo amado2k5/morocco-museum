@@ -720,11 +720,14 @@ yet full is a point of `npm run check:launch`, by name.
    on its page that the open sources carry fewer records for its time. The shares of T4 and the chapters without a row
    are launch points. An account is a text of the museum, or a text of islam.museum with the words of such a text.
 3. **Figures (T19).** A page prints a figure about the museum by its key (`site/lib/claims.ts`), which marks the element. The
-   build writes the keys to `derived/claims.json`, and the check `claims` compares pages, file and data. A number
-   in digits or in words that stands in one sentence with a noun of the museum's stock is a fault in every string and
-   template, and beside such a noun on every built page, in its text and its attributes. It is marked with its key, or a row of `schema/claims.json`
-   says why it is a fixed fact. The fourteen lands are one: `schema/lands.json` fixes them by design. On a page, the words of
-   the prose and of the records are what their sources say.
+   build writes the keys to `derived/claims.json`, with the counts that each page states of its own lists, and the check
+   `claims` compares pages, file and data. No number is typed into a function that prints a figure. A number in digits, or a
+   number word above twelve, beside a noun of the museum's stock (the names of the classes and of the kinds among them) is a
+   fault in every string and template and on every built page, in its text and its attributes; in the strings and templates
+   so is a share of the stock ("half the records"). A number word from two to twelve is none: a rule that asked for a row for "two
+   records" would teach the workers to add rows. A row of `schema/claims.json` holds a true fixed fact: it names the string or
+   the page, and gives the source or the decision. The fourteen lands are one: `schema/lands.json` fixes them by design. On a page,
+   the words of the prose and of the records are what their sources say.
 4. **Scripts (T13).** On the built pages every run of Arabic, Tifinagh and Hebrew names its language and direction,
    has both brackets of a pair or none, and is in the subset typeface.
 5. **Two builds (T17).** `npm run check:deterministic` builds the whole site twice, the second time in another time zone,
@@ -741,9 +744,11 @@ yet full is a point of `npm run check:launch`, by name.
    Turn of such a chapter shows the standing note, which links to the positions side by side.
 10. **The launch.** `schema/standing.json` lists the resolutions of the Security Council on Western Sahara, read from the
     mission's own list. One that is newer than the newest on the shelf of documents is a point, and so are a reading older than
-    90 days and an empty list. An older one that the shelf lacks is none. A scan is seen when a row names its record, its volume, a day and what the title page says. A record made
-    from Wikidata carries the hash of the stored description (`x.dh`), so the check `ledes` finds a copied line in CI too; a
-    record without the hash is a point.
+    90 days, an empty list, and a document of the Council on the shelf that is dated after the last change of the list
+    (`list_updated`): the list may be behind, and somebody looks for a resolution of that meeting. An older one that the shelf lacks is none. A scan is seen when a row names its record, its volume, a day and what the title page says. A record made
+    from Wikidata carries the hash of the stored description (`x.dh`), so the check `ledes` finds a copied line in CI too; it
+    computes the hash again where the descriptions are stored, and elsewhere refuses one that is no hash of a description: one repeated
+    character, or one that more than 20 records share, unless `schema/shared-descriptions.json` has its text. A record without the hash is a point.
 11. **Sitemaps.** The page of a day without a record stays, open to every crawler, and no sitemap names it. It is the
     one exception, and no page gets `noindex`.
 

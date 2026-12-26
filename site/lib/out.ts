@@ -2,12 +2,15 @@
 import { createHash } from 'node:crypto';
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
+import { recordCounts } from './claims.ts';
 
 export class Out {
   readonly dir: string;
   readonly files = new Map<string, { h: string; n: number }>();
   /** The addresses of the pages that no sitemap names: a day of the calendar without a record. */
   readonly unlisted = new Set<string>();
+  /** The counts that each page states of its own lists, by the file of the page (site/lib/claims.ts, `here`). */
+  readonly counted = new Map<string, string[]>();
   private made = new Set<string>();
 
   /** `keep` leaves the folder as it is (used to write the styles and scripts again on top of a finished build). */
@@ -21,6 +24,11 @@ export class Out {
   /** Writes one file. `path` is relative to the output folder and uses forward slashes. */
   write(path: string, body: string | Buffer): void {
     if (this.files.has(path)) throw new Error(`Two pages want the same file: ${path}`);
+    if (typeof body === 'string' && path.endsWith('.html')) {
+      const page = recordCounts(body);
+      body = page.html;
+      if (page.counted.length) this.counted.set(path, page.counted);
+    }
     const buf = typeof body === 'string' ? Buffer.from(body, 'utf8') : body;
     const full = join(this.dir, path);
     const d = dirname(full);
