@@ -72,6 +72,15 @@ test('a workflow deploys the Workers of its own list and no other, however the c
   }
 });
 
+test('the comment on the fewest pages names the file with the count, and no count that a build can contradict', () => {
+  for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
+    const lines = WORKFLOWS[file].split('\n');
+    const comment = lines[lines.findIndex((line) => /^\s*MIN_PAGES: "\d+"$/.test(line)) - 1];
+    assert.match(comment, /^\s*# .*dist\/_meta\/build\.json/, file);
+    assert.doesNotMatch(comment, /\d/, file);
+  }
+});
+
 /** The part of a workflow before its jobs, without comment lines. */
 const headOf = (text) => text.slice(0, text.indexOf('\njobs:\n')).split('\n').filter((line) => !line.trim().startsWith('#')).join('\n');
 
