@@ -41,6 +41,7 @@ import io
 import json
 import math
 import sqlite3
+import sys
 import time
 from functools import lru_cache
 from pathlib import Path
@@ -48,6 +49,9 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "ingest" / "lib"))
+import manifest  # noqa: E402
+
 HEIGHTS = "datasets/elevation/copernicus-dem-glo30"
 COVER = "datasets/landcover/esa-worldcover-2021"
 
@@ -136,17 +140,19 @@ def blocks_of(z: int, box=WHOLE) -> dict[tuple[int, int], list[tuple[int, int]]]
 # ---- the sources --------------------------------------------------------------------------------------------
 
 class Source:
-    """The files of one data set as one grid of whole degrees. A file that the drive does not hold is open sea."""
+    """The files of one data set as one grid of whole degrees. A file that has no live line in the manifests is open sea."""
 
-    def __init__(self, folder: Path, name: str, span: int, per_degree: int, shift: float, levels: tuple[int, ...], dtype):
-        self.folder, self.name, self.span, self.per_degree = folder, name, span, per_degree
+    def __init__(self, raw: Path, folder: str, name: str, span: int, per_degree: int, shift: float, levels: tuple[int, ...], dtype):
+        self.folder, self.name, self.span, self.per_degree = raw / folder, name, span, per_degree
+        # Decision D75: a file is taken only through its live line. `held` has their names.
+        self.held = {Path(p).name for p in manifest.live_lines([folder + "/"], raw) if p.endswith(".tif")}
         self.shift, self.levels, self.dtype = shift, levels, dtype
         self.open = lru_cache(maxsize=48)(self._open)
 
     def _open(self, lat: int, lon: int):
         import rasterio
-        path = self.folder / self.name.format(lat=lat, lon=-lon)
-        return rasterio.open(path) if path.exists() else None
+        name = self.name.format(lat=lat, lon=-lon)
+        return rasterio.open(self.folder / name) if name in self.held else None
 
     def level(self, wanted: float) -> int:
         """The coarsest level of the files with at least `wanted` pixels in a degree."""
@@ -175,12 +181,11 @@ class Source:
 
 def sources(raw: Path) -> tuple[Source, Source]:
     # A height is the height of a point, so its pixel begins half a pixel to the west and to the north of the degree.
-    heights = Source(raw / HEIGHTS, "Copernicus_DSM_COG_10_N{lat:02d}_00_W{lon:03d}_00_DEM.tif", 1, 3600, 0.5 / 3600, (1, 2, 4, 8), np.float32)
-    cover = Source(raw / COVER, "ESA_WorldCover_10m_2021_v200_N{lat:02d}W{lon:03d}_Map.tif", 3, 12000, 0.0, (1, 2, 4, 8, 16, 32), np.uint8)
+    heights = Source(raw, HEIGHTS, "Copernicus_DSM_COG_10_N{lat:02d}_00_W{lon:03d}_00_DEM.tif", 1, 3600, 0.5 / 3600, (1, 2, 4, 8), np.float32)
+    cover = Source(raw, COVER, "ESA_WorldCover_10m_2021_v200_N{lat:02d}W{lon:03d}_Map.tif", 3, 12000, 0.0, (1, 2, 4, 8, 16, 32), np.uint8)
     for source, least in ((heights, 221), (cover, 33)):
-        held = len([p for p in source.folder.glob("*.tif") if not p.name.startswith("._")])
-        if held < least:
-            raise SystemExit(f"{source.folder} holds {held} files; the map needs {least}")
+        if len(source.held) < least:
+            raise SystemExit(f"{source.folder} has {len(source.held)} files with a live line; the map needs {least}")
     return heights, cover
 
 

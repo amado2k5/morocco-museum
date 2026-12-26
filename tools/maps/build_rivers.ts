@@ -3,19 +3,20 @@
 //
 //   node tools/maps/build_rivers.ts
 //
-// It reads three files of the harvest (the shapes, their table, the manifest), runs on the build machine only, and
-// writes data/_atlas/rivers.json, which is in git. A file whose hash is not the one of the manifest stops it. It adds
+// It reads two files of the harvest (the shapes and their table), each through its live line in the manifests (decision
+// D75), runs on the build machine only, and writes data/_atlas/rivers.json and the list of the two lines, which are in
+// git. A file whose hash is not the one of its line stops it. It adds
 // no river and no name: what the source does not have is not drawn (schema/gaps.json names the missing ones).
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { inFrame } from '../ingest/lib/frame.ts';
-import { manifestFor } from '../ingest/lib/manifest.ts';
-import { RAW, ROOT } from '../ingest/lib/paths.ts';
+import { writeImports } from '../ingest/lib/imports.ts';
+import { liveLine, rawFile, type ManifestLine } from '../ingest/lib/manifest.ts';
+import { ROOT } from '../ingest/lib/paths.ts';
 
 export const RIVERS_FILE = 'data/_atlas/rivers.json';
 const LAYER = 'places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines';
-const MANIFEST = 'manifests/harvest_manifest-requests-git.jsonl';
 
 type Place = [number, number]; // longitude, latitude
 export type River = { name: string; fr?: string; ar?: string; wikidata?: string; kind: string; lines: Place[][] };
@@ -79,14 +80,14 @@ export function riversOf(shapes: Place[][][], rows: Record<string, string>[]): R
 }
 
 if (import.meta.main) {
-  const known = manifestFor([LAYER], join(RAW, MANIFEST));
+  const taken: ManifestLine[] = [];
   let commit = '';
   const read = (path: string): Buffer => {
-    const line = known.get(path) as { sha256?: string; commit?: string } | undefined;
-    if (!line) throw new Error(`${path} has no open line in ${MANIFEST}`);
-    const body = readFileSync(join(RAW, path));
+    const line = liveLine(path) as ManifestLine & { commit?: string };
+    const body = readFileSync(rawFile(path));
     if (createHash('sha256').update(body).digest('hex') !== line.sha256) throw new Error(`${path} is not the file of the manifest`);
     commit = line.commit ?? '';
+    taken.push(line);
     return body;
   };
   const rivers = riversOf(readShp(read(`${LAYER}.shp`)), readDbf(read(`${LAYER}.dbf`)));
@@ -95,6 +96,7 @@ if (import.meta.main) {
   const text = `{"type":"FeatureCollection","from":${JSON.stringify(from)},"features":[\n${features.map((f) => JSON.stringify(f)).join(',\n')}\n]}\n`;
   mkdirSync(dirname(join(ROOT, RIVERS_FILE)), { recursive: true });
   writeFileSync(join(ROOT, RIVERS_FILE), text);
+  writeImports('build_rivers', taken);
   for (const r of rivers) console.log(`${r.name} (${r.kind}, ${r.wikidata ?? 'no Wikidata id'}): ${r.lines.length} lines, ${r.lines.flat().length} points`);
   console.log(`${RIVERS_FILE}: ${rivers.length} rivers, ${Buffer.byteLength(text)} bytes`);
 }

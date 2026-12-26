@@ -15,7 +15,7 @@
 // See docs/engineering/10-library-and-citations.md.
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { documentRecord, documentSlugs, isDocScan, type DocScan } from './lib/documents.ts';
+import { documentLicence, documentRecord, documentSlugs, isDocScan, type DocScan } from './lib/documents.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import {
   bookOf, citedReading, compareVolumes, groupScans, idOf, langCodes, licenceOfBook, heldForSafety, otherReadings, printDates, remember, RULES_VERSION, scanKey, standsApart, xAlt, xVol,
@@ -202,6 +202,8 @@ for (const s of [...docScans].sort((a, b) => (a.doc < b.doc ? -1 : 1))) {
   usedIds.add(id);
   if (heldForSafety(rec)) { held.push(s.doc); continue; }
   recs.push(rec);
+  const { differs } = documentLicence(s, licences);
+  if (differs) console.log(`  licence: ${s.doc}: ${differs}`);
   report.push({ id, from: 'documents', lic: rec.lic!, kind: rec.kind, indexed: s.indexed, vols: 1, label: rec.label, langs: [], author: false, year: rec.start !== undefined, desc: Boolean(rec.desc) });
 }
 

@@ -57,7 +57,7 @@ test('a description in Arabic letters, or one that calls a home a slum, is not s
 
 test('no record in the repository would change if it were written again', () => {
   const changed: string[] = [];
-  for (const cls of readdirSync(join(ROOT, 'data'))) {
+  for (const cls of readdirSync(join(ROOT, 'data')).filter((d) => !d.startsWith('_'))) {
     for (const f of readdirSync(join(ROOT, 'data', cls)).filter((x) => x.endsWith('.jsonl'))) {
       for (const line of readFileSync(join(ROOT, 'data', cls, f), 'utf8').split('\n')) if (line && recordLine(JSON.parse(line) as Rec) !== line) changed.push(line.slice(0, 60));
     }

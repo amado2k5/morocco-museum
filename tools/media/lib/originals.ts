@@ -1,21 +1,26 @@
 // Where the harvested pictures are, and the permanent name ("base") of each one.
 // The base carries the source and the source's own id (`met/546454`), so a derivative's address never changes.
-// This list is made from the harvest only (file names, and the manifest for the host of each file): it does not
-// read `data/`, so the probe and the ingest tools agree on every base.
-import { existsSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
-import { closedPaths } from '../../ingest/lib/manifest.ts';
-import { RAW } from '../../ingest/lib/paths.ts';
+// This list is made from the live lines of the harvest manifests only (decision D75): it opens no folder of the drive
+// and does not read `data/`, so the probe and the ingest tools agree on every base.
+import { liveLines } from '../../ingest/lib/manifest.ts';
 
 export type Original = { base: string; path: string; source: string };
 
 /** Formats that the derive tool reads. Video, PDF, DjVu, sound and SVG files of the Commons sets are left out. */
 export const RASTER = /\.(jpe?g|png|tiff?|gif|webp)$/i;
 
-function list(dir: string): string[] {
-  const full = join(RAW, dir);
-  if (!existsSync(full)) return [];
-  return readdirSync(full).filter((f) => !f.startsWith('._') && !f.endsWith('.part')).sort();
+/** The files and the folders that stand straight in a folder, by the paths of the live lines. */
+function lister(paths: Iterable<string>): (dir: string) => string[] {
+  const inside = new Map<string, Set<string>>();
+  for (const path of paths) {
+    const parts = path.split('/');
+    for (let i = 1; i < parts.length; i++) {
+      const dir = parts.slice(0, i).join('/');
+      if (!inside.has(dir)) inside.set(dir, new Set());
+      inside.get(dir)!.add(parts[i]!);
+    }
+  }
+  return (dir) => [...(inside.get(dir) ?? [])].sort();
 }
 
 /** The museums of the later objects, and the folders of their pictures. */
@@ -30,17 +35,13 @@ export function laterBase(museum: string, sid: string | number): string {
 
 // Not on the list, because the host of their pictures says no in its robots.txt (schema/closed-sites.json; decision
 // D63): the American Numismatic Society (numismatics.org), the Smithsonian (ids.si.edu) and the Wellcome Collection
-// (wellcomecollection.org). The harvest still holds such files; the list below also leaves out every file whose
-// line in the manifest names a closed host.
+// (wellcomecollection.org). The harvest still holds such files; a line that names a closed host is never live.
 export const SOURCES = ['met', 'cleveland', 'walters', 'commons', 'later'] as const;
 export type SourceName = (typeof SOURCES)[number];
 
-/** Every harvested picture of the named sources (all when none is named), in a stable order, without the files of a closed host. */
-export function* originals(sources: readonly string[] = SOURCES, closed: Set<string> = closedPaths()): Generator<Original> {
-  for (const o of listed(sources)) if (!closed.has(o.path)) yield o;
-}
-
-function* listed(sources: readonly string[]): Generator<Original> {
+/** Every harvested picture of the named sources (all when none is named) that has a live line, in a stable order. */
+export function* originals(sources: readonly string[] = SOURCES, live: Iterable<string> = liveLines().keys()): Generator<Original> {
+  const list = lister(live);
   const simple: [string, string][] = [
     ['met', 'met-open-access/images'], ['cleveland', 'cleveland-open-access/images'],
     ['walters', 'museums/walters/images'],
