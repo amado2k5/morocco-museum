@@ -1,6 +1,7 @@
 // Where the objects are: which holders keep them, and how many objects name one. Every page that speaks of this
 // takes its figures from here, so that no page counts a museum that holds no object of the collection, and no page
 // says that every object names its holder.
+import { claim, here } from './claims.ts';
 import { h, num, type Raw } from './html.ts';
 import { byName, type R, type Store } from './store.ts';
 
@@ -32,8 +33,12 @@ export function holdings(store: Store): Holdings {
   return { objects: objects.length, named, inHolders, holders: keepers.filter((k) => k.x.cls === 'holder').length, keepers };
 }
 
+const KEEPERS = 'museums, libraries and collections';
 /** "one museum" or "72 museums, libraries and collections": how many keep the objects. */
-export const holderCount = (n: number): string => (n === 1 ? 'one museum' : `${num(n)} museums, libraries and collections`);
+export const holderCount = (n: number): string => (n === 1 ? 'one museum' : `${num(n)} ${KEEPERS}`);
+
+/** The same with the number marked, for the words of a page. `first`: they begin a sentence. */
+export const keepersWords = (n: number, first = false): Raw => (n === 1 ? h`${first ? 'One museum' : holderCount(1)}` : h`${here(n)} ${KEEPERS}`);
 
 /** "77,637 objects, 77,400 of them in 72 museums, libraries and collections". */
 export function holdingsLine(store: Store): string {
@@ -51,8 +56,8 @@ export function keepersLine(store: Store): Raw {
   const others = s.keepers.filter((k) => k.x.cls !== 'holder').map((k) => k.x);
   const rest = s.named - s.inHolders;
   const unnamed = s.objects - s.named;
-  const all = s.inHolders === s.objects ? `All ${num(s.objects)} objects` : `${num(s.inHolders)} of the ${num(s.objects)} objects`;
-  return h`${all} are in ${holderCount(s.holders)}.${
-    rest ? h` Another ${num(rest)} ${rest === 1 ? 'is' : 'are'} in ${others.length === 1 ? h`<a href="${others[0].url}">${others[0].label}</a>` : 'other places'}.` : ''}${
-    unnamed ? h` For ${num(unnamed)} the sources of this museum name no keeper.` : ''}`;
+  const all = s.inHolders === s.objects ? h`All ${claim(store, 'n:object')} objects` : h`${here(s.inHolders)} of the ${claim(store, 'n:object')} objects`;
+  return h`${all} are in ${keepersWords(s.holders)}.${
+    rest ? h` Another ${here(rest)} ${rest === 1 ? 'is' : 'are'} in ${others.length === 1 ? h`<a href="${others[0].url}">${others[0].label}</a>` : 'other places'}.` : ''}${
+    unnamed ? h` For ${here(unnamed)} the sources of this museum name no keeper.` : ''}`;
 }

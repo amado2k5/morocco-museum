@@ -12,7 +12,8 @@ import { rosette } from './doors.ts';
 import { cards, foreign } from './parts.ts';
 import { page } from './shell.ts';
 
-export function ways(items: [string, string, string | Raw][]): Raw {
+export type Way = [string, string | Raw, string | Raw];
+export function ways(items: Way[]): Raw {
   return h`<ul class="ways">${items.map(([href, title, text]) => h`<li><a href="${href}">${title}</a><span class="d">${text}</span></li>`)}</ul>`;
 }
 

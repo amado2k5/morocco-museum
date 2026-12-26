@@ -1,6 +1,7 @@
 // The seven halls and the search page. The home page is in home.ts.
-import { h, num, raw, type Raw } from '../lib/html.ts';
-import { holderCount, holdings, keepersLine } from '../lib/holdings.ts';
+import { claim, claims, counts } from '../lib/claims.ts';
+import { h, num, raw, textOf, type Raw } from '../lib/html.ts';
+import { holdings, keepersLine, keepersWords } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
@@ -13,7 +14,7 @@ import { guides, peopleToStartWith } from '../lib/guides.ts';
 import { AV_URL, pieces, shapes } from './av.ts';
 import { LONG_VIEW } from '../lib/story.ts';
 import { slideCount } from './story.ts';
-import { findPlace, homePage, landsPanel, ways } from './home.ts';
+import { findPlace, homePage, landsPanel, ways, type Way } from './home.ts';
 import { turnsStrip } from './axes.ts';
 import { doorsHall } from './doors.ts';
 
@@ -25,10 +26,9 @@ export function chapterList(store: Store): Raw {
   return h`<ol class="chapters">${store.chapters.map((c) => h`<li><a href="/${c.id}/"><span class="n">${c.n}</span> <span class="t">${c.label}</span></a><span class="y">${cap(chapterYears(c))}</span><span class="d">${c.long}</span><span class="count">${num(store.inChapter.get(c.id)?.length ?? 0)}</span></li>`)}</ol>`;
 }
 
-function classWay(store: Store, cls: string, text: string): [string, string, string] {
+function classWay(store: Store, cls: string, text: string | Raw): Way {
   const c = store.schema.classes[cls];
-  const n = store.byClass.get(cls)?.length ?? 0;
-  return [CLASS_INDEX[cls], `${cap(c.plural)} (${num(n)})`, text];
+  return [CLASS_INDEX[cls], h`${cap(c.plural)} (${claim(store, `n:${cls}`)})`, text];
 }
 
 const isProvince = (p: R) => p.kind === 'province' || p.kind === 'prefecture';
@@ -51,7 +51,7 @@ export function placeWays(store: Store): Raw {
   const withArabic = (store.byClass.get('place') ?? []).filter((p) => p.names?.some((n) => n.lang === 'ar')).length;
   const byRegion: [string, string, string][] = regionsOf(store).length ? [['/land/#h-regions', t('land.way.regions'), t('land.way.regions.d')]] : [];
   return h`<section aria-labelledby="h-ways"><h2 id="h-ways">${t('land.ways')}</h2>${ways([
-    ['/land/arabic/', t('land.way.arabic'), t('land.way.arabic.d', num(withArabic))],
+    ['/land/arabic/', t('land.way.arabic'), counts('land.way.arabic.d', withArabic)],
     ...byRegion,
     ['/land/#h-lands', t('land.way.lands'), t('land.way.lands.d')]])}</section>`;
 }
@@ -75,7 +75,7 @@ export function regionList(store: Store): Raw {
       const c = inProv.get(String(g.x?.prov ?? '')) ?? { communes: 0, places: 0 };
       const ar = g.names?.find((x) => x.lang === 'ar')?.t;
       const land = store.lands.find((l) => l.id === g.land);
-      return h`<li class="card"${land ? h` data-q="${land.quarter}"` : ''}><a href="${g.url}">${g.label}</a>${ar ? h` <bdi lang="ar" dir="rtl">${ar}</bdi>` : ''}<span class="meta">${land ? h`<span class="tile"></span>${land.short} · ` : ''}${t('land.unit.meta', num(c.communes), num(c.places))}</span></li>`;
+      return h`<li class="card"${land ? h` data-q="${land.quarter}"` : ''}><a href="${g.url}">${g.label}</a>${ar ? h` <bdi lang="ar" dir="rtl">${ar}</bdi>` : ''}<span class="meta">${land ? h`<span class="tile"></span>${land.short} · ` : ''}${counts('land.unit.meta', c.communes, c.places)}</span></li>`;
     })}</ul></li>`;
   })}</ol>`;
 }
@@ -106,9 +106,9 @@ export function hallPages(store: Store, out: Out): number {
     const pic = openingFigure(store, openings().halls[id]);
     return pic ? h`<div class="hall-pic">${pic.html}</div>` : '';
   };
-  const hall = (url: string, id: string, lede: string, body: Raw, extra: { desc?: string; scripts?: string[]; top?: Raw } = {}) => {
+  const hall = (url: string, id: string, lede: string | Raw, body: Raw, extra: { desc?: string; scripts?: string[]; top?: Raw } = {}) => {
     const title = t(`nav.${id}`);
-    out.page(url, page(store, { url, title, hall: id, desc: extra.desc ?? lede, layout: 'p-hall', scripts: extra.scripts },
+    out.page(url, page(store, { url, title, hall: id, desc: extra.desc ?? textOf(lede), layout: 'p-hall', scripts: extra.scripts },
       h`<div class="hall hall-${id}">${crumbs([])}<header class="hall-head"><div><h1>${title}</h1><p class="lede">${lede}</p>${extra.top ?? ''}</div>${head(id)}</header>${body}</div>`));
     pages++;
   };
@@ -117,7 +117,7 @@ export function hallPages(store: Store, out: Out): number {
 
   // Time.
   const states = (store.byClass.get('state') ?? []).slice().sort(byTime);
-  hall('/time/', 'time', t('hall.time.lede', store.chapters.length),
+  hall('/time/', 'time', claims(store, 'hall.time.lede', 'n:chapters'),
     h`<section aria-labelledby="h-turns"><h2 id="h-turns">${t('home.turns')}</h2><p>${t('home.turns.lede')}</p>${turnsStrip(store)}</section>
 <section aria-labelledby="h-chapters"><h2 id="h-chapters">${t('hall.time.chapters')}</h2>${chapterList(store)}</section>
 <section aria-labelledby="h-more"><h2 id="h-more">${t('hall.time.more')}</h2>${ways([
@@ -132,7 +132,7 @@ ${states.length ? h`<section aria-labelledby="h-states">${countHead(2, t('hall.t
 
   // Land.
   const regions = regionsOf(store);
-  hall('/land/', 'land', t('hall.land.lede', store.lands.length),
+  hall('/land/', 'land', claims(store, 'hall.land.lede', 'n:lands'),
     h`<section aria-labelledby="h-lands"><h2 id="h-lands">${t('home.lands')}</h2><p>${t('home.lands.lede')}</p>${landsPanel(store, { counts: true })}</section>
 <section aria-labelledby="h-more"><h2 id="h-more">${t('hall.land.more')}</h2>${ways([
       classWay(store, 'place', t('hall.land.places')),
@@ -163,7 +163,7 @@ ${regions.length ? h`<section aria-labelledby="h-regions">${countHead(2, t('hall
   for (const x of groups) gk.set(x.kind, (gk.get(x.kind) ?? 0) + 1);
   const tally = (cls: string) => h`<ol class="tally">${store.chapters.map((c) => { const k = (store.inChapter.get(c.id) ?? []).filter((r) => r.cls === cls).length; return k ? h`<li><a href="/${c.id}/${k > 12 ? `${cls}/` : ''}">${c.label}</a> <span class="count">${num(k)}</span></li>` : ''; })}</ol>`;
   hall('/people/', 'people', t('hall.people.lede'),
-    h`${topPeople.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">${t('hall.people.wall')}</h2><p>${t('people.wall.note', num(topPeople.length))}</p>${faces(store, topPeople)}</section>` : ''}
+    h`${topPeople.length ? h`<section aria-labelledby="h-top"><h2 id="h-top">${t('hall.people.wall')}</h2><p>${counts('people.wall.note', topPeople.length)}</p>${faces(store, topPeople)}</section>` : ''}
 <section aria-labelledby="h-more"><h2 id="h-more">${t('hall.people.more')}</h2>${ways([
       classWay(store, 'person', t('hall.people.persons')), classWay(store, 'group', t('hall.people.groups'))])}</section>
 ${gk.size > 1 ? h`<section aria-labelledby="h-gk"><h2 id="h-gk">${t('hall.people.groupKinds')}</h2><ul class="tally">${[...gk].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/people/groups/kind/${k}/">${cap(store.schema.kinds.group?.[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
@@ -184,7 +184,7 @@ ${occPages.length ? h`<section aria-labelledby="h-occ"><h2 id="h-occ">${t('hall.
   }
   hall('/collection/', 'collection', t('hall.collection.lede'),
     h`<section aria-labelledby="h-more"><h2 id="h-more">${t('hall.collection.more')}</h2>${ways([
-      classWay(store, 'object', t('hall.collection.objects')), classWay(store, 'holder', t('hall.collection.holders', cap(holderCount(held.holders)))),
+      classWay(store, 'object', t('hall.collection.objects')), classWay(store, 'holder', h`${keepersWords(held.holders, true)}.`),
       ...(shapes(store).length || pieces(store).length ? [[AV_URL, t('av.title'), t('av.door')] as [string, string, string]] : [])])}</section>
 ${objects.length ? '' : h`<p>${t('hall.collection.none')}</p>`}
 ${cities.size ? h`<section aria-labelledby="h-far"><h2 id="h-far">${t('hall.collection.far')}</h2><p>${t('hall.collection.far.lede')}</p><ul class="tally">${[...cities].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([city, c]) => h`<li>${city} <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}

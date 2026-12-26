@@ -163,6 +163,10 @@ export function num(n: number): string {
   return n.toLocaleString('en-US');
 }
 
+/** The words of a piece of HTML, for a place that takes no element: the description of a page, a title. */
+export const textOf = (x: Raw | string): string => (typeof x === 'string' ? x
+  : x.s.replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&'));
+
 /** The words of the small numbers, for a sentence that reads better with a word. The number itself comes from the data. */
 export const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
   'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];

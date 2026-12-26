@@ -4,6 +4,7 @@
 // (tools/check/claims.ts) compares the marked figures of the pages with that file and with the data.
 //
 //   n:<name>                        the records of a class, or one of the names of COUNTS below
+//   page                            a count of what the page itself lists (`here`, `counts`): the build counted it
 //   holdings                        the objects and the museums that keep them, in words
 //   cites:<source id>               the records that cite a source
 //   data:<file>                     the records in a file of the open data
@@ -79,6 +80,14 @@ export function claim(store: Store, key: string): Raw {
 /** An interface string whose places are figures of the museum: `claims(store, 'home.hall.land', 'n:lands', 'n:place')`. */
 export function claims(store: Store, name: string, ...keys: string[]): Raw {
   return raw(esc(t(name)).replace(/\{(\d)\}/g, (_m, i: string) => String(claim(store, keys[Number(i)]!))));
+}
+
+/** The key of a count that belongs to one page: how many records it lists. The build counted it, and no file repeats it. */
+export const PAGE_COUNT = 'page';
+export const here = (n: number): Raw => h`<span data-claim="${PAGE_COUNT}">${num(n)}</span>`;
+/** An interface string whose numbers are counts of what the page lists: `counts('cal.count', list.length)`. */
+export function counts(name: string, ...args: (number | string)[]): Raw {
+  return raw(esc(t(name)).replace(/\{(\d)\}/g, (_m, i: string) => { const a = args[Number(i)] ?? ''; return typeof a === 'number' ? here(a).s : esc(a); }));
 }
 
 export const CLAIMS_FILE = 'claims.json';
