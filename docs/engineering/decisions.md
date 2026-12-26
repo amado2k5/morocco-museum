@@ -790,11 +790,12 @@ yet full is a point of `npm run check:launch`, by name.
    `claims` compares pages, file and data. No number is typed into a function that prints a figure. A number in digits, or a
    number word above twelve, beside a noun of the museum's stock (the names of the classes and of the kinds among them) is a
    fault in every string and template and on every built page, in its text and its attributes; in the strings and templates
-   so is a share of the stock ("half the records"). A number word from two to twelve is none: a rule that asked for a row for "two
-   records" would teach the workers to add rows. A row of `schema/claims.json` holds a true fixed fact: it names the string or
+   so is a share of the stock ("half the records"). In the strings, the pages about the museum and the change log
+   a number word from four to twelve beside the plural of such a noun is a fault too: "twelve books" is a count of the museum and goes through the claim
+   helper, and no row excuses it. "Two records" and "three doors" are plain speech: a rule that asked for a row for them would teach the workers to add rows. A row of `schema/claims.json` holds a true fixed fact: it names the string or
    the page, and gives the source or the decision. The fourteen lands are one: `schema/lands.json` fixes them by design. On a page,
-   the words of the prose and of the records are what their sources say. A text that names the number of the chapters, the lands, the
-   quarters or the doors has the number of the schema, and the two files that state the numbers for machines (`llms.txt`, the index of the open data) say what the records say.
+   the words of the prose and of the records are what their sources say. A text may type the number of the chapters, the lands, the
+   quarters and the doors, and it is the number of the schema, and the two files that state the numbers for machines (`llms.txt`, the index of the open data) say what the records say.
 4. **Scripts (T13).** On the built pages every run of Arabic, Tifinagh and Hebrew names its language and direction (`dir="rtl"` or `dir="ltr"`, never `auto`),
    is isolated from the words beside it (`<bdi>`, or a block of its own), has both brackets of a pair or none, and is in the subset typeface.
 5. **Two builds (T17).** The check `deterministic`, the last of `npm run check`, builds the site once more in another time zone and

@@ -8,7 +8,8 @@
 //      library and the scripts of the site, and in a page of content/en/pages/, a number in digits, or a number word above
 //      twelve, beside a noun of the museum's stock ("Records: 1,726", "two hundred records") is a fault. In the strings and the
 //      code so is a share of the stock ("half the records"), and a number typed as an argument of a function that prints
-//      one. A number word from two to twelve is none ("two records").
+//      one. In the strings, the pages and the change log a number word from four to twelve is a count too ("twelve books");
+//      "two records" and "three doors" are plain speech.
 //   3. Every built page, its text and its spoken attributes: a number beside a noun of the stock is marked with its
 //      key, or is a fixed fact, or stands word for word in the prose or in the records that the page prints.
 //
@@ -92,18 +93,30 @@ export const argumentProblems = (file: string, code: string): Problem[] =>
 /** The parts of the museum that the commission fixed: a text may say their number, and it must be the number of the schema. */
 export type Parts = { chapters: number; lands: number; quarters: number; doors: number };
 const WORDS = ['four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five'];
-/** A number, at most two words between, and one of the fixed parts. "Two lands" and "three doors" are plain speech and are not read. */
-const PART = new RegExp(`(?<![\\w{:./-])(\\d+(?:,\\d{3})*|${[...WORDS].sort((a, b) => b.length - a.length).join('|')})(?![\\d.–-]|,)(?: [\\p{L}-]+){0,2}? (chapters|lands|quarters|doors)\\b`, 'giu');
+const NOUNS = 'records|places|people|persons|monuments|objects|events|works|sources|books|stories|states|groups|pictures|regions|provinces|communes|subjects|pages|texts|accounts|chapters|lands|quarters|doors';
+/** A number, at most two words between, and what the museum counts. "Two records" and "three doors" are plain speech and are not read. */
+const TYPED = new RegExp(`(?<![\\w{:./-])(\\d+(?:,\\d{3})*|${[...WORDS].sort((a, b) => b.length - a.length).join('|')})(?![\\d.–-]|,)(?: [\\p{L}-]+){0,2}? (${NOUNS})\\b`, 'giu');
 const valueOf = (n: string): number => (/^\d/.test(n) ? Number(n.replace(/,/g, '')) : WORDS.indexOf(n.toLowerCase()) + 4);
 
 
-/** The wrong numbers of the fixed parts: "the nine doors" of a museum with eight. */
-export function partProblems(file: string, text: string, fixed: Parts): Problem[] {
+/**
+ * The typed figures of a page or a string, the number words from four to twelve among them: "twelve books" is a count of the
+ * museum, and is printed with its key. The number of a fixed part may be typed, and must be the number of the schema: "the nine
+ * doors" of a museum with eight is a fault.
+ */
+export function typedFigures(file: string, text: string, fixed: Parts): Problem[] {
   const out: Problem[] = [];
   text.split('\n').forEach((line, i) => {
-    for (const m of line.replace(/<!--.*?(?:-->|$)/g, (x) => ' '.repeat(x.length)).matchAll(PART)) {
-      const noun = m[2]!.toLowerCase() as keyof Parts;
-      if (valueOf(m[1]!) !== fixed[noun]) out.push({ file, line: i + 1, message: `"${m[0]}": the museum has ${fixed[noun]} ${noun}` });
+    for (const m of line.replace(/<!--.*?(?:-->|$)/g, (x) => ' '.repeat(x.length)).matchAll(TYPED)) {
+      const said = m[0], n = m[1]!, noun = m[2]!.toLowerCase();
+      if (Object.hasOwn(fixed, noun)) {
+        const right = fixed[noun as keyof Parts];
+        if (valueOf(n) !== right) out.push({ file, line: i + 1, message: `"${said}": the museum has ${right} ${noun}` });
+        continue;
+      }
+      // A small digit is a list or a rule ("the first 12 records"); four digits are a year unless they have a comma. The finder of question 2 reads both.
+      if (/^\d+$/.test(n) && (n.length < 3 || n.length === 4)) continue;
+      out.push({ file, line: i + 1, message: `"${said}" is a figure that is typed; print it with its key ({{n:…}} in a page, claims() for a string)` });
     }
   });
   return out;
@@ -249,7 +262,7 @@ export const claimsCheck: Check = {
     const parts: Parts = { chapters: store.chapters.length, lands: lands.lands.length, quarters: lands.quarters.length, doors: store.doors.length };
     const { fixed } = schema('claims.json') as { fixed: Fixed[] };
     const out = [...typedProblems(typed, fixed, (key) => claimValue(store, key)), ...code.flatMap(([f, c]) => argumentProblems(f, c)),
-      ...typed.filter(([where]) => !where.startsWith('site/') || where.startsWith(STRING)).flatMap(([where, text]) => partProblems(where, text, parts))];
+      ...typed.filter(([where]) => !where.startsWith('site/') || where.startsWith(STRING)).flatMap(([where, text]) => typedFigures(where, text, parts))];
     const dist = join(ROOT, 'dist');
     const file = join(ROOT, 'derived', 'claims.json');
     if (!existsSync(join(dist, 'index.html')) || !existsSync(file)) return [...out, { file: 'derived/claims.json', message: 'the site is not built; run `npm run build` first' }];
