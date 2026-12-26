@@ -4,7 +4,8 @@
 // (tools/check/claims.ts) compares the marked figures of the pages with that file and with the data.
 //
 //   n:<name>                        the records of a class, or one of the names of COUNTS below
-//   page                            a count of what the page itself lists (`here`, `counts`): the build counted it
+//   page                            a count of what the page itself lists (`here`, `counts`): the build counted it, and the
+//                                   file has the counts of each page under its address, in the order of the page
 //   holdings                        the objects and the museums that keep them, in words
 //   cites:<source id>               the records that cite a source
 //   data:<file>                     the records in a file of the open data
@@ -82,20 +83,33 @@ export function claims(store: Store, name: string, ...keys: string[]): Raw {
   return raw(esc(t(name)).replace(/\{(\d)\}/g, (_m, i: string) => String(claim(store, keys[Number(i)]!))));
 }
 
-/** The key of a count that belongs to one page: how many records it lists. The build counted it, and no file repeats it. */
+/**
+ * The key of a count that belongs to one page: how many records it lists. `here` marks it as counted, and the build, when it
+ * writes the page, records the figure under the address of the page and leaves the plain key (`recordCounts`). A mark that
+ * was typed is not recorded, and the check finds it.
+ */
 export const PAGE_COUNT = 'page';
-export const here = (n: number): Raw => h`<span data-claim="${PAGE_COUNT}">${num(n)}</span>`;
+const COUNTED = 'page:counted';
+export const here = (n: number): Raw => h`<span data-claim="${COUNTED}">${num(n)}</span>`;
+/** The page as it is written, and the counts that `here` marked in it, in order. */
+export function recordCounts(html: string): { html: string; counted: string[] } {
+  const counted: string[] = [];
+  const out = html.replace(new RegExp(`<span data-claim="${COUNTED}">([^<]*)</span>`, 'g'), (_m, n: string) => { counted.push(n); return `<span data-claim="${PAGE_COUNT}">${n}</span>`; });
+  return { html: out, counted };
+}
 /** An interface string whose numbers are counts of what the page lists: `counts('cal.count', list.length)`. */
 export function counts(name: string, ...args: (number | string)[]): Raw {
   return raw(esc(t(name)).replace(/\{(\d)\}/g, (_m, i: string) => { const a = args[Number(i)] ?? ''; return typeof a === 'number' ? here(a).s : esc(a); }));
 }
 
 export const CLAIMS_FILE = 'claims.json';
-export type Claims = { v: 1; about: string; values: Record<string, string> };
+/** `values`: the figures of the museum by key. `pages`: the counts of each page's own lists, by the file of the page. */
+export type Claims = { v: 1; about: string; values: Record<string, string>; pages: Record<string, string[]> };
 /** Every figure that a page of this build used, in the order of the keys. */
-export function claimsFile(store: Store): Claims {
+export function claimsFile(store: Store, pages: ReadonlyMap<string, string[]> = new Map()): Claims {
   return {
-    v: 1, about: 'Written by the build (site/lib/claims.ts): each figure that a page of the museum states about the museum, by its key.',
+    v: 1, about: 'Written by the build (site/lib/claims.ts): each figure that a page of the museum states about the museum, by its key; and the counts of what each page lists, by its file.',
     values: Object.fromEntries([...(used.get(store) ?? [])].sort((a, b) => (a[0] < b[0] ? -1 : 1))),
+    pages: Object.fromEntries([...pages].sort((a, b) => (a[0] < b[0] ? -1 : 1))),
   };
 }

@@ -189,7 +189,7 @@ const derivedDir = arg('--derived') ?? (whole && !arg('--out') ? join(ROOT, 'der
 if (derivedDir) {
   mkdirSync(derivedDir, { recursive: true });
   writeFileSync(join(derivedDir, COVERAGE_FILE), JSON.stringify(coverageOf(store), null, 1) + '\n');
-  writeFileSync(join(derivedDir, CLAIMS_FILE), JSON.stringify(claimsFile(store), null, 1) + '\n');
+  writeFileSync(join(derivedDir, CLAIMS_FILE), JSON.stringify(claimsFile(store, out.counted), null, 1) + '\n');
 }
 lap('coverage and claims');
 

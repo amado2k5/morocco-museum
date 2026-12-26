@@ -2,15 +2,18 @@
 // the build. Three questions:
 //
 //   1. The figures that the pages mark (site/lib/claims.ts): each is the value of derived/claims.json, and each value
-//      of that file is what the data gives today.
-//   2. The words that people and agents typed. In a string of site/strings/en.json and in a literal of the templates,
-//      the library and the scripts of the site, a number in digits or in words that stands in one sentence with a noun
-//      of the museum's stock ("eight doors", "Records: 1,726") is a fault, and so is a number typed as an argument of
-//      `t` or `num`. In a page of content/en/pages/ a number beside such a noun is one. schema/claims.json is the short list
-//      of the fixed facts that may stay, each with its reason; one that states a figure of the museum names its key,
-//      and is compared too.
+//      of that file is what the data gives today. A count of what the page itself lists is compared with the counts that the
+//      build recorded for that page.
+//   2. The words that people and agents typed. In a string of site/strings/en.json, in a literal of the templates, the
+//      library and the scripts of the site, and in a page of content/en/pages/, a number in digits, or a number word above
+//      twelve, beside a noun of the museum's stock ("Records: 1,726", "two hundred records") is a fault. In the strings and the
+//      code so is a share of the stock ("half the records"), and a number typed as an argument of a function that prints
+//      one. A number word from two to twelve is none ("two records").
 //   3. Every built page, its text and its spoken attributes: a number beside a noun of the stock is marked with its
 //      key, or is a fixed fact, or stands word for word in the prose or in the records that the page prints.
+//
+// schema/claims.json is the short list of the fixed facts above twelve. Each row says where its words stand and why they are
+// fixed; one that states a figure of the museum names its key, and is compared too.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { claimValue, PAGE_COUNT, type Claims } from '../../site/lib/claims.ts';
@@ -19,78 +22,125 @@ import { load } from '../../site/lib/store.ts';
 import { countFinder, literalsOf, typedArguments, wordsOf } from './counts.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
-/** A fixed fact. `where`: the string or the file that types it; without it, the words of a built page that the code computes. */
+/**
+ * A fixed fact. `where`: the string that says it (`site/strings/en.json <key>`), or the address of the page it stands on
+ * (`/about/method/`). A row excuses its words there and nowhere else.
+ */
 export type Fixed = { where?: string; text: string; reason: string; claim?: string };
 const FIXED_FILE = 'schema/claims.json';
-const LABELS = Object.values((JSON.parse(readFileSync(join(ROOT, 'schema', 'classes.json'), 'utf8')) as { classes: Record<string, { label: string; plural: string }> }).classes).flatMap((c) => [c.label, c.plural]);
+const STRING = 'site/strings/en.json ';
+const schema = (file: string) => JSON.parse(readFileSync(join(ROOT, 'schema', file), 'utf8'));
+/** The label and the plural of every class and of every kind of a class. */
+const LABELS = [...Object.values((schema('classes.json') as { classes: Record<string, { label: string; plural: string }> }).classes).flatMap((c) => [c.label, c.plural]),
+  ...Object.values((schema('kinds.json') as { kinds: Record<string, Record<string, string[]>> }).kinds).flatMap((k) => Object.values(k).flat())];
 const find = countFinder(LABELS);
-/** The counts that a piece of text states: "eight doors". `near`: only a number beside its noun. */
-export const countsIn = (text: string, near = false): string[] => find(text, near).map((x) => x.phrase);
+/** The counts that a piece of text states: "forty doors". `shares`: also "half the doors". */
+export const countsIn = (text: string, shares = false): string[] => find(text, shares).map((x) => x.phrase);
 const same = (a: string, b: string): boolean => a.toLowerCase() === b.toLowerCase();
 
-/** The typed texts of question 2: the name of each string or file, its words, and whether only a number beside its noun counts. */
-export type Typed = [where: string, text: string, near?: boolean];
+/** The typed texts of question 2: the name of each string or file, its words, and whether they are prose, where a share is no fault. */
+export type Typed = [where: string, text: string, prose?: boolean];
+
+/** What is wrong with a row of the list itself. */
+function rowProblem(r: Fixed): string | undefined {
+  if (!r.where) return 'no `where`: name the string (site/strings/en.json <key>) or the address of the page';
+  if (!r.where.startsWith(STRING) && !/^\/(?:[\w./-]+\/)?$/.test(r.where)) return '`where` is neither a string (site/strings/en.json <key>) nor the address of a page';
+  if ((r.reason ?? '').trim().split(/\s+/).length < 8) return 'no reason of eight words or more';
+  if (!/\bD\d+\b|\b(?:schema|docs|source|content)\/[\w./-]+/.test(r.reason)) return 'the reason names neither a source (source/…) nor the design decision (D…, schema/…, docs/…)';
+  const gone = [...r.reason.matchAll(/\b(?:schema|docs|content)\/[\w./-]*\w/g)].map((m) => m[0]).find((f) => !existsSync(join(ROOT, f)));
+  if (gone) return `the reason names ${gone}, which is not there`;
+  if (!countsIn(r.text).length) return 'these words need no row: no number above twelve stands beside a noun of the stock';
+  return undefined;
+}
 
 /** Question 2: the counts of the typed words, and the rows of the list. */
-export function typedProblems(texts: Iterable<Typed>, fixed: Fixed[], value: (key: string) => string): Problem[] {
+export function typedProblems(texts: Typed[], fixed: Fixed[], value: (key: string) => string): Problem[] {
   const out: Problem[] = [];
   const met = new Set<Fixed>();
-  for (const [where, text, near] of texts) {
-    for (const count of countsIn(text, near)) {
+  for (const [where, text, prose] of texts) {
+    for (const count of countsIn(text, !prose)) {
       const row = fixed.find((r) => r.where === where && same(r.text, count));
       if (row) met.add(row);
       else out.push({ file: where, message: `"${count}" states a count with a typed number; print the figure with its key (site/lib/claims.ts), or give the words a row in ${FIXED_FILE} with the reason` });
     }
   }
+  const strings = new Map([...texts].map(([where, text]) => [where, text]));
   for (const r of fixed) {
-    const at = r.where ?? 'the built pages';
-    if ((r.reason ?? '').trim().split(/\s+/).length < 5) out.push({ file: FIXED_FILE, message: `${at}, "${r.text}": no reason` });
-    if (r.where && !met.has(r)) out.push({ file: FIXED_FILE, message: `${at}, "${r.text}": these words are not there any more; take the row out` });
+    const wrong = rowProblem(r);
+    if (wrong) { out.push({ file: FIXED_FILE, message: `${r.where ?? '(nowhere)'}, "${r.text}": ${wrong}` }); continue; }
+    // A string may have a place where the row has a word that the code computes; then the built pages are asked (question 3).
+    if (r.where!.startsWith(STRING) && !met.has(r) && !(strings.get(r.where!) ?? '').includes('{')) out.push({ file: FIXED_FILE, message: `${r.where}, "${r.text}": these words are not there any more; take the row out` });
     if (r.claim) {
       const said = /^[\p{L}\d,.-]+/u.exec(r.text)?.[0].toLowerCase() ?? '';
       const n = NUMBER_WORDS.includes(said) ? String(NUMBER_WORDS.indexOf(said)) : /^\d/.test(said) ? said : '';
       const now = value(r.claim);
-      if (n !== now) out.push({ file: r.where ?? FIXED_FILE, message: `"${r.text}" says ${n || 'no number'}, and the figure ${r.claim} is ${now}` });
+      if (n !== now) out.push({ file: FIXED_FILE, message: `${r.where}, "${r.text}" says ${n || 'no number'}, and the figure ${r.claim} is ${now}` });
     }
   }
   return out;
 }
-/** The numbers that a file of code types as an argument of `t` or `num`. */
+/** The numbers that a file of code types as an argument of a function that prints one, and the marks that it types itself. */
 export const argumentProblems = (file: string, code: string): Problem[] =>
-  typedArguments(code).map((x) => ({ file, message: `${x} prints a typed number; take it from the data` }));
+  [...typedArguments(code).map((x) => ({ file, message: `${x} prints a typed number; take it from the data` })),
+    ...(file !== 'site/lib/claims.ts' && literalsOf(code).some((l) => l.includes('data-claim')) ? [{ file, message: 'types a mark data-claim; only the helpers of site/lib/claims.ts write one' }] : [])];
 
 const MARK = /<span data-claim="([^"]*)">([\s\S]*?)<\/span>/g;
-/** Question 1 for one page. */
-export function markProblems(file: string, html: string, claims: Pick<Claims, 'values'>): Problem[] {
+/** Question 1 for one page. `file` is its place in the folder of the build: `dist/person/x/index.html`. */
+export function markProblems(file: string, html: string, claims: Pick<Claims, 'values' | 'pages'>): Problem[] {
   const out: Problem[] = [];
   let marks = 0;
+  const listed: string[] = [];
   for (const m of html.matchAll(MARK)) {
     marks++;
     const key = m[1]!.replace(/&amp;/g, '&');
     const said = m[2]!.replace(/<[^>]*>/g, '').trim();
     const value = claims.values[key];
-    if (key === PAGE_COUNT) { if (!/^\d[\d,]*$/.test(said)) out.push({ file, message: `the count of the page "${said}" is no number` }); }
+    if (key === PAGE_COUNT) listed.push(said);
     else if (value === undefined) out.push({ file, message: `the figure "${said}" has the key ${key}, which derived/claims.json does not have` });
     else if (value !== said) out.push({ file, message: `the figure ${key} is "${said}" on the page and "${value}" in derived/claims.json` });
+  }
+  // The counts of the page's own lists, one by one in their order.
+  const counted = claims.pages[file.replace(/^dist\//, '')] ?? [];
+  for (let i = 0; i < Math.max(listed.length, counted.length); i++) {
+    if (listed[i] !== counted[i]) { out.push({ file, message: `count ${i + 1} of the page is "${listed[i] ?? 'not there'}", and the build counted "${counted[i] ?? 'nothing'}" (derived/claims.json)` }); break; }
   }
   const all = html.split('data-claim=').length - 1;
   if (all !== marks) out.push({ file, message: `${all - marks} element(s) carry data-claim and do not come from the helper of site/lib/claims.ts` });
   return out;
 }
 
+const patterns = new Map<string, RegExp>();
+/** The words of a string as a page prints them: each place of the string holds a few words. */
+function patternOf(text: string): RegExp {
+  let p = patterns.get(text);
+  if (!p) patterns.set(text, p = new RegExp(text.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().split(/\{\d\}/).map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[^|]{1,80}?'), 'gu'));
+  return p;
+}
+/** The words of a page without its fixed facts: a row takes its own words out of its own string, or out of its own page. */
+function excused(words: string, file: string, fixed: Fixed[], met: Set<Fixed>, strings: Record<string, string>): string {
+  for (const r of fixed) {
+    if (!r.where) continue;
+    const take = (s: string): string => { const at = s.toLowerCase().indexOf(r.text.toLowerCase()); if (at < 0) return s; met.add(r); return `${s.slice(0, at)}\u25a1${s.slice(at + r.text.length)}`; };
+    const text = r.where.startsWith(STRING) ? strings[r.where.slice(STRING.length)] : undefined;
+    if (text) words = words.replace(patternOf(text), take);
+    else if (`dist${r.where}index.html` === file) words = take(words);
+  }
+  return words;
+}
+
 /**
  * Question 3 for one page. `printed`: whether words stand in the prose or in the records, which state what their sources
- * say. A page that speaks of the museum itself is asked without it.
+ * say. A page that speaks of the museum itself is asked without it. `strings`: the strings of the interface, by which a
+ * row knows its own words on a page. `chapters`: the number and the name of each chapter ("15 Zawiyas …"), which is no count.
  */
-export function pageCounts(file: string, html: string, fixed: Fixed[], printed: (words: string) => boolean, met: Set<Fixed> = new Set()): Problem[] {
+export function pageCounts(file: string, html: string, fixed: Fixed[], printed: (words: string) => boolean, met: Set<Fixed> = new Set(), strings: Record<string, string> = {}, chapters: string[] = []): Problem[] {
   const out = new Map<string, Problem>();
   const { text, spoken } = wordsOf(html);
   let said: string | undefined;
-  const look = (words: string, attribute: boolean) => {
-    for (const { phrase, sentence } of find(words, true)) {
+  const look = (all: string, attribute: boolean) => {
+    const words = excused(chapters.reduce((x, c) => x.replaceAll(c, ' | '), all), file, fixed, met, strings);
+    for (const { phrase, sentence } of find(words)) {
       if (out.has(phrase)) continue;
-      const row = fixed.find((r) => same(r.text, phrase) || (r.where && r.text.toLowerCase().includes(phrase.toLowerCase())));
-      if (row) { met.add(row); continue; }
       // An attribute takes no element: it may repeat a figure that the page prints with its mark.
       if (attribute) {
         said ??= wordsOf(html, true).text;
@@ -148,7 +198,7 @@ export const claimsCheck: Check = {
       ...code.flatMap(([f, c]) => typedOfCode(f, c)),
       ...readdirSync(pages).filter((f) => f.endsWith('.md')).sort().map((f): Typed => [`content/en/pages/${f}`, readFileSync(join(pages, f), 'utf8'), true]),
     ];
-    const { fixed } = JSON.parse(readFileSync(join(ROOT, FIXED_FILE), 'utf8')) as { fixed: Fixed[] };
+    const { fixed } = schema('claims.json') as { fixed: Fixed[] };
     const out = [...typedProblems(typed, fixed, (key) => claimValue(store, key)), ...code.flatMap(([f, c]) => argumentProblems(f, c))];
     const dist = join(ROOT, 'dist');
     const file = join(ROOT, 'derived', 'claims.json');
@@ -158,6 +208,7 @@ export const claimsCheck: Check = {
       const now = claimValue(store, key);
       if (now !== value) out.push({ file: 'derived/claims.json', message: `${key} is "${value}" in the build and "${now}" in the data; build the site again` });
     }
+    const chapters = store.chapters.map((c) => `${c.n} ${c.label}`);
     let marked = 0;
     const met = new Set<Fixed>();
     const printed = printedWords();
@@ -168,11 +219,11 @@ export const claimsCheck: Check = {
       const about = f === 'index.html' || (f.startsWith('about/') && f !== 'about/changelog/index.html');
       pagesRead++;
       marked += html.split('data-claim=').length - 1;
-      out.push(...markProblems(`dist/${f}`, html, claims), ...pageCounts(`dist/${f}`, html, fixed, about ? () => false : printed, met));
+      out.push(...markProblems(`dist/${f}`, html, claims), ...pageCounts(`dist/${f}`, html, fixed, about ? () => false : printed, met, strings, chapters));
       if (MUST_MARK.includes(f) && !html.includes('data-claim=')) out.push({ file: `dist/${f}`, message: 'the page speaks of the museum and marks no figure' });
     }
-    for (const r of fixed) if (!r.where && !met.has(r)) out.push({ file: FIXED_FILE, message: `"${r.text}": no built page says these words any more; take the row out` });
-    claimsCheck.note = `${pagesRead} pages read, ${marked} marked figures`;
+    for (const r of fixed) if (r.where && !met.has(r)) out.push({ file: FIXED_FILE, message: `${r.where}, "${r.text}": no built page says these words any more; take the row out` });
+    claimsCheck.note = `${pagesRead} pages read, ${marked} marked figures, ${fixed.length} fixed facts`;
     return out;
   },
 };
