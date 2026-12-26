@@ -90,7 +90,7 @@ function centuryTable(store: Store): string {
   const rows = [...(keys.includes('early') ? ['early'] : []), ...centuries, ...(keys.includes('none') ? ['none'] : [])];
   const name = (k: string) => (/\d/.test(k) ? centuryName(Number(k)) : t(`begun.${k}`));
   const caption = esc(t('begun.caption'));
-  return `\n\n<div class="table-wrap" role="region" tabindex="0" aria-label="${caption}"><table><caption>${caption}</caption><thead><tr><th scope="col">${esc(t('begun.century'))}</th>${
+  return `\n\n<div class="table-wrap by-century" role="region" tabindex="0" aria-label="${caption}"><table><caption>${caption}</caption><thead><tr><th scope="col">${esc(t('begun.century'))}</th>${
     classes.map((cls) => `<th scope="col">${esc(store.schema.classes[cls]!.plural.replace(/^./, (x) => x.toUpperCase()))}</th>`).join('')}</tr></thead><tbody>${
     rows.map((k) => `<tr><th scope="row">${esc(name(k))}</th>${classes.map((cls) => `<td class="num">${String(claim(store, `begun:${cls}:${k}`))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>\n\n`;
 }
@@ -145,7 +145,7 @@ export function aboutPages(store: Store, out: Out): number {
     // A note to the builder about a sentence that must be checked before launch is no part of the page. The check
     // `claims` finds every such note, and the deploy refuses a museum that still has one.
     const figures: string[] = [];
-    const filled = fill(store, front.body.replace(LAUNCH_NOTE, ''), f, figures).replace(/\n\n<div class="table-wrap"[^>]*>[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
+    const filled = fill(store, front.body.replace(LAUNCH_NOTE, ''), f, figures).replace(/\n\n<div class="table-wrap[^>]*>[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
     let html = anchorHeadings(prose(filled, notes).s).replace(/CLAIMHOLDER(\d+)X/g, (_m, i: string) => figures[Number(i)]!);
     for (const id of FIXED_ANCHORS) html = html.replace(`id="a-${id}"`, `id="${id}"`);
     store.texts.push({ url, title: front.title, kind: t('foot.about'), parts: partsOf(html.replace(/<p>TABLEHOLDER\d+<\/p>/g, '')) });

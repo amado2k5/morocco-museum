@@ -17,7 +17,7 @@ A list of the files for programs is at [/data/index.json](/data/index.json).
 
 ## The records by century
 
-The table counts the records by the date at which they begin. An object, a monument or a work begins when it was made, a person at birth, a state or a group when it was founded. The table has no column for a class without a date.
+The table counts the records by the date at which they begin. An object, a monument or a work begins when it was made, a person at birth, a state or a group when it was founded, a source when it was published. The table has no column for a class without a date.
 
 {{century-table}}
 

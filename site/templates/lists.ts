@@ -5,7 +5,7 @@ import { byName, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { introOf } from '../lib/intros.ts';
 import { cards, crumbs, pager, PER_PAGE } from './parts.ts';
-import { sourceItems } from './record.ts';
+import { sourceItems } from './source-items.ts';
 import { page } from './shell.ts';
 
 export type ListOpts = {
