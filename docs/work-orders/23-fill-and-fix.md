@@ -99,11 +99,13 @@ name of a list enters only by its tie.
     without a date of death passes frame 7, and it prints how many there are (`_phase-a-builds-3.md`, row 7). This order adds no
     person to reach a number.
 14. **A story on one person or one object** is not among the twenty of order 19. You may propose one, as one line in `QUESTIONS.md`.
-15. **One house form for each name of a unit.** Thirteen units have another English form than the unit above them (`plan.md`, section
-    4b: Marrakech in Marrakesh Prefecture, Laayoune in Laâyoune Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben
-    Salah Province). The form in Latin letters that the official census list gives the name wins, in both labels. The other form
-    stays among the names of the record, so that the search finds it. The rule is written in the tool of the places, not by hand in
-    `data/`. Where an address changes, `former.ts` keeps the old one.
+15. **One house form for each name of a unit.** The labels of the museum are English. A unit that is named after a place carries the
+    English label of the museum's record of that place, the form on the page of the place: Laayoune, Smara.
+    - The form of the census list stays among the names of the record as the French name, with its source.
+    - Where the museum has no record of a place of that name, the unit keeps its own label, and nothing is changed.
+    - The units to bring into line are found by reading the records, not from a typed list. The review of Set 4 counted 13
+      (`plan.md`, section 4b). A comparison of the labels on 26 December 2026 found 10 of them; the worker finds the rest by this rule.
+    - The rule is written in the tool of the places, not by hand in `data/`. Where an address changes, `former.ts` keeps the old one.
 16. **Small work left from phase A.** Each row has its source of truth; without that source the row stays open and nothing is guessed.
 
 | Small work | Source of truth |
