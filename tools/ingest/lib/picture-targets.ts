@@ -36,7 +36,7 @@ export function loadTargets(also: Set<string> = new Set(), below: ReadonlyMap<st
   for (const cls of LINK_CLASSES) {
     if (HAND_ONLY.includes(cls)) {
       const named = [...also].filter((id) => classOf(id) === cls).map((id) => `"id":"${id}"`);
-      if (named.length) for (const r of records(cls, '', named)) if (also.has(r.id)) recs.push({ ...r, ext: undefined, x: undefined });
+      if (named.length) for (const r of records(cls, '', named)) if (also.has(r.id)) recs.push(r);
       continue;
     }
     for (const r of records(cls, '', ['"p18"', '"commonscat"', '"wikidata"', ...[...also].map((id) => `"id":"${id}"`)])) {
