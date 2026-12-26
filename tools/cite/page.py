@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Shows the text of one page of a book of the library index, as the index holds it.
+"""Shows the text of one page of a book of the library, or of an official document, as the index holds it.
 
 A writer reads the page before a sentence cites it: the citation checker compares words, and only a reader
 knows what the page says.
@@ -29,6 +29,7 @@ def main() -> int:
     ap.add_argument('locator', nargs='*', help='v.<volume> and p.<page>, as in a citation marker')
     ap.add_argument('--around', type=int, default=0, help='also show this number of pages before and after')
     ap.add_argument('--index', type=Path, help='the library index (default: $MUSEUM_INDEX, then the LaCie)')
+    ap.add_argument('--docs-index', type=Path, help='the index of the documents shelf (default: $MUSEUM_DOCS_INDEX, then the work folder)')
     args = ap.parse_args()
 
     sources = citelib.load_sources()
@@ -37,7 +38,7 @@ def main() -> int:
         print(f'There is no record source/{args.slug} in data/source/.', file=sys.stderr)
         return 2
     vols = source['vols']
-    db = citelib.open_index(args.index)
+    db = citelib.open_index(citelib.index_of(source, args.index, args.docs_index))
 
     def size(vol: dict) -> int | None:
         if not vol.get('f'):

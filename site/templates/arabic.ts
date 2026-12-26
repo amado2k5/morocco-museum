@@ -97,7 +97,7 @@ export function arabicIndex(store: Store, out: Out, o: ListOpts): number {
     h`<li><a href="${o.base}${no(l)}/">${foreign(l, 'ar')}${count((letters.get(l)?.length ?? 0) + words.filter((w) => w.letter === l).reduce((n, w) => n + w.items.length, 0))}</a></li>`)}</ul></nav>` : '';
   const split = (w: WordGroup) => w.items.length > SPLIT_FROM;
   const wordNav = (list: WordGroup[], id: string, title: string): Raw | '' => (list.length
-    ? h`<section aria-labelledby="${id}"><h2 id="${id}">${title}</h2><nav class="az az-ar" aria-labelledby="${id}"><ul dir="rtl">${list.map((w) =>
+    ? h`<section aria-labelledby="${id}"><h2 id="${id}">${title}</h2><nav class="az az-ar az-words" aria-labelledby="${id}"><ul dir="rtl">${list.map((w) =>
       h`<li><a href="${o.base}${w.slug}/">${foreign(w.word, 'ar')}${count(w.items.length)}</a></li>`)}</ul></nav></section>` : '');
   const shell = (url: string, title: string, n: number, intro: string, trail: [string, string][], body: Raw) =>
     out.page(url, page(store, { url, title, hall: o.hall, desc: intro, layout: 'p-list' }, h`<div class="list-page">${crumbs(trail)}
@@ -112,7 +112,7 @@ ${body}</div>`));
     // The way to the names whose second word begins with this letter: a reader may think of that word first.
     const second = words.filter((w) => split(w) && w.letters.has(l));
     const top = h`${letterNav}${wordNav(words.filter((w) => w.letter === l), 'h-words', t('ar.words'))}${second.length
-      ? h`<section aria-labelledby="h-second"><h2 id="h-second">${t('ar.second', l)}</h2><nav class="az az-ar" aria-labelledby="h-second"><ul dir="rtl">${second.map((w) =>
+      ? h`<section aria-labelledby="h-second"><h2 id="h-second">${t('ar.second', l)}</h2><nav class="az az-ar az-words" aria-labelledby="h-second"><ul dir="rtl">${second.map((w) =>
         h`<li><a href="${o.base}${w.slug}/${no(l)}/">${foreign(`${w.word} ${l}…`, 'ar')}${count(w.letters.get(l)!.length)}</a></li>`)}</ul></nav></section>` : ''}<h2>${t('ar.others')}</h2>`;
     pages += listPages(store, out, { ...o, base: `${o.base}${no(l)}/`, title: `${o.title}: ${l}`, intro: undefined, top,
       items: (letters.get(l) ?? []).map((x) => x.r), ar: true, crumbs: trail });
@@ -126,7 +126,7 @@ ${body}</div>`));
       continue;
     }
     const parts: [string, string, Named[]][] = AR_LETTERS.filter((l) => w.letters.has(l)).map((l) => [l, String(no(l)), w.letters.get(l)!]);
-    const nav = h`<nav class="az az-ar" aria-label="${t('ar.next', w.word)}"><ul dir="rtl">${parts.map(([l, slug, list]) =>
+    const nav = h`<nav class="az az-ar az-words" aria-label="${t('ar.next', w.word)}"><ul dir="rtl">${parts.map(([l, slug, list]) =>
       h`<li><a href="${base}${slug}/">${foreign(`${w.word} ${l}…`, 'ar')}${count(list.length)}</a></li>`)}${
       w.rest.length ? h`<li><a href="${base}other/">${t('ar.rest')}${count(w.rest.length)}</a></li>` : ''}</ul></nav>`;
     shell(base, title, w.items.length, t('ar.word.split', w.word), up, nav);

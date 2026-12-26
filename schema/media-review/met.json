@@ -3,7 +3,7 @@
   "looked": [
     {
       "set": "met",
-      "pictures": 104,
+      "pictures": 122,
       "how": "every picture, on sheets of six made from the derivatives; the manuscripts, the tiles and the things with writing also alone at 1,500 pixels",
       "at": "2026-12-26"
     }
@@ -20,6 +20,16 @@
     {
       "id": "media/met-12149",
       "shows": "A painted doorway with a pointed arch and a half-open door in a pale wall; no person.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-12308",
+      "shows": "A watercolour of a street that climbs under an arch, with a white dome behind; no person.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-12430",
+      "shows": "A watercolour of a narrow street between white walls; no person.",
       "say": "ok"
     },
     {
@@ -139,6 +149,11 @@
       "say": "ok"
     },
     {
+      "id": "media/met-336668",
+      "shows": "An etching of a young woman in embroidered dress and a tall head cloth, who sits beside another woman on a mat.",
+      "say": "ok"
+    },
+    {
       "id": "media/met-337389",
       "shows": "A printed picture of a bearded man in a hooded cloak who sits and plays a bowed string instrument, with a drum beside him.",
       "say": "ok"
@@ -151,6 +166,76 @@
     {
       "id": "media/met-342994",
       "shows": "A pencil drawing: a sultan on horseback under a parasol, with attendants on foot.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-360692",
+      "shows": "A print of a hill beside the sea with the walls and towers of Tangier far off, and its title in a scroll.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-360693",
+      "shows": "A print of the walls of Tangier on their hill, with the harbour mole and ships.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-360694",
+      "shows": "A print of a castle with towers on a rock above the strand, with wagons on the road.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-360695",
+      "shows": "A print of the roofs of a town below a hill with a fort.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-360696",
+      "shows": "A print of a round gate tower and town walls above the harbour, with two men in front.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-360697",
+      "shows": "A print of long town walls between low hills and a bay, with two riders.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-361747",
+      "shows": "A print of a hill beside the sea with the walls and towers of Tangier far off, another copy.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-361748",
+      "shows": "A print of the walls of Tangier on their hill, with the harbour mole and ships, another copy.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-361749",
+      "shows": "A print of a round gate tower and town walls above the harbour, another copy.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-361750",
+      "shows": "A print of long town walls between low hills and a bay, with two riders, another copy.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-361751",
+      "shows": "A print of the roofs of a town below a hill with a fort, another copy.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-361752",
+      "shows": "A print of the roofs of a town with a castle above the sea.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-361773",
+      "shows": "A print of a round gate tower and town walls above the harbour, a third copy.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-399798",
+      "shows": "A dark etching of three men in hooded cloaks who sit before a large broken door.",
       "say": "ok"
     },
     {
@@ -488,6 +573,11 @@
     {
       "id": "media/met-719986",
       "shows": "A printed playing card, the knave of clubs: a man in a cloak and a head cloth who smokes a long pipe.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-721990",
+      "shows": "A printed card: the head and shoulders of a woman in a red head cloth with large earrings.",
       "say": "ok"
     },
     {

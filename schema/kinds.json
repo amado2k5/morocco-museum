@@ -88,6 +88,7 @@
     "place": {
       "ancient-city": ["ancient city", "ancient cities"],
       "ancient-place": ["ancient place", "ancient places"],
+      "archaeological-site": ["archaeological site", "archaeological sites"],
       "arrondissement": ["arrondissement", "arrondissements"],
       "bay": ["bay", "bays"],
       "beach": ["beach", "beaches"],

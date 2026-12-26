@@ -21,12 +21,13 @@ import { idsCheck, safetyCheck, schemaCheck, sourcesCheck } from './records.ts';
 import { searchCheck, textCheck } from './search.ts';
 import { territoryCheck } from './territory.ts';
 import { livesCheck } from './lives.ts';
+import { placesCompleteCheck } from './places-complete.ts';
 import { positionsCheck } from './positions.ts';
 import { rawCheck, valuesCheck } from './words.ts';
 
 // Fast checks first, so a defect is reported in seconds. The checks of the built site come last; they need
 // `npm run build` first.
-export const CHECKS: Check[] = [hygiene, encoding, residue, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, gapsCheck, schemaCheck, sourcesCheck, closedCheck, valuesCheck, rawCheck, livesCheck, positionsCheck, ledesCheck, licences, reviewed, cites, accounts, textlinks, doclinks,
+export const CHECKS: Check[] = [hygiene, encoding, residue, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, gapsCheck, schemaCheck, sourcesCheck, closedCheck, valuesCheck, rawCheck, livesCheck, positionsCheck, placesCompleteCheck, ledesCheck, licences, reviewed, cites, accounts, textlinks, doclinks,
   contrastCheck, ...BUILT, territoryCheck, searchCheck, textCheck];
 
 const wanted = process.argv.slice(2);

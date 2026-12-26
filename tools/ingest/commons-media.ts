@@ -120,6 +120,9 @@ function main(): void {
         if (!localPd(side)) throw new Error(`schema/commons-us-grounds.json: Commons names no ground of one country for ${id}; take the entry out`);
       }
       if ('why' in made) { bump(made.why.replace(/"[^"]*"/, '…')); continue; }
+      // What a person saw in the picture is its alternative text; the text of the file page is cut and in the words of its author.
+      const seen = review.lineOf(id)?.shows;
+      if (seen) made.rec.desc = seen;
       if (line.sha256) made.rec.x = { ...made.rec.x, sha256: line.sha256 };
       if (findBlocked(JSON.stringify(made.rec)).length) { bump('left out by the content-safety rule'); continue; }
       candidates[set]++;

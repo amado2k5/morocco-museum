@@ -69,7 +69,7 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 | 1 | Design and architecture documents, the plan, the board tool | merged 26 Dec (pull request 5) |
 | 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | merged 26 Dec (pull request 6) |
 | 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | in work (26 Dec), branch `set-03-thin-slice` |
-| 4 | Places: the administrative tree joined to the gazetteer; lands; names in three scripts; the locator map | |
+| 4 | Places: the administrative tree joined to the gazetteer; lands; names in three scripts; the locator map | in work (26 Dec), branch `set-04-places`: the census list is the spine (1,631 units); the villages and douars follow as rule set 3 |
 | 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | |
 | 6 | The library: source records, the citation tools, "In the library", the OCR batches in the index | |
 | 7 | Objects, coins and pictures: every open collection on the drive, checked file by file; media derivatives, cards and packs | |
@@ -102,6 +102,15 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   D47 to D54, D61 to D63, D65 and D66. The proof of the whole path is `tools/dev/prove-path.mjs`. The slice first
   held 5 coins of the American Numismatic Society with 10 pictures; they were taken out before the merge, because the robots.txt of the
   host names ClaudeBot (decision D63).
+- **26 Dec 11:40** Set 4 on the branch `set-04-places` (on top of Set 3): the census of 2024 is the spine of the
+  places. 1,732 place records: 12 regions, 62 provinces, 13 prefectures, 1,503 communes (94 cities, 147 towns,
+  1,261 rural communes and one urban commune whose count the census did not collect itself), 41 arrondissements
+  and 101 other places. Target T2 has its check
+  (`places-complete`). With the last state of Set 3 merged in (no coins, decision D63), all 36 checks pass, and of
+  1,425 tests 1,406 pass, 19 wait and none fails, in the working copy on the internal disk (D55). Decisions
+  D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is done in a working copy on the internal disk.
+  After the fresh review (the same day): 1,726 place records, with 81 cities, 139 towns, 1,282 rural communes, one urban
+  commune with a starred count, and 95 other places; 1,504 tests, 1,485 pass, 19 wait and none fails.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -118,12 +127,14 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
 is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
-of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail. They wait for:
+of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail.
+On the branch of Set 4, with that state merged in and the repairs of its review made: 1,504 tests, 1,485 pass, 19 wait, 0 fail.
+They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
 | `derived/tiles/tiles.json` (the land under the atlas) | `tests/deploy/publish-tiles.test.js` (1), `tests/workers/site-workerd.test.js` (1) | 8 |
-| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 283 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
+| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 1,815 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
 | `derived/media/` (the index of the media packs) | `tests/deploy/smoke-parts.test.js` (1), `tests/media-pack-reader.test.js` (1) | 7 |
 | Records of the classes object, media, holder and work; pictures from Wikimedia Commons | 8 tests of titles, captions, sizes, word lists and the way an object is cited | 5, 7 |
 | The search guides, the list of names, the stories | 4 tests (`guides`, `arabic`, `story`, the page state) | 11, 12 |
@@ -215,10 +226,49 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     the coins that were taken out with decision D63).
   - Set 7 and Set 14: the test for captions in another language is a word list for seven languages. A caption in
     another language is found only by the eye of the picture review.
-  - Set 4: two provinces lie on both sides of the parallel of the standing note (Assa-Zag, Tarfaya); a unit must
-    carry the note when a unit inside it does (D53 decided by the point of the unit alone).
   - `monument/dar-al-magana` reads "House in Fez": the type of the source is right and says little; the writing
     sets give the monument its sentence.
+- From Set 4 (26 December), rule set 2 of the places:
+  - The douars (33,189 in the census list, with an Arabic name, a commune and counts; no position) and the 58,254
+    places of the stored Wikidata that reach no province: rule set 3, with the boundaries of the communes from
+    OpenStreetMap as shapes, and the gazetteer export that is set aside in the scratch folder
+    (`set-04/gazetteer_export.py`; the gazetteer's own join of Wikidata to GeoNames is by name and has wrong pairs,
+    so it is not used for positions).
+  - A place page shows its lines for the chapters only when its land has a record in some chapter. Today that is
+    one land. Set 5 fills the lands; the launch check then gets the point "every land has records in two chapters
+    or more", so that T2 is true on every page.
+  - Done in Set 4 after the review of Set 3: a place outside the list takes the newest count that the source gives
+    with a year, and a count with no year is left out (the check `places-complete` holds it).
+  - Done in Set 4 after the review of Set 3: a province or a region with a part south of the parallel of the
+    standing note carries the note and names the part (decision D60; Assa-Zag, Tarfaya, Guelmim-Oued Noun). A
+    record of another class (a monument, an event) that lies in a flagged place takes the flag from its own tool;
+    Set 5 gives those tools the same rule and the check its second half.
+  - The Tifinagh names of OpenStreetMap (462 units) wait for a sample read against a source of IRCAM.
+  - The eight doors have no word in Arabic and in Tifinagh yet; each needs a source.
+  - "Mechouar" (Casablanca) is the label of a commune and reads like a common word; the page of Volubilis says
+    "in Oualili"; both are for the writing sets.
+  - The licence line "This record is made from OpenStreetMap data" must say which part (Set 13).
+  - A cercle is a fact on its communes. If a later set wants pages for the 213 cercles, the list and the
+    relations of level 6 are there.
+- From the fresh review of Set 4 (26 December; the journal names what was repaired in the set):
+  - 13 units have another English form than the unit above them (Marrakech in Marrakesh Prefecture, Laayoune in Laâyoune
+    Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). One house form for each name.
+  - `place/karia` is "in El Jadida Province" and lies 2.4 km from Sidi Bennour, in another province; communes of El Jadida
+    lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
+    which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
+  - Taznakht and Amtoudi lost an Arabic name because a commune with another label has the same one.
+  - The communes near the parallel (Tah lies 0.6 km north of it) are tested again when the shapes of the communes come
+    (rule set 3): a commune is an area, and not its point.
+  - The check `places-complete` does not test the lines for the chapters: 1,034 pages have none until Set 5 fills the lands.
+  - When a place reaches two provinces through its parents, the first in the order of the source is taken. The tool
+    counts and lists such places now; today none of the 95 is one.
+  - `tools/ingest/lib/townfigures.ts` is used by one test and by no tool, and speaks of units of Egypt: adapt it or take
+    it out.
+  - Tifinagh names that failed the second witness (among them Casablanca, Beni Mellal, Zagora) wait for a source of IRCAM.
+  - The Tifinagh form of Talmest ends in a stray letter in the source (that of El Hanchane is not shown any more). Aguinane, Al Oued and Ourika show a
+    form that the loose comparison lets through and that reads like another word. Each needs a source of IRCAM.
+  - `phase-a.md`, which describes the working copies, is on the branch `phase-a` only; link to it from here when it is
+    merged.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 

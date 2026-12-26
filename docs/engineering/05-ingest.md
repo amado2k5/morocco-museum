@@ -114,22 +114,26 @@ folder, and the tests `leftout` and `calendar` then compare every label.
 
 ## 6. The tools of the thin slice, and the order to run them
 
-Each tool reads the work folder and writes shards under `data/`. No tool needs the harvest drive, except the first
-one. A second run writes the same bytes.
+Each tool reads the work folder and writes shards under `data/`. Only steps 1, 3a and 5
+need the harvest drive. Only the fetch of step 3b needs the network. A second run writes the same bytes.
 
 | Order | Command | Reads | Writes |
 |---|---|---|---|
 | 1 | `node tools/ingest/wikidata-compact.ts` | `wikidata/entities`, `wikidata/entities-extra` of the harvest | `$MUSEUM_WORK/wd/compact.jsonl` and three small lists |
 | 2 | `node tools/ingest/base.ts` | `schema/periods.json`, `lands.json`, `doors.json` | chapters, lands, doors, the first sources |
-| 3 | `node tools/ingest/places.ts --land fez-meknes-sais` | the compact file, `schema/lands.json` | `data/place/wikidata-places-NN.jsonl` |
+| 3a | `python3 -I tools/ingest/census_export.py` | the two lists of the census on the harvest drive | `$MUSEUM_WORK/census/units-2024.jsonl`, `douars-2024.jsonl` |
+| 3b | `python3 -I tools/ingest/osm_admin_fetch.py`, once; then `python3 -I tools/ingest/osm_admin_export.py` | the Overpass API of OpenStreetMap, one query (D64); then the stored answer | `$MUSEUM_WORK/osm/overpass-admin.json` with its `.meta.json`; then `$MUSEUM_WORK/osm/admin-units.jsonl` |
+| 3c | `node tools/ingest/places.ts` | the compact file, the two files above, `schema/lands.json` | `data/place/census-units-NN.jsonl`, `data/place/wikidata-places-NN.jsonl` |
 | 4 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
-| 5 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
+| 5 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
+| 6 | `node tools/ingest/documents.ts` | `schema/documents.json` | `data/source/documents-00.jsonl` |
+| 7 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
 
 The compact file (step 1) keeps the property ids (`P31`, `P131`), the labels in eleven more languages (`l`), the
 links to five wikis and the day of the last change. On 26 December 2026 it held 176,493 entities; the hard block
 dropped 11.
 
-**What `places.ts` does (rule set 1).**
+**What `places.ts` did in rule set 1 (the thin slice).** Section 7 says what rule set 2 does; what is not named there still holds.
 
 - It writes all 12 regions and all 75 provinces and prefectures, whatever land is named. Below the province it
   reads only the lands named with `--land`. Set 4 reads all of them.
@@ -156,10 +160,10 @@ the Medina of Meknes, a rural commune, Ajdir. Faults found and put right: the le
 of "Laâyoune" and "Drâa-Tafilalet" (D50); a city had no line under its name; the mellah and the medina were
 "quarter" and "settlement".
 
-**Open for Set 4.** 58,255 places of the compact file reach no province through their parents, and need the
-boundary shapes (geoBoundaries ADM2 is on the drive). 2,101 douars and 17 cercles of the slice land wait for the
-gazetteer. Three settlements and one commune have no English name. Volubilis lies "in Oualili", which is the
-commune of the same ancient name: the page should say so in words.
+**Open after rule set 1, and where each point went.** 58,255 places of the compact file reach no province through
+their parents: still open, see section 7. The douars and the cercles: section 7. Three settlements and one commune
+have no English name: a commune now has the name of the census list. Volubilis lies "in Oualili", which is the
+commune of the same ancient name: the page should say so in words (Set 11).
 
 **What `wikidata.ts` does (rule set 1).** The code of the rules is `lib/wd-slice.ts`; the tests are
 `tests/wikidata-slice.test.ts`.
@@ -191,6 +195,175 @@ the Banu Marin (their office names no jurisdiction in the source), the Marinid T
 source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub" has two rules, 1358 and 1362 to
 1366: Set 5 compares every list of rulers with a printed list before it is shown as complete.
 
+## 7. The places: the census list is the spine (rule set 2, Set 4)
+
+**The list.** The Haut-Commissariat au Plan (HCP) published the legal population of the census of 1 September 2024
+as a spreadsheet: every region, province, prefecture, cercle, commune, arrondissement and urban centre, with its
+name in French and in Arabic, its geographic code, its Moroccans, its foreigners and its households. A second
+spreadsheet lists the douars of the rural communes. The terms of hcp.ma allow the reuse of its figures under
+CC BY 4.0 (the manifest of the harvest holds the statement); the museum takes names and counts and copies no
+document. The source record is `source/hcp-census-2024`.
+
+`census_export.py` reads both spreadsheets with the standard library and stops unless the list has 12 regions, 62
+provinces, 13 prefectures and 1,503 communes, and unless every sum holds (regions give the whole list, 36,828,330;
+provinces their region; communes their province; arrondissements their city). It also wrote 213 cercles, 164 urban
+centres, 8 prefectures of arrondissements, 41 arrondissements and 33,189 douars, each douar with the commune of the
+list that it stands in.
+
+**The code.** `R` is the number of the region (1 to 12): `R ppp` a province or prefecture; `R ppp cc` a cercle;
+`R ppp cc nn` a commune (`cc` = 01: the commune stands in no cercle, and its parent is the province. The code does not
+say that the commune is urban: 21 of the 242 communes in no cercle are rural); `R ppp 010` a commune that is divided into arrondissements; `R ppp 01 nn` an arrondissement.
+
+**A record because the list names it.** Every region, province, prefecture, commune and arrondissement has a place
+record (1,631 records, shards `census-units`). Source 0 of such a record is the list. Its code is `ext.hcp`. A
+cercle and an urban centre are facts on the commune, not records. The address of the record (`place/…`) stays what
+rule set 1 gave: the tool keeps `prov.by = ingest/places`, so the registry gives every entity its old id again.
+
+**The join to the stored Wikidata needs two witnesses** (`lib/census.ts`, `joinUnit`; tests `tests/census.test.ts`).
+The first witness is the unit above: the entity lies in the province that is already joined. The second is the
+name (French or Arabic, without accents and without the word that says what the unit is) or the count of 2024,
+which the source states for most communes with the year. A name alone joins nothing, and a count alone joins
+nothing. Result of 26 December 2026:
+
+| Unit | Joined by name and count | By name | By count | Other | No entity |
+|---|---|---|---|---|---|
+| 12 regions | 12 | | | | |
+| 75 provinces and prefectures | 75 | | | | |
+| 1,503 communes | 1,487 | 11 | 3 | 1 (code and name) | 1 (Mijik) |
+| 41 arrondissements | 40 | | | 1 (name and count, in the region) | |
+
+"In the region": the source puts one arrondissement (the Médina of Tangier) straight into its region. An entity
+that lies in the region and in no province is taken only when both the name and the count agree. "Code and name":
+see the third witness. Two entities of the type "commune" that the census does not join are left out.
+
+**The third witness: the code in OpenStreetMap.** The boundary relations of OpenStreetMap carry the tag
+`ref:MA:HCP`. `osm_admin_fetch.py` asks the Overpass API for them with one query, which selects by the tag and names
+no area, and stores the answer with its query, its time and its hash (decision D64). The data are of 26 December
+2026, 13:08 UTC. `osm_admin_export.py` reads the stored answer (1,656 relations with a code; 1,637 name a seat, the
+node with the role `admin_centre`). Every one of the 1,631 units of the museum has exactly one relation of its level with its
+code. The code alone joins nothing: the name, the count, the entity that the relation names, or the place must
+agree as well (for "Sahel" the name of the relation is "Khemis Sahel": a name inside a longer name counts beside
+a code, and nowhere else). The code does three things:
+
+1. *It finds an entity that has no unit above in the source.* La Güera has no parent in the stored Wikidata. The
+   relation with the code of the commune Lagouira names that entity, and the entity has the Arabic name of the
+   commune.
+2. *It checks the point* (`communePoint` in `lib/unit-rules.ts`). When the entity has several points (310 units), the
+   one nearest to the seat is taken. The point of a commune's entity is kept when it lies within 10 km of the seat
+   (`SEAT_NEAR_KM`) and not nearer to the seat of another commune. For 40 communes it lies farther away, up to 529 km
+   (Oulad Khallouf of Kelaat Sraghna stood near Oujda), and for 19 it lies nearer to the seat of another commune: the
+   seat was taken, with OpenStreetMap as the source of the position. Six communes had no point at all.
+   An arrondissement takes its own centre in OpenStreetMap first (29 of 41): the source gives one point to two
+   arrondissements of Casablanca.
+3. *It says where the seat is.* Nine communes have their seat in the commune beside them: eight rural communes
+   in a town or a city (Bni Mathar in Ain Bni Mathar), and Ameur in Bouknadel. The record says so with the edge
+   `seat_at`, with OpenStreetMap as its source, and the check `positions` accepts a shared point because the two
+   records are tied. When several communes name one seat, the urban one is its commune; when two are urban, the
+   one that has the name of the seat.
+
+A region, a province and a prefecture stand at their seat (`widePoint`), with OpenStreetMap as the source. They are wide,
+and the point of the entity may be anywhere in them: that of Aousserd Province lay at its far corner beside La Güera,
+347 km from Aousserd. 86 of the 87 have a known seat. Al Haouz has none and keeps the point of its entity, which must lie
+within 30 km of one of its communes. The precision `geop` stays `approx`: the list has no word for a seat, and `centroid`
+is shown to the reader as "the centre of the unit", which a seat is not.
+
+The seats and the points that the choice was made from are in `schema/unit-points.json`, which the tool writes. The
+check `positions` makes the choice again from that file, without the work folder. The seats stand beside the records
+and not in them, because they are OpenStreetMap data under the ODbL.
+
+**The standing note.** A place with its point south of the parallel of 27°40′ north gets the flag `western-sahara`
+(decision D53). A unit is not its point: a place that holds a flagged place takes the flag too, to any depth
+(`flagHolders`; decision D60). Today that adds Assa-Zag Province, Tarfaya Province and the region of
+Guelmim-Oued Noun. The page of such a unit names the part that lies south of the parallel
+(`territoryParts` in `site/templates/territory.ts`), and the check `territory` compares each unit with its parts.
+
+**Names.** The label is the English label of the joined entity, cleaned as in rule set 1, when it agrees with the French
+or the Arabic name of the list (`unitLabel`); the words of the source for the unit or for the unit above ("Imlil,
+Tadla-Azilal") are taken off. When it does not agree, the label is the French name of the list: the source calls Bni
+Chiker "Tangier". Eight labels that agree with neither name are other names in use (Roches Noires, Ras Kebdana); each
+has a row in `schema/record-fixes.json`. The first name is the Arabic name of the list. The French name of the list
+stands beside it as its Latin form only when it reads the Arabic (`readsAs`: the consonants agree, but for one, or for
+one in four). Five units fail, and rightly: "Casablanca" is another name of الدار البيضاء, "Oriental" a translation of
+الشرق. The French name is also listed as the official French name when it differs from the label.
+
+**Tifinagh.** Two sources in the entity, and each keeps the language that the source gives: the label `zgh`, and the
+statements P1705 and P1448 (`zgh`, or `tzm` for most). A form is shown when every letter is in the IRCAM alphabet,
+its consonants agree with a name of the place (`tifinaghOf`), it does not begin with a word for a kind of unit, and no
+other place has the same form with another Arabic name. True names that agree with nothing (Mugadur for Essaouira)
+have a row in `schema/record-fixes.json`. Result: 1,012 units (215 in `zgh`, 797 in `tzm`) and 6 places below them.
+Not shown: 83 with a word for a unit, 50 that agree with no name, 8 with other signs, 3 that are the name of another
+place. The comparison is loose: it shows that a form is another name, and never proves that it is the right one.
+
+**Counts.** Population and households of 2024 from the list, one of each. The counts of earlier censuses that the
+entity gives are not carried: some are exchanged between two communes or are wrong by a factor of ten. They wait for the
+official files (`schema/gaps.json`). Regions and provinces also carry the urban and the rural population. Four communes
+of the south are marked with a star in the list ("Données recueillies auprès de l'Administration locale"); the
+record carries that as a note.
+
+**Urban or rural.** The list says it through its douars: a commune with douars in the list of the douars of the rural
+communes is rural, and so is a commune in a cercle. Every other commune is urban. The proof is a sum that the list
+states: for each of the 75 provinces and prefectures, the people of its urban communes and of the urban centres of its
+rural communes give the urban population of the province. The tool stops, and the check `places-complete` fails, when
+one sum does not hold.
+
+**Kinds (the museum's own words).** A city: an urban commune with 50,000 people or more in 2024, or a commune
+divided into arrondissements (81). A town: another urban commune (139). Every other commune: commune (1,283; 1,282 are
+rural, and La Güera is urban and starred). The types of the source are not asked; they call places of a thousand people
+cities. A starred commune stays a commune.
+
+**The line of a unit** (`unitLine`) names the owner and the year of the division on every unit: "Rural commune of
+Morocco's administrative division of 2015, in the cercle of Y, X Province." The line stands in search results and in
+shared cards, where no standing note stands beside it (D43).
+
+**Below the commune.** The tool still writes the places that only the stored Wikidata describes and whose parents
+reach a province (95: old cities, quarters, settlements), now for every land. Seven rules hold for them:
+
+- *It is no city and no town.* These are words of the census. The kind comes from the other types of the entity
+  (`lowerKind`): settlement, quarter, ancient city; an entity with the type "archaeological site" that is no ancient city
+  is an archaeological site (Sijilmasa, Mazagan).
+- *It is no second record of a unit.* Within 1 km of a unit, with every one of its names in agreement with a name of
+  the unit, it is the unit, and its names join the names of the unit (`sameUnit`): Edchera, Foum el Oued, Maârif,
+  Ouaouizert. An ancient city keeps its own record: Volubilis lies in the commune Oualili and has its Arabic name.
+- *It has not the words of a unit.* A label with the same words as the label of one unit of its province is the unit,
+  wherever its point lies. Case, accents, apostrophes and order do not count, nor do "el", "al" and "l" (`sameWords`):
+  Hay El Hassani is Hay Hassani, Oulad Hriz Sahel is Sahel Oulad H'Riz.
+- *It lies near its province.* Farther than 25 km from every commune of the province that it names, its point or its
+  province is wrong, and nobody knows which. It has no position, its line names no province, and the tool lists it:
+  Angarf. This also covers a place whose nearest commune is in another province while none of its own lies within 25 km.
+  Karia is not caught: Sidi Bennour is 2.4 km away, but three communes of El Jadida lie within 25 km (19.4, 22.4, 24.1).
+- *Its holder is near.* When the commune that the source states lies more than 25 km away, the province of that commune
+  holds the place (Sijilmasa, 74 km from Errachidia; Douar Aghroud, 28 km from Agadir).
+- *Its Arabic name is its own.* A name that is also the Arabic name of a unit with another label is not shown on the place
+  (Taznakht, Amtoudi). Volubilis keeps وليلي by a row in `schema/record-fixes.json` (`arabic`): it is the name of both.
+- *Its line* names the unit it lies in, and in Western Sahara also the owner of the division.
+
+**Read after the run.** Samples of every kind, and the special cases: Casablanca, Fez, La Güera, Mijik, the Médina
+of Tangier, Sahel, Oulad Khallouf, Bni Mathar, a region. Faults found and put right while reading: a "city" of
+1,019 people (the kind now comes from the census); "Casablanca" as the reading of the Arabic name; eleven counts
+for Casablanca, with estimates among them; a rule that wrote a reason into a note which the list does not give
+(the star means only that the local administration gave the figures); a town and a commune on one point. The fresh
+review before the merge found more; `plan.md`, section 4b, and the build journal name it.
+
+**The check.** `places-complete` (target T2): the counts of the list; both names; a position in the frame; the unit
+above, of the right kind; a land for every unit below the region; the sums of the list, added up from the records, the
+urban population of each province among them; one count of people on a unit; a label and a Tifinagh form that agree with
+the names of the list; and no "city" or "town" outside the list. `positions` holds the rules of the points and of the
+second records, and `territory` the flag, the note and the line of a place in Western Sahara. It keeps no second copy of the list. Page side: `tests/place-page.test.ts`.
+
+**Open after this rule set.**
+
+- 58,254 places of the stored Wikidata reach no province through their parents; 31,472 of them are douars. The
+  33,189 douars of the census have an Arabic name, a commune and counts, and no position. The next rule set joins
+  them, and gives a village a place by the boundary of its commune (the relations of OpenStreetMap, as shapes).
+- OpenStreetMap gives a Tifinagh name (`name:zgh`, `name:ber`) for 462 units with a code. Many read like a letter
+  by letter copy of the Arabic or the French name. They are not taken until a sample is read against a source
+  that IRCAM made.
+- The type "prefecture of arrondissement" (Q23925379, 7 entities) has no row in `schema/wikidata-types.json`; the
+  eight units of the list are a fact on their arrondissements.
+- The line "This record is made from OpenStreetMap data" stands on a record that takes only its position or its
+  seat from there. The line should say which part (Set 13, with the open data page).
+- `schema/place-notes.json` is still empty: no unit needed a rule written by hand.
+
 ## The hosts of the harvest and their robots.txt (read on 26 December 2026)
 
 Decision D63 closes a host that says no. After it, the builder read the robots.txt of all 62 hosts that the
@@ -206,7 +379,7 @@ set reads the file of a host again before its tool is written.
 | api.wellcomecollection.org, iiif.wellcomecollection.org | 566 | The site above them names ClaudeBot (a row of the list since 24 December) | Closed with the site |
 | europepmc.org | 1 | Names ClaudeBot, Claude-Web and anthropic-ai (a row of the list since 24 December) | Closed |
 | download.geonames.org | 3 | `Disallow: /` for all robots | Closed. No record took anything from these files; the source record of GeoNames is gone. An id of GeoNames that Wikidata states stays an outward link |
-| download.geofabrik.de | 1 | Allows `pyosmium`; for all others `Disallow: *.osm.pbf` | The extract of OpenStreetMap is such a file. Set 4 read it for the third witness of the places. **Open, see below** |
+| download.geofabrik.de | 1 | Allows `pyosmium`; for all others `Disallow: *.osm.pbf` | The extract of OpenStreetMap is such a file. It is not read. Set 4 takes the units for the third witness of the places through the Overpass API (D64), see below |
 | github.com | 573 | `Disallow: /*/raw/` and `/*/archive/` for all robots | The harvest took files by such addresses. The same bytes are at `raw.githubusercontent.com` (no robots.txt) or come with `git clone`. No record of today uses them; a set that does fetches them again by an allowed road |
 | www.wikidata.org | 354 | `Disallow: /w/` for all robots; `Allow: /wiki/Special:EntityData/` | The whole stored Wikidata came through `/w/api.php`. **Open, see below** |
 | naciscdn.org, images-assets.nasa.gov | 182 | The request for robots.txt was refused (403) | Not used yet. Read again in Set 8 (Natural Earth) and Set 7 (NASA); a host that refuses the request is treated as closed until it answers |
@@ -225,8 +398,8 @@ The groundwork used four of them. The builder draws the line like this, until th
   Wikidata allows by name; a work order of phase B holds the steps.
 - *A file path that robots.txt closes is closed.* The extract of Geofabrik (`*.osm.pbf`), the dump files of
   GeoNames and the `/raw/` and `/archive/` addresses of github.com are of this kind. Nothing in Set 3 comes from
-  them. Set 4 read the administrative units of OpenStreetMap from the Geofabrik extract; before Set 4 merges,
-  the same relations are fetched through the Overpass API. A file of a GitHub repository comes from
+  them. Set 4 first read the administrative units of OpenStreetMap from the Geofabrik extract. It now takes them
+  through the Overpass API, and no tool of the ingest opens the extract (decision D64). A file of a GitHub repository comes from
   `raw.githubusercontent.com` (no robots.txt) or with `git clone`.
 
 ### The harvest helper asks first

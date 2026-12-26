@@ -91,7 +91,7 @@ export type TieFields = {
   /** The words before the place: "Made in", "Attributed to", "From". */
   placeType?: string;
   country?: string; region?: string; subregion?: string; locale?: string; locus?: string; excavation?: string;
-  city?: string; state?: string; county?: string; river?: string;
+  city?: string; state?: string; county?: string;
   culture?: string; dynasty?: string; period?: string; reign?: string;
   /** Wikidata ids of the makers. */
   makers?: string[];
@@ -104,8 +104,10 @@ const LATIN = /^[\p{Script=Latin}\p{M}\p{N}\p{P}\p{Zs}]+$/u;
 /** The words of an administrative unit around its name: "Rabat Prefecture", "Province de Tétouan". */
 const bareUnit = (s: string): string => s.replace(/\s+(?:Prefecture|Province)$/i, '').replace(/^(?:pr[ée]fecture|province)\s+(?:de\s+|d['’]\s*)?/i, '').replace(/^The\s+/, '');
 const UNIT_KIND = new Set(['province', 'prefecture', 'region', 'commune']);
+/** The kinds whose name alone, in the title of a picture, is a tie. "Berger" is a quarter of a town, a French word and a surname. */
+const TOWN_KIND = new Set(['city', 'town', 'ancient-city']);
 
-type Named = { words: string; label: string; id?: string };
+type Named = { words: string; label: string; id?: string; /** A name that needs the name of the country beside it in a title. */ small?: boolean };
 
 /** The names that the four rules look for, from the records of the museum. */
 export class TieNames {
@@ -131,7 +133,7 @@ export class TieNames {
       }
       for (const n of new Set(all.map(bareUnit))) {
         // Only a place that is no unit of the administration takes an edge: "Rabat" in a catalogue is the town.
-        this.names.push({ words: n, label: bareUnit(r.label), ...(cls === 'place' && !UNIT_KIND.has(r.kind) ? { id: r.id } : {}) });
+        this.names.push({ words: n, label: bareUnit(r.label), ...(cls === 'place' && !UNIT_KIND.has(r.kind) ? { id: r.id } : {}), ...(cls === 'place' && !TOWN_KIND.has(r.kind) ? { small: true } : {}) });
       }
     }
     // The longest name first, and a name with a record of its own before one without.
@@ -169,7 +171,7 @@ const line = (s: string | undefined): string => (s ?? '').replace(/\s+/g, ' ').t
  * name of a small place: a town can have the name of a town elsewhere.
  */
 export function objectTie(o: TieFields, names: TieNames): ObjectTie | undefined {
-  const fields = [o.excavation, o.locus, o.locale, o.city, o.county, o.state, o.river, o.subregion, o.region, o.country].map(line);
+  const fields = [o.excavation, o.locus, o.locale, o.city, o.county, o.state, o.subregion, o.region, o.country].map(line);
   const own = names.in(o.country).some((n) => !n.id);
   const found = line(o.country) && !own ? [] : fields.flatMap((f) => names.in(f));
   if (found.length) {
@@ -203,7 +205,8 @@ export function objectTie(o: TieFields, names: TieNames): ObjectTie | undefined 
     if (m) return { letter: 'c', tie: `Made by ${m.label}`, of: m.id };
   }
   if (PICTURE.test(`${o.classification ?? ''} ${o.name ?? ''}`)) {
-    const shown = names.in(o.title);
+    const said = names.in(o.title);
+    const shown = said.some((n) => n.label === country().name) ? said : said.filter((n) => !n.small);
     if (shown.length) {
       const place = shown.find((n) => n.id) ?? shown.find((n) => n.label !== country().name);
       const all = [...new Set([place?.label, shown.some((n) => n.label === country().name) || place?.id ? country().name : undefined].filter(Boolean))];
