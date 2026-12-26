@@ -135,6 +135,12 @@ const PAGES_TO_KEEP: string[] = [
   // the steps to the ruler before and after; a monument with two dates; a book of four volumes.
   '/state/marinid-sultanate/', '/place/fez/', '/place/volubilis/', '/object/ans-1917-215-2692/', '/person/abu-inan-faris/',
   '/monument/al-attarine-madrasa/', '/source/ibn-khaldun-histoire-des-berberes/',
+  // Set 4, the units of the census. A region with its lines for the chapters in three lands, and the region with
+  // the longest name in Tifinagh; the province with the most communes (90); a city with its arrondissements; an
+  // arrondissement; a rural commune with three names, four identifiers and a seat in the town beside it; the
+  // commune with the longest name; a commune under the standing note, and one that has no entity of Wikidata.
+  '/place/fes-meknes/', '/place/tangier-tetouan-al-hoceima/', '/place/taroudant-province/', '/place/casablanca/',
+  '/place/anfa-casablanca/', '/place/bni-mathar/', '/place/kasbat-sidi-abdellah-ben-mbarek/', '/place/la-guera/', '/place/mijik/',
 ];
 
 /**
