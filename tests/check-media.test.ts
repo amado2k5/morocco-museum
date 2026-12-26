@@ -119,3 +119,10 @@ test('a picture on a person who may be living needs a line of the review that a 
   const got = livingProblems(rows, new Set(['person/a']), (id, img) => id === 'person/a' && img === 'media/commons-1');
   assert.deepEqual(got.map((p) => p.message), ['person/a: may be living and has the picture media/commons-2, and no line of schema/media-review/ says that a reader judged it (`living`)']);
 });
+
+test('the picture statement of a person who may be living needs that line on every record that shows it', () => {
+  const rows = [{ file: 'f', line: 1, id: 'place/x', img: ['media/commons-1', 'media/commons-2'] }];
+  const stated = (img: string): string[] => (img === 'media/commons-1' ? ['person/a'] : []);
+  assert.deepEqual(livingProblems(rows, new Set(['person/a']), () => false, stated).map((p) => p.message), ['place/x: has the picture media/commons-1, the picture statement (P18) of person/a, who may be living, and no line of schema/media-review/ says that a reader judged it (`living`)']);
+  assert.deepEqual(livingProblems(rows, new Set(['person/a']), (person, img) => person === 'person/a' && img === 'media/commons-1', stated), []);
+});

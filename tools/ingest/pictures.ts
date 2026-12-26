@@ -15,7 +15,8 @@
 // A category or a file that several records state, a file also under an older name, ties none of them, until a row of `owners` in schema/commons-places.json names its record; the
 // report lists each of them under `shared`. One file stands on one record, and a record without a page of its own gets none.
 // A person without a death date whose birth is after 1900 or unknown has the mark `living` in the report, and gets a picture only when a
-// line of schema/media-review/ says that a reader judged it (`living` there).
+// line of schema/media-review/ says that a reader judged it (`living` there). The picture statement of such a person needs that line on every
+// record: it has the persons as its own mark `living` in the report, by whatever tie it comes.
 // The linker shows nothing that may not be shown: a picture enters only when the rule of the upload lets its files go up.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -29,7 +30,7 @@ import { authorUnknown } from './lib/commons-media.ts';
 import { placesProblems, type Places } from './lib/commons-places.ts';
 import { ROOT, WORK } from './lib/paths.ts';
 import { loadTargets, ownPictures, records } from './lib/picture-targets.ts';
-import { classOf, LINK_DIR, linkLine, linkPictures, MAX_PICTURES, ownerProblems, printOf, readAdded, readLeads, readRefused, type Link, sharedStatements, type LinkResult, type Picture } from './lib/pictures.ts';
+import { classOf, fileTitlesOf, LINK_DIR, linkLine, linkPictures, MAX_PICTURES, ownerProblems, printOf, readAdded, readLeads, readRefused, type Link, sharedStatements, type LinkResult, type Picture } from './lib/pictures.ts';
 import type { Rec } from './lib/types.ts';
 
 export type Args = { trial: string[] | null; most: number; total: number; first: string[] };
@@ -81,9 +82,8 @@ const saidOf = (m: Rec): string => (typeof m.x?.said === 'string' ? m.x.said : '
 
 /** A media record of Commons as the linker sees it. */
 export function pictureOf(m: Rec): Picture {
-  const loc = m.src?.[0]?.loc;
   return {
-    id: m.id, titles: [...(typeof loc === 'string' && /^File:/.test(loc) ? [loc] : []), ...strings(m.x?.also)], categories: strings(m.x?.categories),
+    id: m.id, titles: fileTitlesOf(m), categories: strings(m.x?.categories),
     sets: [...strings([m.x?.set]), ...strings(m.x?.sets)], desc: saidOf(m), flags: m.flags ?? [], pixels: (m.file?.ow ?? 0) * (m.file?.oh ?? 0),
     ...(typeof m.x?.sha256 === 'string' ? { sha: m.x.sha256 } : {}), ...(m.file?.ow && m.file?.oh ? { size: `${m.file.ow}x${m.file.oh}` } : {}),
   };
@@ -233,12 +233,14 @@ function report(r: LinkResult, targets: Map<string, { label: string; imp: number
   const refused = new Map<string, { img: string; why: string }[]>();
   for (const { id, img, why } of r.refused) refused.set(id, [...(refused.get(id) ?? []), { img, why }]);
   const links = new Map(r.links.map((l) => [l.id, l]));
+  // The picture statement of a person who may be living carries the mark on every record.
+  const alive = (img: string): { living?: string[] } => { const ids = r.living.get(img); return ids ? { living: ids } : {}; };
   const rows = [...new Set([...links.keys(), ...refused.keys()])].sort().map((id) => {
     const t = targets.get(id)!, l = links.get(id);
     return {
       id, label: t.label, imp: t.imp, ...(t.living ? { living: true } : {}),
-      pictures: (l?.img ?? []).map((img, i) => { const p = pictures.get(img); return { img, title: p?.titles[0] ?? '', tie: tieOf(l!.by[i]!, t, p, sets.find(([s, of]) => of === id && p?.sets?.includes(s))?.[0]) }; }),
-      refused: refused.get(id) ?? [],
+      pictures: (l?.img ?? []).map((img, i) => { const p = pictures.get(img); return { img, title: p?.titles[0] ?? '', tie: tieOf(l!.by[i]!, t, p, sets.find(([s, of]) => of === id && p?.sets?.includes(s))?.[0]), ...alive(img) }; }),
+      refused: (refused.get(id) ?? []).map((x) => ({ ...x, ...alive(x.img) })),
     };
   });
   const count = (list: { why: string }[]) => { const n: Record<string, number> = {}; for (const { why } of list) { const k = why.replace(/"[^"]*"/g, '…').replace(/(leaves it out|after a look): .*/, '$1'); n[k] = (n[k] ?? 0) + 1; } return Object.fromEntries(Object.entries(n).sort(([a], [b]) => (a < b ? -1 : 1))); };

@@ -155,3 +155,29 @@ test('the linker runs after the pictures and after the records that they stand w
   assert.deepEqual(steps.pictures!.run, ['node tools/ingest/pictures.ts --most 3 --total 3000']);
   assert.deepEqual(parseArgs(steps.pictures!.run[0]!.split(' ').slice(2)), { trial: null, most: 3, total: 3000, first: [] });
 });
+
+test('the picture statement of a person who may be living needs the line of a reader on every record, by whatever tie it comes', () => {
+  const alive = target('person/zz', { living: true, p18: ['File:Face.jpg'], commonscat: 'Zz' });
+  const face = pic(1, { titles: ['File:Face.jpg'], categories: ['Fez'], sets: ['old-town'], sha: 'a'.repeat(64) });
+  const plain = pic(2, { categories: ['Fez', 'Zz'] });
+  const run = (pictures: Picture[], o: LinkOptions = {}, added: { id: string; img: string; why: string }[] = [], t: Target[] = [alive, FEZ]) => {
+    const r = linkPictures(pictures, t, [], [], [], added, [], { strict: true, ...o });
+    return { links: r.links.map((l) => [l.id, l.img]), why: r.refused.filter((x) => x.id !== 'person/zz').map((x) => [x.id, x.img, x.why]), living: Object.fromEntries(r.living) };
+  };
+  const says = 'it is the picture statement (P18) of person/zz, who may be living, and no line of the review says that a reader judged this picture (`living` in schema/media-review/)';
+  const no = [['place/fez', 'media/commons-1', says]];
+  // By a category; the other picture of the category is linked.
+  assert.deepEqual(run([face, plain]), { links: [['place/fez', ['media/commons-2']]], why: no, living: { 'media/commons-1': ['person/zz'] } });
+  // By a set, by the image statement of the place, and by hand.
+  assert.deepEqual(run([{ ...face, categories: [] }], { sets: [['old-town', 'place/fez']] }).why, no);
+  assert.deepEqual(run([{ ...face, categories: [] }], { owners: [{ file: 'File:Face.jpg', id: 'place/fez', read: 'A Reader', at: '2026-12-26' }] }, [], [alive, { ...FEZ, p18: ['File:Face.jpg'] }]).why, no);
+  assert.deepEqual(run([{ ...face, categories: [] }], {}, [{ id: 'place/fez', img: face.id, why: 'x' }]).why, no);
+  // Under an older name, and as a second upload of the same bytes: also when only the lists know the file of the statement.
+  assert.deepEqual(run([{ ...face, titles: ['File:New name.jpg', 'File:Face.jpg'] }]).why, no);
+  assert.deepEqual(run([{ ...face, titles: ['File:Other upload.jpg'] }], { files: [{ id: 'media/commons-9', titles: ['File:Face.jpg'], sha: face.sha }, { id: face.id, titles: ['File:Other upload.jpg'], sha: face.sha }] }).why, no);
+  // The line of the reader names the person and the picture.
+  assert.deepEqual(run([face], { judged: (person, img) => person === 'person/zz' && img === face.id }).why.filter(([, , w]) => w === says), []);
+  assert.deepEqual(run([{ ...face }], { judged: (person) => person === 'person/other' }).why, no);
+  // A person who is dead asks for nothing.
+  assert.deepEqual(run([face], {}, [], [{ ...alive, living: undefined, p18: ['File:Gone.jpg'] }, FEZ]).links, [['place/fez', ['media/commons-1']]]);
+});
