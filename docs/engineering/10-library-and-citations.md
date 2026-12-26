@@ -4,11 +4,11 @@
 
 The library is the set of scanned books that the museum can cite. Each book is one record `source/<slug>` in
 `data/source/library-NN.jsonl`. A written account cites a page with `{cite:<slug> p.<leaf>}`, and
-`tools/cite/verify.py` reads that page in the full-text index. The harvest of 26 December 2026 holds 1,037 scans:
-470 PDF files of 434 Internet Archive items and 567 volumes of Arabic Collections Online. They make 830 books and
-volumes; 829 are records, and one is held back (see "Statuses and licence classes"). The records cite 1,004
-volumes, and 32 more scans are kept as other scans of a cited volume. The index
-(`$MUSEUM_RAW/index/books.sqlite`) holds text for 443 of the cited volumes.
+`tools/cite/verify.py` reads that page in the full-text index. The harvest of 26 December 2026 holds 1,038 scans:
+471 PDF files of 435 Internet Archive items and 567 volumes of Arabic Collections Online. They make 831 books and
+volumes; 830 are records, and one is held back (see "Statuses and licence classes"). The records cite 1,005
+volumes, and 32 more scans are kept as other scans of a cited volume. The index is the file that `bookIndex` of
+`schema/imports.json` names under `$MUSEUM_RAW` (decision D75); it has text for 503 of the 830 books.
 
 ## The two steps
 
@@ -180,7 +180,7 @@ year. Of the 447 records of Arabic Collections Online, 138 are `pd`. 309 are `st
 39 with no year, 35 with a question mark at the year, 24 with an open date. The museum reads and cites them, shows
 the holder's statement and the reason in `x.basis`, and copies nothing. A book that a harvest list names was
 judged by a person and keeps its status.
-The records by class: `pd` 416, `stated-pd` 309, `read-only` 91, `morocco-pd` 11, `nc` 2 (829 records).
+The records by class: `pd` 417, `stated-pd` 309, `read-only` 91, `morocco-pd` 11, `nc` 2 (830 records).
 
 A record whose words match the content-safety list is not written (`heldForSafety`). The report of the run names
 the scan (`held_for_content_safety`). One book is held today: its title uses, in the sense of a medieval state,
