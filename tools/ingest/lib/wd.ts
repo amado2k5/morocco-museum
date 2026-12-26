@@ -5,6 +5,7 @@ import { fixesFile, isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT } from '.
 import { readJsonl } from './jsonl.ts';
 import { liveLines } from './manifest.ts';
 import { RAW, ROOT, WORK } from './paths.ts';
+import { privateIds } from './private-ids.ts';
 
 export type WdTime = { t: string; p: number; j?: number };
 export type WdEntity = {
@@ -55,13 +56,14 @@ export const moreEntities = (): string[][] => (JSON.parse(readFileSync(join(ROOT
 
 /**
  * The entities that no tool names: those that the hard block dropped from the copy, those that a statement ties to one of
- * them (lib/blocked-ties.ts), and those that a reader left out (`leave_out` in schema/record-fixes.json). Ids only.
+ * them (lib/blocked-ties.ts), those that a reader left out (`leave_out` in schema/record-fixes.json), and those of the
+ * private list of the ground work (lib/private-ids.ts), without which no import runs. Ids only.
  */
-export function blockedIds(): Set<string> {
-  const file = join(WORK, 'wd', 'blocked.json');
+export function blockedIds(work = WORK, hidden: () => Set<string> = privateIds): Set<string> {
+  const file = join(work, 'wd', 'blocked.json');
   if (!existsSync(file)) throw new Error(`${file} is missing. Run \`node tools/ingest/wikidata-compact.ts\` first: it reads the harvested entities again, with no network.`);
   const { dropped, tied } = JSON.parse(readFileSync(file, 'utf8')) as { dropped: string[]; tied: string[] };
-  return new Set([...dropped, ...tied, ...fixesFile().leave_out.map((r) => r[0]!)]);
+  return new Set([...dropped, ...tied, ...fixesFile().leave_out.map((r) => r[0]!), ...hidden()]);
 }
 
 /** The month of the harvest, for the field `at` of a source. */
