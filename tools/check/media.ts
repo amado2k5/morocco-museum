@@ -5,6 +5,7 @@
 // The list of the pictures that a person looked at (schema/media-review/) is held by the check `reviewed`.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { classFolders } from '../ingest/lib/jsonl.ts';
 import { firstRankProblems, LINK_CLASSES, linkProblems, readAdded, readLeads, readLinks, readRefused, readWaiting, readWithout, staleEntries, REFUSED_FILE, type Added, type Refused } from '../ingest/lib/pictures.ts';
 import { FIRST } from '../ingest/lib/rank.ts';
 import type { Rec } from '../ingest/lib/types.ts';
@@ -151,7 +152,7 @@ export const licences: Check = {
     // The flags of every record of a class that the picture linker serves, for the test of the link files.
     const linkable = new Map<string, string[]>();
     if (existsSync(DATA)) {
-      for (const cls of readdirSync(DATA).sort()) {
+      for (const cls of classFolders(DATA)) {
         for (const f of readdirSync(join(DATA, cls)).sort()) {
           if (!f.endsWith('.jsonl')) continue;
           const file = `data/${cls}/${f}`;

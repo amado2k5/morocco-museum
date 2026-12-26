@@ -10,8 +10,8 @@
 //      table, the page for an address that is not there, and the size of files that are read in parts.
 //   4. The only bindings are the bucket (SITE_BUCKET) and the graph service (GRAPH).
 import {
-  NOT_FOUND_KEY, NO_CACHE, NO_STORE, REDIRECTS_KEY, REDIRECT_CACHE, ROBOTS_DISALLOW_TEXT, ROBOTS_NOINDEX, cachePolicy,
-  contentType, etagMatches, indexNowKey, indexingAllowed, parseRange, parseRedirects, redirectFor, redirectStatus, resolve,
+  GONE_KEY, NOT_FOUND_KEY, NO_CACHE, NO_STORE, REDIRECTS_KEY, REDIRECT_CACHE, ROBOTS_DISALLOW_TEXT, ROBOTS_NOINDEX, cachePolicy,
+  contentType, etagMatches, indexNowKey, indexingAllowed, isGone, parseGone, parseRange, parseRedirects, redirectFor, redirectStatus, resolve,
   securityHeaders,
 } from './route.js';
 
@@ -41,41 +41,44 @@ export const EDGE_MARK = 'x-museum-object';
  */
 export const EDGE_TIME = 'x-museum-kept';
 
-let redirects = { at: 0, map: null, read: false };
-let notFoundPage = { at: 0, bytes: null, read: false };
+let redirects = { at: 0, map: null, gone: null, read: false };
+/** The built pages for an address that is not there (404) and for one that is gone for good (410), by their key. */
+const plainPages = new Map();
 const sizes = new Map();
 
 /** For tests and for the local server: forget everything remembered between requests. */
 export function forget() {
-  redirects = { at: 0, map: null, read: false };
-  notFoundPage = { at: 0, bytes: null, read: false };
+  redirects = { at: 0, map: null, gone: null, read: false };
+  plainPages.clear();
   sizes.clear();
 }
 
-/** The table of former addresses. A table already in hand is never replaced by a damaged one. */
+/** The table of former addresses: `map`, where they went, and `gone`, those with no heir. A table already in hand is never replaced by a damaged one. */
 async function redirectTable(bucket, now) {
-  if (redirects.read && now - redirects.at < MEMORY_MS) return redirects.map;
+  if (redirects.read && now - redirects.at < MEMORY_MS) return redirects;
   try {
     const object = await bucket.get(REDIRECTS_KEY);
     // No table in the bucket means no former address. A table that cannot be parsed keeps the one before it.
-    const map = object ? parseRedirects(await object.text()) : new Map();
-    redirects = map ? { at: now, map, read: true } : { ...redirects, at: now - MEMORY_MS + RETRY_MS, read: true };
+    const text = object ? await object.text() : '{"v":1,"map":{}}';
+    const map = parseRedirects(text);
+    redirects = map ? { at: now, map, gone: parseGone(text), read: true } : { ...redirects, at: now - MEMORY_MS + RETRY_MS, read: true };
   } catch {
     redirects = { ...redirects, at: now - MEMORY_MS + RETRY_MS, read: true };
   }
-  return redirects.map;
+  return redirects;
 }
 
-/** The built page for an address that is not there, or null when the build has none. */
-async function notFoundBytes(bucket, now) {
-  if (notFoundPage.read && now - notFoundPage.at < MEMORY_MS) return notFoundPage.bytes;
+/** The built page of a key (404.html or 410.html), or null when the build has none. */
+async function plainPage(bucket, key, now) {
+  const known = plainPages.get(key);
+  if (known && now - known.at < MEMORY_MS) return known.bytes;
   try {
-    const object = await bucket.get(NOT_FOUND_KEY);
-    notFoundPage = { at: now, bytes: object ? await object.arrayBuffer() : null, read: true };
+    const object = await bucket.get(key);
+    plainPages.set(key, { at: now, bytes: object ? await object.arrayBuffer() : null });
   } catch {
-    notFoundPage = { ...notFoundPage, at: now - MEMORY_MS + RETRY_MS, read: true };
+    plainPages.set(key, { bytes: known?.bytes ?? null, at: now - MEMORY_MS + RETRY_MS });
   }
-  return notFoundPage.bytes;
+  return plainPages.get(key).bytes;
 }
 
 /**
@@ -124,14 +127,18 @@ async function handle(request, env, ctx) {
   const redirect = (location, status = 301) => respond(null, status, { location: `${location}${url.search}`, 'cache-control': REDIRECT_CACHE });
   // What is not there is the built 404 page, with status 404: never a page that says "found".
   const notFound = async () => {
-    const page = await notFoundBytes(bucket, now);
+    const page = await plainPage(bucket, NOT_FOUND_KEY, now);
     return respond(page ?? 'Not found\n', 404, { 'content-type': page ? HTML : TEXT, 'cache-control': NO_STORE });
   };
-  // A former address of a record goes to the record's address of today; anything else is not there.
+  // A former address of a record goes to the record's address of today. The address of a record that left without an
+  // heir is gone for good (410), so that a search engine lets it go. Anything else is not there.
   const movedOrMissing = async () => {
     const table = await redirectTable(bucket, now);
-    const location = redirectFor(table, path);
-    return location ? redirect(location, redirectStatus(table, path)) : notFound();
+    const location = redirectFor(table.map, path);
+    if (location) return redirect(location, redirectStatus(table.map, path));
+    if (!isGone(table.gone, path)) return notFound();
+    const page = await plainPage(bucket, GONE_KEY, now);
+    return respond(page ?? 'Gone\n', 410, { 'content-type': page ? HTML : TEXT, 'cache-control': NO_STORE });
   };
 
   const target = resolve(path);

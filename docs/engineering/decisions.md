@@ -638,7 +638,7 @@ fetch. So `scripts/common.py` decides, before each request and each redirect:
    the address. A robots.txt that cannot be read closes the host for the run. A missing one (404, 410) closes
    nothing.
 
-A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
+A single page opened only to be cited counts too: `python3 -I tools/lib/guard.py --may-fetch <url>` answers first.
 No script has a road of its own around the guard, and no harvest list names a closed host.
 
 **D70 · An official document is a source with pages: the documents shelf.**
@@ -647,7 +647,9 @@ parties and the record of international bodies. Such a sentence must be cited to
 newspaper or an encyclopedia that speaks of it. The citation must be checked like a page of a book. So:
 
 1. `schema/documents.json` lists the documents. Each is a record `source/<slug>` of the kind `document`.
-2. The files and the text of their pages stay on the harvest drive. An index of their own has the tables of the
+   (D75 added the kinds `article`, `official-text` and `dataset`, each with the class of its own licence.)
+2. The files and the text of their pages stay on the harvest drive. (Since D75 the museum writes nothing there: the
+   page texts that it makes lie in `$MUSEUM_WORK/documents-pages/`.) An index of their own has the tables of the
    library index, so one checker reads both. The rules of D65 hold without a change.
 3. The class `official-cite` lets the museum cite a document and quote one short phrase under the name of its author.
    The museum mirrors nothing: the link of a citation leads to the site of the publisher.
@@ -761,8 +763,64 @@ morocco leather, objects of other countries); a review by samples; cards for all
 Set aside: a flag `below-floor` in the data, which goes stale with the first account (the check `floor` refuses it); a page for every record; a tie by the country alone;
 the due items as a failure of `npm run check`, which would be red until the museum is full.
 
+**D75 · Every import is by manifest, and can be repeated.**
+(It stands after D76 because it was written later; the number D74 is left free.) The
+ground work finds, downloads and reads every source. The museum builds the records. Between the two stands one thing:
+the line that the ground work writes for each file that it has finished. So:
+
+1. **One reader.** `liveLines(prefixes)` of `tools/ingest/lib/manifest.ts`, and the same function in
+   `tools/ingest/lib/manifest.py`, read every file `manifests/harvest_manifest*.jsonl` of `MUSEUM_RAW` in the order of
+   their names, except `harvest_manifest.classified.jsonl`, which is an older copy of the big file. For one
+   `local_path` the line with the latest `timestamp_utc` stands, in whatever file it is. No older line undoes a
+   withdrawal; without a time, or with the same time, the withdrawal stands.
+2. **A live line** has a `sha256` and a size above 0. It is not withdrawn: not by `"withdrawn": true`, not by the class
+   or the status `withdrawn`, in any spelling, and its path does not stand in `manifests/withdrawn.jsonl`. Its host is not closed
+   (`schema/closed-sites.json`). The file that it was made from (`derived_from`, `cut_from`, `made_from`, or a path
+   in its note) is live by the same rules, over any number of steps; a circle is not live. A copy (`copied_from`) follows
+   its original too. Where that stands in the folder of another museum, its own line there decides, and a manifest that
+   cannot be read makes the copy unfinished.
+3. **No tool reads a manifest in another way, and no tool takes a file of the drive that has no live line.** A file
+   without a finished line may still be arriving. An input that has no line by its nature stands in the list
+   `noManifest` of `schema/imports.json` with its reason, and a test holds that list to its exact names.
+4. **The list of what was imported.** Each ingest tool writes `data/_imports/<tool>.jsonl` when it ends: one line for
+   each manifest line that it took, `{"p": local_path, "h": the first 16 signs of the sha256, "l": licence and rights,
+   "c": license_class, "s": status, "t": timestamp_utc}`, sorted by `p`. An e-mail address in a licence is left out. The list is in git. It holds no original, and the build does not read it.
+5. **The plan.** `npm run import:plan` compares the live lines with the lists. For each tool it prints how many lines
+   are new, changed, withdrawn or gone, and unchanged, and which steps must run. Another licence, class or status on
+   the same bytes is a change. It ends with the code 1 when something that was imported is withdrawn or gone, and writes
+   `data/_imports/_state.json`, from which `check:launch` says without the drive whether a list is older than the newest
+   manifest that the museum knows. `npm run import:new` runs those steps
+   and every step after them, in the order of `schema/imports.json` and in no other. A new file that no row names gets
+   the line "no tool": the work goes on, and the line goes into the pull request and into
+   `docs/work-orders/QUESTIONS.md`, because a new source is the builder's decision.
+6. **The licence class of a line** comes from its sentence (`normaliseLicence`). Where the sentence gives no class, the
+   `license_class` of the line stands, if `schema/licences.json` has it. Where both give one and only one forbids
+   copying, that one stands. Where both forbid it, the class of the line; where both allow it, the class of the
+   sentence. The report of the tool prints every difference. "Licence Ouverte" is `cc-by` and keeps its own name.
+   A sentence that forbids copying is `read-only`, also where it opens something else (the figures of the census
+   authority are CC BY, its documents are not). Documents of the United Nations that the ground work marks "read and cited" are `official-cite`.
+7. **A withdrawn line takes its record with it.** The tools build from the live lines only, so a record whose only
+   origin was withdrawn is written no more. Its address goes to the list `gone` of `schema/former.json` and is answered
+   with 410 and a plain page, never with a redirect. A record that keeps another origin loses only what came from the
+   withdrawn line.
+8. **The check `imports`** needs no drive. It fails when a record of any class stands on a file that no list holds, when a
+   list holds a file of a source that the museum does not take, and when the class of a source allows copying while the
+   licence of its manifest line does not.
+9. **No words of a source are in git.** The check `hygiene` refuses a page text under `data/`, `derived/` and `content/`, and
+   a `.txt`, `.html`, `.xml` or `.wikitext` that is not named with its reason in `TEXT_OK`.
+10. **The guard of the museum's own requests** is `tools/lib/guard.py`. The three tools that ask the network use it, two of them only with `--fetch`, and
+   no tool needs a copy of a ground-work script. A host without a robots.txt of its own passes only by a row with its
+   reason (`hosts` in `schema/api-roads.json`): today `thumb.wikimedia.org`.
+
+The museum imports at the start of phase B, after each answer of the ground work, and once more when the ground work says
+that the harvest of Morocco is final. The launch needs that state and a plan with nothing new.
+
+Set aside: a time stamp of the last run, which cannot say what changed or left; a listing of the folders of the drive,
+which shows half a file as a file; and a file `schema/gone.json`, because `schema/former.json` had the list already.
+To reverse it: let the tools list the folders again, and take out the lists, the plan and the check.
+
 **D77 · The checks that the work orders rest on: a rule stops a commit, and what is not yet full is a point with a name.**
-(The numbers D74 and D75 are left free on this branch.) Many hands fill the museum now. After every piece of work
+Many hands fill the museum now. After every piece of work
 they run `npm run check`, which passes on a museum that is still being filled and fails on a fault. What is only not
 yet full is a point of `npm run check:launch`, by name.
 
@@ -837,6 +895,7 @@ yet full is a point of `npm run check:launch`, by name.
     - `floor` (b): a row has its anchor, its parent is a place, a state, a person, a monument or a chapter, and no record has the flag `below-floor`.
     - `coverage` (a): a text meets the floor of its kind or has a row with the reason, and a short text of islam.museum is no account.
     - `coverage` (b): `derived/coverage.json` is compared with the records.
+    - `coverage` (c): a harvest that a row names as searched has a live line, read by the one reader of the manifests (D75, item 3).
     - `claims` (a): templates and built pages are read, a mark is compared with the data, and a typed share of the stock is a fault.
     - `claims` (b): number words from four to twelve, wrong numbers of the fixed parts, `llms.txt` and the index of the open data.
     - `claims` (c): the change log is read for counts by both readers, and the method page must print every figure of the measure.

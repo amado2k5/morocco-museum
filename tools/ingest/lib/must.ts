@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { belongFile } from './belong.ts';
 import { ROOT } from './paths.ts';
 import { ids, type WdEntity } from './wd.ts';
+/** The one writer of schema/gaps.json, which keeps the rows `texts` and `chapters` too. tools/ingest/must.ts takes it from here. */
+export { gapsText } from './gaps.ts';
 
 /** The seven lists of index/must-not-miss/, in the order in which an item of two lists is counted. */
 export const LISTS = ['states-and-dynasties', 'rulers-by-state', 'people-top-1500', 'places-top-1000', 'buildings-and-sites-top-800', 'events-top-800', 'works-top-500'];

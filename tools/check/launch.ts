@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { minNodesFor, WORKFLOW, workflowMinNodes } from '../graph/min-nodes.ts';
 import { projectData } from '../graph/project.ts';
+import { stateProblems } from '../ingest/lib/imports.ts';
 import { ruleYears } from '../../site/lib/calendar.ts';
 import { accountFloor, coverageOf, reached, shares, sparse, type Share } from '../../site/lib/coverage.ts';
 import { load, type R } from '../../site/lib/store.ts';
@@ -328,7 +329,8 @@ export function launchNotes(f: Filled = filledToday()): string[] {
 /**
  * Every point that keeps the museum from its launch. `dist` is the built site, or null to leave its points out.
  * `has` says whether a file of the repository is there, `record` whether a record is, and `full` what the records
- * hold of the people; `asks` what a deploy asks the index of the media for; `filled` what each part of the museum has. A test replaces them.
+ * hold of the people; `asks` what a deploy asks the index of the media for; `filled` what each part of the museum has;
+ * `imports` why the lists of the import are out of date. A test replaces them.
  */
 export function launchPoints(
   dist: string | null = join(ROOT, 'dist'),
@@ -337,6 +339,7 @@ export function launchPoints(
   full: Fullness = fullness(),
   asks: { media: Record<string, string>; families: Record<string, string> } = { media: DEPLOY_MEDIA, families: DEPLOY_FAMILIES },
   filled: Filled = filledToday(),
+  imports: () => string[] = () => stateProblems(join(ROOT, 'data', '_imports')),
 ): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string, line?: number) => { out.push({ file, message, line }); };
@@ -411,7 +414,10 @@ export function launchPoints(
   // 11. What each part of the museum still lacks, by name (decision D77).
   out.push(...filledPoints(filled));
 
-  // 12. The built site.
+  // 12. Every list of imported files is up to date with the newest manifests that the museum knows (D75).
+  for (const message of imports()) say('data/_imports/', message);
+
+  // 13. The built site.
   if (dist) {
     if (!existsSync(join(dist, 'index.html'))) say('dist/', 'the site is not built; run `npm run build`');
     else {
