@@ -99,7 +99,7 @@ test('without scripts the page is the list of every land and every region, each 
 test('a place in Western Sahara opens with the line of the standing note that its page shows', () => {
   const words = JSON.parse(/data-strings="([^"]*)"/.exec(body())![1]!.replaceAll('&quot;', '"').replaceAll('&amp;', '&')) as Record<string, string>;
   assert.equal(words.note, t('territory.rule'));
-  assert.match(readFileSync(join(ROOT, 'site', 'scripts', 'atlas.js'), 'utf8'), /p\[9\] \? \[el\('p', \{ class: 'atlas-pop-note' \}/);
+  // tests/atlas.test.js opens such a place, and one without the mark, on the map and in the list.
   const flagged = (store.byClass.get('place') ?? []).map((r) => pointOf(r, store.lands.map((l) => l.id))).filter((p) => p?.[9]);
   assert.ok(flagged.length > 10);
 });

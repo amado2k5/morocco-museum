@@ -173,6 +173,7 @@
   "atlas.count": "{0} places and monuments are in view.",
   "atlas.countZoom": "{0} of the best-known places and monuments are in view. Come closer to see more.",
   "atlas.countMost": "The map shows the {0} best-known of {1} places and monuments in view. Come closer to see the others.",
+  "atlas.listMore": "{0} more places and monuments are in view and are not in this list. Come closer to see them.",
   "atlas.lands": "The fourteen lands",
   "atlas.lands.lede": "Each small map shows one land by its towns and communes.",
   "atlas.regions": "The regions",

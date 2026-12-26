@@ -1,14 +1,13 @@
 // The atlas: Leaflet over the museum's own drawing of the land (PMTiles) and the points of the place and monument
 // records. The page is complete without this script: it is then the list of the lands and the regions, each with a
 // small still map. Every file comes from this site. Design: docs/engineering/07-maps.md, section 3.
-import { CLOSE, landRings, pointStore, say } from './atlas-points.js';
+import { CLOSE, el, entry, landRings, listed, pointStore, popup, say } from './atlas-points.js';
 import { basemapLayer } from './basemap-layer.js';
 
 const box = document.getElementById('atlas');
 if (box) { openKey(); start().catch(() => { box.dataset.off = ''; }); }
 
 const NEAREST = 13; // the nearest zoom of the map
-const MOST = 1200; // the most points drawn at once
 
 /** The legend stands open beside the map, and closed under it (atlas.css has the same width). */
 function openKey() {
@@ -32,12 +31,6 @@ const getJson = async (url) => {
   const answer = await fetch(url);
   if (!answer.ok) throw new Error(`${url}: ${answer.status}`);
   return answer.json();
-};
-const el = (tag, attrs = {}, ...kids) => {
-  const node = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
-  node.append(...kids);
-  return node;
 };
 
 async function start() {
@@ -172,9 +165,7 @@ async function start() {
   const groups = new Set();
   const marks = L.layerGroup().addTo(map);
   const token = (name) => getComputedStyle(root).getPropertyValue(name).trim();
-  const words = (p) => [el('a', { href: `/${p[2]}/` }, p[3]), ...(p[7] ? [' ', el('bdi', { lang: 'ar', dir: 'rtl' }, p[7])] : []), el('span', { class: 'meta' }, `${S[`g.${p[4]}`]} · ${store.index.files[p[8]].label}`)];
-  // A place in Western Sahara opens with the line of the standing note that its page shows.
-  const popup = (p) => el('div', { class: 'atlas-pop' }, ...(p[9] ? [el('p', { class: 'atlas-pop-note' }, el('strong', {}, `${S.noteTitle}. `), S.note)] : []), ...words(p));
+  const land = (p) => store.index.files[p[8]];
 
   /**
    * Which names the map writes, in the order of their rank, and on which side of the point: right, left, above or
@@ -248,7 +239,7 @@ async function start() {
     await store.want(lands);
     if (mine !== round) return; // the visitor moved on while a file came
     const seen = store.seen(view, zoom, groups, chosen);
-    const drawn = seen.slice(0, MOST);
+    const { drawn, more } = listed(seen);
     marks.clearLayers();
     const halo = token('--bg-raised');
     const colours = store.index?.files.map((f) => token(`--q-${f.q}`));
@@ -259,16 +250,15 @@ async function start() {
       const open = p[4] === 'c';
       const colour = colours[p[8]];
       const mark = new Mark([p[0], p[1]], { group: p[4], radius: p[5] === 1 ? 7 : p[5] === 2 ? 5.5 : 4.5, color: open ? colour : halo, weight: open ? 2 : 1.5, fillColor: open ? halo : colour, fillOpacity: 1 });
-      mark.bindPopup(() => popup(p), { maxWidth: Math.min(280, map.getSize().x - zoomEl.offsetWidth - 90), maxHeight: map.getSize().y - 60, autoPan: false });
+      mark.bindPopup(() => popup(p, S, land(p)), { maxWidth: Math.min(280, map.getSize().x - zoomEl.offsetWidth - 90), maxHeight: map.getSize().y - 60, autoPan: false });
       const side = sides.get(p);
       if (side) mark.bindTooltip(p[3], { permanent: true, direction: side, offset: OFFSET[side], className: 'atlas-label', interactive: false });
       marks.addLayer(mark);
     }
-    // The same places as a list: the way in for a keyboard or a screen reader.
-    const items = drawn.slice(0, 40).map((p) => el('li', { class: 'card', 'data-q': store.index.files[p[8]].q }, ...words(p)));
-    listEl.replaceChildren(...(items.length ? [el('ul', { class: 'cards' }, ...items)] : []));
+    // The same places as a list, every one that the map draws: the way in for a keyboard or a screen reader.
+    listEl.replaceChildren(...(drawn.length ? [el('ul', { class: 'cards' }, ...drawn.map((p) => entry(p, S, land(p))))] : []), ...(more ? [el('p', { class: 'atlas-more' }, say(S.listMore, more))] : []));
     noteEl.textContent = store.notice(S, lands, chosen, rivers !== null);
-    countEl.textContent = !store.index ? '' : seen.length > drawn.length ? say(S.countMost, drawn.length, seen.length) : say(zoom < CLOSE ? S.countZoom : S.count, seen.length);
+    countEl.textContent = !store.index ? '' : more ? say(S.countMost, drawn.length, seen.length) : say(zoom < CLOSE ? S.countZoom : S.count, seen.length);
     // The whole frame has a zoom of its own on every screen, so its address is the plain one.
     const c = map.getCenter();
     history.replaceState(history.state, '', atWidest() ? location.pathname : `?at=${Number(zoom.toFixed(2))}/${c.lat.toFixed(4)}/${c.lng.toFixed(4)}`);

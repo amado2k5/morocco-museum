@@ -1,5 +1,6 @@
 // The points of the atlas: which files the page asks for, what has arrived, and which sentence the page says about it.
-// The file has no page and no map in it, so tests/atlas.test.js runs it as it is. `get` asks for one address and
+// It also makes the words of a point, for the map and for the list. The file has no map in it, so tests/atlas.test.js runs
+// it as it is. `get` asks for one address and
 // gives the parsed JSON, or throws. The files are written by site/lib/atlas.ts.
 
 /** From this zoom the files of the lands in view are asked for. Below it the page shows the best-known points. */
@@ -9,6 +10,27 @@ export const CLOSE = 9;
 
 /** Puts words into a sentence: {0}, {1}. */
 export const say = (text, ...args) => text.replace(/\{(\d)\}/g, (_, i) => String(args[Number(i)]));
+
+/** An element with its attributes and its children. */
+export const el = (tag, attrs = {}, ...kids) => {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  node.append(...kids);
+  return node;
+};
+
+/** The most points that the map draws, and the list names, at once. */
+export const MOST = 1200;
+/** The points of a view that are drawn and listed, and how many wait until the visitor comes closer. */
+export const listed = (seen) => ({ drawn: seen.slice(0, MOST), more: Math.max(0, seen.length - MOST) });
+
+const words = (p, S, land) => [el('a', { href: `/${p[2]}/` }, p[3]), ...(p[7] ? [' ', el('bdi', { lang: 'ar', dir: 'rtl' }, p[7])] : []), el('span', { class: 'meta' }, `${S[`g.${p[4]}`]} · ${land.label}`)];
+/** A place in Western Sahara carries the line of the standing note that its page shows, on the map and in the list. */
+const standing = (p, S) => (p[9] ? [el('p', { class: 'atlas-pop-note' }, el('strong', {}, `${S.noteTitle}. `), S.note)] : []);
+/** What a point opens on the map. */
+export const popup = (p, S, land) => el('div', { class: 'atlas-pop' }, ...standing(p, S), ...words(p, S, land));
+/** The same place in the list under the map. */
+export const entry = (p, S, land) => el('li', { class: 'card', 'data-q': land.q }, ...words(p, S, land), ...standing(p, S));
 
 /**
  * The land of the still picture (/atlas/land.svg, site/lib/atlas-frame.ts) as rings of [latitude, longitude]. The land is

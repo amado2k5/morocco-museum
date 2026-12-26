@@ -120,6 +120,10 @@ under 25,000.
 **Three states of the points** are tested in `tests/atlas.test.js`, and in a browser by `npm run check:browser`: the
 points come; a land without a point says so; a file does not come, the map says so, and the lists stay.
 
+**The list under the map** names every place that the map draws, with the same words as the popup, and with the standing note
+where the popup has it. The points are drawn on a canvas, so the list is the way in for a keyboard and a screen reader. Above
+1,200 points in one view the map draws the best known, and the list says how many wait until the visitor comes closer.
+
 **The address** holds the view: `/land/atlas/?at=10/34.0433/-5.0033`, or a land: `/land/atlas/?land=draa`. The
 page of a place links to its point.
 
