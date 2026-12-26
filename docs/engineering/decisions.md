@@ -417,3 +417,46 @@ the page says "Public domain, as its holder states". A volume printed in or befo
 agree. A book that a harvest list names keeps the status that a person gave it. The class `morocco-pd` set the
 example: it also is public domain by a statement that the museum has not checked for other countries, and it is not
 copied either. `tests/library-morocco.test.ts` holds the rule.
+
+**D55 · The working copy for the daily work is on the internal disk. The image on the drive keeps the main clone.**
+The build image lies on the shared drive. On 26 December 2026 the test suite took 183 to 463 s on the image (five
+runs) and 5 s in a working copy on the internal disk; a build of the thin slice took 165 to 586 s on the image, and
+a build of nearly twice the pages 1.2 to 1.9 s on the internal disk. The checks did not change; only the place of
+the files did. So a set is made in
+a git worktree under the session's scratch folder, with its own `node_modules` (`npm ci`, 2 s) and `dist/` beside
+it. The scratch folder can be cleared by a restart, so the branch is committed and pushed after every step that
+passes. The main clone, the harvest, the work folder (`$MUSEUM_WORK`) and everything large stay on the drive. The
+lesson `a-shared-disk-stalls-without-warning` holds the measurements.
+
+**D56 · The list of the census is the spine of the places. An entity is joined to a unit by two witnesses.**
+Target T2 asks for every region, province, prefecture and commune. The stored Wikidata has entities for most of
+them, and also two entities for some, none for one, wrong parents and wrong points. The list of the census of 2024
+is the official list, it is complete, it adds up, and its terms allow reuse. So a unit has a record because the
+list names it, and Wikidata adds what it knows. An entity is joined only by the unit above and the name, or the
+unit above and the count of 2024. Rejected: the dataset `morocco-administrative-divisions` on the drive as the
+spine (its flat file has 10 regions and 69 provinces, not 12 and 75); the Wikidata types as the list (1,499
+entities carry one or more of the three commune types, for 1,503 communes, and not one for each). `docs/engineering/05-ingest.md`, section 7.
+
+**D57 · The census code in OpenStreetMap is a third witness, and the seat of a commune is its point when the entity disagrees.**
+The boundary relations of OpenStreetMap carry the code of the census (`ref:MA:HCP`) and name the seat of the
+unit. For 65 communes the point of the entity lay more than 10 km from the seat that has the commune's code, one
+of them 529 km away; no check of the museum could see that, because each wrong point lay inside the frame and on
+no other record. The rule: the point of the entity within 10 km of the seat (most points are the seat itself: the
+median distance is 0), else the seat, with OpenStreetMap as the source of the position. The code alone joins
+nothing; a second witness must agree. OpenStreetMap is under ODbL 1.0: a record that takes its position from it
+names it, and the open data page (Set 13) must say which parts of the records are under that licence.
+
+**D58 · City, town and commune are the museum's words, and the census decides them.**
+A city is an urban commune with 50,000 people or more in the census of 2024, or a commune divided into
+arrondissements. A town is another urban commune. A rural commune is a commune. The number 50,000 is the museum's
+own line; it is written here so that nobody takes it for a term of the census. The types of the source called a
+commune of 1,019 people a city. A commune whose count the census did not collect itself (four in the south) stays
+a commune.
+
+**D59 · A Latin form stands beside an Arabic name only when it reads that name.**
+The census gives each unit a French and an Arabic name. For 1,626 of 1,631 units the French name is the Arabic
+name in Latin letters, and the name plate shows it as the Latin form (rule 5c of the commission: a transliteration
+beside the Arabic). For five it is another name or a translation (Casablanca, Oriental). The tool compares the
+consonants of the two names in wide classes and leaves the Latin form out when they do not agree. The museum
+still does not make a transliteration of its own.
+
