@@ -255,7 +255,10 @@ checker reads the cited page of the document itself.
   `document`, `article`, `official-text` (a law) or `dataset`. The word `documents` sends `find.py`, `page.py`, `verify.py`
   and `hard-facts.py` to the documents index; every other source is read in the library index. `find.py` searches both
   shelves and names the shelf of each hit. When one of the two indexes is not there, it stops.
-- **The class** is the one of the manifest line. `official-cite`: the museum cites the document and may quote one short
+- **The class** is the one of the manifest line, unless the words of the holder in that line forbid copying: then it is
+  `read-only`, whatever else they open. The census authority opens its figures under CC BY 4.0 and closes its documents, so
+  its note is read and cited, and never copied. `basis` holds the licence statement of the line, word for word, and
+  `licence_url` its address. The tool compares both with the line. Where the line gives no address, the record says so. `official-cite`: the museum cites the document and may quote one short
   phrase under the name of its author. `read-only`: it cites the text, tells it in its own words, and quotes nothing.
   The museum copies neither a file nor its text, and the page of the source says the rule.
 - **A part of another source** says so with `of`: the note of the census authority on the main results is a record of its
@@ -288,7 +291,16 @@ authors are left out.
 The marker names the code of the series and the year. The checker takes the figure from the data file and asks whether a
 number of the sentence is that figure, rounded to the last digit that the sentence prints: "38.1 million" is right for
 38,081,173, and "38.2 million" is not. The result is `verified` by `table`. A series or a year that the file does not have is
-`page-missing`; a sentence without the figure is `terms-missing`. The form proves the number and the year. It does not prove
+`page-missing`; a sentence without the figure is `terms-missing`.
+
+The marker answers for its whole sentence, also for what stands after it. Every number must be the figure of a marker of
+that sentence, the year of such a figure, or a number on the page of another marker of the sentence that is itself
+verified. "45 million people, and 38.1 million" fails. So does a year, a percentage or a number in letters before
+"thousand", "million", "billion" or "percent" that nobody answers for. Give each number its own "million": in "37.8 to 38.1
+million" the first is read as 37.8. Put the marker at the end of the sentence: the site compares only the words before it
+with the stored result, so run `verify.py` again after a change behind it.
+
+The form proves the number and the year. It does not prove
 that the words of the sentence describe the series, so read the name of the series first. It works for the data files of the
 World Bank for one country; another form of table needs a reader in `figures_of`.
 
@@ -314,7 +326,7 @@ title. No tool here makes a network request. A document that is not on the drive
 - eight articles on the first people: five from PubMed Central and one from Zenodo (CC BY), and two that are read-only,
   the accepted manuscript of the fossils of Jebel Irhoud and the archived page of their dating;
 - the constitution of 2011 in French (`read-only`, because the terms of the transcription are not stated), 16 pages;
-- the note of the census authority on the results of 2024 (CC BY), 24 pages;
+- the note of the census authority on the results of 2024 (`read-only`: its terms open the figures, not the document), 24 pages;
 - the record of the earthquake of 8 September 2023 at the USGS (public domain), one page;
 - the World Development Indicators for Morocco (CC BY), a table.
 

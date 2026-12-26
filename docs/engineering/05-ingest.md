@@ -122,7 +122,7 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 1 | `node tools/ingest/wikidata-compact.ts` | `wikidata/entities`, `wikidata/entities-extra` of the harvest | `$MUSEUM_WORK/wd/compact.jsonl` and three small lists |
 | 2 | `node tools/ingest/base.ts` | `schema/periods.json`, `lands.json`, `doors.json` | chapters, lands, doors, the first sources |
 | 3a | `python3 -I tools/ingest/census_export.py` | the two lists of the census on the harvest drive | `$MUSEUM_WORK/census/units-2024.jsonl`, `douars-2024.jsonl` |
-| 3b | `python3 -I tools/ingest/osm_admin_fetch.py`, once; then `python3 -I tools/ingest/osm_admin_export.py` | the Overpass API of OpenStreetMap, one query (D64); then the stored answer | `$MUSEUM_WORK/osm/overpass-admin.json` with its `.meta.json`; then `$MUSEUM_WORK/osm/admin-units.jsonl` |
+| 3b | `python3 -I tools/ingest/osm_admin_fetch.py --fetch`, once; then `python3 -I tools/ingest/osm_admin_export.py` | the Overpass API of OpenStreetMap, one query (D64); then the stored answer | `$MUSEUM_WORK/osm/overpass-admin.json` with its `.meta.json`; then `$MUSEUM_WORK/osm/admin-units.jsonl` |
 | 3c | `node tools/ingest/places.ts` | the compact file, the two files above, `schema/lands.json` | `data/place/census-units-NN.jsonl`, `data/place/wikidata-places-NN.jsonl` |
 | 4a | `python3 -I tools/ingest/im_export.py` | `existing-museum/morocco-records.jsonl` of the harvest, the local clone of islam.museum (read only) | `$MUSEUM_WORK/im/`: `records.jsonl`, `targets.jsonl`, `meta.json` |
 | 4b | `node tools/ingest/islam-museum.ts` | that copy, the records that the other steps wrote, `$MUSEUM_WORK/im/joins/`, the compact file | `data/<class>/im-NN.jsonl`, `$MUSEUM_WORK/im/report.json` |
@@ -544,7 +544,7 @@ does not.
 Decision D75. The ground work writes one line for each file that it has finished. The museum takes a file only through
 such a line, and writes down which lines it took.
 
-    MUSEUM_RAW=/Volumes/LaCie/morocco-museum-raw npm run import:plan             # what is new; `-- --json` names every path
+    MUSEUM_RAW=/Volumes/LaCie/morocco-museum-raw npm run import:plan             # what is new; `-- --json` names every path. Ends with 1 when something imported is gone
     MUSEUM_RAW=… MUSEUM_WORK=/Volumes/morocco-build/work npm run import:new      # runs what has something new, and all after it
     … npm run import:new -- --from library                                       # after a change of a rule; `--dry-run` only prints
 
@@ -553,6 +553,18 @@ such a line, and writes down which lines it took.
   path that fits a file counts. `bookIndex` names the book index; `$MUSEUM_INDEX` names another one for one run.
 - **The readers.** `liveLines`, `liveLine` and `rawFile` in `tools/ingest/lib/manifest.ts`; `live_lines`, `live_line` and
   `raw_file` in `tools/ingest/lib/manifest.py`. `tests/imports.test.ts` gives both the same lines.
+- **When two lines name one file** the later time counts, in whatever file it stands. A withdrawal without a time, or with
+  the same time, counts. A file that was made from another (`derived_from`, `cut_from`, `made_from`, `copied_from`) is live
+  only while that one is, over any number of steps. A copy from the folder of another museum asks
+  the manifests of that folder; when they cannot be read the line is unfinished.
+- **A list line** holds the path, 16 signs of the sha256, the licence with the rights, the class, the status and the time.
+  A change of any but the time is "changed", and the tool runs again. An e-mail address in a licence is left out.
+- **`data/_imports/_state.json`** is what the last plan saw: the hash of each manifest, and per tool the hash of its list
+  and the number of new, changed and gone lines. `import:plan` writes it, and `import:new` ends with a plan.
+  `check:launch` holds a point for each tool whose list is not the one compared, or has a line open.
+- **The check `imports`** needs no drive. It reads the records of every class: a file that a record names, the file or folder
+  of a source that it names (`origins` in `schema/imports.json`), or the sha256 of a picture must stand in a list. It also
+  fails when the class of a source allows copying and the licence of its manifest line does not.
 - **A new tool** asks for its lines, gives those that it took to `writeImports` (`write_imports`) at the end of its run, and
   gets its rows and its step in `schema/imports.json`.
 - **A trial.** `MUSEUM_IMPORTS=<folder>` sends the lists elsewhere, so that a run on a private work folder leaves git alone.

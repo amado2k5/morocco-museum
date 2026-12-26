@@ -419,7 +419,12 @@ series and year.
 
 **What went wrong, and was put right.**
 - A tool was started with `--help` to read its options. It has none, and it ran: it fetched eleven font files into a folder
-  that git ignores. They were removed. Read how a tool takes its arguments before you start it.
+  that git ignores. They were removed. Read how a tool takes its arguments before you start it. Both tools that worked
+  this way ask the network only with `--fetch` now, and a test runs `--help` of each under a guard that ends it at the first socket.
+- A fresh reader of the branch found that a change of licence on the same bytes went unnoticed, that a cut of a cut of a
+  closed file was live, and that the census note was `cc-by` although its holder opens the figures only. All three are repaired.
+- The lists then held the rights sentence of each line, and with it would have come the e-mail addresses of librarians. An
+  older test failed and showed it. The addresses are taken out, and the check refuses a list that holds one.
 - While this was built, the tools of the Met and of Commons came to the main branch and listed folders of the drive. They
   take their files through the live lines now, and a changed file is read again; before, the work file kept the old one.
 
