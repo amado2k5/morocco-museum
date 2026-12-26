@@ -9,4 +9,11 @@
   /* A tall picture leaves room for the title above it: without the limit it moved to a page of its own. */
   .fig img { width: auto; max-width: 100%; height: auto; max-height: 120mm; }
   h2, h3 { break-after: avoid; }
+  .see-print { display: none; }
+  /* "What to see", opened by its own address (#see): the paper holds the list and its map, and nothing else. */
+  body:has(#see:target) :is(.site-head, .site-foot, main *:not(:has(#see), #see, #see *)) { display: none !important; }
+  .see-of { display: block; font-size: 11pt; }
+  #see:target { margin: 0; break-before: avoid; }
+  #see .see-cols { display: block; }
+  #see .pm-many { max-width: 12cm; margin: 6mm 0 0; }
 }

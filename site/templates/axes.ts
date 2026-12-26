@@ -2,6 +2,7 @@
 // under the Marinids"). The calendar pages (centuries, years, days) are in calendar.ts.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { chapterForDate } from '../../tools/ingest/lib/chronology.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { careNotice } from '../lib/care.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
@@ -13,7 +14,9 @@ import { byName, byTime, type Land, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
 import { openQuestion, landTiles, silentWords, tileMap, turns, turnTiles, type TurnMark } from '../lib/turns.ts';
-import { cards, countHead, crumbs, link, openingFigure, hasThumb, rowsSection } from './parts.ts';
+import { listDate, listDay, seeSection } from './place-parts.ts';
+import { elections, type Elections } from '../lib/derived.ts';
+import { cards, citeLine, countHead, crumbs, link, openingFigure, hasThumb, rowsSection } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
@@ -67,14 +70,15 @@ function contentFile(cls: string, slug: string, ending = '.md'): string | undefi
   return existsSync(f) ? readFileSync(f, 'utf8') : undefined;
 }
 
-function sourcesList(store: Store, notes: Notes): Raw | '' {
-  if (!notes.list.length) return '';
+/** The sources of a page. `cite`: the line "How to cite this page", as a record has it. */
+function sourcesList(store: Store, notes: Notes, cite?: Raw): Raw | '' {
+  if (!notes.list.length) return cite ? h`<section class="sources" aria-labelledby="h-cite"><h2 id="h-cite">${t('rec.cite')}</h2>${cite}</section>` : '';
   return h`<section class="sources" aria-labelledby="h-sources"><h2 id="h-sources">${t('rec.sources')}</h2><ol class="src-list">${
     notes.list.map((s, i) => {
       const rec = store.byId.get(s.id);
       return h`<li id="src-${i + 1}">${rec ? link(rec) : s.id.replace(/^source\//, '')}${s.loc ? h`, <span class="loc">${s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
         s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}</li>`;
-    })}</ol></section>`;
+    })}</ol>${cite ? h`<h3>${t('rec.cite')}</h3>${cite}` : ''}</section>`;
 }
 
 /**
@@ -138,6 +142,17 @@ function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): 
 <p class="tally-note">${t('turn.note')}</p>${quiet}${open}</section>`;
 }
 
+/** The chapters whose page has the table of the votes: those since 1956. */
+const VOTING = ['period/independence-hassan-ii', 'period/morocco-today'];
+/** The part "Elections and referendums" of a chapter: the votes of the whole country in its years, each with its source. */
+export function electionsSection(c: Pick<Store['chapters'][number], 'id'>, notes: Notes, file: Elections | undefined = VOTING.includes(c.id) ? elections() : undefined): Raw | '' {
+  if (!VOTING.includes(c.id)) return '';
+  const rows = (file?.rows ?? []).filter((x) => chapterForDate(listDay(x.date))?.id === c.id).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+  if (!rows.length) return '';
+  return h`<section class="group elections" aria-labelledby="h-elections">${countHead(2, t('elections.title'), rows.length, 'h-elections')}<p class="tally-note">${t('elections.note')}</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="${t('elections.title')}"><table class="rows"><thead><tr><th scope="col">${t('elections.date')}</th><th scope="col">${t('elections.vote')}</th></tr></thead><tbody>${rows.map((x) => h`<tr><th scope="row">${listDate(x.date)}</th><td>${x.vote}${notes.mark(file!.src[x.s]!)}</td></tr>`)}</tbody></table></div></section>`;
+}
+
 export function axisPages(store: Store, out: Out): number {
   let pages = 0;
   const chapters = store.chapters;
@@ -182,10 +197,11 @@ ${turn}
 <div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl></section>
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.lands')}</h2><p class="tally-note">${t('along.note')}</p><ul class="tally">${through}</ul></section></div></div>
 ${secs.html}
+${electionsSection(c, notes)}
 ${rowsSection(store, c.id)}
 ${librarySection(store, c.id)}
 <nav class="compass" aria-label="${t('compass.label')}"><ul>${step('e', t('compass.earlier'), prev && `/${prev.id}/`, prev?.label, 'prev')}${step('l', t('compass.later'), next && `/${next.id}/`, next?.label, 'next')}</ul></nav>
-${sourcesList(store, notes)}</article>`;
+${sourcesList(store, notes, citeLine(store, c.label, `/${c.id}/`))}</article>`;
     out.page(`/${c.id}/`, page(store, { url: `/${c.id}/`, title: c.label, desc: `${c.long}. ${cap(chapterYears(c))}.`, chapter: c.id, hall: 'time', layout: 'p-record', head: TIME_CSS }, body));
     pages++;
   });
@@ -222,6 +238,7 @@ ${sourcesList(store, notes)}</article>`;
 ${jumpNav(jump)}</header>
 ${territory}
 ${story ? h`<div class="rec-cols"><div class="rec-story">${careNotice(rec)}${story}</div><div class="rec-side">${along}</div><div class="rec-main">${units}</div></div>` : h`${along}${units}`}
+${seeSection(store, rec)}
 ${secs.html}
 <nav class="compass" aria-label="${t('land.round')}"><ul>${step('e', t('land.prev'), prev && `/${prev.id}/`, prev?.label)}${step('l', t('land.next'), next && `/${next.id}/`, next?.label)}</ul></nav>
 ${sourcesList(store, notes)}</article>`;

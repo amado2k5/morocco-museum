@@ -30,6 +30,7 @@ import { librarySection } from './library.ts';
 import { placeMap } from './locator.ts';
 import { modelSection } from './model.ts';
 import { cardTexts, PERSPECTIVES_CSS, perspectivesSection } from './perspectives.ts';
+import { hereByKind, neighboursSection, protectedSection, seeSection, thurayyaLine, villageRows, villagesSection } from './place-parts.ts';
 import { cardOf, chapterYears, page } from './shell.ts';
 import { inTerritory, outsideNote, spanishNote, territoryNote } from './territory.ts';
 
@@ -101,7 +102,7 @@ export function connections(store: Store, r: R): Group[] {
     const many = r.cls === 'place' || r.cls === 'holder' || r.cls === 'state' || r.cls === 'topic';
     const plural = store.schema.classes[x.cls]?.plural ?? x.cls;
     // "Monuments and sites here" on the page of a place; "Born here" needs no "people" after it.
-    const title = !many ? p.in : r.cls === 'place' && e[0] === 'located_in' ? t('rec.group.here', sentence(plural)) : ALONE.has(e[0]) ? p.in : `${p.in}: ${plural}`;
+    const title = !many ? p.in : r.cls === 'place' && e[0] === 'located_in' ? x.cls === 'monument' ? t('place.here') : t('rec.group.here', sentence(plural)) : ALONE.has(e[0]) ? p.in : `${p.in}: ${plural}`;
     add(`i-${e[0]}${many ? '-' + x.cls : ''}`, title, e[1], e[2]?.cert);
   }
   const out = [...groups.values()];
@@ -507,7 +508,7 @@ export function recordPage(store: Store, r: R, views: PageCards | undefined = ca
     const scans = g.key === 'o-edition' ? g.list.filter((x) => x.page) : [];
     const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
     const rest = g.list.length - shown.length;
-    return h`<section class="group">${countHead(3, g.title, g.list.length)}${g.key === 'i-ruler_of-person' ? comparedLine(store, r, notes) : ''}${cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
+    return h`<section class="group">${countHead(3, g.title, g.list.length)}${g.key === 'i-ruler_of-person' ? comparedLine(store, r, notes) : ''}${g.key === 'i-located_in-monument' && r.cls === 'place' ? hereByKind(store, shown, { from: r.id, cert: g.cert }) : cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
       scans.length ? h`<ul class="scans">${scans.map((x) => h`<li><a href="${String(x.page)}" rel="external">${t('rec.scan', x.label)}</a></li>`)}</ul>` : ''}${
       rest > 0 ? h`<p class="more"><a href="${r.url}${groupSlug(g.key)}/">${t('rec.seeAll', num(g.list.length))}</a></p>` : ''}</section>`;
   });
@@ -545,8 +546,13 @@ ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${modelSection(store, r)}
 ${filmSection(store, r)}
-${rowsSection(store, r.id)}
+${seeSection(store, r)}
+${villagesSection(store, r, notes)}
+${protectedSection(r, notes)}
+${rowsSection(store, r.id, villageRows(store, r))}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
+${thurayyaLine(store, r, notes)}
+${neighboursSection(store, r)}
 ${throughTime(store, r)}
 ${namesSection(r, notes)}
 ${librarySection(store, r.id)}
