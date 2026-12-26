@@ -30,7 +30,7 @@ import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
 import { fixesFile, isRecordRow, withCare, type PartyOfRow } from './lib/fixes.ts';
-import { isPast, stopsByWords } from './lib/blocked-ties.ts';
+import { isPast, lastLook, stopsByWords } from './lib/blocked-ties.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
 import { listedMonuments, type ListedMonument } from './lib/listed-monuments.ts';
@@ -40,6 +40,7 @@ import { typesFile } from './lib/leftout.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
+import { datesOfEntity } from './lib/date-source.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleFile } from './lib/rule.ts';
 import { stateFile, stateRowsOf, type StateRow } from './lib/states.ts';
 import { tellApart } from './lib/tellapart.ts';
@@ -477,16 +478,13 @@ const push = (cls: Cls, rec: Rec, e: WdEntity) => {
   // An event has its kinds from its type too (careOfEvent); a record of another class has those of its row alone.
   rec = withCare(rec, CARE.get(e.q));
   // Last line of the hard block: the finished record is tested as a whole.
-  // History is never dropped: a name of it that meets the list is left out alone, and the run says so.
-  if (isPast(e) && rec.names?.some((n) => findBlocked(n.t).length)) {
-    rec = { ...rec, names: rec.names.filter((n) => !findBlocked(n.t).length) };
+  const look = lastLook(rec, e.q, isPast(e));
+  if (look.cut) {
     bump('a name of an entity of history that meets the content-safety list: the name is left out, the record stays');
     console.log(`  name left out: ${e.q}`);
   }
-  if (findBlocked(JSON.stringify(rec)).length) {
-    if (isPast(e)) throw new Error(`${e.q}: the record is history, and its words meet the content-safety list. Look at the entity.`);
-    bump('skip: content-safety (finished record)'); return;
-  }
+  if (!look.rec) { bump('skip: content-safety (finished record)'); return; }
+  rec = look.rec;
   const never = [...(cls === 'person' ? wdMarks(e, MARKS) : []), ...listedMark(rec.id, e.q, MARKS)];
   if (never.length) neverShown.push(`${rec.id} "${rec.label}": ${never.join('; ')}`);
   recs[cls].push({ ...rec, aliases: registry.aliasesOf(rec.id), ...(never.length ? { flags: [...(rec.flags ?? []), NO_DEPICTION] } : {}) });
@@ -522,7 +520,7 @@ for (const s of states.values()) {
   const compared = COMPARED.get(s.id);
   push('state', {
     id: s.id, kind: s.kind, label: s.label, names, desc: lineOfState(s.kindWord, s.start, s.end, seats),
-    ...(s.row.tie ? { tie: s.row.tie } : {}), ...(s.start ? { start: s.start } : {}), ...(s.end ? { end: s.end } : {}), rel, ext: { wikidata: e.q }, src: compared ? [...s.src, compared[3]] : s.src, prov: PROV,
+    ...(s.row.tie ? { tie: s.row.tie } : {}), ...datesOfEntity(compared ? [...s.src, compared[3]] : s.src, e.q, s.start, s.end), rel, ext: { wikidata: e.q }, src: compared ? [...s.src, compared[3]] : s.src, prov: PROV,
     ...(compared ? { x: { compared: { from: compared[1], to: compared[2], s: s.src.length } } } : {}), imp: s.row.line ? 1 : 2, ...(s.row.flag ? { flags: [s.row.flag] } : {}),
   }, e);
 }
@@ -631,7 +629,7 @@ for (const r of rulers) {
   const line = rules.length ? lineOfRuler(words, before ? labelAt.get(before) : undefined) : `Author of ${labelAt.get(idOf.get(wrote!.wikidata)!)}.`;
   push('person', {
     id, kind: 'person', label: e.en!, names: otherNumber ? [] : namesOf(e, e.en!, ['ar']).names, desc: line,
-    tie: rules.length ? tieOfRuler(words) : tieOf({ id, rel } as Rec, (x) => labelAt.get(x)) ?? line, ...(start ? { start } : {}), ...(end ? { end } : {}), rel, ext: { wikidata: e.q }, src, prov: PROV, imp: 2,
+    tie: rules.length ? tieOfRuler(words) : tieOf({ id, rel } as Rec, (x) => labelAt.get(x)) ?? line, ...datesOfEntity(src, e.q, start, end), rel, ext: { wikidata: e.q }, src, prov: PROV, imp: 2,
   }, e);
 }
 
@@ -671,7 +669,7 @@ for (const m of monuments) {
   push('monument', {
     id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, m.start, { founded: by.founded_by, commissioned: by.commissioned_by }),
     // A monument that no place of the museum holds is there by the list, and the line of the list says what ties it to the country.
-    ...(m.up || !m.row ? {} : { tie: m.row.line }), ...(m.start ? { start: m.start } : {}), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
+    ...(m.up || !m.row ? {} : { tie: m.row.line }), ...datesOfEntity(src, e.q, m.start), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
     imp: e.nsl >= 15 ? 2 : 3,
   }, e);
 }
@@ -812,7 +810,7 @@ for (const v of events) {
   push('event', {
     id, kind, label, names: namesWith(e, label),
     desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : []), parties, sides ?? (opposed ? 'opposed' : allied ? 'allied' : undefined)),
-    ...(tie ? { tie } : {}), ...(start ? { start } : {}), ...(end ? { end } : {}), rel, facts, ext: { wikidata: e.q }, src, prov: PROV,
+    ...(tie ? { tie } : {}), ...datesOfEntity(src, e.q, start, end), rel, facts, ext: { wikidata: e.q }, src, prov: PROV,
     imp: e.nsl >= 20 ? 2 : 3, ...(flags.length ? { flags } : {}), ...(care.length ? { x: { care } } : {}),
   }, e);
 }
@@ -829,7 +827,7 @@ for (const g of groups) {
   for (const [props, pred] of [[['P740'], 'founded_in'], [['P159'], 'seat_at'], [['P276', 'P131'], 'located_in']] as const) for (const p of placesIn(e, ...props)) rel.push([pred, p.id, { s: 0 }]);
   const located = rel.some((r) => r[0] === 'located_in');
   push('group', {
-    id, kind: g.kind, label: e.en!, names: namesWith(e, e.en!), desc: line, ...(located ? {} : { tie: TIED.get(e.q)?.[2] ?? line }), ...(start ? { start } : {}), rel, ext: { wikidata: e.q }, src, prov: PROV,
+    id, kind: g.kind, label: e.en!, names: namesWith(e, e.en!), desc: line, ...(located ? {} : { tie: TIED.get(e.q)?.[2] ?? line }), ...datesOfEntity(src, e.q, start), rel, ext: { wikidata: e.q }, src, prov: PROV,
     imp: 3, ...(territory(g.places) ? { flags: ['western-sahara'] } : {}),
   }, e);
 }
@@ -868,7 +866,7 @@ for (const w of works) {
   const names = (l: string[]) => l.map((x) => labelAt.get(x)!);
   push('work', {
     id, kind: w.kind, label: e.en!, names: namesWith(e, e.en!), desc: lineOfWork(kindWordOf('work', w.kind, `${e.q} (${e.en})`), start, names(w.authors), names(w.subjects)),
-    tie: tieOf({ id, rel } as Rec, (x) => labelAt.get(x))!, ...(start ? { start } : {}), rel, facts: titlesOf(e).map((v) => ({ k: 'title', v, s: 0 })), ext: { wikidata: e.q }, src, prov: PROV, imp: 3,
+    tie: tieOf({ id, rel } as Rec, (x) => labelAt.get(x))!, ...datesOfEntity(src, e.q, start), rel, facts: titlesOf(e).map((v) => ({ k: 'title', v, s: 0 })), ext: { wikidata: e.q }, src, prov: PROV, imp: 3,
   }, e);
 }
 

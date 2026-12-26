@@ -1,6 +1,10 @@
 // The check `hygiene`: the words of a source stay out of git (decisions D70 and D75).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { execFileSync } from 'node:child_process';
+import { cpSync, mkdtempSync, rmSync, symlinkSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { hygiene, pageText, TEXT_OK, textFile } from '../tools/check/hygiene.ts';
 import { trackedFiles } from '../tools/check/lib.ts';
 
@@ -28,4 +32,20 @@ test('a text, a web page, an XML or a wikitext is in git only by name, with a re
 
 test('the repository is clean', async () => {
   assert.deepEqual(await hygiene.run(), []);
+});
+
+test('a link that leads nowhere is named by its path, and stops neither hygiene nor the safety check', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'museum-links-'));
+  try {
+    cpSync(join(import.meta.dirname, '..', 'tools'), join(dir, 'tools'), { recursive: true });
+    cpSync(join(import.meta.dirname, '..', 'package.json'), join(dir, 'package.json'));
+    execFileSync('git', ['init', '-q'], { cwd: dir });
+    symlinkSync('nowhere.md', join(dir, 'lost.md'));
+    const out = execFileSync(process.execPath, ['--input-type=module', '-e', `
+      const { hygiene } = await import('./tools/check/hygiene.ts'); const { readTracked } = await import('./tools/check/hard-block.ts');
+      const problems = (await hygiene.run()).filter((p) => p.file === 'lost.md'); console.log(JSON.stringify([problems, readTracked().note]));`], { cwd: dir, encoding: 'utf8' });
+    const [problems, note] = JSON.parse(out) as [unknown, string];
+    assert.deepEqual(problems, [{ file: 'lost.md', message: 'is a link that leads nowhere' }]);
+    assert.match(note, /1 links that lead nowhere \(lost\.md\)/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
