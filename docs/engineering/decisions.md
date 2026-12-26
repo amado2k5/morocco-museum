@@ -889,6 +889,11 @@ yet full is a point of `npm run check:launch`, by name.
    five first words, because the count of the records decides which word needs a list.
 8. **`MIN_NODES`** of the sync workflow is 80 percent of the measured nodes, rounded down to a thousand, and never
    below 1,000. `npm run graph:min-nodes` prints it, and the launch check compares the two.
+   **A first load has a floor of its own** (`refuseHalf` in `tools/graph/sync.ts`), because an empty database has nothing to lose
+   and the least number alone would let half a graph in: the load holds every node and relationship that the plan counts from the
+   records, and the files hold every record that git counts in the commit, or nothing is written. After the load the counts of the
+   database are compared with the plan. A database without a revision, also after a load that broke off, is a first load. Every
+   later run keeps the guard on what it removes (2 percent). Added on 26 December 2026.
 9. **The Turns.** Since 1956 no Turn marks a land or a place of Western Sahara in any way: not as reached, in whole or in part,
    and not as a seat, a rise or a site. The map draws such a land hatched, "not drawn", and says so in its key and in its words,
    because an empty square would say that it was not held. The
