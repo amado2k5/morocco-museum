@@ -111,6 +111,8 @@ Worker knows it as `MUSEUM`.
 - The sync refuses a database with another stamp (section 4).
 - The heartbeat of the Worker reads the stamp first (`STAMP` in `statements.js`, the same text as `READ_META` in
   `sync.ts`). With another stamp it writes nothing.
+- The Worker reads the stamp with the revision, before each question, and with the counts of `health`. With another
+  stamp it answers 503, stores nothing, and forgets the revision it had in memory.
 - `check` and `awake` read the stamp first too (`ownStamp()` in `instance.mjs`).
 - A database that no sync has stamped yet is allowed: the heartbeat keeps a new instance awake before the first
   sync.
@@ -540,7 +542,7 @@ Reasons that the code gives. Decisions **D37** (no timer) and **D40** keep them:
 - **The rate limit counts only requests that reach the database.**
 - **1 instance for production and UAT.**
 - **The id of the instance, the stamp and the foreign-node guard**: another museum's instance must never be read
-  or written to by mistake. Every connection checks the id; every write checks the stamp.
+  or written to by mistake. Every connection checks the id; every write and every answer checks the stamp.
 - **Neither the sync nor the keep-awake workflow has a timer**, and neither holds a recipe for one (D37). A timer
   is a decision of the owner.
 - **`--no-first-load`** stays an argument of `sync.ts`: a run with it keeps a synced database current and never
