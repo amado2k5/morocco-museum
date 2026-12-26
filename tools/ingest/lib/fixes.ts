@@ -84,6 +84,12 @@ export function withCareById(recs: Rec[], rows: string[][] = fixesFile().care ??
   return recs.map((r) => withCare(r, byId.get(r.id)));
 }
 
+/** The same for the records of the schema files: the chapters and the lands by their id, and a door that has a Wikidata id by that id. */
+export function withCareOfSchema(recs: Rec[], rows: string[][] = fixesFile().care ?? []): Rec[] {
+  const byEntity = new Map(rows.filter((r) => !isRecordRow(r)).map((r) => [r[0]!, r]));
+  return withCareById(recs, rows).map((r) => withCare(r, r.ext?.wikidata ? byEntity.get(r.ext.wikidata) : undefined));
+}
+
 let file: FixFile | undefined;
 export function fixesFile(): FixFile {
   return file ??= JSON.parse(readFileSync(join(ROOT, 'schema', 'record-fixes.json'), 'utf8')) as FixFile;

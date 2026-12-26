@@ -29,7 +29,12 @@ schema/                                            classes, kinds, predicates, l
 data/<class>/<source>-<nn>.jsonl                   the graph: one record a line
 derived/<name>/…                                   data computed by a tool on the Mac (library matches, media pack lists,
                                                    coverage); never edited by hand
+derived/villages/<commune>.json, protected/<province>.json, elections.json, thurayya.json
+                                                   rows without a record that a page prints; the form: site/lib/derived.ts.
+                                                   elections.json alone is written by hand, each row with its evidence
 content/en/<class>/<slug>.md                       prose with citations (CC BY-SA 4.0)
+content/en/list/<name>.md                          the introduction of a hall or of the list of a class: 60 to 120 words, cited
+                                                   (<name>: the address with "-" for "/", as people.md, library-sources.md)
 content/en/pages/*.md                              the legal and method pages
 site/                                              the generator: templates, components, styles, scripts, fonts, strings
 tools/ingest/                                      harvested material → records (run on the Mac, not in CI)
@@ -37,7 +42,7 @@ tools/media/  tools/maps/  tools/cite/  tools/library/   pictures, map tiles, ci
 tools/check/                                       every check that CI runs
 tools/deploy/                                      the publisher, the smoke test, IndexNow
 tools/graph/                                       the Neo4j projection and sync
-tools/safety/                                      the content-safety library, as islam.museum has it
+tools/safety/                                      the content-safety library, the list of islam.museum in the form of the shared engine
 workers/site/  workers/graph/                      the host of morocco.islam.museum; the graph query service
 tests/                                             unit tests (Node's test runner)
 changelog.d/                                       one file a change
@@ -89,11 +94,12 @@ The identifiers in this example are left open on purpose: an identifier is never
 | `names[]` | Other forms: `t` text; `lang` a BCP 47 tag (`ar`, `ary` Darija, `zgh` Standard Moroccan Tamazight in Tifinagh, `shi`, `tzm`, `rif`, `ber-Latn`, `he`, `fr`, `es`, `pt`, `la`, `grc`, `xpu` Punic); `type` (official, ancient, old, variant, romanised, throne, kunya, nisba); `tr` the Latin form where a source gives one; `by` who used it; `s` source index |
 | `desc` | One plain sentence written or edited by the museum (never a raw Wikidata description: target T7) |
 | `tie` | For a person or thing from elsewhere: the line that says what ties it to Morocco |
-| `start`, `end` | Dates: `y` (negative is BCE, no year 0), optional `m`, `d`; `p` precision (`day`, `month`, `year`, `circa`, `decade`, `century`, `millennium`, `ka` for thousands of years ago); `cal` (`julian`, `gregorian`, `hijri`); `note`. Stored as the source gives them; conversions are computed and labelled |
+| `start`, `end` | Dates: `y` (negative is BCE, no year 0), optional `m`, `d`; `p` precision (`day`, `month`, `year`, `circa`, `decade`, `century`, `millennium`, `ka` for thousands of years ago); `cal` (`gregorian`, which is also meant where it is left out, or `julian`, and no other); `note`; `s` source index. Stored as the source gives them, but for a date in the Hijri calendar: section 4d. In a record with two sources or more, every name, fact, edge, stop and date has its `s` (check `sources`); the ingest writes it only where it knows the source |
 | `geo` | `[latitude, longitude]`, with `geop` (`exact`, `approx`, `centroid`) |
 | `rel[]` | Edges `[predicate, target id, qualifiers]`, written once; inverses are computed at build |
 | `facts[]` | Literal facts that are not edges: key, value, unit, date, source index |
 | `stops[]` | For a route: ordered stops, each a record id or a named point, with the source that names it |
+| `stretches[]` | For a route that is a net of roads: each stretch with its two ends as words (`from`, `to`: `t`, and `id` where a record is joined), its length or lengths in kilometres as the source gives them (`km[]`), the source's word for how sure it is (`cert`), its source (`s`, required) and its lines (`line[][]`, points as `[latitude, longitude]`). A crossing keeps `stops[]` |
 | `ext` | Identifiers in other systems |
 | `img[]` | Media record ids; the first is the lead picture |
 | `src[]` | The sources of the record. Every fact, name and edge points to one by index. At least one is required |
@@ -139,7 +145,11 @@ Egypt's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`
   each identifier is read back with its label before it is kept.
 - **Deep time** is not put on one line with the centuries. A date before 10,000 BCE is stored in thousands of years
   ago (`p: "ka"`) with its method and its error where the source gives them.
-- **Dates are stored as the source gives them**, with calendar and precision. A Hijri year is shown beside every date
+- **Dates are stored as the source gives them**, with calendar and precision. Version 1 stores a date in the Gregorian or the Julian calendar
+  only. A date that a source gives in the Hijri calendar is stored converted, and the source's own words for it stay in the `note` of the date
+  ("AH 750"); they are never dropped, and the page shows them in place of the computed year. The check `schema` refuses any other `cal`, because
+  everything that sorts, compares and prints a year reads it as a year of the common era. To store a Hijri date as such is a change of the design and
+  comes back to the architect (section 7 of the handoff). A Hijri year is shown beside every date
   from 622 CE on, by the tabular Islamic calendar, labelled as computed. Wikidata's values keep their calendar
   (Julian or Gregorian).
 - **States and dynasties** are `state` records; a ruler links to the office by `held_office` with the years as

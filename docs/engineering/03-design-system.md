@@ -90,6 +90,29 @@ the same size. Line length is 36 em at most.
 - **Latin forms.** For Tifinagh the museum computes the Latin form by the letter table of IRCAM and says so. For
   Arabic the Latin form is the one a source gives (the English or French label); the museum does not guess vowels.
 
+**The head, final.** The `<head>` of every page has these lines, in this order, and no others that every page shares. A
+change of the head is a decision (`decisions.md`), because it rewrites every page of the bucket. A new file name of one of
+the preloaded fonts is such a change too, because the name stands in the head.
+
+| Line | Content |
+|---|---|
+| `charset`, `viewport` | UTF-8; the width of the device, zoom open |
+| `title`, `description` | The title of the page and of the museum; one sentence of at most 300 characters |
+| `canonical` | One link to the page's own address. The pages 404 and 410 have `robots: noindex` in its place |
+| `color-scheme` | `light dark` |
+| `theme-color`, twice | `--bg` of Limewash and of Night, each with its `prefers-color-scheme`, read from `tokens.css` at build. `theme.js` gives both lines the colour of the theme that the visitor chose |
+| `preload` of the text faces | Source Sans 3 and Source Serif 4, Latin, on every page |
+| `preload` of Noto Naskh Arabic, of Noto Sans Tifinagh | Only where the title block (the first `<header>` of `<main>`) holds a word in that script |
+| `site.css`, `theme.js` | The one style sheet, and the script that sets the theme before the first paint |
+| `icon`, `apple-touch-icon` | `/favicon.svg`, `/apple-touch-icon.png` |
+| `search`, `sitemap` | `/opensearch.xml` (the browser can search the museum), `/sitemap.xml` |
+| `og:*`, `twitter:card` | Site, type, title, description, address; the picture with its size and its words. The picture is a JPEG of 1200 × 630: the card of the page's lead picture, or the museum's own card where there is none, where it is held back, where it shows human remains, and on every page with the care notice (D36; `17-perspectives.md`, section 7) |
+
+After these come the lines of one family of pages (JSON-LD, a style sheet of its own). The museum has no feed, so no line
+names one. Each face has `font-display: swap`, and the two Latin faces have a stand-in with the same measures
+(`fonts.css`), so no line of Latin moves. The measures of an Arabic or a Tifinagh letter on the visitor's device are not
+known; there the page keeps a line for each form (D46, D74), and the browser check measures the movement.
+
 ## 4. Space and shape
 
 - Spacing steps `--s-1` to `--s-10` (0.25 to 8 rem). The gutter is `clamp(1rem, 4vw, 4rem)`.

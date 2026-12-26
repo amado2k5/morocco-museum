@@ -22,7 +22,7 @@ export type Turn = {
   sat?: TurnMark[];
   reached?: TurnMark[];
   partly?: TurnMark[];
-  /** Deep time has no power: the lands where the traces of the chapter are known. */
+  /** A chapter without one leading power: in deep time the lands where its traces are known, in history the places of its time. */
   sites?: TurnMark[];
   /** What the power held outside the lands of the museum, in words. */
   beyond?: { text: string; s: Src }[];
@@ -137,8 +137,7 @@ export function silentWords(store: Pick<Store, 'lands'>, c: { start: number }): 
 }
 
 /** What the tile map of a chapter shows, and the same in words. */
-export function turnTiles(store: Store, chapterId: string): { opts: TileOpts; drawn: boolean } {
-  const turn = turns().get(chapterId);
+export function turnTiles(store: Store, chapterId: string, turn: Turn | undefined = turns().get(chapterId)): { opts: TileOpts; drawn: boolean } {
   const c = store.chapters.find((x) => x.id === chapterId)!;
   const names = (ids: Iterable<string>) => [...ids].map((id) => store.lands.find((l) => l.id === id)?.short ?? id).join(', ');
   const lands = (list: TurnMark[] | undefined) => new Set((list ?? []).map((m) => landOf(store, m)).filter((x): x is string => Boolean(x)));
@@ -148,7 +147,7 @@ export function turnTiles(store: Store, chapterId: string): { opts: TileOpts; dr
   if (!turn) return { drawn: false, opts: { cls: 'tm-none', silent, label: `${c.label}: ${t('turns.lands', landCount(store))}. ${t('turn.none')}${unmarked}` } };
   if (turn.sites) {
     const on = lands(turn.sites);
-    return { drawn: true, opts: { on, silent, label: `${c.label}. Traces are known in: ${names(on)}.${unmarked}` } };
+    return { drawn: true, opts: { on, silent, label: `${c.label}. ${t(c.deep ? 'turns.sites.deep' : 'turns.sites.history', names(on))}${unmarked}` } };
   }
   const rise = lands(turn.rose), seat = lands(turn.sat), on = lands(turn.reached), half = lands(turn.partly);
   const words = [`${c.label}.`, rise.size ? `Rose in: ${names(rise)}.` : '', seat.size ? `Sat in: ${names(seat)}.` : '',

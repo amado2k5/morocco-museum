@@ -13,14 +13,14 @@ const FRONT = '---\ntitle: A title\nkind: exhibit\nline: One line.\nby: a model\
 
 test('a story file is read into its opening, its parts and their directives', () => {
   const s = parseStory(text, 'trial-walk.md', 'trial-walk');
-  assert.equal(s.title, 'Trial walk along the river');
+  assert.equal(s.title, 'Trial walk through the lands');
   assert.equal(s.kind, 'walk');
   assert.match(s.intro, /^This is trial text/);
-  assert.deepEqual(s.parts.map((p) => p.title), ['Abu Simbel', 'Kom Ombo', 'Two accounts', 'Giza']);
+  assert.deepEqual(s.parts.map((p) => p.title), ['The madrasa', 'The second city', 'Two accounts', 'The last stop']);
   assert.deepEqual(s.parts.map((p) => p.n), [1, 2, 3, 4]);
-  assert.equal(s.parts[0].place, 'monument/abu-simbel');
-  assert.equal(s.parts[0].picture, 'media/commons-21975192');
-  assert.deepEqual(s.parts[0].see, ['place/abu-simbel', 'place/aswan']);
+  assert.equal(s.parts[0].place, 'monument/al-attarine-madrasa');
+  assert.equal(s.parts[0].picture, 'media/trial-1');
+  assert.deepEqual(s.parts[0].see, ['place/fez', 'place/taza']);
   // No directive is left in the prose.
   for (const p of s.parts) assert.doesNotMatch(p.text + p.after, /^::/m);
 });
@@ -56,22 +56,36 @@ test('a mistake in a story file stops the build and names the line', () => {
   assert.throws(() => parseStory('---\nby: a model\nwritten: 2026-12-24\n---\n\nOpening.\n\n## Part\n\nText.\n', 'x.md', 'x'), /needs "title:"/);
 });
 
+test('a stop of a walk stands at a record, and its last paragraph is its question when it ends with a question mark', () => {
+  const s = parseStory(text, 'trial-walk.md', 'trial-walk');
+  assert.equal(s.parts[1].ask, 'What do you see first?');
+  assert.doesNotMatch(s.parts[1].text, /What do you see/);
+  assert.equal(s.parts[0].ask, undefined);
+  const walk = FRONT.replace('kind: exhibit', 'kind: walk');
+  const bad = (body: string, want: RegExp) => assert.throws(() => parseStory(walk + 'Opening.\n\n' + body, 'x.md', 'x'), want);
+  bad('## Stop\n\nText.\n', /the stop "Stop" of a walk needs its place/);
+  bad('## Stop\nat: person/somebody\n\nText.\n', /"person\/somebody" is not the id of a place or a monument/);
+  bad('## Stop\nat: place/fez\nText.\n', /leave an empty line/);
+  // In a story of another kind the line is text.
+  assert.equal(parseStory(FRONT + 'Opening.\n\n## Part\n\nat: place/fez\n', 'x.md', 'x').parts[0].place, undefined);
+});
+
 test('the record of a story names what the story features, and refuses a record that does not exist', () => {
   const s = parseStory(text, 'trial-walk.md', 'trial-walk');
   const { records, pictures } = recordsOf(s);
   // Places, "see" lists and the links of the prose; each id once.
-  assert.deepEqual([...records].sort(), ['monument/abu-simbel', 'place/abu-simbel', 'place/aswan', 'place/edfu', 'place/giza', 'place/kom-ombo', 'place/memphis']);
-  assert.deepEqual(pictures, ['media/commons-21975192', 'media/commons-151901926', 'media/commons-38128163']);
+  assert.deepEqual([...records].sort(), ['monument/al-attarine-madrasa', 'place/azrou', 'place/fez', 'place/meknes', 'place/sefrou', 'place/taza', 'place/volubilis']);
+  assert.deepEqual(pictures, ['media/trial-1', 'media/trial-2']);
   const known = new Set([...records, ...pictures]);
   const r = storyRecord(s, (id) => known.has(id));
   assert.equal(r.id, 'story/trial-walk');
   assert.equal(r.kind, 'walk');
-  assert.equal(r.label, 'Trial walk along the river');
-  assert.deepEqual(r.img, ['media/commons-21975192']);
+  assert.equal(r.label, 'Trial walk through the lands');
+  assert.deepEqual(r.img, ['media/trial-1']);
   assert.equal(r.rel?.length, 7);
   assert.ok(r.rel?.every((e) => e[0] === 'features'));
-  known.delete('place/edfu');
-  assert.throws(() => storyRecord(s, (id) => known.has(id)), /place\/edfu/);
+  known.delete('place/sefrou');
+  assert.throws(() => storyRecord(s, (id) => known.has(id)), /place\/sefrou/);
 });
 
 test('the text of a part is short enough for one screen', () => {
@@ -140,4 +154,14 @@ const STORY_DIR = join(import.meta.dirname, '..', 'content', 'en', 'story');
 const STORY_FILES = existsSync(STORY_DIR) ? readdirSync(STORY_DIR).filter((f) => f.endsWith('.md')) : [];
 test('every story of the museum can be read by the build', { skip: STORY_FILES.length === 0 && 'the museum has no stories yet' }, () => {
   assert.equal(loadStories().length, STORY_FILES.length);
+});
+
+test('a question at a stop of a walk stays the question when a citation follows it', () => {
+  const file = join('content/en/story', 'trial-walk.md');
+  const text = readFileSync(resolve(import.meta.dirname, 'fixtures/story/trial-walk.txt'), 'utf8');
+  for (const [end, plain] of [['?{cite:a p. 5}', false], ['?”{cite:a}{cite:b p. 7}', false], ['? {cite:a}', false], ['.{cite:a?}', true]] as const) {
+    const part = parseStory(text.replace('What do you see first?', `What do you see first${end}`), file, 'trial-walk').parts[1]!;
+    assert.equal(part.ask, plain ? undefined : `What do you see first${end}`, end);
+    assert.equal(part.text.includes('see first'), plain, end);
+  }
 });

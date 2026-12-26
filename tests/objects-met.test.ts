@@ -5,8 +5,8 @@ import { test } from 'node:test';
 import { Importance, importanceByRule, importanceProblems } from '../tools/ingest/lib/object-importance.ts';
 import { objectKind } from '../tools/ingest/lib/object-kind.ts';
 import { parseDateText, titleAgainstDate } from '../tools/ingest/lib/object-date.ts';
-import { ancientOrModern, datesOf, descFor, isGenericTitle, labelDate, labelFor, nameHead, plain, sharedEntities, spotText, tidyTitle, voicedLabel } from '../tools/ingest/objects/lib.ts';
-import { address, isMinor, isModernMet, isPlaceholder, kindWords, makersClause, makersOf, mapMet, othersOf, sentenceOf, tieFields, type Met } from '../tools/ingest/objects/met.ts';
+import { ancientOrModern, datesOf, descFor, isGenericTitle, labelDate, labelFor, makerIds, makersClause, makersOf, nameHead, othersOf, plain, sharedEntities, spotText, tidyTitle, voicedLabel } from '../tools/ingest/objects/lib.ts';
+import { address, isMinor, isModernMet, isPlaceholder, kindWords, mapMet, peopleOf, sentenceOf, tieFields, type Met } from '../tools/ingest/objects/met.ts';
 import { SOURCES } from '../tools/ingest/objects/run.ts';
 import { slugsOf } from '../tools/ingest/lib/wd-slice.ts';
 
@@ -107,11 +107,11 @@ test('the Met: a picture needs its line in the manifest and the mark of the publ
 
 test('the Met: a printer and a publisher are no makers; each is a fact under its own role', () => {
   const two = [{ role: 'Artist', name: 'A Painter', constituentWikidata_URL: 'https://www.wikidata.org/wiki/Q1' }, { role: 'Printer', name: 'A Press', constituentWikidata_URL: 'https://www.wikidata.org/wiki/Q2' }];
-  assert.equal(makersOf(met({ constituents: two, artistDisplayName: 'A Painter' })), 'A Painter (Artist)');
-  assert.deepEqual(othersOf(met({ constituents: two })), [{ k: 'printer', v: 'A Press' }]);
-  assert.equal(makersOf(met({ artistDisplayName: 'A House', artistRole: 'Publisher' })), undefined);
-  assert.deepEqual(othersOf(met({ artistDisplayName: 'A Scribe', artistRole: 'Calligrapher' })), [{ k: 'calligrapher', v: 'A Scribe' }]);
-  assert.equal(makersOf(met({ constituents: [{ role: 'Artist', name: 'Unknown' }] })), undefined);
+  assert.equal(makersOf(peopleOf(met({ constituents: two, artistDisplayName: 'A Painter' }))), 'A Painter (Artist)');
+  assert.deepEqual(othersOf(peopleOf(met({ constituents: two }))), [{ k: 'printer', v: 'A Press' }]);
+  assert.equal(makersOf(peopleOf(met({ artistDisplayName: 'A House', artistRole: 'Publisher' }))), undefined);
+  assert.deepEqual(othersOf(peopleOf(met({ artistDisplayName: 'A Scribe', artistRole: 'Calligrapher' }))), [{ k: 'calligrapher', v: 'A Scribe' }]);
+  assert.equal(makersOf(peopleOf(met({ constituents: [{ role: 'Artist', name: 'Unknown' }] }))), undefined);
   // Only a maker can tie a thing to the country by the rule "Made by".
   assert.deepEqual(tieFields(met({ constituents: two })).makers, ['Q1']);
 });
@@ -174,6 +174,20 @@ test('the year of a gift does not date a coin whose title gives its time, and a 
 test('one Wikidata id on two objects of a museum belongs to neither', () => {
   const r = (id: string, q?: string) => ({ id, ext: { met: id, ...(q ? { wikidata: q } : {}) } }) as never;
   assert.deepEqual(sharedEntities([r('object/a', 'Q1'), r('object/b', 'Q2'), r('object/c', 'Q1'), r('object/d')]).map((x) => x.id), ['object/a', 'object/c']);
+});
+
+test('the rules hold for every holder: the years decide, an open bound is in the words, and a role is printed as given', () => {
+  // What a tool of another holder hands over, with no word about which date leads.
+  const of = (dateText: string, begin: number, end: number) => datesOf({ sid: '1', url: 'u', dateText, begin, end });
+  assert.deepEqual(of('early 19th century', 1800, 1825).span, { start: { y: 1800, p: 'circa' }, end: { y: 1825, p: 'circa' } });
+  assert.equal(of('early 19th century', 1800, 1825).fact, 'early 19th century');
+  assert.deepEqual(of('by 1673', 1673, 1673).span, { end: { y: 1673, p: 'circa', note: 'or earlier' } });
+  assert.deepEqual(datesOf({ sid: '1', url: 'u', dateText: 'early 19th century', begin: 1800, end: 1825, trustDates: 'text' }).span.start?.p, 'century');
+  const people = [{ name: 'A Painter', role: 'artist', wikidata: 'http://www.wikidata.org/entity/Q1' }, { name: 'A Press', role: 'Printer', wikidata: 'http://www.wikidata.org/entity/Q2' }, { name: 'Unknown' }];
+  assert.equal(makersOf(people), 'A Painter (artist)');
+  assert.deepEqual(othersOf(people), [{ k: 'printer', v: 'A Press' }]);
+  assert.deepEqual(makerIds(people), ['Q1']);
+  assert.equal(descFor({ sid: '1', url: 'u', name: 'Print', people }, 'print'), 'Print by A Painter and printed by A Press.');
 });
 
 test('run.ts knows the tools that there are', () => {

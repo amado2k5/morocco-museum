@@ -187,7 +187,8 @@ The records by class: `pd` 417, `stated-pd` 309, `read-only` 91, `morocco-pd` 11
 A record whose words match the content-safety list is not written (`heldForSafety`). The report of the run names
 the scan (`held_for_content_safety`). One book is held today: its title uses, in the sense of a medieval state,
 words that the list reads as the name of a listed group. Only the founder adds a phrase to the part of the list
-for names that look alike (`plan.md`, section 5).
+for names that look alike. The string of the harvest lists for this book is a reviewed row since 26 December 2026 (`plan.md`,
+section 5), only as a whole; any other form of it, an id made from it too, stays held.
 
 ## What a page number means
 
@@ -217,7 +218,13 @@ An account `content/en/<class>/<slug>.md` begins with a front part between two l
 | `revised:` | Who changed the text later, and the day: `Claude Opus 5.6, 2026-12-24`. One line for each change |
 | `care:` | The kinds of the care notice, with commas: `violence, famine`. Only where the account tells of painful history (`docs/editorial/frames.md`, frame 4). The record must have the same kinds: the check `care` compares them (`17-perspectives.md`, section 7) |
 
-A story has the lines `title:`, `kind:` and `line:` too.
+A story has the lines `title:`, `kind:` and `line:` too. In a story of the kind `walk` every part is a stop: the first line under its
+heading is `at: <id of a place or a monument>`, then an empty line. A last paragraph that ends with a question mark is the
+question of the stop.
+
+The count of the census is never typed. `{{fact:population}}` in an account gives the number of the page's own record with its
+day and its source: "1,234 (2024)". The others are `households`, `urban-population` and `rural-population`. A token that the
+record cannot fill stops the build.
 
 ## How a writer cites and checks
 

@@ -2,7 +2,11 @@
 // The word lists are data: schema/commons-places.json. `home` holds the words for places of the country of the
 // museum, `elsewhere` the words for places abroad. Pure functions: the caller reads the file.
 
-export type Places = { home: string[]; elsewhere: string[] };
+export type Places = {
+  home: string[]; elsewhere: string[];
+  /** A set of the harvest whose category names one place or monument, and that record: `["volubilis", "place/volubilis"]`. */
+  sets?: [string, string][];
+};
 export type PlaceClass = 'home' | 'elsewhere' | 'both' | 'neither';
 
 /**
@@ -39,8 +43,18 @@ export function placesProblems(p: unknown): string[] {
   if (Array.isArray(o?.home) && Array.isArray(o?.elsewhere)) {
     for (const w of o.elsewhere) if (o.home.includes(w)) out.push(`"${w}" is in both lists`);
   }
+  const seen = new Set<string>();
+  for (const row of o?.sets ?? []) {
+    const [set, id] = Array.isArray(row) ? row : [];
+    if (!Array.isArray(row) || row.length !== 2 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(set)) || !/^(?:place|monument)\/[a-z0-9-]+$/.test(String(id))) out.push(`"sets": ${JSON.stringify(row)} is not a set and the id of a place or a monument`);
+    else if (seen.has(set!)) out.push(`"sets": "${set}" is there twice`);
+    seen.add(String(set));
+  }
   return out;
 }
+
+/** The record that a set of the harvest shows, where the list names one. */
+export const recordOfSet = (p: Places, set: string): string | undefined => p.sets?.find((r) => r[0] === set)?.[1];
 
 /** A reader of place words: give it the title and the categories of a picture. */
 export function placeReader(p: Places): (texts: string[]) => { cls: PlaceClass; home?: string; elsewhere?: string } {

@@ -457,6 +457,22 @@ membership was not. The block reads the statements too.
 spelling of the battle of Sagrajas (1086) looks like a name on the list, and the battle left the museum. The commit said "a hit of the rule" and
 nobody read which one. Now nothing dated before 1900 can be dropped, the run prints the reason of each hit, and a test asks for the battle.
 
+## 26 December 2026 · The page types are complete
+
+The concept promised more than the pages had: lists of the collection, neighbours, a page of deep time, the stops of a road, a walk.
+They are built now, before the harvest fills them. Many wait on invented examples, because the museum has no road, no walk and no door
+with three pictures yet (`docs/engineering/18-page-types-built.md` says which).
+
+**What looking at the pages found, and no check had.**
+- The years of a chapter ran out of its band in the drawing of deep time. Text in a drawing does not wrap; the build cuts the lines now.
+- A date in thousands of years was printed as an exact year: "from 300,000 years ago". It says "c." now.
+- A row of the care notice for a land or a door had no effect: the tool gave it to chapters alone. No page was wrong, because no such row exists yet.
+
+**What a test corrected.** The care notice of a door was first built by letting a row name the door by its id. An older test says that a
+record with a Wikidata id is named by that id. The rule stayed, and the new code follows it.
+
+**Decision.** D74.
+
 ## 26 December 2026: the first deploy, as a production preview
 
 The founder asked for a first version on the public host to test and review, and chose the production preview
@@ -483,4 +499,3 @@ leave the repository at the launch (work order 25).
 each found it. The rule now reads only the languages that the museum keeps, never drops anything dated before 1900,
 and the ingest stops if it would. The lesson: a removal under the hard block is read by a person of the present
 case by case, by id, with the reason; a rule that widens it gets a second reader before it runs.
-

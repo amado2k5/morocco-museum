@@ -10,6 +10,7 @@ import { belongFile } from './belong.ts';
 import { ROOT } from './paths.ts';
 import { ids, type WdEntity } from './wd.ts';
 
+export type HolderGap = { holder: string; name: string; has: { rows: number; tied: number; pictures: number }; reason: string };
 export type Gaps = {
   about: string;
   /** The Wikidata id, the name, and the record. A fourth field says why the record does not carry the Wikidata id. */
@@ -19,6 +20,8 @@ export type Gaps = {
   /** The texts under the floor of their kind and the chapters under theirs, each with its reason (site/lib/coverage.ts). `npm run coverage` writes their figures. */
   texts?: unknown[];
   chapters?: unknown[];
+  /** The holders of the harvest that give the museum no object. `tools/ingest/objects/holder-gap.ts` writes `has`. */
+  holders?: HolderGap[];
 };
 const oneLine = (v: unknown): string => {
   if (Array.isArray(v)) return `[${v.map(oneLine).join(', ')}]`;
@@ -72,6 +75,16 @@ export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
     if ((why ?? '').trim().length < 12) out.push(`${q} ${name}: no reason`);
     const id = recs.byWikidata.get(q!) ?? recs.joined.get(q!) ?? recs.byNumber?.get(q!);
     if (id) out.push(`${q} ${name}: the list says that it is left out, and ${id} is its record`);
+  }
+  const holders = new Set<string>();
+  for (const h of gaps.holders ?? []) {
+    if (!/^[a-z][a-z0-9-]*$/.test(h.holder ?? '') || !h.name?.trim()) out.push(`${h.holder} | ${h.name}: a row of a holder has its key and its name`);
+    if (holders.has(h.holder)) out.push(`${h.holder}: two rows`);
+    holders.add(h.holder);
+    if ((h.reason ?? '').trim().length < 12) out.push(`${h.holder} ${h.name}: no reason`);
+    if (![h.has?.rows, h.has?.tied, h.has?.pictures].every((n) => Number.isInteger(n) && n >= 0) || !h.has.rows) out.push(`${h.holder}: the figures are missing. Run node tools/ingest/objects/holder-gap.ts --write`);
+    else if (h.has.tied) out.push(`${h.holder}: ${h.has.tied} of its rows are tied, so the holder is no gap: it needs a tool of its own`);
+    if ([...(recs.byNumber?.keys() ?? [])].some((k) => k.startsWith(`${h.holder}:`))) out.push(`${h.holder}: the list says that the holder gives no object, and the museum has one of it`);
   }
   return out;
 }

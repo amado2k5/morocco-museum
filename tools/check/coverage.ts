@@ -2,6 +2,8 @@
 //
 //   npm run coverage      measures the museum, writes derived/coverage.json, and writes `has` and `floor` again in the
 //                         rows `texts` and `chapters` of schema/gaps.json. No person and no agent writes these fields.
+//   node tools/check/run.ts coverage   the check by itself; it also prints the words, the citations and the sources of each
+//                         text beside the floor of its kind.
 //
 // The file derived/coverage.json, which the build writes and git does not hold, is what the records say today: a record, an
 // account or a picture that changed after the build is found.
@@ -12,7 +14,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { accountFloor, COVERAGE_FILE, coverageOf, coverageText, under, type ChapterGap, type Coverage, type Measure, type TextGap, type WrittenGaps } from '../../site/lib/coverage.ts';
+import { accountFloor, COVERAGE_FILE, coverageOf, coverageText, TEXT_FLOORS, under, type ChapterGap, type Coverage, type Measure, type TextGap, type TextKind, type TextRow, type WrittenGaps } from '../../site/lib/coverage.ts';
 import { load } from '../../site/lib/store.ts';
 import { gapsText } from '../ingest/lib/gaps.ts';
 import { liveLines } from '../ingest/lib/manifest.ts';
@@ -122,6 +124,19 @@ export function measureProblems(text: string | undefined, now: Coverage): Proble
   return text === coverageText(now) ? [] : [{ file, message: 'the file is not the measure of the records of today; run `npm run build`' }];
 }
 
+/** The spread of the texts: what each one has beside the floor of its kind, kind by kind, the shortest text first. Pure, for the test. */
+export function spreadLines(texts: readonly TextRow[]): string[] {
+  const out: string[] = [];
+  const of = (m: Measure, floor: Measure): string => (['words', 'citations', 'sources'] as const).map((k) => `${m[k]} ${k}${floor[k] ? ` (floor ${floor[k]})` : ''}`).join(', ');
+  for (const [kind, floor] of Object.entries(TEXT_FLOORS) as [TextKind, Measure][]) {
+    const mine = texts.filter((x) => x.kind === kind).sort((a, b) => a.words - b.words || (a.id < b.id ? -1 : 1));
+    if (!mine.length) continue;
+    out.push(`${kind}: ${mine.length} text(s), ${mine[0]!.words} to ${mine.at(-1)!.words} words`);
+    for (const x of mine) out.push(`  ${x.id}: ${of(x, floor)}${under(kind, x).length ? '; UNDER THE FLOOR' : ''}`);
+  }
+  return out;
+}
+
 export const coverageCheck: Check = {
   name: 'coverage',
   about: 'derived/coverage.json is the measure of the records of today; every text meets the floor of its kind, or a row of schema/gaps.json says why not, with the figures of the tool (T3 to T5)',
@@ -129,6 +144,7 @@ export const coverageCheck: Check = {
     const store = load();
     const coverage = coverageOf(store);
     coverageCheck.note = `${coverage.texts.length} texts measured`;
+    coverageCheck.lines = spreadLines(coverage.texts);
     const file = join(ROOT, 'derived', COVERAGE_FILE);
     return [...measureProblems(existsSync(file) ? readFileSync(file, 'utf8') : undefined, coverage), ...coverageProblems(coverage, JSON.parse(readFileSync(join(ROOT, FILE), 'utf8')) as WrittenGaps, store.chapters,
       searchable((store.byClass.get('source') ?? []).map((r) => r.id), [...liveLines([''], ROOT).values()].map((l) => l.source)))];

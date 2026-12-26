@@ -55,6 +55,15 @@ Where parties hold positions that exclude each other, the museum shows the posit
 
 The [sources policy](/about/sources/) gives these rules in full, with the rules for the text of the Qur'an and for honorifics.
 
+## Words that the museum translated
+
+The official lists of protected sites are in Arabic. The museum translated the two words for the kinds of protection; the translation is the museum's and not that of a law.
+
+| In the list | In the museum |
+|---|---|
+| الترتيب | classified |
+| التقييد | listed |
+
 ## How the work is checked
 
 Checks run on every change to the museum, before the change is accepted. They test, among other things, that every record names a source, that every identifier is unique, that every licence is one the museum may use, that text in mixed scripts is well formed, and that the content rules are kept. The checks are in the public repository, in the folder [tools/check]({{repo}}/tree/main/tools/check). A check is never weakened to make a change pass.
@@ -76,6 +85,7 @@ A chapter aims for a number of records with an account: {{floor:deep}} in the {{
 - Dates in deep time and in antiquity are estimates. The museum writes a date with the precision that its source gives, and it writes the years of deep time as round numbers.
 - A year of the Islamic calendar that the museum works out from another calendar is approximate. The page marks it as computed.
 - A position on the map can be rough, or it can be the centre of a larger unit. The page says so where the source says so.
+- The museum marks a commune by the position of its seat; it holds no outlines of communes, so a commune whose ground crosses the parallel of 27°40′ north is marked by its seat alone.
 - The Latin form of a Tifinagh name is computed letter by letter. The page marks it as computed.
 - The list "In the library" on a page is made by a machine from scanned text. It is not checked by hand, and the page says so.
 
