@@ -342,8 +342,8 @@ export function launchPoints(
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const points = launchPoints();
-  for (const line of launchNotes()) console.log(`note  ${line}`);
   for (const p of points) console.log(`${process.argv.includes('--list') ? '-' : 'OPEN'}  ${p.file}${p.line ? ':' + p.line : ''}: ${p.message}`);
   console.log(points.length ? `\n${points.length} point${points.length > 1 ? 's' : ''} stand${points.length > 1 ? '' : 's'} between this museum and its launch.` : '\nNothing stands between this museum and its launch.');
+  console.log(`\n${launchNotes().map((line) => `Note: ${line}.`).join('\n')}`);
   process.exit(points.length && !process.argv.includes('--list') ? 1 : 0);
 }
