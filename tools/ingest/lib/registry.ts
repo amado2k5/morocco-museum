@@ -80,7 +80,8 @@ export class Registry {
   }
 
   static keysOf(rec: Rec): string[] {
-    return Object.entries(rec.ext ?? {}).map(([k, v]) => `${k}:${v}`);
+    // A record of islam.museum that names an entity and is not the same person (`x.apart`) does not hold the entity's key.
+    return Object.entries(rec.ext ?? {}).filter(([k]) => !(k === 'wikidata' && rec.x?.apart)).map(([k, v]) => `${k}:${v}`);
   }
 
   has(id: string): boolean {

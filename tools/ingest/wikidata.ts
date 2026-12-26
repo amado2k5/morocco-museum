@@ -19,7 +19,7 @@ import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { fixesFile } from './lib/fixes.ts';
-import { allRecords, writeShards } from './lib/jsonl.ts';
+import { allRecords, ownedByIm, writeShards } from './lib/jsonl.ts';
 import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { ROOT } from './lib/paths.ts';
@@ -138,6 +138,12 @@ const states = new Map<string, State>();
 const idOf = new Map<string, string>();
 const labelAt = new Map<string, string>();
 for (const p of placeOf.values()) labelAt.set(p.id, p.label);
+// A person or a monument whose record islam.museum owns has the label of islam.museum in every line of this tool.
+const imLabel = new Map<string, string>();
+{
+  const owned = new Set(ownedByIm().values());
+  for (const r of allRecords(['state', 'person', 'monument'])) if (r.own === 'im' && owned.has(r.id)) imLabel.set(r.id, r.label);
+}
 for (const [id, q, label, kind] of STATES.line as [string, string, string, string][]) {
   const e = stateEntities.get(q);
   if (!e) throw new Error(`schema/states.json lists ${q} (${label}); the stored Wikidata has no such entity`);
@@ -194,7 +200,7 @@ for (const r of rulers) {
   const year = first(r);
   const id = registry.mint('person', slugsOf(r.e.en!, [houseWord(state.label, state.kindWord) ?? state.label, ...(Number.isFinite(year) ? [String(year)] : [])]), [`wikidata:${r.e.q}`]);
   idOf.set(r.e.q, id);
-  labelAt.set(id, r.e.en!);
+  labelAt.set(id, imLabel.get(id) ?? r.e.en!);
 }
 /** The states that each ruler ruled, by the Wikidata id of the person. */
 const ruledBy = new Map(rulers.map((r) => [r.e.q, new Set(r.rules.map((s) => s.over))]));
@@ -234,7 +240,7 @@ monuments.sort((a, b) => b.e.nsl - a.e.nsl || number(a.e.q) - number(b.e.q));
 for (const m of monuments) {
   const id = registry.mint('monument', slugsOf(m.e.en!, [m.up.label]), [`wikidata:${m.e.q}`]);
   idOf.set(m.e.q, id);
-  labelAt.set(id, m.e.en!);
+  labelAt.set(id, imLabel.get(id) ?? m.e.en!);
 }
 
 // 7. Make the records.
@@ -422,7 +428,7 @@ const alive = new Set(Object.values(recs).flatMap((l) => l.map((r) => r.id)));
 const minted = new Set(idOf.values());
 for (const l of Object.values(recs)) for (const r of l) r.rel = (r.rel ?? []).filter(([, target]) => alive.has(target) || (!minted.has(target) && registry.has(target)));
 // Two monuments that share a label get a word more (lib/tellapart.ts).
-for (const r of recs.monument) labelAt.set(r.id, r.label);
+for (const r of recs.monument) labelAt.set(r.id, imLabel.get(r.id) ?? r.label);
 for (const c of tellApart('monument', recs.monument, (id) => labelAt.get(id))) {
   bump('a label that two monuments share gets a word more');
   console.log(`  ${c.id}: "${c.to}"`);
