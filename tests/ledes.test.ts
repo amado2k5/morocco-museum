@@ -5,7 +5,10 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { bare, comparedLines, ledeProblems, ledesCheck, NOT_COMPARED, STORED } from '../tools/check/ledes.ts';
+import { bare, comparedLines, ledeProblems, ledesCheck, NOT_COMPARED, STORED, unhashed } from '../tools/check/ledes.ts';
+import { descriptionHash, withHash, withHashes } from '../tools/ingest/lib/description-hash.ts';
+import { allRecords } from '../tools/ingest/lib/jsonl.ts';
+import type { Rec } from '../tools/ingest/lib/types.ts';
 
 type Lede = Parameters<typeof ledeProblems>[0][number];
 const WD = [{ id: 'source/wikidata', loc: 'Q80985' }];
@@ -53,7 +56,30 @@ test('the lines are compared wherever the stored descriptions are, and a place w
   assert.match(found.problems[0]!.message, /word for word/);
   assert.deepEqual(comparedLines(recs, [join(dir, 'none.jsonl')]), { problems: [], compared: null });
   assert.ok(STORED.some((f) => f.includes(join('index', 'wikidata'))), 'the folder of the repository is asked');
-  assert.match(NOT_COMPARED, /could be compared/);
+  assert.match(NOT_COMPARED, /by hash alone/);
   ledesCheck.run();
-  assert.match(ledesCheck.note!, /^compared with the descriptions of \d+|could be compared/);
+  assert.match(ledesCheck.note!, /^\d+ records with the hash .*(?:compared with the descriptions of \d+|by hash alone)/);
+});
+
+test('a copied line is found by the hash of the stored description, with no stored description at hand', () => {
+  const x = { dh: descriptionHash(' city in Morocco ') };
+  for (const line of ['City in Morocco.', 'City in Morocco']) assert.match(found(rec(line, { x })).join(), /has the hash of the stored description of Q80985/, line);
+  assert.deepEqual(found(rec('City in Fez Prefecture.', { x })), []);
+  assert.deepEqual(found(rec('City in Morocco.', { x: { dh: descriptionHash('') } })), [], 'an entity without a description');
+});
+
+test('the ingest writes the hash into a record made from Wikidata, and changes nothing else', () => {
+  const made = { id: 'place/fez', src: WD, ext: { wikidata: 'Q80985' }, x: { key: 1 } } as unknown as Rec;
+  const stored = new Map([['Q80985', ' city in Morocco ']]);
+  assert.deepEqual(withHash(made, stored), { ...made, x: { key: 1, dh: descriptionHash('city in Morocco') } });
+  for (const other of [{ ...made, own: 'im' }, { ...made, src: [{ id: 'source/a-book' }] }, { ...made, ext: { wikidata: 'Q1' } }]) assert.deepEqual(withHash(other as Rec, stored), other);
+  const dir = mkdtempSync(join(tmpdir(), 'hash-'));
+  writeFileSync(join(dir, 'c.jsonl'), '{"q":"Q80985"}\n');
+  assert.equal(withHashes([made], join(dir, 'c.jsonl'))[0]!.x!.dh, descriptionHash(''));
+  assert.deepEqual(withHashes([made], join(dir, 'none.jsonl')), [made]);
+  assert.deepEqual(unhashed([made, withHash(made, stored), { ...made, own: 'im' } as Rec]), ['place/fez']);
+});
+
+test('the museum itself: its records carry the hash; one without it is a point of the launch check and no fault here', () => {
+  assert.ok([...allRecords()].some((r) => typeof r.x?.dh === 'string'));
 });

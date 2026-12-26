@@ -23,7 +23,7 @@ import { arabicName, hasThumb } from '../../site/templates/parts.ts';
 import { rulersOf } from '../../site/templates/calendar.ts';
 import { REFUSED_FILE, readLeads } from '../ingest/lib/pictures.ts';
 import { termsOf, wordFile } from '../../site/scripts/search-text.js';
-import { NOT_COMPARED, STORED } from './ledes.ts';
+import { unhashed } from './ledes.ts';
 import { ROOT, trackedFiles, type Problem } from './lib.ts';
 
 /** Classes that a hall or a page family of the museum shows. Each must have a record. */
@@ -194,8 +194,8 @@ export interface Filled {
   /** For each common first word of the Arabic names: how many places begin with it, and whether it has a list. */
   words: { slug: string; places: number; list: boolean }[];
   nodes: number; floor: number;
-  /** Whether the lines "In one line" could be compared with the stored descriptions (tools/check/ledes.ts). */
-  compared: boolean;
+  /** The records made from Wikidata without the hash of the stored description, so that nobody can compare their line (tools/check/ledes.ts). */
+  unhashed: string[];
 }
 
 /** The rows of schema/standing.json: the resolutions of the Security Council on Western Sahara that the museum knows of. */
@@ -211,7 +211,9 @@ export const shelfNumbers = (shelf: Shelf): Set<number> =>
 
 /**
  * What the list of the resolutions lacks for a launch, in sentences: the list itself, a reading of the last 90 days, and
- * each resolution that the shelf of documents does not have. No list, or an empty one, is a point and never "nothing is missing".
+ * each resolution that is newer than the newest one of the shelf of documents, because a page must not give an old text for the
+ * present one. An older one that the shelf lacks is no point: a page cites what it uses. No list, or an empty one, is a point
+ * and never "nothing is missing".
  */
 export function resolutionPoints(standing: Standing | undefined, shelf: Shelf, today: string): string[] {
   if (!standing?.listed?.length) return ['there is no list of the resolutions of the Security Council on Western Sahara'];
@@ -219,8 +221,9 @@ export function resolutionPoints(standing: Standing | undefined, shelf: Shelf, t
   const age = (Date.parse(today) - Date.parse(standing.as_of ?? '')) / 86_400_000;
   if (!(age >= 0 && age <= LIST_DAYS)) out.push(`the list of the resolutions was read on ${standing.as_of ?? 'no day'}; a launch asks for a reading of the last ${LIST_DAYS} days`);
   const there = shelfNumbers(shelf);
-  const lacks = standing.listed.filter((r) => !r.on_shelf || !there.has(r.number)).map((r) => r.number);
-  if (lacks.length) out.push(`the shelf of documents lacks ${lacks.length} of the ${standing.listed.length} resolutions of the Security Council on Western Sahara that the list names: ${lacks.join(', ')}`);
+  const newest = Math.max(0, ...there);
+  const newer = standing.listed.filter((r) => r.number > newest).map((r) => r.number);
+  if (newer.length) out.push(`the list names ${newer.length} resolution(s) of the Security Council on Western Sahara newer than the newest one of the shelf of documents (${newest || 'none'}): ${newer.join(', ')}`);
   return out;
 }
 
@@ -269,7 +272,7 @@ export function filledToday(): Filled {
     ...people,
     words: FIRST_WORDS.map(([word, slug]) => ({ slug, places: firsts.get(arabicSortKey(word)) ?? 0, list: lists.has(slug) })),
     nodes: projectData().nodes.length, floor: workflowMinNodes(),
-    compared: STORED.some((f) => existsSync(f)),
+    unhashed: unhashed([...store.byId.values()]),
   };
   return filledOnce;
 }
@@ -285,7 +288,7 @@ export function filledPoints(f: Filled): Problem[] {
   for (const c of f.chapters) say('content/en/', `the chapter "${c.label}" has ${c.has} record${c.has === 1 ? '' : 's'} with an account; its floor is ${c.floor} (T5), and schema/gaps.json has no row for ${c.id}`);
   for (const d of f.doors) if (d.pictures < DOOR_EXAMPLES) say('data/', `the door "${d.label}" has ${d.pictures} example(s) with a picture; the floor is ${DOOR_EXAMPLES}`);
   if (f.unseen.length) say('schema/library-books.json', `the title page of ${f.unseen.length} of ${f.scans} scans of the library was not looked at (no row in "seen" with its record, its volume, a day and what the page says): ${first(f.unseen)}`);
-  if (!f.compared) say('data/', `${NOT_COMPARED}; run this check on the machine that has them`);
+  if (f.unhashed.length) say('data/', `${f.unhashed.length} record(s) made from Wikidata have no hash of the stored description (x.dh), so their line cannot be compared with it; tools/ingest/description-hash.ts writes it: ${first(f.unhashed)}`);
   for (const lack of f.resolutions) say(STANDING, lack);
   if (f.bare.length) say('data/person/', `${f.bare.length} of ${f.open} people without a date of death have no source that is an official text or an academic study (frame 7; the kind of the records in "src"): ${first(f.bare)}`);
   for (const w of f.words) if (w.places >= GROUP_FROM && !w.list) say('data/place/', `the list of places by Arabic name has no list of its own for the ${w.places} places whose name begins with "${w.slug}"`);

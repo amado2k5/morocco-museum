@@ -740,9 +740,10 @@ yet full is a point of `npm run check:launch`, by name.
    because an empty square would say that it was not held. The
    Turn of such a chapter shows the standing note, which links to the positions side by side.
 10. **The launch.** `schema/standing.json` lists the resolutions of the Security Council on Western Sahara, read from the
-    mission's own list. Each one that is not on the shelf of documents is a point, and so are a reading older than 90 days and
-    an empty list. A scan is seen when a row names its record, its volume, a day and what the title page says. Where the stored
-    descriptions of Wikidata are not on the machine, the check `ledes` says so, and the launch check holds the point.
+    mission's own list. One that is newer than the newest on the shelf of documents is a point, and so are a reading older than
+    90 days and an empty list. An older one that the shelf lacks is none. A scan is seen when a row names its record, its volume, a day and what the title page says. A record made
+    from Wikidata carries the hash of the stored description (`x.dh`), so the check `ledes` finds a copied line in CI too; a
+    record without the hash is a point.
 11. **Sitemaps.** The page of a day without a record stays, open to every crawler, and no sitemap names it. It is the
     one exception, and no page gets `noindex`.
 
