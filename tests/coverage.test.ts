@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { ACCOUNT_FLOORS, ARAB_CONQUEST, accountFloor, coverageOf, measure, reached, shares, sparse, TEXT_FLOORS, under, type Coverage, type TextRow, type WrittenGaps } from '../site/lib/coverage.ts';
-import { load } from '../site/lib/store.ts';
+import { load, type R, type Store } from '../site/lib/store.ts';
 import { coverageProblems, rewritten, searchable } from '../tools/check/coverage.ts';
 import { gapsText } from '../tools/ingest/lib/gaps.ts';
 
@@ -112,4 +112,22 @@ test('the museum itself: the sums are those of its records', () => {
     assert.ok(row.pages <= row.records && row.accounts <= row.records && row.pictures <= row.records, cls);
   }
   for (const x of c.texts) assert.ok(TEXT_FLOORS[x.kind] && x.words > 0, x.id);
+});
+
+test('the measure counts records, pages, rows, accounts, texts of islam.museum and pictures exactly, by class and by chapter', () => {
+  const r = (id: string, more: object = {}) => ({ id, cls: id.split('/')[0], kind: 'x', label: 'A name', src: [], inb: [], x: {}, chapter: ARAB_CONQUEST, ...more }) as unknown as R;
+  const pic = r('media/m', { file: { base: 'a', w: [400], fmt: 'avif' } });
+  const list = [pic, r('state/s', { chapter: undefined }), r('event/full', { img: ['media/m'] }), r('event/thin', { below: ['more'] }), r('event/bare', { below: ['line', 'tie'], chapter: undefined }),
+    r('event/kept', { own: 'im', x: { summary: 'word '.repeat(150) } }), r('event/short', { own: 'im', x: { summary: 'word '.repeat(149) } })];
+  const byClass = new Map<string, R[]>();
+  for (const x of list) byClass.set(x.cls, [...(byClass.get(x.cls) ?? []), x]);
+  const store = { byId: new Map(list.map((x) => [x.id, x])), byClass, chapters, inChapter: new Map([[ARAB_CONQUEST, list.filter((x) => x.cls === 'event' && x.chapter)]]),
+    schema: { classes: { state: { page: true }, event: { page: true }, media: { page: false } } } } as unknown as Store;
+  const c = coverageOf(store, (x) => (x.id === 'state/s' ? { words: 700, citations: 15, sources: 2 } : undefined));
+  const none = { words: 0, citations: 0 };
+  assert.deepEqual(c.classes.event, { records: 5, pages: 3, below: 2, accounts: 1, im: 1, pictures: 1, ...none });
+  assert.deepEqual(c.classes.state, { records: 1, pages: 1, below: 0, accounts: 1, im: 0, pictures: 0, words: 700, citations: 15 });
+  assert.deepEqual(c.chapters[ARAB_CONQUEST], { records: 4, pages: 3, below: 1, accounts: 1, im: 1, pictures: 1, ...none });
+  assert.deepEqual([c.chapters.none!.records, c.chapters.none!.below], [2, 1]);
+  assert.deepEqual(c.below, { classes: { event: { [ARAB_CONQUEST]: 1, none: 1 } }, conditions: { label: 0, line: 1, tie: 1, more: 1 } });
 });

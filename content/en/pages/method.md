@@ -61,7 +61,7 @@ Checks run on every change to the museum, before the change is accepted. They te
 
 ## How much is written
 
-A record has a page of its own when three things are true. It has a name in English; for a monument whose only name in Latin letters is French, that name is enough. It has a stated tie to Morocco. And it has something to read or to see beyond its name: an account, a picture, a position on the map for a place, or three sourced facts or links of different kinds. The other records, {{n:below}} at this time, are rows on the page of the place, the state, the person or the chapter that they belong to, or on the list of their class. The search finds them, and they are in the [open data](/about/data/).
+A record has a page of its own when three things are true. It has a name in English and a line that the museum wrote or built from a source; for a monument whose only name in Latin letters is French, that name is enough. It has a stated tie to Morocco. And it has something to read or to see beyond its name: an account, a picture, a position on the map for a place, or three sourced facts or links of different kinds. The other records, {{n:below}} at this time, are rows on the page of the place, the state, the person or the chapter that they belong to, or on the list of their class. The search finds them, and they are in the [open data](/about/data/).
 
 An account is a longer text about one record. The two tables count the accounts that are long enough to be called one, and the records with a picture that the museum may show. The build of the site counts them, so the figures are those of the pages that you read now.
 

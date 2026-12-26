@@ -742,9 +742,11 @@ morocco leather, objects of other countries); a review by samples; cards for all
    the check `territory` fails for an event of Western Sahara that names one side alone, or that lacks the flag of its war.
 3. *The tie.* A person, object, monument, event, work or group that lies in no place of the museum has the field `tie`. The check
    `ties` fails without it.
-4. *The floor.* The rule and its one function are in D77, item 1. This set adds two things to it. The country of a topic is its
-   tie, because the list of the topics is chosen by hand; the fact names its source. And a chapter is the parent of a record that
-   names no place, state or person with a page.
+4. *The floor.* A page needs a name in English and a line; a stated tie, its own or that of a record that it links to; and an account, a picture,
+   three facts or links of different kinds, or for a place its position. A clause of a tie or a text of islam.museum counts as the
+   line. A chapter that was worked out from the date alone is no tie and no kind of link. The country of a topic is its tie, because the
+   list of the topics is chosen by hand. A state is outside the floor for the same reason. The one function of the rule is
+   `site/lib/floor.ts` (D77, item 1).
 5. *The row.* Below the floor a record is a row in the part "Also recorded here" on the page of its parent, else on the list
    of its class, with its name, its line and its sources. The row has an anchor. A name in a text that would lead to such a record
    stands without a link. The check is `floor`. (An earlier form of this set linked to the row, and decided the floor in a second function.)
@@ -764,15 +766,14 @@ they run `npm run check`, which passes on a museum that is still being filled an
 yet full is a point of `npm run check:launch`, by name.
 
 1. **A page (T6).** One function, `site/lib/floor.ts`, decides whether a record has a page; the generator, the graph
-   and the check `floor` ask it. A record needs an English label, a stated tie to Morocco, and
-   something to read or to see: a position (a place), an account, a picture that may be shown, or three kinds of facts
-   and links. Its line "In one line", where it has one, is not the raw description of a source. The fact `note` and the land of a record are no kinds. A record without a
-   line passes this condition: T7 says that a raw description is edited by the museum "or the line is left out", so a
-   missing line is allowed, and a person with an account does not lose the page for it. A monument whose one Latin name is French passes with the tag `fr`. The name of a place or a person is
-   the same word in both languages, so its tag says nothing. A chapter that a tool worked out from a date is no tie,
-   and one that a tool gave by any rule (`by`: a date, a founder, a state, a name) is no kind. A tie counts once, whichever
-   of the two records states it. A fact or a tie that names no source does not count; a date without one counts where the
-   record has one source. A record below the floor is a row of its parent's page, an entry of the search and a line of the open
+   and the check `floor` ask it. The rule is that of D72, item 4, which stands whole: a state is outside the floor, and a page needs a
+   line of its own. This item says how the conditions are read. A monument whose one Latin name is French passes with the tag `fr`. The name of
+   a place or a person is the same word in both languages, so its tag says nothing. The clause of a tie, an account or a text of islam.museum counts as the line
+   where there is none; the raw description of a source is a fault beside any of them. The fact `note` and the land of a record are no kinds, and a chapter that a tool gave
+   by any rule (`by`: a date, a founder, a state, a name) is none. A tie counts once, whichever of the two records states it. A fact or a tie that names no source does not
+   count; it counts when one of its statements names one. A date without `s` counts where the record has one source, or where its
+   chapter was worked out from the date of a source that it names (`by: "date"`, with `s`). A record below the floor is a row of its
+   parent's page (D72, item 5), an entry of the search and a line of the open
    data; its address leads to the parent with 302, never 301, because the record may rise above the floor; and it is no node of the
    graph. No page links to it: a name in a text that would lead to it is printed without the link, and the check `floor` reads every link. A source always has its page, because
    a citation leads to it; the chapters, lands, doors and stories are the museum's own.

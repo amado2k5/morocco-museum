@@ -1,7 +1,7 @@
 // The floor of a page (target T6, decision D77): the rule, its one exception, and the check that finds a fault.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyFloor, hasEnglishLabel, hasNoRawLine, hasTie, kindsOf, lacks, parentOf, rowAnchor, stepOver } from '../site/lib/floor.ts';
+import { applyFloor, hasEnglishLabel, hasLine, hasTie, kindsOf, lacks, parentOf, rowAnchor, stepOver } from '../site/lib/floor.ts';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -62,7 +62,7 @@ test('a tie counts once, whichever side states it, and only with its source', ()
   // The number of a source in a tie that comes in is one of the other record.
   const c = rec('person/c', { src: [...SRC, { id: 'source/b-book' }], rel: [['child_of', 'person/a', { s: 1 }]] } as unknown as Partial<R>);
   assert.ok(kindsOf(storeOf(a, c), a).has('link:child_of'));
-  // A date is that of the one source; with two sources and none named, it is in doubt.
+  // A date is that of the one source; with two sources and no statement that names one, it is in doubt.
   assert.ok(kindsOf(s, { ...a, start: { y: 1300, p: 'year' } } as R).has('date'));
   assert.ok(!kindsOf(s, { ...a, src: [...SRC, ...SRC], start: { y: 1300, p: 'year' } } as R).has('date'));
 });
@@ -78,23 +78,47 @@ test('the label: English, or for a monument a French name that is tagged as one'
   assert.ok(!hasEnglishLabel(named('monument', '\u0642\u0635\u0631', 'ar')));
 });
 
-test('the line: written by a museum, and not the text of a source', () => {
-  const line = (desc: string | undefined, ds?: number, id = 'source/a-book') => ({ desc, src: [{ id }], x: ds === undefined ? {} : { ds } }) as unknown as R;
-  assert.ok(hasNoRawLine(line('A line.')));
-  assert.ok(hasNoRawLine(line(undefined)), 'a line may be left out (target T7)');
-  assert.ok(!hasNoRawLine(line('A line.', 0)));
-  assert.ok(hasNoRawLine(line('A line.', 0, 'source/islam-museum')), 'islam.museum writes its lines itself');
+test('the line: a line of its own that is not the text of a source, or the clause of the tie, an account, a text of islam.museum', () => {
+  const line = (desc: string | undefined, ds?: number, id = 'source/a-book', more: object = {}) => ({ id: 'event/a', desc, src: [{ id }], x: ds === undefined ? {} : { ds }, ...more }) as unknown as R;
+  assert.ok(hasLine(line('A line.'), no));
+  assert.ok(!hasLine(line(undefined), no), 'a page needs a line of its own (target T6)');
+  assert.ok(!hasLine(line('A line.', 0), no));
+  assert.ok(hasLine(line('A line.', 0, 'source/islam-museum'), no), 'islam.museum writes its lines itself');
+  assert.ok(hasLine(line(undefined, undefined, 'source/a-book', { tie: 'The A Sultanate took part.' }), no));
+  assert.ok(hasLine(line(undefined), () => true), 'an account');
+  assert.ok(hasLine(line(undefined, undefined, 'source/a-book', { own: 'im', x: { summary: 'A text.' } }), no));
+  assert.ok(!hasLine(line('A line.', 0), () => true), 'a raw description is a fault beside an account too');
 });
 
-test('a record without a line has a page with an account or three kinds of facts, and none with neither', () => {
-  const bare = rec('person/no-line', { desc: undefined, rel: [['born_in', 'place/a-town', { s: 0 }]] } as Partial<R>);
+test('a record without a line has no page', () => {
+  const bare = rec('person/no-line', { desc: undefined, start: { y: 1300, p: 'year' }, facts: [{ k: 'occupation', v: 'poet', s: 0 }], rel: [['born_in', 'place/a-town', { s: 0 }]] } as Partial<R>);
   const s = storeOf(fez(), bare);
-  assert.deepEqual(lacks(s, bare, () => true), [], 'an account');
-  assert.deepEqual(lacks(s, { ...bare, start: { y: 1300, p: 'year' }, facts: [{ k: 'occupation', v: 'poet', s: 0 }] } as R, no), [], 'three kinds');
-  assert.deepEqual(lacks(s, bare, no), ['more'], 'neither');
+  assert.deepEqual(lacks(s, bare, no), ['line'], 'three kinds are no line');
+  assert.deepEqual(lacks(s, { ...bare, desc: 'A poet.' } as R, no), []);
+  assert.deepEqual(lacks(s, bare, () => true), [], 'an account opens the page itself');
   assert.deepEqual(lacks(s, { ...bare, rel: [] } as R, () => true), ['tie'], 'the tie is still asked for');
-  // A raw description is no line of the museum, with an account or without one.
-  assert.deepEqual(lacks(s, { ...bare, desc: 'human settlement', x: { ds: 0 } } as unknown as R, () => true), ['label']);
+  assert.deepEqual(lacks(s, { ...bare, desc: 'human settlement', x: { ds: 0 } } as unknown as R, () => true), ['line']);
+});
+
+test('a state is outside the floor (decision D72, item 4)', () => {
+  const sahara = rec('state/spanish-sahara', { desc: undefined, src: [{ id: 'source/wikidata' }] } as Partial<R>);
+  assert.deepEqual(lacks(storeOf(sahara), sahara, no), []);
+  assert.equal(load().byId.get('state/spanish-sahara')?.below, undefined);
+});
+
+test('a date counts when one statement with a source gives it', () => {
+  // The Battle of Larache as the data has it: two sources, a date that names neither, and a chapter worked out from the date of the first.
+  const src = [{ id: 'source/wikidata' }, { id: 'source/islam-museum' }];
+  const battle = (chapter?: object) => rec('event/battle-of-larache', { src, start: { y: 1631, m: 2, d: 7, p: 'day' }, facts: [{ k: 'participant', v: 'A party', s: 0 }],
+    rel: [['occurred_at', 'place/a-town', { s: 1 }], ...(chapter ? [['in_period', 'period/p', chapter]] : [])] } as unknown as Partial<R>);
+  const say = (r: R) => lacks(storeOf(fez(), r), r, no);
+  assert.deepEqual(say(battle({ s: 0, by: 'date' })), []);
+  assert.deepEqual(say(battle()), ['more'], 'no statement says which source gives the date');
+  assert.deepEqual(say(battle({ s: 9, by: 'date' })), ['more'], 'a source that is not there');
+  assert.deepEqual(say(battle({ s: 0, by: 'state' })), ['more'], 'a chapter from a state says nothing of the date');
+  const own = battle({ s: 2, by: 'date' });
+  own.src = [...src, { id: 'source/morocco-museum' }] as R['src'];
+  assert.deepEqual(say(own), ['more'], "the museum's own cut of the chapters gives no date");
 });
 
 test('the tie: stated by the record, or by a record that it is linked to; a year alone is no tie', () => {
@@ -110,7 +134,7 @@ test('the tie: stated by the record, or by a record that it is linked to; a year
 
 test('a record below the floor takes the address of its parent, and its name is no link', () => {
   const gate = rec('monument/a-gate', { rel: [['located_in', 'place/a-town', { s: 0 }]] } as Partial<R>);
-  const lost = rec('person/lost', { desc: undefined } as Partial<R>);
+  const lost = rec('person/lost');
   const s = storeOf(fez(), gate, lost, rec('source/a-book', { desc: undefined } as Partial<R>));
   applyFloor(s, no);
   assert.deepEqual([gate.below, gate.url], [['more'], '/place/a-town/']);
