@@ -40,8 +40,19 @@ Morocco ground work is ready for Fable (founder, 25 December 2026).**
 | 29 | Secrets checked | The founder set the nine secrets from the terminal (`pbpaste | gh secret set ...`); the Cloudflare API token and the R2 account token were filled in by Claude in Chrome up to the Create button, the founder clicked it and copied the values; `neo4j-check` and `cloudflare-check` passed | `docs/kickoff/founder-decisions.md` |
 | 30 | OCR fixed | Eleven Arabic-text editions had kept Internet Archive's text layer, which turns Arabic into noise; a self-rebuilding queue OCRs them again with Vision first, then the new Arabic books and every ACO volume | `scripts/ocr_queue_build.py`, `scripts/ocr_queue2.sh`, `scripts/index_ocr.py` |
 | 31 | Gap check against Egypt | Folder by folder against `egypt-museum-raw`; climate records were missing (NOAA GHCN, 21 stations) and were added | `scripts/countries/morocco-r4-files.json` |
+| 32 | Last harvests | Helpers finished the ChatGPT rows (ACO complete, 567 volumes; datasets, inscriptions, articles, ICGC maps, USGS), the open museums by place (Rijksmuseum, ANS, Mia, Princeton) and ten unowned rows (Sefaria, DVIDS, ESA, NASA); 39 named Commons files by title | `sources-raw/*-report.md`, `scripts/commons.py` (`@file` sets) |
+| 33 | Index and classify | The books re-indexed after the second batch landed; the Vision OCR loaded into the index; every manifest line given a licence class (public domain mark and facts-only API records added) | `index/books.sqlite`, `manifests/harvest_manifest.classified.jsonl` |
+| 34 | Freeze and final prompt | Counts written into the prompt, GROUNDWORK.md and START-HERE.md; Commons and OCR left running, resumable | `docs/kickoff/fable-kickoff-prompt.md` |
 
 ## What went wrong, and how it was fixed
+
+- **An index run before the downloads had landed** added only 7 of 128 books. Fix: run the indexer again once the
+  downloader has finished (it skips what is done).
+- **Helpers rewrote the shared manifest** to drop their own bad lines while other harvesters were writing. It was
+  done atomically and checked afterwards (every line parses, other sources' lines intact), but for Turkey give each
+  helper its own manifest file and merge them at the freeze.
+- **Serial helpers.** A helper waited hours for one slow host (ACO) before starting sources on other hosts. Tell
+  helpers to run different hosts in parallel from the start.
 
 - **Secrets set from an empty clipboard.** `pbpaste | gh secret set` saves whatever the clipboard holds, so running
   the lines before copying a value saved junk. Fix: open the exact page, fill the form up to its last button, and run
