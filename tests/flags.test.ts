@@ -29,6 +29,16 @@ const remains: [boolean, FlagText][] = [
   [true, { name: 'Wig, human remains', medium: 'Hair' }],
   // A picture of a mummy shows human remains.
   [true, { name: 'Photograph', title: 'An Egyptian mummy in the Museo Nazionale, Naples' }],
+  // Whoever the person was.
+  [true, { title: 'Nubian mummy in a museum' }],
+  [true, { title: 'A Peruvian mummy' }],
+  [true, { title: 'Guanche mummy of Tenerife' }],
+  [true, { title: 'The Greek skull' }],
+  [true, { title: 'Moroccan skeleton, Taforalt' }],
+  [true, { title: 'Partial Yemeni mummy' }],
+  [true, { title: 'Head of a Coptic mummy' }],
+  [false, { title: 'Nubian cat mummy' }],
+  [false, { title: 'Peruvian mummy mask' }],
   // Animals, models and things that only came from a mummy.
   [false, { name: 'Cat mummy' }],
   [false, { title: 'Mummy of a cat' }],

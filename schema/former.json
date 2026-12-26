@@ -1,9 +1,14 @@
 {
-  "about": "Former addresses. \"former\": an id that a record had once, and the record that took its place; the site sends the old address there. \"gone\": an id with no heir, and the reason. Written by tools/ingest/former.ts; a line can be added by hand.",
+  "about": "Former addresses. \"former\": an id that a record had once, and the record that took its place; the site sends the old address there. \"gone\": an id with no heir, and the reason. Written by tools/ingest/former.ts; a line can be added by hand. \"pages\": the address of a page that is no record and is no longer built, and the address of the page that took its place.",
   "former": {
     "place/ajdir": "place/aknoul"
   },
   "gone": {
     "source/geonames": "The record named GeoNames as a source of the museum. The host of its data files is closed to all robots (schema/closed-sites.json, decision D63), and no record of the museum took anything from it."
+  },
+  "pages": {
+    "/collection/holders/m/": "/collection/holders/",
+    "/people/occupation/scholar/": "/people/profession/scholar/",
+    "/people/occupation/writer/": "/people/profession/writer/"
   }
 }

@@ -292,7 +292,8 @@ run it against a real bucket. In order:
    in the build is deleted. The plan prints files and bytes by group, the deletes, the number of Class A operations
    (the writes that R2 bills) and the number of page addresses that changed.
 3. **Guards** (`refusals()`). The run stops before the first write when 1 is broken:
-   - the build has fewer pages than `--min-pages` (default 1);
+   - the build has fewer pages than `--min-pages`. The number has no default, and a run without it is refused. The 3 deploy
+     workflows give the same number (`MIN_PAGES`), a little under the pages of a measured build;
    - the plan needs more Class A operations than `--max-writes` (default 20,000);
    - the plan deletes more than 2% of the live files (`DELETE_SHARE`), unless `--allow-deletes` is given.
 4. **Plan only.** With `--plan-only` the run stops here in every case. It says whether a real run would be refused.
@@ -358,6 +359,10 @@ checked against its own SHA-256, and saves the media manifest.
 - `--plan-only` prints the plan and changes nothing.
 - `--require-complete` writes nothing and fails when a file of the index that may be uploaded is not in the bucket. The deploy workflows
   use it, so that no page goes live before its pictures.
+- **What no page names any more.** [`hidden-media.mjs`](../../tools/deploy/hidden-media.mjs) compares the media manifest of
+  the bucket with every text file of the build, and names the files that nothing names, with their addresses. The three deploy
+  workflows run it and print the list in the run summary. It deletes nothing: a person deletes the objects in the Cloudflare dashboard
+  and purges the addresses.
 - **The release must be public.** The tool's message for a 404 says that GitHub gives no file of a draft release.
 
 ### 6d. The tile archives
@@ -370,7 +375,7 @@ hold and saves `morocco/_meta/tiles-manifest.json` last. It never deletes. An ar
 and the bucket holds is read first: the right bytes are taken into the manifest, other bytes stop the run before the first
 write. It refuses a changed archive under a name
 that the bucket has already: an archive is read by position, so old and new parts under 1 name would mix on a
-visitor's map. It has `--plan-only` and `--require-complete` like the media tool.
+visitor's map. It has `--plan-only`, `--require-complete` and `--max-writes` like the media tool.
 
 ### 6e. The smoke test
 
@@ -387,12 +392,14 @@ The checks of the host:
 - a sample of pages (`--sample`, default 20) and up to 5 of the pages that the deploy changed. With `--dist` each is
   compared with the built file, so the test proves that the new build is the one that is served;
 - up to 5 preview cards that the pages name;
-- a 404 for an unknown address and for `/_meta/manifest.json`; a 301 for a page without its slash; a 301 for the
+- a 404 for an unknown address, whose bytes are those of the built `404.html` (and a 410 with those of `410.html`), and
+  for `/_meta/manifest.json`; a 301 for a page without its slash; a 301 for the
   first former address of the redirect table;
 - `/assets/site.css` and **every other stylesheet and script** in the manifest of the build (`.css`, `.js`, `.mjs`, in
   any folder), byte for byte. When 1 differs, the test
   asks with HEAD, which the Worker answers from the bucket, and says which is old: the file in the bucket or the copy
   at the edge;
+- the JSON files that the search reads first (`/search/*.json`) and 12 of those that hold the words, byte for byte;
 - a font that is kept for a year; a few media files, whole and in a part; the IndexNow key file when the key is set.
 
 **The 4 parts** ([`smoke-parts.mjs`](../../tools/deploy/smoke-parts.mjs), `--parts`). The deploy workflows name all
@@ -443,8 +450,8 @@ A failure of IndexNow is a warning and never fails the deploy: the pages are liv
 | The launch check | `deploy.yml` (`npm run check:launch`) | a public host with an empty hall or an unverified claim |
 | Media and tiles complete | `--require-complete` in both deploy workflows; never skipped | pages without their pictures or their map |
 | Bucket and key | `lib/guard.mjs`, in every store call | any key outside `morocco/`, any other bucket |
-| `min_pages` | `refusals()` | an empty build |
-| `max_writes` | `refusals()`, `mediaRefusals()` | a publish that costs more than expected |
+| `min_pages` | `refusals()`; `MIN_PAGES` in the 3 deploy workflows | an empty build, and a build that lost many of its pages |
+| `max_writes` | `refusals()`, `mediaRefusals()`, `tileRefusals()` | a publish that costs more than expected |
 | 2% deletes | `refusals()` | a build that lost files |
 | Marks before writes | `publish()` | a killed run that leaves unknown state |
 | Manifest last | `publish()` | a half deploy that looks complete |
@@ -516,14 +523,19 @@ missing file, so a green plan does not prove that a real run will pass: read its
 4. the launch check, `npm run check:launch` ([`tools/check/launch.ts`](../../tools/check/launch.ts), decision D24).
    It holds the points of fullness: no hall without records, no claim that still waits to be verified, the index of
    the media packs in git, and others. An open point stops the deploy;
-5. the media check (`publish-media.mjs --require-complete`) and the tile check
+5. the question whether the cleanup of islam.museum spares the folder `morocco/` of the shared buckets
+   ([`protected-folder.mjs`](../../tools/deploy/protected-folder.mjs)): it reads the list in that script on GitHub, and an
+   answer that it cannot read stops the run. "Media" asks the same before its first upload. Then
+   the media check (`publish-media.mjs --require-complete`) and the tile check
    (`publish-tiles.mjs --require-complete`). The media check also fails while the bucket holds a file that the records
    withhold; it deletes nothing. Neither is ever skipped: no step of a deploy depends on whether a file
-   exists;
+   exists. Then `hidden-media.mjs` names the media that no page names any more (section 6c).
+   Then both Workers are bundled with `wrangler deploy --dry-run`, without a secret, so that a mistake in one of them
+   stops the run before the first file is published;
 6. the publisher. **A plan-only run ends here**: every later step has `if: ${{ !inputs.plan_only }}`, and no step up
    to this one holds the API token. In a plan-only run, steps 2, 4 and 5 report what they find and the run goes on
    to the plan (`continue-on-error`);
-7. deploy the graph Worker; set its 4 `NEO4J_` secrets (the step fails when 1 is empty);
+7. set the 4 `NEO4J_` secrets of the graph Worker (the step fails when 1 is empty); then deploy it;
 8. set the site Worker's secret `INDEXNOW_KEY` (a warning, and no key, when the repository secret is not set);
 9. deploy the site Worker;
 10. the smoke test with all 4 parts, for up to 600 seconds;

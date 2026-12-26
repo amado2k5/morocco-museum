@@ -115,7 +115,7 @@ function header(store: Store, hall?: string): Raw {
 <a class="mark" href="/" aria-label="${t('site.home')}">${STAR}<span class="mark-n">${t('mark.name')}</span> <span class="mark-s">${t('mark.sub')}</span></a>
 <nav class="halls" aria-label="${t('nav.halls')}"><ul>${halls}</ul></nav>
 <a class="find-link" href="/search/"${hall === 'search' ? raw(' aria-current="page"') : ''}>${t('nav.search')}</a>
-<form class="find" action="/search/" role="search" aria-label="${t('find.name')}"><label class="vh" for="q">${t('find.label')}</label><input id="q" name="q" type="search" placeholder="${t('find.placeholder')}" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></form>
+<form class="find" action="/search/" role="search" aria-label="${t('find.name')}"><label class="vh" for="q">${t('find.label')}</label><input id="q" type="search" placeholder="${t('find.placeholder')}" autocomplete="off" spellcheck="false"><button type="submit">${t('find.button')}</button></form>
 <div class="switches" hidden><button type="button" class="sw" data-switch="theme" data-dark="${t('switch.theme.dark')}" data-light="${t('switch.theme.light')}"><span class="sw-i" aria-hidden="true"></span><span class="sw-t">${t('switch.theme')}</span></button><button type="button" class="sw" data-switch="room" aria-pressed="false" title="${t('switch.room.hint')}">${t('switch.room')}</button></div>
 </header>`;
   headerCache.set(hall ?? '', out);

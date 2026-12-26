@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { cardSlideCount, openingSlides, sourceSlides } from '../lib/card-slides.ts';
-import { careNotice, hasCare } from '../lib/care.ts';
+import { careNotice } from '../lib/care.ts';
+import { underCaution } from '../../tools/media/lib/published.ts';
 import { date, span } from '../lib/dates.ts';
 import { h, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
@@ -133,7 +134,7 @@ ${saw ? h`<section class="story-saw" aria-labelledby="h-saw">${saw}</section>` :
 ${writtenLine(story)}${story.cards ? cardsWritten(story.cards) : ''}
 <h3>${t('rec.cite')}</h3>${citeLine(store, r.label, r.url)}</section></article>`;
   return page(store, { url: r.url, title: story.title, desc: story.line, hall: home, layout: 'p-story', head: styles(story),
-    ...(lead(store, story) && !hasCare(r) ? { image: lead(store, story) } : {}) }, body);
+    ...(lead(store, story) && !underCaution(r) ? { image: lead(store, story) } : {}) }, body);
 }
 
 /** The address of the first picture of a story, for link previews. */

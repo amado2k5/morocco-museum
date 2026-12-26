@@ -46,7 +46,7 @@ export const MEDIA_KINDS = Object.freeze([]);
  * What the graph Worker says while its database rests or fails. The other messages of SAYS mean a wrong connection:
  * no secrets, an address of another instance, a refused login.
  */
-const DATABASE_RESTS = [SAYS.silent, SAYS.resting, SAYS.error, SAYS.slow];
+const DATABASE_RESTS = [SAYS.silent, SAYS.resting, SAYS.error, SAYS.slow, SAYS.loading];
 /** After this long without a heartbeat, something is wrong with the daily write that keeps the instance awake. */
 export const HEARTBEAT_HOURS = 48;
 
@@ -188,6 +188,7 @@ export async function partChecks({ parts, get, build = null, archives = [], medi
     const why = {
       [SAYS.notConfigured]: 'the graph Worker has no connection to its database: one of the secrets NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE is missing from it',
       [SAYS.notThisMuseum]: 'the graph Worker refuses its connection: the secret NEO4J_URI does not name the instance of this museum, whose id is GRAPH_INSTANCE in the configuration file of the Worker. The Worker asked the database nothing',
+      [SAYS.otherStamp]: 'the graph Worker is connected to the database of another museum, and it answers nothing from it: the four NEO4J_ secrets must be those of this museum',
       [SAYS.refused]: 'the database refused the name or the password: the four NEO4J_ secrets of the repository do not belong to this instance',
       'The graph service is not connected.': 'the site Worker has no binding to the graph Worker',
     }[said] ?? `HTTP ${health.status}, ${said ?? 'not an answer of the graph service'}`;
@@ -203,6 +204,8 @@ export async function partChecks({ parts, get, build = null, archives = [], medi
         check('the graph service: while the database rests, a question gets the answer that it rests', question.status === 503 || question.status === 504, `HTTP ${question.status}`);
         warnings.push(answers
           ? 'THE GRAPH DATABASE IS EMPTY: no sync has run yet. The Connections explorer says that the graph service is resting; every other page is complete. Start the workflow "Neo4j sync" on main with "Dry run" off. No new deploy is needed.'
+          : said === SAYS.loading
+          ? 'THE GRAPH DATABASE IS BEING LOADED, or a load broke off. The Connections explorer says that the graph service is resting; every other page is complete. If no run of the workflow "Neo4j sync" is at work, start it again on main with "Dry run" off. No new deploy is needed.'
           : `THE GRAPH DATABASE IS RESTING ("${said}"). The Connections explorer says so; every other page is complete. An AuraDB Free instance pauses after 72 hours without activity: open the Aura console, press the resume button of the instance, and open /api/graph/health. No new deploy is needed.`);
       }
     }
