@@ -35,7 +35,7 @@ export const FIRST_WORDS: [string, string][] = [
   ['تيزي', 'tizi'], ['أكادير', 'agadir'], ['واد', 'oued'], ['قصبة', 'kasbah'], ['باب', 'bab'], ['سوق', 'souk'],
 ];
 const WORD_KEYS = new Map(FIRST_WORDS.map(([word, slug]) => [arabicSortKey(word), { word, slug }]));
-/** A word has a list of its own when more names than one page holds begin with it. */
+/** A word has a list of its own when this many places, or more, have a name that begins with it. */
 export const GROUP_FROM = PER_PAGE;
 /** A list of a word with more names than this is cut by the letter of the next word. */
 export const SPLIT_FROM = 3 * PER_PAGE;
@@ -64,7 +64,7 @@ export function arabicGroups(items: R[]): { letters: Map<string, Named[]>; words
   const words: WordGroup[] = [];
   for (const [first, list] of byWord) {
     const l = letterOf(first);
-    if (list.length <= GROUP_FROM) { letters.set(l, [...(letters.get(l) ?? []), ...list]); continue; }
+    if (list.length < GROUP_FROM) { letters.set(l, [...(letters.get(l) ?? []), ...list]); continue; }
     const g: WordGroup = { ...WORD_KEYS.get(first)!, letter: l, items: [], letters: new Map(), rest: [] };
     for (const { r, k } of list) {
       const x = { r, k: arabicSortKey(k.slice(first.length + 1)) };
