@@ -1,6 +1,6 @@
 // Pure functions of the library ingest: cleaning titles, reading volume numbers and years, finding the licence
 // class of a scan, and grouping scans into books. The tool that uses them is tools/ingest/library.ts.
-import { normaliseLicence } from './licence.ts';
+import { LAST_OPEN_YEAR, normaliseLicence } from './licence.ts';
 import { slugify } from './slug.ts';
 import { findBlocked } from '../../safety/blocked.ts';
 
@@ -392,7 +392,6 @@ export function licenceOf(scan: Scan, classes: Record<string, unknown>): { cls: 
   return { cls, basis };
 }
 
-/** The last year of print whose books count as public domain by the year alone (the rule of the harvest lists: "printed before 1931"). */
 /**
  * True when the words of a finished record match the content-safety list (tools/safety/blocked.ts). Such a record
  * is not written, also when the match is the title of a scholar's book that uses the words in another sense: the
@@ -402,17 +401,19 @@ export function heldForSafety(rec: unknown): boolean {
   return findBlocked(JSON.stringify(rec)).length > 0;
 }
 
-export const LAST_OPEN_YEAR = 1930;
+export { LAST_OPEN_YEAR };
 
 /**
- * A book that is "public domain" by the statement of its holder alone, and that was printed after LAST_OPEN_YEAR or
- * has no known year: the museum reads and cites it and copies nothing from it (decision D54). The holder's statement
+ * A book that is "public domain" by the statement of its holder alone is `stated-pd`: the museum reads and cites it and
+ * copies nothing from it (decision D54). A year of print of LAST_OPEN_YEAR or earlier confirms the statement, and the book is
+ * `pd`. A book printed later, or without a known year, stays closed. The holder's statement
  * stays in the basis, with the reason. `year` is the last year in which a volume of the book can have been printed
  * (`lastPrintYear`): undefined when the material does not settle it. `words` says what the material states about
  * the year, for the basis.
  */
 export function withOwnCheck(lic: { cls: string; basis: string }, byStatement: boolean, year: number | undefined, words?: string): { cls: string; basis: string } {
-  if (lic.cls !== 'pd' || !byStatement || (year !== undefined && year <= LAST_OPEN_YEAR)) return lic;
+  if ((lic.cls !== 'pd' && lic.cls !== 'stated-pd') || !byStatement) return lic;
+  if (year !== undefined && year <= LAST_OPEN_YEAR) return { cls: 'pd', basis: lic.basis };
   const why = words ?? (year === undefined ? 'no year of print is known' : `printed in ${year}`);
   return { cls: 'stated-pd', basis: `${lic.basis}; ${why}, so the year of print does not confirm the statement` };
 }
@@ -1272,11 +1273,11 @@ function statementYears(statement: string): Years | undefined {
 
 /**
  * The last year in which the print can lie, by what the material states. Undefined when the material leaves it
- * open: no year, a year with a question mark, or a span without its end. The licence rule reads this year.
+ * open: no year, a year with a question mark, or a span without its end. Of a range the later year, in whatever order they stand. The licence rule reads this year.
  */
 export function latestYear(y: Years): number | undefined {
   if (y.open) return undefined;
-  if (y.yearEnd !== undefined) return y.endCirca ? undefined : y.endOr ?? y.yearEnd;
+  if (y.yearEnd !== undefined) return y.endCirca ? undefined : Math.max(y.endOr ?? y.yearEnd, y.or ?? y.year ?? y.yearEnd);
   if (y.year === undefined || y.circa) return undefined;
   return y.or ?? y.year;
 }
