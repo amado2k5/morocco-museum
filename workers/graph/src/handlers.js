@@ -2,7 +2,7 @@
 // (params.js) and returns the question in one fixed form; it touches no database, so a bad request never gets to
 // Neo4j, and the fixed form is the cache key. `run` sends constant statements (statements.js) with the question
 // as parameters and shapes the rows.
-import { assertOwn } from './neo4j.js';
+import { GraphUnavailable, SAYS, assertOwn } from './neo4j.js';
 import * as P from './params.js';
 import * as S from './statements.js';
 
@@ -189,6 +189,7 @@ export const ENDPOINTS = Object.freeze({
 export async function health(db, env) {
   const [row] = await db.run(S.HEALTH, {});
   assertOwn(row, env);
+  if (row?.loading) throw new GraphUnavailable(SAYS.loading);
   const nodes = Number(row?.nodes ?? 0);
   const relationships = Number(row?.rels ?? 0);
   const percent = (n, max) => Math.round((n / max) * 1000) / 10;

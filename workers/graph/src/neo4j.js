@@ -15,6 +15,7 @@ export const SAYS = Object.freeze({
   silent: 'The graph database did not answer.',
   resting: 'The graph database is not available. It may be paused or starting.',
   error: 'The graph database reported an error.',
+  loading: 'The graph is being loaded.',
   slow: 'The question took too long to answer.',
 });
 

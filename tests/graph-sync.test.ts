@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { NOT_THIS_MUSEUM, Neo4jClient, Neo4jError, configFrom, museumInstance, museumStamp, namesInstance, networkCause, queryUrl, retryDelayMs, splitStatements } from '../tools/graph/neo4j.ts';
 import { project, type Projection } from '../tools/graph/project.ts';
 import {
-  SyncRefused, SyncSkipped, largeDelete, parseArgs, commitOf, plan, readStored, summary, sync, READ_PAGE, WRITE_META, type SyncOptions, type SyncResult,
+  SyncRefused, SyncSkipped, largeDelete, parseArgs, commitOf, plan, readStored, summary, sync, COUNT_RELS, MARK_LOADING, READ_PAGE, WRITE_META, type SyncOptions, type SyncResult,
 } from '../tools/graph/sync.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
@@ -103,7 +103,8 @@ test('only what is new, changed or removed is written', async () => {
 
 test('a run that stopped half way is finished by the next run', async () => {
   const { fake, client, options } = setup();
-  // The third write statement fails for good: some nodes are stored, no relationship, no Meta node.
+  // The third write statement fails for good: some nodes are stored, no relationship, and the Meta node says
+  // that a load has begun: it carries the stamp, and no revision, for there is no whole graph to name.
   let writes = 0;
   const failing = new Neo4jClient({ uri: `neo4j+s://${HOST}`, username: fake.username, password: fake.password, database: fake.database }, {
     fetch: (url, init) => {
@@ -113,11 +114,50 @@ test('a run that stopped half way is finished by the next run', async () => {
   });
   await assert.rejects(sync(failing, want(), options({ batch: 3 })), /Neo\.ClientError\.General\.Stop/);
   assert.ok(fake.nodes.size > 0 && fake.nodes.size < 22);
-  assert.equal(fake.meta.has('sync'), false);
+  assert.deepEqual(fake.meta.get('sync'), { id: 'sync', stamp: 'test-museum', loading: want().rev });
+  // A run that never does the first load does not finish one either.
+  assert.ok(await rejects(sync(client, want(), options({ firstLoad: false }))) instanceof SyncSkipped);
   const r = await sync(client, want(), options());
   assert.equal(r.plan.nodeNew, 22 - r.stored.nodes);
   assert.equal(fake.nodes.size, 22);
   assert.equal(fake.rels.length, 34);
+});
+
+test('the database says that it is being loaded from before the first changed row until the counts agree', async () => {
+  const { fake, client, options } = setup();
+  await sync(client, want(), options());
+  // The first load: the mark is the first write after the schema, and the revision comes after the last count.
+  const order = fake.calls.map((c) => c.statement);
+  const firstRow = order.findIndex((s) => s.startsWith('UNWIND'));
+  assert.equal(order.indexOf(MARK_LOADING), firstRow - 1);
+  assert.deepEqual(fake.calls[firstRow - 1].parameters, { stamp: 'test-museum', rev: want().rev });
+  assert.equal(order.at(-1), WRITE_META);
+  assert.ok(order.indexOf(COUNT_RELS) > firstRow);
+  assert.equal('loading' in fake.meta.get('sync')!, false);
+  // A run with nothing to change marks nothing: the graph answers all the time.
+  const mark = fake.calls.length;
+  await sync(client, want(), options());
+  assert.ok(!fake.calls.slice(mark).some((c) => c.statement === MARK_LOADING));
+
+  // A later sync stops after its rows and before its counts: the old revision stays, beside the mark.
+  const next = want(fixture().map((r) => (r.id === 'person/meret' ? { ...r, label: 'Meret the Younger' } : r)));
+  const failing = new Neo4jClient({ uri: `neo4j+s://${HOST}`, username: fake.username, password: fake.password, database: fake.database }, {
+    fetch: (url, init) => (JSON.parse(String(init.body)).statement === COUNT_RELS
+      ? Promise.resolve(new Response('{"errors":[{"code":"Neo.ClientError.General.Stop","message":"stop"}]}', { status: 400 })) : fake.fetch(url, init)),
+  });
+  await assert.rejects(sync(failing, next, options()), /General\.Stop/);
+  assert.deepEqual([fake.meta.get('sync')!.rev, fake.meta.get('sync')!.loading], [want().rev, next.rev]);
+  // Every row is there, so the next run has no difference to write. It finishes the load all the same.
+  const r = await sync(client, next, options());
+  assert.deepEqual([r.written.nodes, r.written.rels], [0, 0]);
+  assert.deepEqual([fake.meta.get('sync')!.rev, 'loading' in fake.meta.get('sync')!], [next.rev, false]);
+
+  // Counts that differ from the projection leave the mark: nobody reads a graph that is not whole.
+  const short = new Neo4jClient({ uri: `neo4j+s://${HOST}`, username: fake.username, password: fake.password, database: fake.database }, {
+    fetch: async (url, init) => { if (JSON.parse(String(init.body)).statement === COUNT_RELS) fake.rels.pop(); return fake.fetch(url, init); },
+  });
+  await assert.rejects(sync(short, want(), options()), /after the run the database holds 22 records and 33 relationships/);
+  assert.deepEqual([fake.meta.get('sync')!.rev, fake.meta.get('sync')!.loading], [next.rev, want().rev]);
 });
 
 test('rows travel in batches, and the stored hashes are read in pages', async () => {
