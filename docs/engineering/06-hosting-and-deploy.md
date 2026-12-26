@@ -361,7 +361,9 @@ checked against its own SHA-256, and saves the media manifest.
   use it, so that no page goes live before its pictures.
 - **What no page names any more.** [`hidden-media.mjs`](../../tools/deploy/hidden-media.mjs) compares the media manifest of
   the bucket with every text file of the build, and names the files that nothing names, with their addresses. The three deploy
-  workflows run it and print the list in the run summary. It deletes nothing: a person deletes the objects in the Cloudflare dashboard
+  workflows run it and print the list in the run summary. A file of a hidden picture is on the list with its reason, also when a page
+  still names it; what is hidden is the one list that the upload reads (`hiddenRule` in
+  [`withheld.ts`](../../tools/media/lib/withheld.ts)). It deletes nothing: a person deletes the objects in the Cloudflare dashboard
   and purges the addresses.
 - **The release must be public.** The tool's message for a 404 says that GitHub gives no file of a draft release.
 

@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { cardOf, packKeys } from '../tools/media/lib/published.ts';
+import { uploadRule } from '../tools/media/lib/withheld.ts';
+import { printLines } from '../tools/media/review-prints.ts';
 import { MediaReview, REVIEW_DIR, reviewShapeProblems, setOfMedia, sourceOfId, type PictureLine, type ReviewFile, type WaitEntry } from '../tools/ingest/lib/media-review.ts';
 
 const file = (more: Record<string, unknown> = {}) => ({
@@ -158,6 +161,29 @@ test('an object whose id does not name its source belongs to the file that names
   assert.deepEqual(r.unused('burnus').length, 1);
 });
 
+test('a line holds for the file that was looked at: other bytes are not reviewed, and a hidden picture stays hidden', () => {
+  const [a, b] = ['a'.repeat(64), 'b'.repeat(64)];
+  const lines = [{ id: 'media/test-1', shows: 'A bowl.', say: 'ok', sha256: a }, { id: 'media/test-2', shows: 'A page.', say: 'hide', why: 'x', sha256: a }, { id: 'media/test-3', shows: 'A skull.', say: 'veil', why: 'x', sha256: a }];
+  const r = new MediaReview({ 'test.json': file({ pictures: lines }) });
+  assert.deepEqual([r.lineOf('media/test-1', a)?.say, r.lineOf('media/test-1', b), r.lineOf('media/test-3', b), r.lineOf('media/test-2', b)?.say], ['ok', undefined, undefined, 'hide']);
+  const rec = (sha256: string) => ({ id: 'media/test-1', file: { base: 'test/1', w: [400], ow: 500, oh: 400, fmt: 'avif' }, lic: 'pd', x: { sha256 } }) as never;
+  assert.equal(packKeys(rec(a), r).length, 2);
+  assert.deepEqual([packKeys(rec(b), r), cardOf(rec(b), r)], [[], 'no line']);
+  assert.equal(uploadRule([rec(a)], { pd: { copy: true } }, r)('test/1-400.avif'), undefined);
+  assert.match(uploadRule([rec(b)], { pd: { copy: true } }, r)('test/1-400.avif')!, /its file has changed since a person looked at it/);
+  assert.match(reviewShapeProblems('test.json', file({ pictures: [{ ...lines[0], sha256: 'x' }] })).join(), /is not a fingerprint/);
+});
+
+test('the tool writes a fingerprint from the file, never over one that differs, and lists a file that is not there', () => {
+  const [a, b] = ['a'.repeat(64), 'b'.repeat(64)];
+  const f = file({ pictures: [1, 2, 3, 4, 5].map((n) => ({ id: `media/test-${n}`, shows: 'A.', say: 'ok', ...(n === 2 ? { sha256: a } : n === 3 ? { sha256: b } : {}) })) }) as unknown as ReviewFile;
+  const got = printLines(f, (id) => (id === 'media/test-4' ? undefined : a), (id) => (id === 'media/test-5' ? b : undefined));
+  assert.deepEqual([got.written, got.same, got.missing, got.changed.map((c) => c.id)], [['media/test-1'], ['media/test-2'], ['media/test-4'], ['media/test-3', 'media/test-5']]);
+  assert.deepEqual(f.pictures!.map((l) => l.sha256), [a, a, b, undefined, undefined]);
+  // After a new look the line takes the file of today.
+  assert.deepEqual(printLines(f, () => a, () => undefined, new Set(['media/test-3'])).written, ['media/test-3', 'media/test-4', 'media/test-5']);
+});
+
 const LINE = { id: 'media/test-1', shows: 'A tile with writing.', say: 'hide', why: 'for a reader of Arabic: the holder does not say what the writing is' };
 const WAIT = { id: 'media/test-1', since: '2026-12-26' };
 const READ = { by: 'A Reader', at: '2027-01-02', says: 'the name of the maker' };
@@ -188,4 +214,15 @@ test('the four pictures of the Met that wait: `ok` in the list of today makes th
     data.pictures = data.pictures!.map((l): PictureLine => (l.id === id ? { id, shows: l.shows, say: 'ok' } : l));
     assert.throws(() => new MediaReview({ 'met.json': data }), new RegExp(`${id}: waits for a reader of Arabic`));
   }
+});
+
+test('the judgement of a reader on a picture of a person who may be living holds for that person and for those bytes', () => {
+  const living = { id: 'person/a', by: 'A Reader', at: '2026-12-26', says: 'a singer on a stage' };
+  const row = { id: 'media/test-1', shows: 'A singer.', say: 'ok', sha256: 'a'.repeat(64), living };
+  const r = new MediaReview({ 't.json': file({ pictures: [row] }) });
+  assert.deepEqual([r.judged('person/a', 'media/test-1', 'a'.repeat(64)), r.judged('person/b', 'media/test-1', 'a'.repeat(64)), r.judged('person/a', 'media/test-1', 'b'.repeat(64)), r.judged('person/a', 'media/test-2')], [true, false, false, false]);
+  const faults = (x: object) => reviewShapeProblems('t.json', file({ pictures: [{ ...row, ...x }] })).join();
+  assert.equal(faults({}), '');
+  for (const bad of [{ ...living, by: ' ' }, { ...living, at: 'today' }, { ...living, says: '' }, { ...living, id: 'place/a' }, { id: 'person/a' }, null]) assert.match(faults({ living: bad }), /"living" must be/, JSON.stringify(bad));
+  assert.match(faults({ say: 'hide', why: 'x' }), /a hidden picture is given to nobody/);
 });
