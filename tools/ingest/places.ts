@@ -27,8 +27,8 @@ import { placeLabel, unitName } from './lib/place-label.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
-import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, unitLabel, urbanSumProblems } from './lib/unit-rules.ts';
-import { best, classify, HARVESTED, ids, quals, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
+import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems } from './lib/unit-rules.ts';
+import { best, classify, HARVESTED, ids, quals, val, wdEntities, type WdEntity } from './lib/wd.ts';
 
 const PROV = { by: 'ingest/places', v: 2 };
 const UNITS = 'census-units';
@@ -114,8 +114,8 @@ const bump = (why: string) => { left[why] = (left[why] ?? 0) + 1; };
 // 2. The list of the census, and its join to the entities.
 const units = censusUnits();
 const unitBy = new Map(units.map((u) => [u.code, u]));
-const country = units.filter((u) => u.kind === 'region').reduce((a, u) => a + u.population, 0);
-const wrongSums = sumProblems(units, country);
+const whole = units.filter((u) => u.kind === 'region').reduce((a, u) => a + u.population, 0);
+const wrongSums = sumProblems(units, whole);
 if (wrongSums.length) throw new Error(`The list of the census does not add up:\n  ${wrongSums.join('\n  ')}`);
 // Urban or rural: the list of the douars of the rural communes decides, and the urban people that the list states for
 // each province prove the reading.
@@ -305,7 +305,6 @@ const mint = (key: string, label: string, also?: string, alsoFirst = false): str
   return id;
 };
 const keyOf = (u: Unit): string => (entityOf.has(u.code) ? `wikidata:${entityOf.get(u.code)!.q}` : `hcp:${u.code}`);
-const year = (t: unknown): string | undefined => (t && typeof t === 'object' && 't' in t ? String(Number((t as WdTime).t.slice(0, 5))) : undefined);
 const fold = (s: string): string => slugify(s);
 
 const otherNames = new Map(fixesFile().tifinagh.map((r) => [r[0]!, r]));
@@ -387,11 +386,10 @@ function unitParts(u: Unit, label: string): Pick<Rec, 'names' | 'facts' | 'ext' 
 const unitRecs: Rec[] = [];
 for (const u of units.filter((x) => x.kind === 'region')) {
   const e = entityOf.get(u.code)!;
-  const since = year(val(best(e, 'P571')[0]));
   const parts = unitParts(u, e.en!);
   unitRecs.push({
     id: mint(keyOf(u), e.en!), kind: 'region', label: e.en!, ...parts,
-    desc: `Region of Morocco's administrative division${since ? `, formed in ${since}` : ''}.`,
+    desc: unitLine.region(),
     x: { ...parts.x, region: e.q }, prov: PROV, imp: imp(e, 2),
   });
 }
@@ -402,7 +400,7 @@ for (const u of units.filter((x) => x.kind === 'province' || x.kind === 'prefect
   const parts = unitParts(u, unitName(label));
   unitRecs.push({
     id: mint(keyOf(u), label), kind: u.kind, label, ...parts,
-    desc: `${u.kind === 'prefecture' ? 'Prefecture' : 'Province'} of Morocco's administrative division, in the region of ${region.en}.`,
+    desc: unitLine.province(u.kind as 'province' | 'prefecture', region.en!),
     rel: [['located_in', idOf.get(`wikidata:${region.q}`)!, { s: 0 }]],
     x: { ...parts.x, prov: e.q, region: region.q }, prov: PROV, imp: imp(e, 2),
   });
@@ -428,10 +426,7 @@ for (const u of units.filter((x) => x.kind === 'commune')) {
   // of a thousand people cities.
   const kind = communeKind(u, rural(u));
   const label = labelOfUnit(u, e);
-  const arrondissements = u.divided ? units.filter((x) => x.kind === 'arrondissement' && (x.parent === u.code || unitBy.get(x.parent!)?.parent === u.code)) : [];
-  const desc = kind === 'commune'
-    ? (cercle ? `Rural commune in the cercle of ${cercle.fr}, ${prov.label}.` : `${rural(u) ? 'Rural' : 'Urban'} commune in ${prov.label}.`)
-    : `${kind === 'city' ? 'City' : 'Town'} in ${prov.label}; a commune of the administrative division${arrondissements.length ? `, divided into ${arrondissements.length} arrondissements` : ''}.`;
+  const desc = unitLine.commune(kind, prov.label, rural(u), cercle?.fr);
   below.push({
     key: keyOf(u), nsl: e?.nsl ?? 0, q: e ? Number(e.q.slice(1)) : Number(u.code), label, province: prov.label,
     make: (id) => {
@@ -462,7 +457,7 @@ for (const u of units.filter((x) => x.kind === 'arrondissement')) {
       const facts = [...parts.facts!];
       if (group) facts.push({ k: 'prefecture of arrondissements', v: group.fr, s: 0 });
       return {
-        id, kind: 'arrondissement', label, ...parts, facts, desc: `Arrondissement of ${labelOf.get(keyOf(city))}.`,
+        id, kind: 'arrondissement', label, ...parts, facts, desc: unitLine.arrondissement(labelOf.get(keyOf(city))!),
         rel: [['located_in', idOf.get(keyOf(city))!, { s: 0 }]],
         x: { ...parts.x, prov: prov.q, region: prov.region }, prov: PROV, imp: imp(e, 3),
       };
@@ -475,7 +470,6 @@ for (const u of units.filter((x) => x.kind === 'arrondissement')) {
 const arOf = new Map<string, Chosen[]>();
 for (const c of chosen) if (c.e.ar) { const k = `${c.prov}|${c.e.ar}`; arOf.set(k, [...(arOf.get(k) ?? []), c]); }
 const KINDS = (JSON.parse(readFileSync(join(ROOT, 'schema', 'kinds.json'), 'utf8')) as { kinds: { place: Record<string, [string, string]> } }).kinds.place;
-const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 for (const c of chosen) {
   const key = `wikidata:${c.e.q}`;
   below.push({
@@ -487,7 +481,7 @@ for (const c of chosen) {
       const geo = position(c.e);
       return {
         id, kind: c.kind, label: c.label, names: names(c.e, c.label, (arOf.get(`${c.prov}|${c.e.ar}`)?.length ?? 0) < 2),
-        desc: `${capital(KINDS[c.kind]![0])} in ${labelOf.get(up) ?? labelOf.get([...idOf].find(([, v]) => v === up)?.[0] ?? '')}.`,
+        desc: unitLine.lower(KINDS[c.kind]![0], labelOf.get(up) ?? labelOf.get([...idOf].find(([, v]) => v === up)?.[0] ?? ''), geo.flags?.includes(TERRITORY_FLAG) ? labelOf.get(idOf.get(`wikidata:${c.prov}`)!) : undefined),
         ...geo, rel, facts: c.kind === 'ancient-city' ? [] : population(c.e), ext: ext(c.e),
         x: { prov: c.prov, region: regionOf(places.get(c.prov)!) },
         src: [wdSrc(c.e)], prov: PROV, imp: imp(c.e, 3),

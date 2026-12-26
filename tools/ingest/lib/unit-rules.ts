@@ -137,3 +137,22 @@ export function unitLabel(en: string | undefined, u: Pick<Unit, 'fr' | 'ar'>, by
   if (!cleaned || carriesUnitWord(cleaned) || !agreesWith(cleaned, u)) return { label: u.fr, rule: 'the census' };
   return { label: cleaned, rule: cleaned === en ? 'the source' : 'the source, without its words for the unit' };
 }
+
+/** The owner and the year of the division, in the words of the museum (decision D43). */
+export const DIVISION = "Morocco's administrative division of 2015";
+/**
+ * The line under the name of a unit. It names the owner of the division on every unit, because the line travels
+ * without its page, in a card, a search result or a feed, where no standing note stands beside it.
+ */
+export const unitLine = {
+  region: (): string => `Region of ${DIVISION}.`,
+  province: (kind: 'province' | 'prefecture', region: string): string => `${kind === 'prefecture' ? 'Prefecture' : 'Province'} of ${DIVISION}, in the region of ${region}.`,
+  /** `rural` and `cercle` are used for a commune that is no city and no town. */
+  commune: (kind: 'city' | 'town' | 'commune', province: string, rural: boolean, cercle?: string): string =>
+    (kind !== 'commune' ? `${kind === 'city' ? 'City' : 'Town'} and commune of ${DIVISION}, in ${province}.`
+      : `${rural ? 'Rural commune' : 'Commune'} of ${DIVISION}, in ${cercle ? `the cercle of ${cercle}, ` : ''}${province}.`),
+  arrondissement: (city: string): string => `Arrondissement of ${DIVISION}, in the city of ${city}.`,
+  /** A place that is no unit. `province` is given for a place with the standing note: its line names the province and the owner of the division. */
+  lower: (kind: string, holder: string | undefined, province?: string): string =>
+    `${kind.charAt(0).toUpperCase()}${kind.slice(1)}${province ? ` in ${province} of ${DIVISION}` : holder ? ` in ${holder}` : ''}.`,
+};

@@ -203,7 +203,7 @@ CC BY 4.0 (the manifest of the harvest holds the statement); the museum takes na
 document. The source record is `source/hcp-census-2024`.
 
 `census_export.py` reads both spreadsheets with the standard library and stops unless the list has 12 regions, 62
-provinces, 13 prefectures and 1,503 communes, and unless every sum holds (regions give the country, 36,828,330;
+provinces, 13 prefectures and 1,503 communes, and unless every sum holds (regions give the whole list, 36,828,330;
 provinces their region; communes their province; arrondissements their city). It also wrote 213 cercles, 164 urban
 centres, 8 prefectures of arrondissements, 41 arrondissements and 33,189 douars, each douar with the commune of the
 list that it stands in.
