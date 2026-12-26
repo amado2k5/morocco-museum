@@ -80,12 +80,29 @@ async function start() {
   const paintBase = async () => {
     const mine = ++turn;
     box.dataset.style = dark() ? 'dark' : 'light';
+    paintRivers();
     const made = await basemapLayer(L, window.pmtiles, dark() ? box.dataset.tilesDark : box.dataset.tilesLight).catch(() => null);
     if (mine !== turn) return;
     if (base) map.removeLayer(base);
     base = made?.layer;
     baseNoteEl.hidden = Boolean(made);
     base?.addTo(map);
+  };
+
+  // The rivers: lines of their own between the land and the points, never a part of the picture of the land.
+  map.createPane('rivers').style.zIndex = 350;
+  const riverPen = L.canvas({ pane: 'rivers', padding: 0.3 });
+  let rivers;
+  let riverLines;
+  try { rivers = store.index ? await getJson(store.index.rivers) : null; } catch { rivers = null; }
+  const paintRivers = () => {
+    riverLines?.remove();
+    if (rivers) riverLines = L.geoJSON(rivers, { pane: 'rivers', renderer: riverPen, interactive: false, style: () => ({ color: getComputedStyle(box).getPropertyValue('--g-river').trim(), weight: 1.75 }) }).addTo(map);
+  };
+  /** Where the name of a river may stand: on its line, from the middle outwards. */
+  const onLine = (river) => {
+    const line = river.geometry.coordinates.reduce((a, b) => (b.length > a.length ? b : a));
+    return line.map((c, i) => [Math.abs(i - line.length / 2), c]).sort((a, b) => a[0] - b[0]).map(([, c]) => [c[1], c[0]]);
   };
 
   // The points. The colour of a point is the colour of the family of its land, and its shape is its group.
@@ -128,7 +145,27 @@ async function start() {
     const known = list.filter((p) => p[5] <= 2).map((p) => { const { x, y } = at(p); return { p, box: [x - 5, y - 5, x + 5, y + 5] }; });
     const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
     const sides = new Map();
+    // The names of the rivers come after the places of importance 1 and before all others.
+    const onRivers = [];
+    let riversDone = false;
+    const nameRivers = () => {
+      riversDone = true;
+      pen.font = `italic ${pen.font}`;
+      for (const river of rivers?.features ?? []) {
+        const wide = pen.measureText(river.properties.name).width + 4;
+        for (const [lat, lon] of onLine(river)) {
+          const { x, y } = map.latLngToContainerPoint([lat, lon]);
+          const b = [x - wide / 2, y - tall / 2, x + wide / 2, y + tall / 2];
+          if (b[0] < 0 || b[1] < 0 || b[2] > size.x || b[3] > size.y || taken.some((o) => hit(b, o)) || known.some((k) => hit(b, k.box))) continue;
+          taken.push(b);
+          onRivers.push([[lat, lon], river.properties.name]);
+          break;
+        }
+      }
+      pen.font = pen.font.replace('italic ', '');
+    };
     for (const p of list.slice(0, 300)) {
+      if (!riversDone && p[5] > 1) nameRivers();
       if (sides.size >= most) break;
       const { x, y } = at(p);
       const wide = pen.measureText(p[3]).width + 4;
@@ -144,7 +181,8 @@ async function start() {
       taken.push(places[side], [x - 5, y - 5, x + 5, y + 5]);
       sides.set(p, side);
     }
-    return sides;
+    if (!riversDone) nameRivers();
+    return { sides, onRivers };
   }
   // Where a name stands beside its point. Leaflet adds 6 pixels of its own.
   const OFFSET = { right: [4, 0], left: [-4, 0], top: [0, -4], bottom: [0, 4] };
@@ -163,7 +201,8 @@ async function start() {
     marks.clearLayers();
     const halo = token('--bg-raised');
     const colours = store.index?.files.map((f) => token(`--q-${f.q}`));
-    const sides = nameSides(drawn);
+    const { sides, onRivers } = nameSides(drawn);
+    for (const [at, name] of onRivers) marks.addLayer(L.tooltip(at, { content: name, permanent: true, direction: 'center', offset: [0, 0], className: 'atlas-label atlas-river', interactive: false }));
     // The best known come last, so that their points lie on top.
     for (const p of drawn.slice().reverse()) {
       const open = p[4] === 'c';
@@ -177,7 +216,7 @@ async function start() {
     // The same places as a list: the way in for a keyboard or a screen reader.
     const items = drawn.slice(0, 40).map((p) => el('li', { class: 'card', 'data-q': store.index.files[p[8]].q }, ...words(p)));
     listEl.replaceChildren(...(items.length ? [el('ul', { class: 'cards' }, ...items)] : []));
-    noteEl.textContent = store.notice(S, lands, chosen);
+    noteEl.textContent = store.notice(S, lands, chosen, rivers !== null);
     countEl.textContent = !store.index ? '' : seen.length > drawn.length ? say(S.countMost, drawn.length, seen.length) : say(zoom < CLOSE ? S.countZoom : S.count, seen.length);
     const c = map.getCenter();
     history.replaceState(history.state, '', `?at=${zoom}/${c.lat.toFixed(4)}/${c.lng.toFixed(4)}`);

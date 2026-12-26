@@ -27,7 +27,7 @@ export const GROUND = ['bare', 'scrub', 'crops', 'forest', 'built', 'water'] as 
 
 /** The words of the script. They are in the page, so the script holds no text of the interface. */
 export function atlasStrings(): Record<string, string> {
-  const keys = ['noPoints', 'noPointsOf', 'emptyLand', 'count', 'countZoom', 'countMost', 'zoomIn', 'zoomOut', 'close', ...GROUPS.map((g) => `g.${g}`)];
+  const keys = ['noRivers', 'noPoints', 'noPointsOf', 'emptyLand', 'count', 'countZoom', 'countMost', 'zoomIn', 'zoomOut', 'close', ...GROUPS.map((g) => `g.${g}`)];
   return { ...Object.fromEntries(keys.map((k) => [k, t(`atlas.${k}`)])), noteTitle: t('territory.title'), note: t('territory.rule'), lineFailed: t('atlas.lines.failed') };
 }
 
@@ -71,7 +71,7 @@ export function atlasBody(store: Store, points: number, overlays: Overlay[]): Ra
 ${overlaySwitches(overlays)}<div class="atlas-map" id="atlas-map" role="region" aria-label="${t('atlas.mapLabel')}"></div>
 <p class="atlas-note" id="atlas-note" role="status"></p><p class="atlas-note" id="atlas-base-note" hidden>${t('atlas.noBase')}</p>
 <details class="atlas-key"><summary>${t('atlas.key')}</summary><p>${t('atlas.key.land')}</p><ul>${store.quarters.map((q) => h`<li data-q="${q.id}"><span class="tile"></span>${q.label}</li>`)}</ul><p>${t('atlas.key.ground')}</p><ul>${
-    GROUND.map((k) => h`<li><span class="atlas-swatch atlas-swatch-${k}"></span>${t(`atlas.ground.${k}`)}</li>`)}</ul></details>
+    GROUND.map((k) => h`<li><span class="atlas-swatch atlas-swatch-${k}"></span>${t(`atlas.ground.${k}`)}</li>`)}<li><span class="atlas-river-key"></span>${t('atlas.rivers')}</li></ul></details>
 <p class="atlas-credit">${t('atlas.noLine')}</p><p class="atlas-credit">${t('atlas.credit')} <a href="/about/licences/#a-maps">${t('atlas.creditMore')}</a></p>
 <section aria-labelledby="h-inview"><h2 id="h-inview">${t('atlas.inView')}</h2><p class="atlas-count" id="atlas-count" aria-live="polite"></p><div id="atlas-list"></div></section>
 </div>

@@ -133,7 +133,7 @@ is printed in the run. The whole suite at the end of Set 3 (26 December, after t
 of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail.
 On the branch of Set 4, with that state merged in and the repairs of its review made: 1,504 tests, 1,485 pass, 19 wait, 0 fail.
 On the branch of the atlas, where the two tests of the tile list
-woke up: 1,539 tests, 1,522 pass, 17 wait, 0 fail. They wait for:
+woke up: 1,557 tests, 1,540 pass, 17 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|

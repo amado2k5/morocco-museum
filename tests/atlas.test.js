@@ -66,6 +66,7 @@ test('a land with no point says so in words, and its file is not asked for', asy
   assert.equal(web.asked.length, 2);
   assert.equal(store.notice(S, [], 'rif'), 'The museum has no point on the map in this land yet: The Rif.');
   assert.equal(store.notice(S, [], ''), '');
+  assert.equal(store.notice(S, [], '', false), 'The map could not load its rivers.');
 });
 
 test('the points cannot be loaded: a sentence says so and leads to the lists, and a land is asked for again', async () => {

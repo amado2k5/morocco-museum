@@ -171,7 +171,7 @@ export function load(): Store {
   const byClass = new Map<string, R[]>();
   const unnamed = new Set<string>();
   if (existsSync(DATA)) {
-    for (const cls of readdirSync(DATA).sort()) {
+    for (const cls of readdirSync(DATA).filter((d) => !d.startsWith('_')).sort()) { // data/_atlas/ holds no records
       const list: R[] = [];
       for (const f of readdirSync(join(DATA, cls)).sort()) {
         if (!f.endsWith('.jsonl')) continue;
