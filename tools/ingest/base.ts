@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterPrecision, yearText, type BoundarySource } from './lib/chronology.ts';
+import { withCareById } from './lib/fixes.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { classOf } from './lib/types.ts';
 import { ROOT } from './lib/paths.ts';
@@ -37,8 +38,8 @@ function boundaries(c: { shown_start?: string; src: { start?: BoundarySource; en
     ...(end ? src(end, `The last year of the chapter is taken from ${name(end)}.${more(end)}`) : [])];
 }
 
-// The chapters.
-const periods: Rec[] = CHAPTERS.map((c, i) => {
+// The chapters. One whose account tells of painful history has its row in schema/record-fixes.json (`care`).
+const periods: Rec[] = withCareById(CHAPTERS.map((c, i) => {
   const src: Src[] = [{ id: OWN, note: 'The cut of the story into chapters is the museum\'s own.' }];
   src.push(...boundaries(c));
   const first = c.shown_start ?? (c.start < -10000 ? `about ${(-c.start).toLocaleString('en-US')} years before our era` : yearText(c.start));
@@ -52,7 +53,7 @@ const periods: Rec[] = CHAPTERS.map((c, i) => {
     src, prov: PROV, imp: 1,
   };
   return rec;
-});
+}));
 
 // The lands.
 const landFile = read('lands.json') as { lands: any[]; quarters: { id: string; label: string }[] };

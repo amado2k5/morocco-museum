@@ -34,7 +34,7 @@ export type FixFile = {
   descs: string[][];
   /** Dates that the stored Wikidata does not have, or has wrong (then `leftOut` names the wrong one), from a book; or the right date for a record of islam.museum (`im`), or `null` where that record has the date of a namesake. */
   dates: { wikidata?: string; im?: string; label: string; start?: DateV | null; end?: DateV | null; src: Src; says: string }[];
-  /** Wikidata id, label of the source, the kinds of the care notice (docs/editorial/frames.md, frame 4), reason; the record, where the entity has two. */
+  /** Wikidata id (or the id of a record that has none), label, the kinds of the care notice (docs/editorial/frames.md, frame 4), reason; the record, where the entity has two. */
   care?: string[][];
   /** Wikidata id and label of an event, Wikidata id and label of the region that its statement names, the land of the museum, reason. */
   eventIn?: string[][];
@@ -67,6 +67,21 @@ export function withCare(rec: Rec, row: string[] | undefined): Rec {
   if (!more.length || (row![4] && row![4] !== rec.id)) return rec;
   const had = Array.isArray(rec.x?.care) ? rec.x.care as string[] : [];
   return { ...rec, flags: [...new Set([...(rec.flags ?? []), 'care'])], x: { ...rec.x, care: [...new Set([...had, ...more])] } };
+}
+
+/** True for a row of `care` that names a record by its id, because the record has no Wikidata id (a chapter). */
+export const isRecordRow = (row: string[]): boolean => row[0]!.includes('/');
+/** The records with the care notice of the rows that name them by id. A row that finds no record, or another label, stops the run. */
+export function withCareById(recs: Rec[], rows: string[][] = fixesFile().care ?? []): Rec[] {
+  const byId = new Map(rows.filter(isRecordRow).map((r) => [r[0]!, r]));
+  const at = new Map(recs.map((r) => [r.id, r]));
+  for (const [id, row] of byId) {
+    const rec = at.get(id);
+    if (!rec) throw new Error(`schema/record-fixes.json (care): no record is ${id} "${row[1]}"`);
+    if (rec.label !== row[1]) throw new Error(`schema/record-fixes.json (care) calls ${id} "${row[1]}"; the record is "${rec.label}"`);
+    if (rec.ext?.wikidata) throw new Error(`schema/record-fixes.json (care): ${id} has the Wikidata id ${rec.ext.wikidata}; the row names that id`);
+  }
+  return recs.map((r) => withCare(r, byId.get(r.id)));
 }
 
 let file: FixFile | undefined;
