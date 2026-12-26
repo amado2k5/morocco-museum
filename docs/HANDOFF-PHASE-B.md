@@ -119,6 +119,12 @@ writing in that one folder and running its script; nothing of it is committed). 
 - **Environment.** Build, checks and tests: `MUSEUM_WORK=/nonexistent MUSEUM_RAW=/nonexistent`. An ingest tool or
   a citation tool on the Mac: `MUSEUM_RAW=/Volumes/LaCie/morocco-museum-raw MUSEUM_WORK=/Volumes/morocco-build/work`,
   set in the same command. Python runs with `-I`.
+- **No search from the top of a disk.** The LaCie drive is shared by four sessions and stalls under a wide search:
+  on 26 December 2026 one `find /` of a helper ran for seven hours and slowed everybody. Never search from `/`,
+  `/Volumes` or the top of the LaCie drive, in your own commands or a helper's; a pattern that leaves a folder out
+  still walks it. Name the folder. Read file lists from the manifests. Do a text search on a copy on the Mac's own
+  disk. Put this rule into every helper's brief, and stop a search of your own by its process number when it has
+  run longer than a few minutes.
 - **One work order, one branch, one pull request.** In this order: `npm run typecheck`, `npm run build`,
   `npm run check`, `npm test`, `PLAYWRIGHT_SKIP_BROWSER_GC=1 npm run check:browser`; read what you made (the
   work order says how much); push; open the pull request with the numbers as the tools printed them; read CI;
