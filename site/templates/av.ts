@@ -2,6 +2,7 @@
 // every 3D model of the museum, and a page for each film and each sound. The players are the browser's own
 // (<video> and <audio> with controls), so a page works without JavaScript, and nothing plays by itself.
 // Design: docs/engineering/13-media.md, section 14.
+import { underCaution } from '../../tools/media/lib/published.ts';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
@@ -135,7 +136,7 @@ ${others.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-con
   const f = m.file;
   out.page(pieceUrl(m), page(store, {
     url: pieceUrl(m), title: m.label, desc: m.desc, hall: 'collection', chapter: m.chapter, layout: 'p-record', head: AV_HEAD,
-    ...(f ? { image: `/media/${f.base}-${f.w.find((n) => n >= 960) ?? f.w[f.w.length - 1]}.${f.fmt}` } : {}),
+    ...(f && !underCaution(m) ? { image: `/media/${f.base}-${f.w.find((n) => n >= 960) ?? f.w[f.w.length - 1]}.${f.fmt}` } : {}),
   }, body));
   store.texts.push({ url: pieceUrl(m), title: m.label, kind: t(`av.kind.${m.kind}`), parts: [{ id: '', heading: '', html: `<p>${h`${m.desc}`.s}</p>` }, ...partsOf(texts.s, 'h-seen')] });
 }
@@ -166,7 +167,7 @@ export function avPages(store: Store, out: Out): number {
 ${kind('films', films.map((m) => pieceCard(store, m)))}
 ${kind('sounds', sounds.map((m) => pieceCard(store, m)))}
 ${models.length ? h`<section aria-labelledby="h-shapes">${countHead(2, t('av.shapes'), models.length, 'h-shapes')}<p>${t('av.shapes.lede')}</p>${cards(store, models, { pic: true, cls: 'av-cards' })}</section>` : ''}</div>`;
-  const lead = films.find((m) => m.file)?.file;
+  const lead = films.find((m) => m.file && !underCaution(m))?.file;
   out.page(AV_URL, page(store, {
     url: AV_URL, title: t('av.title'), desc: t('av.lede', num(films.length), num(sounds.length), num(models.length)), hall: 'collection', head: AV_HEAD,
     ...(lead ? { image: `/media/${lead.base}-${lead.w.find((n) => n >= 960) ?? lead.w[lead.w.length - 1]}.${lead.fmt}` } : {}),
