@@ -38,16 +38,6 @@
       "desc": "A gazetteer of scholarly definitions of historical periods. Each definition names the authority that made it."
     },
     {
-      "id": "source/geonames",
-      "kind": "dataset",
-      "label": "GeoNames",
-      "publisher": "GeoNames",
-      "url": "https://www.geonames.org/",
-      "lic": "cc-by",
-      "terms": "CC BY 4.0",
-      "desc": "A geographical database of place names and coordinates."
-    },
-    {
       "id": "source/openstreetmap",
       "kind": "dataset",
       "label": "OpenStreetMap",
@@ -75,35 +65,6 @@
       "url": "https://islam.museum/",
       "lic": "cc-by-sa",
       "desc": "The parent museum. Records of the Islamic era that it keeps are shown here read-only, with a link to the original."
-    },
-    {
-      "id": "source/ans-mantis",
-      "kind": "museum-collection",
-      "label": "American Numismatic Society: MANTIS",
-      "publisher": "American Numismatic Society, New York",
-      "url": "https://numismatics.org/collection/",
-      "lic": "odbl",
-      "terms": "Open Data Commons Open Database License (OdbL)",
-      "terms_url": "http://opendatacommons.org/licenses/odbl/",
-      "desc": "The collection database of the American Numismatic Society. Its records are under the Open Database License; each photograph keeps the licence that its record states.",
-      "facts": [
-        [
-          "licence statement of the records",
-          "Metadata are openly licensed with a Open Data Commons Open Database License (OdbL)"
-        ],
-        [
-          "address of the licence of the records",
-          "http://opendatacommons.org/licenses/odbl/"
-        ],
-        [
-          "licence statement of the photographs",
-          "Public Domain Mark"
-        ],
-        [
-          "rights statement of the photographs",
-          "No Copyright - United States"
-        ]
-      ]
     },
     {
       "id": "source/internet-archive",

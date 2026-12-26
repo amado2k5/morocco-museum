@@ -17,21 +17,21 @@ test('a class has records when one of its shards holds a line', () => {
   writeFileSync(join(dir, 'media', 'notes.txt'), 'x');
   assert.deepEqual(shardsOf('media', dir).map((f) => f.slice(f.lastIndexOf('/') + 1)), ['commons-00.jsonl']);
   assert.equal(hasRecords('media', dir), false);
-  writeFileSync(join(dir, 'media', 'ans-00.jsonl'), '{"id":"media/ans-1"}\n');
+  writeFileSync(join(dir, 'media', 'met-00.jsonl'), '{"id":"media/met-1"}\n');
   assert.equal(hasRecords('media', dir), true);
 });
 
 test('a test for the records of one source waits for that source, not for any record of the class', () => {
   const dir = mkdtempSync(join(tmpdir(), 'waiting-'));
   mkdirSync(join(dir, 'media'));
-  writeFileSync(join(dir, 'media', 'ans-00.jsonl'), '{"id":"media/ans-1"}\n');
+  writeFileSync(join(dir, 'media', 'met-00.jsonl'), '{"id":"media/met-1"}\n');
   writeFileSync(join(dir, 'media', 'commons-00.jsonl'), '');
   writeFileSync(join(dir, 'media', 'commons-plates-00.jsonl'), '{"id":"media/plate-1"}\n');
-  assert.deepEqual(waitForSource('media', 'ans', dir), {});
+  assert.deepEqual(waitForSource('media', 'met', dir), {});
   // The shard of the source is empty, and the shard of another source whose name begins the same way does not count.
   assert.deepEqual(waitForSource('media', 'commons', dir), { skip: 'the museum has no records of the class media from the source commons yet' });
   assert.deepEqual(waitForSource('media', 'commons-plates', dir), {});
-  assert.deepEqual(waitForSource('object', 'ans', dir), { skip: 'the museum has no records of the class object from the source ans yet' });
+  assert.deepEqual(waitForSource('object', 'met', dir), { skip: 'the museum has no records of the class object from the source met yet' });
   writeFileSync(join(dir, 'media', 'commons-01.jsonl'), '{"id":"media/commons-1"}\n');
   assert.deepEqual(waitForSource('media', 'commons', dir), {});
 });
