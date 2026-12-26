@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { isFileName } from '../../site/lib/pictext.ts';
+import { LOCK, lockedProblems } from './addresses.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 import { unlicensed } from '../../site/lib/assets.ts';
 
@@ -186,8 +187,8 @@ export function fragmentLinks(html: string): [path: string, fragment: string][] 
   const seen = new Set<string>();
   const out: [string, string][] = [];
   for (const m of html.matchAll(/\shref="(\/[^"#?]*)(?:\?[^"#]*)?#([^"]+)"/g)) {
-    // A fragment that begins with ":~:" asks the browser to find words on the page: it names no element.
-    if (m[2].startsWith(':~:') || seen.has(`${m[1]}#${m[2]}`)) continue;
+    // A fragment that begins with ":~:" asks the browser to find words on the page: and "q=" asks the search page: they name no element.
+    if (/^(?::~:|q=)/.test(m[2]) || seen.has(`${m[1]}#${m[2]}`)) continue;
     seen.add(`${m[1]}#${m[2]}`);
     let fragment = m[2].replace(/&amp;/g, '&');
     try { fragment = decodeURIComponent(fragment); } catch { /* The fragment stays as it is written, and no element has such an id. */ }
@@ -405,4 +406,5 @@ export const weightCheck: Check = { name: 'weight', about: 'pages, the styleshee
 export const shellCheck: Check = { name: 'shell', about: 'the header and the footer are the same on every page', run: () => scan().shell };
 export const sitemapsCheck: Check = { name: 'sitemaps', about: 'every page is in one sitemap and open to every crawler; a day of the calendar without a record is a page in no sitemap', run: () => scan().sitemaps };
 export const manifestCheck: Check = { name: 'manifest', about: 'the manifest names every built file with its size and hash', run: () => scan().manifest };
-export const BUILT: Check[] = [htmlCheck, linksCheck, emptyCheck, imagesCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck];
+export const lockedCheck: Check & { run: (dist?: string, lock?: string) => Problem[] } = { name: 'locked', about: `every address of ${LOCK} is a page or leads to one, and every page that is no record is in it`, run: (dist?: string, lock?: string): Problem[] => { const { problems, note } = lockedProblems(dist, lock); lockedCheck.note = note; return problems; } };
+export const BUILT: Check[] = [htmlCheck, linksCheck, emptyCheck, imagesCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck, lockedCheck];

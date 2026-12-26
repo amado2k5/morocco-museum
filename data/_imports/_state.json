@@ -12,7 +12,7 @@
   "harvest_manifest-requests-wikisource.jsonl": "68df1390a06394c3",
   "harvest_manifest-requests.jsonl": "a320a6394ae7a8dc",
   "harvest_manifest-rivers.jsonl": "70abedb1fa2cc31f",
-  "harvest_manifest.jsonl": "82532ca7a2594608",
+  "harvest_manifest.jsonl": "d660d570501d6faa",
   "withdrawn.jsonl": "afdef79c9db02f51"
  },
  "tools": {
@@ -57,6 +57,58 @@
    "new": 52,
    "changed": 0,
    "gone": 0
+  }
+ },
+ "links": {
+  "source/periodo": {
+   "path": "periods/periodo/",
+   "lines": 1,
+   "says": [
+    {
+     "l": "CC0 1.0 (PeriodO)",
+     "c": ""
+    }
+   ]
+  },
+  "source/wikimedia-commons": {
+   "path": "images/commons/stone-age-in-morocco/59703169.jpg",
+   "lines": 1,
+   "says": [
+    {
+     "l": "CC BY-SA 2.0",
+     "c": "cc-by-sa"
+    }
+   ]
+  },
+  "source/copernicus-dem": {
+   "path": "datasets/elevation/copernicus-dem-glo30/",
+   "lines": 221,
+   "says": [
+    {
+     "l": "Copernicus DEM GLO-30 licence (free, attribution: produced using Copernicus WorldDEM-30, DLR e.V. 2010-2014 and Airbus 2017-2018, ESA)",
+     "c": "cc-by"
+    }
+   ]
+  },
+  "source/esa-worldcover": {
+   "path": "datasets/landcover/esa-worldcover-2021/",
+   "lines": 33,
+   "says": [
+    {
+     "l": "CC BY 4.0 (ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium)",
+     "c": "cc-by"
+    }
+   ]
+  },
+  "source/pleiades": {
+   "path": "places/pleiades/",
+   "lines": 4,
+   "says": [
+    {
+     "l": "CC BY 3.0 (Pleiades)",
+     "c": ""
+    }
+   ]
   }
  }
 }

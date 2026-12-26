@@ -40,6 +40,20 @@ test('check reads an empty database, says what is missing, and writes nothing', 
   for (const call of db.calls) assert.doesNotMatch(call.statement, WRITES);
 });
 
+test('check tells a load that is at work or broke off from an empty database', async () => {
+  const db = fake();
+  db.meta.set('sync', { id: 'sync', stamp: STAMP, loading: 'f'.repeat(16) });
+  const first = await run(['check'], db);
+  assert.equal(first.code, 0, first.out);
+  assert.match(first.out, /A load is at work, or one broke off\. If no run of the workflow "Neo4j sync" is at work, start it again on main with "Dry run" off\./);
+  assert.match(first.out, /Last sync: none that ended\./);
+  assert.doesNotMatch(first.out, /The database is empty/);
+  db.meta.set('sync', { id: 'sync', stamp: STAMP, commit: 'c0ffee0123456789', rev: 'r1', at: '2026-12-24T06:00:00Z', nodes: 2, rels: 1, loading: 'f'.repeat(16) });
+  const later = await run(['check'], db);
+  assert.match(later.out, /A load is at work, or one broke off/);
+  assert.match(later.out, /Last sync: 2026-12-24T06:00:00Z/);
+});
+
 test('awake writes the heartbeat of the graph Worker, and check then shows it', async () => {
   const db = fake();
   const { code, out } = await run(['awake'], db);

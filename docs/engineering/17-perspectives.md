@@ -111,7 +111,8 @@ marks, italics, the views of a story, markers, addresses, code and comments. It 
 The record has the flag `care`, and `x.care` lists the kinds: `violence`, `slavery`, `famine`, `epidemic`,
 `earthquake`. A story names them in its front part: `care: violence, famine`. The page shows one line for each kind
 before the account. The preview card is that of the museum and not a picture of the record: the same road as for a
-picture with a flag. The picture itself stays on the page.
+picture with a flag. The picture itself stays on the page. The same holds for every record under a caution (`underCaution`
+in `tools/media/lib/published.ts`): a contested matter, and a place whose page carries a standing note.
 
 The ingest gives a record its kinds: an event has them from its type (`careOfEvent`), and a record of any class has them
 from a row `care` in `schema/record-fixes.json` (`withCare`; `wikidata.ts` for its classes, `places.ts` for places). The

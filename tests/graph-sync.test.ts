@@ -1,13 +1,15 @@
 // The sync against a stand-in for Neo4j's Query API: the difference, the guards, the batches, the retries, and
 // the rule that no connection value is ever printed. No test here uses a network.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { NOT_THIS_MUSEUM, Neo4jClient, Neo4jError, configFrom, museumInstance, museumStamp, namesInstance, networkCause, queryUrl, retryDelayMs, splitStatements } from '../tools/graph/neo4j.ts';
-import { project, type Projection } from '../tools/graph/project.ts';
+import { plannedNodes, project, recordsInCommit, type Projection } from '../tools/graph/project.ts';
 import {
-  SyncRefused, SyncSkipped, largeDelete, parseArgs, commitOf, plan, readStored, summary, sync, READ_PAGE, WRITE_META, type SyncOptions, type SyncResult,
+  SyncRefused, SyncSkipped, largeDelete, parseArgs, commitOf, plan, readStored, summary, sync, COUNT_RELS, MARK_LOADING, READ_PAGE, WRITE_META, type SyncOptions, type SyncResult,
 } from '../tools/graph/sync.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
@@ -103,7 +105,8 @@ test('only what is new, changed or removed is written', async () => {
 
 test('a run that stopped half way is finished by the next run', async () => {
   const { fake, client, options } = setup();
-  // The third write statement fails for good: some nodes are stored, no relationship, no Meta node.
+  // The third write statement fails for good: some nodes are stored, no relationship, and the Meta node says
+  // that a load has begun: it carries the stamp, and no revision, for there is no whole graph to name.
   let writes = 0;
   const failing = new Neo4jClient({ uri: `neo4j+s://${HOST}`, username: fake.username, password: fake.password, database: fake.database }, {
     fetch: (url, init) => {
@@ -113,11 +116,50 @@ test('a run that stopped half way is finished by the next run', async () => {
   });
   await assert.rejects(sync(failing, want(), options({ batch: 3 })), /Neo\.ClientError\.General\.Stop/);
   assert.ok(fake.nodes.size > 0 && fake.nodes.size < 22);
-  assert.equal(fake.meta.has('sync'), false);
+  assert.deepEqual(fake.meta.get('sync'), { id: 'sync', stamp: 'test-museum', loading: want().rev });
+  // A run that never does the first load does not finish one either.
+  assert.ok(await rejects(sync(client, want(), options({ firstLoad: false }))) instanceof SyncSkipped);
   const r = await sync(client, want(), options());
   assert.equal(r.plan.nodeNew, 22 - r.stored.nodes);
   assert.equal(fake.nodes.size, 22);
   assert.equal(fake.rels.length, 34);
+});
+
+test('the database says that it is being loaded from before the first changed row until the counts agree', async () => {
+  const { fake, client, options } = setup();
+  await sync(client, want(), options());
+  // The first load: the mark is the first write after the schema, and the revision comes after the last count.
+  const order = fake.calls.map((c) => c.statement);
+  const firstRow = order.findIndex((s) => s.startsWith('UNWIND'));
+  assert.equal(order.indexOf(MARK_LOADING), firstRow - 1);
+  assert.deepEqual(fake.calls[firstRow - 1].parameters, { stamp: 'test-museum', rev: want().rev });
+  assert.equal(order.at(-1), WRITE_META);
+  assert.ok(order.indexOf(COUNT_RELS) > firstRow);
+  assert.equal('loading' in fake.meta.get('sync')!, false);
+  // A run with nothing to change marks nothing: the graph answers all the time.
+  const mark = fake.calls.length;
+  await sync(client, want(), options());
+  assert.ok(!fake.calls.slice(mark).some((c) => c.statement === MARK_LOADING));
+
+  // A later sync stops after its rows and before its counts: the old revision stays, beside the mark.
+  const next = want(fixture().map((r) => (r.id === 'person/meret' ? { ...r, label: 'Meret the Younger' } : r)));
+  const failing = new Neo4jClient({ uri: `neo4j+s://${HOST}`, username: fake.username, password: fake.password, database: fake.database }, {
+    fetch: (url, init) => (JSON.parse(String(init.body)).statement === COUNT_RELS
+      ? Promise.resolve(new Response('{"errors":[{"code":"Neo.ClientError.General.Stop","message":"stop"}]}', { status: 400 })) : fake.fetch(url, init)),
+  });
+  await assert.rejects(sync(failing, next, options()), /General\.Stop/);
+  assert.deepEqual([fake.meta.get('sync')!.rev, fake.meta.get('sync')!.loading], [want().rev, next.rev]);
+  // Every row is there, so the next run has no difference to write. It finishes the load all the same.
+  const r = await sync(client, next, options());
+  assert.deepEqual([r.written.nodes, r.written.rels], [0, 0]);
+  assert.deepEqual([fake.meta.get('sync')!.rev, 'loading' in fake.meta.get('sync')!], [next.rev, false]);
+
+  // Counts that differ from the projection leave the mark: nobody reads a graph that is not whole.
+  const short = new Neo4jClient({ uri: `neo4j+s://${HOST}`, username: fake.username, password: fake.password, database: fake.database }, {
+    fetch: async (url, init) => { if (JSON.parse(String(init.body)).statement === COUNT_RELS) fake.rels.pop(); return fake.fetch(url, init); },
+  });
+  await assert.rejects(sync(short, want(), options()), /after the run the database holds 22 records and 33 relationships/);
+  assert.deepEqual([fake.meta.get('sync')!.rev, fake.meta.get('sync')!.loading], [next.rev, want().rev]);
 });
 
 test('rows travel in batches, and the stored hashes are read in pages', async () => {
@@ -198,6 +240,37 @@ test('the sync refuses a large delete unless it is allowed', async () => {
   assert.ok(!fake.nodes.has('object/loose-bead'));
 });
 
+test('the sync refuses a large delete of relationships too, those that leave with their node counted', async () => {
+  assert.equal(largeDelete(1000, 60_000, 'rels'), false);
+  assert.equal(largeDelete(1001, 60_000, 'rels'), true, 'more than 1,000, though under 2%');
+  assert.equal(largeDelete(501, 60_000, 'rels'), false, 'the count of the nodes is not the count of the relationships');
+  assert.equal(largeDelete(21, 1000, 'rels'), true, 'more than 2%');
+
+  // Every node stays, and the records lose their links to the place where they were found: no guard on nodes sees that.
+  const { fake, client, options } = setup();
+  await sync(client, want(), options());
+  const bare = fixture().map((r) => (r.id === 'object/stela-of-sened' ? { ...r, rel: r.rel!.slice(0, 1) } : r));
+  const lost = 34 - want(bare).rels.length;
+  assert.ok(lost > 0 && want(bare).nodes.length === 22);
+  const writes = fake.writes;
+  const e = await rejects(sync(client, want(bare), options()));
+  assert.ok(e instanceof SyncRefused);
+  assert.match(e.message, new RegExp(`removes ${lost} of 34 stored relationships: more than 2% or more than 1000\\.`));
+  assert.match(e.message, /--allow-large-delete/);
+  assert.equal(e.result?.plan.nodeRemove, 0);
+  assert.equal(fake.writes, writes, 'nothing is written, not even the mark of a load');
+  await assert.rejects(sync(client, want(bare), options({ dryRun: true })), SyncRefused);
+  await sync(client, want(bare), options({ allowLargeDelete: true }));
+  assert.equal(fake.rels.length, 34 - lost);
+
+  // A node takes its links with it. Both numbers are in one refusal, so nobody lifts the guard for the smaller one alone.
+  const two = setup();
+  await sync(two.client, want(), two.options());
+  const less = want(fixture().filter((r) => r.id !== 'person/sened'));
+  const both = await rejects(sync(two.client, less, two.options()));
+  assert.match(both.message, new RegExp(`removes 1 of 22 stored nodes: .*; removes ${34 - less.rels.length} of 34 stored relationships`));
+});
+
 test('the sync refuses a projection that is too small, before it reads anything', async () => {
   const { fake, client, options } = setup();
   const e = await rejects(sync(client, want(), options({ minNodes: 23 })));
@@ -205,6 +278,52 @@ test('the sync refuses a projection that is too small, before it reads anything'
   assert.match(e.message, /22 nodes, fewer than --min-nodes 23/);
   assert.equal(fake.calls.length, 0);
   await sync(client, want(), options({ minNodes: 22 }));
+});
+
+test('a first load writes every record that the plan counts, or nothing; a later run has the guard on what it removes', async () => {
+  const half = (): Projection => { const p = want(); return { ...p, nodes: p.nodes.slice(0, 11), rels: [] }; };
+  const { fake, client, options } = setup();
+  assert.equal(plannedNodes(want().report), 22);
+  // The least number of nodes lets half of the graph through; the count of the plan does not.
+  const e = await rejects(sync(client, half(), options()));
+  assert.ok(e instanceof SyncRefused);
+  assert.match(e.message, /first load.*11 nodes and 0 relationships.*22 and 34/);
+  assert.equal(fake.nodes.size, 0);
+  assert.ok(!fake.calls.some((c) => /UNWIND|MERGE|CREATE/.test(c.statement)), 'nothing was written');
+  assert.ok(await rejects(sync(client, { ...want(), nodes: want().nodes.slice(1) }, options())) instanceof SyncRefused);
+  // A lost relationship counts as much, and the dry run says the same before anybody starts the load.
+  assert.ok(await rejects(sync(client, { ...want(), rels: want().rels.slice(1) }, options())) instanceof SyncRefused);
+  assert.ok(await rejects(sync(null, half(), options({ dryRun: true }))) instanceof SyncRefused);
+  // A checkout that lost records: the plan counts what it can read, so the commit is asked how many it holds.
+  const lost = await rejects(sync(client, want(), options({ records: { read: 22, committed: 40 } })));
+  assert.match(lost.message, /first load.*22 records.*40/);
+  assert.equal(fake.nodes.size, 0);
+  // A limit leaves records out and says so: the plan counts without them.
+  const cut = want(fixture(), { maxNodes: 10 });
+  assert.equal(plannedNodes(cut.report), 10);
+  // A load that broke off is still a first load. Afterwards the guard on what a run removes holds, as before.
+  fake.meta.set('sync', { id: 'sync', stamp: 'test-museum', loading: 'x' });
+  assert.ok(await rejects(sync(client, half(), options())) instanceof SyncRefused);
+  await sync(client, want(), options({ records: { read: 40, committed: 40 } }));
+  assert.equal(fake.nodes.size, 22);
+  assert.match((await rejects(sync(client, half(), options()))).message, /^the plan removes 11 of 22 stored nodes/);
+});
+
+test('the records of a commit are counted in git, and a checkout that lost a file has fewer', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'museum-commit-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const git = (...args: string[]) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.test', '-c', 'commit.gpgsign=false', ...args], { cwd: dir });
+  for (const [file, text] of [['data/place/a.jsonl', '{"id":"place/a"}\n{"id":"place/b"}\n'], ['data/person/a.jsonl', '{"id":"person/a"}'], ['data/_imports/x.jsonl', '{"id":"no/record"}\n']] as const) {
+    mkdirSync(join(dir, file, '..'), { recursive: true });
+    writeFileSync(join(dir, file), text);
+  }
+  git('init', '-q'); git('add', '-A'); git('commit', '-q', '-m', 'x');
+  rmSync(join(dir, 'data/place/a.jsonl'));
+  assert.equal(recordsInCommit(dir), 3);
+  assert.throws(() => recordsInCommit(join(dir, 'none')));
+  // The museum itself: what the command reads is what the commit holds, unless the records are being changed right now.
+  assert.ok(recordsInCommit() > 1000);
+  assert.match(readFileSync(join(ROOT, 'tools', 'graph', 'sync.ts'), 'utf8'), /\n    records: \{ read: recordsOnDisk\(\), committed: recordsInCommit\(\) \},\n/);
 });
 
 test('the sync refuses a database that it does not own', async () => {
@@ -260,7 +379,8 @@ test('a relationship that the store holds without a hash is removed', async () =
   const { fake, client, options } = setup();
   await sync(client, want(), options());
   fake.rels.push({ a: 'person/meret', type: 'CHILD_OF', b: 'person/hor-aha', props: {} });
-  const r = await sync(client, want(), options());
+  // One of 35 is more than 2%: in so small a graph the guard on large deletes has to be lifted.
+  const r = await sync(client, want(), options({ allowLargeDelete: true }));
   assert.equal(r.plan.relRemove, 1);
   assert.equal(fake.rels.length, 34);
 });

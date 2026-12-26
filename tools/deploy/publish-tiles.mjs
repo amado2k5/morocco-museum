@@ -7,30 +7,32 @@
 // --require-complete, which writes nothing. The tests use an S3 held in memory.
 //
 //   node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list derived/tiles/tiles.json]
-//        [--plan-only] [--require-complete] [--commit <sha>] [--time <ISO time>]
+//        [--plan-only] [--require-complete] [--max-writes 20000] [--commit <sha>] [--time <ISO time>]
 //   Environment variables: CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
 //
 // What it does, in order: reads the list and, from the bucket, morocco/_meta/tiles-manifest.json (one read); finds the
-// archives that are not there; prints the plan; downloads each of them, checks its size and its SHA-256, and uploads
+// archives that are not there; prints the plan; looks whether the bucket holds one of them that its manifest does not name
+// (other bytes stop the run); downloads each of them, checks its size and its SHA-256, and uploads
 // it to morocco/tiles/<name>; saves the manifest of the tiles last. It never deletes.
 //
 // A name never means other bytes. A browser keeps the parts of an archive for a year, and an archive is read by
 // position: old and new parts of two archives with one name would mix on the visitor's map. So the tool refuses a
 // changed archive under a name that the bucket has already. The new archive gets a new name, in the list and in
 // site/templates/atlas.ts.
+import { createHash } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { META_PREFIX, TILES_PREFIX, contentType } from '../../workers/site/src/route.js';
-import { isMain, parseArgs } from './lib/args.mjs';
+import { isMain, parseArgs, wholeNumber } from './lib/args.mjs';
 import { environment } from './lib/environments.mjs';
 import { assertKey } from './lib/guard.mjs';
 import { createS3, r2Endpoint } from './lib/s3.mjs';
 import { classAOf, createStore } from './lib/store.mjs';
 import { byCodeUnit } from './manifest.mjs';
 import { hashOf, releaseDownloader } from './publish-media.mjs';
-import { CLASS_A_DOLLARS_PER_MILLION } from './publish.mjs';
+import { CLASS_A_DOLLARS_PER_MILLION, DEFAULT_MAX_WRITES } from './publish.mjs';
 
 export const TILES_MANIFEST_KEY = `${META_PREFIX}tiles-manifest.json`;
 /** Where the list is, unless --list says otherwise. */
@@ -99,9 +101,14 @@ export function formatTilePlan(plan, { environmentName, bucket } = {}) {
   return lines;
 }
 
-/** One sentence for each archive that has other bytes under a name that the bucket has already. */
-export function tileRefusals(plan) {
-  return plan.changed.map((a) => `${a.name} is in the bucket with other bytes: browsers keep the old parts for a year, so give the new archive a new name in ${TILES_LIST} and in site/templates/atlas.ts`);
+/** The guards, one sentence each: other bytes under a name that the bucket has already, and more writes than the limit. */
+export function tileRefusals({ changed, classA = 0 }, { maxWrites = DEFAULT_MAX_WRITES } = {}) {
+  const out = changedArchives(changed);
+  if (classA > maxWrites) out.push(`this upload needs ${classA} Class A operations, more than max_writes (${maxWrites}): if that number is expected, start again with max_writes of at least ${classA}`);
+  return out;
+}
+function changedArchives(changed) {
+  return changed.map((a) => `${a.name} is in the bucket with other bytes: browsers keep the old parts for a year, so give the new archive a new name in ${TILES_LIST} and in site/templates/atlas.ts`);
 }
 
 /**
@@ -109,7 +116,7 @@ export function tileRefusals(plan) {
  * refused }. With `requireComplete`, nothing is written and the run fails when an archive is not in the bucket.
  */
 export async function publishTiles({
-  store, archives, download, environmentName = 'uat', planOnly = false, requireComplete = false, commit = null,
+  store, archives, download, environmentName = 'uat', planOnly = false, requireComplete = false, maxWrites = DEFAULT_MAX_WRITES, commit = null,
   time = new Date().toISOString(), workDir = null, log = console.log,
 }) {
   const live = await store.readJson(TILES_MANIFEST_KEY);
@@ -118,10 +125,12 @@ export async function publishTiles({
   }
   const plan = makeTilePlan({ archives, live });
   for (const line of formatTilePlan(plan, { environmentName, bucket: store.bucket })) log(line);
-  const refused = tileRefusals(plan);
+  const refused = tileRefusals(plan, { maxWrites });
 
   if (requireComplete) {
-    if (plan.missing.length || refused.length) throw new Error(`the land under the atlas is not complete in the bucket (${[...plan.missing.map((a) => `${a.name} is missing`), ...refused].join('; ')}). The atlas would show places on an empty ground: run the Media workflow for ${environmentName} first, then start this again`);
+    // It writes nothing, so the limit of the writes does not concern it.
+    const changed = changedArchives(plan.changed);
+    if (plan.missing.length || changed.length) throw new Error(`the land under the atlas is not complete in the bucket (${[...plan.missing.map((a) => `${a.name} is missing`), ...changed].join('; ')}). The atlas would show places on an empty ground: run the Media workflow for ${environmentName} first, then start this again`);
     log('Every archive of the land is in the bucket.');
     return { published: false, plan, refused: [] };
   }
@@ -138,10 +147,24 @@ export async function publishTiles({
 
   const files = { ...(live?.files ?? {}) };
   let uploaded = 0;
+  // The manifest does not name these archives. The bucket may hold them all the same: look before anything is sent.
+  const there = [];
+  const other = [];
+  for (const archive of plan.missing) {
+    const bytes = await store.readBytes(tileKey(archive.name));
+    if (bytes === null) continue;
+    (createHash('sha256').update(bytes).digest('hex') === archive.sha256 ? there : other).push(archive);
+  }
+  if (other.length) throw new Error(`refused: ${tileRefusals({ changed: other }).join('; ')}`);
+  for (const archive of there) {
+    files[archive.name] = { h: archive.sha256, n: archive.bytes };
+    log(`  ${archive.name} is in the bucket with the right bytes and was not in its manifest: it is taken into it and not sent again`);
+  }
+  const toSend = plan.missing.filter((archive) => !there.includes(archive));
   const save = () => store.writeJson(TILES_MANIFEST_KEY, { v: 1, commit, time, files: Object.fromEntries(Object.keys(files).sort(byCodeUnit).map((name) => [name, files[name]])) });
   const folder = workDir ?? await mkdtemp(join(tmpdir(), 'museum-tiles-'));
   try {
-    for (const archive of plan.missing) {
+    for (const archive of toSend) {
       const file = join(folder, archive.name);
       try {
         await download(archive, file);
@@ -158,8 +181,8 @@ export async function publishTiles({
     await save();
   } catch (error) {
     // An archive that arrived is recorded, so the next run sends only the rest.
-    if (uploaded > 0 && uploaded < plan.missing.length) await save().catch((e) => log(`the manifest of the tiles could not be saved (${e.message})`));
-    throw new Error(`${error.message}. ${uploaded} of ${plan.missing.length} archives were uploaded. Start the workflow again: it sends only what is still missing.`, { cause: error });
+    if (uploaded + there.length > 0 && uploaded < toSend.length) await save().catch((e) => log(`the manifest of the tiles could not be saved (${e.message})`));
+    throw new Error(`${error.message}. ${uploaded} of ${toSend.length} archives were uploaded. Start the workflow again: it sends only what is still missing.`, { cause: error });
   } finally {
     if (!workDir) await rm(folder, { recursive: true, force: true });
   }
@@ -167,11 +190,11 @@ export async function publishTiles({
   return { published: true, plan, refused: [] };
 }
 
-const USAGE = `usage: node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list ${TILES_LIST}] [--plan-only] [--require-complete] [--commit <sha>] [--time <ISO time>]`;
+const USAGE = `usage: node tools/deploy/publish-tiles.mjs --environment <production|uat> [--list ${TILES_LIST}] [--plan-only] [--require-complete] [--max-writes ${DEFAULT_MAX_WRITES}] [--commit <sha>] [--time <ISO time>]`;
 
 /** The command line. `makeStore`, `download` and `env` are replaced in tests. */
 export async function main(argv, { env = process.env, log = console.log, makeStore = null, download = null } = {}) {
-  const options = parseArgs(argv, { values: ['environment', 'list', 'commit', 'time'], flags: ['plan-only', 'require-complete'] });
+  const options = parseArgs(argv, { values: ['environment', 'list', 'max-writes', 'commit', 'time'], flags: ['plan-only', 'require-complete'] });
   if (!options.environment) throw Object.assign(new Error('--environment is needed'), { usage: true });
   const target = environment(options.environment);
   const archives = await loadTileList(options.list ?? TILES_LIST);
@@ -185,6 +208,7 @@ export async function main(argv, { env = process.env, log = console.log, makeSto
   const result = await publishTiles({
     store, archives, download: download ?? releaseDownloader({ log }), environmentName: target.name,
     planOnly: Boolean(options['plan-only']), requireComplete: Boolean(options['require-complete']),
+    maxWrites: wholeNumber(options['max-writes'], 'max-writes', { fallback: DEFAULT_MAX_WRITES }),
     commit: options.commit ?? null, time: options.time ?? new Date().toISOString(), log,
   });
   if (env.GITHUB_STEP_SUMMARY) {
