@@ -375,7 +375,7 @@ hold and saves `morocco/_meta/tiles-manifest.json` last. It never deletes. An ar
 and the bucket holds is read first: the right bytes are taken into the manifest, other bytes stop the run before the first
 write. It refuses a changed archive under a name
 that the bucket has already: an archive is read by position, so old and new parts under 1 name would mix on a
-visitor's map. It has `--plan-only` and `--require-complete` like the media tool.
+visitor's map. It has `--plan-only`, `--require-complete` and `--max-writes` like the media tool.
 
 ### 6e. The smoke test
 
@@ -451,7 +451,7 @@ A failure of IndexNow is a warning and never fails the deploy: the pages are liv
 | Media and tiles complete | `--require-complete` in both deploy workflows; never skipped | pages without their pictures or their map |
 | Bucket and key | `lib/guard.mjs`, in every store call | any key outside `morocco/`, any other bucket |
 | `min_pages` | `refusals()`; `MIN_PAGES` in the 3 deploy workflows | an empty build, and a build that lost many of its pages |
-| `max_writes` | `refusals()`, `mediaRefusals()` | a publish that costs more than expected |
+| `max_writes` | `refusals()`, `mediaRefusals()`, `tileRefusals()` | a publish that costs more than expected |
 | 2% deletes | `refusals()` | a build that lost files |
 | Marks before writes | `publish()` | a killed run that leaves unknown state |
 | Manifest last | `publish()` | a half deploy that looks complete |
