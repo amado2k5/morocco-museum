@@ -486,3 +486,30 @@ A person can rule twice. The line of a state is the list of its rules in their o
 is the person of the rule before his first rule, and the step on is the person of the rule after his last rule.
 For a ruler with one rule the two steps lead back to each other; for a ruler with two they need not. A test holds
 that no step contradicts a `successor_of` of the source.
+
+**D63 · A host that says no in its robots.txt is closed for everything, and a host that names an agent of Claude has said no to this harvest.**
+On 26 December 2026 the founder read two robots.txt files again and wrote to the builder. numismatics.org (the
+American Numismatic Society) says `User-agent: ClaudeBot` and `Disallow: /` for the whole site. ids.si.edu (the
+host of the Smithsonian's pictures) allows the search engines that it names and ends with `User-agent: *` and
+`Disallow: /`. The builder read both files again on the same day and found the same. The groundwork had gathered
+from both hosts under the harvest's own name. An AI agent runs this harvest, so a site that names ClaudeBot has
+said no to it under any name. What follows from that:
+
+1. The five coins of the Society, their ten photographs, the record of the holder, the source `source/ans-mantis`
+   and the tool that read them were taken out of Set 3 before it merged. The museum has no object and no picture
+   until Set 7 takes them from holders whose hosts allow it.
+2. Both hosts are rows of `schema/closed-sites.json`. One module reads the list (`tools/ingest/lib/closed.ts`).
+3. The reader of the harvest manifest leaves out every file whose line names a closed host (`manifestFor`,
+   `closedPaths`). The list of pictures for the media tools does the same, and it no longer lists the folders of
+   the Society, of the Smithsonian and of the Wellcome Collection (a row of the list since the sister museum).
+4. The check `closed` reads every record, every source and holder, every list of the schema and every line of
+   the picture index, and fails on the name of a closed host, as an address or as a bare name. The sister
+   museum's exception for a data file with an open licence is gone: the site said no to the program that would
+   fetch the file. Records copied from islam.museum stay outside the check, as before.
+5. The open data of the Smithsonian on its Open Access bucket (another host) may be used, without pictures.
+6. The harvest helper of this repository (`scripts/common.py`) refuses a request to a closed host before it
+   sends anything, and the harvest script of the Society is gone from the repository.
+7. The licences page and the method page name the Society, if at all, by a link only.
+
+The manifest of the groundwork folder is not changed by this museum: the groundwork session marks those lines as
+withdrawn there. The files stay on the drive and are not read.

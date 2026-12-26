@@ -97,15 +97,18 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   (`set-03-thin-slice`): 204 places of one land, one state, 22 rulers, 13 monuments, the small map of a record.
 - **26 Dec 08:39** Set 2 merged (pull request 6, after a fresh review and its repairs; decisions D43 to D46).
 - **26 Dec 09:21** Set 3, the thin slice, on the branch `set-03-thin-slice` with `main` merged in: 204 places, the
-  Marinid sultanate, 22 rulers, 13 monuments, 5 coins with 10 pictures, 831 books and journals of the library, and
+  Marinid sultanate, 22 rulers, 13 monuments, 831 books and journals of the library, and
   the museum's first account (20 citations, 16 verified against the pages of two books, 4 to Wikidata). Decisions
-  D47 to D54. The proof of the whole path is `tools/dev/prove-path.mjs`.
+  D47 to D54. The proof of the whole path is `tools/dev/prove-path.mjs`. The slice first held 5 coins of the
+  American Numismatic Society with 10 pictures; they were taken out before the merge, because the robots.txt of the
+  host names ClaudeBot (decision D63).
 - **26 Dec 11:40** Set 4 on the branch `set-04-places` (on top of Set 3): the census of 2024 is the spine of the
   places. 1,732 place records: 12 regions, 62 provinces, 13 prefectures, 1,503 communes (94 cities, 147 towns,
   1,261 rural communes and one urban commune whose count the census did not collect itself), 41 arrondissements
   and 101 other places. Target T2 has its check
-  (`places-complete`); 36 checks and 1,414 tests pass in the working copy on the internal disk (D55). Decisions
-  D55 to D59. The work is now done in `…/scratchpad/fast/wt-set-04`, a worktree of the clone in the build image.
+  (`places-complete`). With the last state of Set 3 merged in (no coins, decision D63), all 36 checks pass, and of
+  1,422 tests 1,403 pass, 19 wait and none fails, in the working copy on the internal disk (D55). Decisions
+  D55 to D60. The work is now done in `…/scratchpad/fast/wt-set-04`, a worktree of the clone in the build image.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -121,14 +124,16 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 | The plates gallery of one book | not planned | A gallery of early pictures only if a set of open plates of Morocco is on the drive |
 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
-is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review): 1,396
-tests, 1,384 pass, 12 wait, 0 fail. They wait for:
+is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
+after the coins were taken out): 1,388 tests, 1,369 pass, 19 wait, 0 fail. On the branch of Set 4, with that state
+merged in: 1,422 tests, 1,403 pass, 19 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
 | `derived/tiles/tiles.json` (the land under the atlas) | `tests/deploy/publish-tiles.test.js` (1), `tests/workers/site-workerd.test.js` (1) | 8 |
-| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 289 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
-| Records of the class work; pictures from Wikimedia Commons | 3 tests of sizes, captions and word lists | 5, 7 |
+| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 1,815 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
+| `derived/media/` (the index of the media packs) | `tests/deploy/smoke-parts.test.js` (1), `tests/media-pack-reader.test.js` (1) | 7 |
+| Records of the classes object, media, holder and work; pictures from Wikimedia Commons | 8 tests of titles, captions, sizes, word lists and the way an object is cited | 5, 7 |
 | The search guides, the list of names, the stories | 4 tests (`guides`, `arabic`, `story`, the page state) | 11, 12 |
 | The harvest of labels on this machine (`schema/rulers.json`) | 1 test | 5 |
 | A local Neo4j (`GRAPH_TEST_NEO4J_URI`) | 1 test; it never runs in CI | not planned |
@@ -179,8 +184,13 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - The small map of a record has no rivers. Set 8 adds them from OpenStreetMap, with the credit. The notice of
     the Copernicus elevation data on the licences page is compared word for word with the licence before launch.
     A place outside the frame of the maps (Cordoba, Timbuktu) needs a flag `off-map` when it arrives (Set 4).
-  - 1,647 coins of the American Numismatic Society are left out because their state has no record; Set 5 brings
-    the states and Set 7 the coins. Asila, the mint of one coin, has no place record (Set 4).
+  - The museum has no object and no picture after decision D63. Set 7 takes the coins of the dynasties from
+    holders whose hosts allow the harvest: the Met and Cleveland (open access files on the drive), Wikimedia
+    Commons, and Berlin's coin cabinet (ikmk.smb.museum) once its robots.txt and that of its picture host are
+    read. Before Set 7 reads a folder of the harvest, the robots.txt of the host of its pages and of the host of
+    its files is read for all robots, for the harvest's own name and for the agents of Claude; the result is a
+    row of `schema/closed-sites.json` or a line in the journal. The harvest still holds files of closed hosts
+    (the Society, the Smithsonian's pictures, the Wellcome Collection); the reader of the manifest leaves them out.
   - The library: 281 volumes of Arabic Collections Online are `stated-pd` (D54); a later set may confirm single
     books by the year of death of the author. One handbook of the United States Army (1985) is `pd` by the harvest
     list and may be `us-gov`; five records have no sentence and five labels read badly (Set 6 reads them in
@@ -208,9 +218,9 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     a book, `schema/record-fixes.json` gets the row.
   - Set 5: the line of a state says "a seat of the state was Fez", because the source gives no years for the seat.
     When the states are gathered, a seat gets its years from a source, and the line says them.
-  - Set 7: two coins share one label ("Gold dinar attributed to the Marinids, mint of Fez"); a label carries the
-    holder's spelling ("Ya`qub", "Tilimsan"). The labels of objects get the years or the ruler, and the museum's
-    spelling of a mint that has a place record (Tlemcen).
+  - Set 7: when coins come back, two coins of one type must not share one label, and a label does not carry the
+    holder's spelling of a name that the museum has a record for (the reviewer saw "Ya`qub" and "Tilimsan" on
+    the coins that were taken out with decision D63).
   - Set 7 and Set 14: the test for captions in another language is a word list for seven languages. A caption in
     another language is found only by the eye of the picture review.
   - `monument/dar-al-magana` reads "House in Fez": the type of the source is right and says little; the writing
@@ -250,3 +260,5 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
 | Whether "Neo4j sync" gets its Monday timer after the founder's first load (D37) | Set 15, after the first sync | to ask with the runbook |
 | One academic book of the year 2000 about the Marinid state (Internet Archive item `berbersislamicst0000scha`, read-only) has a title that the content-safety list reads as the name of a listed group. The library ingest leaves it out, and no page names it. islam.museum's list has a part for phrases that look alike, with four such book titles. Whether this title is added there is the founder's decision | the library (Set 6) | to ask with the runbook; the museum is complete without the book |
 | Whether the secrets move into a GitHub environment with the founder as required reviewer, so that the rule "only the owner starts a deploy, a media upload or a sync" also holds outside the workflow files | Set 15 | to recommend in the runbook |
+| Whether the letter of robots.txt binds a published API. The robots.txt of Wikidata closes `/w/` to all robots, and the Action API that every sister museum used lives there; the Overpass API of OpenStreetMap is closed the same way. The builder reads a published API with a policy for programs as an invitation, and treats a closed file path (Geofabrik, the GeoNames dumps, the `/raw/` addresses of github.com) as closed (`05-ingest.md`, the table of hosts; decision D63) | the stored Wikidata, on which every set rests | asked on 26 December with the report of decision D63; the work goes on with the builder's reading, and a work order of phase B fetches the same entities again through `Special:EntityData` if the founder says so |
+
