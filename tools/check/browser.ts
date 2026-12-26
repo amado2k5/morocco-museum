@@ -100,7 +100,10 @@ function samplePages(): string[] {
     '/search/?q=almohads', '/search/?q=zzzz+qqqq', '/search/?q=rif&in=place',
     // The Connections explorer: the first view, and a question. The server of this check has no graph service, so
     // the second page is measured as a visitor sees it when the service is away.
-    '/connections/', '/connections/?id=period/almohads'];
+    '/connections/', '/connections/?id=period/almohads',
+    // The atlas: the first view, and a land from near. The archives of the land are not in dist/, so here the points
+    // stand on the plain ground and the page says so. The states of the points are looked at in lookAtAtlas.
+    ATLAS, `${ATLAS}?land=fez-meknes-sais`];
   const urls = sitemapUrls();
   const first = (re: RegExp) => { const u = urls.find((x) => re.test(x)); if (u && !pages.includes(u)) pages.push(u); };
   for (const cls of ['person', 'place', 'monument', 'object', 'event', 'state', 'work', 'source', 'topic', 'group', 'holder', 'route', 'story']) {
@@ -149,6 +152,8 @@ const PAGES_TO_KEEP: string[] = [
  */
 const SENDS_ON: Record<string, RegExp> = { '/time/today/': /^\/day\/\d\d-\d\d\/$/, '/surprise/': /^\/[a-z]+\/[^/]+\/$/ };
 
+const ATLAS = '/land/atlas/';
+
 type Finding = { page: string; where: string; message: string };
 const findings: Finding[] = [];
 
@@ -186,7 +191,7 @@ async function look(page: Page, url: string, js: boolean): Promise<void> {
   }
   // A page that a script fills is measured when the script has finished. A script that does not finish is a finding.
   if (js) {
-    const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/connections/') ? '#cx[data-ready]' : '';
+    const filled = url.startsWith('/search/?') ? '#results li, #results .find-note' : url.startsWith('/connections/') ? '#cx[data-ready]' : url.startsWith(ATLAS) ? '#atlas[data-ready]' : '';
     if (filled) await page.waitForSelector(filled, { state: 'attached', timeout: 60_000 }).catch(() => add('script', `the script of the page did not finish in 60 s (no ${filled})`));
   }
   // A show fits its text 200 ms after a change of size (site/scripts/show.js); a measure before that sees the old text.
@@ -270,6 +275,53 @@ async function lookAtShow(page: Page, url: string): Promise<void> {
     })`) as string[];
     for (const message of bad) findings.push({ page: url, where: `${w}×${hgt}, the show`, message });
   }
+}
+
+/**
+ * The three states of the points of the atlas, on a phone: they come (and a phone does not load every land at once); a
+ * land without a point says so; the files do not come, and then the map says so and the page stays usable. Without
+ * scripts, or when the script stops, the lists of the lands and the regions stand on the page.
+ */
+async function lookAtAtlas(page: Page): Promise<void> {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const add = (where: string, message: string) => { findings.push({ page: ATLAS, where: `390×844, ${where}`, message }); };
+  const files: string[] = [];
+  page.on('request', (r) => { const f = /\/atlas\/([a-z0-9-]+)\.json$/.exec(new URL(r.url()).pathname)?.[1]; if (f) files.push(f); });
+  const open = async (url: string) => {
+    files.length = 0;
+    await page.goto('about:blank');
+    await page.goto(base + url, { waitUntil: 'load' });
+    await page.waitForSelector('#atlas[data-ready]', { timeout: 30_000 });
+  };
+  const note = async () => (await page.textContent('#atlas-note'))?.trim() ?? '';
+  const listed = () => page.locator('#atlas-list li').count();
+  await open(ATLAS);
+  if (files.sort().join() !== 'index,top') add('the first view', `it asks for ${files.join(', ')}, not only for the index and the best-known places`);
+  if (!await listed() || await note()) add('the first view', `${await listed()} places are listed and the map says "${await note()}"`);
+  await open(`${ATLAS}?at=10/34.0433/-5.0033`);
+  if (!files.includes('fez-meknes-sais')) add('a view of Fez', 'it does not ask for the places of its land');
+  const lands = await page.locator('#atlas-land option').count() - 1;
+  if (files.length - 2 >= lands) add('a view of Fez', 'it asks for the places of every land at once');
+  // A land without a point: the build has none today, so the index is answered with one.
+  await page.route('**/atlas/index.json', async (route) => {
+    const index = await (await route.fetch()).json() as { files: { id: string; n: number; box: unknown }[] };
+    Object.assign(index.files.find((f) => f.id === 'rif')!, { n: 0, box: null });
+    await route.fulfill({ json: index });
+  });
+  await open(`${ATLAS}?land=rif`);
+  if (!/no point/.test(await note())) add('a land without a point', `the map says "${await note()}"`);
+  await page.unroute('**/atlas/index.json');
+  await page.route('**/atlas/fez-meknes-sais.json', (route) => route.abort());
+  await open(`${ATLAS}?land=fez-meknes-sais`);
+  if (!/could not load/.test(await note())) add('the file of a land does not come', `the map says "${await note()}"`);
+  await page.route('**/atlas/index.json', (route) => route.abort());
+  await open(ATLAS);
+  if (!/could not load/.test(await note())) add('no point comes', `the map says "${await note()}"`);
+  if (!await page.locator('#atlas-map.leaflet-container').isVisible()) add('no point comes', 'the map does not stand on the page');
+  // The script itself stops: the lists come back.
+  await page.route('**/assets/vendor/leaflet.js', (route) => route.abort());
+  await page.goto(base + ATLAS, { waitUntil: 'load' });
+  if (!await page.waitForSelector('.atlas-cards a', { state: 'visible', timeout: 10_000 }).then(() => true, () => false)) add('the script cannot run', 'the lists of the lands and the regions do not come back');
 }
 
 /** The museum with a remote control: from the home page into the chapters, to a door, along the chapters and back, with arrows and Enter only. */
@@ -407,6 +459,11 @@ try {
   if (!only || only.includes('/')) {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
     await lookWithRemote(await context.newPage()).catch((e) => { findings.push({ page: '/', where: 'remote control', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
+    await context.close();
+  }
+  if (!only || only.includes(ATLAS)) {
+    const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    await lookAtAtlas(await context.newPage()).catch((e) => { findings.push({ page: ATLAS, where: 'the states of the atlas', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
     await context.close();
   }
 } finally {
