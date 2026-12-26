@@ -582,7 +582,7 @@ export class ObjectRun {
       const lic = normaliseLicence(im.licence);
       if (!lic.copy) { stats.pictures.licenceNoCopy++; continue; }
       // Nobody has looked at it: no record, so nothing can make, pack or show it. The run names it.
-      if (!this.review.lineOf(mid)) { stats.pictures.notReviewed++; this.unseen.push(mid); continue; }
+      if (!this.review.lineOf(mid, im.sha256)) { stats.pictures.notReviewed++; this.unseen.push(mid); continue; }
       // CC BY and CC BY-SA have several versions, and each has its own text. The caption names the exact one, with
       // the address of that version. A picture whose source does not say which version is not copied.
       const versioned = lic.cls === 'cc-by' || lic.cls === 'cc-by-sa';
@@ -746,7 +746,7 @@ export class ObjectRun {
       const credit = im.credit ?? [holderName, tidy(o.creditLine ?? '').replace(/\s*\n\s*/g, '; ')].filter(Boolean).join(', ');
       const head = nameHead(o.name);
       // What a person saw in the picture says more than its title: the line of the review is the alternative text.
-      const alt = this.review.lineOf(mid)?.shows ?? im.alt ?? (head && !label.toLowerCase().includes(head.toLowerCase()) ? `${cap(head)}: ${label}` : label);
+      const alt = this.review.lineOf(mid, im.sha256)?.shows ?? im.alt ?? (head && !label.toLowerCase().includes(head.toLowerCase()) ? `${cap(head)}: ${label}` : label);
       const x = { ...(hidden ? { base: im.base } : {}), ...(exact?.url ? { licence_url: exact.url } : {}), ...(im.sha256 ? { sha256: im.sha256 } : {}) };
       this.shardOf.set(mid, o.shard ?? def.key);
       this.media.push({
