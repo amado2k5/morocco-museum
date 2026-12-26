@@ -200,6 +200,23 @@ function reviewedStatement(s: string, list: readonly Statement[]): Licence | nul
 }
 
 type ClassRow = { copy: boolean; attribution?: boolean; share_alike?: boolean };
+
+/** The last year of print whose books count as public domain by the year alone (the rule of the harvest lists: "printed before 1931"). */
+export const LAST_OPEN_YEAR = 1930;
+
+type When = { y?: number; p?: string; note?: string };
+/**
+ * The latest possible year of print that a source record states, or undefined when the record leaves it open (decision D66):
+ * no year, "or later", "about 1911" (a question mark of the catalogue), a precision other than a year, or a note of another kind.
+ */
+export function latestPrintYear(rec: { start?: When; end?: When }): number | undefined {
+  const w = rec.end ?? rec.start;
+  if (typeof w?.y !== 'number') return undefined;
+  const two = /^the catalogue gives (\d{4}) or (\d{4})$/.exec(w.note ?? '');
+  if (two && (w.p === 'circa' || w.p === 'year')) return Math.max(w.y, Number(two[1]), Number(two[2]));
+  return w.p === 'year' && (w.note === undefined || w.note === 'or earlier') ? w.y : undefined;
+}
+
 /** The class of a line of the harvest manifest, and how its sentence and its own class differ, for the report of the tool. */
 export type LineLicence = Licence & { differs?: string };
 
@@ -209,9 +226,12 @@ export type LineLicence = Licence & { differs?: string };
  * line carries. Where only the class of the line forbids copying, that class stands; where both forbid it, the class of the
  * line; where both allow it, the stricter (the same licence before the credit, the credit before nothing), and the sentence
  * where they ask for the same. A line without any sentence keeps its class. `classes` is the list of schema/licences.json.
+ * A sentence that is only the statement of a holder (`stated-pd`) is `pd` when `printed`, the latest possible year of print of the
+ * record, confirms it (decision D54). Without a year it stays closed.
  */
-export function lineLicence(line: { license?: string; license_class?: string }, classes: Record<string, ClassRow>): LineLicence {
-  const said = normaliseLicence(line.license);
+export function lineLicence(line: { license?: string; license_class?: string }, classes: Record<string, ClassRow>, printed?: number): LineLicence {
+  const read = normaliseLicence(line.license);
+  const said = read.cls === 'stated-pd' && printed !== undefined && printed <= LAST_OPEN_YEAR ? done('pd') : read;
   const cls = line.license_class;
   if (cls === undefined || !Object.hasOwn(classes, cls) || cls === 'unknown') return said;
   const own: Licence = { cls, copy: classes[cls]!.copy };
