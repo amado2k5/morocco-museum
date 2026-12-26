@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { esc, h, markScripts, num, raw, type Raw } from '../lib/html.ts';
 import { holdingsLine } from '../lib/holdings.ts';
+import { belowInAll, coverage, coverageTables } from '../lib/coverage.ts';
 import type { Out } from '../lib/out.ts';
 import { anchorHeadings, Notes, prose } from '../lib/prose.ts';
 import { editionDay, EDITION_FILE } from '../lib/edition.ts';
@@ -54,6 +55,8 @@ function fill(store: Store, text: string, file: string): string {
     if (name === 'holdings') return holdingsLine(store);
     if (name === 'n' && arg && store.schema.classes[arg]) return num(store.byClass.get(arg)?.length ?? 0);
     if (name === 'repo') return String(store.site.repository);
+    if (name === 'coverage') return coverageTables();
+    if (name === 'below') { const c = coverage(); return c ? num(belowInAll(c)) : '0'; }
     if (name === 'sources-table') return sourcesTable(store);
     if (name === 'data-table') return dataTable(store);
     if (name === 'changelog') return fill(store, changelog(), 'changelog.d');

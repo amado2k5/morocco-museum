@@ -3,9 +3,10 @@
 // shards and the work files.
 //
 // A tool links what it can decide from an identifier of its source (the mint of a coin by its GeoNames id, a state
-// by the address that the source gives to it) and passes the record ids. The reading of a findspot in words
-// (country, region, site, part of a site) is not in the library yet (docs/engineering/05-ingest.md, section 2):
-// until it is, the words of a findspot stay a fact and make no link.
+// by the address that the source gives to it) and passes the record ids. The words of a place (country, region, site)
+// stay a fact; they make an edge only where the tie of the object names a place of the museum (`objectTie` in
+// lib/ties.ts, decision D71).
+import { EVERYWHERE, outsideQuotations, wordHits } from '../../check/voice.ts';
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CHAPTERS, chapterForYear, chapterNear, periodChapters } from '../lib/chronology.ts';
@@ -22,6 +23,7 @@ import { DATA, ROOT, WORK } from '../lib/paths.ts';
 import { Registry } from '../lib/registry.ts';
 import { NameIndex, reignNames, resolveRuler, type Spellings } from '../lib/resolve.ts';
 import { isSlug, slugify } from '../lib/slug.ts';
+import { slugsOf } from '../lib/wd-slice.ts';
 import type { Fact, Name, Rec, Rel, Src } from '../lib/types.ts';
 import { FORMAT } from '../../media/lib/format.ts';
 import { loadFailed, loadProbe, MIN_SIDE, type Probe } from '../../media/lib/probe.ts';
@@ -40,6 +42,9 @@ export type ImageIn = {
   /** The caption and the alternative text, when the tool builds them from statements (the two sides of a coin). */
   label?: string;
   alt?: string;
+  /** The sha256 of the original file and the day of its harvest, from its line in the manifest. */
+  sha256?: string;
+  at?: string;
 };
 
 /** A statement of place in the words of a source: where a thing was found or made. */
@@ -98,8 +103,14 @@ export type ObjIn = {
   creditLine?: string;
   provenance?: string;
   maker?: string;
-  /** The findspot in the words of the source. It becomes a fact; it makes no link yet. */
+  /** The place in the words of the source. It becomes a fact; an edge comes only from `placed`. */
   spot?: SpotIn;
+  /** The line that ties the thing to the country of the museum (`objectTie` in lib/ties.ts). */
+  tie?: string;
+  /** Edges to places that the tie found, with the doubt of the source. */
+  placed?: { p: 'made_in' | 'found_at' | 'related_to' | 'depicts'; id: string; cert?: string }[];
+  /** The day of the harvest of the record, when the tool knows it; else that of the source. */
+  at?: string;
   /** The dates, when the tool has read them itself. Then the text and the numbers are not read. */
   span?: Span;
   /** Rulers whose time the source names, when the tool knows the records. `by` says how the tool decided. */
@@ -133,7 +144,7 @@ export type ObjIn = {
 };
 
 export type SourceDef = {
-  /** Short key: the shard name, the id prefix and the key of `ext`. */
+  /** Short key: the shard name, the prefix of the media ids and the key of `ext`. */
   key: string;
   /** The source record. */
   source: string;
@@ -143,8 +154,13 @@ export type SourceDef = {
   by: string;
   /** The name of the holder in a credit line. */
   creditName: string | ((o: ObjIn) => string);
-  /** The month of the harvest. */
+  /** The month or the day of the harvest. */
   at?: string;
+  /**
+   * How an object gets its id. `label`: from its label, then with its date or its place behind it, then a counter
+   * (docs/engineering/05-ingest.md); the number of the source stands in `ext` alone. Else `<key>-<slug of sid>`.
+   */
+  ids?: 'label';
   /** The spellings of ruler names in this source (`lib/resolve.ts`). */
   spellings?: Spellings;
 };
@@ -193,10 +209,13 @@ export function clip(s: string, max: number): string {
   return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,;:.(-]+$/, '')}…`;
 }
 
-/** A title as a label: one line, no full stop at the end, no wrapping quotes or square brackets. */
+/**
+ * A title as a label: one line, no full stop at the end, no wrapping quotes. Square brackets stay: they are the sign of
+ * the holder for a title that it supplied itself.
+ */
 export function tidyTitle(title: string | undefined): string {
   let t = plain(title);
-  t = t.replace(/\s+([,;.])/g, '$1').replace(/\.$/, '').replace(/^\[(.*)\]$/, '$1').replace(/^"(.*)"$/, '$1').trim();
+  t = t.replace(/\s+([,;.])/g, '$1').replace(/\.$/, '').replace(/^"(.*)"$/, '$1').trim();
   return clip(t, 180);
 }
 
@@ -229,7 +248,21 @@ export function labelFor(o: Pick<ObjIn, 'title' | 'name' | 'dateText'>, kindLabe
   return date && date.length <= 60 ? `${base}, ${date}` : base;
 }
 
-/** The parts of a findspot joined as a reader would say them: "From Morocco, Fez-Meknes, Volubilis, House of Orpheus". */
+/**
+ * The label as the museum prints it. A name of the holder with a word that the museum's own voice does not use
+ * (`never` in schema/voice.json) stands in curly quotation marks, so that every place that prints the label shows whose word
+ * it is. A date that the museum added stays outside: “Moorish bowl”, 14th century.
+ */
+export function voicedLabel(label: string, title?: string): string {
+  if (!wordHits(outsideQuotations(label), EVERYWHERE).length) return label;
+  const name = title && label.startsWith(title) ? title : label;
+  return `“${name.replace(/“/g, '‘').replace(/”/g, '’')}”${label.slice(name.length)}`;
+}
+
+/**
+ * The parts of a place joined as a reader would say them, after the words of the holder for what the place is: "Made in
+ * Morocco, Fez". Where the holder gives no such words, the place stands alone: the tool adds none.
+ */
 export function spotText(f: SpotIn): string {
   const parts: string[] = [];
   for (const p of [f.country, f.region, f.subregion, f.site, ...(f.sites ?? []), f.locale, f.locus, f.excavation]) {
@@ -239,8 +272,7 @@ export function spotText(f: SpotIn): string {
     if (t && !parts.some((x) => x.toLowerCase() === t.toLowerCase())) parts.push(t);
   }
   if (parts.length === 0) return '';
-  const type = tidy(f.type ?? '') || 'From';
-  return `${type} ${parts.join(', ')}`;
+  return [tidy(f.type ?? ''), parts.join(', ')].filter(Boolean).join(' ');
 }
 
 /** One plain sentence from the fields of the source. Nothing is added that the source does not say. */
@@ -260,7 +292,7 @@ export function descFor(o: ObjIn, kindLabel: string): string {
     when.push(t);
   }
   const where = o.spot ? spotText({ ...o.spot, locus: undefined, excavation: undefined }) : '';
-  const parts = [head, when.join(', '), where ? lowerFirst(where) : ''].filter(Boolean);
+  const parts = [head, when.join(', '), where && tidy(o.spot?.type ?? '') ? lowerFirst(where) : where].filter(Boolean);
   // With no object name and nothing else from the source there is nothing to say: no sentence is better than
   // the bare word of the kind.
   if (!nameHead(o.name) && parts.length === 1) return '';
@@ -334,7 +366,7 @@ function namesOfTwin(label: string, owner: Owner | undefined, before: Rec | unde
 type Stats = {
   read: number; written: number; skipped: Record<string, number>; kinds: Record<string, number>;
   flags: Record<string, number>; imp: Record<string, number>; labelsBuilt: number;
-  pictures: { objectsWithPicture: number; mediaRecords: number; notUsable: number; licenceNoCopy: number; flaggedNotShown: number; veiled: number };
+  pictures: { objectsWithPicture: number; mediaRecords: number; notUsable: number; licenceNoCopy: number; notReviewed: number; flaggedNotShown: number; veiled: number };
   /** What the picture review list changed: records left out, and flags given to or taken from a picture or an object. */
   review: { objectsDropped: number; picturesDropped: number; flagged: Record<string, number>; cleared: Record<string, number> };
   /**
@@ -344,8 +376,10 @@ type Stats = {
    * records stay and point to each other. `aliases`: former ids that the records carry.
    */
   wikidata: { given: number; sameNumber: number; duplicatesOfWikidataTool: number; besideMonument: number; heldByOtherRecord: number; aliases: number };
-  /** `stated`: the source names a findspot in words. No findspot is linked yet. */
-  findspot: { stated: number };
+  /** `stated`: the source names a place in words. `linked`: the tie gave an edge to a place of the museum. */
+  findspot: { stated: number; linked: number };
+  /** Objects whose words fit no kind of schema/kinds.json; they are of the kind "artefact". */
+  noKind: number;
   /** `stated`: the source names a mint. `linked`: the tool found its place record by an identifier. */
   mint: { stated: number; linked: number };
   /** Edges to the states under whose authority a thing was made. */
@@ -402,14 +436,17 @@ export class ObjectRun {
   private refusedDates = new Map<string, number>();
   private periodConflicts = new Map<string, number>();
   private unlinkedReigns = new Map<string, number>();
+  /** Pictures that no person has looked at. */
+  private unseen: string[] = [];
   private duplicates: { mine: string; wikidata: string; duplicate: string }[] = [];
   private flagSamples: Record<string, string[]> = {};
   readonly stats: Stats = {
     read: 0, written: 0, skipped: {}, kinds: {}, flags: {}, imp: {}, labelsBuilt: 0,
-    pictures: { objectsWithPicture: 0, mediaRecords: 0, notUsable: 0, licenceNoCopy: 0, flaggedNotShown: 0, veiled: 0 },
+    pictures: { objectsWithPicture: 0, mediaRecords: 0, notUsable: 0, licenceNoCopy: 0, notReviewed: 0, flaggedNotShown: 0, veiled: 0 },
     review: { objectsDropped: 0, picturesDropped: 0, flagged: {}, cleared: {} },
     wikidata: { given: 0, sameNumber: 0, duplicatesOfWikidataTool: 0, besideMonument: 0, heldByOtherRecord: 0, aliases: 0 },
-    findspot: { stated: 0 },
+    findspot: { stated: 0, linked: 0 },
+    noKind: 0,
     mint: { stated: 0, linked: 0 },
     state: { edges: 0 },
     reign: { stated: 0, linked: 0, edges: 0 },
@@ -470,14 +507,17 @@ export class ObjectRun {
     const part = `${def.key}-${slug}`;
     if (!slug || !isSlug(part)) return this.skip('no usable id');
     if (this.seen.has(part)) return this.skip('the id appears twice in the source');
+    const key = `${def.key}:${o.sid}`;
     const kind = objectKind(o.kindText ?? { name: o.name, title: o.title, classification: o.classification });
     const kindLabel = this.kindLabels[kind]?.[0] ?? 'object';
     const when = datesOf(o);
     // The label and the sentence speak for the museum, so they state no date that was refused.
     const told: ObjIn = { ...o, dateText: when.shown };
-    const label = labelFor(told, kindLabel, (when.span.end ?? when.span.start)?.y !== undefined && (when.span.end ?? when.span.start)!.y < 0);
-    if (!label || !/[A-Za-z]/.test(label)) return this.skip('no English label');
-    if (tidyTitle(o.title) !== label) stats.labelsBuilt++;
+    const bare = labelFor(told, kindLabel, (when.span.end ?? when.span.start)?.y !== undefined && (when.span.end ?? when.span.start)!.y < 0);
+    if (!bare || !/[A-Za-z]/.test(bare)) return this.skip('no English label');
+    // The address is made from the bare words; everything that is printed takes `label`.
+    const label = voicedLabel(bare, tidyTitle(o.title));
+    if (tidyTitle(o.title) !== bare) stats.labelsBuilt++;
 
     // A record of another tool (not the Wikidata tool) with the same Wikidata id is the same object: no second record.
     const given = o.wikidata && /^Q\d+$/.test(o.wikidata) ? o.wikidata : undefined;
@@ -486,7 +526,7 @@ export class ObjectRun {
     const holder = typeof def.holder === 'string' ? def.holder : def.holder(o);
     const numberKey = o.accession ? inventoryKey(holder, o.accession) : undefined;
     const sameNumber = numberKey ? this.wdByNumber.get(numberKey) ?? undefined : undefined;
-    const before = this.former.get(`object/${part}`);
+    const before = this.former.get(def.ids === 'label' ? this.registry.formerId(key) ?? '' : `object/${part}`);
     const q = given ?? sameNumber?.q ?? before?.ext?.wikidata;
     const owner = q ? this.wdOwner.get(q) : undefined;
     if (given) stats.wikidata.given++;
@@ -496,7 +536,9 @@ export class ObjectRun {
       return this.skip(`a record of ${owner.by || 'another tool'} has the same Wikidata id`);
     }
     this.seen.add(part);
-    const id = this.registry.mint('object', [part], [`${def.key}:${o.sid}`]);
+    const slugs = def.ids === 'label' ? slugsOf(bare, [when.shown, o.spot?.site, o.maker].filter((x): x is string => Boolean(x))) : [part];
+    if (!slugs.length) return this.skip('no usable id');
+    const id = this.registry.mint('object', slugs, [key]);
     // The picture review list leaves the record out: no object and no picture of it.
     if (this.review.dropped(id) !== undefined) {
       stats.review.objectsDropped++;
@@ -519,7 +561,7 @@ export class ObjectRun {
     aliases.delete(id);
     stats.wikidata.aliases += aliases.size;
 
-    const src: Src[] = [{ id: def.source, loc: o.sid, url: o.url, ...(def.at ? { at: def.at } : {}) }, ...(o.moreSrc ?? [])];
+    const src: Src[] = [{ id: def.source, loc: o.sid, url: o.url, ...(o.at ?? def.at ? { at: o.at ?? def.at } : {}) }, ...(o.moreSrc ?? [])];
     // The names under which the object stood before stay with it, with their source: a visitor who knows the
     // name of the encyclopedia does not know the title of the holder.
     // Their source stands after the further places of `moreSrc`.
@@ -530,13 +572,17 @@ export class ObjectRun {
     // The pictures that could be shown: usable, with a licence that allows copying, and not left out by the list.
     type Usable = { im: ImageIn; mid: string; p: Probe & { ow: number; oh: number }; cls: string; exact?: { name: string; url?: string } };
     const usable: Usable[] = [];
+    let heldBack: string | undefined;
     for (const im of o.images ?? []) {
       const mid = `media/${im.base.replace('/', '-')}`;
-      if (this.review.dropped(mid) !== undefined) { stats.review.picturesDropped++; continue; }
+      const hold = this.review.dropped(mid);
+      if (hold !== undefined) { stats.review.picturesDropped++; heldBack ??= hold; continue; }
       const p = this.probe.get(im.base);
       if (!p || p.err || !p.ow || !p.oh || Math.max(p.ow, p.oh) < MIN_SIDE || this.failed.has(im.base)) { stats.pictures.notUsable++; continue; }
       const lic = normaliseLicence(im.licence);
       if (!lic.copy) { stats.pictures.licenceNoCopy++; continue; }
+      // Nobody has looked at it: no record, so nothing can make, pack or show it. The run names it.
+      if (!this.review.lineOf(mid)) { stats.pictures.notReviewed++; this.unseen.push(mid); continue; }
       // CC BY and CC BY-SA have several versions, and each has its own text. The caption names the exact one, with
       // the address of that version. A picture whose source does not say which version is not copied.
       const versioned = lic.cls === 'cc-by' || lic.cls === 'cc-by-sa';
@@ -653,6 +699,11 @@ export class ObjectRun {
         rel.push(['minted_at', o.mint.id, { s: 0, ...(o.mint.by ? { by: o.mint.by } : {}), ...(o.mint.cert ? { cert: o.mint.cert } : {}) }]);
       }
     }
+    for (const e of o.placed ?? []) {
+      known(e.id, `its edge ${e.p}`);
+      if (e.p !== 'depicts') { hasSpot = true; stats.findspot.linked++; }
+      rel.push([e.p, e.id, { s: 0, ...(e.p === 'depicts' ? { by: 'title' } : {}), ...(e.cert ? { cert: e.cert } : {}) }]);
+    }
     const spotWords = o.spot ? spotText(o.spot) : '';
     if (spotWords) {
       hasSpot = true;
@@ -680,7 +731,7 @@ export class ObjectRun {
     fact('credit line', o.creditLine);
     fact('provenance', o.provenance, 2000);
     // The place in the words of the source, whole.
-    fact('place', spotWords, 600);
+    fact('place, as the holder gives it', spotWords, 600);
     for (const f of o.moreFacts ?? []) if (tidy(String(f.v))) facts.push({ ...f, s: 0 });
 
     rel.push(...exampleEdges({ kind, label, names, desc: descFor(told, kindLabel), facts, ...span }, (x) => this.registry.has(x)));
@@ -694,11 +745,12 @@ export class ObjectRun {
       // A credit line of two gifts comes in two lines; in a caption it is one line.
       const credit = im.credit ?? [holderName, tidy(o.creditLine ?? '').replace(/\s*\n\s*/g, '; ')].filter(Boolean).join(', ');
       const head = nameHead(o.name);
-      const alt = im.alt ?? (head && !label.toLowerCase().includes(head.toLowerCase()) ? `${cap(head)}: ${label}` : label);
-      const x = { ...(hidden ? { base: im.base } : {}), ...(exact?.url ? { licence_url: exact.url } : {}) };
+      // What a person saw in the picture says more than its title: the line of the review is the alternative text.
+      const alt = this.review.lineOf(mid)?.shows ?? im.alt ?? (head && !label.toLowerCase().includes(head.toLowerCase()) ? `${cap(head)}: ${label}` : label);
+      const x = { ...(hidden ? { base: im.base } : {}), ...(exact?.url ? { licence_url: exact.url } : {}), ...(im.sha256 ? { sha256: im.sha256 } : {}) };
       this.shardOf.set(mid, o.shard ?? def.key);
       this.media.push({
-        id: mid, kind: 'image', label: clip(im.label ?? label, 90), desc: clip(alt, 240),
+        id: mid, kind: 'image', label: voicedLabel(clip(im.label ?? bare, 88)), desc: clip(alt, 240),
         rel: [['depicts', id, { s: 0 }]],
         ...(exact ? { facts: [{ k: 'licence', v: exact.name, s: 0 }] } : {}),
         // A picture that must not be shown has no `file`: nothing can show it by mistake. Its base is kept so
@@ -708,7 +760,7 @@ export class ObjectRun {
         lic: cls, credit, page: o.url,
         // The record of a hidden picture gives the page of the holder and not the address of the picture file:
         // the museum does not hand out what it does not show.
-        src: [{ id: def.source, loc: o.sid, url: hidden ? o.url : im.url ?? o.url, ...(def.at ? { at: def.at } : {}) }],
+        src: [{ id: def.source, loc: o.sid, url: hidden ? o.url : im.url ?? o.url, ...(im.at ?? def.at ? { at: im.at ?? def.at } : {}) }],
         prov, ...(mflags.length ? { flags: mflags } : {}),
       });
       stats.pictures.mediaRecords++;
@@ -731,12 +783,15 @@ export class ObjectRun {
     const imp = this.chosen.of(id) ?? importanceByRule({ highlight: o.highlight, picture: img.length > 0, spot: hasSpot, minor: o.minor });
     stats.imp[imp] = (stats.imp[imp] ?? 0) + 1;
     stats.kinds[kind] = (stats.kinds[kind] ?? 0) + 1;
+    if (kind === 'artefact') stats.noKind++;
     // The words of the source are kept.
-    const x = { ...(o.x ?? {}), ...(o.spot && spotWords ? { findspot: { ...o.spot, text: spotWords } } : {}) };
+    // Who gave the title, and why the page has no picture, for the lines on the page.
+    const titled = !tidyTitle(o.title) ? 'named' : tidyTitle(o.title) === bare ? 'holder' : 'dated';
+    const x = { ...(o.x ?? {}), titled, ...(heldBack && !img.length ? { held_back: heldBack } : {}), ...(o.spot && spotWords ? { findspot: { ...o.spot, text: spotWords } } : {}) };
     const desc = descFor(told, kindLabel);
     this.shardOf.set(id, o.shard ?? def.key);
     this.objects.push({
-      id, kind, label, ...(names.length ? { names } : {}), ...(desc ? { desc } : {}),
+      id, kind, label, ...(names.length ? { names } : {}), ...(desc ? { desc } : {}), ...(o.tie ? { tie: o.tie } : {}),
       ...span, rel, facts,
       ext: { [def.key]: o.sid, ...(q && !twin ? { wikidata: q } : {}) },
       ...(img.length ? { img } : {}),
@@ -787,7 +842,8 @@ export class ObjectRun {
     console.log(`${def.key}: read ${stats.read}, written ${stats.written}, left out ${left}, pictures ${stats.pictures.mediaRecords} ` +
       `(not usable ${stats.pictures.notUsable}, licence does not allow a copy ${stats.pictures.licenceNoCopy}), ` +
       `mints linked ${stats.mint.linked} of ${stats.mint.stated}, edges to states ${stats.state.edges}, to rulers ${stats.reign.edges}, ` +
-      `flags ${JSON.stringify(stats.flags)}, review list ${JSON.stringify(stats.review)}`);
+      `of no kind ${stats.noKind}, edges to places ${stats.findspot.linked}, flags ${JSON.stringify(stats.flags)}, review list ${JSON.stringify(stats.review)}`);
+    if (this.unseen.length) console.log(`${def.key}: ${this.unseen.length} pictures have no line in schema/media-review/ and get no record: ${this.unseen.slice(0, 20).join(', ')}${this.unseen.length > 20 ? ' …' : ''}`);
     for (const [why, n] of Object.entries(stats.skipped).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))) {
       console.log(`  ${n.toLocaleString('en-US').padStart(7)}  left out: ${why}`);
     }

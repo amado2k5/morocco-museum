@@ -34,6 +34,18 @@ const BL = '\\u025b\\u0263\\u0190\\u0194';
 // never cuts an HTML entity.
 const BETWEEN = '\\s0-9.,:!?()\\[\\]\\-–—/«»';
 const run = (set: string) => new RegExp(`[${set}](?:[${set}${BETWEEN}]*[${set}])?`, 'gu');
+const OPENERS = /[(\[«]/g, CLOSERS = /[)\]»]/g;
+/**
+ * How much of the text after a run belongs to it: the closing brackets of the pairs that the run opened, with the digits
+ * and the stops before them. "(read on 17 November 2026)" in Arabic ends in digits, and its last bracket is no letter.
+ */
+function closing(run: string, after: string): number {
+  let open = (run.match(OPENERS)?.length ?? 0) - (run.match(CLOSERS)?.length ?? 0);
+  if (open <= 0) return 0;
+  const tail = /^[\s0-9.,:!?\-–—/)\]»]*/.exec(after)![0];
+  for (let i = 0; i < tail.length; i++) if (/[)\]»]/.test(tail[i]!) && --open === 0) return i + 1;
+  return 0;
+}
 const SCRIPTS: [RegExp, string, string][] = [
   [run(AR), '<bdi lang="ar" dir="rtl">', '</bdi>'],
   [run(HE), '<bdi lang="he" dir="rtl">', '</bdi>'],
@@ -57,7 +69,17 @@ export function isolate(text: string): string {
 export function markScripts(escaped: string): string {
   if (!ANY_SCRIPT.test(escaped)) return escaped;
   let out = escaped;
-  for (const [re, open, close] of SCRIPTS) out = out.replace(re, (m) => open + m + close);
+  for (const [re, open, close] of SCRIPTS) {
+    let made = '', at = 0;
+    for (const m of out.matchAll(re)) {
+      if (m[0] === '') continue;
+      const end = m.index + m[0].length;
+      const to = end + closing(m[0], out.slice(end, end + 80));
+      made += out.slice(at, m.index) + open + out.slice(m.index, to) + close;
+      at = to;
+    }
+    out = made + out.slice(at);
+  }
   return out;
 }
 

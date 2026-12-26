@@ -251,8 +251,8 @@ function collect(file, key, whole, wordsOf, query, rate, into) {
 // query as a whole word, it comes before a record that has exactly this name: who types the short name of a ruler looks for the ruler
 // before a village of that name. A record of the first rank with exactly this name stays before both: the name of a city is the city,
 // not a work that was named after it. The rank of all other records only decides between equal answers.
-const CHOSEN = /^\/(?:person|event|monument)\//;
-const weight = (h) => h.points + (h.imp === 1 && (h.points === 100 || (h.points >= 90 && CHOSEN.test(h.url))) ? 25 : 0);
+const CHOSEN = ['person', 'event', 'monument'];
+const weight = (h) => h.points + (h.imp === 1 && (h.points === 100 || (h.points >= 90 && CHOSEN.includes(classOf(h.url)))) ? 25 : 0);
 
 // The better answer first; of equal answers the better-known record, then the label before another name.
 const order = (a, b) => weight(b) - weight(a) || a.imp - b.imp || b.own - a.own || a.label.length - b.label.length
@@ -329,14 +329,14 @@ export async function lookup(q, index, load, opts = {}) {
     // A title and a name ("Sultan Moulay Ismail") can stand together in the titles of photographs. The person has the
     // name without the title, and comes first. A record whose own name begins with a title stays what it is.
     const top = found.hits[0];
-    const people = [...hits.keys()].some((url) => url.startsWith('/person/'));
-    if (!people && top?.points === 100 && top.imp === 1 && top.url.startsWith('/person/')) {
+    const people = [...hits.keys()].some((url) => classOf(url) === 'person');
+    if (!people && top?.points === 100 && top.imp === 1 && classOf(top.url) === 'person') {
       const others = [...hits.values()].filter((h) => h.url !== top.url).sort(order);
       return { hits: [top, ...others], loose: [], more };
     }
   }
   // A name with its province can be the title of one photograph. The town itself has the name without the province: it comes first.
-  const placed = [...hits.keys()].some((url) => /^\/(?:place|monument)\//.test(url));
+  const placed = [...hits.keys()].some((url) => ['place', 'monument'].includes(classOf(url)));
   const at = placed || opts.titles === false ? null : inProvince(q, index.provinces);
   if (at && hits.size) {
     const top = (await lookup(at.rest, index, load, { titles: false, loose: false })).hits.filter((h) => h.points === 100 && h.hint.includes(at.label));
@@ -420,8 +420,8 @@ export async function answer(q, index, load, file) {
 }
 
 // The early pictures are the one kind of result whose address does not begin with its class.
-/** The class of a result, read from its address: "/place/fes/" is a place. */
-export const classOf = (url) => (url.startsWith('/collection/pictures/') ? 'pictures' : url.split('/')[1]);
+/** The class of a result, read from its address: "/place/fes/" is a place, and "/place/fes/#row-event-a-siege" the row of an event on its page. */
+export const classOf = (url) => /#row-([a-z]+)-/.exec(url)?.[1] ?? (url.startsWith('/collection/pictures/') ? 'pictures' : url.split('/')[1]);
 
 /** The classes that a form can limit the search to: the form "Find your town" of the home page sends `in=place`. */
 export const SCOPES = ['place'];

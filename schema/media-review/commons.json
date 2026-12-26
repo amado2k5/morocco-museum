@@ -1,0 +1,22 @@
+{
+  "about": "The pictures of Wikimedia Commons that the museum shows, each looked at. Kept by hand; read by tools/ingest/lib/media-review.ts and checked by tools/check/media-review.ts.",
+  "looked": [
+    {
+      "set": "hand-picked",
+      "pictures": 1,
+      "how": "the picture that schema/listed-monuments.json names for Jebel Irhoud, whole and at its full size",
+      "at": "2026-12-26"
+    }
+  ],
+  "flag": [],
+  "clear": [],
+  "drop": [],
+  "pictures": [
+    {
+      "id": "media/commons-59703169",
+      "shows": "A computer reconstruction of a human skull, seen on a white ground, put together from fossils of Jebel Irhoud.",
+      "say": "veil",
+      "why": "the skull is made from scans of the remains of people, so it stands behind the notice as the remains do"
+    }
+  ]
+}

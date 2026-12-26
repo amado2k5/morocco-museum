@@ -306,7 +306,8 @@
     ["Q122351413", "2023 Marrakesh-Safi earthquake", "event", "earthquake", "As the row above."],
     ["Q122418788", "2019 Midelt earthquake", "event", "earthquake", "As the row above."],
     ["Q932968", "Berber Dahir", "event", "law", "The museum tells the dahir of 16 May 1930 as an event of the protectorate (decision D72). Its type alone, a decree, gives the class of a work."],
-    ["Q842645", "Nasiriyya", "group", "order", "The type of a Sufi order (Q816321) is no entity of the stored copy, so its label cannot be read back. The description of this entity says that it is a Sufi order. Its other type gives the kind of a religious community."]
+    ["Q842645", "Nasiriyya", "group", "order", "The type of a Sufi order (Q816321) is no entity of the stored copy, so its label cannot be read back. The description of this entity says that it is a Sufi order. Its other type gives the kind of a religious community."],
+    ["Q846913", "Jebel Irhoud", "monument", "archaeological-site", "The source types it as a cave and as an archaeological site; the finds make it a site of history"]
   ],
   "out": [
     ["Q79791", "Reconquista", "The name of an idea about eight centuries, and no single war. The museum uses it only as a name in quotation marks (docs/editorial/frames.md)."],

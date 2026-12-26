@@ -3,6 +3,7 @@
 // come from the same table and the same reading as the page /time/rulers/ (schema/rulers.json, calendar.ts).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { editionYear } from './edition.ts';
 import { reignsOf, ruleYears, type Item, type RulerRules } from './calendar.ts';
 
 export type Person = Item & { nb?: Partial<Record<string, string>> };
@@ -16,7 +17,7 @@ export function rulerRules(root: string, chapters: { id: string; start: number; 
     const c = chapters.find((x) => x.id === o.within);
     if (!c) throw new Error(`schema/rulers.json names the chapter ${o.within} for ${o.id}; there is no such chapter`);
     // A chapter holds its first year and not its last.
-    o.years = [c.start, c.end === null ? new Date().getUTCFullYear() : c.end - 1];
+    o.years = [c.start, c.end === null ? editionYear() : c.end - 1];
   }
   return rules;
 }

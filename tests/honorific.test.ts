@@ -23,7 +23,7 @@ const run = (html: string, state = newHonState()) => honorify(html, state, names
 test('the sign has a name that a screen reader can say, and looks as it did', () => {
   // The visible text of the element is the one sign, and nothing else.
   assert.equal(SIGN.replace(/<[^>]*>/g, ''), '\uFDFA&lrm;');
-  assert.match(SIGN, /^<bdi class="hon" lang="ar" role="img" aria-label="[^"]+">\uFDFA<\/bdi>&lrm;$/);
+  assert.match(SIGN, /^<bdi class="hon" lang="ar" dir="rtl" role="img" aria-label="[^"]+">\uFDFA<\/bdi>&lrm;$/);
   // The name is the spelling of the sign in the Unicode Standard: four Arabic words, computed and not typed.
   assert.equal(SIGN_WORDS, '\uFDFA'.normalize('NFKD'));
   assert.equal(SIGN_WORDS.split(' ').length, 4);
