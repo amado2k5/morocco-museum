@@ -99,9 +99,9 @@ own worktree. The list is filled as phase A settles each part; a line without a 
 | 10 | Objects: one ingest tool for each open holder | 03, 05 | D |
 | 11 | Pictures from Wikimedia Commons, tied to places and monuments | 05 | D |
 | 12 | Picture review before the first upload (a hidden picture is not a deleted file: what is refused never enters a pack; the order ends with the list of files, if any, that the founder must delete in Cloudflare and purge), derivatives, cards and packs | 10, 11 | E |
-| 13 | The terrain tiles of the whole land, in both themes | — | A |
+| 13 | The terrain tiles of the whole land, in both themes; the full build waits for the licence notice of the height model | — | A |
 | 14 | Roads and crossings | 01, 07 | D |
-| 15 | Time: centuries, years and days; the Turns for every chapter | 03, 06 | E |
+| 15 | Time: centuries, years and days; the Turns for every chapter | 03, 06, 08 | E |
 | 16 | Accounts, round 1: chapters, lands, doors, dynasties, rulers | 03 to 06, 08 | F |
 | 17 | Accounts, round 2: regions, provinces, cornerstone people, monuments, events, subjects | 16 | G |
 | 18 | The cards of the register of contested matters | 16 | G |
