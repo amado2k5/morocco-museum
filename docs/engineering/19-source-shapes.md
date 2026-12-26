@@ -57,6 +57,7 @@ section 4a; the fields named here are the fields of the source.
 | The height model and the land cover (46, 47) | the terrain of the atlas and of the locator | `07-maps.md` | 13 |
 | Earthquakes of the USGS (56) | `event`: Agadir 1960, Al Haouz 2023 | Time, place and strength as facts with the USGS as source; the shaking map as `media`. Both pages carry the care notice (kind `disaster`) | 06 |
 | World Bank indicators (57) | facts of `period/morocco-today` | Five series, each with its year and the words "the World Bank's figure for Morocco": total population, the share that lives in towns, life expectancy at birth, adult literacy, income per person. The first and the newest year of each | 06 |
+| The official lists of protected sites and of museums, data.gov.ma (53) | `monument`, kind as the list's type of protection allows; `holder`, kind `museum` | Ten lists by region, about 600 rows: the site, its province, the kind of protection, the year and the number of the official gazette. A row is joined to a monument or place of the museum by its Arabic name inside its province (names folded as `readsAs` does); a row that joins nothing becomes a monument record with the gazette as its source, below the floor until it has a position or a second fact, and a row of the part "Protected sites" on its province's page. The lines are "protected by Morocco's law on monuments", with the year. Every row is a due item of target T1. The 23 museums of the second list become holders with their town | 05 |
 | Sefaria (50) | `work` | One work record with its author, tied by rule 3c; the text is not copied | 06 |
 | Unicode data and the Tifinagh typeface (59, 60) | the typefaces of the site | Done | — |
 
@@ -110,5 +111,5 @@ Each line goes to `schema/gaps.json` with its reason, and to the method page as 
 | The layers of the Ancient World Mapping Center (8) | The manifest and the list of the ground work name two different licences; the roads come from Itiner-e |
 | Photographs of DVIDS (34) | Pictures of military exercises; no place in the museum's subjects |
 | Weather of NOAA (48), the travels of the State Department (55), football results (58), the volumes of FRUS (54) | No page type of version 1 shows them. FRUS may be put on the documents shelf later for the years 1942 to 1956 |
-| The catalogue of web sources and the raw answers (61, 62) | Leads, not sources. Work order 09 names the few that are fetched; the rest stay a list |
+| The catalogue of web sources and the raw answers (61, 62) | Leads, not sources (`docs/work-orders/harvest-leads.md` sorts all 289). Most open ones stand behind a bot check or a refusal. Work order 09 names the few that are fetched by an allowed road; the official documents among them are on the list of files that the founder is asked to save in a browser |
 | Research data of Zenodo, Mendeley and Hugging Face (42 to 44) | Decided item by item in work order 09, from the list of the items |
