@@ -172,6 +172,15 @@ sizes, graph and search; and the prose and the site.
      (`schema/documents.json`), and the cards on Western Sahara cite them where they now cite a report. The other
      documents on the list refuse robots; the founder may save them by hand; until then the pages rest on what
      the shelf holds.
+     How the three texts are split (work order 09; the files are in `documents/official/wikisource/`, one for each
+     resolution): 1514 (XV) is HTML with seven page marks (elements of the class `ws-pagenum`, attribute
+     `data-page-index` 1 to 7): `pages/0001.txt` to `0007.txt` by that index; the number in `data-page-number` is
+     Wikisource's label of the scan and is cited as a printed page only after it is checked. 380 and 1754 are
+     wikitext without page marks: one page each (`pages/0001.txt`), cited by the number of the paragraph, links
+     and templates stripped before the index. The text of 1754 ends at paragraph 9 ("Decides to remain seized of
+     the matter"); what follows in the file is a note on a report, is not part of the resolution, is left out of
+     the page text and is never quoted as the Council's words. The source record of each says that the text is a
+     transcription of Wikisource at the fixed revision that the manifest gives.
    - Two articles of PLOS ONE on the Middle Stone Age, CC BY 4.0 (`harvest_manifest-requests.jsonl`): sources of
      the deep-time chapter, on the documents shelf as open articles.
    - `thumb.wikimedia.org` is open for the 1,080 lines: the host has no robots.txt of its own, and the addresses
