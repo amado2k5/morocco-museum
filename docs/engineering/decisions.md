@@ -832,7 +832,8 @@ the line that the ground work writes for each file that it has finished. So:
    settles it; a sentence that nobody can read is `unknown`. (On that day no line changed by this.) Where only one of the two forbids copying, that one stands. Where both forbid it, the
    class of the line; where both allow it, the stricter: the same licence before the credit, the credit before nothing, and
    the sentence where they ask for the same. The report of the tool prints every difference. A line with a class and no
-   sentence keeps its class; on that day all 1,402 such lines had the class `withdrawn`. "Licence Ouverte" is `cc-by` and keeps its own name.
+   sentence keeps its class; on that day all 1,402 such lines had the class `withdrawn`. "Licence Ouverte" is
+   `open-attribution` and keeps its own name (until later on 26 December 2026 it was `cc-by`).
    A sentence that forbids copying is `read-only`, also where it opens something else (the figures of the census
    authority are CC BY, its documents are not). Documents of the United Nations that the ground work marks "read and cited" are `official-cite`.
 7. **A withdrawn line takes its record with it.** The tools build from the live lines only, so a record whose only

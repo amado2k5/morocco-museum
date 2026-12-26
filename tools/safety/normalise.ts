@@ -59,6 +59,19 @@ function entity(m: RegExpExecArray): string | undefined {
   return Object.hasOwn(SIGNS, m[3]!) ? SIGNS[m[3]!] : ACCENTED.exec(m[3]!)?.[1];
 }
 
+const ANY_ENTITY = /&(?:#(\d{1,7})|#[xX]([0-9A-Fa-f]{1,6})|([A-Za-z][A-Za-z0-9]{1,24}));?/g;
+/** The entities that a browser also reads without the semicolon, whatever follows. */
+const BARE = /^(?:[A-Za-z](?:acute|grave|circ|uml|tilde|cedil|ring)|nbsp|amp|lt|gt|quot|shy)/;
+/** A text with every entity as the letter it stands for, one time over: `&amp;eacute;` gives `&eacute;`. A letter comes without its accent. */
+export function decodeEntities(text: string): string {
+  return text.replace(ANY_ENTITY, (all: string, dec?: string, hex?: string, name?: string) => {
+    if (!name) return entity(['', dec, hex] as unknown as RegExpExecArray) ?? all;
+    const is = all.endsWith(';') ? entity(['', undefined, undefined, name] as unknown as RegExpExecArray) : undefined;
+    const bare = is === undefined ? BARE.exec(name)?.[0] : undefined;
+    return is ?? (bare ? entity(['', undefined, undefined, bare] as unknown as RegExpExecArray) + all.slice(1 + bare.length) : all);
+  });
+}
+
 /** A tag or a comment of HTML. */
 const TAG = /<!--[\s\S]{0,2000}?-->|<\/?([A-Za-z][A-Za-z0-9:-]*)(?:\s[^<>]*|\s*\/)?>/y;
 /** The tags that stand inside a word or a line; every other tag parts two words. */
