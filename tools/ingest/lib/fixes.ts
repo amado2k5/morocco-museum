@@ -40,6 +40,7 @@ export type FixFile = {
   pleiadesOf: string[][];
   /** Wikidata id, label, a Tifinagh form of the source that is a true other name of the place, evidence. */
   tifinagh: string[][];
+  arabic: string[][];
   /** Former id, id today. */
   former: string[][];
 };

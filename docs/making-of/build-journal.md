@@ -322,7 +322,7 @@ point and province disagree has no position. The rules that had no test are in a
 **Measures** (after the repairs of the review). 1,726 place records (12 regions, 62 provinces, 13 prefectures, 81
 cities, 139 towns, 1,283 other communes, 41 arrondissements, 95 other places); 1,012 units have a Tifinagh name from a
 source. The build writes 3,581 pages (6,552 files) from 2,648 records. All 36 checks pass, the new
-`places-complete` (target T2) among them; 1,503 tests, of which 1,484 pass and 19 wait for records or files that a later set brings; none fails. (Counted
+`places-complete` (target T2) among them; 1,504 tests, of which 1,485 pass and 19 wait for records or files that a later set brings; none fails. (Counted
 after the coins were taken out of Set 3 and that state was merged in, decision D63.) Lessons: `start-from-the-list-that-adds-up`,
 `a-point-on-the-map-needs-a-second-witness`, and the measurements in `a-shared-disk-stalls-without-warning`.
 

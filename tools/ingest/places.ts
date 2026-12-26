@@ -551,7 +551,13 @@ for (const u of units.filter((x) => x.kind === 'arrondissement')) {
 // An Arabic name that two of them share in one province is shown on neither, because one of the two labels is wrong. An
 // Arabic name of a unit with another label is the name of the unit, and is not shown on the place.
 const unitNames = units.filter((u) => u.kind === 'commune' || u.kind === 'arrondissement').map((u) => ({ label: labelOf.get(keyOf(u))!.replace(/^the commune of /, ''), ar: u.ar }));
+const keptArabic = new Map(fixesFile().arabic.map((r) => [r[0]!, r]));
 const arabicStays = (c: Chosen): boolean => {
+  const hand = keptArabic.get(c.e.q);
+  if (hand) {
+    if (hand[1] !== c.e.en || hand[2] !== c.e.ar) throw new Error(`schema/record-fixes.json (arabic) calls ${c.e.q} "${hand[1]}" ${hand[2]}; the stored Wikidata calls it "${c.e.en}" ${c.e.ar}`);
+    return true;
+  }
   if (!c.e.ar || arOf.get(`${c.prov}|${c.e.ar}`)!.length > 1) return false;
   const other = arabicOfAnother(c.e.ar, c.label, unitNames);
   if (other) { bump('an Arabic name of a place that is no unit is the name of a unit with another label: not shown'); console.log(`  Arabic, not shown: ${c.e.q} ${c.label}: ${c.e.ar} is the name of ${other.label}`); }
