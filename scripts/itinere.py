@@ -9,7 +9,7 @@ research paper calls most Moroccan routes conjectural.
 """
 import json, os, sys, tempfile, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, UA, RateLimiter, write_file, record
+from common import ROOT, UA, RateLimiter, open_url, write_file, record
 
 L = RateLimiter(1.0)
 URL = "https://itiner-e.org/route-segments/download"
@@ -33,7 +33,7 @@ def coords(g):
 def main():
     country = sys.argv[1]; w, s, e, n = BOXES[country]
     L.wait(); t = tempfile.NamedTemporaryFile(delete=False, suffix=".ndjson")
-    with urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": UA}), timeout=1800) as r:
+    with open_url(urllib.request.Request(URL, headers={"User-Agent": UA}), timeout=1800) as r:
         name = r.headers.get("Content-Disposition", "")
         while True:
             b = r.read(8 << 20)

@@ -16,6 +16,8 @@ index/gazetteer/<country>-summary.json. Matching: by GeoNames id where Wikidata 
 within 3 km. Unmatched records are kept, each with its own source.
 """
 import json, math, os, re, sys, tarfile, time, unicodedata, urllib.parse, urllib.request, zipfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import open_url
 
 ROOT = os.environ.get("MUSEUM_RAW")
 UA = "islam-museum-groundwork/1.0 (https://islam.museum; open-access research archive) python-urllib"
@@ -46,7 +48,9 @@ def _sparql(q):
         try:
             req = urllib.request.Request(u, data=body, headers={"User-Agent": UA,
                                          "Content-Type": "application/x-www-form-urlencoded"})
-            return json.loads(urllib.request.urlopen(req, timeout=300).read().decode("utf-8"), strict=False)["results"]["bindings"]
+            return json.loads(open_url(req, timeout=300).read().decode("utf-8"), strict=False)["results"]["bindings"]
+        except PermissionError as e:
+            raise SystemExit(str(e))
         except Exception as e:  # noqa: BLE001
             print("wikidata retry", attempt, e, flush=True)
             time.sleep(20 * (attempt + 1))

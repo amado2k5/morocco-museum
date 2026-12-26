@@ -2,8 +2,11 @@
 the append-only provenance manifest, and the idempotency check.
 
 Everything lives under ROOT: $MUSEUM_RAW, else the folder above scripts/. Run the scripts from ROOT.
+
+Before a request, the helper asks whether the address may be fetched (allowed). A model or a person can ask it too:
+    python3 -I scripts/common.py --may-fetch <url>
 """
-import hashlib, json, os, random, threading, time, urllib.error, urllib.request
+import hashlib, json, os, random, sys, threading, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from datetime import datetime, timezone
 
 # Default: the folder above scripts/ (the working tree), never another drive (an Egypt helper once wrote to the microSD).
@@ -28,8 +31,19 @@ class RateLimiter:
 
 def safe_url(url):
     """Percent-encode spaces and non-ASCII characters in a URL; leaves existing escapes and URL syntax alone."""
-    import urllib.parse
     return urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
+
+
+SCHEMA = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "schema")
+# The agents of Claude. A site that closes an address to one of them has closed it to this harvest (decision D63).
+CLAUDE_AGENTS = ("ClaudeBot", "Claude-Web", "Claude-User", "Claude-SearchBot", "anthropic-ai")
+
+
+def _schema_rows(name, key):
+    """The rows of one list of the schema. A copy of the scripts without the repository has none."""
+    path = os.path.join(SCHEMA, name)
+    if not os.path.exists(path): return []
+    with open(path, encoding="utf8") as f: return json.load(f)[key]
 
 
 _closed = None
@@ -40,24 +54,183 @@ def closed_host(url):
     all robots or to an agent of Claude by name; the museum takes nothing from them (decision D63). A host stands for
     its subdomains. The list is in the repository of the museum; a copy of the scripts without it closes no host."""
     global _closed
-    if _closed is None:
-        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "schema", "closed-sites.json")
-        _closed = json.load(open(path, encoding="utf8"))["sites"] if os.path.exists(path) else []
-    import urllib.parse
-    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    if _closed is None: _closed = _schema_rows("closed-sites.json", "sites")
+    host = (urllib.parse.urlsplit(url).hostname or "").lower().rstrip(".")
     for row in _closed:
         if host == row[0] or host.endswith("." + row[0]):
             return row
     return None
 
 
+_roads = None
+
+
+def api_road(url):
+    """The row of schema/api-roads.json for the host and path of a URL, or None: an API that its operator publishes for programs."""
+    global _roads
+    if _roads is None: _roads = _schema_rows("api-roads.json", "roads")
+    parts = urllib.parse.urlsplit(url)
+    for row in _roads:
+        if parts.hostname == row[0] and parts.path.startswith(row[1]):
+            return row
+    return None
+
+
+def _decompress(body, headers):
+    enc = (headers.get("Content-Encoding") or "").lower()
+    if enc == "gzip": import gzip; return gzip.decompress(body)
+    if enc == "zstd": from compression import zstd; return zstd.decompress(body)
+    if enc == "br": import brotli; return brotli.decompress(body)
+    return body
+
+
+class _AskingRedirects(urllib.request.HTTPRedirectHandler):
+    """A redirect is a request too: it asks before it goes. `ask` returns None or the reason against."""
+    def __init__(self, ask):
+        self.ask = ask
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        no = self.ask(newurl)
+        if no: raise PermissionError(f"redirected to {newurl}: {no}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _closed_reason(url):
+    row = closed_host(url)
+    return f"{row[0]} says no in its robots.txt ({row[1]}; read {row[2]}). The museum takes nothing from this host." if row else None
+
+
+def _get_robots(site):
+    """(status, text) of https://<site>/robots.txt. Without an answer the status is None and the text says why.
+    This is the only request that does not ask first; a redirect to a closed host is still refused."""
+    req = urllib.request.Request(f"https://{site}/robots.txt", headers={"User-Agent": UA})
+    try:
+        with urllib.request.build_opener(_AskingRedirects(_closed_reason)).open(req, timeout=30) as r:
+            return r.status, _decompress(r.read(), r.headers).decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+    except Exception as e:
+        return None, f"{type(e).__name__}: {e}"
+
+
+_robots, _robots_locks = {}, {}
+
+
+def _robots_of(site):
+    """_get_robots, once per host and run."""
+    with _lock: lock = _robots_locks.setdefault(site, threading.Lock())
+    with lock:
+        if site not in _robots: _robots[site] = _get_robots(site)
+        return _robots[site]
+
+
+def _rules_allow(lines, agent, target):
+    """RFC 9309 for one agent: the longest rule that matches decides, Allow wins a tie, `*` stands for any text and
+    `$` for the end. urllib.robotparser before the RFC (Python 3.14.3 and older, among others) reads no patterns, lets
+    the first rule decide and loses a group at an empty line. So its yes alone is not enough."""
+    groups, names, rules = [], [], []
+    for line in lines:
+        key, colon, value = line.split("#", 1)[0].partition(":")
+        key, value = key.strip().lower(), value.strip()
+        if not colon: continue
+        if key == "user-agent":
+            if rules: groups.append((names, rules)); names, rules = [], []
+            names.append(value.split("/")[0].strip().lower())
+        elif key in ("allow", "disallow", "crawl-delay", "request-rate") and names:
+            rules.append((key, value))
+    if names: groups.append((names, rules))
+    token = agent.split("/")[0].strip().lower()
+    mine = ([r for n, r in groups if token in n]
+            or [r for n, r in groups if any(a and a != "*" and a in token for a in n)]
+            or [r for n, r in groups if "*" in n])
+    best = (-1, True)
+    for key, pattern in (rule for group in mine for rule in group):
+        if key in ("allow", "disallow") and pattern and _matches(pattern, target):
+            best = max(best, (len(pattern), key == "allow"))
+    return best[1]
+
+
+def _matches(pattern, target):
+    anchored = pattern.endswith("$")
+    parts = [urllib.parse.unquote(x) for x in (pattern[:-1] if anchored else pattern).split("*")]
+    target = urllib.parse.unquote(target)
+    if not target.startswith(parts[0]): return False
+    at = len(parts[0])
+    if len(parts) == 1: return not anchored or at == len(target)
+    for part in parts[1:-1] if anchored else parts[1:]:
+        at = target.find(part, at)
+        if at < 0: return False
+        at += len(part)
+    return not anchored or (target.endswith(parts[-1]) and len(target) - len(parts[-1]) >= at)
+
+
+def _robots_reason(url, status, text, agents):
+    """Why the robots.txt that answered with `status` and `text` does not let these agents fetch `url`, or None."""
+    if status in (404, 410): return None
+    if status is None: return f"the robots.txt could not be read ({text or 'no answer'})"
+    if status != 200: return f"the robots.txt could not be read (status {status})"
+    text = text.lstrip("\ufeff")   # a byte order mark would hide the first line from the parser
+    if text.lstrip().lower().startswith(("<!doctype", "<html")): return "the robots.txt cannot be read (a web page stands in its place)"
+    lines = text.splitlines()
+    parser = urllib.robotparser.RobotFileParser()
+    parser.parse(lines)
+    parts = urllib.parse.urlsplit(url)
+    target = (parts.path or "/") + ("?" + parts.query if parts.query else "")
+    for agent in agents:
+        if not parser.can_fetch(agent, url) or not _rules_allow(lines, agent, target):
+            return f"the robots.txt of {parts.hostname} closes this address to {agent}"
+    return None
+
+
+def allowed(url, robots_text=None, status=None, ua=None):
+    """None when the request may go, or a string that says why not. In this order: a closed host never; a published
+    API of schema/api-roads.json may; else the robots.txt of the host decides, for all robots, for the harvest's name
+    (and for `ua`, when a script sends another) and for the agents of Claude. Without `robots_text` and `status` the
+    robots.txt is requested, once per host and run; a test gives them and no request is made."""
+    try:
+        url = safe_url(url)
+        parts = urllib.parse.urlsplit(url)
+        host, port = parts.hostname, parts.port
+    except ValueError as e:
+        return f"not an address that can be read ({e})"
+    no = _closed_reason(url)
+    if no: return no
+    if parts.scheme not in ("http", "https") or not host: return "not an http or https address with a host"
+    # Two spellings that would pass one name to the lists and another path or host to the server.
+    if "%" in host: return "the host is written with % signs"
+    if any(x in (".", "..") for x in urllib.parse.unquote(parts.path).split("/")): return "the path holds . or .. segments"
+    if api_road(url): return None
+    if robots_text is None and status is None:
+        status, robots_text = _robots_of(f"[{host}]" if ":" in host else host + (f":{port}" if port not in (None, 80, 443) else ""))
+    elif status is None:
+        status = 200
+    agents = ["*", UA] + ([ua] if ua and ua != UA else []) + list(CLAUDE_AGENTS)
+    return _robots_reason(url, status, robots_text or "", agents)
+
+
+def robots_txt(site):
+    """(status, text) of the robots.txt of a host ("host" or "host:port"), for a script with rules of its own
+    (crawl delay, words). The same single request per host that allowed() makes; a closed host is not asked."""
+    no = _closed_reason(f"https://{site}/")
+    return (None, no) if no else _robots_of(site.lower())
+
+
+def open_url(request, timeout=60):
+    """urllib.request.urlopen behind the guard, for a request that fetch() does not fit (a download to disk, a POST, a
+    HEAD): asks allowed() before the request and before every redirect, and raises PermissionError with the reason."""
+    ua = request.get_header("User-agent")
+    no = allowed(request.full_url, ua=ua)
+    if no: raise PermissionError(f"{no}: {request.full_url}")
+    return urllib.request.build_opener(_AskingRedirects(lambda to: allowed(to, ua=ua))).open(request, timeout=timeout)
+
+
 def fetch(url, limiter, timeout=60, tries=6, accept=None, data=None, content_type=None, ua=None):
     """GET with exponential backoff and jitter on 429, 5xx and network errors. Returns (bytes, final_url, headers).
-    Refuses a host whose robots.txt says no, before any request."""
+    Asks allowed() before the request and before every redirect, and raises PermissionError with the reason."""
     url = safe_url(url)
-    row = closed_host(url)
-    if row:
-        raise PermissionError(f"{row[0]} says no in its robots.txt ({row[1]}; read {row[2]}). The museum takes nothing from this host.")
+    no = allowed(url, ua=ua)
+    if no: raise PermissionError(no)
+    opener = urllib.request.build_opener(_AskingRedirects(lambda to: allowed(to, ua=ua)))
     delay = 2.0
     for attempt in range(tries):
         limiter.wait()
@@ -65,12 +238,8 @@ def fetch(url, limiter, timeout=60, tries=6, accept=None, data=None, content_typ
             headers = {"User-Agent": ua or UA}
             if accept: headers["Accept"] = accept
             if content_type: headers["Content-Type"] = content_type
-            with urllib.request.urlopen(urllib.request.Request(url, data=data, headers=headers), timeout=timeout) as r:
-                body, enc = r.read(), (r.headers.get("Content-Encoding") or "").lower()
-                if enc == "gzip": import gzip; body = gzip.decompress(body)
-                elif enc == "zstd": from compression import zstd; body = zstd.decompress(body)
-                elif enc == "br": import brotli; body = brotli.decompress(body)
-                return body, r.geturl(), dict(r.headers)
+            with opener.open(urllib.request.Request(url, data=data, headers=headers), timeout=timeout) as r:
+                return _decompress(r.read(), r.headers), r.geturl(), dict(r.headers)
         except urllib.error.HTTPError as e:
             if e.code == 404: raise
             if e.code not in (403, 429) and e.code < 500: raise
@@ -158,3 +327,16 @@ def record(source, source_id, rel_path, source_url, license_, extra=None):
     with _lock, open(MANIFEST, "a", encoding="utf8") as f:
         f.write(json.dumps(e, ensure_ascii=False) + "\n")
     return e
+
+
+def main(args):
+    if len(args) != 2 or args[0] != "--may-fetch":
+        print("usage: python3 -I scripts/common.py --may-fetch <url>", file=sys.stderr)
+        return 2
+    no = allowed(args[1])
+    print(f"no: {no}" if no else "yes")
+    return 1 if no else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
