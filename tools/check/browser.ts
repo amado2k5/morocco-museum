@@ -138,7 +138,7 @@ const PAGES_TO_KEEP: string[] = [
   // Set 3. A state with the museum's own account and its notes; a city with the small map and many records that
   // name it; a place with a name in Tifinagh; a coin with two pictures and an attribution in doubt; a ruler with
   // the steps to the ruler before and after; a monument with two dates; a book of four volumes.
-  '/state/marinid-sultanate/', '/place/fez/', '/place/volubilis/', '/person/abu-inan-faris/',
+  '/state/marinid-sultanate/', '/place/fez/', '/place/volubilis/', '/person/abu-inan-faris/', '/person/moulay-ismail/', '/event/berdugo-meknes-disputation/',
   '/monument/al-attarine-madrasa/', '/source/ibn-khaldun-histoire-des-berberes/',
   // Set 4, the units of the census. A region with its lines for the chapters in three lands, and the region with
   // the longest name in Tifinagh; the province with the most communes (90); a city with its arrondissements; an

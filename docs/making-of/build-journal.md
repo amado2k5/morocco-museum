@@ -336,3 +336,24 @@ after the coins were taken out of Set 3 and that state was merged in, decision D
 the stored Wikidata that reach no province; the words of the eight doors in Arabic and Tifinagh. A place page
 shows its lines for the chapters only where its land has records, which is one land today.
 
+## Phase A · The records of islam.museum (26 December 2026)
+
+**What it was.** The road by which a record of islam.museum stands in this museum: the copy (`im_export.py`), the tool
+(`islam-museum.ts`), the check `im`, and the notice "Kept by islam.museum" in the head of the page. The road was proved
+on 26 records of Fez, Meknes and the Marinid state, with the 61 sources that they cite.
+
+**What was found.**
+
+- The list of the harvest does not say why a record touches Morocco, and names no commit. The links of the record give
+  the reason. The commit was found by comparing every id, label and status of the list with the clone.
+- Two thirds of the set (68 of 95) are drafts at islam.museum. A copy would publish them here, so they wait there.
+- Four sultans had a record from Wikidata already. They are one record each now, and one old address leads to the new one.
+
+**What went wrong, and was put right.**
+
+- The writer of the lines changed words in every record. A record of islam.museum goes past those rules now.
+- A first sentence that was too long stood cut, with "…", as the line under the name. Now there is no line, and the text stands.
+- A page number of islam.museum was shown as a "page of the scan", which is true only for the library of this museum.
+- The licence of the text stood on the page only when the line under the name was shown. It stands in the notice now.
+
+**Decision.** D73.
