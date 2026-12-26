@@ -328,3 +328,16 @@ A Turn (the tile map of one chapter) is drawn only when `schema/turns.json` has 
 then the strip shows the map with dashed squares and the words "not drawn yet", and a line says how many maps are
 drawn. An empty grid under the words "a filled square is a land that the state held" would state that nothing was
 held. The two chapters of deep time have no states: their Turn has another heading ("Where traces are known").
+
+**D46 · A name plate gives each script a line of its own.**
+The name plate of the home page and of a record shows the Arabic form and the Tifinagh form, each with its Latin
+form. Until 26 December the forms stood in one row that wrapped when it did not fit. Whether it fits depends on the
+width of the letters, and the letters change when the web font takes the place of the font of the device. On a
+phone of 390 pixels the row had 18 pixels to spare with the web fonts; with a wider font of the device it broke into
+two lines, and when the web fonts arrived the page moved up by 46 pixels (a layout shift of 0.13; the limit of the
+browser check is 0.1). The check on GitHub found it; the same check on the Mac did not, because the fonts of the two
+systems differ. Now each form has its own line at every width, as on a road sign of the country, so the number of
+lines is the same before and after the fonts arrive. `tests/name-plate.test.ts` holds the rule in the two style
+sheets. Rejected: `font-display: optional` (a first visit on a slow network would show Tifinagh in a font of the
+device, and many devices have none); a row above a chosen width (it broke again in the two-column head at 1024
+pixels with a wide font).
