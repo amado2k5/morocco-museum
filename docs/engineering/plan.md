@@ -117,8 +117,8 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 - **26 Dec** Phase A, the records of islam.museum, on the branch `phase-a-im`: the copy, the tool and the check for all
   4,059 records of the list, and 26 records of Fez, Meknes and the Marinid state with 61 sources they cite
   (decision D73, `05-ingest.md` section 8). Phase B runs the tool on the whole list, after the places and the states.
-- **26 Dec, evening.** `main` is at `a6855f4`: the tools (pull request 26), the page types (27) and the wider safety check with the source rules
-  (28) are merged. Pull request 29, the picture importer, is open. The founder split the rest into phase A and phase B: the state of
+- **26 Dec, evening.** `main` is at `a9afbad`: the tools (pull request 26), the page types (27), the wider safety check with the source rules
+  (28) and the picture importer (29) are merged. Nothing of phase A's code is open. The founder split the rest into phase A and phase B: the state of
   phase A is in `phase-a.md`, and the sets from 5 on are the work orders of `docs/work-orders/`.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
@@ -132,7 +132,7 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 | The locator map and the static maps of a record | Sets 4 and 8 | One projection for every static map; a test of two known places in each direction (T9) |
 | The media tools (`tools/media/`: probe, derive, pack, cards, review) | **back** (D71) | Every picture has a line of the review; no card for human remains or hidden pictures: `13-media.md` |
 | The objects of a holder (`tools/ingest/objects/`), the pictures of Commons that a list names (`commons-media.ts`) | **back** (D71), with the Metropolitan Museum of Art | Phase B adds one tool for each open holder and its row in `schema/holders.json` |
-| The picture linker (`tools/ingest/pictures.ts`) | pull request 29, open on 26 December 2026 | Links whole sets of Commons to records; not needed while each picture is named by its record |
+| The picture linker (`tools/ingest/pictures.ts`) | **back** (pull request 29) | Links whole sets of Commons to records (`13-media.md`, section 9). No link is written yet: work order 11 |
 | The 3D tool (`tools/media/models.py`) | not planned | One open 3D file is on the drive, a mandible of Jebel Irhoud (`datasets/zenodo/irhoud-11-mandible-3d`). It is linked and not shown: human remains, frame 5 (work order 09); `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` is empty: pictures only (D71) |
 | The plates gallery of one book | not planned | A gallery of early pictures only if a set of open plates of Morocco is on the drive |
 

@@ -120,7 +120,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 23. The script `/.webmcp/bridge.js`, which the zone of islam.museum adds to pages at the edge. Those pages lose their ETag. Turn it off
     for this host, or say that it may stay. **This gates the launch** (work order 25, rule 5): the launch waits until you have
     done one of the two.
-29. The live preview is older than `main`: it was built from `4416d80`, and `main` was at `a6855f4` on the evening of 26 December. A second
+29. The live preview is older than `main`: it was built from `4416d80`, and `main` was at `a9afbad` on the evening of 26 December. A second
     preview deploy needs your word.
 
 ## E. For your information (no answer needed)
