@@ -28,6 +28,8 @@ export function framed(point: [number, number] | undefined): { geo: [number, num
  * with its source (docs/engineering/plan.md, the open items of the writing sets).
  */
 export const TERRITORY_NORTH = 27 + 40 / 60;
+/** True when a point lies south of the parallel, inside the frame of the maps. */
+export const flaggedByPoint = (geo: [number, number]): boolean => geo[0] < TERRITORY_NORTH && inFrame(geo[0], geo[1]);
 /** The flag that puts the standing note on the page of a record. */
 export const TERRITORY_FLAG = 'western-sahara';
 

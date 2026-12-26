@@ -1,0 +1,26 @@
+{
+ "about": "Cases that tools/cite/citelib.py (leaf_address) and site/lib/scan.ts (scanAddress) must answer in the same way: the address of a page in the reader of the Internet Archive. `skip` lists the leaves that the index of the text counts and the reader does not show. The first volume was checked in a browser on 26 December 2026: page 120 of the index of histoiredelafriq01merc_0 is printed page 79, and /page/n116 opens it. `refused`: the page is itself a hidden leaf, and both functions refuse it with an error.",
+ "volumes": [
+  {"v": "1", "ia": "histoiredelafriq01merc_0", "skip": [1, 39, 40, 437, 438, 498]},
+  {"v": "2", "ia": "x"},
+  {"v": "3", "ia": "several", "file": "part one", "skip": [2]},
+  {"v": "4", "ia": "several", "file": "part two"}
+ ],
+ "cases": [
+  {"v": "1", "page": 120, "want": "https://archive.org/details/histoiredelafriq01merc_0/page/n116"},
+  {"v": "1", "page": 2, "want": "https://archive.org/details/histoiredelafriq01merc_0/page/n0"},
+  {"v": "1", "page": 38, "want": "https://archive.org/details/histoiredelafriq01merc_0/page/n36"},
+  {"v": "1", "page": 41, "want": "https://archive.org/details/histoiredelafriq01merc_0/page/n37"},
+  {"v": "1", "page": 497, "want": "https://archive.org/details/histoiredelafriq01merc_0/page/n491"},
+  {"v": "1", "page": 499, "want": "https://archive.org/details/histoiredelafriq01merc_0/page/n492"},
+  {"v": "1", "page": 1, "refused": true},
+  {"v": "1", "page": 39, "refused": true},
+  {"v": "1", "page": 40, "refused": true},
+  {"v": "1", "page": 498, "refused": true},
+  {"v": "2", "page": 100, "want": "https://archive.org/details/x/page/n99"},
+  {"v": "3", "page": 1, "want": "https://archive.org/details/several/part%20one/page/n0"},
+  {"v": "3", "page": 2, "refused": true},
+  {"v": "3", "page": 3, "want": "https://archive.org/details/several/part%20one/page/n1"},
+  {"v": "4", "page": 3, "want": "https://archive.org/details/several/part%20two/page/n2"}
+ ]
+}

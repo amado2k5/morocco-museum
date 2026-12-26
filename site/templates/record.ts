@@ -136,7 +136,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     return hy ? h` <span class="derived">${t('rec.hijri', hy)}</span>` : '';
   };
   const dated = (key: string, d: NonNullable<R['start']>) =>
-    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
+    // The year of the Hijra that the source gives stands alone; the computed one is for a date without it.
+    row(t(key), h`${bounded(date(d), d.note)}${d.cal === 'julian' && d.p === 'day' ? ' (Julian calendar)' : ''}${/\bAH \d/.test(d.note ?? '') ? '' : hijri(d)}${d.note && !isBound(d) ? h` <span class="derived">${d.note}</span>` : ''}${calendarLink(store, r, d)}`, mark(d.s));
   if (r.cls === 'person') {
     if (r.start) dated('rec.born', r.start);
     if (r.end) dated('rec.died', r.end);
@@ -145,12 +146,16 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     else if (r.start) dated('rec.dated', r.start);
     else if (r.end) dated(isBound(r.end) ? 'rec.dated' : 'rec.until', r.end);
   }
+  // An official document of the documents shelf (schema/documents.json, decision D70).
+  const document = r.cls === 'source' && r.x?.shelf === 'documents';
   // Facts with the same key share a row.
   const byKey = new Map<string, Fact[]>();
   for (const f of r.facts ?? []) {
     if (f.k === 'website' || f.k === 'note') continue;
     // The year of a book stands in the row of its date already.
     if (f.k === 'year' && (r.start || r.end)) continue;
+    // So does the day of an official document.
+    if (f.k === 'date' && r.start && document) continue;
     // A height is a fact of sport. For a person of long ago no source can know it.
     if (f.k === 'height' && r.cls === 'person' && (r.end ?? r.start ?? { y: 2000 }).y < 1850) continue;
     const l = byKey.get(f.k);
@@ -164,11 +169,15 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
       const at = f.at ? ` (${f.at.replace(/^(-?\d+)\/(-?\d+)$/, '$1–$2').replace(/^(-?\d+)\/$/, 'from $1').replace(/^\/(-?\d+)$/, 'until $1')})` : '';
       return `${v}${f.u ? ' ' + f.u : ''}${at}`;
     });
-    row(sentence(k), values.join('; '), mark(list[0].s));
+    // Each value points to its own source: a run of values with one source shares one marker, and a value with another
+    // source has another one. The first marker of the row does not speak for the rest.
+    const last = (i: number) => i === list.length - 1 || (list[i + 1]!.s ?? 0) !== (list[i]!.s ?? 0);
+    row(sentence(k), h`${values.map((v, i) => h`${i ? '; ' : ''}${v}${last(i) ? mark(list[i]!.s) : ''}`)}`);
   }
   // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
   const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
-  if (rights) row(t('rec.rights'), t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
+  // The class of an official document says in its own note what the museum does; the other notes are for the makers.
+  if (rights) row(t('rec.rights'), document && rights.note ? `${rights.label}. ${rights.note}` : t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
   // The offices that the record gives with a date, each with the source of the statement. The connections below
   // name the same offices without their years.
   const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
@@ -210,7 +219,7 @@ function namePlate(r: R, notes: Notes): Raw | '' {
   const mark = (n: { s?: number }) => (typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : '');
   const tfLatin = tf ? tf.tr ?? tifinaghToLatin(tf.t) : undefined;
   return h`<p class="plate">${ar ? h`<span class="plate-form">${foreign(ar.t, 'ar')}${ar.tr ? h` <span class="lg" lang="ar-Latn">${ar.tr}</span>` : ''}${mark(ar)}</span>` : ''}${
-    tf ? h` <span class="plate-form"><bdi lang="zgh" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg" lang="ber-Latn">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
+    tf ? h` <span class="plate-form"><bdi lang="${tf.lang}" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg" lang="ber-Latn">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
     tf && !tf.tr && tfLatin ? h` <span class="plate-note">${t('rec.plate.computed')}</span>` : ''}</p>`;
 }
 
@@ -245,7 +254,8 @@ function regionThroughTime(store: Store, r: R): Raw | '' {
     const name = h`<span class="n">${c.n}</span> ${c.label} <span class="y">${chapterYears(c)}</span>`;
     const held = lands.filter((l) => count(l, c.id) > 0);
     return held.length
-      ? h`<li>${name}: ${joinParts(held.map((l) => h`<a href="/at/${slugOf(l.id)}/${slugOf(c.id)}/">${l.label}</a> <span class="count">${num(count(l, c.id))}</span>`), '; ')}</li>`
+      // One box in the row: the names of two or three lands wrap like a sentence, and do not push the page wide.
+      ? h`<li><span>${name}: ${joinParts(held.map((l) => h`<a href="/at/${slugOf(l.id)}/${slugOf(c.id)}/">${l.label}</a> <span class="count">${num(count(l, c.id))}</span>`), '; ')}</span></li>`
       : h`<li><span class="none">${name}</span> <span class="count">0</span></li>`;
   });
   return h`<section class="along" aria-labelledby="h-through"><h2 id="h-through">${t('rec.through.region')}</h2><p class="tally-note">${t('rec.through.region.note', lands.map((l) => `“${l.label}”`).join(', '))}</p><ol class="tally">${rows}</ol></section>`;
@@ -367,11 +377,22 @@ function account(store: Store, r: R, notes: Notes): Raw | '' {
   }
   const summary = typeof r.x?.summary === 'string' ? (r.x.summary as string) : '';
   if (summary && summary !== r.desc) {
-    const html = plain(summary, notes);
+    // A link inside the text names a record of islam.museum. It leads to the record of this museum where there is one (`x.links`).
+    const here = new Map(Object.entries((r.x?.links ?? {}) as Record<string, string>).flatMap(([im, id]) => { const to = store.byId.get(id); return to ? [[im, to.url] as [string, string]] : []; }));
+    const html = plain(summary, notes, here);
     take(html.s);
     return h`<section class="account" aria-labelledby="h-account"><h2 id="h-account">${t('rec.account')}</h2>${html}</section>`;
   }
   return '';
+}
+
+/** The text of a record of islam.museum has the licence of islam.museum, on the line and in the account alike. */
+function imCredit(store: Store, r: R): Raw | '' {
+  const source = store.byId.get('source/islam-museum');
+  const lic = source && (r.desc || r.x?.summary) ? licenceOf(store, source) : undefined;
+  if (!source || !lic) return '';
+  const licence = lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : h`${lic.label}`;
+  return h`<p class="credit">${raw(t('rec.desc.by', String(h`<a href="${source.url}">${source.label}</a>`), String(licence)))}</p>`;
 }
 
 export type RecordPage = { html: string; groups: Group[] };
@@ -462,15 +483,15 @@ ${kept ? h`<p class="rec-no">${kept}</p>` : ''}
 ${plate}
 ${when ? h`<p class="when">${when}</p>` : ''}
 ${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
-${descCredit(store, r, repeated)}
+${descCredit(store, r, repeated || r.own === 'im')}
 ${tie ? h`<p class="tie"><span class="k">${t('rec.tie', String(store.site.country?.name ?? ''))}</span> ${tie}</p>` : ''}
 ${door ? h`<p class="door-link">${raw(t('rec.door', String(h`<a href="/${door.id}/">${door.label}</a>`)))}</p>` : ''}
+${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p>${imCredit(store, r)}</aside>` : ''}
 </header>
 ${territory}
 ${exhibitSection(store, r)}
 ${lead}
 ${lead ? '' : notShownNotice(r.flags, r.src[0]?.url)}
-${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p></aside>` : ''}
 <div class="rec-cols${locator || facts.length || ids ? '' : ' no-side'}">
 ${body ? h`<div class="rec-story">${body}</div>` : ''}
 ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-glance"><h2 id="h-glance">${t('rec.atAGlance')}</h2>${locator}${facts.length ? h`<dl class="facts">${facts}</dl>` : ''}${ids}</aside>` : ''}

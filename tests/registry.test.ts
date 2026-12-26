@@ -40,3 +40,13 @@ test('without `remember` the records of the tool itself are not known, as before
   const r = Registry.fromRecords([rec('object/painting', 'ingest/wikidata', { wikidata: 'Q1' })], own);
   assert.equal(r.mint('object', ['painting'], ['wikidata:Q2']), 'object/painting');
 });
+
+test('an id that the tool gives up is free again, and its record gets an id from its label', () => {
+  const rec = (id: string, q: string) => ({ id, kind: 'commune', label: 'x', ext: { wikidata: q }, src: [], prov: { by: 'tool', v: 1 } });
+  const own = () => true;
+  const kept = Registry.fromRecords([rec('place/tangier-nador', 'Q1')], own, { remember: true });
+  assert.equal(kept.mint('place', ['bni-chiker'], ['wikidata:Q1']), 'place/tangier-nador');
+  const free = Registry.fromRecords([rec('place/tangier-nador', 'Q1')], own, { remember: true, forget: new Set(['place/tangier-nador']) });
+  assert.equal(free.mint('place', ['bni-chiker'], ['wikidata:Q1']), 'place/bni-chiker');
+  assert.deepEqual(free.lost(new Set(['place/bni-chiker'])), []);
+});
