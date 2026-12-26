@@ -7,7 +7,7 @@ such book titles. Adding a fifth would have made the check pass in one line. Tha
 founder's hard block, so it is not the builder's to write.
 
 Later that day the check began to read every tracked text file, and three harvest lists hold the title. It is now a row of
-`REVIEWED`: the exact string of the lists, free only as a whole line or value, why, who read it and the day. The founder decided on the row that day.
+`REVIEWED`: the exact string of the lists, free only where its line holds nothing more, why, who read it and the day. The founder decided on the row that day.
 
 How to apply:
 - An ingest tool tests every finished record against the list (`findBlocked`) and writes no record that matches.

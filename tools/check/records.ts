@@ -81,10 +81,10 @@ export type Listed = { id: string; wikidata?: string; label: string };
  */
 export function listedProblems(listed: Listed[], people: Map<string, Pick<Rec, 'label' | 'ext' | 'flags'>>): string[] {
   const out: string[] = [];
-  for (const l of listed) {
+  for (const [i, l] of listed.entries()) {
     const rec = people.get(l.id);
     if (!rec) { out.push(`${l.id} is in the hand list and no record has this id`); continue; }
-    if (rec.label !== l.label) out.push(`${l.id}: the hand list says "${l.label}", the record is "${rec.label}"`);
+    if (rec.label !== l.label) out.push(`${l.id}: records[${i}].label of the hand list is not the label of the record`);
     if (l.wikidata !== undefined && rec.ext?.wikidata !== l.wikidata) out.push(`${l.id}: the hand list says ${l.wikidata}, the record has ${rec.ext?.wikidata ?? 'no Wikidata id'}`);
     if (!rec.flags?.includes('no-depiction')) out.push(`${l.id} is in the hand list and its record does not carry the flag no-depiction; run the ingest tool of the record again`);
   }
@@ -97,11 +97,11 @@ export function listedProblems(listed: Listed[], people: Map<string, Pick<Rec, '
  * A record of islam.museum gets the flag by the marks of islam.museum, and is held to the same rule here. Pure.
  */
 export function entityProblems(entities: { wikidata: string; label: string }[], people: { id: string; ext?: Record<string, string>; flags?: string[] }[]): string[] {
-  const byId = new Map(entities.map((e) => [e.wikidata, e]));
+  const byId = new Map(entities.map((e, i) => [e.wikidata, i]));
   const out: string[] = [];
   for (const rec of people) {
-    const e = rec.ext?.wikidata === undefined ? undefined : byId.get(rec.ext.wikidata);
-    if (e && !rec.flags?.includes('no-depiction')) out.push(`${rec.id} is made from ${e.wikidata} ("${e.label}"), which the hand list names, and does not carry the flag no-depiction; run the ingest tool of the record again`);
+    const i = rec.ext?.wikidata === undefined ? undefined : byId.get(rec.ext.wikidata);
+    if (i !== undefined && !rec.flags?.includes('no-depiction')) out.push(`${rec.id} is made from ${rec.ext!.wikidata} (entities[${i}]), which the hand list names, and does not carry the flag no-depiction; run the ingest tool of the record again`);
   }
   return out;
 }
@@ -115,7 +115,7 @@ export function unflaggedProphet(rec: Pick<Rec, 'id' | 'label' | 'desc' | 'flags
   if (rec.flags?.includes('no-depiction')) return undefined;
   const says = `${rec.label}. ${rec.desc ?? ''}`;
   const holy = /(?:^|\. )(?:Islamic |Biblical |Hebrew |Quranic |Qur'anic )?prophets?(?: and| in| of (?:Islam|God|Israel)|,|\.|$)|\bcompanion of (?:the prophet|muhammad)\b|\b(?:biblical|quranic|qur'anic) (?:figure|character|patriarch|matriarch)\b/i;
-  return holy.test(says) ? `${rec.id}: "${rec.label}" is described as a prophet, a Companion or a figure of scripture and does not carry the flag no-depiction (schema/no-depiction.json)` : undefined;
+  return holy.test(says) ? `${rec.id}: its label or its desc speaks of a prophet, a Companion or a figure of scripture and does not carry the flag no-depiction (schema/no-depiction.json)` : undefined;
 }
 
 export const schemaCheck: Check = {
@@ -140,7 +140,7 @@ export const schemaCheck: Check = {
     eachLine((file, line, text, rec, cls) => {
       const bad = (message: string) => problems.push({ file, line, message });
       if (!rec) return bad('the line is not JSON');
-      if (typeof rec.id !== 'string' || !rec.id.startsWith(cls + '/')) return bad(`the id "${rec.id}" does not belong to the folder ${cls}`);
+      if (typeof rec.id !== 'string' || !rec.id.startsWith(cls + '/')) return bad(`the id does not belong to the folder ${cls}`);
       if (!(CLASSES as readonly string[]).includes(cls)) return bad(`"${cls}" is not a class`);
       if (file !== prevFile) { prev = ''; prevFile = file; }
       if (rec.id <= prev) bad(`${rec.id}: the shard is not sorted by id`);
@@ -160,7 +160,7 @@ export const schemaCheck: Check = {
       }
       for (const n of rec.names ?? []) {
         if (!n.t || !n.lang) bad(`${rec.id}: a name has no text or no language tag`);
-        else if (!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(n.lang)) bad(`${rec.id}: "${n.lang}" is not a language tag`);
+        else if (!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(n.lang)) bad(`${rec.id}: names[${rec.names!.indexOf(n)}].lang is not a language tag`);
       }
       for (const e of rec.rel ?? []) {
         if (!Array.isArray(e) || typeof e[0] !== 'string' || typeof e[1] !== 'string') { bad(`${rec.id}: an edge is not [predicate, target, qualifiers]`); continue; }

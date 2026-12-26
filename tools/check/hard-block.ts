@@ -4,7 +4,7 @@
 //
 // A failure says the file, the line and the NUMBER of the entry in the list. It never says the name, and it never repeats the
 // text: the output of a check is public, and the rule holds for it too.
-import { findBlocked, findBlockedTitle, redact, type Hit } from '../safety/blocked.ts';
+import { findBlocked, findBlockedTitle, holdsReviewed, redact, type Hit } from '../safety/blocked.ts';
 import { lineAt } from '../safety/normalise.ts';
 import { isLink, isText, read, size, trackedFiles, type Problem } from './lib.ts';
 
@@ -78,7 +78,7 @@ export function blockedIn(file: string, text: string): { line: number; entry: nu
   const whole = JSON_START.test(text) && !file.endsWith('.jsonl') ? parsed(text) : undefined;
   // Lines of JSON, whatever the file is called (.jsonl, .ndjson, none).
   if (file.endsWith('.jsonl') || (whole === undefined && JSON_START.test(text) && parsed(text.slice(0, (text.indexOf('\n') + 1 || text.length + 1) - 1)) !== undefined)) {
-    return text.split('\n').flatMap((line, i) => (line.trim() ? entriesOf(parsed(line) ?? line).map((entry) => ({ line: i + 1, entry })) : []));
+    return text.split('\n').flatMap((line, i) => (line.trim() ? [...new Set([...entriesOf(parsed(line) ?? line), ...(holdsReviewed(line) ? findBlocked(line).map((h) => h.entry) : [])])].map((entry) => ({ line: i + 1, entry })) : []));
   }
   const found = new Map(findBlocked(text).map((h) => [h.entry, lineAt(text, h.at)]));
   if (whole !== undefined) {
