@@ -5,9 +5,10 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { holdingsLine } from './holdings.ts';
-import { num } from './html.ts';
+import { esc, num } from './html.ts';
 import type { Out } from './out.ts';
 import type { R, Store } from './store.ts';
+import { t } from './strings.ts';
 import { CLASS_INDEX } from '../templates/record.ts';
 import { dataFiles, dataTermsLine, licenceName } from './licence.ts';
 import { openRecords } from '../../tools/media/lib/withheld.ts';
@@ -32,6 +33,10 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   out.write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${
     maps.map((m) => `<sitemap><loc>${origin}/${m}</loc></sitemap>`).join('\n')}\n</sitemapindex>\n`);
   out.write('robots.txt', `# Every crawler is welcome, search engines and AI crawlers included.\nUser-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`);
+
+  // The museum as a search engine of the browser: the link rel="search" of every page names this file.
+  out.write('opensearch.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">\n<ShortName>${
+    esc(t('mark.name'))}</ShortName>\n<Description>${esc(`${t('find.label')}: ${t('site.title')}`)}</Description>\n<InputEncoding>UTF-8</InputEncoding>\n<Image width="16" height="16" type="image/svg+xml">${origin}/favicon.svg</Image>\n<Url type="text/html" method="get" template="${origin}/search/#q={searchTerms}"/>\n</OpenSearchDescription>\n`);
 
   const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
   out.write('llms.txt', `# ${store.site.title}

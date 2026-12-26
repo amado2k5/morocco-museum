@@ -8,11 +8,12 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { hasThumb } from '../templates/parts.ts';
 import { rulersOf } from '../templates/calendar.ts';
 import { accountFile, type Lack } from './floor.ts';
+import { introsWritten, LIST_DIR } from './intros.ts';
 import { wordCount } from './prose.ts';
 import { STORY_CLASSES, type R, type Store } from './store.ts';
 import { frontOf } from './writings.ts';
 
-export type TextKind = 'chapter' | 'land' | 'unit' | 'door' | 'state' | 'ruler' | 'record' | 'story';
+export type TextKind = 'chapter' | 'land' | 'unit' | 'door' | 'state' | 'ruler' | 'record' | 'story' | 'list';
 export type Measure = { words: number; citations: number; sources: number };
 /** The least that a text of each kind has. The number of sources is asked of a chapter alone. */
 export const TEXT_FLOORS: Record<TextKind, Measure> = {
@@ -24,6 +25,8 @@ export const TEXT_FLOORS: Record<TextKind, Measure> = {
   ruler: { words: 200, citations: 4, sources: 0 },
   record: { words: 150, citations: 3, sources: 0 },
   story: { words: 800, citations: 15, sources: 0 },
+  // The introduction of a hall or of a list of a class (content/en/list/): 60 to 120 words, cited.
+  list: { words: 60, citations: 1, sources: 0 },
 };
 /** A region, a province or a prefecture: the units that each have an account (T4). */
 export const UNIT_KINDS = ['region', 'province', 'prefecture'];
@@ -122,6 +125,7 @@ export function coverageOf(store: Store, own: (r: R) => Measure | undefined = ow
       accounts.add(r.id);
     } else if (typeof r.x?.summary === 'string' && measure(r.x.summary).words >= TEXT_FLOORS[textKind(store, r)].words) accounts.add(r.id);
   }
+  for (const x of introsWritten(store)) texts.push({ id: `list/${x.name}`, kind: 'list', ...measure(frontOf(readFileSync(join(ROOT, LIST_DIR, `${x.name}.md`), 'utf8')).body) });
   const add = (row: Row, r: R) => {
     row.records++;
     if (store.schema.classes[r.cls]?.page && !r.below) row.pages++;

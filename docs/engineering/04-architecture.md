@@ -29,7 +29,12 @@ schema/                                            classes, kinds, predicates, l
 data/<class>/<source>-<nn>.jsonl                   the graph: one record a line
 derived/<name>/…                                   data computed by a tool on the Mac (library matches, media pack lists,
                                                    coverage); never edited by hand
+derived/villages/<commune>.json, protected/<province>.json, elections.json, thurayya.json
+                                                   rows without a record that a page prints; the form: site/lib/derived.ts.
+                                                   elections.json alone is written by hand, each row with its evidence
 content/en/<class>/<slug>.md                       prose with citations (CC BY-SA 4.0)
+content/en/list/<name>.md                          the introduction of a hall or of the list of a class: 60 to 120 words, cited
+                                                   (<name>: the address with "-" for "/", as people.md, library-sources.md)
 content/en/pages/*.md                              the legal and method pages
 site/                                              the generator: templates, components, styles, scripts, fonts, strings
 tools/ingest/                                      harvested material → records (run on the Mac, not in CI)
@@ -94,6 +99,7 @@ The identifiers in this example are left open on purpose: an identifier is never
 | `rel[]` | Edges `[predicate, target id, qualifiers]`, written once; inverses are computed at build |
 | `facts[]` | Literal facts that are not edges: key, value, unit, date, source index |
 | `stops[]` | For a route: ordered stops, each a record id or a named point, with the source that names it |
+| `stretches[]` | For a route that is a net of roads: each stretch with its two ends as words (`from`, `to`: `t`, and `id` where a record is joined), its length or lengths in kilometres as the source gives them (`km[]`), the source's word for how sure it is (`cert`), its source (`s`, required) and its lines (`line[][]`, points as `[latitude, longitude]`). A crossing keeps `stops[]` |
 | `ext` | Identifiers in other systems |
 | `img[]` | Media record ids; the first is the lead picture |
 | `src[]` | The sources of the record. Every fact, name and edge points to one by index. At least one is required |

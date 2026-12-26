@@ -6,5 +6,9 @@
   "gone": {
     "source/geonames": "The record named GeoNames as a source of the museum. The host of its data files is closed to all robots (schema/closed-sites.json, decision D63), and no record of the museum took anything from it."
   },
-  "pages": {}
+  "pages": {
+    "/collection/holders/m/": "/collection/holders/",
+    "/people/occupation/scholar/": "/people/profession/scholar/",
+    "/people/occupation/writer/": "/people/profession/writer/"
+  }
 }

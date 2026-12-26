@@ -1,6 +1,5 @@
 // The records of the twenty-one chapters, from schema/periods.json.
 import { CHAPTERS, chapterPrecision, yearText, type BoundarySource } from './chronology.ts';
-import { withCareById } from './fixes.ts';
 import type { Rec, Src } from './types.ts';
 
 type Chapter = (typeof CHAPTERS)[number];
@@ -30,8 +29,8 @@ function boundaries(c: { shown_start?: string; src: { start?: BoundarySource; en
     ...(end ? src(end, `The last year of the chapter is taken from ${name(end)}.${more(end)}`) : [])];
 }
 
-// The chapters. One whose account tells of painful history has its row in schema/record-fixes.json (`care`).
-export const chapterRecords = (chapters: readonly Chapter[] = CHAPTERS): Rec[] => withCareById(chapters.map((c, i) => {
+// The chapters. Their care notice comes in tools/ingest/base.ts, with that of the lands and the doors.
+export const chapterRecords = (chapters: readonly Chapter[] = CHAPTERS): Rec[] => chapters.map((c, i) => {
   const src: Src[] = [{ id: OWN, note: 'The cut of the story into chapters is the museum\'s own.' }];
   src.push(...boundaries(c));
   // Each year has the source that schema/periods.json names for it. Where the file names none, the year has none, and the check says so.
@@ -47,4 +46,4 @@ export const chapterRecords = (chapters: readonly Chapter[] = CHAPTERS): Rec[] =
     src, prov: PROV, imp: 1,
   };
   return rec;
-}));
+});

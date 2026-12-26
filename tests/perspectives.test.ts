@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { cardSlideCount, RECORD_WORDS, recordSlides, SOURCES_A_SLIDE, sourceSlides, together, TOGETHER_WORDS } from '../site/lib/card-slides.ts';
+import { cardSlideCount, openingSlides, RECORD_WORDS, recordSlides, SOURCES_A_SLIDE, sourceSlides, together, TOGETHER_WORDS } from '../site/lib/card-slides.ts';
 import type { Out } from '../site/lib/out.ts';
 import { Notes, wordCount } from '../site/lib/prose.ts';
 import type { R, Store } from '../site/lib/store.ts';
@@ -84,6 +84,9 @@ test('the order is stated and kept', () => {
   assert.match(faults((c) => { c.views.reverse(); }), /follow the alphabet of their holders/);
   // The founder's order for matters of faith is not the alphabet; the article of a name does not count.
   assert.equal(faults((c) => { c.order = 'faith'; c.views.reverse(); }), '');
+  // "As reported by" is no part of a name: such a holder stands where the author's name stands.
+  assert.equal(faults((c) => { c.views[0].holder = 'The Miller'; c.views[1].holder = 'As reported by Peter Vane'; }), '');
+  assert.match(faults((c) => { c.views[0].holder = 'As reported by Peter Vane'; c.views[1].holder = 'The Miller'; }), /"The Miller" stands after "As reported by Peter Vane"/);
   assert.equal(faults((c) => { c.views[0].holder = 'The Baker'; c.views[1].holder = 'Carpenter'; }), '');
 });
 
@@ -240,10 +243,11 @@ test('the page of the story shows its opening and then its cards, and the show g
   assert.deepEqual([...pages.keys()], ['/story/the-well/', '/story/the-well/show/']);
   inOrder(pages.get('/story/the-well/')!, ['Perspectives · 2 questions', 'class="story-intro"', 'href="#p-ownership"', 'href="#p-name"', '<h2 id="h-p-ownership">Whose is the old well?</h2>', '<h3 id="h-v-ownership-1">', '<h3 id="h-r-ownership">', '<h2 id="h-p-name">', 'id="h-sources"']);
   const show = pages.get('/story/the-well/show/')!;
-  assert.equal(show.match(/ data-slide>/g)?.length, 8, 'the title, two cards of three slides and the sources');
-  assert.equal(slideCount(storeOf([]), s), 8);
-  assert.match(show, /data-show-count>8 slides</);
-  inOrder(show, ['id="h-s-0"', 'id="p-ownership"', '<li>The Town of Lower Tarn</li>', '<li>The Town of Upper Tarn</li>', 'Two positions follow, then the record.', 'id="vs-ownership"', 'Lower Tarn&#39;s position', 'Upper Tarn&#39;s position', 'id="r-ownership"', 'The museum gives no verdict.', 'id="p-name"', 'id="s-end"']);
+  assert.equal(show.match(/ data-slide>/g)?.length, 9, 'the title, the opening, two cards of three slides and the sources');
+  assert.equal(slideCount(storeOf([]), s), 9);
+  assert.match(show, /data-slides="9"/);
+  assert.match(show, /data-show-count>9 slides</);
+  inOrder(show, ['id="h-s-0"', 'id="s-open"', 'id="p-ownership"', '<li>The Town of Lower Tarn</li>', '<li>The Town of Upper Tarn</li>', 'Two positions follow, then the record.', 'id="vs-ownership"', 'Lower Tarn&#39;s position', 'Upper Tarn&#39;s position', 'id="r-ownership"', 'The museum gives no verdict.', 'id="p-name"', 'id="s-end"']);
   assert.match([...built(story()).values()][0]!, /Perspectives · 1 question</);
 });
 
@@ -265,6 +269,16 @@ test('a record is cut at the end of a sentence that has its citation, and nowher
   // A piece that no cut can make shorter stops the build: the writer cites nearer to the statement.
   assert.throws(() => recordSlides(says, 39), /has 40 words without a citation at the end of a sentence/);
   assert.equal(recordSlides(card().record!.says).length, 1);
+});
+
+test('the opening of a story is cut by the word rule of a record, and nothing of it is lost', () => {
+  const intro = [sentence('One', 60), sentence('Two', 60), sentence('Three', 60), `${sentence('Four', 100).replace(/\.$/, ' ended.')} {cite:council-book p.1 "x. Y"} ${sentence('Five', 90)}`].join('\n\n');
+  const parts = openingSlides(intro);
+  assert.deepEqual(parts.map((x) => x.split(' ')[0]), ['One', 'Three', 'Four', 'Five']);
+  assert.equal(parts.join(' ').replace(/\s+/g, ' '), intro.replace(/\s+/g, ' '));
+  for (const x of parts) assert.ok(wordCount(x) <= RECORD_WORDS);
+  assert.throws(() => openingSlides(sentence('Long', RECORD_WORDS + 1)), /has 151 words; a slide of the show holds 150/);
+  assert.deepEqual(openingSlides('The town of St. Tarn is old.'), ['The town of St. Tarn is old.']);
 });
 
 test('positions share a slide or have one each, by the words of the longest', () => {
