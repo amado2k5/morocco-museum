@@ -33,7 +33,7 @@ function classWay(store: Store, cls: string, text: string): [string, string, str
 
 const isProvince = (p: R) => p.kind === 'province' || p.kind === 'prefecture';
 
-/** The regions of the country that the museum has a record of. The Land hall lists them under the heading "h-regions" when there is one. */
+/** The regions of the census list that the museum has a record of. The Land hall lists them under the heading "h-regions" when there is one. */
 export const regionsOf = (store: Store): R[] => (store.byClass.get('place') ?? []).filter((p) => p.kind === 'region');
 
 /** The stories of the Stories hall, in its order. The hall lists them for a class under the heading "h-teach" when there is one. */

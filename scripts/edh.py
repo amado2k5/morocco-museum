@@ -11,7 +11,7 @@ Files: datasets/edh/. Licence CC BY-SA 4.0.
 """
 import csv, io, json, os, re, sys, tempfile, urllib.request, zipfile
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, UA, RateLimiter, fetch, write_file, record
+from common import ROOT, UA, RateLimiter, fetch, open_url, write_file, record
 
 csv.field_size_limit(1 << 30)
 L = RateLimiter(1.0)
@@ -25,7 +25,7 @@ DUMPS = ["HD000001-HD010000", "HD010001-HD020000", "HD020001-HD030000", "HD03000
 def to_temp(url, suffix):
     L.wait()
     t = tempfile.NamedTemporaryFile(delete=False, suffix=suffix)
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r:
+    with open_url(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r:
         while True:
             b = r.read(8 << 20)
             if not b: break

@@ -19,7 +19,7 @@ What is written ($MUSEUM_WORK/census/):
   - report.json         the counts, and the files with their SHA-256
 
 The tool stops when the list does not have the shape that it expects: 12 regions, 75 provinces and prefectures,
-1,503 communes, and sums that agree (the regions give the country; the communes of a province give the province).
+1,503 communes, and sums that agree (the regions give the sum of the whole list; the communes of a province give the province).
 A number of the list is never changed here.
 
 Rights: the manifest of the harvest records the terms of hcp.ma. The figures and the names may be used again with
@@ -61,7 +61,7 @@ KINDS = [
 MILIEU = re.compile(r"\s*\(milieu (urbain|rural)\)\s*$")
 ARTICLE = re.compile(r"^(?:de l'|de l’|de |d'|d’|du |des )")
 NOTE = "* Données recueillies auprès de l'Administration locale"
-# The population of a region and of a province in the towns and in the country, as the first tables give it.
+# The population of a region and of a province in its towns and outside them, as the first tables give it.
 SPLIT = {"urbain": "population_urban", "rural": "population_rural"}
 
 
@@ -162,7 +162,7 @@ def read_units(path):
         by_code[code] = unit
         units.append(unit)
     if national is None:
-        raise SystemExit("census: the line of the whole country is missing")
+        raise SystemExit("census: the line of the whole list is missing")
 
     # The parent of each unit, from the code and from the order of the list. A code begins with the code of its
     # province, which has four or five digits.
@@ -235,7 +235,7 @@ def check_units(units, by_code, national):
     for key in ("moroccans", "foreigners", "population", "households"):
         total = sum(u[key] for u in regions)
         if total != national[key]:
-            raise SystemExit(f"census: the regions give {total} for {key}; the line of the country says {national[key]}")
+            raise SystemExit(f"census: the regions give {total} for {key}; the line of the whole list says {national[key]}")
     # The provinces of a region give the region; the communes of a province give the province. An arrondissement,
     # a prefecture of arrondissements and an urban centre are parts of a commune and are not counted again.
     def province_of(u):

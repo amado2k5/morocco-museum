@@ -10,7 +10,7 @@ README, sources). Files land in datasets/cldf/<dataset>/; _filter.json says what
 """
 import csv, io, json, os, sys, tempfile, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, UA, RateLimiter, fetch, write_file, record
+from common import ROOT, UA, RateLimiter, fetch, open_url, write_file, record
 
 csv.field_size_limit(1 << 30)
 L = RateLimiter(1.0)
@@ -41,7 +41,7 @@ def to_temp(url):
     """Stream a raw file to a temporary file (large CSVs never sit in memory)."""
     L.wait()
     t = tempfile.NamedTemporaryFile(delete=False, suffix=".csv")
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r:
+    with open_url(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=900) as r:
         while True:
             b = r.read(8 << 20)
             if not b: break
