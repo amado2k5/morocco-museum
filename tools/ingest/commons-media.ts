@@ -1,7 +1,8 @@
 // Media records for the harvested pictures of Wikimedia Commons: `data/media/commons-<nn>.jsonl`.
 //   node tools/ingest/commons-media.ts                    the sets named in SETS below
 //   node tools/ingest/commons-media.ts --list <set> …     writes no record: lists the pictures of these sets that
-//                                                         the licence allows, for the contact sheets of a look
+//                                                         the licence allows, for the contact sheets of a look, and
+//                                                         beside them the refused files, each with the reason
 // Each record has the licence class, the author credit and the address of the Commons file page. Three things
 // decide whether a picture gets a record and which flags it has:
 //   1. the licence (`commonsLicence`), and that no AI tool made the picture;
@@ -15,12 +16,12 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { FORMAT } from '../media/lib/format.ts';
-import { usablePictures } from '../media/lib/probe.ts';
+import { loadProbe, usablePictures } from '../media/lib/probe.ts';
 import { widthsFor } from '../media/lib/widths.ts';
 import {
   categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, usGroundProblems, type Sidecar, type UsGrounds, clip,
 } from './lib/commons-media.ts';
-import { placeReader, placesProblems, type Places } from './lib/commons-places.ts';
+import { placeReader, placesProblems, tiedSets, type Places } from './lib/commons-places.ts';
 import { sourceTitle, TITLE_LIMIT, titleOf } from './lib/english-titles.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { writeImports } from './lib/imports.ts';
@@ -65,9 +66,14 @@ function main(): void {
   if (listOnly && !named.length) throw new Error('--list needs the name of a set');
   const sets = listOnly ? named : SETS;
   const pictures = usablePictures();
+  const probed = loadProbe();
   // A picture without its live line in the manifests gets no record (decision D75): the line gives the licence, the sha256 and the day.
-  const manifest = liveLines(sets.concat(sets.includes(HAND) ? WAITING : []).map((x) => `images/commons/${x}/`));
-  const where = sets.every((x) => x === HAND) ? undefined : placeReader(readChecked<Places>(['schema', 'commons-places.json'], placesProblems));
+  const places = readChecked<Places>(['schema', 'commons-places.json'], placesProblems);
+  // The sets that tie their pictures to a record: a picture is kept once, and its record names each such set that holds it.
+  const tying = (places.sets ?? []).map(([set]) => set);
+  const manifest = liveLines([...new Set([...sets, ...(sets.includes(HAND) ? WAITING : []), ...tying])].map((x) => `images/commons/${x}/`));
+  const tied = tiedSets(manifest.keys(), tying);
+  const where = sets.every((x) => x === HAND) ? undefined : placeReader(places);
   const review = MediaReview.load();
   const us = new Map(readChecked<UsGrounds>(['schema', 'commons-us-grounds.json'], usGroundProblems).grounds.map((g) => [g.id, g.why]));
   const usMet = new Set<string>();
@@ -85,6 +91,7 @@ function main(): void {
   // The pictures of each set that the licence allows: each of them must have been looked at.
   const candidates: Record<string, number> = {};
   const listed: Record<string, unknown>[] = [];
+  const refused: { id: string; set: string; title: string; why: string }[] = [];
   const notOfHome: string[] = [];
   const dropped: string[] = [];
   const cleared: string[] = [];
@@ -110,8 +117,9 @@ function main(): void {
       if (!/^\d+\.json$/.test(f)) continue;
       const pageid = f.slice(0, -5);
       const p = pictures.get(`commons/${pageid}`);
+      const refuse = (why: string) => { refused.push({ id: `media/commons-${pageid}`, set, title: fileTitle(s.title), why }); };
       // A file is kept by the first set that holds it; the probe index says which path that is.
-      if (!p) { bump('no usable picture (not a raster file, too small, unreadable, or failed)'); continue; }
+      if (!p) { refuse(probed.has(`commons/${pageid}`) ? 'no usable picture (not a raster file, too small, unreadable, or failed)' : 'its size is not known: run tools/media/probe.ts commons'); bump('no usable picture (not a raster file, too small, unreadable, or failed)'); continue; }
       if (!p.path.startsWith(`images/commons/${set}/`) && !(set === HAND && waits(p.path) && chosen.has(`media/commons-${pageid}`))) { bump('kept by another set'); continue; }
       const side: Sidecar = { ...s, pageid, set };
       const id = `media/commons-${pageid}`;
@@ -124,12 +132,14 @@ function main(): void {
         // An entry that the file does not need would hide a change of its ground on Commons.
         if (!localPd(side)) throw new Error(`schema/commons-us-grounds.json: Commons names no ground of one country for ${id}; take the entry out`);
       }
-      if ('why' in made) { bump(made.why.replace(/"[^"]*"/, '…')); continue; }
+      if ('why' in made) { refuse(made.why); bump(made.why.replace(/"[^"]*"/, '…')); continue; }
       // What a person saw in the picture is its alternative text; the text of the file page is cut and in the words of its author.
       const seen = review.lineOf(id)?.shows;
       if (seen) made.rec.desc = seen;
       if (line.sha256) made.rec.x = { ...made.rec.x, sha256: line.sha256 };
-      if (findBlocked(JSON.stringify(made.rec)).length) { bump('left out by the content-safety rule'); continue; }
+      const more = (tied.get(pageid) ?? []).filter((x) => x !== set);
+      if (more.length) made.rec.x = { ...made.rec.x, sets: more };
+      if (findBlocked(JSON.stringify(made.rec)).length) { refuse('the content-safety rule'); bump('left out by the content-safety rule'); continue; }
       candidates[set]++;
       const words = commonsFlagWords(side);
       // A person chose the picture for a record: the place words of its title do not decide whether it belongs here.
@@ -139,7 +149,8 @@ function main(): void {
         listed.push({
           id: made.rec.id, set, title: fileTitle(s.title), path: p.path, cats: categoriesOf(side), desc: plain(s.description).slice(0, 300),
           place: place.cls, ...(place.elsewhere ? { elsewhere: place.elsewhere } : {}), words: words.map((w) => w.flag),
-          flags: made.rec.flags ?? [], ...(drop ? { drop } : {}),
+          flags: made.rec.flags ?? [], lic: made.rec.lic, author: made.rec.facts?.find((f) => f.k === 'author')?.v, ow: p.ow, oh: p.oh, names: [plain(s.title), ...((made.rec.x?.also as string[] | undefined) ?? [])],
+          sets: [set, ...more], ...(drop ? { drop } : {}),
         });
         continue;
       }
@@ -171,6 +182,7 @@ function main(): void {
   if (listOnly) {
     const file = join(WORK, 'objects', `commons-candidates-${named.join('+')}.json`);
     writeFileSync(file, JSON.stringify(listed, null, 1) + '\n');
+    writeFileSync(join(WORK, 'objects', `commons-refused-${named.join('+')}.json`), JSON.stringify(refused, null, 1) + '\n');
     console.log(`commons: ${listed.length} pictures of ${named.join(', ')} listed in ${file}; no record written`);
     return;
   }

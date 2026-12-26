@@ -193,7 +193,8 @@ export const licences: Check = {
       const first = [...FIRST.values()].flatMap((ids) => [...ids]).filter((id) => linkable.has(id));
       ofRefused.push(...firstRankProblems(first, (id) => withPicture.has(id), (id) => linkable.get(id)!.includes('no-depiction'), none, waiting).map((message) => ({ file: REFUSED_FILE, message })));
     } catch (e) { ofRefused.push({ file: REFUSED_FILE, message: (e as Error).message }); }
-    const ofLinks: Problem[] = [...ofRefused, ...linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id), refused, added)];
+    const ofLinks: Problem[] = [...ofRefused, ...linkProblems(links, (id) => linkable.get(id), (id) => flagsOfMedia.get(id), refused, added,
+      (JSON.parse(readFileSync(join(ROOT, 'schema', 'commons-places.json'), 'utf8')) as { sets?: [string, string][] }).sets)];
     for (const l of links) pictures.push({ file: l.file, line: l.line, id: l.id, img: l.img, flags: linkable.get(l.id) ?? [] });
     const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy?: boolean }>;
     return [...ofLinks, ...licenceProblems(media, pictures, readIndex(join(ROOT, 'derived', 'media')), classes)];

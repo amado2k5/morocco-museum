@@ -2,7 +2,13 @@
 // The word lists are data: schema/commons-places.json. `home` holds the words for places of the country of the
 // museum, `elsewhere` the words for places abroad. Pure functions: the caller reads the file.
 
-export type Places = { home: string[]; elsewhere: string[] };
+export type Places = {
+  home: string[]; elsewhere: string[];
+  /** A set of the harvest whose category on Commons names one record of the museum: [set, record id]. A person confirmed each row. */
+  sets?: [string, string][];
+};
+/** A set that names a time, a subject or a sensitive matter: its pictures come in by a statement about the file, never by the set. */
+const NO_TIE = /^(?:morocco-\d+s?|historical-images-.*|cities-of-.*|maps-of-.*|.*-in-(?:art|morocco)|hubert-lyautey|french-conquest|rif-republic|tirailleurs-marocains|moroccan-black-guard)$/;
 export type PlaceClass = 'home' | 'elsewhere' | 'both' | 'neither';
 
 /**
@@ -36,6 +42,15 @@ export function placesProblems(p: unknown): string[] {
       seen.add(w);
     }
   }
+  if (o?.sets !== undefined && !Array.isArray(o.sets)) out.push('"sets" is not a list of rows');
+  const named = new Set<string>();
+  for (const row of Array.isArray(o?.sets) ? o.sets : []) {
+    const [set, id] = Array.isArray(row) ? row : [];
+    if (!Array.isArray(row) || row.length !== 2 || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(set ?? '') || !/^(?:place|monument)\/[a-z0-9-]+$/.test(id ?? '')) { out.push(`"sets": ${JSON.stringify(row)} is not a set and the id of a place or a monument`); continue; }
+    if (NO_TIE.test(set!)) out.push(`"sets": "${set}" names a time or a subject, and ties nothing`);
+    if (named.has(set!)) out.push(`"sets": "${set}" is there twice; a set names one record`);
+    named.add(set!);
+  }
   if (Array.isArray(o?.home) && Array.isArray(o?.elsewhere)) {
     for (const w of o.elsewhere) if (o.home.includes(w)) out.push(`"${w}" is in both lists`);
   }
@@ -52,4 +67,15 @@ export function placeReader(p: Places): (texts: string[]) => { cls: PlaceClass; 
     const o = elsewhere.exec(t)?.[0];
     return { cls: h && o ? 'both' : h ? 'home' : o ? 'elsewhere' : 'neither', ...(h ? { home: h } : {}), ...(o ? { elsewhere: o } : {}) };
   };
+}
+
+/** The sets of `tying` that hold each picture, by its page id. `paths` are the live files of the harvest. */
+export function tiedSets(paths: Iterable<string>, tying: string[]): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  for (const p of paths) {
+    const m = /^images\/commons\/([^/]+)\/(\d+)\.[^./]+$/.exec(p);
+    if (!m || m[2] === undefined || p.endsWith('.json') || !tying.includes(m[1]!)) continue;
+    out.set(m[2], [...new Set([...(out.get(m[2]) ?? []), m[1]!])].sort());
+  }
+  return out;
 }
