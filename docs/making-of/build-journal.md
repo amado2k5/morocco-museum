@@ -385,6 +385,12 @@ have no tie; 2 are left out by hand.
 - Two caricatures and seven studio photographs of people as "types" wait for an account that says what they are
   (`docs/engineering/picture-review.md`: 14 hidden pictures in all).
 
+**A fresh reader then compared every record with the stored file of the Met,** and the set was repaired: the years of the
+Met decide a date and its words are printed; a tie is the statement of the Met with its doubt; a printer is no maker; "From"
+is no findspot; every page says whose title it prints and why a picture is held back; a picture without a line of the review
+gets no record. Two necklaces left, because their culture is doubted. Four printed cards of "types" and nations are hidden too.
+After it: 128 objects (81, 41 and 6), 110 pictures shown, 18 hidden.
+
 **Human remains.** Jebel Irhoud has its page, and its picture stands behind the notice: no card, no thumbnail.
 
 **Measures.** 3,931 pages (7,016 files), with the records of islam.museum merged in. All 37 checks pass. 1,566 tests:
