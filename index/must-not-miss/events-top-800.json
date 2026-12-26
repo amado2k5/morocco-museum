@@ -456,6 +456,22 @@
   ]
  },
  {
+  "id": "Q392538",
+  "en": "Battle of Sagrajas",
+  "ar": "معركة الزلاقة",
+  "fr": "bataille de Sagrajas",
+  "desc": "1086 battle of the Reconquista",
+  "sitelinks": 45,
+  "wiki_en": "Battle of Sagrajas",
+  "kind": [
+   "Q178561"
+  ],
+  "coord": {
+   "lat": 38.923056,
+   "lon": -6.901389
+  }
+ },
+ {
   "id": "Q838695",
   "en": "First Congo War",
   "ar": "حرب الكونغو الأولى",

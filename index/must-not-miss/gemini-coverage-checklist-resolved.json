@@ -1979,6 +1979,22 @@
  },
  {
   "period": "almoravids",
+  "kind": "event",
+  "name_en": "Battle of Sagrajas (Zallaqa)",
+  "name_ar": "معركة الزلاقة",
+  "name_fr": "Bataille de Sagrajas",
+  "name_zgh": null,
+  "date": "1086 CE / 479 AH",
+  "why": "Decisive Almoravid victory halting Alfonso VI's advance into Al-Andalus.",
+  "wikidata": "Q503744",
+  "qid": "Q392538",
+  "how": "name-search-top-hit",
+  "needs_check": true,
+  "hit_label": "Battle of Sagrajas",
+  "hit_description": "1086 battle of the Reconquista"
+ },
+ {
+  "period": "almoravids",
   "kind": "object",
   "name_en": "Minbar of the Kutubiyya Mosque",
   "name_ar": "منبر مسجد الكتبية",
