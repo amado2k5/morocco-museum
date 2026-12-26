@@ -5,9 +5,8 @@
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
-// No source yet. The thin slice read five coins of the American Numismatic Society; they were taken out when the
-// robots.txt of its host was read again (decision D63). Set 7 adds the collections whose hosts allow the harvest.
-export const SOURCES: string[] = [];
+// One tool for each holder, and only holders whose hosts allow the harvest (decisions D63 and D71).
+export const SOURCES: string[] = ['met'];
 
 function main(): void {
   const asked = process.argv.slice(2);
