@@ -4,12 +4,13 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { cardSlideCount, RECORD_WORDS, recordSlides, SOURCES_A_SLIDE, sourceSlides, together, TOGETHER_WORDS } from '../site/lib/card-slides.ts';
 import type { Out } from '../site/lib/out.ts';
-import { Notes } from '../site/lib/prose.ts';
+import { Notes, wordCount } from '../site/lib/prose.ts';
 import type { R, Store } from '../site/lib/store.ts';
 import { parseStory, recordsOf, storyRecord, type Story } from '../site/lib/story.ts';
 import { cardsOf, parseViews, quotedPhrases, showsCards, viewsFaults, type Card, type PageCards, type Views } from '../site/lib/views.ts';
-import { perspectivesSection } from '../site/templates/perspectives.ts';
+import { cardBody, cardSlides, perspectivesSection } from '../site/templates/perspectives.ts';
 import { recordPage } from '../site/templates/record.ts';
 import { slideCount, storyPages } from '../site/templates/story.ts';
 import { accountsWithoutRecord, linksToNoRecord } from '../tools/check/accounts.ts';
@@ -233,16 +234,97 @@ function built(s: Story, ...more: Partial<R>[]): Map<string, string> {
   return pages;
 }
 
-test('the page of the story shows its opening and then its cards, and the show gives each card a slide', () => {
+test('the page of the story shows its opening and then its cards, and the show gives each card its run of slides', () => {
   const s = story(STORY, card(), { ...card(), id: 'name', matter: 'What is the name of the well?' });
   const pages = built(s);
   assert.deepEqual([...pages.keys()], ['/story/the-well/', '/story/the-well/show/']);
   inOrder(pages.get('/story/the-well/')!, ['Perspectives · 2 questions', 'class="story-intro"', 'href="#p-ownership"', 'href="#p-name"', '<h2 id="h-p-ownership">Whose is the old well?</h2>', '<h3 id="h-v-ownership-1">', '<h3 id="h-r-ownership">', '<h2 id="h-p-name">', 'id="h-sources"']);
   const show = pages.get('/story/the-well/show/')!;
-  assert.equal(show.match(/ data-slide>/g)?.length, 4, 'the title, two cards and the sources');
-  assert.equal(slideCount(storeOf([]), s), 4);
-  inOrder(show, ['id="h-s-0"', 'id="p-ownership"', 'Lower Tarn&#39;s position', 'Upper Tarn&#39;s position', 'The museum gives no verdict.', 'id="p-name"', 'id="s-end"']);
+  assert.equal(show.match(/ data-slide>/g)?.length, 8, 'the title, two cards of three slides and the sources');
+  assert.equal(slideCount(storeOf([]), s), 8);
+  assert.match(show, /data-show-count>8 slides</);
+  inOrder(show, ['id="h-s-0"', 'id="p-ownership"', '<li>The Town of Lower Tarn</li>', '<li>The Town of Upper Tarn</li>', 'Two positions follow, then the record.', 'id="vs-ownership"', 'Lower Tarn&#39;s position', 'Upper Tarn&#39;s position', 'id="r-ownership"', 'The museum gives no verdict.', 'id="p-name"', 'id="s-end"']);
   assert.match([...built(story()).values()][0]!, /Perspectives · 1 question</);
+});
+
+// ── A card in the show ───────────────────────────────────────────────────────────────────────────────────────
+
+/** A sentence of `n` words with a word of its own, so that a lost or doubled sentence shows. */
+const sentence = (name: string, n: number): string => `${name} ${Array.from({ length: n - 1 }, (_, i) => `w${i}`).join(' ')}.`;
+
+test('a record is cut at the end of a sentence that has its citation, and nowhere else', () => {
+  const says = [sentence('One', 20), sentence('Two', 20), '{cite:council-book p.1 "two. and|three"} {cite:tarn-letters p.2}', sentence('Three', 30), '{cite:council-book p.3}',
+    'The town of St. Tarn {cite:tarn-letters p.4} voted', sentence('Four', 26), '{cite:council-book p.5}', 'It said "no". {cite:council-book p.6}', sentence('Five', 40), '{cite:council-book p.7}'].join(' ');
+  const parts = recordSlides(says, 40);
+  assert.equal(parts.join(' '), says, 'nothing is dropped, and nothing stands twice');
+  assert.deepEqual(parts.map((x) => x.split(' ')[0]), ['One', 'Three', 'The', 'Five']);
+  for (const x of parts) { assert.match(x, /[.!?]["”]? (?:\{cite:[^}]*\} ?)+$/, 'a slide ends with a sentence and its citation'); assert.ok(wordCount(x) <= 40); }
+  // Two pieces share a slide while there is room, to the last word.
+  assert.equal(wordCount(recordSlides(says, 70)[0]!), 70);
+  assert.equal(wordCount(recordSlides(says, 69)[0]!), 40);
+  // A piece that no cut can make shorter stops the build: the writer cites nearer to the statement.
+  assert.throws(() => recordSlides(says, 39), /has 40 words without a citation at the end of a sentence/);
+  assert.equal(recordSlides(card().record!.says).length, 1);
+});
+
+test('positions share a slide or have one each, by the words of the longest', () => {
+  const view = (n: number) => ({ says: `${sentence('It', n)} {cite:tarn-letters p.9 "these|words|do|not|count"}` });
+  assert.equal(together([view(150), view(TOGETHER_WORDS)]), true);
+  assert.equal(together([view(150), view(TOGETHER_WORDS + 1)]), false);
+  assert.equal(together([view(10), view(10), view(10)]), false, 'the room was measured for two');
+  const long = card();
+  long.views[1]!.says = view(TOGETHER_WORDS + 1).says;
+  const html = cardSlides(storeOf([LETTERS]), long, new Notes(), new Map()).map((x) => x.s);
+  assert.equal(html.length, 4);
+  assert.equal(cardSlideCount(long), 4);
+  // Both are treated the same: no position stands beside the question.
+  assert.doesNotMatch(html[0]!, /class="view"/);
+  for (const [k, name] of ['Lower', 'Upper'].entries()) {
+    inOrder(html[k + 1]!, [`<p class="eyebrow">Position ${k + 1} of 2</p>`, `>${name} Tarn&#39;s position</h2>`, `The Town of ${name} Tarn, `, 'In its own words']);
+    assert.equal(html[k + 1]!.match(/class="view"/g)?.length, 1);
+  }
+});
+
+test('the sources are cut into slides, and each note stands on one', () => {
+  assert.deepEqual(sourceSlides(0), [[1, 0]]);
+  assert.deepEqual(sourceSlides(SOURCES_A_SLIDE), [[1, SOURCES_A_SLIDE]]);
+  assert.deepEqual(sourceSlides(20, 10), [[1, 10], [11, 20]]);
+  assert.deepEqual(sourceSlides(21, 10), [[1, 10], [11, 20], [21, 21]]);
+  const c = card();
+  c.record!.says = Array.from({ length: SOURCES_A_SLIDE + 2 }, (_, i) => `Vote ${i} was held. {cite:council-book p.${i + 1}}`).join(' ');
+  const show = built(story(STORY, c)).get('/story/the-well/show/')!;
+  const notes = [...show.matchAll(/<li id="src-(\d+)"/g)].map((m) => Number(m[1]));
+  assert.deepEqual(notes, notes.map((_, i) => i + 1));
+  assert.equal(notes.length, SOURCES_A_SLIDE + 4);
+  inOrder(show, ['id="s-sources"', `<li id="src-${SOURCES_A_SLIDE}"`, 'id="s-end"', 'Sources (continued, 2 of 2)', `<ol class="src-list" start="${SOURCES_A_SLIDE + 1}">`]);
+  assert.equal(show.match(/ data-slide>/g)?.length, slideCount(storeOf([]), story(STORY, c)));
+});
+
+test('a card says in the show, word for word, what it says on the page', () => {
+  /** The words of the texts alone: the body of each position and of the record, with the numbers of the notes. */
+  const textOf = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const real = JSON.parse(readFileSync(join(ROOT, 'content', 'en', 'story', 'western-sahara-perspectives.views.json'), 'utf8')) as Views;
+  assert.ok(real.cards.length);
+  const [pageNotes, showNotes] = [new Notes(), new Notes()];
+  for (const c of [...real.cards, card()]) {
+    const page = cardBody(storeOf([]), c, pageNotes, new Map(), 3).s.replace(/<div class="view-src">[\s\S]*?<\/div>/g, '');
+    const slides = cardSlides(storeOf([]), c, showNotes, new Map()).map((x) => x.s);
+    assert.equal(slides.length, cardSlideCount(c));
+    const views = (html: string) => [...html.matchAll(/<article class="view"[\s\S]*?<\/article>/g)].map((m) => textOf(m[0]));
+    assert.deepEqual(views(slides.join('')), views(page));
+    assert.equal(views(page).length, c.views.length);
+    const record = /<section class="card-record"[^>]*><h3[^>]*>[\s\S]*?<\/h3>([\s\S]*?)<\/section>/.exec(page)![1]!;
+    assert.equal(slides.flatMap((x) => [...x.matchAll(/<div class="card-says">([\s\S]*?)<\/div>/g)].map((m) => textOf(m[1]!))).join(' '), textOf(record));
+    for (const part of recordSlides(c.record!.says)) assert.ok(wordCount(part) <= RECORD_WORDS);
+    // The heading of a later slide says which one it is, and the last line of the card stands once, at the end.
+    slides.slice(-recordSlides(c.record!.says).length).forEach((x, k, all) => assert.equal(x.includes(`(continued, ${k + 1} of ${all.length})`), k > 0));
+    assert.deepEqual(slides.map((x) => x.includes('The museum gives no verdict.')), slides.map((_, k) => k === slides.length - 1));
+    assert.ok(slides[0]!.includes(` id="p-${c.id}"`));
+    assert.doesNotMatch(slides.join(''), /class="view-src"/);
+    const ids = [...slides.join('').matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, 'an id stands once');
+  }
+  assert.deepEqual(showNotes.list, pageNotes.list, 'a note has the same number in both');
 });
 
 test('the link "How this card was made" leads to a paragraph of the method page', () => {
