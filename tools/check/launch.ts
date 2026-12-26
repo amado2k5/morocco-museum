@@ -72,14 +72,16 @@ export function fullness(): Fullness {
  * with the ending of its files (MEDIA_KINDS of tools/deploy/smoke-parts.mjs; a test holds that the two lists name
  * the same kinds). A kind that this museum never has is taken out there and here.
  */
-export const DEPLOY_MEDIA: Record<string, string> = { model: '.glb', film: '.mp4', sound: '.m4a' };
-/** The kinds of DEPLOY_MEDIA that the index of the media in this folder lists a file of. */
+export const DEPLOY_MEDIA: Record<string, string> = {};
+/** The endings of every file of the media that is no picture, whether the museum holds the kind or not. */
+export const MEDIA_ENDINGS: Record<string, string> = { model: '.glb', film: '.mp4', sound: '.m4a' };
+/** The kinds of MEDIA_ENDINGS that the index of the media in this folder lists a file of. */
 export function mediaKinds(dir: string = join(ROOT, 'derived', 'media')): Set<string> {
   const found = new Set<string>();
   if (!existsSync(dir)) return found;
   for (const name of readdirSync(dir).filter((f) => /^files-[A-Za-z0-9]+\.jsonl$/.test(f))) {
     const text = readFileSync(join(dir, name), 'utf8');
-    for (const [kind, ending] of Object.entries(DEPLOY_MEDIA)) if (text.includes(`${ending}","h":`)) found.add(kind);
+    for (const [kind, ending] of Object.entries(MEDIA_ENDINGS)) if (text.includes(`${ending}","h":`)) found.add(kind);
   }
   return found;
 }
@@ -88,10 +90,10 @@ export function mediaKinds(dir: string = join(ROOT, 'derived', 'media')): Set<st
  * The families of pictures that the smoke test of a deploy looks at, one picture of each, with what each holds. The
  * family of a picture is the first part of the name of its pack ("share-0001.tar"). A whole museum has all of them:
  * a family that the index lacks is a point of the launch check, so that the question is not lost while the museum
- * is filled. The family "av" goes when MEDIA_KINDS of tools/deploy/smoke-parts.mjs is empty.
+ * is filled. The family "av" (the stills of films, sounds and
+ * 3D models) is not here while MEDIA_KINDS of tools/deploy/smoke-parts.mjs is empty.
  */
 export const DEPLOY_FAMILIES: Record<string, string> = {
-  av: 'the stills of the films, the sounds and the 3D models',
   pack: 'the pictures of the records',
   share: 'the preview cards of the pages',
 };
@@ -99,7 +101,7 @@ export const DEPLOY_FAMILIES: Record<string, string> = {
 export function pictureFamilies(dir: string = join(ROOT, 'derived', 'media')): Set<string> {
   const found = new Set<string>();
   if (!existsSync(dir)) return found;
-  const media = Object.values(DEPLOY_MEDIA);
+  const media = Object.values(MEDIA_ENDINGS);
   for (const name of readdirSync(dir).filter((f) => /^files-[A-Za-z0-9]+\.jsonl$/.test(f))) {
     for (const line of readFileSync(join(dir, name), 'utf8').split('\n')) {
       if (!line.trim()) continue;
@@ -164,13 +166,14 @@ export function count(cls: string): number {
 /**
  * Every point that keeps the museum from its launch. `dist` is the built site, or null to leave its points out.
  * `has` says whether a file of the repository is there, `record` whether a record is, and `full` what the records
- * hold of the people and the places; a test replaces them.
+ * hold of the people and the places; `asks` what a deploy asks the index of the media for. A test replaces them.
  */
 export function launchPoints(
   dist: string | null = join(ROOT, 'dist'),
   has: (file: string) => boolean = (file) => existsSync(join(ROOT, file)),
   record: (id: string) => boolean = hasRecord,
   full: Fullness = fullness(),
+  asks: { media: Record<string, string>; families: Record<string, string> } = { media: DEPLOY_MEDIA, families: DEPLOY_FAMILIES },
 ): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string, line?: number) => { out.push({ file, message, line }); };
@@ -216,10 +219,10 @@ export function launchPoints(
   // 7. The media. Every deploy asks its host for the media, and it stops before it publishes while the index of
   // the media packs is not in git.
   if (!has(MEDIA_PACKS)) say(MEDIA_PACKS, 'the index of the media packs is not in git, so a deploy stops before it publishes; tools/media/pack.ts writes it');
-  for (const [kind, ending] of Object.entries(DEPLOY_MEDIA)) {
+  for (const [kind, ending] of Object.entries(asks.media)) {
     if (has(MEDIA_PACKS) && !full.media.has(kind)) say(MEDIA_PACKS, `the index of the media lists no ${kind} (a file that ends in ${ending}); the smoke test of a deploy asks for one, until the kind is taken out of MEDIA_KINDS in tools/deploy/smoke-parts.mjs`);
   }
-  for (const [family, holds] of Object.entries(DEPLOY_FAMILIES)) {
+  for (const [family, holds] of Object.entries(asks.families)) {
     if (has(MEDIA_PACKS) && !full.families.has(family)) say(MEDIA_PACKS, `the index of the media lists no picture of the family "${family}" (${holds}); the smoke test of a deploy looks at one picture of each family`);
   }
   // Each picture is looked at before the first upload of the media, because the publisher deletes nothing. The

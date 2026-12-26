@@ -1,0 +1,17 @@
+{
+ "v": 1,
+ "packs": [
+  {
+   "name": "pack-0001.tar",
+   "sha256": "a258a208f361bba06cfe3cc185036273733b6406341e4bf172f668390ba1b244",
+   "bytes": 29682176,
+   "files": 252
+  },
+  {
+   "name": "share-0001.tar",
+   "sha256": "73b6aa93eb0a085502c5d0ed517d6f4979d25623397a2961017b0963c6edfdfe",
+   "bytes": 5110784,
+   "files": 101
+  }
+ ]
+}

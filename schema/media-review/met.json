@@ -1,0 +1,539 @@
+{
+  "about": "The pictures of the Metropolitan Museum of Art that the museum keeps an object for, each looked at. Kept by hand; read by tools/ingest/lib/media-review.ts and checked by tools/check/media-review.ts.",
+  "looked": [
+    {
+      "set": "met",
+      "pictures": 104,
+      "how": "every picture, on sheets of six made from the derivatives; the manuscripts, the tiles and the things with writing also alone at 1,500 pixels",
+      "at": "2026-12-26"
+    }
+  ],
+  "flag": [],
+  "clear": [],
+  "drop": [],
+  "pictures": [
+    {
+      "id": "media/met-12065",
+      "shows": "A painted courtyard of white walls in sun and shadow, with a horseshoe arch and a red door; no person.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-12149",
+      "shows": "A painted doorway with a pointed arch and a half-open door in a pale wall; no person.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-12470",
+      "shows": "A painted lane between white walls in sunlight, with a brown door; no person.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-25605",
+      "shows": "A woven sword belt with silver mounts and two tassels, laid out, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-25606",
+      "shows": "A bridle band of leather and gold ribbon with pierced mounts and a crescent, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-29259",
+      "shows": "Two gilded iron spurs, each with one long point.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-29321",
+      "shows": "A pair of iron stirrups with gold ornament and wide foot plates.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31188",
+      "shows": "The hilt and the upper blade of a long straight sword, the hilt in the shape of an animal's head.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31751",
+      "shows": "A curved dagger and its brass sheath with silver lozenges, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31752",
+      "shows": "A curved dagger and its brass sheath with a net of lozenges, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31753",
+      "shows": "A curved dagger with a panel of Arabic writing in gold on the blade, and its sheath.",
+      "say": "hide",
+      "why": "Arabic writing is on it that nobody of the museum has read yet, and the text of the Qur’an is never shown; it waits for a reader"
+    },
+    {
+      "id": "media/met-31754",
+      "shows": "A curved dagger with a dark hilt and its brass sheath, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31755",
+      "shows": "A curved dagger with a wide brass pommel and its sheath with two rings, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31756",
+      "shows": "A curved dagger with a dark ribbed hilt and its sheath with two rings, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31757",
+      "shows": "A curved dagger with a plain dark hilt and its long sheath with two rings, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31758",
+      "shows": "A curved dagger with a horn hilt and its engraved silver sheath, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31760",
+      "shows": "A long knife with a wood and bone hilt and its brass sheath, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31763",
+      "shows": "A straight knife with a dark hilt in the shape of an animal's head and its carved sheath, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31765",
+      "shows": "A long knife with a brass hilt and its wooden sheath, side by side.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31886",
+      "shows": "A pair of iron stirrups with wide foot plates and traces of silver.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-31910",
+      "shows": "A high saddle covered with red cloth and gold embroidery.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-33681",
+      "shows": "One iron spur with a long point, a disc and a strap bound with gold thread.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-85605",
+      "shows": "A cream burnus of wool and silk on a dress stand.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-85620",
+      "shows": "A hooded cloak with red and white stripes on a dress stand.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-336042",
+      "shows": "A pencil drawing, squared for copying: a sultan on horseback under a parasol, with his guard and his officers before a town wall.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-337389",
+      "shows": "A printed picture of a bearded man in a hooded cloak who sits and plays a bowed string instrument, with a drum beside him.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-342993",
+      "shows": "A quick ink sketch: a rider under a parasol in the middle of a crowd, with a line in French at the top.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-342994",
+      "shows": "A pencil drawing: a sultan on horseback under a parasol, with attendants on foot.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-407271",
+      "shows": "A printed card: a red flag with a pair of crossed blades in front of an arch and a town; the name of the cigarette maker.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-408413",
+      "shows": "A printed card: a bearded man in a white cloak, a yellow coat and red shoes, with a pistol; the name of the cigarette maker.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-408469",
+      "shows": "The same printed card of a man in a white cloak with a pistol, without the name of the maker.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-420411",
+      "shows": "A printed card: a man in a red cap who smokes a long pipe.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-420529",
+      "shows": "A printed card: the head of a sultan in profile, in a white hood, drawn by the imagination of the maker; the name of the cigarette maker.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-423127",
+      "shows": "A printed card: a cartoon of a girl in a thin veil who holds a large coin of the year 1299 of the Hijra.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-444420",
+      "shows": "A red silk scarf fragment with small repeated ornament.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-444422",
+      "shows": "A red silk scarf fragment with rows of small flowers in gold thread.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-444429",
+      "shows": "The end of a scarf, cream above and dark red below, with tassels.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445356",
+      "shows": "Two silver pendants in the shape of a drop, in openwork.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445641",
+      "shows": "A fragment of an embroidered border with a row of candlestick shapes, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445642",
+      "shows": "A fragment of embroidery with red stars in a net of bands.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445643",
+      "shows": "A fragment of embroidery with yellow and blue lozenges.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445706",
+      "shows": "A fragment of embroidery with large leaves and a vase of flowers, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445709",
+      "shows": "An embroidered band with pairs of birds and vases, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445710",
+      "shows": "A fragment of embroidery with birds and a vase, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445711",
+      "shows": "A narrow embroidered band with birds and trees, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445713",
+      "shows": "A small square of embroidery with one bird in the middle and small birds round it, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445944",
+      "shows": "A chair cover in the shape of a star, embroidered with lozenges, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-445949",
+      "shows": "A sampler with many patterns of embroidery, dark with age, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-446659",
+      "shows": "Four embroidered belts side by side, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-446660",
+      "shows": "A scarf with small dots and a wide embroidered end, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-446880",
+      "shows": "A tile with large dark letters or parts of letters on white, with leaf ornament.",
+      "say": "hide",
+      "why": "Arabic writing is on it that nobody of the museum has read yet, and the text of the Qur’an is never shown; it waits for a reader"
+    },
+    {
+      "id": "media/met-446881",
+      "shows": "A panel of cut tiles with part of a large star in blue, green, brown and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447100",
+      "shows": "A long textile fragment with stripes and small geometric ornament, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447255",
+      "shows": "A small inkstand of green glazed clay on four feet, with leaf ornament.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447681",
+      "shows": "An embroidered border with lozenges and points, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447684",
+      "shows": "An embroidered band with large rosettes, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447685",
+      "shows": "An embroidered band with dark and light rosettes, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447689",
+      "shows": "A hanging with two broad embroidered bands and tree shapes, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447693",
+      "shows": "A fragment of a hanging with a row of trees and a row of eight-petalled flowers, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447786",
+      "shows": "A long silk sash in red, brown and gold with interlaced ornament.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447790",
+      "shows": "An embroidered cover with pairs of birds, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-447904",
+      "shows": "An embroidered valance with large leaves between two borders, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-448210",
+      "shows": "The end of a towel with embroidered trees and stars, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-450567",
+      "shows": "An embroidered strip with crosses and leaf ornament, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-450568",
+      "shows": "An embroidered panel of four fields with lozenges, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-450569",
+      "shows": "A hanging with two embroidered bands on white cloth, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-450570",
+      "shows": "A hanging with two embroidered bands in the middle of white cloth, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-450706",
+      "shows": "A long fragment of a silk sash in purple and gold with interlaced ornament.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-451811",
+      "shows": "A hanging with rows of embroidered flowers, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-452105",
+      "shows": "A long white hanging with three large embroidered stars in red and yellow.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-453039",
+      "shows": "Two gold earrings with emeralds, rubies, enamel and pearls.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-453040",
+      "shows": "Two gold earrings with emeralds, rubies, enamel and pearls: the photograph of the pair.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-453041",
+      "shows": "Two round gold beads set with green and red stones, small on a white ground.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-453042",
+      "shows": "Two round gold beads set with green and red stones, close up.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-453165",
+      "shows": "Two facing pages of ornament at the front of a manuscript, with an eight-pointed star on each; no line of text is on them.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-453262",
+      "shows": "A long carved and painted wooden panel with a row of cusped arches.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-453659",
+      "shows": "Four tiles in a row with one line of large Arabic writing in relief.",
+      "say": "hide",
+      "why": "Arabic writing is on it that nobody of the museum has read yet, and the text of the Qur’an is never shown; it waits for a reader"
+    },
+    {
+      "id": "media/met-454664",
+      "shows": "Two facing pages of ornament at the front of a manuscript, with a net of stars on each; no line of text is on them.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-456945",
+      "shows": "A long wooden screen with stars of turned and carved wood.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-456946",
+      "shows": "A long wooden screen with stars of turned and carved wood, the second of two.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-500566",
+      "shows": "A string instrument with a long neck and a painted square body, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-500974",
+      "shows": "A hand drum of blue and white glazed clay in the shape of a goblet.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-500976",
+      "shows": "A hand drum of red painted clay in the shape of a goblet.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501019",
+      "shows": "A lute with a pear-shaped body, inlaid with mother-of-pearl, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501021",
+      "shows": "A two-stringed fiddle with a pierced front and a green skin.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501042",
+      "shows": "A clay hand drum in the shape of a goblet, with white spots on the skin, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501885",
+      "shows": "A tambourine with a green skin, a painted frame and pairs of brass discs.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501888",
+      "shows": "A long-necked lute with a round gourd body, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501889",
+      "shows": "A long-necked lute with a narrow pear-shaped body, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501890",
+      "shows": "A long-necked lute with a small tortoise-shell body, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501892",
+      "shows": "A long-necked lute with a box for its body, in black and white.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501893",
+      "shows": "A fiddle inlaid with mother-of-pearl and its curved bow.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501925",
+      "shows": "A frame drum seen from the inside, with small brass discs and an old number tag.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-501944",
+      "shows": "A kettle drum with red and green lozenges on a folding stand.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-719986",
+      "shows": "A printed playing card, the knave of clubs: a man in a cloak and a head cloth who smokes a long pipe.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-753824",
+      "shows": "A French newspaper cartoon of 1860: a man in a turban holds a torn umbrella against a rain of cannon balls, with a caricature of an attendant behind him.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-764830",
+      "shows": "A studio photograph of a seated man in a white cloak and a small turban, nineteenth century.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-764831",
+      "shows": "A studio photograph of a standing man with a long gun, nineteenth century.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-764832",
+      "shows": "A studio photograph of a young man in a hooded cloak, nineteenth century.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-764833",
+      "shows": "A studio photograph of a man in a white hooded cloak, from the side, nineteenth century.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-764834",
+      "shows": "A studio photograph of a veiled woman in a wide straw hat, nineteenth century.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-764835",
+      "shows": "A studio photograph of a veiled woman, nineteenth century, with a line in English by hand below.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-764836",
+      "shows": "A studio photograph of a veiled woman in a wide straw hat, seen from the front, nineteenth century.",
+      "say": "ok"
+    },
+    {
+      "id": "media/met-901386",
+      "shows": "A watercolour of the flat roofs of a town below a mountain, with small groups of people.",
+      "say": "ok"
+    }
+  ]
+}

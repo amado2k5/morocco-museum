@@ -65,6 +65,22 @@ export function makersOf(m: Pick<Met, 'constituents' | 'artistDisplayName' | 'ar
 }
 
 /**
+ * The makers inside a sentence. The Met writes the part of a maker before the name ("Issued by Allen & Ginter",
+ * "After Eugène Delacroix", "Probably by A. Chauffy"); these words stay, and only a plain name gets "by".
+ */
+export function makersClause(names: string[]): string {
+  const parts: string[] = [];
+  for (const name of [...new Set(names)].slice(0, 2)) {
+    const said = /^((?:Plates used from original issue|Issued|Probably|Possibly|Model and cast|Published|Printed|Designed|Probably designed|Design) by|After(?: a model by)?|Attributed to|Manner of|Possibly after a model by|Chez)\s+(.+)$/i.exec(name);
+    const shop = /^Workshop of (.+)$/i.exec(name);
+    if (said) parts.push(`${said[1]!.toLowerCase()} ${said[2]}`);
+    else if (shop) parts.push(`by the workshop of ${shop[1]}`);
+    else parts.push(parts.at(-1)?.startsWith('by ') ? name : `by ${name}`);
+  }
+  return parts.length ? ` ${/^plates/.test(parts[0]!) ? 'from ' : ''}${parts.join(' and ')}` : '';
+}
+
+/**
  * The words by which the kind is read. The departments name a thing by its shape ("Panel", "Cover") or by its own
  * name ("Agwel") and say in the class what it is: a panel of the class "Textiles" is a textile.
  */
@@ -116,7 +132,7 @@ export function sentenceOf(m: Met, tie: Pick<ObjectTie, 'letter' | 'tie'>): stri
   const one = /^[a-z]+$/i.test(medium) && !PICTURE.test(name) && !music;
   const what = one ? `${medium} ${name.toLowerCase()}` : `${name}${music ? ', a musical instrument' : ''}${medium && medium.length <= 80 && !/[.:]\s/.test(medium) ? ` (${medium})` : ''}`;
   const makers = (m.constituents?.length ? m.constituents.map((c) => c.name) : [m.artistDisplayName]).filter((x): x is string => Boolean(x) && !/^unknown$/i.test(x!));
-  const by = makers.length ? ` by ${[...new Set(makers)].slice(0, 2).join(' and ')}` : '';
+  const by = makersClause(makers);
   const when = dateClause(m.objectDate);
   const where = tie.letter === 'a' ? `, ${tie.tie[0]!.toLowerCase()}${tie.tie.slice(1)}` : '';
   return `${what[0]!.toUpperCase()}${what.slice(1)}${when ? ` ${when}` : ''}${by}${where}; in the Metropolitan Museum of Art, New York.`;

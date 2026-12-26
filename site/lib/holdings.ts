@@ -32,11 +32,14 @@ export function holdings(store: Store): Holdings {
   return { objects: objects.length, named, inHolders, holders: keepers.filter((k) => k.x.cls === 'holder').length, keepers };
 }
 
+/** "one museum" or "72 museums, libraries and collections": how many keep the objects. */
+export const holderCount = (n: number): string => (n === 1 ? 'one museum' : `${num(n)} museums, libraries and collections`);
+
 /** "77,637 objects, 77,400 of them in 72 museums, libraries and collections". */
 export function holdingsLine(store: Store): string {
   const s = holdings(store);
   const of = s.inHolders === s.objects ? '' : `, ${num(s.inHolders)} of them`;
-  return `${num(s.objects)} objects${of} in ${num(s.holders)} museums, libraries and collections`;
+  return `${num(s.objects)} objects${of} in ${holderCount(s.holders)}`;
 }
 
 /**
@@ -48,7 +51,8 @@ export function keepersLine(store: Store): Raw {
   const others = s.keepers.filter((k) => k.x.cls !== 'holder').map((k) => k.x);
   const rest = s.named - s.inHolders;
   const unnamed = s.objects - s.named;
-  return h`${num(s.inHolders)} of the ${num(s.objects)} objects are in ${num(s.holders)} museums, libraries and collections.${
+  const all = s.inHolders === s.objects ? `All ${num(s.objects)} objects` : `${num(s.inHolders)} of the ${num(s.objects)} objects`;
+  return h`${all} are in ${holderCount(s.holders)}.${
     rest ? h` Another ${num(rest)} ${rest === 1 ? 'is' : 'are'} in ${others.length === 1 ? h`<a href="${others[0].url}">${others[0].label}</a>` : 'other places'}.` : ''}${
     unnamed ? h` For ${num(unnamed)} the sources of this museum name no keeper.` : ''}`;
 }
