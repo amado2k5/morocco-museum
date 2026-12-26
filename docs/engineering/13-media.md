@@ -100,3 +100,26 @@ empty: a set that brings a film, a sound or a 3D model names the kind in both, a
 
 The templates and the styles came with the engine and are not used. `/collection/film-sound-shapes/` is not built while
 the museum has no record of these kinds.
+
+## 9. Which record a picture belongs to
+
+`tools/ingest/pictures.ts` ties the pictures of Wikimedia Commons to the records and writes `derived/pictures/<class>.jsonl`,
+one line for a record. The folder is there as soon as there is one link. The site, the upload rule and the check `licences` read it.
+
+- A tie is a statement: the picture statement (P18) of the entity, its Commons category (P373), a set of the harvest that a
+  person tied to one record (`sets` in `schema/commons-places.json`), or a person's own choice (`schema/picture-links.json`). A person's
+  picture needs P18, and its title or its words must name the person.
+- A picture enters only when the upload rule lets its files go up. A `cc-by` or `cc-by-sa` picture without a named author is left out.
+- A map is linked by hand only. A flag or a coat of arms is no first picture of a place or a state. A picture of human remains
+  never leads.
+- The import gives a record at most 3 pictures, and 3,000 links in all. The limit of a page is 12.
+
+The trial comes before the look, and writes no link:
+
+```
+node tools/ingest/commons-media.ts --list <set>
+node tools/ingest/pictures.ts --trial <set> --most 3 --total 3000
+```
+
+`$MUSEUM_WORK/pictures/trial.json` then names for each record the pictures, the tie of each and the reason of each refusal, and
+every refused file with its reason.
