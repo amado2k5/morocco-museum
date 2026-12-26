@@ -225,7 +225,7 @@ calls some conquests "Battle of …"; the label stays that of the source.
 - *Both sides or none.* An event of the matter of Western Sahara, by its flag or by the war that it is a part of, names both sides or no
   party. The check `territory` holds it. The sides of the war come from the page of the United Nations (`parties` in `record-fixes.json`).
   The Sahrawi Arab Democratic Republic is a party in the words of the source, never a state record, and each battle that names it links to
-  `group/polisario-front`. `event/battle-of-smara` (1979) names no party: the copy has no name of one of them (Q2862977).
+  `group/polisario-front`.
 - *The war gives its flag to its parts.* `event/western-sahara-war` has a record, and a battle in Akka, Tan-Tan or Zag has the standing note.
 - *A part lies in the years of its whole.* Two ties went: El Biutz (1916) and the Rif War, Oujda (1248) and the wars that the source begins in 1250.
 - *Dates.* A date of a part of the event (P518), or a span that the point in time lies outside, does not stand for the event. A day that the
@@ -237,11 +237,15 @@ calls some conquests "Battle of …"; the label stays that of the source.
   declarations are on the drive and not on the documents shelf of this branch. When `spanish_city` in `schema/frames.json` has its three
   sources, the next run sets the flag (`spanish_places`).
 - *Care.* An earthquake with dead in the source (P1120), a famine, an epidemic and a massacre have the notice by their kind.
-- *Names from islam.museum.* A party or a place that the copy does not name has the name of its record there, with that source. 46 events
-  still count parties with no name. The most frequent are Q17030701 (14 events), Q217196 (9) and Q70802 (8): a row in `words` names each one everywhere.
+- *Names from islam.museum.* A party or a place that the copy does not name has the name of its record there, with that source. 22 events
+  still count parties with no name, 85 in all, 57 of them in the two sieges of Ceuta of 1419. A row in `words` names a party everywhere.
 - *The hard block reaches further than words.* `wikidata-compact.ts` writes `$MUSEUM_WORK/wd/blocked.json`: the entities that the block drops,
   and those that a statement ties to one of them (member, allegiance, branch, party, employer, founder, leader) or whose words in another
   language match. `leave_out` in `record-fixes.json` adds the ids of a reader. No record, list or row names them. A new copy is needed once.
+  The rows went from the tracked lists of `index/must-not-miss/` too (its `summary.json` keeps the counts of the ground work), and the check
+  `safety` fails when one comes back: it knows the ids of `leave_out` everywhere, and with the work folder every id and name of the block.
+- *Open: the proclaimed republic* stands by its label only, until the story on Western Sahara has a cited clause on who proclaimed it and when.
+- *Open: `group/polisario-front`* is below the floor of a page and is a row until its account is written (it is in the first round of accounts).
 
 **Below the floor after the run:** 46 events, 11 groups, 5 topics and 10 places. They are rows until an account, a picture or a link lifts them.
 
