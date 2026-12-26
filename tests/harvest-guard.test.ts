@@ -1,7 +1,7 @@
-// No script has a road of its own around the guard of the harvest (scripts/common.py, decision D69). The test reads the
+// No script has a road of its own around the guard (tools/lib/guard.py for the museum, scripts/common.py for the harvest; decisions D69 and D75). The test reads the
 // source of every Python and shell file under scripts/ and tools/. A network call passes only when the same function
-// (Python) or the lines just before it (shell) ask the guard. A request through common.fetch or common.open_url is
-// no network call of the script: the helper asks itself.
+// (Python) or the lines just before it (shell) ask the guard. A request through guard.open_url, common.fetch or common.open_url is
+// no network call of the script: the guard asks itself.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -24,7 +24,7 @@ function unguarded(file: string, source: string): number[] {
   // Comments and docstrings name the tools; they call nothing.
   const lines = (python ? source.replace(/("""|\'\'\')[\s\S]*?\1/g, blank) : source).split('\n').map((l) => (/^\s*#/.test(l) ? '' : l));
   const bare = /^from common import .*\ballowed\b/m.test(source);
-  const asks = bare ? /(?<![\w.])allowed\(|common\.allowed\(|--may-fetch/ : /common\.allowed\(|--may-fetch/;
+  const asks = bare ? /(?<![\w.])allowed\(|(?:common|guard)\.allowed\(|--may-fetch/ : /\b(?:common|guard)\.allowed\(|--may-fetch/;
   return lines.flatMap((line, i) => {
     if (!CALL.test(line)) return [];
     let body = lines.slice(Math.max(0, i - NEAR), i + 1);
@@ -56,6 +56,7 @@ test('the reader of the sources finds a call that does not ask', () => {
   assert.deepEqual(py('def f(u):\n    if allowed(robots, u): urlopen(u)\n'), [2], 'a local function of that name is not the guard');
   assert.deepEqual(py('from common import allowed\ndef f(u):\n    if allowed(u): return\n    urlopen(u)\n'), []);
   assert.deepEqual(py('def f(u):\n    if common.allowed(u): return\n    urlopen(u)\n'), []);
+  assert.deepEqual(py('def f(u):\n    if guard.allowed(u): return\n    urlopen(u)\n'), []);
   assert.deepEqual(py('"""fetched with curl straight to disk"""\n# wget would do\nopen_url(r)\n'), []);
   const sh = (body: string): number[] => unguarded('x.sh', body);
   assert.deepEqual(sh('curl -sfL "$url"\n'), [1]);
@@ -69,7 +70,8 @@ test('every network call of scripts/ and tools/ passes the guard', () => {
   assert.ok(files.length > 60);
   const found = files.flatMap((f) => {
     const name = relative(ROOT, f);
-    if (name === join('scripts', 'common.py') || name in EXCEPT) return [];
+    // The two guards themselves: tests/harvest-closed.test.ts holds them.
+    if (name === join('scripts', 'common.py') || name === join('tools', 'lib', 'guard.py') || name in EXCEPT) return [];
     return unguarded(name, readFileSync(f, 'utf8')).map((n) => `${name}:${n}`);
   });
   assert.deepEqual(found, []);
