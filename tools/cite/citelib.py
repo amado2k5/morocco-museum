@@ -25,6 +25,15 @@ def index_path() -> Path:
     return Path(os.environ.get('MUSEUM_INDEX', RAW / 'index' / 'books.sqlite'))
 
 
+def work_path() -> Path:
+    return Path(os.environ.get('MUSEUM_WORK', '/Volumes/morocco-build/work'))
+
+
+def docs_index_path() -> Path:
+    """The index of the documents shelf, which tools/library/documents.py builds. It has the tables of the library index."""
+    return Path(os.environ.get('MUSEUM_DOCS_INDEX', work_path() / 'index' / 'documents.sqlite'))
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # Markers and sentences (the same rules as tools/cite/markers.ts)
 
@@ -433,7 +442,7 @@ def small_number(term: str) -> bool:
 
 def load_sources(data: Path = DATA, derived: Path | None = None) -> dict[str, dict]:
     """
-    Source id -> {'label', 'authors' (folded words), 'vols', 'indexed'}. The volumes of a book of islam.museum
+    Source id -> {'label', 'authors' (folded words), 'vols', 'indexed', 'page', 'shelf'}. The volumes of a book of islam.museum
     that this museum uses again are in derived/library/im-sources.jsonl, because that record is not ours to edit.
     """
     out: dict[str, dict] = {}
@@ -450,7 +459,8 @@ def load_sources(data: Path = DATA, derived: Path | None = None) -> dict[str, di
                     if fact.get('k') == 'author':
                         authors.update(w for w in words(str(fact.get('v', ''))) if len(w) >= 3)
                 out[rec['id']] = {'label': rec.get('label', ''), 'authors': authors, 'vols': x.get('vols', []),
-                                  'indexed': bool(x.get('indexed')), 'page': rec.get('page')}
+                                  'indexed': bool(x.get('indexed')), 'page': rec.get('page'),
+                                  'shelf': x.get('shelf', 'library')}
     reused = (derived or data.parent / 'derived') / 'library' / 'im-sources.jsonl'
     if reused.exists():
         for line in reused.read_text(encoding='utf-8').splitlines():
@@ -462,10 +472,21 @@ def load_sources(data: Path = DATA, derived: Path | None = None) -> dict[str, di
     return out
 
 
+def on_documents_shelf(source: dict) -> bool:
+    """True for an official document (`x.shelf` of its record): its pages are in the documents index, not in the library index."""
+    return source.get('shelf') == 'documents'
+
+
+def index_of(source: dict, index: Path | None = None, docs_index: Path | None = None) -> Path:
+    """The index that holds the pages of a source. The two paths stand for the usual places when they are not given."""
+    return Path(docs_index or docs_index_path()) if on_documents_shelf(source) else Path(index or index_path())
+
+
 def open_index(path: Path | None = None) -> sqlite3.Connection:
     path = path or index_path()
     if not Path(path).exists():
-        raise FileNotFoundError(f'The index is not at {path}. Set MUSEUM_INDEX or MUSEUM_RAW.')
+        raise FileNotFoundError(f'The index is not at {path}. Set MUSEUM_INDEX or MUSEUM_RAW; for the documents shelf '
+                                'set MUSEUM_DOCS_INDEX or MUSEUM_WORK, or run tools/library/documents.py.')
     return sqlite3.connect(f'file:{path}?mode=ro', uri=True)
 
 
@@ -498,6 +519,8 @@ def leaf_address(source: dict, vol: dict, page: int | None) -> str | None:
     """
     if vol.get('pg'):
         return f'https://www.gutenberg.org/ebooks/{vol["pg"]}'
+    if vol.get('pdf') and page is not None:
+        return f'{source["page"]}#page={page}'  # a document: the PDF on the site of its publisher
     ia = vol.get('ia')
     if not ia:
         return source.get('page')
@@ -523,7 +546,7 @@ def volume_spans(db: sqlite3.Connection, vol_ids: list[int], index: Path | None 
     """
     index = Path(index or index_path())
     name = 'index-spans-' + hashlib.sha256(str(index.resolve()).encode('utf-8')).hexdigest()[:8] + '.json'
-    work = Path(os.environ.get('MUSEUM_WORK', '/Volumes/morocco-build/work')) / 'library' / name
+    work = work_path() / 'library' / name
     stat = index.stat()
     stamp = f'{index}:{stat.st_size}:{int(stat.st_mtime)}'
     known: dict[str, list[int]] = {}
