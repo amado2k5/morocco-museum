@@ -513,4 +513,9 @@ words passes a screen of names and links. It keeps a private list of ids. Morocc
 14 people of the stored data would have passed. None had a record. The ingest now reads the list, writes nothing of it, and stops
 without it. The sister museum added that the opening of an article finds people whom no link finds; that became a rule of order 04.
 
+**The review found more.** A fresh reader showed that the import of islam.museum's records did not ask for the ids, and that a reader's tool
+could print one. No listed person was in the copy, so no record changed. The same evening a table of the museum's own turned out to mark five
+ids as left out by the hard block, two of them people. It protected nothing that the rule for ties did not, and it said in public what must not
+be said. It is gone, and a test fails when such a row returns.
+
 **Decision.** D79.

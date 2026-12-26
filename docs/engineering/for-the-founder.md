@@ -127,6 +127,9 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
     remove the old commits of the pull requests (the repository, its releases and its secrets stay); or make the
     repository private and start a fresh one of the same name (every secret is set again, and the pull requests are
     lost). The builder's advice is the first. The repository had no fork on 26 December 2026.
+    One more thing is in the history, old and new: until that night a table marked five ids of Wikidata as left out by the hard block, two of them
+    people, with no name. The table is gone from the files. To take it out of the history too needs a second small rewrite, before GitHub is
+    asked; say "Rewrite the five ids" if you want it.
 31. **The backup from before the rewrite**, `/Volumes/morocco-build/backup/morocco-museum-before-rewrite-20261226.bundle`,
     holds the old rows. It is on the build disk only. Say when it may be deleted.
 
@@ -143,7 +146,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 - The first preview deploy is live (26 December 2026, `20261226T170957Z-4416d80`).
 - A look-alike of islam.museum's list lets one name of the present through: a phrase that the list clears for early
   history when the words "in the" follow it also begins the name of an armed group of today in the Sahara. This
-  museum leaves that entity out by its id (`leave_out` in `schema/record-fixes.json`); the list itself is yours.
+  museum leaves that entity out by its id (by the rule for ties and the private list; no public file marks the id); the list itself is yours.
 - The scholarly book of 2000 on the Marinids whose title meets the list (lesson
   `a-title-can-match-the-safety-list.md`) still stands by its title in the harvest manifest and the book list of the
   ground work, on no page. It is a look-alike.
