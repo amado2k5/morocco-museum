@@ -21,7 +21,7 @@ html:not([data-js]) .atlas :is(.atlas-controls, .atlas-map, .atlas-key, .atlas-i
 }
 /* The box of the map has the shape of the frame of the maps: --frame is its width divided by its height on the Mercator
    map; the build computes the number (frameRatio in site/lib/atlas-frame.ts). It is never taller than 82 hundredths of the screen; then it is narrower. */
-.atlas-grid { --frame: FRAME_RATIO; display: grid; gap: var(--s-4) var(--s-6); }
+.atlas-grid { --frame: FRAME_RATIO; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4) var(--s-6); }
 .atlas-frame { position: relative; width: min(100%, 82vh * var(--frame)); aspect-ratio: var(--frame); margin: 0 auto; outline: 1px solid var(--line-strong); }
 .atlas-map { position: absolute; inset: 0; background: none; font: inherit; z-index: 0; }
 .atlas[data-ready] .atlas-map { background: var(--bg); }

@@ -82,8 +82,12 @@ EXAGGERATION = {5: 15.0, 6: 11.5, 7: 8.5, 8: 6.5, 9: 5.0, 10: 4.0, 11: 3.4}
 LIGHTS = ((315.0, 0.6), (270.0, 0.2), (0.0, 0.2))
 SLOPE_SHADE = 0.14  # steep ground is a little darker whatever its direction
 
+# The words of the licence of the height model, Article 6(b) and 6(c), as they stand in it. tests/basemap.test.ts holds
+# them to tests/fixtures/copernicus-dem-licence.json.
+RELIEF_CREDIT = "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved"
+RELIEF_LIABILITY = "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
 ATTRIBUTION = (
-    "Relief: Copernicus DEM GLO-30. "
+    f"Relief: {RELIEF_CREDIT}. "
     "Land cover: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by "
     "ESA WorldCover consortium, CC BY 4.0."
 )
@@ -348,7 +352,7 @@ def pack(db: sqlite3.Connection, out: Path, edition: str, frame_zooms: list[int]
             }, {
                 "name": f"morocco.islam.museum, the land under the atlas: {style}",
                 "description": "Hill shading, land cover and water. No names, no roads and no boundary line.",
-                "attribution": ATTRIBUTION, "type": "baselayer", "format": "webp", "tile_size": TILE, "style": style,
+                "attribution": ATTRIBUTION, "legal_notice": f"{RELIEF_LIABILITY}.", "type": "baselayer", "format": "webp", "tile_size": TILE, "style": style,
                 "background": styles[style]["background"], "edition": edition, "frame_zooms": frame_zooms,
             })
         part.replace(target)

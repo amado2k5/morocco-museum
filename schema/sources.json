@@ -58,6 +58,17 @@
       "desc": "A map of the world at small scales, made for map makers. The museum takes the rivers of the atlas from it, and the land and the rivers of the small map of a place."
     },
     {
+      "id": "source/copernicus-dem",
+      "kind": "dataset",
+      "label": "Copernicus DEM GLO-30",
+      "publisher": "European Union and ESA, for the Copernicus programme; the provider of the model is Airbus Defence and Space GmbH",
+      "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "lic": "copernicus-dem",
+      "terms": "Copernicus DEM licence",
+      "terms_url": "https://dataspace.copernicus.eu/sites/default/files/media/files/2025-06/copernicus_contributing_mission_data_access_v2_cop_dem_licenses.pdf",
+      "desc": "A model of the heights of the ground, with one height for about every 30 metres. The museum works out from it the shading of the hills in the atlas and the high ground of the small map of a place."
+    },
+    {
       "id": "source/pleiades",
       "kind": "dataset",
       "label": "Pleiades",

@@ -54,8 +54,10 @@ export function toMercator(d: string): string {
 /** The drawing of the locator as the still picture of the atlas. The land is its first path. */
 export function stillLand(locator: string): string {
   const paths = [...locator.matchAll(/<path ([^>]*?)\bd="([^"]+)"\/>/g)].map((m) => `<path ${m[1]}d="${toMercator(m[2]!)}"/>`);
+  const heights = /Heights: (.*?) \(see/.exec(locator)?.[1];
+  if (!heights) throw new Error('the drawing of the locator names no credit for its heights');
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${STILL_W} ${STILL_H}">
-<!-- The land of site/static/map-land.svg in the projection of the atlas (site/lib/atlas-frame.ts). Land and rivers: Natural Earth 1:10m. Heights: Copernicus DEM GLO-30. No boundary line. -->
+<!-- The land of site/static/map-land.svg in the projection of the atlas (site/lib/atlas-frame.ts). Land and rivers: Natural Earth 1:10m. Heights: ${heights}. No boundary line. -->
 <g id="${MAP_GROUP}" stroke-linejoin="round" stroke-linecap="round">
 ${paths.join('\n')}
 </g>
