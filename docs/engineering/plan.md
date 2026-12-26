@@ -84,7 +84,7 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 | 13 | Legal pages, open data, method page with the measured coverage | |
 | 14 | Reviews with fresh eyes; the museum read against itself; picture review before the first media upload | |
 | 15 | Deploy workflows tested, runbook written, the founder asked | |
-| 16 | After the first deploy: the smoke test, a small second deploy, the door on islam.museum | |
+| 16 | After the first deploy: the smoke test, a small second deploy. The door on islam.museum is work order 26: after the launch, on the founder's yes of that day | |
 
 Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its own pull request.
 
@@ -289,7 +289,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
 | Question | Needed for | State |
 |---|---|---|
 | The name of the listed group that is missing from islam.museum's block list (Egypt open point 7) | the `safety` check, before the first deploy | to ask |
-| Whether the full islam.museum checks are wanted for the door pull request | Set 16 | to ask with the pull request |
+| Whether the full islam.museum checks are wanted for the door pull request | work order 26 | to ask on the day of the door |
 | Start of the media, Neo4j sync and deploy workflows; making the media release public | Set 15 | to ask when the runbook is ready |
 | A contact address for corrections and takedown requests (the repository names none) | the report and privacy pages, before the first deploy | to ask with the runbook |
 | Whether "Neo4j keep awake" gets a daily timer, or the founder starts it by hand: the AuraDB Free instance pauses after 72 hours without activity and is deleted after 30 days paused; before the first deploy nothing else writes the heartbeat (D37) | the graph, from now until the first deploy | to ask with the runbook; `neo4j-check` shows whether the instance is awake |
