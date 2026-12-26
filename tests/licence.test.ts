@@ -7,7 +7,7 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 
 const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
 
-/** The reader with the grammar alone: no sentence that a person has read. */
+/** The reader with the grammar alone: no sentence of the list. */
 const normaliseLicence = (raw: string | undefined): Licence => read(raw, []);
 
 const cases: [string, string, boolean][] = [
@@ -238,7 +238,7 @@ test('a statement is open only when the whole of it is the name of a licence: on
   }
 });
 
-test('a sentence that a person has read opens by its exact text, and nothing else opens with it', () => {
+test('a sentence that was read opens by its exact text, and nothing else opens with it', () => {
   const text = 'CC0 1.0 (The Met Open Access, isPublicDomain=true)';
   const row: Statement = { text, cls: 'cc0', version: '1.0', by: 'A reader', on: '2026-12-26' };
   assert.deepEqual(read(text, [row]), { cls: 'cc0', version: '1.0', copy: true });
@@ -249,24 +249,62 @@ test('a sentence that a person has read opens by its exact text, and nothing els
   assert.equal(read('CC BY-NC 4.0', [{ ...row, text: 'CC BY-NC 4.0' }]).cls, 'nc');
 });
 
-test('a slot of a row takes the reference of one item, and nothing that is a word', () => {
-  const row = (text: string): Statement => ({ text, cls: 'cc-by', version: '4.0', by: 'A reader', on: '2026-12-26' });
-  const one = [row('cc-by-4.0 (Zenodo record {ref}, DOI 10.5281/zenodo.{ref})')];
-  const at = (a: string, b = '15755570') => read(`cc-by-4.0 (Zenodo record ${a}, DOI 10.5281/zenodo.${b})`, one).copy;
-  for (const ref of ['15755570', '7', 'RM.23959', 'RL.28186-131R', '5jcg5vfx58', 'a/b_c-1.2']) assert.equal(at(ref), true, ref);
-  // No digit, a space, a bracket, a sign or a letter of another kind, nothing at all.
-  for (const ref of ['', 'images', 'sauf', 'RM.', 'RM. 23959', '1 of 2', '12 sauf images', '12)', '(12', '12)(', '12;', '12,', '12:', '12\u00e9', '\u0661\u0662', '12\u200b', '12\n', '{ref}', '12*', '12?']) {
-    assert.equal(at(ref), false, JSON.stringify(ref));
-    assert.equal(at('15755570', ref), false, JSON.stringify(ref));
+test('a statement with a mark that the eye does not see is not open', () => {
+  const marks = [0xad, 0x34f, 0x61c, 0x180e, 0xfeff, ...[0x200b, 0x202a, 0x2060, 0x2066].flatMap((c) => [0, 1, 2, 3, 4].map((i) => c + i)), 0x3164, 0xe0001, 0x0, 0x8];
+  const signed: Statement = { text: 'CC BY 4.0 (Zenodo record 7)', cls: 'cc-by', by: 'A reader', on: '2026-12-26' };
+  const slotted: Statement = { text: 'CC BY 4.0 (Zenodo record {ref})', ref: '[0-9]+', cls: 'cc-by', by: 'A reader', on: '2026-12-26' };
+  for (const c of marks) {
+    const m = String.fromCodePoint(c);
+    // "CC BY 4.0 (‮CN)" is shown as "CC BY 4.0 (NC)".
+    for (const s of [`CC BY 4.0 (${m}CN)`, `${m}CC BY 4.0`, `CC BY 4.0${m}`, `CC${m} BY 4.0`, `Public${m} domain`, `CC0${m}`, `https://creativecommons.org/licenses/by/4.0/${m}`]) {
+      assert.equal(read(s, []).copy, false, JSON.stringify(s));
+      assert.equal(lineLicence({ license: s, license_class: 'cc-by' }, classes).copy, false, JSON.stringify(s));
+    }
+    // A signed row does not match with one, and a row that holds one is never signed into force.
+    for (const s of [`CC BY 4.0 (Zenodo record ${m}7)`, `CC BY 4.0 (Zenodo record 7)${m}`]) for (const row of [signed, slotted]) assert.equal(read(s, [row]).copy, false, JSON.stringify(s));
+    assert.equal(read(signed.text + m, [{ ...signed, text: signed.text + m }]).copy, false);
+    assert.equal(lineLicence({ license: m, license_class: 'cc-by' }, classes).copy, false, 'a line with nothing but a mark has a sentence');
   }
-  // A restricting word in the place of a reference is read before any row.
-  for (const ref of ['by-nc-4.0', '12-non-commercial', 'all-rights-reserved-2020']) assert.equal(at(ref), false, ref);
-  // The rest of the text is exact: no sign of it is a pattern, and nothing stands around it.
-  assert.equal(read('CC BY 4.0 (a.c 12)', [row('CC BY 4.0 (a.c {ref})')]).copy, true);
-  for (const s of ['CC BY 4.0 (abc 12)', 'CC BY 4.0 (a.c 12) images', 'x CC BY 4.0 (a.c 12)', 'cc by 4.0 (a.c 12)']) assert.equal(read(s, [row('CC BY 4.0 (a.c {ref})')]).copy, false, s);
-  assert.equal(read('CC BY 4.0 (abc2)', [row('CC BY 4.0 ({ref}2)')]).copy, false, 'the digit is in the reference, not behind it');
-  assert.equal(read('CC BY 4.0 (12)', [row('CC BY 4.0 ({id})')]).copy, false, 'no other name is a slot');
-  assert.equal(read('CC BY 4.0 (12)', [{ ...row('CC BY 4.0 ({ref})'), on: undefined }]).copy, false, 'a row that nobody signed');
+  assert.equal(read(signed.text, [signed]).copy, true);
+});
+
+test('a slot of a row takes the reference of one item by the shape of the row, and no word', () => {
+  const row = (text: string, ref?: string): Statement => ({ text, ...(ref ? { ref } : {}), cls: 'cc-by', version: '4.0', by: 'A reader', on: '2026-12-26' });
+  const zenodo = [row('cc-by-4.0 (Zenodo record {ref}, DOI 10.5281/zenodo.{ref})', '[0-9]+')];
+  const at = (a: string, b = a) => read(`cc-by-4.0 (Zenodo record ${a}, DOI 10.5281/zenodo.${b})`, zenodo).copy;
+  assert.equal(at('15755570'), true);
+  assert.equal(at('15755570', '3689716'), false, 'two references of two items');
+  const map = [row('CC BY 4.0 (map; {ref})', 'RM\\.[0-9]+|RL\\.[0-9]+-[0-9]+[A-Z]?')];
+  const sheet = (r: string) => read(`CC BY 4.0 (map; ${r})`, map).copy;
+  for (const r of ['RM.23959', 'RL.28186-131R', 'RL.1-2']) assert.equal(sheet(r), true, r);
+  for (const r of ['', 'images', 'sauf', 'noncommercial1', 'sauf-images-1', 'not-open-1', 'NC1', 'RM.', 'RM.1NC', 'RM.12 sauf images', 'RM.1)', 'RL.1-2NC', 'RL.1-NC', 'rm.1', 'RM-1', 'RM.\u0661', 'RM.1\n', '{ref}', '1 of 2', 'RM.1/2']) {
+    assert.equal(sheet(r), false, JSON.stringify(r));
+    assert.equal(at(r), false, JSON.stringify(r));
+  }
+  // A row with a slot and no shape, or with a shape that lets two letters stand together, opens nothing.
+  for (const ref of [undefined, '', '.+', '[A-Z]+', '[a-z0-9]+', '[A-Za-z0-9._/-]+', '[A-Z]?[A-Z]?[0-9]+', 'NC[0-9]+', '[0-9]*', '[0-9]+|.*', '(?:x)', 'RM\\.[0-9]+|[A-Z][A-Z]']) {
+    for (const s of ['12', 'RM.12', 'NC12', 'AB', 'x']) assert.equal(read(`CC BY 4.0 (${s})`, [row('CC BY 4.0 ({ref})', ref)]).copy, false, `${ref}: ${s}`);
+  }
+  // The rest of the text is exact, and nothing stands around it.
+  const dot = [row('CC BY 4.0 (a.c {ref})', '[0-9]+')];
+  assert.equal(read('CC BY 4.0 (a.c 12)', dot).copy, true);
+  for (const s of ['CC BY 4.0 (abc 12)', 'CC BY 4.0 (a.c 12) images', 'x CC BY 4.0 (a.c 12)', 'cc by 4.0 (a.c 12)']) assert.equal(read(s, dot).copy, false, s);
+  assert.equal(read('CC BY 4.0 (12)', [{ ...row('CC BY 4.0 ({ref})', '[0-9]+'), on: undefined }]).copy, false, 'a row that nobody signed');
+});
+
+test('each shape of the list takes every reference that the row folded', () => {
+  // The references of the lines of manifests/, by the row that took their place.
+  const RM = [2585, 22258, 23956, 23957, 23959, 24591, 27034, 30543, 57507, 62976, 64941, 83808, 83916, 83917, 83922, 146375, 160741, 163582, 214176, 222309, 224001, 224002, 267740, 295003].map((n) => `RM.${n}`);
+  const HTTP = ['RM.146372', 'RL.28186-131R', 'RM.293412', 'RM.300700', 'RM.301072', 'RM.301311'];
+  const mark = (scheme: string) => `${scheme}://creativecommons.org/publicdomain/mark/1.0/ (ICGC Cartoteca digital, field Drets; {ref})`;
+  const folded: [string, string[]][] = [
+    [mark('https'), RM], [`Public Domain Mark 1.0 (${mark('https')})`, RM], [mark('http'), HTTP], [`Public Domain Mark 1.0 (${mark('http')})`, HTTP],
+    ['cc-by-4.0 (Zenodo record {ref}, DOI 10.5281/zenodo.{ref})', ['1299215', '3689716', '3757894', '15755570']],
+  ];
+  const slots = readStatements().filter((r) => r.text.includes('{ref}'));
+  assert.deepEqual(slots.map((r) => r.text).sort(), folded.map(([text]) => text).sort());
+  for (const [text, refs] of folded) for (const ref of refs) assert.equal(read(text.replaceAll('{ref}', ref)).copy, true, `${text}: ${ref}`);
+  for (const r of slots) for (const ref of ['noncommercial1', 'sauf-images-1', 'not-open-1', 'RM.sauf']) assert.equal(read(r.text.replaceAll('{ref}', ref)).copy, false, `${r.text}: ${ref}`);
 });
 
 test('a row may give a class that nobody copies', () => {
@@ -274,14 +312,15 @@ test('a row may give a class that nobody copies', () => {
   assert.deepEqual(read(row.text, [row]), { cls: 'stated-pd', copy: false });
 });
 
-test('the list of the statements that a person has read holds what it says', () => {
+test('the list of the statements that were read holds what it says', () => {
   const rows = readStatements();
   assert.equal(new Set(rows.map((r) => r.text)).size, rows.length, `${STATEMENTS_FILE} has a text twice`);
   for (const r of rows) {
     assert.ok(Object.hasOwn(classes, r.cls), `${r.text}: ${r.cls} is no class of the museum`);
     assert.equal(r.text, r.text.trim(), r.text);
     // The grammar opens what it can: a row is for a sentence that it leaves unknown. A closed sentence can have no row.
-    const text = r.text.replaceAll('{ref}', 'RM.23959');
+    const text = r.text.replaceAll('{ref}', r.ref?.startsWith('RM') ? 'RM.23959' : '23959');
+    assert.equal(r.text.includes('{ref}'), r.ref !== undefined, `${r.text}: a slot has a shape, and a shape has a slot`);
     assert.equal(read(text, []).cls, 'unknown', r.text);
     if (r.by) assert.deepEqual([read(text).cls, read(text).copy], [r.cls, classes[r.cls]!.copy], r.text);
     else assert.equal(read(text).copy, false, r.text);
