@@ -53,7 +53,7 @@ In 1879 a rabbi of [Fez](/place/fez/), Abner Hassarfaty, counted his quarter: te
 
 1. **The sequence.** Regions, provinces, prefectures; then the places of importance 1 (OPEN-4, point 17-1); then people, monuments,
    events, groups, works and topics of importance 1; then the same classes of importance 2, with the places last; then routes and
-   objects. In each class by the first year, the oldest first, and by id where years are equal or missing. A script prints the
+   objects (point 17-3). In each class by the first year, the oldest first, and by id where years are equal or missing. A script prints the
    list, and you choose nothing.
 2. **One pull request holds** at most twenty texts of one class.
 3. **The second reader.** These texts always get one: a text with a care notice, with a living person, or with a matter of a word list
@@ -65,7 +65,7 @@ In 1879 a rabbi of [Fez](/place/fez/), Abner Hassarfaty, counted his quarter: te
    province (OPEN-4, point 17-1). A text below its floor: rule 12 of order 16.
 5. **A unit** (region, province, prefecture) tells: the seat and the ground; three to five turns of its history, each with a place of
    the unit by link; the count of the census.
-   - The count comes from the dataset by a token that the build fills (`_phase-a-builds-3.md`, row 19). Nobody types it. Do not
+   - The count comes from the dataset by a token that the build fills (`_phase-a-builds-3.md`, row 19; OPEN-4, point 17-2). Nobody types it. Do not
      start the units until the row is there; begin with the next class, and come back.
    - Many units are younger than their history. The text says which act made the unit only when a source gives it, and speaks of
      "the land that is this province" for older times.

@@ -14,7 +14,7 @@ Each sentence stands on a page that the writer opened. Where the library is shor
 - Merged: work orders 03 to 06 and 08; the checkpoint of phase A with the four example texts (section 4) and the checks `care`,
   `perspectives` and `voice`.
 - There: the rows 10 and 11 of `_phase-a-builds-3.md`. Do not start step 5 until the check `coverage` runs, and do not write a text
-  with a care notice on a chapter, a land or a door until row 11 is there.
+  with a care notice until row 11 is there (OPEN-4, point 16-2).
 - Read, whole: `docs/editorial/writing.md` (the method; it binds every step here) and `docs/editorial/frames.md` (the seven frames,
   the strands, the register, the word lists); `18-page-types.md`, the rows of the five classes; decisions D17, D43, D59, D60, D73.
 - Read as models: the four texts of section 4 with their `.cites.json`, and the packets
@@ -119,7 +119,7 @@ The rules 1 to 13 bind the orders 17, 18 and 19 too.
     differ", names both, and the pull request lists it for the founder. The first case is Idris I
     (`person/idris-ibn-abdallah`): islam.museum's record says that he died in Meknes. Read the chronicles on it.
 12. **A floor that cannot be reached.** The check `coverage` holds the floors below. A text whose pages in the library do not carry
-    its floor is merged short, with a row in `schema/gaps.json` (`_phase-a-builds-3.md`, row 10): the id of the text, the floor, what it
+    its floor is merged short, with a row in `schema/gaps.json` (`_phase-a-builds-3.md`, row 10; OPEN-4, point 16-1): the id of the text, the floor, what it
     has (written by the tool), one sentence of reason, and at least three entries of sources and words that were searched. A true
     short text is right. No sentence is written to reach a number.
 13. **Care.** An account that tells of killing, a siege with famine, slavery, torture, forced conversion, an epidemic or an
@@ -130,6 +130,7 @@ The rules of this order alone:
 
 14. **The sequence.** The 21 chapters in the order of `periods.json`; the 14 lands by id; the 8 doors by id; the states and dynasties
     by their first year; the rulers of importance 1 and 2 by the same order of states, and in each by the first year of rule.
+    Rulers of importance 3 are not in this order (OPEN-4, point 16-6).
     `state/marinid-sultanate` and `state/idrisid-dynasty` have their accounts from phase A and are not written again.
 15. **Three chapters wait** for documents that order 00 or 08 puts on the shelf. You go on with the next chapter.
     - `period/first-people` and `period/herders-farmers-rock-art` wait for the open articles in `articles/pmc/`: PMC9133045,

@@ -1,6 +1,6 @@
 # What phase A builds for the work orders 16 to 26
 
-Written on 26 December 2026. The rows 1 to 9 come from the builder's answers to `OPEN-3.md`. The rows 10 to 18 were found while the
+Written on 26 December 2026. The rows 1 to 9 come from the builder's answers to `OPEN-3.md`. The rows 10 to 19 were found while the
 orders 16 to 19 were written; those marked "asked" wait for the answer to the point of `OPEN-4.md`. This list is for the builder of
 phase A. The drafter changed nothing in code, in `schema/` or in `data/`. A row that is built is taken out here only when its order
 no longer names it. The earlier lists are `_phase-a-builds.md` and `_phase-a-builds-2.md`.
@@ -34,3 +34,4 @@ A worker does not start a step that names a row of this list until the check or 
 | 16 | The ids of the register: `person/mohammed-v` is `person/mohammed-v-of-morocco` on `main`; the monument is `monument/al-qarawiyyin-mosque` in the records of `phase-a-classes` (asked: 18-1) | `docs/editorial/frames.md`, section 5 | 18 | the register has the ids; until then order 18 names them |
 | 17 | The sources of the three sentences of the standing note on Ceuta, Melilla and the smaller Spanish places | `schema/frames.json`, `spanish_city` (`phase-a-classes`), and the documents behind it | 18, first card | the list has three rows |
 | 18 | The spread of texts: the check prints words, citations and sources of each text beside its floor | the check `coverage`, `derived/coverage.json` | 16, 17 | `node tools/check/run.ts coverage` prints them |
+| 19 | A token for a fact of the page's own record in an account, such as `{{fact:population}}`, filled by the build with the number and its day. `writing.md`, section 3, wants the count of the census in the text, and the number is never typed. The text of an account has no token on 26 December; the pages under `/about/` have `{{n:…}}` (asked: 17-2) | `site/lib/prose.ts`, `site/templates/about.ts` as the pattern | 17, rule 5 | a test fills the token of one province |
