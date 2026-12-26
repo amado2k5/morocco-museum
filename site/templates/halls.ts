@@ -1,6 +1,6 @@
 // The seven halls and the search page. The home page is in home.ts.
 import { h, num, raw, type Raw } from '../lib/html.ts';
-import { holdings, keepersLine } from '../lib/holdings.ts';
+import { holderCount, holdings, keepersLine } from '../lib/holdings.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byName, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
@@ -186,8 +186,9 @@ ${occPages.length ? h`<section aria-labelledby="h-occ"><h2 id="h-occ">${t('hall.
   }
   hall('/collection/', 'collection', t('hall.collection.lede'),
     h`<section aria-labelledby="h-more"><h2 id="h-more">${t('hall.collection.more')}</h2>${ways([
-      classWay(store, 'object', t('hall.collection.objects')), classWay(store, 'holder', t('hall.collection.holders', num(held.holders))),
+      classWay(store, 'object', t('hall.collection.objects')), classWay(store, 'holder', t('hall.collection.holders', cap(holderCount(held.holders)))),
       ...(shapes(store).length || pieces(store).length ? [[AV_URL, t('av.title'), t('av.door')] as [string, string, string]] : [])])}</section>
+${objects.length ? '' : h`<p>${t('hall.collection.none')}</p>`}
 ${cities.size ? h`<section aria-labelledby="h-far"><h2 id="h-far">${t('hall.collection.far')}</h2><p>${t('hall.collection.far.lede')}</p><ul class="tally">${[...cities].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([city, c]) => h`<li>${city} <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}
 ${held.keepers.length ? h`<section aria-labelledby="h-hold"><h2 id="h-hold">${t('hall.collection.where')}</h2><p>${keepersLine(store)}</p><ul class="tally">${held.keepers.slice(0, 40).map((o) => h`<li><a href="${o.x.url}">${o.x.label}</a> <span class="count">${num(o.n)}</span></li>`)}</ul></section>` : ''}
 ${kinds.size > 1 ? h`<section aria-labelledby="h-kinds"><h2 id="h-kinds">${t('hall.collection.kinds')}</h2><ul class="tally">${[...kinds].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)).map(([k, c]) => h`<li><a href="/collection/all/kind/${k}/">${cap(store.schema.kinds.object[k]?.[1] ?? k)}</a> <span class="count">${num(c)}</span></li>`)}</ul></section>` : ''}

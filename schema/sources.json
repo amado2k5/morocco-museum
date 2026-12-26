@@ -128,6 +128,15 @@
       "url": "https://aco.dlib.nyu.edu/",
       "lic": "link-only",
       "desc": "A digital library of books in Arabic. The museum links to each volume and takes the words of its catalogue record. Each volume keeps its own rights status, which the record of the book states."
+    },
+    {
+      "id": "source/met-open-access",
+      "kind": "museum-collection",
+      "label": "The Metropolitan Museum of Art: Open Access",
+      "publisher": "The Metropolitan Museum of Art, New York",
+      "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
+      "lic": "cc0",
+      "desc": "Records and pictures of works in the public domain, released under CC0. The museum harvested the records that a search for Morocco and its places gave in December 2026."
     }
   ]
 }

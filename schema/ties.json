@@ -1,6 +1,56 @@
 {
-  "about": "What a person who came from another country, or who ruled Morocco from one, has to do with Morocco, in one line. The page prints it as the fact \"In Morocco\". `offices`: every holder of the office whose years touch the span gets the line. `books`: from a page that was read; `says` holds the words of the page. `im`: from islam.museum's own record; `says` holds the words that stand in it, and the ingest stops when they do not.",
+  "about": "What a person who came from another country, or who ruled Morocco from one, has to do with Morocco, in one line. The page prints it as the fact \"In Morocco\". `offices`: every holder of the office whose years touch the span gets the line. `books`: from a page that was read; `says` holds the words of the page. `im`: from islam.museum's own record; `says` holds the words that stand in it, and the ingest stops when they do not. `objects`: the rules for the things of the collections (tools/ingest/lib/ties.ts, `objectTie`). `capital`: a name that is also a common word counts only where the source writes it with a capital. `culture`: the word that a holder writes for the culture of Morocco; it is a tie only when it is the whole field and no place is named. `never`: a name that is a common word also with a capital counts nowhere alone. `out`: an object whose fields give a tie that is wrong; `label` holds the title of the source, and the ingest stops when it is another.",
   "offices": [],
   "books": [],
-  "im": []
+  "im": [],
+  "objects": {
+    "capital": [
+      {
+        "word": "fez",
+        "why": "A fez is also a hat: \"Actress wearing pink fez\" names no town."
+      },
+      {
+        "word": "morocco",
+        "why": "Morocco is also a leather: \"bound in red morocco\" names no country."
+      }
+    ],
+    "culture": [
+      {
+        "word": "Moroccan",
+        "why": "The holder names no place and gives the culture alone. The tie says that it is the word of the holder."
+      },
+      {
+        "word": "Morrocan",
+        "why": "The same word as the Metropolitan Museum of Art spells it on three records."
+      }
+    ],
+    "never": [
+      {
+        "word": "oriental",
+        "why": "The region has the name Oriental, and \"Oriental\" is also a word for half of Asia."
+      }
+    ],
+    "out": [
+      {
+        "key": "met:788077",
+        "label": "Sir Joseph Banks and the Emperor of Morocco",
+        "why": "The print shows the naturalist Joseph Banks who hunts an insect with two nets over a fallen gardener. The \"Emperor\" is the insect; nothing in the picture is of Morocco."
+      },
+      {
+        "key": "met:441373",
+        "label": "Girl in a Courtyard, Algiers (formerly Courtyard in Tangier)",
+        "why": "The title of today places the courtyard in Algiers; Tangier is the title that the holder gave up."
+      },
+      {
+        "key": "met:141587",
+        "label": "Necklace",
+        "why": "The holder's culture is doubted in review; the object awaits a specialist (schema/gaps.json)."
+      },
+      {
+        "key": "met:141590",
+        "label": "Necklace",
+        "why": "The holder's culture is doubted in review; the object awaits a specialist (schema/gaps.json)."
+      }
+    ]
+  }
 }
