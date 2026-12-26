@@ -134,6 +134,9 @@ environments are used, each set in the same command as the tool:
 - The hard block, the Qur'an rule and the picture rules still read every record. A record that fails one of them is left out (D73).
 - New tests: a published record with one link is written; a draft with ten links is not; a record that links to nothing
   here is not; a pair whose years agree and whose descriptions do not stays two.
+- One more new test runs the import whole on a small made-up copy with a made-up private list: a listed person, a record and a source
+  that link to that person, and a former id. No name of that person stands in the records, the log or the report. The test on the door
+  (`tests/private-ids.test.ts`) sees only a tool that names the files, not one that calls `readCopy` with an empty list.
 - Numbers to reach: more than the 87 records of phase A (person 23, event 2, monument 1, source 61); the second run gives
   no fewer than the first. In the report,
   written + left out by each reason = 4,059.
