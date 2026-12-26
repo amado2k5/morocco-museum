@@ -12,7 +12,7 @@ import { accountSection, Notes } from '../lib/prose.ts';
 import { byName, byTime, type Land, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
-import { openQuestion, landTiles, silentLands, tileMap, turns, turnTiles, type TurnMark } from '../lib/turns.ts';
+import { openQuestion, landTiles, silentWords, tileMap, turns, turnTiles, type TurnMark } from '../lib/turns.ts';
 import { cards, countHead, crumbs, link, openingFigure, hasThumb } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
@@ -121,7 +121,7 @@ function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): 
   const title = turnTitle(c);
   // The status of Western Sahara is an open question since 1956: the note says why the map is silent about it.
   const open = openQuestion(c) ? territoryNote(store, notes) : '';
-  const quiet = open ? h`<p class="tally-note">${t('turns.silent', [...silentLands(store, c)].map((id) => landName(store.lands.find((l) => l.id === id)!)).join(', '))}</p>` : '';
+  const quiet = open ? h`<p class="tally-note">${silentWords(store, c)}</p>` : '';
   if (!turn || !drawn) return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${title}</h2><div class="turn-cols">${map}<p>${t('turn.none')}</p></div>${quiet}${open}</section>`;
   const name = (m: TurnMark): Raw | string => {
     const place = m.place ? store.byId.get(m.place) : undefined;
