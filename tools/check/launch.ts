@@ -249,6 +249,8 @@ export function resolutionPoints(standing: Standing | undefined, shelf: Shelf, t
 
 /** A row of `seen` in schema/library-books.json: the record, the volume, the day, and what the title page says. */
 export type Seen = [record: string, volume: string | number, day: string, says: string];
+/** A scan of the library: a record that the tool of the library made, and any other source that lists the volumes of a scan. */
+export const isScan = (r: Pick<R, 'prov' | 'x'>): boolean => r.prov.by === 'ingest/library' || Array.isArray(r.x?.vols);
 /** The volumes of the scans that no row of `seen` covers, as "source/x, volume 2". A row without a day or without words covers nothing. */
 export function unseenScans(scans: Pick<R, 'id' | 'x'>[], rows: unknown[][]): { all: number; unseen: string[] } {
   const looked = new Set(rows.filter((r) => /^\d{4}-\d\d-\d\d$/.test(String(r[2] ?? '')) && typeof r[3] === 'string' && /\p{L}/u.test(r[3])).map((r) => `${r[0]}|${r[1]}`));
@@ -275,8 +277,7 @@ export function filledToday(): Filled {
   if (filledOnce) return filledOnce;
   const store = load();
   const all = coverageOf(store).chapters;
-  // The scans of the library: the records that the tool of the library made, each with its volumes.
-  const scans = (store.byClass.get('source') ?? []).filter((r) => r.prov.by === 'ingest/library').sort((a, b) => (a.id < b.id ? -1 : 1));
+  const scans = (store.byClass.get('source') ?? []).filter(isScan).sort((a, b) => (a.id < b.id ? -1 : 1));
   const looked = unseenScans(scans, json('schema/library-books.json').seen as unknown[][]);
   const people = barePeople(store.byClass.get('person') ?? [], (id) => store.byId.get(id)?.kind ?? '');
   const named = (store.byClass.get('place') ?? []).filter((p) => p.names?.some((n) => n.lang === 'ar'));

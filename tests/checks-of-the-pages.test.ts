@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { statedNumbers, typedFigures } from '../tools/check/claims.ts';
 import { differences, volatileLines } from '../tools/check/deterministic.ts';
-import { DOOR_EXAMPLES, doorPictures, duePoints, unseenScans } from '../tools/check/launch.ts';
+import { DOOR_EXAMPLES, doorPictures, duePoints, isScan, unseenScans } from '../tools/check/launch.ts';
 import { scriptProblems, subsets } from '../tools/check/scripts.ts';
 import { flagProblems } from '../tools/check/territory.ts';
 import { gapsFile, gapsText } from '../tools/ingest/lib/gaps.ts';
@@ -55,6 +55,9 @@ test('scripts: the closing bracket of an Arabic run stays inside it, and a brack
   const run = (s: string) => `<bdi lang="ar" dir="rtl">${s}</bdi>`;
   assert.equal(markScripts(`${AR} (${AR} 17 ${AR} 2026)`), run(`${AR} (${AR} 17 ${AR} 2026)`));
   assert.equal(markScripts(`${AR} ([${AR}]); Fas`), `${run(`${AR} ([${AR}])`)}; Fas`);
+  assert.equal(markScripts(`${AR} «${AR} 17»`), run(`${AR} «${AR} 17»`));
+  assert.equal(markScripts(`${TF} (${TF} 17)`), `<bdi lang="zgh" dir="ltr">${TF} (${TF} 17)</bdi>`);
+  assert.equal(markScripts(`Fez «${AR}»`), `Fez «${run(AR)}»`);
   assert.equal(markScripts(`Fez (${AR})`), `Fez (${run(AR)})`);
   assert.equal(markScripts(`${AR} (x`), `${run(AR)} (x`);
 });
@@ -116,6 +119,7 @@ test('launch: due items without a record, doors without pictures and scans that 
   assert.deepEqual(duePoints(must, () => 'x'), []);
   const door = (n: number) => doorPictures([{ id: 'door/ksar', label: 'The ksar' }], new Map([['door/ksar', Array.from({ length: n }, () => ({ img: ['media/a'] })) as never]]), (r) => Boolean(r.img?.length));
   assert.deepEqual([door(3), door(2)].map(([d]) => d!.pictures < DOOR_EXAMPLES), [false, true]);
+  assert.deepEqual([{ prov: { by: 'ingest/library' } }, { prov: { by: 'ingest/documents' }, x: { vols: [] } }, { prov: { by: 'ingest/documents' } }].map((r) => isScan(r as never)), [true, true, false]);
   const scan = (id: string) => ({ id, x: { vols: [{ v: '1' }] } });
   assert.deepEqual(unseenScans([scan('source/a'), scan('source/b')], [['source/a', '1', '2026-12-26', 'x']]).unseen, ['source/b']);
 });
