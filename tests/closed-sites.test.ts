@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { closedCheck, closedFiles, closedProblems, closedRecords, closedSite } from '../tools/check/closed-sites.ts';
+import { closedCheck, closedFiles, closedProblems, closedRecords, closedSite, roadProblems } from '../tools/check/closed-sites.ts';
 import { closedNamed, closedSites } from '../tools/ingest/lib/closed.ts';
 import { closedPaths, leftOutClosed, manifestFor, openLine } from '../tools/ingest/lib/manifest.ts';
 import { SOURCES } from '../tools/media/lib/originals.ts';
@@ -36,6 +36,23 @@ test('a source on a closed site is a problem, and so is a faulty row of the list
   assert.deepEqual(closedProblems([{ id: 'source/y', url: 'https://other.org/' }, { id: 'source/book' }], sites), []);
   assert.match(closedProblems([], [['example.com', 'why', '']]).join(), /without a host, a reason or a day/);
   assert.match(closedProblems([], [...sites, ['example.com', 'again', '2026-12-26']]).join(), /the host example\.com has two rows/);
+});
+
+test('a row of the API roads has four sound parts and never opens a closed host', () => {
+  const road = ['api.example.net', '/api/', 'https://api.example.net/policy', '2026-12-26'];
+  const found = (...rows: string[][]): string => roadProblems(rows, sites).join('\n');
+  const with_ = (i: number, v: string): string[] => road.map((x, j) => (j === i ? v : x));
+  assert.equal(found(road), '');
+  assert.match(found(road.slice(0, 3)), /four parts/);
+  assert.match(found([...road, 'more']), /four parts/);
+  assert.match(found(with_(0, 'https://api.example.net')), /no host name/);
+  assert.match(found(with_(0, 'www.example.com')), /never opens a closed host/);
+  assert.match(found(with_(1, 'api/')), /does not start with \//);
+  assert.match(found(with_(2, 'http://api.example.net/policy')), /no https address/);
+  assert.match(found(with_(3, '26 December')), /no date/);
+  assert.match(found(with_(3, '2026-13-01')), /no date/);
+  assert.match(found(with_(3, '2026-02-30')), /no date/);
+  assert.match(found(road, road), /has two rows/);
 });
 
 test('an open licence is no exception: the data file of a closed site is not taken', () => {
