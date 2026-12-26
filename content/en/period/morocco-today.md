@@ -1,6 +1,7 @@
 ---
 by: Claude Fable 5.2
 written: 2026-12-26
+care: earthquake
 ---
 
 This chapter begins in 1999. It is told from official texts and from the records of the United Nations, and every statement about a matter that is not closed carries its day. The account starts in 2011 and leaves out the years before. Of protests it tells only that demonstrations took place in 2011, and it tells of no attack by an armed group, because the library holds no official text on them. That is a gap of the library and not a judgement of what mattered.
