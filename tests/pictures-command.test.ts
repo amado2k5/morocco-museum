@@ -167,12 +167,13 @@ test('the media records of a set: each file that stays out has its reason, and a
   blockWord(c);
   c.lines(join(c.repo, 'data', 'place', 'zz-test-00.jsonl'), [place('zz-a', 'Zz A')]);
   const person = (n: number): Json => ({ id: `person/zz-${n}`, kind: 'person', label: 'Hassan Zzname', desc: 'A person of the test.', tie: 'Born in Morocco.', rel: [['born_in', 'place/zz-a', { s: 0 }], ['died_in', 'place/zz-a', { s: 0 }], ['buried_in', 'place/zz-a', { s: 0 }]], x: { p18: `View ${n}.jpg` }, src: SRC, prov: { by: 'test', v: 1 } });
-  c.lines(join(c.repo, 'data', 'person', 'zz-test-00.jsonl'), [9002, 9003].map(person));
+  c.lines(join(c.repo, 'data', 'person', 'zz-test-00.jsonl'), [...[9002, 9003].map(person)]);
+  c.lines(join(c.repo, 'data', 'monument', 'zz-test-00.jsonl'), ['Old view.jpg', 'View 9005.jpg'].map((p18, i) => ({ id: `monument/zz-${i}`, kind: 'mosque', label: `Monument ${i}`, desc: 'A monument of the test.', geo: [31, -7], x: { p18 }, src: SRC, prov: { by: 'test', v: 1 } })));
   rmSync(join(c.repo, 'data', 'media', 'commons-00.jsonl'));
   c.lines(join(c.repo, 'data', 'media', 'commons-00.jsonl'), []);
   harvest(c, 'zz-set', [
     { n: 9001 }, { n: 9002, side: { description: 'Hassan Zzname at a gate in Morocco.', categories: 'Portraits' } }, { n: 9003, side: { categories: 'Portraits' } },
-    { n: 9004, side: { categories: 'Views of Lisbon, Portugal', description: 'A gate.' } }, { n: 9005 }, { n: 9006, manifest: false }, { n: 9007, side: { description: `A ${WORD} gate.` } },
+    { n: 9004, side: { categories: 'Views of Lisbon, Portugal', description: 'A gate.' } }, { n: 9005, line: { title: 'File:Old view.jpg' } }, { n: 9006, manifest: false }, { n: 9007, side: { description: `A ${WORD} gate.` } },
     { n: 9008, side: '{ half' }, { n: 9009, path: 'images/commons/zz-other/9009.jpg' }, { n: 9010, side: { license: 'All rights reserved', license_url: '' } }, { n: 9011 },
     { n: 9012, side: { credit: 'Société américaine\nde numismatique' } }, { n: 9013, side: { artist: 'Photo: <a href="https://ids.si.edu/x">museum</a>' } },
     { n: 9014, line: { license: 'All rights reserved', license_class: 'unknown' } },
@@ -203,6 +204,10 @@ test('the media records of a set: each file that stays out has its reason, and a
   const wanted = ties('trial.json');
   assert.deepEqual(wanted['person/zz-9002'].map((p: string[]) => p[0]), ['media/commons-9002'], 'the description of the file names the person');
   assert.deepEqual(wanted['person/zz-9003'], []);
+  // The line of the harvest and the file page give two names of one file, and two records state one each.
+  const shared = c.read(join(c.work, 'pictures', 'trial.json')).shared as Json[];
+  assert.deepEqual(shared, [{ kind: 'file', name: 'View 9005.jpg', ids: ['monument/zz-0', 'monument/zz-1'], names: ['Old view.jpg', 'View 9005.jpg'] }]);
+  assert.deepEqual([wanted['monument/zz-0'], wanted['monument/zz-1']], [[], []]);
 
   // The real run after the look. What the reviewer wrote stands on the page; what the file page says decides the tie as before.
   const looked = [9001, 9002, 9003, 9011].map((n) => line(`media/commons-${n}`, 'ok', { shows: n === 9003 ? 'Hassan Zzname on a chair.' : 'A gate and a wall.', sha256: print(n === 9011 ? 1 : n) }));

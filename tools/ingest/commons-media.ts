@@ -123,10 +123,11 @@ function main(): void {
       // A file is kept by the first set that holds it; the probe index says which path that is.
       if (!p) { refuse(unusableWhy(s.title ?? '', probed.has(`commons/${pageid}`))); bump('no usable picture (not a raster file, too small, unreadable, or failed)'); continue; }
       if (!p.path.startsWith(`images/commons/${set}/`) && !(set === HAND && waits(p.path) && chosen.has(`media/commons-${pageid}`))) { refuse(`kept by another set: ${p.path.split('/').at(-2)}`); bump('kept by another set'); continue; }
-      const side: Sidecar = { ...s, pageid, set };
       const id = `media/commons-${pageid}`;
       const line = manifest.get(p.path);
       if (!line) { refuse('no live line in the harvest manifest'); bump('no line in the harvest manifest'); continue; }
+      // The line keeps the name under which the harvest found the file; the file page may have a newer one.
+      const side: Sidecar = { ...s, pageid, set, asked: [...(s.asked ?? []), ...(line.title ? [line.title] : [])] };
       const drop = review.dropped(id);
       const made = commonsMediaRecord(side, { base: p.base, w: widthsFor(p.ow!), ow: p.ow!, oh: p.oh!, fmt: FORMAT }, line.timestamp_utc?.slice(0, 10), (flags) => review.apply(id, flags), us.get(id), { line, classes });
       if (us.has(id)) {
@@ -155,7 +156,7 @@ function main(): void {
           id: made.rec.id, set, title: fileTitle(s.title), path: p.path, cats: categoriesOf(side), desc: saidOf(side),
           place: place.cls, ...(place.elsewhere ? { elsewhere: place.elsewhere } : {}), words: words.map((w) => w.flag),
           flags: made.rec.flags ?? [], lic: made.rec.lic, author: made.rec.facts?.find((f) => f.k === 'author')?.v, ow: p.ow, oh: p.oh, names: [plain(s.title), ...((made.rec.x?.also as string[] | undefined) ?? [])],
-          sets: [set, ...more], ...(drop ? { drop } : {}),
+          sets: [set, ...more], sha256: line.sha256, ...(drop ? { drop } : {}),
         });
         continue;
       }
