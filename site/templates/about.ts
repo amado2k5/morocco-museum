@@ -22,6 +22,9 @@ const PAGES = join(ROOT, 'content', 'en', 'pages');
 /** A note in a text of the museum: a sentence that depends on work that is planned and must be checked before launch. */
 export const LAUNCH_NOTE = /[ \t]*<!-- verify-at-launch:[\s\S]*?-->[ \t]*\n?/g;
 
+/** Headings that other pages link to by a short fixed anchor, without the "a-" of `anchorHeadings`. */
+const FIXED_ANCHORS = ['perspectives'];
+
 type Front = { title: string; desc?: string; order?: number; body: string };
 
 function parse(text: string, file: string): Front {
@@ -110,6 +113,7 @@ export function aboutPages(store: Store, out: Out): number {
     // `claims` finds every such note, and the deploy refuses a museum that still has one.
     const filled = fill(store, front.body.replace(LAUNCH_NOTE, ''), f).replace(/\n\n<div class="table-wrap">[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
     let html = anchorHeadings(prose(filled, notes).s);
+    for (const id of FIXED_ANCHORS) html = html.replace(`id="a-${id}"`, `id="${id}"`);
     store.texts.push({ url, title: front.title, kind: t('foot.about'), parts: partsOf(html.replace(/<p>TABLEHOLDER\d+<\/p>/g, '')) });
     html = html.replace(/<p>TABLEHOLDER(\d+)<\/p>/g, (_m, i: string) => holders[Number(i)]);
     const body = h`<article class="doc">${crumbs(slug === 'index' ? [] : [['/about/', t('foot.about')]])}

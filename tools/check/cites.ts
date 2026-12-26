@@ -2,7 +2,7 @@
 // The citation checker (tools/cite/verify.py) needs the library index, which is only on the Mac. It writes its
 // results to <slug>.cites.json beside each prose file. This check needs no index: it compares the markers of the
 // prose with the stored results. A sentence that changed after it was checked has no result any more.
-import { findMarkers } from '../cite/markers.ts';
+import { findMarkers, findViewMarkers, isViewsFile, saysWithLines } from '../cite/markers.ts';
 import { read, trackedFiles, type Check, type Problem } from './lib.ts';
 
 // neighbour-page: the words are on the page before or after the cited page, so the marker names the wrong page.
@@ -17,21 +17,29 @@ const STRAY = /(?<!\{)\{(?!\{|cite:)[^}\n]*\}?/g;
 
 type Entry = { s?: unknown; loc?: unknown; hash?: unknown; status?: unknown; by?: unknown };
 
-/** The name of the file that holds the checked results of a prose file. */
+/** The name of the file that holds the checked results of a prose file: x.md has x.cites.json, x.views.json has x.views.cites.json. */
 export function citesFile(prose: string): string {
-  return prose.replace(/\.md$/, '.cites.json');
+  return prose.replace(/\.(?:md|json)$/, '.cites.json');
 }
 
 /**
- * The problems of one prose file. `stored` is the text of its .cites.json file, or null when there is none.
+ * The problems of one prose file, or of one file of perspectives (each text "says" is a paragraph). `stored` is the text of its .cites.json file, or null when there is none.
  * `sources` holds the ids of the records in data/source/.
  */
 export function citeProblems(file: string, prose: string, stored: string | null, sources: Set<string>): Problem[] {
   const problems: Problem[] = [];
-  const markers = findMarkers(prose);
-  prose.split('\n').forEach((text, i) => {
-    for (const [raw] of text.matchAll(STRAY)) problems.push({ file, line: i + 1, message: `${raw}: not a citation marker; is the word "cite:" missing?` });
-  });
+  const views = isViewsFile(file);
+  let markers: ReturnType<typeof findMarkers>;
+  let lines: { text: string; line: number }[];
+  try {
+    markers = views ? findViewMarkers(prose) : findMarkers(prose);
+    lines = views ? saysWithLines(prose) : prose.split('\n').map((text, i) => ({ text, line: i + 1 }));
+  } catch (err) {
+    return [{ file, message: `is not JSON (${(err as Error).message})` }];
+  }
+  for (const { text, line } of lines) {
+    for (const [raw] of text.matchAll(STRAY)) problems.push({ file, line, message: `${raw}: not a citation marker; is the word "cite:" missing?` });
+  }
   const results = citesFile(file);
   let entries: Entry[] = [];
   if (stored !== null) {
@@ -105,11 +113,11 @@ export const cites: Check = {
     const problems: Problem[] = [];
     for (const file of files) {
       if (!file.startsWith('content/')) continue;
-      if (file.endsWith('.md')) {
+      if (file.endsWith('.md') || isViewsFile(file)) {
         const results = citesFile(file);
         const stored = present.has(results) ? read(results).toString('utf8') : null;
         problems.push(...citeProblems(file, read(file).toString('utf8'), stored, sources));
-      } else if (file.endsWith('.cites.json') && !present.has(file.replace(/\.cites\.json$/, '.md'))) {
+      } else if (file.endsWith('.cites.json') && !present.has(file.replace(/\.cites\.json$/, file.endsWith('.views.cites.json') ? '.json' : '.md'))) {
         problems.push({ file, message: 'has no prose file beside it' });
       }
     }
