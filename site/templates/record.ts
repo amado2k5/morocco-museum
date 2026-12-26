@@ -13,14 +13,14 @@ import { dataSources, licenceOf } from '../lib/licence.ts';
 import { placeMapOf } from '../lib/locator.ts';
 import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
 import { volumeAndPage } from '../lib/scan.ts';
-import { byImportance, byName, type Land, type R, type Store } from '../lib/store.ts';
+import { byImportance, byName, LIST_OF, rowsOf, type Land, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { partsOf, type TextPage } from '../lib/texts.ts';
 import { cardsOf, type PageCards } from '../lib/views.ts';
 import { listWay } from '../lib/ways.ts';
 import { citedName, fullName } from '../lib/titles.ts';
 import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
-import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, latinTag, link, notShownNotice, keptBy, picturesOf, years } from './parts.ts';
+import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, latinTag, link, notShownNotice, keptBy, picturesOf, rowsSection, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
 import { exhibitSection } from './exhibit.ts';
 import { filmSection } from './av.ts';
@@ -43,9 +43,7 @@ const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s)
 
 // Where the list of all records of a class is, and what the hall calls it.
 export const CLASS_INDEX: Record<string, string> = {
-  person: '/people/all/', group: '/people/groups/', place: '/land/places/', monument: '/doors/monuments/', route: '/land/routes/',
-  object: '/collection/all/', holder: '/collection/holders/', state: '/time/states/', event: '/time/events/',
-  work: '/library/works/', source: '/library/sources/', topic: '/stories/subjects/',
+  ...LIST_OF, holder: '/collection/holders/', state: '/time/states/', source: '/library/sources/',
   story: '/stories/', period: '/time/', land: '/land/', door: '/doors/',
 };
 /** Classes whose pages another template makes: they have no list from A to Z and no record page of the common kind. */
@@ -73,7 +71,8 @@ export function connections(store: Store, r: R): Group[] {
   const groups = new Map<string, Group>();
   const add = (key: string, title: string, id: string, cert?: unknown) => {
     const x = store.byId.get(id);
-    if (!x || x.cls === 'media' || x.cls === 'period' || x.cls === 'land' || x.cls === 'door') return;
+    // A record without a page of its own that is a row of this page stands in the part "Also recorded here" only.
+    if (!x || (x.low && x.parent === r.id) || x.cls === 'media' || x.cls === 'period' || x.cls === 'land' || x.cls === 'door') return;
     let g = groups.get(key);
     // "Spouse" reads the same in both directions, and "Written by" is the other side of "author of": one list.
     g ??= [...groups.values()].find((o) => o.title === title);
@@ -510,6 +509,7 @@ ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${modelSection(store, r)}
 ${filmSection(store, r)}
+${rowsSection(store, r.id)}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
 ${throughTime(store, r)}
 ${namesSection(r, notes)}

@@ -43,7 +43,7 @@ import { tiesFile } from './lib/ties.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { best, classify, HARVESTED, ids, needQualifiers, quals, typeRow, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
 import {
-  chapterOfRuler, GROUP_PLACES, houseWord, innermost, isEdition, joinOpenRules, keepEvent, keepGroup, keepWork, kindAbove, lifeDates, lineOfEvent, lineOfGroup,
+  chapterOfRuler, GROUP_PLACES, houseWord, innermost, unnamedParties, titlesOf, isEdition, joinOpenRules, keepEvent, keepGroup, keepWork, kindAbove, lifeDates, lineOfEvent, lineOfGroup,
   lineOfHouse, lineOfMonument, lineOfRuler, lineOfState, lineOfWork, namesOf, nearestAbove, numberDiffers, ofTheTime, parentsOfToday, positionOf, rulerOf,
   rulesInLife, rulesOf, rulesProblems, slugsOf, stateRulesOf, tieOfEvent, tieOfRuler, type Party, type Rule, type SliceRules, type StateOffice, type Years,
 } from './lib/wd-slice.ts';
@@ -642,14 +642,17 @@ for (const v of events) {
   const add = (pred: string, target: string | undefined) => { if (target && target !== id && !rel.some((r) => r[0] === pred && r[1] === target)) rel.push([pred, target, { s: 0 }]); };
   for (const p of places) add('occurred_at', p.id);
   const facts: Fact[] = [];
+  let unnamed = 0;
   const parties: (Party | undefined)[] = [...new Set(ids(e, 'P710'))].map((q) => {
     const target = recordOf(q, 'state', 'person', 'group');
     if (target) { add('had_participant', target); return { id: target, label: labelAt.get(target)! }; }
     const name = nameOf(q);
-    if (!isLatin(name)) { bump('participant of an event with no record and no name in the stored copy: not shown'); return undefined; }
+    if (!isLatin(name)) { bump('participant of an event with no record and no name in the stored copy: counted on the page'); unnamed++; return undefined; }
     facts.push({ k: 'participant', v: name, s: 0 });
     return { label: name };
   });
+  // One side of a battle alone would be half of what the source says: the row counts the others.
+  if (unnamed && (facts.length || rel.some((r) => r[0] === 'had_participant'))) facts.push({ k: 'participant', v: unnamedParties(unnamed), s: 0 });
   const land = EVENT_IN.get(e.q);
   if (land) {
     if (!ids(e, 'P276').includes(land[2]!)) throw new Error(`schema/record-fixes.json (eventIn): ${e.q} "${e.en}" does not name ${land[2]} "${land[3]}" as its place`);
@@ -718,7 +721,7 @@ for (const w of works) {
   const names = (l: string[]) => l.map((x) => labelAt.get(x)!);
   push('work', {
     id, kind: w.kind, label: e.en!, names: namesWith(e, e.en!), desc: lineOfWork(kindWordOf('work', w.kind, `${e.q} (${e.en})`), start, names(w.authors), names(w.subjects)),
-    tie: tieOf({ id, rel } as Rec, (x) => labelAt.get(x))!, ...(start ? { start } : {}), rel, ext: { wikidata: e.q }, src, prov: PROV, imp: 3,
+    tie: tieOf({ id, rel } as Rec, (x) => labelAt.get(x))!, ...(start ? { start } : {}), rel, facts: titlesOf(e).map((v) => ({ k: 'title', v, s: 0 })), ext: { wikidata: e.q }, src, prov: PROV, imp: 3,
   }, e);
 }
 

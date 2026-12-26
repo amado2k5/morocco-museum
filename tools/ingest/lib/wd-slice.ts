@@ -556,6 +556,15 @@ export function innermost<T extends { id: string }>(places: T[], heldBy: (id: st
   return places.filter((p) => !above.has(p.id));
 }
 
+/** The parties that the source names by a number only, because the stored copy has no name of them. */
+export const unnamedParties = (n: number): string => `${n === 1 ? 'one more party' : `${n} more parties`}, for which the museum's copy of the source has no name`;
+
+/** The title that a work gives itself (P1476), where it says more than the label. Only a title in Latin letters: the Arabic one stands with the names. */
+export function titlesOf(e: Pick<WdEntity, 'en' | 'c'>): string[] {
+  const list = ((e.c as Record<string, unknown[]>).P1476 ?? []) as { mt?: string; l?: string }[];
+  return [...new Set(list.flatMap((x) => (x.l === 'en' && x.mt && x.mt !== e.en ? [x.mt] : [])))];
+}
+
 /** What a statement says of the place of a group, in the order in which the line prefers it. */
 export const GROUP_PLACES: [property: string, words: string][] = [['P740', 'founded in'], ['P159', 'seated in'], ['P276', 'in'], ['P131', 'in']];
 /** "Order, founded in Tamegroute." or "Tribe in Safi." */
