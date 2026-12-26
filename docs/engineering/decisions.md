@@ -751,7 +751,9 @@ morocco leather, objects of other countries); a review by samples; cards for all
    the present are counted and left out. The rules are in `tools/ingest/lib/wd-slice.ts`, each with a test.
    Added on 26 December 2026: a political party founded before 1956 is a group of history and is admitted by its founding year
    in the source. This is the one exception that order 06, rule 10, names. A party without a founding year, or founded in 1956
-   or later, stays out; so does a party whose year is doubtful, by name in `schema/wikidata-types.json` (`out`).
+   or later, stays out. A date is judged by the latest year that it can mean: a decade or a century by its last year, and
+   "about 1955" by its decade. The sentence prints the date only as exactly as the source gives it. No party is left out by
+   name.
 2. *The line and the clause.* Both are built from statements. "Between A and B" is written only when the source puts the two
    on opposite sides; for two participants without sides the line says that both took part. A party without a name in the stored copy is a fact of the page: "one more party, for which the
    museum's copy of the source has no name". It is never guessed. On contested ground the page names both sides or none:
