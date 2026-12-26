@@ -66,16 +66,17 @@ export function addTies(rec: { ext?: Rec['ext']; label: string; facts: Fact[]; r
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// The tie of an object of a collection (decision D71). Four rules, in this order; the first that answers decides:
+// The tie of an object of a collection (decision D71). Five rules, in this order; the first that answers decides:
 //
 //   a  a place field names the country, Western Sahara, or a place, a land or a state of the museum
 //   b  the culture, the dynasty, the period or the reign names a state of schema/states.json
 //   c  the maker is a person of the museum, by the Wikidata address that the source gives
 //   d  the object is a picture, and its title names the country or a place of the museum
+//   e  every place field is empty, and the holder gives the culture as a word of `culture` (schema/ties.json) and no more
 //
 // An object without an answer is left out and counted. A tie keeps the doubt of the source ("probably", "or").
 
-export type TieLetter = 'a' | 'b' | 'c' | 'd';
+export type TieLetter = 'a' | 'b' | 'c' | 'd' | 'e';
 export type ObjectTie = {
   letter: TieLetter;
   tie: string;
@@ -84,10 +85,12 @@ export type ObjectTie = {
   /** Rule b: the state. Rule c: the person. */
   of?: string;
 };
-export type ObjectTies = { capital: { word: string; why: string }[]; never: { word: string; why: string }[]; out: { key: string; label: string; why: string }[] };
+export type ObjectTies = { capital: { word: string; why: string }[]; /** Rule e: the word for the culture of the country. */ culture: { word: string; why: string }[]; never: { word: string; why: string }[]; out: { key: string; label: string; why: string }[] };
 
 /** The fields that the rules read, under the names of the source shapes. */
 export type TieFields = {
+  /** The name of the holder, for the line of rule e. */
+  holder?: string;
   /** The words before the place: "Made in", "Attributed to", "From". */
   placeType?: string;
   country?: string; region?: string; subregion?: string; locale?: string; locus?: string; excavation?: string;
@@ -109,17 +112,19 @@ const TOWN_KIND = new Set(['city', 'town', 'ancient-city']);
 
 type Named = { words: string; label: string; id?: string; /** A name that needs the name of the country beside it in a title. */ small?: boolean };
 
-/** The names that the four rules look for, from the records of the museum. */
+/** The names that the rules look for, from the records of the museum. */
 export class TieNames {
   private names: Named[] = [];
   private states: { words: string; id: string; house: string }[] = [];
   private people = new Map<string, { id: string; label: string }>();
   private capital: Set<string>;
   private never: Set<string>;
+  private cultures: Set<string>;
 
   constructor(records: Iterable<Pick<Rec, 'id' | 'kind' | 'label' | 'names' | 'ext'>>, file: ObjectTies = tiesFile().objects) {
     this.capital = new Set(file.capital.map((x) => fold(x.word).toLowerCase()));
     this.never = new Set(file.never.map((x) => fold(x.word).toLowerCase()));
+    this.cultures = new Set(file.culture.map((x) => x.word));
     const own = country().name;
     this.names.push({ words: own, label: own }, { words: 'Western Sahara', label: 'Western Sahara' });
     for (const r of records) {
@@ -158,6 +163,9 @@ export class TieNames {
     const low = ` ${fold(text ?? '').toLowerCase()} `;
     return this.states.find((s) => low.includes(` ${fold(s.words).toLowerCase()} `));
   }
+
+  /** The whole field is the word: "Spanish or Moroccan (?)" and "possibly Moroccan" are a doubt and no tie. */
+  culture(text: string | undefined): string | undefined { const t = line(text); return this.cultures.has(t) ? t : undefined; }
 
   person(q: string): { id: string; label: string } | undefined { return this.people.get(q); }
 }
@@ -213,6 +221,9 @@ export function objectTie(o: TieFields, names: TieNames): ObjectTie | undefined 
       return { letter: 'd', tie: `Shows ${all.join(', ')}, by its title`, ...(place?.id ? { edge: { p: 'depicts', id: place.id } } : {}) };
     }
   }
+  // The holder names no place at all: the tie says whose word it is, and there is no edge.
+  const culture = fields.some(Boolean) ? undefined : names.culture(o.culture);
+  if (culture && o.holder) return { letter: 'e', tie: `${o.holder} gives its culture as ${culture}` };
   return undefined;
 }
 

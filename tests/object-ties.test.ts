@@ -1,4 +1,4 @@
-// The tie of an object to the country of the museum (tools/ingest/lib/ties.ts, decision D71): the four rules, their
+// The tie of an object to the country of the museum (tools/ingest/lib/ties.ts, decision D71): the five rules, their
 // order, the doubt of a source, and the names that are also common words. The records here are made up.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
@@ -6,6 +6,7 @@ import { objectOut, objectTie, tiesFile, TieNames, type ObjectTies } from '../to
 
 const file: ObjectTies = {
   capital: [{ word: 'fez', why: 'a hat' }, { word: 'morocco', why: 'a leather' }],
+  culture: [{ word: 'Moroccan', why: 'the word of the holder' }],
   never: [{ word: 'oriental', why: 'half of Asia' }],
   out: [{ key: 'met:7', label: 'An insect', why: 'the emperor is an insect' }],
 };
@@ -49,7 +50,6 @@ test('a: whole words only, and a town of another country is no town of the museu
 test('b: the culture, the dynasty, the period or the reign names a listed state or its house', () => {
   assert.deepEqual(tie({ dynasty: 'Marinid dynasty (1244–1465)' }), { letter: 'b', tie: 'Of the Marinid time', of: 'state/marinid-sultanate' });
   assert.equal(tie({ period: 'époque mérinides' })?.letter, 'b');
-  assert.equal(tie({ culture: 'Moroccan' }), undefined);
 });
 
 test('c: the maker is a person of the museum, by the Wikidata id', () => {
@@ -88,6 +88,17 @@ test('the rules answer in their order', () => {
   assert.equal(tie({ ...all, country: '', dynasty: '', makers: [] })?.letter, 'd');
 });
 
+test('e: the culture alone, when the holder names no place; the tie says whose word it is, and there is no edge', () => {
+  const holder = 'The Museum of a Town';
+  assert.deepEqual(tie({ holder, culture: 'Moroccan', name: 'Necklace' }), { letter: 'e', tie: 'The Museum of a Town gives its culture as Moroccan' });
+  // A doubt, another culture beside it, or a place of another country is no tie.
+  for (const culture of ['possibly Moroccan', 'Spanish or Moroccan (?)', 'Moroccan (Turkoman)', '']) assert.equal(tie({ holder, culture }), undefined);
+  assert.equal(tie({ holder, culture: 'Moroccan', country: 'Algeria' }), undefined);
+  // The other rules come first.
+  assert.equal(tie({ holder, culture: 'Moroccan', country: 'Morocco' })?.letter, 'a');
+  assert.equal(tie({ holder, culture: 'Moroccan', name: 'Print', title: 'A gate of Fez' })?.letter, 'd');
+});
+
 test('an object that the list takes out, and a title that changed', () => {
   assert.equal(objectOut('met:7', 'An insect', file), 'the emperor is an insect');
   assert.equal(objectOut('met:8', 'An insect', file), undefined);
@@ -96,5 +107,5 @@ test('an object that the list takes out, and a title that changed', () => {
 
 test('the lists of the museum: every row says why', () => {
   const f = tiesFile().objects;
-  for (const row of [...f.capital, ...f.never, ...f.out]) assert.ok(row.why.length > 20, JSON.stringify(row));
+  for (const row of [...f.capital, ...f.culture, ...f.never, ...f.out]) assert.ok(row.why.length > 20, JSON.stringify(row));
 });

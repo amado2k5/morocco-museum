@@ -3,8 +3,8 @@
 //   node tools/ingest/objects/met.ts --list    also prints every kept object with the rule that ties it
 //
 // The harvest searched the Met for the words of the country and of its places. A search finds more than it looks for,
-// so a tie decides which record is kept (`objectTie` in lib/ties.ts): the place, the state, the maker, or the title of
-// a picture. A picture becomes a media record only with its line in the manifest.
+// so a tie decides which record is kept (`objectTie` in lib/ties.ts): the place, the state, the maker, the title of a
+// picture, or the culture where the Met names no place. A picture becomes a media record only with its line in the manifest.
 import { join } from 'node:path';
 import { allRecords } from '../lib/jsonl.ts';
 import { manifestFor, type ManifestLine } from '../lib/manifest.ts';
@@ -140,7 +140,7 @@ export function sentenceOf(m: Met, tie: Pick<ObjectTie, 'letter' | 'tie'>): stri
 
 /** The fields of a record under the names that the rules of the tie read. */
 export const tieFields = (m: Met) => ({
-  ...m, placeType: m.geographyType, name: m.objectName,
+  ...m, holder: 'The Metropolitan Museum of Art', placeType: m.geographyType, name: m.objectName,
   makers: (m.constituents ?? []).map((c) => /Q\d+$/.exec(c.constituentWikidata_URL ?? '')?.[0]).filter((q): q is string => Boolean(q)),
 });
 
@@ -185,7 +185,7 @@ function main(): void {
     creditName: 'The Metropolitan Museum of Art, New York', ids: 'label',
   });
   const names = new TieNames(allRecords(['place', 'land', 'state', 'person']));
-  const letters: Record<string, number> = { a: 0, b: 0, c: 0, d: 0 };
+  const letters: Record<string, number> = { a: 0, b: 0, c: 0, d: 0, e: 0 };
   // The order of the numbers of the Met, so that the first of two namesakes is the same on every machine.
   for (const { data } of items.sort((a, b) => (a.data?.objectID ?? 0) - (b.data?.objectID ?? 0))) {
     if (!data || typeof data.objectID !== 'number') { run.leftOut('not a record'); continue; }

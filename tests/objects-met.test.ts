@@ -44,6 +44,9 @@ test('the sentence is built from the fields: material, thing, time, maker, place
     'Painting (oil on wood) of 1879–80 by A Painter; in the Metropolitan Museum of Art, New York.');
   assert.equal(sentenceOf(met({ objectName: 'Agwel', medium: 'Clay', department: 'Musical Instruments' }), { letter: 'a', tie: 'From Morocco' }),
     'Agwel, a musical instrument (clay), from Morocco; in the Metropolitan Museum of Art, New York.');
+  // The culture alone names no place: the sentence does not say one.
+  assert.equal(sentenceOf(met({ objectName: 'Necklace', medium: 'Silver', culture: 'Moroccan' }), { letter: 'e', tie: 'The Metropolitan Museum of Art gives its culture as Moroccan' }),
+    'Silver necklace; in the Metropolitan Museum of Art, New York.');
   assert.equal(sentenceOf(met({ objectName: 'Saddle, bridle, bit, and trappings', medium: 'Warp: wool. Weft: silk.' }), made),
     'Saddle, bridle, bit, and trappings, made in Morocco; in the Metropolitan Museum of Art, New York.');
 });

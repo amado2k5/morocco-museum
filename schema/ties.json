@@ -1,5 +1,5 @@
 {
-  "about": "What a person who came from another country, or who ruled Morocco from one, has to do with Morocco, in one line. The page prints it as the fact \"In Morocco\". `offices`: every holder of the office whose years touch the span gets the line. `books`: from a page that was read; `says` holds the words of the page. `im`: from islam.museum's own record; `says` holds the words that stand in it, and the ingest stops when they do not. `objects`: the rules for the things of the collections (tools/ingest/lib/ties.ts, `objectTie`). `capital`: a name that is also a common word counts only where the source writes it with a capital. `never`: a name that is a common word also with a capital counts nowhere alone. `out`: an object whose fields give a tie that is wrong; `label` holds the title of the source, and the ingest stops when it is another.",
+  "about": "What a person who came from another country, or who ruled Morocco from one, has to do with Morocco, in one line. The page prints it as the fact \"In Morocco\". `offices`: every holder of the office whose years touch the span gets the line. `books`: from a page that was read; `says` holds the words of the page. `im`: from islam.museum's own record; `says` holds the words that stand in it, and the ingest stops when they do not. `objects`: the rules for the things of the collections (tools/ingest/lib/ties.ts, `objectTie`). `capital`: a name that is also a common word counts only where the source writes it with a capital. `culture`: the word that a holder writes for the culture of Morocco; it is a tie only when it is the whole field and no place is named. `never`: a name that is a common word also with a capital counts nowhere alone. `out`: an object whose fields give a tie that is wrong; `label` holds the title of the source, and the ingest stops when it is another.",
   "offices": [],
   "books": [],
   "im": [],
@@ -12,6 +12,12 @@
       {
         "word": "morocco",
         "why": "Morocco is also a leather: \"bound in red morocco\" names no country."
+      }
+    ],
+    "culture": [
+      {
+        "word": "Moroccan",
+        "why": "The holder names no place and gives the culture alone. The tie says that it is the word of the holder."
       }
     ],
     "never": [
