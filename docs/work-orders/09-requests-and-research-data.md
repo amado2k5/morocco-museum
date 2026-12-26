@@ -119,7 +119,8 @@ Its page: `/source/icj-western-sahara-overview/`.
     (2023), 2756
     (2024) and 2797 (2025). The page goes on the shelf and is cited for the numbers of the resolutions and the dates of the mandate
     only.
-    - The museum does not hold the texts of the four. The founder is asked to save them with a browser. Until they are on the shelf,
+    - A copy of 2654 came with the files for "Morocco today" (order 00, rule 14); it goes on the shelf and is cited by its symbol. The
+      museum does not hold the texts of the other three. The founder is asked to save them with a browser. Until they are on the shelf,
       nobody states what 2797 says from a secondary source, the one line on this page included.
     - Nobody writes that nothing was adopted after 2797. A page that states the Council's position gives the document and its date.
     - The page has a notice above the list: the mandate was not renewed, and the mission ceased its operations on 1 November 2026. It
