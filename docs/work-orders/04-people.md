@@ -10,8 +10,8 @@ or a written reason. A person below the floor of a page is a row and an entry of
 
 ## 2. Before you start
 
-- Merged: work order 03, and `phase-a-classes` (decision D72): `tools/ingest/must.ts`, `schema/must.json`, `schema/ties.json`
-  as rules, the checks `ties` and `floor`. None of them was on GitHub on 26 December.
+- Merged: work order 03. On `main` since 26 December (pull request 19, decision D72): `tools/ingest/must.ts`, `schema/must.json`,
+  `schema/ties.json` as rules, the checks `ties` and `floor`.
 - Read: `19-source-shapes.md`, section 1 rule 3, section 2 row "The must-not-miss lists", section 3 "Person";
   `18-page-types.md`, section 2; `frames.md`, frames 5, 6 and 7; decisions D7, D42, D47, D61; `plan.md`, targets T1, T6, T7.
 - Lessons: `the-wikidata-backbone-is-modern-and-rural.md`, `a-title-can-match-the-safety-list.md`,
@@ -26,7 +26,8 @@ or a written reason. A person below the floor of a page is a row and an entry of
 | `/Volumes/morocco-build/work/wd/compact.jsonl` | 176,493 lines | CC0; published API (D63) |
 | The records of places, states, works and groups on `main` | read them on the day | the museum's own |
 
-`$MUSEUM_WORK/must/`, the small copies that `must.ts` makes, does not exist yet.
+`$MUSEUM_WORK/must/` holds the small copies of the lists. `must.ts` makes them on its first run with `MUSEUM_RAW` on the harvest, and
+then needs no drive.
 
 ## 4. Output
 
@@ -103,7 +104,8 @@ environments are used, each set in the same command as the tool:
 2. Make the branch and the worktree, from the working clone:
    `git fetch origin && git worktree add -b wo-04-people ../int-wo-04 origin/main && cp -Rc node_modules ../int-wo-04/node_modules`
 3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
-4. INGEST `node tools/ingest/must.ts`. Read its head first; it does not exist yet. Hold its totals against section 3.
+4. INGEST `node tools/ingest/must.ts`. Read its head first, and look at `held` in `schema/imports.json`: while the tool stands there, its
+   repair comes first (order 00, rule 7). Hold its totals against section 3.
 5. Widen the person rule in `tools/ingest/lib/wd-slice.ts`, a test for each branch in `tests/wikidata-slice.test.ts`.
 6. INGEST `node tools/ingest/wikidata.ts --list`, first as a trial: write the trial list of rule 13 and count who comes in
    by each branch of rule 1, before and after 1800, living and dead.
@@ -130,8 +132,8 @@ environments are used, each set in the same command as the tool:
 - New tests: a citizen without another tie is left out; the same citizen on a list is kept; an office after the death is
   dropped; two people of one name and other years stay two; an alias that names another person does not become a name.
 - Numbers to reach: rows that have a record + rows with a reason = all rows of the lists (1,500, and the 126 people of
-  the checklist); 800 or more people who may be living and passed the guard (`PEOPLE_FLOORS.living`, D47); no chapter from
-  the Arab conquest on without a person.
+  the checklist); no chapter from the Arab conquest on without a person. People who may be living have no number to reach (D77,
+  item 6): each has a source that is an official text or an academic study, and `npm run check:launch` names each one that has none.
 
 ## 8. Read what you made
 

@@ -22,14 +22,14 @@ empty answer, and the service away.
 
 ## 3. Inputs
 
-Printed on 26 December 2026 by `node tools/graph/project.ts` on `main` at `ee91b05`. The museum was nearly empty that day.
+Printed on 26 December 2026 by `node tools/graph/project.ts` on `main` at `1ae1a81`. The museum was nearly empty that day.
 
 | What | Number |
 |---|---|
-| Records read | 2,745; left out: 914, all of the class `source` |
-| Nodes | 1,831, which is 0.9% of the 200,000 of the free database; the load limit of the tool is 170,000 |
-| Relationships | 2,012, which is 0.5% of 400,000; the load limit is 340,000 |
-| Largest types | `LOCATED_IN` 1,732, `IN_PERIOD` 61 |
+| Records read | 3,117, of the 3,198 in `data/`: a record below the floor of a page is not read; left out: 1,046, of the classes `source` (935) and `media` (111) |
+| Nodes | 2,071, which is 1.0% of the 200,000 of the free database; the load limit of the tool is 170,000 |
+| Relationships | 2,635, which is 0.7% of 400,000; the load limit is 340,000 |
+| Largest types | `LOCATED_IN` 1,715, `IN_PERIOD` 308 |
 | The sister museum, for scale (read on its live site on 25 December) | 123,270 nodes; 341,516 relationships, 85.4% of the free limit |
 
 The records in `data/` are the only input. The database is not one: this order never connects to it.
@@ -44,7 +44,7 @@ The records in `data/` are the only input. The database is not one: this order n
   26 December, with `--min-nodes 1`:
 
 ```
-plan: nodes 1831 new, 0 changed, 0 to remove; relationships 2012 to add, 0 to remove, 0 more leave with their node
+plan: nodes 2071 new, 0 changed, 0 to remove; relationships 2635 to add, 0 to remove, 0 more leave with their node
 dry run: nothing was written
 ```
 
@@ -63,9 +63,8 @@ dry run: nothing was written
 4. A source is no node. A record below the floor of a page is no node either (`18-page-types.md`, section 2). If the projection
    holds one, that is a fault of the tool: write it into `QUESTIONS.md` with three ids.
 5. **`MIN_NODES`** stops a sync from a checkout that lost its records. It is 80% of the measured nodes, rounded down to a thousand.
-   The tool measures it and prints it; nobody types it from a document. Phase A builds the rule in code, with the comment that says
-   so (`_phase-a-builds-3.md`, row 4). Do not start step 6 until that is there. On 26 December the number was still 15,000, a
-   number of the sister museum, and the tool refused the plan: "the projection has 1831 nodes, fewer than --min-nodes 10000".
+   It is never below 1,000 (D77, item 8). `npm run graph:min-nodes` measures it and prints it; nobody types it from a document, and the
+   launch check compares the two. On 26 December the tool prints 1000, and the workflow says the same.
 6. **The three states.** Phase A builds them into `tools/check/browser.ts`, with the stand-in (`_phase-a-builds-3.md`, row 5). You run
    them on the full museum and change nothing in the check. Do not start step 7 until they are there. The test opens the page as
    a visitor does, waits for `#cx[data-ready]`, and reads the words on it.

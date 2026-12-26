@@ -16,7 +16,7 @@ reached, each statement with a book and a page.
   `18-page-types.md`; `10-library-and-citations.md`; `docs/editorial/frames.md`, section 2, frames 1 and 3, and "The Sahara";
   decisions D42, D43, D61, D62.
 - Lessons: `a-date-in-ocr-text-needs-a-second-witness.md`, `a-decade-is-not-its-first-year.md`.
-- Read also `docs/engineering/14-calendar.md`, which phase A writes before the checkpoint.
+- Read also `docs/engineering/14-calendar.md`.
 
 ## 3. Inputs
 

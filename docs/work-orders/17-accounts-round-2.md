@@ -17,8 +17,7 @@ page that tells something, with its sources.
 - Read, whole: work order 16. Its rules 1 to 13 bind here, with the one change of rule 3 below. Then `docs/editorial/writing.md` and
   `docs/editorial/frames.md`; `18-page-types.md`, the rows of the classes; `schema/living.json` and `schema/caution.json`, the part
   `about`; decisions D43, D47, D60, D73.
-- Read as models: `content/en/monument/mellah-of-fez.md`, `content/en/event/rif-war.md` and `content/en/topic/tifinagh.md` (on
-  `phase-a-examples` on 26 December). These three are written and are not written again.
+- Read as models: `content/en/place/mellah-of-fez.md`, `content/en/event/rif-war.md` and `content/en/topic/tifinagh.md`. These three are written and are not written again.
 - Lessons: as in order 16.
 
 ## 3. Inputs
@@ -138,8 +137,8 @@ the same command as the tool:
 
 ## 7. Checks
 
-- `cites`, `voice`, `care`, `territory`, `lives`, `safety`, `ledes`, `links`, `honorifics`, `quran`, `values`, `closed-sites`;
-  `coverage`, `floor`, `claims` and `scripts` when they exist.
+- `cites`, `voice`, `care`, `territory`, `lives`, `safety`, `ledes`, `links`, `honorifics`, `quran`, `values`, `closed`,
+  `coverage`, `floor`, `claims`, `scripts`.
 - No new test: this order changes no code.
 - Numbers to reach: 87 units with an account; every ruler of importance 3 of a Moroccan state; importance 1 all; importance 2 at 80% or more in each class (T4), and the list goes on to
   its end; 0 markers that are not verified; 0 living persons without a source of rule 7; 0 runs of words in two texts.

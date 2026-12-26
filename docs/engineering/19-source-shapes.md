@@ -144,17 +144,17 @@ sizes, graph and search; and the prose and the site.
      the tools written in Python) reads every file `manifests/harvest_manifest*.jsonl` of `MUSEUM_RAW` in the
      order of their names, except `harvest_manifest.classified.jsonl` (the ground work's answers arrive in files
      of their own: `-official`, `-requests`, `-requests-git`, `-requests-wikisource`,
-     `-requests-lists`, `-requests-monuments`, `-requests-books`, `-rivers`). For one `local_path` the last line stands. A
-     line is **live** when it has a `sha256`
+     `-requests-lists`, `-requests-monuments`, `-requests-books`, `-rivers`). For one `local_path` the line with the latest `timestamp_utc`
+     stands. A line is **live** when it has a `sha256`
      and a size above 0, is not withdrawn (`"withdrawn": true`, `"license_class": "withdrawn"`, or its `local_path` stands in
      `manifests/withdrawn.jsonl`, which holds the 2,050 lines of numismatics.org and the 41 of ids.si.edu while a
      running job still writes the big manifest), and its host is not closed. No tool reads a manifest in another way, and no tool takes a file of the drive that has no
      live line: a file without a finished line may still be arriving.
    - *The list of what was imported.* Each ingest tool writes `data/_imports/<tool>.jsonl` when it ends: one
-     line for each manifest line that it took, `{"p": local_path, "h": the first 16 signs of sha256, "t":
-     timestamp_utc}`, sorted by `p`. The list is in git. It holds no original.
+     line for each manifest line that it took, `{"p": local_path, "h": the first 16 signs of sha256, "l": licence and rights,
+     "c": license_class, "s": status, "t": timestamp_utc}`, sorted by `p`. The list is in git. It holds no original.
    - *The plan.* `npm run import:plan` compares the live lines with the lists and prints, for each tool, how
-     many lines are new, changed (another `h`), withdrawn or gone since the last import, and unchanged, and
+     many lines are new, changed (other bytes, another licence, class or status), withdrawn or gone since the last import, and unchanged, and
      which tools must run. `npm run import:new` runs those tools in the fixed order of the ingest
      (`order` in `schema/imports.json`) and then every tool after them in that order. For a new file that no row of this document
      names, the plan prints a line "no tool"; the work goes on, and the line goes into the pull request and into

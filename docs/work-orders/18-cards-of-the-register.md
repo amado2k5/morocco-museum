@@ -11,7 +11,7 @@ library holds no statement of a party, and the wanted documents are named and as
 
 ## 2. Before you start
 
-- Merged: work order 16; `phase-a-cards` (the card and its check) and `phase-a-examples` (the card of the Idrisids).
+- Merged: work order 16. On `main` since 26 December: the card and its check (pull request 13), and the card of the Idrisids (21).
 - There: row 11 of `_phase-a-builds-3.md`, for a page with a care notice; row 20, for the order of the views.
 - Read, whole: `frames.md`, frame 2 and the sections 4 to 7; `17-perspectives.md` in `docs/engineering/`; `site/lib/views.ts`;
   `writing.md`; work order 16, rules 1 to 13, which bind here.

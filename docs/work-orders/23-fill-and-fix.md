@@ -29,7 +29,7 @@ Counts of 26 December 2026, on `main` at `ee91b05`, before the orders 01 to 17.
 | Records without sources and chapters, with a year of beginning | 53 of 1,810 | by record |
 | Of these, beginning before 1800 | 46: 30 people, 13 monuments, 2 events, 1 state | |
 | `data/source/library-00.jsonl` | 829 books and journals | by record |
-| Library records without a row in `seen` | 829; the list `seen` did not exist yet | |
+| Library records without a row in `seen` | 829; the list `seen` is there and empty | |
 | `schema/gaps.json` | `subjects` 0, `left` 1 | the museum's |
 | `/Volumes/LaCie/morocco-museum-raw/index/must-not-miss/` | people 1,500; places 1,000; buildings 800; events 523; works 361; states 123; rulers of 48 states; the checked list 335 | names from Wikidata, CC0; the checked list is a lead, no source |
 | `/Volumes/LaCie/morocco-museum-raw/index/books-2026-12-26.sqlite`, read only; the name of the day is `bookIndex` in `schema/imports.json` | 624 volumes, 230,841 pages | by volume |
@@ -39,7 +39,7 @@ name of a list enters only by its tie.
 
 ## 4. Output
 
-- `derived/coverage.json`, written by the check `coverage`; `schema/gaps.json`, edited as text; `schema/library-books.json`, the
+- `derived/coverage.json`, written by the build; `schema/gaps.json`, edited as text; `schema/library-books.json`, the
   list `seen`.
 - New records only through the ingest tool of their class and its hand lists in `schema/`; new accounts in
   `content/en/<class>/<slug>.md` with `<slug>.cites.json`.

@@ -16,19 +16,19 @@ in exactly one sitemap.
   later, this order's list gets one more line for it (rule 3).
 - Read: `site/lib/guides.ts`, `site/scripts/search-keys.js`, `site/templates/arabic.ts`, `site/lib/meta.ts`,
   `tools/check/search.ts`, whole; the field `about` of `schema/search-guides.json`; `docs/engineering/16-connections.md`;
-  `docs/engineering/plan.md`, section 4b, the items on the search. The code names `docs/engineering/11-search.md`; on 26 December
-  that document was not written. If it is there now, read it too.
+  `docs/engineering/plan.md`, section 4b, the items on the search. Also
+  `docs/engineering/11-search.md`.
 - Lessons: `the-list-of-test-pages-is-part-of-the-check.md`, `two-places-that-decide-one-thing-drift-apart.md`.
 
 ## 3. Inputs
 
-Counts of 26 December 2026, on `main` at `ee91b05`.
+Counts of 26 December 2026, on `main` at `1ae1a81`.
 
 | Input | Count | Licence |
 |---|---|---|
 | `schema/search-guides.json` | 0 guides, 0 famous names, 0 people, 0 connections, 0 typed queries | the museum's |
 | `schema/periods.json`, `schema/lands.json` | 21 chapters, 14 lands | the museum's |
-| `data/` | 2,745 records: 1,726 places, 914 sources, 41 people, 21 chapters, 18 monuments, 14 lands, 8 doors, 2 events, 1 state | by record |
+| `data/` | 3,198 records: 1,726 places, 935 sources, 154 events, 128 objects, 111 pictures, 54 people, 23 monuments, 21 chapters, 14 lands, 12 groups, 8 doors, 5 topics, 4 states, 2 works, 1 holder | by record |
 | `content/en/story/` | 1 story; the floor of the launch check is 20 | the museum's |
 | `FIRST_WORDS` in `site/templates/arabic.ts` | 20 first words of Arabic place names | code |
 

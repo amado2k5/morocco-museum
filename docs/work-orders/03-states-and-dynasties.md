@@ -10,8 +10,8 @@ in the order of their rules, each with the years of the source, and the steps "E
 
 ## 2. Before you start
 
-- Merged: work order 02 (its first run), and the branch `phase-a-classes` (decision D72: the class
-  `group`, the tie, the floor, and the chapter of a ruler from the years of the office; not on GitHub on 26 December).
+- Merged: work order 02 (its first run). On `main` since 26 December (pull request 19, decision D72): the class
+  `group`, the tie, the floor, and the chapter of a ruler from the years of the office.
 - Read: `19-source-shapes.md`, section 3, "State", "Ruler" and "Group"; decisions D47, D61, D62; `plan.md`, section 4b, the
   items "From Set 3" and "From the fresh review of Set 3"; the field `about` of `schema/states.json` and of
   `schema/rulers.json`; `docs/editorial/frames.md`, sections 4 and 5.
@@ -179,8 +179,8 @@ environments are used, each set in the same command as the tool:
 
 ## 7. Checks
 
-- `schema`, `values`, `lives`, `ledes`, `ids`, `addresses`, `sources`, `gaps`, `residue`, `safety`; `ties` and `floor` when
-  `phase-a-classes` has brought them. `npm test`: the tests of the rulers, the states and the Wikidata slice.
+- `schema`, `values`, `lives`, `ledes`, `ids`, `addresses`, `sources`, `gaps`, `residue`, `safety`, `ties`, `floor`.
+  `npm test`: the tests of the rulers, the states and the Wikidata slice.
 - New tests: named rulers that must and must not stand on the page `/time/rulers/`, and named neighbours on the steps
   (`05-ingest.md`, section 2, row 1). Read each name from the compact file or from the printed list, not from memory. A test holds the three
   sentences of rule 12: a state that was compared, one with rulers after 1893, and one that the book does not list.

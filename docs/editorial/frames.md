@@ -187,7 +187,7 @@ opened. The account speaks of "the people buried at Taforalt", not of "specimens
 object is described and linked); the text of the Qur'an (cited by number and linked); a portrait of a real
 person made by a model. The museum's own drawings are plans, sections and maps made by code from cited sources.
 
-**Check.** `media-review`, `media` and the list `schema/no-depiction.json`.
+**Check.** `reviewed`, `licences` and the list `schema/no-depiction.json`.
 **Example.** `/monument/jebel-irhoud/`.
 
 ### Frame 6 · The hard block, and armed violence of the present
