@@ -12,6 +12,7 @@ import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { foldLabel } from '../../workers/graph/src/fold.js';
 import { allRecords } from '../ingest/lib/jsonl.ts';
+import { belowFloor, withPictures } from '../ingest/lib/floor.ts';
 import { ROOT } from '../ingest/lib/paths.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 
@@ -336,7 +337,10 @@ export function project(records: Iterable<Rec>, options: ProjectOptions = {}): P
 
 /** The projection of the records in git. */
 export function projectData(options: ProjectOptions = {}): Projection {
-  return project(allRecords(), options);
+  // A record below the floor of a page is no node (tools/ingest/lib/floor.ts, decision D72).
+  const records = [...allRecords()];
+  const low = belowFloor(withPictures(records));
+  return project(records.filter((r) => !low.has(r.id)), options);
 }
 
 const total = (counts: Counts): number => Object.values(counts).reduce((a, b) => a + b, 0);
