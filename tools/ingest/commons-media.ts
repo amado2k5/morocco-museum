@@ -19,7 +19,7 @@ import { FORMAT } from '../media/lib/format.ts';
 import { loadProbe, usablePictures } from '../media/lib/probe.ts';
 import { widthsFor } from '../media/lib/widths.ts';
 import {
-  categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, unusableWhy, usGroundProblems, type Sidecar, type UsGrounds, clip,
+  categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, saidOf, unusableWhy, usGroundProblems, type Sidecar, type UsGrounds, clip,
 } from './lib/commons-media.ts';
 import { placeReader, placesProblems, tiedSets, type Places } from './lib/commons-places.ts';
 import { sourceTitle, TITLE_LIMIT, titleOf } from './lib/english-titles.ts';
@@ -48,9 +48,6 @@ export const HAND = 'hand-picked';
 export const SETS: string[] = [HAND];
 /** Sets that hold a picture that was chosen by hand, and whose other pictures nobody has looked at yet. */
 export const WAITING: string[] = ['stone-age-in-morocco'];
-
-/** The description of the file page as the linker reads it, in a trial and in a real run. */
-const saidOf = (s: Sidecar): string => [...plain(s.description).replace(/[\u202a-\u202e\u2066-\u2069]/g, '')].slice(0, 300).join('').trim();
 
 /** A JSON file of the repository whose problems stop the tool. */
 function readChecked<T>(path: string[], problems: (v: unknown) => string[]): T {

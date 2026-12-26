@@ -5,9 +5,10 @@ import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { closedCheck, closedFiles, closedProblems, closedRecords, closedSite, hostProblems, roadProblems } from '../tools/check/closed-sites.ts';
-import { closedNamed, closedSites } from '../tools/ingest/lib/closed.ts';
+import { closedHolder, closedNamed, closedSites } from '../tools/ingest/lib/closed.ts';
 import { ledger, liveLines } from '../tools/ingest/lib/manifest.ts';
 import { SOURCES } from '../tools/media/lib/originals.ts';
+import { HOLDER_FORMS } from './holder-fixture.ts';
 
 const sites = [['example.com', 'Closed to all robots', '2026-12-24'], ['pictures.example.org', 'Names ClaudeBot', '2026-12-26']];
 
@@ -112,6 +113,19 @@ test('the two hosts of 26 December are on the list, and no tool lists their pict
   // The open data of the Smithsonian comes from another host, and stays.
   assert.equal(closedSite('https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmah/00.txt', real), undefined);
   assert.deepEqual([...SOURCES], ['met', 'cleveland', 'walters', 'commons', 'later']);
+});
+
+test('a text names a closed holder by a host or by its name, in any letters, in French and over two lines', () => {
+  for (const [what, text] of HOLDER_FORMS) assert.ok(closedHolder({ credit: 'Own work', deep: [{ words: text }] }), what);
+  for (const text of ['Own work', 'A numismatic society in America', 'Smithson Street', 'https://example.si.education/x', 'https://numismatics.org.example/x', 'Société française de numismatique', 'visi.edu', '100% wool']) assert.equal(closedHolder(text), undefined, text);
+  assert.equal(closedHolder({ title: 'American', credit: 'Numismatic Society' }), undefined, 'two fields are not one name');
+});
+
+test('the check stops a picture that names a closed holder without its host, and no record of another class', () => {
+  const picture = { id: 'media/commons-1', credit: 'American Numismatic Society, CC BY 4.0, via Wikimedia Commons' };
+  assert.match(closedRecords([picture], closedSites()).join(), /^media\/commons-1 names the American Numismatic Society, /);
+  for (const [what, text] of HOLDER_FORMS) { const named = { ...picture, credit: text }; assert.ok(closedRecords([named], closedSites()).length, what); }
+  assert.deepEqual(closedRecords([{ ...picture, id: 'source/a-book' }], closedSites()), [], 'a book may be about the society');
 });
 
 test('nothing of the museum of today comes from a closed site', async () => {

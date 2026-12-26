@@ -21,7 +21,7 @@ import sharp from 'sharp';
 import { load } from '../../site/lib/store.ts';
 import { readUploadRule } from '../deploy/lib/uploadable.ts';
 import { publishedKeys } from '../media/lib/published.ts';
-import { closedSite } from './lib/closed.ts';
+import { closedHolder, closedSite, holderWhy } from './lib/closed.ts';
 import { authorUnknown } from './lib/commons-media.ts';
 import { placesProblems, type Places } from './lib/commons-places.ts';
 import { ROOT, WORK } from './lib/paths.ts';
@@ -65,6 +65,8 @@ export function refusalOf(rec: Rec, mayGoUp: (key: string) => string | undefined
   if (not) return not.replace(`${rec.id}: `, '');
   const closed = [rec.page, ...(rec.src ?? []).map((s) => s.url)].find((url) => url && closedSite(url));
   if (closed) return 'its host is closed (schema/closed-sites.json)';
+  const holder = closedHolder(rec);
+  if (holder) return holderWhy(holder);
   return rec.id.startsWith('media/commons-') && nameMissing(rec.lic, rec.facts?.find((f) => f.k === 'author')?.v as string | undefined) ? NO_AUTHOR : undefined;
 }
 
@@ -91,6 +93,8 @@ export type Candidate = {
 /** The candidate as a picture, or the reason why it is none. */
 export function candidateOf(c: Candidate): Picture | { why: string } {
   if (c.drop) return { why: `left out after a look: ${c.drop}` };
+  const holder = closedHolder(c);
+  if (holder) return { why: holderWhy(holder) };
   if (c.flags.includes('prophet-depiction')) return { why: 'its words name a prophet: it is hidden until a person clears it' };
   if (c.place === 'elsewhere') return { why: `the title or a category names a place elsewhere ("${c.elsewhere}"), and none of the country` };
   if (nameMissing(c.lic, c.author)) return { why: NO_AUTHOR };
