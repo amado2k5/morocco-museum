@@ -81,10 +81,13 @@ Its page: `/person/abu-al-salim-al-marini/`.
    - *The opening of the article.* No statement and no list finds everybody: the sister museum found people whom
      Wikidata calls by a trade alone. Before a person who died after 1900, may be living, or has no date gets a page, the
      opening of the person's Wikipedia article (English; Arabic or French where there is no English one) is read through
-     `findBlocked`. The openings were asked of the ground work on 26 December 2026; until they are on the drive these
-     persons wait, and the rest goes on. Each hit is read by hand: a victim, a lawyer, a negotiator or a person who left
-     may stay, and a tie of a relative is a reason to read, not to remove. Who is left out is a row of `leave_out` (the
-     id and "hard block").
+     `findBlocked`. The ground work reads them into
+     `index/wikipedia-openings/openings.jsonl` of the harvest (id, language, title, revision, text); read the file only after its message
+     that it is complete. About 5,500 of the 13,869 people have no article in the three languages: a modern or undated one of them gets no page
+     until a second source on the person was read. Each hit is read by hand: a victim, a lawyer, a negotiator or a person who left
+     may stay, and a tie of a relative is a reason to read, not to remove. Whom you leave
+     out goes to the ground work by the mailbox, for its private list, and into no file of the repository: a public row that marks an id says it
+     of a person in public. The import then leaves them out by itself.
 9. The list of people who are never shown runs before a record is made. Every person who died before 750 CE is read by hand
    for the mark `no-depiction` (frame 5).
 10. **The floor.** A page needs an English label and a line of its own; a stated tie; and an account, or a picture, or
