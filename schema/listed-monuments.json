@@ -1,0 +1,15 @@
+{
+  "about": "Monuments that the museum takes by name from the stored Wikidata, although the rules of tools/ingest/wikidata.ts would not reach them: the entity names no province, or no listed state is of its time. `wikidata` and `label` are read back from the stored file, and the tool stops when they differ; `kind` is what schema/wikidata-types.json gives for its type. `chapter` is given only with a source: `src` names it and `says` holds its words. `line` is the line under the name, written by the museum, where the statements give no more than the kind and the country. `img` names a picture of Wikimedia Commons that a person looked at and chose for the page.",
+  "monuments": [
+    {
+      "wikidata": "Q846913",
+      "label": "Jebel Irhoud",
+      "kind": "archaeological-site",
+      "line": "Archaeological site in Morocco where human fossils were found.",
+      "chapter": "period/first-people",
+      "src": { "id": "source/wikimedia-commons", "loc": "File:Homo sapiens from Jebel Irhoud.jpg", "url": "https://commons.wikimedia.org/wiki/File:Homo_sapiens_from_Jebel_Irhoud.jpg", "at": "2026-12-26" },
+      "says": "Dated to 300 thousand years ago",
+      "img": ["media/commons-59703169"]
+    }
+  ]
+}

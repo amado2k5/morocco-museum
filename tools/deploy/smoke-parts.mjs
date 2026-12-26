@@ -38,8 +38,9 @@ export const GRAPH_QUESTION = `/api/graph/neighbours?id=${GRAPH_RECORD}&limit=5`
  * The kinds of media, besides pictures, that a whole museum holds. The media index must list one file of each, or
  * the smoke test is red. A kind that this museum never has is taken out here, and nowhere else.
  */
-// PAGE-FAMILY: the media index must list a 3D model (.glb), a film (.mp4) and a sound (.m4a).
-export const MEDIA_KINDS = Object.freeze(['model', 'film', 'sound']);
+// Pictures only (decision D71): the museum holds no 3D model (.glb), no film (.mp4) and no sound (.m4a). The set that
+// brings the first of them names its kind here, and in DEPLOY_MEDIA of tools/check/launch.ts.
+export const MEDIA_KINDS = Object.freeze([]);
 /**
  * What the graph Worker says while its database rests or fails. The other messages of SAYS mean a wrong connection:
  * no secrets, an address of another instance, a refused login.
@@ -85,7 +86,7 @@ export async function mediaParts(dir) {
  * Asks for the wanted parts. `get(path, init)` asks the host; `build` is the manifest of the build, or null;
  * `archives` is the list of the tile archives; `media` is the answer of mediaParts(). Returns { checks, warnings }.
  */
-export async function partChecks({ parts, get, build = null, archives = [], media = null, now = Date.now }) {
+export async function partChecks({ parts, get, build = null, archives = [], media = null, now = Date.now, kinds = MEDIA_KINDS }) {
   const checks = [];
   const warnings = [];
   const check = (name, ok, detail = '') => {
@@ -155,12 +156,12 @@ export async function partChecks({ parts, get, build = null, archives = [], medi
     };
     check('media: the index lists pictures', media?.pictures.length > 0, 'the media index of this commit lists no picture');
     for (const picture of media?.pictures ?? []) await whole(`a picture of the family "${picture.family}"`, picture);
-    if (MEDIA_KINDS.includes('model') && check('media: the index lists a 3D model', media?.model, 'the media index of this commit lists no .glb file')) {
+    if (kinds.includes('model') && check('media: the index lists a 3D model', media?.model, 'the media index of this commit lists no .glb file')) {
       await whole('a 3D model', media.model, (bytes) => Buffer.from(bytes.subarray(0, 4)).toString('latin1') === 'glTF');
     }
     const isMp4 = (bytes) => Buffer.from(bytes.subarray(4, 8)).toString('latin1') === 'ftyp';
-    if (MEDIA_KINDS.includes('film') && check('media: the index lists a film', media?.film, 'the media index of this commit lists no .mp4 file')) await inParts('a film', `/media/${media.film.k}`, media.film.n, isMp4, RUN_MEDIA);
-    if (MEDIA_KINDS.includes('sound') && check('media: the index lists a sound', media?.sound, 'the media index of this commit lists no .m4a file')) await inParts('a sound', `/media/${media.sound.k}`, media.sound.n, isMp4, RUN_MEDIA);
+    if (kinds.includes('film') && check('media: the index lists a film', media?.film, 'the media index of this commit lists no .mp4 file')) await inParts('a film', `/media/${media.film.k}`, media.film.n, isMp4, RUN_MEDIA);
+    if (kinds.includes('sound') && check('media: the index lists a sound', media?.sound, 'the media index of this commit lists no .m4a file')) await inParts('a sound', `/media/${media.sound.k}`, media.sound.n, isMp4, RUN_MEDIA);
   }
 
   if (parts.includes('texts')) {

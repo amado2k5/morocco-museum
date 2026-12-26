@@ -80,9 +80,34 @@ export function strayNotes(unflagged: Iterable<string>, lands: string[], pages: 
     .map((id) => ({ file: `dist/${id}/index.html`, message: `the page carries the standing note on Western Sahara, and the record has not the flag "${FLAG}"` }));
 }
 
+/**
+ * The two other flags of frame 3. A record with the flag `spanish-city` has the three sentences on its page, and each has
+ * a source in schema/frames.json. A record with the flag `outside` names the state of today and its tie, and its page
+ * prints both. A page without the flag has neither note. `spanish` is the number of sentences with a source.
+ */
+export function flagProblems(recs: Iterable<{ id: string; flags?: string[]; x?: Record<string, unknown>; tie?: string }>, spanish: number, pages: (address: string) => string | null): Problem[] {
+  const problems: Problem[] = [];
+  const notes: [string, string, string][] = [['spanish-city', 'id="h-spanish"', 'the three sentences on the status of the place'], ['outside', 'id="h-outside"', 'the sentence that says where the place lies today']];
+  for (const r of recs) {
+    if (r.flags?.includes('spanish-city') && spanish !== 3) problems.push({ file: 'schema/frames.json', message: `${r.id} has the flag "spanish-city", and ${spanish} of the three sentences of its note have a source` });
+    if (r.flags?.includes('outside')) {
+      if (typeof r.x?.today !== 'string' || !r.x.today.trim()) problems.push({ file: r.id, message: 'the record has the flag "outside" and does not name the state in which it lies today (`x.today`)' });
+      if (!r.tie) problems.push({ file: r.id, message: 'the record has the flag "outside" and does not say why the museum has it (`tie`)' });
+    }
+    if (!/^(place|monument|event)\//.test(r.id)) continue;
+    const html = pages(`${r.id}/`);
+    if (html === null) continue;
+    for (const [flag, mark, what] of notes) {
+      const has = r.flags?.includes(flag) ?? false;
+      if (has !== html.includes(mark)) problems.push({ file: `dist/${r.id}/index.html`, message: has ? `the record has the flag "${flag}", and its page does not carry ${what}` : `the page carries ${what}, and the record has not the flag "${flag}"` });
+    }
+  }
+  return problems;
+}
+
 export const territoryCheck: Check = {
   name: 'territory',
-  about: 'every built page of a record or a land in Western Sahara carries the standing note, and no other does; so does a unit that holds such a place; the line of such a record names the owner of the division',
+  about: 'every built page of a record or a land in Western Sahara carries the standing note, and no other does; so does a unit that holds such a place; the line of such a record names the owner of the division; a Spanish place and a place in another state of today carry their notes',
   run(): Problem[] {
     const dist = join(ROOT, 'dist');
     if (!existsSync(dist)) return [{ file: 'dist', message: 'the site is not built; run `npm run build`' }];
@@ -96,6 +121,7 @@ export const territoryCheck: Check = {
       return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${address}${d.name}/`).sort() : [];
     };
     if (!lands.length) return [{ file: 'schema/lands.json', message: 'no land is marked with `territory_note`; the land from the Oued Noun to the Oued Eddahab must be' }];
-    return [...holderProblems(records), ...recordProblems(records), ...strayNotes(records.filter((r) => !r.flags?.includes(FLAG)).map((r) => r.id), lands, pages), ...territoryProblems(flagged, lands, pages, under)];
+    return [...holderProblems(records), ...recordProblems(records), ...strayNotes(records.filter((r) => !r.flags?.includes(FLAG)).map((r) => r.id), lands, pages), ...territoryProblems(flagged, lands, pages, under),
+      ...flagProblems(records, (JSON.parse(readFileSync(join(ROOT, 'schema', 'frames.json'), 'utf8')) as { spanish_city: unknown[] }).spanish_city.length, pages)];
   },
 };

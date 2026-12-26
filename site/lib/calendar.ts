@@ -3,6 +3,7 @@
 // site/templates/calendar.ts. The rules and their reasons are in docs/engineering/14-calendar.md.
 import type { DateV, Fact, Rel } from '../../tools/ingest/lib/types.ts';
 import { centuryOf, date, year } from './dates.ts';
+import { editionYear } from './edition.ts';
 
 /** The fields of a record that the calendar reads. A record of the build (`R`) has all of them. */
 export type Item = {
@@ -110,7 +111,9 @@ export function yearsOf(r: Item): number[] {
 /** The centuries of the century pages that list this record. */
 export function centuriesOf(r: Item): number[] {
   const { start: s, end: e } = r;
-  const cs = knowsCentury(s) ? centuryOf(s.y) : undefined;
+  // A span of making from 1800 to 1825 is one of the 19th century: many sources count a century from its year 00.
+  const from00 = SPAN_CLASSES.has(r.cls) && s && e && s.y > 0 && s.y % 100 === 0 && e.y > s.y;
+  const cs = knowsCentury(s) ? centuryOf(from00 ? s.y + 1 : s.y) : undefined;
   const ce = knowsCentury(e) ? centuryOf(e.y) : undefined;
   if (SPAN_CLASSES.has(r.cls)) {
     if (s && e) {
@@ -202,6 +205,9 @@ export function dateWords(d: DateV): string {
 /** The dates of a record in words, as its own page gives them: "born 1250, died about 1310", "664 BCE to 525 BCE". */
 export function whenWords(r: Item): string {
   const { start: s, end: e } = r;
+  // An object keeps the date words of its holder, as on its own page.
+  const said = r.cls === 'object' ? r.facts?.find((f) => f.k === 'date')?.v : undefined;
+  if (said) return String(said);
   if (r.cls === 'person') return [s ? `born ${dateWords(s)}` : '', e ? `died ${dateWords(e)}` : ''].filter(Boolean).join(', ');
   if (s && e) {
     const a = dateWords(s);
@@ -356,7 +362,7 @@ function oneRow(rows: Reign[]): Reign {
 }
 
 /** What the record of one person says about rule. `isHouse` says whether a record is a ruling house. */
-export function reignsOf(r: Item, rules: RulerRules, isHouse: (id: string) => boolean, thisYear = new Date().getUTCFullYear()): Reign[] {
+export function reignsOf(r: Item, rules: RulerRules, isHouse: (id: string) => boolean, thisYear = editionYear()): Reign[] {
   if (r.cls !== 'person') return [];
   const out: Reign[] = [];
   // A row is sure when the record names an office of rule over the country itself.

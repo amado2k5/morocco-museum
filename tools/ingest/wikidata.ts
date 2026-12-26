@@ -5,6 +5,7 @@
 // - The monuments of the lands that the places tool has read, where they belong to the time of a listed state: the
 //   date of the monument lies in the years of the state, or a ruler of the state founded or commissioned it. Only the
 //   states of `line` give such a time.
+// - The monuments that schema/listed-monuments.json takes by name.
 // - The events that took place in a place of the museum, or in which a state of the museum took part.
 // - The groups of history that have a seat, an origin or a home in a place of the museum, and the lists of
 //   schema/groups.json: the ruling house of a state, and a group from a page that was read.
@@ -19,7 +20,7 @@
 //   node tools/ingest/wikidata.ts --list                   also prints one line for each record
 //
 // Reads $MUSEUM_WORK/wd/compact.jsonl (tools/ingest/wikidata-compact.ts makes it), the place records, and
-// schema/states.json, rulers.json, lands.json, topics.json, groups.json, works.json, ties.json, record-fixes.json and
+// schema/states.json, rulers.json, lands.json, listed-monuments.json, topics.json, groups.json, works.json, ties.json, record-fixes.json and
 // no-depiction.json.
 // Writes data/<class>/wikidata-NN.jsonl for state, person, monument, event, group, work and topic.
 // Needs no network.
@@ -31,6 +32,7 @@ import { country } from './lib/country.ts';
 import { fixesFile } from './lib/fixes.ts';
 import { tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, writeShards } from './lib/jsonl.ts';
+import { listedMonuments, type ListedMonument } from './lib/listed-monuments.ts';
 import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
 import { typesFile } from './lib/leftout.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
@@ -120,6 +122,8 @@ const provincesRead = new Set(LANDS.filter((l) => lands.has(l.id)).flatMap((l) =
 const stateRows = new Map(stateRowsOf(STATES).map((row) => [row.wikidata, row]));
 const labelOf = new Map<string, string>();
 const parents = new Map<string, string[]>();
+const LISTED = new Map(listedMonuments().map((m) => [m.wikidata, m]));
+const listedEntities = new Map<string, WdEntity>();
 const stateEntities = new Map<string, WdEntity>();
 const people = new Map<string, WdEntity>();
 const inUnits: { e: WdEntity; c: ReturnType<typeof classify> }[] = [];
@@ -137,6 +141,7 @@ for (const e of wdEntities()) {
   if (stateRows.has(e.q)) { stateEntities.set(e.q, e); continue; }
   if (TOPICS.has(e.q)) { topicEntities.set(e.q, e); continue; }
   if (AUTHORS.has(e.q)) { authors.set(e.q, e); continue; }
+  if (LISTED.has(e.q)) listedEntities.set(e.q, e);
   const c = classify(e);
   const higher = c ? undefined : kindAbove(ids(e, 'P31'), (q) => above.get(q) ?? [], typeRow);
   const cls = c && c !== 'skip' ? c.cls : undefined;
@@ -296,7 +301,7 @@ for (const r of rulers) {
 const ruledBy = new Map(rulers.map((r) => [r.e.q, new Set(r.rules.map((s) => s.over))]));
 
 // 6. The monuments of the lands, where they belong to the time of a listed state.
-type Monument = { e: WdEntity; kind: string; start?: DateV; up: Place };
+type Monument = { e: WdEntity; kind: string; start?: DateV; up?: Place; row?: ListedMonument };
 const monuments: Monument[] = [];
 const up = (q: string) => parents.get(q) ?? [];
 const inLand = (q: string) => { const p = placeOf.get(q); return p?.prov !== undefined && provincesRead.has(p.prov); };
@@ -326,10 +331,23 @@ for (const { e, c } of inUnits) {
   if (findBlocked([e.en, e.ar, ...(e.aen ?? []), ...(e.aar ?? [])].filter(Boolean).join(' \n ')).length) { bump('skip: content-safety (the words of the entity)'); continue; }
   monuments.push(kept);
 }
+// The monuments that the list takes by name. The stored file must hold each under its label, in the country, with the kind of the list.
+const mediaThere = new Set([...allRecords(['media'])].map((r) => r.id));
+for (const row of LISTED.values()) {
+  const e = listedEntities.get(row.wikidata);
+  const c = e ? classify(e) : undefined;
+  if (!e || e.en !== row.label) throw new Error(`schema/listed-monuments.json calls ${row.wikidata} "${row.label}"; the stored Wikidata calls it "${e?.en ?? '(no entity)'}"`);
+  if (!c || c === 'skip' || c.cls !== 'monument' || c.kind !== row.kind) throw new Error(`${row.wikidata} (${row.label}): the kind of the list is "${row.kind}"; schema/wikidata-types.json gives ${JSON.stringify(c)}`);
+  if (!ids(e, 'P17').includes(country().wikidata)) throw new Error(`${row.wikidata} (${row.label}): the stored Wikidata does not place it in ${country().name}`);
+  if (monuments.some((m) => m.e.q === e.q)) throw new Error(`${row.wikidata} (${row.label}): the rules of this tool take it already; take it out of schema/listed-monuments.json`);
+  const above = nearestAbove(e.q, up, (q) => placeOf.has(q));
+  const start = dateOf(e, ABOUT, 'P571');
+  monuments.push({ e, kind: c.kind, row, ...(start ? { start } : {}), ...(above ? { up: placeOf.get(above)! } : {}) });
+}
 // The monument with more articles takes the plain name; the other one takes the name with its place.
 monuments.sort((a, b) => b.e.nsl - a.e.nsl || number(a.e.q) - number(b.e.q));
 for (const m of monuments) {
-  const id = registry.mint('monument', slugsOf(m.e.en!, [m.up.label]), [`wikidata:${m.e.q}`]);
+  const id = registry.mint('monument', slugsOf(m.e.en!, m.up ? [m.up.label] : []), [`wikidata:${m.e.q}`]);
   idOf.set(m.e.q, id);
   labelAt.set(id, imLabel.get(id) ?? m.e.en!);
 }
@@ -583,7 +601,8 @@ for (const m of monuments) {
   const id = idOf.get(e.q)!;
   const { names, odd } = namesOf(e, e.en!);
   if (odd) bump('Tifinagh name with other signs: not shown');
-  const rel: Rel[] = [['located_in', m.up.id, { s: 0 }]];
+  const rel: Rel[] = m.up ? [['located_in', m.up.id, { s: 0 }]] : [];
+  const src = [srcOf(e.q)];
   const by: Record<string, string[]> = {};
   for (const [p, pred] of [['P88', 'commissioned_by'], ['P112', 'founded_by'], ['P84', 'designed_by'], ['P138', 'named_after']] as const) {
     for (const item of best(e, p)) {
@@ -601,14 +620,19 @@ for (const m of monuments) {
   const chapter = m.start ? chapterForDate(m.start, yearFor(m.start))?.id : undefined;
   const ofFounders = new Set(rel.filter((x) => x[0] === 'commissioned_by' || x[0] === 'founded_by').map((x) => chapterOfPerson.get(x[1])));
   if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]);
+  else if (m.row?.chapter) rel.push(['in_period', m.row.chapter, { s: src.push(m.row.src!) - 1, by: 'source' }]);
   else if (ofFounders.size === 1 && [...ofFounders][0]) { rel.push(['in_period', [...ofFounders][0]!, { s: 0, by: 'founder' }]); bump('monument with no date: the chapter of the ruler who founded it'); }
   const at = positionOf(e);
   if ('why' in at) bump(at.why === 'none' ? 'monument with no position' : 'position outside the frame of the maps: not kept');
+  // A picture of the list is there after commons-media.ts has run; until then the page has none, and the report says so.
+  const img = (m.row?.img ?? []).filter((x) => mediaThere.has(x));
+  if (img.length < (m.row?.img?.length ?? 0)) bump('listed monument whose picture has no record yet: run tools/ingest/commons-media.ts, then this tool again');
   const kindWord = KINDS.monument?.[m.kind]?.[0];
   if (!kindWord) throw new Error(`${e.q} (${e.en}): schema/wikidata-types.json gives the kind "${m.kind}", which schema/kinds.json does not have for a monument`);
   push('monument', {
-    id, kind: m.kind, label: e.en!, names, desc: lineOfMonument(m.kind, kindWord, m.up.label, m.start, { founded: by.founded_by, commissioned: by.commissioned_by }),
-    ...(m.start ? { start: m.start } : {}), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, src: [srcOf(e.q)], prov: PROV,
+    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, m.start, { founded: by.founded_by, commissioned: by.commissioned_by }),
+    // A monument that no place of the museum holds is there by the list, and the line of the list says what ties it to the country.
+    ...(m.up || !m.row ? {} : { tie: m.row.line }), ...(m.start ? { start: m.start } : {}), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
     imp: e.nsl >= 15 ? 2 : 3,
   }, e);
 }
