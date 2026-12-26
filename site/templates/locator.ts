@@ -4,6 +4,7 @@
 import { h, join as joinParts, raw, type Raw } from '../lib/html.ts';
 import { MAP_FILE, MAP_GROUP, MAP_H, MAP_W, type PlaceMap } from '../lib/locator.ts';
 import { t } from '../lib/strings.ts';
+import { atlasAt } from './atlas.ts';
 
 /** Where one spot is, without a full stop: "In Fez Prefecture". */
 export function whereWords(m: PlaceMap['spots'][number]): string {
@@ -28,9 +29,10 @@ export function mapWords(map: PlaceMap): string {
   return [`${first}.`, ...notes].join(' ');
 }
 
-/** The link to a larger map. It is a map of another maker, and the words say so. */
+/** The links to larger maps: the museum's own atlas, and a map of another maker, whose words say so. */
 export function mapLinks(lat: number, lon: number): Raw {
   return joinParts([
+    h`<a href="${atlasAt(lat, lon)}">${t('atlas.open')}</a>`,
     h`<a class="ext" href="https://www.openstreetmap.org/?mlat=${lat}&amp;mlon=${lon}#map=12/${lat}/${lon}" rel="external">${t('pm.openMap')}</a>`,
   ], raw(' · '));
 }
