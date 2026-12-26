@@ -1,0 +1,9 @@
+{
+ "about": "Two sentences of the licence of the height model, copied by a program from the text of the PDF (pdftotext -layout, page 23 of 25). Only the line ends of the page were joined.",
+ "file": "datasets/elevation/licence/copernicus-dem-licences-2025-02-21.pdf",
+ "sha256": "bb4a01dcd7f61acefa81c9ccd76af975e12096158169acf0d7b5c44c26c8701f",
+ "part": "Licence for Copernicus DEM instance COP-DEM-GLO-30-F Global 30m Full, Free & Open",
+ "page": 23,
+ "6b": "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+ "6c": "The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30"
+}

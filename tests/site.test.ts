@@ -1,6 +1,6 @@
 // Tests of the generator's small parts and of the checks that guard the built pages.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join as pathOf } from 'node:path';
 import { test } from 'node:test';
 import { esc, h, join, num, raw, markScripts } from '../site/lib/html.ts';
@@ -9,10 +9,10 @@ import { FORMULA, SIGN } from '../site/lib/honorific.ts';
 import { t } from '../site/lib/strings.ts';
 import { chapterYears } from '../site/templates/shell.ts';
 import { holdings, holdingsLine } from '../site/lib/holdings.ts';
-import type { R, Store } from '../site/lib/store.ts';
+import { load, type R, type Store } from '../site/lib/store.ts';
 import { connections } from '../site/templates/record.ts';
 import { cards, foreign, latinTag } from '../site/templates/parts.ts';
-import { squeezeCss } from '../site/lib/assets.ts';
+import { buildAssets, squeezeCss, unlicensed } from '../site/lib/assets.ts';
 import { emptyProblems, fragmentLinks, fragmentProblems, idsOf, pageProblems, withoutLangElements } from '../tools/check/built.ts';
 import { hex, oklch, ratio, readTokens, themeProblems } from '../tools/check/contrast.ts';
 import { ROOT } from '../tools/check/lib.ts';
@@ -363,4 +363,21 @@ test('the line under the title is not said twice: an account that opens with it 
   const king = '<section class="account"><p>King of Libya (1889–1983). Born at Jaghbub, he succeeded his cousin.</p></section>';
   assert.equal(opensWith(king, 'King of Libya (1889–1983).'), true);
   assert.equal(opensWith(king, 'King of Libya'), false);
+});
+
+test('a script of another maker travels with the text of its licence', () => {
+  const made = new Map<string, string>();
+  buildAssets(load(), { write: (path: string, body: string | Buffer) => { made.set(path, body.toString()); } } as never);
+  const read = (f: string) => made.get(f)!;
+  assert.deepEqual([...made.keys()].filter((f) => /^assets\/vendor\/.*\.js$/.test(f)).sort(), ['assets/vendor/leaflet.js', 'assets/vendor/pmtiles.js']);
+  assert.deepEqual(unlicensed(made.keys(), read), []);
+  // The faulty cases: a script with no file beside it, and one whose file holds no licence.
+  assert.deepEqual(unlicensed([...made.keys(), 'assets/vendor/other.js'], read), ['assets/vendor/other.js']);
+  assert.deepEqual(unlicensed(made.keys(), (f) => (f.includes('leaflet') ? 'to be written' : read(f))), ['assets/vendor/leaflet.js']);
+  assert.match(read('assets/vendor/leaflet.LICENSE.txt'), /Copyright \(c\) 2010-2023, Volodymyr Agafonkin\r?\n/);
+  // The text for PMTiles was written from its package.json: a new version is read again, also for a licence file.
+  const pack = JSON.parse(readFileSync(pathOf(ROOT, 'node_modules', 'pmtiles', 'package.json'), 'utf8')) as Record<string, string>;
+  const text = read('assets/vendor/pmtiles.LICENSE.txt');
+  for (const line of [`pmtiles ${pack.version})`, `author: ${pack.author}`, `license: ${pack.license}`, 'BSD 3-Clause License', '3. Neither the name', 'Arjun Barrett']) assert.ok(text.includes(line), line);
+  assert.ok(!existsSync(pathOf(ROOT, 'node_modules', 'pmtiles', 'LICENSE')), 'the package now has a licence file: take the text from it');
 });
