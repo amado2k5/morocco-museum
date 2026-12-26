@@ -61,7 +61,7 @@ const card = (v) => `${v}{.id, .cls, .kind, .label, .imp, .start, .end, .lat, .l
 const quals = (r) => `from: ${r}.from, to: ${r}.to, role: ${r}.role`;
 
 /** Whose database it is and what it stands for. `rev` is part of every cache key. No parameters. */
-export const REVISION = `OPTIONAL MATCH (m:Meta {id: 'sync'}) RETURN m IS NOT NULL AS found, m.stamp AS stamp, m.rev AS rev, m.commit AS commit, m.at AS at`;
+export const REVISION = `OPTIONAL MATCH (m:Meta {id: 'sync'}) RETURN m IS NOT NULL AS found, m.stamp AS stamp, m.rev AS rev, m.commit AS commit, m.at AS at, m.loading AS loading`;
 
 /**
  * Whose database this is: the stamp that the sync wrote on the node `Meta {id: 'sync'}`. `found` is false before the
@@ -75,7 +75,7 @@ export const HEALTH = `
 OPTIONAL MATCH (m:Meta {id: 'sync'})
 OPTIONAL MATCH (b:Meta {id: 'heartbeat'})
 RETURN m IS NOT NULL AS found, m.stamp AS stamp, COUNT { (n) } AS nodes, COUNT { ()-[r]->() } AS rels,
-  m.commit AS commit, m.rev AS rev, m.at AS synced, m.nodes AS records, m.rels AS edges, b.at AS heartbeat`;
+  m.commit AS commit, m.rev AS rev, m.at AS synced, m.nodes AS records, m.rels AS edges, m.loading AS loading, b.at AS heartbeat`;
 
 /**
  * Records whose folded label, or a word of it, starts with the text. An exact match comes first, then a label
