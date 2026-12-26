@@ -12,7 +12,7 @@ can continue without asking. **After a compaction, or when you take the work ove
 | `04-architecture.md` | Repository layout, data model, ingest, generator, hosting, search, maps, checks, workflows |
 | `05-ingest.md` | The ingest library, what was set aside from it and which set brings each part back, the lists to fill, the identifiers that were read back, the tools of the thin slice and the order to run them |
 | `06-hosting-and-deploy.md` | The site Worker, the bucket layout, the deploy tools and workflows, the guards, roll back, and what the founder starts. The runbook itself is written in Set 14 |
-| `07-maps.md` | The maps of the museum: the tile map, the locator on a record page (land, high ground, rivers, no boundary line), how the drawing is made, what the atlas still needs |
+| `07-maps.md` | The maps of the museum: the tile map, the locator on a record page (land, high ground, rivers, no boundary line), how the drawing is made, the atlas and its rule for a line, what the full build of the land needs |
 | `09-graph-service.md` | The graph: what is loaded and in which order, the sync and its guards, the graph Worker and its fixed questions, the heartbeat that keeps the Free instance awake |
 | `13-media.md` | The road of a picture, its review and what is never shown, human remains, sizes, cards, packs, the publisher |
 | `picture-review.md` | Every picture that is hidden or left out, with the reason, and the files to delete before the first upload |
