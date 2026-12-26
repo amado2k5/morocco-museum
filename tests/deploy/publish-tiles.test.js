@@ -133,6 +133,37 @@ test('an archive with other bytes under the same name is refused: it needs a new
   assert.deepEqual(tileRefusals(result.plan), []);
 });
 
+test('an archive that the bucket holds and its manifest does not name is never overwritten', async (t) => {
+  const fx = await fixture(t);
+  const s3 = fakeS3();
+  const run = (more = {}) => publishTiles({ store: testStore(s3), archives: fx.archives, download: fx.download, ...quiet, ...more });
+  await run();
+  const manifest = s3.objects.get(`${B}/${TILES_MANIFEST_KEY}`);
+  const at = `${B}/morocco/tiles/night.pmtiles`;
+  const right = s3.objects.get(at);
+  // The manifest is lost, or names one archive only, and the other one has other bytes: nothing is downloaded, nothing written.
+  const one = { ...JSON.parse(manifest.bytes.toString()) };
+  one.files = { 'limewash.pmtiles': one.files['limewash.pmtiles'] };
+  for (const left of [null, { bytes: Buffer.from(JSON.stringify(one)) }]) {
+    if (left) s3.objects.set(`${B}/${TILES_MANIFEST_KEY}`, left); else s3.objects.delete(`${B}/${TILES_MANIFEST_KEY}`);
+    s3.objects.set(at, { ...right, bytes: archive(90_000, 9) });
+    s3.ops.length = 0;
+    fx.downloads.length = 0;
+    await assert.rejects(run(), /refused: night\.pmtiles is in the bucket with other bytes.* a new name/);
+    assert.ok(s3.ops.every((op) => op.op === 'get'));
+    assert.deepEqual(fx.downloads, []);
+    assert.ok(s3.objects.get(at).bytes.equals(archive(90_000, 9)));
+  }
+  // With the right bytes in place both are taken into the manifest, and nothing is sent again.
+  s3.objects.set(at, right);
+  s3.objects.delete(`${B}/${TILES_MANIFEST_KEY}`);
+  s3.ops.length = 0;
+  assert.equal((await run()).published, true);
+  assert.deepEqual(fx.downloads, []);
+  assert.deepEqual(s3.ops.filter((op) => op.op !== 'get').map((op) => [op.op, op.key]), [['put', TILES_MANIFEST_KEY]]);
+  assert.deepEqual(jsonOf(s3, TILES_MANIFEST_KEY).files, JSON.parse(manifest.bytes.toString()).files);
+});
+
 test('a release asset that is not the one of the list is not uploaded', async (t) => {
   for (const bytes of [LAND['night.pmtiles'].subarray(0, 50_000), archive(90_000, 4)]) {
     const fx = await fixture(t);

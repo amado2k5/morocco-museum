@@ -11,6 +11,7 @@ import { closedSites } from '../tools/ingest/lib/closed.ts';
 import { LISTS, mustFile, mustText } from '../tools/ingest/lib/must.ts';
 import { importsFile, linksOf, noManifestFor, planOf, readImports, rowOf, STATE, stateProblems, takenOf, writeImports, type Imports, type Link, type State, type Taken } from '../tools/ingest/lib/imports.ts';
 import { ledger, liveLine, liveLines, manifestFiles, rawFile, type ManifestLine } from '../tools/ingest/lib/manifest.ts';
+import { latestPrintYear, readStatements } from '../tools/ingest/lib/licence.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { importsCheck } from '../tools/check/imports.ts';
 
@@ -349,7 +350,7 @@ test('a record that names no file has a link or a reason of its own, and the cla
   const lists = new Map([['first', [taken('a/x.jpg', h16('1'), { l: 'CC BY-SA 2.0', c: 'cc-by-sa' })]]]);
   const text = (file: string) => (file === 'LICENSE.md' ? '- Data: CC0 1.0.' : '');
   const says = (lic: string, link: object, known: Record<string, Link> = links) => linkProblems([{ id: 'source/x', lic }], lists, known, { ...IMPORTS, records: { 'source/x': link } }, classes, text).join('\n');
-  const own = { settled: 'its own work', says: [['LICENSE.md', 'Data: CC0 1.0.']] };
+  const own = { settled: 'its own work', says: [['LICENSE.md', 'CC0 1.0']] };
   for (const [lic, link] of [['cc-by', { path: 'b/' }], ['cc-by-sa', { path: 'a/x.jpg' }], ['cc0', own], ['cc0', { ...own, settled: undefined, path: 'index/x' }]] as [string, object][]) assert.equal(says(lic, link), '', JSON.stringify(link));
   assert.match(says('cc0', { path: 'b/' }), /has the class cc0, and what it stands on is cc-by: "CC BY 4\.0"/);
   assert.match(says('cc-by', { path: 'a/x.jpg' }), /stands on is cc-by-sa/);
@@ -358,10 +359,31 @@ test('a record that names no file has a link or a reason of its own, and the cla
   assert.match(says('cc-by', { path: 'b/' }, {}), /no line under b\/ is known/);
   assert.match(says('cc-by', { path: 'b/' }, { 'source/x': { path: 'old/', lines: 1, says: [{ l: 'CC BY 4.0', c: '' }] } }), /no line under b\/ is known/);
   assert.match(says('cc0', { ...own, says: [['LICENSE.md', 'Data: CC0 2.0.']] }), /LICENSE\.md does not say/);
+  // A sentence with more words than the name of the licence, and without a signed row, opens nothing.
+  assert.match(says('cc0', { ...own, says: [['LICENSE.md', 'Data: CC0 1.0.']] }), /stands on is unknown/);
   assert.match(says('cc0', { settled: 'its own work' }), /no file states its licence/);
   assert.match(says('cc0', { ...own, settled: undefined, path: 'b/' }, {}), /"noManifest" does not say why/);
   for (const bad of [{}, { path: 'b/', settled: 'x' }, { settled: ' ' }]) assert.match(says('cc-by', bad), /only one of them/);
   assert.match(linkProblems([], lists, links, { ...IMPORTS, records: { 'source/x': own as never } }, classes, text).join(), /is no record/);
+});
+
+test('the statement of a holder is confirmed by the latest year of print of the record, and by nothing less', () => {
+  const all = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
+  const ACO = readStatements().find((r) => r.cls === 'stated-pd' && r.by)!.text;
+  const lists = new Map([['first', [taken('a/said.json', h16('1'), { l: ACO, c: 'pd' }), taken('a/closed.json', h16('2'), { l: ACO, c: 'read-only' }), taken('a/nc.json', h16('3'), { l: 'CC BY-NC 4.0', c: 'pd' })]]]);
+  const says = (dates: object, f = 'a/said.json') => licenceProblems([{ id: 'source/x', lic: 'pd', x: { vols: [{ f }] }, ...dates }], lists, all).join();
+  const year = (y: number, more: object = {}) => ({ y, p: 'year', ...more });
+  for (const dates of [{ start: year(1930) }, { start: year(1909), end: year(1930) }, { end: year(1930, { note: 'or earlier' }) }, { start: { y: 1928, p: 'circa', note: 'the catalogue gives 1928 or 1930' } }]) {
+    assert.equal(says(dates), '', JSON.stringify(dates));
+  }
+  for (const dates of [{}, { start: year(1931) }, { start: year(1935), end: year(1920) }, { start: { y: 1920, p: 'circa', note: 'the catalogue gives 1920 or 1935' }, end: year(1925) }, { start: year(1926), end: year(1931) }, { start: year(1896, { note: 'or later' }) }, { start: { y: 1911, p: 'circa' } }, { start: year(1910), end: { y: 1911, p: 'circa' } },
+    { start: { y: 1930, p: 'circa', note: 'the catalogue gives 1930 or 1931' } }, { start: { y: 1920, p: 'decade' } }, { start: year(1920, { note: 'a note of another kind' }) }]) {
+    assert.match(says(dates), /is stated-pd/, JSON.stringify(dates));
+  }
+  assert.equal(latestPrintYear({ start: year(1935), end: year(1920) }), 1935, 'the later year of a range, in whatever order it stands');
+  // The year confirms the statement of a holder and opens nothing else.
+  assert.match(says({ start: year(1900) }, 'a/closed.json'), /is read-only/);
+  assert.match(says({ start: year(1900) }, 'a/nc.json'), /is nc/);
 });
 
 test('both writers make the same list, sorted by path, and refuse a file of another tool', () => {
