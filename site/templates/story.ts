@@ -17,7 +17,7 @@ import { landTiles } from '../lib/turns.ts';
 import { marksMap } from './locator.ts';
 import { citeLine, crumbs, figure, hasThumb, kindLabel, link, picturesOf } from './parts.ts';
 import { cardBody, cardSlides, cardsWritten, cardTexts, PERSPECTIVES_CSS } from './perspectives.ts';
-import { sourceItems } from './record.ts';
+import { sourceItems } from './source-items.ts';
 import { page } from './shell.ts';
 
 /** The picture of a part: the one that it names; at a stop of a walk else the lead picture of its place, when the museum shows it to everyone. */

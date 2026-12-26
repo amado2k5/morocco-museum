@@ -129,3 +129,5 @@ table.rows th[scope="row"] { font-weight: 400; }
 .deep figcaption { padding-top: var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
 .deep-page h4 { margin: var(--s-3) 0 var(--s-2); font: 600 var(--t--1)/1.4 var(--sans); }
 @media (min-width: 60em) { .deep-cols { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: var(--s-7); align-items: start; } }
+/* The first column of a wide table of figures (/about/data/) keeps its words together while the rest scrolls. */
+.by-century th[scope="row"] { min-width: 9em; }

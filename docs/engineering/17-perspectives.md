@@ -89,7 +89,7 @@ Each text `says` counts as one paragraph. `tools/cite/markers.ts` and `tools/cit
 - Two or more views, each with label, holder, kind, date and text. An unknown field is an error.
 - Each text has a citation and at most one quoted phrase, of fewer than 15 words. This holds for the record too.
 - The longest view has at most 1.5 times the words of the shortest. Markers do not count, and the record does not count.
-- With the order `parties` the views follow the alphabet of their holders. A leading "The" does not count. With the
+- With the order `parties` the views follow the alphabet of their holders. A leading "The" does not count, and a holder "As reported by …" stands under the name after those words. With the
   order `faith` no program can judge the order: the reviewer reads it.
 - The question uses none of the terms of a view.
 - No word of the list `never` stands in the question, in the record or in the account of the same page.

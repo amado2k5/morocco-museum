@@ -3,17 +3,15 @@ import { calendarLink } from './calendar.ts';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
-import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
+import type { Fact } from '../../tools/ingest/lib/types.ts';
 import { careNotice, hasCare } from '../lib/care.ts';
 import { CLASS_INDEX, OWN_PAGES } from '../lib/class-index.ts';
 import { officeWords } from '../lib/calendar.ts';
-import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
-import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
+import { bounded, date, hijriYears, isBound } from '../lib/dates.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { dataSources, licenceOf } from '../lib/licence.ts';
 import { placeMapOf } from '../lib/locator.ts';
-import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
-import { volumeAndPage } from '../lib/scan.ts';
+import { accountSection, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
 import { byImportance, byName, type Land, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { partsOf, type TextPage } from '../lib/texts.ts';
@@ -24,6 +22,7 @@ import { citedName, fullName } from '../lib/titles.ts';
 import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
 import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, latinTag, link, notShownNotice, keptBy, picturesOf, rowsSection, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
+import { sourceItems } from './source-items.ts';
 import { exhibitSection } from './exhibit.ts';
 import { filmSection } from './av.ts';
 import { librarySection } from './library.ts';
@@ -305,23 +304,6 @@ function throughTime(store: Store, r: R): Raw | '' {
     return n ? h`<li><a href="/at/${slugOf(land.id)}/${slugOf(c.id)}/">${name}</a> <span class="count">${num(n)}</span></li>` : h`<li><span class="none">${name}</span> <span class="count">0</span></li>`;
   });
   return h`<section class="along" aria-labelledby="h-through"><h2 id="h-through">${t('rec.through')}</h2><p class="tally-note">${t('rec.through.note', land.label)}</p><ol class="tally">${rows}</ol></section>`;
-}
-
-/** The day on which a source was read, or the version of islam.museum that a record was copied from. */
-function readWords(at?: string): Raw | '' {
-  if (!at) return '';
-  const version = IM_VERSIONS[at];
-  return h` <span class="derived">(${version ? t('src.version', dayWords(version)) : t('src.read', dayWords(at))})</span>`;
-}
-
-/** The numbered sources of a page, one list item for each: the name, the place in it, and the link to it. */
-export function sourceItems(store: Store, notes: Notes): Raw[] {
-  return notes.list.map((s: Src, i) => {
-    const rec = store.byId.get(s.id);
-    const name = rec ? link(rec) : s.id.replace(/^source\//, '');
-    return h`<li id="src-${i + 1}">${name}${s.loc ? h`, <span class="loc">${volumeAndPage(s.loc) ? locWords(s.loc) : s.loc}</span>` : ''}${s.note ? h`. ${s.note}` : ''}${
-      s.url ? h`. <a href="${s.url}" rel="external">See it at the source</a>` : ''}${readWords(s.at)}</li>`;
-  });
 }
 
 function sourcesSection(store: Store, r: R, notes: Notes): Raw {

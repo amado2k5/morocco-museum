@@ -17,7 +17,7 @@ import { t } from '../lib/strings.ts';
 import { partsOf } from '../lib/texts.ts';
 import { AV_HEAD, fileSize } from './model.ts';
 import { captionLicence, cards, countHead, crumbs, foreign, langName, thumb } from './parts.ts';
-import { sourceItems } from './record.ts';
+import { sourceItems } from './source-items.ts';
 import { chapterYears, page } from './shell.ts';
 
 export const AV_URL = '/collection/film-sound-shapes/';
