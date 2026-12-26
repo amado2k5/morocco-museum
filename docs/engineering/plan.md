@@ -92,6 +92,9 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 - **26 Dec 02:05** The build image was made and both repositories were cloned into it.
 - **26 Dec 02:10** Set 1 in work on the branch `set-01-design-docs`.
 - **26 Dec 03:10** Set 1 merged (pull request 5). Set 2 in work on the branch `set-02-engine`.
+- **26 Dec 07:57** (UTC, as every time here) Set 2: a fresh review of the first commit named 21 points; the repairs are on the
+  branch (three commits and two merged helper branches). Set 3, the thin slice, is in work in a worktree of its own
+  (`set-03-thin-slice`): 204 places of one land, one state, 22 rulers, 13 monuments, the small map of a record.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
