@@ -990,8 +990,8 @@ work orders that follow fill pages and change no template. `18-page-types-built.
    is tested on a fixture, and the list says so.
 2. **The name plate** of a record is final: the English name, the names in other scripts, the kind and the time. A long name takes a smaller
    size by its length, set at build time. A source title in Arabic of more than forty signs stands in the size of the text and
-   keeps the room of the lines that it needs with a wide font (`lengthClass` in `site/lib/plate.ts`), so the page does not move. An
-   empty line can stand under it; that is accepted.
+   keeps the room of the lines that it needs with a wide font (`lengthClass` in `site/lib/plate.ts`), so the page does not move. It
+   begins at the right edge of a plate of the full width. An empty line can stand under it; that is accepted.
 3. **Neighbours are towns and villages.** A region, a province or a prefecture is never a neighbour and has none: no source of the
    museum lists which units touch, and a distance between two centres would not say it.
 4. **A distance is "as the crow flies"** and is computed from two positions. A stop of a road without a position has no distance,
