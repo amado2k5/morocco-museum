@@ -56,8 +56,9 @@ export function years(r: R): string {
   return span(r.start, r.end, { from: ['event', 'work', 'object', 'source'].includes(r.cls) ? '' : 'from', until: 'until' }).trim();
 }
 
+/** The name of a record, as a link to its page. A record below the floor has no page: its name is no link (site/lib/floor.ts). */
 export function link(r: R): Raw {
-  return h`<a href="${r.url}">${r.label}</a>`;
+  return r.below ? h`<span class="nopage" data-record="${r.id}">${r.label}</span>` : h`<a href="${r.url}">${r.label}</a>`;
 }
 
 /** The first Arabic name of a record, if it has one. */
@@ -147,9 +148,9 @@ export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean; 
   // A connection that its source doubts says so, in the word of the source.
   const doubt = opts.cert?.get(r.id);
   const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), where, years(r), doubt ? t('rec.cert', doubt) : ''], ' · ');
-  if (opts.ar && ar) return h`<li class="card"><a href="${r.url}">${foreign(ar, 'ar')}</a> ${r.label}<span class="meta">${meta}</span></li>`;
+  if (opts.ar && ar) return h`<li class="card">${r.below ? h`<span class="nopage" data-record="${r.id}">${foreign(ar, 'ar')}</span>` : h`<a href="${r.url}">${foreign(ar, 'ar')}</a>`} ${r.label}<span class="meta">${meta}</span></li>`;
   const line = opts.lines?.[r.id] ?? (opts.desc !== false && r.desc && !saysNothing(kindLabel(store, r), r.desc) ? r.desc : '');
-  return h`<li class="card">${opts.pic ? thumb(store, r) : ''}<a href="${r.url}">${r.label}</a>${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${line ? h`<span class="desc">${line}</span>` : ''}</li>`;
+  return h`<li class="card">${opts.pic ? thumb(store, r) : ''}${link(r)}${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${line ? h`<span class="desc">${line}</span>` : ''}</li>`;
 }
 
 export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boolean; cls?: string; ar?: boolean; from?: string; cert?: Map<string, string>; lines?: Record<string, string> } = {}): Raw {

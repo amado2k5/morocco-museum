@@ -13,7 +13,7 @@ import type { Out } from '../lib/out.ts';
 import { byImportance, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { inOrder, namedBefore, rulerRules, type Place } from '../lib/succession.ts';
-import { cards, countHead, crumbs, kindLabel, pager, PER_PAGE, thumb } from './parts.ts';
+import { cards, countHead, crumbs, kindLabel, link, pager, PER_PAGE, thumb } from './parts.ts';
 import { TIME_CSS } from './axes.ts';
 import { emptyList } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
@@ -73,7 +73,7 @@ export function calendarLink(store: Store, r: R, d: DateV): Raw | '' {
 function entry(store: Store, r: R, o: { pic?: boolean; desc?: boolean; lead?: Raw | '' } = {}): Raw {
   const kind = r.kind === r.cls ? '' : kindLabel(store, r);
   const when = whenWords(r);
-  return h`<li class="card">${o.pic ? thumb(store, r) : ''}${o.lead ?? ''}<a href="${r.url}">${r.label}</a><span class="meta">${kind}${kind && when ? ' · ' : ''}${when}</span>${o.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
+  return h`<li class="card">${o.pic ? thumb(store, r) : ''}${o.lead ?? ''}${link(r)}<span class="meta">${kind}${kind && when ? ' · ' : ''}${when}</span>${o.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
 }
 
 /** The two steps at the foot of a page of the calendar. With no step in either direction it prints nothing: no empty landmark. */
@@ -108,7 +108,7 @@ export const saysMore = (desc: string): boolean => (desc.match(/[\p{L}\p{N}]+/gu
 function reignList(store: Store, list: Reign[]): Raw {
   return h`<ol class="reigns brief">${list.map((x) => {
     const p = store.byId.get(x.person)!;
-    return h`<li><span class="when">${reignWords(x)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x)}</span></span></li>`;
+    return h`<li><span class="when">${reignWords(x)}</span> <span class="what">${link(p)} <span class="meta">${officeWords(store, x)}</span></span></li>`;
   })}</ol>`;
 }
 
@@ -362,7 +362,7 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const life = whenWords(p);
     // A date of rule that the source gives to the decade, the century or the millennium is no year: it is said in words.
     const coarse = reignWords(x);
-    return h`<li><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<span class="desc">${p.desc}</span>` : ''}</li>`;
+    return h`<li>${link(p)} <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<span class="desc">${p.desc}</span>` : ''}</li>`;
   };
   // The name of a house is a link in its first row of a chapter: the page is long, and the rows after it say the same.
   const datedRow = (x: Reign, linkHouse = true) => {
@@ -372,7 +372,7 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const all = reignYears(x);
     const counts = ruleYears(x);
     const cut = all && counts && (all[0] !== counts[0] || all[1] !== counts[1]) ? h` · ${t('cal.rulers.cut', yearsWords(counts[0], counts[1]))}` : '';
-    return h`<li><span class="when">${reignWords(x)}</span> <span class="what"><a href="${p.url}">${p.label}</a> <span class="meta">${officeWords(store, x, true, linkHouse)}${cut}</span></span></li>`;
+    return h`<li><span class="when">${reignWords(x)}</span> <span class="what">${link(p)} <span class="meta">${officeWords(store, x, true, linkHouse)}${cut}</span></span></li>`;
   };
   // A reign that stands under two chapters is one row of the count.
   const counted = new Set<Reign>(got.unplaced);
@@ -398,7 +398,7 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     for (const e of c.elsewhere) others.set(e.under, [...(others.get(e.under) ?? []), e.reign]);
     const elsewhere = [...others].map(([under, list]) => {
       const to = store.chapters.find((x) => x.id === under)!;
-      return h`<p class="reign-else">${t('cal.rulers.elsewhere')} <a href="#c-${slugOf(to.id)}">${to.label}</a>: ${joinParts(list.map((x) => { const [a, b] = ruleYears(x)!; return h`<a href="${person(x).url}">${person(x).label}</a> (${yearsWords(a, b)})`; }), '; ')}.</p>`;
+      return h`<p class="reign-else">${t('cal.rulers.elsewhere')} <a href="#c-${slugOf(to.id)}">${to.label}</a>: ${joinParts(list.map((x) => { const [a, b] = ruleYears(x)!; return h`${link(person(x))} (${yearsWords(a, b)})`; }), '; ')}.</p>`;
     });
     const people = c.rows.filter((r) => r.reign).map((r) => r.reign!);
     const all = new Set([...people, ...c.undated.flatMap(([, l]) => l)].map((x) => x.person));
@@ -429,7 +429,7 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
 
 /** The records that "Surprise me" can lead to. A sample build makes their pages too, so that no visitor of it meets a 404. */
 export function surprises(store: Store): R[] {
-  const usable = (r: R) => thumb(store, r) !== '' && store.schema.classes[r.cls]?.page === true;
+  const usable = (r: R) => !r.below && thumb(store, r) !== '' && store.schema.classes[r.cls]?.page === true;
   const hasText = (r: R) => existsSync(join(ROOT, 'content', 'en', `${r.id}.md`));
   return surpriseList(store.byId.values(), usable, hasText);
 }

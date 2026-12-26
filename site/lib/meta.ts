@@ -62,6 +62,9 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   // Former ids and the bare class addresses go to their new place.
   const redirects: Record<string, string> = {};
   for (const [cls, base] of Object.entries(CLASS_INDEX)) if (!out.has(`${cls}/index.html`)) redirects[`/${cls}/`] = base;
+  // A record below the floor has no page: its address leads to the page that has its row, and becomes a page when the
+  // record rises above the floor.
+  for (const r of store.byId.values()) if (r.below) redirects[`/${r.id}/`] = r.url;
   const heir = new Map<string, string>();
   for (const r of store.byId.values()) for (const a of r.aliases ?? []) { redirects[`/${a}/`] = r.url; heir.set(a, r.url); }
   // The records that left when two were joined (tools/ingest/former.ts). In a part build the heir may be missing.

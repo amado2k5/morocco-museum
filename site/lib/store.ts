@@ -7,6 +7,7 @@ import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/c
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
+import { applyFloor, type Lack } from './floor.ts';
 import { sortKey } from './sort-key.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
 import { t } from './strings.ts';
@@ -17,7 +18,10 @@ import type { TextPage } from './texts.ts';
 export type R = Rec & {
   cls: string;
   slug: string;
+  /** The address of its page; for a record below the floor, the address of the page that has its row. */
   url: string;
+  /** What the record lacks for a page of its own (site/lib/floor.ts). Absent: it has a page. */
+  below?: Lack[];
   /** A key for sorting by name without regard to case or accents. */
   sort: string;
   /** Inbound edges: [predicate, id of the record that holds the edge, qualifiers]. */
@@ -420,4 +424,5 @@ function derive(store: Store): void {
     }
     if (chain.length) r.within = chain;
   }
+  applyFloor(store);
 }
