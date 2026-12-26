@@ -423,6 +423,8 @@ A failure of IndexNow is a warning and never fails the deploy: the pages are liv
 | Only from `main` | `deploy.yml`; `media.yml` for production; `neo4j-sync.yml` for a run that writes | production from a branch |
 | Checks, tests, build, checks of the built site | `deploy.yml`, `deploy-uat.yml`, before the publisher | a broken build |
 | The files of the smoke test | `smoke.mjs --files-only`, an early step of both deploy workflows | a deploy that publishes and then fails, because the commit never held the media index or the tile list |
+| Two whole builds compared | `validate.yml` (`npm run check:deterministic`) | a page that changes without a change of the data |
+| The least number of nodes | `MIN_NODES` in `neo4j-sync.yml`; `npm run graph:min-nodes` prints it, `check:launch` compares | a sync of a checkout that lost its records |
 | The launch check | `deploy.yml` (`npm run check:launch`) | a public host with an empty hall or an unverified claim |
 | Media and tiles complete | `--require-complete` in both deploy workflows; never skipped | pages without their pictures or their map |
 | Bucket and key | `lib/guard.mjs`, in every store call | any key outside `morocco/`, any other bucket |
