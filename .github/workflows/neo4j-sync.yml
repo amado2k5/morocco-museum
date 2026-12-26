@@ -7,12 +7,15 @@ name: Neo4j sync
 # or removed. A second run on the same commit writes nothing.
 #
 # It starts by hand only, and only the repository owner or an admin may start it. It is a dry run unless the box is
-# cleared: it reads the database, prints the plan and writes nothing. A run that writes must run on main.
+# cleared: it counts what the graph would hold, prints the plan against an empty store, asks no database and writes
+# nothing. A run that writes must run on main.
 #
 # It has no timer. A timer is a decision of the owner, and it needs a change of this file and of its tests
 # (tests/graph-workflow.test.ts and tests/deploy/workflows.test.js).
 #
-# The four secrets are read from the environment of one step and are never printed. The database name always
+# The four secrets are given to one step, the one that writes, and only in a run that writes, on main. A dry run may
+# start on any branch and then runs the code of that branch: so it holds no secret at all. They are never printed. The
+# records pass their checks, the hard block among them, before that step. The database name always
 # comes from its secret: an Aura database is named after its instance. The sync refuses an address that does not
 # name this museum's instance, and a database that carries the stamp of another museum.
 
@@ -20,11 +23,11 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: Dry run - read the database, print the plan, write nothing
+        description: Dry run - print the plan, ask no database, write nothing
         type: boolean
         default: true
       allow_large_delete:
-        description: Allow a run that removes more than 2% of the stored nodes, or more than 500
+        description: Allow a run that removes more than 2% of the stored nodes or relationships, or more than 500 nodes, or more than 1,000 relationships
         type: boolean
         default: false
 
@@ -66,6 +69,18 @@ jobs:
           done
           echo "Started by $TRIGGERING_ACTOR."
 
+      # A run that writes and is not one of main stops here, before anything is fetched and without a secret.
+      - name: Refuse a run that writes and is not on main
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          if [ "$DRY_RUN" = "false" ] && [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::A sync that writes runs on main only. This run is on $REF. Start it on main, or keep the dry run box set."
+            exit 1
+          fi
+
       - name: Check out the commit
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,9 +91,25 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      # The plan against an empty store: counts only, no network, and no secret in its environment.
+      - name: Print the plan
+        env:
+          # The sync refuses a projection with fewer nodes than this: a sign that records are missing from the
+          # checkout. 80 percent of the measured nodes, rounded down to a thousand: `npm run graph:min-nodes`
+          # prints it, and the launch check compares the two. Never type it from memory. The last step has the same.
+          MIN_NODES: '1000'
+        run: |
+          node tools/graph/sync.ts --dry-run --offline --min-nodes "$MIN_NODES" --summary "$GITHUB_STEP_SUMMARY"
+
+      # The checks of the records that need no package: the hard block, the schema, the sources, the licences, the list
+      # of looks and others. A problem stops the run before the step that writes.
+      - name: Run the checks of the records
+        run: node tools/check/records-only.ts
+
       # The projection and the sync use Node's own modules only, so nothing is installed: no package of another
-      # author runs in the job that holds the database secrets.
+      # author runs in the job that holds the database secrets. A dry run skips this step, and its script asks again.
       - name: Sync
+        if: ${{ github.event.inputs.dry_run == 'false' && github.ref == 'refs/heads/main' }}
         env:
           NEO4J_URI: ${{ secrets.NEO4J_URI }}
           NEO4J_USERNAME: ${{ secrets.NEO4J_USERNAME }}
@@ -88,9 +119,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           DRY_RUN: ${{ inputs.dry_run }}
           ALLOW_LARGE_DELETE: ${{ inputs.allow_large_delete }}
-          # The sync refuses a projection with fewer nodes than this: a sign that records are missing from the
-          # checkout. 80 percent of the measured nodes, rounded down to a thousand: `npm run graph:min-nodes`
-          # prints it, and the launch check compares the two. Never type it from memory.
+          # The same floor as in the plan above.
           MIN_NODES: '1000'
         run: |
           args=(--min-nodes "$MIN_NODES" --summary "$GITHUB_STEP_SUMMARY")

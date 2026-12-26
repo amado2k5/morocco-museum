@@ -10,11 +10,13 @@ import type { Out } from './out.ts';
 import type { R, Store } from './store.ts';
 import { CLASS_INDEX } from '../templates/record.ts';
 import { dataFiles, dataTermsLine, licenceName } from './licence.ts';
+import { openRecords } from '../../tools/media/lib/withheld.ts';
 import { TEXTS_FILE, TEXTS_LICENCE, writings } from './writings.ts';
 
 const SITEMAP_MAX = 45000;
 
-export function emitMeta(store: Store, out: Out, info: { counts: Record<string, number>; timings: [string, number][]; pages: number }): void {
+export function emitMeta(store: Store, out: Out, info: { counts: Record<string, number>; timings: [string, number][]; pages: number },
+  list = JSON.parse(readFileSync(join(ROOT, 'schema', 'former.json'), 'utf8')) as { former: Record<string, string>; gone: Record<string, string>; pages?: Record<string, string> }): void {
   const origin = store.site.origin as string;
   // Every page except the "not found" page goes into exactly one sitemap. The one exception: a day of the calendar
   // without a record. Its page stays, open to every crawler, and no sitemap offers it (decision D77).
@@ -73,11 +75,13 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
   const heir = new Map<string, R>();
   for (const r of store.byId.values()) for (const a of r.aliases ?? []) { lead(`/${a}/`, r); heir.set(a, r); }
   // The records that left when two were joined (tools/ingest/former.ts). In a part build the heir may be missing.
-  const { former, gone } = JSON.parse(readFileSync(join(ROOT, 'schema', 'former.json'), 'utf8')) as { former: Record<string, string>; gone: Record<string, string> };
+  const { former, gone, pages } = list;
   for (const [from, to] of Object.entries(former)) {
     const r = store.byId.get(to) ?? heir.get(to);
     if (r) lead(`/${from}/`, r);
   }
+  // The pages that are no record and are no longer built (site/addresses.lock).
+  for (const [from, to] of Object.entries(pages ?? {})) redirects[from] = to;
   // The records that left without an heir: the host answers their addresses with status 410 (decision D75).
   const left = Object.keys(gone).filter((id) => !store.byId.has(id) && !redirects[`/${id}/`]).map((id) => `/${id}/`).sort();
   out.write('_meta/redirects.json', JSON.stringify({ v: 1, map: Object.fromEntries(Object.entries(redirects).sort()), temporary: [...temporary].sort(), ...(left.length ? { gone: left } : {}) }));
@@ -92,8 +96,11 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
       for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) if (line) lineOf.set((JSON.parse(line) as { id: string }).id, line);
     }
   }
+  // A line of data/ as it is, or without the values that name a hidden picture.
+  const open = openRecords(store.byId.values());
+  const openLine = (line: string): string => { const r = JSON.parse(line) as { id: string }; const o = open(r); return o === r ? line : JSON.stringify(o); };
   const data = files.map((f) => {
-    const text = [...f.ids].sort().map((id) => lineOf.get(id)! + '\n').join('');
+    const text = [...f.ids].sort().map((id) => openLine(lineOf.get(id)!) + '\n').join('');
     const gz = gzipSync(Buffer.from(text, 'utf8'), { level: 9 });
     out.write(`data/${f.name}`, gz);
     return {

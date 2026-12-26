@@ -40,6 +40,6 @@ for (const x of open) console.log(x);
 console.log(`${got.lost.length} addresses lost; ${added} have an heir; ${open.length} are open`);
 if (!process.argv.includes('--dry-run') && added) {
   const sorted = Object.fromEntries(Object.entries(list.former).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
-  const about = 'Former addresses. "former": an id that a record had once, and the record that took its place; the site sends the old address there. "gone": an id with no heir, and the reason. Written by tools/ingest/former.ts; a line can be added by hand.';
-  writeFileSync(join(ROOT, 'schema', 'former.json'), JSON.stringify({ about, former: sorted, gone: list.gone }, null, 1) + '\n');
+  const about = 'Former addresses. "former": an id that a record had once, and the record that took its place; the site sends the old address there. "gone": an id with no heir, and the reason. Written by tools/ingest/former.ts; a line can be added by hand. "pages": the address of a page that is no record and is no longer built, and the address of the page that took its place.';
+  writeFileSync(join(ROOT, 'schema', 'former.json'), JSON.stringify({ about, former: sorted, gone: list.gone, pages: list.pages ?? {} }, null, 1) + '\n');
 }
