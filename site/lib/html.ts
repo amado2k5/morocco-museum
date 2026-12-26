@@ -57,8 +57,51 @@ export function isolate(text: string): string {
 export function markScripts(escaped: string): string {
   if (!ANY_SCRIPT.test(escaped)) return escaped;
   let out = escaped;
-  for (const [re, open, close] of SCRIPTS) out = out.replace(re, (m) => open + m + close);
+  for (const [re, open, close] of SCRIPTS) out = open.includes('rtl') ? markRtl(out, re, open, close) : out.replace(re, (m) => open + m + close);
   return out;
+}
+
+const PAIR: Record<string, string> = { ')': '(', ']': '[' };
+/** The places of the brackets of a text that have no partner in it. */
+function unpaired(s: string): { opens: number[]; closes: number[] } {
+  const opens: number[] = [], closes: number[] = [];
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i]!;
+    if (c === '(' || c === '[') opens.push(i);
+    else if (PAIR[c]) { if (opens.length && s[opens[opens.length - 1]!] === PAIR[c]) opens.pop(); else closes.push(i); }
+  }
+  return { opens, closes };
+}
+const TO_CLOSE = /^[\s0-9.,:!?\-–—/«»]*[)\]]/;
+const TO_OPEN = /[([][\s0-9.,:!?\-–—/«»]*$/;
+/**
+ * Marks the right-to-left runs. A run begins and ends with a letter, so a bracket that opens inside it can close just
+ * after it: "(قرئت في 17 نوفمبر 2026)". One bracket of a pair inside the element and the other outside are drawn on the
+ * wrong sides, so the element takes both, or, where the partner is far away, the run is cut at the bracket.
+ */
+function markRtl(text: string, re: RegExp, open: string, close: string): string {
+  let out = '', at = 0;
+  re.lastIndex = 0;
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    let from = m.index, to = m.index + m[0].length;
+    for (;;) {
+      const { opens, closes } = unpaired(text.slice(from, to));
+      const after = opens.length ? TO_CLOSE.exec(text.slice(to)) : null;
+      const before = !after && closes.length ? TO_OPEN.exec(text.slice(at, from)) : null;
+      if (after) to += after[0].length; else if (before) from -= before[0].length; else break;
+    }
+    out += text.slice(at, from);
+    const piece = text.slice(from, to);
+    const { opens, closes } = unpaired(piece);
+    let start = 0;
+    for (const cut of [...opens, ...closes, piece.length].sort((a, b) => a - b)) {
+      const part = /^(\s*)([\s\S]*?)(\s*)$/.exec(piece.slice(start, cut))!;
+      out += part[1]! + (part[2] ? open + part[2] + close : '') + part[3]! + piece.slice(cut, cut + 1);
+      start = cut + 1;
+    }
+    at = re.lastIndex = to;
+  }
+  return out + text.slice(at);
 }
 
 // Where a value lands decides what may be done with it. In the text of an element, runs are marked. Inside a tag

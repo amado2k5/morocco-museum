@@ -79,6 +79,10 @@ jobs:
           node site/build.ts --sample 20 --out "$RUNNER_TEMP/b" > /dev/null
           diff -r "$RUNNER_TEMP/a" "$RUNNER_TEMP/b"
 
+      # The same for the whole museum and for what the build writes to derived/ (target T17). It costs two builds.
+      - name: Build the whole site twice and compare
+        run: npm run check:deterministic
+
   browser:
     name: Accessibility and every screen size
     runs-on: ubuntu-latest
