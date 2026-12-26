@@ -65,7 +65,7 @@ export function normals(position, index) {
   return n;
 }
 
-/** The rotation of a view, column by column: first around the upright axis of the vessel, then up or down. */
+/** The rotation of a view, column by column: first around the upright axis of the object, then up or down. */
 export function turnOf({ yaw, pitch }) {
   const a = Math.cos(yaw), b = Math.sin(yaw), c = Math.cos(pitch), d = Math.sin(pitch);
   return [a, d * b, -c * b, 0, c, d, b, -d * a, c * a];
@@ -117,7 +117,7 @@ function painter(gl, model) {
     gl.viewport(0, 0, width, height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const f = v.zoom / Math.tan(FOV / 2);
-    // A stage that is narrower than high shows the whole vessel too.
+    // A stage that is narrower than high shows the whole object too.
     const fit = Math.min(1, width / height * 1.15);
     gl.uniformMatrix3fv(turn, false, turnOf(v));
     gl.uniform4f(lens, f * fit * height / width, f * fit, (b + a) / (b - a), -2 * a * b / (b - a));
