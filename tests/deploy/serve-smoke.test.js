@@ -340,6 +340,40 @@ test('the smoke test fails on a site with a missing part, and says which', async
   assert.match(checks.find((c) => c.name.startsWith('/media/met/1-960.avif')).detail, /run the Media workflow/);
 });
 
+test('the smoke test knows the pages "not found" and "gone" by their bytes, and asks for the files of the search', async (t) => {
+  const files = siteFiles();
+  files['410.html'] = files['404.html'].replaceAll('This address is not in the museum', 'This page has left the museum');
+  files['_meta/redirects.json'] = '{"v":1,"map":{},"gone":["/source/no-heir/"]}\n';
+  files['search/index.json'] = '{"v":1}\n';
+  files['search/guides.json'] = '{"v":1,"g":[]}\n';
+  for (let i = 10; i < 40; i++) files[`search/idx/${i}.json`] = `{"v":${i}}\n`;
+  const site = await served(t, { files });
+  const good = await smoke({ origin: site.origin, dist: site.dist });
+  assert.deepEqual(good.checks.filter((c) => !c.ok), []);
+  for (const name of ['the 404 answer is the 404 page of this build', 'the 410 answer is the 410 page of this build', 'the files of the search (14 of 32) are those of this build']) assert.ok(good.checks.some((c) => c.name === name), name);
+  // The one tag that the edge adds to a page is no fault here either.
+  const tag = `<script defer src="${site.origin}${EDGE_SCRIPT_PATH}"></script>`;
+  assert.equal(withoutEdgeScript(new TextEncoder().encode(files['404.html'].replace('</head>', `${tag}</head>`)), site.origin).count, 1);
+  const edge = async (url, init) => {
+    const response = await fetch(url, init);
+    return response.status === 404 && !init?.method ? new Response((await response.text()).replace('</head>', `${tag}</head>`), { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } }) : response;
+  };
+  assert.deepEqual((await smoke({ origin: site.origin, dist: site.dist, fetch: edge })).checks.filter((c) => !c.ok), []);
+  // The live host has another build: each of them is named.
+  const next = await makeFixture({ files: { ...files, '404.html': files['404.html'].replace('Nothing is kept here', 'Nothing stands here'), '410.html': files['410.html'].replace('Nothing is kept here', 'Nothing stands here'),
+    'search/index.json': '{"v":2}\n', 'search/new.json': '{}\n' } });
+  t.after(next.remove);
+  assert.deepEqual((await smoke({ origin: site.origin, dist: next.dist })).checks.filter((c) => !c.ok).map((c) => [c.name, c.detail]), [
+    ['the 404 answer is the 404 page of this build', 'content-type: text/html; charset=utf-8; the bytes differ from the built file'],
+    ['the 410 answer is the 410 page of this build', 'content-type: text/html; charset=utf-8; the bytes differ from the built file'],
+    ['the files of the search (15 of 33) are those of this build', '/search/index.json: the file in the bucket differs from the built one; /search/new.json: HTTP 404'],
+  ]);
+  // A build without the page does not pass: a visitor would read two bare words.
+  delete files['404.html'];
+  const bare = await served(t, { files });
+  assert.deepEqual((await smoke({ origin: bare.origin, dist: bare.dist })).checks.filter((c) => !c.ok).map((c) => c.detail), ['the build has no 404.html']);
+});
+
 test('a host that does not answer yet is asked again until the wait is over', async (t) => {
   const site = await served(t);
   let calls = 0;
