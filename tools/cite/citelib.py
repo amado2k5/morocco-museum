@@ -12,6 +12,7 @@ import os
 import re
 import sqlite3
 import unicodedata
+from decimal import Decimal
 from pathlib import Path
 from urllib.parse import quote
 
@@ -22,7 +23,8 @@ RAW = Path(os.environ.get('MUSEUM_RAW', '/Volumes/LaCie/morocco-museum-raw'))
 
 
 def index_path() -> Path:
-    return Path(os.environ.get('MUSEUM_INDEX', RAW / 'index' / 'books.sqlite'))
+    """The library index: $MUSEUM_INDEX, or the file that `bookIndex` of schema/imports.json names under $MUSEUM_RAW."""
+    return Path(os.environ.get('MUSEUM_INDEX') or RAW / json.loads((ROOT / 'schema' / 'imports.json').read_text(encoding='utf-8'))['bookIndex'])
 
 
 def work_path() -> Path:
@@ -467,7 +469,7 @@ def small_number(term: str) -> bool:
 
 def load_sources(data: Path = DATA, derived: Path | None = None) -> dict[str, dict]:
     """
-    Source id -> {'label', 'authors' (folded words), 'vols', 'indexed', 'page', 'shelf'}. The volumes of a book of islam.museum
+    Source id -> {'label', 'authors' (folded words), 'vols', 'indexed', 'page', 'shelf', 'table'}. The volumes of a book of islam.museum
     that this museum uses again are in derived/library/im-sources.jsonl, because that record is not ours to edit.
     """
     out: dict[str, dict] = {}
@@ -485,7 +487,7 @@ def load_sources(data: Path = DATA, derived: Path | None = None) -> dict[str, di
                         authors.update(w for w in words(str(fact.get('v', ''))) if len(w) >= 3)
                 out[rec['id']] = {'label': rec.get('label', ''), 'authors': authors, 'vols': x.get('vols', []),
                                   'indexed': bool(x.get('indexed')), 'page': rec.get('page'),
-                                  'shelf': x.get('shelf', 'library')}
+                                  'shelf': x.get('shelf', 'library'), 'table': bool(x.get('table'))}
     reused = (derived or data.parent / 'derived') / 'library' / 'im-sources.jsonl'
     if reused.exists():
         for line in reused.read_text(encoding='utf-8').splitlines():
@@ -513,6 +515,25 @@ def open_index(path: Path | None = None) -> sqlite3.Connection:
         raise FileNotFoundError(f'The index is not at {path}. Set MUSEUM_INDEX or MUSEUM_RAW; for the documents shelf '
                                 'set MUSEUM_DOCS_INDEX or MUSEUM_WORK, or run tools/library/documents.py.')
     return sqlite3.connect(f'file:{path}?mode=ro', uri=True)
+
+
+NUMBER = re.compile(r'(?<![\w.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)(?:\s+(thousand|million|billion)\b)?')
+SCALES = {'thousand': 10 ** 3, 'million': 10 ** 6, 'billion': 10 ** 9}
+
+
+def says_figure(sentence: str, value: str, year: str) -> bool:
+    """
+    True when the sentence gives the figure of a table: one of its numbers is the value, rounded to the last digit that
+    the sentence prints ("38.4 million" for 38430770). The year of the figure is no such number.
+    """
+    for m in NUMBER.finditer(strip_markup(sentence)):
+        number, scale = m.group(1).replace(',', ''), SCALES.get(m.group(2) or '', 1)
+        if number == year and not m.group(2):
+            continue
+        half = Decimal(5).scaleb(-len(number.partition('.')[2]) - 1) * scale
+        if abs(Decimal(number) * scale - Decimal(value)) <= half:
+            return True
+    return False
 
 
 def folder_forms(folder: str) -> list[str]:
