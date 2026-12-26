@@ -96,7 +96,7 @@ export function normaliseLicence(raw: string | undefined | null, reviewed: reado
   if (FORBIDS_COPY.test(l)) return done('read-only');
   if (/\blink only/.test(l)) return done('link-only');
   if (IN_ONE_COUNTRY.test(l)) return done('read-only');
-  if (UNKNOWN.test(l) || MAY_BE.test(l)) return done('unknown');
+  if (inDoubt(l)) return done('unknown');
 
   // A holder that knows of no right does not say that there is none: a class of its own, which nobody copies.
   if (noKnown) return done('no-known-restrictions');
@@ -235,6 +235,10 @@ export function latestPrintYear(rec: { start?: When; end?: When }): number | und
   return known ? Math.max(w.y, ...two(w), ...(typeof rec.start?.y === 'number' ? [rec.start.y, ...two(rec.start)] : [])) : undefined;
 }
 
+/** True when the sentence says that the licence is not known or not sure. `l` is the plain form. */
+const inDoubt = (l: string): boolean => UNKNOWN.test(l) || MAY_BE.test(l);
+const isDoubt = (raw: string): boolean => !HIDDEN.test(raw) && inDoubt(plain(raw.trim()));
+
 /** The class of a line of the harvest manifest, and how its sentence and its own class differ, for the report of the tool. */
 export type LineLicence = Licence & { differs?: string };
 
@@ -244,6 +248,8 @@ export type LineLicence = Licence & { differs?: string };
  * line carries. Where only the class of the line forbids copying, that class stands; where both forbid it, the class of the
  * line; where both allow it, the stricter (the same licence before the credit, the credit before nothing), and the sentence
  * where they ask for the same. A line without any sentence keeps its class. `classes` is the list of schema/licences.json.
+ * A doubt in the sentence ("status unknown", "public domain?") on a line of an open class is `read-only`, until a person settles it: the
+ * two contradict each other. A sentence that nobody can read says nothing of the kind and is `unknown`. Neither is copied.
  * A sentence that is only the statement of a holder (`stated-pd`) is `pd` when `printed`, the latest possible year of print of the
  * record, confirms it (decision D54). Without a year it stays closed.
  */
@@ -256,6 +262,7 @@ export function lineLicence(line: { license?: string; license_class?: string }, 
   if (!line.license || /^[ \t\r\n]*$/.test(line.license)) return own;
   if (said.cls === cls) return said;
   if (said.cls === 'unknown' && !own.copy) return own;
+  if (said.cls === 'unknown' && isDoubt(line.license)) return { ...done('read-only'), differs: `the sentence is in doubt and the line gives ${cls}: read-only stands until a person settles it` };
   const asks = (c: string): number => (classes[c]?.share_alike ? 2 : classes[c]?.attribution ? 1 : 0);
   const stands = said.copy ? (own.copy && asks(said.cls) >= asks(cls) ? said : own) : own.copy ? said : own;
   return { ...stands, differs: `the sentence gives ${said.cls} and the line ${cls}: ${stands.cls} stands` };
