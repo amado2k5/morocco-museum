@@ -1,83 +1,149 @@
-// The checks `ties`, `floor` and `coverage` (decision D72).
+// The check `floor` (target T6, decision D77). The rule itself is one function, site/lib/floor.ts, and the generator
+// asks the same function. This check reads the built site and holds the two sides of the rule:
 //
-// `ties`: every person, object, monument, event, work and group that does not lie in a place of the museum says in one
-// clause what ties it to Morocco. `floor`: a record has a page when it is above the floor, and only then; below it, the
-// page of its parent has its row, its old address leads there, and the graph has no node of it (target T6).
-// `coverage`: derived/coverage.json is what the records say today, and the method page prints it (targets T3 to T5;
-// what is short of T4 and T5 is a point of the launch check).
-import { existsSync, readFileSync } from 'node:fs';
+//   1. a record below the floor has no page, and a record at or above it has one;
+//   2. a record below the floor is not lost: it is a row of its parent's page (or of the full list that this page
+//      leads to; without a parent, of the list of its class), an entry of the search, and a line of the open data.
+//      Its row has an anchor of its own, its old address leads to the page of its parent, and the graph has no node of it;
+//   3. no page links to a record below the floor: neither to its own address, which redirects, nor with its name to the
+//      page of its parent. Its name stands without a link.
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { lacks, rowAnchor, type Lack } from '../../site/lib/floor.ts';
 import { load, type R } from '../../site/lib/store.ts';
-import { coverageRows } from '../../site/lib/coverage.ts';
 import { projectData } from '../graph/project.ts';
-import { COVERAGE_FILE, coverageText, measureData } from '../ingest/lib/coverage.ts';
-import { rowAnchor } from '../ingest/lib/floor.ts';
-import { isLocated, NEEDS_TIE } from '../ingest/lib/im.ts';
-import { allRecords } from '../ingest/lib/jsonl.ts';
-import type { Rec } from '../ingest/lib/types.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
-const clsOf = (id: string): string => id.slice(0, id.indexOf('/'));
+/** What the check asks the built site. A test gives a small one of its own. */
+export interface Built {
+  /** True when the build made the page of this address ("/person/x/"). */
+  page: (url: string) => boolean;
+  /** The ids of the rows without a link on the page of an address and on the lists under it. */
+  rows: (url: string) => Set<string>;
+  /** "address|label" of every entry of the search. */
+  search: Set<string>;
+  /** The ids of the open data. */
+  data: Set<string>;
+  /** True when the page of an address itself (not a list under it) has an element with this id. */
+  anchored: (url: string, id: string) => boolean;
+  /** Where each address that has no page leads (`_meta/redirects.json`). */
+  moved: Record<string, string>;
+  /** The nodes of the graph. */
+  nodes: Set<string>;
+}
+export type Low = Pick<R, 'id' | 'cls' | 'label' | 'url'> & { lack: Lack[] };
 
-/** The records that must say their tie and do not. */
-export function tieProblems(recs: Iterable<Pick<Rec, 'id' | 'rel' | 'tie'>>): Problem[] {
-  const out: Problem[] = [];
-  for (const r of recs) {
-    if (!NEEDS_TIE.has(clsOf(r.id)) && clsOf(r.id) !== 'monument') continue;
-    if (r.tie !== undefined && !/^\S.*\S$/s.test(r.tie)) out.push({ file: r.id, message: `the clause of the tie is "${r.tie}"` });
-    if (!r.tie && !isLocated(r as Rec)) out.push({ file: r.id, message: 'the record lies in no place of the museum, and does not say what ties it to Morocco (`tie`)' });
+const WORDS: Record<Lack, string> = { label: 'no English label', line: 'no line of its own, or one that is the raw description of a source', tie: 'no stated tie to Morocco', more: 'nothing to read or to see beyond its name' };
+
+/** The problems. `high` are the ids at or above the floor, `low` the records below it. Pure, for the test. */
+export function floorProblems(high: Iterable<string>, low: Low[], built: Built): { file: string; message: string }[] {
+  const out: { file: string; message: string }[] = [];
+  for (const id of high) if (!built.page(`/${id}/`)) out.push({ file: `dist/${id}/`, message: 'the record is at or above the floor and has no page' });
+  for (const r of low) {
+    const say = (message: string) => out.push({ file: `dist/${r.id}/`, message: `${message} (below the floor: ${r.lack.map((l) => WORDS[l]).join('; ')})` });
+    if (built.page(`/${r.id}/`)) say('the record is below the floor and has a page');
+    if (!built.rows(r.url).has(r.id)) say(`the record is no row of ${r.url}, the page of its parent`);
+    if (!built.anchored(r.url, rowAnchor(r.id))) say(`${r.url} has no element with the id "${rowAnchor(r.id)}"`);
+    if (built.moved[`/${r.id}/`] !== r.url) say(`the address /${r.id}/ does not lead to ${r.url}`);
+    if (built.nodes.has(r.id)) say('the record is a node of the graph');
+    // Very many objects of one name share one entry, which leads to the list of all of them.
+    if (!built.search.has(`/${r.id}/|${r.label}`) && !built.search.has(`named|${r.label}`)) say('the record is no entry of the search');
+    if (!built.data.has(r.id)) say('the record is no line of the open data');
   }
   return out;
 }
 
-/** The pages and the rows of the built site against the floor. `page` gives the HTML of an address ("event/x/"), or null. */
-export function floorProblems(records: Iterable<Pick<R, 'id' | 'low' | 'parent' | 'url' | 'flags'>>, hasPage: (cls: string) => boolean, page: (address: string) => string | null, redirects: Record<string, string>, nodes: Set<string>): Problem[] {
-  const out: Problem[] = [];
-  for (const r of records) {
-    if (!hasPage(clsOf(r.id))) continue;
-    const file = `dist/${r.id}/index.html`;
-    const html = page(`${r.id}/`);
-    if (r.flags?.includes('below-floor')) out.push({ file: r.id, message: 'the flag "below-floor" stands in the data; the build decides it from the record and its account' });
-    if (!r.low) { if (html === null) out.push({ file, message: 'the record is above the floor of a page, and the build made no page of it' }); continue; }
-    if (html !== null) out.push({ file, message: `the record is below the floor of a page (${r.low.join(', ')}), and the build made a page of it` });
-    const [to, anchor] = r.url.split('#');
-    if (anchor !== rowAnchor(r.id) || !page(to!.slice(1))?.includes(` id="${anchor}"`)) out.push({ file: `dist${to}index.html`, message: `the page has no row of ${r.id}, which is below the floor of a page` });
-    if (redirects[`/${r.id}/`] !== to) out.push({ file: 'dist/_meta/redirects.json', message: `the address /${r.id}/ does not lead to ${to}` });
-    if (nodes.has(r.id)) out.push({ file: r.id, message: 'the record is below the floor of a page and is a node of the graph' });
+/** The words of a piece of HTML, for the comparison with a name. */
+const words = (html: string): string => html.replace(/<[^>]*>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+/**
+ * The links of one page that lead a reader to a record without a page. `moved`: the addresses that redirect. `low`: the
+ * records below the floor, by the address that their name would lead to. Pure, for the test.
+ */
+export function lowLinks(file: string, html: string, moved: Record<string, string>, low: Map<string, Pick<Low, 'id' | 'label'>[]>): { file: string; message: string }[] {
+  const out = new Map<string, { file: string; message: string }>();
+  for (const m of html.matchAll(/<a\b[^>]*?\shref="([^"#?]+)[^"]*"[^>]*>([\s\S]*?)<\/a>/g)) {
+    const href = m[1]!;
+    if (Object.hasOwn(moved, href)) out.set(href, { file, message: `a link leads to ${href}, which has no page and redirects to ${moved[href]}` });
+    const here = low.get(href);
+    if (!here) continue;
+    const said = words(m[2]!);
+    for (const r of here) if (said === r.label || said.endsWith(` ${r.label}`)) out.set(r.id, { file, message: `the name of ${r.id}, which is below the floor, is a link to ${href}; print it with \`link\` or \`anchor\` (site/templates/parts.ts)` });
   }
-  return out;
+  return [...out.values()];
 }
 
-export const tiesCheck: Check = {
-  name: 'ties',
-  about: 'every person, object, monument, event, work and group outside the places of the museum says what ties it to Morocco',
-  run: () => tieProblems(allRecords()),
-};
+/** "monument 5, person 5": how many records stand below the floor in each class. */
+export function countLow(low: Pick<Low, 'cls'>[]): string {
+  const by = new Map<string, number>();
+  for (const r of low) by.set(r.cls, (by.get(r.cls) ?? 0) + 1);
+  return [...by].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([k, n]) => `${k} ${n}`).join(', ') || 'none';
+}
 
-const dist = (address: string): string | null => { const f = join(ROOT, 'dist', address, 'index.html'); return existsSync(f) ? readFileSync(f, 'utf8') : null; };
+function files(dir: string, ending: string): string[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith(ending)).sort().map((f) => join(dir, f));
+}
+
+/** The built site in a folder. The search and the open data are read only when a record stands below the floor. */
+export function builtSite(dist: string, some: boolean, moved: Record<string, string> = {}, nodes: Set<string> = new Set()): Built {
+  const rows = new Map<string, Set<string>>();
+  const search = new Set<string>();
+  const data = new Set<string>();
+  if (some) {
+    for (const f of files(join(dist, 'search'), '.json')) {
+      if (f.includes(`${join('search', 'text')}`)) continue;
+      const { r } = JSON.parse(readFileSync(f, 'utf8')) as { r?: unknown };
+      if (Array.isArray(r)) for (const e of r) if (Array.isArray(e)) search.add(`${String(e[0]).startsWith('/collection/named/') ? 'named' : String(e[0])}|${String(e[1])}`);
+    }
+    for (const f of files(join(dist, 'data'), '.jsonl.gz')) {
+      // The file of the texts names a record too, and is not the line of the record.
+      if (f.endsWith('texts.jsonl.gz')) continue;
+      for (const line of gunzipSync(readFileSync(f)).toString('utf8').split('\n')) if (line) data.add((JSON.parse(line) as { id: string }).id);
+    }
+  }
+  return {
+    page: (url) => existsSync(join(dist, url, 'index.html')),
+    anchored: (url, id) => { const f = join(dist, url, 'index.html'); return existsSync(f) && readFileSync(f, 'utf8').includes(` id="${id}"`); },
+    moved, nodes,
+    rows: (url) => {
+      let ids = rows.get(url);
+      if (!ids) {
+        ids = new Set();
+        for (const f of files(join(dist, url), 'index.html')) for (const m of readFileSync(f, 'utf8').matchAll(/ data-record="([^"]+)"/g)) ids.add(m[1]!);
+        rows.set(url, ids);
+      }
+      return ids;
+    },
+    search, data,
+  };
+}
 
 export const floorCheck: Check = {
   name: 'floor',
-  about: 'a record has a page when it has a line, a tie and something to read or see, and only then; below that it is a row on the page of its parent',
+  about: 'a page exists exactly for each record at or above the floor; a record below it is a row, a search entry and a line of the data (T6)',
   run(): Problem[] {
-    const file = join(ROOT, 'dist', '_meta', 'redirects.json');
-    if (!existsSync(file)) return [{ file: 'dist', message: 'the site is not built; run `npm run build`' }];
+    const dist = join(ROOT, 'dist');
+    if (!existsSync(join(dist, 'index.html'))) return [{ file: 'dist/', message: 'the site is not built; run `npm run build` first' }];
     const store = load();
-    const redirects = (JSON.parse(readFileSync(file, 'utf8')) as { map: Record<string, string> }).map;
-    return floorProblems(store.byId.values(), (cls) => store.schema.classes[cls]?.page === true, dist, redirects, new Set(projectData().nodes.map((n) => n.id)));
-  },
-};
-
-export const coverageCheck: Check = {
-  name: 'coverage',
-  about: 'derived/coverage.json is the measure of the records of today, and the method page prints it',
-  run(): Problem[] {
-    const file = 'derived/coverage.json';
-    const now = measureData();
-    const text = existsSync(COVERAGE_FILE) ? readFileSync(COVERAGE_FILE, 'utf8') : '';
-    if (text !== coverageText(now)) return [{ file, message: text ? 'the file is not the measure of the records of today; run "node tools/ingest/coverage.ts" and build again' : 'the file is missing; run "node tools/ingest/coverage.ts"' }];
-    const html = dist('about/method/');
-    if (html === null) return [{ file: 'dist/about/method/index.html', message: 'the site is not built; run `npm run build`' }];
-    return coverageRows(now).filter((row) => !html.includes(row)).map((row) => ({ file: 'dist/about/method/index.html', message: `the page does not print the row "${row.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}" of ${file}` }));
+    const high: string[] = [];
+    const low: Low[] = [];
+    const typed: Problem[] = [];
+    for (const r of store.byId.values()) {
+      if (r.flags?.includes('below-floor')) typed.push({ file: r.id, message: 'the flag "below-floor" stands in the data; the build decides it from the record and its account' });
+      if (!store.schema.classes[r.cls]?.page) continue;
+      const lack = lacks(store, r);
+      if (lack.length) low.push({ id: r.id, cls: r.cls, label: r.label, url: r.url, lack }); else high.push(r.id);
+    }
+    floorCheck.note = `below the floor: ${countLow(low)}`;
+    const moved = (JSON.parse(readFileSync(join(dist, '_meta', 'redirects.json'), 'utf8')) as { map: Record<string, string> }).map;
+    const names = new Map<string, Low[]>();
+    for (const r of low) {
+      // A parent with the same name is named by its own link.
+      if ([...store.byId.values()].some((x) => x.url === r.url && !x.below && x.label === r.label)) continue;
+      const list = names.get(r.url);
+      if (list) list.push(r); else names.set(r.url, [r]);
+    }
+    return [...typed, ...floorProblems(high, low, builtSite(dist, low.length > 0, moved, new Set(projectData().nodes.map((n) => n.id)))), ...files(dist, '.html').flatMap((f) => lowLinks(f.slice(ROOT.length + 1), readFileSync(f, 'utf8'), moved, names))];
   },
 };

@@ -2,7 +2,7 @@
 // this day, the stories and the halls. Design: docs/engineering/03-design-system.md, section 8.
 import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
 import { h, num, raw, type Raw } from '../lib/html.ts';
-import { holdingsLine } from '../lib/holdings.ts';
+import { claim, claims, classCounts, filled } from '../lib/claims.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
@@ -12,7 +12,8 @@ import { rosette } from './doors.ts';
 import { cards, foreign } from './parts.ts';
 import { page } from './shell.ts';
 
-export function ways(items: [string, string, string][]): Raw {
+export type Way = [string, string | Raw, string | Raw];
+export function ways(items: Way[]): Raw {
   return h`<ul class="ways">${items.map(([href, title, text]) => h`<li><a href="${href}">${title}</a><span class="d">${text}</span></li>`)}</ul>`;
 }
 
@@ -34,11 +35,9 @@ export function findPlace(id: string): Raw {
 }
 
 export function homePage(store: Store, out: Out): number {
-  const n = (cls: string) => store.byClass.get(cls)?.length ?? 0;
-  // "4 states and dynasties, 1 event": the word is the singular for one, and a class without a record is not named.
-  const counted = (...classes: string[]): string[] => classes.filter((cls) => n(cls) > 0).map((cls) => `${num(n(cls))} ${n(cls) === 1 ? store.schema.classes[cls]!.label : store.schema.classes[cls]!.plural}`);
-  const and = (...classes: string[]): string => counted(...classes).map((x) => `, ${x}`).join('');
-  const alone = (...classes: string[]): string => { const list = counted(...classes).join(', '); return list ? `${list}.` : ''; };
+  // ", 4 states and dynasties, 1 event" after the first figure of a hall, or alone.
+  const and = (...classes: string[]): Raw => raw(classCounts(store, ...classes).map((x) => `, ${x}`).join(''));
+  const alone = (...classes: string[]): Raw => { const list = classCounts(store, ...classes).join(', '); return raw(list ? `${list}.` : ''); };
   const country = String(store.site.country?.name ?? '');
   // The name of the country in Arabic and in Tifinagh, each with its Latin form beside it. The Latin form of the
   // Arabic is the one that the configuration holds from a source; the Latin form of the Tifinagh is computed.
@@ -58,25 +57,25 @@ ${mark?.ar || mark?.zgh ? h`<p class="home-scripts">${mark.ar ? h`<span class="h
 <p class="lede">${store.site.tagline}</p>
 ${findPlace('q2')}
 </header>
-${section('doors', t('home.doors'), h`<p>${t('home.doors.lede', num(store.doors.length))}</p>${rosette(store)}`, 'home-doors')}
+${section('doors', t('home.doors'), h`<p>${claims(store, 'home.doors.lede', 'n:doors')}</p>${rosette(store)}`, 'home-doors')}
 ${section('turns', t('home.turns'), h`<p>${t('home.turns.lede')}</p>${turnsStrip(store)}`, 'home-turns')}
 ${section('lands', t('home.lands'), h`<p>${t('home.lands.lede')}</p>${landsPanel(store)}`, 'home-lands')}
 ${section('today', t('cal.today.title', country), h`<div data-today><p>${t('home.today.lede')}</p><p class="more"><a href="/day/">${t('cal.days.title')}</a></p></div>`, 'home-today')}
 ${stories.length ? section('stories', t('home.stories'), h`${cards(store, stories, { pic: true })}<p class="more"><a href="/stories/">${t('home.stories.all')}</a></p>`) : ''}
 ${section('ways', t('home.ways'), ways([
     ['/land/', t('home.way.place'), t('home.way.place.d')],
-    ['/time/', t('home.way.time'), t('home.way.time.d', store.chapters.length)],
+    ['/time/', t('home.way.time'), claims(store, 'home.way.time.d', 'n:chapters')],
     ['/collection/', t('home.way.objects'), t('home.way.objects.d')],
     ...teach,
     ['/connections/', t('home.way.graph'), t('home.way.graph.d')],
     ['/surprise/', t('home.way.surprise'), t('home.way.surprise.d')],
     ['/about/data/', t('home.way.data'), t('home.way.data.d')]]), 'home-ways')}
 ${section('halls', t('home.halls'), ways([
-    ['/time/', t('nav.time'), t('home.hall.time', store.chapters.length, and('state', 'event'))],
-    ['/land/', t('nav.land'), t('home.hall.land', store.lands.length, and('place', 'route'))],
-    ['/doors/', t('nav.doors'), t('home.hall.doors', store.doors.length, and('monument'))],
+    ['/time/', t('nav.time'), filled('home.hall.time', claim(store, 'n:chapters'), and('state', 'event'))],
+    ['/land/', t('nav.land'), filled('home.hall.land', claim(store, 'n:lands'), and('place', 'route'))],
+    ['/doors/', t('nav.doors'), filled('home.hall.doors', claim(store, 'n:doors'), and('monument'))],
     ['/people/', t('nav.people'), alone('person', 'group')],
-    ['/collection/', t('nav.collection'), `${holdingsLine(store)}.`],
+    ['/collection/', t('nav.collection'), h`${claim(store, 'holdings')}.`],
     ['/library/', t('nav.library'), alone('work', 'source')],
     ['/stories/', t('nav.stories'), t('home.hall.stories')]]), 'home-halls')}</div>`;
   // In Room mode the right arrow starts the walk through the chapters, from the first one.

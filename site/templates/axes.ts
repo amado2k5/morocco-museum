@@ -12,12 +12,14 @@ import { accountSection, Notes } from '../lib/prose.ts';
 import { byName, byTime, type Land, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
-import { landTiles, tileMap, turns, turnTiles, type TurnMark } from '../lib/turns.ts';
+import { openQuestion, landTiles, silentWords, tileMap, turns, turnTiles, type TurnMark } from '../lib/turns.ts';
 import { cards, countHead, crumbs, link, openingFigure, hasThumb, rowsSection } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
 import { territoryNote } from './territory.ts';
+import { claims, counts, here as counted } from '../lib/claims.ts';
+import { sparse } from '../lib/coverage.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 /** A capital at the start of a line. "c." before a year stays small. */
@@ -49,7 +51,7 @@ function classSections(store: Store, out: Out, base: string, heading: string, li
     here.push([`h-${cls}`, cap(c.plural), items.length]);
     parts.push(h`<section class="group" aria-labelledby="h-${cls}">${countHead(2, cap(c.plural), items.length, `h-${cls}`)}${
       cards(store, cls === 'object' ? frontRow(items, SHOW, (r) => hasThumb(store, r)) : (cls === 'event' ? items : sorted).slice(0, SHOW), { pic: cls === 'object' || cls === 'monument' })}${
-      items.length > SHOW ? h`<p class="more"><a href="${base}${cls}/">See all ${num(items.length)} ${c.plural}</a></p>` : ''}</section>`);
+      items.length > SHOW ? h`<p class="more"><a href="${base}${cls}/">See all ${counted(items.length)} ${c.plural}</a></p>` : ''}</section>`);
     if (items.length > SHOW) {
       pages += listPages(store, out, {
         base: `${base}${cls}/`, title: `${cap(c.plural)}: ${heading}`, items: sorted, crumbs: ctx.crumbs,
@@ -93,8 +95,9 @@ export function turnsStrip(store: Store, opts: { land?: string } = {}): Raw {
   const item = (c: Store['chapters'][number]) => {
     const { opts: tiles, drawn } = turnTiles(store, c.id);
     const href = opts.land ? `/at/${slugOf(opts.land)}/${slugOf(c.id)}/` : `/${c.id}/`;
-    // A map that is not drawn is no picture of anything: the words under it say so, and a screen reader hears only them.
-    return h`<li><a href="${href}">${tileMap(store, drawn ? tiles : { ...tiles, decor: true })}<span class="tn">${c.n}</span> <span class="tt">${c.label}</span> <span class="ty">${cap(chapterYears(c))}</span>${
+    // A map that is not drawn is no picture of anything: the words under it say so, and a screen reader hears only them;
+    // a chapter with a land that the map does not mark says that too.
+    return h`<li><a href="${href}">${tileMap(store, drawn ? tiles : { ...tiles, decor: !tiles.silent?.size })}<span class="tn">${c.n}</span> <span class="tt">${c.label}</span> <span class="ty">${cap(chapterYears(c))}</span>${
       drawn ? '' : h` <span class="tu">${t('turns.undrawn')}</span>`}</a></li>`;
   };
   const drawnCount = store.chapters.filter((c) => turnTiles(store, c.id).drawn).length;
@@ -102,7 +105,7 @@ export function turnsStrip(store: Store, opts: { land?: string } = {}): Raw {
   const rest = store.chapters.filter((c) => !c.deep);
   return h`<div class="turns">${deep.length ? h`<section class="turns-deep" aria-labelledby="h-deep"><h3 id="h-deep">${t('turns.deep')}</h3><p class="tally-note">${t('turns.deep.note')}</p><ol>${deep.map(item)}</ol></section>` : ''}
 <section class="turns-line" aria-labelledby="h-line"><h3 id="h-line">${t('turns.line')}</h3><ol start="${rest[0]?.n ?? 1}">${rest.map(item)}</ol></section>
-${drawnCount < store.chapters.length ? h`<p class="turns-progress">${t('turns.progress', drawnCount, store.chapters.length)}</p>` : ''}
+${drawnCount < store.chapters.length ? h`<p class="turns-progress">${claims(store, 'turns.progress', 'n:turns-drawn', 'n:chapters')}</p>` : ''}
 <p class="turns-key">${raw(t('turns.key'))}</p></div>`;
 }
 
@@ -116,7 +119,10 @@ function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): 
   const map = tileMap(store, { ...opts, cls: `tm-big${opts.cls ? ' ' + opts.cls : ''}`, decor: !drawn });
   // Deep time has no powers: its map shows where traces are known.
   const title = turnTitle(c);
-  if (!turn || !drawn) return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${title}</h2><div class="turn-cols">${map}<p>${t('turn.none')}</p></div></section>`;
+  // The status of Western Sahara is an open question since 1956: the note says why the map is silent about it.
+  const open = openQuestion(c) ? territoryNote(store, notes) : '';
+  const quiet = open ? h`<p class="tally-note">${silentWords(store, c)}</p>` : '';
+  if (!turn || !drawn) return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${title}</h2><div class="turn-cols">${map}<p>${t('turn.none')}</p></div>${quiet}${open}</section>`;
   const name = (m: TurnMark): Raw | string => {
     const place = m.place ? store.byId.get(m.place) : undefined;
     const land = store.lands.find((l) => l.id === (m.land ?? place?.land));
@@ -129,7 +135,7 @@ function turnSection(store: Store, c: Store['chapters'][number], notes: Notes): 
     who.length ? h`<div><dt>${t('turn.who')}</dt><dd>${who.map((x, i) => h`${i ? ', ' : ''}${link(x)}`)}</dd></div>` : ''}${
     row('sites', turn.sites)}${row('rose', turn.rose)}${row('sat', turn.sat)}${row('reached', turn.reached)}${row('partly', turn.partly)}${
     turn.beyond?.length ? h`<div><dt>${t('turn.beyond')}</dt><dd>${turn.beyond.map((b, i) => h`${i ? ' ' : ''}${b.text}${notes.mark(b.s)}`)}</dd></div>` : ''}</dl></div>
-<p class="tally-note">${t('turn.note')}</p></section>`;
+<p class="tally-note">${t('turn.note')}</p>${quiet}${open}</section>`;
 }
 
 export function axisPages(store: Store, out: Out): number {
@@ -169,7 +175,7 @@ export function axisPages(store: Store, out: Out): number {
     const jump: [string, string, number?][] = [['h-turn', turnTitle(c)], ...(story ? [['h-account', t('chapter.story')] as [string, string]] : []), ['h-along', t('chapter.lands.short')], ...secs.here];
     const body = h`<article class="rec rec-period">${crumbs([['/time/', t('nav.time')]])}
 <header class="open${pic ? (pic.tall ? ' open-tall' : ' open-wide') : ''}"><div class="open-words"><p class="kicker">${t(c.deep ? 'chapter.of.deep' : 'chapter.of', c.n, chapters.length)}</p><h1>${c.label}</h1>
-<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p></div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
+<p class="when">${cap(chapterYears(c))}</p><p class="lede">${c.long}</p>${sparse(c.id) ? h`<p class="tally-note sparse">${t('chapter.sparse')}</p>` : ''}</div>${pic ? h`<div class="open-pic">${pic.html}</div>` : ''}
 ${jumpNav(jump)}</header>
 ${turn}
 <div class="rec-cols">${story ? h`<div class="rec-story">${careNotice(rec)}${story}</div>` : ''}
@@ -239,7 +245,7 @@ ${sourcesList(store, notes)}</article>`;
       const body = h`<article class="rec rec-crossing">${crumbs([[`/${l.id}/`, l.label], [`/${c.id}/`, c.label]])}
 <header class="rec-head"><p class="kicker">${t('crossing.kicker')}</p><h1>${title}</h1>
 <p class="when">${cap(chapterYears(c))}</p>
-<p class="lede">${list.length ? t(list.length === 1 ? 'crossing.one' : 'crossing.many', num(list.length)) : t('crossing.none')}</p>${
+<p class="lede">${list.length ? counts(list.length === 1 ? 'crossing.one' : 'crossing.many', list.length) : t('crossing.none')}</p>${
         list.length ? '' : h`<p>${raw(t('crossing.read', String(h`<a href="/${l.id}/${contentFile('land', slugOf(l.id)) ? '#h-account' : ''}">${l.label}</a>`), String(h`<a href="/${c.id}/${contentFile('period', slugOf(c.id)) ? '#h-account' : ''}">${c.label}</a>`)))}</p>`}</header>
 ${l.territory_note ? territoryNote(store, notes) : ''}
 ${secs.html}

@@ -354,8 +354,11 @@ museum's own voice: accounts, opening lines, labels and strings, outside quotati
   rightly; wrongly; legitimate; illegitimate; illegal; glorious; heroic; brutal; barbaric; infamous; notorious;
   today; nowadays; recently; currently; still (as a word of time before a verb).
 - **Triggers of the care notice** (the page must carry the flag): massacre, massacred; enslaved, slavery, slave;
-  torture; executed, execution, beheaded; famine; plague, epidemic; poison gas; forced conversion; pogrom; mass
-  grave; earthquake with a count of dead.
+  torture; executed, execution, beheaded, hanged, put to death, put to the sword; raped; poison gas, mustard gas;
+  forced conversion, converted by force; pogrom; mass grave; slaver, captives who were sold or ransomed; famine,
+  starvation, died of hunger; plague, epidemic, disease that killed, great mortality, cholera, typhus, smallpox,
+  pestilence; earthquake with a count of dead or that killed many. Every kind whose words stand in the text is on
+  the line, whatever else the line holds.
 
 A word of the first list that a page needs as a named idea stands in quotation marks with its holder: the
 "Reconquista" of Spanish history writing.

@@ -4,16 +4,16 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
-import { esc, h, markScripts, num, raw, type Raw } from '../lib/html.ts';
-import { holdingsLine } from '../lib/holdings.ts';
-import { belowInAll, coverage, coverageTables } from '../lib/coverage.ts';
+import { esc, h, markScripts, raw, type Raw } from '../lib/html.ts';
+import { citesOfSource, claim } from '../lib/claims.ts';
+import { coverageOf, NO_CHAPTER } from '../lib/coverage.ts';
 import type { Out } from '../lib/out.ts';
 import { anchorHeadings, Notes, prose } from '../lib/prose.ts';
 import { editionDay, EDITION_FILE } from '../lib/edition.ts';
 import { partsOf } from '../lib/texts.ts';
 import { dataFiles, licenceName, licenceOf, odblSources, sourceNames } from '../lib/licence.ts';
 import { byName, type Store } from '../lib/store.ts';
-import { TEXTS_FILE, TEXTS_LICENCE, writings } from '../lib/writings.ts';
+import { TEXTS_FILE, TEXTS_LICENCE } from '../lib/writings.ts';
 import { t } from '../lib/strings.ts';
 import { crumbs } from './parts.ts';
 import { CLASS_INDEX } from './record.ts';
@@ -40,28 +40,43 @@ function parse(text: string, file: string): Front {
   return { title: meta.title, desc: meta.desc, order: meta.order ? Number(meta.order) : undefined, body: m[2] };
 }
 
-/** Replaces the tokens of a page with values read from the data. An unknown token stops the build. */
-function fill(store: Store, text: string, file: string): string {
+/**
+ * Replaces the tokens of a page with values read from the data. A figure becomes a mark, `CLAIMHOLDER<n>X`, which the marked
+ * figure replaces after the Markdown is rendered (site/lib/claims.ts). An unknown token stops the build.
+ */
+function fill(store: Store, text: string, file: string, figures: string[]): string {
   return text.replace(/\{\{([a-z-]+)(?::([a-z0-9-]+))?\}\}/g, (_m, name: string, arg?: string) => {
-    // The records of the data files: the exhibits are texts and are counted with the texts.
-    if (name === 'n' && arg === 'records') return num(store.byId.size - (store.byClass.get('story')?.length ?? 0));
-    if (name === 'n' && arg === 'texts') return num(writings(store).length);
-    if (name === 'n' && arg === 'chapters') return String(store.chapters.length);
-    if (name === 'n' && arg === 'lands') return String(store.lands.length);
-    if (name === 'n' && arg === 'doors') return String(store.doors.length);
-    if (name === 'n' && arg === 'web-pages') return num((store.byClass.get('source') ?? []).filter((r) => r.kind === 'web-page').length);
-    if (name === 'n' && arg === 'im') return num([...store.byId.values()].filter((r) => r.own === 'im').length);
-    // "77,637 objects, 77,400 of them in 72 museums, libraries and collections".
-    if (name === 'holdings') return holdingsLine(store);
-    if (name === 'n' && arg && store.schema.classes[arg]) return num(store.byClass.get(arg)?.length ?? 0);
+    // `{{holdings}}`: "77,637 objects, 77,400 of them in 72 museums, libraries and collections".
+    if (name === 'n' || name === 'floor' || name === 'holdings') {
+      figures.push(String(claim(store, arg ? `${name}:${arg}` : name)));
+      return `CLAIMHOLDER${figures.length - 1}X`;
+    }
     if (name === 'repo') return String(store.site.repository);
-    if (name === 'coverage') return coverageTables();
-    if (name === 'below') { const c = coverage(); return c ? num(belowInAll(c)) : '0'; }
     if (name === 'sources-table') return sourcesTable(store);
     if (name === 'data-table') return dataTable(store);
-    if (name === 'changelog') return fill(store, changelog(), 'changelog.d');
+    if (name === 'coverage-table') return coverageTable(store);
+    if (name === 'changelog') return fill(store, changelog(), 'changelog.d', figures);
     throw new Error(`${file}: unknown token {{${name}${arg ? ':' + arg : ''}}}`);
   });
+}
+
+/** What the museum has, by class and by chapter: the figures of derived/coverage.json (targets T3 to T5). */
+function coverageTable(store: Store): string {
+  const c = coverageOf(store);
+  const cell = (key: string) => `<td class="num">${String(claim(store, key))}</td>`;
+  // The table is wider than a phone: the keyboard can reach the box and scroll it.
+  const table = (caption: string, first: string, heads: string[], rows: string) =>
+    `\n\n<div class="table-wrap" role="region" tabindex="0" aria-label="${esc(caption)}"><table><caption>${esc(caption)}</caption><thead><tr>${[first, ...heads].map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>\n\n`;
+  const classes = Object.keys(c.classes).filter((cls) => c.classes[cls]!.records > 0);
+  const plural = (cls: string) => store.schema.classes[cls]!.plural.replace(/^./, (x) => x.toUpperCase());
+  const row = (name: string, key: string, fields: string[]) => `<tr><th scope="row">${name}</th>${fields.map((f) => cell(`coverage:${key}:${f}`)).join('')}</tr>`;
+  const fields = ['records', 'pages', 'below', 'accounts', 'im', 'pictures'];
+  const heads = (list: string[]) => list.map((f) => t(`coverage.${f}`));
+  const ofChapter = ['records', 'pages', 'below', 'accounts', 'floor', 'im', 'pictures'];
+  // The records of no chapter have no floor to reach.
+  const none = `<tr><th scope="row">${esc(t('coverage.none'))}</th>${ofChapter.map((f) => (f === 'floor' ? '<td></td>' : cell(`coverage:${NO_CHAPTER}:${f}`))).join('')}</tr>`;
+  return table(t('coverage.classes'), t('coverage.class'), heads(fields), classes.map((cls) => row(esc(plural(cls)), cls, fields)).join(''))
+    + table(t('coverage.chapters'), t('coverage.chapter'), heads(ofChapter), store.chapters.map((x) => row(`<a href="/${x.id}/">${markScripts(esc(x.label))}</a>`, x.id, ofChapter)).join('') + none);
 }
 
 /** A page or an article that a text cites. It is no collection, so it stands in the library and not in the table. */
@@ -69,16 +84,13 @@ const SINGLE = new Set(['web-page', 'article']);
 
 /** The collections and datasets that records come from, the most used first, with the licence of each and the number of records. */
 function sourcesTable(store: Store): string {
-  const uses = new Map<string, number>();
-  // One record counts once for a source, also when it cites the source in several places.
-  for (const r of store.byId.values()) for (const id of new Set(r.src.map((s) => s.id))) uses.set(id, (uses.get(id) ?? 0) + 1);
-  const used = (s: { id: string }): number => uses.get(s.id) ?? 0;
+  const used = (s: { id: string }): number => citesOfSource(store, s.id);
   const rows = (store.byClass.get('source') ?? []).filter((s) => s.prov.by === 'ingest/base' && !SINGLE.has(s.kind ?? '')).sort((a, b) => used(b) - used(a) || byName(a, b)).map((s) => {
     const lic = licenceOf(store, s);
     // Some sources, and some licences, give the words of the credit; they stand here as they are given.
     const credit = (s.x as { credit?: string } | undefined)?.credit ?? (s.lic ? store.schema.licences[s.lic]?.credit : undefined);
     const pub = s.facts?.find((f) => f.k === 'publisher')?.v ?? '';
-    return `<tr><th scope="row"><a href="${s.url}">${markScripts(esc(s.label))}</a></th><td>${markScripts(esc(String(pub)))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}${credit ? `. Credit: ${markScripts(esc(credit))}` : ''}</td><td class="num">${num(used(s))}</td></tr>`;
+    return `<tr><th scope="row"><a href="${s.url}">${markScripts(esc(s.label))}</a></th><td>${markScripts(esc(String(pub)))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}${credit ? `. Credit: ${markScripts(esc(credit))}` : ''}</td><td class="num">${String(claim(store, `cites:${s.id}`))}</td></tr>`;
   });
   return `\n\n<div class="table-wrap"><table><caption>Collections and datasets that the records come from</caption><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">Records that cite it</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
 }
@@ -87,10 +99,10 @@ function dataTable(store: Store): string {
   const rows = dataFiles(store).map((f) => {
     const c = store.schema.classes[f.cls];
     const what = `${esc(c?.plural ?? f.cls)}${f.terms === 'odbl' ? ` from ${markScripts(esc(sourceNames(odblSources(store, [f]))))}` : ''}`;
-    const credit = f.credit.map((x) => `<a href="${x.source.url}">${markScripts(esc(x.source.label))}</a> (${esc(licenceName(store, x.source))}, ${num(x.records)})`).join('; ');
-    return `<tr><th scope="row"><a href="/data/${f.name}">${f.name}</a></th><td>${what}</td><td class="num">${num(f.ids.size)}</td><td>${esc(f.licence)}</td><td>${credit}</td></tr>`;
+    const credit = f.credit.map((x) => `<a href="${x.source.url}">${markScripts(esc(x.source.label))}</a> (${esc(licenceName(store, x.source))}, ${String(claim(store, `data:${f.name}:${x.source.id}`))})`).join('; ');
+    return `<tr><th scope="row"><a href="/data/${f.name}">${f.name}</a></th><td>${what}</td><td class="num">${String(claim(store, `data:${f.name}`))}</td><td>${esc(f.licence)}</td><td>${credit}</td></tr>`;
   });
-  rows.push(`<tr><th scope="row"><a href="/data/${TEXTS_FILE}">${TEXTS_FILE}</a></th><td>Texts written for the museum: accounts, chapters and exhibits</td><td class="num">${num(writings(store).length)}</td><td>${TEXTS_LICENCE}</td><td>${esc(String(store.site.host))}; each line names the sources that the text cites</td></tr>`);
+  rows.push(`<tr><th scope="row"><a href="/data/${TEXTS_FILE}">${TEXTS_FILE}</a></th><td>Texts written for the museum: accounts, chapters and exhibits</td><td class="num">${String(claim(store, 'n:texts'))}</td><td>${TEXTS_LICENCE}</td><td>${esc(String(store.site.host))}; each line names the sources that the text cites</td></tr>`);
   return `\n\n<div class="table-wrap"><table><caption>The records, one file for each class, with the terms of each file</caption><thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Records</th><th scope="col">Terms</th><th scope="col">Credit these sources (their licence, the records that name them)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
 }
 
@@ -116,8 +128,9 @@ export function aboutPages(store: Store, out: Out): number {
     const holders: string[] = [];
     // A note to the builder about a sentence that must be checked before launch is no part of the page. The check
     // `claims` finds every such note, and the deploy refuses a museum that still has one.
-    const filled = fill(store, front.body.replace(LAUNCH_NOTE, ''), f).replace(/\n\n<div class="table-wrap"[^>]*>[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
-    let html = anchorHeadings(prose(filled, notes).s);
+    const figures: string[] = [];
+    const filled = fill(store, front.body.replace(LAUNCH_NOTE, ''), f, figures).replace(/\n\n<div class="table-wrap"[^>]*>[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
+    let html = anchorHeadings(prose(filled, notes).s).replace(/CLAIMHOLDER(\d+)X/g, (_m, i: string) => figures[Number(i)]!);
     for (const id of FIXED_ANCHORS) html = html.replace(`id="a-${id}"`, `id="${id}"`);
     store.texts.push({ url, title: front.title, kind: t('foot.about'), parts: partsOf(html.replace(/<p>TABLEHOLDER\d+<\/p>/g, '')) });
     html = html.replace(/<p>TABLEHOLDER(\d+)<\/p>/g, (_m, i: string) => holders[Number(i)]);
