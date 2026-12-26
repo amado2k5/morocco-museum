@@ -37,6 +37,13 @@ test('a site with a date is a mark on the scale, the older the lower; a site wit
   assert.match(pageOf(s), /Sites with a date[\s\S]*c\. 300,000 years ago[\s\S]*Sites without a date in the records yet[\s\S]*monument\/none/);
 });
 
+test('Jebel Irhoud stands on the scale with the date of the page that its record cites', () => {
+  const r = store.byId.get('monument/jebel-irhoud')!;
+  assert.equal(r.src[r.start!.s!]!.id, 'source/richter-2017-age-hominin-fossils-jebel');
+  assert.match(String(deepDrawing(store)), /<circle [^>]*\/><a href="\/monument\/jebel-irhoud\/">/);
+  assert.match(pageOf(store), /Sites with a date[\s\S]*jebel-irhoud[\s\S]*c\. 315,000 years ago/);
+});
+
 test('a date in thousands of years is never printed as an exact year', () => {
   assert.equal(date({ y: -300000, p: 'ka' }), 'about 300,000 years ago');
   assert.equal(span({ y: -12000, p: 'ka' }), 'from c. 12,000 BCE');
