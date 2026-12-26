@@ -19,7 +19,9 @@ const MODEL: [RegExp, string][] = [
   [/governorate/i, 'a governorate'],
   [/\bnomarch|\bnomes?\b/i, 'a nome'],
   [/\bpapyrus theme|black land\b/i, 'a theme of the other museum'],
-  [/\b(?:rec-reach|in_reach|reaches\.json|\.river\b|\.ribbon\b)/, 'the river and the ribbon'],
+  // A class of the other museum's pages, wherever it stands: after a word ("page.river") and at the start of a
+  // selector (".site-head a, .ribbon li a"). A check that selects such a class finds nothing here and passes for no reason.
+  [/\b(?:rec-reach|in_reach|reaches\.json)|\.(?:river|ribbon)\b/, 'the river and the ribbon'],
   [/dynasty 0\b|dynasty 00/i, 'a dynasty number'],
 ];
 /**

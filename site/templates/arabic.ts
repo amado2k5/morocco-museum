@@ -6,7 +6,7 @@ import { h, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import type { R, Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
-import { listPages, type ListOpts } from './lists.ts';
+import { emptyList, listPages, type ListOpts } from './lists.ts';
 import { arabicName, crumbs, foreign, PER_PAGE } from './parts.ts';
 import { page } from './shell.ts';
 
@@ -92,18 +92,19 @@ export function arabicIndex(store: Store, out: Out, o: ListOpts): number {
   // The address of a letter is its number in the alphabet: an address in Latin letters is safe everywhere.
   const no = (l: string) => AR_LETTERS.indexOf(l) + 1;
   const count = (n: number) => h`<span class="count"> ${num(n)}</span>`;
-  const letterNav = h`<nav class="az az-ar" aria-label="${t('ar.letters')}"><ul dir="rtl">${present.map((l) =>
-    h`<li><a href="${o.base}${no(l)}/">${foreign(l, 'ar')}${count((letters.get(l)?.length ?? 0) + words.filter((w) => w.letter === l).reduce((n, w) => n + w.items.length, 0))}</a></li>`)}</ul></nav>`;
+  // No place with an Arabic name: no letter, so no landmark of letters. The page says that the list is empty.
+  const letterNav: Raw | '' = present.length ? h`<nav class="az az-ar" aria-label="${t('ar.letters')}"><ul dir="rtl">${present.map((l) =>
+    h`<li><a href="${o.base}${no(l)}/">${foreign(l, 'ar')}${count((letters.get(l)?.length ?? 0) + words.filter((w) => w.letter === l).reduce((n, w) => n + w.items.length, 0))}</a></li>`)}</ul></nav>` : '';
   const split = (w: WordGroup) => w.items.length > SPLIT_FROM;
   const wordNav = (list: WordGroup[], id: string, title: string): Raw | '' => (list.length
     ? h`<section aria-labelledby="${id}"><h2 id="${id}">${title}</h2><nav class="az az-ar" aria-labelledby="${id}"><ul dir="rtl">${list.map((w) =>
       h`<li><a href="${o.base}${w.slug}/">${foreign(w.word, 'ar')}${count(w.items.length)}</a></li>`)}</ul></nav></section>` : '');
   const shell = (url: string, title: string, n: number, intro: string, trail: [string, string][], body: Raw) =>
     out.page(url, page(store, { url, title, hall: o.hall, desc: intro, layout: 'p-list' }, h`<div class="list-page">${crumbs(trail)}
-<header class="list-head"><h1>${title}</h1><p class="list-count">${num(n)}</p><p class="lede">${intro}</p></header>
+<header class="list-head"><h1>${title}</h1>${n ? h`<p class="list-count">${num(n)}</p>` : ''}<p class="lede">${intro}</p></header>
 ${body}</div>`));
 
-  shell(o.base, o.title, total, String(o.intro ?? ''), o.crumbs, h`${letterNav}${wordNav(words, 'h-words', t('ar.words'))}`);
+  shell(o.base, o.title, total, String(o.intro ?? ''), o.crumbs, h`${letterNav || emptyList()}${wordNav(words, 'h-words', t('ar.words'))}`);
   let pages = 1;
   const trail: [string, string][] = [...o.crumbs, [o.base, o.title]];
 
@@ -121,7 +122,7 @@ ${body}</div>`));
     const title = `${o.title}: ${w.word}`;
     const up: [string, string][] = [...trail, [`${o.base}${no(w.letter)}/`, w.letter]];
     if (!split(w)) {
-      pages += listPages(store, out, { ...o, base, title, intro: t('ar.word.intro', w.word), top: letterNav, items: w.items.map((x) => x.r), ar: true, crumbs: up });
+      pages += listPages(store, out, { ...o, base, title, intro: t('ar.word.intro', w.word), top: letterNav || undefined, items: w.items.map((x) => x.r), ar: true, crumbs: up });
       continue;
     }
     const parts: [string, string, Named[]][] = AR_LETTERS.filter((l) => w.letters.has(l)).map((l) => [l, String(no(l)), w.letters.get(l)!]);

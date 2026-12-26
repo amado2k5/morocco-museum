@@ -14,6 +14,18 @@ test('code and lists may not carry a word of the other museum\'s model, nor its 
   assert.deepEqual(names('site/lib/x.ts', 'const label = "Dynasty 00";'), ['names a dynasty number']);
 });
 
+test('a selector with a class of the other museum is residue wherever it stands in the line', () => {
+  // The line of the browser check that the review found: the classes stood after a comma and a space, and the rule missed them.
+  assert.deepEqual(names('tools/check/in-page.js', "    for (const el of document.querySelectorAll('.site-head a, .ribbon li a, .river li a, .pager a')) {"), ['names the river and the ribbon']);
+  assert.deepEqual(names('site/styles/room.css', '.ribbon, .river { position: static; }'), ['names the river and the ribbon']);
+  assert.deepEqual(names('site/styles/room.css', 'html[data-room] .river { position: static; }'), ['names the river and the ribbon']);
+  assert.deepEqual(names('site/scripts/x.js', 'const line = page.ribbon;'), ['names the river and the ribbon']);
+  // A word that only begins in the same way is another word, and a river of this country is no class.
+  assert.deepEqual(names('site/styles/x.css', '.riverbank { color: red; }'), []);
+  assert.deepEqual(names('site/lib/x.ts', '// The river Sebou ends here. A ribbon of land follows the coast.'), []);
+  assert.deepEqual(names('tools/check/in-page.js', "const CONTROLS = '.site-head a, .ww a, .pager a';"), []);
+});
+
 test('the address of a graph instance is in no file; a test uses the stand-in', () => {
   assert.deepEqual(names('tests/x.test.js', "queryUrl('neo4j+s://0a1b2c3d.databases.neo4j.io', '0a1b2c3d')"), []);
   assert.equal(names('tests/x.test.js', "queryUrl('neo4j+s://12ab34cd.databases.neo4j.io', '12ab34cd')").length, 1);

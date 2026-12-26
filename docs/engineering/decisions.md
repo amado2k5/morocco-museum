@@ -73,7 +73,12 @@ Reason: clear on phones, one family for Latin, wide coverage for transliteration
 not used, so the sisters do not look alike. The fonts tool tests every character the museum uses; a face that fails
 is replaced and this entry is updated.
 
-**D13 · Two themes: Limewash (light) and Night (dark), written once with `light-dark()`.**
+**D13 · Two themes: Limewash (light) and Night (dark), each a plain set of colours.**
+The colours of Limewash stand in the first rule of `site/styles/tokens.css`. The colours of Night stand twice: for
+the visitor whose device asks for a dark page, and for the visitor who chose Night with the switch. No value is
+written with `light-dark()`: a browser that does not know the function (Safari before 17.5, many television
+browsers) loses the value, and the theme switch then changed its label and nothing else. The check `contrast`
+refuses the function in every style sheet, and refuses two sets of Night that differ. Reverse: one file.
 
 **D14 · Stylesheets and scripts keep stable names; the Worker judges the age of its edge copies itself.**
 Reason: a fingerprint in a file name is a line baked into every page, so a change of one style would upload every

@@ -1,16 +1,21 @@
 // The search page. It looks a name up in the names index: small files that the build wrote, one for each
 // beginning of a key. Nothing is sent to a server but the requests for those files.
 // Design: docs/engineering/11-search.md. The page works without this script: it then shows the A–Z lists.
-import { answer, idKeys, idUrl } from './search-keys.js';
+import { answer, classOf, idKeys, idUrl, scopeOf, scriptOf, statusOf, within } from './search-keys.js';
 import { passageUrl, snippet, textLookup } from './search-text.js';
 
 const box = document.getElementById('results');
 const input = document.getElementById('q2');
+// One short line says what the answer is. A screen reader reads this line when it changes, and not the list of the
+// results: the list is built again at every letter, and it would be read from its start each time.
+const status = document.getElementById('find-status');
 if (box && input) start();
 
 function start() {
   const S = JSON.parse(box.dataset.strings);
   const CLASSES = JSON.parse(box.dataset.classes);
+  // The form "Find your town" of the home page asks for places only (`in=place` in the address).
+  const scope = scopeOf(new URL(location.href).searchParams);
   const PAGE = 50;
   const TEXTS = 6;
   const files = new Map();
@@ -40,9 +45,9 @@ function start() {
     if (!index) return { q, hits: [], loose: [], more: false, failed: true };
     const [names, byId] = await Promise.all([getJson('/search/guides.json').then((file) => answer(q, index, getJson, file)), findIds(q)]);
     // A number that is an identifier leads to one record, or to very few: they stand before the names.
-    if (!byId.length) return { q, ...names };
+    if (!byId.length) return within({ q, ...names }, scope);
     const have = new Set(byId.map((h) => h.url));
-    return { q, ...names, short: false, hits: [...byId, ...names.hits.filter((h) => !have.has(h.url))], loose: names.loose ?? [] };
+    return within({ q, ...names, short: false, hits: [...byId, ...names.hits.filter((h) => !have.has(h.url))], loose: names.loose ?? [] }, scope);
   }
 
   /** The records that carry an identifier of another list: a Wikidata, Pleiades, GeoNames or VIAF number. */
@@ -72,15 +77,13 @@ function start() {
     }));
   }
 
-  // The early pictures are the one kind of result whose address does not begin with its class.
-  const classOf = (url) => (url.startsWith('/collection/pictures/') ? 'pictures' : url.split('/')[1]);
-
   function item(hit) {
     const li = el('li', { class: 'card' }, el('a', { href: hit.url }, hit.label));
     // The first words of a very long title stand in the index as a name: the label says them already.
     if (hit.name !== hit.label && !hit.label.startsWith(hit.name)) {
-      const arabic = /[\u0600-\u06ff]/.test(hit.name);
-      li.append(' ', el('span', { class: 'aka', lang: arabic ? 'ar' : 'und', dir: arabic ? 'rtl' : undefined }, hit.name));
+      // The letters of the name say its language mark: Arabic, Hebrew or Tifinagh, each with its direction.
+      const { lang, dir } = scriptOf(hit.name);
+      li.append(' ', el(dir ? 'bdi' : 'span', { class: 'aka', lang, dir }, hit.name));
     }
     li.append(el('span', { class: 'meta' }, hit.hint));
     return li;
@@ -126,10 +129,19 @@ function start() {
     box.append(el('section', { class: 'guide', 'aria-labelledby': 'h-guide' }, el('h2', { id: 'h-guide' }, title), ul));
   }
 
+  /** The line for the screen reader. It is written only when its words change, so the same answer is not read twice. */
+  function tell() {
+    const words = statusOf(last, S, scope);
+    if (status && status.textContent !== words) status.textContent = words;
+  }
+
   function paint() {
     const { q, hits, loose, more } = last;
     box.replaceChildren();
+    tell();
     if (!q.trim()) return;
+    // The page says in words that it shows one kind only, with the way to the whole museum beside it.
+    if (scope) box.append(el('p', { class: 'find-note find-scope' }, `${S.scope} `, el('a', { href: `/search/?q=${encodeURIComponent(q.trim())}` }, say(S.scopeAll, q.trim()))));
     paintGuide();
     if (last.failed) { box.append(el('p', { class: 'find-note' }, S.failed)); return; }
     if (last.short) { box.append(el('p', { class: 'find-note' }, S.short)); return; }
@@ -138,7 +150,7 @@ function start() {
     if (!hits.length && !loose.length) {
       if (last.texts?.hits.length) box.append(el('p', { class: 'find-note' }, say(S.textsOnly, q)));
       // The texts are looked up after the names: until they are here, nothing is said about the query.
-      else if (last.done && !last.guide) box.append(el('h2', {}, say(S.none, q)), el('p', { class: 'find-note' }, S.noneHelp));
+      else if (last.done && !last.guide) box.append(el('h2', {}, say(scope ? S.scopeNone : S.none, q)), el('p', { class: 'find-note' }, S.noneHelp));
       paintTexts();
       return;
     }
@@ -196,7 +208,8 @@ function start() {
 
   async function search(q, push) {
     const mine = ++run;
-    const [found, year] = await Promise.all([q.trim() ? find(q) : { q, hits: [], loose: [], more: false }, yearLink(q)]);
+    // A search for places only shows no page of a year and no passage of a text: neither is a place.
+    const [found, year] = await Promise.all([q.trim() ? find(q) : { q, hits: [], loose: [], more: false }, scope ? {} : yearLink(q)]);
     // A slower answer to an older query is dropped.
     if (mine !== run) return;
     last = { ...found, ...year, texts: null, done: false };
@@ -208,7 +221,7 @@ function start() {
     if (push) history.replaceState(null, '', url);
     document.title = q.trim() ? `${q} · ${S.title}` : S.title;
     // The names are on the page; the texts come after them, and only for the query that is still in the box.
-    const texts = q.trim() && !found.short && !found.failed ? await findTexts(q).catch(() => null) : null;
+    const texts = !scope && q.trim() && !found.short && !found.failed ? await findTexts(q).catch(() => null) : null;
     if (mine !== run) return;
     last = { ...last, texts, done: true };
     // Nothing found: the lists from A to Z come up to the visitor again. The page keeps its length, so that its foot
@@ -219,7 +232,7 @@ function start() {
     document.documentElement.toggleAttribute('data-empty', empty);
     document.documentElement.setAttribute('data-answered', '');
     // The list of names stays as it is, so that a visitor who has moved into it keeps the place.
-    if (last.hits.length || last.loose.length) paintTexts(); else paint();
+    if (last.hits.length || last.loose.length) { paintTexts(); tell(); } else paint();
   }
 
   let timer;
