@@ -32,9 +32,32 @@ def safe_url(url):
     return urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%~")
 
 
+_closed = None
+
+
+def closed_host(url):
+    """The row of schema/closed-sites.json for the host of a URL, or None. These hosts say no in their robots.txt, to
+    all robots or to an agent of Claude by name; the museum takes nothing from them (decision D63). A host stands for
+    its subdomains. The list is in the repository of the museum; a copy of the scripts without it closes no host."""
+    global _closed
+    if _closed is None:
+        path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "schema", "closed-sites.json")
+        _closed = json.load(open(path, encoding="utf8"))["sites"] if os.path.exists(path) else []
+    import urllib.parse
+    host = (urllib.parse.urlsplit(url).hostname or "").lower()
+    for row in _closed:
+        if host == row[0] or host.endswith("." + row[0]):
+            return row
+    return None
+
+
 def fetch(url, limiter, timeout=60, tries=6, accept=None, data=None, content_type=None, ua=None):
-    """GET with exponential backoff and jitter on 429, 5xx and network errors. Returns (bytes, final_url, headers)."""
+    """GET with exponential backoff and jitter on 429, 5xx and network errors. Returns (bytes, final_url, headers).
+    Refuses a host whose robots.txt says no, before any request."""
     url = safe_url(url)
+    row = closed_host(url)
+    if row:
+        raise PermissionError(f"{row[0]} says no in its robots.txt ({row[1]}; read {row[2]}). The museum takes nothing from this host.")
     delay = 2.0
     for attempt in range(tries):
         limiter.wait()
