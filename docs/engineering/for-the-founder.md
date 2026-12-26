@@ -4,6 +4,17 @@ Kept by the builder; asked once, with the runbook, at the checkpoint of phase A 
 here blocks phase B from starting, except where a line says so. Each line says what is asked, why, and what happens
 until it is answered.
 
+## 0. One rule to decide, for all four sessions
+
+**Does a robots.txt that closes a path also close a published API on that path?** The robots.txt of overpass-api.de says
+`Disallow: /api/` for all robots, and its operator publishes a usage policy that invites small queries by programs. The
+robots.txt of wikidata.org and commons.wikimedia.org closes `/w/`, where the Action API lives that every museum has used.
+This museum sent one Overpass query on 26 December 2026 and reads a published API with a policy for programs as an
+invitation (decision D64); the ground work reads the letter as a no and withdrew its own Overpass answer. Until you
+decide: no further request to such a path from this session; the one answer stays, and 1,631 place records carry a
+position or a seat from it. If you say that the letter binds, that witness is taken out again (D64, point 5), and the
+same rule then applies to what came through the Wikimedia APIs, in every museum. **This gates the launch.**
+
 ## A. Files that only a person with a browser can save
 
 The hosts refuse robots, so neither this session nor the ground work fetches them. The ground work holds the same
