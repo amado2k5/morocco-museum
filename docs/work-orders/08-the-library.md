@@ -43,7 +43,7 @@ articles of PLOS ONE, two pages of the mission MINURSO) is work order 09. Rules 
   `{"id": …, "hits": [{"s": <source>, "v": <volume>, "p": <page>, "n": <pages that name it>}]}`.
 - `schema/library-books.json`: rows of `volumes`, `ids`, `years`, `leave_out`, `written`, `common_words`, `not_searched`,
   each with `says`.
-- `schema/library-books.json`, a new list `seen`: one row for each scan whose title page was looked at, `[<record>, <volume>, <day>,
+- `schema/library-books.json`, the list `seen`, which is there and empty on 26 December: one row for each scan whose title page was looked at, `[<record>, <volume>, <day>,
   "<what the page says: author, title, year, publisher>"]`. What the look finds wrong is a row of the other lists.
 - `schema/documents.json`: a row for each paper of the documents shelf, and their records in `data/source/documents-NN.jsonl`.
 - `schema/gaps.json`: one row for each of the two articles of rule 13.

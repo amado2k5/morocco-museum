@@ -123,7 +123,7 @@ in the same command as the tool:
 
 ## 7. Checks
 
-- `licences`, `reviewed`, `images`, `weight`, `schema`, `ids`, `sources`, `closed-sites`, `gaps`.
+- `licences`, `reviewed`, `images`, `weight`, `schema`, `ids`, `sources`, `closed`, `gaps`.
 - New tests: a file in two sets makes one record; a file with P18 gets its record; a set of a decade ties nothing; `cc-by` without
   an author is out; "No restrictions" is out; a name of a category that is only a part of another name does not match; a PDF is
   counted, not taken; a file of a set that is not in the list `looked` stops the tool.

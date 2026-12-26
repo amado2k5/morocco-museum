@@ -29,7 +29,7 @@ sources. No text of this order says anything that a merged account does not say.
 | `site/config/site.json`, `long_view` | `min_chapters` 12, `max_share` 0.25 | – |
 | The floors of `tools/check/launch.ts` | 20 stories; one long view | – |
 | `data/route/` | none on 26 December; order 14 makes them: one Roman route, medieval roads, crossings | by route |
-| `data/_atlas/rivers.json` (on `phase-a-atlas`) | 4 rivers: Moulouya, Sebou, Oum Er-Rbia, Sous | public domain |
+| `data/_atlas/rivers.json` | 4 rivers: Moulouya, Sebou, Oum Er-Rbia, Sous | public domain |
 | Classes of records with a list of their own | 17 in `schema/classes.json`; a class without records has no list | – |
 | Halls | 7: time, land, doors, people, collection, library, stories | – |
 
@@ -167,8 +167,8 @@ the same command as the tool:
 
 ## 7. Checks
 
-- `cites`, `voice`, `care`, `perspectives`, `media-review`, `media`, `safety`, `links`, `ledes`, `quran`, `honorifics`;
-  `coverage`, `claims` and `scripts` when they exist; `tests/story.test.ts`.
+- `cites`, `voice`, `care`, `perspectives`, `reviewed`, `licences`, `safety`, `links`, `ledes`, `quran`, `honorifics`,
+  `coverage`, `claims`, `scripts`; `tests/story.test.ts`.
 - No new test: this order changes no code.
 - Numbers to reach: 20 stories and 1 long view on the launch check; 0 markers of a story that stand in no account; 0 parts without a
   picture or a map; an introduction for each page of rule 16; 0 digits typed for a count of the museum.

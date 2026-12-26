@@ -25,7 +25,8 @@ Read this list after every compaction. A line is ticked only when a tool result 
 ### 1. The sets in work, landed
 
 - [x] Set 3 merged (pull request 7, `a575225` on `main`): the library repairs joined, decisions D65 and D66.
-- [ ] Set 4 merged: the census spine; the units of OpenStreetMap through the Overpass API (D64); a fresh review.
+- [x] Set 4 merged (pull request 10, `e13d565` on `main`): the census spine; the units of OpenStreetMap through the Overpass API
+      (D64); a fresh review.
 
 ### 2. Architecture, settled and written
 
@@ -68,6 +69,12 @@ Read this list after every compaction. A line is ticked only when a tool result 
 
 ## State of the work (kept current; newest first)
 
+- **26 Dec, evening.** `main` is at `1ae1a81`. Merged since the entry below, each through its pull request: the documents shelf (9),
+  the comparison with the sister museum (11), Set 4 (10), the records of islam.museum (12), the perspectives card (13), the
+  objects and the media tools (14), the preview deploy (16), the atlas (15), the classes (19), the hard block for the old copies (20),
+  the import by manifest (18), the example accounts (21), the checks (17), and two accounts with a care row for a chapter (23). In
+  work: `phase-a-pages`, `phase-a-tools`, `engine-repairs`, `engine-repairs-2` and `importer-follow-up`, and this branch, `phase-a`, with
+  the documents. What each still brings stands in the lists `docs/work-orders/_phase-a-builds*.md`.
 - **26 Dec, afternoon.** `main` is at `66a37c9`: Set 3 (pull request 7) and the harvest guard (pull request 8,
   decision D69). Branches in work, each in its own worktree beside the working clone:
   - `set-04-places` (`int-set-04`): the repairs of the fresh review are pushed; nine open points were decided
@@ -80,8 +87,8 @@ Read this list after every compaction. A line is ticked only when a tool result 
     Nations and the Court that a helper could fetch.
   - `phase-a` (`int-phase-a`): the documents of phase A (this file, `docs/editorial/`, `18-page-types.md`,
     `19-source-shapes.md`, `docs/work-orders/`).
-- **Order of the merges into `main`:** Set 4; then cards, atlas and documents, each after `main` is merged into
-  it; then `phase-a`. Then the class examples (helpers, from `19-source-shapes.md`): Wikidata classes with the
+- **Order of the merges into `main`** (as planned that afternoon; the entry above says what is merged): Set 4; then cards, atlas and
+  documents, each after `main` is merged into it; then `phase-a`. Then the class examples (helpers, from `19-source-shapes.md`): Wikidata classes with the
   tie and the floor; objects with pictures and the media tools; the records of islam.museum; the page types of
   `18-page-types.md`. Then the example pages of the frames, the work orders, the handoff.
 - **The official documents on Western Sahara.** The hosts of the United Nations that hold the resolutions, and
@@ -127,10 +134,8 @@ The ground-work session harvests and reads (OCR); this session ingests, writes a
   picture host (searched in `data/` and `content/` of `main`, Set 4 and the cards branch: no file). The names
   stand only in the list of closed hosts, its tests, the decision, the lesson and the journal, and in the
   repository's old copy of the ground work's manifest and catalogue.
-- Open: the import by manifest (D75: one reader of live lines, the lists in `data/_imports/`, `import:plan`,
-  `import:new`, the check `imports`, the list of gone addresses). Brief: the scratch file `briefs/ledger.md`;
-  it starts when Set 4, the objects and the islam.museum branches are in `main`, because it touches every
-  ingest tool.
+- Done: the import by manifest (D75, pull request 18: one reader of live lines, the lists in `data/_imports/`, `import:plan`,
+  `import:new`, the check `imports`, the list of gone addresses). Work order 00 uses it.
 - Open: the repository's folders `manifests/`, `catalogue/`, `sources-raw/` and `scripts/` are copies of the
   ground work's from the first day (the manifest in git has fewer lines than the one on the drive). The import
   reads the drive, never these copies. Whether the copies stay in the repository is a question for the founder.

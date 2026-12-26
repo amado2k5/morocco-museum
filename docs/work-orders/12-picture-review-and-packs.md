@@ -22,9 +22,9 @@ Counts of 26 December 2026, from the index in git and from `picture-review.md`.
 
 | Input | Count |
 |---|---|
-| Pictures that the museum holds | 117: 116 of the Met, 1 of Wikimedia Commons |
-| Pictures of the Met that were looked at | 130: 116 `ok`, 14 hidden |
-| `derived/media/packs.json` | 3 packs of pictures (225, 53 and 12 files), 3 packs of cards (92, 18 and 6 files); the largest has 24,380,928 bytes |
+| Pictures that the museum holds | 111: 110 of the Met, 1 of Wikimedia Commons |
+| Pictures of the Met that were looked at | 128: 110 `ok`, 18 hidden |
+| `derived/media/packs.json` | 3 packs of pictures (216, 51 and 8 files), 3 packs of cards (89, 17 and 4 files); the largest has 21,482,496 bytes |
 | Pictures of objects that wait after work order 10 | as that order prints: at most 52 of Cleveland, 37 of the National Gallery and 16 of Berlin; 3 of Princeton when the ground work has answered |
 | Pictures that wait after work order 11 | the lists `$MUSEUM_WORK/objects/commons-candidates-<set>.json` |
 | Free space of `/Volumes/morocco-build` | 299 GB |
@@ -88,9 +88,9 @@ them, and no original, is ever in git.
     When it still knows Commons only, stop and write to `QUESTIONS.md`: a list made by hand has gaps.
 15. **The worker uploads nothing** and starts no workflow, a plan-only run included. The founder starts the Media workflow.
 16. A pack that was uploaded once never changes under its name. Before the first upload the packs may be made again freely.
-17. **The Met is looked at again** under rules 4 and 6, because its review of 26 December used older rules. At least the 14 hidden
-    pictures and the pictures of section 4 of `picture-review.md` (cigarette cards of "Natives in Costume" and "Types of
-    Nationalities" among them) get their line anew.
+17. **The Met is looked at again** under rules 4 and 6, because its review of 26 December used older rules. At least the 18 hidden
+    pictures and the pictures of section 4 of `picture-review.md` get their line anew. The cigarette cards of "Natives in Costume" and
+    "Types of Nationalities" are hidden already.
 
 ## 6. Steps
 
