@@ -92,7 +92,11 @@ def main() -> int:
     many = len(vols) > 1
     for n in range(first, last + 1):
         where = (f'v.{vol["v"]} ' if many else '') + f'p.{n}'
-        print(f'── {source["label"]}, {where}  {citelib.leaf_address(source, vol, n) or ""}')
+        try:
+            leaf = citelib.leaf_address(source, vol, n) or ''
+        except ValueError:
+            leaf = '(the reader of the Internet Archive does not show this leaf: do not cite it)'
+        print(f'── {source["label"]}, {where}  {leaf}')
         print((texts.get(n) or '(no text on this page in the index)').strip())
         print()
     return 0

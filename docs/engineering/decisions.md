@@ -551,3 +551,40 @@ under `/api/`. What follows from that:
    differs. No record of a place changed.
 5. The founder was asked whether the letter of robots.txt binds a published API too (`plan.md`, section 5). If he
    decides that it does, this witness is taken out again, with every position and seat that came from it.
+
+**D65 · A citation with a hint of two or more parts is checked by the hint, on the cited page alone.**
+The accounts are English. Most sources are French or Arabic. A date of the Hijra in the source is a Gregorian
+date in the sentence, and a name has another spelling there. So the terms of a sentence are often not on the page
+that supports it. The writer gives a hint for that: words of the source itself, as they stand in the passage.
+The fresh review of Set 3 found that a citation could pass on a neighbour page. The rule now:
+
+1. Only the cited page verifies. A pass on the page before or after is the status `neighbour-page`, which fails.
+2. A hint with two or more parts, each with a strong word, decides: every part is on the cited page. The result
+   says `by: hint`.
+3. A hint with one part adds proof: every part is on the cited page, and the quota of the terms holds.
+4. Without a hint the quota of the terms decides (`by: terms`). Small numbers alone prove nothing.
+5. The checker proves that the words are on the page. It does not prove that the page says what the sentence
+   says. That is the work of a reader: before a set of accounts merges, a fresh reader reads a sample of its
+   citations against the text of the pages. The method page says both things.
+
+**D66 · D54 amended: the year that decides is the latest possible year of print.**
+The catalogue of a library gives a date in many forms: one year, two years, a year with a question mark, an open
+date ("1930-"), a year of the Hijra alone, or none. For the class of a book that is "public domain" on the word
+of its holder (D54), the year that decides is the latest possible year of print of every cited volume. An open
+date, a year with a question mark, a year of the Hijra alone and no date are not a known year, and the book is
+`stated-pd`: it is read and cited and not copied. After the repairs of the review, 28 books moved from `pd` to
+`stated-pd` by this rule. The rule errs to the careful side on purpose.
+
+**D69 · The harvest helper reads the robots.txt of every address before it asks for it.**
+A list of closed hosts knows only the sites that someone has read. A model of phase B must not need judgment to
+fetch. So `scripts/common.py` decides, before each request and each redirect:
+
+1. A closed host is refused (D63).
+2. An API that its operator publishes for programs may be asked, by one host and path prefix
+   (`schema/api-roads.json`; the question of D63 to the founder stays open). The check `closed` reads the list.
+3. Else the robots.txt of the host must let `*`, the name that the script sends and the agents of Claude fetch
+   the address. A robots.txt that cannot be read closes the host for the run. A missing one (404, 410) closes
+   nothing.
+
+A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
+No script has a road of its own around the guard, and no harvest list names a closed host.

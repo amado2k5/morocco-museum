@@ -399,3 +399,21 @@ The groundwork used four of them. The builder draws the line like this, until th
   them. Set 4 first read the administrative units of OpenStreetMap from the Geofabrik extract. It now takes them
   through the Overpass API, and no tool of the ingest opens the extract (decision D64). A file of a GitHub repository comes from
   `raw.githubusercontent.com` (no robots.txt) or with `git clone`.
+
+### The harvest helper asks first
+
+`fetch` of `scripts/common.py` asks `allowed` before every request and every redirect. A refusal raises
+`PermissionError` with the reason. The rules, in this order:
+
+- **a. A closed host is refused** (`schema/closed-sites.json`). Nothing changes that. So is an address that is not
+  http or https or has no host, and one whose host holds `%` or whose path holds `.` or `..` segments.
+- **b. A published API may be asked.** A row of `schema/api-roads.json` passes one host and one path prefix.
+- **c. Else the robots.txt of the host decides.** It is read once per host and run, over https. No file (404, 410):
+  the request may go. Another status, no answer, or a web page in its place: refused. A file: `*`, the name that
+  the script sends and the five agents of Claude may all fetch the address, or it is refused.
+- **d. A page that is only cited counts too.** Ask before you open it:
+  `python3 -I scripts/common.py --may-fetch <url>` prints `yes` or `no: <reason>` and ends with 0 or 1.
+
+Every request of a script in `scripts/`, of `tools/cite/fetch-cited.py` and of `tools/fonts/fetch-text.py` passes
+this guard (`fetch`, `open_url`, `allowed` or `--may-fetch`), and `tests/harvest-guard.test.ts` fails on one that
+does not.

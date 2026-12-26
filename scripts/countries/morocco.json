@@ -29,7 +29,6 @@
   -0.9,
   36.0
  ],
- "osm_extract": "https://download.geofabrik.de/africa/morocco-latest.osm.pbf",
  "gazetteer": {
   "wikidata_country": "Q1028",
   "geonames": "places/geonames/MA.zip",

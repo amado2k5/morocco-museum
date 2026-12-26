@@ -20,7 +20,7 @@ import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
-import common  # the name that the harvest sends, and the list of closed hosts
+import common  # the name that the harvest sends, and the guard that every request passes
 
 WORK = os.environ.get("MUSEUM_WORK", "/Volumes/morocco-build/work")
 URL = "https://overpass-api.de/api/interpreter"
@@ -53,14 +53,12 @@ def problem(body):
 
 
 def ask():
-    row = common.closed_host(URL)
-    if row:
-        raise SystemExit(f"osm: {row[0]} is on the list of closed hosts ({row[1]})")
     request = urllib.request.Request(URL, data=urllib.parse.urlencode({"data": QUERY}).encode(), headers={"User-Agent": common.UA})
     for attempt in range(1, TRIES + 1):
         wait = WAIT * attempt
         try:
-            with urllib.request.urlopen(request, timeout=240) as r:
+            # The guard of the harvest: it refuses a closed host, and lets the row of schema/api-roads.json pass (D69).
+            with common.open_url(request, timeout=240) as r:
                 body = r.read()
             wrong = problem(body)
             if not wrong:
@@ -71,6 +69,8 @@ def ask():
                 raise SystemExit(f"osm: {URL} answers {wrong}")
             after = e.headers.get("Retry-After") or ""
             wait = max(wait, int(after) if after.isdigit() else 0)
+        except PermissionError as e:
+            raise SystemExit(f"osm: {e}")
         except OSError as e:
             wrong = str(e)
         print(f"osm: try {attempt} of {TRIES}: {wrong}", file=sys.stderr, flush=True)
