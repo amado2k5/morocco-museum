@@ -15,8 +15,8 @@ import { join } from 'node:path';
 import { quranIn } from '../check/quran.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { formerIdsOfFixes } from './lib/fixes.ts';
-import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, reasonsOfPhaseA, resolver, sameThing, textLinks, tieOf,
-  type Context, type Im, type Target } from './lib/im.ts';
+import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, readCopy, reasonsOfPhaseA, resolver, sameThing, textLinks, tieOf,
+  type Context, type Im } from './lib/im.ts';
 import { IM_VERSIONS } from './lib/im-version.ts';
 import { voiceReport } from './lib/im-voice.ts';
 import { allRecords, classFolders, JOINS, readJsonl, writeShards } from './lib/jsonl.ts';
@@ -27,15 +27,15 @@ import { officeStatements, ruleFile } from './lib/rule.ts';
 import { isSlug } from './lib/slug.ts';
 import type { Rec } from './lib/types.ts';
 import { valuesFile } from './lib/values.ts';
-import { HARVESTED, type WdEntity } from './lib/wd.ts';
+import { blockedIds, HARVESTED, type WdEntity } from './lib/wd.ts';
 
 const list = process.argv.includes('--list');
 if (!hasCopy(WORK)) throw new Error(`${imFile(WORK, 'records.jsonl')} is not there. Run tools/ingest/im_export.py first.`);
 const meta = JSON.parse(readFileSync(imFile(WORK, 'meta.json'), 'utf8')) as { commit: string; listed: number };
 if (!IM_VERSIONS[meta.commit]) throw new Error(`The copy is of the commit ${meta.commit}, which tools/ingest/lib/im-version.ts does not have.`);
 const KINDS = JSON.parse(readFileSync(join(ROOT, 'schema', 'kinds.json'), 'utf8')).kinds as Context['kinds'];
-const all = [...readJsonl<Im & { _listed: boolean }>(imFile(WORK, 'records.jsonl'))];
-const targets = new Map([...readJsonl<Target>(imFile(WORK, 'targets.jsonl'))].map((t) => [t.id, t]));
+/** The words of a record are read further down; a tie of a person can stand in no word of it, so these go first, by their id. */
+const { records: all, targets, left } = readCopy<Im & { _listed: boolean }>(WORK, blockedIds());
 const sources = new Map(all.filter((r) => r.class === 'source').map((r) => [r.id, r]));
 /** A former id of islam.museum leads to the record that took its place there. */
 const aliases = new Map(all.flatMap((r) => ((r.aliases ?? []) as string[]).map((a) => [a, r.id] as [string, string])));
@@ -43,6 +43,7 @@ const aliases = new Map(all.flatMap((r) => ((r.aliases ?? []) as string[]).map((
 /** Counts by reason, then by class. */
 const counts: Record<string, Record<string, number>> = {};
 const count = (why: string, r: Im) => { (counts[why] ??= {})[r.class] = (counts[why]![r.class] ?? 0) + 1; };
+for (const im of left) if (im._listed) count('left out: the hard block, by id', im);
 
 // 1. The records of this museum: those in data/, and those that wait because islam.museum owns the record.
 const former = formerIdsOfFixes();

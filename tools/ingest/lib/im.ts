@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { SENTENCE } from '../../check/ledes.ts';
 import { chapterForDate, COARSE, shortDate } from './chronology.ts';
 import { linkWords } from './house-style.ts';
+import { readJsonl } from './jsonl.ts';
 import { outsideLife } from './odd-facts.ts';
 import { chapterInOffice, type OfficeDates } from './rule.ts';
 import { related } from './names-guard.ts';
@@ -462,3 +463,19 @@ export function reasonsOfPhaseA(rec: Rec): string[] {
 
 export const imFile = (work: string, name: string): string => join(work, 'im', name);
 export const hasCopy = (work: string): boolean => existsSync(imFile(work, 'records.jsonl')) && existsSync(imFile(work, 'targets.jsonl'));
+
+/**
+ * The copy of islam.museum as every tool here reads it: without the entities that the hard block leaves out (`blockedIds`).
+ * A record of such an entity, a record whose text links to one (a source too, and by a former id too), and what a link leads
+ * to are not in it, so no later step can name one. A name in plain words, with no link, is found by no id.
+ */
+export function readCopy<T extends Im = Im>(work: string, hidden: ReadonlySet<string>): { records: T[]; targets: Map<string, Target>; left: T[] } {
+  const rows = [...readJsonl<T>(imFile(work, 'records.jsonl'))], links = [...readJsonl<Target>(imFile(work, 'targets.jsonl'))];
+  const isHidden = (q: unknown) => hidden.has(String(q ?? ''));
+  const gone = new Set([...links.filter((x) => isHidden(x.ext?.wikidata)).map((x) => x.id), ...rows.filter((r) => isHidden(r.external_ids?.wikidata)).map((r) => r.id)]);
+  // A former id leads to the same entity.
+  for (const r of rows) if (gone.has(r.id)) for (const a of (r.aliases ?? []) as string[]) gone.add(a);
+  for (const r of rows) if (((r.aliases ?? []) as string[]).some((a) => gone.has(a))) { gone.add(r.id); for (const a of r.aliases as string[]) gone.add(a); }
+  const out = (r: Im) => gone.has(r.id) || textLinks(JSON.stringify(r)).some((id) => gone.has(id));
+  return { records: rows.filter((r) => !out(r)), targets: new Map(links.filter((x) => !gone.has(x.id)).map((x) => [x.id, x])), left: rows.filter(out) };
+}
