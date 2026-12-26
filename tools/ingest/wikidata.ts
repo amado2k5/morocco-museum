@@ -643,6 +643,8 @@ for (const m of monuments) {
   if (odd) bump('Tifinagh name with other signs: not shown');
   const rel: Rel[] = m.up ? [['located_in', m.up.id, { s: 0 }]] : [];
   const src = [srcOf(e.q)];
+  // A date from a page of a book (schema/record-fixes.json, `dates`) has its own source in the record.
+  const { start } = datesFrom(e, src, m.start, undefined);
   const by: Record<string, string[]> = {};
   for (const [p, pred] of [['P88', 'commissioned_by'], ['P112', 'founded_by'], ['P84', 'designed_by'], ['P138', 'named_after']] as const) {
     for (const item of best(e, p)) {
@@ -657,9 +659,11 @@ for (const m of monuments) {
   if (rulersIn(e, ['P170']).length) bump('creator: the list of predicates has none for the maker of a monument: no relation');
   // The chapter of its date. A monument with no date that a ruler founded or commissioned takes the chapter of that
   // ruler, when every such ruler has the same chapter.
-  const chapter = m.start ? chapterForDate(m.start, yearFor(m.start))?.id : undefined;
+  const chapter = start ? chapterForDate(start, yearFor(start))?.id : undefined;
+  if (chapter && m.row?.chapter && chapter !== m.row.chapter) throw new Error(`${e.q} (${e.en}): schema/listed-monuments.json gives the chapter ${m.row.chapter}, and the date lies in ${chapter}`);
   const ofFounders = new Set(rel.filter((x) => x[0] === 'commissioned_by' || x[0] === 'founded_by').map((x) => chapterOfPerson.get(x[1])));
-  if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]);
+  // The chapter that a page names stays the evidence, also where a date agrees with it.
+  if (chapter && !(start!.s !== undefined && m.row?.chapter)) rel.push(['in_period', chapter, { s: start!.s ?? 0, by: 'date' }]);
   else if (m.row?.chapter) rel.push(['in_period', m.row.chapter, { s: src.push(m.row.src!) - 1, by: 'source' }]);
   else if (ofFounders.size === 1 && [...ofFounders][0]) { rel.push(['in_period', [...ofFounders][0]!, { s: 0, by: 'founder' }]); bump('monument with no date: the chapter of the ruler who founded it'); }
   const at = positionOf(e);
@@ -670,9 +674,9 @@ for (const m of monuments) {
   const kindWord = KINDS.monument?.[m.kind]?.[0];
   if (!kindWord) throw new Error(`${e.q} (${e.en}): schema/wikidata-types.json gives the kind "${m.kind}", which schema/kinds.json does not have for a monument`);
   push('monument', {
-    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, m.start, { founded: by.founded_by, commissioned: by.commissioned_by }),
+    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, start, { founded: by.founded_by, commissioned: by.commissioned_by }),
     // A monument that no place of the museum holds is there by the list, and the line of the list says what ties it to the country.
-    ...(m.up || !m.row ? {} : { tie: m.row.line }), ...(m.start ? { start: m.start } : {}), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
+    ...(m.up || !m.row ? {} : { tie: m.row.line }), ...(start ? { start } : {}), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
     imp: e.nsl >= 15 ? 2 : 3,
   }, e);
 }
