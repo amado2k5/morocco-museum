@@ -33,6 +33,13 @@ Every file has these parts, in this order.
   repair; merge. Never weaken, skip or delete a check or a test.
 - **Ingest order.** base, places, islam-museum, wikidata, objects, commons, roads, library
   (`docs/engineering/05-ingest.md`). After any rule change run every tool after it in that order.
+- **The museum does not harvest.** The ground-work session downloads and reads (OCR) every source
+  (`/Volumes/LaCie/country-museums/HARVEST-STATUS.md`; read it before each work order, it binds phase B). A work
+  order uses only what has a live line in the manifests (`19-source-shapes.md`, section 4). A source that is
+  missing is one line in `/Volumes/LaCie/country-museums/harvest-requests/morocco.md` (what, why, address), and
+  the work goes on with the rest. No job, queue or script of the ground work is stopped, started again or
+  edited. To take the harvest over, the handoff's rule applies: ask the founder, and wait for the state HANDED
+  OVER.
 - **No request to a host before its robots.txt is read** for all robots, for the harvest's name and for the
   agents of Claude; a single page that is opened only to be cited counts too. The harvest helper
   (`scripts/common.py`) refuses a closed host and a closed address. Never get around a refusal.
@@ -55,15 +62,16 @@ own worktree. The list is filled as phase A settles each part; a line without a 
 
 | No. | Work order | After | Group |
 |---|---|---|---|
-| 01 | Villages and douars: the census list of douars as places below their commune | Set 4 | A |
+| 00 | Import the new lines: `npm run import:plan`, then `import:new`; the first step of phase B, again after each answered request, and once more when `HARVEST-STATUS.md` says Morocco is FINAL | Set 4 | first, alone |
+| 01 | Villages and douars: the census list of douars as places below their commune | 00 | A |
 | 02 | The records of islam.museum that touch Morocco, read-only | Set 4 | A |
 | 03 | States and dynasties, with their rulers in order | 02 | B |
 | 04 | People: the lists that must not be missed, and the floor of a page | 03 | B |
 | 05 | Monuments and sites; the eight doors' examples | 01 | B |
 | 06 | Events, works, groups and subjects | 03 | C |
 | 07 | Ancient places and inscriptions: Pleiades and the Latin inscriptions of Tingitana | 01 | C |
-| 08 | The library: OCR batches into the index, title pages, "In the library" | — | A |
-| 09 | The queued harvests, by allowed roads only | — | A |
+| 08 | The library: the pages that the ground work has read since the last export, from its index into the museum's; title pages; "In the library". No OCR is run here | 00 | A |
+| 09 | What arrived by request, and the research data already on the drive, item by item. Nothing is fetched: a missing source is a request | 00 | A |
 | 10 | Objects: one ingest tool for each open holder | 03, 05 | D |
 | 11 | Pictures from Wikimedia Commons, tied to places and monuments | 05 | D |
 | 12 | Picture review, derivatives, cards and packs | 10, 11 | E |
@@ -79,5 +87,5 @@ own worktree. The list is filled as phase A settles each part; a line without a 
 | 22 | The legal, method and data pages with the measured numbers | 20, 21 | I |
 | 23 | Fill and fix: the gaps by chapter and by land, the count before 1800 | 17 | I |
 | 24 | The museum read against itself | 23 | J |
-| 25 | The launch check to zero, the runbook's numbers, the questions for the founder | 24 | K |
+| 25 | The launch check to zero (one point: the harvest is FINAL and the last import took every live line), the runbook's numbers, the questions for the founder | 24, 00 run again | K |
 | 26 | The door on islam.museum, after the first deploy | the founder's deploys | L |
