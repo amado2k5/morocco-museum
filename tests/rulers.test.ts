@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { namedChapter, ruleYears, rulersByChapter, type Reign, type RulerRules } from '../site/lib/calendar.ts';
 import { load } from '../site/lib/store.ts';
 import { succession, type Person } from '../site/lib/succession.ts';
-import { rulersOf, saysMore } from '../site/templates/calendar.ts';
+import { rulersOf, rulersPage, saysMore } from '../site/templates/calendar.ts';
 import { CHAPTERS } from '../tools/ingest/lib/chronology.ts';
 import { chapterInOffice, ruleReader, type ReignRow, type RuleFile } from '../tools/ingest/lib/rule.ts';
 import type { Rel, Src } from '../tools/ingest/lib/types.ts';
@@ -15,14 +15,21 @@ import { waitFor } from './lib/records.ts';
 const store = load();
 const { reigns } = rulersOf(store);
 
-test('the steps of the rulers follow the page of the rulers, and "later" and then "earlier" leads back', waitFor('person'), () => {
-  const ruled = new Set(reigns.map((x) => x.person));
-  for (const id of ruled) {
+test('the steps of the rulers follow the rules in their order, and never contradict what the source says', waitFor('person'), () => {
+  const dated = reigns.filter((x) => x.kind === 'office' && ruleYears(x));
+  const rules = new Map<string, number>();
+  for (const x of dated) rules.set(x.person, (rules.get(x.person) ?? 0) + 1);
+  for (const id of rules.keys()) {
     const r = store.byId.get(id)!;
-    const dated = reigns.some((x) => x.person === id && x.kind === 'office' && ruleYears(x));
-    if (!dated) continue;
-    if (r.nb?.l) assert.equal(store.byId.get(r.nb.l)!.nb?.e, id, `${id} -> ${r.nb.l} does not lead back`);
-    if (r.nb?.e) assert.equal(store.byId.get(r.nb.e)!.nb?.l, id, `${r.nb.e} -> ${id} does not lead on`);
+    // Between two rulers with one rule each, "later" and then "earlier" leads back to the same page.
+    if (r.nb?.l && rules.get(id) === 1 && rules.get(r.nb.l) === 1) assert.equal(store.byId.get(r.nb.l)!.nb?.e, id, `${id} -> ${r.nb.l} does not lead back`);
+    if (r.nb?.e && rules.get(id) === 1 && rules.get(r.nb.e) === 1) assert.equal(store.byId.get(r.nb.e)!.nb?.l, id, `${r.nb.e} -> ${id} does not lead on`);
+    // A ruler whom the source names as the one before is the step "earlier" of this ruler, or this ruler is the step
+    // "later" of that one. The page shows both lines side by side ("Succeeded by", "Later").
+    for (const e of r.rel ?? []) {
+      if (e[0] !== 'successor_of' || !rules.has(e[1])) continue;
+      assert.ok(r.nb?.e === e[1] || store.byId.get(e[1])!.nb?.l === id, `${id} follows ${e[1]} in the source, and no step says so`);
+    }
   }
   // How many rulers must have a step is a matter of fullness: the launch check counts them (D47).
 });
@@ -39,6 +46,17 @@ test('among rulers of one year the source says who came after whom', () => {
   const people = [ruler('d', 'topic/king', 193, 193, [after('p')]), ruler('p', 'topic/king', 193, 193, [after('c')]), ruler('c', 'topic/king', 180, 192)];
   const s = succession(people, RULES, () => false);
   assert.deepEqual([s.get('person/c')?.l, s.get('person/p')?.l, s.get('person/d')?.l], ['person/p', 'person/d', undefined]);
+});
+
+test('a ruler who ruled two times: "earlier" is the ruler before the first rule, "later" the ruler after the last', () => {
+  // a rules, b rules, a rules again, c rules.
+  const a: Person = { id: 'person/a', cls: 'person', label: 'a', rel: [['held_office', 'topic/king', { s: 0, from: 100, to: 110 }], ['held_office', 'topic/king', { s: 0, from: 115, to: 120 }]] };
+  const s = succession([a, ruler('b', 'topic/king', 110, 115), ruler('c', 'topic/king', 120, 130), ruler('z', 'topic/king', 90, 100)], RULES, () => false);
+  assert.deepEqual(s.get('person/a'), { e: 'person/z', l: 'person/c' });
+  // The ruler between the two rules leads back and on to the same ruler, as the years say.
+  assert.deepEqual(s.get('person/b'), { e: 'person/a', l: 'person/a' });
+  assert.deepEqual(s.get('person/c'), { e: 'person/a' });
+  assert.deepEqual(s.get('person/z'), { l: 'person/a' });
 });
 
 test('a governor with no ruler above stands in the line of the rulers', () => {
@@ -131,6 +149,25 @@ test('a ruler of a state that a chapter is named for stands under that chapter o
     rulersByChapter([early], chapters as never, chapterOf, () => undefined, 2026, houseOf).chapters.filter((c) => c.rows.some((r) => r.reign === early)).map((c) => c.id);
   assert.deepEqual(under(), ['period/a']);
   assert.deepEqual(under(() => 'period/b'), ['period/b']);
+  // The chapter in whose years the rule lies points to it, so that it does not say "no ruler" for those years.
+  const placed = rulersByChapter([early], chapters as never, chapterOf, () => undefined, 2026, () => 'period/b').chapters;
+  assert.deepEqual(placed.map((c) => [c.id, c.elsewhere.map((e) => [e.reign.person, e.under])]), [['period/a', [['person/first-of-b', 'period/b']]], ['period/b', []]]);
+  assert.deepEqual(rulersByChapter([early], chapters as never, chapterOf, () => undefined, 2026).chapters.map((c) => c.elsewhere.length), [0, 0]);
+});
+
+test('the page of the rulers: a chapter names the rulers of its years who stand under another chapter', waitFor('state'), () => {
+  let html = '';
+  rulersPage(store, { page: (_url: string, text: unknown) => { html = String(text); } } as never);
+  const chapter = (slug: string): string => new RegExp(`<details class="reign-ch" data-c="${slug}">.*?</details>`, 's').exec(html)?.[0] ?? '';
+  // The first Marinid emirs ruled in the years of the Almohad chapter; the last sultans in the years of the next one.
+  for (const slug of ['almohads', 'wattasids-portuguese-coast']) {
+    const c = chapter(slug);
+    assert.match(c, /<p class="reign-else">Rulers of these years who stand under the chapter <a href="#c-marinids">The Marinids<\/a>: <a href="\/person\//, slug);
+    assert.doesNotMatch(c, /<span class="says">The museum has no record of the rulers of this chapter yet\.<\/span>/, slug);
+  }
+  assert.match(chapter('wattasids-portuguese-coast'), /Abd al-Haqq II<\/a> \(1420 to 1465\)/);
+  assert.doesNotMatch(chapter('marinids'), /reign-else/);
+  assert.match(html, /The other chapter then names them and points to their rows\./);
 });
 
 test('the rulers of the museum: no ruler of a named state stands under another chapter', waitFor('state'), () => {

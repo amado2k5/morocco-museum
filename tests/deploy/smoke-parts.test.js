@@ -318,8 +318,15 @@ test('the media index in git holds what a deploy asks for, or the launch check s
   assert.ok(families.includes('pack'), 'the media index lists no picture of the main packs');
   assert.deepEqual(families.filter((f) => !FAMILIES.includes(f)), []);
   // A kind that a deploy asks for is in the index, or it is a point of the launch check: it is never lost.
-  const { launchPoints, MEDIA_PACKS } = await import('../../tools/check/launch.ts');
+  const { launchPoints, MEDIA_PACKS, DEPLOY_FAMILIES, pictureFamilies } = await import('../../tools/check/launch.ts');
   const points = launchPoints(null).filter((p) => p.file === MEDIA_PACKS).map((p) => p.message);
+  // The same holds for a family of pictures. A whole museum has a picture of each: `deepEqual(families, FAMILIES)`.
+  // Until then each family that the index lacks is a point of the launch check.
+  assert.deepEqual(Object.keys(DEPLOY_FAMILIES), FAMILIES);
+  assert.deepEqual([...pictureFamilies()].sort(), families);
+  for (const family of FAMILIES) {
+    if (!families.includes(family)) assert.ok(points.some((m) => m.startsWith(`the index of the media lists no picture of the family "${family}" `)), `the media index lists no picture of the family "${family}", and the launch check does not say so`);
+  }
   const ending = { model: /\.glb$/, film: /\.mp4$/, sound: /\.m4a$/ };
   for (const kind of MEDIA_KINDS) {
     if (media[kind]) assert.match(media[kind].k, ending[kind]);
