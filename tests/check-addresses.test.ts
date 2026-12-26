@@ -1,8 +1,13 @@
 // The checks `addresses` and `images`: no published address is lost; no picture that may not be shown is on a page.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { idsOf, loadFormer, lockFaults, lockFormFaults, lockLeft, lockText, lostIds, ownAddresses, readLock } from '../tools/check/addresses.ts';
-import { pictureProblems, type PictureRules } from '../tools/check/built.ts';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ROOT } from '../tools/check/lib.ts';
+import { idsOf, loadFormer, lockFaults, lockFormFaults, lockLeft, lockText, lostIds, ownAddresses, readLock, recordPages, writeLock, addressProblems, LOCK } from '../tools/check/addresses.ts';
+import { BUILT, lockedCheck, pictureProblems, type PictureRules } from '../tools/check/built.ts';
 
 test('the ids and the former ids are read from the lines of a shard', () => {
   const text = '{"id":"place/a","kind":"village"}\n{"id":"place/b","aliases":["place/c","place/d"],"kind":"village"}\n';
@@ -41,10 +46,66 @@ test('the list of the pages that are no record: an address is a page or a redire
 });
 
 test('the pages of records and the later pages of a list are not in the list; a numbered page of its own is', () => {
-  const pages = ['/', '/people/', '/people/2/', '/people/3/', '/century/', '/century/2/', '/place/x/', '/place/x/i-held/', '/year/2/', '/people/5/'];
-  const { addresses, later } = ownAddresses(pages, new Set(['place', 'person']), (u) => u.startsWith('/people/'));
-  assert.deepEqual(addresses, ['/', '/century/', '/century/2/', '/people/', '/people/5/', '/place/x/i-held/', '/year/2/']);
+  const pages = ['/', '/place/', '/place/atlas/', '/people/', '/people/2/', '/people/3/', '/century/', '/century/2/', '/place/x/', '/place/x/i-held/', '/year/2/', '/people/5/'];
+  const { addresses, later } = ownAddresses(pages, new Set(['/place/x/']), (u) => u.startsWith('/people/'));
+  assert.deepEqual(addresses, ['/', '/century/', '/century/2/', '/people/', '/people/5/', '/place/', '/place/atlas/', '/place/x/i-held/', '/year/2/']);
   assert.equal(later, 2);
+});
+
+test('a page under the word of a class that is no record is in the list of the museum', () => {
+  const records = recordPages();
+  assert.ok(records.has('/land/rif/') && records.has('/place/fez/'));
+  const locked = readLock()!.split('\n');
+  for (const a of ['/land/arabic/', '/land/atlas/', '/land/places/', '/land/routes/']) assert.deepEqual([records.has(a), locked.includes(a)], [false, true], a);
+});
+
+/** A small build: pages by their address, and the redirect table. */
+function build(t: { after(f: () => void): void }, pages: Record<string, string>, map: Record<string, string> = {}): string {
+  const dir = mkdtempSync(join(tmpdir(), 'museum-lock-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const [url, html] of Object.entries(pages)) { mkdirSync(join(dir, url), { recursive: true }); writeFileSync(join(dir, url, 'index.html'), html); }
+  mkdirSync(join(dir, '_meta'));
+  writeFileSync(join(dir, '_meta', 'redirects.json'), JSON.stringify({ v: 1, map }));
+  return dir;
+}
+
+test('the check "locked" reports what the list and the build do not share, and `npm run check` runs it', (t) => {
+  const dist = build(t, { '/': '', '/time/': '', '/list/': '', '/list/2/': '<a rel="prev" href="/list/">' }, { '/old/': '/time/' });
+  assert.deepEqual(lockedCheck.run(dist, '/\n/list/\n/old/\n/time/\n'), []);
+  const said = lockedCheck.run(dist, '/\n/gone/\n/list/\n').map((p) => `${p.file}: ${p.message}`);
+  assert.equal(said.length, 2);
+  assert.match(said[0]!, /^site\/addresses\.lock: the address \/gone\/ is not in the build/);
+  assert.match(said[1]!, /^site\/addresses\.lock: the page \/time\/ is not in the file/);
+  assert.match(lockedCheck.run(join(dist, 'none'), '/\n')[0]!.message, /not built/);
+  assert.ok(BUILT.includes(lockedCheck));
+  // The runner itself knows the name, and the check of the built site asks for it.
+  assert.match(spawnSync(process.execPath, [join(ROOT, 'tools', 'check', 'run.ts'), 'no-such-check'], { encoding: 'utf8' }).stderr, /Known: .*\blocked\b/);
+  assert.match(JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).scripts['check:built'], / locked /);
+});
+
+test('the check "addresses" compares the list with the published one, and looks at its form', () => {
+  // The published version is here the commit itself: only the text of today's list differs.
+  const at = (text: string) => addressProblems('HEAD', text, '/\n/old/\n/time/\n').filter((p) => p.file === LOCK).map((p) => p.message);
+  assert.deepEqual(at('/\n/new/\n/old/\n/time/\n'), []);
+  assert.match(at('/\n/time/\n').join('|'), /^the address \/old\/ of the published version has left the file[^|]*$/);
+  assert.match(at('/time/\n/old/\n/\n').join('|'), /^the addresses are not sorted[^|]*$/);
+  assert.match(at('').join('|'), /there is no list/);
+  // Without a text of its own it reads the published file.
+  assert.equal(addressProblems('HEAD', '/\n').filter((p) => / has left the file/.test(p.message)).length > 1000, true);
+});
+
+test('the tool that writes the list keeps every line, and says which address leads nowhere', (t) => {
+  const dist = build(t, { '/': '', '/new/': '', '/land/rif/': '' }, { '/old/': '/new/' });
+  const file = join(dist, 'addresses.lock');
+  const lines: string[] = [];
+  writeFileSync(file, '/\n/lost/\n/old/\n');
+  assert.equal(writeLock((line) => lines.push(line), dist, file), 1);
+  assert.equal(readFileSync(file, 'utf8'), '/\n/lost/\n/new/\n/old/\n');
+  assert.ok(lines.includes('+ /new/') && lines.some((l) => l.startsWith('/lost/ leads nowhere now and stays')), lines.join('\n'));
+  writeFileSync(file, '/\n/old/\n');
+  assert.equal(writeLock(() => {}, dist, file), 0);
+  assert.equal(readFileSync(file, 'utf8'), '/\n/new/\n/old/\n');
+  assert.equal(writeLock(() => {}, join(dist, 'none'), file), 2);
 });
 
 test('a hidden picture may stand nowhere, and human remains only inside their notice', () => {
