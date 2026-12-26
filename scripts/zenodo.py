@@ -7,7 +7,7 @@ Licences accepted: CC0, CC BY, CC BY-SA (any version). Anything else is reported
 """
 import json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, UA, RateLimiter, fetch, load_manifest, already_have, write_file, record
+from common import ROOT, UA, RateLimiter, fetch, open_url, load_manifest, already_have, write_file, record
 import time, urllib.request
 
 
@@ -17,12 +17,13 @@ def stream(url, rel, tries=5):
     for t in range(tries):
         try:
             L.wait()
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=600) as r, open(path + ".part", "wb") as out:
+            with open_url(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=600) as r, open(path + ".part", "wb") as out:
                 while True:
                     b = r.read(8 << 20)
                     if not b: break
                     out.write(b)
             os.replace(path + ".part", path); return
+        except PermissionError: raise
         except Exception as e:
             print("retry", rel, str(e)[:80], flush=True); time.sleep(30 * (t + 1))
     raise RuntimeError("gave up " + url)

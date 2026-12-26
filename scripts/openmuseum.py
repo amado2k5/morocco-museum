@@ -13,7 +13,7 @@ license_class. Layout: museums/<source>/metadata/<id>.json and museums/<source>/
 """
 import json, os, re, sys, threading, time, urllib.parse, urllib.request, urllib.robotparser
 sys.path.insert(0, os.path.dirname(__file__))
-from common import ROOT, UA, RateLimiter, fetch, load_manifest, already_have, write_file, record, NotAnImage
+from common import ROOT, UA, RateLimiter, fetch, robots_txt, load_manifest, already_have, write_file, record, NotAnImage
 
 MAX_IMAGES = 3000
 
@@ -28,12 +28,8 @@ class RobotsDisallowed(Exception):
 def _robots_for(host_url):
     if host_url in _robots: return _robots[host_url]
     rp = urllib.robotparser.RobotFileParser()
-    try:
-        req = urllib.request.Request(host_url + "/robots.txt", headers={"User-Agent": UA})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            rp.parse(r.read().decode("utf8", "replace").splitlines())
-    except Exception:
-        rp.parse([])   # no robots.txt (404 or unreachable): everything allowed
+    status, text = robots_txt(urllib.parse.urlsplit(host_url).netloc)
+    rp.parse(text.splitlines() if status == 200 else [])   # only the crawl delay counts without a file: fetch() refuses
     _robots[host_url] = rp
     return rp
 

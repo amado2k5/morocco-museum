@@ -483,3 +483,18 @@ of its holder (D54), the year that decides is the latest possible year of print 
 date, a year with a question mark, a year of the Hijra alone and no date are not a known year, and the book is
 `stated-pd`: it is read and cited and not copied. After the repairs of the review, 28 books moved from `pd` to
 `stated-pd` by this rule. The rule errs to the careful side on purpose.
+
+**D69 · The harvest helper reads the robots.txt of every address before it asks for it.**
+A list of closed hosts knows only the sites that someone has read. A model of phase B must not need judgment to
+fetch. So `scripts/common.py` decides, before each request and each redirect:
+
+1. A closed host is refused (D63).
+2. An API that its operator publishes for programs may be asked, by one host and path prefix
+   (`schema/api-roads.json`; the question of D63 to the founder stays open). The check `closed` reads the list.
+3. Else the robots.txt of the host must let `*`, the name that the script sends and the agents of Claude fetch
+   the address. A robots.txt that cannot be read closes the host for the run. A missing one (404, 410) closes
+   nothing.
+
+A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
+No script has a road of its own around the guard, and no harvest list names a closed host.
+
