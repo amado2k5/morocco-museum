@@ -2,7 +2,7 @@
 // unit, a unit without a name or a position, and a count that does not come from the list.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { landsOfProvinces, LIST_2024, listCount, placesCompleteProblems, type UnitRec } from '../tools/check/places-complete.ts';
+import { byHand, landsOfProvinces, LIST_2024, listCount, placeNameProblems, placesCompleteProblems, type UnitRec } from '../tools/check/places-complete.ts';
 import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 import { waitForSource } from './lib/records.ts';
@@ -106,7 +106,44 @@ test('the Arabic name of a unit comes first, and a Latin form beside it is a rea
   const casablanca = units.find((r) => r.id === 'place/casablanca');
   assert.ok(casablanca, 'place/casablanca');
   assert.equal(casablanca.names![0]!.tr, undefined);
-  assert.ok(casablanca.names!.some((n) => n.lang === 'zgh' && /[\u2d30-\u2d7f]/.test(n.t)), 'the Tifinagh name of Casablanca');
+});
+
+// A name in Tifinagh needs a second witness. The cases are those of the fresh review of Set 4.
+const named = (id: string, ar: string, fr: string, tf: string, lang = 'tzm', q = 'Q0'): Rec => ({
+  id, kind: 'commune', label: fr, names: [{ t: ar, lang: 'ar', tr: fr, s: 0 }, { t: tf, lang, s: 0 }], ext: { hcp: '1', wikidata: q }, src: [CENSUS], prov: { by: 'test', v: 1 },
+});
+const nameProblems = (...recs: Rec[]) => placeNameProblems(recs, { tifinagh: new Map([['Q216939', 'ⵎⵓⴳⴰⴷⵓⵔ']]), labels: new Map() }).map((p) => `${p.id}: ${p.message}`);
+
+test('a Tifinagh name of another place is a problem', () => {
+  assert.deepEqual(nameProblems(named('place/abadou', 'أبادو', 'Abadou', 'ⴰⴱⴰⴷⵓ')), []);
+  assert.match(nameProblems(named('place/bni-oukil', 'بني وكيل', 'Bni Oukil', 'ⵙⵓⵇ ⵙⴱⵜ ⵡⵍⴰⴷ ⵏⵎⴰ'))[0]!, /agree with no name of the place/);
+  // A true other name stands by hand.
+  assert.deepEqual(nameProblems(named('place/essaouira', 'الصويرة', 'Essaouira', 'ⵎⵓⴳⴰⴷⵓⵔ', 'zgh', 'Q216939')), []);
+  assert.equal(nameProblems(named('place/essaouira', 'الصويرة', 'Essaouira', 'ⵎⵓⴳⴰⴷⵓⵔ', 'zgh')).length, 1);
+});
+
+test('one Tifinagh name on two places with other Arabic names is a problem, though each agrees by itself', () => {
+  const ayad = named('place/oulad-ayad', 'أولاد عياد', 'Ouled Ayad', 'ⵡⵍⴰⴷ ⵄⵢⵢⴰⴷ'), daoud = named('place/oulad-daoud', 'أولاد داود', 'Oulad Daoud', 'ⵡⵍⴰⴷ ⵄⵢⵢⴰⴷ');
+  assert.deepEqual(nameProblems(daoud), []);
+  assert.match(nameProblems(ayad, daoud)[0]!, /one Tifinagh name, .* place\/oulad-ayad .* place\/oulad-daoud/);
+  // Two communes of one name are in order, with the article or without it.
+  assert.deepEqual(nameProblems(named('place/a', 'العثامنة', 'Laatamna', 'ⵍⵄⵜⴰⵎⵏⴰ'), named('place/b', 'لعثامنة', 'Laatamna', 'ⵍⵄⵜⴰⵎⵏⴰ')), []);
+});
+
+test('a Tifinagh name begins with no word for a kind of unit, and says its language', () => {
+  const p = named('place/x-province', 'خنيفرة', 'Khénifra', 'ⵜⴰⵎⵏⴱⴰⴹⵜ ⵏ ⵅⵏⵉⴼⵔⴰ');
+  assert.ok(nameProblems(p).some((m) => /begins with a word for a kind of unit/.test(m)));
+  assert.match(nameProblems(named('place/abadou', 'أبادو', 'Abadou', 'ⴰⴱⴰⴷⵓ', 'ber'))[0]!, /has the language "ber"/);
+});
+
+test('every Tifinagh name of the museum agrees with the name of its place', waitForSource('place', 'census-units'), () => {
+  assert.deepEqual(placeNameProblems(places, byHand()), []);
+  // The names of other places that the review found.
+  const wrong = ['ben-slimane-province', 'ait-hani', 'ain-kaicher', 'ait-ammar', 'bir-mezoui', 'bni-oukil', 'koudiat-bni-dghough', 'mers-el-kheir', 'sidi-azzouz', 'younane', 'oulad-daoud', 'sijilmasa',
+    'dayat-aoua', 'casablanca-prefecture', 'znada', 'sfafaa', 'mrhassiyine', 'ermila'];
+  for (const id of wrong) assert.ok(!places.find((r) => r.id === `place/${id}`)!.names?.some((n) => /[\u2d30-\u2d7f]/.test(n.t)), id);
+  // The tag is the source's own.
+  assert.equal(places.find((r) => r.id === 'place/oulad-ayad')!.names!.find((n) => /[\u2d30-\u2d7f]/.test(n.t))!.lang, 'tzm');
 });
 
 test('a rural commune that is called a town breaks the urban sum of its province, and so does an urban one that is called rural', () => {

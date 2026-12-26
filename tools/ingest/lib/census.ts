@@ -220,6 +220,13 @@ export function sameName(a: string, b: string): boolean {
 /** True when a name agrees with the French or with the Arabic name of a unit. */
 export const agreesWith = (name: string, u: Pick<Unit, 'fr' | 'ar'>): boolean => sameName(name, u.fr) || sameName(name, u.ar);
 
+// The same classes with the ayn and the breath: they tell عياد and داود apart, which the wide classes do not.
+const BREATH: Record<string, string> = { ع: 'ʿ', ⵄ: 'ʿ', ح: 'h', ه: 'h', ⵃ: 'h', ⵀ: 'h' };
+const fine = (text: string): string => text.normalize('NFC').replace(/[\u064b-\u065f\u0670\u0640]/g, '').split(/[^\p{Script=Arabic}\u2d30-\u2d7f]+/u)
+  .map((w) => [...w.replace(/^ال/, '')].map((c) => BREATH[c] ?? ARABIC_CLASS[c] ?? TIFINAGH_CLASS[c] ?? '').join('').replace(/(.)\1+/g, '$1')).join('');
+/** How many letters part a Tifinagh form from an Arabic one, the ayn and the breath counted. 0: the one reads the other. */
+export const looseness = (tifinagh: string, arabic: string): number => distance(fine(tifinagh), fine(arabic));
+
 /** The census years of Morocco before the one of the list. An older count of an entity is kept for these years only. */
 export const OLDER_CENSUS_YEARS = [1960, 1971, 1982, 1994, 2004, 2014];
 /** The count of people that the entity states for a year (P1082 with the date P585), or undefined. */
