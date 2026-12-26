@@ -1,7 +1,7 @@
 // Shared reading of the compact Wikidata work file and of the harvested labels.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT } from './fixes.ts';
+import { fixesFile, isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT } from './fixes.ts';
 import { readJsonl } from './jsonl.ts';
 import { RAW, ROOT, WORK } from './paths.ts';
 
@@ -51,6 +51,17 @@ export function* wdEntities(): Generator<WdEntity> {
 
 /** The entities that are fetched from Wikidata because the harvest does not hold them: the id, the label, the reason. */
 export const moreEntities = (): string[][] => (JSON.parse(readFileSync(join(ROOT, 'schema', 'wikidata-more.json'), 'utf8')) as { entities: string[][] }).entities;
+
+/**
+ * The entities that no tool names: those that the hard block dropped from the copy, those that a statement ties to one of
+ * them (lib/blocked-ties.ts), and those that a reader left out (`leave_out` in schema/record-fixes.json). Ids only.
+ */
+export function blockedIds(): Set<string> {
+  const file = join(WORK, 'wd', 'blocked.json');
+  if (!existsSync(file)) throw new Error(`${file} is missing. Run \`node tools/ingest/wikidata-compact.ts\` first: it reads the harvested entities again, with no network.`);
+  const { dropped, tied } = JSON.parse(readFileSync(file, 'utf8')) as { dropped: string[]; tied: string[] };
+  return new Set([...dropped, ...tied, ...fixesFile().leave_out.map((r) => r[0]!)]);
+}
 
 /** The month of the harvest, for the field `at` of a source. */
 export const HARVESTED = '2026-12';
@@ -150,6 +161,12 @@ const SAYS_MORE = new Set(['tomb', 'temple', 'monastery', 'church', 'mosque', 'f
 
 /** True for an entity that the source types as an archaeological site, whatever else it is. */
 export const isSite = (e: WdEntity): boolean => ids(e, 'P31').some((t) => TYPE_MAP.get(t)?.[0] === 'monument' && TYPE_MAP.get(t)?.[1] === SAYS_LITTLE);
+
+/** The class and the kind that the table gives to one type. */
+export const typeRow = (q: string): { cls: string; kind: string } | undefined => {
+  const row = TYPE_MAP.get(q);
+  return row && !SKIP.has(q) ? { cls: row[0], kind: row[1] } : undefined;
+};
 
 /** The kinds of place that the types of the entity give, in the order of the table. */
 export const placeKinds = (e: WdEntity): string[] => {

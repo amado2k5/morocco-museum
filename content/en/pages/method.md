@@ -59,6 +59,14 @@ The [sources policy](/about/sources/) gives these rules in full, with the rules 
 
 Checks run on every change to the museum, before the change is accepted. They test, among other things, that every record names a source, that every identifier is unique, that every licence is one the museum may use, that text in mixed scripts is well formed, and that the content rules are kept. The checks are in the public repository, in the folder [tools/check]({{repo}}/tree/main/tools/check). A check is never weakened to make a change pass.
 
+## What the museum holds
+
+A record has a page of its own when three things are true. It has a name in English and a line that the museum wrote or built from a source. It has a stated tie to Morocco. And it has something to read or to see beyond its name: an account, a picture, a position on the map for a place, or three sourced facts or links of different kinds. The other records, {{below}} at this time, are rows on the page of the place, the state, the person or the chapter that they belong to. The search finds them, and they are in the [open data](/about/data/).
+
+The tables count the records, and how many of them have an account or a picture. A tool measures the numbers from the records, and they change with every version of the museum.
+
+{{coverage}}
+
 ## Where it can be wrong
 
 - A source can be wrong, and sources disagree. The museum reports what its source says and names it.
@@ -75,4 +83,3 @@ Treat every page as a start, with its sources, and not as the last word. If you 
 
 The [sources policy](/about/sources/) gives the rules for sources, pictures and contested subjects. The commission of the founder and the engineering documents, with each decision and its reasons, are public in the repository: [docs/kickoff]({{repo}}/tree/main/docs/kickoff) and [docs/engineering]({{repo}}/tree/main/docs/engineering).
 
-<!-- verify-at-launch: the plan (target T3) asks for the measured prose and picture coverage of each class and chapter on this page; the page has no token for it yet, so add the figures from the build or change the plan -->

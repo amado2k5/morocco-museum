@@ -13,7 +13,7 @@ import { byName, byTime, type Land, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
 import { landTiles, tileMap, turns, turnTiles, type TurnMark } from '../lib/turns.ts';
-import { cards, countHead, crumbs, link, openingFigure, hasThumb } from './parts.ts';
+import { cards, countHead, crumbs, link, openingFigure, hasThumb, rowsSection } from './parts.ts';
 import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
@@ -176,6 +176,7 @@ ${turn}
 <div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl></section>
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.lands')}</h2><p class="tally-note">${t('along.note')}</p><ul class="tally">${through}</ul></section></div></div>
 ${secs.html}
+${rowsSection(store, c.id)}
 ${librarySection(store, c.id)}
 <nav class="compass" aria-label="${t('compass.label')}"><ul>${step('e', t('compass.earlier'), prev && `/${prev.id}/`, prev?.label, 'prev')}${step('l', t('compass.later'), next && `/${next.id}/`, next?.label, 'next')}</ul></nav>
 ${sourcesList(store, notes)}</article>`;

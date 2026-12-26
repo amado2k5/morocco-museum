@@ -1,10 +1,15 @@
 {
-  "about": "The states of the museum. `line` is the line of the states and dynasties that ruled Morocco or the greater part of it: the record id, the Wikidata id, the label of the record, the kind of the record (schema/kinds.json). Where the stored Wikidata has another label than the record, schema/record-fixes.json (`labels`) says so with the reason. A test holds that each has a record. `dynasties` is not used here and stays empty. `eras` are names of times that are in use for Morocco. `others` are states and ruling houses abroad, or inside a part of the country (the emirate of Nekor, the republic of Salé, the Rif Republic), each with what ties it to Morocco. The Wikidata tool makes a state only of an entity on this list; a new one stops the run, and a person decides. `out` are entities that Wikidata types as a state and that are none.",
+  "about": "The states of the museum. `line` is the line of the states and dynasties that ruled Morocco or the greater part of it: the record id, the Wikidata id, the label of the record, the kind of the record (schema/kinds.json). Where the stored Wikidata has another label than the record, schema/record-fixes.json (`labels`) says so with the reason. A test holds that each has a record. `dynasties` is not used here and stays empty. `eras` are names of times that are in use for Morocco. `others` are states and ruling houses abroad, or inside a part of the country (the emirate of Nekor, the republic of Salé, the Rif Republic), each with what ties it to Morocco, the kind of the record (schema/kinds.json) and, where one is needed, a flag. They have a record, their rulers and their events; they do not bring in the monuments of a time. The Wikidata tool makes a state only of an entity on this list; a new one stops the run, and a person decides. `compared` has one row for each state whose list of rulers a person compared with the printed list of S. Lane-Poole (1894): the record id, the first and the last printed page, and the source with the number of the scan; the page of a state without a row says that its list was not compared. `out` are entities that Wikidata types as a state and that are none.",
   "line": [
+    ["state/idrisid-dynasty", "Q431575", "Idrisid dynasty", "dynasty"],
     ["state/marinid-sultanate", "Q582861", "Marinid Sultanate", "sultanate"]
   ],
   "dynasties": [],
   "eras": [],
-  "others": [],
+  "others": [
+    ["state/spanish-sahara", "Q689837", "Spanish Sahara", "The colony of Spain in Western Sahara.", "colony", "western-sahara"],
+    ["state/republic-of-the-rif", "Q37102", "Republic of the Rif", "A government in the Rif, in the north of Morocco.", "republic"]
+  ],
+  "compared": [],
   "out": []
 }
