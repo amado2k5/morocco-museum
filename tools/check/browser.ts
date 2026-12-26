@@ -3,6 +3,7 @@
 // every size and in Room mode it opens the two lists of the line "where and when" and measures them (in-page.js).
 // With the keys of a remote control alone it walks through the museum, and from a record page to a hall, to the
 // search page and into its box. In Chromium it also measures how much each page moves while it comes over a slow network.
+// Every search field and its button get the focus once, and the ring around them is read from a picture of the screen.
 //
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /land/rif/,/people/]
 //                                          [-- --visitors 4] [-- --engine webkit]
@@ -18,6 +19,7 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, firefox, webkit, type Page } from 'playwright';
+import sharp from 'sharp';
 import { ROOT } from './lib.ts';
 
 const option = (name: string): string | undefined => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
@@ -374,6 +376,57 @@ async function lookWithRemote(page: Page): Promise<void> {
   if (await on() === 'box' || at() !== '/search/') fail('Escape does not leave the search box, or leaves the page');
 }
 
+/**
+ * The ring of the focus around a search field and around its button is whole: no neighbour covers a side of it. The two
+ * touch, and the later one is painted over the ring of the earlier one unless the style sheet lifts the one with the
+ * focus. No property of the page says what is painted, so the ring is read from a picture of the screen: nine points on
+ * each side, in the middle of the line, must have the colour of the ring.
+ */
+const RING_PAGES = ['/', '/search/'];
+async function lookAtRings(page: Page, url: string): Promise<void> {
+  await page.goto(base + url, { waitUntil: 'load' });
+  let seen = 0;
+  for (const [w, hgt, room] of [[390, 844, false], [1440, 900, false], [1920, 1080, true]] as const) {
+    await page.setViewportSize({ width: w, height: hgt });
+    await page.evaluate(`document.documentElement.toggleAttribute('data-room', ${room})`);
+    for (const scheme of ['dark', 'light'] as const) {
+      await page.emulateMedia({ colorScheme: scheme, reducedMotion: 'reduce' });
+      await page.waitForTimeout(150);
+      for (const part of await page.locator('.find input:not([type=hidden]), .find button').all()) {
+        if (!await part.isVisible()) continue;
+        seen++;
+        // After a key the browser shows the ring for a focus that a script sets, as it does for the key Tab.
+        await page.keyboard.press('Shift');
+        await part.focus();
+        const ring = await page.evaluate(`(() => {
+          const el = document.activeElement;
+          el.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const s = getComputedStyle(el), r = el.getBoundingClientRect();
+          return { name: '<' + el.localName + '> of "' + (el.form?.getAttribute('aria-label') ?? '') + '"', shown: el.matches(':focus-visible') && s.outlineStyle !== 'none',
+            color: (s.outlineColor.match(/[\\d.]+/g) ?? []).slice(0, 3).map(Number), from: parseFloat(s.outlineOffset) + parseFloat(s.outlineWidth) / 2, x: r.x, y: r.y, w: r.width, h: r.height };
+        })()`) as { name: string; shown: boolean; color: number[]; from: number; x: number; y: number; w: number; h: number };
+        const add = (message: string) => { findings.push({ page: url, where: `${w}×${hgt}${room ? ', Room mode' : ''}, ${scheme}, the focus`, message }); };
+        if (!ring.shown) { add(`${ring.name} has the focus and shows no ring`); continue; }
+        const { data, info } = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+        // A side can lie between two pixels, so the pixels beside the middle of the line count too.
+        const painted = (x: number, y: number) => [-1, 0, 1].some((dx) => [-1, 0, 1].some((dy) => {
+          const [px, py] = [Math.floor(x) + dx, Math.floor(y) + dy];
+          return px >= 0 && py >= 0 && px < info.width && py < info.height && ring.color.every((v, i) => Math.abs(v - data[(py * info.width + px) * info.channels + i]!) <= 24);
+        }));
+        const along = Array.from({ length: 9 }, (_, i) => (i + 1) / 10);
+        const { x, y, w: wide, h: high, from } = ring;
+        const sides: [string, (at: number) => boolean][] = [
+          ['upper', (at) => painted(x + wide * at, y - from)], ['right', (at) => painted(x + wide + from, y + high * at)],
+          ['lower', (at) => painted(x + wide * at, y + high + from)], ['left', (at) => painted(x - from, y + high * at)],
+        ];
+        const covered = sides.filter(([, on]) => !along.every(on)).map(([side]) => side);
+        if (covered.length) add(`the ring around ${ring.name} is not whole: something covers its ${covered.join(' and its ')} side`);
+      }
+    }
+  }
+  if (!seen) findings.push({ page: url, where: 'the focus', message: 'the page has no search field to look at' });
+}
+
 // Several visitors at a time, each with a browser context of its own, take the next page from one list. A page that
 // cannot be looked at (it does not load, the browser loses it) is a finding and does not end the check.
 const VISITORS = Math.max(1, Number(option('--visitors') ?? 4));
@@ -434,6 +487,11 @@ try {
     while (next < shows.length) await lookAtShow(page, shows[next++]!);
     await context.close();
   }));
+  for (const url of RING_PAGES.filter((u) => !only || only.includes(u))) {
+    const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    await lookAtRings(await context.newPage(), url).catch((e) => { findings.push({ page: url, where: 'the focus', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
+    await context.close();
+  }
   if (!only || only.includes('/')) {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
     await lookWithRemote(await context.newPage()).catch((e) => { findings.push({ page: '/', where: 'remote control', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
