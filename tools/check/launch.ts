@@ -17,6 +17,7 @@ import { projectData } from '../graph/project.ts';
 import { ruleYears } from '../../site/lib/calendar.ts';
 import { accountFloor, coverageOf, reached, shares, sparse, type Share } from '../../site/lib/coverage.ts';
 import { load } from '../../site/lib/store.ts';
+import { loadStories } from '../../site/lib/story.ts';
 import { arabicGroups, arabicSortKey, FIRST_WORDS, GROUP_FROM } from '../../site/templates/arabic.ts';
 import { arabicName, hasThumb } from '../../site/templates/parts.ts';
 import { rulersOf } from '../../site/templates/calendar.ts';
@@ -150,8 +151,19 @@ export function hasRecord(id: string): boolean {
   const mark = `"id":"${id}"`;
   return shards(id.slice(0, id.indexOf('/'))).some((f) => readFileSync(f, 'utf8').split('\n').some((line) => line.includes(mark) && (JSON.parse(line) as { id?: string }).id === id));
 }
-/** The number of records of a class: the lines of its files that are not empty. */
+/**
+ * The stories with their kinds: the texts of content/en/story/, and a record of data/ whose text is not there. A story
+ * is made from its text, so it counts with or without a record, and once.
+ */
+export function storyKinds(texts: { slug: string; kind: string }[] = loadStories(), lines: string[] = shards('story').flatMap((f) => readFileSync(f, 'utf8').split('\n'))): Map<string, string | undefined> {
+  const out = new Map<string, string | undefined>();
+  for (const line of lines) if (line.trim()) { const r = JSON.parse(line) as { id: string; kind?: string }; out.set(r.id, r.kind); }
+  for (const s of texts) out.set(`story/${s.slug}`, s.kind);
+  return out;
+}
+/** The number of records of a class: the lines of its files that are not empty; for the stories, their texts. */
 export function count(cls: string): number {
+  if (cls === 'story') return storyKinds().size;
   let n = 0;
   for (const f of shards(cls)) for (const line of readFileSync(f, 'utf8').split('\n')) if (line.trim()) n++;
   return n;
@@ -279,9 +291,9 @@ export function launchPoints(
 
   // 4. The stories and the ways into the search.
   const stories = count('story');
-  if (stories < FLOORS.stories) say('data/story/', `${stories} stories; the floor is ${FLOORS.stories}`);
-  const long = shards('story').flatMap((f) => readFileSync(f, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l) as { kind?: string })).filter((s) => s.kind === 'long-view').length;
-  if (stories && !long) say('data/story/', 'no story is a long view (a story that walks through the chapters)');
+  if (stories < FLOORS.stories) say('content/en/story/', `${stories} ${stories === 1 ? 'story' : 'stories'}; the floor is ${FLOORS.stories}`);
+  const long = [...storyKinds().values()].filter((kind) => kind === 'long-view').length;
+  if (stories && !long) say('content/en/story/', 'no story is a long view (a story that walks through the chapters)');
   const guides = json('schema/search-guides.json') as { guides: unknown[]; typed: unknown[]; start: { people: Record<string, unknown> | unknown[]; connections?: { one?: unknown[]; two?: unknown[] } } };
   const people = Array.isArray(guides.start.people) ? guides.start.people.length : Object.keys(guides.start.people).length;
   if (guides.guides.length < FLOORS.guides) say('schema/search-guides.json', `${guides.guides.length} subject guides; the floor is ${FLOORS.guides}`);

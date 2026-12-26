@@ -701,9 +701,11 @@ they run `npm run check`, which passes on a museum that is still being filled an
 yet full is a point of `npm run check:launch`, by name.
 
 1. **A page (T6).** One function, `site/lib/floor.ts`, decides whether a record has a page; the generator, the graph
-   and the check `floor` ask it. A record needs an English label and a line of its own, a stated tie to Morocco, and
+   and the check `floor` ask it. A record needs an English label, a stated tie to Morocco, and
    something to read or to see: a position (a place), an account, a picture that may be shown, or three kinds of facts
-   and links. A monument whose one Latin name is French passes with the tag `fr`. The name of a place or a person is
+   and links. Its line "In one line", where it has one, is not the raw description of a source. A record without a
+   line passes this condition: T7 says that a raw description is edited by the museum "or the line is left out", so a
+   missing line is allowed, and a person with an account does not lose the page for it. A monument whose one Latin name is French passes with the tag `fr`. The name of a place or a person is
    the same word in both languages, so its tag says nothing. A chapter that a tool worked out from a date is no tie
    and no kind. A record below the floor is a row of its parent's page, an entry of the search and a line of the open
    data; its address leads to the parent, and it is no node of the graph. A source always has its page, because

@@ -3,7 +3,8 @@
 // parent), and so do the graph, the coverage and the check `floor`: nobody decides it a second time.
 //
 // A record of a class that gets pages has a page only when all three hold:
-//   1. label: a label in English, and a line "In one line" that is not the raw description of a source;
+//   1. label: a label in English; and its line "In one line", where it has one, is not the raw description of a
+//             source. A record without a line passes: target T7 lets the museum leave the line out;
 //   2. tie:   a stated tie to Morocco: a place, a state or a chapter, or a link to a record that has one;
 //   3. more:  an account, or a picture, or three or more sourced facts or links of different kinds, or, for a
 //             place, a position.
@@ -46,9 +47,12 @@ export function hasEnglishLabel(r: Pick<R, 'cls' | 'label' | 'names'>): boolean 
   return r.cls === 'monument' && tags.includes('fr');
 }
 
-/** The line under the title is there, and it is not copied from a source. The line of a record of islam.museum is a line that a museum wrote. */
-export function hasOwnLine(r: Pick<R, 'desc' | 'x' | 'src'>): boolean {
-  if (!r.desc?.trim()) return false;
+/**
+ * The line under the title is not copied from a source. A record without a line passes: the museum leaves a line out where it has not
+ * written one (target T7). The line of a record of islam.museum is a line that a museum wrote.
+ */
+export function hasNoRawLine(r: Pick<R, 'desc' | 'x' | 'src'>): boolean {
+  if (!r.desc?.trim()) return true;
   const from = typeof r.x?.ds === 'number' ? r.src[r.x.ds]?.id : undefined;
   return from === undefined || from === 'source/islam-museum' || from === 'source/morocco-museum';
 }
@@ -99,7 +103,7 @@ export function hasMore(store: Look, r: R, has: (r: R) => boolean = written): bo
 export function lacks(store: Look, r: R, has?: (r: R) => boolean): Lack[] {
   if (ALWAYS.includes(r.cls)) return [];
   const out: Lack[] = [];
-  if (!hasEnglishLabel(r) || !hasOwnLine(r)) out.push('label');
+  if (!hasEnglishLabel(r) || !hasNoRawLine(r)) out.push('label');
   if (!hasTie(store, r)) out.push('tie');
   if (!hasMore(store, r, has)) out.push('more');
   return out;

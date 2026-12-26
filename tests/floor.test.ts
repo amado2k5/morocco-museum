@@ -1,7 +1,7 @@
 // The floor of a page (target T6, decision D77): the rule, its one exception, and the check that finds a fault.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyFloor, hasEnglishLabel, hasOwnLine, hasTie, lacks } from '../site/lib/floor.ts';
+import { applyFloor, hasEnglishLabel, hasNoRawLine, hasTie, lacks } from '../site/lib/floor.ts';
 import type { R, Store } from '../site/lib/store.ts';
 import { card, link } from '../site/templates/parts.ts';
 import { floorProblems, type Built, type Low } from '../tools/check/floor.ts';
@@ -54,10 +54,21 @@ test('the label: English, or for a monument a French name that is tagged as one'
 
 test('the line: written by a museum, and not the text of a source', () => {
   const line = (desc: string | undefined, ds?: number, id = 'source/a-book') => ({ desc, src: [{ id }], x: ds === undefined ? {} : { ds } }) as unknown as R;
-  assert.ok(hasOwnLine(line('A line.')));
-  assert.ok(!hasOwnLine(line(undefined)));
-  assert.ok(!hasOwnLine(line('A line.', 0)));
-  assert.ok(hasOwnLine(line('A line.', 0, 'source/islam-museum')), 'islam.museum writes its lines itself');
+  assert.ok(hasNoRawLine(line('A line.')));
+  assert.ok(hasNoRawLine(line(undefined)), 'a line may be left out (target T7)');
+  assert.ok(!hasNoRawLine(line('A line.', 0)));
+  assert.ok(hasNoRawLine(line('A line.', 0, 'source/islam-museum')), 'islam.museum writes its lines itself');
+});
+
+test('a record without a line has a page with an account or three kinds of facts, and none with neither', () => {
+  const bare = rec('person/no-line', { desc: undefined, rel: [['born_in', 'place/a-town', { s: 0 }]] } as Partial<R>);
+  const s = storeOf(fez(), bare);
+  assert.deepEqual(lacks(s, bare, () => true), [], 'an account');
+  assert.deepEqual(lacks(s, { ...bare, start: { y: 1300, p: 'year' }, facts: [{ k: 'occupation', v: 'poet', s: 0 }] } as R, no), [], 'three kinds');
+  assert.deepEqual(lacks(s, bare, no), ['more'], 'neither');
+  assert.deepEqual(lacks(s, { ...bare, rel: [] } as R, () => true), ['tie'], 'the tie is still asked for');
+  // A raw description is no line of the museum, with an account or without one.
+  assert.deepEqual(lacks(s, { ...bare, desc: 'human settlement', x: { ds: 0 } } as unknown as R, () => true), ['label']);
 });
 
 test('the tie: stated by the record, or by a record that it is linked to; a year alone is no tie', () => {

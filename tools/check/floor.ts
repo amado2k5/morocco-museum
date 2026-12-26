@@ -24,7 +24,7 @@ export interface Built {
 }
 export type Low = Pick<R, 'id' | 'cls' | 'label' | 'url'> & { lack: Lack[] };
 
-const WORDS: Record<Lack, string> = { label: 'no English label with a line of its own', tie: 'no stated tie to Morocco', more: 'nothing to read or to see beyond its name' };
+const WORDS: Record<Lack, string> = { label: 'no English label, or a line that is the raw description of a source', tie: 'no stated tie to Morocco', more: 'nothing to read or to see beyond its name' };
 
 /** The problems. `high` are the ids at or above the floor, `low` the records below it. Pure, for the test. */
 export function floorProblems(high: Iterable<string>, low: Low[], built: Built): { file: string; message: string }[] {
