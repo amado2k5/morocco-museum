@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { ancestor, stepsToTry } from '../site/scripts/basemap-layer.js';
-import { CLOSE, NEAR, pointStore } from '../site/scripts/atlas-points.js';
+import { CLOSE, landRings, NEAR, pointStore } from '../site/scripts/atlas-points.js';
+import { stillLand } from '../site/lib/atlas-frame.ts';
 import { atlasStrings } from '../site/templates/atlas.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
@@ -109,4 +110,17 @@ test('where a tile is absent the layer draws the part of a wider tile that cover
   assert.deepEqual(stepsToTry(12, 5, 10), [2, 3, 4, 5, 6, 7]);
   assert.deepEqual(stepsToTry(7, 5, 10), [0, 1, 2]);
   assert.deepEqual(stepsToTry(4, 5, 10), []);
+});
+
+test('the land under the tiles is the land of the still picture, back in its place on the ground', () => {
+  const locator = readFileSync(join(ROOT, 'site', 'static', 'map-land.svg'), 'utf8');
+  const rings = landRings(stillLand(locator), INDEX.frame);
+  const land = /\bd="([^"]+)"/.exec(locator)[1];
+  assert.equal(rings.length, land.split('M').length - 1);
+  const [x, y] = /^M([\d.]+) ([\d.]+)/.exec(land).slice(1).map(Number);
+  assert.ok(Math.abs(rings[0][0][0] - (36.6 - y / 50)) < 0.01 && Math.abs(rings[0][0][1] - (x / 43.9 - 17.6)) < 0.03);
+  // Fez lies on the land and the open sea west of it does not.
+  const inside = ([lat, lon]) => rings.reduce((n, r) => n + r.reduce((k, [a, b], i) => { const [c, d] = r[(i + 1) % r.length]; return k + ((a > lat) !== (c > lat) && lon < ((d - b) * (lat - a)) / (c - a) + b ? 1 : 0); }, 0), 0) % 2 === 1;
+  assert.equal(inside([34.04, -5]), true);
+  assert.equal(inside([34.04, -12]), false);
 });

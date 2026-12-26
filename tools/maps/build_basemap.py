@@ -53,9 +53,11 @@ COVER = "datasets/landcover/esa-worldcover-2021"
 
 # The frame in degrees: tools/ingest/lib/frame.ts. tests/basemap.test.ts compares the two.
 WEST, EAST, SOUTH, NORTH = -17.6, -0.6, 20.4, 36.6
-# Where the drawing ends. It fades into the page outside the frame. The sources on the drive end at 36 degrees
-# north, so there it fades inside the frame: the last 0.08 degrees, north of every place of the museum.
-DRAWN = {"west": (-18.0, 0.4), "south": (20.0, 0.4), "east": (-0.2, 0.4), "north": (36.0, 0.08)}  # edge, width of the fade
+# The ground that is drawn: the frame with a margin, so no edge is ever in the map. The sources on the drive end at 36
+# degrees north, inside the frame. There the tiles become clear in the last 0.08 degrees, north of every place of the
+# museum, and the plain shape of the land under them (site/scripts/atlas.js) goes on to the edge of the frame.
+DRAWN = {"west": -18.0, "south": 20.0, "east": -0.2, "north": 36.0}
+NORTH_FADE = 0.08
 
 TILE = 512  # pixels on a side; the site shows a tile on 256 or on 512 CSS pixels (site/scripts/basemap-layer.js)
 
@@ -107,8 +109,8 @@ def edges(z: int, x: int, y: int, nx: int, ny: int, margin: int) -> tuple[np.nda
 
 def tiles_of(z: int, box: tuple[float, float, float, float]) -> list[tuple[int, int]]:
     """Every tile of a zoom that touches a box and the drawn ground."""
-    west, south = max(box[0], DRAWN["west"][0]), max(box[1], DRAWN["south"][0])
-    east, north = min(box[2], DRAWN["east"][0]), min(box[3], DRAWN["north"][0])
+    west, south = max(box[0], DRAWN["west"]), max(box[1], DRAWN["south"])
+    east, north = min(box[2], DRAWN["east"]), min(box[3], DRAWN["north"])
     return [(x, y) for y in range(math.floor(tile_y(north, z)), math.ceil(tile_y(south, z)))
             for x in range(math.floor(tile_x(west, z)), math.ceil(tile_x(east, z)))]
 
@@ -222,16 +224,10 @@ def relief(heights: np.ndarray, ground: np.ndarray, k: float) -> np.ndarray:
     return np.clip(out, -1.0, 1.0)
 
 
-def shown(lons: np.ndarray, lats: np.ndarray) -> np.ndarray:
-    """How much of the map is seen at each pixel: 1 inside, 0 where the page begins."""
-    def ramp(t):
-        t = np.clip(t, 0.0, 1.0)
-        return t * t * (3.0 - 2.0 * t)
-    lon, lat = (lons[:-1] + lons[1:]) / 2, (lats[:-1] + lats[1:]) / 2
-    (w, wf), (e, ef), (s, sf), (n, nf) = (DRAWN[k] for k in ("west", "east", "south", "north"))
-    across = ramp((lon - w) / wf) * ramp((e - lon) / ef)
-    down = ramp((lat - s) / sf) * ramp((n - lat) / nf)
-    return (down[:, None] * across[None, :]).astype(np.float32)
+def shown(lats: np.ndarray, width: int) -> np.ndarray:
+    """How much of the map is seen at each pixel: 1 inside, 0 north of the sources."""
+    t = np.clip((DRAWN["north"] - (lats[:-1] + lats[1:]) / 2) / NORTH_FADE, 0.0, 1.0)
+    return np.repeat((t * t * (3.0 - 2.0 * t)).astype(np.float32)[:, None], width, axis=1)
 
 
 def layers_of(z: int, x: int, y: int, nx: int, ny: int, heights: Source, cover: Source) -> dict[str, np.ndarray]:
@@ -262,7 +258,7 @@ def layers_of(z: int, x: int, y: int, nx: int, ny: int, heights: Source, cover: 
     middle = np.radians((lats1[:-1] + lats1[1:]) / 2)[1:-1]
     ground = 2 * ORIGIN / (TILE * 2 ** z) * np.cos(middle)
     out["relief"] = relief(metres, ground, EXAGGERATION[z])[1:-1, 1:-1]
-    out["shown"] = shown(lons, lats)
+    out["shown"] = shown(lats, len(lons) - 1)
     return out
 
 
@@ -271,7 +267,8 @@ def rgb(value: str) -> np.ndarray:
 
 
 def compose(style: dict, layers: dict[str, np.ndarray]) -> np.ndarray:
-    """The picture of a block in one style. Each kind of ground gives its colour by its share of the pixel."""
+    """The picture of a block in one style, as red, green, blue and how much is seen. Each kind of ground gives its
+    colour by its share of the pixel."""
     light, dark = np.clip(layers["relief"], 0, 1)[..., None], np.clip(-layers["relief"], 0, 1)[..., None]
     out = np.zeros((*layers["relief"].shape, 3), np.float32)
     for kind in GROUND:
@@ -283,8 +280,8 @@ def compose(style: dict, layers: dict[str, np.ndarray]) -> np.ndarray:
             continue
         flat, k = rgb(colour["flat"]), np.float32(colour["relief"])
         out += (flat + (rgb(colour["light"]) - flat) * light * k + (rgb(colour["shadow"]) - flat) * dark * k) * layers[kind][..., None]
-    page = rgb(style["background"])
-    return np.clip(np.rint(page + (out - page) * layers["shown"][..., None]), 0, 255).astype(np.uint8)
+    seen = layers["shown"][..., None] * np.float32(255)
+    return np.clip(np.rint(np.concatenate([out, seen], axis=2)), 0, 255).astype(np.uint8)
 
 
 def draw(z: int, block: tuple[int, int], tiles, sources_, styles: dict):
@@ -301,7 +298,8 @@ def draw(z: int, block: tuple[int, int], tiles, sources_, styles: dict):
             if not layers["shown"][part].any():
                 continue
             buffer = io.BytesIO()
-            Image.fromarray(np.ascontiguousarray(picture[part])).save(buffer, "WEBP", quality=WEBP_QUALITY, method=6)
+            whole = picture[part][..., 3].min() == 255  # a tile without a clear part needs no fourth channel
+            Image.fromarray(np.ascontiguousarray(picture[part][..., :3] if whole else picture[part])).save(buffer, "WEBP", quality=WEBP_QUALITY, method=6)
             out.append((name, z, x, y, buffer.getvalue()))
     return out
 

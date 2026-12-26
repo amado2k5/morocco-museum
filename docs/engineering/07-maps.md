@@ -56,15 +56,31 @@ The rule is decision D68. The page is `/land/atlas/`.
 | The script of the map | `site/scripts/atlas.js` |
 | Which files of points are asked for, and what the page says about them | `site/scripts/atlas-points.js` |
 | The layer that reads the tiles | `site/scripts/basemap-layer.js` |
+| The shape of the box, and the still picture `/atlas/land.svg` | `site/lib/atlas-frame.ts` |
 | The styles | `site/styles/atlas.css` |
 | Leaflet and PMTiles, copied from `node_modules` into `assets/vendor/` | `site/lib/assets.ts` |
 | The overlays: the list and its rule | `schema/map-overlays.json`, `site/lib/overlays.ts` |
 | The rivers | `tools/maps/build_rivers.ts`, `data/_atlas/rivers.json` |
 | The land under the points | `tools/maps/build_basemap.py`, `tools/maps/styles.json` |
 
-**Without scripts** the page is the list of the 14 lands and the 12 regions, each with the drawing of the locator, its
+**The box of the map** has the shape of the frame of D53. `frameRatio` computes the width divided by the height from the
+corners of the frame in Web Mercator (0.917), the build writes the number into `atlas.css`, and the box takes it as its
+`aspect-ratio`, so the room is kept before the script runs. The first view fits the frame to the box; that zoom is the
+smallest one, and the bounds are the frame, so a visitor never sees past the picture.
+
+- From 900 pixels: the map on the left, at most 82 hundredths of the screen high; on the right "Go to a land", the groups
+  one under the other, the legend (open), the sentence about the rivers, the credits.
+- Below 900 pixels: the controls, the map (narrower and centred when 82 hundredths of the screen is its limit), the legend
+  (closed), the credits.
+- A name stays in the box: it goes to another side of its point or is not written. A popup without room above its point
+  stands under it, because the map cannot move to make room. A message of the map stands on its lower edge.
+- The browser check looks at the shape, the first view, the names and the legend at each of its 14 sizes, and holds the layout
+  shift of the atlas under 0.05 at each of them, also with the two stand-in fonts for the Arabic names.
+
+**Without scripts** the same box shows a still picture of the whole frame: the drawing of the locator, moved to the Mercator
+map by the build, with the best-known places as dots. The list of the 14 lands and the 12 regions follows, each with the drawing of the locator, its
 places as dots, and a link. The same lists stand under the map when scripts run. When the script of the map cannot
-run, they are the page again.
+run, the still picture and the lists are the page again.
 
 **The land** is two PMTiles archives of WebP tiles, one for each theme. A tile has 512 pixels. It stands on 256 CSS
 pixels on a dense screen and on 512 on another. The script reads the zooms from the header of the archive. Where the
@@ -74,8 +90,11 @@ archive has no tile, the layer draws the part of a wider tile that covers the sa
   built land, water. WorldCover has one class for bare ground and sand, so the atlas cannot tell them apart.
 - The sea and the inland water have one colour. WorldCover gives the open sea no value, and two colours would draw a
   line between the two that is not on the ground.
-- The heights and the land cover on the drive end at 36.0 degrees north. The frame ends at 36.6. The drawing fades
-  into the page from 35.92 to 36.0 degrees, north of every place of the museum. The south of Iberia is not drawn.
+- The heights and the land cover on the drive end at 36.0 degrees north. The frame ends at 36.6. The tiles
+  become clear from 35.92 to 36.0 degrees, north of every place of the museum. Under them lies the plain shape of the land
+  of Natural Earth, taken from the still picture, so the Strait and the south of Iberia are drawn to the edge of the box
+  in one flat colour, without hills. The other three edges of the drawing lie outside the frame, and nobody sees them.
+  The same plain land shows when the tiles do not come.
 - `tests/basemap.test.ts` holds that a name is readable on every colour of the ground (4.5:1), that a point stands
   out from it (3:1), and that the tool opens the two sources and nothing else.
 
@@ -94,7 +113,8 @@ place of the census that is the number of languages of Wikipedia that have it: 8
 from 15 languages; only a list made by hand gives it 1. On 26 December 2026 that is 73 of 1,646 points (9 and 64): 65 towns, 4
 monuments, 2 communes, Volubilis and Sijilmasa. From zoom 8 it asks
 for the files of the lands in view. A land that the visitor chooses comes whole at any zoom. The first view of a phone
-asks for three small files, 16 kilobytes together before compression. A test holds them under 24,000 bytes, and the file of a land
+asks for three small files, 16 kilobytes together before compression. The still picture
+is one more, 23 kilobytes before compression. A test holds them under 24,000 bytes, and the file of a land
 under 25,000.
 
 **Three states of the points** are tested in `tests/atlas.test.js`, and in a browser by `npm run check:browser`: the

@@ -10,6 +10,23 @@ export const CLOSE = 9;
 /** Puts words into a sentence: {0}, {1}. */
 export const say = (text, ...args) => text.replace(/\{(\d)\}/g, (_, i) => String(args[Number(i)]));
 
+/**
+ * The land of the still picture (/atlas/land.svg, site/lib/atlas-frame.ts) as rings of [latitude, longitude]. The land is
+ * the first path; its points are "M x y l dx dy … z" in the units of the picture, on the Mercator map.
+ */
+export function landRings(svg, [w, s, e, n]) {
+  const [, wide, high] = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg).map(Number);
+  const up = (lat) => Math.asinh(Math.tan((lat * Math.PI) / 180));
+  const at = (x, y) => [(Math.atan(Math.sinh(up(n) - (y / high) * (up(n) - up(s)))) * 180) / Math.PI, w + (x / wide) * (e - w)];
+  return / d="([^"]+)"/.exec(svg)[1].split('M').slice(1).map((part) => {
+    const v = part.match(/-?\d*\.?\d+/g).map(Number);
+    let [x, y] = v;
+    const ring = [at(x, y)];
+    for (let i = 2; i < v.length; i += 2) ring.push(at(x += v[i], y += v[i + 1]));
+    return ring;
+  });
+}
+
 export function pointStore(get, indexUrl) {
   const points = new Map();
   // The state of the file of each land: absent (never asked), 'asked', 'here' or 'failed'. A failed file is asked for again.

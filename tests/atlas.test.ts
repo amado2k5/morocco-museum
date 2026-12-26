@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { emitAtlas, groupOf, GROUPS, pointOf, rankOf, type Point } from '../site/lib/atlas.ts';
+import { frameRatio, mercator, STILL_FILE, STILL_H, STILL_W, stillLand, stillXY, toMercator } from '../site/lib/atlas-frame.ts';
 import { emitOverlays, overlayProblems, overlaySwitches, registered, type Overlay } from '../site/lib/overlays.ts';
 import { load, type R, type Store } from '../site/lib/store.ts';
 import { t } from '../site/lib/strings.ts';
@@ -77,7 +78,11 @@ const body = (overlays: Overlay[] = []) => atlasBody(store, 10, overlays).s;
 
 test('without scripts the page is the list of every land and every region, each with a still map and a link', () => {
   const html = body();
-  assert.match(html, /<div class="atlas" id="atlas" hidden /);
+  // The still picture of the whole frame stands in the box of the map, with the best-known places in the colours of the lands.
+  const picture = /<div class="atlas-frame"><div class="pm atlas-still">(<svg .*?<\/svg>)<\/div><div class="atlas-map" id="atlas-map"/.exec(html)?.[1];
+  assert.ok(picture);
+  assert.ok(picture.includes(`viewBox="0 0 ${STILL_W} ${STILL_H}"`) && picture.includes(`<use href="${STILL_FILE}#land"/>`));
+  assert.equal((picture.match(/<path class="atlas-dots" data-q="[a-z-]+" d="(?:M\d+ \d+h0)+"\/>/g) ?? []).length, 6);
   const still = html.slice(html.indexOf('id="h-atlas-lands"'));
   const regions = (store.byClass.get('place') ?? []).filter((p) => p.kind === 'region');
   assert.equal(store.lands.length, 14);
@@ -137,4 +142,32 @@ test('an overlay is off by default, and the legend shows its source, its date an
   const written = new Map<string, string>();
   emitOverlays(list, { write: (path: string, text: string) => { written.set(path, text); } } as never, files);
   assert.deepEqual([...written], [['atlas/overlays/test-line.json', geojson]]);
+});
+
+test('the box of the map has the shape of the frame of D53 in Web Mercator', () => {
+  // One degree of longitude and one of latitude are equal at the equator, and near 60 degrees the second is twice the first.
+  assert.ok(Math.abs(frameRatio({ west: 0, east: 1, south: -0.5, north: 0.5 }) - 1) < 1e-4);
+  assert.ok(Math.abs(frameRatio({ west: 0, east: 1, south: 59.5, north: 60.5 }) - 0.5) < 1e-3);
+  // The whole square of the web map: 85.0511 degrees is where its height is its width.
+  assert.ok(Math.abs(frameRatio({ west: -180, east: 180, south: -85.0511288, north: 85.0511288 }) - 1) < 1e-6);
+  const by = ((MAP_FRAME.east - MAP_FRAME.west) * Math.PI) / 180 / (mercator(MAP_FRAME.north) - mercator(MAP_FRAME.south));
+  assert.equal(frameRatio(), by);
+  assert.ok(frameRatio() > 0.91 && frameRatio() < 0.92);
+  // The style sheet takes the number from the function, and the box stands before the script runs.
+  const css = readFileSync(join(ROOT, 'site', 'styles', 'atlas.css'), 'utf8');
+  assert.match(css, /--frame: FRAME_RATIO;/);
+  assert.match(css, /\.atlas-frame \{[^}]*aspect-ratio: var\(--frame\)/);
+});
+
+test('the still picture is the drawing of the locator on the Mercator map', () => {
+  assert.deepEqual(stillXY(MAP_FRAME.north, MAP_FRAME.west), [0, 0]);
+  assert.deepEqual(stillXY(MAP_FRAME.south, MAP_FRAME.east), [STILL_W, STILL_H]);
+  assert.equal(toMercator('M0 0l746.3 0 0 810z'), `M0 0l${STILL_W} 0 0 ${STILL_H}z`);
+  assert.throws(() => toMercator('M0 0c1 1 2 2 3 3'), /command c/);
+  const locator = readFileSync(join(ROOT, 'site', 'static', 'map-land.svg'), 'utf8');
+  const still = stillLand(locator);
+  // The land, four steps of high ground and the rivers; as many parts as the locator has, and nothing added.
+  assert.equal((still.match(/<path /g) ?? []).length, 6);
+  const lines = (svg: string) => [...svg.matchAll(/\bd="([^"]+)"/g)].map((m) => m[1]!.replace(/[^Mlz]/g, ''));
+  assert.deepEqual(lines(still), lines(locator).filter((d) => d));
 });

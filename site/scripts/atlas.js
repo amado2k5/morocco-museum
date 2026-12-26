@@ -1,15 +1,23 @@
 // The atlas: Leaflet over the museum's own drawing of the land (PMTiles) and the points of the place and monument
 // records. The page is complete without this script: it is then the list of the lands and the regions, each with a
 // small still map. Every file comes from this site. Design: docs/engineering/07-maps.md, section 3.
-import { CLOSE, pointStore, say } from './atlas-points.js';
+import { CLOSE, landRings, pointStore, say } from './atlas-points.js';
 import { basemapLayer } from './basemap-layer.js';
 
 const box = document.getElementById('atlas');
-if (box) start().catch(() => { box.hidden = true; box.dataset.off = ''; });
+if (box) { openKey(); start().catch(() => { box.dataset.off = ''; }); }
 
-const FAR = 4.5; // the widest zoom: the whole frame on a small phone
 const NEAREST = 13; // the nearest zoom of the map
 const MOST = 1200; // the most points drawn at once
+
+/** The legend stands open beside the map, and closed under it (atlas.css has the same width). */
+function openKey() {
+  const wide = matchMedia('(min-width: 900px)');
+  const set = () => { box.querySelector('.atlas-key').open = wide.matches; };
+  set();
+  wide.addEventListener('change', set);
+  box.dataset.set = '';
+}
 
 function loadScript(src) {
   return new Promise((done, fail) => {
@@ -40,13 +48,12 @@ async function start() {
   const store = pointStore(getJson, box.dataset.index);
   await store.open();
 
-  box.hidden = false;
   const [mapEl, listEl, countEl, noteEl, baseNoteEl, landEl] = ['atlas-map', 'atlas-list', 'atlas-count', 'atlas-note', 'atlas-base-note', 'atlas-land'].map((id) => document.getElementById(id));
 
   // Where to begin: the address may name a view (?at=11/34.0433/-5.0033) or a land (?land=draa).
   const asked = () => {
     const q = new URLSearchParams(location.search);
-    const view = /^(\d{1,2}(?:\.5)?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/.exec(q.get('at') ?? '');
+    const view = /^(\d{1,2}(?:\.\d{1,2})?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/.exec(q.get('at') ?? '');
     if (view) return { zoom: Number(view[1]), center: [Number(view[2]), Number(view[3])] };
     const land = store.land(q.get('land') ?? '');
     return land ? { land } : null;
@@ -55,22 +62,64 @@ async function start() {
   const [w, s, e, n] = store.index?.frame ?? [-17.6, 20.4, -0.6, 36.6];
   const frame = L.latLngBounds([[s, w], [n, e]]);
   const map = L.map(mapEl, {
-    center: frame.getCenter(), zoom: FAR, zoomSnap: 0.5, minZoom: FAR, maxZoom: NEAREST, fadeAnimation: false, zoomControl: false, attributionControl: false,
-    maxBounds: frame.pad(0.1), maxBoundsViscosity: 0.8, renderer: L.canvas({ padding: 0.3, tolerance: 8 }),
+    zoomSnap: 0, maxZoom: NEAREST, fadeAnimation: false, zoomControl: false, attributionControl: false,
+    maxBounds: frame, maxBoundsViscosity: 1, bounceAtZoomLimits: false, renderer: L.canvas({ padding: 0.3, tolerance: 8 }),
   });
-  L.control.zoom({ zoomInTitle: S.zoomIn, zoomOutTitle: S.zoomOut }).addTo(map);
-  map.on('popupopen', (event) => event.popup.getElement().querySelector('.leaflet-popup-close-button')?.setAttribute('aria-label', S.close));
-  // The first view shows the whole frame, so that no land is cut off at the north or at the south.
-  const showAll = () => map.fitBounds(frame);
+  const zoomEl = L.control.zoom({ zoomInTitle: S.zoomIn, zoomOutTitle: S.zoomOut }).addTo(map).getContainer();
+  map.on('popupopen', ({ popup }) => {
+    popup.getElement().querySelector('.leaflet-popup-close-button')?.setAttribute('aria-label', S.close);
+    keepInside(popup);
+  });
+  // The box has the shape of the frame, so the whole frame fills it. That is the first view and the widest one.
+  const showAll = () => map.fitBounds(frame, { animate: false });
+  const atWidest = () => map.getZoom() <= map.getMinZoom();
+  const fit = () => {
+    const whole = map._loaded && atWidest();
+    map.options.minZoom = 0;
+    map.setMinZoom(map.getBoundsZoom(frame, true));
+    if (whole) showAll();
+  };
+  fit();
+  map.on('resize', fit);
+  /** The map cannot move beyond the frame, so a popup without room above its point stands under it, inside the box. */
+  function keepInside(popup) {
+    const node = popup.getElement();
+    const put = (x, y) => { popup.options.offset = [x, 7 + y]; popup.update(); };
+    node.classList.remove('atlas-moved');
+    put(0, 0);
+    const m = mapEl.getBoundingClientRect(), r = node.getBoundingClientRect(), gap = 4;
+    let y = 0;
+    if (r.top < m.top + gap) {
+      y = m.top + map.latLngToContainerPoint(popup.getLatLng()).y + 12 - r.top;
+      if (r.bottom + y > m.bottom - gap) y = m.top + gap - r.top;
+    }
+    const buttons = zoomEl.getBoundingClientRect();
+    const left = r.top + y < buttons.bottom + gap ? buttons.right + gap : m.left + gap;
+    const x = r.left < left ? left - r.left : Math.min(0, m.right - gap - r.right);
+    if (!x && !y) return;
+    node.classList.add('atlas-moved');
+    put(x, y);
+  }
   let chosen = '';
   const goTo = (land) => {
     chosen = land ? land.id : '';
     landEl.value = chosen;
     if (!land) showAll();
-    else if (land.box) map.fitBounds([[land.box[1], land.box[0]], [land.box[3], land.box[2]]], { padding: [16, 16] });
+    else if (land.box) map.fitBounds([[land.box[1], land.box[0]], [land.box[3], land.box[2]]], { padding: [16, 16], animate: false }).panInsideBounds(frame, { animate: false });
   };
   const first = asked();
-  if (first?.center) map.setView(first.center, first.zoom); else goTo(first?.land);
+  if (first?.center) map.setView(first.center, first.zoom).panInsideBounds(frame, { animate: false }); else goTo(first?.land);
+
+  // The plain shape of the land, under the tiles. The sources of the tiles end at 36 degrees north, inside the frame: this
+  // shape goes on to its edge. It is also what the visitor sees where no tile comes.
+  map.createPane('ground').style.zIndex = 150;
+  let ground;
+  try {
+    const answer = await fetch(box.dataset.land);
+    if (answer.ok) ground = L.polygon(landRings(await answer.text(), [w, s, e, n]), { pane: 'ground', renderer: L.canvas({ pane: 'ground', padding: 0.3 }), interactive: false, stroke: false, fillOpacity: 1 });
+  } catch { /* The tiles and the points stand without it. */ }
+  if (ground) box.dataset.ground = '';
+  const paintGround = () => ground?.setStyle({ fillColor: getComputedStyle(box).getPropertyValue('--g-bare').trim() }).addTo(map);
 
   // The land under the points, in the theme of the page. When the theme changes, the other archive is shown.
   const night = matchMedia('(prefers-color-scheme: dark)');
@@ -80,6 +129,7 @@ async function start() {
   const paintBase = async () => {
     const mine = ++turn;
     box.dataset.style = dark() ? 'dark' : 'light';
+    paintGround();
     paintRivers();
     const made = await basemapLayer(L, window.pmtiles, dark() ? box.dataset.tilesDark : box.dataset.tilesLight).catch(() => null);
     if (mine !== turn) return;
@@ -141,7 +191,7 @@ async function start() {
     const size = map.getSize();
     const most = Math.max(10, Math.min(60, Math.round((size.x * size.y) / 12000)));
     const at = (p) => map.latLngToContainerPoint([p[0], p[1]]);
-    const taken = [[0, 0, 64, 108]]; // the two buttons
+    const taken = [[0, 0, zoomEl.offsetLeft + zoomEl.offsetWidth + 6, zoomEl.offsetTop + zoomEl.offsetHeight + 6]]; // the two buttons
     const known = list.filter((p) => p[5] <= 2).map((p) => { const { x, y } = at(p); return { p, box: [x - 5, y - 5, x + 5, y + 5] }; });
     const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
     const sides = new Map();
@@ -208,7 +258,7 @@ async function start() {
       const open = p[4] === 'c';
       const colour = colours[p[8]];
       const mark = new Mark([p[0], p[1]], { group: p[4], radius: p[5] === 1 ? 7 : p[5] === 2 ? 5.5 : 4.5, color: open ? colour : halo, weight: open ? 2 : 1.5, fillColor: open ? halo : colour, fillOpacity: 1 });
-      mark.bindPopup(() => popup(p), { maxWidth: 280 });
+      mark.bindPopup(() => popup(p), { maxWidth: Math.min(280, map.getSize().x - zoomEl.offsetWidth - 90), maxHeight: map.getSize().y - 60, autoPan: false });
       const side = sides.get(p);
       if (side) mark.bindTooltip(p[3], { permanent: true, direction: side, offset: OFFSET[side], className: 'atlas-label', interactive: false });
       marks.addLayer(mark);
@@ -218,8 +268,9 @@ async function start() {
     listEl.replaceChildren(...(items.length ? [el('ul', { class: 'cards' }, ...items)] : []));
     noteEl.textContent = store.notice(S, lands, chosen, rivers !== null);
     countEl.textContent = !store.index ? '' : seen.length > drawn.length ? say(S.countMost, drawn.length, seen.length) : say(zoom < CLOSE ? S.countZoom : S.count, seen.length);
+    // The whole frame has a zoom of its own on every screen, so its address is the plain one.
     const c = map.getCenter();
-    history.replaceState(history.state, '', `?at=${zoom}/${c.lat.toFixed(4)}/${c.lng.toFixed(4)}`);
+    history.replaceState(history.state, '', atWidest() ? location.pathname : `?at=${Number(zoom.toFixed(2))}/${c.lat.toFixed(4)}/${c.lng.toFixed(4)}`);
   }
 
   // The switches of the groups.
@@ -252,4 +303,6 @@ async function start() {
   await Promise.all([paintBase(), draw()]);
   // A sign for the checks and the screenshots: the first view is drawn.
   box.dataset.ready = '1';
+  // A name that was measured in the type of the device can be wider in the type of the museum.
+  if (document.fonts.status === 'loading') document.fonts.ready.then(draw);
 }
