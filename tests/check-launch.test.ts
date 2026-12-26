@@ -10,6 +10,7 @@ import { minNodesFor, WORKFLOW } from '../tools/graph/min-nodes.ts';
 import type { R } from '../site/lib/store.ts';
 import { GROUP_FROM } from '../site/templates/arabic.ts';
 import { PERSPECTIVES } from '../site/templates/territory.ts';
+import { stateProblems } from '../tools/ingest/lib/imports.ts';
 
 // The deploy tools are plain scripts without type declarations, so this one is loaded by its path.
 const smokeParts: string = '../tools/deploy/smoke-parts.mjs';
@@ -80,6 +81,14 @@ test('the museum is not ready while the sourced note on Western Sahara or the st
   // The repository as it is: the points stand exactly while the two are not there.
   const written = hasRecord(TERRITORY_STORY) || ['md', 'views.json'].every((x) => existsSync(join(ROOT, `content/en/${TERRITORY_STORY}.${x}`)));
   assert.equal(about(launchPoints(null)).length, (existsSync(join(ROOT, TERRITORY_NOTE)) ? 0 : 1) + (written ? 0 : 1));
+});
+
+test('a list of imported files that is older than the newest manifests is a point', () => {
+  const about = (imports: () => string[]) => launchPoints(null, () => true, () => true, undefined, undefined, undefined, imports).filter((p) => p.file === 'data/_imports/');
+  assert.deepEqual(about(() => []), []);
+  assert.deepEqual(about(() => ['the list of met is older than the newest manifests: 2 gone']).map((p) => p.message), ['the list of met is older than the newest manifests: 2 gone']);
+  // The repository as it is.
+  assert.deepEqual(launchPoints(null).filter((p) => p.file === 'data/_imports/').map((p) => p.message), stateProblems());
 });
 
 test('the built site is asked only when a folder is given', () => {

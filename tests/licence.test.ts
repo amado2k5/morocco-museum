@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { COPY, normaliseLicence } from '../tools/ingest/lib/licence.ts';
+import { COPY, lineLicence, normaliseLicence } from '../tools/ingest/lib/licence.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
 const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
@@ -31,8 +31,16 @@ const cases: [string, string, boolean][] = [
   ["Public domain in Morocco by the author's death (Law 2-00 as amended by Law 34-05); US status not checked: read and cite, republish only after checking", 'morocco-pd', false],
   ['Edition may be in copyright: read and cite only, never republish', 'read-only', false],
   ['Historic Hansard (UK Parliament); read and cite', 'read-only', false],
+  // The Haut-Commissariat au Plan opens its figures and closes its documents.
+  ["Haut-Commissariat au Plan: its Conditions générales d'utilisation allow free download and reuse of the indicators of hcp.ma 'conformément aux dispositions de la licence CC BY 4.0', but forbid other reproduction without prior written permission 'ou conformément aux principes Open Access': cite HCP; republish figures, not the documents", 'read-only', false],
+  ['Free to read; no copying without the prior written permission of the library', 'read-only', false],
   ['CC BY-NC-SA 4.0', 'nc', false],
   ['CC BY-NC-ND', 'nc', false],
+  ['Licence Ouverte 1.0', 'cc-by', true],
+  ['Licence Ouverte / Open Licence', 'cc-by', true],
+  ['Official document, read and cited', 'official-cite', false],
+  ['Official page, read and cited', 'official-cite', false],
+  ['Official text, read and cite only', 'read-only', false],
   ['', 'unknown', false],
   ['some unknown terms', 'unknown', false],
 ];
@@ -63,4 +71,28 @@ test('"Not in copyright" is the public domain, and "In copyright" is not', () =>
   assert.equal(normaliseLicence('NOT_IN_COPYRIGHT'.replaceAll('_', ' ')).cls, 'pd');
   assert.equal(normaliseLicence('In copyright').cls, 'read-only');
   assert.equal(normaliseLicence('May be in copyright').cls, 'read-only');
+});
+
+test('the open licence of the French state keeps its own name', () => {
+  assert.deepEqual(normaliseLicence('Licence Ouverte 1.0 (Etalab)'), { cls: 'cc-by', name: 'Licence Ouverte 1.0', copy: true });
+  assert.equal(normaliseLicence('Licence Ouverte').name, 'Licence Ouverte');
+  assert.equal(normaliseLicence('CC BY 4.0').name, undefined);
+});
+
+test('a line with a sentence and a class: the four rules, and every difference is said', () => {
+  const of = (license: string | undefined, license_class?: string) => { const l = lineLicence({ license, license_class }, classes); return [l.cls, l.copy, l.differs !== undefined]; };
+  // The sentence gives none: the class of the line, when it is a class of the museum.
+  assert.deepEqual(of('some unknown terms', 'cc-by'), ['cc-by', true, false]);
+  assert.deepEqual(of(undefined, 'official-cite'), ['official-cite', false, false]);
+  assert.deepEqual(of('some unknown terms', 'no-such-class'), ['unknown', false, false]);
+  assert.deepEqual(of('some unknown terms', 'toString'), ['unknown', false, false]);
+  assert.deepEqual(of('CC BY 4.0'), ['cc-by', true, false]);
+  // Only one of them forbids copying: that one.
+  assert.deepEqual(of('CC BY 4.0', 'read-only'), ['read-only', false, true]);
+  assert.deepEqual(of('CC BY-NC 4.0', 'cc-by'), ['nc', false, true]);
+  // Both forbid it: the class of the line. Both allow it: the class of the sentence.
+  assert.deepEqual(of('In copyright', 'official-cite'), ['official-cite', false, true]);
+  assert.deepEqual(of('CC BY-SA 4.0', 'cc-by'), ['cc-by-sa', true, true]);
+  assert.deepEqual(of('CC BY 4.0', 'cc-by'), ['cc-by', true, false]);
+  assert.match(lineLicence({ license: 'CC BY 4.0', license_class: 'read-only' }, classes).differs!, /the sentence gives cc-by and the line read-only: read-only stands/);
 });
