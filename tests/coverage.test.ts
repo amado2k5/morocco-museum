@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { ACCOUNT_FLOORS, ARAB_CONQUEST, accountFloor, coverageOf, coverageText, measure, reached, shares, sparse, TEXT_FLOORS, under, type Coverage, type TextRow, type WrittenGaps } from '../site/lib/coverage.ts';
 import { load, type R, type Store } from '../site/lib/store.ts';
-import { coverageProblems, measureProblems, rewritten, searchable } from '../tools/check/coverage.ts';
+import { coverageProblems, measureProblems, rewritten, searchable, spreadLines } from '../tools/check/coverage.ts';
 import { gapsText } from '../tools/ingest/lib/gaps.ts';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -139,4 +139,15 @@ test('the measured file is compared with the records: a count that is one off an
   old.classes.event!.below++;
   assert.match(measureProblems(coverageText(old), now)[0]!.message, /is not the measure of the records of today/);
   assert.match(measureProblems(undefined, now)[0]!.message, /is missing/);
+});
+
+test('the spread of the texts: each one beside the floor of its kind', () => {
+  assert.deepEqual(spreadLines([text('monument/a-gate', 200, 4, 2), { ...text('period/old', 748, 30, 6), kind: 'chapter' }, text('monument/a-wall', 90, 2, 1)]), [
+    'chapter: 1 text(s), 748 to 748 words',
+    `  period/old: 748 words (floor ${TEXT_FLOORS.chapter.words}), 30 citations (floor ${TEXT_FLOORS.chapter.citations}), 6 sources (floor ${TEXT_FLOORS.chapter.sources}); UNDER THE FLOOR`,
+    'record: 2 text(s), 90 to 200 words',
+    `  monument/a-wall: 90 words (floor ${TEXT_FLOORS.record.words}), 2 citations (floor ${TEXT_FLOORS.record.citations}), 1 sources; UNDER THE FLOOR`,
+    `  monument/a-gate: 200 words (floor ${TEXT_FLOORS.record.words}), 4 citations (floor ${TEXT_FLOORS.record.citations}), 2 sources`,
+  ]);
+  assert.deepEqual(spreadLines([]), []);
 });
