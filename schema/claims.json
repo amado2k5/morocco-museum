@@ -1,0 +1,28 @@
+{
+  "about": "The fixed facts that may stand on the site as a typed number beside a noun of the museum's stock (decision D77). `where`: the string (`site/strings/en.json <key>`) or the file that types the words; without it, words of the built pages that the code computes and cannot mark. `text`: the words, as the check `claims` prints them. `reason`: why they are no count, or why they are fixed, by design or by a named source. `claim`: the key of the figure (site/lib/claims.ts) when the words state a figure of the museum; the check compares the two. Keep this list short: a figure of the museum is printed with its key.",
+  "fixed": [
+    {"where": "site/strings/en.json cal.century.rule", "text": "100 years", "reason": "The length of a century; it is no figure of the museum."},
+    {"where": "site/strings/en.json turns.deep.note", "text": "two chapters", "reason": "The sentence describes the row of deep time, and reads better with a word.", "claim": "n:deep-chapters"},
+    {"where": "site/strings/en.json doors.label", "text": "eight doors", "reason": "The name of the hall's group; the check holds it against the number of doors.", "claim": "n:doors"},
+    {"where": "site/strings/en.json doors.own", "text": "eight doors", "reason": "The sentence that explains the choice of the doors, in words.", "claim": "n:doors"},
+    {"where": "site/strings/en.json rec.door", "text": "eight doors", "reason": "The line of a record that names its door, in words.", "claim": "n:doors"},
+    {"where": "site/strings/en.json hall.doors.lede", "text": "Eight kinds", "reason": "The first sentence of the hall begins with the word.", "claim": "n:doors"},
+    {"where": "site/strings/en.json doors.own", "text": "eight kinds", "reason": "The same sentence says it a second time, in words.", "claim": "n:doors"},
+    {"where": "site/strings/en.json turns.deep.note", "text": "hundreds of thousands of years", "reason": "The length of deep time in words, as the years of the two chapters show it; no figure of the museum."},
+    {"where": "site/strings/en.json share.alt", "text": "story, beside its eight", "reason": "The eight points of the star of the mark, which is one drawing."},
+    {"where": "site/strings/en.json cal.year.rule1", "text": "Two things in the same year", "reason": "It is no count of the stock: an example of a rule, any two things."},
+    {"where": "site/strings/en.json cx.lede", "text": "two records", "reason": "It is no count of the stock: the two ends of a way that the visitor chooses."},
+    {"where": "site/strings/en.json cx.pickB", "text": "record, to find the way between the two", "reason": "It is no count of the stock: the two ends of a way that the visitor chooses."},
+    {"where": "site/strings/en.json cx.how2", "text": "two records", "reason": "It is no count of the stock: the two ends of a way that the visitor chooses."},
+    {"where": "site/strings/en.json cx.none", "text": "two letters or more, then choose a record", "reason": "It is no count of the stock: the letters that the visitor types before the list opens."},
+    {"where": "site/strings/en.json cx.notFound", "text": "records give no chain of six", "reason": "It is no count of the stock: the longest way that the search of the page tries."},
+    {"where": "site/strings/en.json cx.notFound", "text": "records give no chain of six links or fewer between these two", "reason": "It is no count of the stock: the two ends of a way that the visitor chooses."},
+    {"where": "site/strings/en.json cx.weak", "text": "two records", "reason": "It is no count of the stock: the two ends of a way that the visitor chooses."},
+    {"where": "site/strings/en.json home.way.graph.d", "text": "two records", "reason": "It is no count of the stock: the two ends of a way that the visitor chooses."},
+    {"where": "site/strings/en.json territory.pending", "text": "states none of the three", "reason": "It is no count of the stock: the three positions that the note sets side by side by the rule of the museum."},
+    {"where": "site/lib/coverage.ts", "text": "records (importance 1", "reason": "The name of a level of importance in the report of the coverage; no count."},
+    {"where": "site/lib/coverage.ts", "text": "records (importance 2", "reason": "The name of a level of importance in the report of the coverage; no count."},
+    {"text": "fourteen lands", "reason": "The lands are fixed by the museum's own design (schema/lands.json); an attribute takes no mark, and the code computes the word.", "claim": "n:lands"},
+    {"text": "1 The first people", "reason": "The number of the first chapter in the lists of the chapters, before its name."}
+  ]
+}

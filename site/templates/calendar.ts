@@ -8,6 +8,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { DateV } from '../../tools/ingest/lib/types.ts';
 import { allDays, calendarOf, centuriesOf, centuryUrl, centuryYears, chaptersIn, dayKey, dayName, dayNeighbours, dayUrl, DAYS_IN, isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignWords, reignYears, ruleYears, rulersByChapter, surpriseList, whenWords, yearsWords, yearUrl, CALENDAR_CLASSES, SPAN_CLASSES, type Calendar, type DayEntry, type Reign, type RulerRules, namedChapter } from '../lib/calendar.ts';
 import { centuryName, centuryOf, hijriYears, year } from '../lib/dates.ts';
+import { counts } from '../lib/claims.ts';
 import { h, join as joinParts, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byTime, type R, type Store } from '../lib/store.ts';
@@ -147,7 +148,7 @@ ${pager(url, p, count)}</div>`;
         out.page(at, page(store, { url: at, title: count > 1 ? `${title}, page ${p}` : title, desc: t('cal.group.desc', plural.toLowerCase(), o.name), chapter: o.chapter, hall: 'time', layout: 'p-list' }, body));
         pages++;
       }
-      more = h`<p class="more">${t('cal.group.shown', num(shown.length), num(all.length))} <a href="${url}">${t('cal.group.all', num(all.length), plural.toLowerCase(), o.name)}</a></p>`;
+      more = h`<p class="more">${counts('cal.group.shown', shown.length, all.length)} <a href="${url}">${counts('cal.group.all', all.length, plural.toLowerCase(), o.name)}</a></p>`;
     }
     html.push(h`<section aria-labelledby="h-${cls}">${countHead(2, plural, all.length, `h-${cls}`)}<ul class="cards">${shown.map((r) => entry(store, r, { pic: cls === 'object' }))}</ul>${more}</section>`);
   }
@@ -171,7 +172,7 @@ function centuryPages(store: Store, out: Out): number {
     const prev = centuries[i - 1];
     const next = centuries[i + 1];
     const body = h`<div class="list-page cal">${crumbs(trail)}
-<header class="list-head"><h1>${cap(name)}</h1><p class="list-count">${yearsWords(a, b)} · ${t('cal.count', num(list.length))}</p>
+<header class="list-head"><h1>${cap(name)}</h1><p class="list-count">${yearsWords(a, b)} · ${counts('cal.count', list.length)}</p>
 <p class="lede">${t('cal.century.lede')}</p></header>
 ${chapters.length ? h`<section aria-labelledby="h-chapters"><h2 id="h-chapters">${t('cal.chapters.head')}</h2>${chapterList(store, chapters)}</section>` : ''}
 ${rulersSection(store, a, b, t('cal.rulers.none.century'))}
@@ -205,7 +206,7 @@ function yearPages(store: Store, out: Out): number {
     const prev = years[i - 1];
     const next = years[i + 1];
     const body = h`<div class="list-page cal">${crumbs(trail)}
-<header class="list-head"><h1>${year(y)}</h1><p class="list-count">${t('cal.count', num(list.length))}${hy ? h` · <span class="derived">${t('rec.hijri', hy)}</span>` : ''}</p>
+<header class="list-head"><h1>${year(y)}</h1><p class="list-count">${counts('cal.count', list.length)}${hy ? h` · <span class="derived">${t('rec.hijri', hy)}</span>` : ''}</p>
 <p class="lede">${t('cal.year.lede', year(y))}</p></header>
 <div class="notice"><p>${t('cal.year.rule1')}</p><p>${t('cal.year.rule2')} <a href="${centuryUrl(c)}">${cap(`the ${centuryName(c)}`)}</a></p></div>
 ${chapters.length ? h`<section aria-labelledby="h-chapters"><h2 id="h-chapters">${t('cal.chapters.head')}</h2>${chapterList(store, chapters)}</section>` : ''}
@@ -269,7 +270,7 @@ function dayPages(store: Store, out: Out): number {
     // Where a day has more than the cap, the best-known stay. They are shown in the order of the years.
     const shown = list.slice().sort((p, q) => byImportance(p.r, q.r) || p.y - q.y).slice(0, DAY_CAP).sort((p, q) => p.y - q.y || p.r.sort.localeCompare(q.r.sort));
     return h`<section aria-labelledby="h-${id}">${countHead(2, head, list.length, `h-${id}`)}<ul class="cards by-year">${shown.map(line)}</ul>${
-      list.length > shown.length ? h`<p class="more">${t('cal.group.shown', num(shown.length), num(list.length))}</p>` : ''}</section>`;
+      list.length > shown.length ? h`<p class="more">${counts('cal.group.shown', shown.length, list.length)}</p>` : ''}</section>`;
   };
   for (const [m, d] of allDays()) {
     const url = dayUrl(m, d);
@@ -285,7 +286,7 @@ function dayPages(store: Store, out: Out): number {
       .filter(([day, by]) => day && dayKey(...day) !== dayKey(...by) && dayKey(...day) !== dayKey(m, d))
       .map(([day, _by, words]) => h`${t(words)}: <a href="${dayUrl(...day!)}">${dayName(...day!)}</a>.`);
     const body = h`<div class="list-page cal">${crumbs(trail)}
-<header class="list-head"><h1>${title}</h1><p class="list-count">${t('cal.count', num(list.length))}</p>
+<header class="list-head"><h1>${title}</h1><p class="list-count">${counts('cal.count', list.length)}</p>
 <p class="lede">${t('cal.day.lede')}</p></header>
 ${list.length ? h`${section('events', t('cal.day.events'), list.filter((e) => e.r.cls === 'event'))}
 ${section('births', t('cal.day.births'), list.filter((e) => e.r.cls === 'person' && e.what === 'start'))}
@@ -412,18 +413,18 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const says = deep ? t('cal.rulers.deep') : pointsTo ? `${t('cal.rulers.none')} ${t('cal.rulers.elsewhere.says', pointsTo)}` : !from ? t('cal.rulers.none') : `${to && to !== from ? t('cal.rulers.from', from, to) : from}${c.gaps.length ? ` · ${c.gaps.length === 1 ? t('cal.rulers.gap.one') : t('cal.rulers.gap.many', num(c.gaps.length))}` : ''}`;
     // Each chapter is folded: its line says who it holds, and the lines together are the menu of the page.
     return h`<details class="reign-ch" data-c="${slug}"><summary><span class="n">${ch.n}</span> <h2 id="c-${slug}">${ch.label}</h2> <span class="y">${cap(chapterYears(ch))}</span>${deep ? '' : h` <span class="count">${
-      all.size === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(all.size))}</span>`} <span class="says">${says}</span>${reignLine(c, ch)}</summary>
+      all.size === 1 ? counts('cal.rulers.one', 1) : counts('cal.rulers.many', all.size)}</span>`} <span class="says">${says}</span>${reignLine(c, ch)}</summary>
 <div class="reign-in"><p class="to-ch"><a href="/${ch.id}/">${t('cal.rulers.read', ch.label)}</a></p>${dated}${elsewhere}${undated}</div></details>`;
   });
-  const lost = got.unplaced.length ? h`<details class="reign-ch"><summary><h2 id="c-none">${t('cal.rulers.unplaced')}</h2> <span class="count">${got.unplaced.length === 1 ? t('cal.rulers.one') : t('cal.rulers.many', num(got.unplaced.length))}</span></summary><div class="reign-in"><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></div></details>` : '';
+  const lost = got.unplaced.length ? h`<details class="reign-ch"><summary><h2 id="c-none">${t('cal.rulers.unplaced')}</h2> <span class="count">${got.unplaced.length === 1 ? counts('cal.rulers.one', 1) : counts('cal.rulers.many', got.unplaced.length)}</span></summary><div class="reign-in"><ul class="reigns">${got.unplaced.map((x) => (ruleYears(x) ? datedRow(x) : undatedRow(x)))}</ul></div></details>` : '';
   const rows = counted.size;
   const url = '/time/rulers/';
   const body = h`<div class="list-page cal rulers">${crumbs([['/time/', 'Time']])}
-<header class="list-head"><h1>${t('cal.rulers.title')}</h1><p class="list-count">${t('cal.rulers.count', num(rows), store.chapters.length)}</p>
+<header class="list-head"><h1>${t('cal.rulers.title')}</h1><p class="list-count">${counts('cal.rulers.count', rows, store.chapters.length)}</p>
 <p class="lede">${t('cal.rulers.lede', country)}</p></header>
 <p class="cal-note">${t('cal.rulers.key')}</p>
 <div class="reign-chs" data-fold="${t('cal.rulers.open')}|${t('cal.rulers.close')}">${sections}${lost}</div>
-<section class="reign-how" aria-labelledby="h-how"><h2 id="h-how">${t('cal.rulers.how')}</h2><p>${t('cal.rulers.rule1')}</p><p>${t('cal.rulers.rule2')}</p><p>${t('cal.rulers.rule3', num(rules.exclude.length))}</p></section></div>`;
+<section class="reign-how" aria-labelledby="h-how"><h2 id="h-how">${t('cal.rulers.how')}</h2><p>${t('cal.rulers.rule1')}</p><p>${t('cal.rulers.rule2')}</p><p>${counts('cal.rulers.rule3', rules.exclude.length)}</p></section></div>`;
   out.page(url, page(store, { url, title: t('cal.rulers.title'), desc: t('cal.rulers.lede', country), hall: 'time', layout: 'p-list', head: TIME_CSS, scripts: ['/assets/fold.js'] }, body));
   return { pages: 1, rows, gaps };
 }
@@ -439,7 +440,7 @@ function surprisePage(store: Store, out: Out): { pages: number; count: number } 
   const list = surprises(store);
   const url = '/surprise/';
   const body = h`<div class="list-page cal">${crumbs([])}
-<header class="list-head"><h1>${t('cal.surprise.title')}</h1><p class="list-count">${t('cal.surprise.count', num(list.length))}</p>
+<header class="list-head"><h1>${t('cal.surprise.title')}</h1><p class="list-count">${counts('cal.surprise.count', list.length)}</p>
 <p class="lede">${t('cal.surprise.lede')}</p></header>
 ${list.length ? h`<div data-surprise>${cards(store, list.slice().sort(byTime), { pic: true })}</div>` : h`<p>${t('cal.surprise.none')}</p>`}</div>`;
   out.page(url, page(store, { url, title: t('cal.surprise.title'), desc: t('cal.surprise.desc'), layout: 'p-list', scripts: ['/assets/surprise.js'] }, body));

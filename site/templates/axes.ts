@@ -18,7 +18,7 @@ import { librarySection } from './library.ts';
 import { listPages } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
 import { territoryNote } from './territory.ts';
-import { claims } from '../lib/claims.ts';
+import { claims, counts, here as counted } from '../lib/claims.ts';
 import { sparse } from '../lib/coverage.ts';
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
@@ -51,7 +51,7 @@ function classSections(store: Store, out: Out, base: string, heading: string, li
     here.push([`h-${cls}`, cap(c.plural), items.length]);
     parts.push(h`<section class="group" aria-labelledby="h-${cls}">${countHead(2, cap(c.plural), items.length, `h-${cls}`)}${
       cards(store, cls === 'object' ? frontRow(items, SHOW, (r) => hasThumb(store, r)) : (cls === 'event' ? items : sorted).slice(0, SHOW), { pic: cls === 'object' || cls === 'monument' })}${
-      items.length > SHOW ? h`<p class="more"><a href="${base}${cls}/">See all ${num(items.length)} ${c.plural}</a></p>` : ''}</section>`);
+      items.length > SHOW ? h`<p class="more"><a href="${base}${cls}/">See all ${counted(items.length)} ${c.plural}</a></p>` : ''}</section>`);
     if (items.length > SHOW) {
       pages += listPages(store, out, {
         base: `${base}${cls}/`, title: `${cap(c.plural)}: ${heading}`, items: sorted, crumbs: ctx.crumbs,
@@ -244,7 +244,7 @@ ${sourcesList(store, notes)}</article>`;
       const body = h`<article class="rec rec-crossing">${crumbs([[`/${l.id}/`, l.label], [`/${c.id}/`, c.label]])}
 <header class="rec-head"><p class="kicker">${t('crossing.kicker')}</p><h1>${title}</h1>
 <p class="when">${cap(chapterYears(c))}</p>
-<p class="lede">${list.length ? t(list.length === 1 ? 'crossing.one' : 'crossing.many', num(list.length)) : t('crossing.none')}</p>${
+<p class="lede">${list.length ? counts(list.length === 1 ? 'crossing.one' : 'crossing.many', list.length) : t('crossing.none')}</p>${
         list.length ? '' : h`<p>${raw(t('crossing.read', String(h`<a href="/${l.id}/${contentFile('land', slugOf(l.id)) ? '#h-account' : ''}">${l.label}</a>`), String(h`<a href="/${c.id}/${contentFile('period', slugOf(c.id)) ? '#h-account' : ''}">${c.label}</a>`)))}</p>`}</header>
 ${l.territory_note ? territoryNote(store, notes) : ''}
 ${secs.html}
