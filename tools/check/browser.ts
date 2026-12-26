@@ -20,6 +20,7 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, firefox, webkit, type Page } from 'playwright';
 import sharp from 'sharp';
+import { trialPages } from './trial-pages.ts';
 import { longestPlates } from '../../site/lib/plate.ts';
 import { load } from '../../site/lib/store.ts';
 import { ROOT } from './lib.ts';
@@ -49,11 +50,16 @@ const remember = (html: string): void => {
     if (w && h) for (const [url] of tag.matchAll(/\/media\/[^\s"]+/g)) if (!pictures.has(url)) pictures.set(url, [w, h]);
   }
 };
+// The kinds of page that the museum has no record for yet, built in memory on invented records and served beside dist/.
+const store = load();
+const trials = trialPages(store);
 const server = createServer((req, res) => {
   let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
   // No graph service stands behind this check: the address answers as the site Worker does when the service is away.
   if (path.startsWith('/api/graph/')) { res.writeHead(503, { 'content-type': 'application/json' }); res.end('{"error":"the graph service is away"}'); return; }
   if (path.endsWith('/')) path += 'index.html';
+  const trial = trials.get(path.replace(/index\.html$/, ''));
+  if (trial) { remember(trial); res.writeHead(200, { 'content-type': TYPES['.html']! }); res.end(trial); return; }
   const file = join(DIST, normalize(path));
   const size = pictures.get(path);
   if (size && !existsSync(file)) {
@@ -143,6 +149,7 @@ function samplePages(): string[] {
   first(/^\/library\/sources\/century\/[^/]+\/$/);
   first(/^\/library\/scripts\/$/);
   first(/^\/collection\/named\/[^/]+\/$/);
+  pages.push(...trials.keys());
   // Records chosen because they are long, hold much text in mixed scripts, or stand behind a notice. A later set adds
   // its own pages here when it adds the records.
   for (const u of PAGES_TO_KEEP) if (urls.includes(u) && !pages.includes(u)) pages.push(u);
@@ -151,7 +158,7 @@ function samplePages(): string[] {
   return quick ? pages.slice(0, 6) : pages;
 }
 /** The pages whose name plate is measured with a font of the device that is narrower and wider: the three longest, and the page where the fault was found. */
-const PLATES = [...longestPlates(load()), '/place/aarab-sebbah-gheris/'];
+const PLATES = [...longestPlates(store), '/place/aarab-sebbah-gheris/'];
 /** Pages of records that the check always looks at, once the museum has them. */
 const PAGES_TO_KEEP: string[] = [
   // Set 3. A state with the museum's own account and its notes; a city with the small map and many records that
@@ -345,7 +352,7 @@ async function lookAtShow(page: Page, url: string): Promise<void> {
 
 /**
  * "What to see" on paper: at the width of A4 less its margins, opened by its own address, the page shows the list and its map
- * alone, and nothing is wider than the paper.
+ * alone, and nothing is wider than the paper. A place in Western Sahara keeps its standing note with the list.
  */
 const A4 = { width: 718, height: 1047 };
 async function lookOnPaper(page: Page, url: string): Promise<void> {
@@ -357,11 +364,12 @@ async function lookOnPaper(page: Page, url: string): Promise<void> {
     const see = document.querySelector('#see');
     const seen = [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden'; });
     return { wide: Math.round(document.documentElement.scrollWidth - innerWidth), map: Boolean(see.querySelector('.pm-many')?.getBoundingClientRect().height), rows: see.querySelectorAll('li').length,
-      other: seen.filter((e) => !see.contains(e) && !e.contains(see)).slice(0, 3).map((e) => e.tagName.toLowerCase() + '.' + e.className) };
-  })()`) as { wide: number; map: boolean; rows: number; other: string[] };
+      note: [...document.querySelectorAll('.territory')].every((e) => seen.includes(e)), other: seen.filter((e) => !see.contains(e) && !e.contains(see) && !e.closest('.territory') && !e.querySelector('.territory')).slice(0, 3).map((e) => e.tagName.toLowerCase() + '.' + e.className) };
+  })()`) as { wide: number; map: boolean; rows: number; note: boolean; other: string[] };
   if (got.wide > 0) add(`the page is ${got.wide}px wider than the paper`);
   if (!got.map) add('the map is not on the paper');
   if (!got.rows) add('the list is not on the paper');
+  if (!got.note) add('the standing note of the place is not on the paper');
   if (got.other.length) add(`something else of the page is on the paper: ${got.other.join(', ')}`);
 }
 
@@ -623,7 +631,7 @@ try {
   }
   pictureWait = 0;
   // Every show, and the way through the museum with a remote control.
-  const shows = quick ? [] : (only ?? sitemapUrls()).filter((u) => /^\/(?:story|door)\/[^/]+\/show\/$/.test(u));
+  const shows = quick ? [] : (only ?? [...sitemapUrls(), ...trials.keys()]).filter((u) => /^(?:\/trial)?\/(?:story|door)\/[^/]+\/show\/$/.test(u));
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(VISITORS, shows.length) }, async () => {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
@@ -636,7 +644,8 @@ try {
     await lookAtRings(await context.newPage(), url).catch((e) => { findings.push({ page: url, where: 'the focus', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
     await context.close();
   }
-  for (const url of pages.filter((u) => existsSync(join(DIST, u, 'index.html')) && readFileSync(join(DIST, u, 'index.html'), 'utf8').includes(' id="see"'))) {
+  const htmlOf = (u: string) => trials.get(u) ?? (existsSync(join(DIST, u, 'index.html')) ? readFileSync(join(DIST, u, 'index.html'), 'utf8') : '');
+  for (const url of pages.filter((u) => htmlOf(u).includes(' id="see"'))) {
     const context = await browser.newContext();
     await lookOnPaper(await context.newPage(), url).catch((e) => { findings.push({ page: url, where: 'A4 paper, #see', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
     await context.close();

@@ -10,8 +10,9 @@
   .fig img { width: auto; max-width: 100%; height: auto; max-height: 120mm; }
   h2, h3 { break-after: avoid; }
   .see-print { display: none; }
-  /* "What to see", opened by its own address (#see): the paper holds the list and its map, and nothing else. */
-  body:has(#see:target) :is(.site-head, .site-foot, main *:not(:has(#see), #see, #see *)) { display: none !important; }
+  /* "What to see", opened by its own address (#see): the paper holds the list and its map, and nothing else but
+     the standing note of the place: a list of places in Western Sahara is never printed without it. */
+  body:has(#see:target) :is(.site-head, .site-foot, main *:not(:has(#see), #see, #see *, :has(.territory), .territory, .territory *)) { display: none !important; }
   .see-of { display: block; font-size: 11pt; }
   #see:target { margin: 0; break-before: avoid; }
   #see .see-cols { display: block; }
