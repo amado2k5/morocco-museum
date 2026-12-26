@@ -87,13 +87,16 @@ export function careOfEvent(e: WdEntity, kind: string, row?: string[]): string[]
 /** What a participant of the source is: a person, a party (a state, a house, a movement, an army), or unknown, because the copy has no type of it. */
 export type Sort = 'person' | 'party' | 'unknown';
 /**
- * The parties among the participants of an event. A person is no party. Where the list holds a person, the source lists
- * the people who took part, and a participant of no known type is not called a party and not counted as one.
+ * The parties among the participants of an event, in the order of the source. A person with a name is a party: a leader can
+ * stand for a whole side, and a page that left the leader out would name one side alone. Where the list holds a person, the source
+ * lists the people who took part: then a participant with no known type, and a person with no name, are left out, and the
+ * page says nothing of them. `blocked` is the hard block, by the id and by the name.
  */
-export function partiesAmong(list: string[], sortOf: (q: string) => Sort): { people: string[]; parties: string[]; untold: string[] } {
-  const by = (s: Sort) => list.filter((q) => sortOf(q) === s);
-  const people = by('person'), unknown = by('unknown');
-  return { people, parties: list.filter((q) => sortOf(q) === 'party' || (!people.length && sortOf(q) === 'unknown')), untold: people.length ? unknown : [] };
+export function partiesAmong(list: string[], sortOf: (q: string) => Sort, nameOf: (q: string) => string | undefined, blocked: (q: string, name: string | undefined) => boolean): { parties: string[]; untold: string[]; barred: number } {
+  const people = list.some((q) => sortOf(q) === 'person');
+  const open = list.filter((q) => !blocked(q, nameOf(q)));
+  const told = (q: string) => (sortOf(q) === 'person' ? nameOf(q) !== undefined : sortOf(q) === 'party' || !people);
+  return { parties: open.filter(told), untold: open.filter((q) => !told(q)), barred: list.length - open.length };
 }
 
 /** The parties of an event on contested ground: all of them, or none. One side named and the other not named takes a side. */
