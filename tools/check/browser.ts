@@ -94,9 +94,9 @@ function sitemapUrls(): string[] {
 function samplePages(): string[] {
   const pages = ['/', '/time/', '/land/', '/doors/', '/people/', '/collection/', '/library/', '/stories/', '/search/', '/search/subjects/',
     '/about/', '/about/method/', '/about/licences/', '/about/data/', '/about/privacy/', '/404.html', '/410.html', '/day/', '/day/07-30/',
-    // A chapter of deep time, a chapter with states, a land, the land that carries the standing note on Western Sahara,
-    // a door, and a land in a chapter.
-    '/period/first-people/', '/period/almohads/', '/land/rif/', '/land/sahara-oued-noun-to-oued-eddahab/', '/door/medina/', '/at/fez-meknes-sais/marinids/',
+    // A chapter of deep time, a chapter with states, a chapter since 1956, whose Turn carries the standing note on Western
+    // Sahara, a land, the land that carries that note, a door, and a land in a chapter.
+    '/period/first-people/', '/period/almohads/', '/period/morocco-today/', '/land/rif/', '/land/sahara-oued-noun-to-oued-eddahab/', '/door/medina/', '/at/fez-meknes-sais/marinids/',
     // The search page with results that the script wrote, a query that finds nothing, and the search for places
     // only, as the form "Find your town" of the home page sends it.
     '/search/?q=almohads', '/search/?q=zzzz+qqqq', '/search/?q=rif&in=place',
