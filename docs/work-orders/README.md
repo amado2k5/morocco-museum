@@ -52,6 +52,10 @@ Every file has these parts, in this order.
   `sysctl vm.swapusage` before a heavy step and wait when free swap is under 1 GB; the working clone on the
   internal disk; push after every finished step; `PLAYWRIGHT_SKIP_BROWSER_GC=1`; each helper gets a scratch
   folder of its own; nothing is written to the LaCie drive outside `MUSEUM_RAW` set in the same command.
+  Several sessions share this Mac, and the ground work's downloads and OCR run all the time: before a heavy
+  step read also the count of open files (`sysctl kern.num_files kern.maxfiles`). Commit and push small pieces
+  often, because a restart clears the scratch folders and the memory disks. Look inside a disk image in one
+  command, and eject or delete it in a later one, never in the same command: another session may be using it.
 - **Nobody deploys.** No agent starts a deploy, a media upload or a graph sync, plan-only runs included, creates
   a secret or changes the zone. The runbook tells the founder what to start.
 
@@ -74,7 +78,7 @@ own worktree. The list is filled as phase A settles each part; a line without a 
 | 09 | What arrived by request, and the research data already on the drive, item by item. Nothing is fetched: a missing source is a request | 00 | A |
 | 10 | Objects: one ingest tool for each open holder | 03, 05 | D |
 | 11 | Pictures from Wikimedia Commons, tied to places and monuments | 05 | D |
-| 12 | Picture review, derivatives, cards and packs | 10, 11 | E |
+| 12 | Picture review before the first upload (a hidden picture is not a deleted file: what is refused never enters a pack; the order ends with the list of files, if any, that the founder must delete in Cloudflare and purge), derivatives, cards and packs | 10, 11 | E |
 | 13 | The terrain tiles of the whole land, in both themes | — | A |
 | 14 | Roads and crossings | 01, 07 | D |
 | 15 | Time: centuries, years and days; the Turns for every chapter | 03, 06 | E |
@@ -88,4 +92,4 @@ own worktree. The list is filled as phase A settles each part; a line without a 
 | 23 | Fill and fix: the gaps by chapter and by land, the count before 1800 | 17 | I |
 | 24 | The museum read against itself | 23 | J |
 | 25 | The launch check to zero (one point: the harvest is FINAL and the last import took every live line), the runbook's numbers, the questions for the founder | 24, 00 run again | K |
-| 26 | The door on islam.museum, after the first deploy | the founder's deploys | L |
+| 26 | The door on islam.museum, after the first deploy: one pull request for a banner and links, like islam.museum's pull request 11990; all seven languages checked; `/` is Arabic and `/en/` is English, and both are tested; the founder merges. No change to `scripts/r2-cleanup.mjs`: the Egypt session's pull request adds `morocco/` to its list | the founder's deploys | L |
