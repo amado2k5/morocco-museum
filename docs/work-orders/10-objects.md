@@ -25,12 +25,13 @@ on the records of that day (letters: `a` place, `b` state or dynasty, `c` maker,
 | Cleveland: `cleveland-open-access/{metadata,images}` | 52 + 52 | 1 by `d`, 51 none (rule 4) | CC0 |
 | Chicago: `museums/aic/metadata` | 42, no picture | 42 by `a` | CC0 |
 | Minneapolis: `museums/mia/metadata` | 239, no picture; 12 more are withdrawn | 174 by `a`, 29 by `d`, 36 none | CC0 for the facts |
-| Princeton: `museums/princeton/{metadata,images}` | 68 + 8 | 14 by `a`, 3 by `d`, 51 none | pictures `pd`; 60 of the 68 metadata lines have the class `unknown` |
+| Princeton: `museums/princeton/{metadata,images}` | 68 + 8 | 14 by `a`, 3 by `d`, 51 none | pictures: the statement is an unsigned row, so none is copied (rule 11); 60 of the 68 metadata lines have the class `unknown` |
 | National Gallery of Art: `datasets/nga/*.csv` and `images/nga` | 123 rows; 37 images of 28 objects | 62 by `d`, 61 none | CC0 |
 | Berlin coin cabinet: `images/berlin-muenzkabinett/<id>/` | 8 coins, 16 images | 8 by the issuer (rule 14) | texts CC BY-SA 4.0, pictures `pdm` |
 
 **No tool for the Walters Art Museum.** The rule ties 0 of the 22,193 rows of `museums/walters/art.csv`, and no picture is on the
-drive. The holder is one row of `schema/gaps.json` with that reason.
+drive. The holder is one row of `schema/gaps.json` (`holders`) with that reason; `node tools/ingest/objects/holder-gap.ts --write` writes its
+figures, and the check `gaps` holds them.
 
 **Never used:** numismatics.org, ids.si.edu, the Wellcome Collection, the Penn Museum, the Rijksmuseum, and the bulk files of the
 Smithsonian (`19-source-shapes.md`, section 5), although 9 and 503 lines of the last two are live.
@@ -42,7 +43,7 @@ Smithsonian (`19-source-shapes.md`, section 5), although 9 and 503 lines of the 
 - A real line (from `data/object/met-00.jsonl`, some facts taken out):
 
 ```json
-{"id":"object/a-jewish-bride-in-tangier","kind":"print","label":"A Jewish Bride in Tangier","desc":"Print (etching; first state of four) of 1833 by Eugène Delacroix; in the Metropolitan Museum of Art, New York.","start":{"y":1833,"p":"year"},"end":{"y":1833,"p":"year"},"rel":[["held_by","holder/the-metropolitan-museum-of-art",{"s":0}],["in_period","period/sidi-mohammed-to-isly",{"s":0,"by":"date"}],["depicts","place/tangier",{"s":0,"by":"title"}]],"facts":[{"k":"accession number","v":"22.60.14","s":0}, …],"ext":{"met":"336668"},"img":["media/met-336668"], …}
+{"id":"object/a-jewish-bride-in-tangier","kind":"print","label":"A Jewish Bride in Tangier","desc":"Print (etching; first state of four) by Eugène Delacroix; in the Metropolitan Museum of Art, New York.","start":{"y":1833,"p":"year"},"end":{"y":1833,"p":"year"},"rel":[["held_by","holder/the-metropolitan-museum-of-art",{"s":0}],["in_period","period/sidi-mohammed-to-isly",{"s":0,"by":"date"}],["depicts","place/tangier",{"s":0,"by":"title"}]],"facts":[{"k":"accession number","v":"22.60.14","s":0}, …],"ext":{"met":"336668"},"img":["media/met-336668"], …}
 ```
 
 ## 5. Rules
@@ -67,8 +68,8 @@ Smithsonian (`19-source-shapes.md`, section 5), although 9 and 503 lines of the 
 7. **A picture needs a live line** with an open class, and the right of the picture itself. Minneapolis and Chicago come without
    pictures. Nothing is fetched. **Princeton: facts only**, until the ground work has answered. Send one message to `ground-work`:
    "Was the robots.txt of media.artmuseum.princeton.edu read for all robots, for the harvest's name and for Claude's agents, and
-   what does it say?" When the answer is that the host is open, the pictures of the tied objects 140545, 45564 and 47786 are used,
-   and no others. When it is closed, none.
+   what does it say?" The pictures of the tied objects 140545, 45564 and 47786 are used, and no others, when the host is open **and** the
+   statement on their lines is a signed row (rule 11). Otherwise none.
 8. **Works in copyright.** Many works at the National Gallery and in Minneapolis are photographs of the twentieth century. The
    fields `rights_type` (Minneapolis) and `openaccess` (`published_images.csv`) decide about the picture: only an open one is used.
    The object itself gets its record, with facts and a link to the holder's page. Below the floor it is a row at its holder.
@@ -98,6 +99,8 @@ Smithsonian (`19-source-shapes.md`, section 5), although 9 and 503 lines of the 
 19. **"From" is not a findspot.** No `found_at` comes from it.
 20. **The tie line is the holder's statement in the holder's words.** It keeps every "possibly", "probably" and "attributed", and
     every alternative ("Algeria or Morocco").
+    *Built:* the rules 14 and 17 to 20 are in the shared library, so a tool only fills the fields: `begin`, `end`, `dateText` and `people` of `ObjIn`
+    (`tools/ingest/objects/lib.ts`), and `issuers` and `mint` of `TieFields` (`tools/ingest/lib/ties.ts`).
 21. **Culture and country that disagree** are both printed, and the record gets no `made_in`.
 22. **The title** is marked as the holder's. **The alternative text** stands alone: it says what is seen, and does not lean on the
     title or the caption.

@@ -48,8 +48,10 @@ The kinds are in `schema/kinds.json`: `exhibit`, `tour`, `walk`, `long-view`, `p
 - **A long view** follows one subject through all ages. Each part names its chapter; the parts follow the order of time; it names 12
   chapters or more; and no chapter has more than a quarter of the parts. The two numbers are in `site/config/site.json`, `long_view`.
 - **Perspectives** has no parts. Its body is the cards of `<slug>.views.json` (`17-perspectives.md`).
-- **A walk** is read like every other story today. Work order 19 asks for more: a line `at:` for each stop, and "What you saw" for a
-  walk. This is being built on the branch `phase-a-pages`.
+- **A walk** is a story whose parts are stops. The first line under each heading is `at: <id>`, a place or a monument, and an empty line follows; the
+  build stops at a stop without it. A last paragraph that ends with a question mark is the question of the stop. A stop without a
+  picture of its own shows the lead picture of its record (D74, item 7). The museum has no walk yet; `tests/fixtures/story/trial-walk.txt` is
+  the example of the tests, and work order 19 writes the first.
 
 ## 5. The page to read
 

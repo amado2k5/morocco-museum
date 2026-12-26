@@ -139,6 +139,25 @@ files that the last plan saw. The table by source is
       in that sentence and gives `unknown`. It is no statement that you may sign. On the shelf an official text is `official-cite`
       (work order 08, rule 14): cited by page, not copied.
     - Most issues of the Bulletin officiel are scans without a text layer. The ground work read 17 of them on 26 December 2026 (852 pages: the Constitution of 2011, the Family Code in Arabic and French, Bulletin officiel 6340, 6440 and 6354, the three organic laws in French and five documents of the United Nations): `/Volumes/LaCie/morocco-museum-raw/ocr/<folder>__<file>/pages.json` and `book.txt`. It is machine reading: compare a quotation with the picture of the page before you use it. The page number there is the page of the PDF, not the printed one: say which you cite. Bulletin officiel 6380 (the organic laws in Arabic) keeps its own text layer and was not read again: look at its Arabic before you cite it. The report of the CNDH on Amazigh for 2021 was not read (Tifinagh). A scan not yet read cannot be cited; you read nothing by OCR.
+15. **General rules for every order that writes records or texts** (on `main` since 26 December 2026). Each stands again in the order that it
+    touches.
+    - *The source of each statement.* A record with two or more sources says for each name, fact, tie (`rel`), stop, stretch, `start` and `end`
+      which one it comes from: `s`, the number of the row in `src`. The check `sources` refuses it otherwise. A date from the record of
+      islam.museum that names no source there points to the row `source/islam-museum`.
+    - *The calendar.* `cal` is `gregorian` or `julian`, and no other; without it the date is Gregorian. A date that a source gives in the Hijri
+      calendar is stored converted, and the source's words stay in its `note` ("AH 750"). The check `schema` refuses any other calendar. To store a
+      Hijri date as such is a change of the design: it comes back to the architect (handoff, section 7).
+    - *A political party* comes in by the latest year that its founding date can mean, and only when that year is before 1956 (`keepGroup` in
+      `tools/ingest/lib/wd-slice.ts`). No party is left out by name.
+    - *A picture that waits for a reader of Arabic* (`waits` in `schema/media-review/<source>.json`) stays `hide`. The tools refuse any other
+      word until its row says who read the writing, when, and what it is (`read`: `by`, `at`, `says`).
+    - *A vote* is a row of `derived/elections.json`, written by hand from a page that you read, with `source` (the id of a source record), `loc`
+      and `says` (the source's own words). The check `sources` refuses a row without them.
+    - *A new language.* A language code without the string `rec.lang.<code>` in `site/strings/en.json` stops the build. Add the string in the
+      commit of the first record that has the language.
+    - *The safety check* reads every tracked text file and every file name, and prints the number of an entry and never a name. A hit is
+      repaired by taking the text out. An exception is the founder's decision alone (D79). Nobody writes a name of the list, or the words of
+      the look-alike title, in a file, a message or a commit.
 
 ## 6. Steps
 

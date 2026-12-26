@@ -10,8 +10,9 @@ stops, and the page says so.
 
 ## 2. Before you start
 
-- Merged: work orders 01 and 07 (the ancient places), and the route example of phase A (`phase-a-pages`: the Roman route with its
-  rows). `phase-a-pages` was in work on 26 December 2026; it brings the stops and the stretches.
+- Merged: work orders 01 and 07 (the ancient places), and `phase-a-pages`, on `main` since 26 December 2026 (pull request 27): the page of a
+  road with its stops and its stretches (`site/templates/route.ts`). `main` has no route record: the page was tested on invented ones
+  (`tools/check/trial-pages.ts`), and this order writes the first.
 - Read: `02-concept-and-journeys.md`, the point "Roads and crossings"; `19-source-shapes.md`, section 2, the row of Itiner-e, and
   section 6, point 5; `04-architecture.md`, the field `stops[]` and the relation `on_route`; `18-page-types.md`; `07-maps.md`; work
   order 07, rule on the circle of 40 km; decisions D68, D60.
@@ -46,8 +47,12 @@ and of al-Thurayya are signed rows of `schema/licence-statements.json`.
 - `tools/ingest/roads.ts`; `schema/routes.json` (the roads made by hand, rule 11); `data/route/<source>-00.jsonl`; relations
   `on_route` from the places. The kinds are those of `schema/kinds.json`: `roman-road`, `caravan-route`, `mountain-pass-road`,
   `makhzen-road`, `pilgrim-route`, `sea-route`, `railway`, `road`.
-- No route record was on GitHub on 26 December: take the shape of the record that phase A built, field by field. A real input
-  segment, shortened at the dots, shows what a stretch cites:
+- The shape is in `tools/ingest/lib/types.ts` and `04-architecture.md`, section 4. A stretch of `stretches[]` has `from` and `to` (`t` the words,
+  `id` where a record is joined), `km` (a list of lengths), `cert` (the source's word), `s` (required) and `line` (a list of lines, each point
+  `[latitude, longitude]`). A stop of `stops[]` has `id` or `t`, `geo` and `s`. An id that is no record stops the build.
+- `derived/thurayya.json`, the routes that the gazetteer alone gives (rule 9): `v` (1), `src`, and `rows` with `place` (a record), `to` (words), `id`
+  (a record, where the other end has one) and `s`. The reader is `thurayya` in `site/lib/derived.ts`.
+- A real input segment, shortened at the dots, shows what a stretch cites:
 
 ```json
 {"id": 963, "type": "Feature", "properties": {"name": "Tingi-Tamuda", "type": "Secondary Road", "lowerDate": 0, "upperDate": 0, "constructionPeriod": null, "segmentCertainty": "Conjectured", "itinerary": null, "author": "Mathias H. Johansen", "bibliography": "BAtlas 28", "_lengthInKm": 0.28425331188399183, "_id": 963, …}, "pleiadesPlaces": [{"id": 275732, "properties": {"name": "Tamuda", "type": "settlement", …}}, …]}

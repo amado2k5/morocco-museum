@@ -2,7 +2,8 @@
 
 Written on 26 December 2026 from an inventory of the generator (57 page families, 41 built, 16 not built) laid
 beside the concept (`02-concept-and-journeys.md`). Each line is a decision. "Phase A" means: built and checked
-in phase A with one real example. "Work order" means: the type exists after phase A and the work order fills it.
+in phase A with one real example. What is built, with its code, is in `20-page-types-built.md` (since 26 December 2026); a part
+without a record yet is tested on an invented one there. "Work order" means: the type exists after phase A and the work order fills it.
 
 ## 1. Classes without a record
 
@@ -15,7 +16,7 @@ that it also serves an example page of the editorial frames.
 | group | The Andalusis of Morocco, or the group of the stored Wikidata nearest to it | Wikidata | the Andalusi strand |
 | work | The Rawd al-Qirtas of Ibn Abi Zar, tied to the scans of its editions in the library | Wikidata and the library | "a work and its sources" |
 | topic | Tifinagh | Wikidata and the official texts | the Amazigh strand; the card on the script |
-| route | "Roman roads of Tingitana", one route with every stretch as a row and as a line on the map | the Itiner-e data on the drive | the display of rows; ordered stops come with the crossings of work order 14 |
+| route | "Roman roads of Tingitana", one route with every stretch as a row and as a line on the map | the Itiner-e data on the drive | the display of rows; ordered stops come with the crossings of work order 14. The page is built; `main` has no route record, and work order 14 writes it |
 | object, media, holder | One object of the Marinid age at the Metropolitan Museum of Art, with its picture | the Met's open access files on the drive | the picture road: derive, card, pack, review |
 | media with human remains | One open picture of the finds of Jebel Irhoud | Wikimedia Commons | frame 5 |
 | story | The perspectives on Western Sahara | the documents of the United Nations | frame 2 |
@@ -74,4 +75,5 @@ A change to the head rewrites every page in the bucket (about one write for each
 all museums share). So the head is settled in phase A: the preview card (JPEG, 1200 × 630, none for human
 remains, hidden pictures or pages with a care notice), the font preloads for the Latin, Arabic and Tifinagh
 faces with a layout that does not move when a font arrives, the theme colour, the links for the search and the
-feeds. After phase A the head changes only by a decision.
+feeds. After phase A the head changes only by a decision. It is final since 26 December 2026 (D74): the table is in
+`03-design-system.md`. The museum has no feed, so no line names one.

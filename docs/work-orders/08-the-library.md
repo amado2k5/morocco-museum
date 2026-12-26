@@ -58,7 +58,7 @@ articles of PLOS ONE, two pages of the mission MINURSO) is work order 09. Rules 
 The model, from `origin/main`:
 
 ```json
-{"id":"source/a-j-dawson-things-seen-in-morocco","kind":"book","label":"A. J. Dawson, Things Seen in Morocco","names":[{"t":"Things seen in Morocco: being a bundle of jottings, notes, impressions, tales, and tributes","lang":"en","s":0}],"desc":"Book in English by A. J. Dawson, printed in 1904.","start":{"y":1904,"p":"year","s":1},"facts":[{"k":"author","v":"A. J. Dawson","s":1},{"k":"year","v":1904,"s":1},{"k":"publisher","v":"London : Methuen & Co.","s":0},{"k":"language","v":"en","s":1},{"k":"volumes","v":1,"s":0},{"k":"pages","v":454,"s":0}],"ext":{"ia":"thingsseeninmoro00dawsrich"},"lic":"pd","page":"https://archive.org/details/thingsseeninmoro00dawsrich","x":{"ia":["thingsseeninmoro00dawsrich"],"vols":[{"v":"1","ia":"thingsseeninmoro00dawsrich","f":"books-public-domain/archive-org/thingsseeninmoro00dawsrich","n":412,"r":"ia","skip":[1,12,13,452,453,454]}],"indexed":true,"pages":412,"basis":"harvest list morocco-books.json: pd"},"src":[{"id":"source/internet-archive","loc":"thingsseeninmoro00dawsrich","url":"https://archive.org/details/thingsseeninmoro00dawsrich"},{"id":"source/morocco-museum","note":"The harvest list of the library (scripts/countries/morocco-books.json) names the author, the title, the editor or translator, the volume and the year."}],"prov":{"by":"ingest/library","v":2},"imp":3}
+{"id":"source/a-j-dawson-things-seen-in-morocco","kind":"book","label":"A. J. Dawson, Things Seen in Morocco","names":[{"t":"Things seen in Morocco: being a bundle of jottings, notes, impressions, tales, and tributes","lang":"en","s":0}],"desc":"Book in English by A. J. Dawson, printed in 1904.","start":{"y":1904,"p":"year","s":1},"facts":[{"k":"author","v":"A. J. Dawson","s":1},{"k":"year","v":1904,"s":1},{"k":"publisher","v":"London : Methuen & Co.","s":0},{"k":"language","v":"en","s":1},{"k":"volumes","v":1,"s":0},{"k":"pages","v":454,"s":0}],"ext":{"ia":"thingsseeninmoro00dawsrich"},"lic":"pd","page":"https://archive.org/details/thingsseeninmoro00dawsrich","x":{"ia":["thingsseeninmoro00dawsrich"],"vols":[{"v":"1","ia":"thingsseeninmoro00dawsrich","f":"books-public-domain/archive-org/thingsseeninmoro00dawsrich","n":412,"r":"ia","skip":[1,12,13,452,453,454]}],"indexed":true,"pages":412,"basis":"harvest list morocco-books.json: pd"},"src":[{"id":"source/internet-archive","loc":"thingsseeninmoro00dawsrich","url":"https://archive.org/details/thingsseeninmoro00dawsrich"},{"id":"source/morocco-museum","note":"The list that the museum worked from when it gathered its library names the author, the title, the editor or translator, the volume and the year."}],"prov":{"by":"ingest/library","v":2},"imp":3}
 ```
 
 Its page: `/source/a-j-dawson-things-seen-in-morocco/`.
@@ -86,8 +86,9 @@ Its page: `/source/a-j-dawson-things-seen-in-morocco/`.
 7. "In the library": one hit for each book, at most 8 hits, one edition of a work, a book cannot name what is younger than
    itself, a shared name counts only near its district (`05-ingest.md`, section 2, row 11). Only open books count.
 8. No word, example or number of the sister museum stays in the tool that is brought over (check `residue`; target T18).
-9. A record whose words match the content-safety list is not written. The one book that is held stays held; the founder
-   decides (`10-library-and-citations.md`, "Statuses and licence classes"). The class of a book follows the same part: the statement of
+9. A record whose words match the content-safety list is not written. The founder allowed one exact string of the harvest lists on 26 December 2026
+   (`REVIEWED` in `tools/safety/blocked.ts`, D79); every other form of that title stays caught, and nobody writes its words. A new
+   exception is the founder's decision alone (`10-library-and-citations.md`, "Statuses and licence classes"). The class of a book follows the same part: the statement of
    a library is `stated-pd`, and a year of print of 1930 or earlier makes it `pd`.
 10. The repairs of `plan.md`, section 4b, belong here: the publisher that holds "place : publisher"; a title in Latin letters
     that is marked Arabic; "Morocco.islam.museum" as a name; the French forms in `tools/cite/variants.json` (a form goes in
@@ -104,6 +105,8 @@ Its page: `/source/a-j-dawson-things-seen-in-morocco/`.
 14. **The class of an official text** on the shelf is `official-cite`, whatever its manifest line says, except a line of the
     class `pd` or
     `us-gov`, which keeps its class. An article keeps its own licence, read by order 00, rule 12. An official text is cited by page and never copied.
+15. **A new language.** The Library hall lists the sources by language. A code without the string `rec.lang.<code>` in `site/strings/en.json`
+    stops the build: add the string with the first record that has it (order 00, rule 15).
 
 ## 6. Steps
 

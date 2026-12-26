@@ -56,7 +56,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 4. **A reader of Arabic for the pictures.** The museum never transcribes writing from a picture itself. Writing on a
    building or a coin is shown and described only as "Arabic writing"; an object whose holder says what its writing is, is
    shown with the holder's reading. What stays hidden is a leaf or an object where the writing is the whole subject and
-   the holder does not say what it is: five objects of the Metropolitan Museum so far (their numbers are in
+   the holder does not say what it is: four objects of the Metropolitan Museum so far (their numbers are in
    `docs/engineering/picture-review.md`), and more will come in phase B. Name a person who reads them, or say that they
    stay hidden. Two Qur'an manuscripts of the Met are shown as objects, as the holder shows them, and no word of their
    text is typed: say if you want such pages held back.
@@ -66,7 +66,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 <!-- new list: keeps the number -->
 
 27. For the next media run: one picture of the Metropolitan Museum (object 141591, a collar with worn coins) was hidden and is now shown. It
-    stands in a new pack on the build disk (`pack-0004.tar`, its card in `share-0004.tar`; branch `phase-a-tools`). Nothing was
+    stands in a new pack on the build disk (`pack-0004.tar`, its card in `share-0004.tar`; on `main` since pull request 26). Nothing was
     uploaded. The next start of the media workflow brings it.
 
 ## C. Rules and names
@@ -87,8 +87,8 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
     you want other terms? Until you say so, these hold.
 18. Launch with waiting cards, or wait? Eleven of the sixteen remaining cards of the register wait for a source of one view;
     the list by name is in work order 18. Until your word each launch note of a waiting card is a point of the launch check.
-22. The texts of islam.museum, read by this museum's check of voice. A tool is being built that prints what the check would have said
-    about the texts that this museum copies from there. You read the report and decide what islam.museum changes. This museum
+22. The texts of islam.museum, read by this museum's check of voice. `npm run voice:im` prints what the check would have said about the texts
+    that this museum copies from there. On 26 December it named one sentence in the 87 records. After work order 02 there are more. You read the report and decide what islam.museum changes. This museum
     changes none of those texts, and nothing waits for the answer (work order 02).
 25. The films of the making of this museum. Three questions (`docs/making-of/recording-plan.md`, section 5): On what day are they
     recorded? Where are they published: the film channels of islam.museum, the About page of this museum, or both? May OBS
@@ -120,7 +120,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 23. The script `/.webmcp/bridge.js`, which the zone of islam.museum adds to pages at the edge. Those pages lose their ETag. Turn it off
     for this host, or say that it may stay. **This gates the launch** (work order 25, rule 5): the launch waits until you have
     done one of the two.
-29. The live preview is older than `main`: it was built from `4416d80`, and `main` was at `be1913e` on the evening of 26 December. A second
+29. The live preview is older than `main`: it was built from `4416d80`, and `main` was at `a6855f4` on the evening of 26 December. A second
     preview deploy needs your word.
 
 ## E. For your information (no answer needed)

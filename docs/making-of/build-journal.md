@@ -461,7 +461,7 @@ nobody read which one. Now nothing dated before 1900 can be dropped, the run pri
 
 The concept promised more than the pages had: lists of the collection, neighbours, a page of deep time, the stops of a road, a walk.
 They are built now, before the harvest fills them. Many wait on invented examples, because the museum has no road, no walk and no door
-with three pictures yet (`docs/engineering/18-page-types-built.md` says which).
+with three pictures yet (`docs/engineering/20-page-types-built.md` says which).
 
 **What looking at the pages found, and no check had.**
 - The years of a chapter ran out of its band in the drawing of deep time. Text in a drawing does not wrap; the build cuts the lines now.

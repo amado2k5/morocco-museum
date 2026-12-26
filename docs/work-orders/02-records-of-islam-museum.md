@@ -52,7 +52,7 @@ before the rule of the link and the hard block.
 The model, from `origin/main`, a ruler joined with the record of Wikidata:
 
 ```json
-{"id":"person/abd-al-haqq-ii-marinid","kind":"person","label":"Abd al-Haqq II al-Marinid","names":[{"t":"عبد الحق الثاني المريني","lang":"ar","s":0},{"t":"السلطان عبد الحق بن أبي سعيد المريني","lang":"ar","type":"full","s":0},{"t":"Abd al-Haqq II","lang":"en","type":"variant","s":3}],"desc":"Abd al-Haqq II ibn Abi Sa'id, Marinid sultan of Fez; died Ramadan 869.","start":{"y":1419,"p":"year","cal":"julian"},"end":{"y":1465,"p":"circa","cal":"julian","note":"about May 1465; AH 869"},"rel":[["ruler_of","place/fez",{"s":1}],["ruler_of","state/marinid-sultanate",{"s":3,"from":1420,"to":1465}],["successor_of","person/abu-said-uthman-iii",{"s":3}],["child_of","person/abu-said-uthman-iii",{"s":3,"role":"father"}],["died_in","place/fez",{"s":3}],["in_period","period/marinids",{"s":3,"by":"state"}]],"facts":[{"k":"occupation","v":"sultan","s":0}],"ext":{"im":"person/abd-al-haqq-ii-marinid","wikidata":"Q307564"},"x":{"summary":"Abd al-Haqq II ibn Abi Sa'id, Marinid sultan of Fez; died Ramadan 869 {cite:shadharat-dhahab p. 310}.","ds":0,"joined":["name: Abd al-Haqq II","rel: ruler_of state/marinid-sultanate","rel: successor_of person/abu-said-uthman-iii","rel: child_of person/abu-said-uthman-iii","rel: died_in place/fez","rel: in_period period/marinids","tie","imp"]},"src":[{"id":"source/islam-museum","loc":"person/abd-al-haqq-ii-marinid","url":"https://islam.museum/en/person/abd-al-haqq-ii-marinid/","at":"d61cb85f13d"},{"id":"source/shadharat-dhahab"},{"id":"source/wikidata"},{"id":"source/wikidata","loc":"Q307564","url":"https://www.wikidata.org/wiki/Q307564","at":"2026-12"}],"prov":{"by":"islam.museum","v":1},"own":"im","imp":2,"aliases":["person/abd-al-haqq-ii"],"tie":"Marinid sultan, ruled 1420 to 1465."}
+{"id":"person/abd-al-haqq-ii-marinid","kind":"person","label":"Abd al-Haqq II al-Marinid","names":[{"t":"عبد الحق الثاني المريني","lang":"ar","s":0},{"t":"السلطان عبد الحق بن أبي سعيد المريني","lang":"ar","type":"full","s":0},{"t":"Abd al-Haqq II","lang":"en","type":"variant","s":3}],"desc":"Abd al-Haqq II ibn Abi Sa'id, Marinid sultan of Fez; died Ramadan 869.","start":{"y":1419,"p":"year","cal":"julian","s":2},"end":{"y":1465,"p":"circa","cal":"julian","note":"about May 1465; AH 869","s":1},"rel":[["ruler_of","place/fez",{"s":1}],["ruler_of","state/marinid-sultanate",{"s":3,"from":1420,"to":1465}],["successor_of","person/abu-said-uthman-iii",{"s":3}],["child_of","person/abu-said-uthman-iii",{"s":3,"role":"father"}],["died_in","place/fez",{"s":3}],["of_people","group/banu-marin",{"s":3}],["in_period","period/marinids",{"s":3,"by":"state"}]],"facts":[{"k":"occupation","v":"sultan","s":0}],"ext":{"im":"person/abd-al-haqq-ii-marinid","wikidata":"Q307564"},"x":{"summary":"Abd al-Haqq II ibn Abi Sa'id, Marinid sultan of Fez; died Ramadan 869 {cite:shadharat-dhahab p. 310}.","ds":0,"joined":["name: Abd al-Haqq II","rel: ruler_of state/marinid-sultanate","rel: successor_of person/abu-said-uthman-iii","rel: child_of person/abu-said-uthman-iii","rel: died_in place/fez","rel: of_people group/banu-marin","rel: in_period period/marinids","tie","imp"]},"src":[{"id":"source/islam-museum","loc":"person/abd-al-haqq-ii-marinid","url":"https://islam.museum/en/person/abd-al-haqq-ii-marinid/","at":"d61cb85f13d"},{"id":"source/shadharat-dhahab"},{"id":"source/wikidata"},{"id":"source/wikidata","loc":"Q307564","url":"https://www.wikidata.org/wiki/Q307564","at":"2026-12"}],"prov":{"by":"islam.museum","v":1},"own":"im","imp":2,"aliases":["person/abd-al-haqq-ii"],"tie":"Marinid sultan, ruled 1420 to 1465."}
 ```
 
 Its page here: `/person/abd-al-haqq-ii-marinid/`. Its page there:
@@ -80,11 +80,13 @@ Its page here: `/person/abd-al-haqq-ii-marinid/`. Its page there:
 11. The list of people who are never shown runs before any record is made. A prophet, a Companion or a member of the
     Prophet's household gets no picture here (`19-source-shapes.md`, section 3; frame 5; `schema/no-depiction.json`).
     Every person with a death before 750 CE is read by hand for this mark.
-12. **Concepts.** A published concept becomes a topic only when it has a line in `schema/topics.json` (phase A makes that file). The
+12. **Concepts.** A published concept becomes a topic only when it has a line in `schema/topics.json`. The
     others are printed in the report as leads for the list of topics; that list is the builder's.
 13. The code writes only the set of phase A (`reasonsOfPhaseA` in `tools/ingest/lib/im.ts`: Fez, Meknes and the Marinid
     state). There is no option for the whole list. Widening it to rule 3 is the code change of this order; the tool
     already counts that set as "named".
+14. **The source of a date.** A date that names sources at islam.museum has as its `s` the first of them that this museum has. A date that names
+    none points to the row `source/islam-museum`. `islam-museum.ts` writes it, and the check `sources` refuses a record of two sources without it.
 
 ## 6. Steps
 
@@ -127,8 +129,8 @@ environments are used, each set in the same command as the tool:
 - `im` (it compares each record with the copy, so run it once with INGEST: `node tools/check/run.ts im`), `quran`,
   `honorifics`, `safety`, `lives`, `addresses`, `ids`, `sources`, `cites`, `textlinks`, `ledes`, `gaps`.
 - `voice` holds the museum's own words (the texts of `content/en/` and the interface strings) and passes by records with `own: "im"`.
-  `islam-museum.ts` prints what `voice` would have said about their texts, as a report for islam.museum (phase A builds the
-  report); the pull request carries it, and the builder gives it to the founder. No text is changed.
+  `islam-museum.ts` prints what `voice` would have said about their texts, as a report for islam.museum. `npm run voice:im` prints the same
+  without an import (`tools/dev/im-voice.ts`), changes nothing and fails nothing; the pull request carries it, and the builder gives it to the founder. No text is changed.
 - The hard block, the Qur'an rule and the picture rules still read every record. A record that fails one of them is left out (D73).
 - New tests: a published record with one link is written; a draft with ten links is not; a record that links to nothing
   here is not; a pair whose years agree and whose descriptions do not stays two.

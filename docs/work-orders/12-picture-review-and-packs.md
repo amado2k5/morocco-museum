@@ -22,10 +22,10 @@ Counts of 26 December 2026, from the index in git and from `picture-review.md`.
 
 | Input | Count |
 |---|---|
-| Pictures that the museum holds | 111: 110 of the Met, 1 of Wikimedia Commons |
-| Pictures of the Met that were looked at | 128: 110 `ok`, 18 hidden |
-| `derived/media/packs.json` | 3 packs of pictures (216, 51 and 8 files), 3 packs of cards (89, 17 and 4 files); the largest has 21,482,496 bytes |
-| Pictures of objects that wait after work order 10 | as that order prints: at most 52 of Cleveland, 37 of the National Gallery and 16 of Berlin; 3 of Princeton when the ground work has answered |
+| Pictures that the museum holds | 112: 111 of the Met, 1 of Wikimedia Commons |
+| Pictures of the Met that were looked at | 128: 111 `ok`, 17 hidden, 4 of them waiting for a reader of Arabic |
+| `derived/media/packs.json` | 4 packs of pictures (216, 51, 8 and 2 files), 4 packs of cards (89, 17, 4 and 1 files); the largest has 21,482,496 bytes |
+| Pictures of objects that wait after work order 10 | as that order prints: at most 52 of Cleveland, 37 of the National Gallery and 16 of Berlin; 3 of Princeton when the conditions of order 10, rule 7, are met |
 | Pictures that wait after work order 11 | the lists `$MUSEUM_WORK/objects/commons-candidates-<set>.json` |
 | Free space of `/Volumes/morocco-build` | 299 GB |
 
@@ -58,7 +58,9 @@ them, and no original, is ever in git.
      band of Arabic writing" and no more.
    - An object or a manuscript is shown when its holder's record says what the writing is. The reading is quoted as the holder's.
    - A loose leaf, or an object on which the writing is the whole subject, stays `hide` when the holder's record does not say what
-     it is. It goes on the founder's list in `picture-review.md`, "For a reader of Arabic".
+     it is. It goes on the founder's list in `picture-review.md`, "For a reader of Arabic", and gets a row in `waits` of the review file
+     (`id`, `since`). No tool accepts another word than `hide` for it until the row has `read`: `by` (who read the writing), `at` (the day)
+     and `says` (what it is). You are not that reader. Four pictures of the Met wait so.
    - The museum never transcribes or translates writing from a picture itself.
 5. **A Qur'an manuscript** is shown when the holder's record says that it is one. The alternative text says "a page of a Qur'an
    manuscript" and describes the script and the ornament. No word of a Qur'an text is typed anywhere, not even one that the holder's
@@ -88,8 +90,9 @@ them, and no original, is ever in git.
     When it still knows Commons only, stop and write to `QUESTIONS.md`: a list made by hand has gaps.
 15. **The worker uploads nothing** and starts no workflow, a plan-only run included. The founder starts the Media workflow.
 16. A pack that was uploaded once never changes under its name. Before the first upload the packs may be made again freely.
-17. **The Met is looked at again** under rules 4 and 6, because its review of 26 December used older rules. At least the 18 hidden
-    pictures and the pictures of section 4 of `picture-review.md` get their line anew. The cigarette cards of "Natives in Costume" and
+17. **The Met is looked at again** under rules 4 and 6, because its review of 26 December used older rules. The six pictures with writing were
+    judged by rule 4 that day: 141591 is shown, four wait, and 423127 stays hidden as a caricature. The other hidden pictures and those of
+    section 4 of `picture-review.md` get their line anew. The cigarette cards of "Natives in Costume" and
     "Types of Nationalities" are hidden already.
 
 ## 6. Steps

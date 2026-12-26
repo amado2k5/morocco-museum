@@ -142,7 +142,7 @@ in the same command as the tool:
    --deep`.
 8. Title pages: rounds of 100. After each round INGEST `node tools/ingest/library.ts`, read the changed records, commit.
 9. Run step 4 again. Show both tables side by side. Then look at the table by class and century on the built data page. Phase A
-   builds it from the data (`_phase-a-builds-3.md`, row 9), and nobody types it. Do not start this look until the page has the table.
+   builds it from the data (`{{century-table}}`, `site/templates/about.ts`), and nobody types it.
 10. Land it:
 
 - Compare with the published version: `git fetch origin main`, then `node tools/ingest/former.ts --dry-run` (the addresses that

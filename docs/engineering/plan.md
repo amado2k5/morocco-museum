@@ -71,8 +71,8 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 |---|---|---|
 | 1 | Design and architecture documents, the plan, the board tool | merged 26 Dec (pull request 5) |
 | 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | merged 26 Dec (pull request 6) |
-| 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | in work (26 Dec), branch `set-03-thin-slice` |
-| 4 | Places: the administrative tree from the census list; lands; names in three scripts; the locator map | in work (26 Dec), branch `set-04-places`: the census list is the spine (1,631 units); the villages and douars follow as rule set 3 |
+| 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | merged 26 Dec (pull request 7) |
+| 4 | Places: the administrative tree from the census list; lands; names in three scripts; the locator map | merged 26 Dec (pull request 10): the census list is the spine (1,631 units); the villages and douars are work order 01 |
 | 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | |
 | 6 | The library: source records, the citation tools, "In the library"; the pages that the ground work reads, exported from its index (the museum runs no OCR) | |
 | 7 | Objects, coins and pictures: every open collection on the drive, checked file by file; media derivatives, cards and packs | |
@@ -117,6 +117,9 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 - **26 Dec** Phase A, the records of islam.museum, on the branch `phase-a-im`: the copy, the tool and the check for all
   4,059 records of the list, and 26 records of Fez, Meknes and the Marinid state with 61 sources they cite
   (decision D73, `05-ingest.md` section 8). Phase B runs the tool on the whole list, after the places and the states.
+- **26 Dec, evening.** `main` is at `a6855f4`: the tools (pull request 26), the page types (27) and the wider safety check with the source rules
+  (28) are merged. Pull request 29, the picture importer, is open. The founder split the rest into phase A and phase B: the state of
+  phase A is in `phase-a.md`, and the sets from 5 on are the work orders of `docs/work-orders/`.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -129,7 +132,7 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 | The locator map and the static maps of a record | Sets 4 and 8 | One projection for every static map; a test of two known places in each direction (T9) |
 | The media tools (`tools/media/`: probe, derive, pack, cards, review) | **back** (D71) | Every picture has a line of the review; no card for human remains or hidden pictures: `13-media.md` |
 | The objects of a holder (`tools/ingest/objects/`), the pictures of Commons that a list names (`commons-media.ts`) | **back** (D71), with the Metropolitan Museum of Art | Phase B adds one tool for each open holder and its row in `schema/holders.json` |
-| The picture linker (`tools/ingest/pictures.ts`) | Set 7 | Links whole sets of Commons to records; not needed while each picture is named by its record |
+| The picture linker (`tools/ingest/pictures.ts`) | pull request 29, open on 26 December 2026 | Links whole sets of Commons to records; not needed while each picture is named by its record |
 | The 3D tool (`tools/media/models.py`) | not planned | One open 3D file is on the drive, a mandible of Jebel Irhoud (`datasets/zenodo/irhoud-11-mandible-3d`). It is linked and not shown: human remains, frame 5 (work order 09); `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` is empty: pictures only (D71) |
 | The plates gallery of one book | not planned | A gallery of early pictures only if a set of open plates of Morocco is on the drive |
 
@@ -273,8 +276,6 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - Tifinagh names that failed the second witness (among them Casablanca, Beni Mellal, Zagora) wait for a source of IRCAM.
   - The Tifinagh form of Talmest ends in a stray letter in the source (that of El Hanchane is not shown any more). Aguinane, Al Oued and Ourika show a
     form that the loose comparison lets through and that reads like another word. Each needs a source of IRCAM.
-  - `phase-a.md`, which describes the working copies, is on the branch `phase-a` only; link to it from here when it is
-    merged.
 - From phase A, the records of islam.museum (26 December):
   - Phase B: the tool writes the set of `reasonsOfPhaseA` only. The rule for the whole list is ready (a link to a place, a
     state or a person of this museum) and with the places of Set 4 it keeps 292 of the 2,577 records that are neither a source nor

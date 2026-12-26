@@ -11,8 +11,8 @@ shows its examples.
 
 ## 2. Before you start
 
-- Merged: work orders 01 and 02, and `phase-a-pages` (the part "Here" by kind, and the parts of a door page), which was in work on
-  26 December. The floor is on `main` since that day (pull request 19).
+- Merged: work orders 01 and 02, and `phase-a-pages` (the part "Here" by kind, and the parts of a door page), on `main` since
+  26 December (pull request 27). The floor is on `main` since that day (pull request 19).
 - Read: `19-source-shapes.md`, section 2, the row of data.gov.ma, and section 3, "Monument"; `18-page-types.md`, sections 2
   and 3; `schema/doors.json`; decisions D7, D43, D49, D53, D56, D60; `docs/work-orders/harvest-leads.md`, part 3, source 53.
 - Lessons: `a-point-on-the-map-needs-a-second-witness.md`, `a-test-can-hold-a-fault-in-place.md`.
@@ -44,6 +44,9 @@ with an empty row, and many cells are merged.
   the facts of the joined rows; `data/monument/lists-NN.jsonl` for the monuments of the French names file that are no record yet
   and that a row of an official list joins; `data/holder/lists-NN.jsonl` for the museums; the rows of the province pages, in
   `derived/protected/<province>.json`; and the lists as a layer of their own in the data export, with the notice of the ODbL.
+  The form of a file of `derived/protected/` (`protectedOf` in `site/lib/derived.ts`): `v` (1), `province`, `src`, and `rows` with `ar`,
+  `kind` (`classified` or `listed`), `act` in English, `date` (YYYY-MM-DD, YYYY-MM or the year) and `s`. The build stops at any other kind. So a
+  site with an open procedure (rule 4) has no row there; it stands in `schema/gaps.json` only.
 - Rows of `schema/gaps.json`, one for each row of the lists that joins nothing.
 
 | Field | Rule |
@@ -59,7 +62,7 @@ with an empty row, and many cells are merged.
 The model, from `origin/main`:
 
 ```json
-{"id":"monument/al-attarine-madrasa","kind":"madrasa","label":"Al-Attarine Madrasa","names":[{"t":"مدرسة العطارين","lang":"ar","s":0},{"t":"Médersa Al-Attarine","lang":"fr","s":0}],"desc":"Madrasa in Fez, commissioned by Abu Sa'id Uthman II.","start":{"y":1320,"p":"year","note":"the source also gives 1323"},"geo":[34.06514,-4.97361],"geop":"approx","rel":[["located_in","place/fez",{"s":0}],["commissioned_by","person/abu-said-uthman-ii",{"s":0}],["in_period","period/marinids",{"s":0,"by":"date"}]],"ext":{"wikidata":"Q4702240"},"src":[{"id":"source/wikidata","loc":"Q4702240","url":"https://www.wikidata.org/wiki/Q4702240","at":"2026-12"}],"prov":{"by":"ingest/wikidata","v":1},"imp":2}
+{"id":"monument/al-attarine-madrasa","kind":"madrasa","label":"Al-Attarine Madrasa","names":[{"t":"مدرسة العطارين","lang":"ar","s":0},{"t":"Médersa Al-Attarine","lang":"fr","s":0}],"desc":"Madrasa in Fez, commissioned by Abu Sa'id Uthman II.","start":{"y":1320,"p":"year","note":"the source also gives 1323"},"geo":[34.06514,-4.97361],"geop":"approx","rel":[["located_in","place/fez",{"s":0}],["commissioned_by","person/abu-said-uthman-ii",{"s":0}],["in_period","period/marinids",{"s":0,"by":"date"}]],"ext":{"wikidata":"Q4702240"},"src":[{"id":"source/wikidata","loc":"Q4702240","url":"https://www.wikidata.org/wiki/Q4702240","at":"2026-12"}],"prov":{"by":"ingest/wikidata","v":2},"imp":2}
 ```
 
 Its page: `/monument/al-attarine-madrasa/`.
@@ -116,7 +119,7 @@ Its page: `/monument/al-attarine-madrasa/`.
 16. **The licence of the official lists** is the class `odbl`. The facts of a row (the act, its date, the kind of protection,
     the place) may stand on a record, with the list as their source and its licence named, as the seats of OpenStreetMap do
     (D64). The lists are also kept as a layer of their own in the data export, with the notice of the ODbL.
-17. **The examples of a door.** Each door needs three examples with a picture. A door with fewer shows no slide show, and the launch
+17. **The examples of a door.** Each door needs three examples with a picture (`SHOW_FROM` in `site/templates/doors.ts`). A door with fewer has no show, and the launch
     check names it. No example is taken from another door to fill the number.
 18. **The trial list.** A bulk run has no fixed number at which it stops. It first writes its trial list to the work folder
     (`$MUSEUM_WORK/trial/monuments.jsonl`): id, label, kind, tie, and the rule that brought the record. The counts by rule go into the

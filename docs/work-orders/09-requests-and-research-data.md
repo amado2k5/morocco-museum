@@ -127,6 +127,8 @@ Its page: `/source/icj-western-sahara-overview/`.
       stands beside the last mandate date in every use of the list.
     - The list has slips: its entry for 28 April 2017 prints the number 2531, which is higher than those it prints for 2018. A
       number is cited from this page only when it fits the order of its neighbours or a second document of the shelf has it.
+16. **A new language.** The Library hall lists the sources by language. A code without the string `rec.lang.<code>` in `site/strings/en.json`
+    stops the build: add the string with the first record that has it (order 00, rule 15).
 
 ## 6. Steps
 

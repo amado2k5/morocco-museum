@@ -14,8 +14,8 @@ sources. No text of this order says anything that a merged account does not say.
 
 - Merged: work orders 16 and 17, and work order 14 for the walks. Work order 12 for the pictures: only a picture with the word `ok`
   in `schema/media-review/` stands in a story.
-- There: the rows 14 and 15 of `_phase-a-builds-3.md`. Do not start step 7 (the walks) until row 14 is there, nor step 9 (the
-  introductions) until row 15 is there.
+- On `main` since 26 December 2026 (pull request 27): the kind `walk` (`site/lib/story.ts`) and the introductions of the lists
+  (`site/lib/intros.ts`). No walk and no introduction is written yet.
 - Read, whole: `docs/editorial/writing.md`; `docs/editorial/frames.md`, frames 2, 4 and 5; work order 16, rules 1 to 13, which
   bind here; `site/lib/story.ts`, the head and `parseStory`; `02-concept-and-journeys.md`, sections 3 and 4.
 - Read as a model: `content/en/story/western-sahara-perspectives.md`. No story with parts was in the repository on 26 December.
@@ -37,7 +37,7 @@ sources. No text of this order says anything that a merged account does not say.
 
 - `content/en/story/<slug>.md` with `<slug>.cites.json`: the kinds `exhibit`, `long-view` and `walk`. The kind `perspectives` belongs to
   order 18.
-- The introductions of the listing pages, in `content/en/list/<name>.md` (row 15).
+- The introductions of the listing pages, in `content/en/list/<name>.md`.
 
 The form of a story, as `parseStory` reads it. The words in angle brackets are yours to fill; nothing else is added.
 
@@ -97,10 +97,11 @@ Walks:
    or a wall are records that a record or the atlas puts on it, in the order of the line.
 10. **Which walks:** one for each route record with five stops or more that have a page. Then one for each of the four rivers,
     when five records or more with a page lie on it by the data. Then the one journey of rule 15. No other.
-11. **A stop** has three sentences and one question (`02-concept-and-journeys.md`, section 3). Its front line is `at: <record id>`. The
+11. **A stop** has three sentences and one question (`02-concept-and-journeys.md`, section 3). The first line under its heading is
+    `at: <id>`, the id of a place or a monument and of nothing else, and an empty line follows. The build stops at a stop without it. The
     question is the last paragraph and ends with a question mark. A child of ten can answer it by looking at the picture or the map.
-    The three sentences come from the account or the record of the stop, with their citations. The numbers of the rules 3 and 4 do not
-    bind a walk.
+    The three sentences come from the account or the record of the stop, with their citations. The floors of the rules 3 and 4 do not
+    bind a walk; the 120 words at most of rule 3 do, the question counted.
 12. **No distance and no time** that a tool did not measure. The page may print what the build computes; the text prints none. The walk
     does not say that a way can be walked: a source would have to say so.
 13. **A gap in the route is a gap in the walk.** Where the route record says that no source names the way, the walk says so between the
@@ -114,11 +115,12 @@ Walks:
 The pages for a class:
 
 16. **Which pages:** the 7 halls, and the list of each class that has records. One introduction each, in
-    `content/en/list/<name>.md`.
+    `content/en/list/<name>.md`, with `<name>.cites.json`. `<name>` is the address of the page with "-" for "/": `people.md`, `people-all.md`,
+    `library-sources.md` (`INTRO_PAGES` in `site/lib/intros.ts`). The front part has `by:` and `written:`.
 17. **An introduction has 60 to 120 words** and is cited like any text. It says what stands on this list, where the records come from, and
     what is missing. It begins with a thing or a place and not with "This page".
-18. **A number of the museum about itself** is a token that the build fills, never a digit that you type (the check `claims`). When
-    row 15 has no token for a number, the sentence does without the number.
+18. **A number of the museum about itself** is never a digit that you type (the check `claims`). An introduction has no token, so its
+    sentences do without such a number.
 19. A list that holds records in Western Sahara, in Ceuta or in Melilla says nothing on status in its introduction; the pages of the
     records carry the note.
 

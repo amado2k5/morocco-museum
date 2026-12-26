@@ -65,8 +65,9 @@ dry run: nothing was written
 5. **`MIN_NODES`** stops a sync from a checkout that lost its records. It is 80% of the measured nodes, rounded down to a thousand.
    It is never below 1,000 (D77, item 8). `npm run graph:min-nodes` measures it and prints it; nobody types it from a document, and the
    launch check compares the two. On 26 December the tool prints 1000, and the workflow says the same.
-6. **The three states.** Phase A builds them into `tools/check/browser.ts`, with the stand-in (`_phase-a-builds-3.md`, row 5). You run
-   them on the full museum and change nothing in the check. Do not start step 7 until they are there. The test opens the page as
+6. **The three states** are in `npm run check:browser` since 26 December 2026 (`lookAtConnections` in `tools/check/browser.ts`). The answers come
+   from the real code of the graph Worker over the stand-in database (`tools/dev/graph-service.mjs`, `tests/graph-fake.ts`), loaded with
+   the 2,000 most important records. You run them on the full museum and change nothing in the check. The test opens the page as
    a visitor does, waits for `#cx[data-ready]`, and reads the words on it.
 
 | State | How it is made | What the page must say (`site/strings/en.json`) |
