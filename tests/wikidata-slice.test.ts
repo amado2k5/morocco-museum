@@ -13,7 +13,7 @@ import type { DateV } from '../tools/ingest/lib/types.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
 import {
   chapterOfRuler, houseWord, inTheYears, joinOpenRules, lifeDates, lineOfMonument, lineOfRuler, lineOfState, namesOf, nearestAbove, numberDiffers,
-  innermost, isEdition, keepEvent, keepGroup, keepWork, kindAbove, lineOfEvent, lineOfGroup, lineOfHouse, lineOfWork, stateRulesOf, tieOfEvent, titlesOf, unnamedParties,
+  innermost, isEdition, keepEvent, keepGroup, keepWork, kindAbove, lineOfEvent, lineOfGroup, lineOfHouse, lineOfParty, lineOfWork, stateRulesOf, tieOfEvent, titlesOf, unnamedParties,
   ofTheTime, parentsOfToday, positionOf, ruleOver, rulerOf, rulesInLife, rulesOf, rulesProblems, slugsOf, tieOfRuler, yearsOfDate,
   type Rule, type SliceRules, type Years,
 } from '../tools/ingest/lib/wd-slice.ts';
@@ -353,10 +353,22 @@ test('an event needs a place, a state or a row of the list; a country is no tie,
 test('a group needs a kind of history and a place; a work needs its author or its subject', () => {
   assert.equal(keepGroup('tribe', 1).keep, true);
   assert.equal(keepGroup('tribe', 0).keep, false);
-  for (const kind of ['football-club', 'university', 'political-party', 'government-body']) assert.equal(keepGroup(kind, 2).keep, false, kind);
+  for (const kind of ['football-club', 'university', 'government-body']) assert.equal(keepGroup(kind, 2).keep, false, kind);
   assert.equal(keepWork(1, 0).keep, true);
   assert.equal(keepWork(0, 1).keep, true);
   assert.equal(keepWork(0, 0).keep, false);
+});
+
+test('a political party comes in by its founding year in the source, before 1956', () => {
+  assert.equal(keepGroup('political-party', 1, { founded: 1943 }).keep, true);
+  assert.equal(keepGroup('political-party', 0, { founded: 1955, here: true }).keep, true);
+  assert.deepEqual(keepGroup('political-party', 1, { founded: 1956, here: true }), { keep: false, why: 'party founded in 1956 or later: a group of the present, no record' });
+  assert.deepEqual(keepGroup('political-party', 2, { here: true }), { keep: false, why: 'party with no founding year in the source: no record' });
+  assert.equal(keepGroup('political-party', 0, { founded: 1943 }).keep, false);
+  // The year and the country bring in no other group of the present.
+  assert.equal(keepGroup('university', 1, { founded: 1943, here: true }).keep, false);
+  assert.equal(lineOfParty('political party', 'Morocco', { y: 1943, p: 'year' }, ['Rabat']), 'Political party of Morocco, founded in 1943; seated in Rabat.');
+  assert.equal(lineOfParty('political party', 'Morocco', { y: 1934, p: 'year' }, []), 'Political party of Morocco, founded in 1934.');
 });
 
 test('a type is read through the types above it, the nearest first, and a circle ends', () => {
