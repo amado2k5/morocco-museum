@@ -12,12 +12,19 @@ import { ROOT, type Check, type Problem } from './lib.ts';
 /** The folders of content/en/ whose files are no accounts of a record: they have pages of their own. */
 export const NO_ACCOUNTS = new Set(['gallery', 'pages', 'period', 'story']);
 
+/** The texts of content/en/note/ that a template prints on many pages: only the standing note on Western Sahara. */
+export const NOTES = new Set(['western-sahara']);
+
 /** The accounts in `files` (paths from the root) that have no record. `heir` gives the present id of a former one. */
 export function accountsWithoutRecord(files: string[], ids: Set<string>, heir: Map<string, string>): Problem[] {
   const problems: Problem[] = [];
   for (const file of files) {
     const m = /^content\/en\/([^/]+)\/(.+?)(?:(?:\.views)?\.cites\.json|\.views\.json|\.md)$/.exec(file);
     if (!m || NO_ACCOUNTS.has(m[1]!)) continue;
+    if (m[1] === 'note') {
+      if (!NOTES.has(m[2]!)) problems.push({ file, message: `no template prints the note ${m[2]}; the notes are ${[...NOTES].join(', ')}` });
+      continue;
+    }
     const id = `${m[1]}/${m[2]}`;
     if (ids.has(id)) continue;
     const to = heir.get(id);

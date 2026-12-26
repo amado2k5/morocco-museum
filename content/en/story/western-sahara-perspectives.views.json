@@ -1,0 +1,60 @@
+{
+  "by": "Claude Fable 5.2",
+  "written": "2026-12-26",
+  "cards": [
+    {
+      "id": "status",
+      "matter": "What is the status of Western Sahara?",
+      "order": "parties",
+      "views": [
+        {
+          "label": "Morocco's position",
+          "holder": "The Kingdom of Morocco",
+          "kind": "state",
+          "stated": "2023-10-30",
+          "terms": ["the Moroccan Autonomy Initiative", "the territorial integrity and national sovereignty of the Kingdom"],
+          "says": "The Secretary-General reported in April 2016 that Morocco considers Western Sahara to be already a part of Morocco. {cite:un-s-2016-355 p.20 \"already part of Morocco|autonomy under Moroccan\"} In a statement of 30 October 2023 its foreign ministry asked for a political solution \"in strict respect of the territorial integrity and national sovereignty of the Kingdom\". {cite:un-s-2024-707 p.1 \"territorial integrity|national sovereignty of the Kingdom\"} Morocco maintains that its investments in the territory benefit the people who live there, and that it carries them out in consultation with those people. {cite:un-s-2018-889 p.2 \"benefit the people|full consultation\"}"
+        },
+        {
+          "label": "The Polisario Front's position",
+          "holder": "The Polisario Front",
+          "kind": "movement",
+          "stated": "2023-10-30",
+          "terms": ["the last colony in Africa", "the Sahrawi people"],
+          "says": "The same report of April 2016 says that the Polisario Front considers that the definitive status of Western Sahara remains to be determined, and that the final word must be that of the autochthonous population. {cite:un-s-2016-355 p.20 \"remains to be determined|autochthonous population\"} In a statement of 30 October 2023 the Front called Western Sahara \"the last colony in Africa\" and named a right of the Sahrawi people to self-determination and independence. {cite:un-s-2024-707 p.1 \"last colony in Africa|imprescriptible\"} The Front protests that investments in the territory and the use of its natural resources break international law. {cite:un-s-2018-889 p.2 \"continues to protest|natural resources\"}"
+        }
+      ],
+      "record": {
+        "label": "The record of the United Nations and of the Court",
+        "says": "Spain administered the territory until 1976. Morocco and Mauritania each laid a claim to it, and the Polisario Front opposed the claim. Mauritania withdrew its claim in 1979, and Morocco came to administer the part that Mauritania left. {cite:minurso-background p.1 \"until 1976|laid a claim|withdrew its claims\"} The International Court of Justice gave an advisory opinion on 16 October 1975. By the Court's own overview of the case, the Court found legal ties of allegiance between the Sultan of Morocco and some of the tribes that lived in the territory, and rights that were legal ties between the Mauritanian entity and the territory; it found no tie of territorial sovereignty between the territory and Morocco or the Mauritanian entity, and nothing that would affect the principle of self-determination. The overview says of itself that it is given for information only. {cite:icj-western-sahara-overview p.1 \"ties of allegiance|territorial sovereignty|information only\"} The Security Council writes of \"the self-determination of the people of Western Sahara\". {cite:un-s-res-2602-2021 p.3 \"determination of the people of Western Sahara|Charter of the United Nations\"}"
+      }
+    },
+    {
+      "id": "settlement",
+      "matter": "How should the question be settled?",
+      "order": "parties",
+      "views": [
+        {
+          "label": "Morocco's position",
+          "holder": "The Kingdom of Morocco",
+          "kind": "state",
+          "stated": "2007-04-11",
+          "terms": ["the Moroccan Autonomy Initiative"],
+          "says": "Morocco presented a proposal to the Secretary-General on 11 April 2007. {cite:un-s-res-2602-2021 p.2 \"Moroccan proposal|11 April 2007\"} By the Secretary-General's report of April 2016, Morocco holds that the only basis for negotiations is its initiative for autonomy under Moroccan sovereignty, and that Algeria must be a party to those negotiations. {cite:un-s-2016-355 p.20 \"only basis for negotiations|Algeria must be a party\"} In 2023 Morocco said again that no other outcome of a political process could work, that the details were open to negotiation, and that it wanted a \"reactivation of the round tables\". {cite:un-s-2023-729 p.5 \"only viable outcome|reactivation of the round tables\"}"
+        },
+        {
+          "label": "The Polisario Front's position",
+          "holder": "The Polisario Front",
+          "kind": "movement",
+          "stated": "2007-04-10",
+          "terms": ["self-determination as the basis of any process"],
+          "says": "The Polisario Front presented a proposal to the Secretary-General on 10 April 2007. {cite:un-s-res-2602-2021 p.2 \"also taking note|proposal presented 10 April 2007\"} By the report of April 2016, the Front holds that the autochthonous population must have the final word through a referendum with independence as one of the choices, that every proposal of the parties should be on the table, and that the only parties to the negotiation are the Front and Morocco. {cite:un-s-2016-355 p.20 \"independence as an option|only parties to the negotiation\"} In 2023 the Front insisted on \"self-determination as the basis of any process\" and said that its proposal of 2007 could be brought up to date. {cite:un-s-2023-729 p.5 \"basis of any process|update\"}"
+        }
+      ],
+      "record": {
+        "label": "The record of the United Nations",
+        "says": "Morocco and the Polisario Front accepted settlement proposals on 30 August 1988. They provided for a referendum in which the people of Western Sahara would choose between independence and integration with Morocco, and on 29 April 1991 the Security Council set up a mission to hold it. {cite:minurso-mandate p.1 \"30 August 1988|independence and integration|29 April 1991\"} As of 23 January 2026 the mission's own page said that the referendum had never been held. {cite:minurso-background p.1 \"has never been held\"} In resolution 2602 of 29 October 2021 the Council took note of Morocco's proposal of 2007 and welcomed \"serious and credible Moroccan efforts\"; it also took note of the Polisario Front's proposal, and it called on the parties to negotiate without preconditions and in good faith. {cite:un-s-res-2602-2021 p.2 \"serious and credible|also taking note\"} {cite:un-s-res-2602-2021 p.3 \"without preconditions|good faith\"} On 30 October 2026 the Council voted on two draft resolutions and adopted neither. {cite:un-webtv-sc-10260 p.1 \"not adopted\"} The mission ceased its operations on 1 November 2026. {cite:un-sg-spokesperson-2026-10-31 p.1 \"ceased|1 November 2026\"}"
+      }
+    }
+  ]
+}
