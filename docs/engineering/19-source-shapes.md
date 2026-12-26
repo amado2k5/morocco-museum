@@ -169,7 +169,7 @@ sizes, graph and search; and the prose and the site.
      - The statement of a library that its books are in the public domain is `stated-pd`: read and cited. A latest possible year of print
        of 1930 or earlier makes the book `pd` (D54).
      - "No known copyright restrictions" is a class of its own, `no-known-restrictions`, and is never copied.
-     - "Licence Ouverte" (the open licence of the French state) is `cc-by`, with its own name kept on the record.
+     - "Licence Ouverte" (the open licence of the French state) is `open-attribution`, with its own name kept on the record.
      - Documents of the United Nations that the ground work marks "read and cited" are `official-cite`.
      - Who signs a row in phase B: `docs/HANDOFF-PHASE-B.md`, section 3, rule 6.
    - *A withdrawn line.* The tools build their records from the live lines only, so a record whose only origin

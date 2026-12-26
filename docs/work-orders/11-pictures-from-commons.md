@@ -2,7 +2,7 @@
 
 State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does not answer
 is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
-The tool `tools/ingest/pictures.ts` is being repaired on the branch `phase-a-pictures` and is not on `main` yet (26 December 2026).
+The tool `tools/ingest/pictures.ts` is on `main` since 26 December 2026 (pull request 29). Its rules are in `13-media.md`, section 9.
 
 ## 1. Goal
 
@@ -12,8 +12,8 @@ title names one place.
 
 ## 2. Before you start
 
-- Merged: work order 05, and `phase-a-objects` (`13-media.md`, `tools/ingest/commons-media.ts`). Phase A brings the linker
-  `tools/ingest/pictures.ts` back before the checkpoint. When it is not on `main`, this order does not start.
+- Merged: work order 05, and `phase-a-objects` (`13-media.md`, `tools/ingest/commons-media.ts`). The linker
+  `tools/ingest/pictures.ts` is on `main`.
 - Read: `13-media.md`; `19-source-shapes.md`, section 2 (Commons, old maps, ESA) and section 4 (pictures);
   `schema/commons-places.json`, `schema/no-depiction.json`, `schema/picture-links.json`, the field `about` of each; decisions D71,
   D63.
@@ -53,25 +53,39 @@ sets stopped on a disk error and were run again by the ground work: `medina-of-m
 
 1. **A tie is a statement.** Three count: the picture statement (P18) of the record's entity; the Commons category (P373) of the
    entity, when the file's categories hold exactly that name; and the set of the harvest, when the list `sets` of
-   `schema/commons-places.json` ties the set to one record (rule 16). A word in a file name or in a description is no tie.
+   `schema/commons-places.json` ties the set to one record (rule 16). A word in a file name or in a description is no tie. A person's own
+   choice in `schema/picture-links.json` comes before all three.
+   - **A statement that several records share ties none of them.** The tool refuses the picture on each and lists the category or the
+     file under `shared` in its report. A reader settles it with a row of `owners` in `schema/commons-places.json`: `cat` or `file`, `id` (the
+     one record), `read` (who read it), `at` (the day).
 2. A set that names a time or a subject (`morocco-1910s`, `historical-images-of-morocco`, `cities-of-morocco-in-art`) ties nothing
    by itself. Its files come in only through P18 or P373.
-3. **One file, one record**, by its page id, however many sets hold it.
-4. **How many.** At most 3 pictures for a record and 3,000 in all in this order. The number 3 chooses which pictures are imported. Every
+3. **One file, one record**, however many sets hold it. The tool knows a file by its sha256, else by its names, so a renamed file and a
+   second upload of the same bytes are one file. A second tie is refused with the record that has the picture.
+   A record without a page of its own (`site/lib/floor.ts`) gets no picture.
+4. **How many.** At most 3 pictures for a record and 3,000 in all in this order: the tool's defaults (`--most`, `--total`; `--first <id>` for an
+   example of a door). The number 3 chooses which pictures are imported. Every
    picture that is imported is looked at (work order 12); none is passed over because its record has others. First the records of importance 1 and the examples
-   of the doors, then the others by their importance. The linker's own limit of 12 is not used up here.
+   of the doors, then the others by their importance. The limit of a page, 12, is not used up here.
 5. **Author, licence, page.** A picture enters only with a licence that maps to an open class, the address of its file page, and its
-   author. When the file page names no author, the credit says "author not named on the file page", and a class that asks for a name
-   (`cc-by`, `cc-by-sa`) is left out.
-6. The class comes from the licence sentence, which decides over the class of the line; where only one forbids copying, that one stands. The
-   sentence is open only when the whole of it is open (order 00, rule 12). "No known copyright restrictions" is never copied. "Licence
-   Ouverte" is `cc-by` with its own name. A file of the class `unknown` is not used. A Creative Commons licence without a version is not
-   used.
+   author. When the file page names no author, the credit says "Unknown author", and a class that asks for a name (`cc-by`, `cc-by-sa`,
+   `open-attribution`) gets no link.
+6. **Every statement on the licence is read**: the manifest line, the licence's name in the sidecar (`license`) and its address there
+   (`license_url`). Each must be open, and all must name one class, and one version where they give one. Otherwise the file is refused, and the reason lists every
+   statement (`licenceWhy` in `tools/ingest/lib/commons-media.ts`). Here no statement decides over another. "No known copyright
+   restrictions" is never copied. "Licence Ouverte", by its name or its address, is `open-attribution` and keeps its own name. A file of the
+   class `unknown` is not used, and no Creative Commons licence without a version.
 7. "Public domain in Morocco" alone is read-only, unless `schema/commons-us-grounds.json` holds a ground that a person read.
 8. The host `thumb.wikimedia.org` gives a smaller copy: the width of the file on the drive is the width of the record.
 9. **Never:** a figure of a prophet or of a Companion; a picture made by an AI tool; a living private person; a file of a type that
    is no picture (PDF, sound, film: `MEDIA_KINDS` is empty). They are counted by reason.
-10. **A person's picture** is tied only by P18 of that person, and the file's title or description names them.
+10. **A person's picture** is tied only by P18 of that person, and only when the file's title or its description on the file page names them.
+    The words of the reviewer do not count.
+    - *A person who may be living* (no date of death, and a birth after 1900 or unknown) gets no picture, by hand neither, until its
+      line in `schema/media-review/commons.json` has `living`: `id` (the person), `by`, `at`, `says` (what the picture is and why it may be shown). A
+      picture that is the P18 of such a person needs that line on every other record too.
+    - *Where the reviewer finds the mark `living`*: on a picture in `commons-candidates-<set>.json` (the ids of the persons), and in
+      `trial.json` on the record (`true`) and on the picture, which stands under `refused` until it is judged.
 11. **Maps of history on Commons** (`maps-of-the-history-of-morocco`, 548 lines): only scans of printed old maps, as sources with
     their year and their printer. A map that a user of Commons drew is not used: no page draws a border without its source and its
     date. A flag, a coat of arms or a drawn map of a state is no first picture of a place.
@@ -83,10 +97,12 @@ sets stopped on a disk error and were run again by the ground work: `medina-of-m
     its own catalogue record, never by its file name.
 14. **ESA.** A picture is tied when its title names exactly one land or place of the museum. Otherwise it is counted and not shown.
     NASA and DVIDS are not used.
+    **Closed holders.** A file whose page or line names a closed holder, by its host or by its name, gets no record and no link. The one
+    list is `holders` in `schema/closed-sites.json`; the importer, the linker and the check `closed` read it.
 15. The harvest is read only. A set that is still growing waits: take a set when `harvest-status.sh` no longer names it.
 16. **The list `sets`.** You propose it: the set, the record id, and the evidence, which is the category in `morocco-commons.json`.
     It goes to `QUESTIONS.md` once. Until the builder confirms a row, only P18 and P373 tie its pictures. Four rows are confirmed
-    now, because their category names one thing: `volubilis` ("Category:Volubilis"), `chellah-sala-colonia` ("Category:Chellah"),
+    now, because their category names one thing (only the first is in the list yet; you add the others): `volubilis` ("Category:Volubilis"), `chellah-sala-colonia` ("Category:Chellah"),
     `koutoubia-mosque` ("Category:Koutoubia Mosque") and `bahia-palace` ("Category:Bahia Palace"). The first is `place/volubilis`;
     read the ids of the other three from `data/monument/` after work order 05. The harvest also took the categories below: a picture
     of a neighbour is refused in the review.
@@ -107,13 +123,26 @@ in the same command as the tool:
    swap is under 1 GB.
 4. INGEST `node tools/media/probe.ts commons`. It reads many small files of a turning disk, in the order of the manifest. Start it
    alone.
-5. Write the proposal of rule 16 into `QUESTIONS.md`. Then INGEST `node tools/ingest/commons-media.ts --list <set>` for each set of
-   the round. The list goes to `$MUSEUM_WORK/objects/commons-candidates-<set>.json`. Add the words that its titles bring to
-   `schema/commons-places.json`.
-6. Run the linker as a trial. It writes for each record the pictures, the tie of each and the reason of each refusal.
-7. Give the chosen pictures to work order 12. When their review is in `schema/media-review/commons.json`, move the sets from
-   `WAITING` to `SETS`, and run the tool and the linker again.
+5. Write the proposal of rule 16 into `QUESTIONS.md`. Then INGEST `node tools/ingest/commons-media.ts --list <set>`, one command for each set of
+   the round (step 6 looks for one file for each set). It writes two files to `$MUSEUM_WORK/objects/`: `commons-candidates-<set>.json`, the
+   pictures that the licence allows, and `commons-refused-<set>.json`, the refused files, each with its reason. Add the words that the
+   titles bring to `schema/commons-places.json`.
+6. INGEST `node tools/ingest/pictures.ts --trial <set> <set> …`. It writes no link. Its result, `$MUSEUM_WORK/pictures/trial.json`, names for
+   each record the pictures, the tie of each and the reason of each refusal (`records`), the refused files (`files`) and the statements of
+   several records (`shared`, rule 1).
+7. Give the pictures of the sets to work order 12: every candidate of a set needs its line, also one that the trial tied to nothing. Then:
+   - INGEST `node tools/media/review-prints.ts`. It writes the fingerprint (`sha256`) of each file into its line of the review; nobody types
+     it. The check `reviewed` refuses a line `ok` or `veil` without one. When a file has changed since its look, look again, then run it with
+     `--again <id>`.
+   - Give each set its entry under `looked` in `schema/media-review/commons.json`, add its name to `SETS` in `tools/ingest/commons-media.ts` (and
+     take it out of `WAITING` if it stands there), and give `images/commons/<set>/` a row with the tool `commons-media` in
+     `schema/imports.json`: today the whole folder waits for this order.
+   - INGEST `node tools/ingest/commons-media.ts`, `node tools/media/derive.ts --sets <set>,<set>`, `node tools/media/pack.ts`, and
+     `node tools/ingest/pictures.ts`, which writes `derived/pictures/<class>.jsonl` and its report `$MUSEUM_WORK/pictures/links.json`.
 8. Write the tools for the old maps and ESA, each with tests, and run every later tool in the order of `schema/imports.json`.
+   **A task in the code:** let the check `imports` compare the version of the licence too, with a test. `pictureLineProblems` and
+   `pictureAddressProblems` in `tools/check/imports.ts` compare classes only, so a record edited by hand to another version of the same licence
+   passes. And `pictureLineProblems` refuses only a line that asks for more than the record says; let it ask for the same class.
 9. Land it, in one pull request for each 1,000 pictures:
 
 - Compare with the published version: `git fetch origin main`, then
@@ -128,7 +157,8 @@ in the same command as the tool:
 ## 7. Checks
 
 - `licences`, `reviewed`, `images`, `weight`, `schema`, `ids`, `sources`, `closed`, `gaps`.
-- New tests: a file in two sets makes one record; a file with P18 gets its record; a set of a decade ties nothing; `cc-by` without
+- Tests: those of the linker are there (`tests/pictures.test.ts`, `tests/picture-linker.test.ts`, `tests/pictures-command.test.ts`,
+  `tests/commons-media.test.ts`). Add what they lack of this list: a file in two sets makes one record; a file with P18 gets its record; a set of a decade ties nothing; `cc-by` without
   an author is out; "No restrictions" is out; a name of a category that is only a part of another name does not match; a PDF is
   counted, not taken; a file of a set that is not in the list `looked` stops the tool.
 - Every record of `data/media/commons-*.jsonl` has a live line, an author or the words of rule 5, a page and a tie.
@@ -154,7 +184,8 @@ repaired; both CI jobs pass.
 
 ## 10. Stop and ask
 
-- A category or a set names two places of the museum.
+- A category or a file that several records state (the list `shared` of the report) and that you cannot settle by reading it. What you can
+  settle is a row of `owners` (rule 1). A set that names two places.
 - A licence sentence is not open and looks as if it should be (order 00, rule 12, says who signs a row), or the file page and the line differ.
 - A picture shows a border or a name of Western Sahara, of Ceuta or of Melilla.
 - A picture is wanted by the family or the community that it shows to stay away: a note on the file page says so.

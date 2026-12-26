@@ -119,7 +119,8 @@ files that the last plan saw. The table by source is
     - Only one of the two forbids copying: that one stands. Both forbid it: the class of the line. Both allow it: the stricter.
     - The statement of a library that its books are in the public domain is `stated-pd`; a latest possible year of print of 1930 or
       earlier makes the book `pd` (D54). "No known copyright restrictions" is never copied.
-    - "Licence Ouverte", the open licence of the French state, is `cc-by`; the record keeps the licence's own name.
+    - "Licence Ouverte", the open licence of the French state, is `open-attribution`; the record keeps the licence's own name.
+    - A picture of Commons is stricter: its statements must all agree, or it is refused (work order 11, rule 6).
     - An official document of the United Nations that the line marks "read and cited" is `official-cite`.
     Every difference between the sentence and the line is printed in the tool's report.
     - **Who signs a row** of `schema/licence-statements.json`. You may sign one (`by`: the name of your model, `on`: the day) only
@@ -158,6 +159,8 @@ files that the last plan saw. The table by source is
     - *The safety check* reads every tracked text file and every file name, and prints the number of an entry and never a name. A hit is
       repaired by taking the text out. An exception is the founder's decision alone (D79). Nobody writes a name of the list, or the words of
       the look-alike title, in a file, a message or a commit.
+    - *The shared drive.* A long job that reads the LaCie drive is started at background priority (`taskpolicy -b <command>`), so that it gives
+      way to the other sessions.
 
 ## 6. Steps
 

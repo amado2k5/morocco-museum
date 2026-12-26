@@ -86,8 +86,8 @@ them, and no original, is ever in git.
     lists them. When the list stands in `picture-review.md`, you delete these files, and only files that the museum's own tools
     made, below `/Volumes/morocco-build/work/media/`. No original on the harvest drive is ever touched. What lies in the bucket only
     the founder deletes.
-14. `node tools/media/hidden-files.ts` prints the list for every source (phase A widens it; on 26 December it knew Commons only).
-    When it still knows Commons only, stop and write to `QUESTIONS.md`: a list made by hand has gaps.
+14. `node tools/media/hidden-files.ts` prints the list for every source, pictures and cards, each with its reason; `--remove` removes them
+    from `$MUSEUM_WORK/media/`. After a review, `node tools/media/review-prints.ts` writes the fingerprints into the lines (work order 11, step 7).
 15. **The worker uploads nothing** and starts no workflow, a plan-only run included. The founder starts the Media workflow.
 16. A pack that was uploaded once never changes under its name. Before the first upload the packs may be made again freely.
 17. **The Met is looked at again** under rules 4 and 6, because its review of 26 December used older rules. The six pictures with writing were

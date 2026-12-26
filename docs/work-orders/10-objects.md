@@ -36,6 +36,10 @@ figures, and the check `gaps` holds them.
 **Never used:** numismatics.org, ids.si.edu, the Wellcome Collection, the Penn Museum, the Rijksmuseum, and the bulk files of the
 Smithsonian (`19-source-shapes.md`, section 5), although 9 and 503 lines of the last two are live.
 
+**The Met's search address.** Reported by another session on 26 December 2026 and not verified here: the Met retired its search address
+`/public/collection/v1/search` for `/public/collection/v1.1/search`. The museum's Met tool reads the stored copy and makes no request; this
+matters only to a new harvest, which is the ground work's.
+
 ## 4. Output
 
 - One tool each: `tools/ingest/objects/{cleveland,aic,mia,princeton,nga,berlin}.ts`, named in `SOURCES` of `run.ts`; one row each in

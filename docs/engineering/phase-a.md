@@ -69,12 +69,12 @@ Read this list after every compaction. A line is ticked only when a tool result 
 
 ## State of the work (kept current; newest first)
 
-- **26 Dec, evening.** `main` is at `a6855f4`. Merged since the entry below, each through its pull request: the documents shelf (9),
+- **26 Dec, evening.** `main` is at `a9afbad`. Merged since the entry below, each through its pull request: the documents shelf (9),
   the comparison with the sister museum (11), Set 4 (10), the records of islam.museum (12), the perspectives card (13), the
   objects and the media tools (14), the preview deploy (16), the atlas (15), the classes (19), the hard block for the old copies (20),
   the import by manifest (18), the example accounts (21), the checks (17), two accounts with a care row for a chapter (23), the engine
-  repairs (22 and 25), the importer follow-up with the strict licence reader (24), the tools (26), the page types (27) and the wider
-  safety check with the source rules (28). Open: pull request 29, the picture importer (`phase-a-pictures`). In work: this branch,
+  repairs (22 and 25), the importer follow-up with the strict licence reader (24), the tools (26), the page types (27), the wider
+  safety check with the source rules (28) and the picture importer (29). Nothing of phase A's code is open. In work: this branch,
   `phase-a`, with the documents. The state of each point stands in the lists `docs/work-orders/_phase-a-builds*.md`.
 - **26 Dec, afternoon.** `main` is at `66a37c9`: Set 3 (pull request 7) and the harvest guard (pull request 8,
   decision D69). Branches in work, each in its own worktree beside the working clone:
