@@ -102,3 +102,12 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
   is read.
 - The harvest manifest labels the height tiles of the Copernicus DEM `cc-by`; the licence PDF says otherwise. The museum
   uses its own class `copernicus-dem`; the ground work is told.
+- The first preview deploy is live (26 December 2026, `20261226T170957Z-4416d80`). The zone adds a script tag
+  (`/.webmcp/bridge.js`) to pages at the edge and those pages lose their ETag; if you did not turn this on for
+  islam.museum's zone, look at the zone's settings.
+- A look-alike of islam.museum's list lets one name of the present through: the phrase "the Islamic State in the …"
+  is cleared for early history, and the same words begin the name of a group in the Sahara. This museum leaves that
+  entity out by its id (`leave_out` in `schema/record-fixes.json`); the list itself is yours.
+- A scholarly title on the shelf meets the list by its words ("The Berbers and the Islamic State", on the Marinids).
+  It is a look-alike; it stands in the manifest and the book list, on no page.
+
