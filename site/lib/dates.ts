@@ -39,6 +39,8 @@ export function date(d: DateV): string {
   switch (d.p) {
     case 'day': return d.m && d.d ? `${d.d} ${MONTHS[d.m - 1]} ${y}${era}` : `${y}${era}`;
     case 'month': return d.m ? `${MONTHS[d.m - 1]} ${y}${era}` : `${y}${era}`;
+    // A date in thousands of years is a round number, never an exact year.
+    case 'ka':
     case 'circa': return `about ${year(d.y)}`;
     case 'decade': return `the ${Math.floor(Math.abs(d.y) / 10) * 10}s${era}`;
     case 'century': return `the ${centuryName(centuryOf(d.y))}`;
@@ -105,7 +107,7 @@ export function span(start?: DateV, end?: DateV, words: { from?: string; until?:
       return `${from} – ${to}${start.y < 0 && end.y > 0 ? ' CE' : ''}`;
     }
     if (from || to) return `${from ?? approx(start) + year(start.y)} – ${to ?? approx(end) + year(end.y)}`;
-    if (start.y === end.y) return `${start.p === 'circa' || start.p === 'decade' ? approx(start) : ''}${year(start.y)}`;
+    if (start.y === end.y) return `${start.p === 'circa' || start.p === 'decade' || start.p === 'ka' ? approx(start) : ''}${year(start.y)}`;
     if (start.y < 0 && end.y < 0) return `${approx(start)}${digits(start.y)}–${approx(end)}${digits(end.y)} BCE`;
     if (start.y < 0) return `${approx(start)}${digits(start.y)} BCE–${approx(end)}${end.y} CE`;
     return `${approx(start)}${start.y}–${approx(end)}${end.y}${end.y < 1000 ? ' CE' : ''}`;
@@ -125,7 +127,7 @@ function one(word: string, words: string | undefined, d: DateV): string {
 }
 
 function approx(d: DateV): string {
-  return d.p === 'circa' || d.p === 'decade' || d.p === 'century' || d.p === 'millennium' ? 'c. ' : '';
+  return d.p === 'circa' || d.p === 'ka' || d.p === 'decade' || d.p === 'century' || d.p === 'millennium' ? 'c. ' : '';
 }
 
 // The tabular Islamic calendar (civil epoch, 16 July 622 Julian), for the Hijri year beside a year of the
