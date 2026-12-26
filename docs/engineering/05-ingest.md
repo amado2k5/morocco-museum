@@ -114,7 +114,7 @@ folder, and the tests `leftout` and `calendar` then compare every label.
 
 ## 6. The tools of the thin slice, and the order to run them
 
-Each tool reads the work folder and writes shards under `data/`. Only steps 1, 3a and 5
+Each tool reads the work folder and writes shards under `data/`. Only steps 1, 3a, 4a and 7
 need the harvest drive. Only the fetch of step 3b needs the network. A second run writes the same bytes.
 
 | Order | Command | Reads | Writes |
@@ -124,10 +124,13 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 3a | `python3 -I tools/ingest/census_export.py` | the two lists of the census on the harvest drive | `$MUSEUM_WORK/census/units-2024.jsonl`, `douars-2024.jsonl` |
 | 3b | `python3 -I tools/ingest/osm_admin_fetch.py`, once; then `python3 -I tools/ingest/osm_admin_export.py` | the Overpass API of OpenStreetMap, one query (D64); then the stored answer | `$MUSEUM_WORK/osm/overpass-admin.json` with its `.meta.json`; then `$MUSEUM_WORK/osm/admin-units.jsonl` |
 | 3c | `node tools/ingest/places.ts` | the compact file, the two files above, `schema/lands.json` | `data/place/census-units-NN.jsonl`, `data/place/wikidata-places-NN.jsonl` |
-| 4 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
-| 5 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
-| 6 | `node tools/ingest/documents.ts` | `schema/documents.json` | `data/source/documents-00.jsonl` |
-| 7 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
+| 4a | `python3 -I tools/ingest/im_export.py` | `existing-museum/morocco-records.jsonl` of the harvest, the local clone of islam.museum (read only) | `$MUSEUM_WORK/im/`: `records.jsonl`, `targets.jsonl`, `meta.json` |
+| 4b | `node tools/ingest/islam-museum.ts` | that copy, the records that the other steps wrote, `$MUSEUM_WORK/im/joins/`, the compact file | `data/<class>/im-NN.jsonl`, `$MUSEUM_WORK/im/report.json` |
+| 5 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
+| 6 | step 4b, then step 5, once more, on a first build | the same | the record that another tool made of a thing of islam.museum leaves `data/` |
+| 7 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
+| 8 | `node tools/ingest/documents.ts` | `schema/documents.json` | `data/source/documents-00.jsonl` |
+| 9 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
 
 The compact file (step 1) keeps the property ids (`P31`, `P131`), the labels in eleven more languages (`l`), the
 links to five wikis and the day of the last change. On 26 December 2026 it held 176,493 entities; the hard block
@@ -363,6 +366,63 @@ second records, and `territory` the flag, the note and the line of a place in We
 - The line "This record is made from OpenStreetMap data" stands on a record that takes only its position or its
   seat from there. The line should say which part (Set 13, with the open data page).
 - `schema/place-notes.json` is still empty: no unit needed a rule written by hand.
+
+## 8. The records of islam.museum
+
+Decision D73 has the rules; `lib/im.ts` has the code, and `tests/im.test.ts` holds each rule.
+
+**The copy.** `im_export.py` reads the 4,059 records of the list from the local clone at the commit `d61cb85f13d` of 23
+December 2026, as git holds it. It writes nothing there and fetches nothing. The list names no commit: the groundwork
+says "origin/main, 24 December 2026", which was this commit in the clone, and the tool stops unless every id, label and
+status of the list is the one of the commit. It needs PyYAML, because the records are YAML. No other tool, check or test does.
+
+**Which records.** The list does not say why a record touches Morocco: it has labels, a status and marks for text. So a
+record is imported only when one of its own links names a place, a state or a person of this museum. Person, place,
+object, event, work, group and source keep their class; building is `monument`, polity `state`, concept `topic`. Phase A
+writes what lies, took place, was born, died or was buried in Fez or Meknes, or ruled the Marinid state. A source comes
+with the record that cites it.
+
+**The join.** The writer of the shards (`writeShards`) puts the record that another tool made of a thing of islam.museum
+into `$MUSEUM_WORK/im/joins/` and not into `data/`. `islam-museum.ts` takes from there what it adds. That is why steps 4b
+and 5 run twice on a first build. When the id of the joined record was another, the tool stops and prints the row for
+`former` in `schema/record-fixes.json`, so that the old address still leads to the page.
+
+**The line under the name** is the first sentence of the text, when it is whole and has at most 300 letters. Else there
+is no line, and the text stands alone. A locator in the text ("p. 285") is shown as islam.museum wrote it.
+
+**The counts (26 December 2026, with the 1,726 places of Set 4), whole list:**
+
+| | Records | By class |
+|---|---|---|
+| In the list | 4,059 | published 1,516, draft 2,543 |
+| Of a class that is not imported | 1,032 | passage 794, exhibit 40, question 37, invention 32, job 29, course 23, media 20, quote 16, screen 14, journey 8, practice 8, listing 7, figure 4 |
+| Sources | 450 | |
+| Names a place, a state or a person of this museum | 292 | person 201, event 42, place 29, building 18, polity 1, work 1 |
+| Names none of them | 2,285 | person 789, event 520, concept 423, work 225, place 127, building 82, group 66, polity 41, object 12 |
+| In the set of phase A | 95 | person 67, building 14, event 14 |
+| of these, a draft at islam.museum | 68 | person 43, building 13, event 12 |
+| of these, with no English label | 1 | `person/ibn-al-khatib` |
+| Written | 87 | person 23, event 2, building 1, and 61 sources |
+
+By reason (a record can have more than one): located in Fez 12, in Meknes 2; took place in Fez 13, in Meknes 1; born in Fez 26,
+in Meknes 1; died in Fez 38, in Meknes 3; buried in Fez 6, in Meknes 1; ruled the Marinid state 19.
+
+With the 204 places of the thin slice, 150 records named a place, a state or a person of this museum, and 2,427 none. The set of
+phase A is the same with both. In eight of its people a fact became a link, because Marrakech, Rabat, Chefchaouen and
+Sijilmasa have a record now.
+
+**Read after the first run.** All 26 records were read. Four rulers are one record with the ruler of Wikidata. No pair
+looked like one person and was not. No record of the set has words of the Qur'an, and none is of a person who is never
+shown. Put right after the read: a first sentence that was cut in the middle stood as the line under the name; a
+page number of islam.museum was called "of the scan"; "Born in Fez; died in Fez; buried in Fez" is one phrase now.
+
+**Open for phase B.**
+
+- 2,285 records name nothing of this museum. Nobody has read yet which of them name a state, a person or a place that a
+  later set brings, and which only mention Morocco. The states and the gazetteer come before the whole list runs.
+- islam.museum gives Idris I a death in Meknes. This museum does not change it; islam.museum should look at it.
+- The chapter of a person with no other record is the one ten years before the death. Idris I, who died in 791, falls into the
+  chapter before his dynasty's for that reason.
 
 ## The hosts of the harvest and their robots.txt (read on 26 December 2026)
 

@@ -111,6 +111,9 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is done in a working copy on the internal disk.
   After the fresh review (the same day): 1,726 place records, with 81 cities, 139 towns, 1,282 rural communes, one urban
   commune with a starred count, and 95 other places; 1,504 tests, 1,485 pass, 19 wait and none fails.
+- **26 Dec** Phase A, the records of islam.museum, on the branch `phase-a-im`: the copy, the tool and the check for all
+  4,059 records of the list, and 26 records of Fez, Meknes and the Marinid state with 61 sources they cite
+  (decision D73, `05-ingest.md` section 8). Phase B runs the tool on the whole list, after the places and the states.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -269,6 +272,14 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     form that the loose comparison lets through and that reads like another word. Each needs a source of IRCAM.
   - `phase-a.md`, which describes the working copies, is on the branch `phase-a` only; link to it from here when it is
     merged.
+- From phase A, the records of islam.museum (26 December):
+  - Phase B: the tool writes the set of `reasonsOfPhaseA` only. The rule for the whole list is ready (a link to a place, a
+    state or a person of this museum) and with the places of Set 4 it keeps 292 of the 2,577 records that are neither a source nor
+    of a class left out.
+  - 68 of the 95 records of the set are drafts at islam.museum and are left out (D73). When they are published there, a new
+    copy brings them. `$MUSEUM_WORK/im/report.json` lists them.
+  - The chapter of a person is ten years before the death: Idris I, who died in 791, stands in the chapter before the
+    Idrisids. Set 5 decides a better rule.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 

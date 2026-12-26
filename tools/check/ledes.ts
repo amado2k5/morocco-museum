@@ -20,7 +20,7 @@ import type { Check, Problem } from './lib.ts';
 type Lede = Pick<Rec, 'id' | 'desc' | 'src' | 'ext' | 'x'>;
 const WIKIDATA = 'source/wikidata';
 const OWN = 'source/morocco-museum';
-const SENTENCE = /^[\p{Lu}\p{N}"“‘(\u2066\u2067\u2068].*[.?!]["”’)\u2069]*$/su;
+export const SENTENCE = /^[\p{Lu}\p{N}"“‘(\u2066\u2067\u2068].*[.?!]["”’)\u2069]*$/su;
 
 /** A text without what differs between two copies of one sentence: case, the last mark, spaces. */
 export const bare = (text: string): string => text.normalize('NFKC').toLowerCase().replace(/[.?!\s]+$/u, '').replace(/\s+/g, ' ').trim();
