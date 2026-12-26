@@ -43,7 +43,7 @@ if (show) {
   };
   const text = (s) => s.querySelector('.slide-text');
   /** What stands under the heading of a slide: paragraphs, the accounts of a matter, the list of the stops. */
-  const blocks = (s) => [...text(s).children].filter((x) => !x.matches('h2, .where, .slide-more'));
+  const blocks = (s) => [...text(s).children].filter((x) => !x.matches('h2, .eyebrow, .where, .slide-more'));
   /** An empty slide after another one, with the title of the first. */
   const after = (s) => {
     const next = document.createElement('section');

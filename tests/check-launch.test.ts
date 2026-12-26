@@ -59,18 +59,24 @@ test('the museum is not ready while the sourced note on Western Sahara or the st
   assert.equal(TERRITORY_NOTE, 'content/en/note/western-sahara.md');
   // The two points of this rule. A note to verify in a page text may also name Western Sahara: it is another point.
   const about = (points: { file: string; message: string }[]) => points.filter((p) => p.file === TERRITORY_NOTE || p.message.includes(`"${TERRITORY_STORY}"`));
+  // A story is made from its text, so it is written when its record is there or when its text and its cards are.
+  const storyFile = (file: string) => file.startsWith(`content/en/${TERRITORY_STORY}.`);
   // Both absent: two points. Each alone: one point. Both there: none.
-  assert.equal(about(launchPoints(null, (file) => file !== TERRITORY_NOTE, () => false)).length, 2);
+  assert.equal(about(launchPoints(null, (file) => file !== TERRITORY_NOTE && !storyFile(file), () => false)).length, 2);
   const noNote = about(launchPoints(null, (file) => file !== TERRITORY_NOTE, () => true));
   assert.deepEqual(noNote.map((p) => p.file), [TERRITORY_NOTE]);
-  const noStory = about(launchPoints(null, () => true, (id) => id !== TERRITORY_STORY));
-  assert.deepEqual(noStory.map((p) => p.file), ['data/story/']);
+  const noStory = about(launchPoints(null, (file) => !storyFile(file), (id) => id !== TERRITORY_STORY));
+  assert.deepEqual(noStory.map((p) => p.file), ['content/en/story/']);
+  // The text and the cards alone are enough; the text without the cards is not.
+  assert.deepEqual(about(launchPoints(null, () => true, (id) => id !== TERRITORY_STORY)), []);
+  assert.equal(about(launchPoints(null, (file) => !file.endsWith('.views.json'), (id) => id !== TERRITORY_STORY)).length, 1);
   assert.deepEqual(about(launchPoints(null, () => true, () => true)), []);
   // A record is found by its whole id, not by a part of it.
   assert.equal(hasRecord('period/marinids'), true);
   assert.equal(hasRecord('period/marinid'), false);
   // The repository as it is: the points stand exactly while the two are not there.
-  assert.equal(about(launchPoints(null)).length, (existsSync(join(ROOT, TERRITORY_NOTE)) ? 0 : 1) + (hasRecord(TERRITORY_STORY) ? 0 : 1));
+  const written = hasRecord(TERRITORY_STORY) || ['md', 'views.json'].every((x) => existsSync(join(ROOT, `content/en/${TERRITORY_STORY}.${x}`)));
+  assert.equal(about(launchPoints(null)).length, (existsSync(join(ROOT, TERRITORY_NOTE)) ? 0 : 1) + (written ? 0 : 1));
 });
 
 test('the built site is asked only when a folder is given', () => {

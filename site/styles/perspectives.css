@@ -1,0 +1,35 @@
+/* The perspectives card: positions side by side, each under the name of its holder, with equal room. Served alone, as
+   /assets/perspectives.css, to the pages that have a card (docs/engineering/17-perspectives.md). */
+.perspectives { margin-top: var(--s-6); }
+.perspectives > .written { max-width: var(--measure); font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); }
+.persp { margin: 0 0 var(--s-6); }
+.persp h3 { margin: 0 0 var(--s-2); }
+.card-order { margin: 0 0 var(--s-3); font: 400 var(--t--1)/1.5 var(--sans); color: var(--text-muted); max-width: var(--measure); }
+/* The columns have one width. A view that has no room beside the others goes under them, and a phone has one column. */
+.persp .views, .slide .views { display: grid; gap: var(--s-4); margin: 0 0 var(--s-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.persp .view, .card-record { padding: var(--s-4); background: var(--bg-raised); border: 1px solid var(--line); }
+.persp .view { border-top: 2px solid var(--heading); }
+.card-record { margin: 0 0 var(--s-4); }
+.persp .view > :is(h3, h4), .card-record > :is(h3, h4) { margin: 0 0 var(--s-1); font: 600 var(--t-0)/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: var(--text); }
+.view-by { margin: 0 0 var(--s-3); font: 400 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.view-terms { font: 400 var(--t--1)/1.5 var(--sans); }
+.view-terms .k, .view-src .k { font: 600 var(--t--1)/1.4 var(--sans); color: var(--text-muted); }
+.view-src .k { margin: 0; }
+.view-src ol { margin: 0; padding-inline-start: 1.8em; font: 400 var(--t--1)/1.5 var(--sans); }
+.view-src li { max-width: none; overflow-wrap: anywhere; }
+/* Each source is a target of its own for a finger: 24 px high or more (WCAG 2.2, 2.5.8). */
+.view-src li a { display: inline-block; padding-block: .25rem; }
+.persp .views-note { margin: 0; font: 400 var(--t--1)/1.45 var(--sans); color: var(--text-muted); max-width: var(--measure); }
+/* In the show a card is a run of slides (cardSlides() of site/templates/perspectives.ts). Its text follows the size of the
+   slide, and never goes under 13 px. */
+.slide .card-order, .slide .view-by, .slide .view-terms, .slide .view-terms .k { font-size: max(.72em, .8125rem); }
+.slide .view-terms .k { font-size: 1em; }
+.slide .card-holders { margin: 0 0 1em; padding: 0; list-style: none; font-size: 1.15em; }
+.slide .card-holders li { margin: 0 0 .35em; padding-inline-start: .7em; border-inline-start: 2px solid var(--heading); }
+.slide .card-follow { margin: 0 0 .6em; }
+.card-views h2, .card-record-slide h2 { max-width: none; font-size: 1.35em; }
+.card-views .views { margin: 0; font-size: max(.74em, .8125rem); }
+.card-views .view p { max-width: none; }
+.card-views .view > :last-child { margin-bottom: 0; }
+.card-record-slide .card-says p { max-width: 44em; }
+@media print { .persp .view, .card-record { break-inside: avoid; } }
