@@ -35,7 +35,7 @@ The small map and the atlas draw no boundary line. A map of the museum that draw
 
 ### The atlas
 
-[The atlas of the museum](/land/atlas/) shows the places and the monuments on one map that the visitor can move and bring closer. It lies on a picture of the land that the museum drew from two sources:
+The atlas of the museum, in the hall [Land](/land/), shows the places and the monuments on one map that the visitor can move and bring closer. It lies on a picture of the land that the museum drew from two sources:
 
 - The shading of the hills is worked out from the Copernicus DEM GLO-30, under the licence that stands below, under "The heights".
 - The kinds of ground and the water, with the coast, are from ESA WorldCover 2021, a map of the land cover at 10 metres, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The museum joined its classes into six and coloured them. The credit of the source: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
