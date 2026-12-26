@@ -217,8 +217,8 @@ export const sourcesCheck: Check = {
   run() {
     const problems: Problem[] = [];
     const sources = new Set<string>();
-    const records: Pick<Rec, 'id' | 'kind'>[] = [];
-    eachLine((_f, _n, _t, rec, cls) => { if (cls === 'source' && rec?.id) { sources.add(rec.id); records.push({ id: rec.id, kind: rec.kind }); } });
+    const records: Pick<Rec, 'id' | 'kind' | 'x'>[] = [];
+    eachLine((_f, _n, _t, rec, cls) => { if (cls === 'source' && rec?.id) { sources.add(rec.id); records.push({ id: rec.id, kind: rec.kind, x: rec.x }); } });
     const documents = schema('documents.json').documents as OfficialDocument[];
     for (const message of [...listProblems(documents, schema('licences.json').classes), ...pairProblems(documents, records)]) problems.push({ file: 'schema/documents.json', message });
     eachLine((file, line, _t, rec) => {
