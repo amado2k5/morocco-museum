@@ -256,7 +256,7 @@ double. The Haut-Commissariat au Plan published the legal population of the cens
 with its code, its French and Arabic name and its count, and the terms of its site allow reuse (CC BY 4.0). The
 list is complete and it adds up: the tool that reads it stops unless every sum is exact, up to the 36,828,330
 people of the whole list. So the list is now the spine (D56). A commune has a page because the census names it;
-Wikidata adds an English label, a Tifinagh name, older counts and a point where it has them.
+Wikidata adds an English label, a Tifinagh name and a point where it has them.
 
 **Two witnesses for every join.** An entity is joined to a unit only when it lies in the unit above and has the
 name, or lies in the unit above and has the count of 2024. 1,487 communes were joined by both name and count, 11
@@ -278,8 +278,8 @@ lists of 1,656 units are the same, line for line, and no place record changed (D
   census: a city is an urban commune of 50,000 people or more, or one divided into arrondissements (D58).
 - "Casablanca" stood beside الدار البيضاء as its Latin form. It is another name, not a reading. A rule now compares
   the consonants of the two names; five units keep no Latin form beside the Arabic (D59).
-- Casablanca had eleven "counts", estimates among them. Older counts are now kept only for the census years, and
-  never a round thousand.
+- Casablanca had eleven "counts", estimates among them. Older counts were then kept only for the census years, and
+  never a round thousand. (The fresh review took them out of the units altogether; see below.)
 - A first draft of one note gave a reason that the list does not give. The note now says only what the list
   says: four counts in the south carry a star, "collected from the local administration".
 - A town and the rural commune around it stood on one point: the check of positions found it, and the tie
@@ -291,10 +291,24 @@ lists of 1,656 units are the same, line for line, and no place record changed (D
 the build image on the shared drive. A working copy on the internal disk runs the same tests in 5 seconds and the
 build in under 2 (D55). The checks are the same; the place of the files was the whole difference.
 
-**Measures.** 1,732 place records (12 regions, 62 provinces, 13 prefectures, 94 cities, 147 towns, 1,262 other
-communes, 41 arrondissements, 101 other places); 1,131 units have a Tifinagh name from a source. The build writes
-3,588 pages (6,580 files) from 2,656 records. All 36 checks pass, the new `places-complete` (target T2) among them;
-1,425 tests, of which 1,406 pass and 19 wait for records or files that a later set brings; none fails. (Counted
+**The fresh review before the merge.** A reviewer who had not built the set read it again and named 22 findings, 5 of
+them reasons not to merge; every check had passed. 21 rural communes were called cities and towns, because a code that
+says "in no cercle" had been read as "urban". The list of the douars decides it now, and the urban population of each of
+the 75 provinces and prefectures proves it. Tifinagh names of other places stood on some records, a whole province among
+them; a form is now shown only when its consonants agree with a name of the place, and 1,012 units have one instead of
+1,131. Bni Chiker was titled "Tangier", an error of the source; 7 labels and their addresses changed. The line of every
+unit now names Morocco's administrative division of 2015, also where the line travels without the note on Western Sahara.
+The older counts of Wikidata stood under the marker of the census; they are gone from the units until the official files
+are read, and each value of a row points to its own source, on the pages of every class. 59 communes and two regions take
+the point of their seat, four second records of one place joined their unit, and three places whose point and province
+disagree have no position. The rules that had no test are in a library with tests, and the checks `places-complete`,
+`positions` and `territory` hold them. What waits is in `plan.md`, section 4b. Lesson:
+`a-code-is-not-the-word-you-read-into-it`.
+
+**Measures** (after the repairs of the review). 1,728 place records (12 regions, 62 provinces, 13 prefectures, 81
+cities, 139 towns, 1,283 other communes, 41 arrondissements, 97 other places); 1,012 units have a Tifinagh name from a
+source. The build writes 3,584 pages (6,557 files) from 2,652 records. All 36 checks pass, the new
+`places-complete` (target T2) among them; 1,457 tests, of which 1,438 pass and 19 wait for records or files that a later set brings; none fails. (Counted
 after the coins were taken out of Set 3 and that state was merged in, decision D63.) Lessons: `start-from-the-list-that-adds-up`,
 `a-point-on-the-map-needs-a-second-witness`, and the measurements in `a-shared-disk-stalls-without-warning`.
 

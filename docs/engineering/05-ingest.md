@@ -209,8 +209,8 @@ centres, 8 prefectures of arrondissements, 41 arrondissements and 33,189 douars,
 list that it stands in.
 
 **The code.** `R` is the number of the region (1 to 12): `R ppp` a province or prefecture; `R ppp cc` a cercle;
-`R ppp cc nn` a commune (`cc` = 01: the commune belongs to no cercle, it is an urban commune, and its parent is the
-province); `R ppp 010` a commune that is divided into arrondissements; `R ppp 01 nn` an arrondissement.
+`R ppp cc nn` a commune (`cc` = 01: the commune stands in no cercle, and its parent is the province. The code does not
+say that the commune is urban: 21 of the 242 communes in no cercle are rural); `R ppp 010` a commune that is divided into arrondissements; `R ppp 01 nn` an arrondissement.
 
 **A record because the list names it.** Every region, province, prefecture, commune and arrondissement has a place
 record (1,631 records, shards `census-units`). Source 0 of such a record is the list. Its code is `ext.hcp`. A
@@ -246,9 +246,11 @@ a code, and nowhere else). The code does three things:
 1. *It finds an entity that has no unit above in the source.* La Güera has no parent in the stored Wikidata. The
    relation with the code of the commune Lagouira names that entity, and the entity has the Arabic name of the
    commune.
-2. *It checks the point.* The point of a commune's entity is kept when it lies within 10 km of the seat
-   (`SEAT_NEAR_KM`). For 65 communes it lies farther away, up to 529 km (Oulad Khallouf of Kelaat Sraghna stood near
-   Oujda): the seat was taken, with OpenStreetMap as the source of the position. Six communes had no point at all.
+2. *It checks the point* (`communePoint` in `lib/unit-rules.ts`). When the entity has several points (310 units), the
+   one nearest to the seat is taken. The point of a commune's entity is kept when it lies within 10 km of the seat
+   (`SEAT_NEAR_KM`) and not nearer to the seat of another commune. For 40 communes it lies farther away, up to 529 km
+   (Oulad Khallouf of Kelaat Sraghna stood near Oujda), and for 19 it lies nearer to the seat of another commune: the
+   seat was taken, with OpenStreetMap as the source of the position. Six communes had no point at all.
    An arrondissement takes its own centre in OpenStreetMap first (29 of 41): the source gives one point to two
    arrondissements of Casablanca.
 3. *It says where the seat is.* Nine communes have their seat in the commune beside them: eight rural communes
@@ -258,7 +260,13 @@ a code, and nowhere else). The code does three things:
    one that has the name of the seat.
 
 A region, a province and a prefecture keep the point of their entity: they are wide, and the point may be anywhere
-in them.
+in them. But a point more than 30 km from every one of their communes is the point of something else, and the seat is
+taken (`widePoint`): two regions, Laâyoune-Sakia El Hamra and Dakhla-Oued Ed-Dahab. The point of Aousserd Province
+passes this rule and is still poor: it lies beside La Güera, one of its communes, 347 km from Aousserd.
+
+The seats and the points that the choice was made from are in `schema/unit-points.json`, which the tool writes. The
+check `positions` makes the choice again from that file, without the work folder. The seats stand beside the records
+and not in them, because they are OpenStreetMap data under the ODbL.
 
 **The standing note.** A place with its point south of the parallel of 27°40′ north gets the flag `western-sahara`
 (decision D53). A unit is not its point: a place that holds a flagged place takes the flag too, to any depth
@@ -266,35 +274,69 @@ in them.
 Guelmim-Oued Noun. The page of such a unit names the part that lies south of the parallel
 (`territoryParts` in `site/templates/territory.ts`), and the check `territory` compares each unit with its parts.
 
-**Names.** The label is the English label of the joined entity, cleaned as in rule set 1; without an entity, the
-French name of the list. The first name is the Arabic name of the list. The French name of the list stands beside
-it as its Latin form only when it reads the Arabic (`readsAs`: the consonants agree, but for one, or for one in
-four). Five units fail, and rightly: "Casablanca" is another name of الدار البيضاء, "Oriental" a translation of
-الشرق. The French name is also listed as the official French name when it differs from the label. Tifinagh: the
-label `zgh` of the entity, when every letter is in the IRCAM alphabet (1,131 units).
+**Names.** The label is the English label of the joined entity, cleaned as in rule set 1, when it agrees with the French
+or the Arabic name of the list (`unitLabel`); the words of the source for the unit or for the unit above ("Imlil,
+Tadla-Azilal") are taken off. When it does not agree, the label is the French name of the list: the source calls Bni
+Chiker "Tangier". Eight labels that agree with neither name are other names in use (Roches Noires, Ras Kebdana); each
+has a row in `schema/record-fixes.json`. The first name is the Arabic name of the list. The French name of the list
+stands beside it as its Latin form only when it reads the Arabic (`readsAs`: the consonants agree, but for one, or for
+one in four). Five units fail, and rightly: "Casablanca" is another name of الدار البيضاء, "Oriental" a translation of
+الشرق. The French name is also listed as the official French name when it differs from the label.
 
-**Counts.** Population and households of 2024 from the list. Older counts from the entity only for the census
-years 1960, 1971, 1982, 1994, 2004 and 2014, and no round thousand: the source also holds estimates for other
-years and for the wider town. Regions and provinces also carry the urban and the rural population. Four communes
+**Tifinagh.** Two sources in the entity, and each keeps the language that the source gives: the label `zgh`, and the
+statements P1705 and P1448 (`zgh`, or `tzm` for most). A form is shown when every letter is in the IRCAM alphabet,
+its consonants agree with a name of the place (`tifinaghOf`), it does not begin with a word for a kind of unit, and no
+other place has the same form with another Arabic name. True names that agree with nothing (Mugadur for Essaouira)
+have a row in `schema/record-fixes.json`. Result: 1,012 units (215 in `zgh`, 797 in `tzm`) and 6 places below them.
+Not shown: 83 with a word for a unit, 50 that agree with no name, 8 with other signs, 3 that are the name of another
+place. The comparison is loose: it shows that a form is another name, and never proves that it is the right one.
+
+**Counts.** Population and households of 2024 from the list, one of each. The counts of earlier censuses that the
+entity gives are not carried: some are exchanged between two communes or are wrong by a factor of ten. They wait for the
+official files (`schema/gaps.json`). Regions and provinces also carry the urban and the rural population. Four communes
 of the south are marked with a star in the list ("Données recueillies auprès de l'Administration locale"); the
 record carries that as a note.
 
+**Urban or rural.** The list says it through its douars: a commune with douars in the list of the douars of the rural
+communes is rural, and so is a commune in a cercle. Every other commune is urban. The proof is a sum that the list
+states: for each of the 75 provinces and prefectures, the people of its urban communes and of the urban centres of its
+rural communes give the urban population of the province. The tool stops, and the check `places-complete` fails, when
+one sum does not hold.
+
 **Kinds (the museum's own words).** A city: an urban commune with 50,000 people or more in 2024, or a commune
-divided into arrondissements. A town: another urban commune. A rural commune: commune. The types of the source are
-not asked; they call places of a thousand people cities. A starred commune stays a commune.
+divided into arrondissements (81). A town: another urban commune (139). Every other commune: commune (1,283; 1,282 are
+rural, and La Güera is urban and starred). The types of the source are not asked; they call places of a thousand people
+cities. A starred commune stays a commune.
+
+**The line of a unit** (`unitLine`) names the owner and the year of the division on every unit: "Rural commune of
+Morocco's administrative division of 2015, in the cercle of Y, X Province." The line stands in search results and in
+shared cards, where no standing note stands beside it (D43).
 
 **Below the commune.** The tool still writes the places that only the stored Wikidata describes and whose parents
-reach a province (101: old cities, quarters, settlements), now for every land.
+reach a province (97: old cities, quarters, settlements), now for every land. Four rules hold for them:
+
+- *It is no city and no town.* These are words of the census. The kind comes from the other types of the entity
+  (`lowerKind`): settlement, quarter, ancient city.
+- *It is no second record of a unit.* Within 1 km of a unit, with every one of its names in agreement with a name of
+  the unit, it is the unit, and its names join the names of the unit (`sameUnit`): Edchera, Foum el Oued, Maârif,
+  Ouaouizert. An ancient city keeps its own record: Volubilis lies in the commune Oualili and has its Arabic name.
+- *It lies near its province.* Farther than 25 km from every commune of the province that it names, its point or its
+  province is wrong, and nobody knows which. It has no position, its line names no province, and the tool lists it:
+  Hay El Hassani, Oulad Hriz Sahel, Angarf.
+- *Its line* names the unit it lies in, and in Western Sahara also the owner of the division.
 
 **Read after the run.** Samples of every kind, and the special cases: Casablanca, Fez, La Güera, Mijik, the Médina
 of Tangier, Sahel, Oulad Khallouf, Bni Mathar, a region. Faults found and put right while reading: a "city" of
 1,019 people (the kind now comes from the census); "Casablanca" as the reading of the Arabic name; eleven counts
 for Casablanca, with estimates among them; a rule that wrote a reason into a note which the list does not give
-(the star means only that the local administration gave the figures); a town and a commune on one point.
+(the star means only that the local administration gave the figures); a town and a commune on one point. The fresh
+review before the merge found more; `plan.md`, section 4b, and the build journal name it.
 
 **The check.** `places-complete` (target T2): the counts of the list; both names; a position in the frame; the unit
-above, of the right kind; a land for every unit below the region; and the sums of the list, added up from the
-records. It keeps no second copy of the list. Page side: `tests/place-page.test.ts`.
+above, of the right kind; a land for every unit below the region; the sums of the list, added up from the records, the
+urban population of each province among them; one count of people on a unit; a label and a Tifinagh form that agree with
+the names of the list; and no "city" or "town" outside the list. `positions` holds the rules of the points and of the
+second records, and `territory` the flag, the note and the line of a place in Western Sahara. It keeps no second copy of the list. Page side: `tests/place-page.test.ts`.
 
 **Open after this rule set.**
 
