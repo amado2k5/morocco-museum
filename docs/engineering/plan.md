@@ -131,7 +131,7 @@ Tests that wait for files (decision D22). Each reads its condition from the file
 is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
 of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail.
 On the branch of Set 4, with that state merged in and the repairs of its review made: 1,504 tests, 1,485 pass, 19 wait, 0 fail.
-On the branch `phase-a-objects` (D71), with Set 4 merged in: 1,550 tests, 1,540 pass, 10 wait, 0 fail.
+On the branch `phase-a-objects` (D71), with Set 4 merged in: 1,551 tests, 1,541 pass, 10 wait, 0 fail.
 They wait for:
 
 | What is missing | Tests that wait | Set |

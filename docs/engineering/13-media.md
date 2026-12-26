@@ -78,8 +78,8 @@ first visit); the 5 pictures above 230 KB at 960 pixels can pass it on a large s
 
 ## 7. The publisher
 
-The publisher of the media writes below `morocco/` only, and a guard test proves it (`tests/deploy/`). `npm run prove`
-runs the whole road against a stand-in bucket. The smoke test of a deploy asks for one picture of each pack family
+The publisher of the media writes below `morocco/` only, and a guard test proves it on the index in git
+(`tests/deploy/publish-media.test.js`). `npm run prove` plans the same index against a stand-in bucket and writes nothing. The smoke test of a deploy asks for one picture of each pack family
 (`pack`, `share`). `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` and `DEPLOY_MEDIA` in `tools/check/launch.ts` are
 empty: a set that brings a film, a sound or a 3D model names the kind in both, and a test holds the two together.
 

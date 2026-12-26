@@ -358,4 +358,4 @@ Morocco as the place of the object and 41 in the title of a picture; 501 have no
 
 **Human remains.** Jebel Irhoud has its page, and its picture stands behind the notice: no card, no thumbnail.
 
-**Measures.** 3,788 pages (6,811 files). All 36 checks pass. 1,550 tests: 1,540 pass, 10 wait, none fails.
+**Measures.** 3,788 pages (6,811 files). All 36 checks pass. 1,551 tests: 1,541 pass, 10 wait, none fails.
