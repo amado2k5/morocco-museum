@@ -311,11 +311,20 @@ test('the fixed question names a chapter of the schema, and the atlas is asked f
 // hold what a deploy asks for.
 const NO_MEDIA = existsSync(new URL('derived/media', ROOT)) ? false : 'derived/media is not in git yet: the media set writes the index of the packs';
 
-test('the media index in git holds what a deploy asks for', { skip: NO_MEDIA }, async () => {
+test('the media index in git holds what a deploy asks for, or the launch check says what it lacks', { skip: NO_MEDIA }, async () => {
   const media = await mediaParts(new URL('derived/media', ROOT).pathname);
-  assert.deepEqual(media.pictures.map((p) => p.family), FAMILIES);
+  // The index has the main packs, and it names no family that the tools do not know.
+  const families = media.pictures.map((p) => p.family);
+  assert.ok(families.includes('pack'), 'the media index lists no picture of the main packs');
+  assert.deepEqual(families.filter((f) => !FAMILIES.includes(f)), []);
+  // A kind that a deploy asks for is in the index, or it is a point of the launch check: it is never lost.
+  const { launchPoints, MEDIA_PACKS } = await import('../../tools/check/launch.ts');
+  const points = launchPoints(null).filter((p) => p.file === MEDIA_PACKS).map((p) => p.message);
   const ending = { model: /\.glb$/, film: /\.mp4$/, sound: /\.m4a$/ };
-  for (const kind of MEDIA_KINDS) assert.match(media[kind]?.k ?? '', ending[kind], `the media index lists no ${kind}`);
+  for (const kind of MEDIA_KINDS) {
+    if (media[kind]) assert.match(media[kind].k, ending[kind]);
+    else assert.ok(points.some((m) => m.startsWith(`the index of the media lists no ${kind} `)), `the media index lists no ${kind}, and the launch check does not say so`);
+  }
 });
 
 test('an index that lacks a kind of media is found', async () => {

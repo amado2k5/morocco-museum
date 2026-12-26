@@ -559,9 +559,10 @@ the stand-ins of the tests in place of the bucket and the database. It calls no 
 | 4 | A second run of the same build has nothing to write and nothing to delete | `publish`, `planOnly: true` |
 | 5 | The records project into a graph, the sync loads it, the graph Worker's code answers | `tools/dev/graph-local.mjs` (`tools/graph/project.ts`, `sync.ts`, `workers/graph`) |
 | 6 | The site Worker's code serves what the publisher wrote | `workers/site` through `tools/dev/serve.mjs` |
-| 7 | The smoke test of a deploy passes, with the parts `texts` and `graph` | `tools/deploy/smoke.mjs` |
-| 8 | One record of the museum answers as a page, and the graph service behind the site gives its links | the site Worker and the graph Worker together |
-| 9 | With `--media <folder>`: a picture comes from the bucket with its full length | the site Worker |
+| 7 | The smoke test of a deploy passes, with the part `graph`, and with the part `texts` when a text of the build holds the word that the part looks up ("Atlas"; until then the launch check has a point for it) | `tools/deploy/smoke.mjs` |
+| 8 | A word of the texts is found through the site with the code of the search page: the index, the file of the word, the passage, its page | `site/scripts/search-text.js` |
+| 9 | One record of the museum answers as a page, and the graph service behind the site gives its links | the site Worker and the graph Worker together |
+| 10 | With `--media <folder>`: a picture comes from the bucket with its full length | the site Worker |
 
 The workflow `validate` runs it after the build, so every commit proves the path. The real Workers runtime is not
 part of it: `tests/workers/site-workerd.test.js` starts both Workers in that runtime from their configuration

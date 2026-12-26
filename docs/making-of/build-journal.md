@@ -139,3 +139,61 @@ is now named for what it holds.
 
 **Open for the founder** (asked once, with the runbook): the name that is missing from the block list; a contact
 address; the two timers of the graph database; the starts of the media, sync and deploy workflows.
+
+## Set 3 · The thin slice: one land, one dynasty, a few coins, the whole path (26 December 2026)
+
+**What the set is.** Before the museum is filled, one thin slice of real material goes through every stage: ingest,
+page, search, map, graph, publisher and Worker. If a stage is wrong, it is cheaper to learn it with 1,000 records
+than with 300,000.
+
+**What is in the slice.** 204 places of the lands around Fez and Meknes, one state (the Marinid sultanate), 22 of its rulers, 13 monuments, 5 coins with 10 photographs, and 831 books and journals of the library. With the chapters, the lands, the doors and the sources of the schema the museum holds 1,141 records.
+
+**How the records were made.** Three helpers worked side by side, each on its own files: one on the people, the
+state and the monuments from Wikidata, one on the coins, one on the library. Each report was checked against its
+files before anything was built on it.
+- *Places* come from the gazetteer of the groundwork. A place carries the key of its province and its region
+  (D48); a commune that is a city or a town has that kind (D49); French and Spanish letters stay in a name (D50);
+  the line under the name is built from statements, never copied from Wikidata (D51). The check `positions`
+  refuses two unrelated records on one point (target T9), and the check `ledes` refuses a raw description of
+  Wikidata as an opening line (T7).
+- *The small map* of a record starts from the ground: land, heights, the sea. It has no boundary line (D52), and
+  its frame is a tool, not a border (D53).
+- *Coins.* The American Numismatic Society publishes its catalogue as open data. Five Marinid coins with open
+  photographs came through; 1,647 more wait, because their states have no record yet. An attribution that the
+  catalogue marks as uncertain is shown as uncertain.
+- *The library.* The books that the groundwork scanned became 831 source records: one record for a book, not for
+  a volume, and the meaning of a page number is fixed.
+
+**The first account.** The page of the Marinid sultanate holds the museum's first written text: seven paragraphs with 20 citations. The checker found the cited words on the cited page for 16 of them (Ibn Khaldun in de Slane's translation, volume 4, and al-Nasiri in Hamet's translation, tome 4); the other four cite Wikidata, which the page index cannot check, and each of those names its entity.
+Each sentence was written after its page was read. Where two sources give different dates (the Attarine madrasa,
+the death of Abu Inan Faris), both are named and the museum does not choose.
+
+**What reading the records found.**
+- 281 books had the class "public domain" on the word of their holder alone, among them books printed in the
+  1950s. The museum now reads and cites them and copies nothing (D54, class `stated-pd`). Lesson:
+  `a-statement-of-a-holder-is-not-the-museums-check`.
+- The content-safety check stopped one academic book whose title uses, in a historical sense, words that the list
+  blocks. The list is the founder's: the ingest leaves the book out, and the question is on the founder's list.
+  Lesson: `a-title-can-match-the-safety-list`.
+- The text of the scans misreads digits ("4275" for 1275). Every date of the account has a second witness on its
+  page. Lesson: `a-date-in-ocr-text-needs-a-second-witness`.
+- The collection linked to a page that the build does not make when a class has one kind only. Four tests that
+  came with the engine held numbers of a full museum; they are points of the launch check now, with floors read
+  from the groundwork lists (D47). Lesson: `two-places-that-decide-one-thing-drift-apart`.
+- On the page of the rulers the first Marinid emirs stood under the Almohads, because the two chapters overlap. A
+  ruler of a state that a chapter is named for now stands under that chapter only.
+
+- A book's page said "Year 1,953", showed the code of its language, named the chapter of its year of print, and
+  cited itself as its source. It now names the holder of its scan (447 volumes come from Arabic Collections
+  Online, 384 from the Internet Archive), and a row "Rights" says in words what the museum does with the book.
+- The first photographs woke five more tests of the engine that had waited for "a picture". Two were about the
+  pictures of Wikimedia Commons and now wait for that source. Three held the fullness of the sister museum; their
+  questions are points of the launch check. Lesson: `the-first-record-of-a-class-wakes-waiting-tests`.
+- The proof of the path found what a deploy of today would meet after it had published: the smoke test looks up
+  the word "Atlas" in the texts, and no text has it yet. The launch check now holds that point, and two more of
+  the same kind (the kinds of media that the smoke test asks for; the list of the tile archives).
+
+**The proof of the path.** `npm run prove` runs the tools of a deploy in their order on one machine, with stand-ins
+for the bucket and the database: the publisher plans and writes nothing (4,393 writes planned, 0 objects after the plan); it then writes the build, every key under `morocco/`; a second run has nothing to write; the site Worker's code serves what was published; the graph service answers with 289 nodes and 426 relationships behind it; the smoke test of a deploy passes its 74 checks; a word of the texts is found through the site; the page of the Marinid sultanate answers with its 31 links from the graph; one photograph of a coin comes from the bucket with its full 337,405 bytes. Nothing leaves the machine and no secret is read. The workflow `validate` runs it on every commit.
+
+**Measures.** The build writes 1,993 pages (4,394 files) from 1,141 records. All 35 checks pass. The browser check found no problem on 59 pages at 14 sizes. The whole suite has 1,385 tests: on the builder's machine 1,363 pass and 12 wait for records; the 10 others are the tests of the local Workers runtime, which did not start within three minutes on the shared drive in that run (they passed in the run before, and the build machine of `validate` runs them). The type check passes. The launch check lists 75 points that stand between the museum and its launch; it is not a failure of this set, it is the list of the work ahead.

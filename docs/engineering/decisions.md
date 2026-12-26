@@ -355,6 +355,15 @@ year of death and a year of birth from 1915, the first year of the guard, and th
 out; the Kingdom of Morocco (Wikidata Q1028); the words `oulad`, `ait`, `sidi`, `douar` and `ksar`. The set that
 gathers the rulers and the people (Set 5) raises the two numbers to what it measures.
 
+The first pictures (ten photographs of five coins) switched on five more tests of the same sort, and the same
+rule sorted them. Point 7 of the launch check now asks that the index of the media lists every kind that the
+smoke test of a deploy asks for (a 3D model, a film, a sound: Set 7 decides which of them this museum has, and
+takes the others out of `MEDIA_KINDS`), that the review of the pictures has chosen lead pictures, and that the
+list of the tile archives is in git. Point 10 asks that a text of the built site holds the word that the smoke
+test looks up ("Atlas"). Two tests about the pictures of Wikimedia Commons wait for a picture of that source
+(`waitForSource`), not for any picture. The floor of 250 English titles went without a successor, because the
+test beside it already finds every title in another language that has no English one.
+
 **D48 · A place carries the key of its province and of its region, and a land lists its provinces by key.**
 The key is the Wikidata id of the unit (`x.prov`, `x.region`). `schema/lands.json` names the 75 provinces and
 prefectures of the 14 lands by the same id, each with the label that the id has in the stored Wikidata; the places
