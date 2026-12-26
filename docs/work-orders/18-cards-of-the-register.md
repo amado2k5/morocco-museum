@@ -46,7 +46,7 @@ names sources of the library found by a search of their labels on 26 December 20
 | 16 | The script for Tamazight; `topic/tifinagh` | parties | the advocates of the three scripts, as the Royal Institute recorded them in 2003 | the Institute's text was not found; the account has a note |
 
 The names of two records differ from the register, which was written from memory: `person/mohammed-v` is `person/mohammed-v-of-morocco`
-on `main`, and the mosque is `monument/al-qarawiyyin-mosque` on `phase-a-classes` (`_phase-a-builds-3.md`, row 16).
+on `main`, and the mosque is `monument/al-qarawiyyin-mosque` on `phase-a-classes` (`_phase-a-builds-3.md`, row 16; OPEN-4, point 18-1).
 
 ## 4. Output
 
@@ -77,7 +77,7 @@ The model of a view without an author of its own tradition, from `idrisid-dynast
    - *A tradition or a school of the past:* its own writer. Where the library has none, a named study may tell the view: `holder` says
      "As reported by …", and the first sentence says that no author of that tradition speaks in the library.
    - *Academic study:* a named scholar and the year. Two scholars who disagree are both in the view.
-   A card is never merged with fewer views than the register names. A view that has no source makes the card wait.
+   A card is never merged with fewer views than the register names (OPEN-4, point 18-3). A view that has no source makes the card wait.
 5. **The page around the card.** The account tells what all parties agree on, with sources, and no more. Where the record has no account
    yet, you write it here by order 16, rules 1 to 13, with the floor of its class, and order 17 leaves it out. The accounts of
    `event/rif-war`, `topic/tifinagh` and `state/idrisid-dynasty` exist.
