@@ -123,13 +123,13 @@ export function plan(want: Projection, stored: Stored): Plan {
 
 // ---------- the guards ----------
 
-/** A run that would remove more than this share of the stored records stops, unless the caller allows it. */
+/** A run that would remove more than this share of the stored nodes or relationships stops, unless the caller allows it. */
 export const DELETE_SHARE = 0.02;
-export const DELETE_COUNT = 500;
+export const DELETE_COUNT = { nodes: 500, rels: 1000 } as const;
 
-/** True when removing `remove` of `stored` records is a large delete: more than 2% of them, or more than 500. */
-export function largeDelete(remove: number, stored: number): boolean {
-  return remove > DELETE_COUNT || remove > stored * DELETE_SHARE;
+/** True when removing `remove` of `stored` is a large delete: more than 2% of them, or more than the count of their sort. */
+export function largeDelete(remove: number, stored: number, sort: keyof typeof DELETE_COUNT = 'nodes'): boolean {
+  return remove > DELETE_COUNT[sort] || remove > stored * DELETE_SHARE;
 }
 
 /**
@@ -262,10 +262,16 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
   o.log(`plan: nodes ${result.plan.nodeNew} new, ${result.plan.nodeChanged} changed, ${result.plan.nodeRemove} to remove; ` +
     `relationships ${result.plan.relAdd} to add, ${result.plan.relRemove} to remove, ${result.plan.relWithNode} more leave with their node`);
 
-  if (largeDelete(todo.nodeRemove.length, stored.nodes.size) && !o.allowLargeDelete) {
-    throw new SyncRefused(`the plan removes ${todo.nodeRemove.length} of ${stored.nodes.size} stored nodes: more than ` +
-      `${DELETE_SHARE * 100}% or more than ${DELETE_COUNT}. If the graph in git really lost them, run again with --allow-large-delete.`,
-      `The first of them: ${todo.nodeRemove.slice(0, 5).join(', ')}`, result);
+  // Relationships are counted for themselves, those that leave with their node too: a projection that lost its links and
+  // kept its nodes would empty the graph as surely.
+  const relsGone = todo.relRemove.length + todo.relWithNode;
+  const large = [
+    ...(largeDelete(todo.nodeRemove.length, stored.nodes.size) ? [`${todo.nodeRemove.length} of ${stored.nodes.size} stored nodes: more than ${DELETE_SHARE * 100}% or more than ${DELETE_COUNT.nodes}`] : []),
+    ...(largeDelete(relsGone, stored.rels.size, 'rels') ? [`${relsGone} of ${stored.rels.size} stored relationships: more than ${DELETE_SHARE * 100}% or more than ${DELETE_COUNT.rels}`] : []),
+  ];
+  if (large.length && !o.allowLargeDelete) {
+    throw new SyncRefused(`the plan removes ${large.join('; removes ')}. If the graph in git really lost them, run again with --allow-large-delete.`,
+      todo.nodeRemove.length ? `The first of the nodes: ${todo.nodeRemove.slice(0, 5).join(', ')}` : '', result);
   }
   if (o.dryRun || !db) {
     o.log('dry run: nothing was written');
