@@ -233,11 +233,27 @@ test('the resolutions: one newer than the shelf, an old reading, and no list are
   assert.equal(points(whole, '2026-11-30').length, 1, 'a day that is still to come');
 });
 
+test('the list of the resolutions can be behind the shelf: a later document of the Council is a point by its name', () => {
+  const listed = [{ number: 11, year: 2001, date: null, url: null, on_shelf: true }];
+  const list: Standing = { as_of: '2026-12-01', list_updated: '2025-11-27', listed };
+  const own = { type: 'resolution', symbol: 'S/RES/11 (2001)', label: 'Resolution 11', body: 'Security Council of the United Nations', date: '2001-01-01' };
+  const meeting = (date: string) => ({ type: null, symbol: null, label: 'Western Sahara - Security Council, 99th meeting', body: 'UN Web TV', date });
+  const points = (shelf: Parameters<typeof resolutionPoints>[1], s = list) => resolutionPoints(s, shelf, '2026-12-26');
+  assert.deepEqual(points([own, meeting('2025-11-27')]), []);
+  const said = points([own, meeting('2025-11-28')]);
+  assert.equal(said.length, 1);
+  assert.match(said[0]!, /last changed on 2025-11-27, .*"Western Sahara - Security Council, 99th meeting" of 2025-11-28: look for a resolution of that meeting/);
+  assert.equal(points([own, { ...own, symbol: 'S/2026/1', type: 'letter', date: '2026-01-01' }]).length, 1, 'a paper of the Council itself');
+  assert.deepEqual(points([own, { label: 'Statement attributable to the Spokesperson', body: 'Spokesperson for the Secretary-General of the United Nations', date: '2026-10-31' }]), [], 'the Secretary-General is not the Council');
+  assert.equal(points([own, meeting('2026-12-02')], { as_of: '2026-12-01', listed }).length, 1, 'a list without its day is as old as its reading');
+});
+
 test('the list of the resolutions agrees with the shelf, and each resolution stands once with an address or none', () => {
   const { resolutions } = JSON.parse(readFileSync(join(ROOT, STANDING), 'utf8')) as { resolutions: Required<Standing> };
   const { documents } = JSON.parse(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8'));
   const there = shelfNumbers(documents);
   assert.ok(there.size > 0);
+  assert.match(resolutions.list_updated, /^\d{4}-\d\d-\d\d$/);
   assert.deepEqual(resolutions.listed.filter((r) => r.on_shelf !== there.has(r.number)).map((r) => r.number), []);
   assert.deepEqual([...there].filter((n) => !resolutions.listed.some((r) => r.number === n)), []);
   assert.equal(new Set(resolutions.listed.map((r) => r.number)).size, resolutions.listed.length);

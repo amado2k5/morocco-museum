@@ -10,14 +10,17 @@
 //      is the museum) has a line of the museum's own, which may be a heading ("Sharifs of the south, sugar and gold").
 //   3. A record made from an entity of Wikidata carries the hash of its stored description (`x.dh`, written by the ingest): no
 //      line has that hash, as it stands, without its last mark or with the other case of its first letter. This needs no stored
-//      description and holds in CI. A record without the hash is a point of `npm run check:launch`.
+//      description and holds in CI. The hash itself is asked too: one repeated character is none, and one that more than 20
+//      records share is that of a text of schema/shared-descriptions.json. A record without the hash is a point of
+//      `npm run check:launch`.
 //   4. Where the stored descriptions of Wikidata are, in the repository (index/wikidata/), in the folder of the work or on the harvest drive: no
-//      description is the description of the record's own entity, whatever its letters and its last mark. Where they are
+//      description is the description of the record's own entity, whatever its letters and its last mark, and each hash is
+//      computed again and compared. Where they are
 //      not, as in CI, the hashes alone are compared, and the check says so.
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { allRecords, readJsonl } from '../ingest/lib/jsonl.ts';
-import { descriptionHash, entityOf } from '../ingest/lib/description-hash.ts';
+import { allRecords } from '../ingest/lib/jsonl.ts';
+import { descriptionHash, entityOf, storedDescriptions } from '../ingest/lib/description-hash.ts';
 import { RAW, ROOT, WORK } from '../ingest/lib/paths.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import type { Check, Problem } from './lib.ts';
@@ -65,9 +68,35 @@ export function comparedLines(recs: Lede[], places: string[] = STORED): { proble
   const file = places.find((f) => existsSync(f));
   if (!file) return { problems: ledeProblems(recs), compared: null };
   const wanted = new Set(recs.map((r) => r.ext?.wikidata).filter((q): q is string => typeof q === 'string'));
-  const den = new Map<string, string>();
-  for (const e of readJsonl<{ q: string; den?: string }>(file)) if (e.den && wanted.has(e.q)) den.set(e.q, e.den);
-  return { problems: ledeProblems(recs, (q) => den.get(q)), compared: den.size };
+  const den = storedDescriptions(wanted, file)!;
+  return { problems: [...ledeProblems(recs, (q) => den.get(q)), ...wrongHashes(recs, den)], compared: den.size };
+}
+
+/** The hashes that are not those of the stored description of the record's own entity. An entity that is not stored is not asked. */
+export function wrongHashes(recs: Lede[], stored: ReadonlyMap<string, string>): { id: string; message: string }[] {
+  return recs.flatMap((r) => {
+    const q = typeof r.ext?.wikidata === 'string' ? r.ext.wikidata : '';
+    const text = stored.get(q);
+    if (r.x?.dh === undefined || text === undefined || r.x.dh === descriptionHash(text)) return [];
+    return [{ id: r.id, message: `x.dh is not the hash of the stored description of ${q}; run the ingest again (tools/ingest/description-hash.ts), and type no hash` }];
+  });
+}
+
+/** So many records may share one hash before its text must be known (schema/shared-descriptions.json). */
+export const SHARED = 20;
+/** The hashes that can be seen to be none, with no stored description at hand; or that too many records share. */
+export function hashProblems(recs: Pick<Lede, 'id' | 'x'>[], texts: string[]): { id: string; message: string }[] {
+  const out: { id: string; message: string }[] = [];
+  const by = new Map<string, string[]>();
+  for (const r of recs) {
+    if (r.x?.dh === undefined) continue;
+    const dh = String(r.x.dh);
+    if (!/^[0-9a-f]{64}$/.test(dh) || /^(.)\1*$/.test(dh)) out.push({ id: r.id, message: `x.dh "${dh.slice(0, 12)}…" is no SHA-256 of a text` });
+    else if (by.has(dh)) by.get(dh)!.push(r.id); else by.set(dh, [r.id]);
+  }
+  const known = new Map(texts.map((x) => [descriptionHash(x), x]));
+  for (const [dh, ids] of by) if (ids.length > SHARED && !known.has(dh)) out.push({ id: ids[0]!, message: `${ids.length} records have the same x.dh ${dh.slice(0, 12)}…, and schema/shared-descriptions.json has no text with this hash` });
+  return out;
 }
 
 export const ledesCheck: Check = {
@@ -78,6 +107,6 @@ export const ledesCheck: Check = {
     const { problems, compared } = comparedLines(recs as Lede[]);
     const hashed = recs.filter((r) => typeof r.x?.dh === 'string').length;
     ledesCheck.note = `${hashed} records with the hash of their stored description; ${compared === null ? NOT_COMPARED : `compared with the descriptions of ${compared} entities in the stored Wikidata`}`;
-    return problems.map((p) => ({ file: `data/${p.id.slice(0, p.id.indexOf('/'))}`, message: `${p.id}: ${p.message}` }));
+    return [...problems, ...hashProblems(recs as Lede[], (JSON.parse(readFileSync(join(ROOT, 'schema', 'shared-descriptions.json'), 'utf8')) as { texts: string[] }).texts)].map((p) => ({ file: `data/${p.id.slice(0, p.id.indexOf('/'))}`, message: `${p.id}: ${p.message}` }));
   },
 };

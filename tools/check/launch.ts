@@ -200,8 +200,8 @@ export interface Filled {
 
 /** The rows of schema/standing.json: the resolutions of the Security Council on Western Sahara that the museum knows of. */
 export type Resolution = { number: number; year: number; date: string | null; url: string | null; on_shelf: boolean };
-export type Standing = { as_of?: string; list?: string; listed?: Resolution[] };
-type Shelf = { type?: string; symbol?: string | null }[];
+export type Standing = { as_of?: string; list?: string; list_updated?: string; listed?: Resolution[] };
+type Shelf = { type?: string | null; symbol?: string | null; label?: string; body?: string; date?: string | null }[];
 /** How old the reading of the list may be on the day of the launch. */
 export const LIST_DAYS = 90;
 
@@ -209,10 +209,15 @@ export const LIST_DAYS = 90;
 export const shelfNumbers = (shelf: Shelf): Set<number> =>
   new Set(shelf.filter((d) => d.type === 'resolution').map((d) => Number(/^S\/RES\/(\d+)/.exec(d.symbol ?? '')?.[1])).filter((n) => n > 0));
 
+/** A document of the shelf that comes from the Security Council: the Council made it, or it is the record of one of its meetings. */
+const ofCouncil = (d: Shelf[number]): boolean => /^Security Council\b/.test(d.body ?? '') || /\bSecurity Council, \d+\w* meeting\b/.test(d.label ?? '');
+
 /**
  * What the list of the resolutions lacks for a launch, in sentences: the list itself, a reading of the last 90 days, and
  * each resolution that is newer than the newest one of the shelf of documents, because a page must not give an old text for the
- * present one. An older one that the shelf lacks is no point: a page cites what it uses. No list, or an empty one, is a point
+ * present one. An older one that the shelf lacks is no point: a page cites what it uses. The list itself can be behind: a
+ * document of the Council on the shelf that is dated after the list's own last change is a point too, because its meeting may have
+ * adopted a resolution that the list does not have. No list, or an empty one, is a point
  * and never "nothing is missing".
  */
 export function resolutionPoints(standing: Standing | undefined, shelf: Shelf, today: string): string[] {
@@ -224,6 +229,11 @@ export function resolutionPoints(standing: Standing | undefined, shelf: Shelf, t
   const newest = Math.max(0, ...there);
   const newer = standing.listed.filter((r) => r.number > newest).map((r) => r.number);
   if (newer.length) out.push(`the list names ${newer.length} resolution(s) of the Security Council on Western Sahara newer than the newest one of the shelf of documents (${newest || 'none'}): ${newer.join(', ')}`);
+  // Without its day of the last change the list is as old as its reading.
+  const changed = standing.list_updated ?? standing.as_of ?? '';
+  for (const d of shelf) {
+    if (d.date && ofCouncil(d) && d.date > changed) out.push(`the list was last changed on ${changed}, and the shelf of documents has "${d.label ?? d.symbol}" of ${d.date}: look for a resolution of that meeting, and add it to the list and to the shelf`);
+  }
   return out;
 }
 

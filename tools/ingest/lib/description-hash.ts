@@ -23,11 +23,18 @@ export function withHash<T extends Rec>(r: T, stored: ReadonlyMap<string, string
   return text === undefined ? r : { ...r, x: { ...r.x, dh: descriptionHash(text) } };
 }
 
+/**
+ * A line of the stored Wikidata, in either of its two forms: the copy of the work (`q`, `den`), and the copy of the harvest and of the
+ * repository (`id`, and `description` with a text for each language).
+ */
+export type StoredEntity = { q?: string; den?: string; id?: string; description?: string | { en?: string } | null };
+export const entityLine = (e: StoredEntity): { q: string; text: string } => ({ q: e.q ?? e.id ?? '', text: e.den ?? (typeof e.description === 'string' ? e.description : e.description?.en) ?? '' });
+
 /** The stored entities that are asked for, each with its English description or an empty text. Undefined: the store is not on this machine. */
 export function storedDescriptions(wanted: ReadonlySet<string>, file = join(WORK, 'wd', 'compact.jsonl')): Map<string, string> | undefined {
   if (!existsSync(file)) return undefined;
   const out = new Map<string, string>();
-  for (const e of readJsonl<{ q: string; den?: string }>(file)) if (wanted.has(e.q)) out.set(e.q, e.den ?? '');
+  for (const line of readJsonl<StoredEntity>(file)) { const e = entityLine(line); if (wanted.has(e.q)) out.set(e.q, e.text); }
   return out;
 }
 
