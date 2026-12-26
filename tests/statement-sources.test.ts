@@ -6,7 +6,7 @@ import { sourceFaults } from '../tools/check/records.ts';
 import { chapterRecords } from '../tools/ingest/lib/chapters.ts';
 import { CHAPTERS } from '../tools/ingest/lib/chronology.ts';
 import { datesOfEntity } from '../tools/ingest/lib/date-source.ts';
-import { baseRecord, type Context, type Im } from '../tools/ingest/lib/im.ts';
+import { IM_SOURCE, baseRecord, type Context, type Im } from '../tools/ingest/lib/im.ts';
 import type { Rec, Src } from '../tools/ingest/lib/types.ts';
 
 const known = new Set(['source/a', 'source/b']);
@@ -42,14 +42,16 @@ test('a date of an entity has the row of that entity, wherever it stands; a date
   assert.throws(() => datesOfEntity(src.slice(0, 2), 'Q1', { y: 1300 }, undefined), /no row for Q1/);
 });
 
-test('a date of islam.museum has the first source that the date itself names, and none where it names none', () => {
+test('a date of islam.museum has the first source that the date itself names, and the record of islam.museum itself where it names none', () => {
   const context: Context = { commit: 'd61cb85f13d', targets: new Map(), kinds: { person: {} }, hasSource: (id) => id !== 'source/none', resolve: () => undefined };
   const make = (born: object, died: object) => baseRecord({ id: 'person/x', class: 'person', label: { en: 'X' }, sources: ['source/none', 'source/one', 'source/two'], born: { edtf: '1300', ...born }, died: { edtf: '1350', ...died } } as unknown as Im, 'person/x', context);
   const r = make({ sources: ['source/none', 'source/two', 'source/one'] }, {});
   assert.equal(r.src[r.start!.s!]!.id, 'source/two');
-  assert.equal('s' in r.end!, false);
-  assert.match(sourceFaults(r, new Set(r.src.map((s) => s.id))).join(), /^person\/x: the date "end" names no source, and the record has 3[^,]*$/);
-  assert.equal('s' in make({ sources: ['source/none'] }, {}).start!, false, 'a source that the museum has not is no source');
+  assert.equal(r.src[r.end!.s!]!.id, IM_SOURCE);
+  assert.equal(r.src[r.end!.s!]!.loc, 'person/x');
+  assert.deepEqual(sourceFaults(r, new Set(r.src.map((s) => s.id))), []);
+  const lost = make({ sources: ['source/none'] }, {});
+  assert.equal(lost.src[lost.start!.s!]!.id, IM_SOURCE, 'a source that the museum has not is not named');
 });
 
 test('each year of a chapter has the source that schema/periods.json names for it, and the cut itself is the museum\'s', () => {

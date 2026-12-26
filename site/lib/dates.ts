@@ -4,6 +4,21 @@ import type { DateV } from '../../tools/ingest/lib/types.ts';
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
   'November', 'December'];
 
+/** The months of the Hijri year, as the museum writes them. */
+const HIJRI_MONTHS = ['Muharram', 'Safar', "Rabi' al-Awwal", "Rabi' al-Thani", 'Jumada al-Ula', 'Jumada al-Akhira', 'Rajab', "Sha'ban", 'Ramadan', 'Shawwal',
+  "Dhu al-Qa'da", 'Dhu al-Hijja'];
+/** True for a date that its source gives in the Hijri calendar: `y` is then a year of the Hijra, and never one of the common era. */
+export const isHijri = (d?: DateV): boolean => d?.cal === 'hijri';
+/** A Hijri date as its source gives it: "AH 650", "Rajab AH 650", "about AH 650". */
+function hijriDate(d: DateV): string {
+  const ah = `AH ${d.y}`;
+  if (d.p === 'day' && d.m && d.d) return `${d.d} ${HIJRI_MONTHS[d.m - 1]} ${ah}`;
+  if ((d.p === 'day' || d.p === 'month') && d.m) return `${HIJRI_MONTHS[d.m - 1]} ${ah}`;
+  if (d.p === 'circa') return `about ${ah}`;
+  if (d.p === 'decade') return `the decade from AH ${Math.floor(d.y / 10) * 10}`;
+  return d.p === 'century' ? `the ${ordinal(Math.ceil(d.y / 100))} century AH` : ah;
+}
+
 /** The digits of a year without its era: "2686", and "700,000" with a comma, because five digits are hard to read. */
 function digits(y: number): string {
   const n = Math.abs(y);
@@ -34,6 +49,7 @@ export function centuryName(c: number): string {
 
 /** One date in words, with its precision said in words where it is not exact. */
 export function date(d: DateV): string {
+  if (isHijri(d)) return hijriDate(d);
   const era = d.y < 0 ? ' BCE' : d.y < 1000 ? ' CE' : '';
   const y = digits(d.y);
   switch (d.p) {
@@ -83,6 +99,7 @@ export function dayWords(iso: string): string {
 
 /** The year in the middle of the time that a date can mean: 1950 for "the 20th century". Only for an order. */
 export function middle(d: DateV): number {
+  if (isHijri(d)) return commonEraYears(d.y).y;
   if (d.p === 'century') { const c = centuryOf(d.y); return c > 0 ? c * 100 - 50 : c * 100 + 50; }
   if (d.p === 'millennium' && d.y > -20000) return d.y > 0 ? Math.ceil(d.y / 1000) * 1000 - 500 : -Math.ceil(-d.y / 1000) * 1000 + 500;
   if (d.p === 'decade') return Math.floor(d.y / 10) * 10 + 5;
@@ -94,6 +111,11 @@ export function middle(d: DateV): number {
  * "9th century – 929 CE", "born in the 5th century".
  */
 export function span(start?: DateV, end?: DateV, words: { from?: string; until?: string } = {}): string {
+  // A date of the Hijri calendar keeps its own words, on either side of the span.
+  if (isHijri(start) || isHijri(end)) {
+    const said = (d: DateV) => (isHijri(d) ? hijriDate(d) : `${approx(d)}${year(d.y)}`);
+    return start && end ? `${said(start)} – ${said(end)}` : start ? `${words.from ?? 'from'} ${said(start)}`.trim() : `${words.until ?? 'until'} ${said(end!)}`.trim();
+  }
   const from = coarse(start);
   const to = coarse(end);
   if (start && end) {
