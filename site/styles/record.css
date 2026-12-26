@@ -15,8 +15,10 @@
 .plate-name > [lang] { font-size: 1em; }
 /* The Arabic title of a book is a sentence, not a name: it stands in the size of the text, and keeps the room of the lines
    that it needs with a wide font of the device (site/lib/plate.ts). The class counts the lines of a phone; a wider page
-   needs fewer. */
-.plate-ar.title { display: block; font-size: 1rem; line-height: 1.6; min-block-size: calc(var(--lines) * 1.6em); }
+   needs fewer. It begins at the right edge of a plate of the full width: the edge where the text begins then stays in its place
+   when the lines change. The .4em: a line with letters of two fonts is a little higher. */
+.plate-ar.title { display: block; direction: rtl; font-size: var(--t-0); line-height: 1.6; min-block-size: calc(var(--lines) * 1.6em + .4em); }
+.plate:has(.title) { width: auto; justify-items: stretch; }
 .lines-2 { --lines: 2; }
 .lines-3 { --lines: 3; }
 .lines-4 { --lines: 4; }
@@ -26,13 +28,18 @@
 .lines-8 { --lines: 8; }
 @media (min-width: 600px) {
   .lines-2 { --lines: 1; }
-  .lines-3, .lines-4 { --lines: 2; }
-  .lines-5, .lines-6 { --lines: 3; }
-  .lines-7, .lines-8 { --lines: 4; }
+  .lines-3 { --lines: 2; }
+  .lines-4, .lines-5 { --lines: 3; }
+  .lines-6, .lines-7 { --lines: 4; }
+  .lines-8 { --lines: 5; }
 }
 @media (min-width: 1024px) {
   .lines-3 { --lines: 1; }
-  .lines-5, .lines-6, .lines-7, .lines-8 { --lines: 2; }
+  .lines-4, .lines-5, .lines-6 { --lines: 2; }
+  .lines-7, .lines-8 { --lines: 3; }
+}
+@media (min-width: 1280px) {
+  .lines-7, .lines-8 { --lines: 2; }
 }
 /* On a phone each name stands on a line of its own and its Latin form below it: whether the two fit side by side depends on
    the font of the device. A name of many signs (site/lib/plate.ts) keeps room for two lines (decision D74), and a
