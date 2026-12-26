@@ -135,6 +135,14 @@ jobs:
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: node tools/deploy/publish-tiles.mjs --environment production --require-complete
 
+      # Both Workers are bundled here, before anything is published: a mistake in one of them stops the run while the host
+      # still shows the old version. A dry run holds no secret and asks Cloudflare nothing.
+      - name: Bundle both Workers without a deploy
+        run: |
+          set -euo pipefail
+          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle-graph" --config workers/graph/wrangler.production.toml
+          npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle-site" --config workers/site/wrangler.production.toml
+
       - name: Publish the changed files to R2 (or print the plan)
         id: publish
         env:
