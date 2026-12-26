@@ -81,7 +81,6 @@ const why = (rec: Rec, say: 'ok' | 'hide' | undefined = 'ok') => refusalOf(rec, 
 
 test('the rule of the upload decides which picture may be linked, and a licence that asks for a name needs one', () => {
   assert.equal(why(media()), undefined);
-  assert.match(why(media(), undefined)!, /no person has looked at it/);
   assert.match(refusalOf(media(), readUploadRule({ records: [media()], links: [], licences: { 'cc-by': { copy: true } }, review: reviewOf() }))!, /no person has looked at it/);
   assert.match(why(media(), 'hide')!, /the list of looks leaves it out/);
   assert.match(why(media({ lic: 'unknown' }))!, /does not allow copying/);
@@ -103,7 +102,7 @@ test('a trial takes the pictures that wait for a look, by the same rules', () =>
   }
   assert.deepEqual(parseArgs(['--trial', 'one', 'two', '--most', '3', '--total', '3000', '--first', 'place/a', '--first', 'place/b']), { trial: ['one', 'two'], most: 3, total: 3000, first: ['place/a', 'place/b'] });
   assert.deepEqual(parseArgs([]), { trial: null, first: [] });
-  for (const bad of [['--most'], ['--most', '0'], ['--most', '13'], ['--total', 'x'], ['--trail'], ['one'], ['--trial', '../x']]) assert.throws(() => parseArgs(bad), undefined, bad.join(' '));
+  for (const bad of [['--most'], ['--most', '0'], ['--most', '13'], ['--total', 'x'], ['--trail'], ['one'], ['--trial', '../x']]) assert.throws(() => parseArgs(bad), Error, bad.join(' '));
 });
 
 test('the link files: one for each class, sorted; a second run changes nothing, and a class without a link loses its file', (t) => {
