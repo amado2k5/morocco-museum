@@ -349,7 +349,8 @@ checked against its own SHA-256, and saves the media manifest.
   be copied, a person looked at the picture (`schema/media-review/`), and neither the picture nor a record that it
   shows carries `prophet-depiction` or `no-depiction` ([`withheld.ts`](../../tools/media/lib/withheld.ts)). Every
   other file of the index is left out. The plan names it with the reason, and says how many of them the bucket holds
-  already: a person must take those out.
+  already, also when the review hides the picture and no record is left: a person must take those out. While one is there
+  the check before a deploy fails.
 - **A name never means other bytes.** Browsers and the edge keep a media file for a year. When the bucket
   holds a file of the index with other bytes, the run stops before it writes anything and names the file: it needs a
   new name in the index and in its record. The check before a deploy (`--require-complete`) stops there too.
@@ -364,7 +365,9 @@ checked against its own SHA-256, and saves the media manifest.
 `morocco/tiles/<name>`. The archives are files of the same release. Their list is `derived/tiles/tiles.json`
 (`{"v":1,"archives":[{"name","sha256","bytes"}]}`), written by
 [`tools/maps/tile-list.mjs`](../../tools/maps/tile-list.mjs). The tool uploads the archives that the bucket does not
-hold and saves `morocco/_meta/tiles-manifest.json` last. It never deletes. It refuses a changed archive under a name
+hold and saves `morocco/_meta/tiles-manifest.json` last. It never deletes. An archive that the manifest does not name
+and the bucket holds is read first: the right bytes are taken into the manifest, other bytes stop the run before the first
+write. It refuses a changed archive under a name
 that the bucket has already: an archive is read by position, so old and new parts under 1 name would mix on a
 visitor's map. It has `--plan-only` and `--require-complete` like the media tool.
 

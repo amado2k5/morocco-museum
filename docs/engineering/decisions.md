@@ -792,7 +792,11 @@ the line that the ground work writes for each file that it has finished. So:
    and every step after them, in the order of `schema/imports.json` and in no other. A new file that no row names gets
    the line "no tool": the work goes on, and the line goes into the pull request and into
    `docs/work-orders/QUESTIONS.md`, because a new source is the builder's decision.
-6. **The licence class of a line** comes from its sentence (`normaliseLicence`). Where the sentence gives no class, the
+6. **The licence class of a line** comes from its sentence (`normaliseLicence`). Restricting words are read first. Then a
+   sentence is open only when the whole of it is the name or the address of one open licence, with its version and its port: one
+   word more, and it gives no class. An honest sentence with more words (a credit, a note) opens when a person has read it: its
+   exact text is a row of `schema/licence-statements.json` with who read it and when. A row without both is a proposal and
+   opens nothing. The grammar is never widened for one sentence. Where the sentence gives no class, the
    `license_class` of the line stands, if `schema/licences.json` has it. Where both give one and only one forbids
    copying, that one stands. Where both forbid it, the class of the line; where both allow it, the class of the
    sentence. The report of the tool prints every difference. "Licence Ouverte" is `cc-by` and keeps its own name.
