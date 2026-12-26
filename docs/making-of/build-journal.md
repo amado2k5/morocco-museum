@@ -375,6 +375,8 @@ have no tie; 2 are left out by hand.
 - When the places of the census were merged in, six pictures came in by a wrong tie: "Berger" is a quarter of a town and
   also a shepherd and a surname, and "Saâda" is a commune and also a woman. A small place alone in a title is no tie now.
 - A line read "by Probably by A. Chauffy". The words of the source for the part of a maker now stay as they are.
+- The line under the name of Jebel Irhoud was, word for word, the line of Wikidata, because the statements give only a
+  kind and a country. Only a run of the checks beside the work folder sees that. The museum wrote its own line.
 - `npm run prove` failed when its sample met an object page for the first time: the page names a card, and CI has no
   pictures. The files that the index in git names stand in now; a card of no pack still fails.
 - The line of the review is written by somebody who looked, so it became the alternative text of the picture.

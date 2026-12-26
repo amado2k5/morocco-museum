@@ -11,6 +11,8 @@ test('a row names an entity with its label and its kind, once', () => {
   assert.equal(wrong({ ...row, wikidata: '1' }).length, 1);
   assert.equal(wrong(row, row).length, 1);
   assert.equal(wrong({ ...row, label: ' ' }).length, 1);
+  assert.deepEqual(wrong({ ...row, line: 'A cave where a lamp was found.' }), []);
+  assert.equal(wrong({ ...row, line: 'cave' }).length, 1);
   assert.equal(listedMonumentProblems({}).length, 1);
 });
 

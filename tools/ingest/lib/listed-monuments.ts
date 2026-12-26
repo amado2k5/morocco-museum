@@ -6,7 +6,7 @@ import { CHAPTERS } from './chronology.ts';
 import { ROOT } from './paths.ts';
 import type { Src } from './types.ts';
 
-export type ListedMonument = { wikidata: string; label: string; kind: string; chapter?: string; src?: Src; says?: string; img?: string[] };
+export type ListedMonument = { wikidata: string; label: string; kind: string; /** The line under the name, where the statements give no more than the kind and the country. */ line?: string; chapter?: string; src?: Src; says?: string; img?: string[] };
 
 /** What is wrong with the rows, in words. */
 export function listedMonumentProblems(v: unknown): string[] {
@@ -20,6 +20,7 @@ export function listedMonumentProblems(v: unknown): string[] {
     if (seen.has(at)) out.push(`${at} stands twice`);
     seen.add(at);
     if (!m.label?.trim() || !m.kind?.trim()) out.push(`${at}: needs a label and a kind`);
+    if (m.line !== undefined && !/^[A-Z].*\.$/.test(m.line)) out.push(`${at}: the line is no sentence (a capital first, a full stop last)`);
     if (m.chapter !== undefined) {
       if (!CHAPTERS.some((c) => c.id === m.chapter)) out.push(`${at}: "${m.chapter}" is no chapter`);
       if (!m.src?.id || !m.says?.trim()) out.push(`${at}: a chapter needs its source ("src") and the words of it ("says")`);
