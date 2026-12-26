@@ -27,7 +27,9 @@ The files of a picture that the review hides stay in the work folder until someb
 One record for each picture file of a kept object (`media/<source>-<number>`). It has the class of the licence (`cc0`),
 the credit, the page of the holder, the address of the file, the width and height of the original, the widths that were
 made, and `x.sha256`. The licence, the hash and the day come from the line of the file in the harvest manifest. A file
-without a line gets no record.
+without a line gets no record. The sentence of the line decides the class: it is open only when the whole of it is the name or the
+address of one open licence, or a signed row of `schema/licence-statements.json` (`19-source-shapes.md`, section 6, point 3). A
+picture with "no known copyright restrictions" is never copied.
 
 ## 3. The review
 

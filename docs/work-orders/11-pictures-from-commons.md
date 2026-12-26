@@ -60,8 +60,9 @@ sets stopped on a disk error and were run again by the ground work: `medina-of-m
 5. **Author, licence, page.** A picture enters only with a licence that maps to an open class, the address of its file page, and its
    author. When the file page names no author, the credit says "author not named on the file page", and a class that asks for a name
    (`cc-by`, `cc-by-sa`) is left out.
-6. The class comes from the licence sentence, then from the line; where only one forbids copying, that one stands. "Licence Ouverte"
-   is `cc-by` with its own name. A file of the class `unknown` is not used. A Creative Commons licence without a version is not
+6. The class comes from the licence sentence, which decides over the class of the line; where only one forbids copying, that one stands. The
+   sentence is open only when the whole of it is open (order 00, rule 12). "No known copyright restrictions" is never copied. "Licence
+   Ouverte" is `cc-by` with its own name. A file of the class `unknown` is not used. A Creative Commons licence without a version is not
    used.
 7. "Public domain in Morocco" alone is read-only, unless `schema/commons-us-grounds.json` holds a ground that a person read.
 8. The host `thumb.wikimedia.org` gives a smaller copy: the width of the file on the drive is the width of the record.
@@ -151,7 +152,7 @@ repaired; both CI jobs pass.
 ## 10. Stop and ask
 
 - A category or a set names two places of the museum.
-- A licence sentence maps to no class, or the file page and the line differ.
+- A licence sentence is not open and looks as if it should be (order 00, rule 12, says who signs a row), or the file page and the line differ.
 - A picture shows a border or a name of Western Sahara, of Ceuta or of Melilla.
 - A picture is wanted by the family or the community that it shows to stay away: a note on the file page says so.
 - The free space of `/Volumes/morocco-build` falls below 50 GB (299 GB were free on 26 December).

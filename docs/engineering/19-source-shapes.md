@@ -159,11 +159,19 @@ sizes, graph and search; and the prose and the site.
      (`order` in `schema/imports.json`) and then every tool after them in that order. For a new file that no row of this document
      names, the plan prints a line "no tool"; the work goes on, and the line goes into the pull request and into
      `docs/work-orders/QUESTIONS.md`, because a new source is the builder's decision.
-   - *The licence class.* It comes from the licence sentence of the line (`normaliseLicence`). Where the sentence gives no class,
-     the `license_class` of the line stands if it is a class of `schema/licences.json`. Where both give a class and only one
-     forbids copying, that one stands; where both forbid copying, the class of the line. Every difference is printed in the
-     tool's report. "Licence Ouverte" (the open licence of the French state) is `cc-by`, with its own name kept on the record.
-     Official documents of the United Nations are `official-cite`.
+   - *The licence class* (decision D75, item 6; `lineLicence` in `tools/ingest/lib/licence.ts`). The sentence of the line decides, not
+     its `license_class`. What restricts is read first. Then a statement is open only when the whole of it is open: by the grammar
+     (the name or the address of one open licence, with its version and its port), or as the exact text of a signed row of
+     `schema/licence-statements.json`. One word more, and the statement is `unknown` and is not copied, whatever class the line carries.
+     A doubt in the sentence beside an open class on the line gives `read-only`.
+     Where only one of the two forbids copying, that one stands. Where both forbid it, the class of the line; where both allow it, the
+     stricter. A line without a sentence keeps its class. Every difference is printed in the tool's report.
+     - The statement of a library that its books are in the public domain is `stated-pd`: read and cited. A latest possible year of print
+       of 1930 or earlier makes the book `pd` (D54).
+     - "No known copyright restrictions" is a class of its own, `no-known-restrictions`, and is never copied.
+     - "Licence Ouverte" (the open licence of the French state) is `cc-by`, with its own name kept on the record.
+     - Documents of the United Nations that the ground work marks "read and cited" are `official-cite`.
+     - Who signs a row in phase B: `docs/HANDOFF-PHASE-B.md`, section 3, rule 6.
    - *A withdrawn line.* The tools build their records from the live lines only, so a record whose only origin
      was withdrawn is no longer written. Its address then goes to the list `gone` of `schema/former.json`
      (answered with 410 and a plain page), never to a redirect; a record that keeps another

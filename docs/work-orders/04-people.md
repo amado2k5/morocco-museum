@@ -104,8 +104,7 @@ environments are used, each set in the same command as the tool:
 2. Make the branch and the worktree, from the working clone:
    `git fetch origin && git worktree add -b wo-04-people ../int-wo-04 origin/main && cp -Rc node_modules ../int-wo-04/node_modules`
 3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
-4. INGEST `node tools/ingest/must.ts`. Read its head first, and look at `held` in `schema/imports.json`: while the tool stands there, its
-   repair comes first (order 00, rule 7). Hold its totals against section 3.
+4. INGEST `node tools/ingest/must.ts`. Read its head first. Hold its totals against section 3.
 5. Widen the person rule in `tools/ingest/lib/wd-slice.ts`, a test for each branch in `tests/wikidata-slice.test.ts`.
 6. INGEST `node tools/ingest/wikidata.ts --list`, first as a trial: write the trial list of rule 13 and count who comes in
    by each branch of rule 1, before and after 1800, living and dead.
