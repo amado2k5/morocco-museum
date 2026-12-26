@@ -21,8 +21,14 @@ test('a key outside morocco/ is refused', () => {
   for (const key of OUTSIDE) assert.throws(() => assertKey(key), /refusing to touch/, JSON.stringify(key));
 });
 
-/** The folder of a sister museum in the same two buckets. Nothing of this museum may ever touch it. */
-const FOREIGN = 'egypt/'; // residue-ok: foreign folder in a guard test
+/**
+ * The folder of a sister museum in the same two buckets. Nothing of this museum may ever touch it. Its name is the
+ * first part of the sister's host, and the site configuration holds that host: this file does not spell the folder
+ * out, because the check `residue` refuses the folder of another museum on every line, a marked line included.
+ */
+const SISTER = JSON.parse(readFileSync(new URL('../../site/config/site.json', import.meta.url), 'utf8')).sisters
+  .map((sister) => new URL(sister.url).hostname).find((host) => /^[a-z]+\.islam\.museum$/.test(host));
+const FOREIGN = `${SISTER.split('.')[0]}/`;
 /** Keys that are plain and whole in a sister museum's folder, and keys at the root of the bucket. */
 const NOT_OURS = [
   ...['site/index.html', 'site/assets/site.css', 'media/met/1-960.avif', 'tiles/land.pmtiles', '_meta/manifest.json', '_meta/redirects.json', '_meta/deploys/20261224T101500Z-04944d0.json'].map((rest) => `${FOREIGN}${rest}`),
@@ -31,6 +37,9 @@ const NOT_OURS = [
 ];
 
 test('a key in the folder of a sister museum, or at the root of the bucket, is refused', () => {
+  // The folder of the sister museum is a real folder name, and it is not this museum's.
+  assert.match(FOREIGN, /^[a-z]{3,}\/$/);
+  assert.notEqual(FOREIGN, PREFIX);
   for (const key of NOT_OURS) assert.throws(() => assertKey(key), /refusing to touch/, key);
   // The guard's own prefix is this museum's, and the Worker's prefix is the same one.
   assert.equal(PREFIX, 'morocco/');

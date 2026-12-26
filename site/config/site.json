@@ -34,6 +34,10 @@
     }
   ],
   "repository": "https://github.com/amado2k5/morocco-museum",
+  "graph": {
+    "about": "The graph database of this museum: one AuraDB instance, named here by its id. The id is public: it is the first part of the host name of the instance. The address, the user name, the password and the database name are secrets and are never written here. The tools (tools/graph/neo4j.ts) and the graph Worker (GRAPH_INSTANCE in workers/graph/wrangler.*.toml) refuse a connection whose address does not begin with this id.",
+    "instance": "e2acaa1c"
+  },
   "themes": {
     "dark": "Night",
     "light": "Limewash"

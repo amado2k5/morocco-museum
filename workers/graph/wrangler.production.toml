@@ -29,9 +29,15 @@ crons = ["23 4 * * *"]
 
 [vars]
 # The name of this museum. It is part of every cache key, so that an answer kept for this museum is never given
-# for a sister museum whose Workers run in the same account and on the same zone.
+# for a sister museum whose Workers run in the same account and on the same zone. It is also the stamp that the sync
+# writes into the database: the heartbeat writes only into a database with this stamp, or with none yet.
 MUSEUM = "morocco-museum"
 ENVIRONMENT = "production"
+# The id of this museum's AuraDB instance: the first part of its host name. It is public; the four secrets are not.
+# The Worker refuses a NEO4J_URI whose host does not begin with this id, so it never reads or writes the database of
+# another museum, whatever the secrets hold. The same id is in site/config/site.json (`graph.instance`), which the
+# tools read; tests/graph-worker.test.js fails if the three differ.
+GRAPH_INSTANCE = "e2acaa1c"
 # The origins that may read an answer from another origin, separated by commas. The word `localhost` allows any
 # port of the developer's own computer over http.
 ALLOWED_ORIGINS = "https://morocco.islam.museum,https://uat-morocco.islam.museum,localhost"

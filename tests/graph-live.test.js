@@ -6,7 +6,9 @@
 //
 // It is skipped unless a Neo4j on this computer is named. It writes to that database and removes nodes from it, so
 // it accepts a loopback address only, and the sync refuses a database that holds anything but this fixture. It
-// never runs in CI and it can never reach the museum's instance. To run it against a throwaway local Neo4j:
+// never runs in CI and it can never reach the museum's instance. The Worker refuses an address that does not begin
+// with the id of its instance, so the address is 127.0.0.1 and the id of this test is its first part, `127`.
+// To run it against a throwaway local Neo4j:
 //
 //   GRAPH_TEST_NEO4J_URI=http://127.0.0.1:7474 GRAPH_TEST_NEO4J_USERNAME=neo4j GRAPH_TEST_NEO4J_PASSWORD=<local password> \
 //   GRAPH_TEST_NEO4J_DATABASE=neo4j node --test tests/graph-live.test.js
@@ -31,7 +33,8 @@ const STAMP = 'graph-test-fixture';
 /** One database, real or stand-in: how to sync into it and how to ask the Worker about it. */
 function side(config, fetchImpl) {
   const client = new Neo4jClient(config, { fetch: fetchImpl, sleep: async () => {} });
-  const env = { ENVIRONMENT: 'test', NEO4J_URI: config.uri, NEO4J_USERNAME: config.username, NEO4J_PASSWORD: config.password, NEO4J_DATABASE: config.database };
+  // The name of the museum is the stamp of the sync below: the heartbeat writes only under its own stamp.
+  const env = { MUSEUM: STAMP, ENVIRONMENT: 'test', GRAPH_INSTANCE: '127', NEO4J_URI: config.uri, NEO4J_USERNAME: config.username, NEO4J_PASSWORD: config.password, NEO4J_DATABASE: config.database };
   return {
     load: (records, at) => sync(client, project(records, { predicates: PREDICATES }), {
       dryRun: false, allowLargeDelete: true, minNodes: 1, batch: 7, page: 5, commit: 'c0ffee0123456789c0ffee0123456789c0ffee01', at: () => at, stamp: STAMP, schema: SCHEMA, log: () => {},
@@ -56,7 +59,7 @@ function comparable(answer) {
 }
 
 test('the stand-in database and a real Neo4j give the same answers', { skip }, async () => {
-  assert.match(uri, /^http:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d{1,5})?$/, 'this test writes: it accepts only a Neo4j on this computer');
+  assert.match(uri, /^http:\/\/127\.0\.0\.1(:\d{1,5})?$/, 'this test writes: it accepts only a Neo4j on this computer, at 127.0.0.1');
   const config = { uri, username: process.env.GRAPH_TEST_NEO4J_USERNAME ?? '', password: process.env.GRAPH_TEST_NEO4J_PASSWORD ?? '', database: process.env.GRAPH_TEST_NEO4J_DATABASE ?? '' };
   const fake = new FakeNeo4j({ statements: S.STATEMENTS, lists: S, username: config.username, password: config.password, database: config.database });
   const real = side(config, (url, init) => fetch(url, init));

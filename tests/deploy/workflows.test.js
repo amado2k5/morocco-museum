@@ -1,5 +1,7 @@
 // The workflows, read as text: who may start them, what they may touch, and how they handle secrets. The three that
 // publish are read line by line; the rules at the end hold for every workflow of the repository.
+// Every workflow that holds a secret starts by hand only, and its first step asks who started it. No timer starts
+// one, the sync and the keep-awake run of the graph database included: a timer is a decision of the owner.
 // A workflow cannot be run in a test; what a test can do is refuse a change that removes one of its protections.
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -9,6 +11,12 @@ import { PARTS } from '../../tools/deploy/smoke-parts.mjs';
 
 const read = (name) => readFileSync(new URL(`../../.github/workflows/${name}`, import.meta.url), 'utf8');
 const WORKFLOWS = { 'deploy.yml': read('deploy.yml'), 'deploy-uat.yml': read('deploy-uat.yml'), 'media.yml': read('media.yml') };
+/** The workflows that hold a secret. A test below fails when a workflow with a secret is not in this list. */
+const BY_HAND = {
+  ...WORKFLOWS,
+  'neo4j-sync.yml': read('neo4j-sync.yml'), 'neo4j-awake.yml': read('neo4j-awake.yml'), 'neo4j-check.yml': read('neo4j-check.yml'),
+  'cloudflare-check.yml': read('cloudflare-check.yml'),
+};
 const R2 = ['CLOUDFLARE_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY'];
 const NEO4J = ['NEO4J_DATABASE', 'NEO4J_PASSWORD', 'NEO4J_URI', 'NEO4J_USERNAME'];
 /** The secrets that each workflow may name, and must name: no more and no fewer. */
@@ -36,12 +44,17 @@ function stepsOf(text) {
 /** The part of a workflow before its jobs, without comment lines. */
 const headOf = (text) => text.slice(0, text.indexOf('\njobs:\n')).split('\n').filter((line) => !line.trim().startsWith('#')).join('\n');
 
-for (const [file, text] of Object.entries(WORKFLOWS)) {
+for (const [file, text] of Object.entries(BY_HAND)) {
   test(`${file}: it starts by hand only`, () => {
     const on = /\non:\n([\s\S]*?)\n(?=[a-z])/.exec(text)[1];
     const events = on.split('\n').filter((line) => /^  [a-z_]+:/.test(line)).map((line) => line.trim());
     assert.deepEqual(events, ['workflow_dispatch:']);
+    assert.equal([...text.matchAll(/^on:/gm)].length, 1);
+    // Not in a comment either: no trigger is written down, ready to be switched on.
     assert.doesNotMatch(text, /\b(schedule|push|pull_request|pull_request_target|workflow_run|workflow_call|repository_dispatch):/);
+    assert.doesNotMatch(text, /^\s*(#\s*)?-?\s*cron\s*:|`[^`\n]*cron[^`\n]*`/m, 'a timer, or the recipe for one');
+    // No step asks what started the run: there is one answer.
+    assert.doesNotMatch(text, /github\.event_name\s*[!=]=/);
   });
 
   test(`${file}: its first step lets only the repository owner or an admin go on`, () => {
@@ -57,7 +70,18 @@ for (const [file, text] of Object.entries(WORKFLOWS)) {
     assert.match(first.run, /^\|\n\s+set -euo pipefail/);
     // Nothing is checked out and nothing is run before that step.
     assert.doesNotMatch(first.text, /uses:/);
+    // The step runs in every run: no condition skips it, and its failure stops the job.
+    assert.doesNotMatch(first.text, /\n\s*(if|continue-on-error):/);
+    assert.doesNotMatch(first.text, /secrets\./);
+    // One job, so no other job runs beside this step. No job has a condition of its own.
+    assert.equal([...text.matchAll(/^ {4}runs-on:/gm)].length, 1);
+    assert.doesNotMatch(text, /^ {4}(if|needs):/m);
+    // No later step runs after a failure of this one.
+    assert.doesNotMatch(text, /always\(\)|failure\(\)|cancelled\(\)/);
   });
+}
+
+for (const [file, text] of Object.entries(WORKFLOWS)) {
 
   test(`${file}: every action is pinned to a full commit hash, with its version in a comment`, () => {
     const uses = [...text.matchAll(/uses: (\S+)@(\S+)( # (\S+))?/g)];
@@ -133,6 +157,7 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
     'Check out the commit',
     'Set up Node',
     'Install the development dependencies',
+    'Check that the commit holds the files that the smoke test reads',
     'Run the checks of the records and the sources',
     'Run the tests',
     'Build the site',
@@ -175,6 +200,47 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
   assert.equal(run('Tell IndexNow which pages changed'), 'node tools/deploy/indexnow.mjs --paths "$RUNNER_TEMP/changed-pages.txt"');
 });
 
+test('a deploy stops before it publishes when the commit lacks a file that the smoke test reads', () => {
+  for (const file of ['deploy.yml', 'deploy-uat.yml']) {
+    const steps = stepsOf(WORKFLOWS[file]);
+    const at = (name) => steps.findIndex((s) => s.name === name);
+    const early = steps[at('Check that the commit holds the files that the smoke test reads')];
+    const smoke = steps[at('Smoke test the live site')];
+    assert.equal(early.run.trim(), 'node tools/deploy/smoke.mjs --files-only --media-index derived/media --parts "atlas,media,texts,graph"', file);
+    // It looks for the same index and the same parts as the smoke test at the end will ask for.
+    const asked = /--media-index (\S+) --parts ("[^"]+")/.exec(smoke.run);
+    assert.ok(asked, `${file}: the smoke test names its index and its parts`);
+    assert.ok(early.run.includes(`--media-index ${asked[1]} --parts ${asked[2]}`), `${file}: the early step and the smoke test ask for other parts`);
+    assert.deepEqual(asked[2].slice(1, -1).split(','), [...PARTS]);
+    // The smoke test reads the tile list at its usual place, and so does the early step: neither names another.
+    assert.doesNotMatch(early.run + smoke.run, /--tiles/);
+    // It runs in every run: no condition leaves it out. Only a plan-only run, which publishes nothing, goes on past it.
+    assert.doesNotMatch(early.text, /\n\s*if:/, file);
+    assert.match(early.text, /\n        continue-on-error: \$\{\{ inputs\.plan_only \}\}\n/, file);
+    // It comes before the checks, the tests and the build, before any step that holds a secret, and before the publisher.
+    assert.equal(at(early.name), at('Install the development dependencies') + 1, file);
+    const firstSecret = steps.findIndex((s) => /secrets\./.test(s.text));
+    const publish = steps.findIndex((s) => s.name.startsWith('Publish the changed files'));
+    assert.ok(at(early.name) < firstSecret && firstSecret <= publish, file);
+    assert.doesNotMatch(early.text, /secrets\.|env:/, file);
+    // The two checks of the bucket are never left out either: no step of a deploy depends on whether a file exists.
+    for (const name of ['Check that every media file of the index is in the bucket', 'Check that the land under the atlas is in the bucket']) {
+      const step = steps[at(name)];
+      assert.doesNotMatch(step.text, /\n\s*if:/, `${file}: "${name}" can be skipped`);
+      assert.match(step.text, /\n        continue-on-error: \$\{\{ inputs\.plan_only \}\}\n/, `${file}: "${name}"`);
+      assert.ok(at(name) < publish, `${file}: "${name}"`);
+    }
+    assert.doesNotMatch(WORKFLOWS[file], /hashFiles/, file);
+    // The only conditions of a deploy are "not in a plan-only run".
+    for (const [, condition] of WORKFLOWS[file].matchAll(/^\s*if: (.*)$/gm)) assert.equal(condition, '${{ !inputs.plan_only }}', file);
+    // Only steps before the publisher may go on after a failure, and only in a plan-only run.
+    for (const step of steps) {
+      const goesOn = /\n\s*continue-on-error: (.*)\n/.exec(step.text)?.[1] ?? null;
+      if (goesOn !== null) assert.deepEqual([goesOn, at(step.name) < publish], ['${{ inputs.plan_only }}', true], `${file}: "${step.name}"`);
+    }
+  }
+});
+
 test('a plan-only run stops after the plan: nothing after the publisher runs', () => {
   for (const file of ['deploy.yml', 'deploy-uat.yml']) {
     const steps = stepsOf(WORKFLOWS[file]);
@@ -207,6 +273,7 @@ test('deploy-uat.yml: UAT uses its own Worker and bucket, is tested as closed, a
     'Check out the commit',
     'Set up Node',
     'Install the development dependencies',
+    'Check that the commit holds the files that the smoke test reads',
     'Fetch the published version',
     'Run the checks of the records and the sources',
     'Run the tests',
@@ -280,6 +347,15 @@ test('the workflows of the repository: a new one is added here with a reason', (
   assert.deepEqual(Object.keys(EVERY), ['cloudflare-check.yml', 'deploy-uat.yml', 'deploy.yml', 'media.yml', 'neo4j-awake.yml', 'neo4j-check.yml', 'neo4j-sync.yml', 'validate.yml']);
 });
 
+test('every workflow that holds a secret is under the rule "by hand only, and the guard first"', () => {
+  const withSecret = Object.keys(EVERY).filter((file) => /secrets\./.test(EVERY[file]));
+  assert.deepEqual(Object.keys(BY_HAND).sort(), withSecret);
+  assert.deepEqual(Object.keys(EVERY).filter((file) => !withSecret.includes(file)), ['validate.yml']);
+  // The two that write to the graph database are in it: no timer starts a sync or a heartbeat.
+  for (const file of ['neo4j-sync.yml', 'neo4j-awake.yml']) assert.ok(withSecret.includes(file), file);
+  for (const file of withSecret) assert.equal(BY_HAND[file], EVERY[file], file);
+});
+
 for (const [file, text] of Object.entries(EVERY)) {
   test(`${file}: pinned actions, least permissions, a queue, a time limit, and no secret in a script`, () => {
     // Every action is one of the known ones, pinned to its commit.
@@ -306,15 +382,20 @@ for (const [file, text] of Object.entries(EVERY)) {
     }
   });
 
-  test(`${file}: a run started by hand that holds a secret is for the owner or an admin`, () => {
-    if (!/secrets\./.test(text) || !/\n  workflow_dispatch:/.test(text)) return assert.equal(file, 'validate.yml');
+  test(`${file}: a run that holds a secret is started by hand, and is for the owner or an admin`, () => {
+    // The one workflow that starts by itself holds no secret and can start nothing by hand.
+    if (!/secrets\./.test(text)) {
+      assert.equal(file, 'validate.yml');
+      return assert.doesNotMatch(text, /workflow_dispatch|workflow_call|schedule:|cron/);
+    }
+    assert.match(text, /\non:\n  workflow_dispatch:/);
+    assert.doesNotMatch(text, /\n  schedule:/);
     const steps = stepsOf(text);
     assert.match(steps[0].name, /^Only the repository owner or an admin may start this workflow/);
     assert.doesNotMatch(steps[0].text, /secrets\./);
     assert.match(steps[0].run, /for who in "\$ACTOR" "\$TRIGGERING_ACTOR"; do\n\s+if ! allowed "\$who"; then\n\s+echo "::error::[^\n]*\n\s+exit 1/);
-    // A scheduled run has no person behind it. Only the two workflows with a schedule skip the question, and only then.
-    const condition = /\n        if: (.*)\n/.exec(steps[0].text)?.[1] ?? null;
-    assert.equal(condition, /\n  schedule:/.test(text) ? "${{ github.event_name == 'workflow_dispatch' }}" : null);
+    // The question is asked in every run. No workflow skips it for a run that no person started.
+    assert.doesNotMatch(steps[0].text, /\n\s*(if|continue-on-error):/);
   });
 }
 

@@ -7,7 +7,7 @@
 // One state is not a failure: the graph Worker answers, and its database is empty or rests. The museum is complete
 // without that database, and the explorer says that it rests; the deploy ends green with a warning.
 import { createHash } from 'node:crypto';
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -40,7 +40,10 @@ export const GRAPH_QUESTION = `/api/graph/neighbours?id=${GRAPH_RECORD}&limit=5`
  */
 // PAGE-FAMILY: the media index must list a 3D model (.glb), a film (.mp4) and a sound (.m4a).
 export const MEDIA_KINDS = Object.freeze(['model', 'film', 'sound']);
-/** What the graph Worker says while its database rests or fails. The first two of SAYS mean a wrong connection. */
+/**
+ * What the graph Worker says while its database rests or fails. The other messages of SAYS mean a wrong connection:
+ * no secrets, an address of another instance, a refused login.
+ */
 const DATABASE_RESTS = [SAYS.silent, SAYS.resting, SAYS.error, SAYS.slow];
 /** After this long without a heartbeat, something is wrong with the daily write that keeps the instance awake. */
 export const HEARTBEAT_HOURS = 48;
@@ -182,6 +185,7 @@ export async function partChecks({ parts, get, build = null, archives = [], medi
     const rests = !answers && DATABASE_RESTS.includes(said);
     const why = {
       [SAYS.notConfigured]: 'the graph Worker has no connection to its database: one of the secrets NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD, NEO4J_DATABASE is missing from it',
+      [SAYS.notThisMuseum]: 'the graph Worker refuses its connection: the secret NEO4J_URI does not name the instance of this museum, whose id is GRAPH_INSTANCE in the configuration file of the Worker. The Worker asked the database nothing',
       [SAYS.refused]: 'the database refused the name or the password: the four NEO4J_ secrets of the repository do not belong to this instance',
       'The graph service is not connected.': 'the site Worker has no binding to the graph Worker',
     }[said] ?? `HTTP ${health.status}, ${said ?? 'not an answer of the graph service'}`;
@@ -211,8 +215,32 @@ async function status(get, path) {
   return response.status;
 }
 
-/** Reads what the parts need from the repository, once for all rounds. */
+/**
+ * What the parts read from the commit: [{ part, what, file, tool }]. `file` is the file that must be there, and
+ * `tool` is the tool that writes it. The index of the media is a folder; its file packs.json is always a part of
+ * it, and the media check of a deploy reads that file. The parts "texts" and "graph" read no file of their own.
+ */
+export function partFiles({ parts, tilesList, mediaIndex }) {
+  const files = [];
+  if (parts.includes('atlas')) files.push({ part: 'atlas', what: 'The list of the tile archives', file: tilesList, tool: 'tools/maps/tile-list.mjs' });
+  if (parts.includes('media')) files.push({ part: 'media', what: 'The index of the media packs', file: join(mediaIndex, 'packs.json'), tool: 'tools/media/pack.ts' });
+  return files;
+}
+
+/**
+ * One sentence for each file that the parts read and that is not there. The deploy workflows ask this before they
+ * publish (smoke.mjs --files-only): a deploy must not write to the host and then fail for a file that the commit
+ * never had. `exists` is replaced in tests.
+ */
+export function missingPartFiles({ parts, tilesList, mediaIndex }, exists = existsSync) {
+  return partFiles({ parts, tilesList, mediaIndex }).filter(({ file }) => !exists(file))
+    .map(({ part, what, file, tool }) => `${what} is not in the commit (${file} is missing), and the smoke test reads it for the part "${part}". ${tool} writes it: run that tool, commit what it wrote, then start this workflow again`);
+}
+
+/** Reads what the parts need from the repository, once for all rounds. A file that is not there is named in plain words. */
 export async function loadParts({ parts, tilesList, mediaIndex }) {
+  const missing = missingPartFiles({ parts, tilesList, mediaIndex });
+  if (missing.length) throw new Error(`${missing.join('. ')}.`);
   const archives = parts.includes('atlas') ? JSON.parse(await readFile(tilesList, 'utf8')).archives : [];
   const media = parts.includes('media') ? await mediaParts(mediaIndex) : null;
   return { archives, media };
