@@ -7,9 +7,9 @@ card), frame 4 (the care notice) and section 6 (the word lists). This document s
 ## Status
 
 **In the repository now**: the reader of the data, the part of the record page, the kind of story with its show, the
-three checks and their tests, and one story with two cards (`content/en/story/western-sahara-perspectives.md`). **Not
-yet**: no record page has a card, no record has the flag `contested` or `care`, and no tool of the ingest
-sets one of these two flags.
+three checks and their tests, one story with two cards (`content/en/story/western-sahara-perspectives.md`), one record
+page with a card (`/state/idrisid-dynasty/`), and the flag `care`, which the ingest sets. **Not yet**: no tool of the
+ingest sets the flag `contested`.
 
 ## 1. The files
 
@@ -113,7 +113,16 @@ The record has the flag `care`, and `x.care` lists the kinds: `violence`, `slave
 before the account. The preview card is that of the museum and not a picture of the record: the same road as for a
 picture with a flag. The picture itself stays on the page.
 
-The check fails when an account holds a word of the list `care` and the record has not the flag. A word in quotation
+The ingest gives a record its kinds: an event has them from its type (`careOfEvent`), and a record of any class has them
+from a row `care` in `schema/record-fixes.json` (`withCare`; `wikidata.ts` for its classes, `places.ts` for places). The
+front part of an account names them too: `care: violence, famine`. So a writer adds the line to the account and the row to
+the table, and runs the ingest tool of the class.
+
+The check fails when the front part of an account names a kind that its record has not, and when the record has a kind
+that the front part does not name (`agreeProblems`). The order does not count. A record without an account can have the
+flag alone. The check also fails when an account or a card (`*.views.json`) holds a word of the list
+`care` and the record has not the kind of that word, whatever other kinds it has. Words that are too common to ask for the
+notice are not on the list, and the reviewer looks for them: killed, murdered, poisoned, sickness, a captive, a concubine. A word in quotation
 marks counts too, because the page tells of it. When the site is built, the check reads the pages of the flagged
 records: the notice, its place, and the preview card.
 
