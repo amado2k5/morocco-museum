@@ -6,6 +6,8 @@
 //   node tools/deploy/smoke.mjs --origin <https://morocco.islam.museum | https://uat-morocco.islam.museum | http://127.0.0.1:PORT>
 //        [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media]
 //        [--parts atlas,media,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]
+//   node tools/deploy/smoke.mjs --files-only [--parts atlas,media,texts,graph] [--media-index derived/media]
+//        [--tiles derived/tiles/tiles.json]
 //   Environment variable (optional): INDEXNOW_KEY. When it is set, the key file /<key>.txt is checked too.
 //
 //   --robots        the ROBOTS setting the Worker runs with: "allow" (production, the default) or "noindex" (UAT)
@@ -16,6 +18,9 @@
 //   --parts         the parts of the museum that must be there, separated by commas (smoke-parts.mjs). The deploy
 //                   workflows name all four, so a deploy cannot end green with one of them missing. "media" reads
 //                   the index of --media-index, "atlas" the list of --tiles
+//   --files-only    ask no host: only look whether the files that the parts read are in the commit, and name each
+//                   missing file with the tool that writes it. The deploy workflows run this before they publish,
+//                   so a deploy never writes to the host and then fails for a file that was never there
 //   --marker        a text that the home page must contain
 //   --wait-seconds  how long to keep asking before a failure is final. A new Custom Domain's DNS record and
 //                   certificate take a few minutes on the first deploy, and the edge keeps a page for five minutes
@@ -40,7 +45,7 @@ import { MANIFEST_PATH, byCodeUnit, parseManifest } from './manifest.mjs';
 import { MEDIA_INDEX } from './publish-media.mjs';
 import { TILES_LIST } from './publish-tiles.mjs';
 import { REDIRECTS_PATH, pageAddress } from './publish.mjs';
-import { PARTS, loadParts, partChecks } from './smoke-parts.mjs';
+import { PARTS, loadParts, missingPartFiles, partChecks } from './smoke-parts.mjs';
 
 const ORIGINS = Object.values(ENVIRONMENTS).map((e) => e.origin);
 const isLoopback = (url) => url.protocol === 'http:' && ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname);
@@ -405,17 +410,28 @@ export async function smoke({ origin, robots = 'allow', dist = null, sample = 20
   }
 }
 
-const USAGE = 'usage: node tools/deploy/smoke.mjs --origin <origin> [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media] [--parts atlas,media,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]';
+const USAGE = 'usage: node tools/deploy/smoke.mjs --origin <origin> [--robots allow|noindex] [--dist dist] [--sample 20] [--changed <file>] [--media-index derived/media] [--parts atlas,media,texts,graph] [--tiles derived/tiles/tiles.json] [--marker <text>] [--wait-seconds 0]\n   or: node tools/deploy/smoke.mjs --files-only [--parts atlas,media,texts,graph] [--media-index derived/media] [--tiles derived/tiles/tiles.json]';
 
 /** The command line. Returns the exit code. */
 export async function main(argv, { env = process.env, log = console.log, fetch: ask = fetch } = {}) {
-  const options = parseArgs(argv, { values: ['origin', 'robots', 'dist', 'sample', 'changed', 'media-index', 'parts', 'tiles', 'marker', 'wait-seconds'] });
-  if (!options.origin) throw Object.assign(new Error('--origin is needed'), { usage: true });
-  const robots = options.robots ?? 'allow';
-  if (!['allow', 'noindex'].includes(robots)) throw Object.assign(new Error('--robots is "allow" or "noindex"'), { usage: true });
+  const options = parseArgs(argv, { values: ['origin', 'robots', 'dist', 'sample', 'changed', 'media-index', 'parts', 'tiles', 'marker', 'wait-seconds'], flags: ['files-only'] });
   const parts = options.parts === undefined ? [] : options.parts.split(',');
   const unknown = parts.filter((part) => !PARTS.includes(part));
   if (unknown.length) throw Object.assign(new Error(`--parts names "${unknown.join(', ')}": the parts are ${PARTS.join(', ')}`), { usage: true });
+  if (options['files-only']) {
+    // Before the deploy publishes: are the files that the smoke test will read in the commit? No host is asked.
+    for (const name of ['origin', 'robots', 'dist', 'sample', 'changed', 'marker', 'wait-seconds']) {
+      if (options[name] !== undefined) throw Object.assign(new Error(`--files-only asks no host: --${name} has no meaning with it`), { usage: true });
+    }
+    const missing = missingPartFiles({ parts, tilesList: options.tiles ?? TILES_LIST, mediaIndex: options['media-index'] ?? MEDIA_INDEX });
+    for (const sentence of missing) log(`::error::${sentence}.`);
+    if (missing.length === 0) log(`The commit holds every file that the smoke test reads${parts.length ? ` for the parts ${parts.join(', ')}` : ''}.`);
+    else if (env.GITHUB_STEP_SUMMARY) appendFileSync(env.GITHUB_STEP_SUMMARY, `\n### Files that the smoke test reads\n\n**Nothing was published.** ${missing.map((sentence) => `${sentence}.`).join(' ')}\n`);
+    return missing.length === 0 ? 0 : 1;
+  }
+  if (!options.origin) throw Object.assign(new Error('--origin is needed'), { usage: true });
+  const robots = options.robots ?? 'allow';
+  if (!['allow', 'noindex'].includes(robots)) throw Object.assign(new Error('--robots is "allow" or "noindex"'), { usage: true });
   const key = /^[A-Za-z0-9-]{8,128}$/.test(env.INDEXNOW_KEY ?? '') ? env.INDEXNOW_KEY : null;
   const hide = (text) => (key ? text.split(key).join('<key>') : text);
   const { ok, checks, notes, warnings, rounds } = await smoke({

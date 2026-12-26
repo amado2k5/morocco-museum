@@ -21,6 +21,12 @@ const CLASSES = ['period', 'land', 'door', 'place', 'person', 'state', 'event', 
 /** The least number of stories, of subject guides of the search, of people to start with, and of typed queries that the search check asks. */
 const FLOORS = { stories: 20, guides: 50, people: 40, typed: 12 };
 
+/**
+ * The list of the media packs. tools/media/pack.ts writes it with the index of the media. A deploy stops before it
+ * publishes when the file is absent, because its smoke test asks for the media (tools/deploy/smoke-parts.mjs).
+ */
+export const MEDIA_PACKS = 'derived/media/packs.json';
+
 const json = (file: string): any => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
 const shards = (cls: string): string[] => {
   const dir = join(ROOT, 'data', cls);
@@ -33,8 +39,11 @@ export function count(cls: string): number {
   return n;
 }
 
-/** Every point that keeps the museum from its launch. `dist` is the built site, or null to leave its points out. */
-export function launchPoints(dist: string | null = join(ROOT, 'dist')): Problem[] {
+/**
+ * Every point that keeps the museum from its launch. `dist` is the built site, or null to leave its points out.
+ * `has` says whether a file of the repository is there; a test replaces it.
+ */
+export function launchPoints(dist: string | null = join(ROOT, 'dist'), has: (file: string) => boolean = (file) => existsSync(join(ROOT, file))): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string, line?: number) => { out.push({ file, message, line }); };
 
@@ -76,7 +85,11 @@ export function launchPoints(dist: string | null = join(ROOT, 'dist')): Problem[
   const nodes = projectData().nodes.length;
   if (!(nodes >= floor)) say('.github/workflows/neo4j-sync.yml', `the graph of the records has ${nodes} nodes; the sync workflow refuses fewer than ${floor}`);
 
-  // 7. The built site.
+  // 7. The media. Every deploy asks its host for the media, and it stops before it publishes while the index of
+  // the media packs is not in git.
+  if (!has(MEDIA_PACKS)) say(MEDIA_PACKS, 'the index of the media packs is not in git, so a deploy stops before it publishes; tools/media/pack.ts writes it');
+
+  // 8. The built site.
   if (dist) {
     if (!existsSync(join(dist, 'index.html'))) say('dist/', 'the site is not built; run `npm run build`');
     else {

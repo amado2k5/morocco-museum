@@ -1,13 +1,13 @@
 """Shared pieces for a country museum's open-access harvest (first written for Egypt): paths, a polite HTTP client with retry and backoff,
 the append-only provenance manifest, and the idempotency check.
 
-Everything lives under ROOT: $MUSEUM_RAW (or $EGYPT_RAW), else the current folder. Run the scripts from ROOT.
+Everything lives under ROOT: $MUSEUM_RAW, else the folder above scripts/. Run the scripts from ROOT.
 """
 import hashlib, json, os, random, threading, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 
 # Default: the folder above scripts/ (the working tree), never another drive (an Egypt helper once wrote to the microSD).
-ROOT = os.environ.get("MUSEUM_RAW") or os.environ.get("EGYPT_RAW") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.environ.get("MUSEUM_RAW") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "manifests", "harvest_manifest.jsonl")
 UA = "islam.museum research (https://islam.museum)"
 _lock = threading.Lock()

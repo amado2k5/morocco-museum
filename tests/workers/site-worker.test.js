@@ -224,7 +224,13 @@ test('no path reads a key outside morocco/', async () => {
 });
 
 test('the folder of a sister museum in the same bucket, and the root of the bucket, are never read and never served', async () => {
-  const FOREIGN = 'egypt/'; // residue-ok: foreign folder in a guard test
+  // The folder is the first part of the sister's host, which the site configuration holds. The check `residue`
+  // refuses the folder of another museum when a file spells it out, with a mark or without.
+  const sister = JSON.parse(readFileSync(new URL('../../site/config/site.json', import.meta.url), 'utf8')).sisters
+    .map((one) => new URL(one.url).hostname).find((host) => /^[a-z]+\.islam\.museum$/.test(host));
+  const FOREIGN = `${sister.split('.')[0]}/`;
+  assert.match(FOREIGN, /^[a-z]{3,}\/$/);
+  assert.notEqual(FOREIGN, PREFIX);
   // The sister museum keeps the same layout in the same bucket, and other sites keep files at its root.
   const theirs = {
     [`${FOREIGN}site/index.html`]: 'the home page of the sister museum',

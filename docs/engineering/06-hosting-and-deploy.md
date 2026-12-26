@@ -22,7 +22,8 @@ plan, decision D20 in [decisions.md](decisions.md)).
 - No deploy of this museum is recorded in the plan. No agent may start one (section 10).
 - The repository has no `derived/` folder today. The media index `derived/media/` comes with Set 7. The tile list
   `derived/tiles/tiles.json` and the atlas page `/land/atlas/` come with Set 8. The deploy workflows and the smoke
-  test with its 4 parts read these files (sections 6 and 8). Until they exist, a deploy cannot pass. Tests that need
+  test with its 4 parts read these files (sections 6 and 8). Until they exist, a deploy stops in an early step,
+  before it publishes anything (section 8), and the launch check holds a point for the media index. Tests that need
   them wait with a stated condition (decision D22; section 12).
 - The production deploy also runs the launch check (decision D24). It stops while the museum is not full.
 - Set 15 tests the workflows and finishes the runbook of section 10. Set 16 is the work after the first deploy.
@@ -114,9 +115,17 @@ No tool and no Worker reads or writes a key outside `morocco/`. These are the pl
    [`smoke.mjs`](../../tools/deploy/smoke.mjs)).
 7. **The check of the secrets lists only this folder**: 1 key with the prefix `morocco/` in each bucket
    ([`cloudflare-check.yml`](../../.github/workflows/cloudflare-check.yml)).
-8. **The check `residue`** ([`tools/check/residue.ts`](../../tools/check/residue.ts), decision D23) reads every
-   tracked text file. It refuses the repository, the test host, the bucket folder and the secret names of the sister
-   museum, in code, tests and texts.
+8. **The check `residue`** ([`tools/check/residue.ts`](../../tools/check/residue.ts), decision D23) reads the
+   tracked text files under `site/`, `workers/`, `tools/`, `schema/`, `.github/`, `content/`, `changelog.d/`,
+   `tests/` and `scripts/`, and `package.json` and `tsconfig.json`. It does not read `docs/`, `data/` or any other
+   file. In every file that it reads it refuses the repository, the test host, the bucket folder and the secret
+   names of the sister museum, and the address of a graph instance. The harvest scripts in `scripts/` are read for
+   these places only. The mark `residue-ok:` excuses a word of the sister museum's model. It never excuses one of
+   these places: the 2 guard tests that need the folder of the sister museum build its name from
+   `site/config/site.json`.
+9. **The graph database is this museum's.** Every connection refuses a `NEO4J_URI` that does not name this museum's
+   instance, and every write refuses a database that carries the stamp of another museum
+   ([09-graph-service.md](09-graph-service.md), section 2).
 
 Tests: "a key made by resolve is always inside morocco/" in
 [`site-route.test.js`](../../tests/workers/site-route.test.js); "no path reads a key outside morocco/" and "the
@@ -381,7 +390,19 @@ The checks of the host:
 
 A missing part is a failed check, and its detail names the workflow that brings it. 1 state is a warning and not a
 failure: the graph Worker answers and its database is empty or rests. The museum is complete without that database.
-A graph Worker without its secrets, or a site Worker without the binding, is a failure.
+A graph Worker without its secrets, a graph Worker whose `NEO4J_URI` names another instance, or a site Worker
+without the binding, is a failure.
+
+**The files of the parts.** 2 parts read a file of the commit before they ask the host (`partFiles()`):
+
+| Part | File | The tool that writes it |
+|---|---|---|
+| `atlas` | `derived/tiles/tiles.json` | `tools/maps/tile-list.mjs` |
+| `media` | `derived/media/packs.json`, with the `files-*.jsonl` beside it | `tools/media/pack.ts` |
+
+`node tools/deploy/smoke.mjs --files-only --media-index derived/media --parts "atlas,media,texts,graph"` asks no
+host. It only looks whether these files are there. For each missing file it prints 1 sentence that names the file
+and the tool, and it ends with exit code 1. The deploy workflows run it before they publish (section 8).
 
 ### 6f. IndexNow
 
@@ -399,8 +420,9 @@ A failure of IndexNow is a warning and never fails the deploy: the pages are liv
 | Who may start | first step of every workflow that holds a secret | a run by anyone but the owner or an admin |
 | Only from `main` | `deploy.yml`; `media.yml` for production; `neo4j-sync.yml` for a run that writes | production from a branch |
 | Checks, tests, build, checks of the built site | `deploy.yml`, `deploy-uat.yml`, before the publisher | a broken build |
+| The files of the smoke test | `smoke.mjs --files-only`, an early step of both deploy workflows | a deploy that publishes and then fails, because the commit never held the media index or the tile list |
 | The launch check | `deploy.yml` (`npm run check:launch`) | a public host with an empty hall or an unverified claim |
-| Media and tiles complete | `--require-complete` in both deploy workflows | pages without their pictures or their map |
+| Media and tiles complete | `--require-complete` in both deploy workflows; never skipped | pages without their pictures or their map |
 | Bucket and key | `lib/guard.mjs`, in every store call | any key outside `morocco/`, any other bucket |
 | `min_pages` | `refusals()` | an empty build |
 | `max_writes` | `refusals()`, `mediaRefusals()` | a publish that costs more than expected |
@@ -409,6 +431,8 @@ A failure of IndexNow is a warning and never fails the deploy: the pages are liv
 | Manifest last | `publish()` | a half deploy that looks complete |
 | Graph Worker first | step order in the deploy workflows | a site Worker bound to a Worker that does not exist |
 | Smoke test | after the Workers are deployed | a deploy that ends green and does not serve the build |
+| This museum's graph instance | `configFrom()` in `tools/graph/neo4j.ts`; `connect()` and `heartbeat()` in the graph Worker | a query or a write to the instance of another museum |
+| No timer | `workflow_dispatch` is the only trigger of every workflow that holds a secret; tests refuse another | a sync, a heartbeat or a deploy that nobody started |
 | Queue | `concurrency` in every workflow; a run that can write is never cancelled | 2 runs that write at once |
 
 ## 8. The workflows
@@ -426,33 +450,44 @@ and `github.triggering_actor`, so a re-run by another person is tested too. The 
 | [`deploy.yml`](../../.github/workflows/deploy.yml), "Deploy production" | by hand | owner or admin, and only from `main` | `plan_only` (false), `max_writes` ("20000"), `allow_deletes` (false), `announce_all` (false) |
 | [`deploy-uat.yml`](../../.github/workflows/deploy-uat.yml), "Deploy UAT" | by hand | owner or admin, any branch | `plan_only` (false), `max_writes` ("20000"), `allow_deletes` (false) |
 | [`media.yml`](../../.github/workflows/media.yml), "Media" | by hand | owner or admin; production only from `main` | `environment` (uat), `plan_only` (false), `max_writes` ("20000") |
-| [`neo4j-sync.yml`](../../.github/workflows/neo4j-sync.yml), "Neo4j sync" | by hand (no timer yet; a Monday timer is added after the founder's first load) | owner or admin; a run that writes only on `main` | `dry_run` (true), `allow_large_delete` (false) |
-| [`neo4j-awake.yml`](../../.github/workflows/neo4j-awake.yml), "Neo4j keep awake" | by hand | owner or admin | none |
+| [`neo4j-sync.yml`](../../.github/workflows/neo4j-sync.yml), "Neo4j sync" | by hand only | owner or admin; a run that writes only on `main` | `dry_run` (true), `allow_large_delete` (false) |
+| [`neo4j-awake.yml`](../../.github/workflows/neo4j-awake.yml), "Neo4j keep awake" | by hand only | owner or admin | none |
 | [`neo4j-check.yml`](../../.github/workflows/neo4j-check.yml), "Neo4j connection check" | by hand | owner or admin | none |
 | [`cloudflare-check.yml`](../../.github/workflows/cloudflare-check.yml), "Cloudflare secrets check" | by hand | owner or admin | none |
 | [`validate.yml`](../../.github/workflows/validate.yml), "Validate" | every pull request, every push to `main` | none; it holds no secret | none |
 
 The 3 Neo4j workflows are described in [09-graph-service.md](09-graph-service.md).
 
+No workflow that holds a secret has a timer, and none holds a recipe for one. In each of them `workflow_dispatch` is
+the only trigger, the guard of the owner or an admin is the first step, and no condition skips that step. The tests
+hold this for all 7 (`tests/deploy/workflows.test.js`; for the sync and the keep-awake run also
+`tests/graph-workflow.test.ts`). A timer is a decision of the owner; it needs a change of the workflow and of its
+tests (decision D37).
+
 ### The steps of a deploy
 
 `deploy.yml`, in order:
 
 1. the guard; check out; Node; `npm ci`;
-2. `npm run check:data`, `npm test`, `npm run build`, `npm run check:built`;
-3. the launch check, `npm run check:launch` ([`tools/check/launch.ts`](../../tools/check/launch.ts), decision D24).
-   It holds the points of fullness: no hall without records, no claim that still waits to be verified, and others.
-   An open point stops the deploy;
-4. the media check (`publish-media.mjs --require-complete`, when `derived/media/packs.json` exists) and the tile
-   check (`publish-tiles.mjs --require-complete`);
-5. the publisher. **A plan-only run ends here**: every later step has `if: ${{ !inputs.plan_only }}`, and no step up
-   to this one holds the API token. In a plan-only run, steps 3 and 4 report what they find and the run goes on to
-   the plan (`continue-on-error`);
-6. deploy the graph Worker; set its 4 `NEO4J_` secrets (the step fails when 1 is empty);
-7. set the site Worker's secret `INDEXNOW_KEY` (a warning, and no key, when the repository secret is not set);
-8. deploy the site Worker;
-9. the smoke test with all 4 parts, for up to 600 seconds;
-10. the deploy record in the run summary; IndexNow.
+2. the files of the smoke test (`smoke.mjs --files-only`, section 6e). The smoke test of step 10 reads the tile
+   list and the media index from the commit. When 1 of them is absent, the run stops here: before the checks, before
+   any step that holds a secret, and before anything is published. The message names the missing file and the tool
+   that writes it;
+3. `npm run check:data`, `npm test`, `npm run build`, `npm run check:built`;
+4. the launch check, `npm run check:launch` ([`tools/check/launch.ts`](../../tools/check/launch.ts), decision D24).
+   It holds the points of fullness: no hall without records, no claim that still waits to be verified, the index of
+   the media packs in git, and others. An open point stops the deploy;
+5. the media check (`publish-media.mjs --require-complete`) and the tile check
+   (`publish-tiles.mjs --require-complete`). Neither is ever skipped: no step of a deploy depends on whether a file
+   exists;
+6. the publisher. **A plan-only run ends here**: every later step has `if: ${{ !inputs.plan_only }}`, and no step up
+   to this one holds the API token. In a plan-only run, steps 2, 4 and 5 report what they find and the run goes on
+   to the plan (`continue-on-error`);
+7. deploy the graph Worker; set its 4 `NEO4J_` secrets (the step fails when 1 is empty);
+8. set the site Worker's secret `INDEXNOW_KEY` (a warning, and no key, when the repository secret is not set);
+9. deploy the site Worker;
+10. the smoke test with all 4 parts, for up to 600 seconds;
+11. the deploy record in the run summary; IndexNow.
 
 `deploy-uat.yml` is the same with the UAT files, with 3 differences. It has no IndexNow step and sets no site Worker
 secret. It fetches `main` before the checks, because any branch may go to UAT and the check `addresses` needs the
@@ -536,6 +571,7 @@ prepare the run, say which workflow and which inputs, and ask (decision D20). Th
 |---|---|---|
 | The guard | the person is not the owner or an admin, or production was started from a branch | start it as the owner, from `main` |
 | Checks, tests, build | the commit is not fit to publish; nothing was written | fix the cause on a branch; never weaken a check |
+| The files that the smoke test reads | the commit holds no `derived/media/packs.json` or no `derived/tiles/tiles.json`; nothing was written | run the tool that the message names (`tools/media/pack.ts`, `tools/maps/tile-list.mjs`), commit what it wrote, start the deploy again |
 | Launch check | the museum is not full; the log lists each open point; nothing was written | close the points; a plan-only run still prints the plan |
 | Media check, tile check | a file of the index is not in the bucket | start "Media" for this environment, then the deploy again |
 | Publisher: "refused" | a guard of section 6b; nothing was written | read the sentence; if the number is expected, start again with the input it names |
@@ -556,6 +592,9 @@ prepare the run, say which workflow and which inputs, and ask (decision D20). Th
 - A part is missing: the detail names the workflow, in most cases "Media".
 - "the graph Worker has no connection to its database", or "the database refused the name or the password": the 4
   `NEO4J_` secrets.
+- "the secret NEO4J_URI does not name the instance of this museum": the secret holds the address of another
+  instance. The Worker asked that database nothing. Set the secret to the address of this museum's instance, whose
+  id is `GRAPH_INSTANCE` in the configuration file of the Worker, and start the deploy again.
 - A warning that the graph database is empty or rests does not fail the run
   ([09-graph-service.md](09-graph-service.md), section 9).
 

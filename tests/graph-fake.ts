@@ -218,6 +218,11 @@ export class FakeNeo4j {
           synced: m?.at ?? null, records: m?.nodes ?? null, edges: m?.rels ?? null, heartbeat: this.meta.get('heartbeat')?.at ?? null,
         }];
       }
+      // The Worker's STAMP has the text of the sync's READ_META, so the sync of a Worker test comes here too.
+      case 'STAMP': {
+        const m = this.meta.get('sync');
+        return [{ found: Boolean(m), stamp: m?.stamp ?? null, commit: m?.commit ?? null, rev: m?.rev ?? null }];
+      }
       case 'HEARTBEAT': {
         this.writes++;
         this.meta.set('heartbeat', { id: 'heartbeat', at: p.at });
