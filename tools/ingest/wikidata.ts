@@ -30,6 +30,7 @@ import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
 import { fixesFile, type PartyOfRow } from './lib/fixes.ts';
+import { isPast, stopsByWords } from './lib/blocked-ties.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
 import { listedMonuments, type ListedMonument } from './lib/listed-monuments.ts';
@@ -84,6 +85,7 @@ const TIED = new Map((tiesFile().entities ?? []).map((r) => [r[0]!, r]));
 const CARE = new Map((fixesFile().care ?? []).map((r) => [r[0]!, r]));
 const PARTIES = new Map(fixesFile().parties.map((r) => [r.wikidata, r]));
 const PARTY_OF = fixesFile().partyOf;
+const ONE_SIDE = fixesFile().oneSide;
 const BLOCKED_IDS = blockedIds();
 /** Ceuta, Melilla and the smaller Spanish places: the flag `spanish-city` waits until each of the three sentences of its note has a source. */
 const FRAMES = json<{ spanish_city: unknown[]; spanish_places: string[][] }>('frames.json');
@@ -146,12 +148,15 @@ for (const e of wdEntities()) { const up = ids(e, 'P279'); if (up.length) above.
 const stateToday = new Map<string, string[]>();
 /** The entities of the stored copy, and the humans among them (P31 is Q5): a person is no party of a battle. */
 const stored = new Set<string>(), humans = new Set<string>();
+/** The entities of history: the content-safety list is about organisations of today (lib/blocked-ties.ts). */
+const history = new Set<string>();
 for (const e of wdEntities()) {
   // The hard block reaches a person who is tied to a listed organisation (lib/blocked-ties.ts).
   if (BLOCKED_IDS.has(e.q)) { bump('left out: the hard block (tied to a listed organisation, or left out by a reader)'); continue; }
   const now = best(e, 'P17').filter((x) => !quals(x).P582).map((x) => val<unknown>(x)).filter((x): x is string => typeof x === 'string');
   if (now.length) stateToday.set(e.q, now);
   stored.add(e.q);
+  if (isPast(e)) history.add(e.q);
   if (ids(e, 'P31').includes('Q5')) humans.add(e.q);
   if (e.en) labelOf.set(e.q, e.en);
   const up = parentsOfToday(e);
@@ -348,7 +353,7 @@ for (const { e, c } of inUnits) {
     break;
   }
   if (!kept) { bump(`monument not of the time: ${why}`); continue; }
-  if (findBlocked([e.en, e.ar, ...(e.aen ?? []), ...(e.aar ?? [])].filter(Boolean).join(' \n ')).length) { bump('skip: content-safety (the words of the entity)'); continue; }
+  if (stopsByWords(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
   monuments.push(kept);
 }
 // The monuments that the list takes by name. The stored file must hold each under its label, in the country, with the kind of the list.
@@ -382,7 +387,7 @@ const recordOf = (q: string, ...classes: string[]): string | undefined => {
   return classes.map((c) => OWNED.get(`${c} ${q}`)).find((x) => x !== undefined);
 };
 for (const [id, label] of imLabel) labelAt.set(id, label);
-const unsafe = (e: WdEntity): boolean => findBlocked([e.en, e.ar, e.den, e.dar, ...(e.aen ?? []), ...(e.aar ?? [])].filter(Boolean).join(' \n ')).length > 0;
+const unsafe = (e: WdEntity): boolean => stopsByWords(e);
 const placesIn = (e: WdEntity, ...props: string[]): Place[] => [...new Set(props.flatMap((p) => best(e, p).map((x) => val<unknown>(x))))].flatMap((q) => (typeof q === 'string' && placeOf.has(q) ? [placeOf.get(q)!] : []));
 const byArticles = <T extends { e: WdEntity }>(list: T[]): T[] => list.sort((a, b) => b.e.nsl - a.e.nsl || number(a.e.q) - number(b.e.q));
 
@@ -471,7 +476,16 @@ const neverShown: string[] = [];
 const rowOf = (src: Src[], q: string): number => { const at = src.findIndex((x) => x.loc === q); return at >= 0 ? at : src.push(srcOf(q)) - 1; };
 const push = (cls: Cls, rec: Rec, e: WdEntity) => {
   // Last line of the hard block: the finished record is tested as a whole.
-  if (findBlocked(JSON.stringify(rec)).length) { bump('skip: content-safety (finished record)'); return; }
+  // History is never dropped: a name of it that meets the list is left out alone, and the run says so.
+  if (isPast(e) && rec.names?.some((n) => findBlocked(n.t).length)) {
+    rec = { ...rec, names: rec.names.filter((n) => !findBlocked(n.t).length) };
+    bump('a name of an entity of history that meets the content-safety list: the name is left out, the record stays');
+    console.log(`  name left out: ${e.q}`);
+  }
+  if (findBlocked(JSON.stringify(rec)).length) {
+    if (isPast(e)) throw new Error(`${e.q}: the record is history, and its words meet the content-safety list. Look at the entity.`);
+    bump('skip: content-safety (finished record)'); return;
+  }
   const never = [...(cls === 'person' ? wdMarks(e, MARKS) : []), ...listedMark(rec.id, e.q, MARKS)];
   if (never.length) neverShown.push(`${rec.id} "${rec.label}": ${never.join('; ')}`);
   recs[cls].push({ ...rec, aliases: registry.aliasesOf(rec.id), ...(never.length ? { flags: [...(rec.flags ?? []), NO_DEPICTION] } : {}) });
@@ -717,9 +731,11 @@ for (const v of events) {
   const tied: PartyOfRow[] = [];
   const sortOf = (q: string): Sort => (humans.has(q) || recordOf(q, 'person') || imName.get(q)?.id.startsWith('person/') ? 'person' : stored.has(q) || nameOf(q) || imName.has(q) ? 'party' : 'unknown');
   const wordOf = (q: string): string | undefined => { const target = recordOf(q, 'state', 'person', 'group'); return target ? labelAt.get(target) : isLatin(nameOf(q)) ? nameOf(q) : imName.get(q)?.label; };
-  const told = partiesAmong([...new Set(ids(e, 'P710'))], sortOf, wordOf, (q, name) => BLOCKED_IDS.has(q) || findBlocked(name ?? '').length > 0);
+  let unshown = false;
+  const told = partiesAmong([...new Set(ids(e, 'P710'))], sortOf, wordOf, (q, name) => BLOCKED_IDS.has(q) || (!history.has(q) && findBlocked(name ?? '').length > 0));
   if (told.barred) bump('participant of an event that the hard block leaves out', told.barred);
-  if (told.untold.length) { bump('participant of no known type in a list that holds people: not called a party', told.untold.length); console.log(`  a list of people: ${e.q} "${e.en}", ${told.untold.length} with no type`); }
+  if (told.untold.length) {
+    unshown = true; bump('participant of no known type in a list that holds people: not called a party', told.untold.length); console.log(`  a list of people: ${e.q} "${e.en}", ${told.untold.length} with no type`); }
   let parties: (Party | undefined)[] = told.parties.map((q) => {
     const target = recordOf(q, 'state', 'person', 'group');
     if (target) { add('had_participant', target); return { id: target, label: labelAt.get(target)! }; }
@@ -759,6 +775,19 @@ for (const v of events) {
     if (!ids(e, 'P276').includes(land[2]!)) throw new Error(`schema/record-fixes.json (eventIn): ${e.q} "${e.en}" does not name ${land[2]} "${land[3]}" as its place`);
     add('in_land', land[4]);
   }
+  if (unshown) facts.push({ k: 'note', v: 'The source names more participants than the museum shows.', s: 0 });
+  // "Between" needs two sides. The source gives them for a war whose sides a page names; elsewhere it lists who took part.
+  const sideOf = (q: string): number => {
+    for (const w of partOf.get(e.q)!) {
+      const target = PARTY_OF.find((r) => r.wikidata === q && (!r.in || r.in === w))?.target;
+      const at = PARTIES.get(w)?.sides.findIndex((side) => side.some(([who]) => who === q || who === target)) ?? -1;
+      if (at >= 0) return at;
+    }
+    return -1;
+  };
+  const stood = new Set(told.parties.map(sideOf));
+  const opposed = stood.size === 2 && !stood.has(-1);
+  const allied = ONE_SIDE.some(([a, , b]) => told.parties.length === 2 && told.parties.includes(a!) && told.parties.includes(b!));
   for (const q of partOf.get(e.q)!) add('part_of', recordOf(q, 'event'));
   for (const q of ids(e, 'P155')) add('follows', recordOf(q, 'event'));
   // Where a participant is left out, "between A and B" could leave out a side.
@@ -781,7 +810,7 @@ for (const v of events) {
   const tie = places.length ? undefined : TIED.get(e.q)?.[2] ?? tieOfEvent(parties) ?? (sides?.flat().some((p) => p.label === country().name) ? `${country().name} was one of the parties.` : undefined);
   push('event', {
     id, kind, label, names: namesWith(e, label),
-    desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : []), parties, sides),
+    desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : []), parties, sides ?? (opposed ? 'opposed' : allied ? 'allied' : undefined)),
     ...(tie ? { tie } : {}), ...(start ? { start } : {}), ...(end ? { end } : {}), rel, facts, ext: { wikidata: e.q }, src, prov: PROV,
     imp: e.nsl >= 20 ? 2 : 3, ...(flags.length ? { flags } : {}), ...(care.length ? { x: { care } } : {}),
   }, e);

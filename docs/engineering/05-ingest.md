@@ -205,7 +205,7 @@ source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub"
 **What `wikidata.ts` does (rule set 2, D72).** Events, groups, works and topics.
 
 - A type that the table does not hold is read through the types above it (`kindAbove`, four steps).
-- Written: 151 events, 12 groups, 2 works, 5 topics, and three states with their rulers (13 persons more).
+- Written: 152 events, 12 groups, 2 works, 5 topics, and three states with their rulers (13 persons more).
 - Left out, by the count of the run: 965 works with no author and no subject among the records; 312 events with no place and no
   state; 298 government bodies; 216 elections; 201 football clubs; 174 universities; 108 military operations; 81 groups with no place;
   65 parties; 34 musical groups; 30 institutes; 24 sports clubs; 21 conquests; 18 accidents; 15 protests; 12 raids; 12 cabinets; 9
@@ -241,10 +241,17 @@ calls some conquests "Battle of …"; the label stays that of the source.
   still count parties with no name. A row in `words` names a party everywhere.
 - *A person with a name is a party.* A leader can stand for a side (Bou Hmara at El Aioun Sidi Mellouk and El Heberja): a link where the museum
   has the record, else plain text, after the hard block. Where the list holds people, a participant with no name and no type is left out and
-  the page says nothing of it: 57 in the two sieges of Ceuta of 1419.
-- *The hard block reaches further than words.* `wikidata-compact.ts` writes `$MUSEUM_WORK/wd/blocked.json`: the entities that the block drops,
-  and those that a statement ties to one of them (member, allegiance, branch, party, employer, founder, leader) or whose words in another
-  language match. `leave_out` in `record-fixes.json` adds the ids of a reader. No record, list or row names them. A new copy is needed once.
+  is not counted: 57 in the two sieges of Ceuta of 1419, whose pages say that the source names more participants than the museum shows.
+- *The hard block reaches further than words, and never into history.* `wikidata-compact.ts` writes `$MUSEUM_WORK/wd/blocked.json`: the
+  entities that the block drops, and those that a statement ties to one of them (member, allegiance, branch, party, employer, founder, leader),
+  each with its reason and its year. `leave_out` in `record-fixes.json` adds the ids of a reader. No record, list or row names them.
+  The list is about organisations of today: nothing dated before 1900 is dropped or blocks anybody, and the run stops if it would be. The words
+  are read in the languages of the museum only (English, Arabic, French, Tifinagh). The first form of this rule had read every
+  language, and a Catalan spelling of the battle of 1086 took Sagrajas out of the museum. It has its record, by a row of `schema/ties.json`.
+- *Between.* The word needs two sides, and the source gives them for the war of 1975 to 1991 alone (`parties`). Elsewhere the line says who took
+  part. `oneSide` names two parties that stood together.
+- *Two names of Tlemcen.* "Kingdom of Tlemcen" (Q17030701) and "Abd al-Wadid (Zayyanid) kingdom of Tlemcen" (Q307697) both stand: the
+  stored copy has no entity of either, so nothing in it says that the two are one.
   The rows went from the tracked lists of `index/must-not-miss/` too (its `summary.json` keeps the counts of the ground work), and the check
   `safety` fails when one comes back: it knows the ids of `leave_out` everywhere, and with the work folder every id and name of the block.
 - *Open: the proclaimed republic* stands by its label only, until the story on Western Sahara has a cited clause on who proclaimed it and when.
@@ -253,7 +260,7 @@ calls some conquests "Battle of …"; the label stays that of the source.
 **Below the floor after the run:** 46 events, 11 groups, 5 topics and 10 places. They are rows until an account, a picture or a link lifts them.
 
 **What `must.ts` does (D72).** It copies the seven lists of `index/must-not-miss/` into `$MUSEUM_WORK/must/` once (with `MUSEUM_RAW` on the
-harvest), and then needs no drive. 5,638 rows, 4,987 items: 372 have a record, 3,370 are due and have none, 1,244 have no tie and a reason in
+harvest), and then needs no drive. 5,638 rows, 4,987 items: 373 have a record, 3,370 are due and have none, 1,244 have no tie and a reason in
 `schema/gaps.json`. Run it after each ingest of `wikidata.ts`, and `coverage.ts` after it. `--open` prints the due items.
 
 **What `objects/met.ts` does (rule set 1, D71).** The Metropolitan Museum of Art, Open Access, CC0. The code of the tie

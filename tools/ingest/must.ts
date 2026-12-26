@@ -13,6 +13,7 @@ import { join } from 'node:path';
 import { recordKeys } from '../check/gaps.ts';
 import { residueOf } from '../check/residue.ts';
 import { findBlocked } from '../safety/blocked.ts';
+import { stopsByWords } from './lib/blocked-ties.ts';
 import { gapsFile } from './lib/gaps.ts';
 import { gapsText, itemsOf, LISTS, mustFile, mustText, openItems, OWN_REASONS, verdictOf, type Item, type Must } from './lib/must.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
@@ -51,7 +52,7 @@ const handled = new Set([...gaps.subjects, ...byHand].map((r) => r[0]!));
 for (const x of items.values()) {
   const e = entities.get(x.id);
   // The words of the entity pass the content-safety patterns first. A hit is counted and named nowhere.
-  if (findBlocked([x.en, e?.en, e?.den, ...(e?.aen ?? []), e?.ar, ...(e?.aar ?? [])].filter(Boolean).join(' \n ')).length) { bump('left out: content safety'); continue; }
+  if (e ? stopsByWords(e, [x.en]) : findBlocked(x.en ?? '').length) { bump('left out: content safety'); continue; }
   if (blocked.has(x.id)) { bump('left out: the hard block (tied to a listed organisation, or left out by a reader)'); continue; }
   if (handled.has(x.id)) { bump('has a line by hand in schema/gaps.json'); continue; }
   const name = e?.en ?? x.en ?? e?.ar ?? x.id;

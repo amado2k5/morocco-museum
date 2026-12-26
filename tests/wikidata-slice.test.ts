@@ -370,7 +370,10 @@ test('the line of an event is built from its statements, and names two sides onl
   const town = [{ label: 'A Town' }], land = [{ label: 'A Province', wide: true }];
   const s = { id: 'state/a-sultanate', label: 'A Sultanate' }, p = { label: 'Kingdom of B' };
   assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, town, []), 'Battle of 1437 at A Town.');
-  assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, land, [s, p]), 'Battle of 1437 in A Province, between the A Sultanate and the Kingdom of B.');
+  assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, land, [s, p], 'opposed'), 'Battle of 1437 in A Province, between the A Sultanate and the Kingdom of B.');
+  // Two participants are no two sides: the source lists them.
+  assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, land, [s, p]), 'Battle of 1437 in A Province; the A Sultanate and the Kingdom of B took part.');
+  assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, land, [s, p], 'allied'), 'Battle of 1437 in A Province; the A Sultanate and the Kingdom of B took part; the source names no other party.');
   assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, town, [s, undefined]), 'Battle of 1437 at A Town.');
   assert.equal(lineOfEvent('war', 'war', y(1859), y(1860), [], [s, undefined, p]), 'War of 1859 to 1860; the A Sultanate took part.');
   assert.equal(lineOfEvent('treaty', 'treaty', y(1912), undefined, town, []), 'Treaty of 1912, signed at A Town.');
