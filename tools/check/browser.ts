@@ -8,6 +8,8 @@
 //   npm run build && npm run check:browser [-- --quick] [-- --dist <folder>] [-- --only /land/rif/,/people/]
 //                                          [-- --visitors 4] [-- --engine webkit]
 //
+// The Connections explorer is looked at in its three states: an answer, an empty answer, and the service away.
+//
 // --visitors is the number of pages that are open at the same time.
 // --only looks at the named pages alone, after a repair. A merge needs the whole list.
 // --engine is chromium, webkit (the engine of Safari and of every browser on an iPhone) or firefox. CI runs chromium; run
@@ -20,6 +22,7 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { chromium, firefox, webkit, type Page } from 'playwright';
 import sharp from 'sharp';
+import { graphService } from '../dev/graph-service.mjs';
 import { ROOT } from './lib.ts';
 
 const option = (name: string): string | undefined => { const i = process.argv.indexOf(name); return i < 0 ? undefined : process.argv[i + 1]; };
@@ -49,7 +52,7 @@ const remember = (html: string): void => {
 };
 const server = createServer((req, res) => {
   let path = decodeURIComponent((req.url ?? '/').split('?')[0]);
-  // No graph service stands behind this check: the address answers as the site Worker does when the service is away.
+  // The address answers as the site Worker does when the graph service is away. The other states: lookAtConnections.
   if (path.startsWith('/api/graph/')) { res.writeHead(503, { 'content-type': 'application/json' }); res.end('{"error":"the graph service is away"}'); return; }
   if (path.endsWith('/')) path += 'index.html';
   const file = join(DIST, normalize(path));
@@ -518,6 +521,94 @@ async function lookAtRings(page: Page, url: string): Promise<void> {
   if (!seen) findings.push({ page: url, where: 'the focus', message: 'the page has no search field to look at' });
 }
 
+/**
+ * The three states of the Connections, as a visitor meets them. The answers come from the real code of the graph Worker over
+ * the stand-in database of the tests, which holds the most important records of data/; the words come from the strings of the
+ * site. Each page is also looked at as every other page is (sizes, themes, axe). Returns the lines that name what was seen.
+ */
+const CONNECTIONS = '/connections/';
+const GRAPH_NODES = 2000; // the stand-in grows slow with the number of relationships
+async function lookAtConnections(): Promise<string[]> {
+  const words = JSON.parse(readFileSync(join(ROOT, 'site', 'strings', 'en.json'), 'utf8')) as Record<string, string>;
+  const say = (key: string, ...args: string[]): string => words[key]!.replace(/\{(\d)\}/g, (_, i) => args[Number(i)] ?? '');
+  /** The part of a string before its first gap: "The graph holds ". */
+  const start = (key: string): string => words[key]!.split('{')[0]!;
+  type Service = (request: Request) => Promise<Response>;
+  const full = await graphService(GRAPH_NODES), empty = await graphService(0);
+  const away: Service = async () => new Response('{"error":"the graph service is away"}', { status: 503, headers: { 'content-type': 'application/json' } });
+  const linked = new Map<string, number>();
+  for (const { a, b } of full.want.rels) for (const id of [a, b]) linked.set(id, (linked.get(id) ?? 0) + 1);
+  const cls = (id: string): string => id.split('/')[0]!;
+  // The record with the most links, and one that the graph holds without a link. Both have a page in this build.
+  const known = full.want.nodes.map((n) => n.id).filter((id) => existsSync(join(DIST, id, 'index.html')));
+  const most = known.filter((id) => linked.has(id)).sort((a, b) => linked.get(b)! - linked.get(a)! || (a < b ? -1 : 1))[0];
+  const lone = known.find((id) => !linked.has(id) && cls(id) !== 'door') ?? known.find((id) => !linked.has(id));
+  const nobody = 'person/no-such-record';
+  const at = (id: string): string => `${CONNECTIONS}?id=${id}`;
+  // `offers`: what the visitor can start with is on the page. `groups`: the page lists links.
+  type State = { state: string; url: string; service: Service; status: string; on: string[]; offers: boolean; groups: boolean };
+  const states: State[] = [
+    { state: 'an answer', url: CONNECTIONS, service: full.answer, status: '', on: [start('cx.graph')], offers: true, groups: false },
+    ...(most ? [{ state: 'an answer', url: at(most), service: full.answer, status: '', on: [words['cx.links']!, start('cx.graph')], offers: false, groups: true }] : []),
+    ...(lone ? [{ state: 'an empty answer', url: at(lone), service: full.answer, status: '', on: [words['cx.noLinks']!], offers: false, groups: false }] : []),
+    { state: 'an empty answer', url: at(nobody), service: full.answer, status: say('cx.missing', nobody), on: [], offers: true, groups: false },
+    { state: 'the service away', url: CONNECTIONS, service: away, status: words['cx.away']!, on: [], offers: true, groups: false },
+    { state: 'the service away', url: at(most ?? nobody), service: away, status: words['cx.away']!, on: [], offers: true, groups: false },
+    { state: 'the service away (its database is empty)', url: CONNECTIONS, service: empty.answer, status: words['cx.away']!, on: [], offers: true, groups: false },
+  ];
+  const seen: string[] = [];
+  for (const need of ['an answer with links', 'a record without a link']) {
+    if (need.startsWith('an') ? !most : !lone) findings.push({ page: CONNECTIONS, where: 'the states of the connections', message: `the graph of data/ holds no record for the state "${need}"` });
+  }
+  for (const s of states) {
+    const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    const from = findings.length;
+    const add = (message: string): void => { findings.push({ page: s.url, where: 'words', message }); };
+    // The first answers wait until the page before them is measured.
+    let open = (): void => {};
+    const measured = new Promise<void>((done) => { open = done; });
+    await page.route('**/api/graph/**', async (route) => {
+      await measured;
+      const res = await s.service(new Request(route.request().url(), { headers: { accept: 'application/json' } }));
+      await route.fulfill({ status: res.status, headers: Object.fromEntries(res.headers), body: await res.text() }).catch(() => {});
+    });
+    // The browser itself writes a line for each answer that is not 200; that line is no fault of the page.
+    page.on('console', (m) => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) add(`the console has an error: ${m.text().slice(0, 200)}`); });
+    page.on('pageerror', (e) => add(`the script stopped with an error: ${e.message.slice(0, 200)}`));
+    try {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(base + s.url, { waitUntil: 'load' });
+      const height = 'document.documentElement.scrollHeight';
+      const before = await page.evaluate(height) as number;
+      open();
+      await page.waitForSelector('#cx[data-ready]', { state: 'attached', timeout: 60_000 });
+      await page.waitForFunction(`document.getElementById('cx-status')?.textContent === ${JSON.stringify(s.status)}`, undefined, { timeout: 15_000 })
+        .catch(async () => add(`the line of the page says "${await page.locator('#cx-status').textContent()}" and not "${s.status}"`));
+      for (const text of s.on) await page.getByText(text).first().waitFor({ state: 'visible', timeout: 15_000 }).catch(() => add(`the page does not say "${text}"`));
+      const after = await page.evaluate(height) as number;
+      if (after < before) add(`the page grew shorter when the answer came: ${before}px, then ${after}px`);
+      // What stands under the view comes up again. The examples are among it when the museum holds a record of them.
+      if (s.offers) {
+        const under = page.locator('#cx ~ section, .cx-try a');
+        if (!await under.count()) add('nothing to start with stands under the view');
+        for (const part of await under.all()) if (!await part.isVisible()) { add('what the visitor can start with is not visible under the view'); break; }
+      }
+      const groups = await page.locator('.cx-groups .cx-items li').count();
+      if ((groups > 0) !== s.groups) add(s.groups ? 'the page lists no link' : `the page lists ${groups} links, and there is none`);
+      // Every link of the answer to a page of the museum.
+      const links = await page.evaluate("[...new Set([...document.querySelectorAll('#cx a')].map((a) => new URL(a.getAttribute('href'), location.href).pathname))].filter((p) => p !== '/connections/')") as string[];
+      if (s.groups && !links.length) add('no link leads to the page of a record');
+      for (const path of links) if ((await context.request.get(base + path)).status() !== 200) add(`the link to ${path} finds no page`);
+      await look(page, s.url, true);
+    } catch (e) { add(`the check could not finish: ${String(e).split('\n')[0]}`); }
+    for (const f of findings.slice(from)) f.where = `the connections, ${s.state}: ${f.where}`;
+    seen.push(`the connections, ${s.state}: ${s.url}`);
+    await context.close();
+  }
+  return seen;
+}
+
 // Several visitors at a time, each with a browser context of its own, take the next page from one list. A page that
 // cannot be looked at (it does not load, the browser loses it) is a finding and does not end the check.
 const VISITORS = Math.max(1, Number(option('--visitors') ?? 4));
@@ -587,6 +678,9 @@ try {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
     await lookWithRemote(await context.newPage()).catch((e) => { findings.push({ page: '/', where: 'remote control', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
     await context.close();
+  }
+  if (only ? only.some((u) => u.startsWith(CONNECTIONS)) : !quick) {
+    for (const line of await lookAtConnections().catch((e) => { findings.push({ page: CONNECTIONS, where: 'the states of the connections', message: `the check could not finish: ${String(e).split('\n')[0]}` }); return []; })) console.log(line);
   }
   if (!only || only.includes(ATLAS)) {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
