@@ -12,11 +12,14 @@ Prose carries markers at the end of a sentence:
 For a book whose full text is in the library index the tool reads the page and the page before and after it,
 and looks for the distinctive terms of the sentence (proper names and numbers). The page number is the number
 that the index uses: the scan leaf, counted from 1. The result goes to <file>.cites.json beside the prose file.
+A file of perspectives (<slug>.views.json) is read too: each text "says" is one paragraph, and the result goes to
+<slug>.views.cites.json.
 
 Run (Python standard library only):
 
     uv run python tools/cite/verify.py                     every prose file under content/
     uv run python tools/cite/verify.py content/en/person/<slug>.md
+    uv run python tools/cite/verify.py content/en/event/<slug>.views.json
     uv run python tools/cite/verify.py --verbose FILE      also show the markers that pass
     uv run python tools/cite/verify.py --check             write nothing; fail when a stored result is out of date
 
@@ -217,12 +220,12 @@ def cites_file(prose: Path) -> Path:
 def prose_files(args: list[str]) -> list[Path]:
     if args:
         return sorted(Path(a).resolve() for a in args)
-    return sorted(p for p in citelib.CONTENT.rglob('*.md'))
+    return sorted([*citelib.CONTENT.rglob('*.md'), *citelib.CONTENT.rglob('*.views.json')])
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description='The citation checker.')
-    ap.add_argument('files', nargs='*', help='prose files; default: every .md file under content/')
+    ap.add_argument('files', nargs='*', help='prose files; default: every .md and .views.json file under content/')
     ap.add_argument('--check', action='store_true', help='write nothing; fail when a stored result would change')
     ap.add_argument('--verbose', action='store_true', help='also show the markers that pass')
     ap.add_argument('--index', type=Path, help='the library index (default: $MUSEUM_INDEX, then the LaCie)')
@@ -238,7 +241,7 @@ def main() -> int:
             shown = file.relative_to(citelib.ROOT)
         except ValueError:
             shown = file
-        markers = citelib.find_markers(file.read_text(encoding='utf-8'))
+        markers = citelib.markers_of(file)
         target = cites_file(file)
         entries = []
         for marker in markers:

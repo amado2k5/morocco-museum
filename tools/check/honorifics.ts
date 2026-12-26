@@ -38,7 +38,7 @@ export const honorificsCheck: Check = {
     const problems: Problem[] = [];
     for (const file of trackedFiles()) {
       const record = (file.startsWith('data/') || file.startsWith('derived/')) && file.endsWith('.jsonl');
-      const prose = file.startsWith('content/') && file.endsWith('.md');
+      const prose = file.startsWith('content/') && (file.endsWith('.md') || file.endsWith('.views.json'));
       if (record || prose) problems.push(...honorificProblems(file, read(file).toString('utf8')));
     }
     return problems;

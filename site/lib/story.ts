@@ -5,7 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
-import { splitFront, type Written } from './prose.ts';
+import { splitFront, wordCount, type Written } from './prose.ts';
 
 export const STORY_DIR = join(ROOT, 'content', 'en', 'story');
 
@@ -48,10 +48,7 @@ const DIRECTIVE = /^::\s*([a-z]+)\s*(.*?)\s*$/;
 /** The most words of the text of one part, and of one view: a slide is one screen, also on a television. */
 export const PART_WORDS = 120;
 export const VIEW_WORDS = 90;
-/** The words of a text that a visitor reads: citation markers and the addresses of links do not count. */
-export function wordCount(text: string): number {
-  return text.replace(/\{cite:[^}]*\}/g, ' ').replace(/\]\([^)]*\)/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-}
+export { wordCount };
 const ID = /^[a-z]+\/[a-z0-9][a-z0-9-]*$/;
 /** A link of the prose to a record: the address is the id between slashes. */
 // The pages about the museum itself (/about/…) are no records; the check of the built links covers them.

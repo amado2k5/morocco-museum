@@ -16,7 +16,7 @@ export const NO_ACCOUNTS = new Set(['gallery', 'pages', 'period', 'story']);
 export function accountsWithoutRecord(files: string[], ids: Set<string>, heir: Map<string, string>): Problem[] {
   const problems: Problem[] = [];
   for (const file of files) {
-    const m = /^content\/en\/([^/]+)\/(.+?)(?:\.cites\.json|\.md)$/.exec(file);
+    const m = /^content\/en\/([^/]+)\/(.+?)(?:(?:\.views)?\.cites\.json|\.views\.json|\.md)$/.exec(file);
     if (!m || NO_ACCOUNTS.has(m[1]!)) continue;
     const id = `${m[1]}/${m[2]}`;
     if (ids.has(id)) continue;
@@ -65,7 +65,7 @@ export const textlinks: Check = {
     const classes = new Set<string>();
     for (const r of allRecords()) { ids.add(r.id); classes.add(r.id.split('/')[0]!); for (const a of r.aliases ?? []) heir.set(a, r.id); }
     const base = join('content', 'en');
-    return (readdirSync(join(ROOT, base), { recursive: true }) as string[]).filter((f) => f.endsWith('.md')).sort()
+    return (readdirSync(join(ROOT, base), { recursive: true }) as string[]).filter((f) => f.endsWith('.md') || f.endsWith('.views.json')).sort()
       .flatMap((f) => linksToNoRecord(`content/en/${f}`, readFileSync(join(ROOT, base, f), 'utf8'), ids, heir, classes));
   },
 };
