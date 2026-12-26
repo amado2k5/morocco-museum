@@ -624,3 +624,21 @@ newspaper or an encyclopedia that speaks of it. The citation must be checked lik
 Set aside: a citation of the web address alone, which nobody can check when the page changes; and the documents in the
 index of the library, which is built from the harvest of the books and would have to be built again for each report.
 To reverse it: take out the list, the records and the class, and cite no document by its page.
+
+**D76 · The repairs of two pull requests of the sister museum, compared with this museum.**
+(The numbers D71 to D75 are left free on this branch.) The founder asked whether this museum holds the repairs of
+Egypt's pull requests 42 and 43 as a whole. Both were read beside the code of this museum.
+
+1. **Old files at the edge (pull request 42).** This museum had the repair already (D14): the time in each edge copy,
+   the age that the Worker judges by the kind of the file, the comparison of the stylesheets and scripts after a
+   deploy, the `HEAD` that tells an old bucket from an old edge, and `announce_all`. One gap was found, and the sister
+   museum has it too: the comparison read only `.css` and `.js` files under `assets/`. A script in another folder, or
+   one with the ending `.mjs`, would have been left out without a word. The build of today has no such file. The
+   smoke test now takes every stylesheet and script of the manifest, and a test makes five files old, one at a time.
+2. **The ring of the focus (pull request 43).** This museum had the fault: the button covered the right side of the
+   ring around the search field, in the header, on the search page and in "Find your place". The part with the focus
+   is now lifted above its neighbour (`.find :focus-visible`). The browser check reads the ring from a picture of the
+   screen, in both themes and in Room mode. It found the fault 16 times on the build without the rule.
+
+Set aside: a check that compares only the stacking order of the two parts, because it cannot see another cause, such
+as a parent that cuts the ring off. To reverse it: take out the rule and `lookAtRings` in `tools/check/browser.ts`.

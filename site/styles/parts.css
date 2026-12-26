@@ -81,8 +81,12 @@
 .pager a[aria-current] { background: var(--heading); border-color: var(--heading); color: var(--bg); font-weight: 700; }
 .pager .gap { align-self: center; padding: 0 var(--s-1); color: var(--text-muted); }
 .days { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); }
-/* The Arabic alphabet reads from the right; the letters are larger than Latin ones at the same size. */
-.az-ar ul { justify-content: flex-start; }
+/* The keys of the letters stand in columns that the page sets, never the letters: in a row that wraps, one key goes to
+   the next line when the web font arrives, and the page moves. A column holds a letter with a number of four digits; a
+   key with a whole word has a wider one. */
+.az ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); }
+.az-words ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr)); }
+/* The letters of the Arabic alphabet are larger than Latin ones at the same size. */
 .az-ar a bdi { font-size: 1.25em; line-height: 1; }
 
 /* A picture in its frame. */
