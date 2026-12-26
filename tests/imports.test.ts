@@ -62,17 +62,50 @@ test('a withdrawn line is never live, whichever way it is withdrawn', () => {
   assert.throws(() => liveLine('a/listed', raw), /its line is withdrawn/);
 });
 
-test('the last line for a path stands, over all files in the order of their names', () => {
+const at = (hour: number): Partial<ManifestLine> => ({ timestamp_utc: `2026-12-26T${String(hour).padStart(2, '0')}:00:00Z` });
+
+test('the newest line for a path stands, whatever the names of the files', () => {
   const [first, second, third] = [line('a/x'), line('a/x'), line('a/x')];
-  const raw = harvest({ 'harvest_manifest-requests.jsonl': [first, line('a/y')], 'harvest_manifest.jsonl': [second, third, line('a/back', { withdrawn: true }), line('a/back')] });
+  const raw = harvest({ 'harvest_manifest-requests.jsonl': [first, line('a/y')], 'harvest_manifest.jsonl': [second, third, line('a/back', { withdrawn: true, ...at(10) }), line('a/back', at(11))] });
   // "-" comes before ".": the big file is read after the answers to the requests.
   assert.deepEqual(manifestFiles(raw), ['harvest_manifest-requests.jsonl', 'harvest_manifest.jsonl']);
   read(raw);
-  assert.equal(liveLine('a/x', raw).sha256, third.sha256);
+  assert.equal(liveLine('a/x', raw).sha256, third.sha256, 'of lines with one time the one read last');
   assert.equal(liveLines(['a/back'], raw).size, 1, 'a line that came back is live again');
   // A later line that withdraws the file counts too.
   const gone = harvest({ 'harvest_manifest.jsonl': [line('a/x'), line('a/x', { withdrawn: true })] });
   assert.deepEqual(read(gone).live, []);
+  // A newer line in a file that is read first stands against an older one in a file that is read later.
+  const [older, newest] = [line('a/x', at(9)), line('a/x', at(12))];
+  const moved = harvest({ 'harvest_manifest-requests.jsonl': [newest], 'harvest_manifest.jsonl': [older] });
+  read(moved);
+  assert.equal(liveLine('a/x', moved).sha256, newest.sha256);
+});
+
+test('no older line and no name of a file undoes a withdrawal; without an order in time the withdrawal stands', () => {
+  const raw = harvest({
+    'harvest_manifest-requests.jsonl': [
+      line('a/later', { withdrawn: true, ...at(12) }), line('a/same', { withdrawn: true }), line('a/no-time', { withdrawn: true, timestamp_utc: undefined }),
+      line('a/half', { withdrawn: true, timestamp_utc: undefined }), line('a/other-half', { withdrawn: true }), line('a/zone', { withdrawn: true, timestamp_utc: '2026-12-26T11:30:00+01:00' }),
+    ],
+    'harvest_manifest.jsonl': [
+      line('a/later', at(9)), line('a/same'), line('a/no-time', { timestamp_utc: undefined }), line('a/half', at(23)),
+      line('a/other-half', { timestamp_utc: 'soon' }), line('a/zone', at(10)),
+    ],
+  });
+  assert.deepEqual(read(raw), { live: [], out: Object.fromEntries(['a/later', 'a/same', 'a/no-time', 'a/half', 'a/other-half', 'a/zone'].map((p) => [p, 'withdrawn'])) });
+});
+
+test('a withdrawal in another spelling and a closed host in another form are read as what they are', () => {
+  const raw = harvest({ 'harvest_manifest.jsonl': [
+    line('a/1', { withdrawn: 'true' }), line('a/2', { withdrawn: ' True ' }), line('a/3', { status: 'Withdrawn' }), line('a/4', { license_class: 'WITHDRAWN ' }),
+    line('a/5', { source_url: `https://${CLOSED}./x` }), line('a/6', { source_url: `HTTPS://Media.${CLOSED.toUpperCase()}/x` }),
+    line('a/7', { source_url: `${CLOSED}/x` }), line('a/8', { source_url: `//${CLOSED}/x` }), line('a/9', { source_url: ` https://${CLOSED.replace('.', '%2E')}/x` }),
+    line('b/1', { withdrawn: 'false' }), line('b/2', { withdrawn: '' }), line('b/3', { source_url: `https://not-${CLOSED}/x` }), line('b/4', { status: 'open' }),
+  ] });
+  const { live, out } = read(raw);
+  assert.deepEqual(live, ['b/1', 'b/2', 'b/3', 'b/4']);
+  assert.deepEqual(Object.values(out), ['withdrawn', 'withdrawn', 'withdrawn', 'withdrawn', 'closed', 'closed', 'closed', 'closed', 'closed']);
 });
 
 test('a line without a sha256 or a size is skipped: the file may still be arriving', () => {
@@ -90,7 +123,7 @@ test('the classified copy is not read, and neither is a file with another name',
   assert.deepEqual(read(raw).live, ['a/x']);
 });
 
-test('a file of a closed host is not live, and neither is what was made from it: one step, by a field or by a note', () => {
+test('a file of a closed host is not live, and neither is what was made from it, by any number of steps', () => {
   const raw = harvest({ 'harvest_manifest.jsonl': [
     line('a/closed', { source_url: `https://media.${CLOSED}/1` }),
     line('a/from-closed', { derived_from: 'a/closed' }), line('a/from-host', { made_from: `https://${CLOSED}/1` }),
@@ -98,11 +131,29 @@ test('a file of a closed host is not live, and neither is what was made from it:
     line('places/osm/overpass.geojson', { withdrawn: true }),
     line('a/open'), line('a/from-open', { derived_from: 'a/open' }), line('a/from-nothing', { derived_from: 'a/never' }),
     line('a/words', { note: 'width/height as the server gives them, and/or empty' }),
-    line('a/two-steps', { derived_from: 'a/from-closed' }),
+    line('a/two-steps', { derived_from: 'a/from-closed' }), line('a/three-steps', { cut_from: 'a/two-steps' }), line('a/two-parents', { derived_from: ['a/open', 'a/two-steps'] }),
+    line('a/copy', { copied_from: 'a/three-steps' }), line('a/circle-1', { derived_from: 'a/circle-2' }), line('a/circle-2', { cut_from: 'a/circle-1' }), line('a/self', { derived_from: 'a/self' }),
+    line('a/long', { cut_from: 'a/from-open' }),
   ] });
   const { live, out } = read(raw);
-  assert.deepEqual(live, ['a/open', 'a/from-open', 'a/words', 'a/two-steps']);
-  assert.deepEqual(out, { 'a/closed': 'closed', 'a/from-closed': 'parent', 'a/from-host': 'parent', 'places/osm/rivers.geojson': 'parent', 'places/osm/overpass.geojson': 'withdrawn', 'a/from-nothing': 'parent' });
+  assert.deepEqual(live, ['a/open', 'a/from-open', 'a/words', 'a/long']);
+  assert.deepEqual(out, {
+    'a/closed': 'closed', 'a/from-closed': 'closed', 'a/from-host': 'closed', 'places/osm/rivers.geojson': 'withdrawn', 'places/osm/overpass.geojson': 'withdrawn', 'a/from-nothing': 'parent',
+    'a/two-steps': 'closed', 'a/three-steps': 'closed', 'a/two-parents': 'closed', 'a/copy': 'closed', 'a/circle-1': 'parent', 'a/circle-2': 'parent', 'a/self': 'parent',
+  });
+});
+
+test('a copy from the folder of another museum is live only when the line there is', () => {
+  const home = mkdtempSync(join(tmpdir(), 'museums-'));
+  made.push(home);
+  const folder = (name: string, ...lines: ManifestLine[]) => { mkdirSync(join(home, name, 'manifests'), { recursive: true }); writeFileSync(join(home, name, 'manifests', 'harvest_manifest.jsonl'), lines.map((l) => JSON.stringify(l) + '\n').join('')); };
+  const copies = ['ok', 'gone', 'closed', 'cut', 'absent'];
+  folder('one', ...copies.map((x) => line(`b/${x}`, { copied_from: 'two' })), line('b/renamed', { copied_from: 'two/b/ok' }), line('b/no-folder', { copied_from: 'three' }), line('b/up', { copied_from: '../two' }), line('b/round', { copied_from: 'two' }));
+  folder('two', line('b/ok'), line('b/gone', { withdrawn: true }), line('b/closed', { source_url: `https://${CLOSED}/1` }), line('b/cut', { derived_from: 'b/gone' }), line('b/round', { copied_from: 'one' }));
+  const { live, out } = read(join(home, 'one'));
+  assert.deepEqual(live, ['b/ok', 'b/renamed']);
+  assert.deepEqual(out, { 'b/gone': 'withdrawn', 'b/closed': 'closed', 'b/cut': 'withdrawn', 'b/absent': 'unfinished', 'b/no-folder': 'unfinished', 'b/up': 'unfinished', 'b/round': 'unfinished' });
+  assert.throws(() => liveLine('b/no-folder', join(home, 'one')), /a copy without a line at its origin/);
 });
 
 test('a tool gets the path of a live file, or of an input that the list names', () => {

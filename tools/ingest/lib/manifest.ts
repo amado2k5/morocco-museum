@@ -4,14 +4,18 @@
 // holds the same rules for the tools in Python; tests/imports.test.ts gives both the same lines and compares them.
 //
 // A line is live when all of this holds:
-//   - it is the last line for its `local_path`, in all files manifests/harvest_manifest*.jsonl in the order of their
-//     names, without harvest_manifest.classified.jsonl (an older copy of the big file, with classes);
+//   - it is the newest line for its `local_path` by its own time (`timestamp_utc`), in all files
+//     manifests/harvest_manifest*.jsonl, without harvest_manifest.classified.jsonl (an older copy of the big file, with
+//     classes). Of two lines with the same time, or where one has no time, the one that withdraws the file stands; else
+//     the one that is read last. So no older line, and no name of a file, brings a withdrawn file back;
 //   - it has a `sha256` and a size above 0 (without them the file may still be arriving);
 //   - it is not withdrawn: not by its own words, and its path is not in manifests/withdrawn.jsonl;
 //   - the host that gave the file is not closed (schema/closed-sites.json);
-//   - the file that it was made from is live by the rules above. This is followed one step.
+//   - every file that it was made, cut or copied from is live by these rules, step by step up to the first one. A chain
+//     that runs in a circle is not live. `copied_from` can name the folder of another museum beside the harvest: the
+//     line for the file in the manifests of that folder decides, and without such a line the file is "unfinished".
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { closedSite } from './closed.ts';
 import { noManifestFor } from './imports.ts';
 import { RAW } from './paths.ts';
@@ -19,10 +23,11 @@ import { RAW } from './paths.ts';
 export type ManifestLine = {
   source: string; source_id?: string; local_path: string; source_url?: string; license?: string; license_class?: string;
   sha256?: string; file_size_bytes?: number; timestamp_utc?: string; kind?: string; credit?: string; title?: string;
-  withdrawn?: boolean; status?: string; made_from?: string; derived_from?: string; note?: string;
+  withdrawn?: boolean | string; status?: string; rights?: string | null; note?: string;
+  made_from?: string | string[]; derived_from?: string | string[]; cut_from?: string | string[]; copied_from?: string | string[];
 };
 
-/** Why a path is not live. */
+/** Why a path is not live. A file that was made from another has the reason of that one; "parent": that one has no line, or the chain runs in a circle. */
 export type Reason = 'withdrawn' | 'unfinished' | 'closed' | 'parent';
 
 export interface Ledger {
@@ -60,52 +65,105 @@ function linesOf(file: string, broken: () => void): ManifestLine[] {
   return out;
 }
 
-/** What a line says it was made from: a path of the harvest or an address, or nothing. `known` tells a path in a note from other words. */
-export function parentOf(line: ManifestLine, known: (path: string) => boolean): string | undefined {
-  const named = line.derived_from ?? line.made_from;
-  if (typeof named === 'string' && named) return named;
-  if (typeof line.note !== 'string') return undefined;
-  return line.note.split(/[\s"'()<>,;]+/).map((w) => w.replace(/[.:]+$/, '')).find((w) => w.includes('/') && w !== line.local_path && known(w));
+const flat = (v: unknown): string => String(v ?? '').trim().toLowerCase();
+/** True when a line says itself that its file is withdrawn: `withdrawn: true` (also as a word), or the class or the status "withdrawn". */
+export function withdrawnLine(line: ManifestLine): boolean {
+  return ['true', 'yes', '1'].includes(flat(line.withdrawn)) || flat(line.license_class) === 'withdrawn' || flat(line.status) === 'withdrawn';
 }
 
-const read = new Map<string, { stamp: string; ledger: Ledger }>();
+/** The line of the two that stands: the newest by its time. Without an order in time, the one that withdraws; else the one read last. */
+export function newer(before: ManifestLine, after: ManifestLine): ManifestLine {
+  const [a, b] = [before, after].map((l) => Date.parse(l.timestamp_utc ?? ''));
+  if (!Number.isNaN(a!) && !Number.isNaN(b!) && a !== b) return a! > b! ? before : after;
+  return withdrawnLine(before) && !withdrawnLine(after) ? before : after;
+}
+
+const NAMED = ['derived_from', 'made_from', 'cut_from'] as const;
+const list = (v: unknown): string[] => (Array.isArray(v) ? v : [v]).filter((x): x is string => typeof x === 'string' && x.trim() !== '').map((x) => x.trim());
+
+/** What a line says it was made from: paths of the harvest or addresses. `known` tells a path in a note from other words. */
+export function parentsOf(line: ManifestLine, known: (path: string) => boolean): string[] {
+  const named = NAMED.flatMap((k) => list(line[k]));
+  if (named.length || typeof line.note !== 'string') return named;
+  const said = line.note.split(/[\s"'()<>,;]+/).map((w) => w.replace(/[.:]+$/, '')).find((w) => w.includes('/') && w !== line.local_path && known(w));
+  return said ? [said] : [];
+}
+
+/** The lines of one harvest folder before the question which are live. */
+interface Table { files: string[]; stamp: string; lines: Map<string, ManifestLine>; barred: Set<string>; broken: number }
+const tables = new Map<string, Table>();
+
+function table(raw: string): Table {
+  const at = resolve(raw);
+  const files = manifestFiles(at);
+  const withdrawn = join(at, 'manifests', 'withdrawn.jsonl');
+  const stamp = [...files.map((f) => join(at, 'manifests', f)), ...(existsSync(withdrawn) ? [withdrawn] : [])].map((f) => { const s = statSync(f); return `${f}:${s.size}:${s.mtimeMs}`; }).join('|');
+  const before = tables.get(at);
+  if (before?.stamp === stamp) return before;
+  const got: Table = { files, stamp, lines: new Map(), barred: new Set(), broken: 0 };
+  const broken = () => { got.broken++; };
+  // The line that stands also takes the last place, so that the order is the order in which the lines were read.
+  for (const f of files) {
+    for (const line of linesOf(join(at, 'manifests', f), broken)) {
+      const old = got.lines.get(line.local_path);
+      const stands = old ? newer(old, line) : line;
+      if (stands === old) continue;
+      got.lines.delete(line.local_path);
+      got.lines.set(line.local_path, stands);
+    }
+  }
+  if (existsSync(withdrawn)) for (const l of linesOf(withdrawn, broken)) got.barred.add(l.local_path);
+  tables.set(at, got);
+  return got;
+}
+
+/** Why the file of a path is not live, or undefined. `trail` holds the files on the way here: a chain that comes back to one of them is a circle. */
+function reasonFor(raw: string, path: string, trail: ReadonlySet<string> = new Set()): Reason | undefined {
+  const at = resolve(raw);
+  const { lines, barred, files } = table(at);
+  const line = lines.get(path);
+  if (barred.has(path) || (line && withdrawnLine(line))) return 'withdrawn';
+  if (!line) return files.length ? 'parent' : 'unfinished';
+  if (!line.sha256 || !(Number(line.file_size_bytes) > 0)) return 'unfinished';
+  if (line.source_url && closedSite(line.source_url)) return 'closed';
+  const key = `${at}\0${path}`;
+  if (trail.has(key)) return 'parent';
+  const way = new Set(trail).add(key);
+  const known = (p: string): boolean => lines.has(p) || barred.has(p);
+  const from = (parent: string): Reason | undefined => {
+    if (/^https?:\/\//i.test(parent)) return closedSite(parent) ? 'closed' : undefined;
+    return reasonFor(at, parent, way);
+  };
+  for (const parent of parentsOf(line, known)) { const why = from(parent); if (why) return why; }
+  for (const source of list(line.copied_from)) {
+    if (/^https?:\/\//i.test(source) || known(source)) { const why = from(source); if (why) return why; continue; }
+    // The folder of another museum, alone or with the path of the file in it.
+    const [folder, ...rest] = source.split('/').filter(Boolean);
+    const other = folder && folder !== '..' && folder !== '.' ? join(dirname(at), folder) : undefined;
+    const why = other ? reasonFor(other, rest.join('/') || path, way) : 'unfinished';
+    if (why) return why === 'parent' ? 'unfinished' : why;
+  }
+  return undefined;
+}
+
+const read = new Map<string, { of: Table; ledger: Ledger }>();
 
 /** Every path of the manifests, live or not. A second call reads the files again only when one of them changed. */
 export function ledger(raw: string = RAW): Ledger {
-  const files = manifestFiles(raw);
-  const list = join(raw, 'manifests', 'withdrawn.jsonl');
-  const stamp = [...files.map((f) => join(raw, 'manifests', f)), ...(existsSync(list) ? [list] : [])].map((f) => { const s = statSync(f); return `${f}:${s.size}:${s.mtimeMs}`; }).join('|');
+  const of = table(raw);
   const before = read.get(raw);
-  if (before?.stamp === stamp) return before.ledger;
-
-  const got: Ledger = { files, live: new Map(), out: new Map(), closedHosts: new Map(), broken: 0 };
-  const broken = () => { got.broken++; };
-  const last = new Map<string, ManifestLine>();
-  // The last line for a path stands. It also takes the last place, so that the order is the order of the lines that stand.
-  for (const f of files) for (const line of linesOf(join(raw, 'manifests', f), broken)) { last.delete(line.local_path); last.set(line.local_path, line); }
-  const barred = new Set(existsSync(list) ? linesOf(list, broken).map((l) => l.local_path) : []);
-
-  const own = (line: ManifestLine): Reason | undefined => {
-    if (barred.has(line.local_path) || line.withdrawn === true || line.license_class === 'withdrawn' || line.status === 'withdrawn') return 'withdrawn';
-    if (!line.sha256 || !(Number(line.file_size_bytes) > 0)) return 'unfinished';
-    return line.source_url && closedSite(line.source_url) ? 'closed' : undefined;
-  };
-  const parentGone = (line: ManifestLine): boolean => {
-    const parent = parentOf(line, (path) => last.has(path) || barred.has(path));
-    if (!parent) return false;
-    if (/^https?:\/\//.test(parent)) return closedSite(parent) !== undefined;
-    const from = last.get(parent);
-    return !from || own(from) !== undefined;
-  };
-  for (const [path, line] of last) {
-    const why = own(line) ?? (parentGone(line) ? 'parent' : undefined);
+  if (before?.of === of) return before.ledger;
+  const got: Ledger = { files: of.files, live: new Map(), out: new Map(), closedHosts: new Map(), broken: of.broken };
+  for (const [path, line] of of.lines) {
+    const why = reasonFor(raw, path);
     if (!why) { got.live.set(path, line); continue; }
     got.out.set(path, why);
-    if (why === 'closed') { const host = closedSite(line.source_url!)![0]!; got.closedHosts.set(host, (got.closedHosts.get(host) ?? 0) + 1); }
+    const host = why === 'closed' && line.source_url ? closedSite(line.source_url)?.[0] : undefined;
+    if (host) got.closedHosts.set(host, (got.closedHosts.get(host) ?? 0) + 1);
   }
   // A path of the list of withdrawn lines that no manifest names any more is withdrawn too.
-  for (const path of barred) if (!last.has(path)) got.out.set(path, 'withdrawn');
-  read.set(raw, { stamp, ledger: got });
+  for (const path of of.barred) if (!of.lines.has(path)) got.out.set(path, 'withdrawn');
+  read.set(raw, { of, ledger: got });
   return got;
 }
 
@@ -121,7 +179,7 @@ export function liveLine(path: string, raw: string = RAW): ManifestLine {
   const { live, out } = ledger(raw);
   const line = live.get(path);
   if (line) return line;
-  const why = { withdrawn: 'its line is withdrawn', unfinished: 'its line has no sha256 or no size, so the file may still be arriving', closed: 'its host is closed (schema/closed-sites.json)', parent: 'it was made from a file that is not live' };
+  const why = { withdrawn: 'its line is withdrawn, or the line of the file that it was made from', unfinished: 'it has no sha256 or no size, or is a copy without a line at its origin, so the file may still be arriving', closed: 'its host, or the host of the file that it was made from, is closed (schema/closed-sites.json)', parent: 'it was made from a file that has no line, or from itself' };
   const reason = out.get(path);
   throw new Error(`${path} is not taken: ${reason ? why[reason] : `no manifest in ${join(raw, 'manifests')} has a line for it`} (decision D75)`);
 }
