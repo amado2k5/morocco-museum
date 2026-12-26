@@ -395,3 +395,31 @@ After it: 128 objects (81, 41 and 6), 110 pictures shown, 18 hidden.
 
 **Measures.** 3,931 pages (7,016 files), with the records of islam.museum merged in. All 37 checks pass. 1,566 tests:
 1,556 pass, 10 wait, none fails.
+
+## 26 December 2026: the first deploy, as a production preview
+
+The founder asked for a first version on the public host to test and review, and chose the production preview
+(decision D78): the production Worker, bucket folder and host, closed to search engines, with the launch check
+printed as a list and not as a stop, and nothing announced.
+
+- The media release `media-packs` was made public. "Media" for production: 385 pictures from 6 packs and the two
+  tile archives of the atlas, 391 Class A operations.
+- "Deploy production preview", plan only: every step passed; 7,057 files to write, none to delete.
+- The deploy: `20261226T170957Z-4416d80`, commit `4416d80`, 7,057 files written, 0 deleted, 3,935 page addresses.
+  The smoke test passed all 94 of its checks on `https://morocco.islam.museum`, among them every stylesheet and
+  script of the build (26), the atlas and its tiles, the pictures, the text search and the graph Worker's answer
+  while the database rests.
+- Read by hand afterwards: `robots.txt` closes the whole host; every answer carries `x-robots-tag: noindex,
+  nofollow`; the home page, the atlas and the page of Fez look as they do locally; the console holds no error.
+- The edge of the zone adds a script tag (`/.webmcp/bridge.js`) to pages and removes their ETag. It is a setting of
+  the zone, which is the founder's.
+
+Each further preview run needs the founder's word. The preview workflow and `workers/site/wrangler.preview.toml`
+leave the repository at the launch (work order 25).
+
+**The hard block reached a medieval battle.** A rule that a helper had widened dropped the Battle of Sagrajas
+(1086) from every list, because a Catalan alias of the battle met a pattern of the list. A reader and the architect
+each found it. The rule now reads only the languages that the museum keeps, never drops anything dated before 1900,
+and the ingest stops if it would. The lesson: a removal under the hard block is read by a person of the present
+case by case, by id, with the reason; a rule that widens it gets a second reader before it runs.
+
