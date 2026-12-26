@@ -248,7 +248,8 @@ calls some conquests "Battle of …"; the label stays that of the source.
   each with its reason and its year. `leave_out` in `record-fixes.json` adds the ids of a reader. No record, list or row names them.
   A third part is the private list of the ground work (`lib/private-ids.ts`): people whose tie stands only in words, so that neither a
   pattern nor a statement finds them. The list is on the drive and in no repository. `blockedIds` reads it into memory; without it, or with a
-  file of fewer than 400 ids, no import of Wikidata runs; no tool writes or prints an id of it. The check `safety` holds the tracked lists and
+  file of fewer than 400 ids, none of the tools that make a record or a list row of an entity runs (`wikidata.ts`, `islam-museum.ts`,
+  `must.ts`), and the reader's tool `left-out.ts` counts these entities and shows none; no tool writes or prints an id of it. `places.ts` takes places only. The check `safety` holds the tracked lists and
   records against it where the list is. It does not find everybody: the opening of a person's article is read before the person has a page.
   The list is about organisations of today: nothing dated before 1900 is dropped or blocks anybody, and the run stops if it would be. The words
   are read in the languages of the museum only (English, Arabic, French, Tifinagh). The first form of this rule had read every

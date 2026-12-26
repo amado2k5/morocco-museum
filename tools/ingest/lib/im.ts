@@ -460,5 +460,14 @@ export function reasonsOfPhaseA(rec: Rec): string[] {
 
 // The work folder ---------------------------------------------------------------------------------------------------
 
+/**
+ * What a link leads to, without the entities that the hard block leaves out (`blockedIds`): a link to one of them then says
+ * nothing, where it would else name the person in a fact.
+ */
+export const targetsWithout = (rows: Iterable<Target>, hidden: ReadonlySet<string>): Map<string, Target> => new Map([...rows].filter((t) => !hidden.has(t.ext?.wikidata ?? '')).map((t) => [t.id, t]));
+/** Whether a record is of such an entity, or its own text links to one (`gone`: the targets that the function above took out). */
+export const isLeftOut = (im: Im, hidden: ReadonlySet<string>, gone: ReadonlySet<string>): boolean =>
+  hidden.has(String(im.external_ids?.wikidata ?? '')) || gone.has(im.id) || textLinks(JSON.stringify([im.summary ?? '', im.label ?? ''])).some((id) => gone.has(id));
+
 export const imFile = (work: string, name: string): string => join(work, 'im', name);
 export const hasCopy = (work: string): boolean => existsSync(imFile(work, 'records.jsonl')) && existsSync(imFile(work, 'targets.jsonl'));

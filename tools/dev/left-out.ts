@@ -10,13 +10,15 @@
 //                                                 names them; they were never fetched)
 //
 // The reason comes from the rules of the Wikidata tool itself (tools/ingest/lib/leftout.ts). Run it with the
-// same MUSEUM_RAW and MUSEUM_WORK as the tool.
+// same MUSEUM_RAW and MUSEUM_WORK as the tool. An entity that the hard block leaves out is counted and never shown.
 import { writeFileSync } from 'node:fs';
 import { findBlocked } from '../safety/blocked.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import { keepRules, reasonOut } from '../ingest/lib/leftout.ts';
-import { ids, wdEntities, wdLabels, type WdLabel } from '../ingest/lib/wd.ts';
+import { blockedIds, ids, wdEntities, wdLabels, type WdLabel } from '../ingest/lib/wd.ts';
 
+/** The entities that no tool names: neither their id nor their words are printed or written here. */
+const hidden = blockedIds();
 const args = process.argv.slice(2);
 const arg = (name: string): string | undefined => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined);
 const min = Number(arg('--min') ?? 10);
@@ -36,12 +38,13 @@ const rules = keepRules(labels);
 const blocked = (text: string): boolean => findBlocked(text).length > 0;
 const recordOf = new Map<string, string>();
 for (const rec of allRecords()) if (rec.ext?.wikidata && !recordOf.has(rec.ext.wikidata)) recordOf.set(rec.ext.wikidata, rec.id);
-const typeWords = (qs: string[]): string => qs.map((q) => `${q} ${labels.get(q)?.en ?? ''}`.trim()).join('; ');
+const typeWords = (qs: string[]): string => qs.filter((q) => !hidden.has(q)).map((q) => `${q} ${labels.get(q)?.en ?? ''}`.trim()).join('; ');
 const clean = (s: string | undefined): string => (s ?? '').replace(/\s+/g, ' ');
 
 if (find !== undefined) {
-  const stored = new Set<string>();
+  const stored = new Set<string>(hidden);
   for (const e of wdEntities()) {
+    if (hidden.has(e.q)) continue;
     stored.add(e.q);
     if (![e.en, ...(e.aen ?? [])].some((n) => n?.toLowerCase().includes(find))) continue;
     const rec = recordOf.get(e.q);
@@ -58,7 +61,9 @@ if (find !== undefined) {
   const byReason: Record<string, number> = {};
   let stored = 0;
   let without = 0;
+  let block = 0;
   for (const e of wdEntities()) {
+    if (hidden.has(e.q)) { block++; continue; }
     stored++;
     if (recordOf.has(e.q)) continue;
     without++;
@@ -70,7 +75,7 @@ if (find !== undefined) {
   }
   rows.sort((a, b) => Number(b[0]) - Number(a[0]) || Number(String(a[1]).slice(1)) - Number(String(b[1]).slice(1)));
   if (outFile) writeFileSync(outFile, rows.map((r) => r.join('\t')).join('\n') + '\n');
-  console.log(`stored entities ${stored}; with a record ${stored - without}; with no record ${without}; of these with ${min} sitelinks or more ${rows.length}`);
+  console.log(`stored entities ${stored}; with a record ${stored - without}; with no record ${without}; of these with ${min} sitelinks or more ${rows.length}; left out by the hard block and not shown ${block}`);
   for (const [k, v] of Object.entries(byWhy).sort((a, b) => b[1] - a[1])) console.log(`  ${v}\t${k}`);
   console.log('in the words of the tool:');
   for (const [k, v] of Object.entries(byReason).sort((a, b) => b[1] - a[1])) console.log(`  ${v}\t${k}`);
