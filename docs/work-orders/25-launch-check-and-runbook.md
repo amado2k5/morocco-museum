@@ -1,8 +1,8 @@
 # Work order 25 · The launch check to zero, and the founder's runbook
 
-State: written on 26 December 2026; the builder's earlier answers are in the rules, and what is still open is in `OPEN-3.md`. A
-question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
-10).
+State: written on 26 December 2026; the builder's decisions of that day are in the rules, and `OPEN-3.md` holds only what waits for
+the founder. A question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the
+file; section 10).
 
 ## 1. Goal
 
@@ -13,7 +13,8 @@ is asked once, in one list. **The worker starts nothing.**
 ## 2. Before you start
 
 - Merged: work orders 20 to 24. Order 00 has run again: `HARVEST-STATUS.md` gives Morocco the state FINAL, and `npm run
-  import:plan` prints nothing new, nothing changed and nothing withdrawn. (Not FINAL yet: OPEN-3, point 25-2.)
+  import:plan` prints nothing new, nothing changed and nothing withdrawn. While the state is not FINAL, the launch waits: do the
+  other parts of this order, and ask for no deploy before FINAL without the founder's own word in the chat.
 - Read: `docs/engineering/06-hosting-and-deploy.md`, whole; `09-graph-service.md`, sections 6, 8 and 9; `13-media.md`;
   `docs/engineering/picture-review.md`; `docs/engineering/for-the-founder.md`; `plan.md`, sections 2, 4b and 5;
   `tools/check/launch.ts`; every file of `.github/workflows/`; decisions D20 and D24.
@@ -38,7 +39,8 @@ Counts of 26 December 2026.
 - `docs/engineering/06-hosting-and-deploy.md`, section 10, completed: the table below with the numbers of the day, the part "The
   shared allowance", the part "Delete a hidden picture", the part "What to look at".
 - `docs/engineering/for-the-founder.md`: every open question once. The list of `plan.md`, section 5, and the lines that the orders
-  00 to 24 left in `QUESTIONS.md` for the founder go into it, and the old places point to it.
+  00 to 24 left in `QUESTIONS.md` for the founder go into it, and the old places point to it. The lines of
+  `_for-the-founder-3.md` stand in it too.
 - The table has this form. Every start is: GitHub, **Actions**, the workflow, **Run workflow**, branch `main`. "Cleared" is a box
   without a tick. N is the number that the plan of the step before prints, rounded up to the next thousand:
 
@@ -56,7 +58,7 @@ Counts of 26 December 2026.
 | 10 | (no workflow) look at `https://uat-morocco.islam.museum` | the list "What to look at" | |
 | 11, 12 | Media | as 4 and 5, with `environment` production | as 4 and 5 |
 | 13, 14 | Deploy production | as 8 and 9, and `announce_all` cleared | as 9, at `https://morocco.islam.museum`; IndexNow was told |
-| 15 | Deploy production, a second time, after a small merged change | `plan_only` cleared; `max_writes` 20000; `allow_deletes` cleared; `announce_all` cleared | few operations; every stylesheet and script is the new one |
+| 15 | Deploy production, a second time, on the same day, after one merged line of the changelog | `plan_only` cleared; `max_writes` 20000; `allow_deletes` cleared; `announce_all` cleared | few operations; every stylesheet and script is the new one |
 | 16 | Neo4j connection check, two days later | none | "Last heartbeat" is less than a day old |
 
 ## 5. Rules
@@ -69,10 +71,12 @@ Counts of 26 December 2026.
    table, the file is right.
 4. **A point of the launch check is closed by the thing it asks for.** Never lower a floor, never take a check out, never write an
    empty file to please it. A point that belongs to an earlier order goes back to that order's rules.
-5. **Points that only the founder can close** (OPEN-3, point 25-1): the newest resolution of the Security Council, the contact
-   address, the word on published APIs, the look outside of order 22. They are listed by name, with what is needed, and block a
-   request for a deploy.
-6. **UAT first** (OPEN-3, point 25-3). UAT and production share one graph database, so one sync serves both.
+5. **Points that only the founder can close:** the newest resolution of the Security Council, the contact address, the word on
+   published APIs, the look of order 22 at the zone and the bridge script. They are listed by name, with what is needed. This order
+   is done when only such points are left. The deploy waits for them: nobody asks for one while a point is open, and the check
+   never passes them by.
+6. **UAT first,** with a full deploy, as the table has it. It costs the writes of a second host out of the shared million, and the
+   runbook says how many. UAT and production share one graph database, so one sync serves both.
 7. **What one deploy writes.** Count from the build: files of `dist/`, plus media files, plus tile archives. A file up to 64 MiB
    is one operation; a larger one is its size divided by 32 MiB, rounded up, plus 2. Print the sum for one host and for both, and
    the share of the free million. A change in the head, the header or the footer of every page writes every page again: the
@@ -94,6 +98,12 @@ Counts of 26 December 2026.
     protects `morocco/` since 26 December 2026; read that line on that repository's `main` again on the day (read only) and put
     the answer into the founder's list; if it is gone, the founder must know before step 5.
 12. A security risk or a private matter goes into the report to the founder, never into this public repository.
+13. **The small second deploy** (step 15 of the table) publishes one line of the changelog. The worker prepares that line as a pull
+    request of its own before the first deploy; the founder merges it and starts the deploy on the same day. It proves that only the
+    changed files are written.
+14. **The founder's look at the zone** is a list of its own in the runbook: what Cloudflare counts at the edge (order 22, the privacy
+    page), and what `/.webmcp/bridge.js` does on a live page of UAT, after step 9 of the table. Each line says where to look and
+    which sentence of the museum waits for the answer.
 
 ## 6. Steps
 

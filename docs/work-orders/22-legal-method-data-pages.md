@@ -1,8 +1,8 @@
 # Work order 22 · The legal, method and data pages
 
-State: written on 26 December 2026; the builder's earlier answers are in the rules, and what is still open is in `OPEN-3.md`. A
-question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
-10).
+State: written on 26 December 2026; the builder's decisions of that day are in the rules, and `OPEN-3.md` holds only what waits for
+the founder. A question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the
+file; section 10).
 
 ## 1. Goal
 
@@ -36,7 +36,7 @@ Counts of 26 December 2026, on `main` at `ee91b05`.
 
 - The 13 pages, with every note answered: the sentence is confirmed, corrected or taken out, and the note goes.
 - `site/templates/about.ts`: a token for the coverage table, if phase A has not made it. It reads `derived/coverage.json`.
-- `LICENSE.md`, only as point 22-3 says.
+- The proposed text for `LICENSE.md`, in the pull request only (rule 15).
 - Built pages: `/about/`, `/about/method/`, `/about/licences/`, `/about/data/`, `/about/privacy/`, `/about/sources/` and the
   others of the folder; `/data/index.json`.
 - A real line, as a page holds it, and as it must stay: a number is a token, never a digit in the text:
@@ -52,13 +52,14 @@ Counts of 26 December 2026, on `main` at `ee91b05`.
 2. **Take each note by itself.** Write a table in the pull request: the note, the command or the file that answers it, the answer,
    the sentence as it stands now. "I believe so" is no answer.
 3. **The method page says that AI agents designed, wrote and built the museum,** that no human historian has reviewed the whole,
-   and what the checks do and do not prove. The names of the models: OPEN-3, point 22-1. Until the answer, they are read from the
-   lines `by:` and `revised:` of the accounts by a script, and all of them are named.
+   and what the checks do and do not prove. It names the builder, Claude Fable 5.2, as the model that designed the museum, and then
+   says that other models wrote and maintain it and that each is named beside its text. A script reads all names from the lines
+   `by:` and `revised:` of the texts, and the page gives the list that the script printed.
 4. **What the museum does not hold** stands on the method page too: the coverage by class and by chapter from
    `derived/coverage.json`; the records below the floor by class; the group "sources not used" with the reason of each; the rows
    `left` of `schema/gaps.json` by number.
-5. **The records of islam.museum** are copies and are never edited here (D73). The sentence about corrected copies says so (point
-   22-4).
+5. **The records of islam.museum** are copies and are never edited here (D73). The sentence of the method page is: "The museum does
+   not change these records. Where its sources differ, its page says so."
 6. **The height model.** Two texts go in, each copied from the PDF by a tool and compared sign by sign:
    - Article 6(b), the credit for drawn terrain, on the atlas and on the licences page. It begins "produced using Copernicus
      WorldDEM-30 ©".
@@ -71,15 +72,22 @@ Counts of 26 December 2026, on `main` at `ee91b05`.
    or `official-cite` is cited and not copied, and the page says so.
 9. **The contact address** comes from the founder only. Until it is there, the three notes on it stay (report, press, cite) and
    stay a point of the launch check (order 25). Never write an address that you found or made up.
-10. **What needs a look outside** (OPEN-3, point 22-2): the addresses of islam.museum's privacy, disclaimer and support pages,
-    what Cloudflare counts, and what `/.webmcp/bridge.js` does. You make no such request before the answer. Those notes stay and
-    are listed.
+10. **What needs a look outside.** Two kinds:
+    - *The privacy, disclaimer and support pages of islam.museum.* You read each of the three once. For each address `python3 -I
+      scripts/common.py --may-fetch <address>` must say yes first; it reads the robots.txt for our user agent. Write the day of the
+      reading into the table of rule 2. When it says no, you make no request, and the note goes to the founder's look.
+    - *What Cloudflare counts at the edge, and what `/.webmcp/bridge.js` does.* The founder looks, with the list of order 25. You make
+      no request and open no dashboard. Those notes stay and are listed.
 11. **"Last updated"** on the privacy, disclaimer and accessibility pages is the day of the last change of the words of that page:
     `git log -1 --format=%cs -- <file>`, set in the last commit of the order.
 12. **The accessibility page** says what was tested and with what: the axe version of `package.json`, the engines that ran, the
     sizes. A screen reader or a real phone is named only when somebody used one (order 25). Failures that are known are named.
 13. A note for builders never reaches a built page: search `dist/` for the word `verify`.
 14. Plain words, short sentences, no praise of the museum, no promise about the future.
+15. **`LICENSE.md` stays as it is** until the founder says yes in the chat (OPEN-3, point 22-3). On 26 December it gave the MIT
+    licence to `scripts/` only. You write the proposed text into the pull request: the MIT licence for `site/`, `tools/`,
+    `workers/`, `tests/` and `.github/` too, and for `data/`, `schema/` and `derived/` the words of the licences page. Until the
+    yes the licences page says only what `LICENSE.md` says: its line on the source code names the folders that the file names.
 
 ## 6. Steps
 
@@ -136,8 +144,9 @@ in the same command as the tool:
 
 The pull request shows: the table of the 26 notes with the answer of each; the notes that stay, with who must answer; the two
 articles beside the page with 0 differences; the numbers of step 6 beside the built page with 0 differences; the claims that the
-helper read and the faults repaired; the list of outside addresses; checks and tests as printed; the lines of the launch check
-that are left for these pages. Both CI jobs pass.
+helper read and the faults repaired; the three pages of rule 10 with the day of the reading; the proposed text of rule 15, with
+the words "not in `LICENSE.md` before the founder's yes"; the list of outside addresses; checks and tests as printed; the lines of
+the launch check that are left for these pages. Both CI jobs pass.
 
 ## 10. Stop and ask
 
