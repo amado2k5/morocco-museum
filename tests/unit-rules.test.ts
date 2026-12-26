@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Unit } from '../tools/ingest/lib/census.ts';
-import { communeKind, communesWithDouars, isRural, urbanSumProblems } from '../tools/ingest/lib/unit-rules.ts';
+import type { WdEntity } from '../tools/ingest/lib/wd.ts';
+import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, urbanSumProblems } from '../tools/ingest/lib/unit-rules.ts';
 
 const unit = (code: string, kind: Unit['kind'], parent: string | null, population: number, more: Partial<Unit> = {}): Unit =>
   ({ code, kind, fr: code, ar: 'اسم', moroccans: population, foreigners: 0, population, households: 1, parent, ...more });
@@ -34,4 +35,32 @@ test('the urban people that the list states prove the reading of urban and rural
   assert.deepEqual(urbanSumProblems(units, new Set(['102'])), []);
   // By the code alone the second commune is urban too, and the sum breaks.
   assert.deepEqual(urbanSumProblems(units, new Set()), ['the urban communes and the urban centres of 1 (1) give 150 people; the list says 70']);
+});
+
+const entity = (l: Record<string, string>, c: Record<string, unknown[]>): WdEntity => ({ q: 'Q1', l, sl: {}, nsl: 0, c });
+
+test('the Tifinagh forms of an entity keep the tag of the source, and only zgh and tzm are taken', () => {
+  const e = entity({ zgh: 'ⴰⴳⵍⵓ' }, { P1705: [{ mt: 'أكلو', l: 'ar' }, { mt: 'ⵜⵏⵉⵏ  ⴰⴳⵍⵓ', l: 'tzm' }, { mt: 'ⴰⴳⵍⵓⵓ', l: 'rif' }], P1448: [{ mt: 'ⴰⴳⵍⵓ ⵣ', l: 'zgh' }] });
+  assert.deepEqual(tifinaghForms(e), [
+    { t: 'ⴰⴳⵍⵓ', lang: 'zgh', from: 'label' }, { t: 'ⴰⴳⵍⵓ ⵣ', lang: 'zgh', from: 'statement' }, { t: 'ⵜⵏⵉⵏ ⴰⴳⵍⵓ', lang: 'tzm', from: 'statement' },
+  ]);
+});
+
+test('a Tifinagh form stands only when it agrees with a name of the place; the next form of the source is tried', () => {
+  const form = (t: string, lang: 'zgh' | 'tzm' = 'tzm') => ({ t, lang, from: 'statement' as const });
+  // Oued Zem on Ain Kaicher.
+  assert.deepEqual(tifinaghOf([form('ⵡⴰⴷ ⵣⴰⵎ')], ['عين قيشر', 'Ain Kaicher']), { why: 'another name' });
+  assert.deepEqual(tifinaghOf([form('ⵜⴰⵎⵏⴱⴰⴹⵜ ⵏ ⴰⵏⴼⴰ')], ['أنفا', 'Anfa']), { why: 'unit word' });
+  assert.deepEqual(tifinaghOf([form('ⵎⵓⴳⴰⴷⵓⵔ', 'zgh')], ['الصويرة', 'Essaouira'], 'ⵎⵓⴳⴰⴷⵓⵔ'), { name: form('ⵎⵓⴳⴰⴷⵓⵔ', 'zgh') });
+  // The label leaves the day of the market out; the native name has it.
+  assert.deepEqual(tifinaghOf([form('ⴳⵣⵓⵍⴰ', 'zgh'), form('ⵙⴻⴱⵜ ⴳⵣⵓⵍⴰ')], ['سبت كزولة', 'Sebt Gzoula']), { name: form('ⵙⴻⴱⵜ ⴳⵣⵓⵍⴰ') });
+  assert.deepEqual(tifinaghOf([], ['أنفا']), { why: undefined });
+});
+
+test('of two places with one Tifinagh form, the one whose Arabic name it reads letter for letter keeps it', () => {
+  const at = (id: string, ar: string, tifinagh: string) => ({ id, ar, tifinagh, label: id });
+  assert.deepEqual(giveUpTifinagh([at('ayad', 'أولاد عياد', 'ⵡⵍⴰⴷ ⵄⵢⵢⴰⴷ'), at('ayyad', 'أولاد عياد', 'ⵡⵍⴰⴷ ⵄⵢⵢⴰⴷ'), at('daoud', 'أولاد داود', 'ⵡⵍⴰⴷ ⵄⵢⵢⴰⴷ')]), ['daoud']);
+  assert.deepEqual(giveUpTifinagh([at('aguelmous', 'أكلموس', 'ⴰⴳⵍⵎⵓⵙ'), at('sijilmasa', 'سجلماسة', 'ⴰⴳⵍⵎⵓⵙ')]), ['sijilmasa']);
+  // Neither reads it: both give it up.
+  assert.deepEqual(giveUpTifinagh([at('a', 'بني درار', 'ⵣⵎⴰⵎⵔⴰ'), at('b', 'بني وكيل', 'ⵣⵎⴰⵎⵔⴰ')]), ['a', 'b']);
 });

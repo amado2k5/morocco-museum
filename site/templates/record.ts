@@ -210,7 +210,7 @@ function namePlate(r: R, notes: Notes): Raw | '' {
   const mark = (n: { s?: number }) => (typeof n.s === 'number' && r.src[n.s] ? notes.mark(r.src[n.s]!) : '');
   const tfLatin = tf ? tf.tr ?? tifinaghToLatin(tf.t) : undefined;
   return h`<p class="plate">${ar ? h`<span class="plate-form">${foreign(ar.t, 'ar')}${ar.tr ? h` <span class="lg" lang="ar-Latn">${ar.tr}</span>` : ''}${mark(ar)}</span>` : ''}${
-    tf ? h` <span class="plate-form"><bdi lang="zgh" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg" lang="ber-Latn">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
+    tf ? h` <span class="plate-form"><bdi lang="${tf.lang}" dir="ltr">${tf.t}</bdi>${tfLatin ? h` <span class="lg" lang="ber-Latn">${tfLatin}</span>` : ''}${mark(tf)}</span>` : ''}${
     tf && !tf.tr && tfLatin ? h` <span class="plate-note">${t('rec.plate.computed')}</span>` : ''}</p>`;
 }
 

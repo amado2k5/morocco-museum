@@ -15,9 +15,12 @@
 // unit above it, and (below the region) a land of the museum, so that its page has a line for every chapter.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { sameName } from '../ingest/lib/census.ts';
+import { fixesFile } from '../ingest/lib/fixes.ts';
 import { inFrame } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import type { Rec } from '../ingest/lib/types.ts';
+import { beginsWithUnitWord, sharedTifinagh } from '../ingest/lib/unit-rules.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 export type UnitRec = Pick<Rec, 'id' | 'kind' | 'label' | 'names' | 'geo' | 'facts' | 'ext' | 'rel' | 'x'>;
@@ -133,6 +136,30 @@ export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<stri
   return out;
 }
 
+/** The rows of schema/record-fixes.json that a name of a place may stand on, by Wikidata id. */
+export type ByHand = { tifinagh: Map<string, string>; labels: Map<string, string> };
+export const byHand = (): ByHand => ({ tifinagh: new Map(fixesFile().tifinagh.map((r) => [r[0]!, r[2]!])), labels: new Map(fixesFile().labels.map((r) => [r[0]!, r[2]!])) });
+
+const TIFINAGH = /[\u2d30-\u2d7f]/u;
+/**
+ * The problems of the names of the places. A Tifinagh form has the tag of its language, begins with no word for a kind
+ * of unit, agrees with the Arabic or the French name of the place, and stands on no place with another Arabic name.
+ */
+export function placeNameProblems(recs: UnitRec[], hand: ByHand): { id: string; message: string }[] {
+  const out: { id: string; message: string }[] = [];
+  for (const r of recs) for (const n of r.names ?? []) {
+    if (!TIFINAGH.test(n.t)) continue;
+    if (n.lang !== 'zgh' && n.lang !== 'tzm') out.push({ id: r.id, message: `the Tifinagh name ${n.t} has the language "${n.lang}"; the museum takes only what its source tags as zgh or tzm` });
+    if (beginsWithUnitWord(n.t)) out.push({ id: r.id, message: `the Tifinagh name ${n.t} begins with a word for a kind of unit` });
+    const names = (r.names ?? []).filter((x) => x.lang === 'ar' || x.lang === 'fr').flatMap((x) => (x.tr ? [x.t, x.tr] : [x.t]));
+    if (!r.ext?.hcp) names.push(r.label);
+    if (hand.tifinagh.get(r.ext?.wikidata ?? '') !== n.t && !names.some((x) => sameName(n.t, x))) out.push({ id: r.id, message: `the consonants of the Tifinagh name ${n.t} agree with no name of the place (${names.join(', ')})` });
+  }
+  const spelled = recs.flatMap((r) => (r.names ?? []).filter((n) => TIFINAGH.test(n.t)).map((n) => ({ id: r.id, tifinagh: n.t, ar: r.names!.find((x) => x.lang === 'ar')?.t, label: r.label })));
+  for (const g of sharedTifinagh(spelled)) out.push({ id: g[0]!.id, message: `one Tifinagh name, ${g[0]!.tifinagh}, stands on places with other Arabic names: ${g.map((x) => `${x.id} (${x.ar ?? 'none'})`).join(', ')}` });
+  return out;
+}
+
 /** The land of each province and prefecture of schema/lands.json, by its Wikidata id. */
 export function landsOfProvinces(): Map<string, string> {
   const lands = (JSON.parse(readFileSync(resolve(ROOT, 'schema', 'lands.json'), 'utf8')) as { lands: { id: string; provinces: { wikidata: string }[] }[] }).lands;
@@ -141,9 +168,9 @@ export function landsOfProvinces(): Map<string, string> {
 
 export const placesCompleteCheck: Check = {
   name: 'places-complete',
-  about: 'every region, province, prefecture and commune of the census list has a record with both names, a position, its unit above and a land; the sums of the list hold, the urban people of each province among them; a count says its year (T2)',
+  about: 'every region, province, prefecture and commune of the census list has a record with both names, a position, its unit above and a land; the sums of the list hold, the urban people of each province among them; a count says its year; a Tifinagh name agrees with the name of its place (T2)',
   run(): Problem[] {
     const recs = [...allRecords(['place'])];
-    return placesCompleteProblems(recs, landsOfProvinces()).map((p) => ({ file: 'data/place', message: `${p.id}: ${p.message}` }));
+    return [...placesCompleteProblems(recs, landsOfProvinces()), ...placeNameProblems(recs, byHand())].map((p) => ({ file: 'data/place', message: `${p.id}: ${p.message}` }));
   },
 };

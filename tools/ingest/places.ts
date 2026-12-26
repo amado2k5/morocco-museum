@@ -26,9 +26,8 @@ import { ROOT } from './lib/paths.ts';
 import { placeLabel, unitName } from './lib/place-label.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
-import { isIrcam } from './lib/tifinagh.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
-import { communeKind, communesWithDouars, isRural, urbanSumProblems } from './lib/unit-rules.ts';
+import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, urbanSumProblems } from './lib/unit-rules.ts';
 import { best, classify, HARVESTED, ids, quals, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
 
 const PROV = { by: 'ingest/places', v: 2 };
@@ -291,20 +290,24 @@ const keyOf = (u: Unit): string => (entityOf.has(u.code) ? `wikidata:${entityOf.
 const year = (t: unknown): string | undefined => (t && typeof t === 'object' && 't' in t ? String(Number((t as WdTime).t.slice(0, 5))) : undefined);
 const fold = (s: string): string => slugify(s);
 
-/** The Tifinagh name: the label of the language, else the official or the native name in it. Only the letters of the IRCAM alphabet are shown, because the Latin form beside them is computed letter by letter. */
-function tifinagh(e: WdEntity): string | undefined {
-  const official = [...(e.c.P1705 ?? []), ...(e.c.P1448 ?? [])].map((x) => val<{ mt?: string; l?: string }>(x)).find((x) => (x?.l === 'zgh' || x?.l === 'tzm') && /[\u2d30-\u2d7f]/u.test(x.mt ?? ''))?.mt;
-  const zgh = [e.l?.zgh, official].find((x) => x && /[\u2d30-\u2d7f]/u.test(x));
-  if (zgh && isIrcam(zgh)) return zgh;
-  if (zgh) bump('Tifinagh name with other signs: not shown');
-  return undefined;
+const otherNames = new Map(fixesFile().tifinagh.map((r) => [r[0]!, r]));
+/** The Tifinagh name of the entity, with the language that the source gives for it, when it agrees with one of the names of the place. */
+function tifinagh(e: WdEntity, of: (string | undefined)[], s: number): Name[] {
+  const hand = otherNames.get(e.q);
+  if (hand && hand[1] !== e.en) throw new Error(`schema/record-fixes.json (tifinagh) calls ${e.q} "${hand[1]}"; the stored Wikidata calls it "${e.en}"`);
+  const forms = tifinaghForms(e);
+  if (hand && !forms.some((f) => f.t === hand[2])) throw new Error(`schema/record-fixes.json (tifinagh): ${e.q} "${hand[1]}" has no form ${hand[2]} in the stored file`);
+  const got = tifinaghOf(forms, of, hand?.[2]);
+  if ('name' in got) return [{ t: got.name.t, lang: got.name.lang, s }];
+  if (got.why === 'another name') console.log(`  Tifinagh, not shown: ${e.q} ${e.en}: ${forms.map((f) => `${f.t} (${f.lang}, ${f.from})`).join(', ')}`);
+  if (got.why) bump(`Tifinagh name not shown: ${{ signs: 'it has other signs than those of the IRCAM alphabet', 'unit word': 'it begins with a word for a kind of unit', 'another name': 'its consonants agree with no name of the place' }[got.why]}`);
+  return [];
 }
 /** The names of a place that only the stored Wikidata describes. */
 function names(e: WdEntity, label: string, withArabic: boolean): Name[] {
   const out: Name[] = [];
   if (e.ar && withArabic) out.push({ t: e.ar, lang: 'ar', s: 0 });
-  const zgh = tifinagh(e);
-  if (zgh) out.push({ t: zgh, lang: 'zgh', s: 0 });
+  out.push(...tifinagh(e, [e.ar, e.l?.fr, label], 0));
   if (e.l?.fr && fold(e.l.fr) !== fold(label) && fold(e.l.fr) !== fold(e.en ?? '')) out.push({ t: e.l.fr, lang: 'fr', s: 0 });
   return out;
 }
@@ -343,10 +346,7 @@ function unitParts(u: Unit, label: string): Pick<Rec, 'names' | 'facts' | 'ext' 
   // The Arabic name of the list. The French name of the list stands beside it as its Latin form when it reads the
   // Arabic; "Casablanca" is another name of الدار البيضاء, and no reading of it.
   const out: Name[] = [{ t: u.ar, lang: 'ar', ...(readsAs(u.ar, u.fr) ? { tr: u.fr } : {}), s: 0 }];
-  if (e) {
-    const zgh = tifinagh(e);
-    if (zgh) out.push({ t: zgh, lang: 'zgh', s: 1 });
-  }
+  if (e) out.push(...tifinagh(e, [u.ar, u.fr], 1));
   if (fold(u.fr) !== fold(label)) out.push({ t: u.fr, lang: 'fr', type: 'official', s: 0 });
   if (e?.l?.fr && fold(e.l.fr) !== fold(label) && fold(e.l.fr) !== fold(u.fr)) out.push({ t: e.l.fr, lang: 'fr', s: 1 });
   const facts: Fact[] = [
@@ -483,6 +483,25 @@ for (const b of below) mint(b.key, b.label, b.province, b.named);
 for (const [key, id] of idOf) if (labelOf.has(key)) labelOf.set(id, labelOf.get(key)!);
 const otherRecs: Rec[] = [];
 for (const b of below) (b.key.startsWith('hcp:') || unitOfEntity.has(b.key.slice('wikidata:'.length)) ? unitRecs : otherRecs).push(b.make(idOf.get(b.key)!));
+
+// One Tifinagh form on two places with other Arabic names is wrong on one of them at least.
+const isTifinagh = (n: Name): boolean => /[\u2d30-\u2d7f]/u.test(n.t);
+{
+  const all = new Map([...unitRecs, ...otherRecs].map((r) => [r.id, r]));
+  const spelled = [...all.values()].flatMap((r) => (r.names ?? []).filter(isTifinagh).map((n) => ({ id: r.id, tifinagh: n.t, ar: r.names!.find((x) => x.lang === 'ar')?.t, label: r.label })));
+  for (const id of giveUpTifinagh(spelled)) {
+    const r = all.get(id)!;
+    console.log(`  Tifinagh, not shown: ${id}: ${r.names!.find(isTifinagh)!.t} is the name of another place too`);
+    bump('Tifinagh name not shown: it is the name of another place');
+    r.names = r.names!.filter((n) => !isTifinagh(n));
+  }
+  for (const r of all.values()) {
+    const n = r.names?.find(isTifinagh);
+    if (!n) continue;
+    const e = places.get(r.ext!.wikidata!)!.e;
+    bump(`Tifinagh name shown, from: ${tifinaghForms(e).find((f) => f.t === n.t)!.from === 'label' ? 'the label' : 'a statement (P1705, P1448)'} in ${n.lang}`);
+  }
+}
 
 // A unit whose point lies north of the parallel of the standing note, with a place south of it: the unit takes the flag.
 for (const id of flagHolders([...unitRecs, ...otherRecs])) { bump('a unit that holds a place with the flag of the standing note took the flag'); console.log(`  the standing note: ${id} holds a place south of the parallel`); }
