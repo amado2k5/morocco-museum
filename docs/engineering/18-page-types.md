@@ -15,7 +15,7 @@ that it also serves an example page of the editorial frames.
 | group | The Andalusis of Morocco, or the group of the stored Wikidata nearest to it | Wikidata | the Andalusi strand |
 | work | The Rawd al-Qirtas of Ibn Abi Zar, tied to the scans of its editions in the library | Wikidata and the library | "a work and its sources" |
 | topic | Tifinagh | Wikidata and the official texts | the Amazigh strand; the card on the script |
-| route | One Roman road of Tingitana with its ordered stops | the Itiner-e data on the drive | the display of stops |
+| route | "Roman roads of Tingitana", one route with every stretch as a row and as a line on the map | the Itiner-e data on the drive | the display of rows; ordered stops come with the crossings of work order 14 |
 | object, media, holder | One object of the Marinid age at the Metropolitan Museum of Art, with its picture | the Met's open access files on the drive | the picture road: derive, card, pack, review |
 | media with human remains | One open picture of the finds of Jebel Irhoud | Wikimedia Commons | frame 5 |
 | story | The perspectives on Western Sahara | the documents of the United Nations | frame 2 |
@@ -47,7 +47,7 @@ their commune.
 |---|---|---|
 | Deep time on a page of its own, with its own scale | Phase A: `/time/deep/`, a vertical scale in thousands of years with the two first chapters and their sites; the Turns begin after it | time templates |
 | A door page: every example on a map, the door's words in Tamazight, its people, objects and books, and a show | Phase A for one door (the mellah, with the account of the Jewish strand); a word in Tamazight only from a source | door template |
-| The ordered stops of a route | Phase A, with the route record | record template |
+| The rows of the Roman route, and the ordered stops of a crossing | Phase A, with the route record | record template |
 | The perspectives card | Phase A (`17-perspectives.md`) | record and story templates |
 | "Walk the land": about 25 stops, one picture, three sentences and one question at each; "What you saw" as a map | Phase A: the story kind `walk` with three real stops from the slice; the 25 stops are a work order | story template |
 | The neighbours of a place | Phase A: the six nearest places of the same kind or higher, by distance, with the distance in kilometres | record template |
