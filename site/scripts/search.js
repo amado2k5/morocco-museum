@@ -1,7 +1,7 @@
 // The search page. It looks a name up in the names index: small files that the build wrote, one for each
 // beginning of a key. Nothing is sent to a server but the requests for those files.
 // Design: docs/engineering/11-search.md. The page works without this script: it then shows the A–Z lists.
-import { answer, askedIn, classOf, idKeys, idUrl, scopeOf, scriptOf, searchAddress, statusOf, within } from './search-keys.js';
+import { answer, askedBefore, askedIn, classOf, idKeys, idUrl, scopeOf, scriptOf, searchAddress, statusOf, within } from './search-keys.js';
 import { passageUrl, snippet, textLookup } from './search-text.js';
 
 const box = document.getElementById('results');
@@ -14,6 +14,9 @@ if (box && input) start();
 function start() {
   const S = JSON.parse(box.dataset.strings);
   const CLASSES = JSON.parse(box.dataset.classes);
+  // An old link holds its words in the query. They move behind the "#" before anything else reads the address.
+  const old = askedBefore(location);
+  if (old) history.replaceState(null, '', old);
   // The form "Find your town" of the home page asks for places only (`in=place` in the address).
   let scope = scopeOf(askedIn(location.hash));
   const PAGE = 50;

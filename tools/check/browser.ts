@@ -100,6 +100,8 @@ function samplePages(): string[] {
     // The search page with results that the script wrote, a query that finds nothing, and the search for places
     // only, as the form "Find your town" of the home page sends it.
     '/search/#q=almohads', '/search/#q=zzzz+qqqq', '/search/#q=rif&in=place',
+    // An old link: the page moves the words behind the "#" and searches.
+    '/search/?q=almohads',
     // The Connections explorer: the first view, and a question. The server of this check has no graph service, so
     // the second page is measured as a visitor sees it when the service is away.
     '/connections/', '/connections/?id=period/almohads',
