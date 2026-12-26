@@ -1,0 +1,75 @@
+// The land under the atlas: the tool that draws it, its colours, and the names of the archives. The tool itself runs
+// on the build machine (tools/maps/README.md); here its numbers are compared with the ones of the site.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { hex, quarterTokens, ratio, readTokens } from '../tools/check/contrast.ts';
+import { MAP_FRAME } from '../tools/ingest/lib/frame.ts';
+import { ROOT } from '../tools/ingest/lib/paths.ts';
+import { GROUND, TILES } from '../site/templates/atlas.ts';
+
+const read = (...parts: string[]) => readFileSync(join(ROOT, ...parts), 'utf8');
+const tool = read('tools', 'maps', 'build_basemap.py');
+type Ramp = { shadow: string; flat: string; light: string; relief: number };
+type Style = { theme: 'light' | 'dark'; background: string; water: string } & Record<'bare' | 'scrub' | 'crops' | 'forest' | 'built', Ramp>;
+const styles = JSON.parse(read('tools', 'maps', 'styles.json')) as Record<'limewash' | 'night', Style>;
+const tokens = readTokens(read('site', 'styles', 'tokens.css'));
+const atlasCss = read('site', 'styles', 'atlas.css');
+
+const light = (colour: string): number => {
+  const [r, g, b] = hex(colour).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)) as [number, number, number];
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a: string, b: string) => ratio(light(a), light(b));
+/** Every colour that the ground of one style can take, with the shading at its full strength. */
+const groundOf = (s: Style): [string, string][] => GROUND.flatMap((k): [string, string][] => (k === 'water' ? [['water', s.water]] : [['shadow', s[k].shadow], ['flat', s[k].flat], ['light', s[k].light]].map(([n, c]) => [`${k}, ${n}`, c!])));
+
+test('the tool draws the frame of the museum, and its ground is the ground of the legend', () => {
+  const frame = /^WEST, EAST, SOUTH, NORTH = (-?[\d.]+), (-?[\d.]+), (-?[\d.]+), (-?[\d.]+)$/m.exec(tool);
+  assert.ok(frame);
+  assert.deepEqual(frame.slice(1).map(Number), [MAP_FRAME.west, MAP_FRAME.east, MAP_FRAME.south, MAP_FRAME.north]);
+  const kinds = /^GROUND = \{(.*)\}$/m.exec(tool);
+  assert.ok(kinds);
+  assert.deepEqual([...kinds[1]!.matchAll(/"([a-z]+)": \(/g)].map((m) => m[1]), [...GROUND]);
+});
+
+test('the tool reads the heights and the land cover and nothing else: no boundary, no road, no name can be in the picture', () => {
+  const folders = [...tool.matchAll(/^[A-Z]+ = "(datasets\/[^"]+)"$/gm)].map((m) => m[1]);
+  assert.deepEqual(folders, ['datasets/elevation/copernicus-dem-glo30', 'datasets/landcover/esa-worldcover-2021']);
+  assert.doesNotMatch(tool, /shapefile|shapely|fiona|osmium|geojson|natural-?earth|admin|ImageDraw|ImageFont|urllib|requests|https?:/i);
+});
+
+test('the names on the map are readable on every ground, in both themes, and a point stands out from it', () => {
+  for (const s of [styles.limewash, styles.night]) {
+    assert.equal(s.background, tokens.bg![s.theme], 'the drawing fades into the colour of the page');
+    for (const [what, colour] of groundOf(s)) {
+      const r = contrast(tokens.text![s.theme], colour);
+      assert.ok(r >= 4.5, `${s.theme}: a name on ${what} is ${r.toFixed(2)}:1; it needs 4.5:1`);
+      for (const q of quarterTokens()) {
+        const p = contrast(tokens[q]![s.theme], colour);
+        assert.ok(p >= 3, `${s.theme}: --${q} on ${what} is ${p.toFixed(2)}:1; it needs 3:1`);
+      }
+    }
+    for (const q of quarterTokens()) assert.ok(contrast(tokens[q]![s.theme], tokens['bg-raised']![s.theme]) >= 3, `${s.theme}: --${q} against its ring`);
+  }
+});
+
+test('the legend shows the colours of the drawing', () => {
+  for (const [selector, s] of [['.atlas {', styles.limewash], ['.atlas[data-style="dark"] {', styles.night]] as const) {
+    const i = atlasCss.indexOf(`\n${selector}`);
+    assert.ok(i >= 0, selector);
+    const rule = atlasCss.slice(i, atlasCss.indexOf('}', i));
+    for (const k of GROUND) assert.match(rule, new RegExp(`--g-${k}: ${k === 'water' ? s.water : s[k].flat};`), `${selector} ${k}`);
+  }
+});
+
+test('an archive has the name of its style and an edition, and the page asks for one edition', () => {
+  const edition = (name: string, style: string) => new RegExp(`^/tiles/${style}-([a-z0-9-]+)\\.pmtiles$`).exec(name)?.[1];
+  assert.ok(edition(TILES.light, 'limewash'));
+  assert.equal(edition(TILES.light, 'limewash'), edition(TILES.dark, 'night'));
+});
+
+test('the edges of the tiles add up, so that no straight line stands on the ground between two whole zooms', () => {
+  assert.match(atlasCss, /\.atlas-map canvas\.leaflet-tile \{ mix-blend-mode: plus-lighter; \}/);
+});

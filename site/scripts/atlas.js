@@ -7,7 +7,7 @@ import { basemapLayer } from './basemap-layer.js';
 const box = document.getElementById('atlas');
 if (box) start().catch(() => { box.hidden = true; box.dataset.off = ''; });
 
-const FAR = 5; // the widest zoom: the whole frame on a phone
+const FAR = 4.5; // the widest zoom: the whole frame on a small phone
 const NEAREST = 13; // the nearest zoom of the map
 const MOST = 1200; // the most points drawn at once
 
@@ -46,7 +46,7 @@ async function start() {
   // Where to begin: the address may name a view (?at=11/34.0433/-5.0033) or a land (?land=draa).
   const asked = () => {
     const q = new URLSearchParams(location.search);
-    const view = /^(\d{1,2})\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/.exec(q.get('at') ?? '');
+    const view = /^(\d{1,2}(?:\.5)?)\/(-?\d+(?:\.\d+)?)\/(-?\d+(?:\.\d+)?)$/.exec(q.get('at') ?? '');
     if (view) return { zoom: Number(view[1]), center: [Number(view[2]), Number(view[3])] };
     const land = store.land(q.get('land') ?? '');
     return land ? { land } : null;
@@ -55,19 +55,13 @@ async function start() {
   const [w, s, e, n] = store.index?.frame ?? [-17.6, 20.4, -0.6, 36.6];
   const frame = L.latLngBounds([[s, w], [n, e]]);
   const map = L.map(mapEl, {
-    center: frame.getCenter(), zoom: FAR, minZoom: FAR, maxZoom: NEAREST, fadeAnimation: false, zoomControl: false, attributionControl: false,
+    center: frame.getCenter(), zoom: FAR, zoomSnap: 0.5, minZoom: FAR, maxZoom: NEAREST, fadeAnimation: false, zoomControl: false, attributionControl: false,
     maxBounds: frame.pad(0.1), maxBoundsViscosity: 0.8, renderer: L.canvas({ padding: 0.3, tolerance: 8 }),
   });
   L.control.zoom({ zoomInTitle: S.zoomIn, zoomOutTitle: S.zoomOut }).addTo(map);
   map.on('popupopen', (event) => event.popup.getElement().querySelector('.leaflet-popup-close-button')?.setAttribute('aria-label', S.close));
-  /** The whole frame. On a wide screen it is a small picture in an empty box, and then one zoom nearer reads better. */
-  const showAll = () => {
-    const zoom = Math.max(FAR, map.getBoundsZoom(frame));
-    const size = map.getSize();
-    const wide = map.project(frame.getNorthEast(), zoom).x - map.project(frame.getSouthWest(), zoom).x;
-    const tall = map.project(frame.getSouthWest(), zoom).y - map.project(frame.getNorthEast(), zoom).y;
-    map.setView(frame.getCenter(), wide < size.x * 0.6 && tall < size.y * 0.75 ? zoom + 1 : zoom);
-  };
+  // The first view shows the whole frame, so that no land is cut off at the north or at the south.
+  const showAll = () => map.fitBounds(frame);
   let chosen = '';
   const goTo = (land) => {
     chosen = land ? land.id : '';
@@ -116,8 +110,8 @@ async function start() {
 
   /**
    * Which names the map writes, in the order of their rank, and on which side of the point: right, left, above or
-   * below. A name that would cover another name, or the edge of the map, on every side is left out: it comes when
-   * the visitor is closer.
+   * below. A name that would cover another name, a well-known point, the buttons or the edge of the map on every
+   * side is left out: it comes when the visitor is closer. The names of importance 1 give way to their equals only.
    */
   function nameSides(list) {
     const probe = el('span', { class: 'atlas-label' });
@@ -130,7 +124,8 @@ async function start() {
     const size = map.getSize();
     const most = Math.max(10, Math.min(60, Math.round((size.x * size.y) / 12000)));
     const at = (p) => map.latLngToContainerPoint([p[0], p[1]]);
-    const taken = [];
+    const taken = [[0, 0, 64, 108]]; // the two buttons
+    const known = list.filter((p) => p[5] <= 2).map((p) => { const { x, y } = at(p); return { p, box: [x - 5, y - 5, x + 5, y + 5] }; });
     const hit = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
     const sides = new Map();
     for (const p of list.slice(0, 300)) {
@@ -143,7 +138,7 @@ async function start() {
       };
       const side = Object.keys(places).find((k) => {
         const b = places[k];
-        return b[0] >= 0 && b[1] >= 0 && b[2] <= size.x && b[3] <= size.y && !taken.some((o) => hit(b, o));
+        return b[0] >= 0 && b[1] >= 0 && b[2] <= size.x && b[3] <= size.y && !taken.some((o) => hit(b, o)) && !known.some((k) => k.p !== p && k.p[5] <= p[5] && hit(b, k.box));
       });
       if (!side) continue;
       taken.push(places[side], [x - 5, y - 5, x + 5, y + 5]);
