@@ -812,7 +812,9 @@ the line that the ground work writes for each file that it has finished. So:
 
    When a line has a sentence, the sentence decides. If it is open neither by the grammar nor by a signed row, the line is
    not open, whatever `license_class` it carries. (Before 26 December 2026 the class of the line stood in that case, so
-   "CC BY sauf images" on a line of the class `cc-by` was open.) Where only one of the two forbids copying, that one stands. Where both forbid it, the
+   "CC BY sauf images" on a line of the class `cc-by` was open.) A restricting word in the sentence, or a doubt ("copyright
+   status unknown", "public domain?", "may be CC BY"), wins over an open class on the line, and the record is `read-only` until a person
+   settles it; a sentence that nobody can read is `unknown`. (On that day no line changed by this.) Where only one of the two forbids copying, that one stands. Where both forbid it, the
    class of the line; where both allow it, the stricter: the same licence before the credit, the credit before nothing, and
    the sentence where they ask for the same. The report of the tool prints every difference. A line with a class and no
    sentence keeps its class; on that day all 1,402 such lines had the class `withdrawn`. "Licence Ouverte" is `cc-by` and keeps its own name.
