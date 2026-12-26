@@ -1,12 +1,12 @@
 // The private list of the hard block (tools/ingest/lib/private-ids.ts). Every id here is made up.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { idProblems, leftOutProblems } from '../tools/check/records.ts';
-import { baseRecord, isLeftOut, targetsWithout, type Context, type Im, type Target } from '../tools/ingest/lib/im.ts';
+import { baseRecord, readCopy, type Context, type Im } from '../tools/ingest/lib/im.ts';
 import { IM_VERSIONS } from '../tools/ingest/lib/im-version.ts';
 import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import { privateIds, privateIdsIfThere } from '../tools/ingest/lib/private-ids.ts';
@@ -54,16 +54,37 @@ test('a record that holds an id of the list fails, and the message does not say 
   assert.ok(!/Q\d/.test(found[0]!.message));
 });
 
-test('a record of islam.museum of such a person is left out, and no link names one', () => {
-  const rows: Target[] = [{ id: 'person/hidden', label: { en: 'A Made-up Name' }, ext: { wikidata: 'Q900000001' } }, { id: 'person/known', label: { en: 'Known' }, ext: { wikidata: 'Q900000105' } }];
-  const hidden = new Set(['Q900000001']), targets = targetsWithout(rows, hidden), gone = new Set(['person/hidden']);
-  const im = (more: Partial<Im>): Im => ({ id: 'person/one', class: 'person', label: { en: 'One' }, summary: { en: 'A person.' }, ...more });
-  assert.ok(isLeftOut(im({ external_ids: { wikidata: 'Q900000001' } }), hidden, gone));
-  assert.ok(isLeftOut(im({ summary: { en: 'A friend of [[person/hidden|a man]].' } }), hidden, gone));
-  assert.ok(!isLeftOut(im({ external_ids: { wikidata: 'Q900000105' }, summary: { en: 'A friend of [[person/known]].' } }), hidden, gone));
+test('the copy of islam.museum is read without such a person: no record, no link, no source and no former id names one', () => {
+  const work = join(dir, 'copy');
+  mkdirSync(join(work, 'im'), { recursive: true });
+  const im = (id: string, more: Partial<Im> = {}): Im => ({ id, class: id.split('/')[0]!, label: { en: id }, summary: { en: 'A text.' }, ...more });
+  const rows = [
+    im('person/hidden', { external_ids: { wikidata: 'Q900000001' }, aliases: ['person/hidden-of-old'] }),
+    im('person/friend', { summary: { en: 'A friend of [[person/hidden|a man]].' } }),
+    im('person/friend-of-old', { summary: { en: 'A friend of [[person/hidden-of-old|a man]].' } }),
+    im('source/his-book', { summary: { en: 'A book by [[person/hidden|Made-up Name]].' } }),
+    im('person/one', { external_ids: { wikidata: 'Q900000106' }, summary: { en: 'A friend of [[person/known]].' }, relations: [{ type: 'student_of', target: 'person/hidden' }, { type: 'student_of', target: 'person/known' }] }),
+    im('source/a-book', { summary: { en: 'A book on [[person/known|Known]].' } }),
+  ];
+  const links = [{ id: 'person/hidden', label: { en: 'Made-up Name' }, ext: { wikidata: 'Q900000001' } }, { id: 'person/known', label: { en: 'Known' }, ext: { wikidata: 'Q900000105' } }];
+  writeFileSync(join(work, 'im', 'records.jsonl'), rows.map((r) => JSON.stringify(r)).join('\n') + '\n');
+  writeFileSync(join(work, 'im', 'targets.jsonl'), links.map((r) => JSON.stringify(r)).join('\n') + '\n');
+  const { records, targets, left } = readCopy(work, new Set(['Q900000001']));
+  assert.deepEqual(records.map((r) => r.id), ['person/one', 'source/a-book']);
+  assert.equal(left.length, 4);
+  assert.deepEqual([...targets.keys()], ['person/known']);
   const kinds = JSON.parse(readFileSync(join(ROOT, 'schema', 'kinds.json'), 'utf8')).kinds as Context['kinds'];
-  const rec = baseRecord(im({ relations: [{ type: 'student_of', target: 'person/hidden' }, { type: 'student_of', target: 'person/known' }] }), 'person/one', { commit: 'x', targets, kinds, hasSource: () => false, resolve: () => undefined });
+  const rec = baseRecord(records[0]!, 'person/one', { commit: 'x', targets, kinds, hasSource: () => false, resolve: () => undefined });
   assert.ok(JSON.stringify(rec).includes('Known') && !JSON.stringify(rec).includes('Made-up'));
+  assert.equal(readCopy(work, new Set()).records.length, rows.length);
+});
+
+test('no tool reads the copy of islam.museum by another door than readCopy, except for the names of the parties', () => {
+  const at = (d: string): string[] => readdirSync(join(ROOT, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? at(join(d, e.name)) : e.name.endsWith('.ts') ? [join(d, e.name)] : []));
+  const doors = at('tools').filter((f) => /['"](?:records|targets)\.jsonl['"]/.test(readFileSync(join(ROOT, f), 'utf8'))).sort();
+  assert.deepEqual(doors, ['tools/ingest/islam-museum.ts', 'tools/ingest/lib/im.ts', 'tools/ingest/wikidata.ts']);
+  // The first only says which file is missing.
+  assert.equal((readFileSync(join(ROOT, 'tools/ingest/islam-museum.ts'), 'utf8').match(/readJsonl<[^>]*>\(imFile/g) ?? []).length, 0);
 });
 
 test('the tools that name entities stop without the list', () => {

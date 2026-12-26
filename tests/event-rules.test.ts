@@ -1,12 +1,12 @@
 // The rules of an event (tools/ingest/lib/event-rules.ts), the reach of the hard block, and the check on both sides.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { leftOutProblems } from '../tools/check/records.ts';
 import { partyProblems } from '../tools/check/territory.ts';
 import { fixesFile } from '../tools/ingest/lib/fixes.ts';
-import { WORK } from '../tools/ingest/lib/paths.ts';
+import { ROOT, WORK } from '../tools/ingest/lib/paths.ts';
 import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import { blockedTies, historyIn, wordsOfEntity, type Why } from '../tools/ingest/lib/blocked-ties.ts';
 import { allOrNone, careOfEvent, datesOfEvent, dayInWords, elsewhere, inherited, insideWhole, MASSACRE, partiesAmong, type Sort } from '../tools/ingest/lib/event-rules.ts';
@@ -163,18 +163,20 @@ test('the list is held against the languages of the museum only', () => {
 test('the dropped set of the last run holds nothing dated before 1900, and Sagrajas has its record', () => {
   const file = join(WORK, 'wd', 'blocked.json');
   if (existsSync(file)) assert.deepEqual(historyIn((JSON.parse(readFileSync(file, 'utf8')) as { why: Why[] }).why), []);
-  const left = new Set(fixesFile().leave_out.map((r) => r[0]));
-  assert.ok(left.has('Q20666279') && !left.has('Q392538') && !left.has('Q75613'));
-  assert.ok(fixesFile().leave_out.every((r) => r.length === 2 && r[1] === 'hard block'));
   const battle = [...allRecords(['event'])].find((r) => r.ext?.wikidata === 'Q392538');
   assert.equal(battle?.start?.y, 1086);
+});
+
+test('no file of the repository marks an id as left out by the hard block: that would say it of a person in public', () => {
+  const marked = readdirSync(join(ROOT, 'schema')).filter((f) => f.endsWith('.json')).filter((f) => /"Q\d+",\s*"(?:the )?hard block"/i.test(readFileSync(join(ROOT, 'schema', f), 'utf8')));
+  assert.deepEqual(marked, []);
+  assert.equal('leave_out' in fixesFile(), false);
 });
 
 test('a tracked list that holds an id or a name of the hard block fails, and the message names nobody', () => {
   const found = leftOutProblems([['index/a.json', '[\n {"id": "Q90000011"},\n {"id": "Q900000110"}\n]'], ['schema/b.json', 'x\n"A Made-up Person"']], ['Q90000011'], ['A Made-up Person']);
   assert.deepEqual(found.map((p) => [p.file, p.line]), [['index/a.json', 2], ['schema/b.json', 2]]);
   assert.ok(found.every((p) => !/Q9|Made-up/.test(p.message)));
-  // The list of the readers may hold the id; another row of the same file may not.
-  const fixes = '{\n  "leave_out": [\n    ["Q90000011", "hard block"]\n  ],\n  "words": [["Q90000011"]]\n}';
-  assert.deepEqual(leftOutProblems([['schema/record-fixes.json', fixes]], ['Q90000011']).map((p) => p.line), [5]);
+  // No file is excused.
+  assert.deepEqual(leftOutProblems([['schema/record-fixes.json', '{"words": [["Q90000011"]]}']], ['Q90000011']).map((p) => p.line), [1]);
 });

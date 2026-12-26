@@ -3,10 +3,10 @@
 // With the work folder, each record is made again from the copy of islam.museum ($MUSEUM_WORK/im/) and compared.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { baseRecord, CLASS, difference, hasCopy, IM_PROV, IM_SOURCE, imAddress, imFile, isLocated, NEEDS_TIE, resolver, targetsWithout, type Context, type Im, type Target } from '../ingest/lib/im.ts';
+import { baseRecord, CLASS, difference, hasCopy, IM_PROV, IM_SOURCE, imAddress, imFile, isLocated, NEEDS_TIE, readCopy, resolver, type Context, type Im } from '../ingest/lib/im.ts';
 import { IM_VERSIONS } from '../ingest/lib/im-version.ts';
 import { formerIdsOfFixes } from '../ingest/lib/fixes.ts';
-import { allRecords, readJsonl, recordLine } from '../ingest/lib/jsonl.ts';
+import { allRecords, recordLine } from '../ingest/lib/jsonl.ts';
 import { WORK } from '../ingest/lib/paths.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { blockedIds } from '../ingest/lib/wd.ts';
@@ -54,8 +54,8 @@ export function copyProblems(r: Rec, im: Im | undefined, c: Context): string[] {
 
 /** The rules of a copy: the version, the records that a link can lead to, the kinds, the sources. */
 export function contextOf(recs: Rec[], work: string): { c: Context; copy: Map<string, Im> } {
-  const copy = new Map([...readJsonl<Im>(imFile(work, 'records.jsonl'))].map((x) => [x.id, x]));
-  const targets = targetsWithout(readJsonl<Target>(imFile(work, 'targets.jsonl')), blockedIds());
+  const { records, targets } = readCopy(work, blockedIds(work));
+  const copy = new Map(records.map((x) => [x.id, x]));
   const aliases = new Map([...copy.values()].flatMap((x) => ((x.aliases ?? []) as string[]).map((a) => [a, x.id] as [string, string])));
   const ids = new Set(recs.map((r) => r.id));
   const kinds = JSON.parse(readFileSync(join(ROOT, 'schema', 'kinds.json'), 'utf8')).kinds as Context['kinds'];

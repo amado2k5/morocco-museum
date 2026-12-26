@@ -59,11 +59,11 @@ export function lastLook<T extends { names?: { t: string }[] }>(rec: T, q: strin
 /** Whether the words of an entity of the copy stop it. History is never stopped. */
 export const stopsByWords = (e: WdEntity, more: (string | undefined)[] = []): boolean => !isPast(e) && findBlocked([...more, e.en, e.ar, e.den, e.dar, ...(e.aen ?? []), ...(e.aar ?? [])].filter(Boolean).join(' \n ')).length > 0;
 
-/** What no tool names: the ids of the readers, and with the work folder the ids and the names that the ingest dropped. */
-export function blockedInWork(work: string, leaveOut: string[]): { ids: string[]; names: string[] } {
+/** What no tool names, where the work folder is: the ids and the names that the ingest dropped. */
+export function blockedInWork(work: string): { ids: string[]; names: string[] } {
   const file = join(work, 'wd', 'blocked.json');
   const got = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) as { dropped: string[]; tied: string[]; names?: string[] } : { dropped: [], tied: [] };
-  return { ids: [...leaveOut, ...got.dropped, ...got.tied], names: got.names ?? [] };
+  return { ids: [...got.dropped, ...got.tied], names: got.names ?? [] };
 }
 
 /** Why an entity is in the set: its own words, or the property that ties it. `year` is its first year, of a person the last. */
