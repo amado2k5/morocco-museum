@@ -1253,7 +1253,8 @@
     ["Q142873651", "مفهوم الدولة (2014)", "The rules leave this kind of thing out (schema/wikidata-types.json)."]
   ],
   "texts": [
-    { "id": "story/western-sahara-perspectives", "has": { "words": 243, "citations": 2, "sources": 2 }, "reason": "The positions stand on the cards of this page, each with its holder, its date and its source; the prose around them only says what the page covers, because a longer text of the museum's own would come near to a verdict.", "searched": ["source/minurso-background", "source/un-s-2016-355", "source/un-s-2023-729", "source/un-s-res-2602-2021", "https://minurso.unmissions.org/en/security-council-resolutions-and-statements"] }
+    { "id": "story/western-sahara-perspectives", "has": { "words": 243, "citations": 2, "sources": 2 }, "reason": "The positions stand on the cards of this page, each with its holder, its date and its source; the prose around them only says what the page covers, because a longer text of the museum's own would come near to a verdict.", "searched": ["source/minurso-background", "source/un-s-2016-355", "source/un-s-2023-729", "source/un-s-res-2602-2021", "https://minurso.unmissions.org/en/security-council-resolutions-and-statements"] },
+    { "id": "period/morocco-today", "has": { "words": 748, "citations": 11, "sources": 6 }, "reason": "The chapter is told only from official texts and from the dated record of the United Nations, and the library holds six such documents for the years since 1999; more were asked of the harvest on 26 December 2026, and the account grows when they arrive.", "searched": ["source/constitution-of-morocco-2011-fr", "source/hcp-census-2024-main-results-fr", "source/minurso-background", "source/usgs-al-haouz-earthquake-2023", "source/un-webtv-sc-10260"] }
   ],
   "chapters": []
 }
