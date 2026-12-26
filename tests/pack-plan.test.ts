@@ -7,11 +7,26 @@ import { test } from 'node:test';
 import { familyNamed, familyOfIndexFile, familyOfKey, familyOfPack } from '../tools/media/lib/pack-family.ts';
 import { cutIndex, indexLine, readIndex, writeIndex } from '../tools/media/lib/pack-index.ts';
 import { packName, packNumber, planPacks, tarBytes, type FileEntry, type IndexLine } from '../tools/media/lib/pack-plan.ts';
-import { baseOfKey, keyOfBase, originalOf, publishedKeys, shareKey } from '../tools/media/lib/published.ts';
+import { baseOfKey, cardStands, keyOfBase, originalOf, packKeys, publishedKeys, shareKey } from '../tools/media/lib/published.ts';
 import { TAR_END, tarHeader, tarPadding } from '../tools/media/lib/tar-write.ts';
 import { fileKey, keysOf, widthsFor } from '../tools/media/lib/widths.ts';
 
 const f = (k: string, n: number, h = `h-${k}`): FileEntry => ({ k, h, n });
+
+test('a picture without a line of the review enters no pack, and neither does a hidden one', () => {
+  const rec = { id: 'media/met-1', file: { base: 'met/1', w: [400], ow: 400, oh: 300, fmt: 'avif' } } as Parameters<typeof packKeys>[0];
+  const say = (s?: string) => ({ lineOf: () => (s ? { say: s } : undefined) });
+  assert.deepEqual(packKeys(rec, say()), []);
+  assert.deepEqual(packKeys(rec, say('hide')), []);
+  assert.deepEqual(packKeys(rec, say('ok')), ['met/1-400.avif', 'share/met/1.jpg']);
+});
+
+test('a card is made again when its picture has changed, or when nobody knows what it was made from', () => {
+  assert.equal(cardStands(true, 'a', 'a'), true);
+  assert.equal(cardStands(true, 'a', 'b'), false);
+  assert.equal(cardStands(true, undefined, 'b'), false);
+  assert.equal(cardStands(false, 'a', 'a'), false);
+});
 
 test('widths: the standard widths below the original, then the original up to 1920; never enlarged', () => {
   assert.deepEqual(widthsFor(4000), [400, 960, 1920]);

@@ -357,3 +357,41 @@ on 26 records of Fez, Meknes and the Marinid state, with the 61 sources that the
 - The licence of the text stood on the page only when the line under the name was shown. It stands in the notice now.
 
 **Decision.** D73.
+
+## Phase A · Objects, holders and pictures, through every layer (26 December 2026)
+
+**What it was.** The museum had no object and no picture since the coins were taken out (D63). One holder, the
+Metropolitan Museum of Art, now goes the whole road: 130 objects, 116 pictures, preview cards, packs, pages, search,
+the graph and the plan of the publisher. The modules are complete, so a later holder is a tool, a row and a review.
+The harvest inventory of phase A read both hosts of the files (`collectionapi` and `images.metmuseum.org`): neither has
+a robots.txt. No request was made for this set.
+
+**The decision** is D71. A tie to Morocco decides, and the page prints it. Of the 625 records of the harvest, 81 name
+Morocco as the place of the object, 41 in the title of a picture, and 8 have the culture "Moroccan" and no place; 493
+have no tie; 2 are left out by hand.
+
+**What reading and looking found.**
+- "The Emperor of Morocco" in one print is an insect, and the man who hunts it is Joseph Banks.
+- When the places of the census were merged in, six pictures came in by a wrong tie: "Berger" is a quarter of a town and
+  also a shepherd and a surname, and "Saâda" is a commune and also a woman. A small place alone in a title is no tie now.
+- A line read "by Probably by A. Chauffy". The words of the source for the part of a maker now stay as they are.
+- The line under the name of Jebel Irhoud was, word for word, the line of Wikidata, because the statements give only a
+  kind and a country. Only a run of the checks beside the work folder sees that. The museum wrote its own line.
+- `npm run prove` failed when its sample met an object page for the first time: the page names a card, and CI has no
+  pictures. The files that the index in git names stand in now; a card of no pack still fails.
+- The line of the review is written by somebody who looked, so it became the alternative text of the picture.
+- Three objects carry Arabic writing that nobody has read yet, and two necklaces may carry some. Their pictures wait for a
+  reader.
+- Two caricatures and seven studio photographs of people as "types" wait for an account that says what they are
+  (`docs/engineering/picture-review.md`: 14 hidden pictures in all).
+
+**A fresh reader then compared every record with the stored file of the Met,** and the set was repaired: the years of the
+Met decide a date and its words are printed; a tie is the statement of the Met with its doubt; a printer is no maker; "From"
+is no findspot; every page says whose title it prints and why a picture is held back; a picture without a line of the review
+gets no record. Two necklaces left, because their culture is doubted. Four printed cards of "types" and nations are hidden too.
+After it: 128 objects (81, 41 and 6), 110 pictures shown, 18 hidden.
+
+**Human remains.** Jebel Irhoud has its page, and its picture stands behind the notice: no card, no thumbnail.
+
+**Measures.** 3,931 pages (7,016 files), with the records of islam.museum merged in. All 37 checks pass. 1,566 tests:
+1,556 pass, 10 wait, none fails.
