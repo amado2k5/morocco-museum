@@ -68,3 +68,8 @@ test('the texts write years as BCE and CE, outside quotations', () => {
   }
   assert.deepEqual(bad, []);
 });
+
+test('the standing note is no account of a record, and no other note is known', () => {
+  const got = accountsWithoutRecord(['content/en/note/western-sahara.md', 'content/en/note/western-sahara.cites.json', 'content/en/note/another.md'], new Set(), new Map());
+  assert.deepEqual(got.map((p) => p.file), ['content/en/note/another.md']);
+});
