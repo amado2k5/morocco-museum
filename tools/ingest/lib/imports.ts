@@ -58,9 +58,12 @@ export function noManifestFor(path: string, list: Imports['noManifest'] = import
   });
 }
 
+/** An e-mail address in a sentence of a holder: the lists are in git, and an address of a person does not go there. */
+export const MAIL = /[\p{L}\p{N}_.+-]+@[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)+/gu;
+
 export function takenOf(line: Pick<ManifestLine, 'local_path' | 'sha256' | 'timestamp_utc' | 'license' | 'rights' | 'license_class' | 'status'>): Taken {
   return {
-    p: line.local_path, h: (line.sha256 ?? '').slice(0, 16), l: [line.license, line.rights].filter(Boolean).join(' | '),
+    p: line.local_path, h: (line.sha256 ?? '').slice(0, 16), l: [line.license, line.rights].filter(Boolean).join(' | ').replace(MAIL, '(e-mail)'),
     c: line.license_class ?? '', s: line.status ?? '', t: line.timestamp_utc ?? '',
   };
 }

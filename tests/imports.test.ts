@@ -322,7 +322,7 @@ test('a record that may be copied while the licence of its manifest line forbids
 });
 
 test('both writers make the same list, sorted by path, and refuse a file of another tool', () => {
-  const raw = harvest({ 'harvest_manifest.jsonl': [line('wikidata/entities/part-2.jsonl.gz', { license: 'CC0', license_class: 'cc0', status: 'ok', rights: 'as « stated »' }), line('wikidata/entities/part-1.jsonl.gz', { license: 'CC0', rights: null }), line('wikidata/entities/é.gz')] });
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('wikidata/entities/part-2.jsonl.gz', { license: 'CC0', license_class: 'cc0', status: 'ok', rights: 'as « stated », ask jane.doe@example.org' }), line('wikidata/entities/part-1.jsonl.gz', { license: 'CC0', rights: null }), line('wikidata/entities/é.gz')] });
   const lines = [...liveLines([''], raw).values()];
   const [ts, py] = [join(raw, 'ts'), join(raw, 'py')];
   assert.equal(writeImports('wikidata-compact', lines, ts), 3);
@@ -331,6 +331,10 @@ test('both writers make the same list, sorted by path, and refuse a file of anot
   assert.equal(run.status, 0, run.stderr);
   const text = readFileSync(join(ts, 'wikidata-compact.jsonl'), 'utf8');
   assert.equal(readFileSync(join(py, 'wikidata-compact.jsonl'), 'utf8'), text);
+  // An address of a person does not go into git with the sentence that holds it, and the check refuses one that did.
+  assert.match(text, /as « stated », ask \(e-mail\)"/);
+  assert.doesNotMatch(text, /@/);
+  assert.match(listProblems(new Map([['first', [taken('a/x', h16('1'), { l: 'ask jane.doe@example.org' })]]]), IMPORTS).map((p) => p.message).join(), /holds an e-mail address/);
   assert.deepEqual(readImports(ts).get('wikidata-compact')!.map((t) => Object.keys(t).join()), ['p,h,l,c,s,t', 'p,h,l,c,s,t', 'p,h,l,c,s,t']);
   assert.throws(() => writeImports('census_export', lines, ts), /does not give it that file/);
   assert.throws(() => writeImports('no-such-tool', lines, ts), /does not name the tool/);

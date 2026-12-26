@@ -2,8 +2,9 @@
 of the census (the tag `ref:MA:HCP`), and keeps the answer in the work folder. tools/ingest/osm_admin_export.py reads
 the answer. Decision D64.
 
-  python3 -I tools/ingest/osm_admin_fetch.py            asks once; stops when an answer is already there
-  python3 -I tools/ingest/osm_admin_fetch.py --again    asks for a newer state, and takes the place of the answer
+  python3 -I tools/ingest/osm_admin_fetch.py                    says whether an answer is there; asks nobody
+  python3 -I tools/ingest/osm_admin_fetch.py --fetch            asks once; stops when an answer is already there
+  python3 -I tools/ingest/osm_admin_fetch.py --fetch --again    asks for a newer state, and takes the place of the answer
 
 The query selects by the tag alone. It names no area, so that no boundary of a country decides what is found. It asks
 for the relations with their tags and members, and for the nodes that they name as seat (role admin_centre or label).
@@ -16,7 +17,7 @@ What is written:
 The usage policy of the API asks for few and small queries: at most three tries, with 60 seconds or more between them.
 An answer that the server broke off (it says so in `remark`) is not kept.
 """
-import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
@@ -80,10 +81,18 @@ def ask():
 
 
 def main():
+    ap = argparse.ArgumentParser(description="The administrative units of OpenStreetMap: one query to the Overpass API, only with --fetch.")
+    ap.add_argument("--fetch", action="store_true", help="ask the API")
+    ap.add_argument("--again", action="store_true", help="with --fetch: ask for a newer state although an answer is there")
+    args = ap.parse_args()
+    if args.again and not args.fetch:
+        ap.error("--again asks the API: add --fetch")
     out = os.path.join(WORK, "osm")
     path, meta_path = os.path.join(out, "overpass-admin.json"), os.path.join(out, "overpass-admin.meta.json")
-    if os.path.exists(path) and "--again" not in sys.argv[1:]:
-        raise SystemExit(f"osm: {path} is there. Use --again to ask for a newer state.")
+    if os.path.exists(path) and not args.again:
+        raise SystemExit(f"osm: {path} is there. Use --fetch --again to ask for a newer state.")
+    if not args.fetch:
+        raise SystemExit(f"osm: {path} is not there. Use --fetch to ask {URL} for it.")
     if not os.path.isdir(WORK):
         raise SystemExit(f"osm: the work folder {WORK} is not there (is MUSEUM_WORK set?)")
     body = ask()

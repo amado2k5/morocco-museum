@@ -267,6 +267,10 @@ def row_of(path, rows):
     return max((r for r in rows if path.startswith(r["path"])), key=lambda r: len(r["path"]), default=None)
 
 
+# An e-mail address in a sentence of a holder: the lists are in git, and an address of a person does not go there.
+MAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+
+
 def write_imports(tool, lines, folder=None):
     """Writes the list of a tool: the lines that it took in this run. Call it at the end of the run."""
     schema = imports_file()
@@ -282,7 +286,7 @@ def write_imports(tool, lines, folder=None):
         for path in sorted(taken):
             line = taken[path]
             row = {"p": path, "h": (line.get("sha256") or "")[:16],
-                   "l": " | ".join(x for x in (line.get("license"), line.get("rights")) if x), "c": line.get("license_class") or "",
+                   "l": MAIL.sub("(e-mail)", " | ".join(x for x in (line.get("license"), line.get("rights")) if x)), "c": line.get("license_class") or "",
                    "s": line.get("status") or "", "t": line.get("timestamp_utc") or ""}
             f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"imports: {tool} took {len(taken)} line(s) of the harvest manifests")

@@ -3,7 +3,7 @@
 // list holds, when a list holds a file that the tool may not take, and when schema/imports.json contradicts itself.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { importsFile, noManifestFor, readImports, rowOf, TAKEN_KEYS, type Imports, type Taken } from '../ingest/lib/imports.ts';
+import { MAIL, importsFile, noManifestFor, readImports, rowOf, TAKEN_KEYS, type Imports, type Taken } from '../ingest/lib/imports.ts';
 import { allRecords, classFolders } from '../ingest/lib/jsonl.ts';
 import { lineLicence } from '../ingest/lib/licence.ts';
 import { DATA } from '../ingest/lib/paths.ts';
@@ -48,6 +48,7 @@ export function listProblems(lists: Map<string, Taken[]>, f: Imports): Problem[]
     taken.forEach((t, i) => {
       const at = (message: string) => out.push({ file, line: i + 1, message });
       if (Object.keys(t).join() !== TAKEN_KEYS || [t.l, t.c, t.s].some((x) => typeof x !== 'string') || !t.p || !/^[0-9a-f]{16}$/.test(t.h) || (t.t !== '' && Number.isNaN(Date.parse(t.t)))) at('is not {"p": path, "h": 16 signs of the sha256, "l": licence, "c": class, "s": status, "t": time}');
+      if ((t.l ?? '').search(MAIL) >= 0) at('holds an e-mail address: `takenOf` takes it out');
       if (i && !(taken[i - 1]!.p < t.p)) at(`${t.p} is not in the order of the paths, or stands twice`);
       const row = rowOf(t.p ?? '', f.rows);
       if (row?.settled) at(`${t.p} is of a source that the museum does not take: ${row.settled}`);
