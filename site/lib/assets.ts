@@ -21,10 +21,14 @@ const SITE = join(ROOT, 'site');
 const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'parts.css', 'record.css', 'placemap.css',
   'turns.css', 'pages.css', 'calendar.css', 'room.css', 'print.css'];
 // Style files that are served on their own, to the pages that need them.
-const OWN_FILES = ['story.css', 'connections.css', 'av.css', 'time.css'];
-// Files of other makers that a page loads, as their packages give them: [address, file]. The list is empty until
-// the atlas comes with the maps of the museum (Leaflet and PMTiles, and the museum's own basemap layer).
-const VENDOR: [string, string][] = [];
+const OWN_FILES = ['story.css', 'connections.css', 'av.css', 'time.css', 'atlas.css'];
+// Files of other makers that the atlas loads: Leaflet (BSD 2-Clause) and PMTiles (BSD 3-Clause), as their packages
+// give them. The museum serves them itself, so the page asks no other host for anything.
+const VENDOR: [string, string][] = [
+  ['assets/vendor/leaflet.js', 'node_modules/leaflet/dist/leaflet.js'],
+  ['assets/vendor/leaflet.css', 'node_modules/leaflet/dist/leaflet.css'],
+  ['assets/vendor/pmtiles.js', 'node_modules/pmtiles/dist/pmtiles.js'],
+];
 /** Removes comments and needless space from CSS. Strings are kept as they are. It renames and reorders nothing. */
 export function squeezeCss(css: string): string {
   const strings: string[] = [];
