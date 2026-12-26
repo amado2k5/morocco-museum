@@ -50,12 +50,14 @@ if (unknown.length) {
 const todo = wanted.length ? CHECKS.filter((c) => wanted.includes(c.name)) : CHECKS;
 const MAX_SHOWN = 40;
 let failed = 0;
+const alone = (check: (typeof CHECKS)[number]): void => { if (wanted.length === 1) for (const line of check.lines ?? []) console.log(`      ${line}`); };
 for (const check of todo) {
   const start = performance.now();
   const problems = await check.run();
   const ms = Math.round(performance.now() - start);
   if (problems.length === 0) {
     console.log(`ok    ${check.name.padEnd(14)} ${check.about}${check.note ? `; ${check.note}` : ''} (${ms} ms)`);
+    alone(check);
     continue;
   }
   failed++;
@@ -64,6 +66,7 @@ for (const check of todo) {
     console.log(`      ${p.file}${p.line ? ':' + p.line : ''}: ${p.message}`);
   }
   if (problems.length > MAX_SHOWN) console.log(`      … and ${problems.length - MAX_SHOWN} more`);
+  alone(check);
 }
 console.log(failed ? `\n${failed} of ${todo.length} checks failed.` : `\nAll ${todo.length} checks passed.`);
 process.exit(failed ? 1 : 0);

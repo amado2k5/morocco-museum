@@ -72,7 +72,8 @@ export function addTies(rec: { ext?: Rec['ext']; label: string; facts: Fact[]; r
 //
 //   a  a place field names the country, Western Sahara, or a place, a land or a state of the museum
 //   b  the culture, the dynasty, the period or the reign names a state of schema/states.json
-//   c  the maker is a person of the museum, by the Wikidata address that the source gives
+//   c  the maker is a person of the museum, by the Wikidata address that the source gives; or the ruler or the state in
+//      whose name a coin was struck is a record of the museum, by the same address
 //   d  the object is a picture, and its title names the country or a place of the museum
 //   e  every place field is empty, and the holder gives the culture as a word of `culture` (schema/ties.json) and no more
 //
@@ -87,7 +88,7 @@ export type ObjectTie = {
   edge?: { p: 'made_in' | 'found_at' | 'related_to' | 'depicts'; id: string; cert?: string };
   /** The tie as a part of a sentence ("attributed to Fez, Morocco"), where it can be one. */
   where?: string;
-  /** Rule b: the state. Rule c: the person. */
+  /** Rule b: the state. Rule c: the maker, or the ruler or the state that issued the coin. */
   of?: string;
 };
 export type ObjectTies = { capital: { word: string; why: string }[]; /** Rule e: the word for the culture of the country. */ culture: { word: string; why: string }[]; never: { word: string; why: string }[]; out: { key: string; label: string; why: string }[] };
@@ -105,6 +106,13 @@ export type TieFields = {
   culture?: string; dynasty?: string; period?: string; reign?: string;
   /** Wikidata ids of the makers. */
   makers?: string[];
+  /**
+   * The rulers and the states in whose name a coin was struck, by their Wikidata ids: the field of the holder for the
+   * authority, and never the person whom the coin shows. `doubt` is the word of the holder: "possibly".
+   */
+  issuers?: { q: string; doubt?: string }[];
+  /** Where the coin was struck, in the words of the holder: "Caesarea (Iol)". It is a part of the line and makes no edge. */
+  mint?: string;
   title?: string; classification?: string; name?: string;
 };
 
@@ -124,6 +132,7 @@ export class TieNames {
   private names: Named[] = [];
   private states: { words: string; id: string; house: string }[] = [];
   private people = new Map<string, { id: string; label: string }>();
+  private issuing = new Map<string, { id: string; label: string }>();
   private capital: Set<string>;
   private never: Set<string>;
   private cultures: Set<string>;
@@ -136,6 +145,7 @@ export class TieNames {
     this.names.push({ words: own, label: own }, { words: 'Western Sahara', label: 'Western Sahara' });
     for (const r of records) {
       const cls = r.id.slice(0, r.id.indexOf('/'));
+      if ((cls === 'person' || cls === 'state') && r.ext?.wikidata) this.issuing.set(r.ext.wikidata, { id: r.id, label: r.label });
       if (cls === 'person') { if (r.ext?.wikidata) this.people.set(r.ext.wikidata, { id: r.id, label: r.label }); continue; }
       if (cls !== 'place' && cls !== 'land' && cls !== 'state') continue;
       const all = [r.label, ...(r.names ?? []).filter((n) => LATIN.test(n.t) && !n.inf).map((n) => n.t)];
@@ -178,6 +188,9 @@ export class TieNames {
   namesCulture(text: string): boolean { const t = ` ${fold(text).toLowerCase()} `; return [...this.cultures].some((w) => t.includes(` ${fold(w).toLowerCase()} `)); }
 
   person(q: string): { id: string; label: string } | undefined { return this.people.get(q); }
+
+  /** The ruler or the state of the museum with this Wikidata id. */
+  issuer(q: string): { id: string; label: string } | undefined { return this.issuing.get(q); }
 }
 
 const DOUBT = /^(probably|possibly|perhaps)\s+/i;
@@ -250,6 +263,12 @@ export function objectTie(o: TieFields, names: TieNames): ObjectTie | undefined 
   for (const q of o.makers ?? []) {
     const m = names.person(q);
     if (m) return { letter: 'c', tie: `Made by ${m.label}`, of: m.id };
+  }
+  for (const { q, doubt } of o.issuers ?? []) {
+    const m = names.issuer(q);
+    if (!m) continue;
+    const who = m.id.startsWith('state/') ? `the ${m.label.replace(/^The /, '')}` : m.label;
+    return { letter: 'c', tie: `Issued${line(doubt) ? `, ${line(doubt).toLowerCase()},` : ''} by ${who}${line(o.mint) ? `; struck at ${line(o.mint)}` : ''}`, of: m.id };
   }
   if (PICTURE.test(`${o.classification ?? ''} ${o.name ?? ''}`)) {
     const said = names.in(o.title);
