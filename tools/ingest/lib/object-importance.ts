@@ -9,7 +9,8 @@ import { join } from 'node:path';
 import { ROOT } from './paths.ts';
 
 export const IMPORTANCE_FILE = 'schema/object-importance.json';
-export type Chosen = { id: string; imp: 1 | 2 | 3; why: string };
+/** `source`: the key of the source, for an object whose id does not name it (an id from the label). */
+export type Chosen = { id: string; imp: 1 | 2 | 3; why: string; source?: string };
 
 /** What is wrong with the entries, in words. */
 export function importanceProblems(list: Chosen[]): string[] {
@@ -53,8 +54,8 @@ export class Importance {
     return e?.imp;
   }
 
-  /** The entries of one source (`object/<source>-…`) that no object has asked for. */
+  /** The entries of one source (its key in `source`, or an id `object/<source>-…`) that no object has asked for. */
   unused(source: string): string[] {
-    return [...this.map.keys()].filter((id) => id.startsWith(`object/${source}-`) && !this.met.has(id));
+    return [...this.map].filter(([id, e]) => (e.source ?? (id.startsWith(`object/${source}-`) ? source : '')) === source && !this.met.has(id)).map(([id]) => id);
   }
 }
