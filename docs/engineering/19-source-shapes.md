@@ -134,9 +134,11 @@ sizes, graph and search; and the prose and the site.
 3. **Every import is by manifest and can be repeated (decision D75).**
    - *One reader.* `liveLines(prefixes)` of `tools/ingest/lib/manifest.ts` (and the same function in Python for
      the tools written in Python) reads every file `manifests/harvest_manifest*.jsonl` of `MUSEUM_RAW` in the
-     order of their names. For one `local_path` the last line stands. A line is **live** when it has a `sha256`
-     and a size above 0, is not withdrawn (`"withdrawn": true` or `"license_class": "withdrawn"`), and its host
-     is not closed. No tool reads a manifest in another way, and no tool takes a file of the drive that has no
+     order of their names, except `harvest_manifest.classified.jsonl` (the ground work's answers arrive in files
+     of their own: `-official`, `-requests`, `-requests-git`, `-requests-wikisource`, `-rivers`). For one `local_path` the last line stands. A line is **live** when it has a `sha256`
+     and a size above 0, is not withdrawn (`"withdrawn": true`, `"license_class": "withdrawn"`, or its `local_path` stands in
+     `manifests/withdrawn.jsonl`, which holds the 2,050 lines of numismatics.org and the 41 of ids.si.edu while a
+     running job still writes the big manifest), and its host is not closed. No tool reads a manifest in another way, and no tool takes a file of the drive that has no
      live line: a file without a finished line may still be arriving.
    - *The list of what was imported.* Each ingest tool writes `data/_imports/<tool>.jsonl` when it ends: one
      line for each manifest line that it took, `{"p": local_path, "h": the first 16 signs of sha256, "t":
@@ -161,3 +163,30 @@ sizes, graph and search; and the prose and the site.
    administrative units of OpenStreetMap (`/Volumes/morocco-build/work/osm/overpass-admin.json`, in the build
    image, not on the drive; the ground work holds the Geofabrik extract, which the museum does not use). The
    museum has read no book by OCR; the page texts of the 14 documents come from the text layer of their files.
+5. **The ground work's answers of 26 December 2026**
+   (`/Volumes/LaCie/country-museums/harvest-requests/morocco-answers.md`), and what each becomes:
+   - The 14 official documents have their lines in `harvest_manifest-official.jsonl`; the documents shelf reads
+     them from there.
+   - Security Council resolutions 380 and 1754 and General Assembly resolution 1514 (XV), from Wikisource at fixed
+     revisions, read and cite (`harvest_manifest-requests-wikisource.jsonl`): three more documents of the shelf
+     (`schema/documents.json`), and the cards on Western Sahara cite them where they now cite a report. The other
+     documents on the list refuse robots; the founder may save them by hand; until then the pages rest on what
+     the shelf holds.
+   - Two articles of PLOS ONE on the Middle Stone Age, CC BY 4.0 (`harvest_manifest-requests.jsonl`): sources of
+     the deep-time chapter, on the documents shelf as open articles.
+   - `thumb.wikimedia.org` is open for the 1,080 lines: the host has no robots.txt of its own, and the addresses
+     came from the API of Commons. `schema/closed-sites.json` does not name it; the guard gets one row for this
+     host with that reason.
+   - Natural Earth from the project's Git repository (`places/natural-earth-git/`, seven layers) replaces the old
+     six files, which stay unused. The locator map may use it.
+   - The river lines (`places/osm/morocco-rivers.geojson`, 6,488 lines, ODbL) are a layer of their own in the
+     atlas, with the credit of OpenStreetMap beside the map; they are never mixed into another layer's file.
+   - al-Thurayya from its Git repository (`places/al-thurayya-git/`, CC BY 4.0 for the data) replaces the
+     codeload archive: the medieval routes of work order 14 use it.
+   - The licence pages are in `datasets/licences/`. The credit of the height model quotes the provider's own
+     page; the years are not stated by the museum until that page states them.
+   - Not coming: the two Internet Archive books (lending only; cited by link) and the pictures of Minneapolis.
+   - The repository's copies of `scripts/`, `manifests/`, `catalogue/` and `sources-raw/` stay, are not edited
+     again and are never imported from; the ground work refreshes them once, at FINAL. The book lists that
+     `tools/ingest/library_export.py` reads are read from the drive's `scripts/countries/`.
+   - The Overpass answer stays the museum's own: a line in the museum's source list (ODbL, with credit).
