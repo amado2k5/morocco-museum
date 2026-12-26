@@ -12,7 +12,8 @@
 // Set 4 found 21 of them; the code "in no cercle" is not the word "urban").
 //
 // Each unit has: a name in Latin letters and a name in Arabic letters, a position inside the frame of the maps, the
-// unit above it, and (below the region) a land of the museum, so that its page has a line for every chapter.
+// unit above it, and (below the region) a land of the museum. The lines of a page for the
+// chapters come from the land, and stand there only when the land has a record in some chapter; this check does not ask that.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { sameName } from '../ingest/lib/census.ts';
@@ -84,7 +85,7 @@ export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<stri
     if (!above) { say(r.id, up ? `the unit above, ${up}, has no record` : 'the record does not say which unit it lies in'); continue; }
     const wanted = r.kind === 'arrondissement' ? above.kind === 'city' : COMMUNE_KINDS.has(r.kind) ? above.kind === 'province' || above.kind === 'prefecture' : above.kind === 'region';
     if (!wanted || above.ext?.hcp === undefined) say(r.id, `the unit above is ${up}, a ${above.kind}${above.ext?.hcp === undefined ? ' that is not of the list' : ''}`);
-    // A line for every chapter: the page of a place takes it from the land of its province.
+    // The page of a place takes its lines for the chapters from the land of its province.
     const prov = typeof r.x?.prov === 'string' ? r.x.prov : undefined;
     if (!prov || !landOfProvince.has(prov)) say(r.id, `the record is in no land of schema/lands.json (its province is ${prov ?? 'not given'}), so its page has no line for the chapters`);
   }

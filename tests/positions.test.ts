@@ -1,7 +1,7 @@
 // The check of positions (target T9): the frame, the order of latitude and longitude, and records on one point.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { OFF_MAP, positionProblems, unitPositionProblems } from '../tools/check/positions.ts';
+import { OFF_MAP, positionProblems, unitPositionProblems, type UnitPoints } from '../tools/check/positions.ts';
 
 type Spot = Parameters<typeof positionProblems>[0][number];
 const rec = (id: string, kind: string, geo: [number, number], more: Partial<Spot> = {}): Spot => ({ id, kind, geo, ...more }) as Spot;
@@ -73,15 +73,19 @@ test('the unit that holds the records of a point does not tie them to each other
 // The units of the census and the places below them, with the cases of the fresh review of Set 4.
 type Placed = Parameters<typeof unitPositionProblems>[0][number];
 const at = (id: string, kind: string, geo: [number, number], more: Partial<Placed> = {}): Placed => ({ id: `place/${id}`, kind, label: id, geo, ...more });
-const commune = (id: string, geo: [number, number], seat: [number, number], x: Record<string, unknown> = {}, more: Partial<Placed> = {}): Placed =>
-  at(id, 'commune', geo, { ext: { hcp: id }, x: { commune: 'rural', prov: 'Q1', seat, ...x }, rel: [['located_in', 'place/p', {}]], ...more });
-const unitMessages = (...recs: Placed[]) => unitPositionProblems(recs).map((p) => `${p.id}: ${p.message}`);
+// The seats and the points of the last fixture, as schema/unit-points.json holds them.
+const known: UnitPoints = {};
+const commune = (id: string, geo: [number, number], seat: [number, number], points?: [number, number][], more: Partial<Placed> = {}): Placed => {
+  known[id] = { seat, ...(points ? { points } : {}) };
+  return at(id, 'commune', geo, { ext: { hcp: id }, x: { commune: 'rural', prov: 'Q1' }, rel: [['located_in', 'place/p', {}]], ...more });
+};
+const unitMessages = (...recs: Placed[]) => unitPositionProblems(recs, known).map((p) => `${p.id}: ${p.message}`);
 
 test('of several points of an entity the one nearest to the seat is taken', () => {
   // Beni Yakhlef: the first point lies 8.3 km from the seat, a later one 0.3 km.
   const seat: [number, number] = [33.6, -7.3], near: [number, number] = [33.6027, -7.3], far: [number, number] = [33.6746, -7.3];
-  assert.deepEqual(unitMessages(commune('beni-yakhlef', near, seat, { points: [far, near] })), []);
-  const found = unitMessages(commune('beni-yakhlef', far, seat, { points: [far, near] }));
+  assert.deepEqual(unitMessages(commune('beni-yakhlef', near, seat, [far, near])), []);
+  const found = unitMessages(commune('beni-yakhlef', far, seat, [far, near]));
   assert.equal(found.length, 1);
   assert.match(found[0]!, /lies 8\.3 km from the seat of the unit, and its source has another point, 33\.6027, -7\.3, that lies 0\.3 km from it/);
 });
@@ -96,14 +100,15 @@ test('a commune lies near its seat, and not nearer to the seat of another commun
 
 test('a wide unit lies near one of its communes, or on its seat', () => {
   const c = commune('c', [23.7, -15.9], [23.7, -15.9]);
-  const wide = (geo: [number, number]) => at('p', 'province', geo, { ext: { hcp: '12' }, x: { prov: 'Q1', seat: [22.55, -14.33] } });
+  known['12'] = { seat: [22.55, -14.33] };
+  const wide = (geo: [number, number]) => at('p', 'province', geo, { ext: { hcp: '12' }, x: { prov: 'Q1' } });
   assert.deepEqual(unitMessages(c, wide([23.6, -15.8])), []);
   assert.match(unitMessages(c, wide([20.8331, -17.1]))[0]!, /place\/p: the point of the province lies \d+ km from the nearest of its communes/);
   assert.deepEqual(unitMessages(c, wide([22.55, -14.33])), []);
 });
 
 test('a place that is no unit is no second record of a unit', () => {
-  const unit = commune('ouaouizeght', [32.1597, -6.3498], [32.1597, -6.3498], {}, { label: 'Ouaouizeght', names: [{ t: 'واويزغت', lang: 'ar', s: 0 }] });
+  const unit = commune('ouaouizeght', [32.1597, -6.3498], [32.1597, -6.3498], undefined, { label: 'Ouaouizeght', names: [{ t: 'واويزغت', lang: 'ar', s: 0 }] });
   const low = (label: string, ar: string, kind = 'settlement') => at('low', kind, [32.15861, -6.355], { label, names: [{ t: ar, lang: 'ar', s: 0 }], x: { prov: 'Q1' } });
   assert.match(unitMessages(unit, low('Ouaouizert', 'واويزغت'))[0]!, /lies 0\.5 km from place\/ouaouizeght and has its name: one place has two records/);
   assert.deepEqual(unitMessages(unit, low('Bou Assel', 'بوعسل')), []);
@@ -117,4 +122,9 @@ test('a place that is no unit lies near a commune of the province that it names'
   assert.match(unitMessages(casablanca, hay([31.55, -8.73333]))[0]!, /lies \d+ km from the nearest commune of the province that the record names/);
   assert.deepEqual(unitMessages(casablanca, hay([33.57, -7.65])), []);
   assert.deepEqual(unitMessages(casablanca, hay()), []);
+});
+
+test('a commune whose seat the list of points does not hold is a problem', () => {
+  const lost = { ...commune('c', [33, -7], [33, -7]), ext: { hcp: 'no-such-code' } };
+  assert.match(unitMessages(lost)[0]!, /has no seat for the commune/);
 });
