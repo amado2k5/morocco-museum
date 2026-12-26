@@ -555,20 +555,6 @@
   ]
  },
  {
-  "id": "Q123285238",
-  "en": "Red Sea crisis",
-  "ar": "أزمة البحر الأحمر",
-  "fr": "crise de la mer Rouge",
-  "desc": "main part of the Houthi involvement in the Israel–Hamas war",
-  "sitelinks": 36,
-  "wiki_en": "Red Sea crisis",
-  "kind": [
-   "Q842332",
-   "Q5919191",
-   "Q645883"
-  ]
- },
- {
   "id": "Q468293",
   "en": "First Barbary War",
   "ar": "حرب طرابلس",
@@ -695,18 +681,6 @@
    "lat": 35.624444444444,
    "lon": 11.047777777778
   }
- },
- {
-  "id": "Q19682450",
-  "en": "Saudi-led intervention in the Yemeni civil war",
-  "ar": "التدخل العسكري في اليمن",
-  "fr": "opération Tempête de fermeté au Yémen",
-  "desc": "Saudi war against Houthis in Yemen launched in 2015",
-  "sitelinks": 31,
-  "wiki_en": "Saudi-led intervention in the Yemeni civil war",
-  "kind": [
-   "Q645883"
-  ]
  },
  {
   "id": "Q17512479",

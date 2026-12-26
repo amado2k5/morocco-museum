@@ -83,6 +83,19 @@ export function claims(store: Store, name: string, ...keys: string[]): Raw {
   return raw(esc(t(name)).replace(/\{(\d)\}/g, (_m, i: string) => String(claim(store, keys[Number(i)]!))));
 }
 
+/** An interface string whose places are pieces that the caller made, each with its marked figures. */
+export function filled(name: string, ...parts: Raw[]): Raw {
+  return raw(esc(t(name)).replace(/\{(\d)\}/g, (_m, i: string) => String(parts[Number(i)] ?? '')));
+}
+/**
+ * "4 states and dynasties", "1 event": the marked figure of each class with the word of the class, in the singular for one.
+ * A class without a record is not named.
+ */
+export function classCounts(store: Store, ...classes: string[]): Raw[] {
+  return classes.map((cls) => [cls, store.byClass.get(cls)?.length ?? 0] as const).filter(([, n]) => n > 0)
+    .map(([cls, n]) => h`${claim(store, `n:${cls}`)} ${n === 1 ? store.schema.classes[cls]!.label : store.schema.classes[cls]!.plural}`);
+}
+
 /**
  * The key of a count that belongs to one page: how many records it lists. `here` marks it as counted, and the build, when it
  * writes the page, records the figure under the address of the page and leaves the plain key (`recordCounts`). A mark that

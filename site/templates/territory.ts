@@ -12,6 +12,7 @@ import { date } from '../lib/dates.ts';
 import { h, join as joined, raw, type Raw } from '../lib/html.ts';
 import { leavesOf, prose, splitFront, type Notes } from '../lib/prose.ts';
 import type { R, Store } from '../lib/store.ts';
+import type { Src } from '../../tools/ingest/lib/types.ts';
 import { t } from '../lib/strings.ts';
 import { link } from './parts.ts';
 
@@ -76,4 +77,26 @@ export function territoryNote(store: Store, notes: Notes, r?: R): Raw {
     : raw('');
   return h`<aside class="notice territory" aria-labelledby="h-territory"><h2 id="h-territory">${t(r ? 'territory.title' : 'territory.title.named')}</h2>
 ${part}<p>${t('territory.rule')}</p>${sourced || h`<p>${t('territory.pending')}</p>`}${story ? h`<p><a href="${story.url}">${t('territory.more')}</a></p>` : raw('')}</aside>`;
+}
+
+/** The card that sets the positions on Ceuta, Melilla and the smaller places side by side, when it is written. */
+export const SPANISH_CARD = 'story/ceuta-and-melilla-perspectives';
+/** The sources of the three sentences on the Spanish places (schema/frames.json), in their order. */
+export const spanishSources = (): Src[] => (JSON.parse(readFileSync(join(ROOT, 'schema', 'frames.json'), 'utf8')) as { spanish_city: Src[] }).spanish_city;
+
+/** The note of the flag `spanish-city`: three sentences, each with its source, and a link to the card (frame 3). */
+export function spanishNote(store: Pick<Store, 'byId'>, notes: Notes, r: Pick<R, 'flags'>, sources: Src[] = spanishSources()): Raw | '' {
+  if (!r.flags?.includes('spanish-city')) return '';
+  const card = store.byId.get(SPANISH_CARD);
+  return h`<aside class="notice territory" aria-labelledby="h-spanish"><h2 id="h-spanish">${t('territory.spanish.title')}</h2>
+<p>${[1, 2, 3].map((n) => h`${n > 1 ? ' ' : ''}${t(`territory.spanish.${n}`)}${sources[n - 1] ? notes.mark(sources[n - 1]!) : ''}`)}</p>${card ? h`<p><a href="${card.url}">${t('territory.spanish.more')}</a></p>` : raw('')}</aside>`;
+}
+
+/** The clause of a tie inside a sentence: "The Marinid Sultanate took part." gives "the Marinid Sultanate took part". */
+export const clause = (tie: string): string => tie.replace(/\.$/, '').replace(/^(?:The|A|An|It|Its) /, (w) => w.toLowerCase());
+/** The note of the flag `outside`: the state of today, and the tie in one clause (frame 3). */
+export function outsideNote(r: Pick<R, 'flags' | 'x' | 'tie'>): Raw | '' {
+  if (!r.flags?.includes('outside') || typeof r.x?.today !== 'string' || !r.tie) return '';
+  return h`<aside class="notice territory" aria-labelledby="h-outside"><h2 id="h-outside">${t('territory.outside.title')}</h2>
+<p>${t('territory.outside', r.x.today, clause(r.tie))}</p></aside>`;
 }

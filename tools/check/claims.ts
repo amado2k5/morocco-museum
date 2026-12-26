@@ -12,6 +12,9 @@
 //   3. Every built page, its text and its spoken attributes: a number beside a noun of the stock is marked with its
 //      key, or is a fixed fact, or stands word for word in the prose or in the records that the page prints.
 //
+// Two more: a text that names the number of the chapters, the lands, the quarters or the doors has the number of the schema;
+// and dist/llms.txt and dist/data/index.json, which state the numbers for machines, say what the records say.
+//
 // schema/claims.json is the short list of the fixed facts above twelve. Each row says where its words stand and why they are
 // fixed; one that states a figure of the museum names its key, and is compared too.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -19,6 +22,8 @@ import { join } from 'node:path';
 import { claimValue, PAGE_COUNT, type Claims } from '../../site/lib/claims.ts';
 import { NUMBER_WORDS } from '../../site/lib/html.ts';
 import { load } from '../../site/lib/store.ts';
+import { coverageOf, NO_CHAPTER } from '../../site/lib/coverage.ts';
+import { allRecords } from '../ingest/lib/jsonl.ts';
 import { countFinder, literalsOf, typedArguments, wordsOf } from './counts.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
@@ -83,6 +88,47 @@ export function typedProblems(texts: Typed[], fixed: Fixed[], value: (key: strin
 export const argumentProblems = (file: string, code: string): Problem[] =>
   [...typedArguments(code).map((x) => ({ file, message: `${x} prints a typed number; take it from the data` })),
     ...(file !== 'site/lib/claims.ts' && literalsOf(code).some((l) => l.includes('data-claim')) ? [{ file, message: 'types a mark data-claim; only the helpers of site/lib/claims.ts write one' }] : [])];
+
+/** The parts of the museum that the commission fixed: a text may say their number, and it must be the number of the schema. */
+export type Parts = { chapters: number; lands: number; quarters: number; doors: number };
+const WORDS = ['four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty', 'twenty-one', 'twenty-two', 'twenty-three', 'twenty-four', 'twenty-five'];
+/** A number, at most two words between, and one of the fixed parts. "Two lands" and "three doors" are plain speech and are not read. */
+const PART = new RegExp(`(?<![\\w{:./-])(\\d+(?:,\\d{3})*|${[...WORDS].sort((a, b) => b.length - a.length).join('|')})(?![\\d.–-]|,)(?: [\\p{L}-]+){0,2}? (chapters|lands|quarters|doors)\\b`, 'giu');
+const valueOf = (n: string): number => (/^\d/.test(n) ? Number(n.replace(/,/g, '')) : WORDS.indexOf(n.toLowerCase()) + 4);
+
+
+/** The wrong numbers of the fixed parts: "the nine doors" of a museum with eight. */
+export function partProblems(file: string, text: string, fixed: Parts): Problem[] {
+  const out: Problem[] = [];
+  text.split('\n').forEach((line, i) => {
+    for (const m of line.replace(/<!--.*?(?:-->|$)/g, (x) => ' '.repeat(x.length)).matchAll(PART)) {
+      const noun = m[2]!.toLowerCase() as keyof Parts;
+      if (valueOf(m[1]!) !== fixed[noun]) out.push({ file, line: i + 1, message: `"${m[0]}": the museum has ${fixed[noun]} ${noun}` });
+    }
+  });
+  return out;
+}
+
+/** The numbers of llms.txt and of the index of the open data against the records of today. */
+export function statedNumbers(counts: Record<string, number>, llms: string, index: { files: { class: string; records: number }[] }, fixed: Parts): Problem[] {
+  const out: Problem[] = [];
+  const LINES: [string, RegExp][] = [['state', /([\d,]+) states and dynasties/], ['event', /([\d,]+) events\./], ['place', /([\d,]+) places;/], ['monument', /([\d,]+) monuments and sites/],
+    ['person', /([\d,]+) people and/], ['group', /and ([\d,]+) peoples, tribes/], ['work', /([\d,]+) works and/], ['source', /and ([\d,]+) sources/], ['topic', /([\d,]+) subjects/], ['route', /([\d,]+) roads and crossings/]];
+  for (const [cls, re] of LINES) {
+    const said = re.exec(llms)?.[1];
+    if (said === undefined) out.push({ file: 'dist/llms.txt', message: `the file does not state the number of the class "${cls}"` });
+    else if (valueOf(said) !== (counts[cls] ?? 0)) out.push({ file: 'dist/llms.txt', message: `the file says ${said} for the class "${cls}"; the data has ${counts[cls] ?? 0}` });
+  }
+  for (const [noun, re] of [['chapters', /(\d+) chapters,/], ['lands', /(\d+) lands;/], ['doors', /(\d+) kinds of place/]] as const) {
+    if (Number(re.exec(llms)?.[1]) !== fixed[noun]) out.push({ file: 'dist/llms.txt', message: `the file does not say ${fixed[noun]} ${noun}` });
+  }
+  const held: Record<string, number> = {};
+  for (const f of index.files) held[f.class] = (held[f.class] ?? 0) + f.records;
+  for (const cls of new Set([...Object.keys(held), ...Object.keys(counts)])) {
+    if (held[cls] !== undefined && held[cls] !== counts[cls]) out.push({ file: 'dist/data/index.json', message: `the open data has ${held[cls]} records of the class "${cls}"; the data has ${counts[cls] ?? 0}` });
+  }
+  return out;
+}
 
 const MARK = /<span data-claim="([^"]*)">([\s\S]*?)<\/span>/g;
 /** Question 1 for one page. `file` is its place in the folder of the build: `dist/person/x/index.html`. */
@@ -197,9 +243,13 @@ export const claimsCheck: Check = {
       ...Object.entries(strings).map(([k, v]): Typed => [`site/strings/en.json ${k}`, v.replace(/<[^>]*>/g, '')]),
       ...code.flatMap(([f, c]) => typedOfCode(f, c)),
       ...readdirSync(pages).filter((f) => f.endsWith('.md')).sort().map((f): Typed => [`content/en/pages/${f}`, readFileSync(join(pages, f), 'utf8'), true]),
+      ...readdirSync(join(ROOT, 'changelog.d')).filter((f) => f.endsWith('.md')).sort().map((f): Typed => [`changelog.d/${f}`, readFileSync(join(ROOT, 'changelog.d', f), 'utf8'), true]),
     ];
+    const lands = schema('lands.json') as { lands: unknown[]; quarters: unknown[] };
+    const parts: Parts = { chapters: store.chapters.length, lands: lands.lands.length, quarters: lands.quarters.length, doors: store.doors.length };
     const { fixed } = schema('claims.json') as { fixed: Fixed[] };
-    const out = [...typedProblems(typed, fixed, (key) => claimValue(store, key)), ...code.flatMap(([f, c]) => argumentProblems(f, c))];
+    const out = [...typedProblems(typed, fixed, (key) => claimValue(store, key)), ...code.flatMap(([f, c]) => argumentProblems(f, c)),
+      ...typed.filter(([where]) => !where.startsWith('site/') || where.startsWith(STRING)).flatMap(([where, text]) => partProblems(where, text, parts))];
     const dist = join(ROOT, 'dist');
     const file = join(ROOT, 'derived', 'claims.json');
     if (!existsSync(join(dist, 'index.html')) || !existsSync(file)) return [...out, { file: 'derived/claims.json', message: 'the site is not built; run `npm run build` first' }];
@@ -208,6 +258,15 @@ export const claimsCheck: Check = {
       const now = claimValue(store, key);
       if (now !== value) out.push({ file: 'derived/claims.json', message: `${key} is "${value}" in the build and "${now}" in the data; build the site again` });
     }
+    const counts: Record<string, number> = {};
+    for (const r of allRecords()) { const cls = r.id.slice(0, r.id.indexOf('/')); counts[cls] = (counts[cls] ?? 0) + 1; }
+    out.push(...statedNumbers(counts, readFileSync(join(dist, 'llms.txt'), 'utf8'), JSON.parse(readFileSync(join(dist, 'data', 'index.json'), 'utf8')), parts));
+    // The method page prints a row for each class that has a record and for each chapter.
+    const method = join(dist, 'about', 'method', 'index.html');
+    const measured = coverageOf(store);
+    const asked = [...Object.keys(measured.classes).filter((c) => measured.classes[c]!.records), ...store.chapters.map((c) => c.id), NO_CHAPTER];
+    const said = existsSync(method) ? readFileSync(method, 'utf8') : '';
+    for (const row of asked) for (const field of ['records', 'pages', 'below', 'accounts', 'im', 'pictures']) if (!said.includes(`data-claim="coverage:${row}:${field}"`)) out.push({ file: 'dist/about/method/index.html', message: `the page does not print the figure coverage:${row}:${field}` });
     const chapters = store.chapters.map((c) => `${c.n} ${c.label}`);
     let marked = 0;
     const met = new Set<Fixed>();

@@ -6,13 +6,14 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { ACCOUNT_FLOORS, ARAB_CONQUEST, accountFloor, coverageOf, measure, reached, shares, sparse, TEXT_FLOORS, under, type Coverage, type TextRow, type WrittenGaps } from '../site/lib/coverage.ts';
 import { load } from '../site/lib/store.ts';
-import { coverageProblems, gapsText, rewritten, searchable } from '../tools/check/coverage.ts';
+import { coverageProblems, rewritten, searchable } from '../tools/check/coverage.ts';
+import { gapsText } from '../tools/ingest/lib/gaps.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 const chapters = [{ id: 'period/first', n: 1, deep: true }, { id: 'period/old', n: 2 }, { id: ARAB_CONQUEST, n: 3 }, { id: 'period/late', n: 4 }];
 const text = (id: string, words: number, citations: number, sources = 5): TextRow => ({ id, kind: 'record', words, citations, sources });
 const cov = (texts: TextRow[], accounts = 0): Pick<Coverage, 'texts' | 'chapters'> => ({
-  texts, chapters: Object.fromEntries(chapters.map((c) => [c.id, { records: 9, pages: 9, accounts, pictures: 0, words: 0, citations: 0 }])),
+  texts, chapters: Object.fromEntries(chapters.map((c) => [c.id, { records: 9, pages: 9, below: 0, accounts, im: 0, pictures: 0, words: 0, citations: 0 }])),
 });
 const why = { reason: 'The open books of the library name it twice, and no inventory describes it.', searched: ['source/gallica', 'archive-org', 'https://fr.wikisource.org/wiki/Fez'] };
 const known = searchable(['source/gallica', 'source/a-book'], '{"source": "archive-org", "source_id": "x"}\n{"source": "met"}\n');

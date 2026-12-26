@@ -21,8 +21,10 @@ import { loadStories } from '../../site/lib/story.ts';
 import { arabicGroups, arabicSortKey, FIRST_WORDS, GROUP_FROM } from '../../site/templates/arabic.ts';
 import { arabicName, hasThumb } from '../../site/templates/parts.ts';
 import { rulersOf } from '../../site/templates/calendar.ts';
+import { mustFile, openItems, LISTS, type Must } from '../ingest/lib/must.ts';
 import { REFUSED_FILE, readLeads } from '../ingest/lib/pictures.ts';
 import { termsOf, wordFile } from '../../site/scripts/search-text.js';
+import { recordKeys } from './gaps.ts';
 import { unhashed } from './ledes.ts';
 import { ROOT, trackedFiles, type Problem } from './lib.ts';
 
@@ -34,16 +36,16 @@ const FLOORS = { stories: 20, guides: 50, people: 40, typed: 12 };
 /**
  * The floor of the rulers (decision D47): those of the page /time/rulers/ who have a ruler after them; the
  * groundwork's list of the sultans of Morocco alone has 42 names, which give 41 steps. There is no number of
- * living people to reach: a person without a date of death needs a source of the right kind (point 10).
+ * living people to reach: a person without a date of death needs a source of the right kind (point 11).
  */
 export const PEOPLE_FLOORS = { rulerSteps: 41 };
 /** The state of today, as Wikidata numbers it: the Kingdom of Morocco. The page of the states must have it. */
 export const STATE_OF_TODAY = 'Q1028';
 
-/** What the records hold of the things that points 7 and 9 count. */
+/** What the records hold of the things that points 8 and 10 count. */
 export interface Fullness { rulerSteps: number; today: boolean; pictures: number; leads: number; media: Set<string>; families: Set<string> }
 let counted: Fullness | undefined;
-/** The counts of points 7 and 9, read from the records once. */
+/** The counts of points 8 and 10, read from the records once. */
 export function fullness(): Fullness {
   if (counted) return counted;
   const store = load();
@@ -152,6 +154,14 @@ export function hasRecord(id: string): boolean {
   const mark = `"id":"${id}"`;
   return shards(id.slice(0, id.indexOf('/'))).some((f) => readFileSync(f, 'utf8').split('\n').some((line) => line.includes(mark) && (JSON.parse(line) as { id?: string }).id === id));
 }
+/** One line for each list with a due item that has no record; `node tools/ingest/must.ts --open` names them all. */
+export function duePoints(must: Must, recordOf: (q: string) => string | undefined): string[] {
+  const open = openItems(must, recordOf);
+  return LISTS.flatMap((l) => {
+    const rows = open.filter((r) => r[2] === l);
+    return rows.length ? [`${rows.length} of the ${must.due.filter((r) => r[2] === l).length} due items of the list "${l}" have no record yet: ${rows.slice(0, 5).map((r) => `${r[1]} (${r[0]})`).join(', ')}${rows.length > 5 ? ' …' : ''}`] : [];
+  });
+}
 /**
  * The stories with their kinds: the texts of content/en/story/, and a record of data/ whose text is not there. A story
  * is made from its text, so it counts with or without a record, and once.
@@ -179,7 +189,7 @@ export const DOOR_EXAMPLES = 3;
 export const LIVING_SOURCES = { official: ['document', 'official-journal', 'treaty-collection'], study: ['book', 'journal', 'article', 'thesis', 'encyclopedia'] };
 export const STANDING = 'schema/standing.json';
 
-/** What each part of the museum has, for point 10. */
+/** What each part of the museum has, for point 11. */
 export interface Filled {
   /** The groups of target T4 with those that lack an account, and the chapters under their floor without a written reason (T5). */
   shares: Share[];
@@ -287,7 +297,7 @@ export function filledToday(): Filled {
   return filledOnce;
 }
 
-/** Point 10: what the museum lacks, one point for each part. Pure, for the test. */
+/** Point 11: what the museum lacks, one point for each part. Pure, for the test. */
 export function filledPoints(f: Filled): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string) => { out.push({ file, message }); };
@@ -362,13 +372,17 @@ export function launchPoints(
   // 5. What the museum says about itself is measured (targets T3 to T5 of the plan).
   if (!existsSync(join(ROOT, 'derived', 'coverage.json'))) say('derived/coverage.json', 'the coverage of the classes and the chapters is not yet measured (targets T3 to T5)');
 
-  // 6. The graph: the sync workflow refuses a projection under its floor (a guard against a build that lost its
+  // 6. What the museum must not miss (target T1): the due items of each list that have no record yet.
+  const keys = recordKeys();
+  for (const p of duePoints(mustFile(), (q) => keys.byWikidata.get(q) ?? keys.joined.get(q))) say('schema/must.json', p);
+
+  // 7. The graph: the sync workflow refuses a projection under its floor (a guard against a build that lost its
   // records). The floor follows the measured graph (tools/graph/min-nodes.ts).
   const { nodes, floor } = filled;
   if (!(nodes >= floor)) say(WORKFLOW, `the graph of the records has ${nodes} nodes; the sync workflow refuses fewer than ${floor}`);
   if (floor !== minNodesFor(nodes)) say(WORKFLOW, `MIN_NODES is ${floor}; 80 percent of the ${nodes} measured nodes, rounded down to a thousand, is ${minNodesFor(nodes)} (npm run graph:min-nodes prints it)`);
 
-  // 7. The media. Every deploy asks its host for the media, and it stops before it publishes while the index of
+  // 8. The media. Every deploy asks its host for the media, and it stops before it publishes while the index of
   // the media packs is not in git.
   if (!has(MEDIA_PACKS)) say(MEDIA_PACKS, 'the index of the media packs is not in git, so a deploy stops before it publishes; tools/media/pack.ts writes it');
   for (const [kind, ending] of Object.entries(asks.media)) {
@@ -382,21 +396,21 @@ export function launchPoints(
   if (full.pictures > 0 && full.leads === 0) say(REFUSED_FILE, `the museum has ${full.pictures} pictures, and the review of the pictures has chosen no lead picture yet`);
   if (!has(TILES_LIST)) say(TILES_LIST, 'the list of the tile archives of the atlas is not in git, so a deploy stops before it publishes; tools/maps/tile-list.mjs writes it');
 
-  // 8. Western Sahara. The standing note has its sourced text, and the story of the three positions is written.
+  // 9. Western Sahara. The standing note has its sourced text, and the story of the three positions is written.
   if (!has(TERRITORY_NOTE)) say(TERRITORY_NOTE, 'the sourced text of the standing note on Western Sahara is not written: the pages say the rule of the museum only');
   // A story is made from its text: its record is no line of data/. It is written when its text and its cards are there.
   const storyFiles = [`content/en/${TERRITORY_STORY}.md`, `content/en/${TERRITORY_STORY}.views.json`];
   if (!record(TERRITORY_STORY) && !storyFiles.every(has)) say('content/en/story/', `the story "${TERRITORY_STORY}", which sets the three positions side by side with their dates and sources, is not written`);
 
-  // 9. The people and the places are there in their numbers (D47). The tests hold the rules for each record; how
+  // 10. The people and the places are there in their numbers (D47). The tests hold the rules for each record; how
   // many records there must be is a matter of fullness.
   if (full.rulerSteps < PEOPLE_FLOORS.rulerSteps) say('data/person/', `${full.rulerSteps} rulers have a ruler after them on the page of the rulers; the floor is ${PEOPLE_FLOORS.rulerSteps}`);
   if (!full.today) say('data/state/', `the states have no state of today: the Kingdom of Morocco (Wikidata ${STATE_OF_TODAY}) has no record`);
 
-  // 10. What each part of the museum still lacks, by name (decision D77).
+  // 11. What each part of the museum still lacks, by name (decision D77).
   out.push(...filledPoints(filled));
 
-  // 11. The built site.
+  // 12. The built site.
   if (dist) {
     if (!existsSync(join(dist, 'index.html'))) say('dist/', 'the site is not built; run `npm run build`');
     else {

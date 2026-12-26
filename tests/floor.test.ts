@@ -1,11 +1,18 @@
 // The floor of a page (target T6, decision D77): the rule, its one exception, and the check that finds a fault.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { applyFloor, hasEnglishLabel, hasNoRawLine, hasTie, kindsOf, lacks, stepOver } from '../site/lib/floor.ts';
-import type { R, Store } from '../site/lib/store.ts';
+import { applyFloor, hasEnglishLabel, hasNoRawLine, hasTie, kindsOf, lacks, parentOf, rowAnchor, stepOver } from '../site/lib/floor.ts';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Out } from '../site/lib/out.ts';
+import { load, rowsOf, type R, type Store } from '../site/lib/store.ts';
 import { officeWords } from '../site/templates/calendar.ts';
-import { anchor, card, faces, link } from '../site/templates/parts.ts';
+import { anchor, card, faces, link, rowsSection } from '../site/templates/parts.ts';
 import { floorProblems, lowLinks, type Built, type Low } from '../tools/check/floor.ts';
+import { tieProblems } from '../tools/check/ties.ts';
+import { country } from '../tools/ingest/lib/country.ts';
+import type { Rec } from '../tools/ingest/lib/types.ts';
 
 const SRC = [{ id: 'source/a-book' }];
 const rec = (id: string, more: Partial<R> = {}): R => ({
@@ -135,7 +142,8 @@ test('a link to a record without a page is a fault: to its address, or with its 
 
 test('the check finds each fault of a built site', () => {
   const low: Low = { id: 'monument/a-gate', cls: 'monument', label: 'A gate', url: '/place/a-town/', lack: ['more'] };
-  const good: Built = { page: (u) => u === '/place/a-town/', rows: () => new Set(['monument/a-gate']), search: new Set(['/monument/a-gate/|A gate']), data: new Set(['monument/a-gate']) };
+  const good: Built = { page: (u) => u === '/place/a-town/', rows: () => new Set(['monument/a-gate']), search: new Set(['/monument/a-gate/|A gate']), data: new Set(['monument/a-gate']),
+    anchored: (u, id) => u === '/place/a-town/' && id === 'row-monument-a-gate', moved: { '/monument/a-gate/': '/place/a-town/' }, nodes: new Set() };
   const faults = (built: Partial<Built>, high = ['place/a-town']) => floorProblems(high, [low], { ...good, ...built }).map((p) => p.message);
   assert.deepEqual(faults({}), []);
   assert.match(faults({ page: () => true })[0]!, /below the floor and has a page/);
@@ -143,4 +151,68 @@ test('the check finds each fault of a built site', () => {
   assert.match(faults({ rows: () => new Set() })[0]!, /no row of \/place\/a-town\//);
   assert.match(faults({ search: new Set() })[0]!, /no entry of the search/);
   assert.match(faults({ data: new Set() })[0]!, /no line of the open data/);
+  assert.match(faults({ anchored: () => false })[0]!, /no element with the id "row-monument-a-gate"/);
+  assert.match(faults({ moved: {} })[0]!, /does not lead to \/place\/a-town\//);
+  assert.match(faults({ nodes: new Set(['monument/a-gate']) })[0]!, /is a node of the graph/);
+});
+
+test('a label in another language, a note, a land, and the country of a subject', () => {
+  const named = (cls: string, x: object, names: object[] = []) => ({ cls, label: 'Mosqu\u00e9e A', names, x }) as unknown as R;
+  assert.ok(!hasEnglishLabel(named('event', { labelLang: 'fr' })));
+  assert.ok(hasEnglishLabel(named('monument', { labelLang: 'fr' }, [{ t: 'Mosqu\u00e9e A', lang: 'fr' }])));
+  assert.ok(!hasEnglishLabel(named('monument', { labelLang: 'fr' })), 'the name has no tag of its language');
+  const g = rec('group/g', { rel: [['located_in', 'place/a-town', { s: 0 }], ['in_land', 'land/l', { s: 0 }]], facts: [{ k: 'note', v: 'x', s: 0 }] } as Partial<R>);
+  assert.deepEqual([...kindsOf(storeOf(fez(), g), g)], ['link:located_in']);
+  const home = { k: 'country', v: country().name, s: 0 };
+  const topic = rec('topic/t', { facts: [home] } as Partial<R>), event = rec('event/e', { facts: [home] } as Partial<R>);
+  assert.ok(hasTie(storeOf(topic), topic), 'a subject is chosen by hand');
+  assert.ok(!hasTie(storeOf(event), event), 'the country alone is no tie of an event');
+  const war = rec('event/war', { rel: [['occurred_at', 'place/a-town', { s: 0 }]] } as Partial<R>), battle = rec('event/b', { rel: [['part_of', 'event/war', { s: 0 }]] } as Partial<R>);
+  assert.ok(hasTie(storeOf(fez(), war, battle), battle), 'the tie of the war is a tie of its battle');
+});
+
+test('the parent: the place, then the state or the person, then the chapter, and never a record without a page', () => {
+  const r = rec('event/a', { rel: [['had_participant', 'state/s', {}], ['occurred_at', 'place/a-town', {}], ['in_period', 'period/p', {}]] } as Partial<R>);
+  const town = fez(), state = rec('state/s');
+  const s = storeOf(r, town, state, rec('period/p'));
+  const known = { occurred_at: {}, had_participant: {}, in_period: {} };
+  const parent = () => parentOf(s, r, known)?.id;
+  assert.equal(parent(), 'place/a-town');
+  town.below = ['more'];
+  assert.equal(parent(), 'state/s');
+  state.below = ['more'];
+  assert.equal(parent(), 'period/p');
+  assert.equal(parentOf(s, { ...r, rel: r.rel!.slice(0, 2) } as R, known), undefined);
+  assert.equal(rowAnchor('event/a-siege'), 'row-event-a-siege');
+});
+
+test('the museum of today: every record below the floor is one row, on the page of its parent or on the list of its class', () => {
+  const store = load();
+  for (const r of store.byId.values()) {
+    if (!r.below) continue;
+    const key = r.parent ?? r.url;
+    assert.ok(rowsOf(store, key).includes(r), r.id);
+    assert.ok(String(rowsSection(store, key)).includes(` id="${rowAnchor(r.id)}" data-record="${r.id}"`), r.id);
+    if (r.parent) assert.equal(store.byId.get(r.parent)?.below, undefined, `${r.parent} has a page`);
+  }
+});
+
+test('a name in a text that would lead to a record without a page stands without the link', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'museum-out-'));
+  try {
+    const out = new Out(dir);
+    out.moved = new Set(['/event/a/']);
+    out.page('/x/', '<a href="/event/a/">A</a> <a href="/event/b/">B</a> <a class="t" href="/event/a/#h-account"><i>A</i></a>');
+    assert.equal(readFileSync(join(dir, 'x', 'index.html'), 'utf8'), '<span class="nopage">A</span> <a href="/event/b/">B</a> <span class="nopage"><i>A</i></span>');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('the check `ties` asks a clause of a record that lies in no place of the museum', () => {
+  const say = (r: Partial<Rec> & { id: string }) => tieProblems([r as Rec]).map((p) => p.message).join();
+  for (const cls of ['person', 'object', 'monument', 'event', 'work', 'group']) assert.match(say({ id: `${cls}/a` }), /does not say what ties it/, cls);
+  assert.equal(say({ id: 'event/a', tie: 'The A Sultanate took part.' }), '');
+  assert.equal(say({ id: 'event/a', rel: [['occurred_at', 'place/town', {}]] }), '');
+  assert.match(say({ id: 'person/a', rel: [['located_in', 'place/town', {}]] }), /does not say/, 'a person lies nowhere');
+  assert.match(say({ id: 'event/a', tie: ' ' }), /the clause of the tie is/);
+  assert.equal(say({ id: 'place/a' }), '');
 });

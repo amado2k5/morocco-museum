@@ -34,6 +34,7 @@ const BL = '\\u025b\\u0263\\u0190\\u0194';
 // never cuts an HTML entity.
 const BETWEEN = '\\s0-9.,:!?()\\[\\]\\-–—/«»';
 const run = (set: string) => new RegExp(`[${set}](?:[${set}${BETWEEN}]*[${set}])?`, 'gu');
+const OPENERS = /[(\[«]/g, CLOSERS = /[)\]»]/g;
 const SCRIPTS: [RegExp, string, string][] = [
   [run(AR), '<bdi lang="ar" dir="rtl">', '</bdi>'],
   [run(HE), '<bdi lang="he" dir="rtl">', '</bdi>'],

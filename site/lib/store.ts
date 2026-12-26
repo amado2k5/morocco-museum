@@ -7,6 +7,7 @@ import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/c
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
+import { CLASS_INDEX } from './class-index.ts';
 import { applyFloor, stepOver, type Lack } from './floor.ts';
 import { sortKey } from './sort-key.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
@@ -39,6 +40,8 @@ export type R = Rec & {
   ty?: number;
   /** Neighbours in time: earlier and later (record ids). */
   nb?: { e?: string; l?: string };
+  /** The record on whose page a record below the floor is a row. None: the list of its class. */
+  parent?: string;
 };
 
 /**
@@ -305,6 +308,19 @@ export function timeNeighbours(store: Pick<Store, 'byClass'>): void {
     }
   }
 }
+
+/** The rows of the page of a record, or of the list of a class (its address): the records below the floor that have it as their parent. */
+export function rowsOf(store: Pick<Store, 'byId'>, parent: string): R[] {
+  let map = ROWS.get(store);
+  if (!map) {
+    map = new Map();
+    for (const r of store.byId.values()) if (r.below) { const k = r.parent ?? CLASS_INDEX[r.cls]!; const l = map.get(k); if (l) l.push(r); else map.set(k, [r]); }
+    for (const l of map.values()) l.sort((a, b) => STORY_CLASSES.indexOf(a.cls) - STORY_CLASSES.indexOf(b.cls) || byTime(a, b));
+    ROWS.set(store, map);
+  }
+  return map.get(parent) ?? [];
+}
+const ROWS = new WeakMap<object, Map<string, R[]>>();
 
 function derive(store: Store): void {
   const { byId } = store;

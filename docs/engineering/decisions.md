@@ -728,6 +728,36 @@ back with the first holder whose road is open, the Metropolitan Museum of Art. T
 Set aside: every object that the holder's search gives for "Morocco" or "Fez" (most of the 625: fezzes, shoes of
 morocco leather, objects of other countries); a review by samples; cards for all pictures, looked at later.
 
+**D72 · Events, groups, works and topics: what brings a record in, the tie, and the floor of a page.**
+
+1. *What brings a record in.* An event of ten kinds (battle, siege, war, treaty, rising, congress, earthquake, epidemic, famine,
+   law) with a place of the museum, a state of the museum that took part, or a row of `schema/ties.json`. A group of history (tribe,
+   confederation, people, Sufi order, community, family) with a seat, an origin or a home in a place of the museum. A
+   work whose author or subject is a record. A topic, a ruling house and a law only from a list (`schema/topics.json`,
+   `groups.json`, `works.json`). "Country: Morocco" alone is no tie. Elections, protests, summits, censuses, accidents and the groups of
+   the present are counted and left out. The rules are in `tools/ingest/lib/wd-slice.ts`, each with a test.
+2. *The line and the clause.* Both are built from statements. "Between A and B" is written only when the source puts the two
+   on opposite sides; for two participants without sides the line says that both took part. A party without a name in the stored copy is a fact of the page: "one more party, for which the
+   museum's copy of the source has no name". It is never guessed. On contested ground the page names both sides or none:
+   the check `territory` fails for an event of Western Sahara that names one side alone, or that lacks the flag of its war.
+3. *The tie.* A person, object, monument, event, work or group that lies in no place of the museum has the field `tie`. The check
+   `ties` fails without it.
+4. *The floor.* The rule and its one function are in D77, item 1. This set adds two things to it. The country of a topic is its
+   tie, because the list of the topics is chosen by hand; the fact names its source. And a chapter is the parent of a record that
+   names no place, state or person with a page.
+5. *The row.* Below the floor a record is a row in the part "Also recorded here" on the page of its parent, else on the list
+   of its class, with its name, its line and its sources. The row has an anchor. A name in a text that would lead to such a record
+   stands without a link. The check is `floor`. (An earlier form of this set linked to the row, and decided the floor in a second function.)
+6. *The measure* is that of D77, item 2. (An earlier form kept `derived/coverage.json` in git.)
+7. *What must not be missed.* `tools/ingest/must.ts` asks of each item of the seven lists whether its entity has a tie. The due items
+   are in `schema/must.json`, the others in `schema/gaps.json` with a reason. A due item without a record is a point of the launch check.
+8. *The chapter of a person who held an office* is the chapter of the office. "Ten years before the death" had put the first
+   Idrisid before the Idrisids; that rule stands for a person without an office.
+9. *A year of the lists of the rulers is the year of the commit*, not that of the build (check `deterministic`).
+
+Set aside: a flag `below-floor` in the data, which goes stale with the first account (the check `floor` refuses it); a page for every record; a tie by the country alone;
+the due items as a failure of `npm run check`, which would be red until the museum is full.
+
 **D77 · The checks that the work orders rest on: a rule stops a commit, and what is not yet full is a point with a name.**
 (The numbers D74 and D75 are left free on this branch.) Many hands fill the museum now. After every piece of work
 they run `npm run check`, which passes on a museum that is still being filled and fails on a fault. What is only not
@@ -736,7 +766,7 @@ yet full is a point of `npm run check:launch`, by name.
 1. **A page (T6).** One function, `site/lib/floor.ts`, decides whether a record has a page; the generator, the graph
    and the check `floor` ask it. A record needs an English label, a stated tie to Morocco, and
    something to read or to see: a position (a place), an account, a picture that may be shown, or three kinds of facts
-   and links. Its line "In one line", where it has one, is not the raw description of a source. A record without a
+   and links. Its line "In one line", where it has one, is not the raw description of a source. The fact `note` and the land of a record are no kinds. A record without a
    line passes this condition: T7 says that a raw description is edited by the museum "or the line is left out", so a
    missing line is allowed, and a person with an account does not lose the page for it. A monument whose one Latin name is French passes with the tag `fr`. The name of a place or a person is
    the same word in both languages, so its tag says nothing. A chapter that a tool worked out from a date is no tie,
@@ -744,7 +774,7 @@ yet full is a point of `npm run check:launch`, by name.
    of the two records states it. A fact or a tie that names no source does not count; a date without one counts where the
    record has one source. A record below the floor is a row of its parent's page, an entry of the search and a line of the open
    data; its address leads to the parent with 302, never 301, because the record may rise above the floor; and it is no node of the
-   graph. No page links to it: the check `floor` reads every link. A source always has its page, because
+   graph. No page links to it: a name in a text that would lead to it is printed without the link, and the check `floor` reads every link. A source always has its page, because
    a citation leads to it; the chapters, lands, doors and stories are the museum's own.
 2. **What is written (T3 to T5).** The build measures the museum and writes `derived/coverage.json`. A text under the
    floor of its kind is a fault, unless a row of `schema/gaps.json` gives the reason (12 words or more, and not those of another row) and three
@@ -760,11 +790,13 @@ yet full is a point of `npm run check:launch`, by name.
    so is a share of the stock ("half the records"). A number word from two to twelve is none: a rule that asked for a row for "two
    records" would teach the workers to add rows. A row of `schema/claims.json` holds a true fixed fact: it names the string or
    the page, and gives the source or the decision. The fourteen lands are one: `schema/lands.json` fixes them by design. On a page,
-   the words of the prose and of the records are what their sources say.
+   the words of the prose and of the records are what their sources say. A text that names the number of the chapters, the lands, the
+   quarters or the doors has the number of the schema, and the two files that state the numbers for machines (`llms.txt`, the index of the open data) say what the records say.
 4. **Scripts (T13).** On the built pages every run of Arabic, Tifinagh and Hebrew names its language and direction,
-   has both brackets of a pair or none, and is in the subset typeface.
-5. **Two builds (T17).** `npm run check:deterministic` builds the whole site twice, the second time in another time zone,
-   and compares every byte. It is a step of `validate` and no part of `npm run check`.
+   is isolated from the words beside it (`<bdi>`, or a block of its own), has both brackets of a pair or none, and is in the subset typeface.
+5. **Two builds (T17).** The check `deterministic`, the last of `npm run check`, builds the site once more in another time zone and
+   compares every byte with `dist/`; it also refuses a clock and chance in the code of the generator. `npm run check:deterministic`
+   builds twice, compares the files of `derived/` too and says where two files part. It is a step of `validate`.
 6. **People without a date of death.** There is no number of them to reach (this replaces a floor of D47). Each has a
    source whose `kind` is an official text (`document`, `official-journal`, `treaty-collection`) or an academic study
    (`book`, `journal`, `article`, `thesis`, `encyclopedia`).

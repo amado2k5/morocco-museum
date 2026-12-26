@@ -3,6 +3,7 @@
 // site/templates/calendar.ts. The rules and their reasons are in docs/engineering/14-calendar.md.
 import type { DateV, Fact, Rel } from '../../tools/ingest/lib/types.ts';
 import { centuryOf, date, year } from './dates.ts';
+import { editionYear } from './edition.ts';
 
 /** The fields of a record that the calendar reads. A record of the build (`R`) has all of them. */
 export type Item = {
@@ -361,7 +362,7 @@ function oneRow(rows: Reign[]): Reign {
 }
 
 /** What the record of one person says about rule. `isHouse` says whether a record is a ruling house. */
-export function reignsOf(r: Item, rules: RulerRules, isHouse: (id: string) => boolean, thisYear = new Date().getUTCFullYear()): Reign[] {
+export function reignsOf(r: Item, rules: RulerRules, isHouse: (id: string) => boolean, thisYear = editionYear()): Reign[] {
   if (r.cls !== 'person') return [];
   const out: Reign[] = [];
   // A row is sure when the record names an office of rule over the country itself.
