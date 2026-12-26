@@ -5,10 +5,11 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { esc, h, markScripts, raw, type Raw } from '../lib/html.ts';
-import { citesOfSource, claim } from '../lib/claims.ts';
+import { begun, citesOfSource, claim } from '../lib/claims.ts';
 import { coverageOf, NO_CHAPTER } from '../lib/coverage.ts';
 import type { Out } from '../lib/out.ts';
 import { anchorHeadings, Notes, prose } from '../lib/prose.ts';
+import { centuryName } from '../lib/dates.ts';
 import { editionDay, EDITION_FILE } from '../lib/edition.ts';
 import { partsOf } from '../lib/texts.ts';
 import { dataFiles, licenceName, licenceOf, odblSources, sourceNames } from '../lib/licence.ts';
@@ -55,6 +56,7 @@ function fill(store: Store, text: string, file: string, figures: string[]): stri
     if (name === 'sources-table') return sourcesTable(store);
     if (name === 'data-table') return dataTable(store);
     if (name === 'coverage-table') return coverageTable(store);
+    if (name === 'century-table') return centuryTable(store);
     if (name === 'changelog') return fill(store, changelog(), 'changelog.d', figures);
     throw new Error(`${file}: unknown token {{${name}${arg ? ':' + arg : ''}}}`);
   });
@@ -77,6 +79,20 @@ function coverageTable(store: Store): string {
   const none = `<tr><th scope="row">${esc(t('coverage.none'))}</th>${ofChapter.map((f) => (f === 'floor' ? '<td></td>' : cell(`coverage:${NO_CHAPTER}:${f}`))).join('')}</tr>`;
   return table(t('coverage.classes'), t('coverage.class'), heads(fields), classes.map((cls) => row(esc(plural(cls)), cls, fields)).join(''))
     + table(t('coverage.chapters'), t('coverage.chapter'), heads(ofChapter), store.chapters.map((x) => row(`<a href="/${x.id}/">${markScripts(esc(x.label))}</a>`, x.id, ofChapter)).join('') + none);
+}
+
+/** The records by class and by the century in which they begin. Only the classes with a dated record have a column. */
+function centuryTable(store: Store): string {
+  const all = begun(store);
+  const classes = Object.keys(store.schema.classes).filter((cls) => [...(all.get(cls)?.keys() ?? [])].some((k) => k !== 'none'));
+  const keys = [...new Set(classes.flatMap((cls) => [...all.get(cls)!.keys()]))];
+  const centuries = keys.filter((k) => /\d/.test(k)).map(Number).sort((a, b) => a - b).map(String);
+  const rows = [...(keys.includes('early') ? ['early'] : []), ...centuries, ...(keys.includes('none') ? ['none'] : [])];
+  const name = (k: string) => (/\d/.test(k) ? centuryName(Number(k)) : t(`begun.${k}`));
+  const caption = esc(t('begun.caption'));
+  return `\n\n<div class="table-wrap" role="region" tabindex="0" aria-label="${caption}"><table><caption>${caption}</caption><thead><tr><th scope="col">${esc(t('begun.century'))}</th>${
+    classes.map((cls) => `<th scope="col">${esc(store.schema.classes[cls]!.plural.replace(/^./, (x) => x.toUpperCase()))}</th>`).join('')}</tr></thead><tbody>${
+    rows.map((k) => `<tr><th scope="row">${esc(name(k))}</th>${classes.map((cls) => `<td class="num">${String(claim(store, `begun:${cls}:${k}`))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>\n\n`;
 }
 
 /** A page or an article that a text cites. It is no collection, so it stands in the library and not in the table. */

@@ -131,6 +131,7 @@ function samplePages(): string[] {
   first(/^\/land\/arabic\/[a-z]+\/$/);
   // The ways of the People hall and the Library hall (decision D74).
   // A prefecture with the part "What to see", and a city with monuments by kind and with its neighbours.
+  first(/^\/time\/deep\/$/);
   first(/^\/door\/[^/]+\/show\/$/);
   for (const u of ['/door/mellah/', '/place/fez-prefecture/', '/place/fez/', '/place/ternata/', '/land/fez-meknes-sais/']) first(new RegExp(`^${u}$`));
   first(/^\/collection\/all\/chapter\/[^/]+\/$/);

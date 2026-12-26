@@ -84,6 +84,9 @@ test('the order is stated and kept', () => {
   assert.match(faults((c) => { c.views.reverse(); }), /follow the alphabet of their holders/);
   // The founder's order for matters of faith is not the alphabet; the article of a name does not count.
   assert.equal(faults((c) => { c.order = 'faith'; c.views.reverse(); }), '');
+  // "As reported by" is no part of a name: such a holder stands where the author's name stands.
+  assert.equal(faults((c) => { c.views[0].holder = 'The Miller'; c.views[1].holder = 'As reported by Peter Vane'; }), '');
+  assert.match(faults((c) => { c.views[0].holder = 'As reported by Peter Vane'; c.views[1].holder = 'The Miller'; }), /"The Miller" stands after "As reported by Peter Vane"/);
   assert.equal(faults((c) => { c.views[0].holder = 'The Baker'; c.views[1].holder = 'Carpenter'; }), '');
 });
 
