@@ -8,7 +8,7 @@ import { NOT_THIS_MUSEUM, Neo4jClient, museumInstance, museumStamp, namesInstanc
 import { project, schemaPredicates } from '../tools/graph/project.ts';
 import { READ_META, sync } from '../tools/graph/sync.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
-import { ENDPOINTS, FREE_TIER, NEIGHBOURS_DEFAULT, NEIGHBOURS_MAX, PATH_FETCH, PATH_LIMIT, SEARCH_LIMIT } from '../workers/graph/src/handlers.js';
+import { ENDPOINTS, FREE_TIER, NEIGHBOURS_DEFAULT, NEIGHBOURS_MAX, PATH_FETCH, PATH_LIMIT, PROVENANCE_CHAIN, PROVENANCE_LINKS, SEARCH_LIMIT } from '../workers/graph/src/handlers.js';
 import worker from '../workers/graph/src/index.js';
 import { GraphUnavailable, SAYS, connect, namesInstance, queryUrl } from '../workers/graph/src/neo4j.js';
 import { BadRequest, ID, clamp, oneOf, recordId, searchText } from '../workers/graph/src/params.js';
@@ -77,7 +77,7 @@ test('every statement is a constant text: no function makes Cypher, and a value 
     'LINEAGE_FORWARD', 'LINEAGE_EDGES', 'PROVENANCE', 'STAMP', 'HEARTBEAT']);
   const parameters = {
     REVISION: [], HEALTH: [], SEARCH: ['limit', 'q', 'word'], RECORDS: ['ids'], NEIGHBOURS: ['id', 'limit'], PATH_DIRECT: ['from', 'limit', 'to'], PATH_HOLDER: ['from', 'limit', 'to'],
-    PATH_ANY: ['from', 'limit', 'to'], LINEAGE_BACK: ['id', 'limit'], LINEAGE_FORWARD: ['id', 'limit'], LINEAGE_EDGES: ['ids'], PROVENANCE: ['id'], STAMP: [], HEARTBEAT: ['at'],
+    PATH_ANY: ['from', 'limit', 'to'], LINEAGE_BACK: ['id', 'limit'], LINEAGE_FORWARD: ['id', 'limit'], LINEAGE_EDGES: ['ids'], PROVENANCE: ['chain', 'id', 'limit'], STAMP: [], HEARTBEAT: ['at'],
   };
   for (const [name, text] of Object.entries(S.STATEMENTS)) {
     assert.equal(typeof text, 'string', name);
@@ -417,10 +417,30 @@ test('provenance gives the findspot, the place of making and the holder, each wi
   assert.equal(a.links[2].from, 1905);
   assert.deepEqual(a.links[2].chain[0], { id: 'place/reedtown', cls: 'place', kind: 'city', label: 'Reedtown', imp: 3, lat: 26.2, lon: 32.8, depth: 1 });
   assert.deepEqual(a.counts, { links: 3 });
+  assert.equal(a.truncated, false);
   // A holder has its own place; a person has none of the four edges.
   assert.deepEqual((await w.body('/provenance?id=holder/reed-museum')).links.map((l) => [l.predicate, l.target.id]), [['located_in', 'place/reedtown']]);
   assert.deepEqual((await w.body('/provenance?id=person/meret')).links, []);
   assert.equal((await w.get('/provenance?id=object/nothing')).status, 404);
+});
+
+test('provenance has a limit: a record with many links gives the first of them and says that there are more', async () => {
+  const w = await world();
+  // Eighty holders for one object, as a record with a fault or a hoard spread over the world has them.
+  const holders = Array.from({ length: 80 }, (_, i) => `holder/test-${String(i).padStart(2, '0')}`);
+  const records = fixture().map((r) => (r.id === 'object/loose-bead' ? { ...r, rel: [...(r.rel ?? []), ...holders.map((id) => ['held_by', id])] } : r))
+    .concat(holders.map((id) => ({ id, kind: 'museum', label: id, src: [{ id: 'source/test-notes' }], prov: { by: 'test', v: 1 }, imp: 4 })));
+  await load(w.fake, records);
+  forgetRevision();
+  const mark = w.mark();
+  const a = await w.body('/provenance?id=object/loose-bead');
+  assert.deepEqual([PROVENANCE_LINKS, PROVENANCE_CHAIN], [50, 200]);
+  assert.equal(a.links.length, PROVENANCE_LINKS);
+  assert.deepEqual([a.counts.links, a.truncated], [PROVENANCE_LINKS, true]);
+  assert.deepEqual(w.sent(mark).find((c) => c.statement === squeeze(S.PROVENANCE)).parameters, { id: 'object/loose-bead', limit: PROVENANCE_LINKS, chain: PROVENANCE_CHAIN });
+  // The database itself stops at the limits: both are in the statement, before the way upward is looked for.
+  assert.match(squeeze(S.PROVENANCE), /ORDER BY type\(r\), t\.id, r\.h LIMIT \$limit RETURN /);
+  assert.match(squeeze(S.PROVENANCE), /depth: length\(p\)\}\]\[\.\.\$chain\]/);
 });
 
 test('health reports the counts against the Free limits, the last sync and the last heartbeat', async () => {
@@ -452,7 +472,8 @@ test('an answer is stored under its revision and served again without a database
   assert.equal(first.headers.get('x-graph-cache'), 'miss');
   assert.equal(first.headers.get('cache-control'), 'public, max-age=300');
   const text = await first.text();
-  assert.deepEqual(w.sent().map((c) => c.statement), [squeeze(S.REVISION), squeeze(S.NEIGHBOURS)]);
+  // The revision is read again after the question: only then is it known that no sync touched the rows meanwhile.
+  assert.deepEqual(w.sent().map((c) => c.statement), [squeeze(S.REVISION), squeeze(S.NEIGHBOURS), squeeze(S.REVISION)]);
   // The key holds the museum, the environment, the revision, the endpoint and the question in its fixed form.
   assert.deepEqual([...w.cache.store.keys()], [`https://graph-cache.invalid/morocco-museum/uat/${w.want.rev}/neighbours?id=person%2Fsened&limit=25`]);
   const mark = w.mark();
@@ -491,11 +512,14 @@ test('two museums in one account never share a stored answer, even at the same r
   assert.notEqual(ours, theirs);
   // A name cannot write itself into the place of the environment or of the revision.
   assert.notEqual(cacheKey('a/production', 'r1', 'x', 'search', {}), cacheKey('a', 'production', 'r1', 'search', {}));
-  // The same database behind two Workers with two names: each keeps its own answers.
+  // Two Workers with two names, each with its own database at the same revision, and one cache: each keeps its own answers.
   const w = await world();
   await w.get('/search?q=sened');
+  const sister = new FakeNeo4j({ statements: S.STATEMENTS, lists: S });
+  await load(sister, fixture());
+  sister.meta.set('sync', { ...sister.meta.get('sync'), stamp: 'sister-museum' });
   const other = { ...w.env, MUSEUM: 'sister-museum' };
-  const again = await handleRequest(new Request(`${SITE}/search?q=sened`), other, {}, w.deps);
+  const again = await handleRequest(new Request(`${SITE}/search?q=sened`), other, {}, { ...w.deps, fetch: sister.fetch });
   assert.equal(again.headers.get('x-graph-cache'), 'miss');
   assert.equal((await w.get('/search?q=sened')).headers.get('x-graph-cache'), 'hit');
   assert.deepEqual([...w.cache.store.keys()].map((key) => new URL(key).pathname.split('/')[1]).sort(), ['morocco-museum', 'sister-museum']);
@@ -790,6 +814,109 @@ test('a Worker that does not know its instance refuses every connection', async 
     assert.equal(w.sent(mark).length, 0);
     assert.throws(() => connect(w.env, w.deps.fetch), GraphUnavailable);
   }
+});
+
+test('a Worker answers no question from a database that carries the stamp of another museum', async () => {
+  const PATHS = ['/search?q=sen', '/neighbours?id=person/sened', '/path?from=person/meret&to=person/sened', '/lineage?id=person/sened', '/provenance?id=object/stela-of-sened', '/health'];
+  const restamp = (w, stamp) => {
+    const meta = { ...w.fake.meta.get('sync') };
+    if (stamp === undefined) delete meta.stamp; else meta.stamp = stamp;
+    w.fake.meta.set('sync', meta);
+  };
+  for (const stamp of ['another-museum', 'Morocco-Museum', '', undefined]) {
+    const w = await world();
+    restamp(w, stamp);
+    for (const path of PATHS) {
+      const res = await w.get(path);
+      const text = await res.text();
+      assert.equal(res.status, 503, `${String(stamp)} ${path}`);
+      assert.deepEqual(JSON.parse(text), { error: { status: 503, message: SAYS.otherStamp } });
+      assert.equal(res.headers.get('cache-control'), 'no-store');
+      assert.ok(!text.includes('another-museum'), 'the answer names the other museum');
+    }
+    assert.deepEqual([...new Set(w.sent().map((c) => c.statement))].sort(), [squeeze(S.HEALTH), squeeze(S.REVISION)].sort(), 'no question about a record was sent');
+    assert.equal(w.cache.store.size, 0);
+  }
+  // A Worker that does not know its own name cannot tell, so it refuses a stamped database.
+  const nameless = await world();
+  delete nameless.env.MUSEUM;
+  for (const path of ['/search?q=sen', '/health']) assert.equal((await (await nameless.get(path)).json()).error.message, SAYS.otherStamp);
+  // The secrets change while the Worker runs. A revision in memory, good for a pause of the database, does not hide it,
+  // and the answers stored before are not served either.
+  const w = await world();
+  assert.equal((await w.get('/search?q=sen')).status, 200);
+  restamp(w, 'another-museum');
+  w.clock.now += REVISION_MS + 1;
+  for (let i = 0; i < 2; i++) assert.equal((await (await w.get('/search?q=sen')).json()).error?.message, SAYS.otherStamp, `try ${i + 1}`);
+  // A pause after that is not covered by the old revision.
+  w.fake.failures.push({ kind: 'status', status: 503 });
+  assert.equal((await w.get('/search?q=sen')).status, 503);
+});
+
+test('while a sync changes the rows, the Worker answers nothing from them and stores nothing', async () => {
+  const w = await world();
+  assert.equal((await w.get('/search?q=sen')).status, 200);
+  const size = w.cache.store.size;
+  const stamp = w.fake.meta.get('sync');
+  w.fake.meta.set('sync', { ...stamp, loading: 'f'.repeat(16) });
+  // The revision in memory is young: the question is asked, and the second reading of the revision refuses the answer.
+  // A record that is not there is no "not found" now: the sync may be about to write it.
+  for (const path of ['/search?q=meret', '/neighbours?id=person/nobody', '/health']) {
+    const res = await w.get(path);
+    assert.equal(res.status, 503, path);
+    assert.deepEqual(await res.json(), { error: { status: 503, message: SAYS.loading } });
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+  }
+  assert.equal(w.cache.store.size, size);
+  // The old revision is forgotten, so a failure of the database does not bring it back.
+  w.fake.failures.push({ kind: 'status', status: 503 });
+  assert.equal((await w.get('/search?q=sen')).status, 503);
+  // A first load has the mark and no revision: that is a load, not an empty database.
+  w.fake.meta.set('sync', { id: 'sync', stamp: MUSEUM, loading: 'f'.repeat(16) });
+  for (const path of ['/search?q=meret', '/health']) assert.equal((await w.body(path)).error.message, SAYS.loading);
+  // The sync ends.
+  w.fake.meta.set('sync', stamp);
+  assert.equal((await w.get('/search?q=meret')).status, 200);
+  assert.equal((await w.get('/neighbours?id=person/nobody')).status, 404);
+});
+
+test('a sync that ends between the question and its answer gives the question a second try, and no third', async () => {
+  const w = await world();
+  await w.get('/search?q=sen');
+  // The whole sync runs after the first reading of the revision: the answer holds rows of two revisions.
+  const next = await load(w.fake, fixture().map((r) => (r.id === 'person/meret' ? { ...r, label: 'Meret the Younger' } : r)), '2026-12-25T06:00:00Z');
+  const res = await w.get('/search?q=meret');
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.deepEqual([body.graph.rev, body.results[0].label], [next.rev, 'Meret the Younger']);
+  assert.ok([...w.cache.store.keys()].filter((k) => k.includes('meret')).every((k) => k.includes(`/${next.rev}/`)), 'nothing new is stored under the old revision');
+  // A revision that changes under every question: two tries, then the answer that the graph is being loaded.
+  let turn = 0;
+  const fetchImpl = async (url, init) => {
+    if (JSON.parse(init.body).statement === squeeze(S.REVISION)) w.fake.meta.set('sync', { ...w.fake.meta.get('sync'), rev: `r${++turn}` });
+    return w.fake.fetch(url, init);
+  };
+  forgetRevision();
+  const mark = w.mark();
+  const never = await handleRequest(new Request(`${SITE}/search?q=reed`), w.env, {}, { ...w.deps, fetch: fetchImpl });
+  assert.equal(never.status, 503);
+  assert.equal((await never.json()).error.message, SAYS.loading);
+  assert.equal(w.sent(mark).filter((c) => c.statement === squeeze(S.SEARCH)).length, 2);
+});
+
+test('a pause of the database between the question and the second reading does not lose the revision in memory', async () => {
+  const w = await world();
+  await w.get('/search?q=sen');
+  let asked = false;
+  const fetchImpl = async (url, init) => {
+    const statement = JSON.parse(init.body).statement;
+    if (asked && statement === squeeze(S.REVISION)) return new Response('', { status: 503 });
+    asked = true;
+    return w.fake.fetch(url, init);
+  };
+  const deps = { ...w.deps, fetch: fetchImpl };
+  assert.equal((await handleRequest(new Request(`${SITE}/search?q=meret`), w.env, {}, deps)).status, 503);
+  assert.equal((await handleRequest(new Request(`${SITE}/search?q=sen`), w.env, {}, deps)).headers.get('x-graph-cache'), 'hit');
 });
 
 // ---------- the heartbeat ----------

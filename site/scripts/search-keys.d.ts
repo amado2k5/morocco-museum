@@ -40,6 +40,10 @@ export function answer(q: string, index: Index, load: (url: string) => Promise<I
 export function classOf(url: string): string;
 export const SCOPES: string[];
 /** The class that the address limits the search to, or "" for the whole museum. */
+export function askedIn(hash: string): URLSearchParams;
+export function searchAddress(q: string, scope?: string): string;
+/** The address of today for an old link with `?q=`, or null. */
+export function askedBefore(at: { search: string; hash: string; pathname?: string }): string | null;
 export function scopeOf(params: { get(name: string): string | null }): string;
 /** An answer limited to one class. */
 export function within<T extends { hits: { url: string }[]; loose?: { url: string }[] }>(found: T, cls: string): T;

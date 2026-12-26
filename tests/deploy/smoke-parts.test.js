@@ -183,6 +183,14 @@ test('an empty or a resting database is a warning; a graph Worker with no connec
   assert.equal(first.warnings.length, 1);
   assert.match(first.warnings[0], /THE GRAPH DATABASE IS EMPTY.*every other page is complete\. Start the workflow "Neo4j sync" on main/);
   assert.match(first.summary, /> \[!WARNING\]\n> THE GRAPH DATABASE IS EMPTY/);
+  // A sync is at work, or one broke off.
+  const loading = await graphService(t);
+  await loading.load();
+  loading.fake.meta.set('sync', { ...loading.fake.meta.get('sync'), loading: 'f'.repeat(16) });
+  const during = await (await museum(t, { graph: loading.origin })).run();
+  assert.equal(during.code, 0, during.text);
+  assert.equal(during.warnings.length, 1, during.text);
+  assert.match(during.warnings[0], /THE GRAPH DATABASE IS BEING LOADED, or a load broke off.*start it again on main/);
   // Paused: no answer, an answer with no result, or an error of the database.
   for (const failure of [{ kind: 'network', code: 'ENOTFOUND' }, { kind: 'status', status: 503 }, { kind: 'status', status: 404 }, { kind: 'neo4j', code: 'Neo.TransientError.General.DatabaseUnavailable', message: 'x', status: 503 }]) {
     const paused = await graphService(t);

@@ -7,7 +7,7 @@ import type { R, Store } from '../site/lib/store.ts';
 const licences = {
   cc0: { label: 'CC0 1.0', copy: true },
   'cc-by': { label: 'CC BY', copy: true, attribution: true },
-  odbl: { label: 'ODbL 1.0', copy: true, attribution: true, share_alike: true },
+  odbl: { label: 'ODbL 1.0', copy: false, attribution: true, share_alike: true },
   'cc-by-sa': { label: 'CC BY-SA', copy: true, attribution: true, share_alike: true },
   'link-only': { label: 'Link only', copy: false },
 };
