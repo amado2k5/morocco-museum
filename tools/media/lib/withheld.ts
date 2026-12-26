@@ -3,11 +3,68 @@ import type { MediaReview } from '../../ingest/lib/media-review.ts';
 import type { Rec } from '../../ingest/lib/types.ts';
 import { baseOf, baseOfKey, mediaIdOfKey, packKeys, publishedKeys } from './published.ts';
 
-type One = Pick<Rec, 'id' | 'flags'> & Partial<Pick<Rec, 'img' | 'rel' | 'file' | 'play' | 'x' | 'lic'>>;
+type One = Pick<Rec, 'id' | 'flags'> & Partial<Pick<Rec, 'img' | 'rel' | 'file' | 'play' | 'x' | 'lic' | 'src'>>;
 
 /** The flags of a record of which no picture is shown. A picture of it is withheld, also when the picture carries no flag. */
 const NEVER_SHOWN = ['prophet-depiction', 'no-depiction'];
 const NO_CARD = 'a picture of human remains has no preview card';
+
+/**
+ * The pictures that are never shown, each with the reason: by a flag of their own, or because they show a record of which no
+ * picture is shown. `img` of a record holds the picture links too, where the caller has added them.
+ */
+export function hiddenPictures(records: Iterable<One>): Map<string, { why: string; rec: One }> {
+  const all = [...records];
+  const withheld = new Map<string, string>();
+  const owner = new Map<string, string>();
+  for (const r of all) {
+    const flag = r.id.startsWith('media/') ? undefined : NEVER_SHOWN.find((f) => r.flags?.includes(f));
+    if (!flag) continue;
+    withheld.set(r.id, flag);
+    for (const m of r.img ?? []) owner.set(m, r.id);
+  }
+  const out = new Map<string, { why: string; rec: One }>();
+  for (const m of all) {
+    if (!m.id.startsWith('media/')) continue;
+    const of = owner.get(m.id) ?? (m.rel ?? []).find((e) => e[0] === 'depicts' && withheld.has(e[1]))?.[1];
+    if (m.flags?.includes('prophet-depiction')) out.set(m.id, { why: `${m.id}: it carries the flag prophet-depiction`, rec: m });
+    else if (of) out.set(m.id, { why: `${m.id}: it is a picture of ${of}, which carries the flag ${withheld.get(of)}`, rec: m });
+  }
+  return out;
+}
+
+/**
+ * A record as the open data give it: nothing for a hidden picture, and any other record without the values that name one (its
+ * id, the base and the address of its files, its file name at Wikimedia Commons). A record that names none comes back as it is.
+ */
+export function openRecords(records: Iterable<One>): <T extends { id: string }>(rec: T) => T | undefined {
+  const hidden = hiddenPictures(records);
+  const flat = (s: string): string => { let t = s; try { t = decodeURIComponent(s); } catch { /* It stays as it is written. */ } return t.replaceAll('_', ' ').toLowerCase(); };
+  const names = [...hidden.values()].flatMap(({ rec }) => [rec.id, baseOf(rec), rec.play?.key, ...(rec.src ?? []).map((s) => s.loc).filter((l) => l?.startsWith('File:')).map((l) => l!.slice(5))])
+    .filter((n) => n !== undefined).map((n) => flat(n).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  // "test/hidden-400.avif" is a file of "test/hidden", and "test/hidden-valley" is another picture.
+  const one = names.length ? new RegExp(`(?<![\\p{L}\\p{N}-])(?:${names.join('|')})(?![\\p{L}\\p{N}]|-(?!\\d+\\.|veil\\b))`, 'u') : undefined;
+  const named = (v: unknown): boolean => typeof v === 'string' && Boolean(one?.test(flat(v)));
+  const clean = (v: unknown, key = ''): unknown => {
+    if (typeof v === 'string') return named(v) ? undefined : v;
+    if (Array.isArray(v)) {
+      // An edge and a fact are one statement each and go as a whole. A source keeps its place: other fields count the sources.
+      if (key === 'rel') return v.filter((e) => !(Array.isArray(e) && named(e[1])));
+      if (key === 'facts') return v.filter((f) => !Object.values(f as object).some(named));
+      if (key === 'src') return v.map((s) => clean(s));
+      const left = v.map((x) => clean(x)).filter((x) => x !== undefined);
+      return left.length || !v.length ? left : undefined;
+    }
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'id' || k === 'label' ? x : clean(x, k)]).filter(([, x]) => x !== undefined));
+    return v;
+  };
+  return (rec) => {
+    if (hidden.has(rec.id)) return undefined;
+    if (!one) return rec;
+    const open = clean(rec) as typeof rec;
+    return JSON.stringify(open) === JSON.stringify(rec) ? rec : open;
+  };
+}
 
 /**
  * Returns a function that gives the reason why a key of the media index may not be uploaded, or nothing. A file goes to
@@ -18,23 +75,14 @@ const NO_CARD = 'a picture of human remains has no preview card';
 export function uploadRule(
   records: Iterable<One>, licences: Record<string, { copy?: boolean }>, review: MediaReview,
 ): (key: string) => string | undefined {
-  const media: One[] = [];
-  const withheld = new Map<string, string>();
-  const shownBy: [string, string][] = [];
-  for (const r of records) {
-    if (r.id.startsWith('media/')) { media.push(r); continue; }
-    const flag = NEVER_SHOWN.find((f) => r.flags?.includes(f));
-    if (!flag) continue;
-    withheld.set(r.id, flag);
-    for (const m of r.img ?? []) shownBy.push([m, r.id]);
-  }
-  const owner = new Map(shownBy);
+  const all = [...records];
+  const media = all.filter((r) => r.id.startsWith('media/'));
+  const hidden = hiddenPictures(all);
 
   const no = (m: One): string | undefined => {
-    if (m.flags?.includes('prophet-depiction')) return `${m.id}: it carries the flag prophet-depiction`;
+    const never = hidden.get(m.id);
+    if (never) return never.why;
     const shows = (m.rel ?? []).filter((e) => e[0] === 'depicts').map((e) => e[1]);
-    const of = owner.get(m.id) ?? shows.find((id) => withheld.has(id));
-    if (of) return `${m.id}: it is a picture of ${of}, which carries the flag ${withheld.get(of)}`;
     if (!licences[m.lic ?? '']?.copy) return `${m.id}: the licence class "${m.lic ?? ''}" does not allow copying`;
     if (review.dropped(m.id) !== undefined) return `${m.id}: the list of looks leaves it out`;
     const gone = shows.find((id) => review.dropped(id) !== undefined);

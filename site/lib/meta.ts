@@ -10,6 +10,7 @@ import type { Out } from './out.ts';
 import type { Store } from './store.ts';
 import { CLASS_INDEX } from '../templates/record.ts';
 import { dataFiles, dataTermsLine, licenceName } from './licence.ts';
+import { openRecords } from '../../tools/media/lib/withheld.ts';
 import { TEXTS_FILE, TEXTS_LICENCE, writings } from './writings.ts';
 
 const SITEMAP_MAX = 45000;
@@ -87,8 +88,11 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
       for (const line of readFileSync(join(dir, f), 'utf8').split('\n')) if (line) lineOf.set((JSON.parse(line) as { id: string }).id, line);
     }
   }
+  // A line of data/ as it is, or without the values that name a hidden picture.
+  const open = openRecords(store.byId.values());
+  const openLine = (line: string): string => { const r = JSON.parse(line) as { id: string }; const o = open(r); return o === r ? line : JSON.stringify(o); };
   const data = files.map((f) => {
-    const text = [...f.ids].sort().map((id) => lineOf.get(id)! + '\n').join('');
+    const text = [...f.ids].sort().map((id) => openLine(lineOf.get(id)!) + '\n').join('');
     const gz = gzipSync(Buffer.from(text, 'utf8'), { level: 9 });
     out.write(`data/${f.name}`, gz);
     return {

@@ -4,10 +4,12 @@ import { test } from 'node:test';
 import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import { MediaReview } from '../tools/ingest/lib/media-review.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
+import { dataFiles } from '../site/lib/licence.ts';
+import type { R, Store } from '../site/lib/store.ts';
 import { readUploadRule } from '../tools/deploy/lib/uploadable.ts';
 import { readIndex } from '../tools/media/lib/pack-index.ts';
 import { baseOf, mediaIdOfKey } from '../tools/media/lib/published.ts';
-import { uploadRule } from '../tools/media/lib/withheld.ts';
+import { hiddenPictures, openRecords, uploadRule } from '../tools/media/lib/withheld.ts';
 
 const LICENCES = { cc0: { copy: true }, nc: { copy: false } };
 const rec = (id: string, more: Partial<Rec> = {}): Rec => ({ id, kind: 'thing', label: id, src: [{ id: 'source/test' }], prov: { by: 'test', v: 1 }, ...more });
@@ -104,4 +106,31 @@ test('the rule on the records of this museum: every file of the index in git may
   assert.ok(lines.length > 0);
   assert.deepEqual(lines.map((l) => [l.k, rule(l.k)]).filter(([, no]) => no), []);
   assert.equal(rule('test/open-400.avif'), 'no media record names it');
+});
+
+test('the open data: no line for a hidden picture, and no other line names it', () => {
+  const rec = (id: string, more: object = {}) => ({ id, kind: 'thing', label: id, src: [{ id: 'source/a' }], prov: { by: 'test', v: 1 }, ...more });
+  const pic = (n: string, more: object = {}) => rec(`media/test-${n}`, { lic: 'cc0', file: { base: `test/${n}`, w: [400], fmt: 'avif' }, ...more });
+  const recs = [
+    rec('person/figure', { flags: ['no-depiction'], img: ['media/test-named'], desc: 'A text that stays.' }),
+    rec('object/page', { img: ['media/test-hidden', 'media/test-seen'], rel: [['made_in', 'place/a'], ['shown_in', 'media/test-hidden']], x: { still: '/media/test/hidden-400.avif', note: 'kept' },
+      facts: [{ k: 'picture', v: 'File:A_made_up_scene.jpg', s: 0 }, { k: 'near', v: 'test/hidden-valley', s: 0 }] }),
+    pic('named'), pic('seen'), pic('depicts', { rel: [['depicts', 'person/figure']] }), pic('remains', { flags: ['human-remains'] }),
+    pic('hidden', { flags: ['prophet-depiction'], file: undefined, x: { base: 'test/hidden' }, src: [{ id: 'source/commons', loc: 'File:A made up scene.jpg' }] }),
+  ] as unknown as Rec[];
+  const hidden = hiddenPictures(recs);
+  assert.deepEqual([...hidden.keys()].sort(), ['media/test-depicts', 'media/test-hidden', 'media/test-named']);
+  const open = openRecords(recs);
+  assert.equal(open(recs.find((r) => r.id === 'media/test-hidden')!), undefined);
+  const page = open(recs[1]!)!;
+  assert.deepEqual(page, { ...recs[1], img: ['media/test-seen'], rel: [['made_in', 'place/a']], x: { note: 'kept' }, facts: [{ k: 'near', v: 'test/hidden-valley', s: 0 }] });
+  const figure = open(recs[0]!)!;
+  assert.deepEqual([figure.desc, 'img' in figure], ['A text that stays.', false]);
+  // A record that names none is the same object: its line is written as it stands in data/.
+  const seen = recs.find((r) => r.id === 'media/test-seen')!;
+  assert.equal(open(seen), seen);
+  // The files of the open data: the ids, and so the numbers beside them.
+  const byId = new Map(recs.map((r) => [r.id, r as unknown as R]));
+  const store = { byId, byClass: new Map([['media', [...byId.values()].filter((r) => r.id.startsWith('media/'))]]), schema: { licences: {} } } as unknown as Store;
+  assert.deepEqual([...dataFiles(store)[0]!.ids].sort(), ['media/test-remains', 'media/test-seen']);
 });
