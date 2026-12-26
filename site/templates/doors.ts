@@ -15,7 +15,7 @@ import { crossingLine, landName } from './axes.ts';
 import { cards, countHead, crumbs, figure, foreign, hasThumb, kindLabel, langName, link, openingFigure, picturesOf, years } from './parts.ts';
 import { listPages } from './lists.ts';
 import { dotsMap } from './locator.ts';
-import { sourceItems } from './record.ts';
+import { sourceItems } from './source-items.ts';
 import { showShell, STORY_CSS } from './story.ts';
 import { sourceSlides } from '../lib/card-slides.ts';
 import { page, STAR } from './shell.ts';
