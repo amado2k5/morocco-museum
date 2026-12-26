@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
-import { careNotice, hasCare } from '../lib/care.ts';
+import { careNotice } from '../lib/care.ts';
+import { underCaution } from '../../tools/media/lib/published.ts';
 import { officeWords } from '../lib/calendar.ts';
 import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
 import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
@@ -556,8 +557,8 @@ ${sourcesSection(store, r, notes)}
 </article>`;
 
   const leadMedia = pictures[0] ? store.byId.get(pictures[0]) : undefined;
-  // A flagged picture gives no preview card, and neither does a page with the care notice.
-  const image = leadMedia?.file && !leadMedia.flags?.length && !hasCare(r)
+  // A flagged picture gives no preview card, and neither does a page under a caution (painful history, a contested matter).
+  const image = leadMedia?.file && !leadMedia.flags?.length && !underCaution(r)
     ? `/media/${leadMedia.file.base}-${leadMedia.file.w.find((w) => w >= 960) ?? leadMedia.file.w[leadMedia.file.w.length - 1]}.${leadMedia.file.fmt}` : undefined;
   const name = fullName(store, r);
   // A search engine shows this line under the title. An object says where it was found and who keeps it.

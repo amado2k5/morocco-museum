@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { CARE_KINDS, careFaults, careNotice } from '../site/lib/care.ts';
+import { underCaution } from '../tools/media/lib/published.ts';
 import type { Out } from '../site/lib/out.ts';
 import type { R, Store } from '../site/lib/store.ts';
 import { parseStory, storyRecord } from '../site/lib/story.ts';
@@ -89,6 +90,19 @@ test('a record page with the flag shows the notice and has the card of the museu
   assert.match(html, /og:image" content="[^"]*\/share\.jpg"/);
   assert.doesNotMatch(html, /media\/share/);
   assert.match(html, /<figure class="fig lead">/, 'the picture itself stays on the page');
+});
+
+test('a record under a caution has the card of the museum, whatever the flags of its picture say', () => {
+  const page = (id: string, flags: string[]) => { const x = { id, label: 'A record', img: ['media/commons-7'], flags }; const store = storeOf(PICTURE, x); return recordPage(store, store.byId.get(id)!).html; };
+  assert.match(page('event/a-treaty', []), /\/media\/share\/commons\/7\.jpg/);
+  for (const flag of ['contested', 'western-sahara']) {
+    const html = page('event/a-treaty', [flag]);
+    assert.match(html, /og:image" content="[^"]*\/share\.jpg"/, flag);
+    assert.doesNotMatch(html, /media\/share/, `${flag}: neither the card nor the data for search engines`);
+    assert.match(html, /<figure class="fig lead">/, 'the picture itself stays on the page');
+  }
+  for (const flag of ['prophet-depiction', 'no-depiction', 'human-remains', 'contested', 'care', 'western-sahara', 'spanish-city']) assert.equal(underCaution({ flags: ['snapped', flag] }), true, flag);
+  for (const flags of [undefined, [], ['snapped', 'outside', 'off-map']]) assert.equal(underCaution({ flags }), false);
 });
 
 test('a story names the kinds in its front part, and both its pages show the notice before the opening', () => {

@@ -111,7 +111,8 @@ marks, italics, the views of a story, markers, addresses, code and comments. It 
 The record has the flag `care`, and `x.care` lists the kinds: `violence`, `slavery`, `famine`, `epidemic`,
 `earthquake`. A story names them in its front part: `care: violence, famine`. The page shows one line for each kind
 before the account. The preview card is that of the museum and not a picture of the record: the same road as for a
-picture with a flag. The picture itself stays on the page.
+picture with a flag. The picture itself stays on the page. The same holds for every record under a caution (`underCaution`
+in `tools/media/lib/published.ts`): a contested matter, and a place whose page carries a standing note.
 
 The check fails when an account holds a word of the list `care` and the record has not the flag. A word in quotation
 marks counts too, because the page tells of it. When the site is built, the check reads the pages of the flagged
