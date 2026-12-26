@@ -68,6 +68,9 @@ export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<stri
     if ((f.k === 'population' || f.k === 'households') && !/^\d{4}$/.test(String(f.at ?? ''))) say(r.id, `the count "${f.k}" (${String(f.v)}) has no year`);
   }
 
+  // "City" and "town" are words of the census (decision D58). A place of a province that is no unit is neither.
+  for (const r of recs) if (r.ext?.hcp === undefined && typeof r.x?.prov === 'string' && (r.kind === 'city' || r.kind === 'town')) say(r.id, `a place that is no unit of the list is called a ${r.kind}; the census decides that word`);
+
   // Each unit by itself.
   for (const r of units) {
     if (!/\p{Script=Latin}/u.test(r.label)) say(r.id, `the name "${r.label}" has no Latin letters`);

@@ -82,6 +82,12 @@ test('a code stands on one record, and the count of the list names the list as i
   assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, kind: 'village' }))).slice(0, 1), ['place/c1: a record with a code of the list has the kind "village"; a unit is a region, a province, a prefecture, a commune (also as a town or a city) or an arrondissement']);
 });
 
+test('a place that is no unit is neither a city nor a town', () => {
+  const low = (kind: string): Rec => ({ id: 'place/jrawa', kind, label: 'Jrawa', x: { prov: 'Q1' }, src: [{ id: 'source/wikidata' }], prov: { by: 'test', v: 1 } });
+  assert.deepEqual(problems([...tree(), low('settlement')]), []);
+  assert.deepEqual(problems([...tree(), low('city')]), ['place/jrawa: a place that is no unit of the list is called a city; the census decides that word']);
+});
+
 test('a unit shows one count of people: an older count beside it is a problem', () => {
   const older = change('place/c1', (r) => ({ ...r, facts: [...r.facts!, { k: 'population', v: 11, at: '2014', s: 1 }], src: [CENSUS, { id: 'source/wikidata' }] }));
   assert.deepEqual(problems(older), ['place/c1: the record has 2 counts "population"; a unit of the list shows one, that of 2024']);

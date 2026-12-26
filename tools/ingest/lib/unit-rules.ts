@@ -2,7 +2,7 @@
 // urban, what a place is called, which name and which point it takes. They stand apart from the tool, so that a test
 // can give them a case that the data of today does not show (tests/unit-rules.test.ts; the fresh review of Set 4,
 // finding 12). See docs/engineering/05-ingest.md, section 7.
-import { agreesWith, foldArabic, foldLatin, looseness, sameName, type Douar, type Unit } from './census.ts';
+import { agreesWith, foldArabic, foldLatin, km, looseness, sameName, SEAT_NEAR_KM, type Douar, type Unit } from './census.ts';
 import { placeLabel } from './place-label.ts';
 import { isIrcam } from './tifinagh.ts';
 import { val, type WdEntity } from './wd.ts';
@@ -156,3 +156,61 @@ export const unitLine = {
   lower: (kind: string, holder: string | undefined, province?: string): string =>
     `${kind.charAt(0).toUpperCase()}${kind.slice(1)}${province ? ` in ${province} of ${DIVISION}` : holder ? ` in ${holder}` : ''}.`,
 };
+
+/** A point as [latitude, longitude]. */
+export type Point = [number, number];
+/** A place that is no unit, this near to a unit and with its name, is that unit. */
+export const SAME_PLACE_KM = 1;
+/** A place that is no unit lies this near to a commune of the province that it names, or its point or its province is wrong. */
+export const PROVINCE_NEAR_KM = 25;
+/** The point of a region, a province or a prefecture lies this near to one of its communes, or it is the point of something else. */
+export const WIDE_NEAR_KM = 30;
+/** How far the nearest of the points lies. Infinity when there is none. */
+export const nearestKm = (at: Point, points: Iterable<Point>): number => Math.min(Infinity, ...[...points].map((p) => km(at, p)));
+/** Of several points of one entity, the one nearest to the seat; without a seat, the first. */
+export const pointOf = (points: Point[], seat: Point | undefined): Point | undefined => (seat ? [...points].sort((a, b) => km(a, seat) - km(b, seat))[0] : points[0]);
+
+/**
+ * The point of a commune: the point of its entity that lies nearest to its seat, or the seat itself when that point lies
+ * more than SEAT_NEAR_KM away, or nearer to the seat of another commune than to its own (`others`).
+ */
+export function communePoint(points: Point[], seat: Point | undefined, others: Iterable<Point>): { at: 'entity' | 'seat'; geo: Point; why?: 'no point' | 'far' | 'another seat' } | undefined {
+  const own = pointOf(points, seat);
+  if (!seat) return own && { at: 'entity', geo: own };
+  if (!own) return { at: 'seat', geo: seat, why: 'no point' };
+  const far = km(own, seat);
+  if (far > SEAT_NEAR_KM) return { at: 'seat', geo: seat, why: 'far' };
+  if (nearestKm(own, others) < far) return { at: 'seat', geo: seat, why: 'another seat' };
+  return { at: 'entity', geo: own };
+}
+/** The point of a region, a province or a prefecture: the point of its entity, or its seat when that point lies far from every one of its communes. */
+export function widePoint(points: Point[], seat: Point | undefined, communes: Point[]): { at: 'entity' | 'seat'; geo: Point; why?: 'no point' | 'far' } | undefined {
+  const own = pointOf(points, seat);
+  if (own && (nearestKm(own, communes) <= WIDE_NEAR_KM || !seat)) return { at: 'entity', geo: own };
+  return seat && { at: 'seat', geo: seat, why: own ? 'far' : 'no point' };
+}
+
+/** A unit as a place below it is compared with it. */
+export type NamedPoint = { id: string; names: string[]; geo: Point };
+/**
+ * The unit that a place that is no unit is the same as: within SAME_PLACE_KM, and each of its names agrees with a name
+ * of the unit. The nearest one. One name is not enough: أنفا العليا is as near to أنفا as two spellings of one name
+ * are, and "Anfa Supérieur" is a quarter of Anfa.
+ */
+export const sameUnit = (names: string[], at: Point, units: NamedPoint[]): NamedPoint | undefined =>
+  units.filter((u) => km(at, u.geo) <= SAME_PLACE_KM && names.length > 0 && names.every((n) => u.names.some((x) => sameName(n, x)))).sort((a, b) => km(at, a.geo) - km(at, b.geo))[0];
+/**
+ * An ancient city beside or below a commune of its name is another thing than the commune: Volubilis lies in the
+ * commune Oualili, whose Arabic name is the same word, and keeps its own record.
+ */
+export const isOwnThing = (kind: string): boolean => kind === 'ancient-city';
+
+/**
+ * The kind of a place that is no unit, from the kinds that its types give, in the order of schema/wikidata-types.json.
+ * "City" and "town" are words of the census (decision D58), so such a type is passed over. An ancient city is one, also
+ * when the source calls it a settlement too.
+ */
+export function lowerKind(kinds: string[]): string {
+  if (kinds.includes('ancient-city')) return 'ancient-city';
+  return kinds.find((k) => k !== 'city' && k !== 'town') ?? 'settlement';
+}
