@@ -1,5 +1,5 @@
 {
-  "about": "The well-known subjects of Morocco. 'subjects': the Wikidata id, the name and the record of the museum. 'left': the Wikidata id, or for an object without one the key of its holder and its number there (`met:141587`), the name and the reason why the museum has no record of it. The check `gaps` fails when a subject has lost its record, and when a row of the must-not-miss lists (index/must-not-miss/) stands in neither list (target T1 of docs/engineering/plan.md). When a subject must go, move its row to 'left' and write the reason.",
+  "about": "The well-known subjects of Morocco. 'subjects': the Wikidata id, the name and the record of the museum. 'left': the Wikidata id, or for an object without one the key of its holder and its number there (`met:141587`), the name and the reason why the museum has no record of it. The check `gaps` fails when a subject has lost its record, and when a row of the must-not-miss lists (index/must-not-miss/) stands in neither list (target T1 of docs/engineering/plan.md). When a subject must go, move its row to 'left' and write the reason. 'texts': a text of content/en/ that stays under the floor of its kind (docs/editorial/writing.md, section 3): 'id', 'has' (the words, the citations and the sources, written by `npm run coverage` and never by hand), 'reason' (a sentence of twelve words or more, its own and not that of another row) and 'searched' (three or more different places where more was looked for: the id of a source record, the name of a harvest in the manifests, or an address). 'chapters': a chapter with fewer records with an account than its floor: 'chapter', 'floor' and 'has' (written by the tool), 'reason' and 'searched'; the page of such a chapter says that the open sources carry fewer records for its time.",
   "subjects": [],
   "left": [
     ["Q6250", "Western Sahara", "A contested status: see the story story/western-sahara-perspectives. The territory has no record of the class state; its lands and places have records, and each page carries the standing note."],
@@ -1251,5 +1251,9 @@
     ["Q142568372", "Hafsid–Banu Ghaniya War", "The list was made by links between pages, not by subject."],
     ["Q142835239", "Zayyanid–Spanish conflicts", "The list was made by links between pages, not by subject."],
     ["Q142873651", "مفهوم الدولة (2014)", "The rules leave this kind of thing out (schema/wikidata-types.json)."]
-  ]
+  ],
+  "texts": [
+    { "id": "story/western-sahara-perspectives", "has": { "words": 243, "citations": 2, "sources": 2 }, "reason": "The positions stand on the cards of this page, each with its holder, its date and its source; the prose around them only says what the page covers, because a longer text of the museum's own would come near to a verdict.", "searched": ["source/minurso-background", "source/un-s-2016-355", "source/un-s-2023-729", "source/un-s-res-2602-2021", "https://minurso.unmissions.org/en/security-council-resolutions-and-statements"] }
+  ],
+  "chapters": []
 }
