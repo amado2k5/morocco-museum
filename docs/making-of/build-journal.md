@@ -184,8 +184,8 @@ the death of Abu Inan Faris), both are named and the museum does not choose.
   ruler of a state that a chapter is named for now stands under that chapter only.
 
 - A book's page said "Year 1,953", showed the code of its language, named the chapter of its year of print, and
-  cited itself as its source. It now names the holder of its scan (447 volumes come from Arabic Collections
-  Online, 384 from the Internet Archive), and a row "Rights" says in words what the museum does with the book.
+  cited itself as its source. It now names the holder of its scan (447 records with 541 volumes come from Arabic
+  Collections Online, 384 records with 469 volumes from the Internet Archive), and a row "Rights" says in words what the museum does with the book.
 - The first photographs woke five more tests of the engine that had waited for "a picture". Two were about the
   pictures of Wikimedia Commons and now wait for that source. Three held the fullness of the sister museum; their
   questions are points of the launch check. Lesson: `the-first-record-of-a-class-wakes-waiting-tests`.
@@ -195,5 +195,38 @@ the death of Abu Inan Faris), both are named and the museum does not choose.
 
 **The proof of the path.** `npm run prove` runs the tools of a deploy in their order on one machine, with stand-ins
 for the bucket and the database: the publisher plans and writes nothing (4,393 writes planned, 0 objects after the plan); it then writes the build, every key under `morocco/`; a second run has nothing to write; the site Worker's code serves what was published; the graph service answers with 289 nodes and 426 relationships behind it; the smoke test of a deploy passes its 74 checks; a word of the texts is found through the site; the page of the Marinid sultanate answers with its 31 links from the graph; one photograph of a coin comes from the bucket with its full 337,405 bytes. Nothing leaves the machine and no secret is read. The workflow `validate` runs it on every commit.
+
+**The fresh review before the merge.** Two reviewers that had not seen the work read the set when all 35 checks
+and the suite were green: one read the whole set as a visitor and as an engineer (16 findings), one read the
+library tools (9 findings). Neither found a reason to stop the merge; both found faults that a visitor would
+meet. What was repaired in the set:
+
+- *A sultan who died before he ruled.* The source knows some dates only to the decade. The tool kept the first
+  year of the decade and the page wrote "c. 1380", so Abu Zayyan Muhammad V "died c. 1380" and ruled from 1386.
+  The source also gives a second, exact value and bounds for such a date; the tool now reads them (he died in
+  1387), and a date that stays a decade is written "the 1380s". Nine records changed. A second value of the
+  source that names another year stands in the note of the date ("the source also gives 1362").
+- *Two answers on one page.* A sultan with two rules had "Later: X" beside "Succeeded by: Y". The steps Earlier
+  and Later now follow the rules in their order, not the persons, and a test holds that they never contradict the
+  source's own statement.
+- *A rule outside a life.* The check of lives now finds a rule that begins after the death or before the birth.
+- *A check that passed the case in its own header.* The check of positions let a province tie the four places on
+  its point to each other. A record that holds the others of a point now ties nothing.
+- *A page that stated a rule it no longer followed.* The rulers page says that each ruler stands under the
+  chapters of his years; the first Marinid emirs stand under the Marinids only. The page now says so, and the
+  chapter of their years names them and points to their rows.
+- *A question that a repaired test had lost.* A family of pictures that the media index lacks is a point of the
+  launch check, and a test holds the two lists together.
+- *One date of three.* The account gave one of the three dates that the source holds for the death of Abu Inan
+  Faris, and called it the source's date. It now names the three.
+- *Documents behind the work.* The plan, the hosting document and one decision said what was true a day before.
+- The library tools: REVIEW-LIBRARY-PARAGRAPH
+
+Two tests had held a fault in place: one expected "c. 1930" for a decade, one expected every ruler to lead back
+to the one before by person. Each was changed to the right rule with the review's case as its fixture; no check
+was made weaker. Carried to a later set, each with its line in `plan.md` §4b: the population of a place (Set 4
+takes the census of 2024), a province on both sides of the parallel of the standing note (Set 4), the labels of
+the coins (Set 7), the doubts about three rulers that only a printed list can settle (Set 5). Lessons:
+`a-decade-is-not-its-first-year`, `a-test-can-hold-a-fault-in-place`.
 
 **Measures.** The build writes 1,993 pages (4,394 files) from 1,141 records. All 35 checks pass. The browser check found no problem on 59 pages at 14 sizes. The whole suite has 1,385 tests: on the builder's machine 1,363 pass and 12 wait for records; the 10 others are the tests of the local Workers runtime, which did not start within three minutes on the shared drive in that run (they passed in the run before, and the build machine of `validate` runs them). The type check passes. The launch check lists 75 points that stand between the museum and its launch; it is not a failure of this set, it is the list of the work ahead.

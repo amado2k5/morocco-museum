@@ -419,3 +419,17 @@ the page says "Public domain, as its holder states". A volume printed in or befo
 agree. A book that a harvest list names keeps the status that a person gave it. The class `morocco-pd` set the
 example: it also is public domain by a statement that the museum has not checked for other countries, and it is not
 copied either. `tests/library-morocco.test.ts` holds the rule.
+
+**D61 · A date that the source knows to the decade stays a decade, and a second value of the source stands in the note.**
+(The numbers D55 to D60 are the decisions of Set 4, written on its branch on the same day.) The tool reads a
+coarse date of Wikidata with the other values and the qualifiers of the same statement: one exact year inside the
+range is the date; an earliest and a latest date make "about" with a note; else the date stays coarse. The page
+writes "the 1380s", never "c. 1380". An exact date keeps a note "the source also gives …" when the source holds a
+second value in another year, or in another month of the same year; the check of lives reads that note. The
+museum does not choose between two values of one source: the preferred one is the date, the other is shown.
+
+**D62 · The steps "Earlier" and "Later" between rulers follow the rules, not the persons.**
+A person can rule twice. The line of a state is the list of its rules in their order; the step back from a ruler
+is the person of the rule before his first rule, and the step on is the person of the rule after his last rule.
+For a ruler with one rule the two steps lead back to each other; for a ruler with two they need not. A test holds
+that no step contradicts a `successor_of` of the source.
