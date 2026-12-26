@@ -56,6 +56,23 @@ Every file has these parts, in this order.
   step read also the count of open files (`sysctl kern.num_files kern.maxfiles`). Commit and push small pieces
   often, because a restart clears the scratch folders and the memory disks. Look inside a disk image in one
   command, and eject or delete it in a later one, never in the same command: another session may be using it.
+- **Rules from the sister museum** (Egypt's handover and lessons, read again on 26 December 2026).
+  - A tool without its input stops with an error. It never writes an empty shard over a full one.
+  - A side record (a picture, a source of one object) goes into the shard of its main record.
+  - After an ingest, count what the tool dropped for each property, and compare the derived fields of the
+    neighbours of the new records, not only the new records.
+  - When the drive holds both an extract from an API and a full dump of the same holder, count both; the larger
+    one is the input.
+  - A column of a source that names two units is read row by row; a number never takes the unit of its column.
+  - A decision that narrows a rule changes the rule and its test in the same commit.
+  - The hand-formatted files of `schema/` are edited as text. No tool loads one and writes it back.
+  - A running shell script is never edited; copy it, edit the copy, start the copy.
+  - Many small files of the turning disk are read in the order in which they were written (the manifest's
+    order), not in the order of their names.
+  - After a new field reaches a template, build and look at one page that has it, at 390 and at 1440.
+  - A security risk or a private matter goes into the report to the founder, never into this public repository.
+  - A repair of the engine that the sister museum lacks is named in the report, so that the founder can pass it
+    on. Open now: Egypt's smoke test compares only the stylesheets and scripts under `assets/` (D76).
 - **Nobody deploys.** No agent starts a deploy, a media upload or a graph sync, plan-only runs included, creates
   a secret or changes the zone. The runbook tells the founder what to start.
 
@@ -87,9 +104,9 @@ own worktree. The list is filled as phase A settles each part; a line without a 
 | 18 | The cards of the register of contested matters | 16 | G |
 | 19 | Stories, walks and the pages for a class | 17 | H |
 | 20 | Search guides, the list of names, the sitemaps | 17 | H |
-| 21 | The graph: the projection, its size, the dry run | 17 | H |
+| 21 | The graph: the projection, its size, the dry run; the browser check looks at the three states of the connections (an answer, an empty answer, the service away) | 17 | H |
 | 22 | The legal, method and data pages with the measured numbers | 20, 21 | I |
 | 23 | Fill and fix: the gaps by chapter and by land, the count before 1800 | 17 | I |
 | 24 | The museum read against itself | 23 | J |
-| 25 | The launch check to zero (one point: the harvest is FINAL and the last import took every live line), the runbook's numbers, the questions for the founder | 24, 00 run again | K |
+| 25 | The launch check to zero (one point: the harvest is FINAL and the last import took every live line), the runbook's numbers (the table of the exact value of every field of every workflow that the founder starts; the shared allowance of one million free writes for all museums and the writes of one full deploy; how to delete a hidden picture and purge its address), one look on a real phone or the simulator, the questions for the founder | 24, 00 run again | K |
 | 26 | The door on islam.museum, after the first deploy: one pull request for a banner and links, like islam.museum's pull request 11990; all seven languages checked; `/` is Arabic and `/en/` is English, and both are tested; the founder merges. No change to `scripts/r2-cleanup.mjs`: the Egypt session's pull request adds `morocco/` to its list | the founder's deploys | L |

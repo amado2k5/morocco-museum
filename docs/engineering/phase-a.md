@@ -141,8 +141,14 @@ The ground-work session harvests and reads (OCR); this session ingests, writes a
 | Point | State | Where |
 |---|---|---|
 | 1. The storage folder; the clean-up script of islam.museum | On `main` of `amado2k5/islam-museum` the script protects `games`, `dive`, `university`, `school` and `_r2-sync` only: `morocco/` is not on its list, and no open pull request was listed on 26 December. The founder is told at the checkpoint, and does not run the clean-up before it is | the runbook; work order 26 opens no pull request for it |
-| 2. Old stylesheets and scripts at the edge | Compared with Egypt's pull request 42 by a helper; the smoke test must compare every stylesheet and script | branch `phase-a-egypt2`, D76 |
-| 3. The focus outline of the search field | The rule of Egypt's pull request 43, taken over and looked at | branch `phase-a-egypt2`, D76 |
+| 2. Old stylesheets and scripts at the edge | The Worker already gave each stored copy its own time. One gap closed: the smoke test compares every stylesheet and script of the manifest, in whatever folder (Egypt's still compares only `assets/`) | pull request 11, D76 |
+| 3. The focus outline of the search field | The fault was here too. Fixed; the browser check reads the ring from the pixels | pull request 11, D76 |
 | 4. A hidden picture is not a deleted file | Pictures are reviewed before the first upload; what is refused never enters a pack; the list of files to delete goes to the founder | work order 12; the runbook |
 | 5. The door on islam.museum | One pull request like 11990, seven languages, `/` and `/en/` both tested, the founder merges | work order 26 |
 | 6. This Mac | One heavy build at a time, memory and open files read first, small commits pushed often, a disk looked at in one command and ejected in a later one | the rules of every work order |
+
+A helper read Egypt's `20-next-country.md` (56 points) and its 73 lessons against this museum: 21 rows were
+missing. Twelve are now rules of every work order; the graph's three states are in work order 21; the runbook's
+table of exact values, the shared allowance of writes, the deletion of a hidden picture and the look on a real
+phone are in work order 25 and in the runbook of phase A; the checks `floor`, `coverage` and `claims` that the
+plan promises are on the open list of phase A (section 2). Two lessons apply only where a film is made.
