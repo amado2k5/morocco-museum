@@ -65,6 +65,10 @@ test('no English label, a thin kind, a person with no article, the caution and t
   // A person needs an article or an office.
   assert.equal(why(entity('Q90000001', { sl: {} })), 'another reason: skip: person with no article and no office');
   assert.equal(why(entity('Q90000001', { sl: {}, c: { P39: ['Q90000030'] } })), 'kept');
+  // An article in French counts like one in English or in Arabic; one in another language does not.
+  assert.equal(why(entity('Q90000001', { sl: { fr: 'Un nom' } })), 'kept');
+  assert.equal(why(entity('Q90000003', { sl: { fr: 'Un nom' } })), 'kept');
+  assert.equal(why(entity('Q90000001', { sl: { commons: 'Category:A name' } })), 'another reason: skip: person with no article and no office');
   // The museum's own caution, and the list that relaxes it.
   assert.equal(why(entity('Q90000001', { den: 'convicted of fraud' })), 'another reason: skip: caution (the description of a person)');
   assert.equal(why(entity('Q90000001', { c: { P106: ['Q90000010'] } })), 'another reason: skip: caution (the description of a person)');
