@@ -9,6 +9,8 @@
  */
 export const SAYS = Object.freeze({
   notConfigured: 'The graph database is not configured.',
+  notThisMuseum: "The NEO4J_URI secret does not name this museum's instance.",
+  otherStamp: 'The graph database carries the stamp of another museum.',
   refused: 'The graph database refused the connection.',
   silent: 'The graph database did not answer.',
   resting: 'The graph database is not available. It may be paused or starting.',
@@ -40,7 +42,25 @@ export function queryUrl(uri, database) {
 }
 
 /**
- * @param {{NEO4J_URI?: string, NEO4J_USERNAME?: string, NEO4J_PASSWORD?: string, NEO4J_DATABASE?: string}} env
+ * True when the host name of the address begins with the id of the instance and a dot (`<id>.databases…`). A user
+ * part and a port are not part of the host name. An address that cannot be read, or an id that is not one part of a
+ * host name, gives false. The tools have the same rule (tools/graph/neo4j.ts); a test holds the two together.
+ */
+export function namesInstance(uri, instance) {
+  const id = String(instance ?? '').trim().toLowerCase();
+  if (!/^[a-z0-9][a-z0-9-]{0,62}$/.test(id)) return false;
+  const m = /^[a-z][a-z0-9+]*:\/\/([^/?#]+)/i.exec(String(uri ?? '').trim());
+  if (!m) return false;
+  const host = m[1].slice(m[1].lastIndexOf('@') + 1).replace(/:\d+$/, '').toLowerCase();
+  return host.startsWith(`${id}.`);
+}
+
+/**
+ * The one way to the database. Every question and the heartbeat pass through here, so the rule below holds for all
+ * of them: the address in the secret must name this museum's instance. The id of the instance is the variable
+ * GRAPH_INSTANCE of the configuration file. It is public; the four secrets are not. If the secrets ever held the
+ * values of another museum, the Worker would refuse here, before any request, and neither read nor write there.
+ * @param {{GRAPH_INSTANCE?: string, NEO4J_URI?: string, NEO4J_USERNAME?: string, NEO4J_PASSWORD?: string, NEO4J_DATABASE?: string}} env
  * @param {typeof fetch} fetchImpl
  */
 export function connect(env, fetchImpl) {
@@ -48,6 +68,8 @@ export function connect(env, fetchImpl) {
   if (!env.NEO4J_URI || !env.NEO4J_USERNAME || !env.NEO4J_PASSWORD || !env.NEO4J_DATABASE) {
     throw new GraphUnavailable(SAYS.notConfigured);
   }
+  // A Worker that does not know its instance cannot tell, so it refuses too. The message holds no value.
+  if (!namesInstance(env.NEO4J_URI, env.GRAPH_INSTANCE)) throw new GraphUnavailable(SAYS.notThisMuseum);
   const url = queryUrl(env.NEO4J_URI, env.NEO4J_DATABASE);
   const bytes = new TextEncoder().encode(`${env.NEO4J_USERNAME}:${env.NEO4J_PASSWORD}`);
   const auth = 'Basic ' + btoa(String.fromCharCode(...bytes));

@@ -14,13 +14,14 @@
 // clock except for the one time stamp that it stores, and only when it writes and `--at` does not give the time.
 //
 // The connection comes from NEO4J_URI, NEO4J_USERNAME, NEO4J_PASSWORD and NEO4J_DATABASE in the environment. No
-// value of the four is ever printed.
+// value of the four is ever printed. The address must name this museum's instance (`configFrom` in neo4j.ts), and
+// the database must carry this museum's stamp or none: a run never reads or writes the graph of another museum.
 import { execFileSync } from 'node:child_process';
 import { appendFileSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROOT } from '../ingest/lib/paths.ts';
-import { Neo4jClient, configFrom, splitStatements, type QueryResult } from './neo4j.ts';
+import { Neo4jClient, configFrom, museumStamp, splitStatements, type QueryResult } from './neo4j.ts';
 import { FREE_TIER, PROJECTION_VERSION, numberArg, projectData, reportLines, type GraphNode, type GraphRel, type Projection } from './project.ts';
 
 export type Db = { run(statement: string, parameters?: Record<string, unknown>): Promise<QueryResult> };
@@ -141,8 +142,8 @@ export class SyncRefused extends Error {
 }
 
 /**
- * A run that had nothing to do yet: the schedule found a database that no sync has filled. This is not a failure.
- * The run wrote nothing and ends with exit code 0, and its summary says what to do.
+ * A run that had nothing to do yet: it was started with --no-first-load and found a database that no sync has
+ * filled. This is not a failure. The run wrote nothing and ends with exit code 0, and its summary says what to do.
  */
 export class SyncSkipped extends Error {
   constructor(message: string) {
@@ -167,8 +168,9 @@ export type SyncOptions = {
   /** The name that marks the database as this museum's. */
   stamp: string;
   /**
-   * False for a run that nobody started (the weekly schedule): it keeps a synced database current, and it leaves
-   * a database that no sync has filled yet as it is. The first load is a person's decision.
+   * False for a run with --no-first-load: it keeps a synced database current, and it leaves a database that no
+   * sync has filled yet as it is. No workflow passes the argument: every run of the sync workflow is started by a
+   * person, and the first load is that person's decision.
    */
   firstLoad?: boolean;
   /** The statements of schema.cypher. */
@@ -229,8 +231,8 @@ export async function sync(db: Db | null, want: Projection, o: SyncOptions): Pro
         'The four NEO4J secrets may point to another instance. Nothing was written.');
     }
     if (o.firstLoad === false && meta.found !== true && !o.dryRun) {
-      throw new SyncSkipped('the database has never been synced, and a scheduled run does not do the first load. ' +
-        'Start the first sync by hand (docs/engineering/09-graph-service.md, section 6). Nothing was written.');
+      throw new SyncSkipped('the database has never been synced, and a run with --no-first-load does not do the first load. ' +
+        'Start the first sync without that argument (docs/engineering/09-graph-service.md, section 6). Nothing was written.');
     }
     stored = await readStored(db, o.page);
   }
@@ -341,8 +343,10 @@ export function summary(want: Projection, r: SyncResult | null, refusal: string 
   lines.push(
     '',
     `Left out of the projection: ${n(sum(left.classNotLoaded))} records of classes that are not loaded, ` +
-    `${n(sum(left.nodeLimit))} records over the node limit, ${n(sum(left.relEndNotLoaded))} edges with an end that is not loaded, ` +
-    `${n(sum(left.relLimit))} edges over the relationship limit.`,
+    `${n(sum(left.nodeLimit))} records over the node limit, ` +
+    `${n(sum(left.nodeRelLimit))} records with all their relationships to stay under the relationship limit, ` +
+    `${n(sum(left.relEndNotLoaded))} edges with an end that is not loaded. ` +
+    'Every loaded record has every relationship to another loaded record.',
   );
   if (r && !refusal) lines.push('', r.dryRun ? 'Nothing was written.' : `Wrote ${n(r.written.statements)} statements.`);
   if (refusal) lines.push('', `**Refused:** ${refusal}`);
@@ -395,7 +399,7 @@ async function main(): Promise<number> {
   for (const line of reportLines(want)) console.log(line);
 
   // The name that marks the database: the name of this repository's package, unless the caller gives one.
-  const stamp = args.stamp ?? String((JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as { name: string }).name);
+  const stamp = args.stamp ?? museumStamp();
   const options: SyncOptions = {
     dryRun: args.dryRun, allowLargeDelete: args.allowLargeDelete, firstLoad: args.firstLoad, minNodes: args.minNodes, batch: args.batch, page: args.page,
     commit: commitOf(args, process.env), at: () => args.at ?? new Date().toISOString(), stamp,

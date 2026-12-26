@@ -3,8 +3,15 @@
 // statement text. No driver and no dependency. The graph Worker speaks to the same address
 // (workers/graph/src/neo4j.js).
 //
-// Nothing here prints the password, the Authorization header, the host or the user part of the address. An error
-// message names the Neo4j error code, the HTTP status and the server's own words with those values taken out.
+// Nothing here prints the password, the Authorization header, the host, the user part of the address or the name of
+// the database. An error message names the Neo4j error code, the HTTP status and the server's own words with those
+// values taken out.
+//
+// The connection is read from the environment in one place, `configFrom`. It refuses an address that does not name
+// this museum's instance, so no tool can read or write the database of another museum by mistake.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../ingest/lib/paths.ts';
 
 export type Neo4jConfig = { uri: string; username: string; password: string; database: string };
 export type Row = Record<string, unknown>;
@@ -34,14 +41,56 @@ export class Neo4jError extends Error {
   }
 }
 
+/** What a tool says when the address is of another instance. The text holds no connection value. */
+export const NOT_THIS_MUSEUM = "neo4j: the NEO4J_URI secret does not name this museum's instance";
+/** What a tool says when the database was stamped by the sync of another museum. The text holds no value of the database. */
+export const OTHER_STAMP = 'neo4j: the database carries the stamp of another museum. The four NEO4J_ secrets point to an instance that this museum does not own. Nothing was written.';
+/** The form of an instance id: one part of a host name. */
+const INSTANCE_ID = /^[a-z0-9][a-z0-9-]{0,62}$/;
+
+/**
+ * The id of this museum's AuraDB instance, from site/config/site.json (`graph.instance`). The id is public: it is the
+ * first part of the host name of the instance. The password is the secret. The two configuration files of the graph
+ * Worker hold the same id as `GRAPH_INSTANCE`; tests/graph-worker.test.js fails if the three ever differ.
+ */
+export function museumInstance(root: string = ROOT): string {
+  const site = JSON.parse(readFileSync(join(root, 'site', 'config', 'site.json'), 'utf8')) as { graph?: { instance?: unknown } };
+  const id = site.graph?.instance;
+  if (typeof id !== 'string' || !INSTANCE_ID.test(id)) throw new Neo4jError('neo4j: site/config/site.json must name the instance of this museum: "graph": { "instance": "<id>" }');
+  return id;
+}
+
+/** The name that marks a database as this museum's: the name of this repository's package. The sync writes it. */
+export function museumStamp(root: string = ROOT): string {
+  return String((JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { name: string }).name);
+}
+
+/**
+ * True when the host name of the address begins with the id of the instance and a dot (`<id>.databases…`). A user
+ * part and a port are not part of the host name. An address that cannot be read is not of the instance.
+ */
+export function namesInstance(uri: string, instance: string): boolean {
+  const id = instance.trim().toLowerCase();
+  if (!INSTANCE_ID.test(id)) return false;
+  const m = /^[a-z][a-z0-9+]*:\/\/([^/?#]+)/i.exec(uri.trim());
+  if (!m) return false;
+  const host = m[1].slice(m[1].lastIndexOf('@') + 1).replace(/:\d+$/, '').toLowerCase();
+  return host.startsWith(`${id}.`);
+}
+
 /**
  * The connection, from the four values that the workflow passes in the environment. All four are required. The
  * database name is never guessed: an Aura database is named after its instance, not `neo4j`.
+ *
+ * The address must name this museum's instance (`instance`, the id of site/config/site.json unless a test gives
+ * another). An address of another instance is refused here, before any request, and the message holds no value.
  */
-export function configFrom(env: Record<string, string | undefined>): Neo4jConfig {
+export function configFrom(env: Record<string, string | undefined>, instance: string = museumInstance()): Neo4jConfig {
   const missing = SECRET_NAMES.filter((k) => !env[k]?.trim());
   if (missing.length) throw new Neo4jError(`neo4j: not set: ${missing.join(', ')}. The sync reads all four from the environment.`);
-  return { uri: env.NEO4J_URI!.trim(), username: env.NEO4J_USERNAME!.trim(), password: env.NEO4J_PASSWORD!, database: env.NEO4J_DATABASE!.trim() };
+  const uri = env.NEO4J_URI!.trim();
+  if (!namesInstance(uri, instance)) throw new Neo4jError(NOT_THIS_MUSEUM);
+  return { uri, username: env.NEO4J_USERNAME!.trim(), password: env.NEO4J_PASSWORD!, database: env.NEO4J_DATABASE!.trim() };
 }
 
 /**
@@ -87,7 +136,7 @@ export class Neo4jClient {
   readonly #retries: number;
   readonly #timeoutMs: number;
   readonly #sleep: (ms: number) => Promise<void>;
-  readonly #hidden: string[];
+  readonly #hidden: RegExp | null;
   /** How many HTTP requests were sent, retries included. */
   requests = 0;
 
@@ -98,16 +147,18 @@ export class Neo4jClient {
     this.#retries = options.retries ?? 3;
     this.#timeoutMs = options.timeoutMs ?? 120_000;
     this.#sleep = options.sleep ?? ((ms) => new Promise((done) => setTimeout(done, ms)));
-    // Values that must never appear in a message, longest first.
-    this.#hidden = [config.uri, this.#url, new URL(this.#url).host, this.#auth, this.#auth.slice(6), config.password, config.username]
+    // Values that must never appear in a message, longest first. Each is looked for in any letter case: Neo4j
+    // writes the name of a database in lower case in its own messages. One pattern holds them all, so a text is
+    // read once and a value that was taken out is not read again.
+    const values = [config.uri, this.#url, new URL(this.#url).host, this.#auth, this.#auth.slice(6), config.password, config.username, config.database]
       .filter((v) => v.length >= 3).sort((a, b) => b.length - a.length);
+    this.#hidden = values.length ? new RegExp(values.map((v) => v.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'gi') : null;
   }
 
-  /** The server's words about a failed statement, cut short, with every connection value taken out. */
+  /** The server's words about a failed statement, with every connection value taken out, then cut short. */
   #safe(text: unknown): string {
-    let out = String(text ?? '').replace(/\s+/g, ' ').trim().slice(0, 300);
-    for (const v of this.#hidden) out = out.split(v).join('<hidden>');
-    return out;
+    const said = String(text ?? '').replace(/\s+/g, ' ').trim();
+    return (this.#hidden ? said.replace(this.#hidden, '<hidden>') : said).slice(0, 300);
   }
 
   /**

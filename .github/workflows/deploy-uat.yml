@@ -80,6 +80,13 @@ jobs:
       - name: Install the development dependencies
         run: npm ci --no-audit --no-fund
 
+      # The smoke test at the end reads the list of the tile archives and the index of the media from the commit.
+      # Without one of them it fails after everything is published. So the run stops here, before any step that
+      # holds a secret. In a plan-only run the missing file is reported and the plan is still printed.
+      - name: Check that the commit holds the files that the smoke test reads
+        continue-on-error: ${{ inputs.plan_only }}
+        run: node tools/deploy/smoke.mjs --files-only --media-index derived/media --parts "atlas,media,texts,graph"
+
       # The check `addresses` compares the records with the published version. A checkout of another branch
       # does not hold it, and the check then fails. (A checkout of main holds it: deploy.yml needs no fetch.)
       - name: Fetch the published version
@@ -107,9 +114,10 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       # Pages name media by address. A page must not go live before its pictures are in the bucket.
-      # In a plan-only run a missing file is reported and the plan is still printed.
+      # In a plan-only run a missing file is reported and the plan is still printed. The check is never left out:
+      # a commit without the index of the media stops in the step "Check that the commit holds the files that the
+      # smoke test reads".
       - name: Check that every media file of the index is in the bucket
-        if: ${{ hashFiles('derived/media/packs.json') != '' }}
         continue-on-error: ${{ inputs.plan_only }}
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

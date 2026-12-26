@@ -19,7 +19,12 @@ import { handleRequest } from '../../workers/graph/src/service.js';
 import * as S from '../../workers/graph/src/statements.js';
 import { FakeCache, FakeNeo4j } from '../../tests/graph-fake.ts';
 
-const HOST = 'graph.local.test';
+// A made-up id of an instance and a host that begins with it, as the host of an instance does: the Worker refuses
+// an address that does not begin with its GRAPH_INSTANCE.
+const INSTANCE = 'local';
+/** The name of the museum in the Worker, and the stamp that the sync below writes: the two are the same name. */
+const MUSEUM = 'morocco-museum';
+const HOST = `${INSTANCE}.graph.test`;
 
 function portOf(argv) {
   const i = argv.indexOf('--port');
@@ -44,12 +49,12 @@ const schema = splitStatements(readFileSync(join(ROOT, 'tools', 'graph', 'schema
 const began = Date.now();
 await sync(client, want, {
   dryRun: false, allowLargeDelete: true, minNodes: 1, batch: 2000, page: 5000, commit: '0'.repeat(40), at: () => new Date().toISOString(),
-  stamp: 'graph-local', schema, log: () => {},
+  stamp: MUSEUM, schema, log: () => {},
 });
 console.log(`Loaded ${want.nodes.length} nodes and ${want.rels.length} relationships in ${((Date.now() - began) / 1000).toFixed(1)} s.`);
 
 const env = {
-  MUSEUM: 'morocco-museum', ENVIRONMENT: 'local', ALLOWED_ORIGINS: 'localhost', CACHE_SECONDS: '0',
+  MUSEUM, ENVIRONMENT: 'local', GRAPH_INSTANCE: INSTANCE, ALLOWED_ORIGINS: 'localhost', CACHE_SECONDS: '0',
   NEO4J_URI: `neo4j+s://${HOST}`, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database,
 };
 const deps = { fetch: fake.fetch, cache: new FakeCache(), now: () => Date.now() };

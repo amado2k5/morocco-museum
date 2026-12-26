@@ -175,30 +175,146 @@ test('the load stops below the limits of the free instance, and an option gives 
   assert.deepEqual(project(fixture(), { ...opts, maxNodes: 7, maxRels: 3 }).report.limits, { nodes: 7, rels: 3 });
 });
 
-test('relationships are cut in the order of the plan, and the land and chapter edges go first', () => {
+/** The ids of the fixture in the order of the plan: the order in which a limit keeps them. */
+const PLAN_ORDER = [
+  // importance 1, then importance 2
+  'land/upper-plain', 'period/first-age', 'period/second-age', 'period/third-age', 'person/hor-aha',
+  'holder/reed-museum', 'person/meret', 'person/sened', 'place/reed-province', 'state/house-of-reeds',
+  // people, monuments, works, topics
+  'person/al-aziz-scribe', 'person/teti-ankh', 'monument/reed-necropolis', 'monument/tomb-of-sened', 'work/book-of-reeds', 'topic/keeper-of-the-seal',
+  // the object with a findspot; the cities and communes, with the village of the findspot edge
+  'object/stela-of-sened', 'place/kom-al-ahmar-east', 'place/reed-commune', 'place/reedtown',
+  // the other object; the other village
+  'object/loose-bead', 'place/kom-al-ahmar-west',
+];
+
+test('with ample limits every record that can be loaded is loaded, with every relationship: 22 nodes and 34 relationships', () => {
   const full = project(fixture(), opts);
-  const types = (max: number) => project(fixture(), { ...opts, maxRels: max }).report.relsByType;
-  // Rule and succession: 2 ruler_of, 2 successor_of, 2 follows, 2 held_office = 8.
-  assert.deepEqual(types(8), { FOLLOWS: 2, HELD_OFFICE: 2, RULER_OF: 2, SUCCESSOR_OF: 2 });
-  // Then family: 3 child_of, 1 spouse_of.
-  assert.deepEqual(types(12), { CHILD_OF: 3, FOLLOWS: 2, HELD_OFFICE: 2, RULER_OF: 2, SPOUSE_OF: 1, SUCCESSOR_OF: 2 });
-  // Then found at and held by (3), then built and commissioned (1), then located in (6 and 1 part_of).
-  assert.deepEqual(Object.keys(types(15)).filter((t) => ['FOUND_AT', 'HELD_BY', 'MADE_IN'].includes(t)).length, 3);
-  assert.equal(types(16).COMMISSIONED_BY, 1);
-  assert.equal(types(16).LOCATED_IN, undefined);
-  assert.equal(types(23).LOCATED_IN, 6);
-  assert.equal(types(23).PART_OF, 1);
-  // The edge to a land is the very last: with room for all but one, only it is left out.
-  assert.deepEqual([...HUB_PREDICATES], ['in_period', 'in_land']);
-  assert.deepEqual(project(fixture(), { ...opts, maxRels: full.rels.length - 1 }).report.left.relLimit, { IN_LAND: 1 });
-  // The chapter edges go next: with room for all but nine, the one land edge and the eight chapter edges are left out.
-  const cut = project(fixture(), { ...opts, maxRels: full.rels.length - 9 });
-  assert.deepEqual(cut.report.left.relLimit, { IN_LAND: 1, IN_PERIOD: 8 });
-  assert.equal(cut.rels.length, full.rels.length - 9);
-  // One more, and the first edge of another kind goes.
-  const next = project(fixture(), { ...opts, maxRels: full.rels.length - 10 }).report.left.relLimit;
-  assert.equal(next.IN_LAND + next.IN_PERIOD, 9);
-  assert.equal(Object.values(next).reduce((a, b) => a + b, 0), 10);
+  assert.deepEqual([full.nodes.length, full.rels.length], [22, 34]);
+  assert.deepEqual([full.report.nodes, full.report.rels], [22, 34]);
+  assert.deepEqual(full.nodes.map((n) => n.id), [...PLAN_ORDER].sort());
+  assert.deepEqual(full.report.relsByType, {
+    ABOUT: 1, CHILD_OF: 3, COMMISSIONED_BY: 1, DEPICTS: 1, FOLLOWS: 2, FOUND_AT: 1, HELD_BY: 1, HELD_OFFICE: 2, IN_LAND: 1, IN_PERIOD: 8,
+    LOCATED_IN: 6, MADE_IN: 1, PART_OF: 1, RULER_OF: 2, SPOUSE_OF: 1, SUCCESSOR_OF: 2,
+  });
+  // No limit binds: nothing is left out for one.
+  assert.deepEqual(full.report.left.nodeLimit, {});
+  assert.deepEqual(full.report.left.nodeLimitByStep, {});
+  assert.deepEqual(full.report.left.nodeRelLimit, {});
+  assert.deepEqual(full.report.left.nodeRelLimitByStep, {});
+  assert.deepEqual(full.report.left.relLimit, {});
+  assert.deepEqual(full.report.left.relEndNotLoaded, { FEATURES: 1 });
+  // A limit that is exactly the size of the graph changes nothing, and neither does a larger one.
+  for (const limits of [{ maxNodes: 22, maxRels: 34 }, { maxNodes: 23, maxRels: 35 }, { maxNodes: 1_000_000, maxRels: 1_000_000 }]) {
+    const same = project(fixture(), { ...opts, ...limits });
+    assert.equal(same.rev, full.rev);
+    assert.deepEqual(same.nodes, full.nodes);
+    assert.deepEqual(same.rels, full.rels);
+    assert.deepEqual(same.report.left, full.report.left);
+  }
+  // The order of the plan, which every cut below follows: with room for n nodes, the first n of this list are loaded.
+  for (let n = 0; n <= 22; n++) {
+    assert.deepEqual(project(fixture(), { ...opts, maxNodes: n }).nodes.map((node) => node.id), PLAN_ORDER.slice(0, n).sort(), `${n} nodes`);
+  }
+});
+
+test('one relationship too many: the last node of the plan is left out with all its relationships, and no other relationship goes', () => {
+  const full = project(fixture(), opts);
+  const cut = project(fixture(), { ...opts, maxRels: full.rels.length - 1 });
+  // The last node of the plan is the village that no findspot edge names. It has one relationship.
+  const last = PLAN_ORDER.at(-1)!;
+  assert.equal(last, 'place/kom-al-ahmar-west');
+  assert.deepEqual(cut.nodes.map((n) => n.id), PLAN_ORDER.slice(0, 21).sort());
+  assert.ok(!cut.nodes.some((n) => n.id === last));
+  assert.ok(!cut.rels.some((r) => r.a === last || r.b === last), 'a relationship of the node that was left out is loaded');
+  // Every loaded node has every relationship to another loaded node.
+  const loaded = new Set(cut.nodes.map((n) => n.id));
+  assert.deepEqual(cut.rels, full.rels.filter((r) => loaded.has(r.a) && loaded.has(r.b)));
+  assert.equal(cut.rels.length, 33);
+  // The report names the node under its own counter. No single relationship is counted as cut.
+  assert.deepEqual(cut.report.left.nodeRelLimit, { place: 1 });
+  assert.deepEqual(cut.report.left.nodeRelLimitByStep, { 'villages and douars': 1 });
+  assert.deepEqual(cut.report.left.nodeLimit, {});
+  assert.deepEqual(cut.report.left.nodeLimitByStep, {});
+  assert.deepEqual(cut.report.left.relLimit, {});
+  assert.deepEqual(cut.report.left.relEndNotLoaded, full.report.left.relEndNotLoaded);
+  assert.deepEqual(cut.report.limits, { nodes: LOAD_LIMIT.nodes, rels: 33 });
+  const lines = reportLines(cut).join('\n');
+  assert.match(lines, /left out with all their relationships, to stay under the relationship limit: 1 records \(place 1\)/);
+  assert.match(lines, /left out to stay under the relationship limit, by step: villages and douars 1/);
+  assert.match(lines, /left out, single edges between two loaded records: 0 /);
+});
+
+test('a relationship limit removes whole nodes from the end of the plan, never one relationship of a node that stays', () => {
+  const full = project(fixture(), opts);
+  const within = (n: number): number => {
+    const first = new Set(PLAN_ORDER.slice(0, n));
+    return full.rels.filter((r) => first.has(r.a) && first.has(r.b)).length;
+  };
+  assert.deepEqual([within(22), within(21), within(20), within(19)], [34, 33, 32, 30]);
+  // The city carries one relationship and is the end of another. With room for 31 relationships both go with it,
+  // and the load holds 30: the limit is not filled with a single relationship of a node that would not be whole.
+  const deep = project(fixture(), { ...opts, maxRels: 31 });
+  assert.deepEqual([deep.nodes.length, deep.rels.length], [19, 30]);
+  assert.deepEqual(deep.report.left.nodeRelLimit, { object: 1, place: 2 });
+  assert.deepEqual(deep.report.left.nodeRelLimitByStep, { 'cities and communes': 1, 'the remaining objects': 1, 'villages and douars': 1 });
+  // The museum stays and its city does not: its edge to the city has an end that is not loaded.
+  assert.deepEqual(deep.report.left.relEndNotLoaded, { FEATURES: 1, LOCATED_IN: 1 });
+  assert.ok(deep.nodes.some((n) => n.id === 'holder/reed-museum') && !deep.nodes.some((n) => n.id === 'place/reedtown'));
+
+  // Every pair of limits. The load is the longest start of the plan that fits both, with every relationship in it.
+  for (let maxNodes = 0; maxNodes <= 23; maxNodes++) {
+    for (let maxRels = 0; maxRels <= 35; maxRels++) {
+      const where = `${maxNodes} nodes, ${maxRels} relationships`;
+      const p = project(fixture(), { ...opts, maxNodes, maxRels });
+      const n = p.nodes.length;
+      assert.deepEqual(p.nodes.map((node) => node.id), PLAN_ORDER.slice(0, n).sort(), where);
+      const loaded = new Set(p.nodes.map((node) => node.id));
+      assert.deepEqual(p.rels, full.rels.filter((r) => loaded.has(r.a) && loaded.has(r.b)), `${where}: a loaded node lost a relationship to a loaded node`);
+      assert.ok(n <= maxNodes && p.rels.length <= maxRels, where);
+      assert.equal(p.rels.length, within(n), where);
+      // It is the largest such load: one node more would pass a limit.
+      if (n < 22) assert.ok(n + 1 > maxNodes || within(n + 1) > maxRels, `${where}: the node ${PLAN_ORDER[n]} had room`);
+      // The report: every record that can be loaded is loaded or counted once, under the limit that left it out.
+      const sum = (counts: Record<string, number>) => Object.values(counts).reduce((a, b) => a + b, 0);
+      const { nodeLimit, nodeLimitByStep, nodeRelLimit, nodeRelLimitByStep, relLimit } = p.report.left;
+      assert.equal(sum(nodeLimit), Math.max(0, 22 - maxNodes), where);
+      assert.equal(sum(nodeRelLimit), Math.min(22, maxNodes) - n, where);
+      assert.deepEqual([sum(nodeLimitByStep), sum(nodeRelLimitByStep)], [sum(nodeLimit), sum(nodeRelLimit)], where);
+      assert.deepEqual(relLimit, {}, `${where}: a single relationship was counted as cut`);
+      assert.deepEqual([p.report.nodes, p.report.rels], [n, p.rels.length], where);
+      assert.equal(sum(p.report.relsByType), p.rels.length, where);
+      // The same records in another order give the same load.
+      assert.equal(project(fixture().reverse(), { ...opts, maxNodes, maxRels }).rev, p.rev, where);
+    }
+  }
+  // With no room for a relationship, the nodes before the first relationship are loaded: the land and the first chapter.
+  const none = project(fixture(), { ...opts, maxRels: 0 });
+  assert.deepEqual(none.nodes.map((n) => n.id), ['land/upper-plain', 'period/first-age']);
+  assert.deepEqual(none.rels, []);
+});
+
+test('an edge written twice, an edge to the record itself and an edge to a record that is not loaded are counted for loaded records only', () => {
+  const more = [
+    ...fixture(),
+    // The last record of the plan: a village with an edge to itself, the same edge twice, and an edge to no record.
+    rec('place/zz-last-village', 'village', 'Last village', { rel: [['located_in', 'place/zz-last-village'], ['located_in', 'place/reed-commune'], ['located_in', 'place/reed-commune'], ['part_of', 'place/nowhere']] }),
+  ];
+  const full = project(more, opts);
+  assert.deepEqual([full.nodes.length, full.rels.length], [23, 35]);
+  assert.deepEqual([full.report.left.relToSelf, full.report.left.relRepeated, full.report.left.relEndNotLoaded], [1, 1, { FEATURES: 1, PART_OF: 1 }]);
+  // One relationship less: the village goes, and what it carried is not counted, as for a record over the node limit.
+  for (const cut of [project(more, { ...opts, maxRels: 34 }), project(more, { ...opts, maxNodes: 22 })]) {
+    assert.deepEqual([cut.nodes.length, cut.rels.length], [22, 34]);
+    assert.deepEqual([cut.report.left.relToSelf, cut.report.left.relRepeated, cut.report.left.relEndNotLoaded], [0, 0, { FEATURES: 1 }]);
+    assert.deepEqual(cut.report.left.relLimit, {});
+  }
+  // An edge written twice between two loaded records is still one relationship, and counts once against the limit.
+  const twice = fixture();
+  twice.find((r) => r.id === 'person/meret')!.rel!.push(['spouse_of', 'person/hor-aha']);
+  const p = project(twice, { ...opts, maxRels: 34 });
+  assert.deepEqual([p.nodes.length, p.rels.length, p.report.left.relRepeated], [22, 34, 1]);
+  assert.deepEqual(p.report.left.nodeRelLimit, {});
 });
 
 test('the order of predicates holds every predicate of the schema once, the hub predicates last', () => {
@@ -207,6 +323,9 @@ test('the order of predicates holds every predicate of the schema once, the hub 
   assert.deepEqual([...ordered].sort(), [...schema].sort());
   assert.equal(new Set(ordered).size, ordered.length);
   assert.deepEqual(ordered.slice(-2), [...HUB_PREDICATES]);
+  assert.deepEqual([...HUB_PREDICATES], ['in_period', 'in_land']);
+  // The order decides nothing about the load: the same records give the same rows, whatever the order of the list.
+  assert.equal(project(fixture(), { predicates: [...PREDICATES].reverse(), maxRels: 31 }).rev, project(fixture(), { ...opts, maxRels: 31 }).rev);
   assert.deepEqual(ordered.slice(0, 3), ['ruler_of', 'successor_of', 'follows']);
   // Every predicate that the plan names is a predicate of the schema.
   for (const g of REL_GROUPS) for (const predicate of g.predicates) assert.ok(schema.includes(predicate), predicate);
