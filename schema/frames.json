@@ -1,0 +1,4 @@
+{
+  "about": "The sources of the standing notes of frame 3 (docs/editorial/frames.md). `spanish_city`: one row for each of the three sentences of the note on Ceuta, Melilla and the smaller Spanish places, in their order: the source record, the place in it, its address. The check `territory` fails when a record carries the flag `spanish-city` and a sentence has no source here. No record carries the flag yet, and the sources are not on the shelf yet.",
+  "spanish_city": []
+}

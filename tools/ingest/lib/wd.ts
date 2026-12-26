@@ -151,6 +151,12 @@ const SAYS_MORE = new Set(['tomb', 'temple', 'monastery', 'church', 'mosque', 'f
 /** True for an entity that the source types as an archaeological site, whatever else it is. */
 export const isSite = (e: WdEntity): boolean => ids(e, 'P31').some((t) => TYPE_MAP.get(t)?.[0] === 'monument' && TYPE_MAP.get(t)?.[1] === SAYS_LITTLE);
 
+/** The class and the kind that the table gives to one type. */
+export const typeRow = (q: string): { cls: string; kind: string } | undefined => {
+  const row = TYPE_MAP.get(q);
+  return row && !SKIP.has(q) ? { cls: row[0], kind: row[1] } : undefined;
+};
+
 /** The kinds of place that the types of the entity give, in the order of the table. */
 export const placeKinds = (e: WdEntity): string[] => {
   const types = ids(e, 'P31');
