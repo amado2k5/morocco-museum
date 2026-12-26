@@ -1,0 +1,126 @@
+// The atlas as the build makes it: which records are points, in which file, the page without scripts, and the rule of
+// the overlays (decision D68): a line over the land has a source and a date, or the build stops.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+import { emitAtlas, groupOf, GROUPS, pointOf, rankOf, type Point } from '../site/lib/atlas.ts';
+import { emitOverlays, overlayProblems, overlaySwitches, registered, type Overlay } from '../site/lib/overlays.ts';
+import { load, type R, type Store } from '../site/lib/store.ts';
+import { t } from '../site/lib/strings.ts';
+import { ATLAS_URL, atlasAt, atlasBody } from '../site/templates/atlas.ts';
+import { MAP_FRAME } from '../tools/ingest/lib/frame.ts';
+import { ROOT } from '../tools/ingest/lib/paths.ts';
+
+const LANDS = ['land/fez-meknes-sais', 'land/draa', 'land/rif'];
+const rec = (over: Partial<R>): R => ({ id: 'place/x', cls: 'place', kind: 'commune', label: 'X', url: '/place/x/', geo: [34.1, -5.1], imp: 3, land: LANDS[0], ...over } as R);
+
+test('a record is a point of one of five groups, or no point', () => {
+  const kind = (k: string) => groupOf(rec({ kind: k }));
+  assert.deepEqual(['city', 'mellah', 'commune', 'arrondissement', 'ancient-city', 'oasis'].map(kind), ['s', 's', 'c', 'c', 'a', 'n']);
+  assert.equal(groupOf(rec({ cls: 'monument', kind: 'madrasa' })), 'm');
+  // An area is reached through the lists: its one point does not say where it is.
+  for (const k of ['region', 'province', 'prefecture', 'wadi']) assert.equal(kind(k), null, k);
+  assert.equal(groupOf(rec({ cls: 'person', kind: 'human' })), null);
+});
+
+test('a point holds its position, address, names, rank and land, and the mark of the standing note', () => {
+  assert.deepEqual(pointOf(rec({ names: [{ t: 'إكس', lang: 'ar', s: 0 }] } as Partial<R>), LANDS), [34.1, -5.1, 'place/x', 'X', 'c', 3, 0, 'إكس', 0, 0]);
+  assert.equal(pointOf(rec({ flags: ['western-sahara'], land: LANDS[1] }), LANDS)!.at(-1), 1);
+  for (const [why, over] of Object.entries({
+    'no position': { geo: undefined }, 'outside the frame': { geo: [48.8, 2.3] }, 'south of the frame': { geo: [MAP_FRAME.south - 0.01, -10] },
+    'a position in doubt': { flags: ['doubtful-position'] }, 'no land': { land: undefined },
+  } as Record<string, Partial<R>>)) assert.equal(pointOf(rec(over), LANDS), null, why);
+});
+
+test('the importance of a record decides which name comes first, then its inhabitants and the records that lead to it', () => {
+  const people = (v: number) => ({ facts: [{ k: 'population', v }] }) as unknown as Partial<R>;
+  const led = (n: number) => ({ inb: Array.from({ length: n }, () => ['located_in', 'monument/x']) }) as unknown as Partial<R>;
+  const [first, second, third] = [rankOf(rec({ imp: 1 })), rankOf(rec({ imp: 2, ...people(9_000_000) })), rankOf(rec({ imp: 3, ...people(9_000_000) }))];
+  assert.ok(first > second && second > third && rankOf(rec({ imp: 1, ...people(9_000_000) })) < 100);
+  assert.ok(rankOf(rec({ imp: 2, ...led(1000) })) > rankOf(rec({ imp: 2, ...people(20_000) })));
+});
+
+test('there is one file for each land, also for a land without a point, and a small file for the first view', () => {
+  const places = [
+    rec({ id: 'place/a', url: '/place/a/', label: 'A', imp: 1 }), rec({ id: 'place/b', url: '/place/b/', label: 'B' }),
+    rec({ id: 'place/c', url: '/place/c/', label: 'C', geo: [30.3, -5.8], land: LANDS[1], imp: 2 }), rec({ id: 'place/p', url: '/place/p/', kind: 'province', imp: 1 }),
+  ];
+  const lands = LANDS.map((id) => ({ id, label: id, quarter: 'south' }));
+  const files = new Map<string, string>();
+  const info = emitAtlas({ byClass: new Map([['place', places]]), lands } as unknown as Store, { write: (path: string, body: string) => { files.set(path, body); } } as never);
+  assert.equal(info.points, 3);
+  const labels = (path: string) => (JSON.parse(files.get(path)!) as Point[]).map((p) => p[3]);
+  assert.deepEqual(labels('atlas/top.json'), ['A', 'C']);
+  assert.deepEqual([labels('atlas/fez-meknes-sais.json'), labels('atlas/draa.json'), labels('atlas/rif.json')], [['A', 'B'], ['C'], []]);
+  const index = JSON.parse(files.get('atlas/index.json')!);
+  assert.deepEqual(index.frame, [MAP_FRAME.west, MAP_FRAME.south, MAP_FRAME.east, MAP_FRAME.north]);
+  assert.deepEqual(index.files.map((f: { n: number; box: unknown }) => [f.n, f.box]), [[2, [-5.1, 34.1, -5.1, 34.1]], [1, [-5.8, 30.3, -5.8, 30.3]], [0, null]]);
+});
+
+const store = load();
+const body = (overlays: Overlay[] = []) => atlasBody(store, 10, overlays).s;
+
+test('without scripts the page is the list of every land and every region, each with a still map and a link', () => {
+  const html = body();
+  assert.match(html, /<div class="atlas" id="atlas" hidden /);
+  const still = html.slice(html.indexOf('id="h-atlas-lands"'));
+  const regions = (store.byClass.get('place') ?? []).filter((p) => p.kind === 'region');
+  assert.equal(store.lands.length, 14);
+  assert.equal(regions.length, 12);
+  for (const x of [...store.lands.map((l) => `/${l.id}/`), ...regions.map((r) => r.url)]) assert.ok(still.includes(`<a href="${x}">`), x);
+  assert.equal((still.match(/<use href="\/map-land\.svg#land"\/>/g) ?? []).length, 26);
+  // Every small map has its dots, and a dot is a step of no length: no line can be drawn with it.
+  const dots = [...still.matchAll(/<path class="atlas-dots" d="([^"]*)"\/>/g)].map((m) => m[1]!);
+  assert.equal(dots.length, 26);
+  for (const d of dots) assert.match(d, /^(?:M\d+ \d+h0)+$/);
+  assert.ok(html.includes(t('atlas.noLine')) && html.includes(t('territory.rule')));
+});
+
+test('a place in Western Sahara opens with the line of the standing note that its page shows', () => {
+  const words = JSON.parse(/data-strings="([^"]*)"/.exec(body())![1]!.replaceAll('&quot;', '"').replaceAll('&amp;', '&')) as Record<string, string>;
+  assert.equal(words.note, t('territory.rule'));
+  assert.match(readFileSync(join(ROOT, 'site', 'scripts', 'atlas.js'), 'utf8'), /p\[9\] \? \[el\('p', \{ class: 'atlas-pop-note' \}/);
+  const flagged = (store.byClass.get('place') ?? []).map((r) => pointOf(r, store.lands.map((l) => l.id))).filter((p) => p?.[9]);
+  assert.ok(flagged.length > 10);
+});
+
+test('the filters are named from the strings file, one for each group', () => {
+  for (const g of GROUPS) assert.ok(body().includes(`data-g="${g}" checked> `) && body().includes(t(`atlas.g.${g}s`)), g);
+});
+
+test('the address of a point on the atlas', () => {
+  assert.equal(atlasAt(34.04333, -5.00333), `${ATLAS_URL}?at=10/34.0433/-5.0033`);
+});
+
+const LINE: Overlay = { id: 'test-line', label: 'A line for the test', file: 'schema/overlays/test-line.json', source: 'An invented source', url: 'https://example.org/line', date: '2015-02-20' };
+const geojson = JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[-5, 34], [-4, 33]] } }] });
+const files = (file: string) => (file === LINE.file ? geojson : null);
+
+test('version 1 registers no overlay, and the page then has no switch for one', () => {
+  assert.deepEqual(registered(), []);
+  assert.doesNotMatch(body(), /data-overlay|atlas-lines/);
+});
+
+test('an overlay cannot be registered without a source and a date', () => {
+  assert.deepEqual(overlayProblems(LINE, files), []);
+  for (const [field, value, why] of [
+    ['source', undefined, /names no source/], ['source', ' ', /names no source/], ['date', undefined, /has no date/], ['date', 'recent', /has no date/], ['date', '2015-13', /has no date/],
+    ['url', 'http://example.org/', /no https address/], ['label', '', /no label/], ['id', 'A B', /no id/], ['file', '../x.json', /not a \.json file under schema/], ['file', 'schema/none.json', /not a GeoJSON file of lines/],
+  ] as const) assert.throws(() => registered([{ ...LINE, [field]: value }], files), why, `${field}: ${value}`);
+  const area = JSON.stringify({ type: 'FeatureCollection', features: [{ geometry: { type: 'Polygon' } }] });
+  assert.throws(() => registered([LINE], () => area), /not a GeoJSON file of lines/);
+  assert.throws(() => registered([LINE, LINE], files), /stands twice/);
+});
+
+test('an overlay is off by default, and the legend shows its source, its date and whose line it is', () => {
+  const list = registered([LINE], files);
+  const html = body(list);
+  assert.match(html, /<input type="checkbox" autocomplete="off" data-overlay="\/atlas\/overlays\/test-line\.json"> A line for the test/);
+  assert.ok(html.includes('The line is the source’s. The museum draws no border of its own.'));
+  assert.ok(html.includes('<a href="https://example.org/line" rel="external">An invented source</a>, 20 February 2015'));
+  assert.ok(overlaySwitches([{ ...LINE, date: '2015' }]).s.includes('</a>, 2015</span>'));
+  const written = new Map<string, string>();
+  emitOverlays(list, { write: (path: string, text: string) => { written.set(path, text); } } as never, files);
+  assert.deepEqual([...written], [['atlas/overlays/test-line.json', geojson]]);
+});
