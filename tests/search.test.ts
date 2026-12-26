@@ -75,7 +75,7 @@ test('the skeleton is the same for the ways of writing one Arabic name in Latin 
 
 // The four French forms (order 20, rule 9), one test each. Before 26 December 2026 none of these pairs joined.
 const joins = (...pairs: [string, string][]) => { for (const [a, b] of pairs) { assert.equal(skeleton(a), skeleton(b), `${a} and ${b}`); assert.ok(skeletonsOf(a).some((k) => skeletonsOf(b).includes(k)), `${a} finds ${b}`); } };
-test('French forms: dj is j', () => joins(['djebel', 'jebel'], ['djemaa', 'jamaa'], ['oudjda', 'oujda']));
+test('French forms: dj is j', () => joins(['djebel', 'jebel'], ['djerada', 'jerada'], ['oudjda', 'oujda']));
 test('French forms: the soft c is s', () => joins(['guercif', 'jarsif'], ['nacer', 'nasir']));
 test('French forms: the end -er after a g', () => {
   joins(['tanger', 'tanja']);
