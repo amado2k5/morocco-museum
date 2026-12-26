@@ -71,7 +71,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RAW = Path(os.environ.get('MUSEUM_RAW', '/Volumes/LaCie/morocco-museum-raw'))
 WORK = Path(os.environ.get('MUSEUM_WORK', '/Volumes/morocco-build/work'))
-ARCHIVE = RAW / 'books-public-domain' / 'archive-org'
+# The items of the Internet Archive, below RAW. A file is read only when it has a live line (decision D75).
+ITEMS = 'books-public-domain/archive-org'
+sys.path.insert(0, str(ROOT / 'tools' / 'ingest' / 'lib'))
+import manifest  # noqa: E402
 # The OCR script of islam.museum, at the place where the groundwork of this museum ran it (scripts/ocr_queue.sh there).
 SCRIPT = '/Users/ahmedabdelaal/islam-museum/scripts/harvest/library/ocr_book.py'
 # The folder of the museum's own scans under the books folder. The index builder reads it as the category.
@@ -102,20 +105,18 @@ def identifiers(args: list[str]) -> list[tuple[str, str]]:
             if not by_slug[arg]:
                 print(f'{arg}: the record names no Internet Archive identifier', file=sys.stderr)
             out += [(arg, ia) for ia in by_slug[arg]]
-        elif (ARCHIVE / arg).is_dir():
+        elif manifest.live_lines([f'{ITEMS}/{arg}/'], RAW):
             out.append((arg, arg))
         else:
-            print(f'{arg}: not the slug of a source record and not a folder of {ARCHIVE}', file=sys.stderr)
+            print(f'{arg}: not the slug of a source record and not an item with a live line under {RAW / ITEMS}', file=sys.stderr)
     seen: set[str] = set()
     return [(a, ia) for a, ia in out if not (ia in seen or seen.add(ia))]
 
 
 def pdfs_of(ident: str, with_bw: bool) -> tuple[list[Path], list[Path]]:
     """The PDFs to read and the PDFs that are left out."""
-    folder = ARCHIVE / ident
-    if not folder.is_dir():
-        return [], []
-    files = sorted(p for p in folder.iterdir() if p.suffix.lower() == '.pdf' and not p.name.startswith('.'))
+    inside = f'{ITEMS}/{ident}/'
+    files = sorted(RAW / p for p in manifest.live_lines([inside], RAW) if p.lower().endswith('.pdf') and '/' not in p[len(inside):])
     names = {p.name for p in files}
     take, leave = [], []
     for p in files:
@@ -361,7 +362,7 @@ def main() -> int:
     for arg, ident in identifiers(args.books):
         take, leave = pdfs_of(ident, args.with_bw)
         if not take:
-            print(f'{arg}: no PDF in {ARCHIVE / ident}', file=sys.stderr)
+            print(f'{arg}: no PDF with a live line in {RAW / ITEMS / ident}', file=sys.stderr)
         jobs += [{'arg': arg, 'ident': ident, 'pdf': p, 'out': args.books_dir / OWN / ident / p.name[:-4]} for p in take]
         left += [(ident, p) for p in leave]
     if args.status:

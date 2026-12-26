@@ -18,7 +18,7 @@ import { formerIdsOfFixes } from './lib/fixes.ts';
 import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, reasonsOfPhaseA, resolver, sameThing, textLinks, tieOf,
   type Context, type Im, type Target } from './lib/im.ts';
 import { IM_VERSIONS } from './lib/im-version.ts';
-import { allRecords, JOINS, readJsonl, writeShards } from './lib/jsonl.ts';
+import { allRecords, classFolders, JOINS, readJsonl, writeShards } from './lib/jsonl.ts';
 import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
@@ -179,7 +179,7 @@ const written = new Set([...out.values()].flat().map((r) => r.id));
 const lost = registry.lost(written).filter((id) => !id.startsWith('source/'));
 if (lost.length) throw new Error(`These ids of the run before are gone, and no record has them as an alias: ${lost.join(', ')}`);
 const n: Record<string, number> = {};
-for (const cls of readdirSync(DATA).sort()) {
+for (const cls of classFolders()) {
   const recs = out.get(cls);
   if (!recs && !readdirSync(join(DATA, cls)).some((f) => /^im-\d\d\.jsonl$/.test(f))) continue;
   n[cls] = writeShards(cls, 'im', recs ?? []);

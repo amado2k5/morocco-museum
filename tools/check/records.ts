@@ -3,7 +3,7 @@
 import { forbiddenTies } from '../ingest/lib/living.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { recordLine } from '../ingest/lib/jsonl.ts';
+import { classFolders, recordLine } from '../ingest/lib/jsonl.ts';
 import { listProblems, pairProblems, type OfficialDocument } from '../ingest/lib/official-documents.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
 import { CLASSES, type Rec } from '../ingest/lib/types.ts';
@@ -15,8 +15,7 @@ const schema = (name: string) => JSON.parse(readFileSync(join(ROOT, 'schema', na
 
 /** Calls `fn` for every line of every shard, with the parsed record (or the parse error). */
 function eachLine(fn: (file: string, line: number, text: string, rec: Rec | null, cls: string) => void): void {
-  if (!existsSync(DATA)) return;
-  for (const cls of readdirSync(DATA).sort()) {
+  for (const cls of classFolders(DATA)) {
     const dir = join(DATA, cls);
     for (const f of readdirSync(dir).sort()) {
       if (!f.endsWith('.jsonl')) continue;

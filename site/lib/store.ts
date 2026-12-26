@@ -1,4 +1,5 @@
 // The museum in memory: every record, the edges in both directions, and what the build derives from them.
+import { classFolders } from '../../tools/ingest/lib/jsonl.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { middle } from './dates.ts';
@@ -169,7 +170,7 @@ export function load(): Store {
   const byClass = new Map<string, R[]>();
   const unnamed = new Set<string>();
   if (existsSync(DATA)) {
-    for (const cls of readdirSync(DATA).sort()) {
+    for (const cls of classFolders(DATA)) {
       const list: R[] = [];
       for (const f of readdirSync(join(DATA, cls)).sort()) {
         if (!f.endsWith('.jsonl')) continue;

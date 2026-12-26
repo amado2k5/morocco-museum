@@ -42,6 +42,7 @@ from __future__ import annotations
 
 import argparse
 import io
+import sys
 import zipfile
 from pathlib import Path
 
@@ -52,6 +53,9 @@ from shapely.geometry import LineString, Polygon, box, shape
 from shapely.ops import linemerge, unary_union
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools" / "ingest" / "lib"))
+import manifest  # noqa: E402
+
 NATURAL_EARTH = "places/natural-earth"
 HEIGHTS = "datasets/elevation/copernicus-dem-glo30"
 # The tiles of the heights: whole degrees, the south-west corner of each in its name.
@@ -68,7 +72,7 @@ LIMIT = 40_000  # bytes
 
 def read_shapes(raw: Path, name: str):
     """The records and the shapes of one Natural Earth archive, read from the archive itself."""
-    with zipfile.ZipFile(raw / NATURAL_EARTH / f"{name}.zip") as z:
+    with zipfile.ZipFile(manifest.raw_file(f"{NATURAL_EARTH}/{name}.zip", raw)) as z:
         part = {ext: io.BytesIO(z.read(f"{name}.{ext}")) for ext in ("shp", "shx", "dbf")}
     with shapefile.Reader(shp=part["shp"], shx=part["shx"], dbf=part["dbf"], encoding="utf-8") as reader:
         for item in reader.iterShapeRecords():
@@ -86,12 +90,13 @@ def heights(raw: Path, work: Path):
 
     grid = np.zeros(((TILE_NORTH - TILE_SOUTH) * CELLS, (TILE_EAST - TILE_WEST) * CELLS), dtype=np.float32)
     read = 0
+    live = manifest.live_lines([HEIGHTS + "/"], raw)
     for lat in range(TILE_SOUTH, TILE_NORTH):
         for lon in range(TILE_WEST, TILE_EAST):
-            tile = raw / HEIGHTS / f"Copernicus_DSM_COG_10_N{lat:02d}_00_W{-lon:03d}_00_DEM.tif"
-            if not tile.exists():
+            tile = f"{HEIGHTS}/Copernicus_DSM_COG_10_N{lat:02d}_00_W{-lon:03d}_00_DEM.tif"
+            if tile not in live:
                 continue
-            with rasterio.open(tile) as src:
+            with rasterio.open(raw / tile) as src:
                 cells = src.read(1, out_shape=(CELLS, CELLS), resampling=Resampling.average)
             row, col = (TILE_NORTH - 1 - lat) * CELLS, (lon - TILE_WEST) * CELLS
             grid[row:row + CELLS, col:col + CELLS] = cells

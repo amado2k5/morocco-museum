@@ -1,0 +1,242 @@
+// The import by manifest (decision D75): which lines are live, the plan, the lists, and the check `imports`. The tests make
+// small harvests of their own. The reader in TypeScript and the one in Python get the same lines and must agree.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { after, test } from 'node:test';
+import { importsFileProblems, listProblems, pathsOf, recordProblems } from '../tools/check/imports.ts';
+import { closedSites } from '../tools/ingest/lib/closed.ts';
+import { importsFile, noManifestFor, planOf, readImports, rowOf, writeImports, type Imports, type Taken } from '../tools/ingest/lib/imports.ts';
+import { ledger, liveLine, liveLines, manifestFiles, rawFile, type ManifestLine } from '../tools/ingest/lib/manifest.ts';
+import { ROOT } from '../tools/ingest/lib/paths.ts';
+import { importsCheck } from '../tools/check/imports.ts';
+
+const made: string[] = [];
+after(() => { for (const d of made) rmSync(d, { recursive: true, force: true }); });
+
+const CLOSED = closedSites()[0]![0]!;
+let n = 0;
+/** A line that is live unless `more` says otherwise. */
+const line = (local_path: string, more: Partial<ManifestLine> = {}): ManifestLine =>
+  ({ source: 'test', local_path, source_url: 'https://open.example.net/x', sha256: String(++n).padStart(64, '0'), file_size_bytes: 5, timestamp_utc: '2026-12-26T10:00:00Z', ...more });
+
+/** A harvest folder with these files in manifests/; a string is written as it is. */
+function harvest(files: Record<string, (ManifestLine | object | string)[]>): string {
+  const raw = mkdtempSync(join(tmpdir(), 'harvest-'));
+  made.push(raw);
+  mkdirSync(join(raw, 'manifests'));
+  for (const [name, lines] of Object.entries(files)) writeFileSync(join(raw, 'manifests', name), lines.map((l) => (typeof l === 'string' ? l : JSON.stringify(l)) + '\n').join(''));
+  return raw;
+}
+
+/** What the reader in Python says of the same harvest. */
+function inPython(raw: string): { files: string[]; live: Record<string, string>; out: Record<string, string> } {
+  const code = "import json, os, sys; sys.path.insert(0, 'tools/ingest/lib'); import manifest as m; live, out = m.ledger(sys.argv[1]); "
+    + "print(json.dumps({'files': [os.path.basename(f) for f in m.manifest_files(sys.argv[1])], 'live': {p: l['sha256'] for p, l in live.items()}, 'out': out}))";
+  const run = spawnSync('python3', ['-I', '-c', code, raw], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  return JSON.parse(run.stdout);
+}
+
+/** The ledger of a harvest, after a comparison of the two readers. */
+function read(raw: string): { live: string[]; out: Record<string, string> } {
+  const got = ledger(raw);
+  const py = inPython(raw);
+  assert.deepEqual(py.files, manifestFiles(raw));
+  assert.deepEqual(py.live, Object.fromEntries([...got.live].map(([p, l]) => [p, l.sha256])));
+  assert.deepEqual(Object.keys(py.live), [...got.live.keys()], 'in the same order');
+  assert.deepEqual(py.out, Object.fromEntries(got.out));
+  return { live: [...got.live.keys()], out: Object.fromEntries(got.out) };
+}
+
+test('a withdrawn line is never live, whichever way it is withdrawn', () => {
+  const raw = harvest({
+    'harvest_manifest.jsonl': [line('a/ok'), line('a/flag', { withdrawn: true }), line('a/class', { license_class: 'withdrawn' }), line('a/status', { status: 'withdrawn' }), line('a/listed'), line('a/flag-off', { withdrawn: false })],
+    'withdrawn.jsonl': [{ local_path: 'a/listed', reason: 'the host says no' }, { local_path: 'a/only-there' }],
+  });
+  const { live, out } = read(raw);
+  assert.deepEqual(live, ['a/ok', 'a/flag-off']);
+  assert.deepEqual(out, { 'a/flag': 'withdrawn', 'a/class': 'withdrawn', 'a/status': 'withdrawn', 'a/listed': 'withdrawn', 'a/only-there': 'withdrawn' });
+  assert.throws(() => liveLine('a/listed', raw), /its line is withdrawn/);
+});
+
+test('the last line for a path stands, over all files in the order of their names', () => {
+  const [first, second, third] = [line('a/x'), line('a/x'), line('a/x')];
+  const raw = harvest({ 'harvest_manifest-requests.jsonl': [first, line('a/y')], 'harvest_manifest.jsonl': [second, third, line('a/back', { withdrawn: true }), line('a/back')] });
+  // "-" comes before ".": the big file is read after the answers to the requests.
+  assert.deepEqual(manifestFiles(raw), ['harvest_manifest-requests.jsonl', 'harvest_manifest.jsonl']);
+  read(raw);
+  assert.equal(liveLine('a/x', raw).sha256, third.sha256);
+  assert.equal(liveLines(['a/back'], raw).size, 1, 'a line that came back is live again');
+  // A later line that withdraws the file counts too.
+  const gone = harvest({ 'harvest_manifest.jsonl': [line('a/x'), line('a/x', { withdrawn: true })] });
+  assert.deepEqual(read(gone).live, []);
+});
+
+test('a line without a sha256 or a size is skipped: the file may still be arriving', () => {
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('a/no-hash', { sha256: undefined }), line('a/empty-hash', { sha256: '' }), line('a/no-size', { file_size_bytes: undefined }), line('a/zero', { file_size_bytes: 0 }), line('a/ok'), '{"source":"test","local_path":"a/half'] });
+  const { live, out } = read(raw);
+  assert.deepEqual(live, ['a/ok']);
+  assert.deepEqual(new Set(Object.values(out)), new Set(['unfinished']));
+  assert.equal(ledger(raw).broken, 1);
+  assert.throws(() => liveLine('a/zero', raw), /still be arriving/);
+  assert.throws(() => liveLine('a/never', raw), /no manifest in .* has a line for it/);
+});
+
+test('the classified copy is not read, and neither is a file with another name', () => {
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('a/x')], 'harvest_manifest.classified.jsonl': [line('a/x', { withdrawn: true }), line('a/old')], 'other.jsonl': [line('a/other')] });
+  assert.deepEqual(read(raw).live, ['a/x']);
+});
+
+test('a file of a closed host is not live, and neither is what was made from it: one step, by a field or by a note', () => {
+  const raw = harvest({ 'harvest_manifest.jsonl': [
+    line('a/closed', { source_url: `https://media.${CLOSED}/1` }),
+    line('a/from-closed', { derived_from: 'a/closed' }), line('a/from-host', { made_from: `https://${CLOSED}/1` }),
+    line('places/osm/rivers.geojson', { note: 'made from places/osm/overpass.geojson: the ways were joined.' }),
+    line('places/osm/overpass.geojson', { withdrawn: true }),
+    line('a/open'), line('a/from-open', { derived_from: 'a/open' }), line('a/from-nothing', { derived_from: 'a/never' }),
+    line('a/words', { note: 'width/height as the server gives them, and/or empty' }),
+    line('a/two-steps', { derived_from: 'a/from-closed' }),
+  ] });
+  const { live, out } = read(raw);
+  assert.deepEqual(live, ['a/open', 'a/from-open', 'a/words', 'a/two-steps']);
+  assert.deepEqual(out, { 'a/closed': 'closed', 'a/from-closed': 'parent', 'a/from-host': 'parent', 'places/osm/rivers.geojson': 'parent', 'places/osm/overpass.geojson': 'withdrawn', 'a/from-nothing': 'parent' });
+});
+
+test('a tool gets the path of a live file, or of an input that the list names', () => {
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('a/x')] });
+  assert.equal(rawFile('a/x', raw), join(raw, 'a/x'));
+  assert.equal(rawFile(importsFile().bookIndex, raw), join(raw, importsFile().bookIndex));
+  assert.throws(() => rawFile('a/y', raw), /D75/);
+});
+
+test('the inputs without a manifest line are these and no others', () => {
+  assert.deepEqual(importsFile().noManifest.map(([path]) => path), [
+    'index/', 'ocr/', 'scripts/countries/', 'books-public-domain/aco/_selection.jsonl', 'existing-museum/morocco-records.jsonl',
+    '$MUSEUM_WORK/osm/overpass-admin.json', '$MUSEUM_WORK/wd/more.jsonl.gz',
+  ]);
+  // Each tool named there is a tool, and it reads that input.
+  const at: Record<string, string> = { 'library_export.py': 'tools/ingest', 'citelib.py': 'tools/cite', 'im_export.py': 'tools/ingest', 'osm_admin_export.py': 'tools/ingest', 'wikidata-compact.ts': 'tools/ingest' };
+  for (const [path, tools, why] of importsFile().noManifest) {
+    assert.ok(why.length > 20, path);
+    for (const t of tools) assert.ok(readFileSync(join(ROOT, at[t]!, t), 'utf8').length > 0, t);
+  }
+  assert.ok(noManifestFor('ocr/a-book'));
+  assert.ok(!noManifestFor('ocr'));
+  assert.ok(!noManifestFor('books-public-domain/aco/_selection.jsonl.bak'));
+});
+
+test('no tool of the museum opens a manifest itself, or reads a copy of the ground work in this repository', () => {
+  const run = spawnSync('git', ['grep', '-n', '-E', "harvest_manifest|scripts/countries|scripts', 'countries|\"scripts\", \"countries\"|catalogue/|sources-raw", '--', 'tools', 'site'], { cwd: ROOT, encoding: 'utf8' });
+  const code = run.stdout.split('\n').filter(Boolean).map((l) => { const [file, , ...rest] = l.split(':'); return { file: file!, text: rest.join(':').trim() }; });
+  // The words of a comment, a docstring or a note open nothing: only lines with a call or a path in quotes count.
+  const opens = code.filter(({ text }) => !/^(?:\/\/|#|\*|\/\*)/.test(text) && /["'`][^"'`]*(?:harvest_manifest|countries|catalogue\/|sources-raw)/.test(text)).map(({ file }) => file);
+  assert.deepEqual([...new Set(opens)].sort(), [
+    'tools/check/closed-sites.ts', // the check `closed` reads the copy of the harvest lists in git: it needs no drive (decision D69)
+    'tools/check/hygiene.ts', // the size limit of the copies
+    'tools/ingest/lib/manifest.py', 'tools/ingest/lib/manifest.ts',
+    'tools/ingest/library.ts', // the words of a note: the list on the drive that names a book
+    'tools/ingest/library_export.py', // the lists on the drive
+  ]);
+});
+
+const IMPORTS: Imports = {
+  bookIndex: 'index/x.sqlite', order: ['one', 'two', 'three', 'one'],
+  steps: { one: { run: [] }, two: { run: [] }, three: { run: [] } }, tools: { first: 'one', second: 'two' },
+  rows: [{ path: 'a/', tool: 'first' }, { path: 'a/deep/', tool: 'second' }, { path: 'b/', waits: 'work order 9' }, { path: 'c/', settled: 'the host is closed' }],
+  noManifest: [['index/', ['first'], 'the index']],
+};
+const taken = (p: string, h: string): Taken => ({ p, h, t: '2026-12-26T10:00:00Z' });
+const live = (...paths: [string, string][]): Map<string, ManifestLine> => new Map(paths.map(([p, h]) => [p, line(p, { sha256: h.padEnd(64, '0') })]));
+const h16 = (h: string): string => h.padEnd(16, '0');
+
+test('the plan counts new, changed, gone and unchanged lines for each tool', () => {
+  const lines = live(['a/new', '1'], ['a/changed', '2'], ['a/same-1', '3'], ['a/same-2', '4'], ['a/deep/x', '5'], ['b/x', '6'], ['c/x', '7'], ['d/x', '8']);
+  const lists = new Map([['first', [taken('a/changed', h16('9')), taken('a/gone', h16('9')), taken('a/same-1', h16('3')), taken('a/same-2', h16('4'))]], ['second', [taken('a/deep/x', h16('5'))]]]);
+  const plan = planOf(lines, lists, IMPORTS);
+  assert.deepEqual(plan.tools, [
+    { tool: 'first', step: 'one', new: ['a/new'], changed: ['a/changed'], gone: ['a/gone'], unchanged: 2 },
+    { tool: 'second', step: 'two', new: [], changed: [], gone: [], unchanged: 1 },
+  ]);
+  assert.deepEqual(plan.noTool, ['d/x']);
+  assert.deepEqual(plan.waiting, [{ path: 'b/', what: 'work order 9', files: 1 }]);
+  assert.deepEqual(plan.settled, [{ path: 'c/', what: 'the host is closed', files: 1 }]);
+  // The tool with something new and every tool after it, in the order of the list.
+  assert.deepEqual(plan.steps, ['one', 'two', 'three', 'one']);
+  lists.set('first', ['a/changed', 'a/new', 'a/same-1', 'a/same-2'].map((p) => taken(p, lines.get(p)!.sha256!.slice(0, 16))));
+  assert.deepEqual(planOf(lines, lists, IMPORTS).steps, []);
+  lists.set('second', []);
+  assert.deepEqual(planOf(lines, lists, IMPORTS).steps, ['two', 'three', 'one']);
+});
+
+test('the plan is printed as a table and as JSON, and always ends with the code 0', () => {
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('wikidata/entities/part-1.jsonl.gz'), line('a/unknown-source.csv'), line('images/commons/x.jpg')] });
+  const run = (...args: string[]) => spawnSync(process.execPath, ['tools/ingest/import-plan.ts', ...args], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_IMPORTS: join(raw, 'none') } });
+  const table = run();
+  assert.equal(table.status, 0, table.stderr);
+  assert.match(table.stdout, /wikidata-compact +places +1 +0 +0 +0\n/);
+  assert.match(table.stdout, /^no tool: a\/unknown-source\.csv$/m);
+  const json = JSON.parse(run('--json').stdout);
+  assert.deepEqual([json.lines.live, json.noTool, json.steps[0]], [3, ['a/unknown-source.csv'], 'places']);
+  // Without the drive nothing is compared, and nothing fails.
+  const away = spawnSync(process.execPath, ['tools/ingest/import-plan.ts'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: '/nonexistent' } });
+  assert.equal(away.status, 0);
+  assert.match(away.stdout, /Nothing was compared/);
+});
+
+test('both writers make the same list, sorted by path, and refuse a file of another tool', () => {
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('wikidata/entities/part-2.jsonl.gz'), line('wikidata/entities/part-1.jsonl.gz'), line('wikidata/entities/é.gz')] });
+  const lines = [...liveLines([''], raw).values()];
+  const [ts, py] = [join(raw, 'ts'), join(raw, 'py')];
+  assert.equal(writeImports('wikidata-compact', lines, ts), 3);
+  const code = "import sys; sys.path.insert(0, 'tools/ingest/lib'); import manifest as m; m.write_imports('wikidata-compact', m.live_lines(raw=sys.argv[1]).values(), sys.argv[2])";
+  const run = spawnSync('python3', ['-I', '-c', code, raw, py], { cwd: ROOT, encoding: 'utf8' });
+  assert.equal(run.status, 0, run.stderr);
+  const text = readFileSync(join(ts, 'wikidata-compact.jsonl'), 'utf8');
+  assert.equal(readFileSync(join(py, 'wikidata-compact.jsonl'), 'utf8'), text);
+  assert.deepEqual(readImports(ts).get('wikidata-compact')!.map((t) => Object.keys(t).join()), ['p,h,t', 'p,h,t', 'p,h,t']);
+  assert.throws(() => writeImports('census_export', lines, ts), /does not give it that file/);
+  assert.throws(() => writeImports('no-such-tool', lines, ts), /does not name the tool/);
+});
+
+test('a record that names a file outside every list is a problem', () => {
+  const lists = new Map([['first', [taken('a/books/item/item.pdf', h16('1')), taken('a/Révoil/x.pdf', h16('2'))]]]);
+  const rec = (id: string, f: string) => ({ id, x: { vols: [{ v: '1', f }] } });
+  const held = [rec('source/a', 'a/books/item'), rec('source/b', 'a/books/item/item.pdf'), rec('source/c', 'index/y'), rec('source/d', 'a/Révoil'.normalize('NFD')), { id: 'source/e' }];
+  assert.deepEqual(recordProblems(held, lists, IMPORTS), []);
+  assert.deepEqual(recordProblems([rec('source/f', 'a/books/it'), { id: 'source/g', x: { vols: [], other: [{ f: 'a/none' }] } }], lists, IMPORTS),
+    ['source/f names a/books/it, which is in no list of data/_imports/', 'source/g names a/none, which is in no list of data/_imports/']);
+  assert.deepEqual(pathsOf({ x: { vols: [{ f: 'p' }, {}], other: { f: 'q' } } }), ['p', 'q']);
+});
+
+test('a list that holds a file of an excluded source, of another tool or in another form is a problem', () => {
+  const says = (tool: string, ...rows: object[]) => listProblems(new Map([[tool, rows as Taken[]]]), IMPORTS).map((p) => p.message).join('\n');
+  assert.equal(says('first', taken('a/1', h16('1')), taken('a/2', h16('1'))), '');
+  assert.match(says('first', taken('c/1', h16('1'))), /a source that the museum does not take: the host is closed/);
+  assert.match(says('first', taken('a/deep/1', h16('1'))), /does not give a\/deep\/1 to the tool first/);
+  assert.match(says('first', taken('d/1', h16('1'))), /does not give/);
+  assert.match(says('first', taken('a/2', h16('1')), taken('a/1', h16('1'))), /not in the order/);
+  assert.match(says('first', taken('a/1', 'short')), /is not \{"p"/);
+  assert.match(says('nobody'), /names no tool/);
+  // The sources that D63 closed are rows of the real file, so no list can hold them.
+  for (const path of ['museums/ans/x.jpg', 'museums/smithsonian/x.jpg', 'museums/wellcome/x.jpg']) assert.match(rowOf(path)?.settled ?? '', /closed/, path);
+});
+
+test('schema/imports.json has no fault, and each fault is found', () => {
+  const real = importsFile();
+  assert.deepEqual(importsFileProblems(real), []);
+  const cases: [Partial<Imports>, RegExp][] = [
+    [{ order: [...real.order, 'nowhere'] }, /the order names the step nowhere/], [{ order: ['base'] }, /is not in the order/],
+    [{ steps: { ...real.steps, base: { run: ['node tools/none.ts'] } } }, /is no tool of this repository/], [{ steps: { ...real.steps, ancient: { run: [] } } }, /names no work order/],
+    [{ tools: { ...real.tools, ghost: 'base' } }, /does not run the tool ghost/], [{ rows: [...real.rows, real.rows[0]!] }, /has two rows/],
+    [{ rows: [{ path: 'x/' }] }, /must have a tool/], [{ rows: [{ path: 'x/', tool: 'ghost' }] }, /not in "tools"/],
+    [{ noManifest: [] }, /the book index .* has no manifest line/], [{ noManifest: [['index/', [], '']] }, /names no tool or no reason/],
+  ];
+  for (const [change, says] of cases) assert.match(importsFileProblems({ ...real, ...change }).join('\n'), says);
+});
+
+test('the lists in git and the records agree', async () => {
+  assert.deepEqual(await importsCheck.run(), []);
+});
