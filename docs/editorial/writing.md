@@ -88,9 +88,11 @@ The numbers are floors for the check `coverage`; a text is as long as its source
 | Region, province or prefecture | 250 or more | 5 or more | The seat and the ground; three to five turns of its history, each with a place of the unit; the count of the census |
 | Door | 600 or more | 12 or more | What the thing is and how to know one; how it came to be, by chapter; three examples of the museum by link; the words for it (only from a source) |
 | State or dynasty | 600 or more | 15 or more | Where it rose; its seats; its reach at the widest; how it ended; what it built |
+| Town of importance 1 | 500 or more | 10 or more, from 3 sources or more | What, when and where in the first sentence; what the sources tell; why a visitor meets it here |
+| Town of importance 2 | 250 or more | 5 or more | The same parts as a town of importance 1 |
 | Ruler | 200 or more | 4 or more | How the rule began; what the sources tell of it, good and bad; how it ended |
 | Person (not a ruler), monument, event, work, group, topic, object | 150 or more | 3 or more | What, when and where in the first sentence; what the sources tell; why a visitor meets it here (the tie to Morocco in words) |
-| Story | 800 or more | 15 or more | `##` parts of 80 to 160 words, each with one picture or map (frame 5 for what is never shown) |
+| Story | 800 or more | 15 or more | `##` parts of 80 to 120 words, each with one picture or map (frame 5 for what is never shown) |
 
 **The first sentence** of a text does not repeat the line "In one line" of the page and does not begin with the
 name of the record followed by "was" or "is". It begins where a docent would: with a place, a year or a thing.
