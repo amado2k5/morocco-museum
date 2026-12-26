@@ -211,7 +211,7 @@ const open: [string, string, string?][] = [
   ['Public Domain Mark 1.0 (https://creativecommons.org/publicdomain/mark/1.0/)', 'pd'], ['https://creativecommons.org/publicdomain/zero/1.0/', 'cc0', '1.0'], ['CC0', 'cc0', '1.0'],
   ['CC0 1.0 Universal (CC0 1.0) Public Domain Dedication', 'cc0', '1.0'], ['Licence Ouverte', 'cc-by'], ['Licence Ouverte / Open Licence version 2.0 (Etalab)', 'cc-by'],
   ['OGL v3.0', 'ogl', '3.0'], ['Open Government Licence v3.0', 'ogl', '3.0'], ['https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/', 'ogl', '3.0'],
-  ['ODbL 1.0', 'odbl', '1.0'], ['https://opendatacommons.org/licenses/odbl/1-0/', 'odbl', '1.0'], ['cC bY-sA 4.0', 'cc-by-sa', '4.0'], ['CC BY 4.0.', 'cc-by', '4.0'], ['CC-BY-4.0', 'cc-by', '4.0'],
+  ['cC bY-sA 4.0', 'cc-by-sa', '4.0'], ['CC BY 4.0.', 'cc-by', '4.0'], ['CC-BY-4.0', 'cc-by', '4.0'],
   ['Licence: CC BY 4.0', 'cc-by', '4.0'], ['License : CC BY-SA 3.0 IGO', 'cc-by-sa', '3.0'], ['CC BY 2.5 es', 'cc-by', '2.5'], ['CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)', 'cc-by', '4.0'],
   ['creativecommons.org/licenses/by/4.0', 'cc-by', '4.0'], ['https://creativecommons.org/licenses/by/3.0/us/', 'cc-by', '3.0'], ['Creative Commons Attribution-ShareAlike 4.0 International License', 'cc-by-sa', '4.0'],
 ];
@@ -297,6 +297,17 @@ test('the list of the statements that a person has read holds what it says', () 
 test('the classes that may be copied are the classes that the schema marks so', () => {
   const marked = Object.keys(classes).filter((c) => classes[c]!.copy);
   assert.deepEqual([...COPY].sort(), marked.sort());
+});
+
+test('a licence of data opens no picture and no text', () => {
+  const all = classes as Record<string, { copy: boolean; data?: boolean }>;
+  for (const s of ['ODbL 1.0', 'Open Database License', 'https://opendatacommons.org/licenses/odbl/1-0/', 'odbl']) assert.deepEqual([normaliseLicence(s).cls, normaliseLicence(s).copy], ['odbl', false], s);
+  assert.deepEqual([all.odbl!.copy, all.odbl!.data], [false, true]);
+  // No class says both: the data go into the records, or the work may be copied.
+  for (const [c, row] of Object.entries(all)) assert.ok(!(row.copy && row.data), c);
+  const line = (license: string, license_class: string) => { const l = lineLicence({ license, license_class }, classes); return [l.cls, l.copy]; };
+  assert.deepEqual(line('ODbL 1.0', 'odbl'), ['odbl', false]);
+  assert.deepEqual(line('ODbL 1.0', 'cc-by'), ['odbl', false]);
 });
 
 test('the version is kept when the string has one', () => {
