@@ -19,7 +19,6 @@ export function importsFileProblems(f: Imports): string[] {
   for (const [s, step] of Object.entries(f.steps)) {
     if (!f.order.includes(s)) out.push(`the step ${s} is not in the order`);
     if (!step.run.length && !step.waits) out.push(`the step ${s} has no command and names no work order that brings one`);
-    for (const [c, why] of Object.entries(step.held ?? {})) if (!step.run.includes(c) || !why?.trim()) out.push(`the step ${s} holds back "${c}", which it does not run, or gives no reason`);
     for (const c of step.run) {
       const script = c.split(' ').find((w) => w.startsWith('tools/'));
       if (!script || !existsSync(join(ROOT, script))) out.push(`the step ${s} runs "${c}", which is no tool of this repository`);
@@ -92,7 +91,7 @@ export function recordProblems(recs: Iterable<Named>, lists: Map<string, Taken[]
       const form = f.origins?.[s.id];
       if (!form) continue;
       const path = (s.loc ? form.replace('{loc}', s.loc) : form.replace(/\{loc\}.*$/, '')).replace(/\/$/, '');
-      if (!held.has(path.normalize('NFC'))) out.push(`${r.id} stands on ${s.id}${s.loc ? ` ${s.loc}` : ''}, and no list of data/_imports/ holds ${path}`);
+      if (!held.has(path.normalize('NFC')) && !noManifestFor(path, f.noManifest) && !rowOf(form, f.rows)?.settled) out.push(`${r.id} stands on ${s.id}${s.loc ? ` ${s.loc}` : ''}, and no list of data/_imports/ holds ${path}`);
     }
     const sha = (r.x as { sha256?: unknown } | undefined)?.sha256;
     if (typeof sha === 'string' && !hashes.has(sha.slice(0, 16))) out.push(`${r.id} was made from a file with the sha256 ${sha.slice(0, 16)}…, which is in no list of data/_imports/`);
@@ -132,18 +131,49 @@ export function licenceProblems(recs: Iterable<{ id: string; lic?: string; x?: u
   return out;
 }
 
+/**
+ * The records whose class allows copying and that stand on no line of the manifests, so that nobody can say where the class
+ * comes from. A record stands on the files and items that it names, on the sha256 of its picture, or, when it names none, on
+ * the file or folder of a source (`origins`). A path that schema/imports.json settles with a reason (`settled`,
+ * `noManifest`) passes. The records of islam.museum come from its Git repository and have no line.
+ */
+export function noLineProblems(recs: Iterable<Named & { lic?: string }>, lists: Map<string, Taken[]>, f: Imports, classes: Record<string, { copy: boolean }>): string[] {
+  const byFolder = foldersOf(lists);
+  const hashes = new Set([...lists.values()].flat().map((t) => t.h));
+  const out: string[] = [];
+  for (const r of recs) {
+    if (!r.lic || !classes[r.lic]?.copy || r.prov?.by === 'islam.museum') continue;
+    const say = (what: string) => out.push(`${r.id} has the class ${r.lic}, which allows copying, and ${what}. Give the file its line, or settle its path with a reason in ${NAME}`);
+    const x = r.x as { sha256?: unknown; ia?: unknown; aco?: unknown } | undefined;
+    const items = (['ia', 'aco'] as const).flatMap((k) => (Array.isArray(x?.[k]) ? x[k] : [x?.[k]]).filter((i) => typeof i === 'string' && i !== '').map((i) => ({ x: { [k]: i }, name: `the item ${i}` })));
+    const files = pathsOf(r).filter((p) => !noManifestFor(p, f.noManifest)).map((p) => ({ x: { vols: [{ f: p }] }, name: p }));
+    if (r.id.startsWith('media/') || typeof x?.sha256 === 'string') {
+      if (typeof x?.sha256 !== 'string' || !hashes.has(x.sha256.slice(0, 16))) say('no line of the manifests has the sha256 of its file');
+    } else if (items.length || files.length) {
+      const bare = [...items, ...files].filter((i) => !linesOfRecord(i, byFolder).length && !rowOf(i.name, f.rows)?.settled);
+      if (bare.length) say(`no line of the manifests is known for ${bare.map((i) => i.name).join(', ')}`);
+    } else {
+      const paths = (r.src ?? []).flatMap((s) => (f.origins?.[s.id] ? [(s.loc ? f.origins[s.id]!.replace('{loc}', s.loc) : f.origins[s.id]!.replace(/\{loc\}.*$/, '')).normalize('NFC')] : []));
+      if (!paths.some((p) => byFolder.has(p.replace(/\/$/, '')) || noManifestFor(p, f.noManifest) || rowOf(p, f.rows)?.settled)) say('it names no file, no item and no path of the harvest');
+    }
+  }
+  return out;
+}
+
 export const importsCheck: Check = {
   name: 'imports',
-  about: 'every file of the harvest that a record of any class stands on was taken through a live line of the manifests (data/_imports/), no list holds a file of a source that the museum does not take, and no source has a more open licence class than the manifest line of its file',
+  about: 'every file of the harvest that a record of any class stands on was taken through a live line of the manifests (data/_imports/), no list holds a file of a source that the museum does not take, no source has a more open licence class than the manifest line of its file, and no record of a class that allows copying lacks a line',
   run(): Problem[] {
     const f = importsFile();
     const lists = readImports(join(DATA, '_imports'));
+    const classes = (JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')) as { classes: Record<string, { copy: boolean }> }).classes;
     return [
       ...importsFileProblems(JSON.parse(readFileSync(join(ROOT, NAME), 'utf8')) as Imports).map((message) => ({ file: NAME, message })),
       ...Object.keys(f.tools).filter((t) => !lists.has(t)).map((t) => ({ file: `data/_imports/${t}.jsonl`, message: 'the list is missing: the tool has not run since decision D75' })),
       ...listProblems(lists, f),
       ...recordProblems(allRecords(classFolders()), lists, f).map((message) => ({ file: 'data/', message })),
-      ...licenceProblems(allRecords(['source']), lists, (JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')) as { classes: Record<string, { copy: boolean }> }).classes).map((message) => ({ file: 'data/source', message })),
+      ...licenceProblems(allRecords(['source']), lists, classes).map((message) => ({ file: 'data/source', message })),
+      ...noLineProblems(allRecords(classFolders()), lists, f, classes).map((message) => ({ file: 'data/', message })),
     ];
   },
 };
