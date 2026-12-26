@@ -69,12 +69,13 @@ Read this list after every compaction. A line is ticked only when a tool result 
 
 ## State of the work (kept current; newest first)
 
-- **26 Dec, evening.** `main` is at `1ae1a81`. Merged since the entry below, each through its pull request: the documents shelf (9),
+- **26 Dec, evening.** `main` is at `be1913e`. Merged since the entry below, each through its pull request: the documents shelf (9),
   the comparison with the sister museum (11), Set 4 (10), the records of islam.museum (12), the perspectives card (13), the
   objects and the media tools (14), the preview deploy (16), the atlas (15), the classes (19), the hard block for the old copies (20),
-  the import by manifest (18), the example accounts (21), the checks (17), and two accounts with a care row for a chapter (23). In
-  work: `phase-a-pages`, `phase-a-tools`, `engine-repairs`, `engine-repairs-2` and `importer-follow-up`, and this branch, `phase-a`, with
-  the documents. What each still brings stands in the lists `docs/work-orders/_phase-a-builds*.md`.
+  the import by manifest (18), the example accounts (21), the checks (17), two accounts with a care row for a chapter (23), the engine
+  repairs (22 and 25) and the importer follow-up with the strict licence reader (24). In work: `phase-a-pages`, `phase-a-tools`,
+  `phase-a-pictures`, and this branch, `phase-a`, with the documents. What each still brings stands in the lists
+  `docs/work-orders/_phase-a-builds*.md`.
 - **26 Dec, afternoon.** `main` is at `66a37c9`: Set 3 (pull request 7) and the harvest guard (pull request 8,
   decision D69). Branches in work, each in its own worktree beside the working clone:
   - `set-04-places` (`int-set-04`): the repairs of the fresh review are pushed; nine open points were decided
@@ -122,7 +123,7 @@ The founder asked for a check against `/Volumes/LaCie/country-museums/egypt-hand
 | 7. A second reader for sensitive pages; a flag's check on other data; picture review before cards | Work orders, and phase A | Decision D65, point 5; `docs/editorial/frames.md`; every writing brief ends with a fresh reader. The independent check of each flag is a line of list 2 |
 | 8. Three states of a filled page; a slow network; 740 × 360 and 844 × 390; a Worker exports only its handlers | Done | `tools/check/browser.ts` (14 sizes, the slow network, the empty answer); `workers/*/src/index.js` |
 | 9. One build at a time; no only copy on a memory disk; the Playwright switch; a scratch folder for each helper; robots.txt for single pages | Done, and phase A | Lessons `a-shared-disk-stalls-without-warning`, `an-installer-cleans-a-shared-cache`; every step is pushed. The robots.txt rule for a single page is part of the harvest helper (list 2) and of every brief |
-| 10. islam.museum's clean-up script protects `morocco/` | Work order | The brief of the door pull request |
+| 10. islam.museum's clean-up script protects `morocco/` | Done | islam.museum's pull request 11996; the door itself is work order 26, after the launch, on the founder's yes of that day |
 | 11. The gap in the list of blocked organisations; a movement whose legal status changed | To ask | `plan.md`, section 5; asked with the runbook |
 
 ## Who harvests (the founder, 26 December 2026)
@@ -148,7 +149,7 @@ The ground-work session harvests and reads (OCR); this session ingests, writes a
 | 2. Old stylesheets and scripts at the edge | The Worker already gave each stored copy its own time. One gap closed: the smoke test compares every stylesheet and script of the manifest, in whatever folder (Egypt's still compares only `assets/`) | pull request 11, D76 |
 | 3. The focus outline of the search field | The fault was here too. Fixed; the browser check reads the ring from the pixels | pull request 11, D76 |
 | 4. A hidden picture is not a deleted file | Pictures are reviewed before the first upload; what is refused never enters a pack; the list of files to delete goes to the founder | work order 12; the runbook |
-| 5. The door on islam.museum | One pull request like 11990, seven languages, `/` and `/en/` both tested, the founder merges | work order 26 |
+| 5. The door on islam.museum | One pull request like 11990, seven languages, `/` and `/en/` both tested, the founder merges. Not a part of phase A: it comes after the launch and waits for the founder's yes on the day | work order 26 |
 | 6. This Mac | One heavy build at a time, memory and open files read first, small commits pushed often, a disk looked at in one command and ejected in a later one | the rules of every work order |
 
 A helper read Egypt's `20-next-country.md` (56 points) and its 73 lessons against this museum: 21 rows were
