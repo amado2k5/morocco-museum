@@ -160,10 +160,12 @@ def _table(raw):
     return _tables[raw]
 
 
-def _reason(raw, path, hosts, trail=frozenset()):
-    """Why the file of a path is not live, or None. `trail`: the files on the way here; a chain that comes back is a circle."""
-    raw = os.path.abspath(raw)
-    files, lines, barred, _ = _table(raw)
+def _reason(asked, raw, path, hosts, trail=frozenset()):
+    """Why the file of a path is not live, or None. `asked`: the folders of this ledger, each read once. `trail`: the
+    files on the way here; a chain that comes back is a circle."""
+    if raw not in asked:
+        asked[raw] = _table(raw)
+    files, lines, barred, _ = asked[raw]
     line = lines.get(path)
     if path in barred or (line and withdrawn_line(line)):
         return "withdrawn"
@@ -183,7 +185,7 @@ def _reason(raw, path, hosts, trail=frozenset()):
     def of(parent):
         if re.match(r"https?://", parent, re.I):
             return "closed" if closed_host(parent, hosts) else None
-        return _reason(raw, parent, hosts, way)
+        return _reason(asked, raw, parent, hosts, way)
 
     for parent in parents_of(line, known):
         why = of(parent)
@@ -197,7 +199,7 @@ def _reason(raw, path, hosts, trail=frozenset()):
             continue
         # The folder of another museum, alone or with the path of the file in it.
         folder, *rest = [p for p in source.split("/") if p] or [".."]
-        why = _reason(os.path.join(os.path.dirname(raw), folder), "/".join(rest) or path, hosts, way) if folder not in (".", "..") else "unfinished"
+        why = _reason(asked, os.path.join(os.path.dirname(raw), folder), "/".join(rest) or path, hosts, way) if folder not in (".", "..") else "unfinished"
         if why:
             return "unfinished" if why == "parent" else why
     return None
@@ -215,9 +217,10 @@ def ledger(raw=None):
     of = _table(raw)
     if _read.get(raw, (None,))[0] is not of:
         hosts = [row[0] for row in _schema("closed-sites.json")["sites"]]
-        live, out = {}, {}
+        at = os.path.abspath(raw)
+        live, out, asked = {}, {}, {at: of}
         for path, line in of[1].items():
-            why = _reason(raw, path, hosts)
+            why = _reason(asked, at, path, hosts)
             if why:
                 out[path] = why
             else:
@@ -278,7 +281,9 @@ def write_imports(tool, lines, folder=None):
     with open(os.path.join(folder, f"{tool}.jsonl"), "w", encoding="utf8", newline="\n") as f:
         for path in sorted(taken):
             line = taken[path]
-            row = {"p": path, "h": (line.get("sha256") or "")[:16], "t": line.get("timestamp_utc") or ""}
+            row = {"p": path, "h": (line.get("sha256") or "")[:16],
+                   "l": " | ".join(x for x in (line.get("license"), line.get("rights")) if x), "c": line.get("license_class") or "",
+                   "s": line.get("status") or "", "t": line.get("timestamp_utc") or ""}
             f.write(json.dumps(row, ensure_ascii=False, separators=(",", ":")) + "\n")
     print(f"imports: {tool} took {len(taken)} line(s) of the harvest manifests")
     return len(taken)
