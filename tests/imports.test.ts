@@ -2,13 +2,14 @@
 // small harvests of their own. The reader in TypeScript and the one in Python get the same lines and must agree.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { after, test } from 'node:test';
-import { importsFileProblems, licenceProblems, listProblems, pathsOf, recordProblems } from '../tools/check/imports.ts';
+import { importsFileProblems, licenceProblems, linkProblems, listProblems, noLineProblems, pathsOf, recordProblems } from '../tools/check/imports.ts';
 import { closedSites } from '../tools/ingest/lib/closed.ts';
-import { importsFile, noManifestFor, planOf, readImports, rowOf, STATE, stateProblems, takenOf, writeImports, type Imports, type State, type Taken } from '../tools/ingest/lib/imports.ts';
+import { LISTS, mustFile, mustText } from '../tools/ingest/lib/must.ts';
+import { importsFile, linksOf, noManifestFor, planOf, readImports, rowOf, STATE, stateProblems, takenOf, writeImports, type Imports, type Link, type State, type Taken } from '../tools/ingest/lib/imports.ts';
 import { ledger, liveLine, liveLines, manifestFiles, rawFile, type ManifestLine } from '../tools/ingest/lib/manifest.ts';
 import { latestPrintYear, readStatements } from '../tools/ingest/lib/licence.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
@@ -322,6 +323,50 @@ test('a record that may be copied while the licence of its manifest line forbids
   }
 });
 
+test('a record that may be copied and stands on no line of the manifests is a problem, unless its path is settled with a reason', () => {
+  const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
+  const f: Imports = { ...IMPORTS, origins: { ...IMPORTS.origins, 'source/own': 'index/own', 'source/closed': 'c/', 'source/later': 'b/' }, records: { 'source/linked': { path: 'b/' } } };
+  const lists = new Map([['first', [taken('books-public-domain/archive-org/item/item.pdf', h16('1')), taken('books-public-domain/aco/vol/vol_marcxml.xml', h16('2')), taken('a/met/7.json', h16('3')), taken('a/x.pdf', h16('4'))]]]);
+  const says = (r: object) => noLineProblems([{ id: 'source/x', lic: 'cc-by', ...r }], lists, f, classes).join();
+  const file = (p: string) => ({ x: { vols: [{ f: p }] } });
+  for (const [r, why] of [
+    [{}, /names no file, no item and no path/], [{ src: [{ id: 'source/x' }] }, /names no file/], [file('a/none.pdf'), /no line of the manifests is known for a\/none\.pdf/],
+    [{ x: { ia: ['item', 'absent'] } }, /known for the item absent\./], [{ x: { aco: ['vol'] } }, /the item vol/], [file('index/text-of-a-book'), /names no file/],
+    [{ id: 'media/x', x: { sha256: 'f'.repeat(64) } }, /sha256 of its file/], [{ id: 'media/x', src: [{ id: 'source/met', loc: '7' }] }, /sha256 of its file/],
+    [{ src: [{ id: 'source/met', loc: '8' }] }, /names no file/], [{ src: [{ id: 'source/later' }] }, /names no file/],
+    [{ src: [{ id: 'source/own' }] }, /names no file/], [{ src: [{ id: 'source/closed' }] }, /names no file/],
+  ] as [object, RegExp][]) assert.match(says(r), why, JSON.stringify(r));
+  for (const r of [file('a/x.pdf'), file('c/x.pdf'), { x: { ia: ['item'], vols: [{ f: 'index/text' }] } }, { id: 'media/x', x: { sha256: '4'.padEnd(64, '0') } }, { src: [{ id: 'source/met', loc: '7' }] },
+    { id: 'source/linked' }, { lic: 'read-only' }, { lic: undefined }, { prov: { by: 'islam.museum' } }]) assert.equal(says(r), '', JSON.stringify(r));
+  // The importer of the library asks the same rule before it writes.
+  assert.match(readFileSync(join(ROOT, 'tools/ingest/library.ts'), 'utf8'), /noLineProblems\(recs, [\s\S]*?throw new Error[\s\S]*?writeShards\('source', 'library', recs\)/);
+});
+
+test('a record that names no file has a link or a reason of its own, and the class of what it is linked to', () => {
+  const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
+  const live = new Map([['b/1', { license: 'CC BY 4.0', license_class: 'cc-by' }], ['b/2', { license: 'CC BY 4.0', license_class: 'cc-by' }], ['bb/1', { license: 'CC0' }]].map(([p, l]) => [p as string, line(p as string, l as Partial<ManifestLine>)]));
+  const links = linksOf(live, { 'source/x': { path: 'b/' }, 'source/y': { settled: 'x' }, 'source/z': { path: 'none/' } });
+  assert.deepEqual(links, { 'source/x': { path: 'b/', lines: 2, says: [{ l: 'CC BY 4.0', c: 'cc-by' }] } });
+  const lists = new Map([['first', [taken('a/x.jpg', h16('1'), { l: 'CC BY-SA 2.0', c: 'cc-by-sa' })]]]);
+  const text = (file: string) => (file === 'LICENSE.md' ? '- Data: CC0 1.0.' : '');
+  const says = (lic: string, link: object, known: Record<string, Link> = links) => linkProblems([{ id: 'source/x', lic }], lists, known, { ...IMPORTS, records: { 'source/x': link } }, classes, text).join('\n');
+  const own = { settled: 'its own work', says: [['LICENSE.md', 'CC0 1.0']] };
+  for (const [lic, link] of [['cc-by', { path: 'b/' }], ['cc-by-sa', { path: 'a/x.jpg' }], ['cc0', own], ['cc0', { ...own, settled: undefined, path: 'index/x' }]] as [string, object][]) assert.equal(says(lic, link), '', JSON.stringify(link));
+  assert.match(says('cc0', { path: 'b/' }), /has the class cc0, and what it stands on is cc-by: "CC BY 4\.0"/);
+  assert.match(says('cc-by', { path: 'a/x.jpg' }), /stands on is cc-by-sa/);
+  assert.match(says('cc-by', own), /stands on is cc0/);
+  assert.match(says('cc-by', { path: 'b/' }, { 'source/x': { path: 'b/', lines: 1, says: [{ l: 'A licence that nobody knows', c: 'read-only' }] } }), /stands on is read-only/);
+  assert.match(says('cc-by', { path: 'b/' }, {}), /no line under b\/ is known/);
+  assert.match(says('cc-by', { path: 'b/' }, { 'source/x': { path: 'old/', lines: 1, says: [{ l: 'CC BY 4.0', c: '' }] } }), /no line under b\/ is known/);
+  assert.match(says('cc0', { ...own, says: [['LICENSE.md', 'Data: CC0 2.0.']] }), /LICENSE\.md does not say/);
+  // A sentence with more words than the name of the licence, and without a signed row, opens nothing.
+  assert.match(says('cc0', { ...own, says: [['LICENSE.md', 'Data: CC0 1.0.']] }), /stands on is unknown/);
+  assert.match(says('cc0', { settled: 'its own work' }), /no file states its licence/);
+  assert.match(says('cc0', { ...own, settled: undefined, path: 'b/' }, {}), /"noManifest" does not say why/);
+  for (const bad of [{}, { path: 'b/', settled: 'x' }, { settled: ' ' }]) assert.match(says('cc-by', bad), /only one of them/);
+  assert.match(linkProblems([], lists, links, { ...IMPORTS, records: { 'source/x': own as never } }, classes, text).join(), /is no record/);
+});
+
 test('the statement of a holder is confirmed by the latest year of print of the record, and by nothing less', () => {
   const all = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
   const ACO = readStatements().find((r) => r.cls === 'stated-pd' && r.by)!.text;
@@ -389,7 +434,6 @@ test('schema/imports.json has no fault, and each fault is found', () => {
   const cases: [Partial<Imports>, RegExp][] = [
     [{ order: [...real.order, 'nowhere'] }, /the order names the step nowhere/], [{ order: ['base'] }, /is not in the order/],
     [{ steps: { ...real.steps, base: { run: ['node tools/none.ts'] } } }, /is no tool of this repository/], [{ steps: { ...real.steps, ancient: { run: [] } } }, /names no work order/],
-    [{ steps: { ...real.steps, base: { ...real.steps.base!, held: { 'node tools/none.ts': 'a hole' } } } }, /holds back/], [{ steps: { ...real.steps, base: { ...real.steps.base!, held: { [real.steps.base!.run[0]!]: ' ' } } } }, /gives no reason/],
     [{ tools: { ...real.tools, ghost: 'base' } }, /does not run the tool ghost/], [{ rows: [...real.rows, real.rows[0]!] }, /has two rows/],
     [{ rows: [{ path: 'x/' }] }, /must have a tool/], [{ rows: [{ path: 'x/', tool: 'ghost' }] }, /not in "tools"/],
     [{ noManifest: [] }, /the book index .* has no manifest line/], [{ noManifest: [['index/', [], '']] }, /names no tool or no reason/],
@@ -401,11 +445,49 @@ test('the lists in git and the records agree', async () => {
   assert.deepEqual(await importsCheck.run(), []);
 });
 
-test('import:new stops before must.ts, names the known hole, and runs nothing after it', () => {
-  const raw = harvest({ 'harvest_manifest.jsonl': [line('a/x')] });
-  // The stop stands before the branch of the dry run, so a dry run proves it and can write nothing if it is lost.
-  const run = spawnSync(process.execPath, ['tools/ingest/import-new.ts', '--from', 'measures', '--dry-run'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_WORK: '/nonexistent' } });
-  assert.equal(run.status, 1);
-  assert.match(run.stderr, /stopped before "node tools\/ingest\/must\.ts": it has a known hole: a run would drop four rivers/);
-  assert.doesNotMatch(run.stdout, /must\.ts|coverage\.ts/);
+test('import:new runs must.ts and coverage.ts at its end; with nothing new the list of what must not be missed stays as it is', () => {
+  // The tools write into schema/ and derived/, so they run in a copy of the repository, on a small harvest and a small work folder.
+  const copy = mkdtempSync(join(tmpdir(), 'import-new-'));
+  for (const d of ['tools', 'schema', 'data', 'site', 'content', 'docs/engineering']) cpSync(join(ROOT, d), join(copy, d), { recursive: true });
+  cpSync(join(ROOT, 'package.json'), join(copy, 'package.json'));
+  symlinkSync(realpathSync(join(ROOT, 'node_modules')), join(copy, 'node_modules'));
+  mkdirSync(join(copy, 'derived'), { recursive: true });
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('a/x')] }), work = join(raw, 'work'), lists = join(raw, 'index', 'must-not-miss');
+  mkdirSync(lists, { recursive: true });
+  mkdirSync(join(work, 'wd'), { recursive: true });
+  // The corrections of single statements ask for entities that this small work folder does not hold.
+  const fixes = join(copy, 'schema', 'record-fixes.json');
+  writeFileSync(fixes, JSON.stringify({ ...JSON.parse(readFileSync(fixes, 'utf8')), leftOut: [] }));
+  const file = join(copy, 'schema', 'must.json');
+  // Four rivers without a record, each with a row by hand, and Fez, which has its record.
+  const keep = mustFile().due.filter((r) => ['Q486636', 'Q2371903', 'Q207053', 'Q52598', 'Q80985'].includes(r[0]!));
+  assert.equal(keep.length, 5);
+  const text = mustText({ about: mustText.about, due: keep });
+  writeFileSync(file, text);
+  const put = (rows: string[][]) => { for (const l of LISTS) writeFileSync(join(lists, `${l}.json`), JSON.stringify(rows.filter((r) => r[2] === l).map((r) => ({ id: r[0], en: r[1] })))); };
+  put(keep);
+  writeFileSync(join(work, 'wd', 'compact.jsonl'), keep.map((r) => JSON.stringify({ q: r[0], en: r[1], nsl: 5, c: { P17: ['Q1028'] } }) + '\n').join(''));
+  writeFileSync(join(work, 'wd', 'blocked.json'), JSON.stringify({ dropped: [], tied: [] }));
+  const run = (...args: string[]) => spawnSync(process.execPath, ['tools/ingest/import-new.ts', ...args], { cwd: copy, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_WORK: work, MUSEUM_IMPORTS: join(raw, 'lists') } });
+  const nothing = run();
+  assert.deepEqual([nothing.status, nothing.stdout.trim()], [0, 'nothing to run'], nothing.stderr);
+  for (const _ of [1, 2]) {
+    const ran = run('--from', 'measures');
+    assert.equal(ran.status, 0, ran.stderr);
+    assert.match(ran.stdout, /== measures: node tools\/ingest\/must\.ts\n[\s\S]*== measures: node tools\/check\/coverage\.ts\n[\s\S]*== the plan after the run/);
+    assert.match(ran.stdout, /due: no record yet, and a line by hand in schema\/gaps\.json: 4\n/);
+    assert.equal(readFileSync(file, 'utf8'), text);
+    assert.ok(existsSync(join(copy, 'derived', 'coverage.json')));
+  }
+  // An item that would vanish stops the run: it is named, nothing is written, and coverage.ts does not run.
+  const more = mustText({ about: mustText.about, due: [...keep, ['Q999999999', 'A vanished item', 'works-top-500', 'P50']] });
+  writeFileSync(file, more);
+  const gaps = readFileSync(join(copy, 'schema', 'gaps.json'), 'utf8');
+  const stopped = run('--from', 'measures');
+  assert.equal(stopped.status, 1);
+  assert.match(stopped.stderr, /^1 items of schema\/must\.json would leave it[^\n]*\n {2}Q999999999\tA vanished item\tworks-top-500\n/);
+  assert.doesNotMatch(stopped.stdout, /coverage\.ts/);
+  assert.equal(readFileSync(file, 'utf8'), more);
+  assert.equal(readFileSync(join(copy, 'schema', 'gaps.json'), 'utf8'), gaps);
+  rmSync(copy, { recursive: true, force: true });
 });
