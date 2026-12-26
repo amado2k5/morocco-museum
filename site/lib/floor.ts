@@ -12,6 +12,7 @@
 // the names of the record, passes for the label of a monument.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { country } from '../../tools/ingest/lib/country.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { CLASS_INDEX, OWN_PAGES } from './class-index.ts';
 import type { R, Store } from './store.ts';
@@ -37,7 +38,10 @@ const TITLED = ['monument', 'object', 'event', 'work', 'topic', 'group', 'route'
  * The label: Latin letters, and for a thing with a title not a title that the record gives in another language
  * only. The name of a place or a person ("Casablanca") is the same word in English and in French.
  */
-export function hasEnglishLabel(r: Pick<R, 'cls' | 'label' | 'names'>): boolean {
+export function hasEnglishLabel(r: Pick<R, 'cls' | 'label' | 'names' | 'x'>): boolean {
+  // A tool that found no English name writes the language of the label (`x.labelLang`).
+  const said = r.x?.labelLang;
+  if (said !== undefined && said !== 'en' && !(r.cls === 'monument' && said === 'fr' && (r.names ?? []).some((n) => n.lang === 'fr' && n.t === r.label))) return false;
   if (!/\p{Script=Latin}/u.test(r.label) || /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(r.label)) return false;
   if (!TITLED.includes(r.cls)) return true;
   const tags = (r.names ?? []).filter((n) => n.t === r.label).map((n) => n.lang);
@@ -60,9 +64,10 @@ export function hasNoRawLine(r: Pick<R, 'desc' | 'x' | 'src'>): boolean {
 /**
  * The tie that the record states itself: the line of the tie, or an edge to a place, a state, a land or a chapter of
  * the museum. A chapter that the museum only worked out from a year (`by: "date"`) is no tie: every thing of the
- * world has a year.
+ * world has a year. A subject is chosen by hand (schema/topics.json), so for it the country is a tie, with its source (decision D72).
  */
 function ownTie(store: Look, r: R): boolean {
+  if (r.cls === 'topic' && r.facts?.some((f) => f.k === 'country' && f.v === country().name && typeof f.s === 'number' && Boolean(r.src[f.s]))) return true;
   if (r.cls === 'place' || r.cls === 'state' || (typeof r.tie === 'string' && r.tie.trim())) return true;
   return (r.rel ?? []).some((e) => {
     const x = store.byId.get(e[1]);
@@ -81,9 +86,9 @@ export function hasTie(store: Look, r: R): boolean {
 
 /**
  * A chapter that a tool gave by a rule (`by`): from a date, a founder, a state or the name. It says nothing that the
- * record does not say already. `by: "source"` is no rule: a source names the chapter.
+ * record does not say already. `by: "source"` is no rule: a source names the chapter. A land only sorts a record.
  */
-const ruled = (name: string, q?: Record<string, unknown>): boolean => name === 'in_period' && q?.by !== undefined && q.by !== 'source';
+const ruled = (name: string, q?: Record<string, unknown>): boolean => name === 'in_land' || (name === 'in_period' && q?.by !== undefined && q.by !== 'source');
 
 /**
  * The different kinds of sourced facts and links of a record, for the third condition. A fact or a link that names no
@@ -97,7 +102,7 @@ export function kindsOf(store: Look, r: R): Set<string> {
   // A date has no place for its source in most records: it is that of a record with one source, and in doubt with more.
   const dated = (d: R['start']) => Boolean(d) && (d!.s === undefined ? r.src.length === 1 : sourced(d!.s));
   if (dated(r.start) || dated(r.end)) kinds.add('date');
-  for (const f of r.facts ?? []) if (sourced(f.s)) kinds.add(`fact:${f.k}`);
+  for (const f of r.facts ?? []) if (f.k !== 'note' && sourced(f.s)) kinds.add(`fact:${f.k}`);
   for (const e of r.rel ?? []) if (!ruled(e[0], e[2]) && sourced(e[2]?.s)) kinds.add(`link:${e[0]}`);
   for (const e of r.inb ?? []) if (!ruled(e[0], e[2]) && named(store.byId.get(e[1]), e[2]?.s)) kinds.add(`link:${e[0]}`);
   return kinds;
@@ -122,10 +127,10 @@ export function lacks(store: Look, r: R, has?: (r: R) => boolean): Lack[] {
 }
 
 /** The edges that say where a record belongs, the most telling first. Any other edge comes after them. */
-const BELONGS = ['located_in', 'part_of', 'held_by', 'occurred_at', 'ruler_of', 'member_of', 'written_by', 'found_at', 'made_in', 'buried_in', 'died_in', 'born_in'];
+const BELONGS = ['located_in', 'occurred_at', 'founded_in', 'seat_at', 'held_by', 'found_at', 'signed_at', 'part_of', 'house_of', 'had_participant', 'party_to', 'member_of', 'written_by', 'made_in', 'born_in', 'buried_in', 'died_in', 'ruler_of', 'under_state'];
 /**
  * The record on whose page a record without a page stands as a row: the first record that it points to and that has
- * a page of the common kind, which lists what points to it. Undefined: the row is in the list of the class alone.
+ * a page of the common kind, else its chapter. Undefined: the row is in the list of the class alone.
  */
 export function parentOf(store: Look, r: R, predicates: Record<string, unknown>): R | undefined {
   const holder = r.within?.length ? store.byId.get(r.within[r.within.length - 1]!) : undefined;
@@ -135,8 +140,11 @@ export function parentOf(store: Look, r: R, predicates: Record<string, unknown>)
     const x = store.byId.get(e[1]);
     if (x && x !== r && !x.below && predicates[e[0]] && !OWN_PAGES.includes(x.cls) && x.cls !== 'media' && x.cls !== 'source') return x;
   }
-  return undefined;
+  const chapter = (r.rel ?? []).find((e) => e[0] === 'in_period' && store.byId.get(e[1])?.cls === 'period');
+  return chapter && store.byId.get(chapter[1]);
 }
+/** The anchor of the row of a record on the page of its parent (`rowsSection`, site/templates/parts.ts). */
+export const rowAnchor = (id: string): string => `row-${id.replace('/', '-')}`;
 
 /**
  * Applies the floor to a whole store: a record below it gets `below`, with what it lacks, and its address becomes
@@ -149,7 +157,11 @@ export function applyFloor(store: Pick<Store, 'byId' | 'schema'>, has?: (r: R) =
     const l = lacks(store, r, has);
     if (l.length) { r.below = l; low.push(r); }
   }
-  for (const r of low) r.url = parentOf(store, r, store.schema.predicates)?.url ?? CLASS_INDEX[r.cls] ?? '/';
+  for (const r of low) {
+    const parent = parentOf(store, r, store.schema.predicates);
+    if (parent) r.parent = parent.id;
+    r.url = parent?.url ?? CLASS_INDEX[r.cls] ?? '/';
+  }
 }
 
 /** The step to the earlier and the later record passes over a record without a page, to the next one that has a page. */

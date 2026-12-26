@@ -21,6 +21,8 @@ export type ListOpts = {
   pic?: boolean;
   /** The record whose list this is: its name is not repeated beside each row. */
   from?: string;
+  /** The rows of the records below the floor that have no parent but this list. They stand at the foot of the first page. */
+  rows?: Raw | '';
   /** The doubt of the source about a connection, by the id of the row. */
   cert?: Map<string, string>;
   /** True for a list by Arabic name: the Arabic name is the link of each row. */
@@ -83,7 +85,7 @@ export function azIndex(store: Store, out: Out, o: ListOpts & { featured?: R[] }
 <header class="list-head"><h1>${o.title}</h1>${o.items.length ? h`<p class="list-count">${num(o.items.length)}</p>` : ''}${o.intro ? h`<p class="lede">${o.intro}</p>` : ''}</header>
 ${o.top ?? ''}
 ${nav || emptyList()}
-${featured.length ? h`<h2>Start here</h2>${cards(store, featured, { pic: o.pic })}` : ''}</div>`;
+${featured.length ? h`<h2>Start here</h2>${cards(store, featured, { pic: o.pic })}` : ''}${o.rows ?? ''}</div>`;
   out.page(o.base, page(store, { url: o.base, title: o.full ?? o.title, hall: o.hall, chapter: o.chapter, land: o.land,
     desc: typeof o.intro === 'string' ? o.intro : undefined, layout: 'p-list' }, body));
   let pages = 1;

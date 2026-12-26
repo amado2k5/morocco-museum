@@ -11,6 +11,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { accountFloor, COVERAGE_FILE, coverageOf, under, type ChapterGap, type Coverage, type Measure, type TextGap, type WrittenGaps } from '../../site/lib/coverage.ts';
 import { load } from '../../site/lib/store.ts';
+import { gapsText } from '../ingest/lib/gaps.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 const FILE = 'schema/gaps.json';
@@ -110,16 +111,6 @@ export function rewritten<T extends WrittenGaps>(gaps: T, coverage: Pick<Coverag
     ...(gaps.chapters ? { chapters: gaps.chapters.map((r): ChapterGap => (chapters.some((c) => c.id === r.chapter)
       ? { ...r, floor: accountFloor(chapters, r.chapter), has: coverage.chapters[r.chapter]?.accounts ?? 0 } : r)) } : {}),
   };
-}
-
-const oneLine = (v: unknown): string => {
-  if (Array.isArray(v)) return `[${v.map(oneLine).join(', ')}]`;
-  if (typeof v === 'object' && v !== null) return `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${oneLine(x)}`).join(', ')} }`;
-  return JSON.stringify(v);
-};
-/** The file in its own form: one row on one line, so that a change of a row is a change of a line. */
-export function gapsText(gaps: object): string {
-  return `{\n${Object.entries(gaps).map(([k, v]) => `  ${JSON.stringify(k)}: ${Array.isArray(v) && v.length ? `[\n${v.map((r) => `    ${oneLine(r)}`).join(',\n')}\n  ]` : oneLine(v)}`).join(',\n')}\n}\n`;
 }
 
 export const coverageCheck: Check = {

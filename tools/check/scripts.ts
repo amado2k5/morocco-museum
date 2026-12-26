@@ -2,7 +2,7 @@
 //
 //   1. Every run of these letters stands in an element with the right language, and is read in the right direction.
 //   2. A parenthesis beside such a run stays where the English sentence put it. On a page the element of the run
-//      isolates it (`<bdi>`, or any element with `dir`), so the brackets stand both outside it or both inside. In a text without
+//      isolates it from the words beside it: a `<bdi>`, or a block of its own (a paragraph, a list item, a cell, a heading), so the brackets stand both outside it or both inside. In a text without
 //      markup (a title, a description, an attribute) the brackets stand between U+2066 and U+2069 (`isolate` of
 //      site/lib/html.ts).
 //   3. Every letter of a run is in the subset typeface of its script. The characters of a subset are the `unicode-range` of
@@ -23,6 +23,9 @@ const RUN = SCRIPTS.map((s) => new RegExp(`[${s.letters}](?:[${s.letters}\\s]*[$
 const ANY = new RegExp(`[${SCRIPTS.map((s) => s.letters).join('')}]`, 'u');
 const RTL = SCRIPTS.filter((s) => s.dir === 'rtl').map((s) => s.letters).join('');
 const BRACKETED = new RegExp(`\\([^()]*[${RTL}][^()]*\\)`, 'gu');
+
+/** Elements that hold a whole run of their own: inside a sentence a run needs a `<bdi>`. */
+const BLOCKS = new Set(['p', 'div', 'blockquote', 'li', 'td', 'th', 'h1', 'h2', 'h3', 'section', 'article']);
 
 /** The characters of the subset typeface of each family, from the text of site/styles/fonts.css. */
 export function subsets(css: string): Map<string, [number, number][]> {
@@ -66,8 +69,8 @@ export function scriptProblems(html: string, fonts: Map<string, [number, number]
   if (!ANY.test(decode(html))) return [];
   // One entry for each open element: its name, the language and the direction that hold inside it, and, for an element
   // that sets a direction, how many brackets it has opened itself.
-  type Open = { tag: string; lang: string; dir: string; box?: { depth: number; seen: boolean } };
-  const stack: Open[] = [{ tag: '', lang: '', dir: 'ltr' }];
+  type Open = { tag: string; lang: string; dir: string; by: string; box?: { depth: number; seen: boolean } };
+  const stack: Open[] = [{ tag: '', lang: '', dir: 'ltr', by: '' }];
   const close = (o: Open) => { if (o.box && o.box.seen && o.box.depth !== 0) out.add('an element of a right-to-left run holds one bracket of a pair and not the other'); };
   for (const m of html.matchAll(TOKEN)) {
     const [token, , closing, opening, attrs = ''] = m;
@@ -86,7 +89,7 @@ export function scriptProblems(html: string, fonts: Map<string, [number, number]
       if (VOID.has(name) || attrs.trimEnd().endsWith('/')) continue;
       // <bdi> without `dir` takes the direction of its first letter, as dir="auto" does.
       const dir = attr(attrs, 'dir')?.toLowerCase() ?? (name === 'bdi' ? 'auto' : undefined);
-      stack.push({ tag: name, lang: attr(attrs, 'lang') ?? top.lang, dir: dir ?? top.dir, ...(dir === 'rtl' || dir === 'auto' ? { box: { depth: 0, seen: false } } : {}) });
+      stack.push({ tag: name, lang: attr(attrs, 'lang') ?? top.lang, dir: dir ?? top.dir, by: dir ? name : top.by, ...(dir === 'rtl' || dir === 'auto' ? { box: { depth: 0, seen: false } } : {}) });
       continue;
     }
     if (token.startsWith('<') && token.length > 1) continue;
@@ -102,6 +105,8 @@ export function scriptProblems(html: string, fonts: Map<string, [number, number]
         const said = run[0].length > 40 ? `${run[0].slice(0, 40)}…` : run[0];
         if (!s.langs.test(top.lang)) out.add(`the ${s.name} run "${said}" stands in no element that names its language (lang="${top.lang}")`);
         else if (top.dir !== s.dir && top.dir !== 'auto') out.add(`the ${s.name} run "${said}" has the direction ${top.dir}; it needs dir="${s.dir}"`);
+        else if (!top.by || top.by === 'html') out.add(`the ${s.name} run "${said}" stands in no element that names its direction (dir="${s.dir}")`);
+        else if (s.dir === 'rtl' && top.by !== 'bdi' && !BLOCKS.has(top.by)) out.add(`the ${s.name} run "${said}" is not isolated from the words beside it (<${top.by}>): use <bdi>`);
         for (const ch of run[0]) {
           const c = ch.codePointAt(0)!;
           if (ONE[i]!.test(ch) && !have.some(([a, b]) => c >= a && c <= b)) out.add(`the character ${hex(ch)} of "${said}" is not in the subset of ${s.family}; cut the typeface again (tools/fonts/subset-text.py)`);

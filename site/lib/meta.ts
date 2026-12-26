@@ -60,6 +60,7 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
 - Source code and data: ${store.site.repository}
 `);
 
+  // A record below the floor of a page has no page: its address leads to the page that has its row.
   // Former ids and the bare class addresses go to their new place.
   const redirects: Record<string, string> = {};
   for (const [cls, base] of Object.entries(CLASS_INDEX)) if (!out.has(`${cls}/index.html`)) redirects[`/${cls}/`] = base;

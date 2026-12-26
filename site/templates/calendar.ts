@@ -1,6 +1,7 @@
 // The calendar of the Time hall: the pages of the centuries, the years and the 366 days, "Today", the rulers in
 // order, and "Surprise me". The rules that put a record on a page are pure functions in site/lib/calendar.ts.
 // Every line of these pages comes from a record. See docs/engineering/14-calendar.md.
+import { editionYear } from '../lib/edition.ts';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
@@ -35,7 +36,7 @@ let cache: { store: Store; index: Index } | undefined;
 /** The calendar of the store. It is made once: the record pages ask for it before the calendar pages are written. */
 function indexOf(store: Store): Index {
   if (cache?.store === store) return cache.index;
-  const cal = calendarOf(store.byId.values(), new Date().getUTCFullYear());
+  const cal = calendarOf(store.byId.values(), editionYear());
   const rules = rulerRules(ROOT, store.chapters);
   for (const o of rules.offices) {
     const r = store.byId.get(o.id);
@@ -74,7 +75,7 @@ export function calendarLink(store: Store, r: R, d: DateV): Raw | '' {
 function entry(store: Store, r: R, o: { pic?: boolean; desc?: boolean; lead?: Raw | '' } = {}): Raw {
   const kind = r.kind === r.cls ? '' : kindLabel(store, r);
   const when = whenWords(r);
-  return h`<li class="card">${o.pic ? thumb(store, r) : ''}${o.lead ?? ''}${link(r)}<span class="meta">${kind}${kind && when ? ' · ' : ''}${when}</span>${o.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
+  return h`<li class="card">${o.pic ? thumb(store, r) : ''}${o.lead ?? ''}${link(r)}<span class="meta">${kind}${kind && when ? ' · ' : ''}${when}</span>${o.desc !== false && r.desc ? h`<div class="desc">${r.desc}</div>` : ''}</li>`;
 }
 
 /** The two steps at the foot of a page of the calendar. With no step in either direction it prints nothing: no empty landmark. */
@@ -325,7 +326,7 @@ export function rulersOf(store: Store): { got: ReturnType<typeof rulersByChapter
   const placeOf = (x: Reign) => person(x).chapter ?? (x.house ? store.byId.get(x.house)?.chapter : undefined);
   const houseOrder = (id?: string) => { const s = id ? store.byId.get(id) : undefined; return s ? s.ty ?? 99999 : 100000; };
   const byHouse = reigns.slice().sort((p, q) => houseOrder(p.house) - houseOrder(q.house) || (person(p).ty ?? 99999) - (person(q).ty ?? 99999) || person(p).sort.localeCompare(person(q).sort));
-  const got = rulersByChapter(byHouse, store.chapters, (y) => chapterForYear(y)?.id, placeOf, new Date().getUTCFullYear(), houseOf);
+  const got = rulersByChapter(byHouse, store.chapters, (y) => chapterForYear(y)?.id, placeOf, editionYear(), houseOf);
   // The page and the steps "Earlier" and "Later" of the rulers keep one order (succession.ts).
   const said = namedBefore(store.byClass.get('person') ?? [], rules);
   const at = (r: (typeof got.chapters)[number]['rows'][number]): Place => {
@@ -364,7 +365,7 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const life = whenWords(p);
     // A date of rule that the source gives to the decade, the century or the millennium is no year: it is said in words.
     const coarse = reignWords(x);
-    return h`<li>${link(p)} <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<span class="desc">${p.desc}</span>` : ''}</li>`;
+    return h`<li>${link(p)} <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<div class="desc">${p.desc}</div>` : ''}</li>`;
   };
   // The name of a house is a link in its first row of a chapter: the page is long, and the rows after it say the same.
   const datedRow = (x: Reign, linkHouse = true) => {
@@ -388,7 +389,7 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const linked = new Set<string>();
     const firstOf = (x: Reign) => { const first = !linked.has(x.house ?? ''); linked.add(x.house ?? ''); return first; };
     const dated = c.rows.length ? h`<ol class="reigns">${c.rows.map((r) => {
-      if (r.gap) return h`<li class="gap"><span class="when">${yearsWords(r.gap[0], r.gap[1])}</span> <span class="what">${t(r.open ? 'cal.rulers.gap.open' : 'cal.rulers.gap')}</span></li>`;
+      if (r.gap) return h`<li class="gap"><span class="when">${yearsWords(r.gap[0], r.gap[1])}</span> <div class="what">${t(r.open ? 'cal.rulers.gap.open' : 'cal.rulers.gap')}</div></li>`;
       return datedRow(r.reign, firstOf(r.reign));
     })}</ol>` : '';
     const undated = c.undated.length ? h`<h3 id="u-${slug}">${t('cal.rulers.undated')}</h3>${!c.rows.length ? h`<p>${t('cal.rulers.noyears')}</p>` : ''}${c.undated.map(([house, list]) => {

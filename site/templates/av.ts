@@ -54,7 +54,7 @@ export function shapes(store: Store): R[] {
 
 function pieceCard(store: Store, m: R): Raw {
   const meta = joinParts([t(`av.kind.${m.kind}`), m.start ? date(m.start) : '', length(m.play!.dur!, true)], ' · ');
-  return h`<li class="card">${thumb(store, { ...m, img: m.file ? [m.id] : [] } as R)}<a href="${pieceUrl(m)}">${m.label}</a><span class="meta">${meta}</span>${m.desc ? h`<span class="desc">${m.desc}</span>` : ''}</li>`;
+  return h`<li class="card">${thumb(store, { ...m, img: m.file ? [m.id] : [] } as R)}<a href="${pieceUrl(m)}">${m.label}</a><span class="meta">${meta}</span>${m.desc ? h`<div class="desc">${m.desc}</div>` : ''}</li>`;
 }
 
 /** The films and sounds that name a record, for the page of that record. */

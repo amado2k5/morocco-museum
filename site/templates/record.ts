@@ -21,7 +21,7 @@ import { cardsOf, type PageCards } from '../lib/views.ts';
 import { listWay } from '../lib/ways.ts';
 import { citedName, fullName } from '../lib/titles.ts';
 import { tifinaghToLatin } from '../../tools/ingest/lib/tifinagh.ts';
-import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, latinTag, link, notShownNotice, keptBy, picturesOf, years } from './parts.ts';
+import { cards, citeLine, countHead, crumbs, figure, foreign, kindLabel, langName, latinTag, link, notShownNotice, keptBy, picturesOf, rowsSection, years } from './parts.ts';
 import { exploreLink } from './connections.ts';
 import { exhibitSection } from './exhibit.ts';
 import { filmSection } from './av.ts';
@@ -30,7 +30,7 @@ import { placeMap } from './locator.ts';
 import { modelSection } from './model.ts';
 import { cardTexts, PERSPECTIVES_CSS, perspectivesSection } from './perspectives.ts';
 import { cardOf, chapterYears, page } from './shell.ts';
-import { inTerritory, territoryNote } from './territory.ts';
+import { inTerritory, outsideNote, spanishNote, territoryNote } from './territory.ts';
 
 /** How many related records a group shows on the record page before it links to its own list. */
 export const GROUP_CAP = 12;
@@ -66,7 +66,8 @@ export function connections(store: Store, r: R): Group[] {
   const groups = new Map<string, Group>();
   const add = (key: string, title: string, id: string, cert?: unknown) => {
     const x = store.byId.get(id);
-    if (!x || x.cls === 'media' || x.cls === 'period' || x.cls === 'land' || x.cls === 'door') return;
+    // A record without a page of its own that is a row of this page stands in the part "Also recorded here" only.
+    if (!x || (x.below && x.parent === r.id) || x.cls === 'media' || x.cls === 'period' || x.cls === 'land' || x.cls === 'door') return;
     let g = groups.get(key);
     // "Spouse" reads the same in both directions, and "Written by" is the other side of "author of": one list.
     g ??= [...groups.values()].find((o) => o.title === title);
@@ -114,6 +115,23 @@ export function connections(store: Store, r: R): Group[] {
   out.sort((a, b) => first(a) - first(b));
   return out;
 }
+
+/**
+ * What the page of a state says about its list of rulers. No list is called complete before a person compared it with a
+ * printed one: the field `x.compared` of the state (written from schema/states.json) holds the printed pages of the
+ * comparison and the number of its source on the record.
+ */
+export function comparedLine(store: Pick<Store, 'byId'>, r: Pick<R, 'cls' | 'inb' | 'src' | 'x' | 'id'>, notes: Notes): Raw | '' {
+  if (r.cls !== 'state') return '';
+  const rulers = r.inb.filter((e) => e[0] === 'ruler_of');
+  if (!rulers.length) return '';
+  const c = r.x?.compared as { from: number; to: number; s: number } | undefined;
+  if (!c) return h`<p class="derived">${t('rec.rulers.open')}</p>`;
+  const late = rulers.some((e) => { const q = e[2] as { from?: number; to?: number } | undefined; return Math.max(q?.from ?? -9999, q?.to ?? -9999) > LANE_POOLE; });
+  return h`<p class="derived">${t('rec.rulers.compared', c.from === c.to ? `p. ${c.from}` : `pp. ${c.from}–${c.to}`)}${r.src[c.s] ? notes.mark(r.src[c.s]!) : ''}${late ? ` ${t('rec.rulers.late')}` : ''}</p>`;
+}
+/** The last year that the printed list of 1894 can know of. */
+const LANE_POOLE = 1893;
 
 export function groupSlug(key: string): string {
   return key.replace(/_/g, '-');
@@ -462,7 +480,7 @@ export function recordPage(store: Store, r: R, views: PageCards | undefined = ca
   // The care notice stands before the account of painful history.
   const care = careNotice(r);
   const plate = namePlate(r, notes);
-  const territory = inTerritory(store, r) ? territoryNote(store, notes, r) : '';
+  const territory = h`${inTerritory(store, r) ? territoryNote(store, notes, r) : ''}${spanishNote(store, notes, r)}${outsideNote(r)}`;
   const facts = factRows(store, r, notes);
   // The small map: where the record lies on the ground, as a mark on the drawing of the land and its mountains.
   const map = placeMapOf(store, r);
@@ -480,9 +498,12 @@ export function recordPage(store: Store, r: R, views: PageCards | undefined = ca
   const tie = typeof r.tie === 'string' ? r.tie : '';
 
   const conn = groups.map((g) => {
+    // The editions of a work: each with the way to its scan, where the library has one.
+    const scans = g.key === 'o-edition' ? g.list.filter((x) => x.page) : [];
     const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
     const rest = g.list.length - shown.length;
-    return h`<section class="group">${countHead(3, g.title, g.list.length)}${cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
+    return h`<section class="group">${countHead(3, g.title, g.list.length)}${g.key === 'i-ruler_of-person' ? comparedLine(store, r, notes) : ''}${cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
+      scans.length ? h`<ul class="scans">${scans.map((x) => h`<li><a href="${String(x.page)}" rel="external">${t('rec.scan', x.label)}</a></li>`)}</ul>` : ''}${
       rest > 0 ? h`<p class="more"><a href="${r.url}${groupSlug(g.key)}/">${t('rec.seeAll', num(g.list.length))}</a></p>` : ''}</section>`;
   });
 
@@ -519,6 +540,7 @@ ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${modelSection(store, r)}
 ${filmSection(store, r)}
+${rowsSection(store, r.id)}
 ${conn.length ? h`<section class="conn" aria-labelledby="h-conn"><h2 id="h-conn">${t('rec.connections')}</h2>${conn}${exploreLink(r)}</section>` : ''}
 ${throughTime(store, r)}
 ${namesSection(r, notes)}

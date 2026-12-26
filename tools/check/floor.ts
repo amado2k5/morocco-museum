@@ -4,13 +4,15 @@
 //   1. a record below the floor has no page, and a record at or above it has one;
 //   2. a record below the floor is not lost: it is a row of its parent's page (or of the full list that this page
 //      leads to; without a parent, of the list of its class), an entry of the search, and a line of the open data.
+//      Its row has an anchor of its own, its old address leads to the page of its parent, and the graph has no node of it;
 //   3. no page links to a record below the floor: neither to its own address, which redirects, nor with its name to the
 //      page of its parent. Its name stands without a link.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { lacks, type Lack } from '../../site/lib/floor.ts';
+import { lacks, rowAnchor, type Lack } from '../../site/lib/floor.ts';
 import { load, type R } from '../../site/lib/store.ts';
+import { projectData } from '../graph/project.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 /** What the check asks the built site. A test gives a small one of its own. */
@@ -23,6 +25,12 @@ export interface Built {
   search: Set<string>;
   /** The ids of the open data. */
   data: Set<string>;
+  /** True when the page of an address itself (not a list under it) has an element with this id. */
+  anchored: (url: string, id: string) => boolean;
+  /** Where each address that has no page leads (`_meta/redirects.json`). */
+  moved: Record<string, string>;
+  /** The nodes of the graph. */
+  nodes: Set<string>;
 }
 export type Low = Pick<R, 'id' | 'cls' | 'label' | 'url'> & { lack: Lack[] };
 
@@ -36,6 +44,9 @@ export function floorProblems(high: Iterable<string>, low: Low[], built: Built):
     const say = (message: string) => out.push({ file: `dist/${r.id}/`, message: `${message} (below the floor: ${r.lack.map((l) => WORDS[l]).join('; ')})` });
     if (built.page(`/${r.id}/`)) say('the record is below the floor and has a page');
     if (!built.rows(r.url).has(r.id)) say(`the record is no row of ${r.url}, the page of its parent`);
+    if (!built.anchored(r.url, rowAnchor(r.id))) say(`${r.url} has no element with the id "${rowAnchor(r.id)}"`);
+    if (built.moved[`/${r.id}/`] !== r.url) say(`the address /${r.id}/ does not lead to ${r.url}`);
+    if (built.nodes.has(r.id)) say('the record is a node of the graph');
     // Very many objects of one name share one entry, which leads to the list of all of them.
     if (!built.search.has(`/${r.id}/|${r.label}`) && !built.search.has(`named|${r.label}`)) say('the record is no entry of the search');
     if (!built.data.has(r.id)) say('the record is no line of the open data');
@@ -75,7 +86,7 @@ function files(dir: string, ending: string): string[] {
 }
 
 /** The built site in a folder. The search and the open data are read only when a record stands below the floor. */
-export function builtSite(dist: string, some: boolean): Built {
+export function builtSite(dist: string, some: boolean, moved: Record<string, string> = {}, nodes: Set<string> = new Set()): Built {
   const rows = new Map<string, Set<string>>();
   const search = new Set<string>();
   const data = new Set<string>();
@@ -93,6 +104,8 @@ export function builtSite(dist: string, some: boolean): Built {
   }
   return {
     page: (url) => existsSync(join(dist, url, 'index.html')),
+    anchored: (url, id) => { const f = join(dist, url, 'index.html'); return existsSync(f) && readFileSync(f, 'utf8').includes(` id="${id}"`); },
+    moved, nodes,
     rows: (url) => {
       let ids = rows.get(url);
       if (!ids) {
@@ -115,7 +128,9 @@ export const floorCheck: Check = {
     const store = load();
     const high: string[] = [];
     const low: Low[] = [];
+    const typed: Problem[] = [];
     for (const r of store.byId.values()) {
+      if (r.flags?.includes('below-floor')) typed.push({ file: r.id, message: 'the flag "below-floor" stands in the data; the build decides it from the record and its account' });
       if (!store.schema.classes[r.cls]?.page) continue;
       const lack = lacks(store, r);
       if (lack.length) low.push({ id: r.id, cls: r.cls, label: r.label, url: r.url, lack }); else high.push(r.id);
@@ -129,6 +144,6 @@ export const floorCheck: Check = {
       const list = names.get(r.url);
       if (list) list.push(r); else names.set(r.url, [r]);
     }
-    return [...floorProblems(high, low, builtSite(dist, low.length > 0)), ...files(dist, '.html').flatMap((f) => lowLinks(f.slice(ROOT.length + 1), readFileSync(f, 'utf8'), moved, names))];
+    return [...typed, ...floorProblems(high, low, builtSite(dist, low.length > 0, moved, new Set(projectData().nodes.map((n) => n.id)))), ...files(dist, '.html').flatMap((f) => lowLinks(f.slice(ROOT.length + 1), readFileSync(f, 'utf8'), moved, names))];
   },
 };
