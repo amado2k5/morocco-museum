@@ -55,6 +55,19 @@ class Markers(unittest.TestCase):
                 self.assertEqual(m.get('hint'), w.get('hint'), case['name'])
 
 
+class Perspectives(unittest.TestCase):
+    """A file of perspectives: each text "says" is a paragraph. tests/perspectives.test.ts holds the same case."""
+
+    def test_the_markers_of_a_file_of_cards(self):
+        case = VECTORS['views']
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / 'the-well.views.json'
+            file.write_text(case['text'], encoding='utf-8')
+            got = citelib.markers_of(file)
+            self.assertEqual(verify.cites_file(file).name, 'the-well.views.cites.json')
+        self.assertEqual([{k: m[k] for k in ('line', 'slug', 'loc', 'sentence')} for m in got], case['want'])
+
+
 class Quran(unittest.TestCase):
     def test_a_verse_is_cited_by_numbers_that_exist(self):
         self.assertEqual(citelib.quran_ref('12:21'), {'sura': 12, 'first': 21, 'last': 21, 'url': 'https://islam.museum/en/words/quran/12/#v21'})

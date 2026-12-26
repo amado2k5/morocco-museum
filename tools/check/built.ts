@@ -284,6 +284,10 @@ function scan(): Found {
         found.manifest.push({ file: `dist/${f}`, message: 'the size or the hash in the manifest does not match the file' });
       }
     }
+    // A note for the builders (`verify-at-launch`) is never a part of the site: not of a page, the search index or a data file.
+    if (/\.(?:html|json|txt|xml|js|css)$/.test(f) && buf.includes('verify-at-launch')) {
+      found.html.push({ file: `dist/${f}`, message: 'a note for the launch check ("verify-at-launch") is in a built file; a written text loses its notes in splitFront (site/lib/prose.ts)' });
+    }
     if (!f.endsWith('.html')) continue;
     const html = buf.toString('utf8');
     const file = `dist/${f}`;

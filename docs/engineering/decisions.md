@@ -575,6 +575,25 @@ date, a year with a question mark, a year of the Hijra alone and no date are not
 `stated-pd`: it is read and cited and not copied. After the repairs of the review, 28 books moved from `pd` to
 `stated-pd` by this rule. The rule errs to the careful side on purpose.
 
+**D67 · Positions stand in a card under the names of their holders; three checks guard the museum's own voice.**
+(The numbers D64 to D66 are on other branches.) On some matters the parties hold positions that exclude each other. An
+account in one voice would have to choose, or would hide that there is a choice. So the museum shows the positions
+side by side, and a program holds the rules that a tired writer forgets. The frames are in
+`docs/editorial/frames.md`; the code is in `17-perspectives.md`.
+
+1. A card has two or more views. Each has a label, a holder, a date, a text with citations, and its own terms.
+2. The room is equal: the longest view has at most 1.5 times the words of the shortest. The order is stated: the
+   alphabet of the holders, or the founder's order for matters of faith.
+3. The museum gives no verdict and adds nothing after the card. What a body decided stands as the record, with its day.
+4. A record with the flag `contested` has a card or a link to a story that has one (check `perspectives`).
+5. The museum's own voice uses no word of the list `never` in `schema/voice.json` (check `voice`). The words may stand
+   in quotation marks, in a title and in a view.
+6. A page of painful history says so in one line before its account and has no picture as its preview card (check
+   `care`).
+
+Set aside: cards inside the Markdown of an account, because a program could not hold the rules of each field. To
+reverse: take the files `*.views.json` away; no other page depends on them.
+
 **D69 · The harvest helper reads the robots.txt of every address before it asks for it.**
 A list of closed hosts knows only the sites that someone has read. A model of phase B must not need judgment to
 fetch. So `scripts/common.py` decides, before each request and each redirect:
@@ -588,7 +607,6 @@ fetch. So `scripts/common.py` decides, before each request and each redirect:
 
 A single page opened only to be cited counts too: `python3 -I scripts/common.py --may-fetch <url>` answers first.
 No script has a road of its own around the guard, and no harvest list names a closed host.
-
 
 **D70 · An official document is a source with pages: the documents shelf.**
 (The numbers D67 to D69 are left free on this branch.) The accounts of the present time name the positions of

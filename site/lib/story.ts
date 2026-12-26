@@ -3,9 +3,11 @@
 // heading starts one part, which is one slide of the show. Design: docs/engineering/15-stories.md.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CARE_FLAG, careFaults } from './care.ts';
+import { cardsOf, type PageCards } from './views.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
-import { splitFront, type Written } from './prose.ts';
+import { dropLaunchNotes, splitFront, wordCount, type Written } from './prose.ts';
 
 export const STORY_DIR = join(ROOT, 'content', 'en', 'story');
 
@@ -42,16 +44,20 @@ export type Story = {
   /** The opening, in Markdown. */
   intro: string;
   parts: Part[];
+  /** The kinds of the care notice, from the line "care: violence, famine" of the front part. */
+  care: string[];
+  /** The cards of a story of the kind `perspectives`: they are its body. */
+  cards?: PageCards;
 };
+
+/** The kind of a story whose body is its perspectives cards (docs/engineering/17-perspectives.md). */
+export const PERSPECTIVES = 'perspectives';
 
 const DIRECTIVE = /^::\s*([a-z]+)\s*(.*?)\s*$/;
 /** The most words of the text of one part, and of one view: a slide is one screen, also on a television. */
 export const PART_WORDS = 120;
 export const VIEW_WORDS = 90;
-/** The words of a text that a visitor reads: citation markers and the addresses of links do not count. */
-export function wordCount(text: string): number {
-  return text.replace(/\{cite:[^}]*\}/g, ' ').replace(/\]\([^)]*\)/g, ' ').split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
-}
+export { wordCount };
 const ID = /^[a-z]+\/[a-z0-9][a-z0-9-]*$/;
 /** A link of the prose to a record: the address is the id between slashes. */
 // The pages about the museum itself (/about/…) are no records; the check of the built links covers them.
@@ -66,9 +72,11 @@ const RECORD_LINK = /\]\(\/((?!about\/)[a-z]+\/[a-z0-9][a-z0-9-]*)\/\)/g;
  * A mistake stops the build with the file and the line, so a story cannot lose a part in silence.
  */
 export function parseStory(text: string, file: string, slug: string): Story {
-  const { front, body, fields } = splitFront(text, file, ['title', 'kind', 'line']);
+  text = dropLaunchNotes(text);
+  const { front, body, fields } = splitFront(text, file, ['title', 'kind', 'line', 'care']);
   const need = (k: string) => { const v = fields.get(k); if (!v) throw new Error(`${file}: the front part needs "${k}:"`); return v; };
-  const story: Story = { slug, file, title: need('title'), kind: need('kind'), line: need('line'), front, intro: '', parts: [] };
+  const story: Story = { slug, file, title: need('title'), kind: need('kind'), line: need('line'), front, intro: '', parts: [], care: (fields.get('care') ?? '').split(',').map((x) => x.trim()).filter(Boolean) };
+  if (story.care.length) for (const fault of careFaults({ flags: [CARE_FLAG], x: { care: story.care } })) throw new Error(`${file}: the front part ${fault}`);
   const offset = text.slice(0, text.length - body.length).split('\n').length - 1;
   let part: Part | undefined;
   let view: View | undefined;
@@ -124,6 +132,11 @@ export function parseStory(text: string, file: string, slug: string): Story {
   }
   story.intro = intro.join('\n').trim();
   if (!story.intro) throw new Error(`${file}: a story opens with a paragraph before its first heading`);
+  // The body of a story of positions is its cards, which stand in a file of their own: it has an opening and no parts.
+  if (story.kind === PERSPECTIVES) {
+    if (story.parts.length) throw new Error(`${file}: a story of the kind "${PERSPECTIVES}" has no parts; its body is the cards of ${slug}.views.json`);
+    return story;
+  }
   if (!story.parts.length) throw new Error(`${file}: a story has at least one part (a line that starts with "## ")`);
   for (const p of story.parts) {
     p.text = p.text.trim();
@@ -174,8 +187,13 @@ export function longViewFaults(story: Story, startOf: (period: string) => number
 /** Every story of the museum, in the order of the file names. */
 export function loadStories(dir = STORY_DIR): Story[] {
   if (!existsSync(dir)) return [];
-  return readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) =>
-    parseStory(readFileSync(join(dir, f), 'utf8'), `content/en/story/${f}`, f.slice(0, -3)));
+  return readdirSync(dir).filter((f) => f.endsWith('.md')).sort().map((f) => {
+    const story = parseStory(readFileSync(join(dir, f), 'utf8'), `content/en/story/${f}`, f.slice(0, -3));
+    if (story.kind !== PERSPECTIVES) return story;
+    const cards = cardsOf(`story/${story.slug}`);
+    if (!cards) throw new Error(`${story.file}: a story of the kind "${PERSPECTIVES}" needs its cards in content/en/story/${story.slug}.views.json`);
+    return { ...story, cards };
+  });
 }
 
 /** The ids of the records that a story names: its places, its "see" lists, its pictures and the links of its prose. */
@@ -193,6 +211,7 @@ export function recordsOf(story: Story): { records: string[]; pictures: string[]
     scan(p.after);
     for (const v of p.views) scan(v.text);
   }
+  for (const c of story.cards?.cards ?? []) for (const x of [...c.views, ...(c.record ? [c.record] : [])]) scan(x.says);
   return { records: [...records], pictures };
 }
 
@@ -208,6 +227,7 @@ export function storyRecord(story: Story, known: (id: string) => boolean): Rec {
     rel: records.sort().map((id) => ['features', id, {}]),
     src: [], prov: { by: story.front.by, v: 1 }, imp: 1,
     ...(pictures.length ? { img: [pictures[0]] } : {}),
-    x: { parts: story.parts.length },
+    ...(story.care.length ? { flags: [CARE_FLAG] } : {}),
+    x: { parts: story.cards?.cards.length ?? story.parts.length, ...(story.care.length ? { care: story.care } : {}) },
   } as unknown as Rec;
 }
