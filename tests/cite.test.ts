@@ -81,7 +81,8 @@ test('the check fails when the results are missing, old or bad', () => {
   assert.equal(afterChange[0].line, 1);
   // The locator changed after the check.
   assert.equal(messages(stored(GOOD), PROSE.replace('p.250', 'p.251')).length, 2);
-  for (const status of ['page-missing', 'terms-missing', 'source-missing']) {
+  // A result on the page before or after the cited page is a failure too: the marker names the wrong page.
+  for (const status of ['page-missing', 'terms-missing', 'neighbour-page', 'source-missing']) {
     const bad = [{ ...GOOD[0], status }, GOOD[1]];
     assert.deepEqual(messages(stored(bad)), [`{cite:breasted-history p.250}: the citation checker says "${status}"`]);
   }
