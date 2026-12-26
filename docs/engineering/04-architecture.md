@@ -89,7 +89,7 @@ The identifiers in this example are left open on purpose: an identifier is never
 | `names[]` | Other forms: `t` text; `lang` a BCP 47 tag (`ar`, `ary` Darija, `zgh` Standard Moroccan Tamazight in Tifinagh, `shi`, `tzm`, `rif`, `ber-Latn`, `he`, `fr`, `es`, `pt`, `la`, `grc`, `xpu` Punic); `type` (official, ancient, old, variant, romanised, throne, kunya, nisba); `tr` the Latin form where a source gives one; `by` who used it; `s` source index |
 | `desc` | One plain sentence written or edited by the museum (never a raw Wikidata description: target T7) |
 | `tie` | For a person or thing from elsewhere: the line that says what ties it to Morocco |
-| `start`, `end` | Dates: `y` (negative is BCE, no year 0), optional `m`, `d`; `p` precision (`day`, `month`, `year`, `circa`, `decade`, `century`, `millennium`, `ka` for thousands of years ago); `cal` (`julian`, `gregorian`, `hijri`); `note`. Stored as the source gives them; conversions are computed and labelled |
+| `start`, `end` | Dates: `y` (negative is BCE, no year 0), optional `m`, `d`; `p` precision (`day`, `month`, `year`, `circa`, `decade`, `century`, `millennium`, `ka` for thousands of years ago); `cal` (`julian`, `gregorian`, `hijri`); `note`; `s` source index. Stored as the source gives them; conversions are computed and labelled. In a record with two sources or more, every name, fact, edge, stop and date has its `s` (check `sources`); the ingest writes it only where it knows the source |
 | `geo` | `[latitude, longitude]`, with `geop` (`exact`, `approx`, `centroid`) |
 | `rel[]` | Edges `[predicate, target id, qualifiers]`, written once; inverses are computed at build |
 | `facts[]` | Literal facts that are not edges: key, value, unit, date, source index |
