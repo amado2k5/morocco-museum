@@ -6,6 +6,7 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { readUploadRule } from '../../tools/deploy/lib/uploadable.ts';
 import { USER_AGENT } from '../../tools/deploy/lib/environments.mjs';
 import { readTarIndex } from '../../tools/deploy/lib/tar.mjs';
 import * as tool from '../../tools/deploy/publish-media.mjs';
@@ -13,6 +14,7 @@ import {
   MEDIA_INDEX, MEDIA_MANIFEST_KEY, formatMediaPlan, loadMediaIndex, main, makeMediaPlan, mediaKey, mediaRefusals, packUrl,
   releaseDownloader,
 } from '../../tools/deploy/publish-media.mjs';
+import { MediaReview } from '../../tools/ingest/lib/media-review.ts';
 import { bytesOf, fakeS3, jsonOf, sha256, tarOf, testStore, writeTree } from './helpers.js';
 
 const B = 'islam-museum-uat';
@@ -496,6 +498,31 @@ test('the check before a deploy says how many files were left out, and fails whi
   assert.match(gone, /FAILED 1 withheld media file/);
   // A file that merely left the museum is no withheld file: the plan counts it, and the deploy goes on.
   assert.doesNotMatch(await check((k) => hidden(k) ?? (k === 'met/2-960.avif' ? 'no media record names it' : undefined), without), /FAILED/);
+});
+
+test('the check before a deploy finds a hidden picture and a card of human remains by the review alone', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const index = await loadMediaIndex(fx.index);
+  await publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet });
+  // Neither picture is in the index, and the hidden one has no record: only the manifest of the bucket names them.
+  const review = new MediaReview({ 'test.json': { about: 'A list made up for the test.', looked: [], clear: [], drop: [], flag: [], pictures: [
+    { id: 'media/met-31753', shows: 'A picture made up for the test.', say: 'hide', why: 'a reason' }, { id: 'media/met-9', shows: 'A picture made up for the test.', say: 'veil', why: 'a reason' },
+  ] } });
+  const rule = readUploadRule({ records: [], links: [], licences: {}, review });
+  // What the index names passes here; the question is what the bucket holds beside it.
+  const whyNot = (k) => (index.files.has(k) ? undefined : rule(k));
+  const check = () => publishMedia({ store: testStore(s3), index, download: fx.download, whyNot, requireComplete: true, ...quiet });
+  await check();
+  const manifest = jsonOf(s3, MEDIA_MANIFEST_KEY);
+  const hold = (...keys) => s3.objects.set(`${B}/${MEDIA_MANIFEST_KEY}`, { bytes: Buffer.from(JSON.stringify({ ...manifest, files: { ...manifest.files, ...Object.fromEntries(keys.map((k) => [k, { h: 'a'.repeat(64), n: 5 }])) } })) });
+  for (const k of ['met/31753-960.avif', 'share/met/31753.jpg', 'share/met/9.jpg']) {
+    hold(k);
+    await assert.rejects(check(), new RegExp(`1 withheld media file\\(s\\) are in the bucket \\(${k.replaceAll('.', '\\.')}\\)`), k);
+  }
+  // A picture that only left the museum stops nothing.
+  hold('met/77-960.avif');
+  await check();
 });
 
 test('a file that the bucket holds and its manifest does not name is never overwritten', async (t) => {

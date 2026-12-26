@@ -346,8 +346,8 @@ test("a 'read-only' book cannot be copied", () => {
   assert.equal(stricter('morocco-pd', 'pd'), 'morocco-pd');
   // A status that the lists do not have yet gives no right to copy.
   assert.equal(classes[lic('something new').cls].copy, false);
-  // The statement of Arabic Collections Online, as the harvest manifest keeps it.
-  const aco: Scan = { aco: 'nyu_aco000001', indexed: false, manifest: { license: ["Public domain (Arabic Collections Online statement, https://aco.dlib.nyu.edu/about: 'NYU has researched copyright requirements and restrictions for each of the countries of publication and believes the materials displayed on this site are all in the public domain'; all out-of-copyright books selected)"], rights: [], pdfs: 1, bytes: 1 } };
+  // The statement of the holder in the harvest manifest.
+  const aco: Scan = { aco: 'nyu_aco000001', indexed: false, manifest: { license: ['Public domain'], rights: [], pdfs: 1, bytes: 1 } };
   assert.equal(licenceOf(aco, classes).cls, 'pd');
   // A rights statement of the scan that is stricter than the list wins.
   const nc = item('y', 'A Book (1928)', { lic: 'pd', ia_meta: { licenseurl: 'http://creativecommons.org/licenses/by-nc-nd/3.0/' } });

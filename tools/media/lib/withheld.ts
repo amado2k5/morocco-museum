@@ -1,12 +1,13 @@
 // Which files of the media index may leave the museum. Pure: the caller reads the files (tools/deploy/lib/uploadable.ts).
 import type { MediaReview } from '../../ingest/lib/media-review.ts';
 import type { Rec } from '../../ingest/lib/types.ts';
-import { baseOf, baseOfKey, packKeys, publishedKeys } from './published.ts';
+import { baseOf, baseOfKey, mediaIdOfKey, packKeys, publishedKeys } from './published.ts';
 
 type One = Pick<Rec, 'id' | 'flags'> & Partial<Pick<Rec, 'img' | 'rel' | 'file' | 'play' | 'x' | 'lic'>>;
 
 /** The flags of a record of which no picture is shown. A picture of it is withheld, also when the picture carries no flag. */
 const NEVER_SHOWN = ['prophet-depiction', 'no-depiction'];
+const NO_CARD = 'a picture of human remains has no preview card';
 
 /**
  * Returns a function that gives the reason why a key of the media index may not be uploaded, or nothing. A file goes to
@@ -46,19 +47,28 @@ export function uploadRule(
   };
 
   const why = new Map<string, string | undefined>();
-  const bases = new Map<string, { id: string; no: string | undefined }>();
+  const bases = new Map<string, { id: string; no: string | undefined; remains: boolean }>();
   // Two records can name one file: the one that withholds it wins.
   const put = (key: string, reason: string | undefined) => why.set(key, why.get(key) ?? reason);
   for (const m of media) {
     const reason = no(m);
     const base = baseOf(m);
-    if (base && !bases.get(base)?.no) bases.set(base, { id: m.id, no: reason });
+    if (base && !bases.get(base)?.no) bases.set(base, { id: m.id, no: reason, remains: Boolean(m.flags?.includes('human-remains')) });
     for (const k of publishedKeys(m)) put(k, reason);
   }
+  /** What the list of looks alone says of a file whose picture has no record: a hidden picture gets none (docs/engineering/13-media.md). */
+  const byReview = (key: string): string | undefined => {
+    const id = mediaIdOfKey(key);
+    if (review.dropped(id) !== undefined) return `${id}: the list of looks leaves it out`;
+    const flags = review.apply(id, []);
+    if (flags.includes('prophet-depiction')) return `${id}: the list of looks gives it the flag prophet-depiction`;
+    return flags.includes('human-remains') && key.startsWith('share/') ? `${id}: ${NO_CARD}` : undefined;
+  };
   return (key) => {
     const m = bases.get(baseOfKey(key));
     if (m?.no) return m.no;
     if (why.has(key)) return why.get(key);
-    return m ? `${m.id} publishes no file of this name` : 'no media record names it';
+    if (m) return m.remains && key.startsWith('share/') ? `${m.id}: ${NO_CARD}` : `${m.id} publishes no file of this name`;
+    return byReview(key) ?? 'no media record names it';
   };
 }

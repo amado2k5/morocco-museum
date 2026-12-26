@@ -11,13 +11,15 @@
 //   Environment variables: CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
 //
 // What it does, in order: reads the list and, from the bucket, morocco/_meta/tiles-manifest.json (one read); finds the
-// archives that are not there; prints the plan; downloads each of them, checks its size and its SHA-256, and uploads
+// archives that are not there; prints the plan; looks whether the bucket holds one of them that its manifest does not name
+// (other bytes stop the run); downloads each of them, checks its size and its SHA-256, and uploads
 // it to morocco/tiles/<name>; saves the manifest of the tiles last. It never deletes.
 //
 // A name never means other bytes. A browser keeps the parts of an archive for a year, and an archive is read by
 // position: old and new parts of two archives with one name would mix on the visitor's map. So the tool refuses a
 // changed archive under a name that the bucket has already. The new archive gets a new name, in the list and in
 // site/templates/atlas.ts.
+import { createHash } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
 import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -100,8 +102,8 @@ export function formatTilePlan(plan, { environmentName, bucket } = {}) {
 }
 
 /** One sentence for each archive that has other bytes under a name that the bucket has already. */
-export function tileRefusals(plan) {
-  return plan.changed.map((a) => `${a.name} is in the bucket with other bytes: browsers keep the old parts for a year, so give the new archive a new name in ${TILES_LIST} and in site/templates/atlas.ts`);
+export function tileRefusals({ changed }) {
+  return changed.map((a) => `${a.name} is in the bucket with other bytes: browsers keep the old parts for a year, so give the new archive a new name in ${TILES_LIST} and in site/templates/atlas.ts`);
 }
 
 /**
@@ -138,10 +140,24 @@ export async function publishTiles({
 
   const files = { ...(live?.files ?? {}) };
   let uploaded = 0;
+  // The manifest does not name these archives. The bucket may hold them all the same: look before anything is sent.
+  const there = [];
+  const other = [];
+  for (const archive of plan.missing) {
+    const bytes = await store.readBytes(tileKey(archive.name));
+    if (bytes === null) continue;
+    (createHash('sha256').update(bytes).digest('hex') === archive.sha256 ? there : other).push(archive);
+  }
+  if (other.length) throw new Error(`refused: ${tileRefusals({ changed: other }).join('; ')}`);
+  for (const archive of there) {
+    files[archive.name] = { h: archive.sha256, n: archive.bytes };
+    log(`  ${archive.name} is in the bucket with the right bytes and was not in its manifest: it is taken into it and not sent again`);
+  }
+  const toSend = plan.missing.filter((archive) => !there.includes(archive));
   const save = () => store.writeJson(TILES_MANIFEST_KEY, { v: 1, commit, time, files: Object.fromEntries(Object.keys(files).sort(byCodeUnit).map((name) => [name, files[name]])) });
   const folder = workDir ?? await mkdtemp(join(tmpdir(), 'museum-tiles-'));
   try {
-    for (const archive of plan.missing) {
+    for (const archive of toSend) {
       const file = join(folder, archive.name);
       try {
         await download(archive, file);
@@ -158,8 +174,8 @@ export async function publishTiles({
     await save();
   } catch (error) {
     // An archive that arrived is recorded, so the next run sends only the rest.
-    if (uploaded > 0 && uploaded < plan.missing.length) await save().catch((e) => log(`the manifest of the tiles could not be saved (${e.message})`));
-    throw new Error(`${error.message}. ${uploaded} of ${plan.missing.length} archives were uploaded. Start the workflow again: it sends only what is still missing.`, { cause: error });
+    if (uploaded + there.length > 0 && uploaded < toSend.length) await save().catch((e) => log(`the manifest of the tiles could not be saved (${e.message})`));
+    throw new Error(`${error.message}. ${uploaded} of ${toSend.length} archives were uploaded. Start the workflow again: it sends only what is still missing.`, { cause: error });
   } finally {
     if (!workDir) await rm(folder, { recursive: true, force: true });
   }
