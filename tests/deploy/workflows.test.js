@@ -323,6 +323,8 @@ test('media.yml: the inputs, the guard for production, and the two tools', () =>
     'Check out the commit',
     'Set up Node',
     'Install the development dependencies',
+    'Fetch the published version',
+    'Run the checks of the records and the sources',
     'Run the tests',
     'Upload the land under the atlas (or print the plan)',
     'Upload the media that the bucket does not hold (or print the plan)',
@@ -330,6 +332,10 @@ test('media.yml: the inputs, the guard for production, and the two tools', () =>
   assert.match(steps[0].run, /production\)\n\s+if \[ "\$REF" != "refs\/heads\/main" \]; then\n\s+echo "::error::Media for production are uploaded only from main[^\n]*\n\s+exit 1/);
   // Any other word than the two environments stops the run in the first step.
   assert.match(steps[0].run, /\*\)\n\s+echo "::error::The environment is production or uat[^\n]*\n\s+exit 1/);
+  // The checks of the records run before the first upload, and nothing lets the run go on after one that failed.
+  const checks = steps.find((s) => s.name === 'Run the checks of the records and the sources');
+  assert.equal(checks.run.trim(), 'npm run check:data');
+  assert.doesNotMatch(text, /continue-on-error/);
   const land = steps.at(-2).run;
   assert.match(land, /args=\(--environment "\$ENVIRONMENT" --list derived\/tiles\/tiles\.json\)/);
   assert.match(land, /if \[ "\$PLAN_ONLY" = "true" \]; then args\+=\(--plan-only\); fi\n\s+node tools\/deploy\/publish-tiles\.mjs "\$\{args\[@\]\}"\n?$/);
