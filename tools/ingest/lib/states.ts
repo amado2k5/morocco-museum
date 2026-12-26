@@ -11,7 +11,7 @@ export type StateFile = {
   line: string[][];
   dynasties: string[][];
   eras: string[][];
-  /** Record id, Wikidata id, label, what ties it to the country. */
+  /** Record id, Wikidata id, label, what ties it to the country, the kind of the record, and a flag where one is needed. */
   others: string[][];
   /** Wikidata id, label, reason. */
   out: string[][];
@@ -38,3 +38,10 @@ export function stateReader(f: StateFile, joined: Set<string>): { has(e: WdEntit
     unknown: () => news,
   };
 }
+
+export type StateRow = { id: string; wikidata: string; label: string; kind: string; line: boolean; tie?: string; flag?: string };
+/** Every state that has a record: the states of the line, and the others with their tie. */
+export const stateRowsOf = (f: Pick<StateFile, 'line' | 'others'>): StateRow[] => [
+  ...f.line.map(([id, q, label, kind]) => ({ id: id!, wikidata: q!, label: label!, kind: kind!, line: true })),
+  ...f.others.map(([id, q, label, tie, kind, flag]) => ({ id: id!, wikidata: q!, label: label!, kind: kind!, line: false, tie: tie!, ...(flag ? { flag } : {}) })),
+];

@@ -429,3 +429,30 @@ series and year.
   take their files through the live lines now, and a changed file is read again; before, the work file kept the old one.
 
 **Decision.** D75.
+
+## 26 December 2026 · Events, groups, works and subjects, and the floor of a page
+
+The Wikidata tool learned four more classes: 150 events, 12 groups, 2 works and 5 subjects. Most of what the harvest offers stayed out, and the
+run says how many of each kind and why (`05-ingest.md`, section 6; decision D72).
+
+**A page must have something to read.** The first build made a page of every battle that has a name and a year. Now a record below the floor
+is a row on the page of its town or its state, and an account lifts it again without a run of any tool.
+
+**What the new checks found on their first run.**
+- Jebel Irhoud lay in no place of the museum, and nothing on its page said why it is there.
+- The lists of the rulers used the year of the day of the build: two builds on two sides of a New Year would have differed.
+- 1,023 pages printed Tifinagh without its direction, and five Arabic lines had one bracket of a pair outside.
+- The method page promised measured numbers and had none. It has two tables now, from one file.
+
+**What the lists of the harvest are worth.** Of the 4,987 items of the seven lists "must not miss", 922 have no tie in the source at all: the lists
+were made by links between pages, and Aristotle and Paris stand in them.
+
+**What a second reader found and 46 checks had not.** 24 battles named Morocco and called the other side "one more party". Every word was
+true, and the page took a side. The names were missing in the stored copy, and nobody had asked what a missing name says on contested ground. Now such
+a page names both sides or none, and a check holds it. Four battles lacked the standing note because they lay north of the parallel: a battle
+takes the flag from its war now. And one name in a list belonged to a person whom the hard block excludes: the words of the entry were clean, the
+membership was not. The block reads the statements too.
+
+**A guard that removed history.** The block for organisations of today was made to read more, and it read every language of the source. A Catalan
+spelling of the battle of Sagrajas (1086) looks like a name on the list, and the battle left the museum. The commit said "a hit of the rule" and
+nobody read which one. Now nothing dated before 1900 can be dropped, the run prints the reason of each hit, and a test asks for the battle.

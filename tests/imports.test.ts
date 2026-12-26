@@ -169,7 +169,7 @@ test('the inputs without a manifest line are these and no others', () => {
     '$MUSEUM_WORK/osm/overpass-admin.json', '$MUSEUM_WORK/wd/more.jsonl.gz', 'images/commons/*.json',
   ]);
   // Each tool named there is a tool, and it reads that input.
-  const at: Record<string, string> = { 'library_export.py': 'tools/ingest', 'citelib.py': 'tools/cite', 'im_export.py': 'tools/ingest', 'osm_admin_export.py': 'tools/ingest', 'wikidata-compact.ts': 'tools/ingest', 'commons-media.ts': 'tools/ingest' };
+  const at: Record<string, string> = { 'library_export.py': 'tools/ingest', 'must.ts': 'tools/ingest', 'citelib.py': 'tools/cite', 'im_export.py': 'tools/ingest', 'osm_admin_export.py': 'tools/ingest', 'wikidata-compact.ts': 'tools/ingest', 'commons-media.ts': 'tools/ingest' };
   for (const [path, tools, why] of importsFile().noManifest) {
     assert.ok(why.length > 20, path);
     for (const t of tools) assert.ok(readFileSync(join(ROOT, at[t]!, t), 'utf8').length > 0, t);

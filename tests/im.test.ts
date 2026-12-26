@@ -180,3 +180,19 @@ test('the list of results names islam.museum', () => {
   assert.match(hintOf(store, { ...base(), cls: 'person' } as unknown as R), /islam\.museum$/);
   assert.doesNotMatch(hintOf(store, { ...base(), cls: 'person', own: undefined } as unknown as R), /islam\.museum/);
 });
+
+test('the chapter of a person who held an office is the chapter of the office; the rule of ten years stands without one', () => {
+  const from = { id: 'source/wikidata', loc: 'Q9' };
+  // The founder of the Idrisid state: he ruled from 789 and died in 791 (the numbers of the stored statement and of islam.museum).
+  const founder = () => new Joiner({ id: 'person/idris', kind: 'ruler', label: 'Idris', end: { y: 791, p: 'year' }, src: [{ id: 'source/islam-museum' }], prov: { by: 'ingest/islam-museum', v: 1 } } as Rec);
+  const chapter = (j: Joiner) => j.done().rel?.find((x) => x[0] === 'in_period');
+  const bare = founder(); bare.chapterOfDates();
+  assert.equal(chapter(bare)?.[1], 'period/arab-conquest-great-revolt', 'ten years before the death');
+  assert.equal(chapter(bare)?.[2]?.by, 'date');
+  const inOffice = founder(); inOffice.chapterOfDates([{ from: 789, to: 791 }], from);
+  assert.equal(chapter(inOffice)?.[1], 'period/idrisids-first-emirates');
+  assert.equal(chapter(inOffice)?.[2]?.by, 'office');
+  // An office outside the life says nothing.
+  const wrong = founder(); wrong.chapterOfDates([{ from: 1200, to: 1210 }], from);
+  assert.equal(chapter(wrong)?.[1], 'period/arab-conquest-great-revolt');
+});

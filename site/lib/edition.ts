@@ -9,6 +9,9 @@ export const EDITION_FILE = 'about/cite/edition.json';
 
 let known: { day: string; words: string } | undefined;
 
+/** The year of the state of the museum. A reign or a chapter that goes on ends here for the lists, and not in the year of the build. */
+export const editionYear = (): number => Number(editionDay().day.slice(0, 4));
+
 export function editionDay(): { day: string; words: string } {
   if (known) return known;
   let day = '';

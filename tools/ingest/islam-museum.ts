@@ -22,9 +22,11 @@ import { allRecords, classFolders, JOINS, readJsonl, writeShards } from './lib/j
 import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
+import { officeStatements, ruleFile } from './lib/rule.ts';
 import { isSlug } from './lib/slug.ts';
 import type { Rec } from './lib/types.ts';
 import { valuesFile } from './lib/values.ts';
+import { HARVESTED, type WdEntity } from './lib/wd.ts';
 
 const list = process.argv.includes('--list');
 if (!hasCopy(WORK)) throw new Error(`${imFile(WORK, 'records.jsonl')} is not there. Run tools/ingest/im_export.py first.`);
@@ -121,6 +123,8 @@ if (rows.length) throw new Error(`Add to schema/record-fixes.json (former), beca
 const second = context(resolver([...others, ...chosen.map((c) => ({ id: idOf.get(c.im.id)!, own: 'im', ext: { im: c.im.id, ...(c.im.external_ids?.wikidata && !c.apart.length ? { wikidata: String(c.im.external_ids.wikidata) } : {}) } }))], targets, aliases, former));
 for (const c of chosen) labels.set(idOf.get(c.im.id)!, c.im.label.en);
 const MARKS = loadMarks();
+/** The values of the mark "about" on a date (schema/rulers.json). */
+const ABOUT = new Set(ruleFile().about_dates.values.map((v) => v.wikidata));
 const entities = new Map<string, { q: string; c: Record<string, unknown[]> }>();
 {
   const file = join(WORK, 'wd', 'compact.jsonl');
@@ -137,7 +141,11 @@ for (const c of chosen) {
   const cls = CLASS[c.im.class]!;
   const j = new Joiner(baseRecord(c.im, id, second));
   if (c.other) j.join(leadsTo(c.other));
-  j.chapterOfDates();
+  {
+    const q = cls === 'person' ? String(c.im.external_ids?.wikidata ?? '') : '';
+    const e = c.apart.length ? undefined : entities.get(q);
+    j.chapterOfDates(e ? officeStatements(e as WdEntity, ABOUT) : [], { id: 'source/wikidata', loc: q, url: `https://www.wikidata.org/wiki/${q}`, at: HARVESTED });
+  }
   if (c.im.sensitivity || c.im.perspectives) j.flag('contested');
   if (cls === 'person') {
     const q = c.im.external_ids?.wikidata === undefined ? undefined : String(c.im.external_ids.wikidata);

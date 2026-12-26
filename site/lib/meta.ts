@@ -59,16 +59,19 @@ export function emitMeta(store: Store, out: Out, info: { counts: Record<string, 
 - Source code and data: ${store.site.repository}
 `);
 
+  // A record below the floor of a page has no page: its address leads to the page that has its row.
   // Former ids and the bare class addresses go to their new place.
   const redirects: Record<string, string> = {};
   for (const [cls, base] of Object.entries(CLASS_INDEX)) if (!out.has(`${cls}/index.html`)) redirects[`/${cls}/`] = base;
   const heir = new Map<string, string>();
-  for (const r of store.byId.values()) for (const a of r.aliases ?? []) { redirects[`/${a}/`] = r.url; heir.set(a, r.url); }
+  const page = (url: string) => url.replace(/#.*$/, '');
+  for (const r of store.byId.values()) if (r.low) redirects[`/${r.id}/`] = page(r.url);
+  for (const r of store.byId.values()) for (const a of r.aliases ?? []) { redirects[`/${a}/`] = page(r.url); heir.set(a, page(r.url)); }
   // The records that left when two were joined (tools/ingest/former.ts). In a part build the heir may be missing.
   const { former, gone } = JSON.parse(readFileSync(join(ROOT, 'schema', 'former.json'), 'utf8')) as { former: Record<string, string>; gone: Record<string, string> };
   for (const [from, to] of Object.entries(former)) {
     const url = store.byId.get(to)?.url ?? heir.get(to);
-    if (url) redirects[`/${from}/`] = url;
+    if (url) redirects[`/${from}/`] = page(url);
   }
   // The records that left without an heir: the host answers their addresses with status 410 (decision D75).
   const left = Object.keys(gone).filter((id) => !store.byId.has(id) && !redirects[`/${id}/`]).map((id) => `/${id}/`).sort();
