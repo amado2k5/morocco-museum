@@ -6,6 +6,9 @@ group. The list came from islam.museum word for word, and it has a part for phra
 such book titles. Adding a fifth would have made the check pass in one line. That line is a change to the
 founder's hard block, so it is not the builder's to write.
 
+Later that day the check began to read every tracked text file, and three harvest lists hold the title. It is now a row of
+`REVIEWED`: the exact string, why, who read it and the day. The founder confirms the row with the merge.
+
 How to apply:
 - An ingest tool tests every finished record against the list (`findBlocked`) and writes no record that matches.
   It names the scan in its report, which is not in git. `heldForSafety` in `tools/ingest/lib/library.ts` is the

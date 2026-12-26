@@ -185,7 +185,8 @@ The records by class: `pd` 417, `stated-pd` 309, `read-only` 91, `morocco-pd` 11
 A record whose words match the content-safety list is not written (`heldForSafety`). The report of the run names
 the scan (`held_for_content_safety`). One book is held today: its title uses, in the sense of a medieval state,
 words that the list reads as the name of a listed group. Only the founder adds a phrase to the part of the list
-for names that look alike (`plan.md`, section 5).
+for names that look alike. The exact title of this book is a reviewed row since 26 December 2026 (`plan.md`, section 5); any other
+form of it, an id made from it too, stays held.
 
 ## What a page number means
 

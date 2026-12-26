@@ -37,7 +37,7 @@ tools/media/  tools/maps/  tools/cite/  tools/library/   pictures, map tiles, ci
 tools/check/                                       every check that CI runs
 tools/deploy/                                      the publisher, the smoke test, IndexNow
 tools/graph/                                       the Neo4j projection and sync
-tools/safety/                                      the content-safety library, as islam.museum has it
+tools/safety/                                      the content-safety library, the list of islam.museum in the form of the shared engine
 workers/site/  workers/graph/                      the host of morocco.islam.museum; the graph query service
 tests/                                             unit tests (Node's test runner)
 changelog.d/                                       one file a change
