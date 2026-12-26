@@ -23,13 +23,14 @@ import {
 import { placeReader, placesProblems, type Places } from './lib/commons-places.ts';
 import { sourceTitle, TITLE_LIMIT, titleOf } from './lib/english-titles.ts';
 import { writeShards } from './lib/jsonl.ts';
-import { manifestFor } from './lib/manifest.ts';
+import { writeImports } from './lib/imports.ts';
+import { liveLines, rawFile, type ManifestLine } from './lib/manifest.ts';
 import { MediaReview } from './lib/media-review.ts';
-import { DATA, RAW, ROOT, WORK } from './lib/paths.ts';
+import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { listedMonuments } from './lib/listed-monuments.ts';
 import { readAdded } from './lib/pictures.ts';
 import { numberCaptions, plainCaption } from './lib/plain-caption.ts';
-import { loadJsonFolder } from './lib/rawcache.ts';
+import { loadJsonFiles } from './lib/rawcache.ts';
 import type { Rec } from './lib/types.ts';
 
 /**
@@ -62,11 +63,10 @@ function main(): void {
   const named = args.filter((a) => !a.startsWith('--'));
   if (named.length && !listOnly) throw new Error('Name sets only with --list: without it the tool writes the sets of SETS, all of them');
   if (listOnly && !named.length) throw new Error('--list needs the name of a set');
-  const root = join(RAW, 'images', 'commons');
   const sets = listOnly ? named : SETS;
   const pictures = usablePictures();
-  // A picture without its line in the manifest gets no record: the line gives the licence, the sha256 and the day.
-  const manifest = manifestFor(sets.concat(sets.includes(HAND) ? WAITING : []).map((x) => `images/commons/${x}/`));
+  // A picture without its live line in the manifests gets no record (decision D75): the line gives the licence, the sha256 and the day.
+  const manifest = liveLines(sets.concat(sets.includes(HAND) ? WAITING : []).map((x) => `images/commons/${x}/`));
   const where = sets.every((x) => x === HAND) ? undefined : placeReader(readChecked<Places>(['schema', 'commons-places.json'], placesProblems));
   const review = MediaReview.load();
   const us = new Map(readChecked<UsGrounds>(['schema', 'commons-us-grounds.json'], usGroundProblems).grounds.map((g) => [g.id, g.why]));
@@ -75,6 +75,9 @@ function main(): void {
   const chosen = new Set([...readAdded().map((e) => e.img), ...listedMonuments().flatMap((m) => m.img ?? [])]);
   const waits = (path: string) => WAITING.some((w) => path.startsWith(`images/commons/${w}/`));
   const recs: Rec[] = [];
+  const took: ManifestLine[] = [];
+  /** The sidecar of a picture. It has no line of its own: the line of the picture stands for both (`noManifest`). */
+  const sidecarOf = (picture: string): string => picture.replace(/\.[^./]+$/, '.json');
   const stats: Record<string, number> = {};
   const bump = (k: string) => { stats[k] = (stats[k] ?? 0) + 1; };
   const flagSamples: Record<string, string[]> = { 'human-remains': [], 'prophet-depiction': [] };
@@ -87,19 +90,20 @@ function main(): void {
   const cleared: string[] = [];
   const unseen: string[] = [];
   for (const set of sets) {
-    const dir = join(root, set);
-    if (!existsSync(dir) && set !== HAND) throw new Error(`There is no Commons set "${set}" in the harvest`);
+    const own = [...manifest].filter(([p]) => p.startsWith(`images/commons/${set}/`) && /\/\d+\.[^./]+$/.test(p));
+    if (!own.length && set !== HAND) throw new Error(`There is no Commons set "${set}" in the harvest`);
     candidates[set] = 0;
     // The sidecars are read once and kept in a work file: the harvest drive is slow with many small files.
-    const loaded = existsSync(dir) ? loadJsonFolder<Sidecar>(`commons-${set}`, dir, (raw) => raw as Sidecar) : { items: [], unreadable: [] };
+    const loaded = loadJsonFiles<Sidecar>(`commons-${set}`, new Map(own.map(([p, l]) => [sidecarOf(p), l.sha256!])), (raw) => raw as Sidecar);
     for (const f of loaded.unreadable) { bump('the sidecar is not JSON'); console.log(`  not JSON: ${set}/${f}`); }
     const items = [...loaded.items];
     if (set === HAND) {
       const have = new Set(items.map((x) => x.file));
       for (const img of chosen) {
-        const f = `${img.slice('media/commons-'.length)}.json`;
-        const from = img.startsWith('media/commons-') && !have.has(f) ? WAITING.map((w) => join(root, w, f)).find((x) => existsSync(x)) : undefined;
-        if (from) items.push({ file: f, data: JSON.parse(readFileSync(from, 'utf8')) as Sidecar });
+        const pageid = img.slice('media/commons-'.length);
+        const f = `${pageid}.json`;
+        const from = img.startsWith('media/commons-') && !have.has(f) ? [...manifest.keys()].find((p) => waits(p) && p.includes(`/${pageid}.`)) : undefined;
+        if (from) items.push({ file: f, data: JSON.parse(readFileSync(rawFile(sidecarOf(from)), 'utf8')) as Sidecar });
       }
     }
     for (const { file: f, data: s } of items) {
@@ -158,6 +162,7 @@ function main(): void {
         flagSamples[flag]?.push(`${row} | because of: ${word ? word.why : 'a look at the picture'}`);
       }
       recs.push(made.rec);
+      took.push(line);
       perSet[set] = (perSet[set] ?? 0) + 1;
       bump('written');
     }
@@ -184,6 +189,7 @@ function main(): void {
   plainCaptions(recs);
   if (recs.length) writeShards('media', 'commons', recs);
   else for (const f of existsSync(join(DATA, 'media')) ? readdirSync(join(DATA, 'media')) : []) if (/^commons-\d\d\.jsonl$/.test(f)) rmSync(join(DATA, 'media', f));
+  writeImports('commons-media', took);
   writeFileSync(join(WORK, 'objects', 'commons-stats.json'), JSON.stringify({ sets, perSet, candidates, stats, flagSamples, cleared, dropped, notOfHome }, null, 1) + '\n');
   console.log(`commons: sets ${sets.join(', ') || '(none)'}; ${JSON.stringify(stats)}`);
 }

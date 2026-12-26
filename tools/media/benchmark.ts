@@ -3,11 +3,12 @@
 // The result decides the format and the settings of tools/media/derive.ts; see docs/engineering/13-media.md.
 //
 //   node tools/media/benchmark.ts [count]        (count: pictures to test, 40 by default)
-import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { loadavg } from 'node:os';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { RAW, WORK } from '../ingest/lib/paths.ts';
+import { liveLines, rawFile } from '../ingest/lib/manifest.ts';
+import { WORK } from '../ingest/lib/paths.ts';
 import { luma, ssim } from './lib/ssim.ts';
 import { widthsFor } from './lib/widths.ts';
 
@@ -30,8 +31,8 @@ sharp.concurrency(1);
 sharp.cache(false);
 
 const count = Number(process.argv[2] ?? 40);
-const dir = join(RAW, 'met-open-access', 'images');
-const all = readdirSync(dir).filter((f) => /^\d+\.jpg$/.test(f)).sort((a, b) => parseInt(a) - parseInt(b));
+const dir = 'met-open-access/images/';
+const all = [...liveLines([dir]).keys()].map((p) => p.slice(dir.length)).filter((f) => /^\d+\.jpg$/.test(f)).sort((a, b) => parseInt(a) - parseInt(b));
 // Every n-th picture of the sorted list: the same sample at every run, spread over the whole collection.
 const step = Math.floor(all.length / count);
 const sample = Array.from({ length: count }, (_, i) => all[i * step + Math.floor(step / 2)]);
@@ -41,7 +42,7 @@ const rows: Row[] = [];
 const loadStart = loadavg()[0];
 
 async function one(file: string): Promise<void> {
-  const input = readFileSync(join(dir, file));
+  const input = readFileSync(rawFile(dir + file));
   const meta = await sharp(input).metadata();
   const ow = meta.autoOrient?.width ?? meta.width;
   const oh = meta.autoOrient?.height ?? meta.height;

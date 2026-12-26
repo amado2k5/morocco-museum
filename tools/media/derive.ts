@@ -16,7 +16,8 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync
 import { dirname, join } from 'node:path';
 import sharp, { type Sharp } from 'sharp';
 import { allRecords } from '../ingest/lib/jsonl.ts';
-import { RAW, WORK } from '../ingest/lib/paths.ts';
+import { rawFile } from '../ingest/lib/manifest.ts';
+import { WORK } from '../ingest/lib/paths.ts';
 import { ENCODE, FORMAT, MAX_PIXELS, VEIL } from './lib/format.ts';
 import { SOURCES } from './lib/originals.ts';
 import { familyNamed, familyOfKey, type Family } from './lib/pack-family.ts';
@@ -109,7 +110,7 @@ async function derive(job: Job): Promise<void> {
   const needVeil = job.veil && !have(veilFile);
   if (!missing.length && !needVeil) { skipped++; return; }
   mkdirSync(dirname(veilFile), { recursive: true });
-  const input = readFileSync(join(RAW, job.path));
+  const input = readFileSync(rawFile(job.path));
   // `rotate()` applies the EXIF orientation. With no `keepMetadata`, sharp converts to sRGB through the embedded
   // colour profile and writes no metadata. A transparent picture is put on white: a plate must stay readable on
   // the dark theme.
