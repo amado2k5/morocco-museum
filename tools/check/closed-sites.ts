@@ -26,6 +26,28 @@ export function closedProblems(sources: Source[], sites: ClosedRow[]): string[] 
   return out;
 }
 
+/** A row of schema/api-roads.json: the host, the path prefix, the operator's page for programs, the day. */
+export type RoadRow = string[];
+
+/** The faults of the list of the API roads. A road never opens a closed host. */
+export function roadProblems(roads: RoadRow[], sites: ClosedRow[]): string[] {
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const row of roads) {
+    const [host = '', prefix = '', page = '', day = ''] = row;
+    const name = `${host}${prefix}`;
+    if (row.length !== 4) out.push(`the row ${name} does not have four parts`);
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host)) out.push(`the row ${name} has no host name in small letters`);
+    else if (closedSite(`https://${host}/`, sites)) out.push(`the host ${host} is closed (schema/closed-sites.json). An API road never opens a closed host.`);
+    if (!prefix.startsWith('/')) out.push(`the path prefix of ${name} does not start with /`);
+    if (!/^https:\/\/[^\s/]+\.[^\s]+$/.test(page)) out.push(`the row ${name} has no https address of the policy page`);
+    if (!/^\d{4}-\d\d-\d\d$/.test(day) || Number.isNaN(Date.parse(day)) || new Date(day).toISOString().slice(0, 10) !== day) out.push(`the row ${name} has no date`);
+    if (seen.has(name)) out.push(`the road ${name} has two rows`);
+    seen.add(name);
+  }
+  return out;
+}
+
 /** The records that name a closed host in any of their values. */
 export function closedRecords(recs: Iterable<{ id: string; own?: string }>, sites: ClosedRow[]): string[] {
   const out: string[] = [];
@@ -45,22 +67,24 @@ function filesUnder(dir: string): string[] {
   }).sort();
 }
 
-/** The lists of the schema and the index of the pictures: a file that names a closed host, other than the list of the closed sites. */
+/** The lists of the schema, the harvest lists and the index of the pictures: a file that names a closed host, other than the list of the closed sites. */
 export function closedFiles(files: [string, string][], sites: ClosedRow[]): Problem[] {
   return files.flatMap(([file, text]) => closedNamed(text, sites).map((row) => ({ file, message: `the file names ${row[0]}, whose robots.txt says no (${row[1]})` })));
 }
 
 export const closedCheck: Check = {
   name: 'closed',
-  about: 'no record, source, holder, list of the schema or picture of the museum comes from a site whose robots.txt says no (schema/closed-sites.json)',
+  about: 'no record, source, holder, list of the schema or picture of the museum comes from a site whose robots.txt says no (schema/closed-sites.json), no harvest list asks for it, and no API road opens one (schema/api-roads.json)',
   run: (): Problem[] => {
     const sites = closedSites();
     const { sources } = JSON.parse(readFileSync(join(ROOT, 'schema/sources.json'), 'utf8')) as { sources: Source[] };
-    const lists = [...filesUnder(join(ROOT, 'schema')), ...filesUnder(join(ROOT, 'derived'))]
-      .filter((f) => /\.(json|jsonl)$/.test(f) && relative(ROOT, f) !== join('schema', 'closed-sites.json'))
+    const { roads } = JSON.parse(readFileSync(join(ROOT, 'schema/api-roads.json'), 'utf8')) as { roads: RoadRow[] };
+    const lists = [...filesUnder(join(ROOT, 'schema')), ...filesUnder(join(ROOT, 'derived')), ...filesUnder(join(ROOT, 'scripts', 'countries'))]
+      .filter((f) => /\.(json|jsonl|txt)$/.test(f) && relative(ROOT, f) !== join('schema', 'closed-sites.json'))
       .map((f): [string, string] => [relative(ROOT, f), readFileSync(f, 'utf8')]);
     return [
       ...closedProblems(sources, sites).map((message) => ({ file: 'schema/sources.json', message })),
+      ...roadProblems(roads, sites).map((message) => ({ file: 'schema/api-roads.json', message })),
       ...closedRecords(allRecords(), sites).map((message) => ({ file: 'data', message })),
       ...closedFiles(lists, sites),
     ];
