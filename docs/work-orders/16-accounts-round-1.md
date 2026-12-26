@@ -134,14 +134,26 @@ The rules of this order alone:
     by their first year; the rulers of importance 1 and 2 by the same order of states, and in each by the first year of rule.
     Rulers of importance 3 are not in this order: order 17 writes them, as batches of their own.
     `state/marinid-sultanate` and `state/idrisid-dynasty` have their accounts from phase A and are not written again.
-15. **Three chapters wait** for documents that order 00 or 08 puts on the shelf. You go on with the next chapter.
+15. **Two chapters wait** for documents that order 00 or 08 puts on the shelf. You go on with the next chapter.
     - `period/first-people` and `period/herders-farmers-rock-art` wait for the open articles in `articles/pmc/`: PMC9133045,
       PMC12823423, PMC7075909, PMC11845900 and PMC10806055 for Jebel Irhoud. The packet `helper-packets/2-jebel-irhoud.md` says what
       each carries.
-    - `period/morocco-today` waits for the constitution of 2011, the reports of the census of 2024 and the other files that
-      `helper-packets/3-morocco-today.md` lists as "on the drive, not yet citable". On 26 December that packet had 3 markers that can
-      be cited.
-    The order counts as done with these three open only when each has its line in `QUESTIONS.md` with the files that are missing.
+    The order counts as done with these two open only when each has its line in `QUESTIONS.md` with the files that are missing.
+    **`period/morocco-today` has an account from phase A, and it is short.** Its row in `schema/gaps.json` (`texts`) says why. You write the
+    chapter out from the 107 files that order 00, rule 14, brings, and take the row away when the floor is met. The list of the files is
+    `/Volumes/LaCie/morocco-museum-raw/documents/official/morocco-since-1999/REPORT.md`. Rules for them:
+    - **Scans.** Most issues of the Bulletin officiel are scans without a text layer: they cannot be cited until the ground work has read
+      them. You read nothing by OCR. A missing reading is one line to `ground-work`.
+    - **The Family Code** is cited as the text of 2004: later amendments are not in it. The two issues to cite are no. 5184 (Arabic) and
+      no. 5358 (the official French translation); both are scans. The English translation on the drive is unofficial and is never cited.
+    - **HCP.** Its documents are read-only: cited, not copied. Its figures are used with credit to HCP.
+    - **The speech of 9 March 2011** is held in French only. The Arabic page linked from it is another speech, on the draft constitution.
+    - **Pages that are not quoted.** `REPORT.md` lists pages of six reports of the United Nations at its end. They are not quoted, and
+      no name from them enters the museum, a note or a commit (handoff, section 3, rule 2). The scans were not searched for such names:
+      look at a page before you cite it.
+    - **The United Nations, 2023 to 2026.** Nothing is stated beyond the two dated pages that the chapter cites
+      (`source/un-webtv-sc-10260`, `source/un-sg-spokesperson-2026-10-31`), until the pages that the founder saves by hand arrive.
+    - **A document of the United Nations is cited by its symbol** (S/RES/…, S/…). The site it was read on is only where the copy was.
 16. **One pull request holds** at most one chapter, or two lands, or two doors, or three states, or ten rulers, so that the report of
     the reader fits it.
 17. **The floors** (`writing.md`, section 3):
@@ -208,7 +220,7 @@ the same command as the tool:
 - `cites`, `voice`, `care`, `perspectives`, `territory`, `safety`, `ledes`, `links`, `lives`, `honorifics`, `quran`, `values`;
   `coverage`, `floor`, `claims` and `scripts` when they exist.
 - No new test: this order changes no code. A fault of a tool is a line in `QUESTIONS.md`.
-- Numbers to reach: 21 chapters (18 while rule 15 holds), 14 lands, 8 doors, every state and dynasty, every ruler of importance 1 and 2; 0
+- Numbers to reach: 21 chapters (19 while rule 15 holds), 14 lands, 8 doors, every state and dynasty, every ruler of importance 1 and 2; 0
   markers that are not verified; each text at its floor or with its row of rule 12.
 
 ## 8. Read what you made

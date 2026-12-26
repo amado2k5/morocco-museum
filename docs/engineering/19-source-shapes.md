@@ -199,7 +199,7 @@ sizes, graph and search; and the prose and the site.
      the shelf holds.
    - Two pages of the mission MINURSO (`harvest_manifest-requests-lists.jsonl`) go on the shelf in work order 09. The list of
      resolutions names four after 2602 (2021): 2654 (2022), 2703 (2023), 2756 (2024) and 2797 (2025). It is cited for numbers and
-     mandate dates only. The texts of the four need the founder's browser. Nobody states what 2797 says from a secondary source, and
+     mandate dates only. A copy of 2654 is on the drive since 26 December; the texts of the other three need the founder's browser. Nobody states what 2797 says from a secondary source, and
      nobody writes that nothing was adopted after it.
    - 471 French names of protected monuments (`harvest_manifest-requests-monuments.jsonl`), for work order 05.
    - Lane-Poole, *The Mohammedan dynasties*, 1894 (`harvest_manifest-requests-books.jsonl`): the printed list of rulers, for work

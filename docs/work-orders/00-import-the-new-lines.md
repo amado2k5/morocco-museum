@@ -44,7 +44,7 @@ line as a sentence, from which `tools/ingest/lib/licence.ts` makes the class; 1,
 MINURSO), `harvest_manifest-requests-monuments.jsonl` (1 line: the French names of protected monuments), and
 `harvest_manifest-requests-books.jsonl` (2 lines: one book); the pattern of rule 4 finds them all. `data/_imports/_state.json` names the
 files that the last plan saw. The table by source is
-`harvest-inventory.md`.
+`harvest-inventory.md`. The files for "Morocco today" came last: `harvest_manifest-requests-morocco-today.jsonl`, 107 lines (rule 14).
 
 ## 4. Output
 

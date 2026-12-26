@@ -18,7 +18,7 @@ waits, and who must answer. No order waits as a whole: each does its other parts
 
 ## The founder
 
-- **The texts of the Security Council resolutions 2654 (2022), 2703 (2023), 2756 (2024) and 2797 (2025).** The sites of the United Nations refuse
+- **The texts of the Security Council resolutions 2703 (2023), 2756 (2024) and 2797 (2025).** A copy of 2654 (2022) is on the drive. The sites of the United Nations refuse
   robots, so a person has to save them with a browser. Until then the museum gives their numbers and mandate dates only.
 - **02-3 · The report of `voice` on the texts of islam.museum.** It goes to the founder after the first run of order 02. Nothing waits for it.
   It is question 22 of `../engineering/for-the-founder.md`.
