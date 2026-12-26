@@ -115,14 +115,14 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 | The plates gallery of one book | not planned | A gallery of early pictures only if a set of open plates of Morocco is on the drive |
 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
-is printed in the run. The whole suite on 26 December: 1,249 tests, 1,220 pass, 29 wait, 0 fail. They wait for:
+is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review): 1,396
+tests, 1,384 pass, 12 wait, 0 fail. They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
 | `derived/tiles/tiles.json` (the land under the atlas) | `tests/deploy/publish-tiles.test.js` (1), `tests/workers/site-workerd.test.js` (1) | 8 |
-| `derived/media/` (the index of the media packs) | `tests/deploy/smoke-parts.test.js` (1), `tests/media-pack-reader.test.js` (1) | 7 |
-| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 43 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
-| Records of a class (place, person, state, object, work, monument, holder, media) | 18 tests of names, sizes, captions, pictures, rulers, states and early years | 4, 5, 7 |
+| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 289 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
+| Records of the class work; pictures from Wikimedia Commons | 3 tests of sizes, captions and word lists | 5, 7 |
 | The search guides, the list of names, the stories | 4 tests (`guides`, `arabic`, `story`, the page state) | 11, 12 |
 | The harvest of labels on this machine (`schema/rulers.json`) | 1 test | 5 |
 | A local Neo4j (`GRAPH_TEST_NEO4J_URI`) | 1 test; it never runs in CI | not planned |
@@ -187,11 +187,30 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - The proof of the path (`npm run prove`) showed what a deploy of today would meet: no text of the museum has
     the word "Atlas", which the smoke test looks up after it has published (the text of the land Atlas, Set 10);
     the index of the media lists no 3D model, film or sound (Set 7 decides the kinds); the list of the tile
-    archives is not in git (Set 8). Each is a point of the launch check now, so a deploy is not asked for before
-    they are gone.
+    archives is not in git (Set 8). Each is a point of the launch check now. The launch check stops the deploy
+    of the public host only; the deploy of the test host prints the points and goes on, and its smoke test would
+    then fail after it has published. So the founder is asked for a deploy, of either host, only when
+    `npm run check:launch` names no point.
   - The review of the pictures writes its refusals and its chosen lead pictures in `schema/picture-links.json`
     before the first upload of the media (Set 7, Set 14); the launch check waits for it.
   - The day pages say "Records: 0" on a day with no record; Set 10 decides what an empty day shows.
+- From the fresh review of Set 3 (26 December; the journal names what was repaired in the set):
+  - Set 5, with the printed list of the rulers: the entity behind `person/muhammad-ben-yaqub` mixes two rulers and
+    its page carries no word of doubt; the source gives "the 1340s, not before 1346" for the birth of Abu Bakr ibn
+    Faris, and the book of the account calls him a child of five in 1358; Abu Zayyan Muhammad IV is born "about
+    1382" and rules in 1386. A second value of the source now stands in the note of a date; where it disagrees with
+    a book, `schema/record-fixes.json` gets the row.
+  - Set 5: the line of a state says "a seat of the state was Fez", because the source gives no years for the seat.
+    When the states are gathered, a seat gets its years from a source, and the line says them.
+  - Set 7: two coins share one label ("Gold dinar attributed to the Marinids, mint of Fez"); a label carries the
+    holder's spelling ("Ya`qub", "Tilimsan"). The labels of objects get the years or the ruler, and the museum's
+    spelling of a mint that has a place record (Tlemcen).
+  - Set 7 and Set 14: the test for captions in another language is a word list for seven languages. A caption in
+    another language is found only by the eye of the picture review.
+  - Set 4: two provinces lie on both sides of the parallel of the standing note (Assa-Zag, Tarfaya); a unit must
+    carry the note when a unit inside it does (D53 decided by the point of the unit alone).
+  - `monument/dar-al-magana` reads "House in Fez": the type of the source is right and says little; the writing
+    sets give the monument its sentence.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 

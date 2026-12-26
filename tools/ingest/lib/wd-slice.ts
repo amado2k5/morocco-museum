@@ -439,9 +439,14 @@ export function lineOfMonument(kind: string, kindWord: string, place: string | u
   return `${what}.`;
 }
 
-/** The line under the name of a state: "Sultanate, 1215 to 1465; its seat was Fez." */
+/**
+ * The line under the name of a state: "Sultanate, 1215 to 1465; a seat of the state was Fez." The source names a
+ * seat and gives no years for it. "Its seat was Fez" beside the years of the state says that Fez was the seat from
+ * the first year, and the Marinids took Fez in 1248: so the line says "a seat", which claims no year.
+ */
 export function lineOfState(kindWord: string, start: DateV | undefined, end: DateV | undefined, seats: string[]): string {
   const exact = isExactDate(start) && isExactDate(end);
   const years = exact ? `, ${yearInWords(start.y)} to ${yearInWords(end.y)}` : '';
-  return `${capital(kindWord)}${years}${seats.length ? `; its seat was ${listed(seats)}` : ''}.`;
+  const seat = seats.length > 1 ? `; seats of the state were ${listed(seats)}` : seats.length ? `; a seat of the state was ${seats[0]}` : '';
+  return `${capital(kindWord)}${years}${seat}.`;
 }
