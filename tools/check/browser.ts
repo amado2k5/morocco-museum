@@ -130,6 +130,8 @@ function samplePages(): string[] {
   first(/^\/land\/arabic\/\d+\/$/);
   first(/^\/land\/arabic\/[a-z]+\/$/);
   // The ways of the People hall and the Library hall (decision D74).
+  // A prefecture with the part "What to see", and a city with monuments by kind and with its neighbours.
+  for (const u of ['/place/fez-prefecture/', '/place/fez/', '/place/ternata/', '/land/fez-meknes-sais/']) first(new RegExp(`^${u}$`));
   first(/^\/collection\/all\/chapter\/[^/]+\/$/);
   first(/^\/collection\/holders\/$/);
   first(/^\/people\/profession\/[^/]+\/$/);
@@ -335,6 +337,28 @@ async function lookAtShow(page: Page, url: string): Promise<void> {
     })`) as string[];
     for (const message of bad) findings.push({ page: url, where: `${w}×${hgt}, the show`, message });
   }
+}
+
+/**
+ * "What to see" on paper: at the width of A4 less its margins, opened by its own address, the page shows the list and its map
+ * alone, and nothing is wider than the paper.
+ */
+const A4 = { width: 718, height: 1047 };
+async function lookOnPaper(page: Page, url: string): Promise<void> {
+  await page.setViewportSize(A4);
+  await page.emulateMedia({ media: 'print' });
+  await page.goto(`${base}${url}#see`, { waitUntil: 'load' });
+  const add = (message: string) => { findings.push({ page: url, where: 'A4 paper, #see', message }); };
+  const got = await page.evaluate(`(() => {
+    const see = document.querySelector('#see');
+    const seen = [...document.querySelectorAll('body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 1 && r.height > 1 && getComputedStyle(e).visibility !== 'hidden'; });
+    return { wide: Math.round(document.documentElement.scrollWidth - innerWidth), map: Boolean(see.querySelector('.pm-many')?.getBoundingClientRect().height), rows: see.querySelectorAll('li').length,
+      other: seen.filter((e) => !see.contains(e) && !e.contains(see)).slice(0, 3).map((e) => e.tagName.toLowerCase() + '.' + e.className) };
+  })()`) as { wide: number; map: boolean; rows: number; other: string[] };
+  if (got.wide > 0) add(`the page is ${got.wide}px wider than the paper`);
+  if (!got.map) add('the map is not on the paper');
+  if (!got.rows) add('the list is not on the paper');
+  if (got.other.length) add(`something else of the page is on the paper: ${got.other.join(', ')}`);
 }
 
 /**
@@ -606,6 +630,11 @@ try {
   for (const url of RING_PAGES.filter((u) => !only || only.includes(u))) {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });
     await lookAtRings(await context.newPage(), url).catch((e) => { findings.push({ page: url, where: 'the focus', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
+    await context.close();
+  }
+  for (const url of pages.filter((u) => existsSync(join(DIST, u, 'index.html')) && readFileSync(join(DIST, u, 'index.html'), 'utf8').includes(' id="see"'))) {
+    const context = await browser.newContext();
+    await lookOnPaper(await context.newPage(), url).catch((e) => { findings.push({ page: url, where: 'A4 paper, #see', message: `the check could not finish: ${String(e).split('\n')[0]}` }); });
     await context.close();
   }
   if (!only || only.includes('/')) {
