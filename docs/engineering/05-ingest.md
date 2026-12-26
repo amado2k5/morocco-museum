@@ -506,6 +506,9 @@ object, event, work, group and source keep their class; building is `monument`, 
 writes what lies, took place, was born, died or was buried in Fez or Meknes, or ruled the Marinid state. A source comes
 with the record that cites it.
 
+**The source of a date.** A date that names sources at islam.museum has as its `s` the first of them that this museum has;
+a date that names none has the record of islam.museum itself, because that is where the museum has the value from.
+
 **The join.** The writer of the shards (`writeShards`) puts the record that another tool made of a thing of islam.museum
 into `$MUSEUM_WORK/im/joins/` and not into `data/`. `islam-museum.ts` takes from there what it adds. That is why steps 4b
 and 5 run twice on a first build. When the id of the joined record was another, the tool stops and prints the row for
