@@ -68,6 +68,8 @@ const wwCache = new Map<string, Raw>();
 /**
  * The line "where and when". A page that has a land keeps it when the visitor moves in time, and a page that has a
  * chapter keeps it when the visitor moves to another land: the links then go to the crossing of the two.
+ * A space stands between the parts of each button and of each link, so that the words stay apart for a screen reader
+ * and on a page without styles ("When 11 The Almohads 1121–1269"); the style sheet sets the distance on the screen.
  */
 function whereWhen(store: Store, chapter?: string, land?: string): Raw {
   const key = `${chapter ?? ''}|${land ?? ''}`;
@@ -83,20 +85,20 @@ function whereWhen(store: Store, chapter?: string, land?: string): Raw {
       h`<li><a href="${toLand(l)}"${l.id === land ? raw(' aria-current="true"') : ''}><span class="tile"></span>${l.label}</a></li>`)}</ul></div>`;
   });
   const chapters = store.chapters.map((c) =>
-    h`<li><a href="${toChapter(c)}"${c.id === chapter ? raw(' aria-current="true"') : ''}><span class="n">${c.n}</span><span class="l">${c.label}</span><span class="y">${chapterYears(c)}</span></a></li>`);
+    h`<li><a href="${toChapter(c)}"${c.id === chapter ? raw(' aria-current="true"') : ''}><span class="n">${c.n}</span> <span class="l">${c.label}</span> <span class="y">${chapterYears(c)}</span></a></li>`);
   const at = cNow ? store.chapters.indexOf(cNow) : -1;
   const prev = at > 0 ? store.chapters[at - 1] : undefined;
   const next = at >= 0 ? store.chapters[at + 1] : undefined;
   const out = h`<nav class="ww" aria-label="${t('ww.label')}">
-<details name="ww"${lNow ? h` data-q="${lNow.quarter}"` : ''}><summary><span class="k">${t('ww.where')}</span>${lNow
+<details name="ww"${lNow ? h` data-q="${lNow.quarter}"` : ''}><summary><span class="k">${t('ww.where')}</span> ${lNow
     ? h`<span class="tile"></span><span class="now">${lNow.short}</span>` : h`<span class="now">${t('ww.allLands')}</span>`}</summary>
 <div class="ww-panel"><p>${lNow ? h`<a href="/${lNow.id}/">${lNow.label}</a> · ` : ''}<a href="/land/">${t('ww.lands')}</a>${cNow ? h` · ${t('ww.keepsChapter', cNow.label)}` : ''}</p><div class="ww-lands">${quarters}</div></div></details>
-<details name="ww"><summary><span class="k">${t('ww.when')}</span>${cNow
-    ? h`<span class="ww-n">${cNow.n}</span><span class="now">${cNow.label}</span><span class="y">${chapterYears(cNow)}</span>` : h`<span class="now">${t('ww.allTime')}</span>`}</summary>
+<details name="ww"><summary><span class="k">${t('ww.when')}</span> ${cNow
+    ? h`<span class="ww-n">${cNow.n}</span> <span class="now">${cNow.label}</span> <span class="y">${chapterYears(cNow)}</span>` : h`<span class="now">${t('ww.allTime')}</span>`}</summary>
 <div class="ww-panel"><p>${cNow ? h`<a href="/${cNow.id}/">${cNow.label}</a> · ` : ''}<a href="/time/">${t('ww.chapters')}</a>${lNow ? h` · ${t('ww.keepsLand', lNow.short)}` : ''}</p><ol class="ww-list">${chapters}</ol></div></details>${
     prev || next ? h`
-<p class="ww-steps">${prev ? h`<a rel="prev" href="${toChapter(prev)}">${t('ww.earlier')}<span class="to">${prev.label}</span></a>` : ''}${
-      next ? h`<a rel="next" href="${toChapter(next)}">${t('ww.later')}<span class="to">${next.label}</span></a>` : ''}</p>` : ''}
+<p class="ww-steps">${prev ? h`<a rel="prev" href="${toChapter(prev)}">${t('ww.earlier')} <span class="to">${prev.label}</span></a>` : ''}${
+      prev && next ? ' ' : ''}${next ? h`<a rel="next" href="${toChapter(next)}">${t('ww.later')} <span class="to">${next.label}</span></a>` : ''}</p>` : ''}
 </nav>`;
   wwCache.set(key, out);
   return out;

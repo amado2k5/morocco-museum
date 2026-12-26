@@ -12,13 +12,14 @@ import {
   yearsWords, yearUrl, CALENDAR_CLASSES, SPAN_CLASSES, type Calendar, type DayEntry, type Reign, type RulerRules,
 } from '../lib/calendar.ts';
 import { centuryName, centuryOf, hijriYears, year } from '../lib/dates.ts';
-import { h, num, type Raw } from '../lib/html.ts';
+import { h, join as joinParts, num, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { inOrder, namedBefore, rulerRules, type Place } from '../lib/succession.ts';
 import { cards, countHead, crumbs, kindLabel, pager, PER_PAGE, thumb } from './parts.ts';
 import { TIME_CSS } from './axes.ts';
+import { emptyList } from './lists.ts';
 import { chapterYears, page } from './shell.ts';
 
 /** A capital at the start of a line. "c." before a year stays small. */
@@ -79,7 +80,9 @@ function entry(store: Store, r: R, o: { pic?: boolean; desc?: boolean; lead?: Ra
   return h`<li class="card">${o.pic ? thumb(store, r) : ''}${o.lead ?? ''}<a href="${r.url}">${r.label}</a><span class="meta">${kind}${kind && when ? ' · ' : ''}${when}</span>${o.desc !== false && r.desc ? h`<span class="desc">${r.desc}</span>` : ''}</li>`;
 }
 
-function compass(prev: [string, string] | undefined, next: [string, string] | undefined, words: [string, string]): Raw {
+/** The two steps at the foot of a page of the calendar. With no step in either direction it prints nothing: no empty landmark. */
+function compass(prev: [string, string] | undefined, next: [string, string] | undefined, words: [string, string]): Raw | '' {
+  if (!prev && !next) return '';
   return h`<nav class="compass" aria-label="${t('cal.compass')}"><ul>${prev ? h`<li class="go-e"><a rel="prev" data-go="e" href="${prev[0]}"><span class="dir">${words[0]}</span> <span class="to">${prev[1]}</span></a></li>` : ''}${
     next ? h`<li class="go-l"><a rel="next" data-go="l" href="${next[0]}"><span class="dir">${words[1]}</span> <span class="to">${next[1]}</span></a></li>` : ''}</ul></nav>`;
 }
@@ -185,7 +188,7 @@ ${compass(prev !== undefined ? [centuryUrl(prev), cap(`the ${centuryName(prev)}`
   });
   const body = h`<div class="list-page cal">${crumbs([['/time/', 'Time']])}<header class="list-head"><h1>${t('cal.centuries.title')}</h1>
 <p class="lede">${t('cal.centuries.lede')}</p></header>
-<ol class="tally">${centuries.map((c) => h`<li><a href="${centuryUrl(c)}">${cap(`the ${centuryName(c)}`)}</a> <span class="count">${num(cal.centuries.get(c)!.length)}</span></li>`)}</ol></div>`;
+${centuries.length ? h`<ol class="tally">${centuries.map((c) => h`<li><a href="${centuryUrl(c)}">${cap(`the ${centuryName(c)}`)}</a> <span class="count">${num(cal.centuries.get(c)!.length)}</span></li>`)}</ol>` : emptyList()}</div>`;
   out.page('/time/centuries/', page(store, { url: '/time/centuries/', title: t('cal.centuries.title'), desc: t('cal.centuries.lede'), hall: 'time', layout: 'p-list' }, body));
   return pages + 1;
 }
@@ -219,9 +222,13 @@ ${compass(prev !== undefined ? [yearUrl(prev), year(prev)] : undefined, next !==
   return pages;
 }
 
-/** The twelve months with their days as links. */
-function monthLists(): Raw {
-  return h`${MONTHS.map((name, mi) => h`<section aria-labelledby="h-m${mi + 1}"><h2 id="h-m${mi + 1}">${name}</h2><ol class="days">${Array.from({ length: DAYS_IN[mi] }, (_x, di) => h`<li><a href="${dayUrl(mi + 1, di + 1)}">${di + 1}</a></li>`)}</ol></section>`)}`;
+/**
+ * The twelve months with their days as links. The eye reads the number under the name of its month. A screen reader
+ * that goes from link to link does not hear the heading, so each link also says its month: its name is "1 January",
+ * and the word of the month is hidden from the eye only (`vh`).
+ */
+export function monthLists(): Raw {
+  return h`${MONTHS.map((name, mi) => h`<section aria-labelledby="h-m${mi + 1}"><h2 id="h-m${mi + 1}">${name}</h2><ol class="days">${Array.from({ length: DAYS_IN[mi] }, (_x, di) => h`<li><a href="${dayUrl(mi + 1, di + 1)}">${di + 1}<span class="vh"> ${name}</span></a></li>`)}</ol></section>`)}`;
 }
 
 const rank = (r: R): number => r.imp ?? 3;
@@ -268,14 +275,18 @@ function dayPages(store: Store, out: Out): number {
     return h`<section aria-labelledby="h-${id}">${countHead(2, head, list.length, `h-${id}`)}<ul class="cards by-year">${shown.map(line)}</ul>${
       list.length > shown.length ? h`<p class="more">${t('cal.group.shown', num(shown.length), num(list.length))}</p>` : ''}</section>`;
   };
-  // The key of the day after a day, around the end of the year.
-  const ring = allDays();
-  const next = (day: [number, number]) => { const n = ring[(ring.findIndex(([mm, dd]) => mm === day[0] && dd === day[1]) + 1) % ring.length]; return dayKey(n[0], n[1]); };
   for (const [m, d] of allDays()) {
     const url = dayUrl(m, d);
     const list = cal.days.get(dayKey(m, d)) ?? [];
     const title = t('cal.day.title', dayName(m, d), country);
+    // Every day has a step to the day before and to the day after. The calendar is a ring of 366 days: 29 February
+    // stands between 28 February and 1 March, and 1 January follows 31 December.
+    const beside = dayNeighbours(() => true, m, d) as { prev: [number, number]; next: [number, number] };
+    // Where the day beside holds no record, a line also names the nearest day that holds one.
     const near = dayNeighbours(has, m, d);
+    const far = ([[near.prev, beside.prev, 'cal.day.before.has'], [near.next, beside.next, 'cal.day.after.has']] as const)
+      .filter(([day, by]) => day && dayKey(...day) !== dayKey(...by) && dayKey(...day) !== dayKey(m, d))
+      .map(([day, _by, words]) => h`${t(words)}: <a href="${dayUrl(...day!)}">${dayName(...day!)}</a>.`);
     const body = h`<div class="list-page cal">${crumbs(trail)}
 <header class="list-head"><h1>${title}</h1><p class="list-count">${t('cal.count', num(list.length))}</p>
 <p class="lede">${t('cal.day.lede')}</p></header>
@@ -284,8 +295,8 @@ ${section('births', t('cal.day.births'), list.filter((e) => e.r.cls === 'person'
 ${section('deaths', t('cal.day.deaths'), list.filter((e) => e.r.cls === 'person' && e.what === 'end'))}
 ${section('other', t('cal.day.other'), list.filter((e) => e.r.cls !== 'event' && e.r.cls !== 'person'))}
 <div class="notice"><p>${t('cal.day.rule')}</p></div>` : h`<p>${t('cal.day.none')}</p>`}
-${compass(near.prev ? [dayUrl(...near.prev), dayName(...near.prev)] : undefined, near.next ? [dayUrl(...near.next), dayName(...near.next)] : undefined,
-    [t(near.prev && next(near.prev) === dayKey(m, d) ? 'cal.day.before' : 'cal.day.before.has'), t(near.next && dayKey(...near.next) === next([m, d]) ? 'cal.day.after' : 'cal.day.after.has')])}</div>`;
+${far.length ? h`<p class="cal-note">${joinParts(far, ' ')}</p>` : ''}
+${compass([dayUrl(...beside.prev), dayName(...beside.prev)], [dayUrl(...beside.next), dayName(...beside.next)], [t('cal.day.before'), t('cal.day.after')])}</div>`;
     out.page(url, page(store, { url, title, desc: t('cal.day.desc', dayName(m, d), country), hall: 'time', layout: 'p-list' }, body));
     out.write(`${url.slice(1)}today.json`, JSON.stringify({ title, all: t('home.today.all', num(list.length)), items: dayBest(list).map((e) => ({ u: e.r.url, l: e.r.label, y: year(e.y), m: dayWord(store, e), ...(e.r.desc ? { d: e.r.desc } : {}) })) }));
   }

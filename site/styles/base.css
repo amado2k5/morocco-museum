@@ -25,7 +25,7 @@ i[lang], em { font-style: italic; }
    does not have: the whole word is set in the sans face, never one letter of it. */
 [lang="ar"], [lang="ary"], [lang="fa"], [lang="ota"] { font-family: var(--arabic); font-size: 1.15em; line-height: 1.5; font-style: normal; }
 [lang="zgh"], [lang="ber"], [lang="shi"], [lang="rif"], [lang="tzm"] { font-family: var(--tifinagh); font-size: 1.05em; font-style: normal; }
-[lang="he"], [lang="arc"] { font-family: var(--hebrew); font-size: 1.08em; font-style: normal; }
+[lang="he"], [lang="arc"], [lang="lad"][dir="rtl"] { font-family: var(--hebrew); font-size: 1.08em; font-style: normal; }
 [lang="ber-Latn"], [lang="zgh-Latn"], [lang="shi-Latn"], [lang="rif-Latn"], [lang="tzm-Latn"], [lang="el"], [lang="grc"] { font-family: var(--sans); }
 sup.cite { font: 600 .7em/1 var(--sans); margin-left: .1em; }
 /* The padding makes the number easier to hit. The margin takes its right part back, so a full stop that follows

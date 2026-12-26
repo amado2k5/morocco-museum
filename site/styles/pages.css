@@ -6,6 +6,8 @@
 /* The name of the country in Arabic and in Tifinagh, as text. */
 .home-scripts { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-1) var(--s-5); margin: var(--s-3) 0; font-size: var(--t-3); line-height: 1.4; color: var(--heading); }
 .home-scripts .lg { font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); }
+/* A name and its Latin form stay on one line. */
+.home-scripts .h-form { white-space: nowrap; }
 .home .lede { max-width: var(--measure); }
 .home h2 { font-size: var(--t-3); }
 .home section > p { max-width: var(--measure); }
@@ -34,6 +36,8 @@
 }
 .list-head h1 { margin-bottom: var(--s-2); }
 .list-count { margin: 0 0 var(--s-3); font: 400 var(--t--1)/1.3 var(--sans); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* A list with no record yet says so in one sentence, in place of a count and an empty list. */
+.list-none { max-width: var(--measure); }
 .doc { max-width: 46rem; }
 .doc h2 { font-size: var(--t-2); }
 .doc h3 { font-size: var(--t-1); }
@@ -59,6 +63,9 @@
 .results h2 { margin-top: var(--s-5); }
 .results .find-note { max-width: 40rem; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }
 .results .find-year a { font-weight: 600; }
+.results .find-scope a { display: inline-block; padding: .2rem 0; font-weight: 600; }
+/* Without scripts the page says that it did not look the word up. */
+.find-off { max-width: 46rem; margin-top: var(--s-4); padding: var(--s-3) var(--s-4); border-inline-start: .25rem solid var(--line-strong); background: var(--bg-raised); font: 400 var(--t--1)/1.5 var(--sans); }
 .results .guide { padding: var(--s-4) var(--s-4) var(--s-3); border: 1px solid var(--line-strong); background: var(--bg-raised); }
 .results .guide h2 { margin-top: 0; }
 .bars .n { display: inline-block; min-width: 4rem; font-variant-numeric: tabular-nums; }

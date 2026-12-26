@@ -12,6 +12,7 @@ import {
   type Item, type Reign, type RulerRules,
 } from '../site/lib/calendar.ts';
 import { spansChapters } from '../site/lib/store.ts';
+import { monthLists } from '../site/templates/calendar.ts';
 
 const item = (cls: string, more: Partial<Item> = {}): Item => ({ id: `${cls}/x`, cls, label: 'X', ...more });
 
@@ -126,6 +127,47 @@ test('the neighbours of a day are the nearest days that have a record, around th
   assert.deepEqual(dayNeighbours(has(['01-02', '12-30']), 1, 1), { prev: [12, 30], next: [1, 2] });
   assert.deepEqual(dayNeighbours(has(['07-23']), 7, 23), { prev: undefined, next: undefined });
   assert.deepEqual(dayNeighbours(() => true, 3, 1), { prev: [2, 29], next: [3, 2] });
+});
+
+test('every day of the calendar has a day before and a day after: 29 February is one of them, and the year wraps', () => {
+  // The page of a day asks for the days beside it in this way (site/templates/calendar.ts).
+  const beside = (m: number, d: number) => dayNeighbours(() => true, m, d);
+  assert.deepEqual(beside(2, 28), { prev: [2, 27], next: [2, 29] });
+  assert.deepEqual(beside(2, 29), { prev: [2, 28], next: [3, 1] });
+  assert.deepEqual(beside(12, 31), { prev: [12, 30], next: [1, 1] });
+  assert.deepEqual(beside(1, 1), { prev: [12, 31], next: [1, 2] });
+  // All 366 days: each has both steps, the steps undo each other, and one walk forward passes every day once.
+  const days = allDays();
+  assert.equal(days.length, 366);
+  const key = (day: [number, number] | undefined) => (day ? dayKey(day[0], day[1]) : '');
+  const seen = new Set<string>();
+  let at: [number, number] = [1, 1];
+  for (const [m, d] of days) {
+    const { prev, next } = beside(m, d);
+    assert.ok(prev && next, key([m, d]));
+    assert.equal(key(beside(...prev).next), key([m, d]));
+    assert.equal(key(beside(...next).prev), key([m, d]));
+    seen.add(key(at));
+    at = beside(...at).next!;
+  }
+  assert.equal(seen.size, 366);
+  assert.deepEqual(at, [1, 1]);
+});
+
+test('the months of the calendar: a link to a day shows its number and is named with its month', () => {
+  const html = String(monthLists());
+  const links = [...html.matchAll(/<a href="\/day\/(\d\d)-(\d\d)\/">([\s\S]*?)<\/a>/g)];
+  assert.equal(links.length, 366);
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  const names = new Set<string>();
+  for (const [, m, d, inner] of links) {
+    // The eye sees the number alone: the month is in an element that only a screen reader reads.
+    assert.equal(inner, `${Number(d)}<span class="vh"> ${months[Number(m) - 1]}</span>`);
+    names.add(inner.replace(/<[^>]*>/g, ''));
+  }
+  // The name of each link is its own: "1 January", "29 February". No two links of the page share a name.
+  assert.equal(names.size, 366);
+  assert.ok(names.has('1 January') && names.has('29 February') && names.has('31 December'));
 });
 
 test('the chapters of a span of years: a chapter holds its first year and not its last', () => {

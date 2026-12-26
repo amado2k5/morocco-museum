@@ -1,11 +1,12 @@
 // The honorifics that the builder adds (site/lib/honorific.ts): the sign after the first mention of the Prophet
 // Muhammad on a page, the formula after the first mention of each Companion, and nothing anywhere else.
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { FORMULA, SIGN, honNames, honorify, newHonState } from '../site/lib/honorific.ts';
+import { FORMULA, SIGN, SIGN_WORDS, honNames, honorify, newHonState } from '../site/lib/honorific.ts';
 import { Notes, plain, prose } from '../site/lib/prose.ts';
+import { ROOT } from '../tools/check/lib.ts';
 
 const names = honNames({
   companions: [
@@ -18,6 +19,19 @@ const names = honNames({
   prophets: ['Joseph', 'Yusuf', 'Moses', 'Daniel'],
 }, [['/person/amr-ibn-al-as/', 'person/amr-ibn-al-as'], ['/person/salim-the-freedman/', 'person/salim']]);
 const run = (html: string, state = newHonState()) => honorify(html, state, names);
+
+test('the sign has a name that a screen reader can say, and looks as it did', () => {
+  // The visible text of the element is the one sign, and nothing else.
+  assert.equal(SIGN.replace(/<[^>]*>/g, ''), '\uFDFA&lrm;');
+  assert.match(SIGN, /^<bdi class="hon" lang="ar" role="img" aria-label="[^"]+">\uFDFA<\/bdi>&lrm;$/);
+  // The name is the spelling of the sign in the Unicode Standard: four Arabic words, computed and not typed.
+  assert.equal(SIGN_WORDS, '\uFDFA'.normalize('NFKD'));
+  assert.equal(SIGN_WORDS.split(' ').length, 4);
+  assert.match(SIGN_WORDS, /^[\u0621-\u064a ]+$/);
+  assert.ok(SIGN.includes(`aria-label="${SIGN_WORDS}"`));
+  // The file of the builder still holds no typed Arabic word: the words come from the sign.
+  assert.doesNotMatch(readFileSync(join(ROOT, 'site', 'lib', 'honorific.ts'), 'utf8'), /[\u0600-\u06ff]/);
+});
 
 test('the Prophet takes the sign once on a page, at the first mention', () => {
   const state = newHonState();
