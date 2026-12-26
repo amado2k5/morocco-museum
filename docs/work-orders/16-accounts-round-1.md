@@ -119,9 +119,9 @@ The rules 1 to 13 bind the orders 17, 18 and 19 too.
     differ", names both, and the pull request lists it for the founder. The first case is Idris I
     (`person/idris-ibn-abdallah`): islam.museum's record says that he died in Meknes. Read the chronicles on it.
 12. **A floor that cannot be reached.** The check `coverage` holds the floors below. A text whose pages in the library do not carry
-    its floor is merged short, with a row in `schema/gaps.json` (`_phase-a-builds-3.md`, row 10; OPEN-4, point 16-1): the id of the text, the floor, what it
-    has (written by the tool), one sentence of reason, and at least three entries of sources and words that were searched. A true
-    short text is right. No sentence is written to reach a number.
+    its floor is merged short, with a row in `schema/gaps.json` (`_phase-a-builds-3.md`, row 10; OPEN-4, point 16-1): the id
+    of the text, the floor, what it has (written by the tool), one sentence of reason, and at least three entries of sources and
+    words that were searched. A true short text is right. No sentence is written to reach a number.
 13. **Care.** An account that tells of killing, a siege with famine, slavery, torture, forced conversion, an epidemic or an
     earthquake with its dead carries the line `care:` with its kinds (`violence`, `slavery`, `famine`, `epidemic`, `earthquake`). It
     names the dead as people, gives no detail of a body, and puts the words of the doer into quotation marks (frame 4).
@@ -161,8 +161,8 @@ The rules of this order alone:
     a protectorate was. The years of lead, the Rif of 1958 and the leaving of the Jews are matters of the register: rule 10.
 21. **A ruler whose record is a copy from islam.museum** gets an account of this museum like the others. It stands on the page in the
     place of the copied text; the record and its credit stay as they are (OPEN-4, point 16-4).
-22. **Jewish and Amazigh history, and the history of enslaved people, stand in every chapter** where the packet has pages on them, and not
-    only on pages of their own. The packet of each chapter has one point for each strand of `frames.md`, section 4, or says
+22. **Jewish and Amazigh history, and the history of enslaved people, stand in every chapter** where the packet has pages on them,
+    and not only on pages of their own. The packet of each chapter has one point for each strand of `frames.md`, section 4, or says
     "nothing found", with the words that were searched.
 
 ## 6. Steps
@@ -203,8 +203,8 @@ the same command as the tool:
 
 ## 7. Checks
 
-- `cites`, `voice`, `care`, `perspectives`, `territory`, `safety`, `ledes`, `scripts`, `links`, `lives`, `honorifics`, `quran`, `values`;
-  `coverage`, `floor` and `claims` when they exist.
+- `cites`, `voice`, `care`, `perspectives`, `territory`, `safety`, `ledes`, `links`, `lives`, `honorifics`, `quran`, `values`;
+  `coverage`, `floor`, `claims` and `scripts` when they exist.
 - No new test: this order changes no code. A fault of a tool is a line in `QUESTIONS.md`.
 - Numbers to reach: 21 chapters (18 while rule 15 holds), 14 lands, 8 doors, every state and dynasty, every ruler of importance 1 and 2; 0
   markers that are not verified; each text at its floor or with its row of rule 12.

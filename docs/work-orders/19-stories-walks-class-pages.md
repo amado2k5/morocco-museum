@@ -164,8 +164,8 @@ the same command as the tool:
 
 ## 7. Checks
 
-- `cites`, `voice`, `care`, `perspectives`, `media-review`, `media`, `safety`, `links`, `ledes`, `scripts`, `quran`, `honorifics`;
-  `coverage` and `claims` when they exist; `tests/story.test.ts`.
+- `cites`, `voice`, `care`, `perspectives`, `media-review`, `media`, `safety`, `links`, `ledes`, `quran`, `honorifics`;
+  `coverage`, `claims` and `scripts` when they exist; `tests/story.test.ts`.
 - No new test: this order changes no code.
 - Numbers to reach: 20 stories and 1 long view on the launch check; 0 markers of a story that stand in no account; 0 parts without a
   picture or a map; an introduction for each page of rule 16; 0 digits typed for a count of the museum.
