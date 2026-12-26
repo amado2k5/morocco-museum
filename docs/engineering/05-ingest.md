@@ -237,8 +237,11 @@ calls some conquests "Battle of …"; the label stays that of the source.
   declarations are on the drive and not on the documents shelf of this branch. When `spanish_city` in `schema/frames.json` has its three
   sources, the next run sets the flag (`spanish_places`).
 - *Care.* An earthquake with dead in the source (P1120), a famine, an epidemic and a massacre have the notice by their kind.
-- *Names from islam.museum.* A party or a place that the copy does not name has the name of its record there, with that source. 22 events
-  still count parties with no name, 85 in all, 57 of them in the two sieges of Ceuta of 1419. A row in `words` names a party everywhere.
+- *Names from islam.museum.* A party or a place that the copy does not name has the name of its record there, with that source. 20 events
+  still count parties with no name. A row in `words` names a party everywhere.
+- *A person is no party.* A human among the participants (P31) is a tie to the record of the person, where the museum has one, and stands
+  nowhere else. Where the list holds people, a participant of no known type is not called a party: 57 in the two sieges of Ceuta of 1419.
+  Two battles of Bou Hmara (El Aioun Sidi Mellouk, El Heberja) name the other side alone until he has a record.
 - *The hard block reaches further than words.* `wikidata-compact.ts` writes `$MUSEUM_WORK/wd/blocked.json`: the entities that the block drops,
   and those that a statement ties to one of them (member, allegiance, branch, party, employer, founder, leader) or whose words in another
   language match. `leave_out` in `record-fixes.json` adds the ids of a reader. No record, list or row names them. A new copy is needed once.

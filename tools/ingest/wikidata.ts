@@ -33,7 +33,7 @@ import { fixesFile, type PartyOfRow } from './lib/fixes.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
 import { listedMonuments, type ListedMonument } from './lib/listed-monuments.ts';
-import { allOrNone, careOfEvent, datesOfEvent, elsewhere, inherited, insideWhole } from './lib/event-rules.ts';
+import { allOrNone, careOfEvent, datesOfEvent, elsewhere, inherited, insideWhole, partiesAmong, type Sort } from './lib/event-rules.ts';
 import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
 import { typesFile } from './lib/leftout.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
@@ -144,11 +144,15 @@ const above = new Map<string, string[]>();
 for (const e of wdEntities()) { const up = ids(e, 'P279'); if (up.length) above.set(e.q, up); }
 /** The states of today in which a thing lies (P17 with no last date): the text of a place that has no record. */
 const stateToday = new Map<string, string[]>();
+/** The entities of the stored copy, and the humans among them (P31 is Q5): a person is no party of a battle. */
+const stored = new Set<string>(), humans = new Set<string>();
 for (const e of wdEntities()) {
   // The hard block reaches a person who is tied to a listed organisation (lib/blocked-ties.ts).
   if (BLOCKED_IDS.has(e.q)) { bump('left out: the hard block (tied to a listed organisation, or left out by a reader)'); continue; }
   const now = best(e, 'P17').filter((x) => !quals(x).P582).map((x) => val<unknown>(x)).filter((x): x is string => typeof x === 'string');
   if (now.length) stateToday.set(e.q, now);
+  stored.add(e.q);
+  if (ids(e, 'P31').includes('Q5')) humans.add(e.q);
   if (e.en) labelOf.set(e.q, e.en);
   const up = parentsOfToday(e);
   if (up.length) parents.set(e.q, up);
@@ -711,8 +715,15 @@ for (const v of events) {
   const fromIm = (q: string): { label: string; s: number } | undefined => { const r = imName.get(q); return r && { label: r.label, s: cite({ id: IM_SOURCE, loc: r.id, ...(r.listed ? { url: imAddress(r.id) } : {}), at: HARVESTED }) }; };
   const matter = TERRITORY.has(e.q);
   const tied: PartyOfRow[] = [];
-  let parties: (Party | undefined)[] = [...new Set(ids(e, 'P710'))].map((q) => {
-    const target = recordOf(q, 'state', 'person', 'group');
+  const sortOf = (q: string): Sort => (humans.has(q) || recordOf(q, 'person') || imName.get(q)?.id.startsWith('person/') ? 'person' : stored.has(q) || nameOf(q) || imName.has(q) ? 'party' : 'unknown');
+  const told = partiesAmong([...new Set(ids(e, 'P710'))], sortOf);
+  for (const q of told.people) {
+    const who = recordOf(q, 'person');
+    if (who) add('had_participant', who); else bump('person who took part in an event, with no record: not on the page');
+  }
+  if (told.untold.length) { bump('participant of no known type in a list that holds people: not called a party', told.untold.length); console.log(`  a list of people: ${e.q} "${e.en}", ${told.untold.length} with no type`); }
+  let parties: (Party | undefined)[] = told.parties.map((q) => {
+    const target = recordOf(q, 'state', 'group');
     if (target) { add('had_participant', target); return { id: target, label: labelAt.get(target)! }; }
     const row = PARTY_OF.find((r) => r.wikidata === q && (!r.in || partOf.get(e.q)!.includes(r.in)));
     if (row) tied.push(row);
@@ -752,6 +763,8 @@ for (const v of events) {
   }
   for (const q of partOf.get(e.q)!) add('part_of', recordOf(q, 'event'));
   for (const q of ids(e, 'P155')) add('follows', recordOf(q, 'event'));
+  // With a person among those who took part, "between A and B" could leave out a side that the person led.
+  if (told.people.length) parties = [...parties, undefined];
   const chapter = start ? chapterForDate(start, yearFor(start), end)?.id : undefined;
   if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]); else bump('event with no date: no chapter');
   // An event with no place of the museum says where it took place. A war is told by its sides, and not by one place.

@@ -84,6 +84,18 @@ export function careOfEvent(e: WdEntity, kind: string, row?: string[]): string[]
   ])];
 }
 
+/** What a participant of the source is: a person, a party (a state, a house, a movement, an army), or unknown, because the copy has no type of it. */
+export type Sort = 'person' | 'party' | 'unknown';
+/**
+ * The parties among the participants of an event. A person is no party. Where the list holds a person, the source lists
+ * the people who took part, and a participant of no known type is not called a party and not counted as one.
+ */
+export function partiesAmong(list: string[], sortOf: (q: string) => Sort): { people: string[]; parties: string[]; untold: string[] } {
+  const by = (s: Sort) => list.filter((q) => sortOf(q) === s);
+  const people = by('person'), unknown = by('unknown');
+  return { people, parties: list.filter((q) => sortOf(q) === 'party' || (!people.length && sortOf(q) === 'unknown')), untold: people.length ? unknown : [] };
+}
+
 /** The parties of an event on contested ground: all of them, or none. One side named and the other not named takes a side. */
 export const allOrNone = <T>(matter: boolean, named: T[], unnamed: number): T[] => (matter && unnamed ? [] : named);
 
