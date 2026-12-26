@@ -7,6 +7,8 @@ import { join } from 'node:path';
 import { SENTENCE } from '../../check/ledes.ts';
 import { chapterForDate, COARSE, shortDate } from './chronology.ts';
 import { linkWords } from './house-style.ts';
+import { outsideLife } from './odd-facts.ts';
+import { chapterInOffice, type OfficeDates } from './rule.ts';
 import { related } from './names-guard.ts';
 import { firstSentence } from './sentence.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './types.ts';
@@ -329,14 +331,22 @@ export class Joiner {
     this.said.push(`rel: in_period ${id}`);
   }
 
-  /** The chapter of the dates, where no other record gives one. The cut into chapters is this museum's own. */
-  chapterOfDates(): void {
+  /**
+   * The chapter, where no other record gives one. The cut into chapters is this museum's own. A person who held an
+   * office with years belongs to the time of the office: "ten years before the death" put the first Idrisid in the
+   * chapter before the Idrisids. `offices` are the statements of the stored Wikidata, and `from` is their source. The
+   * rule of ten years stands for a person without an office.
+   */
+  chapterOfDates(offices: OfficeDates[] = [], from?: Src): void {
     const { rec } = this;
+    if (rec.rel?.some((x) => x[0] === 'in_period')) return;
     const person = rec.id.startsWith('person/');
+    const inOffice = person && from ? chapterInOffice(offices.filter((o) => !outsideLife(['held_office', '', { from: o.from, to: o.to }], rec.start, rec.end))) : undefined;
+    if (inOffice) { this.chapter(inOffice, { s: this.from(from!), by: 'office' }); return; }
     const { start, end } = rec;
     const c = person ? (end ? chapterForDate(end, end.y - 10) : start ? chapterForDate(start, start.y + 30) : undefined)
       : start ? chapterForDate(start, start.y, end) : end ? chapterForDate(end, end.y - 1 || -1) : undefined;
-    if (c && !rec.rel?.some((x) => x[0] === 'in_period')) this.chapter(c.id, { s: this.from({ id: OWN_SOURCE, note: 'The cut of the story into chapters is the museum\'s own.' }), by: 'date' });
+    if (c) this.chapter(c.id, { s: this.from({ id: OWN_SOURCE, note: 'The cut of the story into chapters is the museum\'s own.' }), by: 'date' });
   }
 
   tie(text: string): void { if (!this.rec.tie) { this.rec.tie = text; this.said.push('tie'); } }

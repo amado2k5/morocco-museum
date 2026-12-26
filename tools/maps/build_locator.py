@@ -199,7 +199,7 @@ def main() -> None:
     wadi = "".join(ring_path(list(line.coords), False) for line in dry)
 
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">
-<!-- The locator map of morocco.islam.museum, made by tools/maps/build_locator.py. Land and rivers: Natural Earth 1:10m, public domain. Heights: Copernicus DEM GLO-30 (see /about/licences/). The land is one shape: the drawing holds no boundary line. -->
+<!-- The locator map of morocco.islam.museum, made by tools/maps/build_locator.py. Land and rivers: Natural Earth 1:10m, public domain. Heights: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved (see /about/licences/). The land is one shape: the drawing holds no boundary line. -->
 <g id="land" stroke-linejoin="round" stroke-linecap="round">
 <path fill="var(--pm-land,#e9dfc8)" d="{polygon_path(shapes)}"/>
 <path fill="var(--pm-h1,#e2d5b6)" d="{polygon_path(bands[0], 12)}"/>

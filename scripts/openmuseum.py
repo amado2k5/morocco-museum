@@ -101,9 +101,8 @@ def morocco_terms(*texts):
 
 
 # --- content screens --------------------------------------------------------------------------------------------
-BLOCKED = re.compile(r"\b(?:ISIS|ISIL|Daesh|Da'esh|Al[- ]Qa[e']?ida|Al[- ]Qaeda|AQIM|Hamas|Hezbollah|Hizbollah|Hizbullah|Taliban|Boko Haram|"
-                     r"Lashkar|Jaish[- ]e|Al[- ]Shabaab|Jemaah Islamiyah|Ansar al[- ]Sharia|Ansar Dine|Hizb ut[- ]Tahrir|JNIM|MUJAO|"
-                     r"Al[- ]Murabitoun|Houthi\w*|Ansarallah|IRGC|Dabiq|Rumiyah|Amaq|As[- ]Sahab|Inspire magazine)\b")
+from hard_block_lists import screen as hard_block_list   # the names are not in this public file
+BLOCKED = re.compile(hard_block_list("openmuseum:BLOCKED-3"))
 NOT_BLOCKED = re.compile(r"Marj Dabiq|Ibn Hamas|Tafsir al-Manar", re.I)
 PROPHET = re.compile(r"\b(?:prophet|profeet|profet|propheten|prophète|profeta|mahomet|mahoma|mohammed the prophet)\b", re.I)
 FIGURATIVE = re.compile(r"paint|print|drawing|photo|engrav|etching|lithograph|woodcut|miniature|illustrat|portrait|schilder|prent|tekening|maleri|tegning|grafik|kobberstik|gravure|dessin|peinture|estampe", re.I)

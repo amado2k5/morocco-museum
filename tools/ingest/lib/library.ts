@@ -333,7 +333,7 @@ export function langCodes(raw: string | undefined): string[] {
 // then with credit, then with credit and the same licence. Then the classes that allow no copy: a holder's own
 // statement, read and cite, link only, nothing known, and material that its provider took back. A class without
 // a place here would count as the strictest of all, so a test holds this list against the schema.
-export const RANK = ['pd', 'cc0', 'us-gov', 'official', 'cc-by', 'ogl', 'open-attribution', 'cc-by-sa', 'odbl',
+export const RANK = ['pd', 'cc0', 'us-gov', 'official', 'cc-by', 'ogl', 'open-attribution', 'copernicus-dem', 'cc-by-sa', 'odbl',
   'no-known-restrictions', 'stated-pd', 'morocco-pd', 'official-cite', 'read-only', 'nc', 'link-only', 'unknown', 'withdrawn'];
 const rank = (cls: string): number => { const i = RANK.indexOf(cls); return i === -1 ? RANK.length : i; };
 

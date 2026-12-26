@@ -5,7 +5,7 @@ import { date as dateInWords, year as yearInWords } from '../../../site/lib/date
 import { isExactDate, lifeCannotBe, yearsOfDate } from './chronology.ts';
 import { framed, TERRITORY_NORTH } from './frame.ts';
 import { outsideLife } from './odd-facts.ts';
-import { officeStatements, type OfficeDates, type OfficeStatement, type RuleFile } from './rule.ts';
+import { officeStatements, otherYears, type OfficeDates, type OfficeStatement, type RuleFile } from './rule.ts';
 import { slugify } from './slug.ts';
 import { isIrcam } from './tifinagh.ts';
 import type { DateV, Name, Rec, Rel } from './types.ts';
@@ -449,4 +449,153 @@ export function lineOfState(kindWord: string, start: DateV | undefined, end: Dat
   const years = exact ? `, ${yearInWords(start.y)} to ${yearInWords(end.y)}` : '';
   const seat = seats.length > 1 ? `; seats of the state were ${listed(seats)}` : seats.length ? `; a seat of the state was ${seats[0]}` : '';
   return `${capital(kindWord)}${years}${seat}.`;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Rule set 2: events, groups and works. What brings a record in, its line and its tie (decision D72).
+
+/** An office whose own name names the state ("President of the Republic of the Rif"): schema/rulers.json, `state_offices`. */
+export type StateOffice = { wikidata: string; label: string; word: string; over: string };
+/** The statements of such an office, as statements of rule over its state. */
+export function stateRulesOf(e: WdEntity, offices: StateOffice[], about: Set<string>): Rule[] {
+  return officeStatements(e, about).flatMap((st) => {
+    const o = offices.find((x) => x.wikidata === st.office);
+    return o ? [{ ...st, over: o.over }] : [];
+  });
+}
+
+/** The kinds of event that have a record. Every other kind is counted and left out. */
+export const EVENT_KINDS = new Set(['battle', 'siege', 'war', 'treaty', 'revolt', 'congress', 'earthquake', 'epidemic', 'famine', 'law']);
+/** The kinds of group that have a record. A club, a ministry, a party or a university is a group of the present. */
+export const GROUP_KINDS = new Set(['tribe', 'confederation', 'people', 'order', 'brotherhood', 'religious-community', 'community', 'family']);
+
+/**
+ * The class and kind that a type gives through the types above it ("subclass of", P279), as far as the stored copy
+ * holds them. `known` is the table of the types. At most four steps up, the nearest first.
+ */
+export function kindAbove(types: string[], above: (q: string) => string[], known: (q: string) => { cls: string; kind: string } | undefined): { cls: string; kind: string } | undefined {
+  const seen = new Set<string>();
+  let level = types;
+  for (let i = 0; i < 5 && level.length; i++) {
+    for (const q of level) { const hit = known(q); if (hit) return hit; }
+    const next: string[] = [];
+    for (const q of level) if (!seen.has(q)) { seen.add(q); next.push(...above(q)); }
+    level = next;
+  }
+  return undefined;
+}
+
+export type Verdict = { keep: true } | { keep: false; why: string };
+/**
+ * Whether an event has a record. The statements must tie it: a place of the museum where it took place, a state of
+ * the museum that took part, or a row of schema/ties.json. "Country: Morocco" is no tie: a thousand things that
+ * have it are no event of the history of the country.
+ */
+export function keepEvent(kind: string, ties: { places: number; states: number; row: boolean }): Verdict {
+  if (!EVENT_KINDS.has(kind)) return { keep: false, why: `event of the kind ${kind}: no record in this rule set` };
+  if (ties.places || ties.states || ties.row) return { keep: true };
+  return { keep: false, why: 'event with no place and no state of the museum: no tie' };
+}
+/** Whether a group has a record: a people of history with a seat, an origin or a home in a place of the museum. */
+export function keepGroup(kind: string, places: number): Verdict {
+  if (!GROUP_KINDS.has(kind)) return { keep: false, why: `group of the kind ${kind}: a group of the present, no record` };
+  return places ? { keep: true } : { keep: false, why: 'group with no seat, origin or home in a place of the museum: no tie' };
+}
+/** Whether a written work has a record: its author is a person of the museum, or its subject is a record. */
+export function keepWork(authors: number, subjects: number): Verdict {
+  return authors || subjects ? { keep: true } : { keep: false, why: 'work whose author and subject are no records: no tie' };
+}
+
+/** A place in a line: a town is a point ("at Annual"), and a province or a region is a land ("in Midelt Province"). */
+export type LinePlace = { label: string; wide?: boolean; near?: boolean };
+const LAID = new Set(['earthquake', 'epidemic', 'famine', 'revolt', 'congress', 'law']);
+const whereOf = (kind: string, places: LinePlace[]): string => {
+  if (!places.length) return '';
+  return `${places.some((p) => p.near) ? 'at or near' : LAID.has(kind) || places.some((p) => p.wide) ? 'in' : 'at'} ${listed(places.map((p) => p.label))}`;
+};
+/** A date whose note names another year is not put in a line: the page prints it with the note. Another month of the same year is no doubt about the year. */
+const doubtful = (d: DateV): boolean => d.note !== undefined && (!otherYears(d.note).length || otherYears(d.note).some((y) => y !== Math.abs(d.y)));
+const span = (start: DateV | undefined, end: DateV | undefined): string => {
+  if (!start || doubtful(start)) return '';
+  const y = (d: DateV) => (d.p === 'circa' || d.p === 'decade' || d.p === 'century' ? dateInWords(d) : yearInWords(d.y));
+  if (end && !doubtful(end) && end.y !== start.y && isExactDate(start) && isExactDate(end)) return `${y(start)} to ${y(end)}`;
+  return `${start.p === 'decade' || start.p === 'century' ? 'the ' : ''}${y(start).replace(/^the /, '')}`;
+};
+/** A name inside a sentence: a state takes the article, by its record or by the word that its name has. */
+export type Party = { id?: string; label: string };
+const STATE_WORD = /\b(?:caliphate|sultanate|empire|kingdom|republic|dynasty|emirate|imamate|monarchy|protectorate|zawiya|crown|front|army)\b/i;
+const inSentence = (p: Party): string => (p.id?.startsWith('state/') || (!/^(?:person|event)\//.test(p.id ?? '') && STATE_WORD.test(p.label) && !/^the /i.test(p.label)) ? `the ${p.label}` : p.label.replace(/^The (?=\p{Lu})/u, 'the '));
+
+/**
+ * The line under the name of an event, from its statements: "Battle of 1437 at Tangier.", "Battle of 1921 at X,
+ * between A and B." The word "between" needs two sides (`sides`); a list of two participants says that both took part. Two are named only when the source names two and both have a name: with one of
+ * three missing, "between" would be wrong. `parties` are all that the source names. `sides` are the two sides of a war, from a page
+ * that was read (schema/record-fixes.json, `parties`).
+ */
+export function lineOfEvent(kind: string, kindWord: string, start: DateV | undefined, end: DateV | undefined, places: LinePlace[], parties: (Party | undefined)[], sides?: Party[][] | 'opposed' | 'allied'): string {
+  // A law is known by its day.
+  const when = kind === 'law' && start && !doubtful(start) ? dateInWords(start) : span(start, end), where = whereOf(kind, places);
+  const known = parties.filter((p): p is Party => p !== undefined);
+  const both = parties.length === 2 && known.length === 2;
+  const between = Array.isArray(sides) && sides.length === 2 ? `, between ${listed(sides[0]!.map(inSentence))} on one side and ${listed(sides[1]!.map(inSentence))} on the other`
+    : both && sides === 'opposed' ? `, between ${inSentence(known[0]!)} and ${inSentence(known[1]!)}`
+      : both ? `; ${inSentence(known[0]!)} and ${inSentence(known[1]!)} took part${sides === 'allied' ? '; the source names no other party' : ''}` : '';
+  const states = known.filter((p) => p.id?.startsWith('state/'));
+  const told = !between && !where && states.length ? `; ${listed(states.map(inSentence))} took part` : '';
+  const signed = kind === 'treaty' && where ? `, signed ${where.replace(/^in /, 'in ')}` : where ? ` ${where}` : '';
+  return `${capital(kindWord)}${when ? ` of ${when}` : ''}${signed}${between}${told}.`;
+}
+
+/** The clause that ties an event outside the places of the museum: the states of the museum that took part. */
+export function tieOfEvent(parties: (Party | undefined)[]): string | undefined {
+  const states = parties.filter((p): p is Party => p?.id?.startsWith('state/') === true);
+  return states.length ? `${capital(listed(states.map(inSentence)))} took part.` : undefined;
+}
+
+/** The places of a line without those that hold another one of them: "in Al Haouz Province", and not also in its region. */
+export function innermost<T extends { id: string }>(places: T[], heldBy: (id: string) => string[]): T[] {
+  const above = new Set<string>();
+  const climb = (id: string, depth: number) => { if (depth < 8) for (const up of heldBy(id)) if (!above.has(up)) { above.add(up); climb(up, depth + 1); } };
+  for (const p of places) climb(p.id, 0);
+  return places.filter((p) => !above.has(p.id));
+}
+
+/** The parties that the source names by a number only, because the stored copy has no name of them. */
+export const unnamedParties = (n: number): string => `${n === 1 ? 'one more party' : `${n} more parties`}, for which the museum's copy of the source has no name`;
+
+/** The title that a work gives itself (P1476), where it says more than the label. Only a title in Latin letters: the Arabic one stands with the names. */
+export function titlesOf(e: Pick<WdEntity, 'en' | 'c'>): string[] {
+  const list = ((e.c as Record<string, unknown[]>).P1476 ?? []) as { mt?: string; l?: string }[];
+  return [...new Set(list.flatMap((x) => (x.l === 'en' && x.mt && x.mt !== e.en ? [x.mt] : [])))];
+}
+
+/** What a statement says of the place of a group, in the order in which the line prefers it. */
+export const GROUP_PLACES: [property: string, words: string][] = [['P740', 'founded in'], ['P159', 'seated in'], ['P276', 'in'], ['P131', 'in']];
+/** "Order, founded in Tamegroute." or "Tribe in Safi." */
+export function lineOfGroup(kindWord: string, words: string, places: string[]): string {
+  return `${capital(kindWord)}${words === 'in' ? ' ' : ', '}${words} ${listed(places)}.`;
+}
+/** The line and the tie of the house of a state: "Ruling house of the Marinid Sultanate, 1215 to 1465." */
+export function lineOfHouse(state: string, years: Years | undefined): string {
+  return `Ruling house of the ${state}${years ? `, ${yearInWords(years[0])} to ${yearInWords(years[1])}` : ''}.`;
+}
+
+/** "Written work of 1326, by Ibn Abi Zar." */
+export function lineOfWork(kindWord: string, start: DateV | undefined, authors: string[], subjects: string[]): string {
+  const when = span(start, undefined);
+  return `${capital(kindWord)}${when ? ` of ${when}` : ''}${authors.length ? `, by ${listed(authors)}` : subjects.length ? `, about ${listed(subjects)}` : ''}.`;
+}
+
+const TITLE_NOISE = new Set(['the', 'of', 'and', 'al', 'el', 'bi', 'fi', 'ibn', 'abi', 'wa']);
+const titleWords = (s: string): string[] => slugify(s).split('-').filter((w) => w.length > 2 && !TITLE_NOISE.has(w));
+/**
+ * Whether a book of the library is an edition of a work: its title names the work by a word group that the work bears,
+ * and it names the author. A title that is spelled in the way of its own century counts through the other names of the
+ * work and through `spellings`, the forms that a person has read in the catalogue ("Kartas").
+ */
+export function isEdition(title: string, names: string[], authors: string[], spellings: string[] = []): boolean {
+  const have = new Set(slugify(title, 1000).split('-'));
+  const byAuthor = authors.some((a) => { const w = titleWords(a); return w.length > 0 && w.every((x) => have.has(x)); });
+  const byName = names.some((n) => { const w = titleWords(n); return w.length > 0 && w.length <= 4 && w.every((x) => have.has(x)); });
+  return byAuthor && (byName || spellings.some((s) => have.has(slugify(s))));
 }

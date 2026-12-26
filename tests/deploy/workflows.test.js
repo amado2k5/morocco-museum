@@ -10,7 +10,7 @@ import { ENVIRONMENTS } from '../../tools/deploy/lib/environments.mjs';
 import { PARTS } from '../../tools/deploy/smoke-parts.mjs';
 
 const read = (name) => readFileSync(new URL(`../../.github/workflows/${name}`, import.meta.url), 'utf8');
-const WORKFLOWS = { 'deploy.yml': read('deploy.yml'), 'deploy-uat.yml': read('deploy-uat.yml'), 'media.yml': read('media.yml') };
+const WORKFLOWS = { 'deploy.yml': read('deploy.yml'), 'deploy-preview.yml': read('deploy-preview.yml'), 'deploy-uat.yml': read('deploy-uat.yml'), 'media.yml': read('media.yml') };
 /** The workflows that hold a secret. A test below fails when a workflow with a secret is not in this list. */
 const BY_HAND = {
   ...WORKFLOWS,
@@ -22,6 +22,8 @@ const NEO4J = ['NEO4J_DATABASE', 'NEO4J_PASSWORD', 'NEO4J_URI', 'NEO4J_USERNAME'
 /** The secrets that each workflow may name, and must name: no more and no fewer. */
 const SECRETS = {
   'deploy.yml': [...R2, 'CLOUDFLARE_API_TOKEN', 'MOROCCO_INDEXNOW_KEY', ...NEO4J],
+  // The preview announces nothing, so it never holds the IndexNow key.
+  'deploy-preview.yml': [...R2, 'CLOUDFLARE_API_TOKEN', ...NEO4J],
   'deploy-uat.yml': [...R2, 'CLOUDFLARE_API_TOKEN', ...NEO4J],
   'media.yml': R2,
 };
@@ -201,7 +203,7 @@ test('deploy.yml: the steps come in the order of a deploy', () => {
 });
 
 test('a deploy stops before it publishes when the commit lacks a file that the smoke test reads', () => {
-  for (const file of ['deploy.yml', 'deploy-uat.yml']) {
+  for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
     const steps = stepsOf(WORKFLOWS[file]);
     const at = (name) => steps.findIndex((s) => s.name === name);
     const early = steps[at('Check that the commit holds the files that the smoke test reads')];
@@ -242,7 +244,7 @@ test('a deploy stops before it publishes when the commit lacks a file that the s
 });
 
 test('a plan-only run stops after the plan: nothing after the publisher runs', () => {
-  for (const file of ['deploy.yml', 'deploy-uat.yml']) {
+  for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
     const steps = stepsOf(WORKFLOWS[file]);
     const publish = steps.findIndex((s) => s.name.startsWith('Publish the changed files'));
     assert.ok(publish > 0);
@@ -253,7 +255,7 @@ test('a plan-only run stops after the plan: nothing after the publisher runs', (
 });
 
 test('the inputs of the deploy workflows', () => {
-  for (const file of ['deploy.yml', 'deploy-uat.yml']) {
+  for (const file of ['deploy.yml', 'deploy-preview.yml', 'deploy-uat.yml']) {
     const head = headOf(WORKFLOWS[file]);
     assert.match(head, /      plan_only:\n        description: .*\n        type: boolean\n        default: false/);
     assert.match(head, /      max_writes:\n        description: .*\n        type: string\n        default: "20000"/);
@@ -339,12 +341,126 @@ test('media.yml: the inputs, the guard for production, and the two tools', () =>
 });
 
 // ---------------------------------------------------------------------------------------------------------------
+// The production preview (decision D78): the founder's way to see the museum on its own host while it is being built.
+// It must never open the museum to search engines, and it must stay the production deploy in everything else, so
+// the test holds the whole difference between the two files, line by line. A new line in either file that the other
+// lacks makes this test fail until it is written down here with its reason.
+
+/** The lines of a workflow that are not comments and not empty, without the indent. */
+const linesOf = (text) => text.split('\n').map((line) => line.trim()).filter((line) => line && !line.startsWith('#'));
+/** The lines of `a` that `b` lacks, each as often as it is missing. The caller sorts: the order says nothing. */
+function missing(a, b) {
+  const left = new Map();
+  for (const line of b) left.set(line, (left.get(line) ?? 0) + 1);
+  const out = [];
+  for (const line of a) {
+    if (left.get(line)) left.set(line, left.get(line) - 1);
+    else out.push(line);
+  }
+  return out;
+}
+
+test('deploy-preview.yml is deploy.yml with three differences, and no fourth', () => {
+  const production = linesOf(WORKFLOWS['deploy.yml']);
+  const preview = linesOf(WORKFLOWS['deploy-preview.yml']);
+  assert.deepEqual(missing(production, preview).sort(), [
+    'name: Deploy production',
+    // A closed museum announces nothing.
+    'announce_all:',
+    'description: "Tell IndexNow of every page. For the deploy after one whose smoke test failed"',
+    'type: boolean',
+    'default: false',
+    'name: Build, publish and deploy production',
+    // 1. The launch check does not stop a preview.
+    '- name: Run the launch check',
+    'continue-on-error: ${{ inputs.plan_only }}',
+    'run: npm run check:launch',
+    'ANNOUNCE_ALL: ${{ inputs.announce_all }}',
+    'if [ "$ANNOUNCE_ALL" = "true" ]; then args+=(--announce-all); fi',
+    // 3. No IndexNow key is set.
+    "- name: Set the site Worker's secret (the IndexNow key)",
+    'if: ${{ !inputs.plan_only }}',
+    'env:',
+    'CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}',
+    'CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}',
+    'INDEXNOW_KEY: ${{ secrets.MOROCCO_INDEXNOW_KEY }}',
+    'set -euo pipefail',
+    'if [ -z "$INDEXNOW_KEY" ]; then',
+    'echo "::warning::The secret MOROCCO_INDEXNOW_KEY is not set. The Worker gets no IndexNow key, and search engines are not told of changes."',
+    'exit 0',
+    'fi',
+    "node -e 'process.stdout.write(JSON.stringify({ INDEXNOW_KEY: process.env.INDEXNOW_KEY }))' \\",
+    '| npx wrangler secret bulk --config workers/site/wrangler.production.toml',
+    // 2. The Worker that is deployed is closed, and the smoke test expects it closed.
+    'run: npx wrangler deploy --config workers/site/wrangler.production.toml',
+    'env:',
+    'INDEXNOW_KEY: ${{ secrets.MOROCCO_INDEXNOW_KEY }}',
+    'args=(--origin https://morocco.islam.museum --robots allow --dist dist --wait-seconds 600)',
+    'echo "- Environment: production (https://morocco.islam.museum)"',
+    // 3. No page is announced.
+    '- name: Tell IndexNow which pages changed',
+    'if: ${{ !inputs.plan_only }}',
+    'env:',
+    'INDEXNOW_KEY: ${{ secrets.MOROCCO_INDEXNOW_KEY }}',
+    'run: node tools/deploy/indexnow.mjs --paths "$RUNNER_TEMP/changed-pages.txt"',
+  ].sort());
+  // The steps of the preview stand in the order of the production deploy: the list above ignores order, this does not.
+  const names = (file) => stepsOf(WORKFLOWS[file]).map((s) => s.name);
+  assert.deepEqual(names('deploy-preview.yml'), names('deploy.yml')
+    .filter((name) => !["Set the site Worker's secret (the IndexNow key)", 'Tell IndexNow which pages changed'].includes(name))
+    .map((name) => (name === 'Run the launch check' ? 'List what stands between the museum and its launch' : name)));
+  // And each step that both have is the same text, but for the three lines that differ by design.
+  const same = (text) => text.replace('wrangler.preview.toml', 'wrangler.production.toml').replace('--robots noindex', '--robots allow')
+    .replace('production preview (https://morocco.islam.museum, closed to search engines)', 'production (https://morocco.islam.museum)');
+  const strip = (text) => text.split('\n').filter((line) => !line.trim().startsWith('#') && !/INDEXNOW_KEY|ANNOUNCE_ALL|^\s*env:\s*$/.test(line)).join('\n').trim();
+  for (const step of stepsOf(WORKFLOWS['deploy-preview.yml'])) {
+    const twin = stepsOf(WORKFLOWS['deploy.yml']).find((s) => s.name === step.name);
+    if (twin) assert.equal(strip(same(step.text)), strip(twin.text), step.name);
+  }
+  assert.deepEqual(missing(preview, production).sort(), [
+    'name: Deploy production preview',
+    'name: Build, publish and deploy the production preview',
+    // (Its "run: |" takes the place of the one of the IndexNow step, so that line is in neither list.)
+    '- name: List what stands between the museum and its launch',
+    '{',
+    "echo '### Open points before the launch'",
+    'echo',
+    'node tools/check/launch.ts --list',
+    '} >> "$GITHUB_STEP_SUMMARY"',
+    `run: npx wrangler deploy --config ${ENVIRONMENTS.production.previewConfig}`,
+    'args=(--origin https://morocco.islam.museum --robots noindex --dist dist --wait-seconds 600)',
+    'echo "- Environment: production preview (https://morocco.islam.museum, closed to search engines)"',
+  ].sort());
+});
+
+test('deploy-preview.yml: the museum stays closed to search engines, and nothing is announced', () => {
+  const text = WORKFLOWS['deploy-preview.yml'];
+  const code = linesOf(text).join('\n');
+  assert.doesNotMatch(code, /indexnow|INDEXNOW|announce|--robots allow|check:launch/i);
+  // The only site configuration it deploys is the closed one; the open one is deployed by deploy.yml alone.
+  assert.doesNotMatch(code, /workers\/site\/wrangler\.production\.toml|wrangler\.uat\.toml|--environment uat|uat-morocco/);
+  assert.deepEqual([...text.matchAll(/npx wrangler deploy (.*)$/gm)].map((m) => m[1]), [`--config ${ENVIRONMENTS.production.graphConfig}`, `--config ${ENVIRONMENTS.production.previewConfig}`]);
+  assert.doesNotMatch(code, /wrangler deploy .*--var|--var\b/, 'a value given on the command line cannot be read in a file');
+  assert.match(stepsOf(text).find((s) => s.name === 'Smoke test the live site').run.trim(), EVERY_PART);
+  // A preview and a production deploy never run side by side: they write to the same folder and the same Worker.
+  assert.match(text, /\nconcurrency:\n  group: deploy-production\n  cancel-in-progress: false\n/);
+  // Only from main, like production.
+  const first = stepsOf(text)[0];
+  assert.match(first.name, /and only from main$/);
+  assert.match(first.run, /if \[ "\$REF" != "refs\/heads\/main" \]; then\n\s+echo "::error::Production is deployed only from main[^\n]*\n\s+exit 1/);
+  // And the open deploy still stops at the launch check: the preview did not loosen it.
+  const launch = stepsOf(WORKFLOWS['deploy.yml']).find((s) => s.name === 'Run the launch check');
+  assert.equal(launch.run.trim(), 'npm run check:launch');
+  assert.doesNotMatch(WORKFLOWS['deploy.yml'], /preview/i);
+});
+
+// ---------------------------------------------------------------------------------------------------------------
 // Every workflow of the repository
 
 const EVERY = Object.fromEntries(readdirSync(new URL('../../.github/workflows/', import.meta.url)).filter((name) => /\.ya?ml$/.test(name)).sort().map((name) => [name, read(name)]));
 
 test('the workflows of the repository: a new one is added here with a reason', () => {
-  assert.deepEqual(Object.keys(EVERY), ['cloudflare-check.yml', 'deploy-uat.yml', 'deploy.yml', 'media.yml', 'neo4j-awake.yml', 'neo4j-check.yml', 'neo4j-sync.yml', 'validate.yml']);
+  assert.deepEqual(Object.keys(EVERY), ['cloudflare-check.yml', 'deploy-preview.yml', 'deploy-uat.yml', 'deploy.yml', 'media.yml', 'neo4j-awake.yml', 'neo4j-check.yml', 'neo4j-sync.yml', 'validate.yml']);
 });
 
 test('every workflow that holds a secret is under the rule "by hand only, and the guard first"', () => {
@@ -403,7 +519,7 @@ test('the guard of who may start a run is the same script in every workflow', ()
   // The lines that decide, from the script of the first step: the same words everywhere.
   const decide = (text) => /allowed\(\) \{[\s\S]*?\n {10}done\n/.exec(stepsOf(text)[0].run)?.[0];
   const all = Object.entries(EVERY).filter(([, text]) => /secrets\./.test(text)).map(([file, text]) => [file, decide(text)]);
-  assert.equal(all.length, 7);
+  assert.equal(all.length, 8);
   for (const [file, script] of all) assert.equal(script, all[0][1], file);
 });
 

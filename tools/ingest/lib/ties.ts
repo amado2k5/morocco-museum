@@ -11,6 +11,8 @@ export type TiesFile = {
   offices: { offices: string[]; years: [number, number]; tie: string; src: Src }[];
   books: { im?: string; wikidata?: string; label: string; tie: string; src: Src; says: string }[];
   im: { im: string; label: string; tie: string; says: string }[];
+  /** Wikidata id, label of the stored Wikidata, the clause. */
+  entities?: string[][];
   /** The rules for the things of the collections: `objectTie` below. */
   objects: ObjectTies;
 };
