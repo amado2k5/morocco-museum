@@ -1,10 +1,12 @@
 // Which files of the media index may go to the public bucket: the records and the list of looks decide (tools/media/lib/withheld.ts).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import { MediaReview } from '../tools/ingest/lib/media-review.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 import { readUploadRule } from '../tools/deploy/lib/uploadable.ts';
 import { readIndex } from '../tools/media/lib/pack-index.ts';
+import { baseOf, mediaIdOfKey } from '../tools/media/lib/published.ts';
 import { uploadRule } from '../tools/media/lib/withheld.ts';
 
 const LICENCES = { cc0: { copy: true }, nc: { copy: false } };
@@ -43,9 +45,41 @@ test('every other file stays out, and the reason names the record', () => {
     ['test/bones-400.avif', /gives it the flag human-remains and the record does not carry it/], ['test/listed-400.avif', /gives it the flag prophet-depiction/],
     // The picture carries no flag, and the record that it stands with does.
     ['test/named-400.avif', /it is a picture of person\/figure, which carries the flag no-depiction/], ['test/depicts-400.avif', /person\/figure/], ['test/icon-400.avif', /object\/icon, which carries the flag prophet-depiction/],
-    ['share/test/remains.jpg', /publishes no file of this name/], ['test/open-960.avif', /publishes no file of this name/],
+    ['share/test/remains.jpg', /^media\/test-remains: a picture of human remains has no preview card/], ['test/open-960.avif', /publishes no file of this name/],
     ['test/unknown-400.avif', /no media record names it/], ['share/test/unknown.jpg', /no media record names it/], ['constructor', /no media record names it/],
   ] as const) assert.match(why(k) ?? 'allowed', says, k);
+});
+
+test('a picture that the review hides has no record, and its files are withheld by the list of looks alone', () => {
+  const none = uploadRule([], LICENCES, review);
+  for (const k of ['test/left-400.avif', 'test/left-veil.avif', 'share/test/left.jpg']) assert.match(none(k) ?? 'allowed', /^media\/test-left: the list of looks leaves it out/, k);
+  assert.match(none('test/listed-400.avif') ?? 'allowed', /^media\/test-listed: the list of looks gives it the flag prophet-depiction/);
+  // A stray card of human remains, whose record is gone.
+  assert.match(none('share/test/remains.jpg') ?? 'allowed', /^media\/test-remains: a picture of human remains has no preview card/);
+  // A picture that was let through and left the museum is not withheld.
+  assert.equal(none('test/open-400.avif'), 'no media record names it');
+  assert.equal(none('test/remains-400.avif'), 'no media record names it');
+});
+
+test('the name of a file gives the id of its picture, for every picture of this museum', () => {
+  let seen = 0;
+  for (const m of allRecords()) {
+    const base = baseOf(m);
+    if (!m.id.startsWith('media/') || !base) continue;
+    assert.equal(mediaIdOfKey(`${base}-960.avif`), m.id);
+    assert.equal(mediaIdOfKey(`share/${base}.jpg`), m.id);
+    seen++;
+  }
+  assert.ok(seen > 0);
+  // Every picture that the review of this museum hides is withheld, whatever width a file of it has.
+  const rule = readUploadRule();
+  const review = MediaReview.load();
+  const hidden = review.lined().filter((id) => review.lineOf(id)!.say === 'hide');
+  assert.ok(hidden.length > 0);
+  for (const id of hidden) {
+    const base = id.slice('media/'.length).replace('-', '/');
+    for (const k of [`${base}-400.avif`, `${base}-1500.webp`, `share/${base}.jpg`]) assert.match(rule(k) ?? 'allowed', new RegExp(`^${id}: `), k);
+  }
 });
 
 test('where two records name one file, the one that withholds it wins, in either order', () => {
