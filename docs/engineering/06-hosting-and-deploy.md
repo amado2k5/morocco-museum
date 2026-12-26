@@ -338,16 +338,25 @@ index of the packs is in git:
   the SHA-256, the size and the pack.
 
 [`publish-media.mjs`](../../tools/deploy/publish-media.mjs) uploads the files of the index that the bucket does not
-hold. In order: it reads the index and `morocco/_meta/media-manifest.json`; it finds the files that are missing or
-whose bytes changed; it prints the plan; it applies the guard `--max-writes`. Then, 1 pack at a time, it downloads
+hold. In order: it reads the index and `morocco/_meta/media-manifest.json`; it finds the files that are
+missing; it prints the plan; it applies the guards (`--max-writes`, and no changed file under an old name; a plan-only run
+with such a file ends red). It looks in the bucket for each file that the manifest does not name: right bytes are taken
+into the manifest, other bytes stop the run before the first write. Then, 1 pack at a time, it downloads
 the pack from the release (4 attempts), checks its size and SHA-256, uploads the members that are needed, each
 checked against its own SHA-256, and saves the media manifest.
 
 - **It never deletes.** A file that left the index stays in the bucket, and the plan says how many there are.
-- **A name never means other bytes.** Browsers and the edge keep a media file for a year. A changed file under an
-  old name is uploaded again with a warning; the next time it needs a new name.
+- **It asks the records.** A file goes up only when a media record publishes it, the licence class of that record may
+  be copied, a person looked at the picture (`schema/media-review/`), and neither the picture nor a record that it
+  shows carries `prophet-depiction` or `no-depiction` ([`withheld.ts`](../../tools/media/lib/withheld.ts)). Every
+  other file of the index is left out. The plan names it with the reason, and says how many of them the bucket holds
+  already, also when the review hides the picture and no record is left: a person must take those out. While one is there
+  the check before a deploy fails.
+- **A name never means other bytes.** Browsers and the edge keep a media file for a year. When the bucket
+  holds a file of the index with other bytes, the run stops before it writes anything and names the file: it needs a
+  new name in the index and in its record. The check before a deploy (`--require-complete`) stops there too.
 - `--plan-only` prints the plan and changes nothing.
-- `--require-complete` writes nothing and fails when a file of the index is not in the bucket. The deploy workflows
+- `--require-complete` writes nothing and fails when a file of the index that may be uploaded is not in the bucket. The deploy workflows
   use it, so that no page goes live before its pictures.
 - **The release must be public.** The tool's message for a 404 says that GitHub gives no file of a draft release.
 
@@ -357,7 +366,9 @@ checked against its own SHA-256, and saves the media manifest.
 `morocco/tiles/<name>`. The archives are files of the same release. Their list is `derived/tiles/tiles.json`
 (`{"v":1,"archives":[{"name","sha256","bytes"}]}`), written by
 [`tools/maps/tile-list.mjs`](../../tools/maps/tile-list.mjs). The tool uploads the archives that the bucket does not
-hold and saves `morocco/_meta/tiles-manifest.json` last. It never deletes. It refuses a changed archive under a name
+hold and saves `morocco/_meta/tiles-manifest.json` last. It never deletes. An archive that the manifest does not name
+and the bucket holds is read first: the right bytes are taken into the manifest, other bytes stop the run before the first
+write. It refuses a changed archive under a name
 that the bucket has already: an archive is read by position, so old and new parts under 1 name would mix on a
 visitor's map. It has `--plan-only` and `--require-complete` like the media tool.
 
@@ -506,7 +517,8 @@ missing file, so a green plan does not prove that a real run will pass: read its
    It holds the points of fullness: no hall without records, no claim that still waits to be verified, the index of
    the media packs in git, and others. An open point stops the deploy;
 5. the media check (`publish-media.mjs --require-complete`) and the tile check
-   (`publish-tiles.mjs --require-complete`). Neither is ever skipped: no step of a deploy depends on whether a file
+   (`publish-tiles.mjs --require-complete`). The media check also fails while the bucket holds a file that the records
+   withhold; it deletes nothing. Neither is ever skipped: no step of a deploy depends on whether a file
    exists;
 6. the publisher. **A plan-only run ends here**: every later step has `if: ${{ !inputs.plan_only }}`, and no step up
    to this one holds the API token. In a plan-only run, steps 2, 4 and 5 report what they find and the run goes on
@@ -522,7 +534,7 @@ secret. It fetches `main` before the checks, because any branch may go to UAT an
 published version. It does not stop on the launch check: the test host may show a museum that is not full, and the
 run summary lists the open points (`launch.ts --list`).
 
-`media.yml` runs `npm ci` and `npm test`, then the tile tool, then the media tool, for the chosen environment.
+`media.yml` runs `npm ci`, fetches `main`, runs the checks of the records and the tests, then the tile tool, then the media tool, for the chosen environment.
 
 `cloudflare-check.yml` only reads. It checks that the 5 Cloudflare secrets are set, that the token is active and
 can read the Workers, the 2 buckets and the zone, and that the R2 keys can read 1 key of each bucket.
@@ -628,6 +640,7 @@ prepare the run, say which workflow and which inputs, and ask (decision D20). Th
 | Checks, tests, build | the commit is not fit to publish; nothing was written | fix the cause on a branch; never weaken a check |
 | The files that the smoke test reads | the commit holds no `derived/media/packs.json` or no `derived/tiles/tiles.json`; nothing was written | run the tool that the message names (`tools/media/pack.ts`, `tools/maps/tile-list.mjs`), commit what it wrote, start the deploy again |
 | Launch check | the museum is not full; the log lists each open point; nothing was written | close the points; a plan-only run still prints the plan |
+| Media: "in the bucket with other bytes" | a picture was made again under its old name; nothing was written | give the changed file a new name in its record, pack again (`tools/media/pack.ts`), start "Media" again |
 | Media check, tile check | a file of the index is not in the bucket | start "Media" for this environment, then the deploy again |
 | Publisher: "refused" | a guard of section 6b; nothing was written | read the sentence; if the number is expected, start again with the input it names |
 | Publisher: "is not a manifest of version 1" | an object under `morocco/_meta/` is not what the tool wrote | look at the object before any new run |
