@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { COPY, STATEMENTS_FILE, lineLicence, normaliseLicence as read, readStatements, type Licence, type Statement } from '../tools/ingest/lib/licence.ts';
+import { COPY, STATEMENTS_FILE, addressLicence, lineLicence, normaliseLicence as read, readStatements, type Licence, type Statement } from '../tools/ingest/lib/licence.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
 const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
@@ -412,4 +412,21 @@ test('a line with a sentence and a class: the sentence decides, and every differ
   assert.deepEqual(of('CC0', 'pd'), ['cc0', true, true]);
   assert.deepEqual(of('CC BY 4.0', 'cc-by'), ['cc-by', true, false]);
   assert.match(lineLicence({ license: 'CC BY 4.0', license_class: 'read-only' }, classes).differs!, /the sentence gives cc-by and the line read-only: read-only stands/);
+});
+
+test('the address of a licence is read by an exact table of paths and versions, and an address that the table does not know is not open', () => {
+  const of = (a: unknown) => { const l = addressLicence(a as string); return [l.cls, l.version, l.copy]; };
+  const cc = 'https://creativecommons.org';
+  for (const v of ['1.0', '2.0', '2.5', '3.0', '4.0']) for (const [kind, cls] of [['by', 'cc-by'], ['by-sa', 'cc-by-sa']] as const) for (const end of ['', '/', '/deed.en', '/deed', '/legalcode', '/legalcode.fr']) assert.deepEqual(of(`${cc}/licenses/${kind}/${v}${end}`), [cls, v, true], `${kind}/${v}${end}`);
+  assert.deepEqual(of('http://www.creativecommons.org/licenses/by-sa/3.0/nl/deed.en'), ['cc-by-sa', '3.0', true]);
+  assert.deepEqual(of(`${cc}/licenses/by-sa/3.0/igo/`), ['cc-by-sa', '3.0', true]);
+  assert.deepEqual(of(`${cc}/licenses/by/2.1/jp/`), ['cc-by', '2.1', true]);
+  assert.deepEqual(of(`${cc}/publicdomain/zero/1.0/deed.en`), ['cc0', '1.0', true]);
+  assert.deepEqual(of(`${cc}/publicdomain/mark/1.0/`), ['pd', undefined, true]);
+  // The licences that forbid trade or changes are known, and closed.
+  for (const kind of ['by-nc', 'by-nd', 'by-nc-sa', 'by-nc-nd', 'by-nd-nc', 'nc', 'nd', 'nc-sa', 'nd-nc']) for (const end of ['1.0', '4.0', '3.0/fr/deed.fr']) assert.deepEqual(of(`${cc}/licenses/${kind}/${end}`), ['nc', undefined, false], `${kind}/${end}`);
+  // What the table does not hold: no version, a version or a port that does not exist, another path, another host, an address inside a text.
+  for (const a of ['', undefined, null, 4, {}, 'CC BY 4.0', `${cc}/licenses/by/`, `${cc}/licenses/by/5.0/`, `${cc}/licenses/by/2.1/`, `${cc}/licenses/by/4.0/fr/`, `${cc}/licenses/by/3.0/xx/`, `${cc}/licenses/sa/1.0/`, `${cc}/licenses/by-sa-nc/4.0/x`,
+    `${cc}/licenses/by/4.0/by-nc/4.0`, `${cc}/licenses/by/4.0/../../by-nc/4.0/`, `${cc}/licenses/by/4.0?x=by-nc`, `${cc}/licenses/by/4.0#nc`, `${cc}/licenses/`, `${cc}/publicdomain/zero/2.0/`, `${cc}/publicdomain/mark/1.0/x`, `${cc}/licenses/publicdomain/`, `${cc}/x`,
+    'https://creativecommons.org.example.net/licenses/by/4.0/', 'https://example.net/creativecommons.org/licenses/by/4.0/', 'https://creativecommons.org@example.net/licenses/by/4.0/', `${cc}/licenses/by/4.0/ and more`, `see ${cc}/licenses/by/4.0/`, 'https://www.flickr.com/commons/usage/', 'ftp://creativecommons.org/licenses/by/4.0/', `${cc}/licenses/by/4\u200b.0/`]) assert.deepEqual(of(a), ['unknown', undefined, false], String(a));
 });

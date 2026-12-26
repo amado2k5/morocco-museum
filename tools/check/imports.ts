@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { linksIn, MAIL, importsFile, noManifestFor, readImports, rowOf, TAKEN_KEYS, type Imports, type Link, type Taken } from '../ingest/lib/imports.ts';
 import { allRecords, classFolders } from '../ingest/lib/jsonl.ts';
-import { latestPrintYear, lineLicence } from '../ingest/lib/licence.ts';
+import { addressLicence, latestPrintYear, lineLicence } from '../ingest/lib/licence.ts';
 import { DATA } from '../ingest/lib/paths.ts';
 import type { Problem } from './lib.ts';
 import { ROOT, type Check } from './lib.ts';
@@ -147,6 +147,16 @@ export function pictureLineProblems(recs: Iterable<{ id: string; lic?: string; x
   });
 }
 
+/** The pictures of Commons that carry the address of a licence which is not open, not known, or of another class than the record says. */
+export function pictureAddressProblems(recs: Iterable<{ id: string; lic?: string; x?: unknown }>): string[] {
+  return [...recs].flatMap((r) => {
+    const url = (r.x as { licence_url?: unknown } | undefined)?.licence_url;
+    if (!r.id.startsWith('media/commons-') || url === undefined || url === '') return [];
+    const { cls, copy } = addressLicence(url);
+    return copy && cls === r.lic ? [] : [`${r.id} has the class ${r.lic}, and the address of its licence is ${cls}: "${String(url).slice(0, 160)}"`];
+  });
+}
+
 /**
  * The records whose class allows copying and that stand on no line of the manifests, so that nobody can say where the class
  * comes from. A record stands on the files and items that it names, on the sha256 of its picture, or, when it names none, on
@@ -215,6 +225,7 @@ export const importsCheck: Check = {
       ...recordProblems(allRecords(classFolders()), lists, f).map((message) => ({ file: 'data/', message })),
       ...licenceProblems(allRecords(['source']), lists, classes).map((message) => ({ file: 'data/source', message })),
       ...pictureLineProblems(allRecords(['media']), lists, classes).map((message) => ({ file: 'data/media', message })),
+      ...pictureAddressProblems(allRecords(['media'])).map((message) => ({ file: 'data/media', message })),
       ...linkProblems(allRecords(['source']), lists, linksIn(join(DATA, '_imports')), f, classes, (file) => (existsSync(join(ROOT, file)) ? readFileSync(join(ROOT, file), 'utf8') : '')).map((message) => ({ file: NAME, message })),
       ...noLineProblems(allRecords(classFolders()), lists, f, classes).map((message) => ({ file: 'data/', message })),
     ];
