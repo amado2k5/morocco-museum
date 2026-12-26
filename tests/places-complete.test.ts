@@ -124,3 +124,12 @@ test('a commune whose seat lies in a town says so, and the town is a unit of the
     assert.equal(r.src[(edge[2] as { s: number }).s]?.id, 'source/openstreetmap', `${r.id}: the source of the seat`);
   }
 });
+
+test('a count of people with no year is a problem, on a unit of the list and on any other place', () => {
+  const village: Rec = { id: 'place/village', kind: 'village', label: 'village', facts: [{ k: 'population', v: 8843, s: 0 }, { k: 'elevation', v: 1740, s: 0 }], src: [CENSUS], prov: { by: 'test', v: 1 } };
+  const found = placesCompleteProblems([...tree(), village], LANDS, LIST);
+  assert.deepEqual(found.map((p) => `${p.id}: ${p.message}`), ['place/village: the count "population" (8843) has no year']);
+  village.facts![0]!.at = '2014';
+  assert.deepEqual(placesCompleteProblems([...tree(), village], LANDS, LIST), []);
+});
+

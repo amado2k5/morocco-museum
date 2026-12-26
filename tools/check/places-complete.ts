@@ -56,6 +56,11 @@ export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<stri
   if (provinces.length !== list.provinces) say('place', `${provinces.length} provinces and prefectures have a record; the list has ${list.provinces}`);
   if (communes.length !== list.communes) say('place', `${communes.length} communes have a record; the list has ${list.communes}`);
 
+  // A count of people or of households says its year, on every place: a count of 1994 reads like one of 2024.
+  for (const r of recs) for (const f of r.facts ?? []) {
+    if ((f.k === 'population' || f.k === 'households') && !/^\d{4}$/.test(String(f.at ?? ''))) say(r.id, `the count "${f.k}" (${String(f.v)}) has no year`);
+  }
+
   // Each unit by itself.
   for (const r of units) {
     if (!/\p{Script=Latin}/u.test(r.label)) say(r.id, `the name "${r.label}" has no Latin letters`);
@@ -114,7 +119,7 @@ export function landsOfProvinces(): Map<string, string> {
 
 export const placesCompleteCheck: Check = {
   name: 'places-complete',
-  about: 'every region, province, prefecture and commune of the census list has a record with both names, a position, its unit above and a land; the sums of the list hold (T2)',
+  about: 'every region, province, prefecture and commune of the census list has a record with both names, a position, its unit above and a land; the sums of the list hold; a count says its year (T2)',
   run(): Problem[] {
     const recs = [...allRecords(['place'])];
     return placesCompleteProblems(recs, landsOfProvinces()).map((p) => ({ file: 'data/place', message: `${p.id}: ${p.message}` }));

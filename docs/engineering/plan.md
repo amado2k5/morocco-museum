@@ -207,6 +207,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - A place page shows its lines for the chapters only when its land has a record in some chapter. Today that is
     one land. Set 5 fills the lands; the launch check then gets the point "every land has records in two chapters
     or more", so that T2 is true on every page.
+  - Done in Set 4 after the review of Set 3: a place outside the list takes the newest count that the source gives
+    with a year, and a count with no year is left out (the check `places-complete` holds it).
   - Done in Set 4 after the review of Set 3: a province or a region with a part south of the parallel of the
     standing note carries the note and names the part (decision D60; Assa-Zag, Tarfaya, Guelmim-Oued Noun). A
     record of another class (a monument, an event) that lies in a flagged place takes the flag from its own tool;

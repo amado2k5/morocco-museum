@@ -303,14 +303,16 @@ function names(e: WdEntity, label: string, withArabic: boolean): Name[] {
   if (e.l?.fr && fold(e.l.fr) !== fold(label) && fold(e.l.fr) !== fold(e.en ?? '')) out.push({ t: e.l.fr, lang: 'fr', s: 0 });
   return out;
 }
+/**
+ * The count of people of a place outside the list of the census: the newest count that the source gives with a
+ * year. Rule set 1 took the first value, which was the oldest census for 89 places (the fresh review of Set 3). A
+ * count with no year is left out: a reader cannot tell a count of 1994 from one of 2024.
+ */
 function population(e: WdEntity): Fact[] {
   const newest = populations(e)[0];
   if (newest) return [{ k: 'population', v: newest.n, at: String(newest.year), s: 0 }];
-  const item = best(e, 'P1082')[0];
-  const n = val<unknown>(item);
-  if (typeof n !== 'number' || !Number.isFinite(n) || n <= 0) return [];
-  const at = year(quals(item).P585);
-  return [{ k: 'population', v: Math.round(n), ...(at ? { at } : {}), s: 0 }];
+  if ((e.c.P1082 ?? []).length) bump('a count of people with no year: left out');
+  return [];
 }
 const imp = (e: WdEntity | undefined, least: 2 | 3): 1 | 2 | 3 => (!e ? least : e.nsl >= 80 ? 1 : e.nsl >= 25 ? 2 : least);
 const wdSrc = (e: WdEntity): Src => ({ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED });
