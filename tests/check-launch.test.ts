@@ -169,7 +169,7 @@ test('the media: a kind that a deploy asks for and the index does not list, and 
 /** A museum in which every part of point 10 is full. */
 const FULL: Filled = {
   shares: [{ name: 'lands', share: 1, all: ['land/a', 'land/b'], lack: [] }], chapters: [], doors: [{ label: 'The souk', pictures: DOOR_EXAMPLES }],
-  scans: 2, unseen: [], resolutions: [], open: 3, bare: [], words: [{ slug: 'oulad', places: GROUP_FROM, list: true }, { slug: 'douar', places: 0, list: false }], nodes: 2000, floor: minNodesFor(2000), compared: true,
+  scans: 2, unseen: [], resolutions: [], open: 3, bare: [], words: [{ slug: 'oulad', places: GROUP_FROM, list: true }, { slug: 'douar', places: 0, list: false }], nodes: 2000, floor: minNodesFor(2000), unhashed: [],
 };
 const said = (more: Partial<Filled>) => filledPoints({ ...FULL, ...more }).map((p) => p.message);
 
@@ -188,7 +188,7 @@ test('what a part of the museum lacks is a point with its name, its count and th
   // The scans whose title page nobody has looked at.
   assert.match(said({ unseen: ['source/a-book'] })[0]!, /title page of 1 of 2 scans .*source\/a-book/);
   assert.deepEqual(said({ resolutions: ['the shelf lacks 9999'] }), ['the shelf lacks 9999']);
-  assert.match(said({ compared: false })[0]!, /no line "In one line" could be compared/);
+  assert.match(said({ unhashed: ['place/x', 'place/y'] })[0]!, /^2 record\(s\) made from Wikidata have no hash .*place\/x, place\/y/);
   assert.match(said({ bare: ['person/x'] })[0]!, /^1 of 3 people without a date of death .*person\/x/);
 });
 
@@ -215,14 +215,15 @@ test('a list of a first word is asked for only when the records of a hundred pla
   assert.match(launchNotes({ ...FULL, bare: ['person/x'] })[0]!, /without a date of death: 3, 2 of them/);
 });
 
-test('the resolutions: one that is not on the shelf, an old reading, and no list are points; a note says nothing', () => {
+test('the resolutions: one newer than the shelf, an old reading, and no list are points; a note says nothing', () => {
   const shelf = [{ type: 'resolution', symbol: 'S/RES/11 (2001)' }, { type: 'resolution', symbol: 'S/RES/13 (2003)' }, { type: 'report', symbol: 'S/2004/14' }, { symbol: null }];
   const row = (number: number, on_shelf: boolean) => ({ number, year: 2001, date: null, url: null, on_shelf });
   const list = (...listed: Standing['listed'] & object): Standing => ({ as_of: '2026-12-01', listed });
   const points = (s: Standing | undefined, today = '2026-12-26') => resolutionPoints(s, shelf, today);
   assert.deepEqual(points(list(row(11, true), row(13, true))), []);
-  assert.match(points(list(row(11, true), row(12, false)))[0]!, /lacks 1 of the 2 resolutions .*: 12$/);
-  assert.match(points(list(row(14, true)))[0]!, /lacks 1 of the 1/, 'the shelf itself is asked, not the word of the row');
+  assert.deepEqual(points(list(row(9, false), row(11, true), row(12, false), row(13, true))), [], 'an old one that the shelf lacks is no point');
+  assert.match(points(list(row(12, false), row(13, true), row(14, false), row(15, false)))[0]!, /names 2 resolution\(s\) .*newest one of the shelf of documents \(13\): 14, 15$/);
+  assert.match(points(list(row(14, true)))[0]!, /\(13\): 14$/, 'the shelf itself is asked, not the word of the row');
   assert.match(points(undefined)[0]!, /there is no list/);
   assert.match(points({ as_of: '2026-12-26', listed: [] })[0]!, /there is no list/);
   const whole = list(row(11, true));

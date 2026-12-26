@@ -97,6 +97,7 @@ The identifiers in this example are left open on purpose: an identifier is never
 | `ext` | Identifiers in other systems |
 | `img[]` | Media record ids; the first is the lead picture |
 | `src[]` | The sources of the record. Every fact, name and edge points to one by index. At least one is required |
+| `x` | Further fields of a class. `x.ds`: the index in `src` of the source that `desc` is copied from. `x.dh`: the SHA-256 of the trimmed English description of the entity of Wikidata that the record is made from (the hash of the empty text where it has none); the check `ledes` compares it with `desc`. The ingest writes it; `tools/ingest/description-hash.ts` writes it into the records that are there |
 | `prov` | Which tool or model wrote the record, and its version |
 | `own` | `"im"` when islam.museum owns the record; such a record is never edited here |
 | `imp` | Importance: 1 cornerstone, 2 major, 3 the rest |
@@ -300,7 +301,7 @@ The checks of decision D77, one line each:
 | `sitemaps` | every page is in one sitemap; the one exception is a day of the calendar without a record | `tools/check/built.ts` |
 | `territory` | also: the page of a chapter since 1956 carries the standing note on Western Sahara | `tools/check/territory.ts` |
 | `npm run check:deterministic` | two builds give the same bytes (T17); a command of its own and a step of `validate` | `tools/check/deterministic.ts` |
-| `npm run check:launch` | what is not yet full, by name: accounts, doors, title pages by volume, resolutions (`schema/standing.json`), the comparison of the lines "In one line", sources of people without a date of death, first words, `MIN_NODES` | `tools/check/launch.ts` |
+| `npm run check:launch` | what is not yet full, by name: accounts, doors, title pages by volume, resolutions (`schema/standing.json`), records without the hash of their stored description, sources of people without a date of death, first words, `MIN_NODES` | `tools/check/launch.ts` |
 
 ## 11. Workflows
 
