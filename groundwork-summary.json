@@ -1,31 +1,54 @@
 {
- "written": "2026-12-25T22:14:51+00:00",
- "manifest_lines": 14149,
+ "written": "2026-12-26T01:32:18+00:00",
+ "manifest_lines": 24845,
  "manifest_by_source": {
-  "wikimedia-commons": 6223,
+  "wikimedia-commons": 12479,
   "rijksmuseum": 2346,
+  "ans": 2050,
+  "aco": 1697,
+  "archive-org": 1381,
   "met": 1250,
-  "archive-org": 947,
-  "aco": 861,
-  "ans": 777,
   "wellcome": 566,
   "wikidata": 354,
+  "nasa": 326,
+  "edh": 299,
+  "usgs": 285,
   "pcl": 271,
+  "mia": 263,
   "copernicus-dem": 221,
+  "icgc": 150,
+  "dvids": 136,
   "cleveland": 104,
+  "mendeley": 88,
+  "princeton": 76,
+  "pmc": 61,
   "smithsonian": 50,
   "aic": 42,
+  "nga": 42,
   "esa-worldcover": 33,
+  "berlin-muenzkabinett": 32,
+  "esa": 24,
   "frus": 23,
+  "noaa-ghcn": 22,
   "hcp": 16,
   "mjp": 15,
+  "huggingface": 14,
+  "cldf-wals": 14,
   "data-gov-ma": 12,
+  "github": 12,
+  "zenodo": 10,
+  "cldf-grambank": 10,
+  "cldf-phoible": 9,
+  "cldf-glottolog": 8,
+  "cldf-asjp": 7,
   "natural-earth": 6,
+  "sefaria": 6,
   "pleiades": 4,
   "walters": 4,
   "geonames": 3,
   "unicode": 3,
   "commons": 3,
+  "itiner-e": 3,
   "geoboundaries": 2,
   "google-fonts": 2,
   "historyatstate": 2,
@@ -39,41 +62,58 @@
   "penn-museum": 1
  },
  "manifest_by_license_class": {
-  "pd": 3670,
-  "cc-by-sa": 3467,
+  "pd": 8303,
+  "cc-by-sa": 6139,
+  "cc0": 2432,
   "unclassified": 2289,
-  "cc0": 1812,
-  "odbl": 777,
-  "withdrawn": 689,
-  "pdm": 668,
-  "cc-by": 512,
-  "unknown": 167,
-  "read-only": 97,
-  "us-gov": 1
+  "odbl": 1743,
+  "pdm": 1067,
+  "cc-by": 1034,
+  "withdrawn": 701,
+  "us-gov": 463,
+  "read-only": 346,
+  "unknown": 328
  },
  "folders": {
-  "books-public-domain": {
-   "files": 1810,
-   "gb": 64.936,
+  "articles": {
+   "files": 61,
+   "gb": 0.186,
    "images": 0,
-   "pdf": 628,
+   "pdf": 20,
    "top_ext": {
-    ".pdf": 628,
-    ".json": 595,
-    ".txt": 300,
-    ".xml": 285,
-    ".jsonl": 1,
-    ".part": 1
+    ".json": 21,
+    ".pdf": 20,
+    ".xml": 20
+   },
+   "sub": {
+    "pmc": {
+     "files": 61,
+     "gb": 0.186,
+     "images": 0
+    }
+   }
+  },
+  "books-public-domain": {
+   "files": 3079,
+   "gb": 114.422,
+   "images": 0,
+   "pdf": 1065,
+   "top_ext": {
+    ".pdf": 1065,
+    ".json": 1001,
+    ".xml": 563,
+    ".txt": 449,
+    ".jsonl": 1
    },
    "sub": {
     "aco": {
-     "files": 863,
-     "gb": 54.068,
+     "files": 1698,
+     "gb": 96.033,
      "images": 0
     },
     "archive-org": {
-     "files": 947,
-     "gb": 10.868,
+     "files": 1381,
+     "gb": 18.389,
      "images": 0
     }
    }
@@ -110,39 +150,89 @@
    }
   },
   "datasets": {
-   "files": 254,
-   "gb": 8.211,
-   "images": 254,
-   "pdf": 0,
+   "files": 755,
+   "gb": 9.409,
+   "images": 260,
+   "pdf": 2,
    "top_ext": {
-    ".tif": 254
+    ".xml": 293,
+    ".tif": 259,
+    ".csv": 64,
+    ".json": 45,
+    ".zip": 37,
+    ".xlsx": 15
    },
    "sub": {
+    "cldf": {
+     "files": 48,
+     "gb": 0.013,
+     "images": 0
+    },
+    "edh": {
+     "files": 299,
+     "gb": 0.002,
+     "images": 0
+    },
     "elevation": {
      "files": 221,
      "gb": 7.678,
      "images": 221
     },
+    "github": {
+     "files": 12,
+     "gb": 0.003,
+     "images": 0
+    },
+    "huggingface": {
+     "files": 14,
+     "gb": 0.214,
+     "images": 0
+    },
+    "itiner-e": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
     "landcover": {
      "files": 33,
      "gb": 0.533,
      "images": 33
+    },
+    "mendeley": {
+     "files": 88,
+     "gb": 0.888,
+     "images": 6
+    },
+    "nga": {
+     "files": 5,
+     "gb": 0.0,
+     "images": 0
+    },
+    "noaa-ghcn": {
+     "files": 22,
+     "gb": 0.046,
+     "images": 0
+    },
+    "zenodo": {
+     "files": 10,
+     "gb": 0.032,
+     "images": 0
     }
    }
   },
   "docs": {
-   "files": 83,
+   "files": 85,
    "gb": 0.0,
    "images": 0,
    "pdf": 0,
    "top_ext": {
-    ".md": 81,
+    ".md": 83,
     ".html": 1,
     ".js": 1
    },
    "sub": {
     "kickoff": {
-     "files": 78,
+     "files": 80,
      "gb": 0.0,
      "images": 0
     },
@@ -163,29 +253,54 @@
    }
   },
   "images": {
-   "files": 12446,
-   "gb": 30.268,
-   "images": 6196,
-   "pdf": 8,
+   "files": 25505,
+   "gb": 47.829,
+   "images": 12587,
+   "pdf": 23,
    "top_ext": {
-    ".json": 6223,
-    ".jpg": 5247,
-    ".tif": 781,
-    ".png": 161,
-    ".svg": 13,
-    ".pdf": 8
+    ".json": 12801,
+    ".jpg": 11150,
+    ".tif": 918,
+    ".png": 460,
+    ".svg": 73,
+    ".jpeg": 41
    },
    "sub": {
+    "berlin-muenzkabinett": {
+     "files": 32,
+     "gb": 0.005,
+     "images": 16
+    },
     "commons": {
-     "files": 12446,
-     "gb": 30.268,
-     "images": 6196
+     "files": 24950,
+     "gb": 46.91,
+     "images": 12366
+    },
+    "dvids": {
+     "files": 136,
+     "gb": 0.051,
+     "images": 68
+    },
+    "esa": {
+     "files": 24,
+     "gb": 0.526,
+     "images": 12
+    },
+    "nasa": {
+     "files": 326,
+     "gb": 0.261,
+     "images": 88
+    },
+    "nga": {
+     "files": 37,
+     "gb": 0.075,
+     "images": 37
     }
    }
   },
   "index": {
    "files": 24,
-   "gb": 0.536,
+   "gb": 0.866,
    "images": 0,
    "pdf": 0,
    "top_ext": {
@@ -231,7 +346,7 @@
   },
   "manifests": {
    "files": 2,
-   "gb": 0.018,
+   "gb": 0.033,
    "images": 0,
    "pdf": 0,
    "top_ext": {
@@ -239,15 +354,21 @@
    }
   },
   "maps": {
-   "files": 271,
-   "gb": 1.461,
-   "images": 270,
+   "files": 379,
+   "gb": 1.788,
+   "images": 314,
    "pdf": 1,
    "top_ext": {
-    ".jpg": 270,
+    ".jpg": 314,
+    ".json": 64,
     ".pdf": 1
    },
    "sub": {
+    "icgc": {
+     "files": 108,
+     "gb": 0.327,
+     "images": 44
+    },
     "pcl": {
      "files": 271,
      "gb": 1.461,
@@ -279,17 +400,17 @@
    }
   },
   "modern": {
-   "files": 75,
-   "gb": 0.234,
-   "images": 0,
-   "pdf": 16,
+   "files": 360,
+   "gb": 0.453,
+   "images": 76,
+   "pdf": 34,
    "top_ext": {
-    ".xml": 23,
-    ".pdf": 16,
-    ".htm": 15,
-    ".doc": 10,
-    ".xlsx": 4,
-    ".gz": 3
+    ".xml": 54,
+    ".json": 41,
+    ".png": 40,
+    ".covjson": 36,
+    ".pdf": 34,
+    ".jpg": 27
    },
    "sub": {
     "census": {
@@ -322,6 +443,11 @@
      "gb": 0.001,
      "images": 0
     },
+    "usgs": {
+     "files": 285,
+     "gb": 0.219,
+     "images": 76
+    },
     "world-bank": {
      "files": 1,
      "gb": 0.001,
@@ -330,13 +456,13 @@
    }
   },
   "museums": {
-   "files": 2266,
-   "gb": 0.697,
-   "images": 645,
+   "files": 3857,
+   "gb": 1.059,
+   "images": 960,
    "pdf": 0,
    "top_ext": {
-    ".json": 1609,
-    ".jpg": 645,
+    ".json": 2885,
+    ".jpg": 960,
     ".jsonl": 9,
     ".csv": 3
    },
@@ -347,14 +473,24 @@
      "images": 0
     },
     "ans": {
-     "files": 778,
-     "gb": 0.005,
+     "files": 2051,
+     "gb": 0.362,
+     "images": 307
+    },
+    "mia": {
+     "files": 240,
+     "gb": 0.0,
      "images": 0
     },
     "penn": {
      "files": 1,
      "gb": 0.152,
      "images": 0
+    },
+    "princeton": {
+     "files": 77,
+     "gb": 0.004,
+     "images": 8
     },
     "rijksmuseum": {
      "files": 826,
@@ -379,16 +515,43 @@
    }
   },
   "ocr": {
-   "files": 90,
-   "gb": 0.059,
+   "files": 232,
+   "gb": 0.178,
    "images": 1,
    "pdf": 0,
    "top_ext": {
-    ".json": 59,
-    ".txt": 30,
+    ".json": 142,
+    ".txt": 77,
+    ".done": 11,
+    ".tsv": 1,
     ".png": 1
    },
    "sub": {
+    "5-1865__العبر وديوان المبتدأ والخبر في ايام العرب والعجم 2 - مطبعة بولاق 1865": {
+     "files": 3,
+     "gb": 0.004,
+     "images": 0
+    },
+    "5-1865__العبر وديوان المبتدأ والخبر في ايام العرب والعجم 3 - مطبعة بولاق 1865": {
+     "files": 3,
+     "gb": 0.004,
+     "images": 0
+    },
+    "5-1865__العبر وديوان المبتدأ والخبر في ايام العرب والعجم 4 - مطبعة بولاق 1865": {
+     "files": 3,
+     "gb": 0.004,
+     "images": 0
+    },
+    "5-1865__العبر وديوان المبتدأ والخبر في ايام العرب والعجم 5 - مطبعة بولاق 1865": {
+     "files": 3,
+     "gb": 0.004,
+     "images": 0
+    },
+    "5-1865__العبر وديوان المبتدأ والخبر في ايام العرب والعجم 6 - مطبعة بولاق 1865": {
+     "files": 3,
+     "gb": 0.003,
+     "images": 0
+    },
     "AAlexandrina-051995__051995_كتاب_الاستقصا_لاخبار_دول_المغرب_الاقصى": {
      "files": 3,
      "gb": 0.003,
@@ -402,6 +565,16 @@
     "AAlexandrina-071665__071665_الجزء_الاول_الرابع_من_كتاب_نفح_الطيب_من_غصن_الاندلس_دين_بن": {
      "files": 3,
      "gb": 0.006,
+     "images": 0
+    },
+    "AAlexandrina-084632__084632_الجزء_الاول_الثالث_من_كتاب_نفح_الطيب_من_غصن_الاندلس_ين_ابن": {
+     "files": 3,
+     "gb": 0.005,
+     "images": 0
+    },
+    "AAlexandrina-134740__134740_الجزء_الاول_من_كتاب_الاستقصا_لاخبار_دول_المغرب_الاقصى": {
+     "files": 3,
+     "gb": 0.002,
      "images": 0
     },
     "AAlexandrina-140912__140912_كتاب_العبر_وديوان_المبتدأ_والخبر_فى_ايام_العرب_والعجم_و_السلط": {
@@ -419,14 +592,24 @@
      "gb": 0.001,
      "images": 0
     },
+    "AAlexandrina-150224__150224_الجزء_الاول_الثالث_من_كتاب_نفح_الطيب_من_غصن_الان_ين_ابن": {
+     "files": 3,
+     "gb": 0.003,
+     "images": 0
+    },
+    "AAlexandrina-155545__155545_الجزء_الاول_الثالث_من_كتاب_نفح_الطيب_من_غصن_الان_ين_ابن": {
+     "files": 3,
+     "gb": 0.005,
+     "images": 0
+    },
     "AAlexandrina-161346__161346_كتاب_الاحاطة_فى_اخبار_غرناطة": {
      "files": 3,
      "gb": 0.002,
      "images": 0
     },
     "AkhbarAlMahdi__AkhbarAlMahdi": {
-     "files": 3,
-     "gb": 0.002,
+     "files": 6,
+     "gb": 0.004,
      "images": 0
     },
     "BULAC.RES.MON.8.5336__BULAC_RES_MON_8_5336": {
@@ -449,9 +632,14 @@
      "gb": 0.001,
      "images": 0
     },
-    "annalesregummaur01alibuoft__annalesregummaur01alibuoft": {
+    "MS.ARA.1943__BULAC_MS_ARA_1943": {
      "files": 3,
-     "gb": 0.005,
+     "gb": 0.006,
+     "images": 0
+    },
+    "annalesregummaur01alibuoft__annalesregummaur01alibuoft": {
+     "files": 6,
+     "gb": 0.009,
      "images": 0
     },
     "aub_aco000086__aub_aco000086_hi": {
@@ -485,63 +673,198 @@
      "images": 0
     },
     "aub_aco000230__aub_aco000230_hi": {
-     "files": 2,
-     "gb": 0.0,
-     "images": 1
-    },
-    "aub_aco000230__aub_aco000230_hi.lock": {
-     "files": 0,
-     "gb": 0.0,
+     "files": 3,
+     "gb": 0.002,
      "images": 0
     },
     "aub_aco000250__aub_aco000250_hi": {
+     "files": 3,
+     "gb": 0.002,
+     "images": 0
+    },
+    "aub_aco000251__aub_aco000251_hi": {
+     "files": 3,
+     "gb": 0.004,
+     "images": 0
+    },
+    "aub_aco000342__aub_aco000342_hi": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
+    "aub_aco000431__aub_aco000431_hi": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
+    "aub_aco000462__aub_aco000462_hi": {
+     "files": 3,
+     "gb": 0.005,
+     "images": 0
+    },
+    "aub_aco000516__aub_aco000516_hi": {
+     "files": 3,
+     "gb": 0.0,
+     "images": 0
+    },
+    "aub_aco000605__aub_aco000605_hi": {
+     "files": 3,
+     "gb": 0.002,
+     "images": 0
+    },
+    "aub_aco000606__aub_aco000606_hi": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
+    "aub_aco000606__aub_aco000606_hi.lock": {
      "files": 0,
      "gb": 0.0,
      "images": 0
     },
-    "aub_aco000250__aub_aco000250_hi.lock": {
+    "aub_aco000609__aub_aco000609_hi": {
+     "files": 3,
+     "gb": 0.002,
+     "images": 0
+    },
+    "aub_aco000610__aub_aco000610_hi": {
+     "files": 3,
+     "gb": 0.002,
+     "images": 0
+    },
+    "aub_aco000646__aub_aco000646_hi": {
+     "files": 3,
+     "gb": 0.0,
+     "images": 0
+    },
+    "aub_aco000686__aub_aco000686_hi": {
+     "files": 3,
+     "gb": 0.005,
+     "images": 0
+    },
+    "aub_aco000751__aub_aco000751_hi": {
+     "files": 3,
+     "gb": 0.002,
+     "images": 0
+    },
+    "aub_aco000752__aub_aco000752_hi": {
+     "files": 3,
+     "gb": 0.003,
+     "images": 0
+    },
+    "aub_aco000753__aub_aco000753_hi": {
+     "files": 3,
+     "gb": 0.004,
+     "images": 0
+    },
+    "aub_aco000754__aub_aco000754_hi": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
+    "aub_aco000783__aub_aco000783_hi": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
+    "aub_aco000870__aub_aco000870_hi": {
+     "files": 3,
+     "gb": 0.002,
+     "images": 0
+    },
+    "aub_aco000950__aub_aco000950_hi": {
+     "files": 3,
+     "gb": 0.0,
+     "images": 0
+    },
+    "aub_aco000966__aub_aco000966_hi": {
+     "files": 3,
+     "gb": 0.002,
+     "images": 0
+    },
+    "aub_aco001049__aub_aco001049_hi": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
+    "aub_aco001069__aub_aco001069_hi": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
+    "aub_aco001151__aub_aco001151_hi": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
+    "aub_aco001152__aub_aco001152_hi": {
+     "files": 2,
+     "gb": 0.001,
+     "images": 1
+    },
+    "aub_aco001152__aub_aco001152_hi.lock": {
+     "files": 0,
+     "gb": 0.0,
+     "images": 0
+    },
+    "aub_aco001200__aub_aco001200_hi": {
+     "files": 3,
+     "gb": 0.001,
+     "images": 0
+    },
+    "aub_aco001229__aub_aco001229_hi": {
+     "files": 1,
+     "gb": 0.0,
+     "images": 1
+    },
+    "aub_aco001229__aub_aco001229_hi.lock": {
      "files": 0,
      "gb": 0.0,
      "images": 0
     },
     "bub_gb_02tiwlOWYIcC__bub_gb_02tiwlOWYIcC": {
-     "files": 3,
-     "gb": 0.003,
+     "files": 6,
+     "gb": 0.009,
      "images": 0
     },
     "bub_gb_4cYbNWyTsAMC__bub_gb_4cYbNWyTsAMC": {
-     "files": 3,
-     "gb": 0.001,
+     "files": 6,
+     "gb": 0.003,
      "images": 0
     },
     "bub_gb_Kz1bAAAAQAAJ__bub_gb_Kz1bAAAAQAAJ": {
-     "files": 3,
-     "gb": 0.001,
+     "files": 6,
+     "gb": 0.004,
      "images": 0
     },
     "descriptiondelaf00bakr__descriptiondelaf00bakr": {
-     "files": 3,
-     "gb": 0.001,
-     "images": 0
-    },
-    "histoiredelafriq01ibni__histoiredelafriq01ibni": {
-     "files": 3,
+     "files": 6,
      "gb": 0.002,
      "images": 0
     },
+    "histoiredelafriq01ibni__histoiredelafriq01ibni": {
+     "files": 6,
+     "gb": 0.004,
+     "images": 0
+    },
     "histoiredesberb00abda__histoiredesberb00abda": {
-     "files": 3,
-     "gb": 0.003,
+     "files": 6,
+     "gb": 0.006,
      "images": 0
     },
     "histoiredesberb01abda__histoiredesberb01abda": {
+     "files": 6,
+     "gb": 0.007,
+     "images": 0
+    },
+    "historyofalmohad00abda__historyofalmohad00abda": {
      "files": 3,
-     "gb": 0.003,
+     "gb": 0.001,
      "images": 0
     },
     "historyofalmohad00abdauoft__historyofalmohad00abdauoft": {
-     "files": 3,
-     "gb": 0.001,
+     "files": 6,
+     "gb": 0.003,
      "images": 0
     },
     "lelivredemohamm00goldgoog__lelivredemohamm00goldgoog": {
@@ -550,8 +873,8 @@
      "images": 0
     },
     "nozhetelhadihist01ifra__nozhetelhadihist01ifra": {
-     "files": 3,
-     "gb": 0.001,
+     "files": 6,
+     "gb": 0.003,
      "images": 0
     }
    }
@@ -621,25 +944,19 @@
    }
   },
   "scripts": {
-   "files": 65,
+   "files": 63,
    "gb": 0.001,
    "images": 0,
    "pdf": 0,
    "top_ext": {
-    ".py": 40,
-    ".pyc": 12,
-    ".json": 7,
-    ".sh": 3,
-    ".txt": 3
+    ".py": 47,
+    ".json": 8,
+    ".sh": 4,
+    ".txt": 4
    },
    "sub": {
-    "__pycache__": {
-     "files": 12,
-     "gb": 0.0,
-     "images": 0
-    },
     "countries": {
-     "files": 10,
+     "files": 12,
      "gb": 0.0,
      "images": 0
     },
@@ -674,13 +991,29 @@
    }
   },
   "sources-raw": {
-   "files": 9,
+   "files": 13,
    "gb": 0.001,
    "images": 0,
    "pdf": 0,
    "top_ext": {
-    ".jsonl": 5,
-    ".md": 4
+    ".md": 8,
+    ".jsonl": 5
+   }
+  },
+  "texts": {
+   "files": 6,
+   "gb": 0.004,
+   "images": 0,
+   "pdf": 0,
+   "top_ext": {
+    ".json": 6
+   },
+   "sub": {
+    "sefaria": {
+     "files": 6,
+     "gb": 0.004,
+     "images": 0
+    }
    }
   },
   "wikidata": {

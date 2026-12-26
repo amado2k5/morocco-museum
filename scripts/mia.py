@@ -7,7 +7,7 @@ Queries: country:Morocco plus Moroccan words in any field. A record is kept only
 Morocco (country, culture, title, text...). The image is saved only when rights_type is "Public Domain", image is
 "valid" and restricted is not 1; from the IIIF server (iiif.dx.artsmia.org, max 3000 px), else the 800 px rendition.
 """
-import json, os, sys, urllib.parse
+import json, os, re, sys, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 from openmuseum import polite, get_json, morocco_terms, screen, Saver, year_of, MAX_IMAGES
 
@@ -44,6 +44,9 @@ def main():
     for rid, r in recs.items():
         vals = [str(r.get(f) or "") for f in FIELDS]
         terms = morocco_terms(*vals)
+        worn = re.search(r"accessories|textile|costume|headwear|hat|cap", f"{r.get('classification')} {r.get('object_name')}", re.I)
+        if worn and (r.get("country") or "") != "Morocco":   # the felt hat called a fez (Turkey, Indonesia, US textiles)
+            terms = [t for t in terms if t.lower() not in ("fez", "fes")]
         if not terms: skipped["no-morocco-tie"] += 1; continue
         ok, why, extra = screen(r.get("title") or "", " ".join(vals), r.get("classification") or "")
         if not ok: skipped[why] += 1; continue

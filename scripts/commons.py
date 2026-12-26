@@ -2,6 +2,7 @@
 
   python3 scripts/commons.py egypt                # every set in scripts/countries/<country>-commons.json
   python3 scripts/commons.py egypt <set-name>
+A set whose category is "@<file>" takes exact file titles, one per line, from scripts/countries/<file>.
 
 Keeps files whose LicenseShortName is CC0, public domain, CC BY or CC BY-SA (any version); skips NC, ND and others.
 images/commons/<set>/<pageid>.<ext> (the original if 30 MB or less, else a 3000 px rendition) and <pageid>.json
@@ -25,7 +26,21 @@ def api(**p):
     return json.loads(d)
 
 
+def named(listfile, cap):
+    """Exact file titles, one per line, in scripts/countries/<listfile> (a set whose category is "@<listfile>")."""
+    titles = [t.strip() for t in open(os.path.join(os.path.dirname(__file__), "countries", listfile)) if t.strip().startswith("File:")]
+    files = {}
+    for i in range(0, len(titles), 50):
+        r = api(action="query", titles="|".join(titles[i:i + 50]))
+        for pid, pg in r["query"]["pages"].items():
+            if int(pid) > 0: files[int(pid)] = pg["title"]
+            else: print("NOT ON COMMONS", pg.get("title"), flush=True)
+    return dict(list(files.items())[:cap]), 0
+
+
 def members(cat, depth, cap):
+    if cat.startswith("@"):
+        return named(cat[1:], cap)
     files, seen, todo = {}, set(), [(cat, 0)]
     while todo and len(files) < cap:
         c, d = todo.pop(0)

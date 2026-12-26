@@ -6,7 +6,7 @@ Moroccan dynasties, through the OpenSearch API (numismatics.org/search/apis/sear
 Kept when the NUDS record ties the coin to Morocco: a region or mint geogname that is Moroccan (Morocco, Fas, Sijilmasa,
 Marrakush, Aghmat, Sabta, Sala, Miknas, Tanja, Rabat...) or a Moroccan dynasty (Idrisids, Almoravids, Almohads, Marinids,
 Wattasids, Sa'dids, Alawis / Filali). Tilimsan is kept only when the record also names Morocco or such a dynasty.
-Images (obverse and reverse) only when the record's own image licence is Public Domain Mark or CC0; metadata is ODbL.
+Images (obverse and reverse, the original 'noscale' JPEG) only when the record's own image licence is Public Domain Mark or CC0; metadata is ODbL.
   museums/ans/metadata/<accession>.json, museums/ans/images/<accession>.obv.jpg / .rev.jpg
 """
 import json, os, re, sys, urllib.parse
@@ -55,9 +55,42 @@ def parse(xml_bytes):
             "date": date, "department": dept}
 
 
+def images_only(sv, minutes):
+    """Images from the saved metadata (no new search), oldest coins first, until MAX_IMAGES or the time budget runs out.
+    The ANS server answered in 17-25 s per request on 25-26 December 2026, so a budget keeps the run bounded; run again
+    to continue (finished files are skipped through the manifest)."""
+    import time
+    from openmuseum import ROOT
+    d = os.path.join(ROOT, "museums", "ans", "metadata"); keep = []
+    for name in os.listdir(d):
+        if name.startswith("._") or not name.endswith(".json"): continue
+        h = json.load(open(os.path.join(d, name)))
+        hv, p = h["_harvest"], h["record"]["parsed"]
+        if not hv.get("image_open"): continue
+        m = re.search(r"(?:fromDate|date)=(-?\d+)", p.get("date") or "")
+        y = int(m.group(1)) if m else 9999
+        sides = [u for u in p["image_files"] if u.startswith("https://numismatics.org/collectionimages/") and u.endswith("noscale.jpg")]
+        if sides: keep.append((y, hv["id"], sides, (hv.get("image_license"), hv.get("image_license_url"))))
+    keep.sort(); n = 0; t_end = time.time() + minutes * 60
+    print(len(keep), "coins with open images; starting", flush=True)
+    for y, cid, sides, img_lic in keep:
+        if n >= MAX_IMAGES or time.time() > t_end: break
+        for u in sides:
+            side = "obv" if ".obv." in u else "rev" if ".rev." in u else f"img{n}"
+            t0 = time.time()
+            r = sv.image(f"{cid}.{side}", u, license_=f"ANS image: {img_lic[0]} ({img_lic[1]})",
+                         ext=".jpg", extra={"accession": cid, "side": side}, timeout=45, tries=2)
+            print(f"{cid}.{side} {'ok' if r else 'fail'} {time.time() - t0:.0f}s", flush=True)
+            n += 1
+            if n % 20 == 0: print(n, "attempted,", sv.counts["images_saved"], "saved", flush=True)
+    sv.report(coins_with_open_images=len(keep), image_files_attempted=n, minutes_budget=minutes)
+
+
 def main():
     if (sys.argv[1:] or ["morocco"])[0] != "morocco": sys.exit("only 'morocco' is configured")
     sv = Saver("ans", LICENSE)
+    if "--images-only" in sys.argv:
+        return images_only(sv, float(sys.argv[sys.argv.index("--images-only") + 1]))
     cands = {}
     for q in QUERIES:
         rows, total = search_all(q)
@@ -95,7 +128,7 @@ def main():
         if not open_img: skipped["image-not-open"] += 1; continue
         try: y = int(begin)
         except ValueError: y = 9999
-        sides = [u for u in p["image_files"] if u.startswith("https://images.numismatics.org/") and u.endswith("noscale.jpg")]
+        sides = [u for u in p["image_files"] if u.startswith("https://numismatics.org/collectionimages/") and u.endswith("noscale.jpg")]
         if sides: keep.append((y, cid, sides, img_lic))
     if not skipped["fetch-error"]: sv.prune()
     keep.sort()
@@ -104,7 +137,7 @@ def main():
         for u in sides:
             if n >= MAX_IMAGES: break
             side = "obv" if ".obv." in u else "rev" if ".rev." in u else f"img{n}"
-            sv.image(f"{cid}.{side}", f"{u}/full/!1500,1500/0/default.jpg", license_=f"ANS image: {img_lic[0]} ({img_lic[1]})",
+            sv.image(f"{cid}.{side}", u, license_=f"ANS image: {img_lic[0]} ({img_lic[1]})",
                      ext=".jpg", extra={"accession": cid, "side": side})
             n += 1
     sv.report(candidates=len(cands), coins_with_open_images=len(keep), skipped=skipped)

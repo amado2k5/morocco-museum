@@ -21,6 +21,9 @@ with open(src, encoding="utf-8") as f, open(dst + ".part", "w", encoding="utf-8"
         if k in (None, "", "unknown", "unclassified"):
             k = license_class(r.get("license") or ""); how["from-text"] += 1
             if (r.get("license") or "").strip().lower() in ("no restrictions", "no known copyright restrictions"): k = "nkcr"
+            lt = (r.get("license") or "").lower()
+            if k in ("unknown", None) and "publicdomain/mark" in lt: k = "pdm"
+            if k in ("unknown", None) and "(facts)" in lt and "image: not saved" in lt: k = "read-only"   # facts from an API: usable as facts, the record is not copied
             if k in ("unknown", None):
                 k = BY_SOURCE.get(str(r.get("source", "")).split("-")[0]) or BY_SOURCE.get(r.get("source", "")) or "unknown"; how["from-source"] += 1
             r["license_class"] = k; r["license_class_derived"] = True

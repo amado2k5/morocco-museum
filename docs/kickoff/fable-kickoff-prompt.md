@@ -105,7 +105,7 @@ Two audits of the Egypt museum are in `docs/kickoff/egypt-lessons/` (`groundwork
   as the opening line of a page.
 - **Groundwork left unused, and books left unread.** About a third of Egypt's folders were never read by any ingest
   tool. 381 of 428 book folders had no text in the index, because nobody OCR'd them in time. For Morocco, the Arabic
-  books are being OCR'd now (section 3c).
+  books are being OCR'd with Apple Vision and loaded into the page index (sections 3b and 3c).
 - **Harvests that had to be redone.** Egypt's Met and Cleveland harvests took only one department; the Art Institute
   stopped at its API's ceiling of 1,000 results; the Smithsonian "images" were refusal pages. Morocco's harvests were
   made by place, and every image file of the museum harvests was checked to be a real image. Check again what you rely
@@ -131,7 +131,7 @@ Two audits of the Egypt museum are in `docs/kickoff/egypt-lessons/` (`groundwork
 #### 3a. The LaCie is your working ground
 
 Work on the LaCie drive, at `/Volumes/LaCie/morocco-museum-raw/`. It is this museum's repository and its store of
-material in one folder, with 4.0 TB free on 25 December 2026. Start with `START-HERE.md`, `GROUNDWORK.md`,
+material in one folder, with 3.9 TB free on 26 December 2026. Start with `START-HERE.md`, `GROUNDWORK.md`,
 `groundwork-summary.json` and `sources-raw/decisions.md`. Keep everything you make or download on the LaCie, not on the
 Mac's internal disk, except caches that tools put there themselves.
 
@@ -192,8 +192,10 @@ The LaCie is formatted exFAT, and that has three consequences:
 
 #### 3c. The material already gathered
 
-Read `groundwork-summary.json` for the real counts. Downloads were still running when this prompt was written, so the
-summary and the folders may hold more than the figures here (state on 25 December 2026, evening):
+Read `groundwork-summary.json` for the real counts (written 26 December 2026, 01:32 UTC: 24,845 manifest lines,
+every one with a licence class in `manifests/harvest_manifest.classified.jsonl`). Two jobs were still running when
+this prompt was finished, and both are resumable: the Wikimedia Commons sets (`scripts/commons.py morocco`, 35 of 125
+sets done) and the Apple Vision OCR (section 3b). The folders may hold more than the figures here.
 
 - **The entity backbone.** `index/wikidata/compact.jsonl.gz`: 176,504 Wikidata items about Morocco and its historical
   states, one line each, with labels in 15 languages (Arabic 112,935, English 111,757, French 67,652, Darija 10,300,
@@ -208,16 +210,32 @@ summary and the folders may hold more than the figures here (state on 25 Decembe
   extract and admin boundaries in `places/`; Copernicus 30 m elevation (221 tiles) and ESA WorldCover land cover in
   `datasets/`; daily weather records of the 21 NOAA GHCN stations in Morocco and Western Sahara in
   `datasets/noaa-ghcn/`; 271 maps of the Perry-Castañeda Library in `maps/pcl/`; the PeriodO periods in `periods/`.
-- **Books.** More than 300 Internet Archive books in `books-public-domain/archive-org/` (the chronicles: al-Istiqsa,
-  Salwat al-anfas, Rawd al-qirtas, al-Bayan al-mughrib, al-Bakri, Leo Africanus, Ibn Khaldun; travellers; protectorate,
-  Jewish and Amazigh studies), searchable page by page in `index/books.sqlite`; and NYU's Arabic Collections Online, up
-  to 567 Arabic books, in `books-public-domain/aco/`. The Arabic books are being OCR'd with Apple Vision into `ocr/`,
-  the chronicles first. 154 books of the Egypt library index are relevant to Morocco
+- **Books.** 434 Internet Archive items in `books-public-domain/archive-org/` (the chronicles: al-Istiqsa, Salwat
+  al-anfas, Rawd al-qirtas, al-Bayan al-mughrib, al-Bakri, Leo Africanus, Ibn Khaldun's Bulaq 'Ibar; travellers;
+  protectorate, Jewish and Amazigh studies; Hespéris and Hespéris-Tamuda), and all 567 volumes of NYU's Arabic
+  Collections Online in `books-public-domain/aco/` (383 about Morocco itself, the rest the Maghrib and al-Andalus;
+  `_selection.jsonl` lists them) — 114 GB in all. `index/books.sqlite` holds 444 books, 478 volumes and 190,834 pages,
+  searchable page by page (FTS5); 64 of the volumes are Apple Vision OCR, and the Arabic is good (Sijilmasa, Marrakesh
+  and the like are found by page in the Bulaq Ibn Khaldun). Fifteen Archive.org books are lending-library only (401);
+  they were not downloaded, and are cited by link. The remaining ACO volumes are OCR'd as the queue reaches them; load
+  each batch with `scripts/index_ocr.py`. 154 books of the Egypt library index are relevant to Morocco
   (`index/egypt-books-morocco-relevant.json`): read them in place, in the Egypt index.
-- **Objects and pictures.** The Met (625 public-domain objects with images), Cleveland (52), the Rijksmuseum (639
-  candidates), the Wellcome Collection, the Smithsonian, the Walters, the Art Institute of Chicago, Penn Museum and the
-  American Numismatic Society (260 coins) in `met-open-access/`, `cleveland-open-access/` and `museums/`; about 12,000
-  Wikimedia Commons files in `images/commons/`, each image with a JSON of its licence, author and description.
+- **Objects, coins and pictures.** The Met (625 public-domain objects with images), Cleveland (52), the Rijksmuseum
+  (503 records, 321 images), the American Numismatic Society (1,743 records; 154 coins with open photographs of both
+  sides), Minneapolis (239 records; images not yet saved, terms to settle), Princeton (68 records, 8 images), the
+  Berlin coin cabinet (8 Mauretanian coins), the Wellcome Collection (283 images), the Smithsonian, the Walters, the Art
+  Institute of Chicago and Penn Museum, in `met-open-access/`, `cleveland-open-access/`, `museums/` and `images/`;
+  about 12,500 Wikimedia Commons files in `images/commons/` (with 39 named files the chatbots asked for, in
+  `named-files/`), each image with a JSON of its licence, author and description; US government photographs (DVIDS,
+  68), ESA (12) and NASA (88 images, 60 captions) in `images/`. Open-museum and unowned-source reports, with every
+  refusal and its reason: `sources-raw/open-museums-harvest-report.md`, `sources-raw/unowned-sources-report.md`.
+- **Inscriptions, languages, research data and articles.** 293 Latin inscriptions of Mauretania Tingitana (EDH) and 109
+  Roman road segments (Itiner-e) in `datasets/`; language data for 17 languages of Morocco (CLDF: WALS, Grambank,
+  PHOIBLE, Glottolog, ASJP); 5 Zenodo, 14 Mendeley and 4 Hugging Face datasets; 20 open-access articles in
+  `articles/pmc/` (two more are link-only, NC-ND); Or HaChaim of Hayyim ibn Attar of Salé in five open versions in
+  `texts/sefaria/`. Report: `sources-raw/chatgpt-1-download-report.md`.
+- **Maps and the land.** 271 Perry-Castañeda maps in `maps/pcl/` and 32 ICGC maps of Morocco in `maps/icgc/`; the USGS
+  records of the Agadir (1960) and al-Haouz (2023) earthquakes.
 - **Modern Morocco.** The constitutions from 1908 to 2011; the treaties and founding texts from Lalla Marnia (1845) to
   the Madrid declaration (1975); 23 volumes of the Foreign Relations of the United States, 1904–1980; census results;
   data.gov.ma; the World Bank indicators. All in `modern/`.
