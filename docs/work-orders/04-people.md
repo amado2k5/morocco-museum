@@ -1,7 +1,7 @@
 # Work order 04 · People: the lists that must not be missed, and the floor of a page
 
-State: draft, 26 December 2026. "OPEN" with a number names a point of `OPEN.md` that no document decides. The
-builder answers it before this order is given out. A step that hangs on such a point says so.
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal
 
@@ -56,7 +56,8 @@ Its page: `/person/abu-al-salim-al-marini/`.
 
 1. A person is kept when one of these holds: born in, died in, buried in or active in a place of the museum; holder of an
    office of a state of the list; author of a work of the museum; member of a group of the museum
-   (`19-source-shapes.md`, section 3). Which statement means "active in" is OPEN 04-1.
+   (`19-source-shapes.md`, section 3). "Active in" means the statement "work location" (P937) and
+   nothing else. Residence is no tie.
 2. Citizenship of Morocco alone ties nobody, except a person on a must-not-miss list (same place).
 3. An item of the lists is due only when its statements give it a tie. An item without one gets one row in
    `schema/gaps.json` with the reason "the list was made by links between pages, not by subject" (section 2, "The
@@ -65,8 +66,8 @@ Its page: `/person/abu-al-salim-al-marini/`.
 5. **Offices against the years of a life.** An office outside them is dropped (same place; check `lives`).
 6. **Aliases.** An alias of Wikidata is a name only after the name guard. Its lists are empty: fill them with what
    reading finds, and give each row its reason.
-7. **Living people.** The two documents differ on who is kept (OPEN 04-2). Until the answer: public office or published work
-   only. The page tells the office and the work, and nothing of private life, health, family, belief or wealth. A person
+7. **Living people.** A living person is kept with a public office, a published work, or a record in sport or
+   the arts (frame 7). The page tells the office, the work or the record, and nothing of private life, health, family, belief or wealth. A person
    known for a trial, a protest or as a victim has no page and is not named (frame 7; `schema/living.json`,
    `schema/caution.json`). Who may be alive is decided by `lib/living.ts`.
 8. The hard block runs before a record is made (`tools/safety/blocked.ts`). A name that only looks like a blocked one is
@@ -74,13 +75,18 @@ Its page: `/person/abu-al-salim-al-marini/`.
 9. The list of people who are never shown runs before a record is made. Every person who died before 750 CE is read by hand
    for the mark `no-depiction` (frame 5).
 10. **The floor.** A page needs an English label and a line of its own; a stated tie; and an account, or a picture, or
-    three or more sourced facts or links of different kinds (`18-page-types.md`, section 2). `plan.md` T6 and
-    `schema/flags.json` say "two connections" (OPEN 04-3). The check `floor` decides, not the hand.
+    three or more sourced facts or links of different kinds (`18-page-types.md`, section 2). This is the one
+    form of the floor. The check `floor` decides, not the hand.
 11. **Count what is missing before 1800.** The stored Wikidata is modern. After the run, count the people by chapter, name
     the chapters with few, and list who is missing from the checklist and from the chronicles of the library. The list goes
     to work order 23; nobody is added from memory.
 12. No text gives a person a people, a faith or a rank that no source states (`frames.md`, section 4). The word is
-    "profession", never "occupation", in an address or a string (`briefs/pages.md`, point 9).
+    "profession", never "occupation", in an address or a string.
+13. **The trial list.** A bulk run has no fixed number at which it stops. It first writes its trial list to the work folder
+    (`$MUSEUM_WORK/trial/people.jsonl`): id, label, kind, tie, and the rule that brought the record. The counts by rule go into the pull
+    request. For each rule, 200 records of its list are read, taken at even steps (all of them where there are fewer). A rule with
+    more than 5 wrong records in its sample is not written: it goes to `QUESTIONS.md` with the wrong records. The other rules are
+    written.
 
 ## 6. Steps
 
@@ -97,9 +103,10 @@ environments are used, each set in the same command as the tool:
 3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
 4. INGEST `node tools/ingest/must.ts`. Read its head first; it does not exist yet. Hold its totals against section 3.
 5. Widen the person rule in `tools/ingest/lib/wd-slice.ts`, a test for each branch in `tests/wikidata-slice.test.ts`.
-6. INGEST `node tools/ingest/wikidata.ts --list`, first as a trial: count who comes in by each branch of rule 1, before
-   and after 1800, living and dead. When one branch brings more than 2,000 people, see OPEN 04-4 before you write them.
-7. Read the first 300 lines of the list for wrong ties, blocked words and private persons. Repair the rule, not the row.
+6. INGEST `node tools/ingest/wikidata.ts --list`, first as a trial: write the trial list of rule 13 and count who comes in
+   by each branch of rule 1, before and after 1800, living and dead.
+7. Read the sample of each rule (rule 13) for wrong ties, blocked words and private persons. Repair the rule, not the row, and read
+   a new sample after a repair.
 8. INGEST `node tools/ingest/wikidata.ts`, `node tools/ingest/islam-museum.ts`, and both once more; then every later tool
    of the fixed order.
 9. Write the rows of `schema/gaps.json`.
@@ -121,8 +128,7 @@ environments are used, each set in the same command as the tool:
 - New tests: a citizen without another tie is left out; the same citizen on a list is kept; an office after the death is
   dropped; two people of one name and other years stay two; an alias that names another person does not become a name.
 - Numbers to reach: rows that have a record + rows with a reason = all rows of the lists (1,500, and the 126 people of
-  the checklist); 800 or more people who may be living and passed the guard (`PEOPLE_FLOORS.living`, D47; OPEN 04-2 can
-  change it); no chapter from the Arab conquest on without a person.
+  the checklist); 800 or more people who may be living and passed the guard (`PEOPLE_FLOORS.living`, D47); no chapter from the Arab conquest on without a person.
 
 ## 8. Read what you made
 
@@ -134,7 +140,7 @@ environments are used, each set in the same command as the tool:
 
 ## 9. Done when
 
-The pull request shows the numbers by branch of the tie rule, by chapter, before and after 1800, living and dead, with a page
+The pull request shows the numbers by branch of the tie rule with the sample of each (read, wrong, written or not), by chapter, before and after 1800, living and dead, with a page
 and below the floor; the rows of the lists with a record and with a reason; the new rows of the name guard; the list of
 changed records; checks and tests as printed. More than 500 records and living people: a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the

@@ -1,7 +1,7 @@
 # Work order 08 · The library
 
-State: draft, 26 December 2026. "OPEN" with a number names a point of `OPEN.md` that no document decides. The
-builder answers it before this order is given out. A step that hangs on such a point says so.
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal
 
@@ -32,8 +32,9 @@ The museum itself reads no book by OCR.
 | `data/source/library-00.jsonl` | 829 records: `pd` 416, `stated-pd` 309, `read-only` 91, `morocco-pd` 11, `nc` 2 | by record |
 | `/Volumes/morocco-build/ref/egypt-museum/tools/ingest/library-matches.py` | the tool to bring over | the sister museum's code |
 
-The other papers of the shelf (laws, treaties, articles, census reports) are in OPEN 08-4 and 08-5: `19-source-shapes.md` gives them
-to this order, and `README.md` and point 5 of its last section give a part to work order 09.
+**The other papers of the documents shelf** are part of this order: the constitutions and treaties (20 lines: `read-only` 17, `pd` 2,
+`us-gov` 1), the 20 open articles of `articles/pmc/`, and the reports of the census. What arrived by request (three resolutions, two
+articles of PLOS ONE, two pages of the mission MINURSO) is work order 09. Rules 12 to 14 hold here.
 
 ## 4. Output
 
@@ -42,7 +43,10 @@ to this order, and `README.md` and point 5 of its last section give a part to wo
   `{"id": …, "hits": [{"s": <source>, "v": <volume>, "p": <page>, "n": <pages that name it>}]}`.
 - `schema/library-books.json`: rows of `volumes`, `ids`, `years`, `leave_out`, `written`, `common_words`, `not_searched`,
   each with `says`.
-- The result of each look at a title page: its form and its file are OPEN 08-2.
+- `schema/library-books.json`, a new list `seen`: one row for each scan whose title page was looked at, `[<record>, <volume>, <day>,
+  "<what the page says: author, title, year, publisher>"]`. What the look finds wrong is a row of the other lists.
+- `schema/documents.json`: a row for each paper of the documents shelf, and their records in `data/source/documents-NN.jsonl`.
+- `schema/gaps.json`: one row for each of the two articles of rule 13.
 
 | Field that this order may change | Rule |
 |---|---|
@@ -64,16 +68,20 @@ Its page: `/source/a-j-dawson-things-seen-in-morocco/`.
 1. **The museum runs no OCR** and starts, stops or edits no job, queue or script of the ground work, `index_ocr.py` included
    (`HARVEST-STATUS.md`; `19-source-shapes.md`, last section, points 1 and 2). `tools/library/ocr-queue.py` and
    `ocr-vision.py` of this repository are not run.
-2. A volume is ready when its pages are in `books.sqlite`. A folder of `ocr/` that is not in the index waits; one message to
-   `ground-work` names them (handoff, section 4a). What "the museum's index" of `README.md` is: OPEN 08-1.
+2. A volume is ready when its pages are in `books.sqlite`. A folder of `ocr/` that is not in the index waits; there is one
+   index, the ground work's, and the museum keeps no copy and loads nothing into it. The builder has asked the ground work to load the
+   folders that are read; the answer was still open on 26 December. Do the other parts of this order first. Export again (step 4)
+   when the answer is there.
 3. A reading never changes under a record. When a new reading arrives the old one stays cited, unless a person moves the
    book in the hand list (`10-library-and-citations.md`, "What a page number means"). Ids, volume labels and readings of the
    829 records stay as they are.
 4. The class of a book: D54 and D66. The year that decides is the latest possible year of print. `stated-pd` is read and
    cited; nothing of it is copied.
 5. **Look at the title page of each scan.** The catalogue names the wrong author, year or volume more often than one
-   thinks. What the page says is a second witness; a year read by OCR alone is none (the lesson on dates). Which scans, and
-   how many: OPEN 08-3.
+   thinks. What the page says is a second witness; a year read by OCR alone is none (the lesson on dates). Every library
+   record gets its look, and its row in `seen`, before the launch (a point of the launch check), in two rounds. *Round 1 is this
+   order:* first the books that an account cites, then the books without an author, without a year or without a sure year. *Round
+   2 is work order 23:* all the others.
 6. No text, no page picture and no scan goes into git (handoff, section 3, rule 7).
 7. "In the library": one hit for each book, at most 8 hits, one edition of a work, a book cannot name what is younger than
    itself, a shared name counts only near its district (`05-ingest.md`, section 2, row 11). Only open books count.
@@ -85,6 +93,15 @@ Its page: `/source/a-j-dawson-things-seen-in-morocco/`.
     when it stands on 5 pages or more).
 11. The book lists are read from the drive's `scripts/countries/`, not from the repository's copies (`19-source-shapes.md`, last
     section, point 5; built with D75).
+12. **The second root of the documents shelf** (a change of phase A; look for it in `tools/library/documents.py` before you begin). The
+    original stays where the ground work put it, and its manifest line names it. The page texts that the museum makes go to
+    `$MUSEUM_WORK/documents-pages/<slug>/pages/NNNN.txt`. The index step looks on the drive first, then there. Nothing is written
+    on the drive. The texts come from the text layer of the file; a file without a text layer is not read here: it is a
+    message to `ground-work`.
+13. **Two articles are left out:** PMC11531600 and PMC8478944. The list that names them came from a closed host, so its line is not
+    live. Each gets a row in `schema/gaps.json` with that reason, and no link.
+14. **The class of an official text** on the shelf is `official-cite`, whatever its manifest line says, except a line of the class `pd` or
+    `us-gov`, which keeps its class. An article keeps its own licence. An official text is cited by page and never copied.
 
 ## 6. Steps
 
@@ -104,13 +121,15 @@ environments are used, each set in the same command as the tool:
 5. Compare: volumes that got text; records that changed; ids that changed (none may).
 6. Test one new volume by hand: INGEST `python3 -I tools/cite/find.py "<a name of the book>" --book <slug>`, then INGEST
    `python3 -I tools/cite/page.py <slug> v.<n> p.<n>`. Open the scan's leaf from the PDF on the drive beside it.
-7. Title pages, in the order of the answer to OPEN 08-3: open the first leaves from the PDF on the drive, into your scratch
-   folder. Write the row; run step 4 again after each batch.
+7. Title pages, round 1, in the order of rule 5: open the first leaves from the PDF on the drive, into your scratch
+   folder. Write the row of `seen`, and a row of the other lists where the record is wrong; run step 4 again after each batch.
 8. Bring `library-matches.py` and its tests over, make it this museum's own, then INGEST `python3 -I
    tools/ingest/library-matches.py --explain <id>` for five records that you know, then the whole run.
-9. INGEST `python3 -I tools/cite/verify.py --verbose <file>` for every account in `content/`: a changed reading must break
+9. The papers of the shelf (rules 12 to 14): make the page texts, add the rows to `schema/documents.json` as text, INGEST
+   `python3 -I tools/library/documents.py`, then INGEST `node tools/ingest/documents.ts`. Read three pages of each paper beside the file.
+10. INGEST `python3 -I tools/cite/verify.py --verbose <file>` for every account in `content/`: a changed reading must break
    no citation.
-10. Land it:
+11. Land it:
 
 - Compare with the published version: `git fetch origin main`, then
   `node tools/ingest/former.ts --dry-run` (the addresses that are lost and their heirs), then
@@ -126,8 +145,8 @@ environments are used, each set in the same command as the tool:
 - `cites` (once with INGEST: `node tools/check/run.ts cites`), `licences`, `sources`, `ids`, `addresses`, `rawtext`, `safety`,
   `residue`, `hygiene`, `encoding`; `npm test` with the tests of the library.
 - New tests: those of `library-matches.py`, with cases of this museum; the ids of the 829 records are the ids of `main`.
-- Numbers to reach: 829 records or more, with the same ids; pages in the index never fewer than 190,834; every volume that
-  is in the index has its `f`, `n` and `r`.
+- Numbers to reach: 829 records or more, with the same ids; pages in the index never fewer than 190,834; every book of round 1
+  has its row in `seen`; every volume that is in the index has its `f`, `n` and `r`.
 
 ## 8. Read what you made
 
@@ -138,7 +157,7 @@ environments are used, each set in the same command as the tool:
 ## 9. Done when
 
 The pull request shows volumes with text before and after; the folders that still wait for the index; the scans looked at,
-with what was changed and why; the numbers of "In the library" by class; the message sent to `ground-work`; the changed
+with what was changed and why; how many records still have no row in `seen`; the papers of the shelf with their pages and class; the numbers of "In the library" by class; what the ground work answered about the index; the changed
 records; checks and tests as printed; and, when more than 500 records change, a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
 faults are repaired; both CI jobs pass.

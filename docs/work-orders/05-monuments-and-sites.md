@@ -1,12 +1,12 @@
 # Work order 05 · Monuments and sites; the examples of the eight doors
 
-State: draft, 26 December 2026. "OPEN" with a number names a point of `OPEN.md` that no document decides. The
-builder answers it before this order is given out. A step that hangs on such a point says so.
+State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal
 
 The monuments and sites of Morocco that the sources place in a place of the museum have records. Every row of the ten
-official lists of protected sites is joined to a record, or is a record, and stands on the page of its province. Every door
+official lists of protected sites is joined to a record, or is a row on the page of its province. Every door
 shows its examples.
 
 ## 2. Before you start
@@ -21,9 +21,10 @@ shows its examples.
 
 | Input | Count, read on 26 December 2026 | Licence and robots |
 |---|---|---|
-| `/Volumes/LaCie/morocco-museum-raw/modern/data/data-gov-ma/*.doc` | 10 lists by region. My count, with merged cells opened: 611 rows with a name of a site. `harvest-leads.md` counted 606 by another way | the manifest's string is the ODbL as adapted by data.gov.ma, its class `cc-by` (OPEN 05-1) |
+| `/Volumes/LaCie/morocco-museum-raw/modern/data/data-gov-ma/*.doc` | 10 lists by region. My count, with merged cells opened: 611 rows with a name of a site. `harvest-leads.md` counted 606 by another way | `odbl`, by the licence sentence of the line (rule 16) |
 | `…/data-gov-ma/cartographie-des-musees-au-maroc.xlsx` | 24 rows with the heading, so 23 museums | the same |
 | `…/data-gov-ma/guide-des-musees-du-maroc.docx` | a guide in Arabic and French; its text says 23 museums (`harvest-leads.md`) | the same |
+| `/Volumes/LaCie/morocco-museum-raw/modern/data/monument-names-fr.jsonl` (line in `harvest_manifest-requests-monuments.jsonl`) | 471 monuments from the French Wikipedia's lists of protected monuments by town: 469 with an Arabic and a Latin-letter name, 397 with a position, 469 with a number of the ministry's own inventory (`external_ids.P5694`); 15 of the 471 were records on `main` | CC0 (labels and positions of Wikidata; the lists give only the selection) |
 | `/Volumes/morocco-build/work/wd/compact.jsonl` | 176,493 lines | CC0; published API (D63) |
 | `/Volumes/LaCie/morocco-museum-raw/index/must-not-miss/buildings-and-sites-top-800.json` | 800 items; the first is a college in London | made from Wikidata, CC0 |
 | `…/must-not-miss/gemini-coverage-checklist-resolved.json` | 335 items: 71 of the kind `site`, 27 `monument` | a lead, not a source |
@@ -37,18 +38,22 @@ with an empty row, and many cells are merged.
 ## 4. Output
 
 - `data/monument/wikidata-NN.jsonl` from `tools/ingest/wikidata.ts`.
-- `data/monument/protected-NN.jsonl` for the rows that join nothing, and `data/holder/…` for the museums, from a new tool
-  (its name and its place in the fixed order: OPEN 05-2).
-- Rows of `schema/gaps.json`.
+- `$MUSEUM_WORK/lists/protected-sites.json`, from a new Python step on the Mac, `tools/ingest/lists_export.py` (as `census_export.py`
+  does it for the census). It opens the `.doc` files, so it runs on the Mac only.
+- From a new tool, `tools/ingest/lists.ts`, which reads that file (`lists` in the order of `schema/imports.json`, after `ancient`):
+  the facts of the joined rows; `data/monument/lists-NN.jsonl` for the monuments of the French names file that are no record yet
+  and that a row of an official list joins; `data/holder/lists-NN.jsonl` for the museums; the rows of the province pages, in
+  `derived/protected/<province>.json`; and the lists as a layer of their own in the data export, with the notice of the ODbL.
+- Rows of `schema/gaps.json`, one for each row of the lists that joins nothing.
 
 | Field | Rule |
 |---|---|
 | `kind` | from the type of the source through `schema/wikidata-types.json`; for a protected site, as the type allows |
-| `label` | the English label; a protected site has only an Arabic name (OPEN 05-3) |
+| `label` | the English label of Wikidata; for a monument that comes from the names file, its French label, tagged `fr` (rule 3) |
 | `desc` | built: "Madrasa in Fez, commissioned by Abu Sa'id Uthman II." |
 | `rel` | `located_in` the nearest place of the museum; `commissioned_by`; `in_period` by the date |
 | `geo`, `geop` | from Wikidata, tested by `framed()` |
-| `facts` | for a protected site: the kind of protection, the year, the number of the gazette, with the list as source |
+| `facts` | for a protected site: the kind of protection, the act, its date and the number of the gazette, with the list as source and its licence named |
 | `flags` | `western-sahara` from the place that holds it; `below-floor` by the check |
 
 The model, from `origin/main`:
@@ -65,23 +70,38 @@ Its page: `/monument/al-attarine-madrasa/`.
    location. No date is needed for a record; the floor decides the page (`19-source-shapes.md`, section 3).
 2. A row of the official lists is joined to a monument or place by its Arabic name **inside its province**, the names folded
    as `readsAs` does (section 2, the row of data.gov.ma).
-3. A row that joins nothing becomes a monument with the gazette as its source. It stays below the floor until it has a
-   position or a second fact, and is a row of the part "Protected sites" on its province's page (same place).
-4. The words are "protected by Morocco's law on monuments", with the year (same place). The kind of protection is what the
-   cell says: الترتيب or التقييد. Their English words are OPEN 05-4. A row whose cell says that a procedure is open is not
-   yet protected, and is not called so.
+   - A row joins a record when both lie in the same commune or province **and** the Arabic name of the row equals a name of the
+     record. It then adds its facts to that record.
+3. **The French names.** A row that finds no record is looked up in `monument-names-fr.jsonl`.
+   - It joins a line of that file only by the Arabic name **and** the town. A name alone is no join, because names repeat.
+   - The French label is then the name of the record, tagged `fr`. The English label is a variant where it differs.
+   - A generic label ("Médina") is read by hand before it is used. A label or an alias with broken letters is not used.
+   - That a monument stands in this file is no proof of protection. The act and its date come from the ministry's list only.
+   - Every identifier is read back with its label in the same step.
+   - A line of the file that no official row joins makes no record by itself. It is a monument by rule 1 or it is left out.
+   **A row that joins nothing is no record.** It is a row of the part "Protected sites of this province, from the official list" on
+   its province's page: the Arabic name as text, the kind in English (rule 4), the act and its date. Each such row is one row of
+   `schema/gaps.json` with the reason "no name in Latin letters in a source". No Latin form is made (D59).
+4. **The two kinds of protection** (the numbers are of the 611 rows). الترتيب (303 rows, and 2 spelt الرتيب) is "classified". التقييد
+   (303 rows, and 1 spelt لتقييد) is "listed". These words are the museum's translation: the Arabic word stands beside the
+   English at its first use on a page, and the list of words on the method page says that the translation is the museum's. If a
+   text of the law in the library gives English words, use those and say so in the pull request. Two rows say that a procedure is open
+   (إجراء البحث من اجل الترتيب). Such a site is not yet protected and is not called so.
 5. Every row is a due item of target T1 (same place).
-6. The list of Laâyoune and Guelmim names sites south of the parallel. Such a record has the flag `western-sahara`, and the
-   sentence of rule 4 is a report of a legal act of Morocco, not a statement on whose ground it is (D43, D53, D60). Its
-   wording there is OPEN 05-5.
+6. **The sentence about protection** is one of these two, for every site, north and south: "Classified by <act> of <date>" or "Listed
+   by <act> of <date>", and then "(the list of protected sites of Morocco's ministry of culture)" as the source. It reports an act
+   and its date. No other sentence about protection is written. The list of Laâyoune and Guelmim names sites south of the
+   parallel: such a record has the flag `western-sahara`, and the standing note stands there as on every flagged page (D43, D53,
+   D60).
 7. The 23 museums become holders of the kind `museum` with their town (same place). The guide is read to check a name; no
    text of it is copied.
 8. The door examples are the records whose kind stands in `schema/doors.json`. The medina, the mellah, the kasbah and the
-   ksar are kinds of the class `place` and of the class `monument`: one thing gets one record (OPEN 05-6). A place whose name
+   ksar are kinds of the class `place` and of the class `monument`: one thing gets one record. A lived-in
+   quarter or village is a place; a single building is a monument; the type of the source decides. A place whose name
    says "Medina of", "Mellah of" or "Kasbah of" has that kind and is a place (D49).
 9. **The door words.** The words in Arabic and in Tifinagh for a door come only from a source. Today the mellah and the
    agadir have one from Wikidata. The other six stay without, each with a row in `gaps.json` (`plan.md`, section 4b).
-10. Mosques stand on the page of their place under "Here" (`briefs/pages.md`, point 10). The stored Wikidata holds very many
+10. Mosques stand on the page of their place under "Here" (`18-page-types.md`, section 3). The stored Wikidata holds very many
     mosques with a name and a point only. Such a mosque is a row there and has no page.
 11. A monument with no `located_in` of the museum is left out and counted. A monument outside the frame has the flag
     `off-map` (`schema/flags.json`).
@@ -91,6 +111,15 @@ Its page: `/monument/al-attarine-madrasa/`.
 14. A museum is placed by its own address, never by the origin of its objects (the sister museum's rule "place of the object").
 15. A site of human remains, a shrine or a synagogue in use: the line says what it is, and nothing of who may enter unless a
     source says it.
+16. **The licence of the official lists** is the class `odbl`. The facts of a row (the act, its date, the kind of protection, the place)
+    may stand on a record, with the list as their source and its licence named, as the seats of OpenStreetMap do (D64). The lists
+    are also kept as a layer of their own in the data export, with the notice of the ODbL.
+17. **The examples of a door.** Each door needs three examples with a picture. A door with fewer shows no slide show, and the launch
+    check names it. No example is taken from another door to fill the number.
+18. **The trial list.** A bulk run has no fixed number at which it stops. It first writes its trial list to the work folder
+    (`$MUSEUM_WORK/trial/monuments.jsonl`): id, label, kind, tie, and the rule that brought the record. The counts by rule go into the
+    pull request. For each rule, 200 records of its list are read, taken at even steps (all of them where there are fewer). A rule
+    with more than 5 wrong records in its sample is not written: it goes to `QUESTIONS.md`. The other rules are written.
 
 ## 6. Steps
 
@@ -107,13 +136,14 @@ environments are used, each set in the same command as the tool:
 3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
 4. Read the ten lists. The groundwork turned them into text with `textutil`, a tool of macOS, into your scratch folder:
    `textutil -convert html -output <scratch>/<name>.html <file>.doc`. Open the merged cells: a province or a decree can stand
-   for many rows. Count rows with a name against section 3. Then write the tool that does the same into the work folder.
-5. INGEST the new tool for the protected sites. Read its report: joined, new, empty, open procedures, provinces that it
-   could not read.
-6. Widen the monument rule in `lib/wd-slice.ts`, with tests, and count first: INGEST `node tools/ingest/wikidata.ts --list`.
-   When the class would grow by more than 2,000, see OPEN 04-4.
-7. INGEST `node tools/ingest/wikidata.ts`, `node tools/ingest/islam-museum.ts`, both once more, then the new tool, then every
-   later tool of the fixed order.
+   for many rows. Count rows with a name against section 3. Then write `lists_export.py`, which does the same into the work
+   folder, and `lists.ts`, which reads that file.
+5. INGEST `python3 -I tools/ingest/lists_export.py`, then `node tools/ingest/lists.ts --list`. Read the report: joined to a
+   record, joined through the French names, rows of a province page, empty, open procedures, provinces that it could not read.
+6. Widen the monument rule in `lib/wd-slice.ts`, with tests, and write the trial list first (rule 18): INGEST
+   `node tools/ingest/wikidata.ts --list`.
+7. INGEST `node tools/ingest/wikidata.ts`, `node tools/ingest/islam-museum.ts`, both once more, then `ancient` if it
+   exists, then `node tools/ingest/lists.ts`, then every later tool of the fixed order.
 8. Look at the eight door pages in the local server (`npm run serve` after the build).
 9. Land it:
 
@@ -131,10 +161,13 @@ environments are used, each set in the same command as the tool:
 - `positions`, `territory`, `gaps`, `ledes`, `ids`, `schema`, `sources`, `licences`, `values`, `encoding`, `empty`,
   `weight`; `floor` and `ties` when they exist.
 - New tests: a merged cell gives its value to each of its rows; a row joins only inside its province; an empty row makes
-  nothing; a row with an open procedure is not called protected.
-- Numbers to reach: joined + new + left out with a reason = the rows that the tool counted, and no fewer than 606; 23
-  holders from the list of museums; each of the ten lists gives at least as many rows as section 3 says. How many
-  examples each door must have is OPEN 05-7.
+  nothing; a row with an open procedure is not called protected; a name of the
+  French file in another town joins nothing; a row that joins nothing makes no record and one line in `gaps.json`; no page holds
+  another sentence about protection than the two of rule 6.
+- Numbers to reach: joined to a record + joined through the French names + rows of province pages + left out with a reason = the rows
+  that the tool counted, 611 or more; 23
+  holders from the list of museums; each of the ten lists gives at least as many rows as section 3 says. Each
+  door has three examples with a picture, or the launch check names it.
 
 ## 8. Read what you made
 
@@ -147,7 +180,7 @@ environments are used, each set in the same command as the tool:
 
 ## 9. Done when
 
-The pull request shows the rows of each official list with joined, new and left out; monuments by kind and by region; the
+The pull request shows the rows of each official list with joined, joined through the French names, on the province's page and left out; monuments by kind and by region; the
 examples of each door; the museums; the rows of `gaps.json`; the changed records; checks and tests as printed. More than 500
 records: a fresh helper that had no part in the work reads the records and
 the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
@@ -157,5 +190,5 @@ faults are repaired; both CI jobs pass.
 
 - A kind of thing has no kind in `schema/kinds.json`.
 - A row of the lists names a site in Western Sahara, in Ceuta or in Melilla and the frames do not cover its sentence.
-- The licence string of a file says something else than the class.
+- The licence sentence of a file changes, or a second file of the lists comes (the ground work was asked for a French version).
 - Two sources put one monument in two provinces.
