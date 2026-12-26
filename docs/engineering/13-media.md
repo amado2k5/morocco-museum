@@ -125,6 +125,9 @@ one line for a record. The folder is there as soon as there is one link. The sit
   `$MUSEUM_WORK/objects/commons-candidates-<set>.json` (the ids of the persons who state it), and on a record in
   `$MUSEUM_WORK/pictures/trial.json` (`"living": true`), where the picture stands under `refused` until it is judged. The check `licences`
   asks the same.
+- **The picture statement (P18) of such a person** needs that line wherever it is proposed: on a place, a monument or an event too, by a
+  category, a set or by hand, under any of its names and as another upload of the same bytes. In the report the picture itself has the
+  mark `living` with the ids of the persons. The check `licences` asks the same of every record, for the statements that stand in `x.p18`.
 - A file whose page or manifest line names a closed holder (`holders` in `schema/closed-sites.json`) gets no record and no link.
   Entities of HTML and codes of an address are decoded before the names and hosts are looked for, however often they were escaped.
 - Three statements speak of the licence of a file: its name on the file page, its address there (`license_url`) and the manifest line.
