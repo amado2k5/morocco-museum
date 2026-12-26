@@ -22,13 +22,13 @@ import { ROOT } from './paths.ts';
 export type Licence = { cls: string; version?: string; name?: string; copy: boolean };
 
 // The classes that schema/licences.json marks `copy: true`; tests/licence.test.ts holds the two together.
-export const COPY: ReadonlySet<string> = new Set(['pd', 'cc0', 'cc-by', 'cc-by-sa', 'ogl', 'us-gov', 'odbl', 'official', 'open-attribution', 'copernicus-dem']);
+export const COPY: ReadonlySet<string> = new Set(['pd', 'cc0', 'cc-by', 'cc-by-sa', 'ogl', 'us-gov', 'official', 'open-attribution', 'copernicus-dem']);
 
 /** Words of a holder that forbid the copying of a document, whatever else the sentence opens. tools/library/documents.py has the same words. */
 export const FORBIDS_COPY = /forbids? (?:any |all )?(?:other )?(?:reproduction|copying)|without (?:the )?prior (?:written )?permission|not the documents?\b/;
 
-/** The classes that nobody copies. A harvest list may give one of them in the place of a statement. */
-const CLOSED: ReadonlySet<string> = new Set(['no-known-restrictions', 'stated-pd', 'morocco-pd', 'official-cite', 'read-only', 'link-only', 'nc', 'unknown', 'withdrawn']);
+/** The classes that nobody copies, `odbl` among them: it is a licence of data. A harvest list may give one of them in the place of a statement. */
+const CLOSED: ReadonlySet<string> = new Set(['odbl', 'no-known-restrictions', 'stated-pd', 'morocco-pd', 'official-cite', 'read-only', 'link-only', 'nc', 'unknown', 'withdrawn']);
 
 /** One form for every spelling: small letters without accents; hyphens, underscores, slashes and apostrophes are spaces. */
 const plain = (raw: string): string => {

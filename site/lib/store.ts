@@ -86,7 +86,7 @@ export type Store = {
     classes: Record<string, { label: string; plural: string; hall: string; page: boolean }>;
     kinds: Record<string, Record<string, [string, string]>>;
     predicates: Record<string, { out: string; in: string; sym?: boolean }>;
-    licences: Record<string, { label: string; copy: boolean; url?: string; attribution?: boolean; share_alike?: boolean; note?: string; credit?: string; liability?: string; passes_on?: boolean }>;
+    licences: Record<string, { label: string; copy: boolean; data?: boolean; url?: string; attribution?: boolean; share_alike?: boolean; note?: string; credit?: string; liability?: string; passes_on?: boolean }>;
   };
   site: Record<string, any>;
 };

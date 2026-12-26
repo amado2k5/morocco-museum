@@ -204,7 +204,7 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
   const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
   // The class of an official document says in its own note what the museum does; the other notes are for the makers.
-  if (rights) row(t('rec.rights'), document && rights.note ? `${rights.label}. ${rights.note}` : t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
+  if (rights) row(t('rec.rights'), document && rights.note ? `${rights.label}. ${rights.note}` : t(rights.copy ? 'rec.rights.open' : rights.data ? 'rec.rights.data' : 'rec.rights.closed', rights.label));
   // The offices that the record gives with a date, each with the source of the statement. The connections below
   // name the same offices without their years.
   const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
