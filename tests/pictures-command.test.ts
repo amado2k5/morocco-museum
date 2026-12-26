@@ -174,6 +174,7 @@ test('the media records of a set: each file that stays out has its reason, and a
     { n: 9001 }, { n: 9002, side: { description: 'Hassan Zzname at a gate in Morocco.', categories: 'Portraits' } }, { n: 9003, side: { categories: 'Portraits' } },
     { n: 9004, side: { categories: 'Views of Lisbon, Portugal', description: 'A gate.' } }, { n: 9005 }, { n: 9006, manifest: false }, { n: 9007, side: { description: `A ${WORD} gate.` } },
     { n: 9008, side: '{ half' }, { n: 9009, path: 'images/commons/zz-other/9009.jpg' }, { n: 9010, side: { license: 'All rights reserved', license_url: '' } }, { n: 9011 },
+    { n: 9012, side: { credit: 'Société américaine\nde numismatique' } }, { n: 9013, side: { artist: 'Photo: <a href="https://ids.si.edu/x">museum</a>' } },
   ]);
   const print = (n: number): string => n.toString(16).padStart(64, '0');
   const list = c.run('commons-media.ts', '--list', 'zz-set');
@@ -183,7 +184,9 @@ test('the media records of a set: each file that stays out has its reason, and a
   assert.equal(refused['9008'], 'the sidecar is not JSON');
   assert.equal(refused['9009'], 'kept by another set: zz-other');
   assert.ok(refused['9010']);
-  assert.deepEqual(Object.keys(refused), ['9007', '9008', '9009', '9010']);
+  assert.match(refused['9012'], /names the American Numismatic Society, a closed holder/);
+  assert.match(refused['9013'], /names the Smithsonian, a closed holder/);
+  assert.deepEqual(Object.keys(refused), ['9007', '9008', '9009', '9010', '9012', '9013']);
   assert.deepEqual((c.read(join(c.work, 'objects', 'commons-candidates-zz-set.json')) as Json[]).map((r) => r.id.slice(-4)), ['9001', '9002', '9003', '9004', '9005', '9011']);
 
   // The trial, before anybody has looked. It writes no link and no fingerprint.

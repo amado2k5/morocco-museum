@@ -1,5 +1,5 @@
 {
-  "about": "Sites whose robots.txt says no: to all robots, or to an agent of Claude by name (ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai). An AI agent runs the harvest of this museum, so a site that names such an agent has said no to this harvest, whatever name the harvest sends as its user agent (decision D63). The museum takes nothing from these hosts: it reads no page, cites no page, and uses no data file and no picture of them, also when the file has an open licence. Read robots.txt, comment lines included, before the first request to a new site and to the host that its files come from; when it says no, add a row here. Rows: host, what its robots.txt said, the day it was read. A host stands for its subdomains too. Read by tools/ingest/lib/closed.ts: the reader of the harvest manifest leaves out every file of such a host, and the check `closed` fails when a record, a source, a holder, a list of the schema or the index of the pictures names one.",
+  "about": "Sites whose robots.txt says no: to all robots, or to an agent of Claude by name (ClaudeBot, Claude-Web, Claude-User, Claude-SearchBot, anthropic-ai). An AI agent runs the harvest of this museum, so a site that names such an agent has said no to this harvest, whatever name the harvest sends as its user agent (decision D63). The museum takes nothing from these hosts: it reads no page, cites no page, and uses no data file and no picture of them, also when the file has an open licence. Read robots.txt, comment lines included, before the first request to a new site and to the host that its files come from; when it says no, add a row here. Rows: host, what its robots.txt said, the day it was read. A host stands for its subdomains too. Read by tools/ingest/lib/closed.ts: the reader of the harvest manifest leaves out every file of such a host, and the check `closed` fails when a record, a source, a holder, a list of the schema or the index of the pictures names one. `holders`: holders whose pictures the museum does not take from anybody, also when another site passes them on, as Wikimedia Commons does: a host with all its subdomains, the name for a message, and the names, each found in any letters, with or without its accents, over a line break and in the words of a longer name. The importer of Wikimedia Commons refuses such a file before it makes a record, the linker gives it to nobody, and the check `closed` fails when a picture (`media/`) names one.",
   "sites": [
     ["agbu.org", "Names ClaudeBot", "2026-12-24"],
     ["aljazeera.com", "Forbids automated reading and use by AI without written permission; names Claude's agents", "2026-12-24"],
@@ -68,5 +68,9 @@
     ["whed.net", "Names anthropic-ai, ClaudeBot and Claude-Web", "2026-12-24"],
     ["yadda.icm.edu.pl", "Names ClaudeBot", "2026-12-24"],
     ["zawya.com", "Blocks reading of a page for a user by AI; names Claude's agents, Claude-User included", "2026-12-24"]
+  ],
+  "holders": [
+    ["numismatics.org", "the American Numismatic Society", ["American Numismatic Society", "Société américaine de numismatique", "Société numismatique américaine"]],
+    ["si.edu", "the Smithsonian", ["Smithsonian", "Smithsonien"]]
   ]
 }

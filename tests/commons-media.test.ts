@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { aiMade, authorOf, authorUnknown, captionOf, categoriesOf, commonsFlags, commonsLicence, commonsMediaRecord, creditLine, creditOf, fileTitle, localPd, lookedProblems, originOf, plain, unusableWhy, usGroundProblems } from '../tools/ingest/lib/commons-media.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
+import { HOLDER_FORMS } from './holder-fixture.ts';
 
 const picture = { base: 'commons/123', w: [400, 960], ow: 1500, oh: 1000, fmt: 'avif' };
 const side = {
@@ -362,4 +363,22 @@ test('a file that gives no picture is counted with its reason, and a PDF is neve
   assert.equal(unusableWhy('File:A book of 1920.pdf', true), 'a pdf file, and only pictures are taken');
   assert.match(unusableWhy('File:A gate.jpg', false), /its size is not known: run tools\/media\/probe\.ts/);
   assert.match(unusableWhy('File:A gate.tif', true), /too small, unreadable, or failed/);
+});
+
+test('a file whose page names a closed holder gets no record, whatever its licence', () => {
+  assert.ok('rec' in commonsMediaRecord(side, picture));
+  for (const [what, text] of HOLDER_FORMS) for (const field of ['credit', 'artist', 'description', 'categories', 'title'] as const) {
+    const made = commonsMediaRecord({ ...side, license: 'CC0', [field]: text }, picture);
+    assert.match('why' in made ? made.why : 'a record', /^its page names (?:the American Numismatic Society|the Smithsonian), a closed holder/, `${what}, in ${field}`);
+  }
+  const made = commonsMediaRecord({ ...side, file_url: 'https://ids.si.edu/1.jpg' }, picture);
+  assert.match('why' in made ? made.why : 'a record', /closed holder/);
+});
+
+test('a file whose record would name a site that says no gets no record, so the check `closed` never meets one', () => {
+  const made = commonsMediaRecord({ ...side, credit: 'https://www.britishmuseum.org/collection/1' }, picture);
+  assert.match('why' in made ? made.why : 'a record', /^its record would name britishmuseum\.org, whose robots\.txt says no/);
+  // The words of the file page go into the record too (`x.said`).
+  const said = commonsMediaRecord({ ...side, description: `${'A temple at the river. '.repeat(11)}See britishmuseum.org.` }, picture);
+  assert.match('why' in said ? said.why : 'a record', /would name britishmuseum/);
 });

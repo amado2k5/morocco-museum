@@ -57,3 +57,45 @@ export function closedNamed(text: string, sites: ClosedRow[] = closedSites()): C
   for (const m of text.toLowerCase().matchAll(finder(sites))) found.add(m[1]!);
   return sites.filter(([h]) => found.has(h!.toLowerCase()));
 }
+
+/** A holder whose pictures the museum takes from nobody: its host, its name in a message, and the names that a page may use. */
+export type ClosedHolder = [host: string, name: string, names: string[]];
+let holders: ClosedHolder[] | undefined;
+export function closedHolders(): ClosedHolder[] {
+  holders ??= (JSON.parse(readFileSync(join(ROOT, 'schema', 'closed-sites.json'), 'utf8')) as { holders: ClosedHolder[] }).holders;
+  return holders;
+}
+
+/** A text of a file page as words: no markup, no codes of an address or of HTML, small letters, no accents and no marks that the eye does not see. */
+function readable(text: string): string {
+  return text.replace(/<[^>]*>/g, ' ').replace(/&(?:nbsp|#160|#xa0);/gi, ' ').replace(/&amp;/gi, '&')
+    .replace(/(?:%[0-9a-f]{2})+/gi, (m) => { try { return decodeURIComponent(m); } catch { return m; } })
+    .normalize('NFKD').replace(/[\p{M}\p{Cf}]/gu, '').toLowerCase();
+}
+const holderFinders = new WeakMap<ClosedHolder[], [ClosedHolder, RegExp][]>();
+/** The words of a name stand in their order, with anything but a letter or a digit between them. A longer last word counts: "smithsonienne". */
+function holderFinder(list: ClosedHolder[]): [ClosedHolder, RegExp][] {
+  let out = holderFinders.get(list);
+  if (!out) {
+    out = list.map((row) => {
+      const names = row[2].map((n) => readable(n).split(/[^\p{L}\p{N}]+/u).filter(Boolean).map(escaped).join('[^\\p{L}\\p{N}]+'));
+      return [row, new RegExp(`(?<![a-z0-9-])${escaped(row[0])}(?![a-z0-9-]|\\.[a-z0-9])|(?<![\\p{L}\\p{N}])(?:${names.join('|')})`, 'u')];
+    });
+    holderFinders.set(list, out);
+  }
+  return out;
+}
+
+/** The closed holder that any text of a value names, by a host or by its name. Each text is read alone: two fields are not one name. */
+export function closedHolder(value: unknown, list: ClosedHolder[] = closedHolders()): ClosedHolder | undefined {
+  if (typeof value === 'string') {
+    // The address of a link stands inside the markup, so the text is read with it and without it.
+    const texts = [readable(value), readable(value.replace(/[<>]/g, ' '))];
+    return holderFinder(list).find(([, re]) => texts.some((t) => re.test(t)))?.[0];
+  }
+  if (!value || typeof value !== 'object') return undefined;
+  for (const v of Object.values(value)) { const found = closedHolder(v, list); if (found) return found; }
+  return undefined;
+}
+/** Why a picture of a closed holder is not taken, as one line of a list of refusals. */
+export const holderWhy = (h: ClosedHolder): string => `its page names ${h[1]}, a closed holder (schema/closed-sites.json)`;

@@ -2,6 +2,7 @@
 // Pure functions: no file access. The record names the author, the licence and the file page, as the licences ask.
 // It carries no edge: linking a picture to a monument, a place or a person is the work of tools/ingest/pictures.ts.
 import { isHumanRemains, isHumanRemainsCaption, prophetWords, prophetWordsInHeading } from './flags.ts';
+import { closedHolder, closedNamed, holderWhy } from './closed.ts';
 import { tidy } from './jsonl.ts';
 import { country } from './country.ts';
 import { normaliseLicence } from './licence.ts';
@@ -26,6 +27,9 @@ export const clip = (s: string, max: number): string => {
 export function plain(s: string | undefined): string {
   return tidy((s ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '));
 }
+
+/** The description of the file page as the linker reads it, in a trial and in a real run. */
+export const saidOf = (s: Sidecar): string => [...plain(s.description).replace(/[\u202a-\u202e\u2066-\u2069]/g, '')].slice(0, 300).join('').trim();
 
 /** Why a file of the harvest gives no picture. `probed`: the probe index holds it. */
 export function unusableWhy(title: string, probed: boolean): string {
@@ -272,6 +276,8 @@ export function commonsMediaRecord(
 ): { rec: Rec } | { why: string } {
   const id = String(s.pageid ?? '');
   if (!/^\d+$/.test(id)) return { why: 'no page id' };
+  const holder = closedHolder(s);
+  if (holder) return { why: holderWhy(holder) };
   const lic = commonsLicence(s, elsewhere);
   if (!lic.copy) return { why: lic.why! };
   const ai = aiMade(s);
@@ -295,24 +301,25 @@ export function commonsMediaRecord(
   const cats = categoriesOf(s);
   // The other names of the file: the linker knows a picture by each of them.
   const also = [...new Set((s.asked ?? []).map((t) => plain(t)).filter((t) => /^File:/.test(t) && t.replace(/_/g, ' ') !== plain(s.title).replace(/_/g, ' ')))];
-  return {
-    rec: {
-      id: `media/commons-${id}`, kind: 'image', label: clip(label, 90),
-      // The description of the file is the alternative text when it is in Latin letters and says what the picture
-      // shows; otherwise the title is.
-      desc: clip(desc && LATIN.test(desc) ? desc : label, 240),
-      facts,
-      ...(hidden ? {} : { file: { base: picture.base, w: picture.w, ow: picture.ow, oh: picture.oh, fmt: picture.fmt } }),
-      lic: lic.cls, credit: creditLine(s), page: s.description_url,
-      // The data does not hand out what the museum does not show: a hidden picture gives the address of its file page
-      // only, not of the picture.
-      src: [{ id: 'source/wikimedia-commons', loc: plain(s.title), url: (hidden ? s.description_url : s.file_url ?? s.description_url).split('?')[0], ...(at ? { at } : {}) }],
-      prov: { by: 'ingest/commons-media', v: 1 },
-      ...(flags.length ? { flags } : {}),
-      x: {
-        ...(hidden ? { base: picture.base } : {}), ...(s.set ? { set: s.set } : {}), ...(s.license_url ? { licence_url: s.license_url } : {}),
-        ...(cats.length ? { categories: cats } : {}), ...(also.length ? { also } : {}),
-      },
+  const rec: Rec = {
+    id: `media/commons-${id}`, kind: 'image', label: clip(label, 90),
+    // The description of the file is the alternative text when it is in Latin letters and says what the picture
+    // shows; otherwise the title is.
+    desc: clip(desc && LATIN.test(desc) ? desc : label, 240),
+    facts,
+    ...(hidden ? {} : { file: { base: picture.base, w: picture.w, ow: picture.ow, oh: picture.oh, fmt: picture.fmt } }),
+    lic: lic.cls, credit: creditLine(s), page: s.description_url,
+    // The data does not hand out what the museum does not show: a hidden picture gives the address of its file page
+    // only, not of the picture.
+    src: [{ id: 'source/wikimedia-commons', loc: plain(s.title), url: (hidden ? s.description_url : s.file_url ?? s.description_url).split('?')[0], ...(at ? { at } : {}) }],
+    prov: { by: 'ingest/commons-media', v: 1 },
+    ...(flags.length ? { flags } : {}),
+    x: {
+      ...(hidden ? { base: picture.base } : {}), ...(s.set ? { set: s.set } : {}), ...(s.license_url ? { licence_url: s.license_url } : {}),
+      ...(cats.length ? { categories: cats } : {}), ...(also.length ? { also } : {}),
     },
   };
+  // The check `closed` fails on a record that names such a site anywhere, and the tool puts the words of the file page into the record too.
+  const site = closedNamed(JSON.stringify([rec, saidOf(s)]))[0];
+  return site ? { why: `its record would name ${site[0]}, whose robots.txt says no (schema/closed-sites.json)` } : { rec };
 }
