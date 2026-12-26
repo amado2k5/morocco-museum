@@ -53,6 +53,17 @@ test('where two records name one file, the one that withholds it wins, in either
   for (const records of [two, [...two].reverse()]) assert.match(uploadRule(records, LICENCES, review)('test/open-400.avif') ?? 'allowed', /media\/test-kept/);
 });
 
+test('the rule counts the picture links beside the records: a flagged record withholds a picture that only a link gives it', () => {
+  const of = (...img: string[]) => ({ id: 'person/linked', img, by: [], file: 'derived/pictures/person.jsonl', line: 1 });
+  const rule = (links: ReturnType<typeof of>[], flags: string[]) => readUploadRule({ records: [pic('open'), pic('lamp'), rec('person/linked', { flags, img: ['media/test-lamp'] })], links, licences: LICENCES, review });
+  // The record alone names the lamp. The other picture stands with it by a link only.
+  assert.equal(rule([], ['no-depiction'])('test/open-400.avif'), undefined);
+  assert.match(rule([of('media/test-open')], ['no-depiction'])('test/open-400.avif') ?? 'allowed', /it is a picture of person\/linked, which carries the flag no-depiction/);
+  // The link does not take the place of the record's own pictures.
+  assert.match(rule([of('media/test-open')], ['no-depiction'])('test/lamp-400.avif') ?? 'allowed', /person\/linked/);
+  assert.equal(rule([of('media/test-open')], [])('test/open-400.avif'), undefined);
+});
+
 test('the rule on the records of this museum: every file of the index in git may go up, and an unknown one may not', () => {
   const rule = readUploadRule();
   const { lines } = readIndex();
