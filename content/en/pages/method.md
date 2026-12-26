@@ -61,7 +61,7 @@ Checks run on every change to the museum, before the change is accepted. They te
 
 ## How much is written
 
-A record has a page of its own only when there is something to read or to see on it. {{n:below}} records are below that floor today. Each of them stands as a line on the page of the record that it belongs to, in the search and in the [open data](/about/data/).
+A record has a page of its own only when there is something to read or to see on it. {{n:below}} records are below that floor today. Each of them stands as a line on the page of the record that it belongs to or in the list of its class, in the search and in the [open data](/about/data/).
 
 An account is a longer text about one record. The two tables count the accounts that are long enough to be called one, and the records with a picture that the museum may show. The build of the site counts them, so the figures are those of the pages that you read now.
 

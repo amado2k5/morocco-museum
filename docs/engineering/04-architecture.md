@@ -293,14 +293,14 @@ The checks of decision D77, one line each:
 
 | Check | Holds | File |
 |---|---|---|
-| `floor` | a page exists exactly for each record at or above the floor; a record below it is a row, a search entry and a line of the data (T6) | `tools/check/floor.ts`, the rule in `site/lib/floor.ts` |
-| `coverage` | every text meets the floor of its kind, or a row of `schema/gaps.json` says why not (T3 to T5); `npm run coverage` writes the figures | `tools/check/coverage.ts` |
-| `claims` | every figure about the museum is printed by its key from the data, and no count is typed (T19) | `tools/check/claims.ts` |
+| `floor` | a page exists exactly for each record at or above the floor; a record below it is a row, a search entry and a line of the data (T6); no page links to a record without a page | `tools/check/floor.ts`, the rule in `site/lib/floor.ts` |
+| `coverage` | every text meets the floor of its kind, or a row of `schema/gaps.json` says why not, in 12 words or more of its own and with three known places that were searched (T3 to T5); `npm run coverage` writes the figures | `tools/check/coverage.ts` |
+| `claims` | every figure about the museum is printed by its key from the data, and no count is typed: in a string, in a template, on any built page (T19); the fixed facts stand in `schema/claims.json` | `tools/check/claims.ts`, the finder in `tools/check/counts.ts` |
 | `scripts` | Arabic, Tifinagh and Hebrew name their language and direction, keep their brackets, and are in the subset typeface (T13) | `tools/check/scripts.ts` |
 | `sitemaps` | every page is in one sitemap; the one exception is a day of the calendar without a record | `tools/check/built.ts` |
 | `territory` | also: the page of a chapter since 1956 carries the standing note on Western Sahara | `tools/check/territory.ts` |
 | `npm run check:deterministic` | two builds give the same bytes (T17); a command of its own and a step of `validate` | `tools/check/deterministic.ts` |
-| `npm run check:launch` | what is not yet full, by name: accounts, doors, title pages, resolutions, sources of people without a date of death, first words, `MIN_NODES` | `tools/check/launch.ts` |
+| `npm run check:launch` | what is not yet full, by name: accounts, doors, title pages by volume, resolutions (`schema/standing.json`), the comparison of the lines "In one line", sources of people without a date of death, first words, `MIN_NODES` | `tools/check/launch.ts` |
 
 ## 11. Workflows
 
