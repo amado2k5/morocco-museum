@@ -10,16 +10,28 @@ import { h, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { leavesOf, Notes, prose, type Leaves } from '../lib/prose.ts';
 import type { R, Store } from '../lib/store.ts';
-import { longViewFaults, type LongViewRule, type Part, type Story } from '../lib/story.ts';
+import { longViewFaults, WALK, type LongViewRule, type Part, type Story } from '../lib/story.ts';
 import { t } from '../lib/strings.ts';
 import { plainOf } from '../lib/texts.ts';
 import { landTiles } from '../lib/turns.ts';
-import { citeLine, crumbs, figure, kindLabel, link } from './parts.ts';
+import { marksMap } from './locator.ts';
+import { citeLine, crumbs, figure, hasThumb, kindLabel, link, picturesOf } from './parts.ts';
 import { cardBody, cardSlides, cardsWritten, cardTexts, PERSPECTIVES_CSS } from './perspectives.ts';
 import { sourceItems } from './record.ts';
 import { page } from './shell.ts';
 
-const STORY_CSS = raw('<link rel="stylesheet" href="/assets/story.css">');
+/** The picture of a part: the one that it names; at a stop of a walk else the lead picture of its place, when the museum shows it to everyone. */
+function pictureOf(store: Store, story: Story, p: Part): string | undefined {
+  if (p.picture || story.kind !== WALK) return p.picture;
+  const rec = p.place ? store.byId.get(p.place) : undefined;
+  const first = rec && hasThumb(store, rec) ? picturesOf(rec)[0] : undefined;
+  return first && !store.byId.get(first)?.flags?.length ? first : undefined;
+}
+
+/** The question of a stop. */
+const askLine = (p: Part, notes: Notes, leaves: Leaves): string => (p.ask ? `<div class="ask"><p class="k">${h`${t('story.ask')}`.s}</p>${prose(p.ask, notes, 1, leaves).s}</div>` : '');
+
+export const STORY_CSS = raw('<link rel="stylesheet" href="/assets/story.css">');
 
 /** The record of a part's place, and the land that it lies in. */
 function placeOf(store: Store, p: Part): { rec: R; land?: R } | undefined {
@@ -56,12 +68,13 @@ function stopsOf(store: Store, story: Story): { n: number; title: string; rec: R
   return story.parts.flatMap((p) => { const at = placeOf(store, p); return at ? [{ n: p.n, title: p.title, ...at }] : []; });
 }
 
-/** The stops of a story as a list, each with its land. The map of the stops comes with the maps of the museum. */
+/** The stops of a story as a list, each with its land, and the map with the number of each. A walk says it from its first stop. */
 function sawSection(store: Store, story: Story, level: 2 | 3, hrefOf: (n: number) => string): Raw | '' {
   const stops = stopsOf(store, story);
-  if (stops.length < 3) return '';
+  if (stops.length < (story.kind === WALK ? 1 : 3)) return '';
+  const map = marksMap(stops.flatMap((s) => (s.rec.geo && !s.rec.flags?.includes('doubtful-position') ? [{ n: s.n, at: s.rec.geo as [number, number] }] : [])), t('see.map', story.title));
   const list = h`<ol class="stops">${stops.map((s) => h`<li value="${s.n}"><a href="${hrefOf(s.n)}">${s.title}</a>${s.land ? h` <span class="meta">${s.land.label}</span>` : ''}</li>`)}</ol>`;
-  return raw(`<h${level} id="h-saw">${h`${t('story.saw')}`.s}</h${level}><div class="saw">${list.s}</div>`);
+  return raw(`<h${level} id="h-saw">${h`${t('story.saw')}`.s}</h${level}><div class="saw">${list.s}${map ? map.s : ''}</div>`);
 }
 
 function writtenLine(story: Story): Raw {
@@ -94,11 +107,12 @@ function readingPage(store: Store, story: Story, r: R): string {
   const intro = prose(story.intro, notes, 1, leaves);
   const texts = plainOf(intro.s) ? [{ id: '', heading: '', html: intro.s }] : [];
   const partsHtml = story.parts.map((p) => {
-    const text = `${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}`;
+    const text = `${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}${askLine(p, notes, leaves)}`;
+    const picture = pictureOf(store, story, p);
     texts.push({ id: `s-${p.n}`, heading: p.title, html: text.replace(t('story.views.note'), '') });
     const body = raw(`<section class="story-part" id="s-${p.n}" aria-labelledby="h-s-${p.n}"><h2 id="h-s-${p.n}"><span class="n">${p.n}</span> ${h`${p.title}`.s}</h2>
 ${whereLine(store, p) ? (whereLine(store, p) as Raw).s : ''}
-<div class="part-cols">${p.picture ? `<div class="part-pic">${(figure(store, p.picture) || raw('')).s}</div>` : ''}<div class="part-text">${text}${(seeLine(store, p) || raw('')).s}</div></div></section>`);
+<div class="part-cols">${picture ? `<div class="part-pic">${(figure(store, picture) || raw('')).s}</div>` : ''}<div class="part-text">${text}${(seeLine(store, p) || raw('')).s}</div></div></section>`);
     return body;
   });
   const cards = story.cards ? story.cards.cards.map((c) => h`<section class="story-part persp" id="p-${c.id}" aria-labelledby="h-p-${c.id}"><h2 id="h-p-${c.id}">${c.matter}</h2>
@@ -125,7 +139,8 @@ ${writtenLine(story)}${story.cards ? cardsWritten(story.cards) : ''}
 /** The address of the first picture of a story, for link previews. */
 function lead(store: Store, story: Story): string | undefined {
   for (const p of story.parts) {
-    const m = p.picture ? store.byId.get(p.picture) : undefined;
+    const id = pictureOf(store, story, p);
+    const m = id ? store.byId.get(id) : undefined;
     if (m?.file && !m.flags?.includes('human-remains') && !m.flags?.includes('prophet-depiction')) {
       const w = m.file.w.find((x: number) => x >= 960) ?? m.file.w[m.file.w.length - 1];
       return `/media/${m.file.base}-${w}.${m.file.fmt}`;
@@ -141,7 +156,7 @@ function lead(store: Store, story: Story): string | undefined {
 export function slideCount(store: Store, story: Story): number {
   const cards = story.cards?.cards ?? [];
   const notes = new Notes();
-  for (const text of [story.intro, ...story.parts.flatMap((p) => [p.text, ...p.views.map((v) => v.text), p.after]),
+  for (const text of [story.intro, ...story.parts.flatMap((p) => [p.text, ...p.views.map((v) => v.text), p.after, p.ask]),
     ...cards.flatMap((c) => [...c.views.map((v) => v.says), c.record?.says])]) if (text) prose(text, notes, 1);
   return 1 + openingSlides(story.intro).length + story.parts.length + cards.reduce((n, c) => n + cardSlideCount(c), 0) + (sawSection(store, story, 2, (n) => `#s-${n}`) ? 1 : 0)
     + sourceSlides(notes.list.length).length;
@@ -164,16 +179,35 @@ function showPage(store: Store, story: Story, r: R): string {
   const slides = story.parts.map((p) => {
     const at = placeOf(store, p);
     // A stop without a picture shows where it lies: its land on the tile map.
-    const map = !p.picture && at?.rec.land && !p.views.length ? landTiles(store, at.rec.land, 'tm-big') : '';
-    return raw(`<section class="slide${p.picture || map ? ' has-pic' : ''}${p.views.length ? ' has-views' : ''}" id="s-${p.n}" aria-labelledby="h-s-${p.n}" data-slide>
+    const picture = pictureOf(store, story, p);
+    const map = !picture && at?.rec.land && !p.views.length ? landTiles(store, at.rec.land, 'tm-big') : '';
+    return raw(`<section class="slide${picture || map ? ' has-pic' : ''}${p.views.length ? ' has-views' : ''}" id="s-${p.n}" aria-labelledby="h-s-${p.n}" data-slide>
 <div class="slide-text"><h2 id="h-s-${p.n}">${h`${p.title}`.s}</h2>
-${(whereLine(store, p) || raw('')).s}${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}</div>
-${p.picture || map ? `<div class="slide-pic">${(p.picture ? figure(store, p.picture) || raw('') : (map as Raw)).s}</div>` : ''}</section>`);
+${(whereLine(store, p) || raw('')).s}${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}${askLine(p, notes, leaves)}</div>
+${picture || map ? `<div class="slide-pic">${(picture ? figure(store, picture) || raw('') : (map as Raw)).s}</div>` : ''}</section>`);
   });
   const cards = story.cards ? story.cards.cards.flatMap((c) => cardSlides(store, c, notes, story.cards!.leaves)) : [];
   const saw = sawSection(store, story, 2, (n) => `#s-${n}`);
-  const address = `${String(store.site.origin).replace(/^https?:\/\//, '')}${r.url}`;
-  // The list of the sources, on as many slides as it needs. The last slide holds the address and who wrote the story too.
+  return showShell(store, { url: r.url, title: story.title, line: story.line, notice: careNotice(r), hall: 'stories', head: styles(story), count: slideCount(store, story),
+    slides: h`${intro}
+${slides}${cards}
+${saw ? h`<section class="slide slide-saw" id="s-saw" aria-labelledby="h-saw" data-slide><div class="slide-text">${saw}</div></section>` : ''}`,
+    end: h`${writtenLine(story)}${story.cards ? cardsWritten(story.cards) : ''}`, read: t('story.read'), more: ['/stories/', t('story.more')] }, notes);
+}
+
+export type Show = {
+  /** The address of the page that the show belongs to; the show is at `<url>show/`. */
+  url: string; title: string; line: string; hall: string; head: Raw;
+  /** The number of slides, the title and the sources included. */
+  count: number;
+  slides: Raw; notice?: Raw | '';
+  /** What the last slide says under the sources, the words of the way back, and the way to more of the kind. */
+  end: Raw | ''; read: string; more: [string, string];
+};
+/** The frame of every show, of a story and of a door: the bar, the title, the slides, and the sources from `notes`, which the slides filled. */
+export function showShell(store: Store, o: Show, notes: Notes): string {
+  const address = `${String(store.site.origin).replace(/^https?:\/\//, '')}${o.url}`;
+  // The list of the sources, on as many slides as it needs. The last slide holds the address and who wrote the text too.
   const items = sourceItems(store, notes);
   const lists = sourceSlides(items.length);
   const sources = lists.map(([from, to], k) => {
@@ -181,19 +215,18 @@ ${p.picture || map ? `<div class="slide-pic">${(p.picture ? figure(store, p.pict
     const id = `h-sources${k ? `-${k + 1}` : ''}`;
     return h`<section class="slide ${last ? 'slide-end' : 'slide-sources'}" id="${last ? 's-end' : `s-sources${k ? `-${k + 1}` : ''}`}" aria-labelledby="${id}" data-slide><div class="slide-text"><h2 id="${id}">${k ? t('story.show.continued', t('rec.sources'), k + 1, lists.length) : t('rec.sources')}</h2>
 <ol class="src-list" start="${from}">${items.slice(from - 1, to)}</ol>${last ? h`
-<p class="short-address"><span class="k">${t('story.address')}</span> <a href="${r.url}">${address}</a></p>
-${writtenLine(story)}${story.cards ? cardsWritten(story.cards) : ''}<p class="end-links"><a href="${r.url}">${t('story.read')}</a> · <a href="/stories/">${t('story.more')}</a> · <a href="/about/licences/">${t('foot.licences')}</a></p>` : ''}</div></section>`;
+<p class="short-address"><span class="k">${t('story.address')}</span> <a href="${o.url}">${address}</a></p>
+${o.end}<p class="end-links"><a href="${o.url}">${o.read}</a> · <a href="${o.more[0]}">${o.more[1]}</a> · <a href="/about/licences/">${t('foot.licences')}</a></p>` : ''}</div></section>`;
   });
-  const body = h`<div class="show" data-show data-slides="${slideCount(store, story)}" data-play="${t('story.play')}" data-pause="${t('story.pause')}" data-dark="${t('switch.theme.dark')}" data-light="${t('switch.theme.light')}">
-<p class="show-bar"><a class="leave" href="${r.url}">${t('story.leave')}</a> <span class="show-title">${story.title}</span> <span class="show-count" data-show-count>${t('story.teach.meta', String(slideCount(store, story)))}</span></p>
+  const body = h`<div class="show" data-show data-slides="${o.count}" data-play="${t('story.play')}" data-pause="${t('story.pause')}" data-dark="${t('switch.theme.dark')}" data-light="${t('switch.theme.light')}">
+<p class="show-bar"><a class="leave" href="${o.url}">${t('story.leave')}</a> <span class="show-title">${o.title}</span> <span class="show-count" data-show-count>${t('story.teach.meta', String(o.count))}</span></p>
 <section class="slide slide-title" id="s-0" aria-labelledby="h-s-0" data-slide><div class="slide-text"><p class="eyebrow">${t('site.title')}</p>
-<h1 id="h-s-0">${story.title}</h1><p class="lede">${story.line}</p>${careNotice(r)}<p class="keys">${t('story.keys')}</p></div></section>
-${intro}${slides}${cards}
-${saw ? h`<section class="slide slide-saw" id="s-saw" aria-labelledby="h-saw" data-slide><div class="slide-text">${saw}</div></section>` : ''}
+<h1 id="h-s-0">${o.title}</h1><p class="lede">${o.line}</p>${o.notice ?? ''}<p class="keys">${t('story.keys')}</p></div></section>
+${o.slides}
 ${sources}
 </div>`;
-  return page(store, { url: `${r.url}show/`, title: `${story.title}: ${t('story.show.title')}`, desc: story.line, hall: 'stories', layout: 'p-show',
-    head: styles(story), scripts: ['/assets/show.js'] }, body);
+  return page(store, { url: `${o.url}show/`, title: `${o.title}: ${t('story.show.title')}`, desc: o.line, hall: o.hall, layout: 'p-show',
+    head: o.head, scripts: ['/assets/show.js'] }, body);
 }
 
 /** Writes the pages of every story. Returns the number of pages. */

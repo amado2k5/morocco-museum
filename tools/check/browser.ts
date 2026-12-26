@@ -131,7 +131,8 @@ function samplePages(): string[] {
   first(/^\/land\/arabic\/[a-z]+\/$/);
   // The ways of the People hall and the Library hall (decision D74).
   // A prefecture with the part "What to see", and a city with monuments by kind and with its neighbours.
-  for (const u of ['/place/fez-prefecture/', '/place/fez/', '/place/ternata/', '/land/fez-meknes-sais/']) first(new RegExp(`^${u}$`));
+  first(/^\/door\/[^/]+\/show\/$/);
+  for (const u of ['/door/mellah/', '/place/fez-prefecture/', '/place/fez/', '/place/ternata/', '/land/fez-meknes-sais/']) first(new RegExp(`^${u}$`));
   first(/^\/collection\/all\/chapter\/[^/]+\/$/);
   first(/^\/collection\/holders\/$/);
   first(/^\/people\/profession\/[^/]+\/$/);
@@ -619,7 +620,7 @@ try {
   }
   pictureWait = 0;
   // Every show, and the way through the museum with a remote control.
-  const shows = quick ? [] : (only ?? sitemapUrls()).filter((u) => /^\/story\/[^/]+\/show\/$/.test(u));
+  const shows = quick ? [] : (only ?? sitemapUrls()).filter((u) => /^\/(?:story|door)\/[^/]+\/show\/$/.test(u));
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(VISITORS, shows.length) }, async () => {
     const context = await browser.newContext({ colorScheme: 'dark', reducedMotion: 'reduce' });

@@ -28,6 +28,8 @@ export type Part = {
   place?: string;
   /** The id of the period that this part speaks of. */
   period?: string;
+  /** The question of a stop of a walk: its last paragraph, when that ends with a question mark. */
+  ask?: string;
   /** Ids of records to go on to. */
   see: string[];
   views: View[];
@@ -53,6 +55,9 @@ export type Story = {
 /** The kind of a story whose body is its perspectives cards (docs/engineering/17-perspectives.md). */
 export const PERSPECTIVES = 'perspectives';
 
+/** The kind of a story whose parts are stops on the ground: each names its place in the first line, "at: <record id>". */
+export const WALK = 'walk';
+const AT = /^at:\s*(.*?)\s*$/;
 const DIRECTIVE = /^::\s*([a-z]+)\s*(.*?)\s*$/;
 /** The most words of the text of one part, and of one view: a slide is one screen, also on a television. */
 export const PART_WORDS = 120;
@@ -92,6 +97,13 @@ export function parseStory(text: string, file: string, slug: string): Story {
       continue;
     }
     if (/^#\s/.test(line)) throw new Error(`${where}: a story has no first-level heading; the title is in the front part`);
+    const stop = story.kind === WALK && part && !part.text.trim() && !part.place ? AT.exec(line) : null;
+    if (stop) {
+      if (!/^(place|monument)\//.test(stop[1]!) || !ID.test(stop[1]!)) throw new Error(`${where}: "${stop[1]}" is not the id of a place or a monument; a stop of a walk is at one`);
+      if (lines[i + 1]?.trim() && !DIRECTIVE.test(lines[i + 1]!)) throw new Error(`${where}: leave an empty line between "${line}" and the text`);
+      part!.place = stop[1];
+      continue;
+    }
     const d = DIRECTIVE.exec(line);
     if (!d) {
       if (view) view.text += line + '\n';
@@ -102,7 +114,7 @@ export function parseStory(text: string, file: string, slug: string): Story {
     }
     // A directive never touches a line of prose: the citation checker reads a file by its paragraphs, and a
     // directive in a paragraph would become part of a sentence.
-    const beside = (l: string | undefined, above: boolean) => l === undefined || l.trim() === '' || DIRECTIVE.test(l) || (above && /^##\s/.test(l));
+    const beside = (l: string | undefined, above: boolean) => l === undefined || l.trim() === '' || DIRECTIVE.test(l) || (above && (/^##\s/.test(l) || (story.kind === WALK && AT.test(l))));
     if (!beside(lines[i - 1], true) || !beside(lines[i + 1], false)) throw new Error(`${where}: leave an empty line between "${line}" and the text`);
     if (!part) throw new Error(`${where}: "${line}" stands before the first heading; a directive belongs to a part`);
     const [, name, value] = d;
@@ -141,9 +153,14 @@ export function parseStory(text: string, file: string, slug: string): Story {
     p.text = p.text.trim();
     p.after = p.after.trim();
     for (const v of p.views) { v.text = v.text.trim(); if (!v.text) throw new Error(`${file}: the view "${v.label}" of the part "${p.title}" has no text`); }
+    if (story.kind === WALK) {
+      if (!p.place) throw new Error(`${file}: the stop "${p.title}" of a walk needs its place in the first line under its heading ("at: place/…")`);
+      const paras = p.text.split(/\n\s*\n/);
+      if (/\?["”’]?\s*$/.test(paras.at(-1)!)) { p.ask = paras.pop()!.trim(); p.text = paras.join('\n\n').trim(); }
+    }
     if (p.views.length === 1) throw new Error(`${file}: the part "${p.title}" has one view; a matter that is told in more than one way needs at least two`);
-    if (!p.text && !p.views.length) throw new Error(`${file}: the part "${p.title}" has no text`);
-    const words = wordCount(p.text) + wordCount(p.after);
+    if (!p.text && !p.views.length && !p.ask) throw new Error(`${file}: the part "${p.title}" has no text`);
+    const words = wordCount(p.text) + wordCount(p.after) + wordCount(p.ask ?? '');
     if (words > PART_WORDS) throw new Error(`${file}: the part "${p.title}" has ${words} words; a part has at most ${PART_WORDS}, so that its slide is one screen`);
     for (const v of p.views) {
       if (wordCount(v.text) > VIEW_WORDS) throw new Error(`${file}: the view "${v.label}" of the part "${p.title}" has ${wordCount(v.text)} words; a view has at most ${VIEW_WORDS}`);
@@ -208,6 +225,7 @@ export function recordsOf(story: Story): { records: string[]; pictures: string[]
     if (p.picture) pictures.push(p.picture);
     scan(p.text);
     scan(p.after);
+    if (p.ask) scan(p.ask);
     for (const v of p.views) scan(v.text);
   }
   for (const c of story.cards?.cards ?? []) for (const x of [...c.views, ...(c.record ? [c.record] : [])]) scan(x.says);
