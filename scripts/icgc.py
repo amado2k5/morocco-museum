@@ -33,10 +33,13 @@ def main():
             md = meta_of(man); area = str(md.get("Area geogràfica") or "")
             if not (re.search(C["area"], area) or (not area and re.search(C["title"], str(man.get("label"))))): continue
             rights = str(md.get("Drets") or "")
-            iid = murl.split("/iiif/2/")[1].split("/")[0].replace(":", "-")
+            iid = murl.rstrip("/").split("/")[-2].replace(":", "-")
             if not OPEN.search(rights):
                 print("SKIP rights", iid, rights[:80], str(man.get("label"))[:60], flush=True); skipped += 1; continue
-            base = f"maps/icgc/{iid}"; lic = f"{rights} (ICGC Cartoteca digital, field Drets; {md.get('Registre', '')})"
+            base = f"maps/icgc/{iid}"
+            name = ("Public Domain Mark 1.0" if "publicdomain/mark" in rights else "CC0 1.0" if "publicdomain/zero" in rights
+                    else "CC BY-SA" if "by-sa" in rights else "CC BY")
+            lic = f"{name} ({rights}; ICGC Cartoteca digital, field Drets; {md.get('Registre', '')})"
             write_file(f"{base}/manifest.json", man_bytes)
             if not already_have(done, f"{base}/manifest.json"):
                 record("icgc", iid, f"{base}/manifest.json", murl, lic, {"kind": "iiif-manifest", "title": str(man.get("label"))[:200]})

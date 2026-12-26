@@ -75,7 +75,7 @@ STRONG = [
     (r"\bvolubilis\b|\bwalili\b|\blixus\b|\bbanasa\b|\bthamusida\b|\bmauretania tingitana\b", "i"),
     (r"\bSouss?\b(?=[ -](?:valley|region|Massa)|,)|\bSouss\b|\bdr[aâ]a\b(?= valley| river|,)", ""),
     (r"\bRif(?= Mountains| War| region| Republic|kabyl|oorlog|-oorlog|krieg|gebergte)|\b(?:the|du|le|el|al-|of the) Rif\b|\bRiff(?:ian|s)?\b|\bRif(?:fi|ai)n\w*|\bRifi\b", ""),
-    (r"\b(?:high|middle|anti|haut|moyen|grand)[- ]atlas\b|\batlas mountains\b|\batlasgebergte\b|\batlasbjerg\w*", "i"),
+    (r"\b(?:high|middle|anti|haut|moyen)[- ]atlas\b|\batlas mountains\b|\batlasgebergte\b|\batlasbjerg\w*", "i"),
     (r"\bberber\w*|\bamazigh\w*|\bimazighen\b|\btamazi[gɣ]ht\b|\btashelh?[ie]?y?t\b|\bchleuh\b|\bshilha\b|\bzayane\b|\bzaian\b", "i"),
     (r"\balmoravid\w*|\balmohad\w*|\bmarinid\w*|\bmerinid\w*|\bwattasid\w*|\bsa['ʿ’]?a?dian\w*|\bsaadien\w*|\balaouite\w*|\b[ʿ']?alawi dynasty|\bidrisid\w*|\bfilali\b", "i"),
     (r"\bMoulay\b|\bMulai\b|\bMuley\b|\bmellah\b", ""),
@@ -159,7 +159,7 @@ class Saver:
         self.counts["metadata_saved"] += 1
         return rel
 
-    def image(self, rid, url, license_=None, ext=None, extra=None, timeout=180):
+    def image(self, rid, url, license_=None, ext=None, extra=None, timeout=180, tries=6):
         rid = safe_id(rid)
         ext = ext or (os.path.splitext(urllib.parse.urlsplit(url).path)[1].lower() or ".jpg")
         if ext not in (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".gif", ".jp2", ".webp"): ext = ".jpg"
@@ -167,7 +167,7 @@ class Saver:
         if already_have(self.done, rel):
             self.counts["images_already"] += 1; return rel
         try:
-            data, final, _ = polite(url, timeout=timeout)
+            data, final, _ = polite(url, timeout=timeout, tries=tries)
             write_file(rel, data)
         except NotAnImage as e:
             self.counts["not_image"] += 1; self.errors.append(f"{rid}: {str(e)[:150]}"); return None
