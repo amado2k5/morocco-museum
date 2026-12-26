@@ -9,6 +9,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { descriptionsVtt, passages, readVtt } from '../../tools/media/lib/vtt.ts';
 import type { DateV } from '../../tools/ingest/lib/types.ts';
 import { date } from '../lib/dates.ts';
+import { counts } from '../lib/claims.ts';
 import { count, h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { Notes } from '../lib/prose.ts';
@@ -54,7 +55,7 @@ export function shapes(store: Store): R[] {
 
 function pieceCard(store: Store, m: R): Raw {
   const meta = joinParts([t(`av.kind.${m.kind}`), m.start ? date(m.start) : '', length(m.play!.dur!, true)], ' · ');
-  return h`<li class="card">${thumb(store, { ...m, img: m.file ? [m.id] : [] } as R)}<a href="${pieceUrl(m)}">${m.label}</a><span class="meta">${meta}</span>${m.desc ? h`<span class="desc">${m.desc}</span>` : ''}</li>`;
+  return h`<li class="card">${thumb(store, { ...m, img: m.file ? [m.id] : [] } as R)}<a href="${pieceUrl(m)}">${m.label}</a><span class="meta">${meta}</span>${m.desc ? h`<div class="desc">${m.desc}</div>` : ''}</li>`;
 }
 
 /** The films and sounds that name a record, for the page of that record. */
@@ -160,7 +161,7 @@ export function avPages(store: Store, out: Out): number {
     all.map((m) => h`<li><span class="at">${m.start!.p === 'circa' ? t('av.about', m.start!.y) : m.start!.y}</span> <span><a href="${pieceUrl(m)}">${m.label}</a> <span class="meta">${t(`av.kind.${m.kind}`)}, ${length(m.play!.dur!, true)}</span></span></li>`)}${
     undated ? h`<li><span class="at">${t('av.undated')}</span> <span><a href="#h-shapes">${t(undated === 1 ? 'av.year.shape' : 'av.year.shapes', num(undated))}</a></span></li>` : ''}</ol>`;
   const body = h`<div class="hall hall-av">${crumbs([['/collection/', t('nav.collection')]])}
-<header class="hall-head"><h1>${t('av.title')}</h1><p class="lede">${t('av.lede', num(films.length), num(sounds.length), num(models.length))}</p></header>
+<header class="hall-head"><h1>${t('av.title')}</h1><p class="lede">${counts('av.lede', films.length, sounds.length, models.length)}</p></header>
 <section class="av-text" aria-labelledby="h-how"><h2 id="h-how">${t('av.how')}</h2><p>${t('av.how.text')}</p><p>${t('av.how.access')}</p></section>
 <section aria-labelledby="h-years"><h2 id="h-years">${t('av.years')}</h2>${years}</section>
 ${kind('films', films.map((m) => pieceCard(store, m)))}

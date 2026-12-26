@@ -230,12 +230,10 @@ A refusal writes nothing and ends with exit code 1. The stamp is the name of the
 [`package.json`](../../package.json), `morocco-museum`, unless `--stamp` gives another.
 
 **The least number of nodes.** `--min-nodes` is 10,000 when the option is not given
-(`parseArgs()` in `sync.ts`). The workflow gives `MIN_NODES: '15000'`. The guard stops a checkout that is not whole
-from emptying the database. Both numbers came with the engine; the comment in the workflow says to raise the floor as
-the museum grows. The records of today give far fewer nodes (see Status), so:
-
-- a run of the workflow is refused, a dry run included, because this guard comes before the database is read;
-- [`tools/check/launch.ts`](../../tools/check/launch.ts) lists the point until the projection reaches the floor.
+(`parseArgs()` in `sync.ts`). The guard stops a checkout that is not whole from emptying the database. The workflow gives
+`MIN_NODES`, twice: for the plan and for the run that writes. It is 80 percent of the measured nodes, rounded down to a
+thousand, and never below 1,000 (decision D77): `npm run graph:min-nodes` prints it, and
+[`tools/check/launch.ts`](../../tools/check/launch.ts) compares the two.
 
 ### The workflow
 

@@ -2,9 +2,11 @@
 //
 //   node site/build.ts [--out <folder>] [--only <class>[,<class>]] [--limit <n>]
 //   node site/build.ts --sample 30   every page family, 30 records of each class (to look at the design quickly)
+//   node site/build.ts --derived <folder>   where coverage.json and claims.json go (a whole build of dist/ writes them
+//                                    to derived/; another build writes them only with this)
 //   node site/build.ts --assets      writes only the styles, scripts and static files on top of the last build
 //                                    (for work on the design; the manifest is not written)
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { Out } from './lib/out.ts';
@@ -24,6 +26,8 @@ import { axisPages } from './templates/axes.ts';
 import { calendarPages, surprises } from './templates/calendar.ts';
 import { aboutPages, notFoundPage } from './templates/about.ts';
 import { emitMeta } from './lib/meta.ts';
+import { CLAIMS_FILE, claimsFile } from './lib/claims.ts';
+import { COVERAGE_FILE, coverageOf, coverageText } from './lib/coverage.ts';
 import { firstNames, guideFile, guides } from './lib/guides.ts';
 import { emitIds, emitSearch, nameGroups } from './lib/search.ts';
 import { emitTexts } from './lib/texts.ts';
@@ -67,7 +71,7 @@ if (assetsOnly) {
   console.log(`assets: ${out.files.size} files`);
   process.exit(0);
 }
-out.moved = new Map([...store.byId.values()].filter((r) => r.low).map((r) => [`/${r.id}/`, r.url]));
+out.moved = new Set([...store.byId.values()].filter((r) => r.below).map((r) => `/${r.id}/`));
 const counts: Record<string, number> = {};
 const bump = (k: string, n = 1) => { counts[k] = (counts[k] ?? 0) + n; };
 
@@ -80,8 +84,8 @@ for (const [cls, list] of store.byClass) {
   if (only && !only.includes(cls)) continue;
   let n = 0;
   for (const r of sample < Infinity ? sampled(list) : list) {
-    // A record below the floor of a page is a row on the page of its parent.
-    if (r.low) continue;
+    // The floor of a page (site/lib/floor.ts): the record is a row of its parent's page, and has no page of its own.
+    if (r.below) continue;
     if (n++ >= limit) break;
     const { html, groups } = recordPage(store, r);
     out.page(r.url, html);
@@ -187,6 +191,17 @@ if (!only) {
 const pages = [...out.files.keys()].filter((f) => f.endsWith('/index.html') || f === 'index.html').length;
 emitMeta(store, out, { counts, timings, pages });
 lap('sitemaps and manifest');
+
+// What the museum has and what its pages say of it (decision D77). A build of a part, or into another folder, leaves
+// the two files of the whole build as they are, unless it is told where to write its own.
+const whole = !only && sample === Infinity && limit === Infinity;
+const derivedDir = arg('--derived') ?? (whole && !arg('--out') ? join(ROOT, 'derived') : undefined);
+if (derivedDir) {
+  mkdirSync(derivedDir, { recursive: true });
+  writeFileSync(join(derivedDir, COVERAGE_FILE), coverageText(coverageOf(store)));
+  writeFileSync(join(derivedDir, CLAIMS_FILE), JSON.stringify(claimsFile(store, out.counted), null, 1) + '\n');
+}
+lap('coverage and claims');
 
 const total = timings.reduce((n, [, ms]) => n + ms, 0);
 console.log(timings.map(([k, ms]) => `${String(ms).padStart(7)} ms  ${k}`).join('\n'));
