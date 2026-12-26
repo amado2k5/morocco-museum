@@ -34,7 +34,6 @@ const BL = '\\u025b\\u0263\\u0190\\u0194';
 // never cuts an HTML entity.
 const BETWEEN = '\\s0-9.,:!?()\\[\\]\\-–—/«»';
 const run = (set: string) => new RegExp(`[${set}](?:[${set}${BETWEEN}]*[${set}])?`, 'gu');
-const OPENERS = /[(\[«]/g, CLOSERS = /[)\]»]/g;
 const SCRIPTS: [RegExp, string, string][] = [
   [run(AR), '<bdi lang="ar" dir="rtl">', '</bdi>'],
   [run(HE), '<bdi lang="he" dir="rtl">', '</bdi>'],
@@ -58,23 +57,35 @@ export function isolate(text: string): string {
 export function markScripts(escaped: string): string {
   if (!ANY_SCRIPT.test(escaped)) return escaped;
   let out = escaped;
-  for (const [re, open, close] of SCRIPTS) out = open.includes('rtl') ? markRtl(out, re, open, close) : out.replace(re, (m) => open + m + close);
+  for (const [re, open, close] of SCRIPTS) out = open.includes('rtl') ? markRtl(out, re, open, close) : markLtr(out, re, open, close);
   return out;
 }
 
-const PAIR: Record<string, string> = { ')': '(', ']': '[' };
+const PAIR: Record<string, string> = { ')': '(', ']': '[', '»': '«' };
 /** The places of the brackets of a text that have no partner in it. */
 function unpaired(s: string): { opens: number[]; closes: number[] } {
   const opens: number[] = [], closes: number[] = [];
   for (let i = 0; i < s.length; i++) {
     const c = s[i]!;
-    if (c === '(' || c === '[') opens.push(i);
+    if (c === '(' || c === '[' || c === '«') opens.push(i);
     else if (PAIR[c]) { if (opens.length && s[opens[opens.length - 1]!] === PAIR[c]) opens.pop(); else closes.push(i); }
   }
   return { opens, closes };
 }
-const TO_CLOSE = /^[\s0-9.,:!?\-–—/«»]*[)\]]/;
-const TO_OPEN = /[([][\s0-9.,:!?\-–—/«»]*$/;
+const TO_CLOSE = /^[\s0-9.,:!?\-–—/]*[)\]»]/;
+const TO_OPEN = /[([«][\s0-9.,:!?\-–—/]*$/;
+/** Marks the runs that are read from left to right: a bracket that a run opened closes inside it, when only digits and stops stand before. */
+function markLtr(text: string, re: RegExp, open: string, close: string): string {
+  let out = '', at = 0;
+  for (const m of text.matchAll(re)) {
+    if (m[0] === '') continue;
+    let to = m.index + m[0].length;
+    while (unpaired(text.slice(m.index, to)).opens.length) { const after = TO_CLOSE.exec(text.slice(to)); if (!after) break; to += after[0].length; }
+    out += text.slice(at, m.index) + open + text.slice(m.index, to) + close;
+    at = to;
+  }
+  return out + text.slice(at);
+}
 /**
  * Marks the right-to-left runs. A run begins and ends with a letter, so a bracket that opens inside it can close just
  * after it: "(قرئت في 17 نوفمبر 2026)". One bracket of a pair inside the element and the other outside are drawn on the
