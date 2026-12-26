@@ -67,8 +67,8 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 | Set | What | State |
 |---|---|---|
 | 1 | Design and architecture documents, the plan, the board tool | merged 26 Dec (pull request 5) |
-| 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | in work (26 Dec), branch `set-02-engine` |
-| 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | |
+| 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | merged 26 Dec (pull request 6) |
+| 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | in work (26 Dec), branch `set-03-thin-slice` |
 | 4 | Places: the administrative tree joined to the gazetteer; lands; names in three scripts; the locator map | |
 | 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | |
 | 6 | The library: source records, the citation tools, "In the library", the OCR batches in the index | |
@@ -181,6 +181,16 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     `10-library-and-citations.md`). `tools/cite/variants.json` gets the
     French forms of names (Mérinide, Youçof, Tanger, Merrakech) so that fewer citations need a hint (Set 6).
   - One book is held back by the content-safety check; see the questions for the founder.
+  - The page of a book, read as a visitor: the publisher of a volume of Arabic Collections Online is the string
+    of the catalogue ("place : publisher"); a title in Latin letters has the language "Arabic" in the table of
+    names; the museum's own source is written "Morocco.islam.museum". Set 6 repairs the three.
+  - The proof of the path (`npm run prove`) showed what a deploy of today would meet: no text of the museum has
+    the word "Atlas", which the smoke test looks up after it has published (the text of the land Atlas, Set 10);
+    the index of the media lists no 3D model, film or sound (Set 7 decides the kinds); the list of the tile
+    archives is not in git (Set 8). Each is a point of the launch check now, so a deploy is not asked for before
+    they are gone.
+  - The review of the pictures writes its refusals and its chosen lead pictures in `schema/picture-links.json`
+    before the first upload of the media (Set 7, Set 14); the launch check waits for it.
   - The day pages say "Records: 0" on a day with no record; Set 10 decides what an empty day shows.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)

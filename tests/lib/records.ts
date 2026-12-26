@@ -3,6 +3,8 @@
 // A new museum has no records of some classes yet. A test that reads the records of such a class has nothing to
 // read. It does not pass and it does not fail: it is skipped, and the report says why. The test keeps every
 // assertion. It runs by itself as soon as the folder of the class holds a record.
+// A test that reads what one source alone gives (the pictures of Wikimedia Commons, for example) waits for a
+// record of that source in the same way.
 // This is the only reason for which a test of the museum is skipped.
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -31,4 +33,15 @@ export function waitFor(...classes: string[]): { skip?: string } {
   if (!classes.length) throw new Error('waitFor needs the name of a class');
   if (classes.some((c) => hasRecords(c))) return {};
   return { skip: `the museum has no records of the class ${classes.join(', ')} yet` };
+}
+
+/**
+ * The options of a test that reads the records which one source gives to a class: the files `<source>-<nn>.jsonl`
+ * of the class. The test is skipped while the source has given no record.
+ *
+ *   test('no picture of Commons shows a file name as its caption', waitForSource('media', 'commons'), () => { … });
+ */
+export function waitForSource(cls: string, source: string, dir: string = DATA): { skip?: string } {
+  const has = shardsOf(cls, dir).some((f) => new RegExp(`^${source}-[0-9]+\\.jsonl$`).test(f.slice(f.lastIndexOf('/') + 1)) && statSync(f).size > 0);
+  return has ? {} : { skip: `the museum has no records of the class ${cls} from the source ${source} yet` };
 }

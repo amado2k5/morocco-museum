@@ -19,6 +19,8 @@ import { ruleYears } from '../../site/lib/calendar.ts';
 import { load } from '../../site/lib/store.ts';
 import { arabicGroups } from '../../site/templates/arabic.ts';
 import { rulersOf } from '../../site/templates/calendar.ts';
+import { REFUSED_FILE, readLeads } from '../ingest/lib/pictures.ts';
+import { termsOf, wordFile } from '../../site/scripts/search-text.js';
 import { ROOT, trackedFiles, type Problem } from './lib.ts';
 
 /** Classes that a hall or a page family of the museum shows. Each must have a record. */
@@ -39,7 +41,7 @@ export const STATE_OF_TODAY = 'Q1028';
 export const FIRST_WORD_LISTS = ['oulad', 'ait', 'sidi', 'douar', 'ksar'];
 
 /** What the records hold of the things that point 10 counts. */
-export interface Fullness { rulerSteps: number; living: number; today: boolean; words: Set<string> }
+export interface Fullness { rulerSteps: number; living: number; today: boolean; words: Set<string>; pictures: number; leads: number; media: Set<string> }
 let counted: Fullness | undefined;
 /** The counts of point 10, read from the records once. */
 export function fullness(): Fullness {
@@ -57,8 +59,28 @@ export function fullness(): Fullness {
     rulerSteps, living,
     today: (store.byClass.get('state') ?? []).some((r) => r.ext?.wikidata === STATE_OF_TODAY),
     words: new Set(arabicGroups(named).words.map((w) => w.slug)),
+    pictures: store.byClass.get('media')?.length ?? 0,
+    leads: readLeads().length,
+    media: mediaKinds(),
   };
   return counted;
+}
+
+/**
+ * The kinds of media, besides pictures, that the smoke test of a deploy asks the index of the media for, each
+ * with the ending of its files (MEDIA_KINDS of tools/deploy/smoke-parts.mjs; a test holds that the two lists name
+ * the same kinds). A kind that this museum never has is taken out there and here.
+ */
+export const DEPLOY_MEDIA: Record<string, string> = { model: '.glb', film: '.mp4', sound: '.m4a' };
+/** The kinds of DEPLOY_MEDIA that the index of the media in this folder lists a file of. */
+export function mediaKinds(dir: string = join(ROOT, 'derived', 'media')): Set<string> {
+  const found = new Set<string>();
+  if (!existsSync(dir)) return found;
+  for (const name of readdirSync(dir).filter((f) => /^files-[A-Za-z0-9]+\.jsonl$/.test(f))) {
+    const text = readFileSync(join(dir, name), 'utf8');
+    for (const [kind, ending] of Object.entries(DEPLOY_MEDIA)) if (text.includes(`${ending}","h":`)) found.add(kind);
+  }
+  return found;
 }
 
 /**
@@ -66,6 +88,22 @@ export function fullness(): Fullness {
  * publishes when the file is absent, because its smoke test asks for the media (tools/deploy/smoke-parts.mjs).
  */
 export const MEDIA_PACKS = 'derived/media/packs.json';
+/** The list of the tile archives of the atlas. A deploy asks for it as it asks for the media (tools/maps/tile-list.mjs writes it). */
+export const TILES_LIST = 'derived/tiles/tiles.json';
+/**
+ * The word that the smoke test of a deploy looks up in the texts (TEXTS_WORD of tools/deploy/smoke-parts.mjs; a
+ * test holds that the two are the same). While no text of the museum has it, a deploy fails after it has
+ * published.
+ */
+export const SMOKE_WORD = 'Atlas';
+
+/** True when a text of the built site holds the word: the file of the word is there and has the word. */
+export function textsHold(dist: string, word: string): boolean {
+  return termsOf(word).every((term: { s: string }) => {
+    const file = join(dist, 'search', 'text', 'w', `${wordFile(term.s)}.json`);
+    return existsSync(file) && Object.hasOwn((JSON.parse(readFileSync(file, 'utf8')) as { w: Record<string, unknown> }).w, term.s);
+  });
+}
 
 /**
  * The sourced text of the standing note on Western Sahara, and the story that sets the three positions side by
@@ -147,6 +185,13 @@ export function launchPoints(
   // 7. The media. Every deploy asks its host for the media, and it stops before it publishes while the index of
   // the media packs is not in git.
   if (!has(MEDIA_PACKS)) say(MEDIA_PACKS, 'the index of the media packs is not in git, so a deploy stops before it publishes; tools/media/pack.ts writes it');
+  for (const [kind, ending] of Object.entries(DEPLOY_MEDIA)) {
+    if (has(MEDIA_PACKS) && !full.media.has(kind)) say(MEDIA_PACKS, `the index of the media lists no ${kind} (a file that ends in ${ending}); the smoke test of a deploy asks for one, until the kind is taken out of MEDIA_KINDS in tools/deploy/smoke-parts.mjs`);
+  }
+  // Each picture is looked at before the first upload of the media, because the publisher deletes nothing. The
+  // review writes what it refuses and what it chooses in one file.
+  if (full.pictures > 0 && full.leads === 0) say(REFUSED_FILE, `the museum has ${full.pictures} pictures, and the review of the pictures has chosen no lead picture yet`);
+  if (!has(TILES_LIST)) say(TILES_LIST, 'the list of the tile archives of the atlas is not in git, so a deploy stops before it publishes; tools/maps/tile-list.mjs writes it');
 
   // 8. Western Sahara. The standing note has its sourced text, and the story of the three positions is written.
   if (!has(TERRITORY_NOTE)) say(TERRITORY_NOTE, 'the sourced text of the standing note on Western Sahara is not written: the pages say the rule of the museum only');
@@ -169,6 +214,7 @@ export function launchPoints(
       if (!existsSync(chance) || !readFileSync(chance, 'utf8').includes('data-surprise')) say('dist/surprise/', 'the page of chance has no record to send a visitor to');
       const home = readFileSync(join(dist, 'index.html'), 'utf8');
       if (!/<meta property="og:image" content="https:\/\/[^"]+\.jpg"/.test(home)) say('dist/index.html', 'the home page names no card for a link preview');
+      if (!textsHold(dist, SMOKE_WORD)) say('dist/search/text/', `no text of the museum holds the word "${SMOKE_WORD}", which the smoke test of a deploy looks up in the texts`);
     }
   }
   return out;

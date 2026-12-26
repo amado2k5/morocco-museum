@@ -52,11 +52,10 @@ test('the table is in order', () => {
   assert.equal(titleProblems([{ id: 'media/commons-1', lang: 'en', en: 'x' }]).length, 1);
 });
 
-// An entry of the table names a picture or an object, so the table can only have entries when the museum has such records.
-test('the table has entries, and each entry names a record of the museum that has the title', waitFor('media', 'object'), () => {
+// How many entries the table must have is no rule: it has one for each title that is in another language, and the
+// test "no picture and no object has a caption in another language" below finds a title that has none (D47).
+test('each entry of the table names a record of the museum that has the title', waitFor('media', 'object'), () => {
   const titles = [...englishTitles().values()];
-  // The floor is the count of the sister museum. It is no fact of this museum; set it again when the table is filled.
-  assert.ok(titles.length > 250);
   for (const t of titles) {
     const r = records.get(t.id);
     assert.ok(r, `${t.id} is no record`);

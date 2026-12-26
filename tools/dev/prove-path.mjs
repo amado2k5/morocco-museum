@@ -10,7 +10,7 @@
 //              pictures of the pages are asked for too
 //   --sample   how many pages the smoke test compares with the built files
 //   --nodes    how many nodes the stand-in database loads (tools/dev/graph-local.mjs)
-//   --record   the record of step 8 (the record of the smoke test without the option), as class/slug
+//   --record   the record of step 9 (the record of the smoke test without the option), as class/slug
 //
 // The steps, each with the tool that a deploy uses for it:
 //   1. the build is read as the publisher reads it (tools/deploy/publish.mjs, loadBuild)
@@ -20,8 +20,12 @@
 //   5. the records are projected, synchronised into a stand-in database, and the graph Worker's code answers
 //      (tools/dev/graph-local.mjs)
 //   6. the site Worker's code serves what the publisher wrote, with the graph service behind /api/graph/
-//   7. the smoke test of a deploy passes against it (tools/deploy/smoke.mjs), with the parts "texts" and "graph"
-//   8. a record with an edge is asked for through the site: the page, and its neighbours from the graph service
+//   7. the smoke test of a deploy passes against it (tools/deploy/smoke.mjs), with the part "graph", and with the
+//      part "texts" when a text of the build holds the word that the part looks up
+//   8. a word of the texts is looked up through the site with the code of the search page: the index, the file of
+//      the word, the passage and its page
+//   9. a record with an edge is asked for through the site: the page, and its links from the graph service
+//  10. with --media: a picture of the folder is asked for through the site and comes with its full length
 //
 // The stand-in bucket and the stand-in database are those of the tests. The real Workers runtime is not started
 // here: tests/workers/site-workerd.test.js does that, with the same Worker code.
@@ -34,10 +38,11 @@ import { fakeS3, testStore } from '../../tests/deploy/helpers.js';
 import { isMain, parseArgs } from '../deploy/lib/args.mjs';
 import { environment } from '../deploy/lib/environments.mjs';
 import { loadBuild, publish } from '../deploy/publish.mjs';
-import { GRAPH_QUESTION, GRAPH_RECORD } from '../deploy/smoke-parts.mjs';
+import { GRAPH_QUESTION, GRAPH_RECORD, TEXTS_INDEX, TEXTS_WORD } from '../deploy/smoke-parts.mjs';
 import { smoke } from '../deploy/smoke.mjs';
 import { memoryBucket } from './bucket.mjs';
 import { listen } from './serve.mjs';
+import { passageUrl, termsOf, textLookup, wordFile } from '../../site/scripts/search-text.js';
 
 const ROOT = resolve(fileURLToPath(new URL('../../', import.meta.url)));
 /** The folder of this museum in the bucket. Every key that the publisher writes must begin with it. */
@@ -151,12 +156,35 @@ export async function provePath({ dist = 'dist', media = null, sample = 20, node
     step('the site Worker serves what was published', home.status === 200 && homeText.includes('<main'),
       `GET / answers ${home.status} with ${count(homeText.length)} characters, at ${site.origin}${pictures.length ? `; ${count(pictures.length)} media files stand in for ${FOLDER}media/` : '; no media folder was given'}`);
 
-    // 7. The smoke test of a deploy.
-    const result = await smoke({ origin: site.origin, robots: 'noindex', dist, sample, parts: ['texts', 'graph'], log: quiet });
+    // 7. The smoke test of a deploy. Its part "texts" looks up one fixed word; a museum that is not full may have
+    // no text with it yet (the launch check says so), and the part is then left to step 8.
+    const holds = (word) => termsOf(word).every((term) => {
+      const file = join(dist, 'search', 'text', 'w', `${wordFile(term.s)}.json`);
+      return existsSync(file) && Object.hasOwn(JSON.parse(readFileSync(file, 'utf8')).w, term.s);
+    });
+    const parts = holds(TEXTS_WORD) ? ['texts', 'graph'] : ['graph'];
+    const result = await smoke({ origin: site.origin, robots: 'noindex', dist, sample, parts, log: quiet });
     const failed = result.checks.filter((c) => !c.ok);
-    step('the smoke test of a deploy', result.ok, failed.length ? failed.slice(0, 5).map((c) => `${c.name} (${c.detail})`).join('; ') : `all ${result.checks.length} checks pass${result.warnings.length ? `; warnings: ${result.warnings.join('; ')}` : ''}`);
+    step('the smoke test of a deploy', result.ok, failed.length ? failed.slice(0, 5).map((c) => `${c.name} (${c.detail})`).join('; ')
+      : `all ${result.checks.length} checks pass, with the part${parts.length > 1 ? 's' : ''} ${parts.join(' and ')}${parts.includes('texts') ? '' : `; the part texts waits for a text with the word "${TEXTS_WORD}"`}${result.warnings.length ? `; warnings: ${result.warnings.join('; ')}` : ''}`);
 
-    // 8. One record through the site: its page, and its links from the graph service behind the site.
+    // 8. The search in the texts, through the site, with a word that a text of this build holds.
+    const built = JSON.parse(readFileSync(join(dist, TEXTS_INDEX.slice(1)), 'utf8'));
+    let word = null;
+    for (const name of built.w ?? []) {
+      const words = Object.keys(JSON.parse(readFileSync(join(dist, 'search', 'text', 'w', `${name}.json`), 'utf8')).w);
+      word = words.filter((w) => /^[a-z]{6,}$/.test(w) && termsOf(w)[0]?.s === w).sort((p, q) => q.length - p.length || (p < q ? -1 : 1))[0] ?? null;
+      if (word) break;
+    }
+    const ask = async (path) => { const got = await fetch(`${site.origin}${path}`); return got.status === 200 ? got.json() : null; };
+    const index = await ask(TEXTS_INDEX);
+    const found = word && index ? await textLookup(word, index, ask) : { hits: [] };
+    const passage = found.hits.length ? (await ask(passageUrl(found.hits[0], index.per)))?.p?.[found.hits[0] % index.per] : null;
+    const at = typeof passage?.[0] === 'string' ? await fetch(`${site.origin}${passage[0].split('#')[0]}`) : null;
+    step('a word of the texts is found through the site', Boolean(word) && found.hits.length > 0 && at?.status === 200,
+      word ? `"${word}" is in ${count(found.hits.length)} passage${found.hits.length === 1 ? '' : 's'} of ${count(index?.n ?? 0)}; the first is on ${passage?.[0] ?? 'no page'}, which answers ${at?.status ?? 'nothing'}` : 'the build has no text to search');
+
+    // 9. One record through the site: its page, and its links from the graph service behind the site.
     if (!/^[a-z]+\/[a-z0-9-]+$/.test(record)) throw new Error(`--record must be a record id as class/slug, not "${record}"`);
     const question = record === GRAPH_RECORD ? GRAPH_QUESTION : `/api/graph/neighbours?id=${record}&limit=5`;
     const page = await fetch(`${site.origin}/${record}/`);

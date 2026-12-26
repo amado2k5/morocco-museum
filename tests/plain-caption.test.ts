@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { firstSentence, numberCaptions, plainCaption } from '../tools/ingest/lib/plain-caption.ts';
-import { waitFor } from './lib/records.ts';
+import { waitForSource } from './lib/records.ts';
 
 const ROOT = join(import.meta.dirname, '..');
 
@@ -45,7 +45,8 @@ test('pictures of one name get a number, and a number that is taken is not used 
   assert.deepEqual(recs.map((r) => r.label), ['A mosque (3)', 'A mosque (2)', 'A mosque (1)', 'A gate']);
 });
 
-test('no page of the museum shows a file name as a caption, or one caption for two of its pictures', waitFor('media'), () => {
+// The names of files are the titles of Wikimedia Commons, and derived/pictures/ is written when its pictures are linked.
+test('no page of the museum shows a file name as a caption, or one caption for two of its pictures', waitForSource('media', 'commons'), () => {
   const label = new Map<string, string>();
   for (const f of readdirSync(join(ROOT, 'data', 'media'))) if (f.startsWith('commons-')) {
     for (const l of readFileSync(join(ROOT, 'data', 'media', f), 'utf8').split('\n')) if (l) { const r = JSON.parse(l) as { id: string; label: string }; label.set(r.id, r.label); }
