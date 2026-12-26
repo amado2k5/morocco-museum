@@ -1,6 +1,7 @@
 // The rules of an event (tools/ingest/lib/event-rules.ts), the reach of the hard block, and the check on both sides.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { leftOutProblems } from '../tools/check/records.ts';
 import { partyProblems } from '../tools/check/territory.ts';
 import { blockedTies } from '../tools/ingest/lib/blocked-ties.ts';
 import { allOrNone, careOfEvent, datesOfEvent, dayInWords, elsewhere, inherited, insideWhole, MASSACRE } from '../tools/ingest/lib/event-rules.ts';
@@ -104,5 +105,14 @@ test('the hard block reaches a member and a founder, and one step only', () => {
   t.read({ id: 'Q13' }, false);
   t.read({ id: 'Q14', claims: { P463: [{ rank: 'deprecated', ...claim('Q10') }] } }, false);
   t.read({ id: 'Q15' }, true);
-  assert.deepEqual(t.done(), { dropped: ['Q10'], tied: ['Q11', 'Q13', 'Q15'] });
+  assert.deepEqual(t.done(), { dropped: ['Q10'], tied: ['Q11', 'Q13', 'Q15'], names: [] });
+});
+
+test('a tracked list that holds an id or a name of the hard block fails, and the message names nobody', () => {
+  const found = leftOutProblems([['index/a.json', '[\n {"id": "Q90000011"},\n {"id": "Q900000110"}\n]'], ['schema/b.json', 'x\n"A Made-up Person"']], ['Q90000011'], ['A Made-up Person']);
+  assert.deepEqual(found.map((p) => [p.file, p.line]), [['index/a.json', 2], ['schema/b.json', 2]]);
+  assert.ok(found.every((p) => !/Q9|Made-up/.test(p.message)));
+  // The list of the readers may hold the id; another row of the same file may not.
+  const fixes = '{\n  "leave_out": [\n    ["Q90000011", "hard block"]\n  ],\n  "words": [["Q90000011"]]\n}';
+  assert.deepEqual(leftOutProblems([['schema/record-fixes.json', fixes]], ['Q90000011']).map((p) => p.line), [5]);
 });

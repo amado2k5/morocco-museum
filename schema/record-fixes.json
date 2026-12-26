@@ -30,6 +30,10 @@
     ["Q106428150", "Ceuta under Muslim rule", "Ceuta", "The label names a period of the town; the page tells where the event took place."],
     ["Q106428113", "Portuguese Ceuta", "Ceuta", "The label names a period of the town; the page tells where the event took place."],
     ["Q13474305", "", "Spanish troops", "The stored file has no entity and no label. The description of the one battle of the museum that names it says in Spanish who fought: \"entre tropas españolas y el Ejército de Liberación Marroquí\".", "Wikidata, Q2888390, description in Spanish, harvest of December 2026"],
+    ["Q2862977", "Sahrawi People's Liberation Army", "Sahrawi People's Liberation Army", "The label as the source gives it.", "Wikidata, label read on 26 December 2026"],
+    ["Q17030701", "Kingdom of Tlemcen", "Kingdom of Tlemcen", "The label as the source gives it.", "Wikidata, label read on 26 December 2026"],
+    ["Q217196", "Crown of Castile", "Crown of Castile", "The label as the source gives it.", "Wikidata, label read on 26 December 2026"],
+    ["Q70802", "French Third Republic", "French Third Republic", "The label as the source gives it.", "Wikidata, label read on 26 December 2026"],
     ["Q1016", "Libya", "Libya", "The label as the source gives it.", "Wikidata, label read on 26 December 2026"],
     ["Q7944", "earthquake", "earthquake", "The label as the source gives it.", "Wikidata, label read on 26 December 2026"],
     ["Q816321", "tariqa", "Sufi order", "The museum says Sufi order (schema/kinds.json).", "Wikidata, label read on 26 December 2026"]

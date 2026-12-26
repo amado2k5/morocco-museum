@@ -12,7 +12,7 @@
 //
 // Output: $MUSEUM_WORK/wd/compact.jsonl, $MUSEUM_WORK/wd/types.json (type → count), $MUSEUM_WORK/wd/refs.json
 // (every entity id that a kept claim points to and that is not in the dump, with a count), and
-// $MUSEUM_WORK/wd/blocked.json (ids only: the entities that the hard block dropped, and those that a statement ties to
+// $MUSEUM_WORK/wd/blocked.json (ids, and names for the check `safety` alone: the entities that the hard block dropped, and those that a statement ties to
 // one of them; no tool makes a record or a row of them), and $MUSEUM_WORK/wd/compact.meta.json (the qualifiers and the properties that this run kept: the next step reads it and stops when the
 // file was made by an older form of this tool).
 import { createWriteStream, existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
@@ -179,8 +179,8 @@ for (const rec of readJsonl<any>(join(WORK, 'wd', 'compact.jsonl'))) {
     }
   }
 }
-const { dropped, tied } = ties.done();
-writeFileSync(join(WORK, 'wd', 'blocked.json'), JSON.stringify({ dropped, tied }) + '\n');
+const { dropped, tied, names } = ties.done();
+writeFileSync(join(WORK, 'wd', 'blocked.json'), JSON.stringify({ dropped, tied, names }) + '\n');
 const sorted = (m: Map<string, number>) => Object.fromEntries([...m].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1)));
 writeFileSync(join(WORK, 'wd', 'types.json'), JSON.stringify(sorted(types)));
 writeFileSync(join(WORK, 'wd', 'refs.json'), JSON.stringify(sorted(refs)));
