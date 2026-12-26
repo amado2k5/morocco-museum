@@ -137,6 +137,9 @@ const PAGES_TO_KEEP: string[] = [
   // the steps to the ruler before and after; a monument with two dates; a book of four volumes.
   '/state/marinid-sultanate/', '/place/fez/', '/place/volubilis/', '/person/abu-inan-faris/', '/person/moulay-ismail/', '/event/berdugo-meknes-disputation/',
   '/monument/al-attarine-madrasa/', '/source/ibn-khaldun-histoire-des-berberes/',
+  // The classes of decision D72: a war behind its notice of care, a battle with a name in Tifinagh, a ruling house with
+  // its people, a work with its editions, a subject, and a state whose page has rows of records without a page.
+  '/event/rif-war/', '/event/battle-of-annual/', '/group/banu-marin/', '/work/rawd-al-qirtas/', '/topic/tifinagh/', '/state/idrisid-dynasty/',
   // The objects: a wide painting, a thing whose picture is hidden, the holder with its objects, and the monument whose
   // picture stands behind the notice of human remains.
   '/object/tetouan-from-the-terrace-of-cohens-house-morocco/', '/object/panel-of-four-calligraphic-tiles/',

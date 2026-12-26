@@ -13,6 +13,7 @@ import type { DateV } from '../tools/ingest/lib/types.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
 import {
   chapterOfRuler, houseWord, inTheYears, joinOpenRules, lifeDates, lineOfMonument, lineOfRuler, lineOfState, namesOf, nearestAbove, numberDiffers,
+  innermost, isEdition, keepEvent, keepGroup, keepWork, kindAbove, lineOfEvent, lineOfGroup, lineOfHouse, lineOfWork, stateRulesOf, tieOfEvent, titlesOf, unnamedParties,
   ofTheTime, parentsOfToday, positionOf, ruleOver, rulerOf, rulesInLife, rulesOf, rulesProblems, slugsOf, tieOfRuler, yearsOfDate,
   type Rule, type SliceRules, type Years,
 } from '../tools/ingest/lib/wd-slice.ts';
@@ -337,4 +338,74 @@ test('an open statement of rule and the statement after it are one rule; a state
   assert.equal(joinOpenRules([rule({ from: 1259, to: 1262 }), rule({ from: 1269 })]).joined, 0);
   // A rule of one year between the two keeps them apart.
   assert.equal(joinOpenRules([rule({ from: 1259 }), rule({ from: 1262, to: 1262, office: AMIR }), rule({ from: 1269, to: 1286 })]).joined, 0);
+});
+
+// Rule set 2 (decision D72).
+test('an event needs a place, a state or a row of the list; a country is no tie, and the kinds of the present are left out', () => {
+  const no = { places: 0, states: 0, row: false };
+  assert.deepEqual(keepEvent('battle', { ...no, places: 1 }), { keep: true });
+  assert.deepEqual(keepEvent('treaty', { ...no, states: 1 }), { keep: true });
+  assert.deepEqual(keepEvent('law', { ...no, row: true }), { keep: true });
+  assert.equal(keepEvent('battle', no).keep, false);
+  for (const kind of ['election', 'protest', 'summit', 'census', 'accident', 'conquest']) assert.equal(keepEvent(kind, { places: 3, states: 3, row: true }).keep, false, kind);
+});
+
+test('a group needs a kind of history and a place; a work needs its author or its subject', () => {
+  assert.equal(keepGroup('tribe', 1).keep, true);
+  assert.equal(keepGroup('tribe', 0).keep, false);
+  for (const kind of ['football-club', 'university', 'political-party', 'government-body']) assert.equal(keepGroup(kind, 2).keep, false, kind);
+  assert.equal(keepWork(1, 0).keep, true);
+  assert.equal(keepWork(0, 1).keep, true);
+  assert.equal(keepWork(0, 0).keep, false);
+});
+
+test('a type is read through the types above it, the nearest first, and a circle ends', () => {
+  const up: Record<string, string[]> = { a: ['b'], b: ['c'], c: ['a'], x: ['a'] };
+  const known = (q: string) => (q === 'c' ? { cls: 'event', kind: 'battle' } : undefined);
+  assert.deepEqual(kindAbove(['x'], (q) => up[q] ?? [], known), { cls: 'event', kind: 'battle' });
+  assert.equal(kindAbove(['x'], (q) => up[q] ?? [], () => undefined), undefined);
+});
+
+test('the line of an event is built from its statements, and names two sides only when both have a name', () => {
+  const town = [{ label: 'A Town' }], land = [{ label: 'A Province', wide: true }];
+  const s = { id: 'state/a-sultanate', label: 'A Sultanate' }, p = { label: 'Kingdom of B' };
+  assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, town, []), 'Battle of 1437 at A Town.');
+  assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, land, [s, p]), 'Battle of 1437 in A Province, between the A Sultanate and the Kingdom of B.');
+  assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, town, [s, undefined]), 'Battle of 1437 at A Town.');
+  assert.equal(lineOfEvent('war', 'war', y(1859), y(1860), [], [s, undefined, p]), 'War of 1859 to 1860; the A Sultanate took part.');
+  assert.equal(lineOfEvent('treaty', 'treaty', y(1912), undefined, town, []), 'Treaty of 1912, signed at A Town.');
+  assert.equal(lineOfEvent('law', 'law', { y: 1930, m: 5, d: 16, p: 'day' }, undefined, [], []), 'Law of 16 May 1930.');
+  assert.equal(lineOfEvent('battle', 'battle', { ...y(1437), note: 'or 1438' }, undefined, town, []), 'Battle at A Town.');
+  assert.equal(tieOfEvent([s, p]), 'The A Sultanate took part.');
+  assert.equal(tieOfEvent([p, undefined]), undefined);
+  assert.match(unnamedParties(1), /^one more party, for which/);
+  assert.match(unnamedParties(3), /^3 more parties, for which/);
+});
+
+test('the places of a line: the unit that holds another one of them is not named', () => {
+  const up: Record<string, string[]> = { town: ['province'], province: ['region'] };
+  assert.deepEqual(innermost([{ id: 'region' }, { id: 'town' }, { id: 'other' }], (id) => up[id] ?? []).map((p) => p.id), ['town', 'other']);
+});
+
+test('the lines of a group, of a ruling house and of a work', () => {
+  assert.equal(lineOfGroup('Sufi order', 'founded in', ['A Town']), 'Sufi order, founded in A Town.');
+  assert.equal(lineOfGroup('tribe', 'in', ['A Province']), 'Tribe in A Province.');
+  assert.equal(lineOfHouse('A Sultanate', [1215, 1465]), 'Ruling house of the A Sultanate, 1215 to 1465.');
+  assert.equal(lineOfWork('written work', y(1326), ['An Author'], ['A Subject']), 'Written work of 1326, by An Author.');
+  assert.equal(lineOfWork('written work', undefined, [], ['A Subject']), 'Written work, about A Subject.');
+  assert.deepEqual(titlesOf({ en: 'A Work', c: { P1476: [{ mt: 'The Long Title', l: 'en' }, { mt: 'A Work', l: 'en' }, { mt: 'Un titre', l: 'fr' }] } } as never), ['The Long Title']);
+});
+
+test('a book of the library is an edition when its title names the work and its author, or a spelling that a person read', () => {
+  const names = ['Rawd al-Qirtas'], authors = ['Ibn Abi Zar'];
+  assert.equal(isEdition("Ibn Abi Zar', Rawd al-Qirtas, ed. Tornberg", names, authors), true);
+  assert.equal(isEdition("Ibn Abi Zar', Roudh el-Kartas", names, authors), false);
+  assert.equal(isEdition("Ibn Abi Zar', Roudh el-Kartas", names, authors, ['Kartas']), true);
+  assert.equal(isEdition('A Study of Rawd al-Qirtas', names, authors), false);
+});
+
+test('an office whose own name names the state is a rule over that state', () => {
+  const offices = [{ wikidata: VIZIER, label: 'President of A Republic', word: 'president', over: 'state/a-republic' }];
+  const rules = stateRulesOf(entity({ P39: [held(VIZIER, { P580: time('+1921-00-00T00:00:00Z') }), SULTAN] }), offices, new Set([ABOUT]));
+  assert.deepEqual(rules.map((r) => [r.over, r.from]), [['state/a-republic', 1921]]);
 });

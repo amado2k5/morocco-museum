@@ -373,6 +373,8 @@ test('a search for places only: the address says it, and the answer keeps the pl
   for (const address of ['/search/?q=tafraout', '/search/?q=tafraout&in=', '/search/?q=tafraout&in=person', '/search/?q=tafraout&in=Place', '/search/?q=place']) assert.equal(asked(address), '', address);
 
   assert.equal(classOf('/place/tafraout/'), 'place');
+  assert.equal(classOf('/place/fes/#row-event-a-siege'), 'event', 'a row below the floor is of its own class, not of the class of its page');
+  assert.equal(classOf('/stories/subjects/#row-topic-tifinagh'), 'topic');
   assert.equal(classOf('/object/photo/'), 'object');
   assert.equal(classOf('/collection/pictures/early/'), 'pictures');
 

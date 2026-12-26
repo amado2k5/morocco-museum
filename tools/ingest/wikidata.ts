@@ -78,6 +78,7 @@ const AUTHORS = new Map([...WORKS.values()].map((w) => [w.author, w]));
 const TYPES = typesFile();
 const LEFT_BY_NAME = new Map((TYPES.out ?? []).map((r) => [r[0]!, r]));
 const NAMED_TYPES = new Map((TYPES.named ?? []).map((r) => [r[0]!, r]));
+const COMPARED = new Map(((JSON.parse(readFileSync(join(ROOT, 'schema', 'states.json'), 'utf8')) as { compared: [string, number, number, Src][] }).compared).map((r) => [r[0], r]));
 const TIED = new Map((tiesFile().entities ?? []).map((r) => [r[0]!, r]));
 const CARE = new Map((fixesFile().care ?? []).map((r) => [r[0]!, r]));
 const EVENT_IN = new Map((fixesFile().eventIn ?? []).map((r) => [r[0]!, r]));
@@ -481,10 +482,12 @@ for (const s of states.values()) {
       if (!rel.some((r) => r[0] === pred && r[1] === target)) rel.push([pred, target!, { s: 0 }]);
     }
   }
+  // The comparison of the rulers with a printed list, where a person made it.
+  const compared = COMPARED.get(s.id);
   push('state', {
     id: s.id, kind: s.kind, label: s.label, names, desc: lineOfState(s.kindWord, s.start, s.end, seats),
-    ...(s.row.tie ? { tie: s.row.tie } : {}), ...(s.start ? { start: s.start } : {}), ...(s.end ? { end: s.end } : {}), rel, ext: { wikidata: e.q }, src: s.src, prov: PROV,
-    imp: s.row.line ? 1 : 2, ...(s.row.flag ? { flags: [s.row.flag] } : {}),
+    ...(s.row.tie ? { tie: s.row.tie } : {}), ...(s.start ? { start: s.start } : {}), ...(s.end ? { end: s.end } : {}), rel, ext: { wikidata: e.q }, src: compared ? [...s.src, compared[3]] : s.src, prov: PROV,
+    ...(compared ? { x: { compared: { from: compared[1], to: compared[2], s: s.src.length } } } : {}), imp: s.row.line ? 1 : 2, ...(s.row.flag ? { flags: [s.row.flag] } : {}),
   }, e);
 }
 
