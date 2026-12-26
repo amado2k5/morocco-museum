@@ -12,8 +12,6 @@ desc: The licence of the museum's own text, data and code, and the licence and c
 | Records made from a source that asks for credit | The licence of that source; see below |
 | Source code | [MIT](https://opensource.org/license/mit) |
 
-<!-- verify-at-launch: the licence file of the repository (LICENSE.md) names the MIT License for the folder scripts/ only; it must name the code of the site (site/, tools/, workers/) too -->
-
 A record names every source that it is made from. Where a source is a dataset that asks for credit, the record keeps that duty: if you reuse it, credit that source. The page [Download the data](/about/data/) names the terms of each data file and the sources to credit.
 
 - A record that is made from OpenStreetMap data stands in a data file of its own, under the Open Database License (ODbL 1.0). © OpenStreetMap contributors. The page of such a record says so.

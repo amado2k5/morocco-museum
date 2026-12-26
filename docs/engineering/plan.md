@@ -9,9 +9,9 @@ Times are UTC. The founder's commission is `docs/kickoff/fable-kickoff-prompt.md
 
 | Thing | Place |
 |---|---|
-| The working clone (all repository work) | `/Volumes/morocco-build/morocco-museum` (APFS image `/Volumes/LaCie/morocco-build.sparsebundle`; attach it with `hdiutil attach` if `/Volumes/morocco-build` is missing) |
+| The working clone (all repository work) | `/private/tmp/claude-501/s/353991817364/scratchpad/repo-int` on the internal disk, with one worktree for each branch beside it (`docs/HANDOFF-PHASE-B.md`, section 5). No git in `/Volumes/morocco-build/` or on the LaCie drive: it stalls there |
 | The harvested material (read-only for the build; harvest scripts write here) | `/Volumes/LaCie/morocco-museum-raw` (exFAT). Set `MUSEUM_RAW` to it in the same command that starts a tool |
-| The working data that tools make from the material | `/Volumes/morocco-build/work` (`MOROCCO_WORK`) |
+| The working data that tools make from the material | `/Volumes/morocco-build/work` (`MUSEUM_WORK`), in the APFS image `/Volumes/LaCie/morocco-build.sparsebundle`; attach it with `hdiutil attach` if `/Volumes/morocco-build` is missing |
 | Egypt's repository, read-only reference | `/Volumes/morocco-build/ref/egypt-museum` (fresh clone at `a4127757`). Never edit it |
 | Helpers' notes and digests | `/Volumes/morocco-build/notes/` |
 | The live board | `/Volumes/LaCie/morocco-museum-raw/making-of/live/status.js`, written only by `node tools/making-of/board.mjs '<json patch>'` |
@@ -60,6 +60,9 @@ decision with a reason.
 | T19 | Every figure the site states about itself is read from the data of the build | `claims` (`tools/check/claims.ts`) |
 | T20 | The deploy path is proved: plan-only publish, the Worker in the local Workers runtime, the smoke test against the local server, and a second small publish in which only changed files are written | tests in `tests/deploy/` |
 
+The checks `floor`, `coverage`, `claims`, `scripts` and `deterministic` are built by phase A before the checkpoint. The check `browser`
+is the command `npm run check:browser`.
+
 ## 3. The order of work: sets
 
 A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, the board, and this file.
@@ -68,20 +71,20 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 |---|---|---|
 | 1 | Design and architecture documents, the plan, the board tool | merged 26 Dec (pull request 5) |
 | 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | merged 26 Dec (pull request 6) |
-| 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | in work (26 Dec), branch `set-03-thin-slice` |
-| 4 | Places: the administrative tree joined to the gazetteer; lands; names in three scripts; the locator map | in work (26 Dec), branch `set-04-places`: the census list is the spine (1,631 units); the villages and douars follow as rule set 3 |
-| 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | |
-| 6 | The library: source records, the citation tools, "In the library", the OCR batches in the index | |
-| 7 | Objects, coins and pictures: every open collection on the drive, checked file by file; media derivatives, cards and packs | |
-| 8 | Maps: the terrain basemap in two themes as PMTiles, the atlas, the roads and crossings | |
-| 9 | Time: the chapters, the Turns, rulers in order, centuries, years, days | |
-| 10 | Writing, round 1: chapters, lands, doors, dynasties, rulers (writers with page citations, checked) | |
-| 11 | Writing, round 2: regions, provinces, cornerstone people, monuments, events, topics, stories, perspectives | |
-| 12 | Search, connections, the graph service and its sync tool | |
-| 13 | Legal pages, open data, method page with the measured coverage | |
-| 14 | Reviews with fresh eyes; the museum read against itself; picture review before the first media upload | |
-| 15 | Deploy workflows tested, runbook written, the founder asked | |
-| 16 | After the first deploy: the smoke test, a small second deploy, the door on islam.museum | |
+| 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | merged 26 Dec (pull request 7) |
+| 4 | Places: the administrative tree from the census list; lands; names in three scripts; the locator map | merged 26 Dec (pull request 10): the census list is the spine (1,631 units); the villages and douars are work order 01 |
+| 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | one example of each class on `main`; the rest: orders 02 to 06 |
+| 6 | The library: source records, the citation tools, "In the library"; the pages that the ground work reads, exported from its index (the museum runs no OCR) | shelf, citation tools and first records on `main`; the rest: orders 07 to 09 |
+| 7 | Objects, coins and pictures: every open collection on the drive, checked file by file; media derivatives, cards and packs | tools, review and first packs on `main`; the rest: orders 10 to 12 |
+| 8 | Maps: the terrain basemap in two themes as PMTiles, the atlas, the roads and crossings | atlas with the terrain of one region on `main`; the rest: orders 13 and 14 |
+| 9 | Time: the chapters, the Turns, rulers in order, centuries, years, days | chapters, Turns and deep time on `main`; the rest: order 15 |
+| 10 | Writing, round 1: chapters, lands, doors, dynasties, rulers (writers with page citations, checked) | one finished account of each frame on `main`; the rest: orders 16 and 18 |
+| 11 | Writing, round 2: regions, provinces, cornerstone people, monuments, events, topics, stories, perspectives | one story and one subject on `main`; the rest: orders 17 to 19 |
+| 12 | Search, connections, the graph service and its sync tool | search, connections and the sync tool on `main`; the rest: orders 20 and 21 |
+| 13 | Legal pages, open data, method page with the measured coverage | pages on `main` with the numbers of the day; the rest: order 22 |
+| 14 | Reviews with fresh eyes; the museum read against itself; picture review before the first media upload | each large set of phase A was read by a fresh reviewer; the rest: orders 12, 23 and 24 |
+| 15 | Deploy workflows tested, runbook written, the founder asked | built and tested; one production preview by the founder's word (D78); the rest: order 25 |
+| 16 | After the first deploy: the smoke test, a small second deploy. The door on islam.museum is work order 26: after the launch, on the founder's yes of that day | orders 25 and 26 |
 
 Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its own pull request.
 
@@ -114,6 +117,9 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 - **26 Dec** Phase A, the records of islam.museum, on the branch `phase-a-im`: the copy, the tool and the check for all
   4,059 records of the list, and 26 records of Fez, Meknes and the Marinid state with 61 sources they cite
   (decision D73, `05-ingest.md` section 8). Phase B runs the tool on the whole list, after the places and the states.
+- **26 Dec, evening.** `main` is at `9b4b07b`: the tools (pull request 26), the page types (27), the wider safety check with the source rules
+  (28) and the picture importer (29) are merged. Nothing of phase A's code is open. The founder split the rest into phase A and phase B: the state of
+  phase A is in `phase-a.md`, and the sets from 5 on are the work orders of `docs/work-orders/`.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -126,8 +132,8 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 | The locator map and the static maps of a record | Sets 4 and 8 | One projection for every static map; a test of two known places in each direction (T9) |
 | The media tools (`tools/media/`: probe, derive, pack, cards, review) | **back** (D71) | Every picture has a line of the review; no card for human remains or hidden pictures: `13-media.md` |
 | The objects of a holder (`tools/ingest/objects/`), the pictures of Commons that a list names (`commons-media.ts`) | **back** (D71), with the Metropolitan Museum of Art | Phase B adds one tool for each open holder and its row in `schema/holders.json` |
-| The picture linker (`tools/ingest/pictures.ts`) | Set 7 | Links whole sets of Commons to records; not needed while each picture is named by its record |
-| The 3D tool (`tools/media/models.py`) | not planned | The surveys found no open 3D data of Morocco; `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` is empty: pictures only (D71) |
+| The picture linker (`tools/ingest/pictures.ts`) | **back** (pull request 29) | Links whole sets of Commons to records (`13-media.md`, section 9). No link is written yet: work order 11 |
+| The 3D tool (`tools/media/models.py`) | not planned | One open 3D file is on the drive, a mandible of Jebel Irhoud (`datasets/zenodo/irhoud-11-mandible-3d`). It is linked and not shown: human remains, frame 5 (work order 09); `MEDIA_KINDS` in `tools/deploy/smoke-parts.mjs` is empty: pictures only (D71) |
 | The plates gallery of one book | not planned | A gallery of early pictures only if a set of open plates of Morocco is on the drive |
 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
@@ -139,7 +145,7 @@ On the branch of the atlas, with that state merged in and the tests of the tile 
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
-| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 1,961 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
+| Done: a projection of at least `MIN_NODES` nodes. The number is 1000, by the rule of D77, item 8; the museum has 2,071 nodes on 26 December | `tests/graph-workflow.test.ts` (1) runs | order 21 sets it anew from the measured graph |
 | Records of the class work | 1 test of sizes | 5, 6 |
 | The search guides, the list of names | 3 tests (`guides`, `arabic`, the page state) | 11, 12 |
 | The harvest of labels on this machine (`schema/rulers.json`) | 1 test | 5 |
@@ -160,8 +166,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   and Qunaytira, Ksar and Qasr, Oujda and Wagda; it does not join Djebel and Jebel, Tanger and Tanja, Guercif and
   Jarsif, Essaouira and Sawira. Set 12 measures it against the alternative names of the gazetteer and adds the
   French forms (dj, the soft c, the final -er, the article es-), each with a test.
-- Code comments name engineering documents that their sets still have to write: 10 (library and
-  citations), 11 (search), 14 (calendar), 15 (stories).
+- Done: the engineering documents that code comments name are written: 10 (library and citations), 11 (search),
+  14 (calendar), 15 (stories).
 - The deploy workflows check the tile archives of the atlas without a condition; a deploy stops there until the
   archives of `derived/tiles/tiles.json` are in the release and in the bucket. The start records of the Connections
   explorer (`schema/search-guides.json`, `start.connections`) are an empty list to fill.
@@ -182,8 +188,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
 - `tools/graph/sync.ts` still has `--no-first-load` although no workflow passes it (D37): it goes when the founder
   has decided about the timer.
 - From Set 3 (26 December):
-  - The launch check asks for at least 41 rulers with a ruler after them and 800 people who may be living (D47).
-    Set 5 raises both numbers to what it measures. Set 5 also gathers the four early Marinid emirs whose records
+  - The launch check asks for at least 41 rulers with a ruler after them (D47); Set 5 raises the number to what it
+    measures. People who may be living have no number to reach (D77, item 6). Set 5 also gathers the four early Marinid emirs whose records
     name no state, checks the lists of rulers against a printed list, and repairs one Wikidata entity that mixes
     two rulers (the successor that the page of Abu Inan Faris names).
   - The check `ledes` (T7) compares a description word for word with Wikidata only where the stored Wikidata is on
@@ -216,7 +222,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     `npm run check:launch` names no point.
   - The review of the pictures writes its refusals and its chosen lead pictures in `schema/picture-links.json`
     before the first upload of the media (Set 7, Set 14); the launch check waits for it.
-  - The day pages say "Records: 0" on a day with no record; Set 10 decides what an empty day shows.
+  - Settled: a day with no record keeps its page, which names the nearest days with one, and no sitemap names it (D77, item 11).
 - From the fresh review of Set 3 (26 December; the journal names what was repaired in the set):
   - Set 5, with the printed list of the rulers: the entity behind `person/muhammad-ben-yaqub` mixes two rulers and
     its page carries no word of doubt; the source gives "the 1340s, not before 1346" for the birth of Abu Bakr ibn
@@ -234,10 +240,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     sets give the monument its sentence.
 - From Set 4 (26 December), rule set 2 of the places:
   - The douars (33,189 in the census list, with an Arabic name, a commune and counts; no position) and the 58,254
-    places of the stored Wikidata that reach no province: rule set 3, with the boundaries of the communes from
-    OpenStreetMap as shapes, and the gazetteer export that is set aside in the scratch folder
-    (`set-04/gazetteer_export.py`; the gazetteer's own join of Wikidata to GeoNames is by name and has wrong pairs,
-    so it is not used for positions).
+    places of the stored Wikidata that reach no province: rule set 3 (work order 01). It uses no shapes and no
+    gazetteer: the commune comes from the census list and from the parents at Wikidata.
   - A place page shows its lines for the chapters only when its land has a record in some chapter. Today that is
     one land. Set 5 fills the lands; the launch check then gets the point "every land has records in two chapters
     or more", so that T2 is true on every page.
@@ -256,13 +260,14 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     relations of level 6 are there.
 - From the fresh review of Set 4 (26 December; the journal names what was repaired in the set):
   - 13 units have another English form than the unit above them (Marrakech in Marrakesh Prefecture, Laayoune in Laâyoune
-    Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). One house form for each name.
+    Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). Decided: such a unit carries the English label of
+    the museum's record of the place, and the census form stays as its French name (work order 23, rule 15).
   - `place/karia` is "in El Jadida Province" and lies 2.4 km from Sidi Bennour, in another province; communes of El Jadida
     lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
     which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
   - Taznakht and Amtoudi lost an Arabic name because a commune with another label has the same one.
-  - The communes near the parallel (Tah lies 0.6 km north of it) are tested again when the shapes of the communes come
-    (rule set 3): a commune is an area, and not its point.
+  - The communes near the parallel (Tah lies 0.6 km north of it) are decided: the flag
+    follows the point of the seat, for Tah as for every commune (D60). No shapes come, and the method page says so.
   - The check `places-complete` does not test the lines for the chapters: 1,034 pages have none until Set 5 fills the lands.
   - When a place reaches two provinces through its parents, the first in the order of the source is taken. The tool
     counts and lists such places now; today none of the 95 is one.
@@ -271,23 +276,21 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - Tifinagh names that failed the second witness (among them Casablanca, Beni Mellal, Zagora) wait for a source of IRCAM.
   - The Tifinagh form of Talmest ends in a stray letter in the source (that of El Hanchane is not shown any more). Aguinane, Al Oued and Ourika show a
     form that the loose comparison lets through and that reads like another word. Each needs a source of IRCAM.
-  - `phase-a.md`, which describes the working copies, is on the branch `phase-a` only; link to it from here when it is
-    merged.
 - From phase A, the records of islam.museum (26 December):
   - Phase B: the tool writes the set of `reasonsOfPhaseA` only. The rule for the whole list is ready (a link to a place, a
     state or a person of this museum) and with the places of Set 4 it keeps 292 of the 2,577 records that are neither a source nor
     of a class left out.
   - 68 of the 95 records of the set are drafts at islam.museum and are left out (D73). When they are published there, a new
     copy brings them. `$MUSEUM_WORK/im/report.json` lists them.
-  - The chapter of a person is ten years before the death: Idris I, who died in 791, stands in the chapter before the
-    Idrisids. Set 5 decides a better rule.
+  - Settled: a person who held an office stands in the chapter of the office; ten years before the death is the rule for
+    a person without one (D72, item 8).
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 
 | Question | Needed for | State |
 |---|---|---|
 | The name of the listed group that is missing from islam.museum's block list (Egypt open point 7) | the `safety` check, before the first deploy | to ask |
-| Whether the full islam.museum checks are wanted for the door pull request | Set 16 | to ask with the pull request |
+| Whether the full islam.museum checks are wanted for the door pull request | work order 26 | to ask on the day of the door |
 | Start of the media, Neo4j sync and deploy workflows; making the media release public | Set 15 | to ask when the runbook is ready |
 | A contact address for corrections and takedown requests (the repository names none) | the report and privacy pages, before the first deploy | to ask with the runbook |
 | Whether "Neo4j keep awake" gets a daily timer, or the founder starts it by hand: the AuraDB Free instance pauses after 72 hours without activity and is deleted after 30 days paused; before the first deploy nothing else writes the heartbeat (D37) | the graph, from now until the first deploy | to ask with the runbook; `neo4j-check` shows whether the instance is awake |

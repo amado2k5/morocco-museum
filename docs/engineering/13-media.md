@@ -29,7 +29,9 @@ the bucket (`06-hosting-and-deploy.md`, section 6c) read the same list of what i
 One record for each picture file of a kept object (`media/<source>-<number>`). It has the class of the licence (`cc0`),
 the credit, the page of the holder, the address of the file, the width and height of the original, the widths that were
 made, and `x.sha256`. The licence, the hash and the day come from the line of the file in the harvest manifest. A file
-without a line gets no record.
+without a line gets no record. The sentence of the line decides the class: it is open only when the whole of it is the name or the
+address of one open licence, or a signed row of `schema/licence-statements.json` (`19-source-shapes.md`, section 6, point 3). A
+picture with "no known copyright restrictions" is never copied.
 
 ## 3. The review
 
@@ -56,13 +58,23 @@ The tie line of an object is the holder's statement in the holder's words with i
 The check `reviewed` fails when a published picture of such a set has no line, when a line has no picture, and when a
 card exists for a picture whose line is not `ok`.
 
-**What is never shown:** a figure of a prophet or a Companion; the text of the Qur'an; a living private person. Arabic
-writing that nobody of the museum has read is hidden until a reader has read it. A picture that may show one of these
+**What is never shown:** a figure of a prophet or a Companion; a living private person in a private setting. No text of the
+Qur'an is typed anywhere, not even one that the holder's record quotes. A picture that may show one of these
 stops the work for that picture, and the person who looked says so.
 
-**What waits for an account:** a demeaning caricature, a staged "type" photograph of a person, a printed card of a
-series of "types", nations or "natives in costume", or a picture whose caption in the source uses a slur. It is `hide` until an account on the page frames it and says what it is. The review lists
-each. A drawn or printed figure in costume that demeans nobody is shown.
+**Arabic writing** (work order 12, rules 4 and 5). The rule is about what the museum types, not about what a photograph shows.
+
+- Writing on a building, a gate, a tile panel in its place or a coin is shown. The alternative text says "Arabic writing" and no more.
+- An object or a manuscript is shown when its holder's record says what the writing is, and the reading is quoted as the holder's.
+  A Qur'an manuscript is shown when the holder says that it is one; the alternative text describes the script and the ornament.
+- A loose leaf, or an object on which the writing is the whole subject, stays `hide` when the holder does not say what it is.
+- The museum never transcribes or translates writing from a picture itself.
+
+**What waits for an account** (work order 12, rule 6): a person or a group shown as a "type". That is a costume study, a card of a
+series of nationalities, a studio photograph of an unnamed sitter, or a caricature; and also a picture whose caption in the source uses a
+slur. It is `hide` until an account on the page frames it and says what it is. The review lists each. In doubt, `hide`.
+
+The pictures of the Metropolitan Museum were looked at under the older rules. Work order 12, rule 17, looks at them again.
 
 `picture-review.md` lists every picture that is hidden or left out, with the reason, and the files to delete.
 

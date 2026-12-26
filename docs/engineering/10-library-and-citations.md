@@ -164,7 +164,8 @@ museum's reading. The page of a book shows a row "Rights" with the class in word
 | `aco`, printed after 1930, or the last year of print is not known | The same statement of the collection, which the year of print does not confirm | the same lines; decision D54 | `stated-pd` | no |
 
 The classes are those of `schema/licences.json`. `licenceOf` (`tools/ingest/lib/library.ts`) maps a list book by
-its status and a catalogue volume by the sentence of the manifest. A rights statement of the scan that is stricter
+its status and a catalogue volume by the sentence of the manifest. That sentence is open only when the whole of it is an open
+statement, by the grammar of `tools/ingest/lib/licence.ts` or by a signed row of `schema/licence-statements.json` (D75, item 6). A rights statement of the scan that is stricter
 wins: the uploader's words, the address of a licence, and the Internet Archive's field `possible-copyright_status`
 (empty for every item of this harvest). Two `pd` items carry a non-commercial licence and are `nc`. A book takes
 the strictest class of its volumes (`licenceOfGroup`). `RANK` orders every class of the schema from the one that
@@ -173,7 +174,8 @@ allows most to the one that allows least: the classes that allow a copy, then `n
 schema, so a new class cannot stay without a place.
 
 `licenceOfBook` (same file) holds decision D54, as decision D66 amends it: "public domain" on the word of the
-holder alone is not enough to copy text. The year that decides is the latest year in which a volume can have been printed (`lastPrintYear`,
+holder alone is not enough to copy text. The statement of the holder is a signed row with the class `stated-pd`, and a latest
+possible year of print of 1930 or earlier makes the book `pd`. So a book whose year nobody reads stays closed. The year that decides is the latest year in which a volume can have been printed (`lastPrintYear`,
 `latestYear`). Every cited volume is read. For "1930 to 1933 or 1934" the year is 1934; for "between 1917 and
 1930" it is 1930. An open date ("1930-"), a year with a question mark, a Hijri year alone and no date give no known
 year. Of the 447 records of Arabic Collections Online, 138 are `pd`. 309 are `stated-pd`: 211 printed after 1930,

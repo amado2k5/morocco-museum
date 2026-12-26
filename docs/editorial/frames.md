@@ -187,7 +187,7 @@ opened. The account speaks of "the people buried at Taforalt", not of "specimens
 object is described and linked); the text of the Qur'an (cited by number and linked); a portrait of a real
 person made by a model. The museum's own drawings are plans, sections and maps made by code from cited sources.
 
-**Check.** `media-review`, `media` and the list `schema/no-depiction.json`.
+**Check.** `reviewed`, `licences` and the list `schema/no-depiction.json`.
 **Example.** `/monument/jebel-irhoud/`.
 
 ### Frame 6 · The hard block, and armed violence of the present
@@ -320,18 +320,24 @@ to it. Document numbers and dates in this table are from the builder's memory: r
 | The descent and the creed of the Idrisids | `state/idrisid-dynasty` | faith | The Sunni historians; academic study; the Zaydi and Shia reading |
 | The scripture and the creed of the Barghawata | `state/barghawata` | faith | The Sunni writers who describe them (al-Bakri, Ibn Khaldun); academic study. The card says that no text of the Barghawata themselves is known |
 | Ibn Tumart as the Mahdi, and the creed of the Almohads | `person/ibn-tumart` | faith | The Sunni scholars; the Almohad writers; academic study |
-| The Qarawiyyin: its founding, and the claim "the oldest university" | `monument/al-qarawiyyin` | parties | The tradition of Fez (Ibn Abi Zar); academic study; the bodies that make the claim today |
+| The Qarawiyyin: its founding, and the claim "the oldest university" | `monument/al-qarawiyyin-mosque` | parties | The tradition of Fez (Ibn Abi Zar); academic study; the bodies that make the claim today |
 | The expedition of 1591 against Songhay | `event/moroccan-expedition-to-songhay` | parties | The Moroccan chroniclers; the chroniclers of Timbuktu; academic study |
 | The army of enslaved men of Moulay Ismail | `group/abid-al-bukhari` | parties | The sultan's jurists; the scholars who refused; academic study |
 | "The land of the government and the land of dissidence" | `topic/makhzen` | parties | The colonial scholars who made the model; its critics; Moroccan historians |
 | The treaty of Fes: protection or conquest | `event/treaty-of-fes` | parties | The French government of the time; the Moroccan nationalists; academic study |
 | The dahir of 16 May 1930 | `event/dahir-of-16-may-1930` | parties | The Residency; the nationalists of 1930; the Amazigh movement of later years; academic study |
 | Poison gas in the Rif War | `event/rif-war` | parties | The Spanish state; associations of the Rif; academic study |
-| The sultan and the anti-Jewish laws of 1940 to 1942 | `person/mohammed-v` | parties | The memory of Moroccan Jews; the documents of the time; academic study |
+| The sultan and the anti-Jewish laws of 1940 to 1942 | `person/mohammed-v-of-morocco` | parties | The memory of Moroccan Jews; the documents of the time; academic study |
 | Why the Jews of Morocco left, 1948 to 1967 | `story/the-leaving-of-the-moroccan-jews` | parties | The Zionist account; the Moroccan nationalist account; academic study |
 | The Rif in 1958 and 1959 | `event/rif-uprising-1958` | parties | The state of the time; the memory of the Rif; the Equity and Reconciliation Commission; academic study |
 | The years of lead | `story/the-years-of-lead` | parties | The Equity and Reconciliation Commission; the associations of victims; academic study |
 | The script for Tamazight | `topic/tifinagh` | parties | The advocates of Tifinagh, of the Arabic and of the Latin letters, as the Royal Institute recorded them in 2003 |
+
+**Western Sahara in the lists of states.** Spanish Sahara is a state record of the kind `colony`, with its years, the flag
+`western-sahara` and the standing note. Western Sahara is no state record: the land record stands for the ground. The republic that the
+Polisario Front proclaimed is no state record, and Morocco's administration of the territory is no state record either. Both are told,
+dated and sourced, on `story/western-sahara-perspectives`, and the Polisario Front is a group record. `schema/gaps.json` gives each its
+reason ("a contested status: see the story"), and the page of the list of states has one line that says so and links to the story.
 
 Matters that need no card and follow frame 1 (the sources differ): the age of the remains of Jebel Irhoud; the
 people called Mauri, Libyans and Berbers by ancient writers; the conquest and the stories of Kusayla and of the

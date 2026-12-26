@@ -461,7 +461,7 @@ nobody read which one. Now nothing dated before 1900 can be dropped, the run pri
 
 The concept promised more than the pages had: lists of the collection, neighbours, a page of deep time, the stops of a road, a walk.
 They are built now, before the harvest fills them. Many wait on invented examples, because the museum has no road, no walk and no door
-with three pictures yet (`docs/engineering/18-page-types-built.md` says which).
+with three pictures yet (`docs/engineering/20-page-types-built.md` says which).
 
 **What looking at the pages found, and no check had.**
 - The years of a chapter ran out of its band in the drawing of deep time. Text in a drawing does not wrap; the build cuts the lines now.
@@ -472,3 +472,50 @@ with three pictures yet (`docs/engineering/18-page-types-built.md` says which).
 record with a Wikidata id is named by that id. The rule stayed, and the new code follows it.
 
 **Decision.** D74.
+
+## 26 December 2026: the first deploy, as a production preview
+
+The founder asked for a first version on the public host to test and review, and chose the production preview
+(decision D78): the production Worker, bucket folder and host, closed to search engines, with the launch check
+printed as a list and not as a stop, and nothing announced.
+
+- The media release `media-packs` was made public. "Media" for production: 385 pictures from 6 packs and the two
+  tile archives of the atlas, 391 Class A operations.
+- "Deploy production preview", plan only: every step passed; 7,057 files to write, none to delete.
+- The deploy: `20261226T170957Z-4416d80`, commit `4416d80`, 7,057 files written, 0 deleted, 3,935 page addresses.
+  The smoke test passed all 94 of its checks on `https://morocco.islam.museum`, among them every stylesheet and
+  script of the build (26), the atlas and its tiles, the pictures, the text search and the graph Worker's answer
+  while the database rests.
+- Read by hand afterwards: `robots.txt` closes the whole host; every answer carries `x-robots-tag: noindex,
+  nofollow`; the home page, the atlas and the page of Fez look as they do locally; the console holds no error.
+- The edge of the zone adds a script tag (`/.webmcp/bridge.js`) to pages and removes their ETag. It is a setting of
+  the zone, which is the founder's.
+
+Each further preview run needs the founder's word. The preview workflow and `workers/site/wrangler.preview.toml`
+leave the repository at the launch (work order 25).
+
+**The hard block reached a medieval battle.** A rule that a helper had widened dropped the Battle of Sagrajas
+(1086) from every list, because a Catalan alias of the battle met a pattern of the list. A reader and the architect
+each found it. The rule now reads only the languages that the museum keeps, never drops anything dated before 1900,
+and the ingest stops if it would. The lesson: a removal under the hard block is read by a person of the present
+case by case, by id, with the reason; a rule that widens it gets a second reader before it runs.
+
+## 26 December 2026, night: the history is rewritten, and phase A ends
+
+**The rewrite.** The founder had decided it ("Rewrite history"). A backup bundle was made and verified; the rewrite ran on a copy; the
+copy was read whole against the safety list; then 35 branches and the tag moved in one push, all or nothing. The files of `main` did not
+change by a byte. The first reading of the copy started two git processes for each of 3,620 files and had not ended after 40 minutes. The
+second read each distinct stretch of text once, in pieces, and ended in 17 seconds, commit messages and file names included. The same
+reading of the old history found the rows that had to go: a scan that finds nothing is believed only when it finds what is known to be there.
+
+**A gap in the hard block, found by a colleague.** The ground work saw that a person whose tie to a listed organisation stands only in
+words passes a screen of names and links. It keeps a private list of ids. Morocco's ingest knew most of them by its own rule for ties;
+14 people of the stored data would have passed. None had a record. The ingest now reads the list, writes nothing of it, and stops
+without it. The sister museum added that the opening of an article finds people whom no link finds; that became a rule of order 04.
+
+**The review found more.** A fresh reader showed that the import of islam.museum's records did not ask for the ids, and that a reader's tool
+could print one. No listed person was in the copy, so no record changed. The same evening a table of the museum's own turned out to mark five
+ids as left out by the hard block, two of them people. It protected nothing that the rule for ties did not, and it said in public what must not
+be said. It is gone, and a test fails when such a row returns.
+
+**Decision.** D79.

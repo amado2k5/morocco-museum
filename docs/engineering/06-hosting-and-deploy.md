@@ -19,7 +19,8 @@ plan, decision D20 in [decisions.md](decisions.md)).
 
 **Not done yet.**
 
-- No deploy of this museum is recorded in the plan. No agent may start one (section 10).
+- One deploy is recorded: the production preview of 26 December 2026, `20261226T170957Z-4416d80`, which the founder
+  asked for (decision D78; `docs/making-of/build-journal.md`). Each further run needs the founder's word (section 10).
 - The media index `derived/media/` is in the repository (decision D71), and so are the tile list
   `derived/tiles/tiles.json` and the atlas page `/land/atlas/` (decision D68). The two archives of the list are the
   proof (one land from near); they are files of the release `media-packs`. The deploy workflows and the smoke

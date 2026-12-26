@@ -727,6 +727,10 @@ back with the first holder whose road is open, the Metropolitan Museum of Art. T
    types no word of the text. A demeaning caricature, a staged "type" photograph of a person, a
    printed card of a series of "types", nations or "natives in costume", or a picture whose caption
    in the source uses a slur is `hide` until an account frames it. `picture-review.md` lists each hidden picture.
+   Changed on 26 December 2026: work order 12, rules 4 to 6, is the rule on writing and on persons. Writing on a building, a gate, a
+   tile panel in its place or a coin is shown and described as "Arabic writing". An object or a manuscript is shown when its holder
+   says what the writing is. What stays `hide` is a leaf or an object whose whole subject is the writing, where the holder does not
+   say what it is. A costume study and a studio photograph of an unnamed sitter are `hide` too.
 7. The museum holds pictures only: `MEDIA_KINDS` is empty. The set that brings a film, a sound or a 3D model names it.
 8. A monument that the rules do not reach can be taken by name (`schema/listed-monuments.json`), with its source. The
    first is Jebel Irhoud, whose picture proves the notice for human remains.
@@ -985,7 +989,7 @@ every page (it changes every page, and every page would be uploaded again to tak
 
 **D74 · The page types of the concept are complete; the head is final.**
 The concept names what each kind of page holds. On 26 December 2026 the parts that were missing were built, so that the
-work orders that follow fill pages and change no template. `18-page-types-built.md` lists each part with its code and an example.
+work orders that follow fill pages and change no template. `20-page-types-built.md` lists each part with its code and an example.
 
 1. **A part without a record is left out.** No page prints an empty part or "coming soon". Where no record exists yet, the part
    is tested on a fixture, and the list says so.
@@ -1016,4 +1020,35 @@ work orders that follow fill pages and change no template. `18-page-types-built.
 Set aside: a row for "nothing here yet" in each part (it fills pages with the museum's own gaps); neighbours of a province by the
 distance of the centres (it would state a border that no source gives); an even scale for deep time; a show for a door with one or two pictures;
 a drawn course between two stops (a claim about the ground without a source). To reverse it: each part is one function
-named in `18-page-types-built.md`, called once by the template of its page.
+named in `20-page-types-built.md`, called once by the template of its page.
+
+**D79 · The founder's three decisions of 26 December 2026 on the safety check, and what follows from them.**
+
+Asked in the conversation, answered by the founder in the founder's own words, on 26 December 2026.
+
+1. *The list stays public* ("Keep it public"). `tools/safety/blocked.ts` and its test stay in this repository, as in the
+   shared engine. The check reads every tracked text file and exempts those two exact paths and nothing else. A failure
+   prints the number of an entry and never a name.
+2. *The history is rewritten* ("Rewrite history"). Rows of the museum's own files once named six entities that the hard
+   block excludes. The rows are gone from `main`; the rewrite takes them out of every earlier commit of every branch and
+   of the tag `media-packs`, keeps for each id the row that says "hard block" and nothing else, and force-pushes. Every
+   commit hash changes. What GitHub still holds under `refs/pull/*` can be removed only by GitHub Support, at the
+   founder's request. A hash named in a document written before the rewrite is the old one.
+   *Done on 26 December 2026*, in one push of 35 branches and the tag, all or nothing: 468 commits, no author, date or
+   title changed, the files of `main` the same byte for byte. Every stored file, file name and commit message was then
+   read against the list, the six ids and the private list of ids: nothing is left but the list, its test and one test
+   row with an id. The same scan of the old history found the rows, so it can see them. The plan, the orders and the
+   state list now name the new hashes. The live preview keeps its name: it was built from the commit `4416d80`, which is
+   `a1dbb9f` in the new history. A clone or a branch from before the rewrite is never pushed again: it would bring the
+   old rows back.
+3. *One book is allowed* ("allow the book"). One scholarly title in the library's lists only looks like a match. It is an
+   exact exception: the full string as the lists give it, with who decided and when. The same words in any other string
+   are refused. No document, message or commit of this museum writes those words; it is "the look-alike title".
+
+What follows for phase B: a new exception is the founder's decision and no agent's; a hit of the check is repaired by
+taking the text out, never by an exemption; a source that names a listed organisation on some pages (six reports of
+the United Nations among the files for "Morocco today" do) is cited only from its other pages, and those pages are
+never quoted.
+
+Set aside: moving the list to a private place (the engine keeps it public, and a check that CI cannot read is no
+check); leaving the history as it was (the names would stay one click away in a public repository).

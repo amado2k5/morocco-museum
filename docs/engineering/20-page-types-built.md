@@ -1,4 +1,4 @@
-# The page types: what is built
+# 20 · The page types: what is built
 
 Each row is a part of a page, the file that makes it, and a real page that shows it today. "Fixture" means that the museum has
 no record of that kind yet: the part is built and tested on an invented example, and appears by itself with the first record. The browser check looks at a road, a net of roads, a walk with its show, the show of a door and a
