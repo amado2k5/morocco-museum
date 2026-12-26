@@ -218,6 +218,7 @@ after `ident()` has checked it. The run summary holds counts only: no record tex
 | Guard | The rule | The result |
 |---|---|---|
 | Too few nodes | the projection has fewer nodes than `--min-nodes` | refused, before anything is read |
+| Half a first load | the database has no revision, and the projection has not every node and relationship that the plan counts from the records, or the files hold fewer records than the commit | refused; the offline dry run says it too |
 | Above the Free limits | more than 200,000 nodes or 400,000 relationships | refused |
 | The address | the host name of `NEO4J_URI` does not begin with the id of this museum's instance (section 2) | refused, before any request |
 | The stamp | the database has a `Meta` node whose `stamp` is not the stamp of this museum | refused: the 4 secrets point to an instance that this sync does not own |
