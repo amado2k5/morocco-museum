@@ -1,0 +1,91 @@
+// The documents shelf (decision D70): the list, its records, the check that holds the two together, and the page.
+// tests/library/test_documents_shelf.py holds the files, the index and the citation tools.
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { test } from 'node:test';
+import { listProblems, officialRecord, pairProblems, sentenceOf, type OfficialDocument } from '../tools/ingest/lib/official-documents.ts';
+import { load } from '../site/lib/store.ts';
+import { Notes, prose } from '../site/lib/prose.ts';
+import { recordPage } from '../site/templates/record.ts';
+
+const ROOT = resolve(import.meta.dirname, '..');
+const schema = (name: string) => JSON.parse(readFileSync(join(ROOT, 'schema', name), 'utf8'));
+const list = schema('documents.json').documents as OfficialDocument[];
+const licences = schema('licences.json').classes as Record<string, { label: string; copy: boolean; note: string }>;
+const by = (slug: string): OfficialDocument => list.find((d) => d.slug === slug)!;
+
+test('the sentence of a document is built from its parts', () => {
+  assert.equal(sentenceOf(by('un-s-2024-707')), 'Report of the Secretary-General of the United Nations, S/2024/707, dated 1 October 2024.');
+  assert.equal(sentenceOf(by('icj-western-sahara-overview')), 'Web page of the International Court of Justice, read on 26 December 2026.');
+  assert.equal(sentenceOf(by('un-webtv-sc-10260')), 'Web page of UN Web TV, dated 30 October 2026, read on 26 December 2026.');
+  assert.match(sentenceOf(by('minurso-mandate')), /, last updated on 22 January 2026, read on 26 December 2026\.$/);
+});
+
+test('a page that prints only the day of its last change has no date of its own', () => {
+  assert.equal(officialRecord(by('minurso-mandate'), 'x').start, undefined);
+  assert.deepEqual(officialRecord(by('un-s-2024-707'), 'x').start, { y: 2024, m: 10, d: 1, p: 'day' });
+});
+
+test('the list has no fault, and each fault is found', () => {
+  assert.deepEqual(listProblems(list, licences), []);
+  const good = by('un-s-2024-707');
+  const cases: [Partial<OfficialDocument>, RegExp][] = [
+    [{ url: good.url.replace('https:', 'http:') }, /not an https address/], [{ url: 'x' }, /not an https address/],
+    [{ sha256: good.sha256.slice(1) }, /64 hex/], [{ sha256: good.sha256.toUpperCase() }, /64 hex/],
+    [{ lic: 'no-such-class' }, /licence class/], [{ lic: 'toString' }, /licence class/],
+    [{ date: '2024-02-30' }, /is not a day/], [{ date: null, date_is: 'last updated' }, /date_is/], [{ read: '' }, /"read"/],
+    [{ pages: 0 }, /"pages"/], [{ file: 'x/original.pdf' }, /the file is/], [{ type: undefined }, /needs a type/], [{ slug: 'A b' }, /slug is not legal/],
+  ];
+  for (const [change, says] of cases) assert.match(listProblems([{ ...good, ...change }], licences).join('\n'), says, JSON.stringify(change));
+  assert.match(listProblems([good, good], licences).join('\n'), /two entries/);
+});
+
+test('an entry without a record and a record without an entry are both faults', () => {
+  const rec = { id: 'source/a', kind: 'document' };
+  assert.deepEqual(pairProblems([{ slug: 'a' }], [rec, { id: 'source/b', kind: 'book' }, { id: 'object/c', kind: 'document' }]), []);
+  assert.match(pairProblems([{ slug: 'a' }], []).join(), /source\/a is in the list and has no record/);
+  assert.match(pairProblems([{ slug: 'a' }], [{ id: 'source/a', kind: 'book' }]).join(), /source\/a is in the list and has no record/);
+  assert.match(pairProblems([], [rec]).join(), /not in schema\/documents\.json/);
+});
+
+test('two runs of the ingest tool write the same bytes, and they are the bytes in git', () => {
+  // The tool writes under its own folder, so it runs in a copy: other tests read data/ at the same time.
+  const copy = mkdtempSync(join(tmpdir(), 'documents-'));
+  try {
+    for (const part of ['package.json', 'schema', 'site/config', 'site/lib', 'tools/ingest', 'tools/safety']) cpSync(join(ROOT, part), join(copy, part), { recursive: true });
+    mkdirSync(join(copy, 'data'));
+    const run = (): string => {
+      const r = spawnSync(process.execPath, [join(copy, 'tools/ingest/documents.ts')], { encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: '/nonexistent', MUSEUM_WORK: '/nonexistent' } });
+      assert.equal(r.status, 0, r.stderr);
+      return readFileSync(join(copy, 'data/source/documents-00.jsonl'), 'utf8');
+    };
+    const first = run();
+    assert.equal(run(), first);
+    assert.equal(first, readFileSync(join(ROOT, 'data/source/documents-00.jsonl'), 'utf8'), 'run node tools/ingest/documents.ts');
+  } finally { rmSync(copy, { recursive: true, force: true }); }
+});
+
+test('the page of a document shows the rule of its class, its own note and the link to its publisher', () => {
+  const store = load();
+  assert.equal(licences['official-cite']!.copy, false);
+  for (const d of list) {
+    const html = recordPage(store, store.byId.get(`source/${d.slug}`)!).html;
+    assert.ok(html.includes(`<dt>Rights</dt><dd>${licences['official-cite']!.label}. ${licences['official-cite']!.note}</dd>`), d.slug);
+    assert.ok(html.includes(`<a href="${d.url}" rel="external">See it at the source</a>`), d.slug);
+    assert.match(html, /\(read on 26 December 2026\)/);
+    assert.equal((html.match(/<dt>Date(?:d)?<\/dt>/g) ?? []).length, d.date && !d.date_is ? 1 : 0, `${d.slug}: the day stands once`);
+    if (d.note) assert.ok(html.includes('<dt>Note</dt>'), d.slug);
+  }
+  assert.match(recordPage(store, store.byId.get('source/icj-western-sahara-overview')!).html, /for information only and in no way involves the responsibility of the Court/);
+});
+
+test('a citation of a document names the page of the PDF, and no page of a web page', () => {
+  const notes = new Notes();
+  prose('One. {cite:un-s-2024-707 p.3 "a word|another"} Two. {cite:un-webtv-sc-10260 p.1} Three. {cite:a-book p.4}', notes, 0,
+    new Map([['source/un-s-2024-707|p.3', 'https://example.org/x.pdf#page=3']]));
+  assert.deepEqual(notes.list, [{ id: 'source/un-s-2024-707', loc: 'page 3 of the PDF', url: 'https://example.org/x.pdf#page=3' },
+    { id: 'source/un-webtv-sc-10260' }, { id: 'source/a-book', loc: 'page 4 of the scan' }]);
+});

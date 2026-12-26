@@ -145,12 +145,16 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
     else if (r.start) dated('rec.dated', r.start);
     else if (r.end) dated(isBound(r.end) ? 'rec.dated' : 'rec.until', r.end);
   }
+  // An official document of the documents shelf (schema/documents.json, decision D70).
+  const document = r.cls === 'source' && r.x?.shelf === 'documents';
   // Facts with the same key share a row.
   const byKey = new Map<string, Fact[]>();
   for (const f of r.facts ?? []) {
     if (f.k === 'website' || f.k === 'note') continue;
     // The year of a book stands in the row of its date already.
     if (f.k === 'year' && (r.start || r.end)) continue;
+    // So does the day of an official document.
+    if (f.k === 'date' && r.start && document) continue;
     // A height is a fact of sport. For a person of long ago no source can know it.
     if (f.k === 'height' && r.cls === 'person' && (r.end ?? r.start ?? { y: 2000 }).y < 1850) continue;
     const l = byKey.get(f.k);
@@ -171,7 +175,8 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   }
   // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
   const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
-  if (rights) row(t('rec.rights'), t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
+  // The class of an official document says in its own note what the museum does; the other notes are for the makers.
+  if (rights) row(t('rec.rights'), document && rights.note ? `${rights.label}. ${rights.note}` : t(rights.copy ? 'rec.rights.open' : 'rec.rights.closed', rights.label));
   // The offices that the record gives with a date, each with the source of the statement. The connections below
   // name the same offices without their years.
   const offices = (r.rel ?? []).filter((e) => e[0] === 'held_office' && store.byId.has(e[1]) && officeWords(e[2]));
