@@ -795,11 +795,19 @@ the line that the ground work writes for each file that it has finished. So:
 6. **The licence class of a line** comes from its sentence (`normaliseLicence`). Restricting words are read first. Then a
    sentence is open only when the whole of it is the name or the address of one open licence, with its version and its port: one
    word more, and it gives no class. An honest sentence with more words (a credit, a note) opens when a person has read it: its
-   exact text is a row of `schema/licence-statements.json` with who read it and when. A row without both is a proposal and
-   opens nothing. The grammar is never widened for one sentence. Where the sentence gives no class, the
-   `license_class` of the line stands, if `schema/licences.json` has it. Where both give one and only one forbids
-   copying, that one stands. Where both forbid it, the class of the line; where both allow it, the class of the
-   sentence. The report of the tool prints every difference. "Licence Ouverte" is `cc-by` and keeps its own name.
+   exact text is a row of `schema/licence-statements.json` with who read it and when. A row without both
+   opens nothing, and says why it waits or is refused. The grammar is never widened for one sentence.
+
+   A row may hold `{ref}` in the place of an item's reference, so that the next map of a series needs no new row. It takes
+   letters without accents, digits and the signs `. _ / -`, without a space and with at least one digit. Nothing else in a row
+   is a pattern. A row may also give a class that nobody copies (`stated-pd`).
+
+   When a line has a sentence, the sentence decides. If it is open neither by the grammar nor by a signed row, the line is
+   not open, whatever `license_class` it carries. (Before 26 December 2026 the class of the line stood in that case, so
+   "CC BY sauf images" on a line of the class `cc-by` was open.) Where only one of the two forbids copying, that one stands. Where both forbid it, the
+   class of the line; where both allow it, the stricter: the same licence before the credit, the credit before nothing, and
+   the sentence where they ask for the same. The report of the tool prints every difference. A line with a class and no
+   sentence keeps its class; on that day all 1,402 such lines had the class `withdrawn`. "Licence Ouverte" is `cc-by` and keeps its own name.
    A sentence that forbids copying is `read-only`, also where it opens something else (the figures of the census
    authority are CC BY, its documents are not). Documents of the United Nations that the ground work marks "read and cited" are `official-cite`.
 7. **A withdrawn line takes its record with it.** The tools build from the live lines only, so a record whose only
