@@ -187,10 +187,10 @@ test('no tool of the museum opens a manifest itself, or reads a copy of the grou
   // The words of a comment, a docstring or a note open nothing: only lines with a call or a path in quotes count.
   const opens = code.filter(({ text }) => !/^(?:\/\/|#|\*|\/\*)/.test(text) && /["'`][^"'`]*(?:harvest_manifest|countries|catalogue\/|sources-raw)/.test(text)).map(({ file }) => file);
   assert.deepEqual([...new Set(opens)].sort(), [
+    'tools/check/built.ts', // the pattern of the check `shell`: no published file names a path of the harvest (decision D74)
     'tools/check/closed-sites.ts', // the check `closed` reads the copy of the harvest lists in git: it needs no drive (decision D69)
     'tools/check/hygiene.ts', // the size limit of the copies
     'tools/ingest/lib/manifest.py', 'tools/ingest/lib/manifest.ts',
-    'tools/ingest/library.ts', // the words of a note: the list on the drive that names a book
     'tools/ingest/library_export.py', // the lists on the drive
   ]);
 });
