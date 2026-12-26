@@ -140,6 +140,23 @@ test('the Worker configuration of each environment says what the tools say', () 
   assert.notEqual(wranglerFacts(ENVIRONMENTS.uat.config).robots, 'allow');
 });
 
+test('the preview configuration is the production configuration, closed to search engines, and nothing else', () => {
+  const lines = (file) => readFileSync(new URL(`../../${file}`, import.meta.url), 'utf8').split('\n').filter((line) => line.trim() && !line.trim().startsWith('#'));
+  const production = lines(ENVIRONMENTS.production.config);
+  const preview = lines(ENVIRONMENTS.production.previewConfig);
+  assert.equal(preview.length, production.length);
+  const differing = production.map((line, i) => [line, preview[i]]).filter(([a, b]) => a !== b);
+  assert.deepEqual(differing, [['ROBOTS = "allow"', 'ROBOTS = "noindex"']]);
+  // UAT has no preview: it is closed already.
+  assert.equal(ENVIRONMENTS.uat.previewConfig, undefined);
+  const text = readFileSync(new URL(`../../${ENVIRONMENTS.production.previewConfig}`, import.meta.url), 'utf8');
+  assert.match(text.replace(/\n# /g, ' '), /Deployed only by \.github\/workflows\/deploy-preview\.yml[ ,]/);
+  const workflow = readFileSync(new URL('../../.github/workflows/deploy-preview.yml', import.meta.url), 'utf8');
+  assert.ok(workflow.includes(`wrangler deploy --config ${ENVIRONMENTS.production.previewConfig}`));
+  // The open configuration is deployed by the production workflow alone.
+  assert.ok(!workflow.split('\n').filter((line) => !line.trim().startsWith('#')).join('\n').includes(ENVIRONMENTS.production.config));
+});
+
 test('the graph Worker of each environment has no address of its own, and the site Worker of that environment binds it', () => {
   for (const env of Object.values(ENVIRONMENTS)) {
     const graph = wranglerFacts(env.graphConfig);
