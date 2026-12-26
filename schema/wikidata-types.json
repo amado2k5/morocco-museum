@@ -256,7 +256,8 @@
     ["Q22342153", "Moroccan parliamentary election", "event", "election"],
     ["Q25383554", "Population census of Morocco", "event", "census"],
     ["Q20390905", "ministry of Morocco", "group", "government-body"],
-    ["Q12208534", "Cabinet of Morocco", "group", "cabinet"]
+    ["Q12208534", "Cabinet of Morocco", "group", "cabinet"],
+    ["Q23925382", "arrondissement of Morocco", "place", "arrondissement"]
   ],
   "skip": [
     ["Q30612", "clinical trial", "Not part of the history of Morocco"],

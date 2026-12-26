@@ -1,14 +1,23 @@
-// The places of the museum, from the stored Wikidata. First rule set: the administrative skeleton (the twelve
-// regions, the provinces and the prefectures) for the whole map, and, in the lands that the call names, the communes,
-// the cities and towns, the old cities and the quarters. Douars, cercles, mountains and waters come with the
-// gazetteer; the report counts what waits. See docs/engineering/05-ingest.md, section 6.
+// The places of the museum. Rule set 2.
 //
-//   node tools/ingest/places.ts --land fez-meknes-sais
+//   node tools/ingest/places.ts [--land <slug>]...
 //
-// Reads $MUSEUM_WORK/wd/compact.jsonl (tools/ingest/wikidata-compact.ts makes it) and schema/lands.json.
-// Writes data/place/wikidata-places-NN.jsonl. Needs no network.
+// The spine is the official list of the census of 1 September 2024 (lib/census.ts): the twelve regions, the
+// provinces and prefectures, the 1,503 communes and the arrondissements of the six divided cities have a record
+// because the list names them. The stored Wikidata gives such a record its English name, its position, its names
+// in other scripts and its older counts, when an entity is joined to the unit by two witnesses. The boundary of the
+// unit in OpenStreetMap, which carries the code of the census, is a third witness: it names the seat of the unit.
+// Below the communes the tool keeps the places of the stored Wikidata as in rule set 1: cities and towns, the old
+// cities and the quarters. Without `--land` it reads every land. Douars come with the next rule set.
+// See docs/engineering/05-ingest.md, sections 6 and 7.
+//
+// Reads $MUSEUM_WORK/wd/compact.jsonl (tools/ingest/wikidata-compact.ts), $MUSEUM_WORK/census/units-2024.jsonl
+// (tools/ingest/census_export.py), $MUSEUM_WORK/osm/admin-units.jsonl (tools/ingest/osm_admin_export.py) and
+// schema/lands.json.
+// Writes data/place/census-units-NN.jsonl and data/place/wikidata-places-NN.jsonl. Needs no network.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusUnits, joinUnit, km, nameAgrees, nameWithin, olderCounts, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
 import { fixesFile } from './lib/fixes.ts';
 import { framed, TERRITORY_NORTH } from './lib/frame.ts';
 import { writeShards } from './lib/jsonl.ts';
@@ -17,19 +26,19 @@ import { placeLabel, unitName } from './lib/place-label.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import { isIrcam } from './lib/tifinagh.ts';
-import type { Fact, Name, Rec, Rel } from './lib/types.ts';
+import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { best, classify, HARVESTED, ids, quals, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
 
-const PROV = { by: 'ingest/places', v: 1 };
+const PROV = { by: 'ingest/places', v: 2 };
+const UNITS = 'census-units';
 const SOURCE = 'wikidata-places';
 // The types of the units. Each id is in schema/wikidata-types.json with the label that was read back.
 const REGION = 'Q845643', PROVINCE = 'Q15629582', PREFECTURE = 'Q15623950';
 const COMMUNE = new Set(['Q2989400', 'Q3327862', 'Q17318027']);
-const URBAN = 'Q3327862', RURAL = 'Q17318027';
-const CITY = new Set(['Q515', 'Q1549591']);
-const TOWN = new Set(['Q3957', 'Q7930989']);
+/** The count of 2024 from which the museum calls an urban commune a city. */
+const CITY_FROM = 50_000;
 /** The kinds that this rule set keeps below a province. */
-const KEPT = new Set(['commune', 'city', 'town', 'ancient-city', 'quarter', 'settlement', 'former-settlement', 'oasis', 'medina', 'mellah', 'kasbah']);
+const KEPT = new Set(['commune', 'city', 'town', 'ancient-city', 'quarter', 'settlement', 'former-settlement', 'oasis', 'medina', 'mellah', 'kasbah', 'arrondissement']);
 /** A place whose name says what it is. The types of the source say only "settlement" or "neighborhood" of such a place. */
 const NAMED_KIND: [RegExp, string][] = [[/^Medina of /, 'medina'], [/^Mellah of /, 'mellah'], [/^Kasbah of /, 'kasbah']];
 
@@ -38,9 +47,10 @@ const lands = (JSON.parse(readFileSync(join(ROOT, 'schema', 'lands.json'), 'utf8
 const wanted = new Set<string>();
 for (let i = 2; i < process.argv.length; i++) {
   if (process.argv[i] === '--land' && process.argv[i + 1]) wanted.add(`land/${process.argv[++i]}`);
-  else throw new Error(`Unknown argument ${process.argv[i]}. Use: --land <slug> (once for each land).`);
+  else throw new Error(`Unknown argument ${process.argv[i]}. Use: --land <slug> (once for each land), or no argument for every land.`);
 }
 for (const id of wanted) if (!lands.some((l) => l.id === id)) throw new Error(`schema/lands.json has no land ${id}`);
+if (wanted.size === 0) for (const l of lands) wanted.add(l.id);
 
 /** The land of each province and prefecture, by the Wikidata id of the unit. */
 const landOf = new Map<string, string>();
@@ -78,16 +88,13 @@ for (const p of provinces) {
 }
 for (const [q, label] of listed) if (!provinces.some((p) => p.e.q === q)) throw new Error(`schema/lands.json lists ${q} (${label}); the stored Wikidata has no such province or prefecture`);
 
-/** The province of a place: the first unit on the way up through its parents of today. */
-function provinceOf(q: string, depth = 0, seen = new Set<string>()): string | undefined {
-  if (landOf.has(q)) return q;
-  if (depth > 6 || seen.has(q)) return undefined;
+/** Every province that the parents of today lead to. The source puts some communes under two provinces. */
+function provincesOf(q: string, depth = 0, seen = new Set<string>(), out = new Set<string>()): Set<string> {
+  if (landOf.has(q)) { out.add(q); return out; }
+  if (depth > 6 || seen.has(q)) return out;
   seen.add(q);
-  for (const p of parents.get(q) ?? []) {
-    const found = provinceOf(p, depth + 1, seen);
-    if (found) return found;
-  }
-  return undefined;
+  for (const p of parents.get(q) ?? []) provincesOf(p, depth + 1, seen, out);
+  return out;
 }
 function regionOf(p: Place): string {
   const found = p.parents.filter((x) => regionIds.has(x));
@@ -95,138 +102,394 @@ function regionOf(p: Place): string {
   return found[0]!;
 }
 
-// 2. Choose the places below the provinces, in the lands that the call names.
 const left: Record<string, number> = {};
 const bump = (why: string) => { left[why] = (left[why] ?? 0) + 1; };
-type Chosen = Place & { prov: string; label: string; unit?: 'rural' | 'urban' | 'commune' };
-const chosen: Chosen[] = [];
-const fixedLabels = new Map(fixesFile().labels.map((r) => [r[0]!, r]));
+
+// 2. The list of the census, and its join to the entities.
+const units = censusUnits();
+const unitBy = new Map(units.map((u) => [u.code, u]));
+const country = units.filter((u) => u.kind === 'region').reduce((a, u) => a + u.population, 0);
+const wrongSums = sumProblems(units, country);
+if (wrongSums.length) throw new Error(`The list of the census does not add up:\n  ${wrongSums.join('\n  ')}`);
+const provinceUnitOf = (u: Unit): Unit => { let at = u; while (at.kind !== 'province' && at.kind !== 'prefecture') at = unitBy.get(at.parent!)!; return at; };
+
+// The units of OpenStreetMap that carry the code of a unit of the census, and are of its level.
+const osm = osmUnits();
+const osmWith = (u: Unit): OsmUnit[] => osm.get(u.code)?.filter((o) => o.kinds.includes(u.kind)) ?? [];
+
+const entityOf = new Map<string, WdEntity>();
+const joinedBy = new Map<string, string>();
+const unitOfEntity = new Map<string, string>();
+function take(u: Unit, candidates: WdEntity[], rank?: (e: WdEntity) => number): void {
+  let got = joinUnit(u, candidates, rank);
+  let by = 'q' in got ? got.by : '';
+  if (!('q' in got) && u.kind !== 'region' && u.kind !== 'province' && u.kind !== 'prefecture') {
+    // The source puts some entities straight into the region, with no province. Among those of the region of the unit,
+    // an entity is taken only when both the name and the count agree.
+    const region = entityOf.get(provinceUnitOf(u).parent!)!.q;
+    const wide = joinUnit(u, (inRegionOnly.get(region) ?? []).filter((e) => !unitOfEntity.has(e.q)));
+    if ('q' in wide && wide.by === 'name and count') { got = wide; by = 'name and count, in the region'; }
+  }
+  if (!('q' in got)) {
+    // No entity in the unit above has the name or the count: the source does not say in which province the entity
+    // lies. The unit of OpenStreetMap with the code of the census names an entity. It is taken when it is a place of
+    // the stored copy and has the name of the unit: the code is one witness, the name the other.
+    const named = osmWith(u).map((o) => (o.wikidata ? places.get(o.wikidata)?.e : undefined)).filter((e): e is WdEntity => !!e && !unitOfEntity.has(e.q));
+    const second = joinUnit(u, named);
+    if ('q' in second && second.by !== 'count') { got = second; by = `code, ${second.by}`; }
+    else bump(`${u.kind} of the census with no entity: ${got.why}`);
+  }
+  if (!('q' in got)) { console.log(`  no entity: ${u.kind} ${u.code} ${u.fr} (${u.ar})`); return; }
+  const other = unitOfEntity.get(got.q);
+  if (other) throw new Error(`${got.q} (${places.get(got.q)!.e.en}) is joined to two units of the census: ${other} and ${u.code} (${u.fr}).`);
+  unitOfEntity.set(got.q, u.code);
+  entityOf.set(u.code, places.get(got.q)!.e);
+  joinedBy.set(u.code, by);
+  bump(`${u.kind} of the census joined by: ${by}`);
+}
+for (const u of units.filter((x) => x.kind === 'region')) take(u, regions.map((p) => p.e));
+for (const u of units.filter((x) => x.kind === 'province' || x.kind === 'prefecture')) {
+  const region = entityOf.get(u.parent!)?.q;
+  take(u, provinces.filter((p) => regionOf(p) === region).map((p) => p.e));
+}
+for (const u of units) if ((u.kind === 'region' || u.kind === 'province' || u.kind === 'prefecture') && !entityOf.has(u.code)) throw new Error(`${u.kind} ${u.code} (${u.fr}) of the census is joined to no entity`);
+/** The places that lie in each province, by any way through their parents; and those that the source puts into a region and into no province. */
+const inProvince = new Map<string, WdEntity[]>();
+const inRegionOnly = new Map<string, WdEntity[]>();
 for (const p of places.values()) {
   if (regionIds.has(p.e.q) || landOf.has(p.e.q)) continue;
-  const prov = provinceOf(p.e.q);
+  const provs = provincesOf(p.e.q);
+  for (const prov of provs) inProvince.set(prov, [...(inProvince.get(prov) ?? []), p.e]);
+  if (provs.size === 0) for (const r of p.parents) if (regionIds.has(r)) inRegionOnly.set(r, [...(inRegionOnly.get(r) ?? []), p.e]);
+}
+// A commune before a village of the same name; with the same kind, the one that has a position.
+const communeRank = (e: WdEntity): number => (ids(e, 'P31').some((t) => COMMUNE.has(t)) ? 2 : 0) + (e.c.P625 ? 1 : 0);
+for (const u of units.filter((x) => x.kind === 'commune')) take(u, inProvince.get(entityOf.get(provinceUnitOf(u).code)!.q) ?? [], communeRank);
+// An arrondissement: an entity of its name in the province of its city, which is not the entity of a commune.
+for (const u of units.filter((x) => x.kind === 'arrondissement')) {
+  take(u, (inProvince.get(entityOf.get(provinceUnitOf(u).code)!.q) ?? []).filter((e) => !unitOfEntity.has(e.q)), (e) => (e.c.P625 ? 1 : 0));
+}
+
+// The unit of OpenStreetMap of each unit of the census. The code alone joins nothing. A second witness must agree:
+// the name (also as a part of a longer name: "Sahel" in "Khemis Sahel", the market day before the name), the count
+// of 2024, the entity that the unit of OpenStreetMap names, or the place (its seat lies near the point of the entity).
+const osmOf = new Map<string, OsmUnit>();
+for (const u of units) {
+  if (u.kind === 'cercle' || u.kind === 'centre' || u.kind === 'prefecture-of-arrondissements') continue;
+  const found = osmWith(u);
+  const e = entityOf.get(u.code);
+  const point = e ? framed(val<[number, number] | undefined>(best(e, 'P625')[0])) : { why: 'none' as const };
+  const agreeing = found.filter((o) => nameAgrees(u, o.names) || nameWithin(u, o.names) || (o.population === u.population && o.populationYear === CENSUS_YEAR)
+    || (e !== undefined && o.wikidata === e.q) || (!('why' in point) && o.seat !== undefined && km(point.geo, [o.seat.lat, o.seat.lon]) <= SEAT_NEAR_KM));
+  if (agreeing.length === 1) { osmOf.set(u.code, agreeing[0]!); continue; }
+  bump(`${u.kind} of the census: ${found.length === 0 ? 'no unit of OpenStreetMap carries its code' : agreeing.length === 0 ? 'the unit of OpenStreetMap with its code agrees in nothing else' : 'several units of OpenStreetMap carry its code'}`);
+  console.log(`  OpenStreetMap: ${u.kind} ${u.code} ${u.fr} (${u.ar}): ${found.map((o) => `relation ${o.relation} "${o.name}"`).join('; ') || 'no relation'}`);
+}
+
+// A seat that two communes share: the town is the seat of the rural commune around it ("Ain Bni Mathar" of "Bni
+// Mathar"). The commune whose seat lies in another commune says so, and the two records are tied.
+const seatIn = new Map<string, string>();
+{
+  const atNode = new Map<number, Unit[]>();
+  for (const u of units) {
+    const node = u.kind === 'commune' ? osmOf.get(u.code)?.seat?.node : undefined;
+    if (node !== undefined) atNode.set(node, [...(atNode.get(node) ?? []), u]);
+  }
+  const isUrban = (u: Unit) => unitBy.get(u.parent!)!.kind !== 'cercle';
+  for (const [node, list] of atNode) {
+    if (list.length < 2) continue;
+    const urban = list.filter(isUrban);
+    const named = list.filter((u) => nameAgrees(u, seatNames(osmOf.get(u.code)!.seat!.name ?? '')));
+    const host = urban.length === 1 ? urban[0]! : named.length === 1 ? named[0]! : undefined;
+    if (!host) { bump('a seat that several communes share, and none of them is its commune by the kind or by the name'); console.log(`  seat node/${node}: ${list.map((u) => `${u.code} ${u.fr}`).join('; ')}`); continue; }
+    for (const u of list) if (u !== host) { seatIn.set(u.code, host.code); bump('commune whose seat lies in another commune'); }
+  }
+}
+
+// 3. Choose the other places, in the lands that the call names.
+type Chosen = Place & { prov: string; label: string };
+const chosen: Chosen[] = [];
+const fixedLabels = new Map(fixesFile().labels.map((r) => [r[0]!, r]));
+const cleanLabel = (e: WdEntity, prov: string): string => {
+  const fix = fixedLabels.get(e.q);
+  if (fix && fix[1] !== e.en) throw new Error(`schema/record-fixes.json (labels) calls ${e.q} "${fix[1]}"; the stored Wikidata calls it "${e.en}"`);
+  const unitsOf = [places.get(prov)!.e.en!, places.get(regionOf(places.get(prov)!))!.e.en!];
+  const cleaned = fix ? { label: fix[2]!, rule: 'by hand' } : placeLabel(e.en!, unitsOf);
+  if (cleaned.rule) bump(`label repaired (${cleaned.rule})`);
+  return cleaned.label;
+};
+for (const p of places.values()) {
+  if (regionIds.has(p.e.q) || landOf.has(p.e.q) || unitOfEntity.has(p.e.q)) continue;
+  const prov = [...provincesOf(p.e.q)][0];
   if (!prov) { bump('no province among the parents'); continue; }
   if (!wanted.has(landOf.get(prov)!)) { bump('in a land that this run does not read'); continue; }
   const types = ids(p.e, 'P31');
-  const commune = types.some((t) => COMMUNE.has(t));
+  if (types.some((t) => COMMUNE.has(t))) { bump('an entity of a commune that the census does not join: left out'); continue; }
   const named = NAMED_KIND.find(([re]) => re.test(p.e.en ?? ''))?.[1];
-  const kind = commune ? (types.some((t) => CITY.has(t)) ? 'city' : types.includes(URBAN) || types.some((t) => TOWN.has(t)) ? 'town' : 'commune')
-    : named && (p.kind === 'settlement' || p.kind === 'quarter') ? named : p.kind;
-  if (!KEPT.has(kind)) { bump(`kind ${kind}: waits for the gazetteer`); continue; }
+  const kind = named && (p.kind === 'settlement' || p.kind === 'quarter') ? named : p.kind;
+  if (!KEPT.has(kind) || kind === 'commune' || kind === 'arrondissement') { bump(`kind ${kind}: waits for the next rule set`); continue; }
   if (!p.e.en || !/\p{Script=Latin}/u.test(p.e.en)) { bump(`${kind} with no English name`); continue; }
-  const fix = fixedLabels.get(p.e.q);
-  if (fix && fix[1] !== p.e.en) throw new Error(`schema/record-fixes.json (labels) calls ${p.e.q} "${fix[1]}"; the stored Wikidata calls it "${p.e.en}"`);
-  const units = [places.get(prov)!.e.en!, places.get(regionOf(places.get(prov)!))!.e.en!];
-  const cleaned = fix ? { label: fix[2]!, rule: 'by hand' } : placeLabel(p.e.en, units);
-  if (cleaned.rule) bump(`label repaired (${cleaned.rule})`);
-  chosen.push({ ...p, kind, prov, label: cleaned.label, ...(commune ? { unit: types.includes(RURAL) ? 'rural' : types.includes(URBAN) ? 'urban' : 'commune' } : {}) });
+  chosen.push({ ...p, kind, prov, label: cleanLabel(p.e, prov) });
 }
-// Two entities for one commune: the same name in the same province. The one with more articles stays.
-const byName = new Map<string, Chosen[]>();
-for (const c of chosen) if (c.unit) { const k = `${c.prov}|${slugify(c.label)}`; byName.set(k, [...(byName.get(k) ?? []), c]); }
-const dropped = new Set<string>();
-for (const list of byName.values()) {
-  if (list.length < 2) continue;
-  list.sort((a, b) => b.e.nsl - a.e.nsl || Number(a.e.q.slice(1)) - Number(b.e.q.slice(1)));
-  for (const c of list.slice(1)) { dropped.add(c.e.q); bump('a second entity of one commune'); console.log(`  one commune, two entities: ${list[0]!.e.q} "${list[0]!.e.en}" stays, ${c.e.q} "${c.e.en}" is left out`); }
-}
-// One Arabic name for two communes of one province: one of the two labels is wrong, and the tool cannot say which.
-const arOf = new Map<string, Chosen[]>();
-for (const c of chosen) if (c.unit && c.e.ar && !dropped.has(c.e.q)) { const k = `${c.prov}|${c.e.ar}`; arOf.set(k, [...(arOf.get(k) ?? []), c]); }
-const arDoubt = new Set<string>();
-for (const list of arOf.values()) if (list.length > 1) for (const c of list) { arDoubt.add(c.e.q); bump('Arabic name shared by two communes: not shown'); }
 
-// 3. Make the records.
+// 4. Positions. A place that only the stored Wikidata describes has the point of its entity. A unit of the census has
+// two witnesses for its point: the entity, and the seat that OpenStreetMap names for the unit with its code.
+type Position = Pick<Rec, 'geo' | 'geop' | 'flags'> & { from?: Src };
+/** The unit of OpenStreetMap as a source: its boundary, which carries the code of the census, and the seat that it names. */
+const osmSrc = (o: OsmUnit): Src => ({ id: 'source/openstreetmap', loc: `relation/${o.relation}${o.seat ? `, with its seat node/${o.seat.node}` : ''}`, url: `https://www.openstreetmap.org/relation/${o.relation}`, at: HARVESTED });
+const flagsOf = (lat: number): Pick<Rec, 'flags'> => (lat < TERRITORY_NORTH ? { flags: ['western-sahara'] } : {});
+function ownPoint(e: WdEntity | undefined): [number, number] | undefined {
+  const own = e ? framed(val<[number, number] | undefined>(best(e, 'P625')[0])) : { why: 'none' as const };
+  if (!('why' in own)) return own.geo;
+  if (own.why === 'swapped') throw new Error(`${e!.q} (${e!.en}): the position lies outside the frame, and inside it with the two numbers in the other order. Look at the entity.`);
+  if (own.why !== 'none') bump('position outside the frame of the maps: not kept');
+  return undefined;
+}
+function position(e: WdEntity | undefined): Position {
+  const geo = ownPoint(e);
+  if (!geo) { bump('no position'); return {}; }
+  return { geo, geop: 'approx', ...flagsOf(geo[0]) };
+}
+/**
+ * The point of a unit of the census. A commune or an arrondissement: the point of its entity when it lies near the
+ * seat (SEAT_NEAR_KM), or when no seat is known; else the seat. The source puts some communes far from the place
+ * that has their code. A region, a province or a prefecture is a wide land, and its entity's point may be anywhere
+ * in it: the point of the entity, and the seat only when the entity has none.
+ */
+function unitPosition(u: Unit, e: WdEntity | undefined): Position {
+  const own = ownPoint(e);
+  const o = osmOf.get(u.code);
+  const seat = o?.seat ? framed([o.seat.lat, o.seat.lon]) : { why: 'none' as const };
+  // An arrondissement is a part of a city, a few kilometres wide: the source gives one point to two of them. Its own
+  // centre in OpenStreetMap comes first.
+  const keepOwn = u.kind === 'arrondissement' ? 'why' in seat : u.kind !== 'commune' || 'why' in seat || km(own ?? seat.geo, seat.geo) <= SEAT_NEAR_KM;
+  if (own && keepOwn) return { geo: own, geop: 'approx', ...flagsOf(own[0]) };
+  if ('why' in seat) { bump(`${u.kind} of the census with no position`); return {}; }
+  bump(u.kind === 'arrondissement' ? 'arrondissement: position from its centre in OpenStreetMap'
+    : own ? `${u.kind}: the point of the entity lies more than ${SEAT_NEAR_KM} km from the seat of the unit, and the seat was taken` : `${u.kind}: position from the seat of the unit in OpenStreetMap`);
+  return {
+    geo: seat.geo, geop: 'approx', ...flagsOf(seat.geo[0]),
+    from: osmSrc(o!),
+  };
+}
+
+// 5. Make the records.
 const registry = Registry.load((rec) => rec.prov.by === PROV.by, { remember: true });
 const idOf = new Map<string, string>();
-const mint = (q: string, label: string, province?: string): string => {
-  const id = registry.mint('place', [slugify(label), ...(province ? [slugify(`${label} ${unitName(province)}`)] : [])], [`wikidata:${q}`]);
-  idOf.set(q, id);
+const mint = (key: string, label: string, also?: string, alsoFirst = false): string => {
+  const plain = slugify(label), full = also ? [slugify(`${label} ${unitName(also)}`)] : [];
+  const id = registry.mint('place', alsoFirst ? [...full, plain] : [plain, ...full], [key]);
+  idOf.set(key, id);
   return id;
 };
+const keyOf = (u: Unit): string => (entityOf.has(u.code) ? `wikidata:${entityOf.get(u.code)!.q}` : `hcp:${u.code}`);
 const year = (t: unknown): string | undefined => (t && typeof t === 'object' && 't' in t ? String(Number((t as WdTime).t.slice(0, 5))) : undefined);
+const fold = (s: string): string => slugify(s);
 
+/** The Tifinagh name: the label of the language, else the official or the native name in it. Only the letters of the IRCAM alphabet are shown, because the Latin form beside them is computed letter by letter. */
+function tifinagh(e: WdEntity): string | undefined {
+  const official = [...(e.c.P1705 ?? []), ...(e.c.P1448 ?? [])].map((x) => val<{ mt?: string; l?: string }>(x)).find((x) => (x?.l === 'zgh' || x?.l === 'tzm') && /[\u2d30-\u2d7f]/u.test(x.mt ?? ''))?.mt;
+  const zgh = [e.l?.zgh, official].find((x) => x && /[\u2d30-\u2d7f]/u.test(x));
+  if (zgh && isIrcam(zgh)) return zgh;
+  if (zgh) bump('Tifinagh name with other signs: not shown');
+  return undefined;
+}
+/** The names of a place that only the stored Wikidata describes. */
 function names(e: WdEntity, label: string, withArabic: boolean): Name[] {
   const out: Name[] = [];
   if (e.ar && withArabic) out.push({ t: e.ar, lang: 'ar', s: 0 });
-  // Tifinagh: the label of the language zgh, else the official name in that language. Only the letters of the
-  // IRCAM alphabet are shown, because the Latin form beside them is computed letter by letter.
-  const official = [...(e.c.P1705 ?? []), ...(e.c.P1448 ?? [])].map((x) => val<{ mt?: string; l?: string }>(x)).find((x) => x?.l === 'zgh')?.mt;
-  const zgh = [e.l?.zgh, official].find((x) => x && /[\u2d30-\u2d7f]/u.test(x));
-  if (zgh && isIrcam(zgh)) out.push({ t: zgh, lang: 'zgh', s: 0 });
-  else if (zgh) bump('Tifinagh name with other signs: not shown');
-  if (e.l?.fr && slugify(e.l.fr) !== slugify(label) && slugify(e.l.fr) !== slugify(e.en ?? '')) out.push({ t: e.l.fr, lang: 'fr', s: 0 });
+  const zgh = tifinagh(e);
+  if (zgh) out.push({ t: zgh, lang: 'zgh', s: 0 });
+  if (e.l?.fr && fold(e.l.fr) !== fold(label) && fold(e.l.fr) !== fold(e.en ?? '')) out.push({ t: e.l.fr, lang: 'fr', s: 0 });
   return out;
 }
 function population(e: WdEntity): Fact[] {
+  const newest = populations(e)[0];
+  if (newest) return [{ k: 'population', v: newest.n, at: String(newest.year), s: 0 }];
   const item = best(e, 'P1082')[0];
   const n = val<unknown>(item);
   if (typeof n !== 'number' || !Number.isFinite(n) || n <= 0) return [];
   const at = year(quals(item).P585);
   return [{ k: 'population', v: Math.round(n), ...(at ? { at } : {}), s: 0 }];
 }
-function position(e: WdEntity): Pick<Rec, 'geo' | 'geop' | 'flags'> {
-  const got = framed(val<[number, number] | undefined>(best(e, 'P625')[0]));
-  if ('why' in got) {
-    if (got.why === 'swapped') throw new Error(`${e.q} (${e.en}): the position lies outside the frame, and inside it with the two numbers in the other order. Look at the entity.`);
-    bump(got.why === 'none' ? 'no position' : 'position outside the frame of the maps: not kept');
-    return {};
-  }
-  return { geo: got.geo, geop: 'approx', ...(got.geo[0] < TERRITORY_NORTH ? { flags: ['western-sahara'] } : {}) };
-}
-const imp = (e: WdEntity, least: 2 | 3): 1 | 2 | 3 => (e.nsl >= 80 ? 1 : e.nsl >= 25 ? 2 : least);
-const src = (e: WdEntity) => [{ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED }];
+const imp = (e: WdEntity | undefined, least: 2 | 3): 1 | 2 | 3 => (!e ? least : e.nsl >= 80 ? 1 : e.nsl >= 25 ? 2 : least);
+const wdSrc = (e: WdEntity): Src => ({ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED });
 const ext = (e: WdEntity) => {
   const geonames = val<unknown>(best(e, 'P1566')[0]);
   return { wikidata: e.q, ...(typeof geonames === 'string' ? { geonames } : {}) };
 };
+const count = (n: number): string => n.toLocaleString('en-US');
 
-const recs: Rec[] = [];
-for (const p of regions) {
-  const since = year(val(best(p.e, 'P571')[0]));
-  recs.push({
-    id: mint(p.e.q, p.e.en!), kind: 'region', label: p.e.en!, names: names(p.e, p.e.en!, true),
+/**
+ * The parts that every record of a unit of the census shares. Source 0 is the list of the census; source 1 is the
+ * entity of the stored Wikidata, when one is joined; the last source is that of the position, when it is neither.
+ */
+function unitParts(u: Unit, label: string): Pick<Rec, 'names' | 'facts' | 'ext' | 'src' | 'geo' | 'geop' | 'flags'> & { x: Record<string, unknown>; seat?: Rel } {
+  const e = entityOf.get(u.code);
+  const src: Src[] = [{ id: CENSUS_SOURCE, loc: `geographic code ${u.code}`, url: CENSUS_URL.units, at: HARVESTED }];
+  if (e) src.push(wdSrc(e));
+  const pos = unitPosition(u, e);
+  const gs = pos.geo ? (pos.from ? src.push(pos.from) - 1 : 1) : undefined;
+  // The seat in another commune: the source is the unit of OpenStreetMap, which names the seat.
+  const host = seatIn.get(u.code);
+  const seat: Rel | undefined = host ? ['seat_at', idOf.get(keyOf(unitBy.get(host)!))!, { s: pos.from ? gs! : src.push(osmSrc(osmOf.get(u.code)!)) - 1 }] : undefined;
+  // The Arabic name of the list. The French name of the list stands beside it as its Latin form when it reads the
+  // Arabic; "Casablanca" is another name of الدار البيضاء, and no reading of it.
+  const out: Name[] = [{ t: u.ar, lang: 'ar', ...(readsAs(u.ar, u.fr) ? { tr: u.fr } : {}), s: 0 }];
+  if (e) {
+    const zgh = tifinagh(e);
+    if (zgh) out.push({ t: zgh, lang: 'zgh', s: 1 });
+  }
+  if (fold(u.fr) !== fold(label)) out.push({ t: u.fr, lang: 'fr', type: 'official', s: 0 });
+  if (e?.l?.fr && fold(e.l.fr) !== fold(label) && fold(e.l.fr) !== fold(u.fr)) out.push({ t: e.l.fr, lang: 'fr', s: 1 });
+  const facts: Fact[] = [
+    { k: 'population', v: u.population, at: String(CENSUS_YEAR), s: 0 },
+    ...(e ? olderCounts(e).map((p): Fact => ({ k: 'population', v: p.n, at: String(p.year), s: 1 })) : []),
+    { k: 'households', v: u.households, at: String(CENSUS_YEAR), s: 0 },
+  ];
+  if (u.population_urban !== undefined) facts.push({ k: 'urban population', v: u.population_urban, at: String(CENSUS_YEAR), s: 0 });
+  if (u.population_rural !== undefined) facts.push({ k: 'rural population', v: u.population_rural, at: String(CENSUS_YEAR), s: 0 });
+  if (u.note === 'local-administration') facts.push({ k: 'note', v: `The census of ${CENSUS_YEAR} marks this count with a star: the figures were collected from the local administration.`, s: 0 });
+  const { from: _from, ...geo } = pos;
+  return {
+    names: out, facts, ext: { ...(e ? ext(e) : {}), hcp: u.code, ...(osmOf.has(u.code) ? { osm: `relation/${osmOf.get(u.code)!.relation}` } : {}) }, src, ...geo,
+    x: { ...(gs !== undefined ? { gs } : {}), ...(joinedBy.has(u.code) ? { join: joinedBy.get(u.code) } : {}) },
+    ...(seat ? { seat } : {}),
+  };
+}
+
+const unitRecs: Rec[] = [];
+for (const u of units.filter((x) => x.kind === 'region')) {
+  const e = entityOf.get(u.code)!;
+  const since = year(val(best(e, 'P571')[0]));
+  const parts = unitParts(u, e.en!);
+  unitRecs.push({
+    id: mint(keyOf(u), e.en!), kind: 'region', label: e.en!, ...parts,
     desc: `Region of Morocco's administrative division${since ? `, formed in ${since}` : ''}.`,
-    ...position(p.e), facts: population(p.e), ext: ext(p.e), x: { region: p.e.q }, src: src(p.e), prov: PROV, imp: imp(p.e, 2),
+    x: { ...parts.x, region: e.q }, prov: PROV, imp: imp(e, 2),
   });
 }
-for (const p of provinces) {
-  const { label } = placeLabel(p.e.en!, [], true);
-  const region = regionOf(p);
-  recs.push({
-    id: mint(p.e.q, label), kind: typed(p, PREFECTURE) ? 'prefecture' : 'province', label, names: names(p.e, label, true),
-    desc: `${typed(p, PREFECTURE) ? 'Prefecture' : 'Province'} of Morocco's administrative division, in the region of ${places.get(region)!.e.en}.`,
-    ...position(p.e), rel: [['located_in', idOf.get(region)!, { s: 0 }]], facts: population(p.e), ext: ext(p.e),
-    x: { prov: p.e.q, region }, src: src(p.e), prov: PROV, imp: imp(p.e, 2),
+for (const u of units.filter((x) => x.kind === 'province' || x.kind === 'prefecture')) {
+  const e = entityOf.get(u.code)!;
+  const { label } = placeLabel(e.en!, [], true);
+  const region = entityOf.get(u.parent!)!;
+  const parts = unitParts(u, unitName(label));
+  unitRecs.push({
+    id: mint(keyOf(u), label), kind: u.kind, label, ...parts,
+    desc: `${u.kind === 'prefecture' ? 'Prefecture' : 'Province'} of Morocco's administrative division, in the region of ${region.en}.`,
+    rel: [['located_in', idOf.get(`wikidata:${region.q}`)!, { s: 0 }]],
+    x: { ...parts.x, prov: e.q, region: region.q }, prov: PROV, imp: imp(e, 2),
   });
 }
-// Larger places first, so that the city takes the plain name and a commune of the same name takes the name with its province.
-const below = chosen.filter((c) => !dropped.has(c.e.q)).sort((a, b) => b.e.nsl - a.e.nsl || Number(a.e.q.slice(1)) - Number(b.e.q.slice(1)));
-for (const c of below) mint(c.e.q, c.label, places.get(c.prov)!.e.en!);
+
+// Communes, arrondissements and the other places share the names of the addresses. Larger places first, so that the
+// city takes the plain name and a commune of the same name takes the name with its province.
+/** `named`: the address names the unit above first (an arrondissement "Médina" of Tangier is `medina-tangier`). */
+type Below = { key: string; nsl: number; q: number; label: string; province: string; named?: boolean; make: (id: string) => Rec };
+const below: Below[] = [];
+const labelOf = new Map(unitRecs.map((r) => [r.id, r.label]));
+const provinceRecord = (u: Unit): { id: string; label: string; q: string; region: string } => {
+  const p = provinceUnitOf(u);
+  const e = entityOf.get(p.code)!;
+  return { id: idOf.get(`wikidata:${e.q}`)!, label: placeLabel(e.en!, [], true).label, q: e.q, region: entityOf.get(p.parent!)!.q };
+};
+const partsOf = (code: string, kind: Unit['kind']): Unit[] => units.filter((x) => x.kind === kind && x.parent === code);
+for (const u of units.filter((x) => x.kind === 'commune')) {
+  const e = entityOf.get(u.code);
+  const prov = provinceRecord(u);
+  const cercle = unitBy.get(u.parent!)!.kind === 'cercle' ? unitBy.get(u.parent!)! : undefined;
+  // The kind is the museum's word, and the census decides it. A city: an urban commune (one that belongs to no
+  // cercle) with CITY_FROM people or more, or a commune that is divided into arrondissements. A town: another urban
+  // commune. A rural commune is a commune. The types of the source are not asked: they call places of a thousand
+  // people cities. A commune whose count the census did not collect itself stays a commune: the museum does not
+  // call a place a town on that count.
+  const urban = !cercle && u.note !== 'local-administration';
+  const kind = u.divided || (urban && u.population >= CITY_FROM) ? 'city' : urban ? 'town' : 'commune';
+  const label = e?.en && /\p{Script=Latin}/u.test(e.en) ? cleanLabel(e, prov.q) : u.fr;
+  const arrondissements = u.divided ? units.filter((x) => x.kind === 'arrondissement' && (x.parent === u.code || unitBy.get(x.parent!)?.parent === u.code)) : [];
+  const desc = kind === 'commune'
+    ? (cercle ? `Rural commune in the cercle of ${cercle.fr}, ${prov.label}.` : `Urban commune in ${prov.label}.`)
+    : `${kind === 'city' ? 'City' : 'Town'} in ${prov.label}; ${cercle ? 'a rural commune' : 'a commune'} of the administrative division${arrondissements.length ? `, divided into ${arrondissements.length} arrondissements` : ''}.`;
+  below.push({
+    key: keyOf(u), nsl: e?.nsl ?? 0, q: e ? Number(e.q.slice(1)) : Number(u.code), label, province: prov.label,
+    make: (id) => {
+      const { seat, ...parts } = unitParts(u, label);
+      const facts = [...parts.facts!];
+      if (cercle) facts.push({ k: 'cercle', v: cercle.fr, s: 0 });
+      for (const c of partsOf(u.code, 'centre')) facts.push({ k: 'urban centre', v: `${c.fr}, ${count(c.population)} people`, at: String(CENSUS_YEAR), s: 0 });
+      return {
+        id, kind, label, ...parts, facts, desc, rel: [['located_in', prov.id, { s: 0 }], ...(seat ? [seat] : [])],
+        x: { ...parts.x, prov: prov.q, region: prov.region, commune: cercle ? 'rural' : 'urban' }, prov: PROV, imp: imp(e, 3),
+      };
+    },
+  });
+  labelOf.set(keyOf(u), kind === 'commune' ? `the commune of ${label}` : label);
+}
+for (const u of units.filter((x) => x.kind === 'arrondissement')) {
+  const e = entityOf.get(u.code);
+  const prov = provinceRecord(u);
+  const group = unitBy.get(u.parent!)!.kind === 'prefecture-of-arrondissements' ? unitBy.get(u.parent!)! : undefined;
+  const city = group ? unitBy.get(group.parent!)! : unitBy.get(u.parent!)!;
+  const label = e?.en && /\p{Script=Latin}/u.test(e.en) ? cleanLabel(e, prov.q) : u.fr;
+  below.push({
+    key: keyOf(u), nsl: e?.nsl ?? 0, q: e ? Number(e.q.slice(1)) : Number(u.code), label, province: labelOf.get(keyOf(city))!,
+    // The name of an arrondissement is often the name of a quarter, of a gate or of a person. Its address says which city it is of, unless its name does.
+    named: !fold(label).includes(fold(labelOf.get(keyOf(city))!)) && !fold(label).includes(fold(city.fr)),
+    make: (id) => {
+      const parts = unitParts(u, label);
+      const facts = [...parts.facts!];
+      if (group) facts.push({ k: 'prefecture of arrondissements', v: group.fr, s: 0 });
+      return {
+        id, kind: 'arrondissement', label, ...parts, facts, desc: `Arrondissement of ${labelOf.get(keyOf(city))}.`,
+        rel: [['located_in', idOf.get(keyOf(city))!, { s: 0 }]],
+        x: { ...parts.x, prov: prov.q, region: prov.region }, prov: PROV, imp: imp(e, 3),
+      };
+    },
+  });
+  labelOf.set(keyOf(u), label);
+}
+// Two entities with one name in one province, among the places that only Wikidata describes: both keep their records.
+// An Arabic name that two of them share in one province is shown on neither, because one of the two labels is wrong.
+const arOf = new Map<string, Chosen[]>();
+for (const c of chosen) if (c.e.ar) { const k = `${c.prov}|${c.e.ar}`; arOf.set(k, [...(arOf.get(k) ?? []), c]); }
 const KINDS = (JSON.parse(readFileSync(join(ROOT, 'schema', 'kinds.json'), 'utf8')) as { kinds: { place: Record<string, [string, string]> } }).kinds.place;
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-// How a line names the place that holds another: a rural commune is named as one, because its name is often
-// the name of a village or of an ancient town too ("in the commune of Oualili").
-const labelOf = new Map(recs.map((r) => [r.id, r.label]));
-for (const c of below) labelOf.set(idOf.get(c.e.q)!, c.kind === 'commune' ? `the commune of ${c.label}` : c.label);
-for (const c of below) {
-  // The place that holds this one: the nearest parent with a record, else the province.
-  const up = c.parents.map((q) => idOf.get(q)).find(Boolean) ?? idOf.get(c.prov)!;
-  const rel: Rel[] = [['located_in', up, { s: 0 }]];
-  // One line from the statements: what the source types the place as, and the place that holds it.
-  const word = c.kind === 'commune' ? (c.unit === 'rural' ? 'Rural commune' : 'Commune') : capital(KINDS[c.kind]![0]);
-  const what = `${word} in ${labelOf.get(up)}${c.unit && c.kind !== 'commune' ? '; a commune of the administrative division' : ''}.`;
-  recs.push({
-    id: idOf.get(c.e.q)!, kind: c.kind, label: c.label, names: names(c.e, c.label, !arDoubt.has(c.e.q)), desc: what,
-    ...position(c.e), rel, facts: c.kind === 'ancient-city' ? [] : population(c.e), ext: ext(c.e),
-    x: { prov: c.prov, region: regionOf(places.get(c.prov)!), ...(c.unit ? { commune: c.unit } : {}) }, src: src(c.e), prov: PROV, imp: imp(c.e, 3),
+for (const c of chosen) {
+  const key = `wikidata:${c.e.q}`;
+  below.push({
+    key, nsl: c.e.nsl, q: Number(c.e.q.slice(1)), label: c.label, province: places.get(c.prov)!.e.en!,
+    make: (id) => {
+      // The place that holds this one: the nearest parent with a record, else the province.
+      const up = c.parents.map((q) => idOf.get(`wikidata:${q}`)).find(Boolean) ?? idOf.get(`wikidata:${c.prov}`)!;
+      const rel: Rel[] = [['located_in', up, { s: 0 }]];
+      const geo = position(c.e);
+      return {
+        id, kind: c.kind, label: c.label, names: names(c.e, c.label, (arOf.get(`${c.prov}|${c.e.ar}`)?.length ?? 0) < 2),
+        desc: `${capital(KINDS[c.kind]![0])} in ${labelOf.get(up) ?? labelOf.get([...idOf].find(([, v]) => v === up)?.[0] ?? '')}.`,
+        ...geo, rel, facts: c.kind === 'ancient-city' ? [] : population(c.e), ext: ext(c.e),
+        x: { prov: c.prov, region: regionOf(places.get(c.prov)!) },
+        src: [wdSrc(c.e)], prov: PROV, imp: imp(c.e, 3),
+      };
+    },
   });
+  labelOf.set(key, c.label);
 }
+below.sort((a, b) => b.nsl - a.nsl || a.q - b.q);
+for (const b of below) mint(b.key, b.label, b.province, b.named);
+// A label is found by the id of its record too: the line of a quarter names the place that holds it.
+for (const [key, id] of idOf) if (labelOf.has(key)) labelOf.set(id, labelOf.get(key)!);
+const otherRecs: Rec[] = [];
+for (const b of below) (b.key.startsWith('hcp:') || unitOfEntity.has(b.key.slice('wikidata:'.length)) ? unitRecs : otherRecs).push(b.make(idOf.get(b.key)!));
 
-const written = new Set(recs.map((r) => r.id));
+const written = new Set([...unitRecs, ...otherRecs].map((r) => r.id));
 const lost = registry.lost(written);
 if (lost.length) throw new Error(`These ids of the run before are gone, and no record has them as an alias: ${lost.join(', ')}`);
-const n = writeShards('place', SOURCE, recs);
-const count = (k: string) => recs.filter((r) => r.kind === k).length;
-console.log(`places written ${n}: regions ${count('region')}, provinces ${count('province')}, prefectures ${count('prefecture')}, cities ${count('city')}, towns ${count('town')}, communes ${count('commune')}, other ${n - ['region', 'province', 'prefecture', 'city', 'town', 'commune'].reduce((a, k) => a + count(k), 0)}`);
-console.log(`lands read below the province: ${[...wanted].join(', ') || 'none'}`);
+const nUnits = writeShards('place', UNITS, unitRecs);
+const nOther = writeShards('place', SOURCE, otherRecs);
+const all = [...unitRecs, ...otherRecs];
+const kinds = (k: string) => all.filter((r) => r.kind === k).length;
+const main = ['region', 'province', 'prefecture', 'city', 'town', 'commune', 'arrondissement'];
+console.log(`places written ${nUnits + nOther} (${nUnits} units of the census, ${nOther} other places): ${main.map((k) => `${k} ${kinds(k)}`).join(', ')}, other ${all.length - main.reduce((a, k) => a + kinds(k), 0)}`);
+console.log(`units of the census without a position: ${unitRecs.filter((r) => !r.geo).length}; without an entity of the stored Wikidata: ${unitRecs.filter((r) => !r.ext?.wikidata).length}`);
+console.log(`lands read below the commune: ${wanted.size === lands.length ? 'all' : [...wanted].join(', ')}`);
 for (const [why, k] of Object.entries(left).sort((a, b) => b[1] - a[1])) console.log(`  ${k.toLocaleString('en-US').padStart(7)}  ${why}`);
