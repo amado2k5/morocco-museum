@@ -974,7 +974,7 @@ every page (it changes every page, and every page would be uploaded again to tak
 
 **D79 · The founder's three decisions of 26 December 2026 on the safety check, and what follows from them.**
 
-Asked in the conversation, answered by the founder in his own words, on 26 December 2026.
+Asked in the conversation, answered by the founder in the founder's own words, on 26 December 2026.
 
 1. *The list stays public* ("Keep it public"). `tools/safety/blocked.ts` and its test stay in this repository, as in the
    shared engine. The check reads every tracked text file and exempts those two exact paths and nothing else. A failure
