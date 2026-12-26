@@ -107,3 +107,9 @@ table.rows th[scope="row"] { font-weight: 400; }
 .see-of { display: none; }
 .see-list ol { margin: 0 0 var(--s-4); padding-left: 2em; }
 @media (min-width: 60em) { .see-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6); align-items: start; } }
+
+/* The stops of a road (site/templates/route.ts), and the parts of a door. */
+.road-cols, .door-map { display: grid; gap: var(--s-5); }
+@media (min-width: 60em) { .road-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.road-stops { padding-left: 2em; }
+.road-stops .leg { display: block; font: 400 var(--t--1)/1.6 var(--sans); color: var(--text-muted); }

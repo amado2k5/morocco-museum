@@ -237,6 +237,7 @@ export const sourcesCheck: Check = {
       for (const x of rec.facts ?? []) idx(x.s, `the fact "${x.k}"`);
       for (const x of rec.rel ?? []) idx(x[2]?.s, `the edge ${x[0]}`);
       for (const x of rec.stops ?? []) idx(x.s, 'a stop of the route');
+      for (const x of rec.stretches ?? []) { if (x.s === undefined) bad(`${rec.id}: the stretch from ${x.from?.t} to ${x.to?.t} names no source`); idx(x.s, 'a stretch of the route'); }
     });
     return problems;
   },

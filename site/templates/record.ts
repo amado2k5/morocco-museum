@@ -30,6 +30,7 @@ import { librarySection } from './library.ts';
 import { placeMap } from './locator.ts';
 import { modelSection } from './model.ts';
 import { cardTexts, PERSPECTIVES_CSS, perspectivesSection } from './perspectives.ts';
+import { roadSection } from './route.ts';
 import { hereByKind, neighboursSection, protectedSection, seeSection, thurayyaLine, villageRows, villagesSection } from './place-parts.ts';
 import { cardOf, chapterYears, page } from './shell.ts';
 import { inTerritory, outsideNote, spanishNote, territoryNote } from './territory.ts';
@@ -546,6 +547,7 @@ ${locator || facts.length || ids ? h`<aside class="rec-side" aria-labelledby="h-
 ${more.length ? h`<section class="gallery">${more}</section>` : ''}
 ${modelSection(store, r)}
 ${filmSection(store, r)}
+${roadSection(store, r, notes)}
 ${seeSection(store, r)}
 ${villagesSection(store, r, notes)}
 ${protectedSection(r, notes)}

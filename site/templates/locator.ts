@@ -115,3 +115,15 @@ export function marksMap(marks: Mark[], words: string, lines: (readonly [number,
   return h`<figure class="pm pm-many"><svg viewBox="0 0 ${WIDE} ${high}" role="img" aria-label="${t('pm.alt', words)}"><svg width="${WIDE}" height="${high}" viewBox="${x} ${y} ${w} ${hgt}"><use href="${MAP_FILE}#${MAP_GROUP}"/></svg>${ways}${spots}</svg>
 <figcaption><p>${words}</p><p class="credit"><a href="/about/licences/#a-maps">${t('pm.credit')}</a></p></figcaption></figure>`;
 }
+
+/** A map with one dot for each point and no number: the examples of a door, where the list under it is long. */
+export function dotsMap(points: (readonly [number, number])[], words: string): Raw | '' {
+  const at = points.filter((p) => inFrame(p[0], p[1])).map((p) => mapXY(p[0], p[1])).sort((a, b) => a[1] - b[1] || a[0] - b[0]);
+  if (!at.length) return '';
+  const { x, y, w, h: hgt } = windowOf(at);
+  const unit = WIDE / w;
+  const high = Math.round(hgt * unit);
+  const one = (v: number) => Math.round(v * 10) / 10;
+  return h`<figure class="pm pm-many"><svg viewBox="0 0 ${WIDE} ${high}" role="img" aria-label="${t('pm.alt', words)}"><svg width="${WIDE}" height="${high}" viewBox="${x} ${y} ${w} ${hgt}"><use href="${MAP_FILE}#${MAP_GROUP}"/></svg>${at.map((p) => h`<circle class="pm-tag" cx="${one((p[0] - x) * unit)}" cy="${one((p[1] - y) * unit)}" r="6"/>`)}</svg>
+<figcaption><p>${words}</p><p class="credit"><a href="/about/licences/#a-maps">${t('pm.credit')}</a></p></figcaption></figure>`;
+}
