@@ -69,7 +69,7 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 | 1 | Design and architecture documents, the plan, the board tool | merged 26 Dec (pull request 5) |
 | 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | merged 26 Dec (pull request 6) |
 | 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | in work (26 Dec), branch `set-03-thin-slice` |
-| 4 | Places: the administrative tree joined to the gazetteer; lands; names in three scripts; the locator map | |
+| 4 | Places: the administrative tree joined to the gazetteer; lands; names in three scripts; the locator map | in work (26 Dec), branch `set-04-places`: the census list is the spine (1,631 units); the villages and douars follow as rule set 3 |
 | 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | |
 | 6 | The library: source records, the citation tools, "In the library", the OCR batches in the index | |
 | 7 | Objects, coins and pictures: every open collection on the drive, checked file by file; media derivatives, cards and packs | |
@@ -100,6 +100,12 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   Marinid sultanate, 22 rulers, 13 monuments, 5 coins with 10 pictures, 831 books and journals of the library, and
   the museum's first account (20 citations, 16 verified against the pages of two books, 4 to Wikidata). Decisions
   D47 to D54. The proof of the whole path is `tools/dev/prove-path.mjs`.
+- **26 Dec 11:40** Set 4 on the branch `set-04-places` (on top of Set 3): the census of 2024 is the spine of the
+  places. 1,732 place records: 12 regions, 62 provinces, 13 prefectures, 1,503 communes (94 cities, 147 towns,
+  1,261 rural communes and one urban commune whose count the census did not collect itself), 41 arrondissements
+  and 101 other places. Target T2 has its check
+  (`places-complete`); 36 checks and 1,414 tests pass in the working copy on the internal disk (D55). Decisions
+  D55 to D59. The work is now done in `…/scratchpad/fast/wt-set-04`, a worktree of the clone in the build image.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -192,6 +198,22 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - The review of the pictures writes its refusals and its chosen lead pictures in `schema/picture-links.json`
     before the first upload of the media (Set 7, Set 14); the launch check waits for it.
   - The day pages say "Records: 0" on a day with no record; Set 10 decides what an empty day shows.
+- From Set 4 (26 December), rule set 2 of the places:
+  - The douars (33,189 in the census list, with an Arabic name, a commune and counts; no position) and the 58,254
+    places of the stored Wikidata that reach no province: rule set 3, with the boundaries of the communes from
+    OpenStreetMap as shapes, and the gazetteer export that is set aside in the scratch folder
+    (`set-04/gazetteer_export.py`; the gazetteer's own join of Wikidata to GeoNames is by name and has wrong pairs,
+    so it is not used for positions).
+  - A place page shows its lines for the chapters only when its land has a record in some chapter. Today that is
+    one land. Set 5 fills the lands; the launch check then gets the point "every land has records in two chapters
+    or more", so that T2 is true on every page.
+  - The Tifinagh names of OpenStreetMap (462 units) wait for a sample read against a source of IRCAM.
+  - The eight doors have no word in Arabic and in Tifinagh yet; each needs a source.
+  - "Mechouar" (Casablanca) is the label of a commune and reads like a common word; the page of Volubilis says
+    "in Oualili"; both are for the writing sets.
+  - The licence line "This record is made from OpenStreetMap data" must say which part (Set 13).
+  - A cercle is a fact on its communes. If a later set wants pages for the 213 cercles, the list and the
+    relations of level 6 are there.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 

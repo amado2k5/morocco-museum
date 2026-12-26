@@ -1,0 +1,126 @@
+// The check of target T2 (tools/check/places-complete.ts): it finds a unit that is missing, a unit under the wrong
+// unit, a unit without a name or a position, and a count that does not come from the list.
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { landsOfProvinces, LIST_2024, listCount, placesCompleteProblems, type UnitRec } from '../tools/check/places-complete.ts';
+import { allRecords } from '../tools/ingest/lib/jsonl.ts';
+import type { Rec } from '../tools/ingest/lib/types.ts';
+import { waitForSource } from './lib/records.ts';
+
+const CENSUS = { id: 'source/hcp-census-2024' };
+const LIST = { year: '2024', regions: 1, provinces: 2, communes: 3, country: 30 };
+const LANDS = new Map([['Q1', 'land/a'], ['Q2', 'land/a']]);
+const rec = (id: string, kind: string, code: string, n: number, up?: string, prov?: string): Rec => ({
+  id, kind, label: id.slice(6), names: [{ t: 'اسم', lang: 'ar', s: 0 }], geo: [34, -5], ext: { hcp: code },
+  facts: [{ k: 'population', v: n, at: '2024', s: 0 }], ...(up ? { rel: [['located_in', up, { s: 0 }]] } : {}),
+  x: prov ? { prov } : {}, src: [CENSUS], prov: { by: 'test', v: 1 },
+});
+const tree = (): Rec[] => [
+  rec('place/north', 'region', '1', 30),
+  rec('place/a-province', 'province', '1001', 20, 'place/north', 'Q1'),
+  rec('place/b-prefecture', 'prefecture', '1002', 10, 'place/north', 'Q2'),
+  rec('place/c1', 'commune', '10010301', 12, 'place/a-province', 'Q1'),
+  rec('place/c2', 'town', '10010101', 8, 'place/a-province', 'Q1'),
+  rec('place/c3', 'city', '1002010', 10, 'place/b-prefecture', 'Q2'),
+  rec('place/a1', 'arrondissement', '10020101', 6, 'place/c3', 'Q2'),
+  rec('place/a2', 'arrondissement', '10020103', 4, 'place/c3', 'Q2'),
+  // A place that is no unit of the list is not looked at.
+  { id: 'place/a-ksar', kind: 'ksar', label: 'A Ksar', src: [{ id: 'source/wikidata' }], prov: { by: 'test', v: 1 } },
+];
+const problems = (recs: UnitRec[]) => placesCompleteProblems(recs, LANDS, LIST).map((p) => `${p.id}: ${p.message}`);
+const change = (id: string, to: (r: Rec) => Rec | undefined): Rec[] => tree().flatMap((r) => (r.id === id ? [to(r)].filter((x): x is Rec => !!x) : [r]));
+
+test('a whole list passes', () => {
+  assert.deepEqual(problems(tree()), []);
+});
+
+test('a commune that is missing breaks the count and the sum of its province', () => {
+  assert.deepEqual(problems(change('place/c2', () => undefined)), [
+    'place: 2 communes have a record; the list has 3',
+    'place/a-province: the 1 communes of this province give 12 people; the list gives 20',
+  ]);
+});
+
+test('a commune under the wrong province breaks two sums', () => {
+  const moved = change('place/c2', (r) => ({ ...r, rel: [['located_in', 'place/b-prefecture', { s: 0 }]] }));
+  assert.deepEqual(problems(moved), [
+    'place/a-province: the 1 communes of this province give 12 people; the list gives 20',
+    'place/b-prefecture: the 2 communes of this prefecture give 18 people; the list gives 10',
+  ]);
+});
+
+test('a province that is missing is counted, and its communes have no unit above', () => {
+  const found = problems(change('place/b-prefecture', () => undefined));
+  assert.ok(found.includes('place: 1 provinces and prefectures have a record; the list has 2'));
+  assert.ok(found.includes('place/c3: the unit above, place/b-prefecture, has no record'));
+  assert.ok(found.includes('place/north: the 1 provinces and prefectures of this region give 20 people; the list gives 30'));
+});
+
+test('the regions give the country, and the arrondissements give their city', () => {
+  assert.deepEqual(placesCompleteProblems(tree(), LANDS, { ...LIST, country: 31 }).map((p) => p.message), ['the regions give 30 people; the list gives 31 for the country']);
+  assert.deepEqual(problems(change('place/a2', () => undefined)), ['place/c3: the 1 arrondissements of this city give 6 people; the list gives 10']);
+});
+
+test('a unit needs both names, a position in the frame, a count of the list and a land', () => {
+  assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, names: [{ t: 'Nom', lang: 'fr', s: 0 }] }))), ['place/c1: the record has no name in Arabic letters']);
+  assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, label: 'اسم' }))), ['place/c1: the name "اسم" has no Latin letters']);
+  assert.deepEqual(problems(change('place/c1', ({ geo: _geo, ...r }) => r)), ['place/c1: the record has no position']);
+  assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, geo: [48.85, 2.35] }))), ['place/c1: the position 48.85, 2.35 lies outside the frame of the maps']);
+  assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, x: { prov: 'Q9' } }))), ['place/c1: the record is in no land of schema/lands.json (its province is Q9), so its page has no line for the chapters']);
+  const noCount = problems(change('place/c1', (r) => ({ ...r, facts: [{ k: 'population', v: 12, at: '2014', s: 0 }] })));
+  assert.ok(noCount.includes('place/c1: the record has no count of 2024'));
+});
+
+test('a code stands on one record, and the count of the list names the list as its source', () => {
+  assert.deepEqual(problems(change('place/c2', (r) => ({ ...r, ext: { hcp: '10010301' } }))), ['place/c2: the code 10010301 of the list also stands on place/c1']);
+  const other = change('place/c1', (r) => ({ ...r, src: [{ id: 'source/wikidata' }] }));
+  assert.deepEqual(problems(other), ['place/c1: the count of 2024 does not name the list of the census as its source']);
+  assert.deepEqual(problems(change('place/c1', (r) => ({ ...r, kind: 'village' }))).slice(0, 1), ['place/c1: a record with a code of the list has the kind "village"; a unit is a region, a province, a prefecture, a commune (also as a town or a city) or an arrondissement']);
+});
+
+test('the unit above is of the right kind: a commune in a province, an arrondissement in a city', () => {
+  const found = problems(change('place/a1', (r) => ({ ...r, rel: [['located_in', 'place/b-prefecture', { s: 0 }]] })));
+  assert.ok(found.includes('place/a1: the unit above is place/b-prefecture, a prefecture'));
+  assert.ok(problems(change('place/north', (r) => ({ ...r, rel: [['located_in', 'place/c1', { s: 0 }]] }))).includes('place/north: a region lies in no other unit; the record says place/c1'));
+});
+
+// The records of the museum.
+const places = [...allRecords(['place'])];
+const units = places.filter((r) => r.ext?.hcp !== undefined);
+
+test('the museum has every unit of the list of 2024, and the list adds up', waitForSource('place', 'census-units'), () => {
+  assert.deepEqual(placesCompleteProblems(places, landsOfProvinces()), []);
+  assert.equal(units.filter((r) => r.kind === 'region').length, LIST_2024.regions);
+  assert.equal(units.filter((r) => r.kind === 'province' || r.kind === 'prefecture').length, LIST_2024.provinces);
+  assert.equal(units.filter((r) => ['commune', 'town', 'city'].includes(r.kind)).length, LIST_2024.communes);
+  assert.equal(units.filter((r) => r.kind === 'region').reduce((a, r) => a + listCount(r, '2024')!, 0), LIST_2024.country);
+});
+
+test('the Arabic name of a unit comes first, and a Latin form beside it is a reading of it', waitForSource('place', 'census-units'), () => {
+  for (const r of units) assert.equal(r.names?.[0]?.lang, 'ar', r.id);
+  // "Casablanca" is another name of the city; it is no reading of its Arabic name.
+  const casablanca = units.find((r) => r.id === 'place/casablanca');
+  assert.ok(casablanca, 'place/casablanca');
+  assert.equal(casablanca.names![0]!.tr, undefined);
+  assert.ok(casablanca.names!.some((n) => n.lang === 'zgh' && /[\u2d30-\u2d7f]/.test(n.t)), 'the Tifinagh name of Casablanca');
+});
+
+test('the census decides what is a city, a town and a commune', waitForSource('place', 'census-units'), () => {
+  const count = (r: Rec) => listCount(r, '2024')!;
+  for (const r of units) {
+    if (r.kind === 'city') assert.ok(count(r) >= 50_000 || units.some((a) => a.kind === 'arrondissement' && a.rel?.[0]?.[1] === r.id), `${r.id} is a city of ${count(r)} people`);
+    if (r.kind === 'town') assert.equal(r.x?.commune, 'urban', `${r.id} is a town`);
+    if (r.kind === 'commune' && r.x?.commune === 'urban') assert.ok(r.facts!.some((f) => f.k === 'note'), `${r.id} is an urban commune that is not called a town`);
+  }
+});
+
+test('a commune whose seat lies in a town says so, and the town is a unit of the list', waitForSource('place', 'census-units'), () => {
+  const seats = units.filter((r) => r.rel?.some((e) => e[0] === 'seat_at'));
+  assert.ok(seats.length > 0);
+  for (const r of seats) {
+    const edge = r.rel!.find((e) => e[0] === 'seat_at')!;
+    const host = units.find((u) => u.id === edge[1]);
+    assert.ok(host && ['town', 'city', 'commune'].includes(host.kind), `${r.id} has its seat at ${edge[1]}`);
+    assert.equal(r.src[(edge[2] as { s: number }).s]?.id, 'source/openstreetmap', `${r.id}: the source of the seat`);
+  }
+});

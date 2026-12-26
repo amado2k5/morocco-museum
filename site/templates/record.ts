@@ -12,7 +12,7 @@ import { dataSources, licenceOf } from '../lib/licence.ts';
 import { placeMapOf } from '../lib/locator.ts';
 import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
 import { volumeAndPage } from '../lib/scan.ts';
-import { byImportance, byName, type R, type Store } from '../lib/store.ts';
+import { byImportance, byName, type Land, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { partsOf } from '../lib/texts.ts';
 import { listWay } from '../lib/ways.ts';
@@ -227,8 +227,33 @@ function namesSection(r: R, notes: Notes): Raw | '' {
     r.flags?.includes('romanised') ? h`<p class="variants note-own">${t('rec.flag.romanised')}</p>` : ''}</section>`;
 }
 
+/** The lands of a region: those of its provinces and prefectures, in the order of the lands. A region is wider than one land. */
+export function landsOfRegion(store: Store, r: R): Land[] {
+  if (r.cls !== 'place' || r.kind !== 'region') return [];
+  const provinces = new Set<string>();
+  for (const p of store.byClass.get('place') ?? []) if (typeof p.x?.prov === 'string' && p.rel?.some((e) => e[0] === 'located_in' && e[1] === r.id)) provinces.add(p.x.prov);
+  return store.lands.filter((l) => l.provinces.some((q) => provinces.has(q)));
+}
+
+/** "This region through time": the line of every chapter, with a link to the crossing of each land of the region. */
+function regionThroughTime(store: Store, r: R): Raw | '' {
+  const lands = landsOfRegion(store, r);
+  const count = (land: Land, chapter: string) => store.inCrossing.get(`${land.id}|${chapter}`)?.length ?? 0;
+  // As for a place: a list of chapters that are all empty waits for the first record.
+  if (!lands.some((l) => store.chapters.some((c) => count(l, c.id) > 0))) return '';
+  const rows = store.chapters.map((c) => {
+    const name = h`<span class="n">${c.n}</span> ${c.label} <span class="y">${chapterYears(c)}</span>`;
+    const held = lands.filter((l) => count(l, c.id) > 0);
+    return held.length
+      ? h`<li>${name}: ${joinParts(held.map((l) => h`<a href="/at/${slugOf(l.id)}/${slugOf(c.id)}/">${l.label}</a> <span class="count">${num(count(l, c.id))}</span>`), '; ')}</li>`
+      : h`<li><span class="none">${name}</span> <span class="count">0</span></li>`;
+  });
+  return h`<section class="along" aria-labelledby="h-through"><h2 id="h-through">${t('rec.through.region')}</h2><p class="tally-note">${t('rec.through.region.note', lands.map((l) => `“${l.label}”`).join(', '))}</p><ol class="tally">${rows}</ol></section>`;
+}
+
 /** "This land through time": for a place, the line of every chapter, with the link to the crossing of its land. */
 function throughTime(store: Store, r: R): Raw | '' {
+  if (r.cls === 'place' && r.kind === 'region') return regionThroughTime(store, r);
   if (r.cls !== 'place' || !r.land) return '';
   const land = store.lands.find((l) => l.id === r.land);
   if (!land) return '';
@@ -278,6 +303,9 @@ function identifiers(r: R): Raw | '' {
   if (ext.arwiki) rows.push(h`<li>Wikipedia (Arabic): <a href="https://ar.wikipedia.org/wiki/${encodeURIComponent(ext.arwiki.replace(/ /g, '_'))}" rel="external">${foreign(ext.arwiki, 'ar')}</a></li>`);
   if (ext.pleiades) add('Pleiades', `https://pleiades.stoa.org/places/${ext.pleiades}`, ext.pleiades);
   if (ext.geonames) add('GeoNames', `https://www.geonames.org/${ext.geonames}`, ext.geonames);
+  // The geographic code of the census: the list is a file, so the code has no page of its own to link to.
+  if (ext.hcp) rows.push(h`<li>${t('rec.ids.hcp')}: ${ext.hcp}</li>`);
+  if (ext.osm) add('OpenStreetMap', `https://www.openstreetmap.org/${ext.osm}`, ext.osm);
   if (ext.viaf) add('VIAF', `https://viaf.org/viaf/${ext.viaf}`, ext.viaf);
   if (ext.whs) add('UNESCO World Heritage', `https://whc.unesco.org/en/list/${ext.whs}`, ext.whs);
   if (ext.im && r.own !== 'im') add(t('rec.also'), `https://islam.museum/en/${ext.im}/`, ext.im);

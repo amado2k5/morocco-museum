@@ -197,3 +197,57 @@ the death of Abu Inan Faris), both are named and the museum does not choose.
 for the bucket and the database: the publisher plans and writes nothing (4,393 writes planned, 0 objects after the plan); it then writes the build, every key under `morocco/`; a second run has nothing to write; the site Worker's code serves what was published; the graph service answers with 289 nodes and 426 relationships behind it; the smoke test of a deploy passes its 74 checks; a word of the texts is found through the site; the page of the Marinid sultanate answers with its 31 links from the graph; one photograph of a coin comes from the bucket with its full 337,405 bytes. Nothing leaves the machine and no secret is read. The workflow `validate` runs it on every commit.
 
 **Measures.** The build writes 1,993 pages (4,394 files) from 1,141 records. All 35 checks pass. The browser check found no problem on 59 pages at 14 sizes. The whole suite has 1,385 tests: on the builder's machine 1,363 pass and 12 wait for records; the 10 others are the tests of the local Workers runtime, which did not start within three minutes on the shared drive in that run (they passed in the run before, and the build machine of `validate` runs them). The type check passes. The launch check lists 75 points that stand between the museum and its launch; it is not a failure of this set, it is the list of the work ahead.
+
+## Set 4 · Every commune of the kingdom, from the list of the census (26 December 2026)
+
+**What this set is.** The thin slice had the places of one land. This set gives a page to every region, province,
+prefecture, commune and arrondissement of the country: 1,631 units, from Tangier to La Güera. It is the first half
+of the places; the villages and the douars follow in the same set number as a second pull request.
+
+**The choice that made it possible.** The first plan was to take the communes from Wikidata, as the thin slice had
+done. That gave 1,499 entities of three commune types for 1,503 communes, and no way to say which were missing or
+double. The Haut-Commissariat au Plan published the legal population of the census of 2024 as a list of every unit
+with its code, its French and Arabic name and its count, and the terms of its site allow reuse (CC BY 4.0). The
+list is complete and it adds up: the tool that reads it stops unless every sum is exact, up to the 36,828,330
+people of the country. So the list is now the spine (D56). A commune has a page because the census names it;
+Wikidata adds an English label, a Tifinagh name, older counts and a point where it has them.
+
+**Two witnesses for every join.** An entity is joined to a unit only when it lies in the unit above and has the
+name, or lies in the unit above and has the count of 2024. 1,487 communes were joined by both name and count, 11
+by the name, 3 by the count. One commune (Mijik) has no entity; its page stands on the list alone.
+
+**The third witness, and what it found.** The boundaries in OpenStreetMap carry the code of the census. Compared
+with the seat that the boundary of each commune names, the point of Wikidata was right for most communes (the
+median distance is zero) and wrong for 65: more than 10 km away, one of them 529 km, on a place of the same name
+in another province. Every check of the museum had passed those points. The seat is now the position of such a
+commune, with OpenStreetMap named as its source (D57). The same code found the entity of La Güera, which has no
+parent in Wikidata, and showed that nine communes have their seat in the commune beside them; their pages say so.
+
+**What reading the pages found.**
+- A place of 1,019 people was a "city", because the source types it so. The museum's words are now decided by the
+  census: a city is an urban commune of 50,000 people or more, or one divided into arrondissements (D58).
+- "Casablanca" stood beside الدار البيضاء as its Latin form. It is another name, not a reading. A rule now compares
+  the consonants of the two names; five units keep no Latin form beside the Arabic (D59).
+- Casablanca had eleven "counts", estimates among them. Older counts are now kept only for the census years, and
+  never a round thousand.
+- A first draft of one note gave a reason that the list does not give. The note now says only what the list
+  says: four counts in the south carry a star, "collected from the local administration".
+- A town and the rural commune around it stood on one point: the check of positions found it, and the tie
+  between the two is now a statement with a source.
+- A region page had no lines for the chapters, because a region is wider than one land. It now leads to each of
+  its lands in every chapter.
+
+**The speed of the work.** Until this set a run of the tests took three to eight minutes and a build up to ten, on
+the build image on the shared drive. A working copy on the internal disk runs the same tests in 5 seconds and the
+build in under 2 (D55). The checks are the same; the place of the files was the whole difference.
+
+**Measures.** 1,732 place records (12 regions, 62 provinces, 13 prefectures, 94 cities, 147 towns, 1,262 other
+communes, 41 arrondissements, 101 other places); 1,131 units have a Tifinagh name from a source. The build writes
+3,588 pages. All 36 checks pass, the new `places-complete` (target T2) among them; 1,414 tests, of which 1,402 pass
+and 12 wait for records of classes that are still empty. Lessons: `start-from-the-list-that-adds-up`,
+`a-point-on-the-map-needs-a-second-witness`, and the measurements in `a-shared-disk-stalls-without-warning`.
+
+**Not done in this set.** The 33,189 douars of the census and the villages of the gazetteer; the 58,254 places of
+the stored Wikidata that reach no province; the words of the eight doors in Arabic and Tifinagh. A place page
+shows its lines for the chapters only where its land has records, which is one land today.
+
