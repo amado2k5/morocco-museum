@@ -31,7 +31,11 @@ The small map on the page of a place shows where the place lies on the ground. I
 - The high ground (above 500, 1,000, 2,000 and 3,000 metres) is worked out from the Copernicus DEM GLO-30, a model of the heights of the ground. The museum took the mean height of each minute of arc, about 1.9 kilometres, so a narrow summit is lower on the map than on the ground. The licence of this model stands below, under "The heights".
 - The mark of the place is the position that the record of the place gives, with its source.
 
-The atlas in the hall Land lies on a picture of the land that the museum drew from two sources:
+The small map and the atlas draw no boundary line. A map of the museum that draws one names the source and the date of the line beside it.
+
+### The atlas
+
+[The atlas of the museum](/land/atlas/) shows the places and the monuments on one map that the visitor can move and bring closer. It lies on a picture of the land that the museum drew from two sources:
 
 - The shading of the hills is worked out from the Copernicus DEM GLO-30, under the licence that stands below, under "The heights".
 - The kinds of ground and the water, with the coast, are from ESA WorldCover 2021, a map of the land cover at 10 metres, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The museum joined its classes into six and coloured them. The credit of the source: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
@@ -42,8 +46,6 @@ The atlas is shown with two open programs, which the museum serves itself, each 
 
 - [Leaflet](https://leafletjs.com/), under the BSD 2-Clause License ([the text](/assets/vendor/leaflet.LICENSE.txt)).
 - [PMTiles](https://github.com/protomaps/PMTiles), under the BSD 3-Clause License ([the text](/assets/vendor/pmtiles.LICENSE.txt)). Its script holds a third program, fflate, under the MIT License; that text is in the same file.
-
-The small map and the atlas draw no boundary line. A map of the museum that draws one names the source and the date of the line beside it.
 
 ### The heights
 
