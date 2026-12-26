@@ -81,8 +81,7 @@ LIGHTS = ((315.0, 0.6), (270.0, 0.2), (0.0, 0.2))
 SLOPE_SHADE = 0.14  # steep ground is a little darker whatever its direction
 
 ATTRIBUTION = (
-    "Relief: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH "
-    "2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. "
+    "Relief: Copernicus DEM GLO-30. "
     "Land cover: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by "
     "ESA WorldCover consortium, CC BY 4.0."
 )

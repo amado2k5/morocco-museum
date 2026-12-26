@@ -81,9 +81,13 @@ archive has no tile, the layer draws the part of a wider tile that covers the sa
 **The points** are the records of places and monuments with a position. The colour says the family of the land, the
 shape says the group: a town or village, a commune (a ring), an ancient place, a monument, a place of nature. A
 region, a province, a prefecture and a river are no points: one position does not say where they are. A record whose
-position the museum doubts is no point. Below zoom 8 the page asks for the best-known places only. From zoom 8 it asks
+position the museum doubts is no point. Below zoom 8 the page asks for the best-known places only: the points of importance 1 and 2. For a
+place of the census that is the number of languages of Wikipedia that have it: 80 or more give 1, 25 or more give 2. A monument has 2
+from 15 languages; only a list made by hand gives it 1. On 26 December 2026 that is 73 of 1,646 points (9 and 64): 65 towns, 4
+monuments, 2 communes, Volubilis and Sijilmasa. From zoom 8 it asks
 for the files of the lands in view. A land that the visitor chooses comes whole at any zoom. The first view of a phone
-asks for two small files.
+asks for two small files, 8 kilobytes together before compression. A test holds them under 12,000 bytes, and the file of a land
+under 25,000.
 
 **Three states of the points** are tested in `tests/atlas.test.js`, and in a browser by `npm run check:browser`: the
 points come; a land without a point says so; a file does not come, the map says so, and the lists stay.
@@ -112,15 +116,19 @@ release `media-packs`.
 
 ## 5. Open
 
-- **Rivers.** The locator has four rivers from Natural Earth. The atlas has no river line at all: it does not use
-  Natural Earth (D68), and the OpenStreetMap extract on the drive is closed (D64). It shows open water only. Missing as
-  lines: the Moulouya, the Sebou, the Oum Er-Rbia, the Sous, the Draa, the Tensift, the Ziz, the Bou Regreg and the
-  Loukkos. They need a source that a program may read.
+- **Rivers.** The locator has four rivers from Natural Earth. The atlas has no river line yet: it shows open water only.
+  The rivers will be a layer of their own (D68). A file of lines is on the drive, `places/osm/morocco-rivers.geojson`.
+  Its line in the manifest says that it was cut from the Geofabrik extract, which D64 closes, so it is not used. Two
+  roads are open: the same lines through the Overpass API, as D64 did for the units, or a decision that changes D64.
+  The layer then needs the credit "© OpenStreetMap contributors" (ODbL) beside the map and on the licences page.
+- **Natural Earth.** A copy from the project's own repository is on the drive (`places/natural-earth-git/`). The
+  locator may use it; the atlas does not use it now.
 - **The full build of the land**, zoom 5 to 11 for the whole frame (`tools/maps/README.md`), and the two archives in
   the release before the first deploy.
 - **The overlay of the regions** (the administrative division of 2015), if a work order asks for it.
 - **The filter by chapter** that the design names (`03-design-system.md`) is not built.
 - **Set 4.** The shapes of the provinces (geoBoundaries ADM2) are needed to find the province of a place by its
   point. They are used for that sum only; no page draws them unless a decision says so, with source and date.
-- **Launch.** Compare the notice of the Copernicus DEM on the licences page word for word with the licence page.
+- **Launch.** Read the licence of the Copernicus DEM, which the page of its provider links to and the drive does not
+  hold, and add the notice that it asks for.
 - WebKit and Firefox have not been looked at yet for the locator; the browser check of the set does that.

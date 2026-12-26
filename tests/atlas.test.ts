@@ -59,6 +59,20 @@ test('there is one file for each land, also for a land without a point, and a sm
 });
 
 const store = load();
+
+test('no place of today falls among the natural places because its kind is new', () => {
+  const natural = new Set((store.byClass.get('place') ?? []).filter((r) => groupOf(r) === 'n').map((r) => r.kind));
+  for (const kind of natural) assert.ok(['oasis', 'mountain', 'island', 'cape', 'pass', 'lake', 'cave', 'valley', 'beach'].includes(kind!), `the kind ${kind} has no group in site/lib/atlas.ts`);
+});
+
+test('a phone loads little: the first view, and the file of any one land, stay inside their budgets', () => {
+  const sizes = new Map<string, number>();
+  const info = emitAtlas(store, { write: (path: string, body: string) => { sizes.set(path, Buffer.byteLength(body)); } } as never);
+  assert.ok(info.points > 1000);
+  const first = sizes.get('atlas/index.json')! + sizes.get('atlas/top.json')!;
+  assert.ok(first <= 12_000, `the first view asks for ${first} bytes`);
+  for (const [path, bytes] of sizes) assert.ok(bytes <= 25_000, `${path}: ${bytes} bytes`);
+});
 const body = (overlays: Overlay[] = []) => atlasBody(store, 10, overlays).s;
 
 test('without scripts the page is the list of every land and every region, each with a still map and a link', () => {

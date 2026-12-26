@@ -11,7 +11,7 @@ export type Group = (typeof GROUPS)[number];
 
 const SETTLED = new Set(['city', 'town', 'village', 'hamlet', 'douar', 'ksar', 'kasbah', 'quarter', 'medina', 'mellah', 'settlement']);
 const UNITS = new Set(['commune', 'arrondissement']);
-const ANCIENT = new Set(['ancient-place', 'ancient-city', 'former-settlement', 'site']);
+const ANCIENT = new Set(['ancient-place', 'ancient-city', 'former-settlement', 'site', 'archaeological-site']);
 /** Areas and lines, not points: one point does not say where they are. Their records are reached through the lists. */
 const AREAS = new Set(['region', 'province', 'prefecture', 'cercle', 'caidat', 'country', 'territory', 'desert', 'mountain-range', 'river', 'wadi', 'plain',
   'plateau', 'gulf', 'sea', 'ocean']);
