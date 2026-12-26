@@ -100,13 +100,20 @@ export function tifinaghOf(forms: Tifinagh[], names: (string | undefined)[], byH
 /** The Arabic name as two units are compared by it: the article, and the ways to write it, are not counted ("العثامنة", "لعثامنة"). */
 export const arabicKey = (ar: string): string => foldArabic(ar).split(' ').map((w) => w.replace(/^ا?ل(?=..)/, '')).join(' ');
 /** A place with a Tifinagh form, for the comparison of two places. */
-export type Spelled = { id: string; tifinagh: string; ar?: string; label: string };
+export type Spelled = { id: string; tifinagh: string; ar?: string; label: string; also?: string[] };
 const nameKey = (x: Spelled): string => (x.ar ? arabicKey(x.ar) : foldLatin(x.label));
-/** One Tifinagh form on two places whose Arabic names differ: each group of places. */
+/**
+ * One Tifinagh form on two places whose Arabic names differ: each group of places. A place that shows no Arabic name
+ * has the name of the place whose label is one of its other names (`also`): Volubilis is called Oualili too.
+ */
 export function sharedTifinagh(list: Spelled[]): Spelled[][] {
   const by = new Map<string, Spelled[]>();
   for (const x of list) by.set(x.tifinagh, [...(by.get(x.tifinagh) ?? []), x]);
-  return [...by.values()].filter((g) => new Set(g.map(nameKey)).size > 1);
+  const keyIn = (g: Spelled[]) => (x: Spelled): string => {
+    const named = x.ar ? undefined : g.find((y) => y.ar && (x.also ?? []).some((n) => foldLatin(n) === foldLatin(y.label)));
+    return nameKey(named ?? x);
+  };
+  return [...by.values()].filter((g) => new Set(g.map(keyIn(g))).size > 1);
 }
 /**
  * The places of such groups that must give the form up. It stays only on the places of the one Arabic name that it

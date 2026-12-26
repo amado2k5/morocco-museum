@@ -606,7 +606,9 @@ for (const b of below) (b.key.startsWith('hcp:') || unitOfEntity.has(b.key.slice
 const isTifinagh = (n: Name): boolean => /[\u2d30-\u2d7f]/u.test(n.t);
 {
   const all = new Map([...unitRecs, ...otherRecs].map((r) => [r.id, r]));
-  const spelled = [...all.values()].flatMap((r) => (r.names ?? []).filter(isTifinagh).map((n) => ({ id: r.id, tifinagh: n.t, ar: r.names!.find((x) => x.lang === 'ar')?.t, label: r.label })));
+  // The Arabic name of the source, also where the record does not show it (it is the name of a unit with another label).
+  const arabicOf = (r: Rec): string | undefined => r.names!.find((x) => x.lang === 'ar')?.t ?? places.get(r.ext?.wikidata ?? '')?.e.ar;
+  const spelled = [...all.values()].flatMap((r) => (r.names ?? []).filter(isTifinagh).map((n) => ({ id: r.id, tifinagh: n.t, ar: arabicOf(r), label: r.label })));
   for (const id of giveUpTifinagh(spelled)) {
     const r = all.get(id)!;
     console.log(`  Tifinagh, not shown: ${id}: ${r.names!.find(isTifinagh)!.t} is the name of another place too`);

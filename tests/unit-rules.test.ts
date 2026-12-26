@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Unit } from '../tools/ingest/lib/census.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
-import { arabicOfAnother, communeKind, communePoint, communesWithDouars, giveUpTifinagh, isRural, lowerKind, pointOf, sameUnit, sameWords, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, wordsOf, type Point } from '../tools/ingest/lib/unit-rules.ts';
+import { arabicOfAnother, communeKind, communePoint, communesWithDouars, giveUpTifinagh, isRural, lowerKind, sharedTifinagh, pointOf, sameUnit, sameWords, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, wordsOf, type Point } from '../tools/ingest/lib/unit-rules.ts';
 
 const unit = (code: string, kind: Unit['kind'], parent: string | null, population: number, more: Partial<Unit> = {}): Unit =>
   ({ code, kind, fr: code, ar: 'اسم', moroccans: population, foreigners: 0, population, households: 1, parent, ...more });
@@ -61,6 +61,10 @@ test('of two places with one Tifinagh form, the one whose Arabic name it reads l
   const at = (id: string, ar: string, tifinagh: string) => ({ id, ar, tifinagh, label: id });
   assert.deepEqual(giveUpTifinagh([at('ayad', 'أولاد عياد', 'ⵡⵍⴰⴷ ⵄⵢⵢⴰⴷ'), at('ayyad', 'أولاد عياد', 'ⵡⵍⴰⴷ ⵄⵢⵢⴰⴷ'), at('daoud', 'أولاد داود', 'ⵡⵍⴰⴷ ⵄⵢⵢⴰⴷ')]), ['daoud']);
   assert.deepEqual(giveUpTifinagh([at('aguelmous', 'أكلموس', 'ⴰⴳⵍⵎⵓⵙ'), at('sijilmasa', 'سجلماسة', 'ⴰⴳⵍⵎⵓⵙ')]), ['sijilmasa']);
+  // Volubilis does not show its Arabic name, which is that of the commune Oualili; it is called Oualili too.
+  const oualili = at('oualili', 'وليلي', 'ⵡⴰⵍⵉⵍⵉ');
+  assert.deepEqual(sharedTifinagh([oualili, { id: 'volubilis', tifinagh: 'ⵡⴰⵍⵉⵍⵉ', label: 'Volubilis', also: ['Oualili'] }]), []);
+  assert.equal(sharedTifinagh([oualili, { id: 'x', tifinagh: 'ⵡⴰⵍⵉⵍⵉ', label: 'X', also: ['Y'] }]).length, 1);
   // Neither reads it: both give it up.
   assert.deepEqual(giveUpTifinagh([at('a', 'بني درار', 'ⵣⵎⴰⵎⵔⴰ'), at('b', 'بني وكيل', 'ⵣⵎⴰⵎⵔⴰ')]), ['a', 'b']);
 });
