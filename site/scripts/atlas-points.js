@@ -1,7 +1,6 @@
 // The points of the atlas: which files the page asks for, what has arrived, and which sentence the page says about it.
 // It also makes the words of a point, for the map and for the list. The file has no map in it, so tests/atlas.test.js runs
-// it as it is. `get` asks for one address and
-// gives the parsed JSON, or throws. The files are written by site/lib/atlas.ts.
+// it as it is. `get` asks for one address and gives the parsed JSON, or throws. The files are written by site/lib/atlas.ts.
 
 /** From this zoom the files of the lands in view are asked for. Below it the page shows the best-known points. */
 export const NEAR = 8;

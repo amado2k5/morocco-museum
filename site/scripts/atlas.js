@@ -27,19 +27,18 @@ function loadScript(src) {
     document.head.append(s);
   });
 }
-const getJson = async (url) => {
+async function getJson(url) {
   const answer = await fetch(url);
   if (!answer.ok) throw new Error(`${url}: ${answer.status}`);
   return answer.json();
-};
+}
 
 async function start() {
   const S = JSON.parse(box.dataset.strings);
-  await Promise.all([loadScript('/assets/vendor/leaflet.js'), loadScript('/assets/vendor/pmtiles.js')]);
+  const store = pointStore(getJson, box.dataset.index);
+  await Promise.all([loadScript('/assets/vendor/leaflet.js'), loadScript('/assets/vendor/pmtiles.js'), store.open()]);
   const L = window.L;
   const root = document.documentElement;
-  const store = pointStore(getJson, box.dataset.index);
-  await store.open();
 
   const [mapEl, listEl, countEl, noteEl, baseNoteEl, landEl] = ['atlas-map', 'atlas-list', 'atlas-count', 'atlas-note', 'atlas-base-note', 'atlas-land'].map((id) => document.getElementById(id));
 
