@@ -5,8 +5,10 @@
 The library is the set of scanned books that the museum can cite. Each book is one record `source/<slug>` in
 `data/source/library-NN.jsonl`. A written account cites a page with `{cite:<slug> p.<leaf>}`, and
 `tools/cite/verify.py` reads that page in the full-text index. The harvest of 26 December 2026 holds 1,037 scans:
-470 PDF files of 434 Internet Archive items and 567 volumes of Arabic Collections Online. They make 832 books and volumes; 831 are records, and one is held back (see "Statuses and licence classes").
-The index (`$MUSEUM_RAW/index/books.sqlite`) holds text for 444 of the 1,011 cited volumes.
+470 PDF files of 434 Internet Archive items and 567 volumes of Arabic Collections Online. They make 830 books and
+volumes; 829 are records, and one is held back (see "Statuses and licence classes"). The records cite 1,004
+volumes, and 32 more scans are kept as other scans of a cited volume. The index
+(`$MUSEUM_RAW/index/books.sqlite`) holds text for 443 of the cited volumes.
 
 ## The two steps
 
@@ -15,14 +17,23 @@ The index (`$MUSEUM_RAW/index/books.sqlite`) holds text for 444 of the 1,011 cit
 
 1. `library_export.py` (standard library only) writes `$MUSEUM_WORK/library/scans.jsonl`: one line for each PDF
    file. A line holds what the material states: the row of the harvest list, the licence and rights of the harvest
-   manifest, the catalogue fields of the Internet Archive (`META_KEYS` only; an e-mail address is removed from every
-   string), the catalogue record of Arabic Collections Online, and the readings that the index holds for the file.
+   manifest, the catalogue fields of the Internet Archive (`META_KEYS` only), the catalogue record of Arabic
+   Collections Online, and the readings that the index holds for the file. An e-mail address is removed from every
+   string of a line at every depth (`scrub`), just before the line is written. The output lies under
+   `$MUSEUM_WORK`: a name without a folder is a file of `$MUSEUM_WORK/library`, and any other path outside
+   `$MUSEUM_WORK` is refused before anything is written.
 2. `library.ts` groups the scans into books and writes the records. It also writes
    `$MUSEUM_WORK/library/report.json` (counts, and one row for each record). The rules are in
-   `tools/ingest/lib/library.ts`; the tests are `tests/library-morocco.test.ts` and `tests/library.test.ts`.
+   `tools/ingest/lib/library.ts`; the tests are `tests/library-morocco.test.ts`, `tests/library.test.ts` and
+   `tests/library-morocco-rules.test.ts`. The last one also reads the records themselves. The Python tests
+   (`tests/library/test_library_export.py`, `tests/library/test_cite_library.py`) are started by
+   `tests/library-python.test.ts`.
 
 Step 2 reads its own earlier output first. A scan keeps the id of its book, the label of its volume and the reading
-that its page numbers mean. Two runs on the same input give the same bytes.
+that its page numbers mean. Two runs on the same input give the same bytes. `prov.v` of a record is the version of
+the rules that made it (`RULES_VERSION`). When a change of the rules must change ids or volume labels, the version
+goes up: the next run then forgets the ids and the labels of the older records once, and keeps only the reading
+that each scan cited. Do this only while no record of the library is published.
 
 ## Where each field comes from
 
@@ -39,18 +50,50 @@ What neither source states is left out. The editor and the translator are not au
 ## The rules
 
 - **Label.** A list label loses its closing year, which goes to `start`, and the working notes of the person who
-  wrote the list ("IA date blank", "colour scan", "vols. 1 and 7 already held"). Joined volumes take the fullest label
-  without the volume. A catalogue book is `<family name>, <title>` in plain letters, with `, vol. N` for one volume.
+  wrote the list: "IA date blank", "colour scan", "vols. 1 and 7 already held", and the parts between commas that
+  speak of the copy or the file ("MEI copy", "another modern copy", "another volume of the same printing", "edition
+  not identified", "2 vols. in one file"). A volume that the list calls probable is said so: "vol. 1 (probable:
+  opens with …)" becomes "probably vol. 1 (opens with …)", and the record names no volume in its id, its sentence
+  or its volume label. Joined volumes take the fullest label without the volume. A catalogue book is
+  `<family name>, <title>` in plain letters, with `, vol. N` for one volume ("vol. 1, pt. 1" for a part).
 - **Names.** The title of the Internet Archive is a name in the language of the book. A title in two scripts is two
-  names. A title in capitals only, or one that repeats the identifier, is no name. A catalogue book has its title in the scholar's
-  letters (`ar-Latn`) and in Arabic script (`ar`). The museum translates no title.
+  names. A title in capitals only, or one that repeats the identifier, is no name. A title that holds an uploader's
+  words about the copy is no name ("a complete and clear copy of the book …", "a rare printing", "in French":
+  `uploaderWords`), and the number of a report before a title is cut off ("DTIC ADA169723: "). A catalogue book has
+  its title in the scholar's letters and in Arabic script (`ar`). The title in Latin letters is `ar-Latn` only when
+  the catalogue gives the same title in Arabic script; else it has the language of the record, or `und`. The museum
+  translates no title.
+- **Language.** A list book has the language of the list. A catalogue book states a language only when the two
+  fields of its record agree (`marcLanguage`): the code "ara" with a title in Arabic script, or another code with
+  a title in Latin letters only. 11 records have the code "ara" and a French title, or the code "urd" and an Arabic
+  title: they state no language, and their sentence leaves it out.
 - **Year.** A list label states a year in its last bracket: `(1856)`, `(1843-46)`, `(1310/1892)`, `(c. 1740)`,
-  `(title page 1909; IA date blank)`. `(IA date 1925)` alone states none. A label that gives a year to each volume
-  states none for the whole. A catalogue year is read from the date as the book prints it ("1375 H. = 1955 M.");
-  "[19--]" gives none; a question mark gives "about".
+  `(title page 1909; IA date blank)`. `(IA date 1925)` alone states none, and so does a year from the names that an
+  uploader gave to the files. A label that gives a year to each volume states none for the whole. A catalogue year
+  is read from the date as the book prints it (`marcYears`). Only the Gregorian years are read, and a Hijri range
+  does not hide them: "1348-1352 [1930-1933 or 1934]" is 1930 to 1933 or 1934. The record keeps the doubt:
+
+  | The catalogue writes | The record says | `start`, `end` |
+  |---|---|---|
+  | `1375 H. = 1955 M.` | printed in 1955 | `start` 1955, `p: year` |
+  | `[between 1917 and 1930]` | printed between 1917 and 1930 | `start` 1917 "or later", `end` 1930 "or earlier" |
+  | `1327 [1909 or 1910]` | printed in 1909 or 1910 | `start` 1909, `p: circa`, note "the catalogue gives 1909 or 1910" |
+  | `1348-1352 [1930-1933 or 1934]` | printed from 1930 to 1933 or 1934 | `start` 1930; `end` 1934, `p: circa`, with the same kind of note |
+  | `[1930]-` | printed from 1930 | `start` 1930 "or later", no `end` |
+  | `197-?-1983.` | printed until 1983 | no `start`, `end` 1983 |
+  | `1320 H., [1902? M.]` | printed about 1902 | `start` 1902, `p: circa` |
+  | `1320 H.` alone, `[19--]` | no year | none |
+
+  The fact `year` is a number only for one exact year. Else it is the same words ("1909 or 1910", "from 1930").
+  The museum does not turn a Hijri year into a Gregorian one, and it does not read the coded date of the record
+  where the record prints a date.
 - **Sentence (`desc`).** One sentence, built from the facts: "French translation by W. M. de Slane of a work by Ibn
-  Khaldun, in 4 volumes, printed from 1852 to 1856." A book without a stated language has no sentence. A journal
-  volume says "Journal in French, volume 13, printed in 1909." and names no author.
+  Khaldun, in 4 volumes, printed from 1852 to 1856." A journal volume says "Journal in French, volume 13, printed in
+  1909." and names no author. A part that the material does not decide is left out. So the language is left out for
+  an edition with a translation when the material states one language only: "Book by al-Idrisi, edited and
+  translated by R. Dozy and M. J. de Goeje, printed in 1866.", not "Book in French by al-Idrisi". Where the label
+  names the language of the text, the sentence says both: "Book in Arabic by Ibn Battuta, edited and translated
+  into French by …". A record without a language, an author, an editor and a translator has no sentence.
 - **Kind.** `journal` for a volume of a journal, `manuscript` where the label says so, else `book`. A book that was
   printed as a number of a journal's series is a book of its author (al-Nasiri, tome 4, Archives marocaines 33).
 - **Volumes of one book are one record** when the material itself joins them:
@@ -66,22 +109,45 @@ What neither source states is left out. The editor and the translator are not au
 - **One item with several files is one record.** Each file is a volume. Its label comes from the earlier run, then
   from the hand list, then from the number in the file name, then from its place in the list. When the label names
   one volume, the files are its parts (`79-1`, `79-2`) and the record has a fact `files`, not `volumes`.
+- **Items of a list with one name.** Two items of a list whose labels are the same after the notes are taken off,
+  and that name no volume, are the files of one book (al-Maqqari, Nafh al-tib, Bulaq: 2 files). The list does not
+  say which volume each file is, so the labels 1, 2 only order the files and the record says "in 2 files". Two
+  items that the list calls the same volume of one journal are two scans of that volume: one is cited, the other
+  is kept in `x.alt` (Archives marocaines, vol. 14). The record has the class of the cited scan. A scan in
+  `x.alt` that the material gives a stricter class keeps it there (`lic`, written by `xAlt`).
+- **Volumes of a catalogue set.** The label of a volume is the one that the catalogue states: "v.2", "juz 2",
+  "nisf 1", "juz 28:qism 7/1" (`parseVolume`; a part inside a volume gives `28-qism7-1`). "2 v. in 1" is the number
+  of volumes in one binding and names no volume. Several scans with the same stated volume are one volume: the
+  better scan is cited, the others are kept in `x.alt`. Where the catalogue states no volume for the scans of a
+  record, the scans are files in the order of their identifiers and the record says "in n files". `x.vols[].said`
+  keeps the words of the catalogue, so a test can hold every label against them.
 - **Copies in Arabic Collections Online.** The volumes of one catalogue record are one book. Two records of one
-  edition (same title, author, year and town, same volumes) are one book: the scan with text is cited, the other is
-  kept in `x.alt`. The same edition at the Internet Archive stays a second record.
+  edition (same title, author, year and town, same stated volumes) are one book: the scan with text is cited, the
+  other is kept in `x.alt`. A heading of the author with and without the article "al-" is the same author. A copy
+  that states "v.1" and a copy that states no volume are not joined. The same edition at the Internet Archive stays
+  a second record.
 - **Id.** `source/<author>-<short title>` in ASCII, with the volume for a single volume of a set and for every volume
-  of a journal. No identifier of a holder, no repeated word, never cut inside a word. When two books offer the same
-  slug, neither takes it: each adds the editor or translator, a further part of the label, the town or the year.
+  of a journal. No identifier of a holder, no repeated word, never cut inside a word. A long title gives way to the
+  words that tell the book apart: the volume, the town and the year are never cut off. When two books offer the
+  same slug, neither takes it. A list book then adds the editor or translator, a further part of the label, or the
+  year. A catalogue book adds what its record states: the town, the year, the volumes that the record holds
+  (`vols-1-6`), "no place" where the record names no town, or the printer. A book whose every slug is also the slug
+  of another book stops the run (`idOf` throws): the tool makes up no id with a number at its end. A person then
+  reads what tells the two apart and writes a word for the scan in the hand list. The tool writes no `aliases`: no
+  record of the library is published yet, so an id that a rule changed has no former address to keep.
 - **Hand list** (`schema/library-books.json`). `volumes`: the label of a file whose name does not state it (5 rows,
   each says where it was read). `readings`: the reading to cite where it is not the one the rule gives (empty).
+  `ids`: a word for the id of a scan that the material does not tell apart from another book (1 row: the second
+  scan of the Tashawwuf of Ibn al-Zayyat, until its title page is read).
 
 ## What a record holds
 
 `id`, `kind`, `label`, `names`, `desc`, `start` and `end` (year of print), `facts` (author, issued by, editor,
 translator, year, series, publisher, language, volumes or files, pages), `ext` (`ia` or `aco`), `lic`, `page`,
-`src`, `prov: {by: 'ingest/library', v: 1}` and `x`: `x.vols` (one row for each volume: `v` its label, `ia` or
-`aco`, `file` for one of several files, and for a volume with text `f` the folder in the index, `n` the pages with
-text, `r` the reading, `skip` the hidden leaves), `x.indexed`, `x.pages`, `x.alt` (other scans of the same volume),
+`src`, `prov: {by: 'ingest/library', v: 2}` and `x`: `x.vols` (one row for each volume: `v` its label, `ia` or
+`aco`, `said` the volume in the words of the catalogue, `file` for one of several files, and for a volume with text
+`f` the folder in the index, `n` the pages with text, `r` the reading, `skip` the hidden leaves), `x.indexed`,
+`x.pages`, `x.alt` (other scans of the same volume, with `lic` where the scan has a stricter class than the record),
 `x.other` (readings in the index that no volume cites) and `x.basis` (where the licence class comes from).
 `src[0]` is the holder of the scan: `source/internet-archive` or `source/arabic-collections-online`, with the
 identifier of the item and its address. `src[1]` of a list book is `source/morocco-museum`: the label is the
@@ -94,18 +160,27 @@ museum's reading. The page of a book shows a row "Rights" with the class in word
 | `pd` | Printed before 1931 by the Internet Archive's metadata: public domain in the United States | `scripts/countries/morocco-books.json` `note`; `scripts/books.py` line 13 | `pd` | yes |
 | `read-only` | A modern edition, translation or study, or a book that cannot be dated: read and cited, never republished | same note; `scripts/books.py` line 18 | `read-only` | no |
 | `morocco-pd` | Public domain in Morocco by the author's death (Law 2-00 as amended by Law 34-05); status in the United States not checked | same note; `scripts/books.py` line 16 | `morocco-pd` | no |
-| `aco`, printed in or before 1930 | A volume of Arabic Collections Online: the collection states that its books are in the public domain, and the year of print confirms it | `scripts/aco.py` lines 24-26; `scripts/index_ocr.py` line 23 | `pd` | yes |
-| `aco`, printed after 1930 or with no year | The same statement of the collection, which the year of print does not confirm | the same lines; decision D54 | `stated-pd` | no |
+| `aco`, every volume printed in or before 1930 for sure | A volume of Arabic Collections Online: the collection states that its books are in the public domain, and the year of print confirms it | `scripts/aco.py` lines 24-26; `scripts/index_ocr.py` line 23 | `pd` | yes |
+| `aco`, printed after 1930, or the last year of print is not known | The same statement of the collection, which the year of print does not confirm | the same lines; decision D54 | `stated-pd` | no |
 
 The classes are those of `schema/licences.json`. `licenceOf` (`tools/ingest/lib/library.ts`) maps a list book by
 its status and a catalogue volume by the sentence of the manifest. A rights statement of the scan that is stricter
-wins: two `pd` items carry a non-commercial licence and are `nc`. A book takes the strictest class of its volumes.
+wins: the uploader's words, the address of a licence, and the Internet Archive's field `possible-copyright_status`
+(empty for every item of this harvest). Two `pd` items carry a non-commercial licence and are `nc`. A book takes
+the strictest class of its volumes (`licenceOfGroup`). `RANK` orders every class of the schema from the one that
+allows most to the one that allows least: the classes that allow a copy, then `no-known-restrictions`,
+`stated-pd`, `morocco-pd`, `read-only`, `nc`, `link-only`, `unknown`, `withdrawn`. A test holds `RANK` against the
+schema, so a new class cannot stay without a place.
 
-`withOwnCheck` (same file) holds decision D54: "public domain" on the word of the holder alone is not enough to copy
-text. Of the 447 records of Arabic Collections Online, 166 were printed in or before 1930 and are `pd`; 281 (242
-printed later, 39 with no year) are `stated-pd`: the museum reads and cites them, shows the holder's statement in
-`x.basis`, and copies nothing. A book that a harvest list names was judged by a person and keeps its status.
-The records by class: `pd` 445, `stated-pd` 281, `read-only` 92, `morocco-pd` 11, `nc` 2 (831 records).
+`licenceOfBook` (same file) holds decision D54, as decision D66 amends it: "public domain" on the word of the
+holder alone is not enough to copy text. The year that decides is the latest year in which a volume can have been printed (`lastPrintYear`,
+`latestYear`). Every cited volume is read. For "1930 to 1933 or 1934" the year is 1934; for "between 1917 and
+1930" it is 1930. An open date ("1930-"), a year with a question mark, a Hijri year alone and no date give no known
+year. Of the 447 records of Arabic Collections Online, 138 are `pd`. 309 are `stated-pd`: 211 printed after 1930,
+39 with no year, 35 with a question mark at the year, 24 with an open date. The museum reads and cites them, shows
+the holder's statement and the reason in `x.basis`, and copies nothing. A book that a harvest list names was
+judged by a person and keeps its status.
+The records by class: `pd` 416, `stated-pd` 309, `read-only` 91, `morocco-pd` 11, `nc` 2 (829 records).
 
 A record whose words match the content-safety list is not written (`heldForSafety`). The report of the run names
 the scan (`held_for_content_safety`). One book is held today: its title uses, in the sense of a medieval state,
@@ -121,8 +196,11 @@ for names that look alike (`plan.md`, section 5).
   reader and the PDF do not show. `skip` lists those leaves. A text taken from the DjVu file counts the PDF pages.
 
 The address of a leaf is `https://archive.org/details/<id>[/<file>]/page/n<k>`, with `k` = `n` − 1 − the number of
-`skip` entries below `n` (`citelib.leaf_address`). Checked in a browser on 26 December 2026: index page 120 of
-`histoiredelafriq01merc_0` is printed page 79, and `/page/n116` opens it. A reading never changes under a record:
+`skip` entries below `n`. `citelib.leaf_address` and `scanAddress` (`site/lib/scan.ts`) make the same address;
+`tests/library/leaves.json` holds the cases for both. A page that is itself in `skip` has no address: both
+functions refuse it with an error, and the checker gives `page-missing`. Checked in a browser on 26 December 2026:
+index page 120 of `histoiredelafriq01merc_0` is printed page 79, and `/page/n116` opens it. A reading never changes
+under a record:
 when a new reading arrives, the old one stays cited, unless a person moves the book in the hand list.
 
 ## How a writer cites and checks
@@ -134,15 +212,27 @@ when a new reading arrives, the old one stays cited, unless a person moves the b
 - One volume: `{cite:al-nasiri-kitab-el-istiqca-tome-4 p.181}`. Several volumes need `v.<label>`:
   `{cite:ibn-khaldun-histoire-des-berberes v.4 p.64}`.
 - The checker takes the names (words with a capital, not the author's name) and the numbers of two digits or more
-  from the sentence. Half of them must be on the page, or on the page before or after it.
+  from the sentence. Without a hint, half of them must be on the cited page (`citelib.needed`). Numbers of one or
+  two digits alone prove nothing: a page number is on most pages.
+- The page before and the page after are read too, to help the writer. Words that are only there give the status
+  `neighbour-page`, and the run fails: read that page, and put it in the marker if it is the page of the sentence.
 - A French page seldom shows English names. Numbers pass as they are. Close spellings pass by rule (Yaqub and
   Yacoub). Other forms need a row in `tools/cite/variants.json` (Marinid and Mérinide, Tangier and Tanger); a form
   goes in when it is on 5 pages or more of the index.
-- Where the page uses another word, the marker gives words of the page as a hint, and then the hint decides:
+- Where the page uses another word, the marker gives words of the page as a hint:
   `{cite:ibn-khaldun-histoire-des-berberes v.4 p.64 "Maroc|668|septembre 1269"}`. De Slane writes "Maroc" for the
   town of Marrakesh: that belongs in a hint, not in the list of forms.
+- A hint of two or more parts decides (decision D65): the cited page must show every part, and the terms of the
+  sentence are not counted. The accounts are English and most sources are French or Arabic, so the terms are often
+  not on the page that supports the sentence. A hint of one part adds proof only: the cited page must show it and
+  also half of the terms. So a sentence without a name and without a number needs a hint of two parts.
+- A part of a hint needs a word of three letters or digits that is not a word of grammar: "de", "de la" and "12"
+  are refused as a fault of the marker (`weak_hint` in `citelib.py`, `weakHint` in `markers.ts`).
 - Statuses: `verified`, `unverifiable-by-index` (the volume has no text: a person must open the leaf),
-  `page-missing`, `terms-missing`, `source-missing`. The last three fail the run.
+  `page-missing`, `terms-missing`, `neighbour-page`, `source-missing`. The last four fail the run and the check
+  `cites`. A `verified` result says in `by` what verified it: `hint` or `terms`.
+- The checker proves that the words are on the page. It does not prove that the page says what the sentence says.
+  Before a set of accounts merges, a fresh reader reads a sample of its citations against the text of the pages.
 
 ## Open for Set 6
 
@@ -160,3 +250,11 @@ when a new reading arrives, the old one stays cited, unless a person moves the b
 - **Not joined, for lack of a statement.** al-Maqqari, Analectes, tomes 1 and 2; al-Nasiri, Cairo printing,
   volumes 1 and 4; an edition held by both the Internet Archive and Arabic Collections Online.
 - **Holders.** `schema/sources.json` needs rows for the Internet Archive and Arabic Collections Online.
+- **A year with a question mark.** 18 books printed before 1931 by a year with a question mark ("1320 H., [1902?
+  M.]") are `stated-pd`, because the year is not known for sure. The same statement often gives the Hijri year.
+  A rule that takes the Hijri year as a second witness would make most of them `pd` again. That is a decision for
+  the founder (D54); the tool does not convert a Hijri year today.
+- **The second scan of the Tashawwuf.** `schema/library-books.json` (`ids`) gives it the word "second scan". The
+  list names no edition for it. When a person has read its title page, the word of the edition replaces it.
+- **Names cut by a file name.** Three names of Bibliotheca Alexandrina scans end in the middle of a phrase: the
+  title in the Internet Archive is a file name of limited length. They are kept as the catalogue gives them.

@@ -22,3 +22,5 @@ How to apply:
   say yes.
 - A report of a helper that says "open data" is a statement about the licence. Ask it also for the robots.txt
   of each host, with the line that allows the fetch.
+- The harvest helper now does this for every request of `fetch`; before you open a single page without it, ask
+  `python3 -I scripts/common.py --may-fetch <url>` (D69).

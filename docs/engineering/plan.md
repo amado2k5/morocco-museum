@@ -97,10 +97,10 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   (`set-03-thin-slice`): 204 places of one land, one state, 22 rulers, 13 monuments, the small map of a record.
 - **26 Dec 08:39** Set 2 merged (pull request 6, after a fresh review and its repairs; decisions D43 to D46).
 - **26 Dec 09:21** Set 3, the thin slice, on the branch `set-03-thin-slice` with `main` merged in: 204 places, the
-  Marinid sultanate, 22 rulers, 13 monuments, 831 books and journals of the library, and
+  Marinid sultanate, 22 rulers, 13 monuments, 829 books and journals of the library, and
   the museum's first account (20 citations, 16 verified against the pages of two books, 4 to Wikidata). Decisions
-  D47 to D54. The proof of the whole path is `tools/dev/prove-path.mjs`. The slice first held 5 coins of the
-  American Numismatic Society with 10 pictures; they were taken out before the merge, because the robots.txt of the
+  D47 to D54, D61 to D63, D65 and D66. The proof of the whole path is `tools/dev/prove-path.mjs`. The slice first
+  held 5 coins of the American Numismatic Society with 10 pictures; they were taken out before the merge, because the robots.txt of the
   host names ClaudeBot (decision D63).
 - **26 Dec 11:40** Set 4 on the branch `set-04-places` (on top of Set 3): the census of 2024 is the spine of the
   places. 1,732 place records: 12 regions, 62 provinces, 13 prefectures, 1,503 communes (94 cities, 147 towns,
@@ -110,7 +110,7 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   1,425 tests 1,406 pass, 19 wait and none fails, in the working copy on the internal disk (D55). Decisions
   D55 to D60 and D64 (the units of OpenStreetMap come through the Overpass API). The work is done in a working copy on the internal disk.
   After the fresh review (the same day): 1,726 place records, with 81 cities, 139 towns, 1,282 rural communes, one urban
-  commune with a starred count, and 95 other places; 1,457 tests, 1,438 pass, 19 wait and none fails.
+  commune with a starred count, and 95 other places; 1,503 tests, 1,484 pass, 19 wait and none fails.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -127,8 +127,9 @@ reference clone (`/Volumes/morocco-build/ref/egypt-museum`, read only) when its 
 
 Tests that wait for files (decision D22). Each reads its condition from the files and turns itself on; the reason
 is printed in the run. The whole suite at the end of Set 3 (26 December, after the repairs of the review and
-after the coins were taken out): 1,388 tests, 1,369 pass, 19 wait, 0 fail. On the branch of Set 4, with that state
-merged in and the repairs of its review made: 1,457 tests, 1,438 pass, 19 wait, 0 fail. They wait for:
+of the library, and after the coins were taken out): 1,419 tests, 1,400 pass, 19 wait, 0 fail.
+On the branch of Set 4, with that state merged in and the repairs of its review made: 1,503 tests, 1,484 pass, 19 wait, 0 fail.
+They wait for:
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
@@ -193,9 +194,9 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     its files is read for all robots, for the harvest's own name and for the agents of Claude; the result is a
     row of `schema/closed-sites.json` or a line in the journal. The harvest still holds files of closed hosts
     (the Society, the Smithsonian's pictures, the Wellcome Collection); the reader of the manifest leaves them out.
-  - The library: 281 volumes of Arabic Collections Online are `stated-pd` (D54); a later set may confirm single
+  - The library: 309 books of Arabic Collections Online are `stated-pd` (D54, D66); a later set may confirm single
     books by the year of death of the author. One handbook of the United States Army (1985) is `pd` by the harvest
-    list and may be `us-gov`; five records have no sentence and five labels read badly (Set 6 reads them in
+    list and may be `us-gov`; four records have no sentence and five labels read badly (Set 6 reads them in
     `10-library-and-citations.md`). `tools/cite/variants.json` gets the
     French forms of names (Mérinide, Youçof, Tanger, Merrakech) so that fewer citations need a hint (Set 6).
   - One book is held back by the content-safety check; see the questions for the founder.
