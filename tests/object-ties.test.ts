@@ -19,6 +19,8 @@ const names = new TieNames([
   { id: 'land/rif', kind: 'land', label: 'The Rif' },
   { id: 'state/marinid-sultanate', kind: 'sultanate', label: 'Marinid Sultanate', names: [{ t: 'Mérinides', lang: 'fr' }] },
   { id: 'person/a-painter', kind: 'person', label: 'A Painter', ext: { wikidata: 'Q1' } },
+  { id: 'person/a-king', kind: 'person', label: 'A King', ext: { wikidata: 'Q315670' } },
+  { id: 'state/a-sultanate', kind: 'sultanate', label: 'A Sultanate', ext: { wikidata: 'Q3' } },
 ], file);
 const tie = (o: Parameters<typeof objectTie>[0]) => objectTie(o, names);
 
@@ -80,6 +82,20 @@ test('b: the culture, the dynasty, the period or the reign names a listed state 
 test('c: the maker is a person of the museum, by the Wikidata id', () => {
   assert.deepEqual(tie({ makers: ['Q2', 'Q1'] }), { letter: 'c', tie: 'Made by A Painter', of: 'person/a-painter' });
   assert.equal(tie({ makers: ['Q2'] }), undefined);
+});
+
+test('c: the ruler or the state in whose name a coin was struck; the mint stands in the words of the holder and makes no edge', () => {
+  // The fields of one coin of Berlin (images/berlin-muenzkabinett/18237794): the authority, the mint and its country.
+  const coin = { called: 'The Münzkabinett', name: 'Coin', title: 'Mauretanien: Iuba II.', country: 'Algeria', region: 'Mauretania', issuers: [{ q: 'Q315670' }], mint: 'Caesarea (Iol)' };
+  assert.deepEqual(tie(coin), { letter: 'c', tie: 'Issued by A King; struck at Caesarea (Iol)', of: 'person/a-king' });
+  assert.deepEqual(tie({ issuers: [{ q: 'Q3' }] }), { letter: 'c', tie: 'Issued by the A Sultanate', of: 'state/a-sultanate' });
+  assert.equal(tie({ issuers: [{ q: 'Q315670', doubt: 'Possibly' }] })?.tie, 'Issued, possibly, by A King');
+  // A ruler without a record is no tie, and a state is no maker.
+  assert.equal(tie({ ...coin, issuers: [{ q: 'Q4' }] }), undefined);
+  assert.equal(tie({ makers: ['Q3'] }), undefined);
+  // The maker comes first, and a place field that names the country before both.
+  assert.equal(tie({ ...coin, makers: ['Q1'] })?.tie, 'Made by A Painter');
+  assert.equal(tie({ ...coin, country: 'Morocco' })?.letter, 'a');
 });
 
 test('d: a picture whose title names the country or a place, and nothing but a picture', () => {

@@ -727,6 +727,14 @@ back with the first holder whose road is open, the Metropolitan Museum of Art. T
 8. A monument that the rules do not reach can be taken by name (`schema/listed-monuments.json`), with its source. The
    first is Jebel Irhoud, whose picture proves the notice for human remains.
 
+Item 2 extended on the same day (order 10, rule 14). The ruler or the state in whose name a coin was struck is a firm tie,
+like a maker, and it is tie `c` too. The holder's field for the authority decides, never the person whom the coin shows, and the ruler
+or the state must have a record, found by its Wikidata id. The line is "Issued by …; struck at …", with the mint in the
+words of the holder and with the holder's doubt. The mint makes no edge to a place. No object gained a tie on that day: the only
+coins of the harvest with such a field are the eight denarii of Juba II in Berlin, and Juba II has no record yet. With that record
+all eight are tied. The holder also gives their findspot, Banasa in Morocco: a tool that reads that field ties them by rule
+`a` already, which comes first.
+
 Set aside: every object that the holder's search gives for "Morocco" or "Fez" (most of the 625: fezzes, shoes of
 morocco leather, objects of other countries); a review by samples; cards for all pictures, looked at later.
 
