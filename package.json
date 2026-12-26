@@ -20,6 +20,7 @@
     "check:deterministic": "node tools/check/deterministic.ts",
     "graph:min-nodes": "node tools/graph/min-nodes.ts",
     "check:launch": "node tools/check/launch.ts",
+    "voice:im": "node tools/dev/im-voice.ts",
     "prove": "node tools/dev/prove-path.mjs --record state/marinid-sultanate",
     "serve": "node tools/dev/serve.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
