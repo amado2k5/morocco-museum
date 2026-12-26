@@ -100,13 +100,14 @@ export const NON_MATCHES: NonMatch[] = [
 
 /**
  * Titles of scholarly books that a person read. Unlike a non-match, a row is no pattern: only the exact string is free, letter by letter.
- * Another edition, another spelling, a slug or a part of it stays caught.
+ * Another edition, another spelling, a slug or a part of it stays caught. Only the founder decides on a row.
  */
-export const REVIEWED: readonly { exact: string; why: string; by: string; day: string }[] = [
+export const REVIEWED: readonly { exact: string; why: string; read: string; decided: string; day: string }[] = [
   {
     exact: 'The Berbers and the Islamic State: the Marinid Experience in Pre-Protectorate Morocco',
     why: 'A scholarly book of the year 2000 on the Marinid state of the Middle Ages, in the lists of the library',
-    by: 'the builders of the museum (Claude); the founder confirms the row with the merge',
+    read: 'Claude Fable 5.2, who proposed the row',
+    decided: 'the founder',
     day: '2026-12-26',
   },
 ];

@@ -351,12 +351,19 @@ test('a reviewed title is free letter by letter, and nothing beside it', () => {
   assert.equal(REVIEWED.length, 1);
   for (const r of REVIEWED) {
     assert.match(r.day, /^\d{4}-\d\d-\d\d$/);
-    assert.ok(r.why && r.by);
+    assert.ok(r.why && r.read);
+    assert.equal(r.decided, 'the founder');
     const at = (s: string) => entries(s).length;
     assert.equal(at(`An Author, ${r.exact} (2000)`), 0);
     assert.equal(at(JSON.stringify({ label: r.exact })), 0);
     const words = r.exact.split(' ');
     for (const other of [words.slice(1).join(' '), words.slice(0, -1).join(' '), r.exact.toUpperCase(), r.exact.replace(':', ','), r.exact.replaceAll(' ', '-').toLowerCase(), r.exact.replace(' ', '  ')]) assert.ok(at(other) > 0, 'a variant is caught');
+    // The title with one word changed, whichever word it is, unless the change takes the name itself away.
+    const name = words.findIndex((w, i) => w === 'Islamic' && /^State\b/.test(words[i + 1] ?? ''));
+    words.forEach((_, i) => { if (i !== name && i !== name + 1) assert.ok(at(words.map((w, k) => (k === i ? 'Other' : w)).join(' ')) > 0, `word ${i + 1} changed`); });
+    // Its words in another sentence, and in another order.
+    const said = `${words[name]} ${words[name + 1]!.replace(/\W/g, '')}`;
+    for (const other of [`He read of the Berbers and the ${said} in Morocco.`, `The Marinid Experience: the Berbers and the ${said}`, `the ${said} in Pre-Protectorate Morocco`]) assert.ok(at(other) > 0, 'the words in another sentence');
     // The name in the same line is caught, and its place is right.
     const rest = words.slice(words.indexOf('Islamic'), words.indexOf('Islamic') + 2).join(' ').replace(':', '');
     assert.deepEqual(findBlocked(`${r.exact}. The ${rest} group`).map((h) => h.at), [r.exact.length + 6]);
