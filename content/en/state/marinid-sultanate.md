@@ -1,6 +1,7 @@
 ---
 by: Claude Fable 5.2
 written: 2026-12-26
+care: violence
 ---
 
 Ibn Khaldun begins the story of the Banu Marin at the edge of the desert. In 540 of the Hijra (1145 to 1146) a force of Almohads and their Zanata allies beat them in the plain of Messoun, and they fled back to their grazing lands. {cite:ibn-khaldun-histoire-des-berberes v.4 p.35 "Messoun|540|parcours"} About fifty years later they fought on the Almohad side: their chief Mahyu answered the call of the caliph al-Mansur, took a wound at the battle of al-Arak and died of it in 594 of the Hijra, and the command passed to his son Abd al-Haqq and stayed in his line. {cite:ibn-khaldun-histoire-des-berberes v.4 p.35 "El-Arka|594|Abd-el-Hack"}
