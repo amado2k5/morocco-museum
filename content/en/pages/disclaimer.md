@@ -37,7 +37,7 @@ Nothing in the museum is a religious ruling. Nothing here is legal, financial, m
 
 ## Names, borders and maps
 
-The lands of the museum are its own division of the country, made for reading its history. They are not administrative units, and their edges are not borders. The tile map of the lands draws no coast and no boundary. Names of places follow the sources and datasets named on each page. A boundary line on a map carries its source and its date. The use of a name or a line here does not state a position on any dispute.
+The lands are the museum's own way to divide the ground that this history covers. They are made for reading history. They are not administrative units, and their edges are not borders. To put a place in a land says where its story happened. It does not say which state the place belongs to. The tile map of the lands draws no coast and no boundary. Names of places follow the sources and datasets named on each page. A boundary line on a map carries its source and its date. The use of a name or a line here does not state a position on any dispute.
 
 ## Links
 
