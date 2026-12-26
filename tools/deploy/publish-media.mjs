@@ -150,8 +150,8 @@ export function makeMediaPlan({ index: whole, live = null, classA = classAOf, wh
     name, sha256: index.packs.get(name).sha256, bytes: index.packs.get(name).bytes,
     files: byPack.get(name).sort((a, b) => byCodeUnit(a.k, b.k)),
   }));
-  // What the bucket holds and the records withhold. A hidden picture leaves the index too (the packer drops it), so the files
-  // that are in the bucket only are asked about as well: the reason then begins with the record of the picture.
+  // What the bucket holds and the records or the list of looks withhold. A hidden picture leaves the index too and has no
+  // record, so the files that only the bucket has are asked about as well: the reason then begins with the id of the picture.
   const outside = Object.keys(held).filter((k) => !whole.files.has(k));
   const withheldLive = [
     ...leftOut.filter(({ k }) => held[k]),
