@@ -51,10 +51,11 @@ ask('https://numismatics.org./apis/x', '', 200)
   assert.match(road!, /^no: numismatics\.org says no/);
 });
 
-test('the two API roads pass; the robots.txt judges every other path and host', () => {
+test('the three API roads pass; the robots.txt judges every other path and host', () => {
   const got = answers(`
 ask('https://www.wikidata.org/w/api.php?action=wbgetentities&ids=Q1', ROBOTS)
 ask('https://overpass-api.de/api/interpreter', 'User-agent: *\\nDisallow: /\\n')
+ask('https://commons.wikimedia.org/w/api.php?action=query', ROBOTS)
 ask('https://www.wikidata.org/w/index.php?title=Q1', ROBOTS)
 ask('https://www.wikidata.org/wiki/Special:EntityData/Q1.json', ROBOTS)
 ask('https://overpass-api.de/api/status', ROBOTS)
@@ -63,8 +64,8 @@ ask('https://wikidata.org/w/api.php', ROBOTS)
 ask('https://www.wikidata.org/w/api.php/../index.php', ROBOTS)
 ask('https://www.wikidata.org/w/api.php/%2e%2E/index.php', ROBOTS)
 `);
-  assert.deepEqual(got.map((l) => l.split(':')[0]), ['yes', 'yes', 'no', 'yes', 'yes', 'no', 'no', 'no', 'no']);
-  assert.match(got[2]!, /closes this address to \*/);
+  assert.deepEqual(got.map((l) => l.split(':')[0]), ['yes', 'yes', 'yes', 'no', 'yes', 'yes', 'no', 'no', 'no', 'no']);
+  assert.match(got[3]!, /closes this address to \*/);
 });
 
 test('a robots.txt that names an agent of Claude, or closes all robots but one, refuses', () => {
@@ -156,4 +157,16 @@ test('the command --may-fetch prints yes or no and exits 0 or 1', () => {
   assert.equal(may('--may-fetch', 'ftp://a.example/x').status, 1);
   assert.equal(may().status, 2);
   assert.equal(may('--may-fetch').status, 2);
+});
+
+test('open_url asks as fetch does, and robots_txt does not ask a closed host', () => {
+  const got = answers(`
+common._robots['a.example'] = (200, ROBOTS)
+try:
+    common.open_url(urllib.request.Request('https://a.example/w/big.zip'))
+except PermissionError as e:
+    print('refused')
+print(common.robots_txt('A.example') == (200, ROBOTS), common.robots_txt('numismatics.org')[0])
+`);
+  assert.deepEqual(got, ['refused', 'True None']);
 });

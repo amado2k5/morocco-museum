@@ -208,6 +208,22 @@ def allowed(url, robots_text=None, status=None, ua=None):
     return _robots_reason(url, status, robots_text or "", agents)
 
 
+def robots_txt(site):
+    """(status, text) of the robots.txt of a host ("host" or "host:port"), for a script with rules of its own
+    (crawl delay, words). The same single request per host that allowed() makes; a closed host is not asked."""
+    no = _closed_reason(f"https://{site}/")
+    return (None, no) if no else _robots_of(site.lower())
+
+
+def open_url(request, timeout=60):
+    """urllib.request.urlopen behind the guard, for a request that fetch() does not fit (a download to disk, a POST, a
+    HEAD): asks allowed() before the request and before every redirect, and raises PermissionError with the reason."""
+    ua = request.get_header("User-agent")
+    no = allowed(request.full_url, ua=ua)
+    if no: raise PermissionError(f"{no}: {request.full_url}")
+    return urllib.request.build_opener(_AskingRedirects(lambda to: allowed(to, ua=ua))).open(request, timeout=timeout)
+
+
 def fetch(url, limiter, timeout=60, tries=6, accept=None, data=None, content_type=None, ua=None):
     """GET with exponential backoff and jitter on 429, 5xx and network errors. Returns (bytes, final_url, headers).
     Asks allowed() before the request and before every redirect, and raises PermissionError with the reason."""
