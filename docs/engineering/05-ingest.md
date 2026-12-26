@@ -100,8 +100,8 @@ folder, and the tests `leftout` and `calendar` then compare every label.
   Q28716292 "former region of Morocco", Q23925390 "centre", Q1331767 "Mellah" (a place and a door of this museum).
   Caravanserai is `monument/funduq`, port is `monument/harbour`, fortification and citadel are `monument/fortress`.
 - **Set 4.** `placenames.ts`, `namesAUnit`: the unit words must come from the labels of Morocco's unit types.
-- **Set 7.** `normaliseLicence` never returns `us-gov`, `no-known-restrictions` or `withdrawn`, which
-  `schema/licences.json` has; the manifest has a class `pdm` of its own. `plain-caption.ts` and `site/lib/pictext.ts`
+- **Set 7.** `normaliseLicence` never returns `us-gov`, which `schema/licences.json` has, and it still reads "No
+  known copyright restrictions" as the public domain; the manifest has a class `pdm` of its own. `plain-caption.ts` and `site/lib/pictext.ts`
   hold collection marks of the sister museum's pictures; add the marks of Morocco's.
 - **Set 6.** `tools/library/ocr-queue.py`: the default OCR script is the path that the groundwork uses; check that
   it takes `--lang`. `library.ts`, `PERIODICALS`, still lists journals of the sister museum's field.
