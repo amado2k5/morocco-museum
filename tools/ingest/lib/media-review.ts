@@ -10,6 +10,8 @@
 //   drop     a record that the museum leaves out
 //   pictures one line for each picture: what it shows (`shows`) and what follows (`say`): `ok`, `veil` (human remains:
 //            it stands behind the notice) or `hide` (it gets no media record), the last two with the reason (`why`).
+//            `sha256` is the fingerprint of the file that was looked at, written by tools/media/review-prints.ts. The line of a file
+//            that has other bytes today is no line, until a person has looked again; a line `hide` hides it all the same.
 //            No preview card is made of a picture that has no line `ok` (decision D71).
 //
 // An entry names a picture (`media/…`) or an object (`object/…`). An entry for an object holds for the object
@@ -28,7 +30,7 @@ export const REVIEW_FLAGS = ['human-remains', 'prophet-depiction'];
 export type Looked = { set: string; pictures: number; how: string; at: string };
 export type FlagEntry = { id: string; flag: string; why: string };
 export type DropEntry = { id: string; why: string };
-export type PictureLine = { id: string; shows: string; say: 'ok' | 'veil' | 'hide'; why?: string };
+export type PictureLine = { id: string; shows: string; say: 'ok' | 'veil' | 'hide'; why?: string; sha256?: string };
 export type ReviewFile = { about: string; looked: Looked[]; flag: FlagEntry[]; clear: FlagEntry[]; drop: DropEntry[]; pictures?: PictureLine[] };
 export type ReviewEntry = { file: string; list: 'flag' | 'clear' | 'drop'; id: string; flag?: string; why: string };
 
@@ -75,7 +77,8 @@ export function reviewShapeProblems(file: string, data: unknown): string[] {
   ((d.pictures ?? []) as unknown[]).forEach((e, i) => {
     const at = `${file}: pictures[${i}]`;
     const l = e as PictureLine;
-    if (!e || typeof e !== 'object' || !keysAre(e, ['id', 'shows', 'say', ...(l.say === 'ok' ? [] : ['why'])])) return void out.push(`${at}: the keys must be id, shows and say, and why where say is not "ok"`);
+    if (!e || typeof e !== 'object' || !keysAre(e, ['id', 'shows', 'say', ...(l.say === 'ok' ? [] : ['why']), ...(l.sha256 === undefined ? [] : ['sha256'])])) return void out.push(`${at}: the keys must be id, shows and say, why where say is not "ok", and sha256`);
+    if (l.sha256 !== undefined && !/^[0-9a-f]{64}$/.test(String(l.sha256))) out.push(`${at}: "sha256" is not a fingerprint; tools/media/review-prints.ts writes it`);
     if (!isText(l.id) || !ID.test(l.id) || !l.id.startsWith('media/')) out.push(`${at}: "${String(l.id)}" is not the id of a picture`);
     if (!isText(l.shows)) out.push(`${at}: "shows" must say what the picture shows`);
     if (!['ok', 'veil', 'hide'].includes(l.say)) out.push(`${at}: "say" must be ok, veil or hide`);
@@ -168,9 +171,18 @@ export class MediaReview {
     return new MediaReview(files);
   }
 
-  /** The line of a picture: what a person saw in it, and what follows. */
-  lineOf(id: string): PictureLine | undefined {
-    return this.lines.get(id);
+  /**
+   * The line of a picture: what a person saw in it, and what follows. `sha256`: the fingerprint of the file today; when the line was
+   * written for other bytes, there is no line. A line `hide` stands: a new file is not shown before somebody has seen it either.
+   */
+  lineOf(id: string, sha256?: unknown): PictureLine | undefined {
+    return this.changed(id, sha256) ? undefined : this.lines.get(id);
+  }
+
+  /** True when the file of a picture has other bytes than the one that a person looked at. */
+  changed(id: string, sha256: unknown): boolean {
+    const l = this.lines.get(id);
+    return l?.sha256 !== undefined && l.say !== 'hide' && typeof sha256 === 'string' && sha256 !== l.sha256;
   }
 
   /** The ids of the pictures that have a line. */

@@ -2,10 +2,14 @@
 // The word lists are data: schema/commons-places.json. `home` holds the words for places of the country of the
 // museum, `elsewhere` the words for places abroad. Pure functions: the caller reads the file.
 
+import { commonsName, type Owner } from './pictures.ts';
+
 export type Places = {
   home: string[]; elsewhere: string[];
   /** A set of the harvest whose category on Commons names one record of the museum: [set, record id]. A person confirmed each row. */
   sets?: [string, string][];
+  /** A category (`cat`) or a picture file (`file`) of Commons that several records state, and the one record that it belongs to, with who read it and the day. */
+  owners?: Owner[];
 };
 /** A set that names a time, a subject or a sensitive matter: its pictures come in by a statement about the file, never by the set. */
 const NO_TIE = /^(?:morocco-\d+s?|historical-images-.*|cities-of-.*|maps-of-.*|.*-in-(?:art|morocco)|hubert-lyautey|french-conquest|rif-republic|tirailleurs-marocains|moroccan-black-guard)$/;
@@ -50,6 +54,18 @@ export function placesProblems(p: unknown): string[] {
     if (NO_TIE.test(set!)) out.push(`"sets": "${set}" names a time or a subject, and ties nothing`);
     if (named.has(set!)) out.push(`"sets": "${set}" is there twice; a set names one record`);
     named.add(set!);
+  }
+  if (o?.owners !== undefined && !Array.isArray(o.owners)) out.push('"owners" is not a list of rows');
+  const owned = new Set<string>();
+  for (const row of (Array.isArray(o?.owners) ? o.owners : []) as Partial<Owner>[]) {
+    const text = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && v === v.trim();
+    const what = row?.cat !== undefined ? 'cat' : 'file';
+    if (Object.keys(row ?? {}).sort().join() !== [what, 'id', 'read', 'at'].sort().join() || !text(row[what]) || !text(row.read) || !/^[a-z]+\/[a-z0-9-]+$/.test(row.id ?? '') || !/^\d{4}-\d\d-\d\d$/.test(row.at ?? '')) {
+      out.push(`"owners": ${JSON.stringify(row)} is not a category (cat) or a file (file), a record (id), who read it (read) and the day (at)`); continue;
+    }
+    const key = `${what} ${commonsName(row[what]!)}`;
+    if (owned.has(key)) out.push(`"owners": "${row[what]}" is there twice; it belongs to one record`);
+    owned.add(key);
   }
   if (Array.isArray(o?.home) && Array.isArray(o?.elsewhere)) {
     for (const w of o.elsewhere) if (o.home.includes(w)) out.push(`"${w}" is in both lists`);

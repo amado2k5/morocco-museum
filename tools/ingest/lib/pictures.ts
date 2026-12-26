@@ -27,8 +27,6 @@ export const HAND_ONLY: readonly string[] = ['deity', 'group', 'object', 'topic'
  * the category of a museum holds everything that stands in it. A picture "of" them is the one that Wikidata names, or one given by hand.
  */
 export const BY_NAME_ONLY: readonly string[] = ['person', 'holder'];
-/** The picture of a thing may lead the page of the thing and one other page, for example the page of the king that it shows. */
-export const THING = 'object';
 /** At most this many pictures for one record: the lead picture and eleven more. */
 export const MAX_PICTURES = 12;
 /** The folder of the link files, from the root of the repository. */
@@ -76,7 +74,43 @@ export type Target = {
   imp?: number;
   /** The other names of the record. With them, a picture of a person must name the person in its title or its words. */
   names?: string[];
+  /** What the record lacks for a page of its own (site/lib/floor.ts). A record without a page gets no link. */
+  below?: string[];
 };
+
+/**
+ * A row of `owners` (schema/commons-places.json): a Commons category or a picture file that several records of the museum state, and the one
+ * record that it belongs to. A person read the category or the file page: who, and on which day.
+ */
+export type Owner = { cat?: string; file?: string; id: string; read: string; at: string };
+/** A category or a file that several records state. */
+export type Shared = { kind: 'category' | 'file'; name: string; ids: string[] };
+const statement = (kind: Shared['kind'], name: string): string => `${kind} ${commonsName(name)}`;
+const ownerKey = (o: Owner): string => (o.cat !== undefined ? statement('category', o.cat) : statement('file', o.file!));
+
+/** Every category and every file of a picture statement that two records or more state, with the records. A category that names a class of things ties nothing and is left out. */
+export function sharedStatements(targets: readonly Target[]): Map<string, Shared> {
+  const all = new Map<string, Shared>();
+  for (const t of [...targets].sort((a, b) => (a.id < b.id ? -1 : 1))) {
+    if (!LINK_CLASSES.includes(t.cls) || HAND_ONLY.includes(t.cls)) continue;
+    const said: [Shared['kind'], string][] = t.p18.map((f) => ['file', commonsName(f)]);
+    if (t.commonscat !== undefined && !WIDE.test(commonsName(t.commonscat))) said.push(['category', commonsName(t.commonscat)]);
+    for (const [kind, name] of said) {
+      const key = statement(kind, name), row = all.get(key) ?? { kind, name, ids: [] };
+      if (!row.ids.includes(t.id)) row.ids.push(t.id);
+      all.set(key, row);
+    }
+  }
+  return new Map([...all].filter(([, s]) => s.ids.length > 1).sort(([a], [b]) => (a < b ? -1 : 1)));
+}
+
+/** The rows of `owners` that settle nothing: the statement is not shared, or the record does not state it. */
+export function ownerProblems(owners: readonly Owner[], shared: ReadonlyMap<string, Shared>): string[] {
+  return owners.flatMap((o) => {
+    const s = shared.get(ownerKey(o)), what = o.cat !== undefined ? `the category "${o.cat}"` : `the file "${o.file}"`;
+    return !s ? [`"owners": ${what} is not shared by two records; take the row out`] : s.ids.includes(o.id) ? [] : [`"owners": ${what} is given to ${o.id}, which does not state it; it is stated by ${s.ids.join(', ')}`];
+  });
+}
 
 /** One line of a link file: the pictures of a record, the lead picture first, and the rule that gave each one. */
 export type Link = { id: string; img: string[]; by: Rule[] };
@@ -361,12 +395,18 @@ export type LinkResult = {
   left: { id: string; why: string }[];
   /** The pictures that matched a record and were not linked to it, each with the reason. */
   refused: { id: string; img: string; why: string }[];
+  /** The categories and the files that several records state and that no row of `owners` gives to one of them: a question for a person. */
+  shared: Shared[];
 };
 
 /** What a run asks beside the rules. Without it the linker does what it always did. */
 export type LinkOptions = {
   /** The sets of the harvest that each name one record: [set, record id]. */
   sets?: [string, string][];
+  /** The one record of a category or a file that several records state. */
+  owners?: Owner[];
+  /** The record on which a picture already stands by the record's own list (`img` in data/). */
+  stands?: ReadonlyMap<string, string>;
   /** At most so many pictures for a record, and never more than MAX_PICTURES. */
   most?: number;
   /** At most so many links in all: first the records of `first` and of importance 1, then the others by their importance. */
@@ -389,6 +429,8 @@ export function namesPerson(p: Pick<Picture, 'titles' | 'desc'>, names: string[]
   return names.some((name) => { const words = nameWords(name); return words.length > 0 && words.every((w) => text.has(w)); });
 }
 
+const onOther = (id: string): string => `it stands on ${id}, and one file stands on one record`;
+
 type Row = { p: Picture; by: Rule };
 /** A record with every picture that the rules give it, the best first. `most`: how many of them the page takes. */
 type Found = { t: Target; rows: Row[]; byHand: boolean; most: number; says?: boolean };
@@ -400,9 +442,7 @@ type Found = { t: Target; rows: Row[]; byHand: boolean; most: number; says?: boo
  * it is the less important page. Only views take part; a record that is still without one may lead with a map that is free. Human
  * remains never lead. The result stands in the order of the ids and does not depend on the order of the input.
  */
-function oneLeadEach(all: Found[], bump: (k: string) => void, left: { id: string; why: string }[], refused: LinkResult['refused']): Found[] {
-  const things = all.filter((f) => f.t.cls === THING);
-  const found = all.filter((f) => f.t.cls !== THING);
+function oneLeadEach(found: Found[], bump: (k: string) => void, left: { id: string; why: string }[], refused: LinkResult['refused']): Found[] {
   const order = (f: Found) => [f.byHand ? 0 : 1, f.t.imp ?? 3, f.rows.length, RULES.indexOf(f.rows[0].by)];
   const queue = found.map((f) => ({ f, o: order(f) })).sort((a, b) => {
     for (let i = 0; i < a.o.length; i++) if (a.o[i] !== b.o[i]) return a.o[i] - b.o[i];
@@ -437,13 +477,13 @@ function oneLeadEach(all: Found[], bump: (k: string) => void, left: { id: string
     const map = lead.has(f) ? undefined : f.rows.find((x) => !isRemains(x.p) && !holder.has(x.p.id));
     if (map) take(f, map);
   }
-  const out: Found[] = [...things];
+  const out: Found[] = [];
   for (const f of queue) {
     const row = lead.get(f);
     if (!row) {
-      for (const x of f.rows) refused.push({ id: f.t.id, img: x.p.id, why: 'it leads the page of another record, and one picture leads one page' });
+      for (const x of f.rows) refused.push({ id: f.t.id, img: x.p.id, why: holder.has(x.p.id) ? onOther(holder.get(x.p.id)!.t.id) : 'it shows human remains and would lead the page' });
       bump('record whose every picture leads the page of another record: no picture');
-      left.push({ id: f.t.id, why: `the picture ${f.rows[0].p.id} already leads the page of ${holder.get(f.rows[0].p.id)?.t.id}, and there is no other` });
+      left.push({ id: f.t.id, why: 'every picture that may lead its page leads the page of another record' });
       continue;
     }
     if (row !== f.rows[0]) bump('record whose first picture leads the page of another record: its next picture leads');
@@ -476,8 +516,11 @@ function oneLeadEach(all: Found[], bump: (k: string) => void, left: { id: string
  * (`inOrder`); a map or a plan that is the image statement stands behind the views too. At most MAX_PICTURES. A second
  * copy of a picture of the same record is left out.
  *
- * One picture leads one page only: thirteen tombs with one view of the whole valley tell the visitor nothing. A record whose lead picture is taken
- * leads with its next one, and a record that has no other picture gets none (`oneLeadEach`).
+ * One file, one record (order 11, rule 3). A category or a file that two records or more state ties none of them, until a row of `owners` names
+ * the one that it belongs to. Where several records have a tie to one picture, the picture goes to the record that a person gave it to or chose it
+ * for, then to the one whose image statement it is. Of the others each record first gets one picture to lead its page, if there is one
+ * (`oneLeadEach`), and what is left goes to the most important record. Every other tie is refused, with the record that has the picture.
+ * A record that has no page of its own (site/lib/floor.ts) gets none.
  *
  * What is never linked, by hand neither:
  * - a picture flagged `prophet-depiction` (it has no file);
@@ -494,6 +537,8 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
   const bump = (k: string, n = 1) => { stats[k] = (stats[k] ?? 0) + n; };
   const left: { id: string; why: string }[] = [];
   const no: LinkResult['refused'] = [];
+  const shared = sharedStatements(targets);
+  const ownerOf = new Map((o.owners ?? []).map((x) => [ownerKey(x), x.id]));
   const setOf = new Map<string, Set<string>>();
   for (const [set, id] of o.sets ?? []) setOf.set(id, (setOf.get(id) ?? new Set()).add(set));
   const most = Math.min(MAX_PICTURES, o.most ?? MAX_PICTURES);
@@ -540,9 +585,23 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
     // A record of a class that gets pictures only by hand counts with what a person gave it, and with nothing else.
     const handOnly = HAND_ONLY.includes(x.cls);
     if (handOnly && !given.has(x.id)) continue;
-    const t: Target = handOnly ? { ...x, p18: [], commonscat: undefined } : x;
+    // A category or a file that several records state is no tie, until a person says whose it is.
+    const lost = (kind: Shared['kind'], name: string, matched: Picture[]): boolean => {
+      const s = shared.get(statement(kind, name)), of = ownerOf.get(statement(kind, name));
+      if (!s || of === x.id) return false;
+      const why = of ? `the ${kind} "${s.name}" belongs to ${of} (schema/commons-places.json)` : `the ${kind} "${s.name}" is shared by ${s.ids.length} records: ${s.ids.join(', ')}`;
+      for (const p of matched) no.push({ id: x.id, img: p.id, why });
+      return true;
+    };
+    const named = (f: string): Picture[] => { const p = byTitle.get(commonsName(f)); return p ? [p] : []; };
+    const t: Target = handOnly ? { ...x, p18: [], commonscat: undefined } : {
+      ...x, p18: x.p18.filter((f) => !lost('file', f, named(f))),
+      commonscat: x.commonscat !== undefined && lost('category', x.commonscat, BY_NAME_ONLY.includes(x.cls) ? [] : byCat.get(commonsName(x.commonscat)) ?? []) ? undefined : x.commonscat,
+    };
     // A link that a person looked at and refused is not made again.
     const allowed = (p: Picture): boolean => {
+      const at = o.stands?.get(p.id);
+      if (at !== undefined && at !== t.id) { no.push({ id: t.id, img: p.id, why: onOther(at) }); return false; }
       if (!not.has(`${t.id} ${p.id}`)) return true;
       bump('link refused after a look');
       no.push({ id: t.id, img: p.id, why: 'a person refused this link after a look' });
@@ -559,7 +618,7 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
     const hand: Picture[] = [];
     for (const m of given.get(t.id) ?? []) {
       const p = byId.get(m);
-      if (p) hand.push(p); else left.push({ id: t.id, why: `the picture ${m}, given by hand, is no picture that may be shown` });
+      if (p) { if (allowed(p)) hand.push(p); } else left.push({ id: t.id, why: `the picture ${m}, given by hand, is no picture that may be shown` });
     }
     given.delete(t.id);
     const first: Picture[] = [];
@@ -575,6 +634,13 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
     const inSets = BY_NAME_ONLY.includes(t.cls) ? [] : [...(setOf.get(t.id) ?? [])].flatMap((s) => bySet.get(s) ?? []);
     const others = inOrder([...new Set([...inCategory, ...inSets])].filter((p) => !first.includes(p) && !hand.includes(p) && fits(p)));
     const byOf = (p: Picture): Rule => (inCategory.has(p) ? 'category' : 'set');
+    if (t.below?.length) {
+      const matched = [...hand, ...first, ...others];
+      for (const p of matched) no.push({ id: t.id, img: p.id, why: `the record has no page of its own; it lacks: ${t.below.join(', ')}` });
+      if (matched.length) bump('record without a page of its own: no picture');
+      chosen.delete(t.id);
+      continue;
+    }
     if (!hand.length && !first.length && !others.length) {
       if (BY_NAME_ONLY.includes(t.cls) || t.own || neverShown(t) || ((t.cls === 'event' || t.cls === 'work') && prophetWords({ title: t.label }))) continue;
       const cat = t.commonscat && !wide && !but ? commonsName(t.commonscat) : undefined;
@@ -637,33 +703,59 @@ export function linkPictures(pictures: Picture[], targets: Target[], refused: Re
   }
 
   const links: Link[] = [];
-  const pages = oneLeadEach(found, bump, left, no);
-  // Under a limit for the whole run the most important records come first; a record at the end gets fewer, or none.
-  const room = new Map<string, number>();
-  if (o.total !== undefined) {
-    let free = o.total;
-    const rank = (f: Found) => (o.first?.has(f.t.id) || f.t.imp === 1 ? 1 : Math.max(2, f.t.imp ?? 3));
-    for (const f of [...pages].sort((a, b) => rank(a) - rank(b) || (a.t.id < b.t.id ? -1 : 1))) {
-      const n = Math.min(free, f.most, f.rows.length);
-      room.set(f.t.id, n);
-      free -= n;
+  const pages = oneLeadEach(byStatement(found, bump, left, no), bump, left, no);
+  // Each page has its lead picture. What is left goes to the most important records first, and so do the links of a limited run.
+  const holder = new Map(pages.map((f) => [f.rows[0].p.id, f.t.id]));
+  const rank = (f: Found) => (o.first?.has(f.t.id) || f.t.imp === 1 ? 1 : Math.max(2, f.t.imp ?? 3));
+  let free = o.total ?? Infinity;
+  for (const { t, rows, most, says } of [...pages].sort((a, b) => rank(a) - rank(b) || (a.t.id < b.t.id ? -1 : 1))) {
+    const n = Math.min(free, most);
+    const kept: Row[] = [];
+    let beyond = 0;
+    for (const x of rows) {
+      const of = holder.get(x.p.id);
+      if (of !== undefined && of !== t.id) { no.push({ id: t.id, img: x.p.id, why: onOther(of) }); continue; }
+      if (kept.length < n) { kept.push(x); holder.set(x.p.id, t.id); continue; }
+      if (most > 1) no.push({ id: t.id, img: x.p.id, why: kept.length + beyond >= most ? `beyond the ${most} pictures of a record` : `beyond the ${o.total} links of the run` });
+      beyond++;
     }
-  }
-  for (const { t, rows, most, says } of pages) {
-    const n = room.get(t.id) ?? most;
-    const kept = rows.slice(0, n);
-    for (const [i, x] of rows.entries()) if (i >= n && most > 1) no.push({ id: t.id, img: x.p.id, why: i >= most ? `beyond the ${most} pictures of a record` : `beyond the ${o.total} links of the run` });
+    free -= kept.length;
     if (!kept.length) { bump('record without a picture: the links of the run are used up'); continue; }
-    if (most > 1 && rows.length > kept.length) bump(n < most ? 'pictures beyond the links of the run, not linked' : most === MAX_PICTURES ? 'pictures beyond the twelve of a record, not linked' : `pictures beyond the ${most} of a record, not linked`, rows.length - kept.length);
+    if (most > 1 && beyond) bump(n < most ? 'pictures beyond the links of the run, not linked' : most === MAX_PICTURES ? 'pictures beyond the twelve of a record, not linked' : `pictures beyond the ${most} of a record, not linked`, beyond);
     links.push({ id: t.id, img: kept.map((x) => x.p.id), by: kept.map((x) => x.by) });
     bump(`record with pictures: ${t.cls}`);
     bump('record with pictures');
     for (const x of kept) bump(x.by === 'plate' ? (says ? 'link by plate, which says that it depicts the record' : 'link by plate, from the category') : `link by ${x.by}`);
     bump({ hand: 'lead picture given by a person', p18: 'lead picture from the image statement', category: 'lead picture from the category', set: 'lead picture from a set of the harvest', plate: 'lead picture from a plate of an old book' }[kept[0].by]);
   }
+  links.sort((a, b) => (a.id < b.id ? -1 : 1));
   for (const [id, list] of given) left.push({ id, why: `is no record, and has pictures given by hand: ${list.join(', ')}` });
   for (const [id, img] of chosen) left.push({ id, why: `the chosen lead picture ${img} is not among the pictures that the rules give this record` });
-  return { links, stats, left, refused: no };
+  // A picture that fails by two ties of one record for one reason is one refusal.
+  const refusals = [...new Map(no.map((r) => [`${r.id} ${r.img} ${r.why}`, r])).values()];
+  return { links, stats, left, refused: refusals, shared: [...shared].filter(([key]) => !ownerOf.has(key)).map(([, s]) => s) };
+}
+
+/**
+ * A picture that a person gave to a record or chose for its page stays there, and then a picture stays with the record whose image statement
+ * it is. The same picture is taken from every other record that has a weaker tie to it. Of two gifts of one picture the first in the order of the ids stands.
+ */
+function byStatement(found: Found[], bump: (k: string) => void, left: LinkResult['left'], refused: LinkResult['refused']): Found[] {
+  const holder = new Map<string, string>();
+  const claims: ((f: Found, x: Row, i: number) => boolean)[] = [(f, x, i) => x.by === 'hand' || (f.byHand && i === 0), (_, x) => x.by === 'p18'];
+  for (const claim of claims) for (const f of found) f.rows.forEach((x, i) => { if (claim(f, x, i) && !holder.has(x.p.id)) holder.set(x.p.id, f.t.id); });
+  return found.flatMap((f) => {
+    const rows = f.rows.filter((x) => {
+      const of = holder.get(x.p.id);
+      if (of === undefined || of === f.t.id) return true;
+      refused.push({ id: f.t.id, img: x.p.id, why: onOther(of) });
+      return false;
+    });
+    if (rows.length) return [{ ...f, rows, byHand: f.byHand && rows[0] === f.rows[0] }];
+    bump('record whose every picture stands on another record: no picture');
+    left.push({ id: f.t.id, why: 'every picture that matched stands on another record' });
+    return [];
+  });
 }
 
 /** The line of a link file. */
@@ -692,18 +784,19 @@ export function readLinks(dir = join(ROOT, LINK_DIR), name = LINK_DIR): LinkLine
 
 /**
  * The problems of the link files themselves. Pure. `flagsOf` gives the flags of a record of a link class, or
- * undefined when no such record exists; `picture` gives the flags of a media record, or undefined.
+ * undefined when no such record exists; `picture` gives the flags of a media record, or undefined. `stands` gives the record that
+ * names a picture of Commons in its own list, `setsOf` the sets of the harvest that hold a picture.
  */
 export function linkProblems(
   links: LinkLine[], flagsOf: (id: string) => string[] | undefined, picture: (id: string) => string[] | undefined,
-  refused: Refused[] = [], added: Added[] = [], sets: [string, string][] = [],
+  refused: Refused[] = [], added: Added[] = [], o: { sets?: [string, string][]; setsOf?: (id: string) => string[]; stands?: ReadonlyMap<string, string> } = {},
 ): { file: string; line: number; message: string }[] {
   const out: { file: string; line: number; message: string }[] = [];
   const not = new Set(refused.filter((r) => r.img).map((r) => `${r.id} ${r.img}`));
   const notCat = new Map(refused.filter((r) => r.cat).map((r) => [r.id, { cat: r.cat!, but: r.but ?? [] }]));
   const hand = new Set(added.map((a) => `${a.id} ${a.img}`));
-  const ofSet = new Set(sets.map(([, id]) => id));
-  const leads = new Map<string, string>();
+  const setsOf = (id: string): string[] => (o.sets ?? []).filter(([, of]) => of === id).map(([set]) => set);
+  const on = new Map(o.stands ?? []);
   const seen = new Set<string>();
   let prev = '';
   let prevFile = '';
@@ -723,10 +816,10 @@ export function linkProblems(
     if (l.img.length > MAX_PICTURES) bad(`has ${l.img.length} pictures; the limit is ${MAX_PICTURES}`);
     if (new Set(l.img).size !== l.img.length) bad('names a picture twice');
     if (l.by.length !== l.img.length || l.by.some((b) => !RULES.includes(b))) bad('the rules in "by" do not fit the pictures');
-    if (l.by.includes('set') && !ofSet.has(l.id)) bad('has a picture by its set of the harvest, and no row of "sets" in schema/commons-places.json names the record');
+    if (l.by.includes('set') && !setsOf(l.id).length) bad('has a picture by its set of the harvest, and no row of "sets" in schema/commons-places.json names the record');
     if (HAND_ONLY.includes(cls) && l.by.some((b) => b !== 'hand')) bad(`a record of the class ${cls} gets a picture from the linker only by hand`);
-    if (cls !== THING && leads.has(l.img[0])) bad(`the lead picture ${l.img[0]} also leads the page of ${leads.get(l.img[0])}`);
-    if (cls !== THING) leads.set(l.img[0], l.id);
+    else l.img.forEach((m, i) => { if (l.by[i] === 'set' && !setsOf(l.id).some((s) => o.setsOf?.(m).includes(s))) bad(`${m} is given by a set of the harvest, and it is in no set that names the record`); });
+    for (const m of new Set(l.img)) { if ((on.get(m) ?? l.id) !== l.id) bad(`${m} stands on ${on.get(m)} too; one file stands on one record`); else on.set(m, l.id); }
     l.img.forEach((m, i) => { if (l.by[i] === 'hand' && !hand.has(`${l.id} ${m}`)) bad(`${m} is given by hand and does not stand under "add" (${REFUSED_FILE})`); });
     const away = notCat.get(l.id);
     if (away && l.img.some((m, i) => l.by[i] === 'category' && !away.but.includes(m))) bad(`the category "${away.cat}" was refused after a look (${REFUSED_FILE})`);

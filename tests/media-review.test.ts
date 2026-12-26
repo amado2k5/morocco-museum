@@ -1,6 +1,10 @@
 // The picture review list: its shape, and how its entries change the flags that the words gave.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { cardOf, packKeys } from '../tools/media/lib/published.ts';
+import { uploadRule } from '../tools/media/lib/withheld.ts';
+import { printLines } from '../tools/media/review-prints.ts';
+import type { ReviewFile } from '../tools/ingest/lib/media-review.ts';
 import { MediaReview, reviewShapeProblems, setOfMedia, sourceOfId } from '../tools/ingest/lib/media-review.ts';
 
 const file = (more: Record<string, unknown> = {}) => ({
@@ -154,4 +158,27 @@ test('an object whose id does not name its source belongs to the file that names
   const r = new MediaReview({ 'test.json': { about: 'A test.', looked: [], flag: [], clear: [], drop: [{ id: 'object/burnus', why: 'a reason' }] } });
   assert.deepEqual(r.unused('test').map((e) => e.id), ['object/burnus']);
   assert.deepEqual(r.unused('burnus').length, 1);
+});
+
+test('a line holds for the file that was looked at: other bytes are not reviewed, and a hidden picture stays hidden', () => {
+  const [a, b] = ['a'.repeat(64), 'b'.repeat(64)];
+  const lines = [{ id: 'media/test-1', shows: 'A bowl.', say: 'ok', sha256: a }, { id: 'media/test-2', shows: 'A page.', say: 'hide', why: 'x', sha256: a }, { id: 'media/test-3', shows: 'A skull.', say: 'veil', why: 'x', sha256: a }];
+  const r = new MediaReview({ 'test.json': file({ pictures: lines }) });
+  assert.deepEqual([r.lineOf('media/test-1', a)?.say, r.lineOf('media/test-1', b), r.lineOf('media/test-3', b), r.lineOf('media/test-2', b)?.say], ['ok', undefined, undefined, 'hide']);
+  const rec = (sha256: string) => ({ id: 'media/test-1', file: { base: 'test/1', w: [400], ow: 500, oh: 400, fmt: 'avif' }, lic: 'pd', x: { sha256 } }) as never;
+  assert.equal(packKeys(rec(a), r).length, 2);
+  assert.deepEqual([packKeys(rec(b), r), cardOf(rec(b), r)], [[], 'no line']);
+  assert.equal(uploadRule([rec(a)], { pd: { copy: true } }, r)('test/1-400.avif'), undefined);
+  assert.match(uploadRule([rec(b)], { pd: { copy: true } }, r)('test/1-400.avif')!, /its file has changed since a person looked at it/);
+  assert.match(reviewShapeProblems('test.json', file({ pictures: [{ ...lines[0], sha256: 'x' }] })).join(), /is not a fingerprint/);
+});
+
+test('the tool writes a fingerprint from the file, never over one that differs, and lists a file that is not there', () => {
+  const [a, b] = ['a'.repeat(64), 'b'.repeat(64)];
+  const f = file({ pictures: [1, 2, 3, 4, 5].map((n) => ({ id: `media/test-${n}`, shows: 'A.', say: 'ok', ...(n === 2 ? { sha256: a } : n === 3 ? { sha256: b } : {}) })) }) as unknown as ReviewFile;
+  const got = printLines(f, (id) => (id === 'media/test-4' ? undefined : a), (id) => (id === 'media/test-5' ? b : undefined));
+  assert.deepEqual([got.written, got.same, got.missing, got.changed.map((c) => c.id)], [['media/test-1'], ['media/test-2'], ['media/test-4'], ['media/test-3', 'media/test-5']]);
+  assert.deepEqual(f.pictures!.map((l) => l.sha256), [a, a, b, undefined, undefined]);
+  // After a new look the line takes the file of today.
+  assert.deepEqual(printLines(f, () => a, () => undefined, new Set(['media/test-3'])).written, ['media/test-3', 'media/test-4', 'media/test-5']);
 });

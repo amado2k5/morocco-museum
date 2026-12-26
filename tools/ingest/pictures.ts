@@ -5,30 +5,36 @@
 //   node tools/ingest/pictures.ts --trial <set> …   writes no link: also takes the pictures of these sets that wait for a look
 //                                                   (`commons-media.ts --list <set>` first), and says for each record the pictures,
 //                                                   the tie of each and the reason of each refusal
-//   --most <n>     at most n pictures for a record (never more than MAX_PICTURES)
-//   --total <n>    at most n links in all: first the records of importance 1 and those of --first, then the others by importance
+//   --most <n>     at most n pictures for a record; without it 3, and never more than MAX_PICTURES
+//   --total <n>    at most n links in all, without it 3,000: first the records of importance 1 and those of --first, then the others by importance
 //   --first <id>   a record that counts as one of importance 1; the option may stand more than once
 //
 // A tie is a statement: the picture statement (P18) of the record's entity, its Commons category (P373), a set of the harvest
 // that a person tied to the record (`sets` in schema/commons-places.json), or a person's own choice (schema/picture-links.json). The rules
 // are in lib/pictures.ts. A record that does not carry the two statements gets them from the compact work file of the Wikidata ingest.
+// A category or a file that several records state ties none of them, until a row of `owners` in schema/commons-places.json names its record; the
+// report lists each of them under `shared`. One file stands on one record, and a record without a page of its own gets none.
 // The linker shows nothing that may not be shown: a picture enters only when the rule of the upload lets its files go up.
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
+import { load } from '../../site/lib/store.ts';
 import { readUploadRule } from '../deploy/lib/uploadable.ts';
 import { publishedKeys } from '../media/lib/published.ts';
 import { closedSite } from './lib/closed.ts';
 import { authorUnknown } from './lib/commons-media.ts';
 import { placesProblems, type Places } from './lib/commons-places.ts';
 import { ROOT, WORK } from './lib/paths.ts';
-import { loadTargets, records } from './lib/picture-targets.ts';
-import { classOf, LINK_DIR, linkLine, linkPictures, MAX_PICTURES, printOf, readAdded, readLeads, readRefused, type Link, type LinkResult, type Picture } from './lib/pictures.ts';
+import { loadTargets, ownPictures, records } from './lib/picture-targets.ts';
+import { classOf, LINK_DIR, linkLine, linkPictures, MAX_PICTURES, ownerProblems, printOf, readAdded, readLeads, readRefused, type Link, sharedStatements, type LinkResult, type Picture } from './lib/pictures.ts';
 import type { Rec } from './lib/types.ts';
 
-export type Args = { trial: string[] | null; most?: number; total?: number; first: string[] };
+export type Args = { trial: string[] | null; most: number; total: number; first: string[] };
+/** What a run gives when the caller names no other number (order 11, rule 4). */
+export const MOST = 3;
+export const TOTAL = 3000;
 export function parseArgs(argv: readonly string[]): Args {
-  const out: Args = { trial: null, first: [] };
+  const out: Args = { trial: null, most: MOST, total: TOTAL, first: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]!;
     const value = (): string => { const v = argv[++i]; if (v === undefined || v.startsWith('--')) throw new Error(`${a} needs a value`); return v; };
@@ -62,12 +68,18 @@ export function refusalOf(rec: Rec, mayGoUp: (key: string) => string | undefined
   return rec.id.startsWith('media/commons-') && nameMissing(rec.lic, rec.facts?.find((f) => f.k === 'author')?.v as string | undefined) ? NO_AUTHOR : undefined;
 }
 
+/**
+ * The words of the file page of a picture: the description there, and never what a person of the museum wrote after a look (`desc`). So a trial
+ * and a real run read the same words.
+ */
+const saidOf = (m: Rec): string => (typeof m.x?.said === 'string' ? m.x.said : '');
+
 /** A media record of Commons as the linker sees it. */
 export function pictureOf(m: Rec): Picture {
   const loc = m.src?.[0]?.loc;
   return {
     id: m.id, titles: [...(typeof loc === 'string' && /^File:/.test(loc) ? [loc] : []), ...strings(m.x?.also)], categories: strings(m.x?.categories),
-    sets: [...strings([m.x?.set]), ...strings(m.x?.sets)], desc: [m.label, m.desc ?? ''].join('. '), flags: m.flags ?? [], pixels: (m.file?.ow ?? 0) * (m.file?.oh ?? 0),
+    sets: [...strings([m.x?.set]), ...strings(m.x?.sets)], desc: saidOf(m), flags: m.flags ?? [], pixels: (m.file?.ow ?? 0) * (m.file?.oh ?? 0),
     ...(m.file?.ow && m.file?.oh ? { size: `${m.file.ow}x${m.file.oh}` } : {}),
   };
 }
@@ -82,7 +94,7 @@ export function candidateOf(c: Candidate): Picture | { why: string } {
   if (c.flags.includes('prophet-depiction')) return { why: 'its words name a prophet: it is hidden until a person clears it' };
   if (c.place === 'elsewhere') return { why: `the title or a category names a place elsewhere ("${c.elsewhere}"), and none of the country` };
   if (nameMissing(c.lic, c.author)) return { why: NO_AUTHOR };
-  return { id: c.id, titles: c.names, categories: c.cats, sets: c.sets, desc: `${c.title}. ${c.desc}`, flags: c.flags, pixels: c.ow * c.oh, size: `${c.ow}x${c.oh}` };
+  return { id: c.id, titles: c.names, categories: c.cats, sets: c.sets, desc: c.desc, flags: c.flags, pixels: c.ow * c.oh, size: `${c.ow}x${c.oh}` };
 }
 
 /** The statement behind a link, in words. */
@@ -168,9 +180,17 @@ async function main(): Promise<void> {
 
   // 2. The records. A record that a person gave a picture, or that a set names, counts also without a statement of its own.
   const added = readAdded();
-  const targets = loadTargets(new Set([...added.map((a) => a.id), ...sets.map(([, id]) => id)]));
+  // The floor of a page is asked without the links that this tool makes: a picture of its own gives no record a page.
+  const below = new Map<string, string[]>();
+  for (const r of load([]).byId.values()) if (r.below) below.set(r.id, r.below);
+  const targets = loadTargets(new Set([...added.map((a) => a.id), ...sets.map(([, id]) => id), ...args.first]), below);
   const known = new Set(targets.map((t) => t.id));
   for (const [set, id] of sets) if (!known.has(id)) throw new Error(`schema/commons-places.json: the set "${set}" names ${id}, which is no record`);
+  const lost = args.first.filter((id) => !known.has(id));
+  if (lost.length) throw new Error(`--first names no record that may get a picture: ${lost.join(', ')}`);
+  const owners = places.owners ?? [];
+  const idle = ownerProblems(owners, sharedStatements(targets));
+  if (idle.length) throw new Error(`schema/commons-places.json:\n  ${idle.join('\n  ')}`);
   // The pictures of the other sources that a person gave to a record.
   const byHand = new Set(added.map((a) => a.img).filter((m) => !m.startsWith('media/commons-')));
   const media: Picture[] = [];
@@ -181,9 +201,13 @@ async function main(): Promise<void> {
   }
 
   // 3. The links.
-  const result = linkPictures(pictures, targets, readRefused(), readLeads(), [], added, media, { sets, most: args.most, total: args.total, first: new Set(args.first), strict: true });
+  const result = linkPictures(pictures, targets, readRefused(), readLeads(), [], added, media, { sets, owners, stands: ownPictures(), most: args.most, total: args.total, first: new Set(args.first), strict: true });
   report(result, new Map(targets.map((t) => [t.id, t])), new Map([...media, ...pictures].map((p) => [p.id, p])), out, sets, trial);
   const { links } = result;
+  if (result.shared.length) {
+    const count = (kind: string) => result.shared.filter((s) => s.kind === kind).length;
+    console.log(`${count('category')} categories and ${count('file')} files are stated by several records and tie none of them (the list "shared" of the report)`);
+  }
   console.log(`${pictures.length} pictures of Commons; ${targets.length} records with an image statement, a category, a set or a Wikidata entity`);
   const n = links.reduce((sum, l) => sum + l.img.length, 0);
   if (trial) { console.log(`${links.length} records would get ${n} picture links (a trial: no link written)`); return; }
@@ -207,7 +231,7 @@ function report(r: LinkResult, targets: Map<string, { label: string; imp: number
   const count = (list: { why: string }[]) => { const n: Record<string, number> = {}; for (const { why } of list) { const k = why.replace(/"[^"]*"/g, '…').replace(/(leaves it out|after a look): .*/, '$1'); n[k] = (n[k] ?? 0) + 1; } return Object.fromEntries(Object.entries(n).sort(([a], [b]) => (a < b ? -1 : 1))); };
   const file = join(WORK, 'pictures', trial ? 'trial.json' : 'links.json');
   mkdirSync(join(WORK, 'pictures'), { recursive: true });
-  writeFileSync(file, `${JSON.stringify({ stats: Object.fromEntries(Object.entries(r.stats).sort()), refused: { files: count(out), links: count(r.refused) }, records: rows, files: out, left: r.left }, null, 1)}\n`);
+  writeFileSync(file, `${JSON.stringify({ stats: Object.fromEntries(Object.entries(r.stats).sort()), refused: { files: count(out), links: count(r.refused) }, records: rows, files: out, left: r.left, shared: r.shared }, null, 1)}\n`);
   for (const [k, v] of Object.entries(r.stats).sort(([a], [b]) => (a < b ? -1 : 1))) console.log(`  ${v}  ${k}`);
   for (const [k, v] of Object.entries(count(out))) console.log(`  ${v}  file refused: ${k}`);
   console.log(`the pictures of each record, the tie of each and the reason of each refusal: ${file}`);

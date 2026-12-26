@@ -45,9 +45,9 @@ export function shareKey(rec: Pick<Rec, 'file' | 'flags'>): string | undefined {
  * The key of the card that the card tool may make now: nothing for a picture that gets none, and `no line` for a
  * picture that no person has looked at (no line `ok` in schema/media-review/, decision D71).
  */
-export function cardOf(rec: Pick<Rec, 'id' | 'file' | 'flags'>, review: { lineOf(id: string): { say: string } | undefined }): string | 'no line' | undefined {
+export function cardOf(rec: Pick<Rec, 'id' | 'file' | 'flags' | 'x'>, review: { lineOf(id: string, sha256?: unknown): { say: string } | undefined }): string | 'no line' | undefined {
   const key = shareKey(rec);
-  return key && review.lineOf(rec.id)?.say !== 'ok' ? 'no line' : key;
+  return key && review.lineOf(rec.id, rec.x?.sha256)?.say !== 'ok' ? 'no line' : key;
 }
 
 /**
@@ -66,8 +66,8 @@ export function publishedKeys(rec: Pick<Rec, 'file' | 'play' | 'flags'>): string
 }
 
 /** The keys that may enter a pack: none of a picture that no person has looked at, or that the review hides. */
-export function packKeys(rec: Pick<Rec, 'id' | 'file' | 'play' | 'flags'>, review: { lineOf(id: string): { say: string } | undefined }): string[] {
-  const say = review.lineOf(rec.id)?.say;
+export function packKeys(rec: Pick<Rec, 'id' | 'file' | 'play' | 'flags' | 'x'>, review: { lineOf(id: string, sha256?: unknown): { say: string } | undefined }): string[] {
+  const say = review.lineOf(rec.id, rec.x?.sha256)?.say;
   return say === 'ok' || say === 'veil' ? publishedKeys(rec) : [];
 }
 

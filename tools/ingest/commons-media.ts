@@ -49,6 +49,9 @@ export const SETS: string[] = [HAND];
 /** Sets that hold a picture that was chosen by hand, and whose other pictures nobody has looked at yet. */
 export const WAITING: string[] = ['stone-age-in-morocco'];
 
+/** The description of the file page as the linker reads it, in a trial and in a real run. */
+const saidOf = (s: Sidecar): string => [...plain(s.description).replace(/[\u202a-\u202e\u2066-\u2069]/g, '')].slice(0, 300).join('').trim();
+
 /** A JSON file of the repository whose problems stop the tool. */
 function readChecked<T>(path: string[], problems: (v: unknown) => string[]): T {
   const file = join(ROOT, ...path);
@@ -96,13 +99,14 @@ function main(): void {
   const dropped: string[] = [];
   const cleared: string[] = [];
   const unseen: string[] = [];
+  const changed = new Set<string>();
   for (const set of sets) {
     const own = [...manifest].filter(([p]) => p.startsWith(`images/commons/${set}/`) && /\/\d+\.[^./]+$/.test(p));
     if (!own.length && set !== HAND) throw new Error(`There is no Commons set "${set}" in the harvest`);
     candidates[set] = 0;
     // The sidecars are read once and kept in a work file: the harvest drive is slow with many small files.
     const loaded = loadJsonFiles<Sidecar>(`commons-${set}`, new Map(own.map(([p, l]) => [sidecarOf(p), l.sha256!])), (raw) => raw as Sidecar);
-    for (const f of loaded.unreadable) { bump('the sidecar is not JSON'); console.log(`  not JSON: ${set}/${f}`); }
+    for (const f of loaded.unreadable) { bump('the sidecar is not JSON'); refused.push({ id: `media/commons-${f.replace(/\.json$/, '')}`, set, title: '', why: 'the sidecar is not JSON' }); console.log(`  not JSON: ${set}/${f}`); }
     const items = [...loaded.items];
     if (set === HAND) {
       const have = new Set(items.map((x) => x.file));
@@ -120,11 +124,11 @@ function main(): void {
       const refuse = (why: string) => { refused.push({ id: `media/commons-${pageid}`, set, title: fileTitle(s.title), why }); };
       // A file is kept by the first set that holds it; the probe index says which path that is.
       if (!p) { refuse(unusableWhy(s.title ?? '', probed.has(`commons/${pageid}`))); bump('no usable picture (not a raster file, too small, unreadable, or failed)'); continue; }
-      if (!p.path.startsWith(`images/commons/${set}/`) && !(set === HAND && waits(p.path) && chosen.has(`media/commons-${pageid}`))) { bump('kept by another set'); continue; }
+      if (!p.path.startsWith(`images/commons/${set}/`) && !(set === HAND && waits(p.path) && chosen.has(`media/commons-${pageid}`))) { refuse(`kept by another set: ${p.path.split('/').at(-2)}`); bump('kept by another set'); continue; }
       const side: Sidecar = { ...s, pageid, set };
       const id = `media/commons-${pageid}`;
       const line = manifest.get(p.path);
-      if (!line) { bump('no line in the harvest manifest'); continue; }
+      if (!line) { refuse('no live line in the harvest manifest'); bump('no line in the harvest manifest'); continue; }
       const drop = review.dropped(id);
       const made = commonsMediaRecord(side, { base: p.base, w: widthsFor(p.ow!), ow: p.ow!, oh: p.oh!, fmt: FORMAT }, line.timestamp_utc?.slice(0, 10), (flags) => review.apply(id, flags), us.get(id));
       if (us.has(id)) {
@@ -134,8 +138,11 @@ function main(): void {
       }
       if ('why' in made) { refuse(made.why); bump(made.why.replace(/"[^"]*"/, '…')); continue; }
       // What a person saw in the picture is its alternative text; the text of the file page is cut and in the words of its author.
-      const seen = review.lineOf(id)?.shows;
+      const seen = review.lineOf(id, line.sha256)?.shows;
       if (seen) made.rec.desc = seen;
+      // The words of the file page stay beside it: the linker asks them whether they name a person.
+      const said = saidOf(side);
+      if (said) made.rec.x = { ...made.rec.x, said };
       if (line.sha256) made.rec.x = { ...made.rec.x, sha256: line.sha256 };
       const more = (tied.get(pageid) ?? []).filter((x) => x !== set);
       if (more.length) made.rec.x = { ...made.rec.x, sets: more };
@@ -147,7 +154,7 @@ function main(): void {
       const row = `${made.rec.id} | ${set} | ${made.rec.label}`;
       if (listOnly) {
         listed.push({
-          id: made.rec.id, set, title: fileTitle(s.title), path: p.path, cats: categoriesOf(side), desc: plain(s.description).slice(0, 300),
+          id: made.rec.id, set, title: fileTitle(s.title), path: p.path, cats: categoriesOf(side), desc: saidOf(side),
           place: place.cls, ...(place.elsewhere ? { elsewhere: place.elsewhere } : {}), words: words.map((w) => w.flag),
           flags: made.rec.flags ?? [], lic: made.rec.lic, author: made.rec.facts?.find((f) => f.k === 'author')?.v, ow: p.ow, oh: p.oh, names: [plain(s.title), ...((made.rec.x?.also as string[] | undefined) ?? [])],
           sets: [set, ...more], ...(drop ? { drop } : {}),
@@ -159,7 +166,13 @@ function main(): void {
         notOfHome.push(`${row} | because of: ${place.elsewhere}`);
         continue;
       }
-      if (!drop && !review.lineOf(id)) { bump('no line of the review'); unseen.push(row); continue; }
+      if (!drop && !review.lineOf(id, line.sha256)) {
+        const other = review.changed(id, line.sha256);
+        if (other) changed.add(id);
+        bump(other ? 'the file has changed since its review' : 'no line of the review');
+        unseen.push(other ? `${row} | the file has changed since its review` : row);
+        continue;
+      }
       if (drop) { bump('left out after a look'); dropped.push(`${row} | because: ${drop}`); continue; }
       for (const { flag, why } of words) {
         if (made.rec.flags?.includes(flag)) continue;
@@ -193,7 +206,7 @@ function main(): void {
   const written = new Set(recs.map((r) => r.id));
   for (const e of review.entries) {
     if (!e.id.startsWith('media/commons-')) continue;
-    if (e.list !== 'drop' && !written.has(e.id)) problems.push(`${e.list} ${e.id}: the picture has no record; take the entry out, or make it a drop`);
+    if (e.list !== 'drop' && !written.has(e.id) && !changed.has(e.id)) problems.push(`${e.list} ${e.id}: the picture has no record; take the entry out, or make it a drop`);
   }
   for (const e of review.unused('commons')) if (e.list === 'drop') problems.push(`drop ${e.id}: no set of SETS has this picture`);
   for (const id of us.keys()) if (!usMet.has(id)) problems.push(`schema/commons-us-grounds.json: ${id}: no set of SETS has this picture`);
