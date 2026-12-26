@@ -59,6 +59,16 @@ The [sources policy](/about/sources/) gives these rules in full, with the rules 
 
 Checks run on every change to the museum, before the change is accepted. They test, among other things, that every record names a source, that every identifier is unique, that every licence is one the museum may use, that text in mixed scripts is well formed, and that the content rules are kept. The checks are in the public repository, in the folder [tools/check]({{repo}}/tree/main/tools/check). A check is never weakened to make a change pass.
 
+## How much is written
+
+A record has a page of its own only when there is something to read or to see on it. {{n:below}} records are below that floor today. Each of them stands as a line on the page of the record that it belongs to, in the search and in the [open data](/about/data/).
+
+An account is a longer text about one record. The two tables count the accounts that are long enough to be called one, and the records with a picture that the museum may show. The build of the site counts them, so the figures are those of the pages that you read now.
+
+{{coverage-table}}
+
+A chapter aims for a number of records with an account: {{floor:deep}} in the {{n:deep-chapters}} chapters of prehistory, {{floor:antiquity}} in antiquity, and {{floor:later}} from the Arab conquest on. Where the open sources carry fewer records for a time, the page of the chapter says so.
+
 ## Where it can be wrong
 
 - A source can be wrong, and sources disagree. The museum reports what its source says and names it.
@@ -74,5 +84,3 @@ Treat every page as a start, with its sources, and not as the last word. If you 
 ## The rules the agents follow
 
 The [sources policy](/about/sources/) gives the rules for sources, pictures and contested subjects. The commission of the founder and the engineering documents, with each decision and its reasons, are public in the repository: [docs/kickoff]({{repo}}/tree/main/docs/kickoff) and [docs/engineering]({{repo}}/tree/main/docs/engineering).
-
-<!-- verify-at-launch: the plan (target T3) asks for the measured prose and picture coverage of each class and chapter on this page; the page has no token for it yet, so add the figures from the build or change the plan -->

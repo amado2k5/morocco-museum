@@ -8,6 +8,8 @@ import { cites } from './cites.ts';
 import { closedCheck } from './closed-sites.ts';
 import { contrastCheck } from './contrast.ts';
 import { doclinks } from './doclinks.ts';
+import { claimsCheck } from './claims.ts';
+import { coverageCheck } from './coverage.ts';
 import { floorCheck } from './floor.ts';
 import { encoding } from './encoding.ts';
 import { gapsCheck } from './gaps.ts';
@@ -33,8 +35,8 @@ import { rawCheck, valuesCheck } from './words.ts';
 // Fast checks first, so a defect is reported in seconds. The checks of the built site come last; they need
 // `npm run build` first.
 export const CHECKS: Check[] = [hygiene, encoding, residue, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, gapsCheck, schemaCheck, sourcesCheck, imCheck, closedCheck, valuesCheck, rawCheck, livesCheck, positionsCheck, placesCompleteCheck, ledesCheck, licences, reviewed, cites, accounts, textlinks, perspectivesCheck, voiceCheck, careCheck, doclinks,
-  contrastCheck, ...BUILT, territoryCheck, searchCheck, textCheck,
-  floorCheck];
+  contrastCheck, ...BUILT, territoryCheck, searchCheck, textCheck];
+CHECKS.push(coverageCheck, floorCheck, claimsCheck);
 
 const wanted = process.argv.slice(2);
 const unknown = wanted.filter((w) => !CHECKS.some((c) => c.name === w));

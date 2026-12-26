@@ -494,6 +494,7 @@
   "chapter.bound": "Why these years",
   "chapter.lands": "The lands in this chapter",
   "chapter.lands.short": "Lands",
+  "chapter.sparse": "The open sources that the museum may use carry fewer records for this time.",
   "chapter.of.deep": "Chapter {0} of {1} · deep time",
   "land.kind": "Land",
   "land.of": "Land {0} of {1}",
@@ -698,5 +699,14 @@
   "notFound.home": "Home",
   "notFound.places": "Places from A to Z",
   "notFound.people": "People from A to Z",
-  "home.walk": "Walk through the chapters"
+  "home.walk": "Walk through the chapters",
+  "coverage.classes": "What the museum has, by class",
+  "coverage.chapters": "What the museum has, by chapter",
+  "coverage.class": "Class",
+  "coverage.chapter": "Chapter",
+  "coverage.records": "Records",
+  "coverage.pages": "With a page",
+  "coverage.accounts": "With an account",
+  "coverage.pictures": "With a picture",
+  "coverage.floor": "Accounts it aims for"
 }
