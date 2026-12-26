@@ -9,22 +9,7 @@
 //   node tools/dev/graph-local.mjs [--port 8787] [--nodes 25000]
 //   node tools/dev/serve.mjs --dist dist --graph http://127.0.0.1:8787
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { Neo4jClient, splitStatements } from '../graph/neo4j.ts';
-import { projectData } from '../graph/project.ts';
-import { sync } from '../graph/sync.ts';
-import { ROOT } from '../ingest/lib/paths.ts';
-import { handleRequest } from '../../workers/graph/src/service.js';
-import * as S from '../../workers/graph/src/statements.js';
-import { FakeCache, FakeNeo4j } from '../../tests/graph-fake.ts';
-
-// A made-up id of an instance and a host that begins with it, as the host of an instance does: the Worker refuses
-// an address that does not begin with its GRAPH_INSTANCE.
-const INSTANCE = 'local';
-/** The name of the museum in the Worker, and the stamp that the sync below writes: the two are the same name. */
-const MUSEUM = 'morocco-museum';
-const HOST = `${INSTANCE}.graph.test`;
+import { graphService } from './graph-service.mjs';
 
 function portOf(argv) {
   const i = argv.indexOf('--port');
@@ -41,29 +26,15 @@ function nodesOf(argv) {
 }
 
 const port = portOf(process.argv.slice(2));
-const fake = new FakeNeo4j({ statements: S.STATEMENTS, lists: S });
-const client = new Neo4jClient({ uri: `neo4j+s://${HOST}`, username: fake.username, password: fake.password, database: fake.database },
-  { fetch: fake.fetch, sleep: async () => {} });
-const want = projectData({ maxNodes: nodesOf(process.argv.slice(2)) });
-const schema = splitStatements(readFileSync(join(ROOT, 'tools', 'graph', 'schema.cypher'), 'utf8'));
 const began = Date.now();
-await sync(client, want, {
-  dryRun: false, allowLargeDelete: true, minNodes: 1, batch: 2000, page: 5000, commit: '0'.repeat(40), at: () => new Date().toISOString(),
-  stamp: MUSEUM, schema, log: () => {},
-});
-console.log(`Loaded ${want.nodes.length} nodes and ${want.rels.length} relationships in ${((Date.now() - began) / 1000).toFixed(1)} s.`);
-
-const env = {
-  MUSEUM, ENVIRONMENT: 'local', GRAPH_INSTANCE: INSTANCE, ALLOWED_ORIGINS: 'localhost', CACHE_SECONDS: '0',
-  NEO4J_URI: `neo4j+s://${HOST}`, NEO4J_USERNAME: fake.username, NEO4J_PASSWORD: fake.password, NEO4J_DATABASE: fake.database,
-};
-const deps = { fetch: fake.fetch, cache: new FakeCache(), now: () => Date.now() };
+const service = await graphService(nodesOf(process.argv.slice(2)));
+console.log(`Loaded ${service.want.nodes.length} nodes and ${service.want.rels.length} relationships in ${((Date.now() - began) / 1000).toFixed(1)} s.`);
 
 createServer(async (req, res) => {
   try {
     const headers = new Headers();
     for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
-    const answer = await handleRequest(new Request(`http://127.0.0.1:${port}${req.url ?? '/'}`, { method: req.method, headers }), env, {}, deps);
+    const answer = await service.answer(new Request(`http://127.0.0.1:${port}${req.url ?? '/'}`, { method: req.method, headers }));
     res.writeHead(answer.status, Object.fromEntries(answer.headers));
     res.end(Buffer.from(await answer.arrayBuffer()));
   } catch (error) {
