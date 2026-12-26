@@ -44,6 +44,9 @@ test('the list has no fault, and each fault is found', () => {
   assert.match(listProblems([{ ...good, lic: 'read-only' }], licences).join(), /no basis/);
   assert.match(listProblems([{ ...good, lic: 'read-only', basis: 'x', licence_url: 'the terms' }], licences).join(), /is not an address/);
   assert.deepEqual(listProblems([{ ...good, lic: 'read-only', basis: 'x' }], licences), []);
+  // An open class needs a sentence that is open: the class of the manifest line alone opens nothing.
+  for (const basis of ['CC BY sauf images', 'some unknown terms', 'CC BY-NC 4.0']) assert.match(listProblems([{ ...good, lic: 'cc-by', basis }], licences).join(), /the class cc-by allows copying, and the sentence of the manifest line does not/, basis);
+  assert.deepEqual(listProblems([{ ...good, lic: 'cc-by', basis: 'CC BY 4.0' }], licences), []);
   assert.equal(officialRecord({ ...good, lic: 'read-only', basis: 'x' }, 'test').x!.basis, `harvest manifest: x${NO_ADDRESS}`);
   assert.equal(officialRecord({ ...good, lic: 'pd', basis: 'x', licence_url: 'https://example.org/t' }, 'test').x!.basis, 'harvest manifest: x');
   assert.match(listProblems([good, good], licences).join('\n'), /two entries/);
