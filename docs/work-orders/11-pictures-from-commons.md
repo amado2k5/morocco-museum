@@ -2,6 +2,8 @@
 
 State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does not answer
 is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
+The tool `tools/ingest/pictures.ts` is being repaired on the branch `phase-a-pictures` and is not on `main` yet (26 December 2026).
+
 ## 1. Goal
 
 The places, monuments and people of the museum have pictures of Wikimedia Commons, each tied by a statement, never by a guess, with
@@ -55,7 +57,8 @@ sets stopped on a disk error and were run again by the ground work: `medina-of-m
 2. A set that names a time or a subject (`morocco-1910s`, `historical-images-of-morocco`, `cities-of-morocco-in-art`) ties nothing
    by itself. Its files come in only through P18 or P373.
 3. **One file, one record**, by its page id, however many sets hold it.
-4. **How many.** At most 3 pictures for a record and 3,000 in all in this order. First the records of importance 1 and the examples
+4. **How many.** At most 3 pictures for a record and 3,000 in all in this order. The number 3 chooses which pictures are imported. Every
+   picture that is imported is looked at (work order 12); none is passed over because its record has others. First the records of importance 1 and the examples
    of the doors, then the others by their importance. The linker's own limit of 12 is not used up here.
 5. **Author, licence, page.** A picture enters only with a licence that maps to an open class, the address of its file page, and its
    author. When the file page names no author, the credit says "author not named on the file page", and a class that asks for a name
