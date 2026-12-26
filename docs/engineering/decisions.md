@@ -705,19 +705,25 @@ the line that the ground work writes for each file that it has finished. So:
 1. **One reader.** `liveLines(prefixes)` of `tools/ingest/lib/manifest.ts`, and the same function in
    `tools/ingest/lib/manifest.py`, read every file `manifests/harvest_manifest*.jsonl` of `MUSEUM_RAW` in the order of
    their names, except `harvest_manifest.classified.jsonl`, which is an older copy of the big file. For one
-   `local_path` the last line stands.
+   `local_path` the line with the latest `timestamp_utc` stands, in whatever file it is. No older line undoes a
+   withdrawal; without a time, or with the same time, the withdrawal stands.
 2. **A live line** has a `sha256` and a size above 0. It is not withdrawn: not by `"withdrawn": true`, not by the class
-   or the status `withdrawn`, and its path does not stand in `manifests/withdrawn.jsonl`. Its host is not closed
-   (`schema/closed-sites.json`). The file that it was made from (`derived_from`, `made_from`, or a path in its note) is
-   live by the same rules; this is followed one step.
+   or the status `withdrawn`, in any spelling, and its path does not stand in `manifests/withdrawn.jsonl`. Its host is not closed
+   (`schema/closed-sites.json`). The file that it was made from (`derived_from`, `cut_from`, `made_from`, or a path
+   in its note) is live by the same rules, over any number of steps; a circle is not live. A copy (`copied_from`) follows
+   its original too. Where that stands in the folder of another museum, its own line there decides, and a manifest that
+   cannot be read makes the copy unfinished.
 3. **No tool reads a manifest in another way, and no tool takes a file of the drive that has no live line.** A file
    without a finished line may still be arriving. An input that has no line by its nature stands in the list
    `noManifest` of `schema/imports.json` with its reason, and a test holds that list to its exact names.
 4. **The list of what was imported.** Each ingest tool writes `data/_imports/<tool>.jsonl` when it ends: one line for
-   each manifest line that it took, `{"p": local_path, "h": the first 16 signs of the sha256, "t": timestamp_utc}`,
-   sorted by `p`. The list is in git. It holds no original, and the build does not read it.
+   each manifest line that it took, `{"p": local_path, "h": the first 16 signs of the sha256, "l": licence and rights,
+   "c": license_class, "s": status, "t": timestamp_utc}`, sorted by `p`. An e-mail address in a licence is left out. The list is in git. It holds no original, and the build does not read it.
 5. **The plan.** `npm run import:plan` compares the live lines with the lists. For each tool it prints how many lines
-   are new, changed, withdrawn or gone, and unchanged, and which steps must run. `npm run import:new` runs those steps
+   are new, changed, withdrawn or gone, and unchanged, and which steps must run. Another licence, class or status on
+   the same bytes is a change. It ends with the code 1 when something that was imported is withdrawn or gone, and writes
+   `data/_imports/_state.json`, from which `check:launch` says without the drive whether a list is older than the newest
+   manifest that the museum knows. `npm run import:new` runs those steps
    and every step after them, in the order of `schema/imports.json` and in no other. A new file that no row names gets
    the line "no tool": the work goes on, and the line goes into the pull request and into
    `docs/work-orders/QUESTIONS.md`, because a new source is the builder's decision.
@@ -725,14 +731,18 @@ the line that the ground work writes for each file that it has finished. So:
    `license_class` of the line stands, if `schema/licences.json` has it. Where both give one and only one forbids
    copying, that one stands. Where both forbid it, the class of the line; where both allow it, the class of the
    sentence. The report of the tool prints every difference. "Licence Ouverte" is `cc-by` and keeps its own name.
-   Documents of the United Nations that the ground work marks "read and cited" are `official-cite`.
+   A sentence that forbids copying is `read-only`, also where it opens something else (the figures of the census
+   authority are CC BY, its documents are not). Documents of the United Nations that the ground work marks "read and cited" are `official-cite`.
 7. **A withdrawn line takes its record with it.** The tools build from the live lines only, so a record whose only
    origin was withdrawn is written no more. Its address goes to the list `gone` of `schema/former.json` and is answered
    with 410 and a plain page, never with a redirect. A record that keeps another origin loses only what came from the
    withdrawn line.
-8. **The check `imports`** needs no drive. It fails when a record names a file that no list holds, and when a list holds
-   a file of a source that the museum does not take.
-9. **The guard of the museum's own requests** is `tools/lib/guard.py`. The three tools that ask the network use it, and
+8. **The check `imports`** needs no drive. It fails when a record of any class stands on a file that no list holds, when a
+   list holds a file of a source that the museum does not take, and when the class of a source allows copying while the
+   licence of its manifest line does not.
+9. **No words of a source are in git.** The check `hygiene` refuses a page text under `data/`, `derived/` and `content/`, and
+   a `.txt`, `.html`, `.xml` or `.wikitext` that is not named with its reason in `TEXT_OK`.
+10. **The guard of the museum's own requests** is `tools/lib/guard.py`. The three tools that ask the network use it, two of them only with `--fetch`, and
    no tool needs a copy of a ground-work script. A host without a robots.txt of its own passes only by a row with its
    reason (`hosts` in `schema/api-roads.json`): today `thumb.wikimedia.org`.
 
