@@ -213,9 +213,31 @@ export const idsCheck: Check = {
   },
 };
 
+/**
+ * The statements of one record that do not say where they come from. A name, a fact, an edge, a stop and a date may leave out
+ * the number of its source only when the record has exactly one: with two or more, a page would credit the first one for a
+ * statement that nobody traced. Pure.
+ */
+export function sourceFaults(rec: Rec, known: ReadonlySet<string>): string[] {
+  if (!Array.isArray(rec.src) || rec.src.length === 0) return [`${rec.id}: no source`];
+  const out = rec.src.filter((s) => !known.has(s.id)).map((s) => `${rec.id}: the source ${s.id} does not exist`);
+  const n = rec.src.length;
+  const look = (s: unknown, what: string) => {
+    if (s === undefined) { if (n > 1) out.push(`${rec.id}: ${what} names no source, and the record has ${n}: say which one (s)`); return; }
+    if (!Number.isInteger(s) || (s as number) < 0 || (s as number) >= n) out.push(`${rec.id}: ${what} points to source ${s}, and the record has ${n}`);
+  };
+  for (const x of rec.names ?? []) look(x.s, `the name "${x.t}"`);
+  for (const x of rec.facts ?? []) look(x.s, `the fact "${x.k}"`);
+  for (const x of rec.rel ?? []) look(x[2]?.s, `the edge ${x[0]} to ${x[1]}`);
+  for (const x of rec.stops ?? []) look(x.s, `the stop "${x.id ?? x.t}"`);
+  if (rec.start) look(rec.start.s, 'the date "start"');
+  if (rec.end) look(rec.end.s, 'the date "end"');
+  return out;
+}
+
 export const sourcesCheck: Check = {
   name: 'sources',
-  about: 'every record has a source that exists; every name, fact and edge points to one of the record\'s sources; the official documents and their list (schema/documents.json) agree',
+  about: 'every record has a source that exists; with two sources or more, every name, fact, edge, stop and date says which one it comes from; the official documents and their list (schema/documents.json) agree',
   run() {
     const problems: Problem[] = [];
     const sources = new Set<string>();
@@ -225,18 +247,7 @@ export const sourcesCheck: Check = {
     for (const message of [...listProblems(documents, schema('licences.json').classes), ...pairProblems(documents, records)]) problems.push({ file: 'schema/documents.json', message });
     eachLine((file, line, _t, rec) => {
       if (!rec?.id) return;
-      const bad = (message: string) => problems.push({ file, line, message });
-      if (!Array.isArray(rec.src) || rec.src.length === 0) return bad(`${rec.id}: no source`);
-      for (const s of rec.src) if (!sources.has(s.id)) bad(`${rec.id}: the source ${s.id} does not exist`);
-      const n = rec.src.length;
-      const idx = (s: unknown, what: string) => {
-        if (s === undefined) return;
-        if (!Number.isInteger(s) || (s as number) < 0 || (s as number) >= n) bad(`${rec.id}: ${what} points to source ${s}, and the record has ${n}`);
-      };
-      for (const x of rec.names ?? []) idx(x.s, 'a name');
-      for (const x of rec.facts ?? []) idx(x.s, `the fact "${x.k}"`);
-      for (const x of rec.rel ?? []) idx(x[2]?.s, `the edge ${x[0]}`);
-      for (const x of rec.stops ?? []) idx(x.s, 'a stop of the route');
+      for (const message of sourceFaults(rec, sources)) problems.push({ file, line, message });
     });
     return problems;
   },
