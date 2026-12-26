@@ -48,7 +48,7 @@ import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { best, blockedIds, classify, HARVESTED, ids, needQualifiers, quals, typeRow, val, wdEntities, type WdEntity, type WdTime } from './lib/wd.ts';
 import {
   chapterOfRuler, GROUP_PLACES, houseWord, innermost, unnamedParties, titlesOf, isEdition, joinOpenRules, keepEvent, keepGroup, keepWork, kindAbove, lifeDates, lineOfEvent, lineOfGroup,
-  lineOfHouse, lineOfMonument, lineOfRuler, lineOfState, lineOfWork, namesOf, nearestAbove, numberDiffers, ofTheTime, parentsOfToday, positionOf, rulerOf,
+  lineOfHouse, lineOfMonument, lineOfParty, lineOfRuler, lineOfState, lineOfWork, namesOf, nearestAbove, numberDiffers, ofTheTime, parentsOfToday, positionOf, rulerOf,
   rulesInLife, rulesOf, rulesProblems, slugsOf, stateRulesOf, tieOfEvent, tieOfRuler, type Party, type Rule, type SliceRules, type StateOffice, type Years,
 } from './lib/wd-slice.ts';
 
@@ -419,11 +419,10 @@ const groups: Group[] = [];
 for (const { e, kind } of wanted.group) {
   if (LEFT_BY_NAME.has(e.q)) { bump('left out by name (schema/wikidata-types.json, `out`)'); continue; }
   const said = GROUP_PLACES.map(([p, words]) => ({ words, places: placesIn(e, p) })).find((x) => x.places.length);
-  const got = keepGroup(kind, said?.places.length ?? 0);
+  const got = keepGroup(e, kind, said?.places.length ?? 0, { founded: dateOf(e, ABOUT, 'P571'), here: ids(e, 'P17').includes(country().wikidata) || TIED.has(e.q) });
   if (!got.keep) { bump(got.why); continue; }
   if (!isLatin(e.en)) { bump('group with a tie and no English name'); console.log(`  no English name: ${e.q} (group)`); continue; }
-  if (unsafe(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
-  groups.push({ e, kind, words: said!.words, places: said!.places });
+  groups.push({ e, kind, words: said?.words ?? '', places: said?.places ?? [] });
 }
 for (const g of byArticles(groups)) {
   const id = registry.mint('group', slugsOf(g.e.en!, g.places.map((p) => p.label)), [`wikidata:${g.e.q}`]);
@@ -823,13 +822,14 @@ for (const r of PARTY_OF) if (!labelAt.has(r.target)) throw new Error(`schema/re
 for (const g of groups) {
   const { e } = g;
   const id = idOf.get(e.q)!, src = [srcOf(e.q)];
-  const line = lineOfGroup(kindWordOf('group', g.kind, `${e.q} (${e.en})`), g.words, inLine(g.places).map((p) => p.label));
+  const start = dateOf(e, ABOUT, 'P571');
+  const kindWord = kindWordOf('group', g.kind, `${e.q} (${e.en})`), where = inLine(g.places).map((p) => p.label);
+  const line = g.kind === 'political-party' ? lineOfParty(kindWord, country().name, start!, where) : lineOfGroup(kindWord, g.words, where);
   const rel: Rel[] = [];
   for (const [props, pred] of [[['P740'], 'founded_in'], [['P159'], 'seat_at'], [['P276', 'P131'], 'located_in']] as const) for (const p of placesIn(e, ...props)) rel.push([pred, p.id, { s: 0 }]);
   const located = rel.some((r) => r[0] === 'located_in');
-  const start = dateOf(e, ABOUT, 'P571');
   push('group', {
-    id, kind: g.kind, label: e.en!, names: namesWith(e, e.en!), desc: line, ...(located ? {} : { tie: line }), ...(start ? { start } : {}), rel, ext: { wikidata: e.q }, src, prov: PROV,
+    id, kind: g.kind, label: e.en!, names: namesWith(e, e.en!), desc: line, ...(located ? {} : { tie: TIED.get(e.q)?.[2] ?? line }), ...(start ? { start } : {}), rel, ext: { wikidata: e.q }, src, prov: PROV,
     imp: 3, ...(territory(g.places) ? { flags: ['western-sahara'] } : {}),
   }, e);
 }

@@ -10,6 +10,7 @@ import sqlite3
 import sys
 import tempfile
 import unittest
+import unittest.mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -498,6 +499,31 @@ class HardFacts(unittest.TestCase):
         self.assertTrue(self.silent('massacre', 'he spared neither age nor sex', 'The vizier was killed.'))
         self.assertFalse(self.silent('massacre', 'he spared neither age nor sex', 'They killed people of every age.'))
         self.assertTrue(self.silent('women', 'even women of respectability were not safe', 'He rode through the streets at night.'))
+
+    def test_the_default_classes_hold_the_lands_and_the_doors(self):
+        self.assertIn('land', HARD.CLASSES)
+        self.assertIn('door', HARD.CLASSES)
+
+    def test_a_class_is_read_with_its_cards_and_each_card_by_itself(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / 'content' / 'en' / 'land'
+            folder.mkdir(parents=True)
+            (folder / 'a-land.md').write_text('---\nid: land/a-land\n---\nThe land. {cite:a-book p.4 "land"}\n', encoding='utf-8')
+            cards = [{'id': c, 'matter': 'What was it?', 'views': [{'label': 'One view', 'says': f'{c} one. {{cite:a-book p.5 "one"}}'},
+                                                                  {'label': 'Another', 'says': 'They were killed.'}]} for c in ('first', 'second')]
+            (folder / 'a-land.views.json').write_text(json.dumps({'cards': cards}), encoding='utf-8')
+            (folder / 'a-land.cites.json').write_text('{}', encoding='utf-8')
+            with unittest.mock.patch.object(HARD, 'ROOT', Path(tmp)):
+                files = HARD.texts_of('land')
+                self.assertEqual([f.name for f in files], ['a-land.md', 'a-land.views.json'])
+                self.assertEqual(HARD.texts_of('content/en/land/a-land.views.json'), [files[1]])
+                self.assertEqual(HARD.texts_of('door'), [])
+                self.assertEqual(HARD.texts_of('content/en/land/no-land.md'), [])
+            self.assertEqual([t for t, _ in HARD.parts_of(files[0])], [''])
+            parts = HARD.parts_of(files[1])
+            self.assertEqual([t for t, _ in parts], ['card first', 'card second'])
+            self.assertEqual(HARD.CITE.findall(parts[0][1]), [('a-book', ' p.5', 'one')])
+            self.assertIn('killed', parts[0][1])
 
     def test_every_kind_knows_a_page_and_a_text(self):
         for kind, (on_page, in_text) in HARD.DEEP.items():
