@@ -640,6 +640,8 @@ for (const m of monuments) {
   if (odd) bump('Tifinagh name with other signs: not shown');
   const rel: Rel[] = m.up ? [['located_in', m.up.id, { s: 0 }]] : [];
   const src = [srcOf(e.q)];
+  // A date from a page of a book (schema/record-fixes.json, `dates`) has its own source in the record.
+  const { start } = datesFrom(e, src, m.start, undefined);
   const by: Record<string, string[]> = {};
   for (const [p, pred] of [['P88', 'commissioned_by'], ['P112', 'founded_by'], ['P84', 'designed_by'], ['P138', 'named_after']] as const) {
     for (const item of best(e, p)) {
@@ -654,9 +656,11 @@ for (const m of monuments) {
   if (rulersIn(e, ['P170']).length) bump('creator: the list of predicates has none for the maker of a monument: no relation');
   // The chapter of its date. A monument with no date that a ruler founded or commissioned takes the chapter of that
   // ruler, when every such ruler has the same chapter.
-  const chapter = m.start ? chapterForDate(m.start, yearFor(m.start))?.id : undefined;
+  const chapter = start ? chapterForDate(start, yearFor(start))?.id : undefined;
+  if (chapter && m.row?.chapter && chapter !== m.row.chapter) throw new Error(`${e.q} (${e.en}): schema/listed-monuments.json gives the chapter ${m.row.chapter}, and the date lies in ${chapter}`);
   const ofFounders = new Set(rel.filter((x) => x[0] === 'commissioned_by' || x[0] === 'founded_by').map((x) => chapterOfPerson.get(x[1])));
-  if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]);
+  // The chapter that a page names stays the evidence, also where a date agrees with it.
+  if (chapter && !(start!.s !== undefined && m.row?.chapter)) rel.push(['in_period', chapter, { s: start!.s ?? 0, by: 'date' }]);
   else if (m.row?.chapter) rel.push(['in_period', m.row.chapter, { s: src.push(m.row.src!) - 1, by: 'source' }]);
   else if (ofFounders.size === 1 && [...ofFounders][0]) { rel.push(['in_period', [...ofFounders][0]!, { s: 0, by: 'founder' }]); bump('monument with no date: the chapter of the ruler who founded it'); }
   const at = positionOf(e);
@@ -667,9 +671,9 @@ for (const m of monuments) {
   const kindWord = KINDS.monument?.[m.kind]?.[0];
   if (!kindWord) throw new Error(`${e.q} (${e.en}): schema/wikidata-types.json gives the kind "${m.kind}", which schema/kinds.json does not have for a monument`);
   push('monument', {
-    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, m.start, { founded: by.founded_by, commissioned: by.commissioned_by }),
+    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, start, { founded: by.founded_by, commissioned: by.commissioned_by }),
     // A monument that no place of the museum holds is there by the list, and the line of the list says what ties it to the country.
-    ...(m.up || !m.row ? {} : { tie: m.row.line }), ...datesOfEntity(src, e.q, m.start), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
+    ...(m.up || !m.row ? {} : { tie: m.row.line }), ...datesOfEntity(src, e.q, start), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
     imp: e.nsl >= 15 ? 2 : 3,
   }, e);
 }
@@ -887,7 +891,9 @@ for (const [q, t] of TOPICS) {
 
 // A row of the care notice names a record of this run, or a place, which tools/ingest/places.ts writes.
 const cared = new Set(Object.values(recs).flatMap((l) => l.map((r) => r.ext?.wikidata)));
-for (const [q, row] of CARE) if (!cared.has(q) && !placeOf.has(q)) throw new Error(`schema/record-fixes.json (care): no record is ${q} "${row[1]}"`);
+// The row of a door is for tools/ingest/base.ts.
+const doorIds = new Set((JSON.parse(readFileSync(join(ROOT, 'schema', 'doors.json'), 'utf8')).doors as { wikidata?: string }[]).map((d) => d.wikidata));
+for (const [q, row] of CARE) if (!cared.has(q) && !placeOf.has(q) && !doorIds.has(q)) throw new Error(`schema/record-fixes.json (care): no record is ${q} "${row[1]}"`);
   else if (row[4] && !Object.values(recs).some((l) => l.some((r) => r.id === row[4] && r.ext?.wikidata === q))) throw new Error(`schema/record-fixes.json (care): ${q} is not the entity of ${row[4]}`);
 for (const q of FIXED_DATES.keys()) if (!usedDates.has(q)) throw new Error(`schema/record-fixes.json (dates): no record of this run is ${q}`);
 

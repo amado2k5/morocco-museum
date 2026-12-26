@@ -1,5 +1,5 @@
 ---
-title: Trial walk along the river
+title: Trial walk through the lands
 kind: walk
 line: A trial story that tests the pages of a story; it is not part of the museum.
 by: trial text
@@ -8,21 +8,23 @@ written: 2026-12-24
 
 This is trial text for the layout of a story. It has no facts. The real stories have a source for each statement.
 
-## Abu Simbel
-:: place monument/abu-simbel
-:: picture media/commons-21975192
-:: see place/abu-simbel, place/aswan
+## The madrasa
+at: monument/al-attarine-madrasa
+:: picture media/trial-1
+:: see place/fez, place/taza
 
 Trial text for the first stop. It is three sentences long. This is the third sentence of the trial text, and it is a little longer than the others so that the line wraps on a wide screen.
 
-## Kom Ombo
-:: place place/kom-ombo
-:: picture media/commons-151901926
+## The second city
+at: place/meknes
+:: picture media/trial-2
 
-Trial text for the second stop. A link to a record: [Edfu](/place/edfu/).
+Trial text for the second stop. A link to a record: [Sefrou](/place/sefrou/).
+
+What do you see first?
 
 ## Two accounts
-:: place place/memphis
+at: place/volubilis
 
 A trial part with two labelled accounts.
 
@@ -38,8 +40,7 @@ Trial text of the second account. It has two sentences too.
 
 Text after the accounts.
 
-## Giza
-:: place place/giza
-:: picture media/commons-38128163
+## The last stop
+at: place/azrou
 
 Trial text for the last stop.
