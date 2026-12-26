@@ -272,7 +272,7 @@ export const sourcesCheck: Check = {
 };
 
 /** Where an id can stand for an entity of the museum: the lists, the records and what is made from them. */
-const LISTS_OF_IDS = ['index/', 'schema/', 'data/', 'derived/'];
+export const LISTS_OF_IDS = ['index/', 'schema/', 'data/', 'derived/'];
 /** The one place that may hold an id of the hard block: the list `leave_out` itself, which has ids and no name. */
 const LEAVE_OUT = 'schema/record-fixes.json';
 /**
@@ -292,6 +292,13 @@ export function leftOutProblems(files: Iterable<[file: string, text: string]>, i
   return problems;
 }
 
+/** The ids are held against every list and record; the names, which are words, against the lists alone. */
+export function idProblems(ids: string[], names: string[] = [], files = trackedFiles().filter((f) => LISTS_OF_IDS.some((d) => f.startsWith(d)) && isText(f))): Problem[] {
+  const texts = files.map((f): [string, string] => [f, read(f).toString('utf8')]);
+  const isList = (f: string) => f.startsWith('index/') || f.startsWith('schema/');
+  return [...leftOutProblems(texts.filter(([f]) => isList(f)), ids, names), ...leftOutProblems(texts.filter(([f]) => !isList(f)), ids)];
+}
+
 export const safetyCheck: Check = {
   name: 'safety',
   about: 'no tracked file that is text, and no file name, names a listed organisation, and no tracked list holds an entity that the hard block leaves out (the content-safety rule)',
@@ -300,8 +307,7 @@ export const safetyCheck: Check = {
     this.note = note;
     // Without the work folder the ids of the readers are known; with it, every id that the ingest drops; on the Mac of the ingest the private list too.
     const ids = blockedInWork(WORK, (schema('record-fixes.json') as { leave_out: string[][] }).leave_out.map((r) => r[0]!));
-    const lists = trackedFiles().filter((f) => LISTS_OF_IDS.some((d) => f.startsWith(d)) && isText(f));
-    problems.push(...leftOutProblems(lists.map((f): [string, string] => [f, read(f).toString('utf8')]), [...ids.ids, ...privateIdsIfThere()], ids.names));
+    problems.push(...idProblems([...ids.ids, ...privateIdsIfThere()], ids.names));
     return problems;
   },
 };
