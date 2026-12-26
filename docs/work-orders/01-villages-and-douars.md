@@ -86,7 +86,8 @@ Its page: `/place/aarab-sebbah-gheris/`.
    French label does not stand in for the English one. The flag `romanised` is not used for places.
 8. A position outside the frame, or with its two numbers in the wrong order, is never used; the tool stops on the second
    (D53).
-9. A douar south of 27°40′ north gets the flag `western-sahara`; the units above it take the flag too (D53, D60). No
+9. A douar south of 27°40′ north gets the flag `western-sahara`; the units above it take the flag too (D53, D60).
+   The flag of a commune follows the point of its seat, and no outline of a commune is asked for. No
    text names a country for the ground (D43).
 10. The word is "douar" or "village" as the source types it. "City" and "town" are the census's words (D58).
 11. `population` never sums over split douars: `kind` "split" means that the list gives a douar in parts. Each line of the
