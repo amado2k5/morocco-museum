@@ -76,6 +76,8 @@ for (const [cls, list] of store.byClass) {
   if (only && !only.includes(cls)) continue;
   let n = 0;
   for (const r of sample < Infinity ? sampled(list) : list) {
+    // The floor of a page (site/lib/floor.ts): the record is a row of its parent's page, and has no page of its own.
+    if (r.below) continue;
     if (n++ >= limit) break;
     const { html, groups } = recordPage(store, r);
     out.page(r.url, html);

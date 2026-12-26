@@ -22,6 +22,8 @@ function lists(store: Store): Lists {
     if (!c.page) continue;
     kinds.set(cls, new Set((store.byClass.get(cls) ?? []).map((r) => r.kind)).size);
     for (const r of store.byClass.get(cls) ?? []) {
+      // A step leads to a page: a record below the floor has none.
+      if (r.below) continue;
       const key = listOf(r);
       const l = out.get(key);
       if (l) l.order.push(r); else out.set(key, { order: [r], at: new Map() });

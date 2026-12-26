@@ -1,0 +1,137 @@
+// The floor of a page (target T6; docs/engineering/18-page-types.md, section 2; decision D77). One function says
+// whether a record has a page. The generator asks it (store.ts gives each record without a page the address of its
+// parent), and so do the graph, the coverage and the check `floor`: nobody decides it a second time.
+//
+// A record of a class that gets pages has a page only when all three hold:
+//   1. label: a label in English, and a line "In one line" that is not the raw description of a source;
+//   2. tie:   a stated tie to Morocco: a place, a state or a chapter, or a link to a record that has one;
+//   3. more:  an account, or a picture, or three or more sourced facts or links of different kinds, or, for a
+//             place, a position.
+// One exception: the only Latin name of many monuments is French ("Borj de l'Étoile"). Such a name, tagged `fr` in
+// the names of the record, passes for the label of a monument.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { CLASS_INDEX, OWN_PAGES } from './class-index.ts';
+import type { R, Store } from './store.ts';
+
+/**
+ * The classes that stand outside the floor. The museum itself defines the chapters, the lands and the doors, and it
+ * writes the stories. A source has a page because every citation leads to it: without the page nobody could check
+ * the citation. Target T6 names neither.
+ */
+export const ALWAYS = ['period', 'land', 'door', 'story', 'source'];
+export type Lack = 'label' | 'tie' | 'more';
+/** How many different kinds of facts and links stand for an account or a picture. */
+export const KINDS = 3;
+
+type Look = Pick<Store, 'byId'>;
+/** The path of the account of a record, whether it is written or not. */
+export const accountFile = (r: Pick<R, 'id'>): string => `content/en/${r.id}.md`;
+const written = (r: Pick<R, 'id'>): boolean => existsSync(join(ROOT, accountFile(r)));
+
+/** Classes whose label is made of words, and not only of a proper name: a title in another language is no English label. */
+const TITLED = ['monument', 'object', 'event', 'work', 'topic', 'group', 'route', 'state'];
+/**
+ * The label: Latin letters, and for a thing with a title not a title that the record gives in another language
+ * only. The name of a place or a person ("Casablanca") is the same word in English and in French.
+ */
+export function hasEnglishLabel(r: Pick<R, 'cls' | 'label' | 'names'>): boolean {
+  if (!/\p{Script=Latin}/u.test(r.label) || /[^\p{Script=Latin}\p{Script=Common}\p{Script=Inherited}]/u.test(r.label)) return false;
+  if (!TITLED.includes(r.cls)) return true;
+  const tags = (r.names ?? []).filter((n) => n.t === r.label).map((n) => n.lang);
+  // The Latin form of a name in another script is how English writes the name.
+  if (!tags.length || tags.some((x) => x === 'en' || x.startsWith('en-') || x === 'mul' || /-Latn$/i.test(x))) return true;
+  if ((r.names ?? []).some((n) => n.tr === r.label)) return true;
+  return r.cls === 'monument' && tags.includes('fr');
+}
+
+/** The line under the title is there, and it is not copied from a source. The line of a record of islam.museum is a line that a museum wrote. */
+export function hasOwnLine(r: Pick<R, 'desc' | 'x' | 'src'>): boolean {
+  if (!r.desc?.trim()) return false;
+  const from = typeof r.x?.ds === 'number' ? r.src[r.x.ds]?.id : undefined;
+  return from === undefined || from === 'source/islam-museum' || from === 'source/morocco-museum';
+}
+
+/**
+ * The tie that the record states itself: the line of the tie, or an edge to a place, a state, a land or a chapter of
+ * the museum. A chapter that the museum only worked out from a year (`by: "date"`) is no tie: every thing of the
+ * world has a year.
+ */
+function ownTie(store: Look, r: R): boolean {
+  if (r.cls === 'place' || r.cls === 'state' || (typeof r.tie === 'string' && r.tie.trim())) return true;
+  return (r.rel ?? []).some((e) => {
+    const x = store.byId.get(e[1]);
+    if (!x) return false;
+    return x.cls === 'place' || x.cls === 'state' || x.cls === 'land' || (x.cls === 'period' && e[2]?.by !== 'date');
+  });
+}
+export function hasTie(store: Look, r: R): boolean {
+  if (ownTie(store, r)) return true;
+  for (const id of [...(r.rel ?? []).map((e) => e[1]), ...(r.inb ?? []).map((e) => e[1])]) {
+    const x = store.byId.get(id);
+    if (x && !['media', 'source', 'period'].includes(x.cls) && ownTie(store, x)) return true;
+  }
+  return false;
+}
+
+/** The different kinds of sourced facts and links of a record, for the third condition. */
+export function kindsOf(r: R): Set<string> {
+  const kinds = new Set<string>();
+  const sourced = (s: unknown) => Boolean(r.src[typeof s === 'number' ? s : 0]);
+  if ((r.start && sourced(r.start.s)) || (r.end && sourced(r.end.s))) kinds.add('date');
+  for (const f of r.facts ?? []) if (sourced(f.s)) kinds.add(`fact:${f.k}`);
+  // The chapter of a year is worked out from the date, and is no second fact.
+  for (const e of r.rel ?? []) if (e[2]?.by !== 'date' && sourced(e[2]?.s)) kinds.add(`link:${e[0]}`);
+  for (const e of r.inb ?? []) kinds.add(`from:${e[0]}`);
+  return kinds;
+}
+
+/** Something to read or to see beyond the name. `has` says whether the account of a record is written; a test gives its own. */
+export function hasMore(store: Look, r: R, has: (r: R) => boolean = written): boolean {
+  if (r.cls === 'place' && r.geo) return true;
+  if (has(r) || (typeof r.x?.summary === 'string' && r.x.summary.trim() !== '' && r.x.summary !== r.desc)) return true;
+  if (!r.flags?.includes('no-depiction') && (r.img ?? []).some((id) => { const m = store.byId.get(id); return Boolean(m?.file) && !m!.flags?.includes('prophet-depiction'); })) return true;
+  return kindsOf(r).size >= KINDS;
+}
+
+/** What a record lacks for a page of its own. An empty list: it has a page. */
+export function lacks(store: Look, r: R, has?: (r: R) => boolean): Lack[] {
+  if (ALWAYS.includes(r.cls)) return [];
+  const out: Lack[] = [];
+  if (!hasEnglishLabel(r) || !hasOwnLine(r)) out.push('label');
+  if (!hasTie(store, r)) out.push('tie');
+  if (!hasMore(store, r, has)) out.push('more');
+  return out;
+}
+
+/** The edges that say where a record belongs, the most telling first. Any other edge comes after them. */
+const BELONGS = ['located_in', 'part_of', 'held_by', 'occurred_at', 'ruler_of', 'member_of', 'written_by', 'found_at', 'made_in', 'buried_in', 'died_in', 'born_in'];
+/**
+ * The record on whose page a record without a page stands as a row: the first record that it points to and that has
+ * a page of the common kind, which lists what points to it. Undefined: the row is in the list of the class alone.
+ */
+export function parentOf(store: Look, r: R, predicates: Record<string, unknown>): R | undefined {
+  const holder = r.within?.length ? store.byId.get(r.within[r.within.length - 1]!) : undefined;
+  if (holder && !holder.below) return holder;
+  const at = (p: string) => { const i = BELONGS.indexOf(p); return i < 0 ? BELONGS.length : i; };
+  for (const e of [...(r.rel ?? [])].sort((a, b) => at(a[0]) - at(b[0]))) {
+    const x = store.byId.get(e[1]);
+    if (x && x !== r && !x.below && predicates[e[0]] && !OWN_PAGES.includes(x.cls) && x.cls !== 'media' && x.cls !== 'source') return x;
+  }
+  return undefined;
+}
+
+/**
+ * Applies the floor to a whole store: a record below it gets `below`, with what it lacks, and its address becomes
+ * the address of its parent's page, or of the list of its class. So every way to the record leads to its row.
+ */
+export function applyFloor(store: Pick<Store, 'byId' | 'schema'>, has?: (r: R) => boolean): void {
+  const low: R[] = [];
+  for (const r of store.byId.values()) {
+    if (!store.schema.classes[r.cls]?.page) continue;
+    const l = lacks(store, r, has);
+    if (l.length) { r.below = l; low.push(r); }
+  }
+  for (const r of low) r.url = parentOf(store, r, store.schema.predicates)?.url ?? CLASS_INDEX[r.cls] ?? '/';
+}

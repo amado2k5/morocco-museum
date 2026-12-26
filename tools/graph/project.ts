@@ -14,6 +14,7 @@ import { foldLabel } from '../../workers/graph/src/fold.js';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import { ROOT } from '../ingest/lib/paths.ts';
 import type { Rec } from '../ingest/lib/types.ts';
+import { load } from '../../site/lib/store.ts';
 
 /** Raise this number when the shape of a row changes. Every hash changes, so the next sync writes every row again. */
 export const PROJECTION_VERSION = 1;
@@ -334,9 +335,14 @@ export function project(records: Iterable<Rec>, options: ProjectOptions = {}): P
   return { nodes, rels, rev: revisionOf(nodes, rels), report };
 }
 
-/** The projection of the records in git. */
+/** The projection of the records in git. A record below the floor of a page is no node (site/lib/floor.ts, decision D77). */
 export function projectData(options: ProjectOptions = {}): Projection {
-  return project(allRecords(), options);
+  const below = new Set([...load().byId.values()].filter((r) => r.below).map((r) => r.id));
+  return project(withPage(allRecords(), below), options);
+}
+
+function* withPage(records: Iterable<Rec>, below: ReadonlySet<string>): Generator<Rec> {
+  for (const r of records) if (!below.has(r.id)) yield r;
 }
 
 const total = (counts: Counts): number => Object.values(counts).reduce((a, b) => a + b, 0);
