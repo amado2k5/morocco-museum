@@ -326,6 +326,11 @@ async function lookAtAtlas(page: Page): Promise<void> {
   await open(ATLAS);
   if (files.sort().join() !== 'index,rivers,top') add('the first view', `it asks for ${files.join(', ')}, not only for the index, the rivers and the best-known places`);
   if (!await listed() || await note()) add('the first view', `${await listed()} places are listed and the map says "${await note()}"`);
+  // The points are drawn on a canvas, so the list is the way in without a mouse: it names every place that the count names.
+  const counted = async () => Number(/[\d,]+/.exec(await page.textContent('#atlas-count') ?? '')?.[0].replace(',', ''));
+  if (await listed() !== await counted()) add('the first view', `the list names ${await listed()} places and the map counts ${await counted()}`);
+  await open(`${ATLAS}?at=9/27.15/-13.2`);
+  if (await listed() !== await counted() || !await page.locator('#atlas-list .atlas-pop-note').count()) add('a view of Laayoune', `the list names ${await listed()} places of ${await counted()}, ${await page.locator('#atlas-list .atlas-pop-note').count()} with the standing note`);
   // At every size the box has the shape of the frame, the first view is the widest one, and no name leaves the box.
   for (const [label, w, hgt] of SIZES) {
     await page.setViewportSize({ width: w, height: hgt });

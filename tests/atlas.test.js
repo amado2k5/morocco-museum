@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { ancestor, stepsToTry } from '../site/scripts/basemap-layer.js';
-import { CLOSE, landRings, NEAR, pointStore } from '../site/scripts/atlas-points.js';
+import { CLOSE, entry, landRings, listed, MOST, NEAR, pointStore, popup, say } from '../site/scripts/atlas-points.js';
 import { stillLand } from '../site/lib/atlas-frame.ts';
 import { atlasStrings } from '../site/templates/atlas.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
@@ -93,7 +93,7 @@ test('the points cannot be loaded: a sentence says so and leads to the lists, an
 test('the page gives the script every word that the script says, and no word that it does not say', () => {
   const given = new Set(Object.keys(S));
   const used = new Set([...(SCRIPT + POINTS).matchAll(/\bS\.([A-Za-z]+)/g)].map((m) => m[1]));
-  assert.match(SCRIPT, /S\[`g\.\$\{p\[4\]\}`\]/);
+  assert.match(POINTS, /S\[`g\.\$\{p\[4\]\}`\]/);
   for (const g of ALL) used.add(`g.${g}`);
   assert.deepEqual([...used].sort(), [...given].sort());
 });
@@ -123,4 +123,34 @@ test('the land under the tiles is the land of the still picture, back in its pla
   const inside = ([lat, lon]) => rings.reduce((n, r) => n + r.reduce((k, [a, b], i) => { const [c, d] = r[(i + 1) % r.length]; return k + ((a > lat) !== (c > lat) && lon < ((d - b) * (lat - a)) / (c - a) + b ? 1 : 0); }, 0), 0) % 2 === 1;
   assert.equal(inside([34.04, -5]), true);
   assert.equal(inside([34.04, -12]), false);
+});
+
+/** Enough of a document for the words of a point: elements with attributes and children, written as text. */
+class Node { constructor(tag) { this.tag = tag; this.attrs = {}; this.kids = []; } setAttribute(k, v) { this.attrs[k] = v; } append(...kids) { this.kids.push(...kids); }
+  get text() { return this.kids.map((k) => (typeof k === 'string' ? k : k.text)).join(''); }
+  all(name) { return this.kids.flatMap((k) => (typeof k === 'string' ? [] : [...(k.attrs.class === name ? [k] : []), ...k.all(name)])); } }
+globalThis.document = { createElement: (tag) => new Node(tag) };
+
+test('a place in Western Sahara opens with the standing note on the map and carries it in the list; no other place does', () => {
+  const smara = [26.7384, -11.6719, 'place/smara', 'Smara', 's', 2, 40, 'السمارة', 1, 1];
+  const note = `${S.noteTitle}. ${S.note}`;
+  assert.ok(S.note.length > 100);
+  for (const show of [popup, entry]) {
+    assert.deepEqual(show(smara, S, INDEX.files[1]).all('atlas-pop-note').map((n) => n.text), [note], show.name);
+    // The faulty case: the same place without its mark has no note, so the mark decides and nothing else.
+    assert.deepEqual(show(smara.with(9, 0), S, INDEX.files[1]).all('atlas-pop-note'), [], show.name);
+    assert.deepEqual(show(FEZ, S, INDEX.files[0]).all('atlas-pop-note'), [], show.name);
+    assert.match(show(FEZ, S, INDEX.files[0]).text, /^Fez فاسTown, village or quarter · Fez, Meknes and the Saïs$/);
+  }
+});
+
+test('the list names every place that the map draws, and says in words how many wait', () => {
+  const many = (n) => Array.from({ length: n }, (_, i) => FEZ.with(2, `place/p${i}`));
+  for (const n of [0, 41, 73, MOST]) assert.deepEqual([listed(many(n)).drawn.length, listed(many(n)).more], [n, 0]);
+  const { drawn, more } = listed(many(MOST + 7));
+  assert.deepEqual([drawn.length, more], [MOST, 7]);
+  assert.equal(say(S.listMore, more), '7 more places and monuments are in view and are not in this list. Come closer to see them.');
+  // The script draws and lists the same points, and cuts neither again.
+  assert.match(SCRIPT, /\.\.\.drawn\.map\(\(p\) => entry\(p, S, land\(p\)\)\)/);
+  assert.doesNotMatch(SCRIPT, /\.slice\(0, \d+\)\.map/);
 });

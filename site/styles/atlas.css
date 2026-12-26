@@ -46,7 +46,7 @@ html:not([data-js]) .atlas :is(.atlas-controls, .atlas-map, .atlas-key, .atlas-i
 .atlas-lines { margin: var(--s-3) 0 0; border: 1px solid var(--line-strong); font: 400 var(--t--1)/1.5 var(--sans); }
 .atlas-lines p { margin: 0; }
 .atlas-lines label { display: inline-flex; align-items: center; gap: .4em; min-height: 2.75rem; font-weight: 600; }
-.atlas-count, .atlas-credit { max-width: 60rem; margin: var(--s-2) 0 0; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }
+.atlas-count, .atlas-more, .atlas-credit { max-width: 60rem; margin: var(--s-2) 0 0; color: var(--text-muted); font: 400 var(--t--1)/1.5 var(--sans); }
 /* What the map has to say about itself stands on its lower edge, so that nothing moves when it comes. */
 .atlas-notes { position: absolute; inset: auto 0 0; z-index: 1; background: var(--bg-raised); }
 .atlas-note { margin: 0; padding: var(--s-2) var(--s-3); color: var(--text); font: 600 var(--t--1)/1.5 var(--sans); }
@@ -79,7 +79,7 @@ html:not([data-js]) .atlas :is(.atlas-controls, .atlas-map, .atlas-key, .atlas-i
 /* A popup beside its usual place has no tip: the tip would not point at the point. */
 .atlas-moved .leaflet-popup-tip-container { visibility: hidden; }
 .atlas-pop .meta { display: block; margin-top: .15rem; color: var(--text-muted); font: 400 var(--t--1)/1.4 var(--sans); }
-.atlas-map .atlas-pop-note { margin: 0 0 var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); }
+.atlas-pop-note { margin: 0 0 var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); }
 /* Between two whole zooms the edges of two tiles share a pixel, and the page would shine through as a thin straight line
    over the ground: a line that looks like a border. The two halves add up instead (Leaflet does it for tiles that are
    images). tests/basemap.test.ts holds the rule. */

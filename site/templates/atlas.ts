@@ -28,7 +28,7 @@ export const GROUND = ['bare', 'scrub', 'crops', 'forest', 'built', 'water'] as 
 
 /** The words of the script. They are in the page, so the script holds no text of the interface. */
 export function atlasStrings(): Record<string, string> {
-  const keys = ['noRivers', 'noPoints', 'noPointsOf', 'emptyLand', 'count', 'countZoom', 'countMost', 'zoomIn', 'zoomOut', 'close', ...GROUPS.map((g) => `g.${g}`)];
+  const keys = ['noRivers', 'noPoints', 'noPointsOf', 'emptyLand', 'count', 'countZoom', 'countMost', 'listMore', 'zoomIn', 'zoomOut', 'close', ...GROUPS.map((g) => `g.${g}`)];
   return { ...Object.fromEntries(keys.map((k) => [k, t(`atlas.${k}`)])), noteTitle: t('territory.title'), note: t('territory.rule'), lineFailed: t('atlas.lines.failed') };
 }
 
