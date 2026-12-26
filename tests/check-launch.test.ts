@@ -169,7 +169,7 @@ test('the media: a kind that a deploy asks for and the index does not list, and 
 /** A museum in which every part of point 10 is full. */
 const FULL: Filled = {
   shares: [{ name: 'lands', share: 1, all: ['land/a', 'land/b'], lack: [] }], chapters: [], doors: [{ label: 'The souk', pictures: DOOR_EXAMPLES }],
-  scans: 2, unseen: [], resolutions: [], open: 3, bare: [], words: [{ slug: 'oulad', places: GROUP_FROM, list: true }, { slug: 'douar', places: 0, list: false }], nodes: 2000, floor: minNodesFor(2000),
+  scans: 2, unseen: [], resolutions: [], open: 3, bare: [], words: [{ slug: 'oulad', places: GROUP_FROM, list: true }, { slug: 'douar', places: 0, list: false }], nodes: 2000, floor: minNodesFor(2000), compared: true,
 };
 const said = (more: Partial<Filled>) => filledPoints({ ...FULL, ...more }).map((p) => p.message);
 
@@ -188,6 +188,7 @@ test('what a part of the museum lacks is a point with its name, its count and th
   // The scans whose title page nobody has looked at.
   assert.match(said({ unseen: ['source/a-book'] })[0]!, /title page of 1 of 2 scans .*source\/a-book/);
   assert.deepEqual(said({ resolutions: ['the shelf lacks 9999'] }), ['the shelf lacks 9999']);
+  assert.match(said({ compared: false })[0]!, /no line "In one line" could be compared/);
   assert.match(said({ bare: ['person/x'] })[0]!, /^1 of 3 people without a date of death .*person\/x/);
 });
 

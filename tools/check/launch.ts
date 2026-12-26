@@ -23,6 +23,7 @@ import { arabicName, hasThumb } from '../../site/templates/parts.ts';
 import { rulersOf } from '../../site/templates/calendar.ts';
 import { REFUSED_FILE, readLeads } from '../ingest/lib/pictures.ts';
 import { termsOf, wordFile } from '../../site/scripts/search-text.js';
+import { NOT_COMPARED, STORED } from './ledes.ts';
 import { ROOT, trackedFiles, type Problem } from './lib.ts';
 
 /** Classes that a hall or a page family of the museum shows. Each must have a record. */
@@ -193,6 +194,8 @@ export interface Filled {
   /** For each common first word of the Arabic names: how many places begin with it, and whether it has a list. */
   words: { slug: string; places: number; list: boolean }[];
   nodes: number; floor: number;
+  /** Whether the lines "In one line" could be compared with the stored descriptions (tools/check/ledes.ts). */
+  compared: boolean;
 }
 
 /** The rows of schema/standing.json: the resolutions of the Security Council on Western Sahara that the museum knows of. */
@@ -266,6 +269,7 @@ export function filledToday(): Filled {
     ...people,
     words: FIRST_WORDS.map(([word, slug]) => ({ slug, places: firsts.get(arabicSortKey(word)) ?? 0, list: lists.has(slug) })),
     nodes: projectData().nodes.length, floor: workflowMinNodes(),
+    compared: STORED.some((f) => existsSync(f)),
   };
   return filledOnce;
 }
@@ -281,6 +285,7 @@ export function filledPoints(f: Filled): Problem[] {
   for (const c of f.chapters) say('content/en/', `the chapter "${c.label}" has ${c.has} record${c.has === 1 ? '' : 's'} with an account; its floor is ${c.floor} (T5), and schema/gaps.json has no row for ${c.id}`);
   for (const d of f.doors) if (d.pictures < DOOR_EXAMPLES) say('data/', `the door "${d.label}" has ${d.pictures} example(s) with a picture; the floor is ${DOOR_EXAMPLES}`);
   if (f.unseen.length) say('schema/library-books.json', `the title page of ${f.unseen.length} of ${f.scans} scans of the library was not looked at (no row in "seen" with its record, its volume, a day and what the page says): ${first(f.unseen)}`);
+  if (!f.compared) say('data/', `${NOT_COMPARED}; run this check on the machine that has them`);
   for (const lack of f.resolutions) say(STANDING, lack);
   if (f.bare.length) say('data/person/', `${f.bare.length} of ${f.open} people without a date of death have no source that is an official text or an academic study (frame 7; the kind of the records in "src"): ${first(f.bare)}`);
   for (const w of f.words) if (w.places >= GROUP_FROM && !w.list) say('data/place/', `the list of places by Arabic name has no list of its own for the ${w.places} places whose name begins with "${w.slug}"`);

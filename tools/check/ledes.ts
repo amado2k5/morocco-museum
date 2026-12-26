@@ -8,12 +8,13 @@
 //      mark, and it ends with a full stop, a question mark or an exclamation mark. A raw description of Wikidata
 //      has neither as a rule. A record that the museum itself defines (a chapter, a land, a door: its first source
 //      is the museum) has a line of the museum's own, which may be a heading ("Sharifs of the south, sugar and gold").
-//   3. Where the stored copy of Wikidata is on the machine: no description is the description of the record's own
-//      entity, whatever its letters and its last mark. In CI the copy is absent, and the note of the check says so.
+//   3. Where the stored descriptions of Wikidata are, in the repository (index/wikidata/), in the folder of the work or on the harvest drive: no
+//      description is the description of the record's own entity, whatever its letters and its last mark. Where they are
+//      not, as in CI, the check says that it could not compare, and `npm run check:launch` holds the point open.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { allRecords, readJsonl } from '../ingest/lib/jsonl.ts';
-import { WORK } from '../ingest/lib/paths.ts';
+import { RAW, ROOT, WORK } from '../ingest/lib/paths.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import type { Check, Problem } from './lib.ts';
 
@@ -40,22 +41,26 @@ export function ledeProblems(recs: Lede[], raw?: (q: string) => string | undefin
   return out;
 }
 
+/** Where the stored descriptions can be, the first that is there. */
+export const STORED = [join(ROOT, 'index', 'wikidata', 'compact.jsonl.gz'), join(WORK, 'wd', 'compact.jsonl'), join(RAW, 'index', 'wikidata', 'compact.jsonl.gz')];
+export const NOT_COMPARED = 'the stored descriptions of Wikidata are not here: no line "In one line" could be compared with them';
+
+/** The lines of all records, compared where the descriptions are stored. `compared`: with how many descriptions, or null. */
+export function comparedLines(recs: Lede[], places: string[] = STORED): { problems: { id: string; message: string }[]; compared: number | null } {
+  const file = places.find((f) => existsSync(f));
+  if (!file) return { problems: ledeProblems(recs), compared: null };
+  const wanted = new Set(recs.map((r) => r.ext?.wikidata).filter((q): q is string => typeof q === 'string'));
+  const den = new Map<string, string>();
+  for (const e of readJsonl<{ q: string; den?: string }>(file)) if (e.den && wanted.has(e.q)) den.set(e.q, e.den);
+  return { problems: ledeProblems(recs, (q) => den.get(q)), compared: den.size };
+}
+
 export const ledesCheck: Check = {
   name: 'ledes',
   about: 'no description of Wikidata is the opening line of a page; every description is a sentence (T7)',
   run(): Problem[] {
-    const recs = [...allRecords()] as Lede[];
-    const file = join(WORK, 'wd', 'compact.jsonl');
-    let raw: ((q: string) => string | undefined) | undefined;
-    if (existsSync(file)) {
-      const wanted = new Set(recs.map((r) => r.ext?.wikidata).filter((q): q is string => typeof q === 'string'));
-      const den = new Map<string, string>();
-      for (const e of readJsonl<{ q: string; den?: string }>(file)) if (e.den && wanted.has(e.q)) den.set(e.q, e.den);
-      raw = (q) => den.get(q);
-      ledesCheck.note = `compared with the descriptions of ${den.size} entities in the stored Wikidata`;
-    } else {
-      ledesCheck.note = 'the stored Wikidata is not on this machine: the word-for-word comparison was not made';
-    }
-    return ledeProblems(recs, raw).map((p) => ({ file: `data/${p.id.slice(0, p.id.indexOf('/'))}`, message: `${p.id}: ${p.message}` }));
+    const { problems, compared } = comparedLines([...allRecords()] as Lede[]);
+    ledesCheck.note = compared === null ? NOT_COMPARED : `compared with the descriptions of ${compared} entities in the stored Wikidata`;
+    return problems.map((p) => ({ file: `data/${p.id.slice(0, p.id.indexOf('/'))}`, message: `${p.id}: ${p.message}` }));
   },
 };
