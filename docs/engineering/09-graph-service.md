@@ -50,6 +50,7 @@ query to a database. It stays inside narrow limits:
   enters a statement only as a parameter, after [`params.js`](../../workers/graph/src/params.js) has checked it. The
   Worker never accepts a statement from outside.
 - It only reads. Its 1 write is the daily heartbeat (section 9).
+- It talks to 1 database: the instance of this museum (section 2, "Whose database it is").
 - Every page of the museum is complete without it (section 8).
 
 ## 2. The parts
@@ -65,8 +66,8 @@ page ── /api/graph/* ── site Worker ── binding GRAPH ── graph Wo
 | Projection | [`tools/graph/project.ts`](../../tools/graph/project.ts) | turns the records into rows of nodes and relationships; pure functions |
 | Schema | [`tools/graph/schema.cypher`](../../tools/graph/schema.cypher) | 2 constraints and 2 indexes |
 | Sync | [`tools/graph/sync.ts`](../../tools/graph/sync.ts) | makes the database agree with the projection |
-| Client of the tools | [`tools/graph/neo4j.ts`](../../tools/graph/neo4j.ts) | 1 HTTPS request for each statement; never prints a connection value |
-| Instance tool | [`tools/graph/instance.mjs`](../../tools/graph/instance.mjs) | `check` reads; `awake` writes the heartbeat |
+| Client of the tools | [`tools/graph/neo4j.ts`](../../tools/graph/neo4j.ts) | 1 HTTPS request for each statement; refuses an address of another instance; never prints a connection value |
+| Instance tool | [`tools/graph/instance.mjs`](../../tools/graph/instance.mjs) | `check` reads; `awake` writes the heartbeat; both refuse a database of another museum |
 | Worker | [`workers/graph/src/`](../../workers/graph/src/service.js) | answers the questions |
 | Configuration | [`wrangler.production.toml`](../../workers/graph/wrangler.production.toml), [`wrangler.uat.toml`](../../workers/graph/wrangler.uat.toml) | names, cron, variables, rate limit |
 
@@ -75,6 +76,46 @@ Git is the only source. The database is a read copy, and only `sync.ts` writes r
 The tools and the Worker both use Neo4j's HTTP Query API: a POST to `https://<host>/db/<database>/query/v2` with
 Basic authentication, and the parameters apart from the statement text. There is no driver and no dependency. The
 reason is in the workflows: no package of another author is installed in a job that holds the database secrets.
+
+### Whose database it is
+
+The 4 `NEO4J_` secrets say where the database is. A wrong secret could point to the instance of another museum.
+Two checks stand in the way, and every part that connects makes them.
+
+**1. The address names this museum's instance.** The host name of an AuraDB instance begins with the id of the
+instance. The id of this museum's instance is public (`docs/kickoff/founder-decisions.md`), and it is written in 3
+places that a test holds equal (`tests/graph-worker.test.js`):
+
+| Place | Read by |
+|---|---|
+| `graph.instance` in [`site/config/site.json`](../../site/config/site.json) | the tools: `museumInstance()` in `neo4j.ts` |
+| `GRAPH_INSTANCE` in `wrangler.production.toml` | the production graph Worker |
+| `GRAPH_INSTANCE` in `wrangler.uat.toml` | the UAT graph Worker |
+
+`namesInstance(uri, id)` is true when the host name of `NEO4J_URI`, in lower case and without a user part or a
+port, begins with the id and a dot. The tools and the Worker each have the function, and a test gives both the same
+addresses.
+
+- The tools: `configFrom()` in `neo4j.ts` reads the 4 values from the environment and refuses an address of another
+  instance. The sync, `check` and `awake` all read their connection there, so none of them sends a request.
+- The Worker: `connect()` in [`neo4j.js`](../../workers/graph/src/neo4j.js) refuses before any query and before the
+  heartbeat. A Worker without `GRAPH_INSTANCE` refuses every connection.
+
+The message is a fixed text: "the NEO4J_URI secret does not name this museum's instance". It holds no part of the
+address, no user name, no password and no database name.
+
+**2. The database carries this museum's stamp, or none.** The sync writes the stamp on the node
+`Meta {id: 'sync'}`. It is the name of the package in [`package.json`](../../package.json), `morocco-museum`, and the
+Worker knows it as `MUSEUM`.
+
+- The sync refuses a database with another stamp (section 4).
+- The heartbeat of the Worker reads the stamp first (`STAMP` in `statements.js`, the same text as `READ_META` in
+  `sync.ts`). With another stamp it writes nothing.
+- `check` and `awake` read the stamp first too (`ownStamp()` in `instance.mjs`).
+- A database that no sync has stamped yet is allowed: the heartbeat keeps a new instance awake before the first
+  sync.
+
+The 5 questions and `health` only read, so they make check 1 and not check 2.
 
 ## 3. The projection
 
@@ -107,8 +148,8 @@ limit is 85% of the Free limit. `--max-nodes` and `--max-rels` give other limits
 
 **Never loaded**: the classes `media` and `source` (`NOT_LOADED`).
 
-**The order of nodes** (`NODE_STEPS`). The projection sorts all records by step and cuts at the node limit, so the
-last step is cut first:
+**The order of nodes** (`NODE_STEPS`). The projection sorts all records by step. Both limits cut from the end of
+this order, so the last step is cut first:
 
 1. records of importance 1 and 2;
 2. people, monuments, states, events, works, topics, then the other small classes (`CLASS_ORDER`);
@@ -118,16 +159,34 @@ last step is cut first:
 5. the remaining objects;
 6. villages and douars: every other place.
 
-So a village is loaded only while there is room under the node limit.
+So a village is loaded only while there is room under both limits.
 
-**The order of relationships.** First the 5 groups of `REL_GROUPS`: rule and succession, family, found at and held
-by, built and commissioned, located in. Then every other predicate in the order of the schema. Last the 2 hub
-predicates, `in_period` and `in_land`: they are the most numerous, and they are the first to be left out when the
-relationship limit binds.
+**The cut.** A limit removes whole nodes, never a single relationship of a node that stays:
 
-**The report** says what was left out, with counts: records of a class that is not loaded, records over the node
-limit by class and by step, edges with an end that is not loaded, edges over the relationship limit, repeated edges
-and edges to the record itself.
+1. The candidates are the first nodes of the order, up to the node limit.
+2. For each relationship between 2 candidates, the projection notes the position of its later end in the order.
+3. It finds the largest number `n` of candidates whose relationships among themselves are not above the
+   relationship limit.
+4. It loads the first `n` nodes, and every relationship between 2 of them.
+
+So every loaded node has every relationship to another loaded node. A node that the relationship limit leaves out
+goes with all its relationships. The result is the same for the same records, whatever their order in the files.
+With room for all, nothing changes: the invented records of the tests give 22 nodes and 34 relationships.
+
+The predicates have a fixed order too (`predicateOrder()`): the 5 groups of `REL_GROUPS`, then every other
+predicate in the order of the schema, then the 2 hub predicates `in_period` and `in_land`. The order names the
+predicates that the projection knows. It decides nothing about the load.
+
+**The report** says what was left out, with counts:
+
+| Counter | What it counts |
+|---|---|
+| `classNotLoaded` | records of a class that is not loaded |
+| `nodeLimit`, `nodeLimitByStep` | records over the node limit, by class and by step |
+| `nodeRelLimit`, `nodeRelLimitByStep` | records under the node limit that are left out, with all their relationships, to stay under the relationship limit |
+| `relEndNotLoaded` | edges of a loaded record with an end that is not loaded |
+| `relLimit` | always empty: no single relationship between 2 loaded nodes is left out. The key stays for a reader of an older report |
+| `relRepeated`, `relToSelf` | repeated edges, and edges to the record itself |
 
 ## 4. The sync and its guards
 
@@ -154,6 +213,7 @@ after `ident()` has checked it. The run summary holds counts only: no record tex
 |---|---|---|
 | Too few nodes | the projection has fewer nodes than `--min-nodes` | refused, before anything is read |
 | Above the Free limits | more than 200,000 nodes or 400,000 relationships | refused |
+| The address | the host name of `NEO4J_URI` does not begin with the id of this museum's instance (section 2) | refused, before any request |
 | The stamp | the database has a `Meta` node whose `stamp` is not the stamp of this museum | refused: the 4 secrets point to an instance that this sync does not own |
 | Foreign nodes | the database holds a node that is neither `:Record` nor `:Meta` | refused |
 | No first load | `--no-first-load` in a run that writes, and the database has never been synced | skipped; exit code 0 |
@@ -168,10 +228,7 @@ A refusal writes nothing and ends with exit code 1. The stamp is the name of the
 from emptying the database. Both numbers came with the engine; the comment in the workflow says to raise the floor as
 the museum grows. The records of today give far fewer nodes (see Status), so:
 
-- a run of the workflow by hand is refused, a dry run included;
-- for this reason, and because only the founder starts a sync (decision D20), the workflow has no timer yet: a
-  Monday run would be refused in the same way and end red every week, because this guard comes before the database
-  is read;
+- a run of the workflow is refused, a dry run included, because this guard comes before the database is read;
 - [`tools/check/launch.ts`](../../tools/check/launch.ts) lists the point until the projection reaches the floor.
 
 ### The workflow
@@ -180,12 +237,12 @@ the museum grows. The records of today give far fewer nodes (see Status), so:
 
 | | |
 |---|---|
-| Starts | by hand. It has no timer yet; the head of the file says how the Monday timer (`17 5 * * 1`, 05:17 UTC) is added after the founder's first load |
-| Who | the repository owner or an admin (the guard of 06, section 8). A timer, once added, needs nobody |
+| Starts | by hand only. `workflow_dispatch` is its only trigger |
+| Who | the repository owner or an admin (the guard of 06, section 8). The guard is the first step of every run, and no condition skips it |
 | Inputs | `dry_run` (default true); `allow_large_delete` (default false) |
-| Writes when | started by hand with `dry_run` cleared; or, once it has a timer, started by the timer |
+| Writes when | started by hand with `dry_run` cleared. Every other run is a dry run |
 | Only on `main` | a run that writes on another branch stops with an error |
-| A timer | adds `--no-first-load` (the script of the step knows a scheduled run already): it keeps a synced database current and never does the first load |
+| A timer | none. The file holds no recipe for one, and its script has no branch for one. A timer is a decision of the owner; it needs a change of the file and of its tests (`tests/graph-workflow.test.ts`, `tests/deploy/workflows.test.js`) |
 | Queue | `neo4j-sync`; a run is never cancelled; time limit 30 minutes |
 | Installs | nothing: no `npm ci` beside the secrets |
 
@@ -203,11 +260,12 @@ the workflow is a dry run unless the box `dry_run` is cleared.
 
 ## 6. How the founder starts the first sync
 
-Only the founder starts the workflow "Neo4j sync", dry runs included (decision D20). The first load is a person's
-decision: a run by a timer never does it.
+Only the founder starts the workflow "Neo4j sync", dry runs included (decision D20). Every sync is a person's
+decision: nothing starts the workflow by itself.
 
 Conditions that the code sets: the person is the owner or an admin; a run that writes is on `main`; the projection
-has at least `MIN_NODES` nodes; the database is empty or carries this museum's stamp.
+has at least `MIN_NODES` nodes; the address in `NEO4J_URI` names this museum's instance; the database is empty or
+carries this museum's stamp.
 
 1. **Check the connection.** Start "Neo4j connection check". For a new instance it says "Last sync: none. The
    database is empty".
@@ -219,9 +277,8 @@ has at least `MIN_NODES` nodes; the database is empty or carries this museum's s
    on the host says `"status": "ok"` and gives the counts. No new deploy is needed: the Worker reads the new revision
    within 1 minute.
 
-After that, the founder is asked once whether the Monday timer is wanted; with it, the database stays current
-without a hand. A later run that would remove many nodes stops and asks for
-`allow_large_delete`.
+After that, the database stays current when the founder starts "Neo4j sync" again after the records changed. A
+later run that would remove many nodes stops and asks for `allow_large_delete`.
 
 The first sync does not depend on a deploy, and a deploy does not depend on it (section 8). Before a graph Worker is
 deployed, nothing writes the daily heartbeat: see section 9.
@@ -293,7 +350,7 @@ Every answer of the 5 questions also carries `endpoint`, `query` (the question i
 | 405 | a method other than GET, HEAD, OPTIONS | `allow: GET, HEAD, OPTIONS` |
 | 429 | too many requests from 1 address | `retry-after: 60` |
 | 500 | a failure the Worker does not know | the fixed text "The graph service failed." |
-| 503 | the database is not configured, refused the login, did not answer, is not available, reported an error, or is empty | `retry-after: 120` |
+| 503 | the database is not configured, its address is not of this museum's instance, it refused the login, did not answer, is not available, reported an error, or is empty | `retry-after: 120` |
 | 504 | the database cut the statement off | a statement may run 10 seconds |
 
 Every failure is JSON, `{"error": {"status", "message"}}`, with `cache-control: no-store`. What the database said
@@ -362,8 +419,9 @@ line is the heartbeat's, once a day, with no visitor data in it: a scheduled eve
 it by name. Then they copy the 4 secrets `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE` to the
 Worker with `wrangler secret bulk`, as JSON on standard input
 ([06-hosting-and-deploy.md](06-hosting-and-deploy.md), section 8). The database name is a secret too: the code never
-guesses it. A deploy passes while the database is empty or paused; the smoke test prints a warning. The museum has 1
-instance, so UAT reads the same graph as production.
+guesses it. A deploy passes while the database is empty or paused; the smoke test prints a warning. A Worker whose
+address names another instance makes the smoke test red. The museum has 1 instance, so UAT reads the same graph as
+production.
 
 **When the service is away.** Only 1 page asks the service: the Connections explorer. Every other page is complete
 without it.
@@ -372,6 +430,7 @@ without it.
 |---|---|---|
 | The site Worker has no binding `GRAPH` (also: the local server without `--graph`) | 503, `{"error":"graph_unavailable", …}`, `retry-after: 300` ([`handler.js`](../../workers/site/src/handler.js)) | the service is resting |
 | The graph Worker has no secrets | 503, "The graph database is not configured." | the service is resting |
+| `NEO4J_URI` names another instance, or the Worker has no `GRAPH_INSTANCE` | 503, "The NEO4J_URI secret does not name this museum's instance." The database is asked nothing | the service is resting |
 | The instance is paused or does not answer | 503 | the service is resting |
 | The database is empty: no sync yet | `health`: 200 with `"status": "not-synced"`; a question: 503 | the service is resting |
 | Too many requests | 429 | wait 1 minute |
@@ -383,8 +442,8 @@ record ([16-connections.md](16-connections.md), section 7). On a closed host the
 
 ## 9. The limits of AuraDB Free: a full, a paused or a deleted instance
 
-**Size.** 200,000 nodes and 400,000 relationships. The projection stops at 180,000 and 340,000 (section 3), and the
-sync refuses a projection above the Free limits. `health`, "Neo4j connection check" and the summary of a sync all
+**Size.** 200,000 nodes and 400,000 relationships. The projection stops at 170,000 nodes and 340,000 relationships
+(`LOAD_LIMIT`, section 3), and the sync refuses a projection above the Free limits. `health`, "Neo4j connection check" and the summary of a sync all
 show how full the instance is.
 
 **Pause.** The code states 2 rules of a Free instance: it pauses after 72 hours without activity, and it is deleted
@@ -394,7 +453,9 @@ when it stays paused for more than 30 days (`RESTING` in `instance.mjs`; the com
 ### The keep-awake job
 
 1 small write a day keeps the instance active: `MERGE (m:Meta {id: 'heartbeat'}) SET m.at = $at` (`HEARTBEAT` in
-`statements.js`). It changes 1 property of 1 node, always the same node, so the database does not grow.
+`statements.js`). It changes 1 property of 1 node, always the same node, so the database does not grow. Before the
+write, the address and the stamp are checked (section 2): the heartbeat is never written into the database of
+another museum.
 
 | Who writes it | When |
 |---|---|
@@ -404,9 +465,9 @@ when it stays paused for more than 30 days (`RESTING` in `instance.mjs`; the com
 
 - The workflow covers the time when no graph Worker is deployed, and a cron of Cloudflare that stops. It runs
   `node tools/graph/instance.mjs awake`.
-- It has no timer. The comment in the file gives the reason: a timer would write to the database from the day the
-  file is on `main`, before the owner has started anything. The owner can add one (`schedule:` with a cron line).
-- A Monday sync, once it has its timer, does not keep the instance awake: a week is longer than 72 hours.
+- It has no timer, and the file holds no recipe for one. A timer is a decision of the owner; it needs a change of
+  the file and of its tests (decision D37).
+- A sync does not keep the instance awake: the founder starts one when the records changed, not every 72 hours.
 - **So before the first deploy, the heartbeat is written only when the owner or an admin starts "Neo4j keep awake".
   Without a start in every 72 hours, the instance pauses.**
 - The smoke test of a deploy warns when the last heartbeat is older than 48 hours (`HEARTBEAT_HOURS`).
@@ -420,8 +481,8 @@ connection check" fails. The failed run prints what to do:
 2. Resume it when it is paused. Wait until it runs.
 3. Start the workflow again.
 
-No new deploy is needed. A refused login, a missing secret or a wrong database name is not a pause, and the tool says
-so in other words.
+No new deploy is needed. A refused login, a missing secret, a wrong database name, an address of another instance or
+the stamp of another museum is not a pause, and the tool says so in other words.
 
 ### When the instance is deleted
 
@@ -446,11 +507,11 @@ local server accepts only a loopback address for `--graph`.
 
 | File | What it holds |
 |---|---|
-| [`tests/graph-projection.test.ts`](../../tests/graph-projection.test.ts) | rows, hashes, the order of the load, the limits, the report |
-| [`tests/graph-sync.test.ts`](../../tests/graph-sync.test.ts) | first sync, second sync, a run that stopped half way, every guard, retries, no secret in any line |
-| [`tests/graph-worker.test.js`](../../tests/graph-worker.test.js) | every endpoint, every failure, the cache, other origins, the rate limit, the statements against the schema |
-| [`tests/graph-instance.test.js`](../../tests/graph-instance.test.js) | `check` and `awake`; a paused instance; no connection value printed |
-| [`tests/graph-workflow.test.ts`](../../tests/graph-workflow.test.ts) | the sync workflow: by hand as a dry run, the Monday run, who may start it, when it writes |
+| [`tests/graph-projection.test.ts`](../../tests/graph-projection.test.ts) | rows, hashes, the order of the load, the limits and the cut of whole nodes, the report |
+| [`tests/graph-sync.test.ts`](../../tests/graph-sync.test.ts) | first sync, second sync, a run that stopped half way, every guard, an address of another instance, retries, no secret in any line |
+| [`tests/graph-worker.test.js`](../../tests/graph-worker.test.js) | every endpoint, every failure, the cache, other origins, the rate limit, the statements against the schema, an address of another instance, the stamp of another museum, the 3 places of the instance id |
+| [`tests/graph-instance.test.js`](../../tests/graph-instance.test.js) | `check` and `awake`; a paused instance; another instance; another stamp; no connection value printed |
+| [`tests/graph-workflow.test.ts`](../../tests/graph-workflow.test.ts) | the sync and the keep-awake workflow: by hand only, no timer and no recipe for one, who may start them, when the sync writes |
 | [`tests/graph-live.test.js`](../../tests/graph-live.test.js) | the stand-in against a real Neo4j; skipped unless a Neo4j on the same machine is named |
 | [`tests/workers/site-workerd.test.js`](../../tests/workers/site-workerd.test.js) | both Workers in the local Workers runtime: the binding with no connection, an empty, a loaded and a paused database; the heartbeat |
 | [`tests/workers/site-worker.test.js`](../../tests/workers/site-worker.test.js) | the site Worker with and without the binding |
@@ -464,12 +525,12 @@ sync workflow accepts the projection of the records in git" waits while the proj
 
 Entries in [decisions.md](decisions.md):
 
-- **D16**: the graph is sized against relationships first.
+- **D16**: the graph is sized against relationships first; a cut removes whole nodes with their relationships.
 - **D20**: the builder does not start the sync workflow, a dry run included.
 - **D22**, **D24**: a floor that came with the engine is not kept as this museum's own; the test waits and the launch
   check holds the point.
 
-Reasons that the code gives. Decisions **D37** (the timers) and **D40** keep them:
+Reasons that the code gives. Decisions **D37** (no timer) and **D40** keep them:
 
 - **Fixed, parameterised statements only**: a visitor can never send a statement.
 - **The HTTP Query API and no driver**: no package of another author beside the secrets.
@@ -478,8 +539,11 @@ Reasons that the code gives. Decisions **D37** (the timers) and **D40** keep the
   graph is ever given.
 - **The rate limit counts only requests that reach the database.**
 - **1 instance for production and UAT.**
-- **The stamp and the foreign-node guard**: another museum's instance must never be written to by mistake.
-- **A run by a timer never does the first load**: the first load is a person's decision.
-- **Neither the sync nor the keep-awake workflow has a timer** until the founder agrees (D37).
+- **The id of the instance, the stamp and the foreign-node guard**: another museum's instance must never be read
+  or written to by mistake. Every connection checks the id; every write checks the stamp.
+- **Neither the sync nor the keep-awake workflow has a timer**, and neither holds a recipe for one (D37). A timer
+  is a decision of the owner.
+- **`--no-first-load`** stays an argument of `sync.ts`: a run with it keeps a synced database current and never
+  fills an empty one. No workflow passes it.
 - **Hub types and `HELD_BY` are tried last in a path search**: a path through a chapter, a land or a museum says
   little.

@@ -18,7 +18,7 @@ import { after, before, test } from 'node:test';
 import { ENVIRONMENTS } from '../../tools/deploy/lib/environments.mjs';
 import { loadTileList, tileKey } from '../../tools/deploy/publish-tiles.mjs';
 import { memoryBucket } from '../../tools/dev/bucket.mjs';
-import { Neo4jClient, splitStatements } from '../../tools/graph/neo4j.ts';
+import { Neo4jClient, museumInstance, museumStamp, splitStatements } from '../../tools/graph/neo4j.ts';
 import { project } from '../../tools/graph/project.ts';
 import { sync } from '../../tools/graph/sync.ts';
 import graphWorker from '../../workers/graph/src/index.js';
@@ -100,7 +100,13 @@ before(async () => {
       { configPath: ENVIRONMENTS.production.config, secrets: { INDEXNOW_KEY: KEY } },
       { configPath: ENVIRONMENTS.uat.config },
       // Production has the four secrets of its database. UAT has none: a deploy whose secrets did not arrive.
-      { configPath: ENVIRONMENTS.production.graphConfig, secrets: { NEO4J_URI: `http://127.0.0.1:${databaseServer.address().port}`, NEO4J_USERNAME: database.username, NEO4J_PASSWORD: database.password, NEO4J_DATABASE: database.database } },
+      // The graph Worker refuses an address that does not begin with the id of its instance (GRAPH_INSTANCE in its
+      // configuration file). The stand-in database is at 127.0.0.1, so in this test the id is the first part of that
+      // address. Every other variable is the one of the file.
+      {
+        configPath: ENVIRONMENTS.production.graphConfig, vars: { GRAPH_INSTANCE: '127' },
+        secrets: { NEO4J_URI: `http://127.0.0.1:${databaseServer.address().port}`, NEO4J_USERNAME: database.username, NEO4J_PASSWORD: database.password, NEO4J_DATABASE: database.database },
+      },
       { configPath: ENVIRONMENTS.uat.graphConfig },
     ],
   });
@@ -123,7 +129,7 @@ const inRuntime = (name, path, init = {}) => handles[name].handle.fetch(`${handl
 const inNode = (name, bucket, path, init = {}) => {
   forget();
   // The graph Worker's own code behind the binding, with the variables of its configuration file and no secret.
-  const vars = { MUSEUM: 'morocco-museum', ENVIRONMENT: name, ALLOWED_ORIGINS: 'https://morocco.islam.museum,https://uat-morocco.islam.museum,localhost', CACHE_SECONDS: '300' };
+  const vars = { MUSEUM: 'morocco-museum', ENVIRONMENT: name, GRAPH_INSTANCE: museumInstance(), ALLOWED_ORIGINS: 'https://morocco.islam.museum,https://uat-morocco.islam.museum,localhost', CACHE_SECONDS: '300' };
   const GRAPH = { fetch: (request) => graphWorker.fetch(request, vars, { waitUntil() {} }) };
   const env = name === 'production' ? { SITE_BUCKET: bucket, GRAPH, ROBOTS: 'allow', INDEXNOW_KEY: KEY } : { SITE_BUCKET: bucket, GRAPH, ROBOTS: 'noindex' };
   return worker.fetch(new Request(`${handles[name].origin}${path}`, init), env, { waitUntil() {} });
@@ -217,7 +223,8 @@ test('the graph service through the binding: no connection, an empty database, a
   // After it. The Worker needs no new deploy: it reads the database that its secrets name.
   const client = new Neo4jClient({ uri: 'neo4j+s://graph.test', username: database.username, password: database.password, database: database.database }, { fetch: database.fetch, sleep: async () => {} });
   await sync(client, project(fixture()), {
-    dryRun: false, allowLargeDelete: false, minNodes: 1, batch: 500, page: 500, commit: '0'.repeat(40), at: () => new Date().toISOString(), stamp: 'site-workerd', log: () => {},
+    // The stamp of this museum, as the real sync writes it: the heartbeat of the Worker writes only under it.
+    dryRun: false, allowLargeDelete: false, minNodes: 1, batch: 500, page: 500, commit: '0'.repeat(40), at: () => new Date().toISOString(), stamp: museumStamp(), log: () => {},
     schema: splitStatements(readFileSync(new URL('../../tools/graph/schema.cypher', import.meta.url), 'utf8')),
   });
   assert.equal((await ask('production', 'health')).body.status, 'ok');

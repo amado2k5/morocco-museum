@@ -3,6 +3,7 @@ event can be looked up and cited by book, volume and page.
 
   python3 scripts/build_index.py <harvest books dir> <register yaml> [index path]
   e.g. python3 scripts/build_index.py /Volumes/exmicroSD/islam-museum-harvest/books register.yaml index/books.sqlite
+  Without an index path the index is $MUSEUM_RAW/index/books.sqlite; the script stops when MUSEUM_RAW is not set.
 
 Tables: books(book_id, category, title, author, ocr_engine), volumes(vol_id, book_id, folder, source_pdf, pages),
 pages(vol_id, page, text) and the FTS5 table pages_fts(text) over pages. Rebuilds a volume only when its files change.
@@ -14,7 +15,12 @@ import json, os, sqlite3, sys
 import yaml
 
 books_dir, reg_path = sys.argv[1], sys.argv[2]
-db_path = sys.argv[3] if len(sys.argv) > 3 else os.path.join((os.environ.get("MUSEUM_RAW") or os.environ.get("EGYPT_RAW") or "."), "index", "books.sqlite")
+if len(sys.argv) > 3:
+    db_path = sys.argv[3]
+elif os.environ.get("MUSEUM_RAW"):
+    db_path = os.path.join(os.environ["MUSEUM_RAW"], "index", "books.sqlite")
+else:
+    sys.exit("build_index.py: give the index path as the third argument, or set MUSEUM_RAW to the folder of the harvest.")
 os.makedirs(os.path.dirname(db_path), exist_ok=True)
 db = sqlite3.connect(db_path)
 db.executescript("""

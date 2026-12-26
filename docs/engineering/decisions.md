@@ -95,6 +95,11 @@ Reason: Egypt's instance reached 85.4% of the relationship limit at 61.6% of the
 never loaded. Villages and douars are loaded last and cut first, so they fill the room that is left and never push
 out a record of more weight; the projection prints what it left out (`LOAD_LIMIT` and `NODE_STEPS` in
 `tools/graph/project.ts`). Changed on 26 December: the first text said that villages are not loaded at all.
+Added on 26 December: a cut removes whole nodes with their relationships, never single relationships of a kept
+node. Both limits cut from the end of the node order, and the load is the longest start of that order that fits
+both. So every loaded record has every relationship to another loaded record, and the report counts the records
+that the relationship limit left out (`nodeRelLimit`). Reason: a record that lost some of its relationships to a
+limit would show a visitor a part of its connections as if it were all of them.
 
 **D17 · Records of islam.museum are copied read-only at a recorded commit and never edited.** **F** (25 December
 2026).
@@ -131,13 +136,18 @@ kept as if it were Morocco's: it moves to the launch check (D24). Reason: the fo
 and a skipped test with no condition is forgotten.
 
 **D23 · The residue check: no word of the sister museum's model, and none of its places on the network.**
-`tools/check/residue.ts` reads every tracked text file. In code, lists and workflows it refuses the words of the
+`tools/check/residue.ts` reads the tracked text files under `site/`, `workers/`, `tools/`, `schema/`, `.github/`,
+`content/`, `changelog.d/`, `tests/` and `scripts/`, and `package.json` and `tsconfig.json`. It does not read
+`docs/`, `data/` or any other file. In code, lists and workflows it refuses the words of the
 other museum's model (its river, its script, its units of government, its numbered dynasties) and the word "Egypt"
-itself. Everywhere, tests and texts included, it refuses the other museum's repository, test host, bucket folder and
-secret names: a request or a write there is the worst error this fork can make. The host of the sister museum may
+itself. In every file that it reads, tests, texts and the harvest scripts included, it refuses the other museum's
+repository, test host, bucket folder and secret names: a request or a write there is the worst error this fork can
+make. The harvest scripts in `scripts/` are read for these places only. The host of the sister museum may
 stand only where this museum links to it (`site/config/site.json`, the about pages, the strings). An account of a
-record may tell of Egypt in any words, because Morocco's history does. A line that must name the other museum says
-why (`residue-ok: <reason>`); `tools/safety/blocked.ts` is exempt because the content-safety list names what it
+record may tell of Egypt in any words, because Morocco's history does. A line that must use a word of the other
+museum's model says why (`residue-ok: <reason>`). The mark excuses a word and never a place on the network: a guard
+test that needs the folder of the sister museum builds its name from the site configuration.
+`tools/safety/blocked.ts` is exempt because the content-safety list names what it
 names. Reason: target T18, and Egypt's own lesson that a copied museum carries its parent's words into places nobody
 reads. Set aside: a list of allowed files (it grows without thought). Reverse: remove the check from
 `tools/check/run.ts`.
@@ -224,12 +234,17 @@ the page, and no image model is needed.
 **D37 · The Neo4j sync has no timer until the founder's first load, and the keep-awake workflow has none until the
 founder asks.** The engine came with a sync every Monday. On `main` it would start a sync workflow that only the
 founder may start (D20), and it would end red every week while the projection is smaller than `MIN_NODES`. So
-`neo4j-sync.yml` starts by hand only; its head says how the timer is added, and the script of its step already knows
-a scheduled run (it writes, and it never does the first load). `neo4j-awake.yml` starts by hand only for the same
-reason. The cost: before the first deploy nothing writes the heartbeat unless the founder starts "Neo4j keep awake",
-and a Free instance pauses after 72 hours without activity. The runbook asks the founder once for both timers.
-Reverse: add `schedule:` to either file; `tests/graph-workflow.test.ts` accepts a Monday timer and then asks for the
-condition on the guard step.
+`neo4j-sync.yml` starts by hand only, and `neo4j-awake.yml` starts by hand only for the same reason. The cost:
+before the first deploy nothing writes the heartbeat unless the founder starts "Neo4j keep awake", and a Free
+instance pauses after 72 hours without activity. The runbook asks the founder once for both timers.
+Changed on 26 December: the first text said that the head of `neo4j-sync.yml` tells how the timer is added, that
+the script of its step already knows a scheduled run, and that the tests accept a Monday timer. A review found that
+this was a self-starting sync, wired and waiting for one line. Now neither file holds a recipe for a timer, the
+script of the sync has no branch for one, and the tests refuse any trigger but `workflow_dispatch` in both files;
+the guard of the owner or an admin is the first step of every run, and no condition skips it
+(`tests/graph-workflow.test.ts`, `tests/deploy/workflows.test.js`).
+Reverse: a timer is a decision of the owner. It needs a change of the workflow file and of those tests, in one
+commit that says so.
 
 **D38 · Examples, hints and start lists are this museum's own, and a comment cites this museum's decisions.**
 The copied code held the sister museum's records as start lists ("Try: …" in the Connections explorer), its names
@@ -265,7 +280,11 @@ Alexandria, the Fatimids, Ptolemy of Mauretania) are allowed.
 - the rate limit counts only requests that reach the database, and the counters are this museum's own (7321, 7322);
 - one instance serves production and UAT: the Free plan gives one;
 - the sync stamps the database with the museum's name and refuses a database that holds another museum's nodes;
-- a path search tries the hub types (chapter, land, door, holder) last: a way through them says little.
+- a path search first leaves out the hub types (`IN_PERIOD`, `IN_LAND`, `NAMESAKE_NEAR`, `EXAMPLE_OF`, `MADE_OF`)
+  and `HELD_BY`, and it tries every type only when it found no way without them: a way through a chapter, a land, a
+  like name, a kind, a material or a museum says little. `HELD_BY` is allowed from the start when one of the two
+  records is itself a holder (`HUB_TYPES`, `KEPT_TYPES`, `PATH_DIRECT`, `PATH_HOLDER` and `PATH_ANY` in
+  `workers/graph/src/statements.js`).
 
 **D41 · The Connections explorer rules that came with the engine are kept.** Described in `16-connections.md`: the
 address is the state, so a view can be shared and the Back button works; the form is hidden until a script shows it;

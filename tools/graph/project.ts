@@ -22,6 +22,9 @@ export const PROJECTION_VERSION = 1;
  * The limits of AuraDB Free, and the lower limits that the projection loads up to. Relationships run out before
  * nodes, so the projection is sized against them first; it stops at 85% of each limit (decision D16).
  * `--max-nodes` and `--max-rels` give other limits.
+ *
+ * Both limits cut nodes, from the end of the node order. A node that is loaded has every relationship to another
+ * loaded node: no limit takes a single relationship away from a node that stays.
  */
 export const FREE_TIER = { nodes: 200_000, rels: 400_000 } as const;
 export const LOAD_LIMIT = { nodes: 170_000, rels: 340_000 } as const;
@@ -63,7 +66,11 @@ export const PLACED_BY = ['found_at', 'held_by'] as const;
 /** A place that is the target of one of these edges is loaded with the cities, so a provenance chain has its start. */
 export const FINDSPOT_BY = ['found_at', 'made_in', 'minted_at'] as const;
 
-/** The groups of the relationship order: what ties two records together comes first. */
+/**
+ * The groups of the predicate order: what ties two records together comes first. The order names the predicates
+ * that the plan of the graph counts on. It does not decide what is loaded: a limit removes whole nodes with all
+ * their relationships, whatever the predicate.
+ */
 export const REL_GROUPS: readonly { name: string; predicates: readonly string[] }[] = [
   { name: 'rule and succession', predicates: ['ruler_of', 'successor_of', 'follows', 'in_reign_of', 'under_state', 'capital_of', 'held_office'] },
   { name: 'family', predicates: ['child_of', 'spouse_of', 'sibling_of', 'relative_of'] },
@@ -72,8 +79,8 @@ export const REL_GROUPS: readonly { name: string; predicates: readonly string[] 
   { name: 'located in', predicates: ['located_in', 'part_of'] },
 ];
 /**
- * The two predicates that give a record its land and its chapter. They are the most numerous and they are loaded
- * last: when the relationship limit binds, they are the first to be left out (`in_land` before `in_period`).
+ * The two predicates that give a record its land and its chapter. They are the most numerous, and they stand last
+ * in the predicate order. They are loaded like every other relationship: with both their ends, or not at all.
  */
 export const HUB_PREDICATES = ['in_period', 'in_land'] as const;
 
@@ -100,9 +107,18 @@ export type Report = {
     /** Records beyond the node limit, by class and by step. */
     nodeLimit: Counts;
     nodeLimitByStep: Counts;
-    /** Edges with an end that is not loaded, by type. */
+    /**
+     * Records that are under the node limit and are left out to keep the relationships under their limit, by class
+     * and by step. They are the last records of the node order, and each goes with all its relationships.
+     */
+    nodeRelLimit: Counts;
+    nodeRelLimitByStep: Counts;
+    /** Edges with an end that is not loaded, by type. An edge to a record that a limit left out is counted here. */
     relEndNotLoaded: Counts;
-    /** Edges beyond the relationship limit, by type. */
+    /**
+     * Always empty. It counted single edges over the relationship limit. No edge between two loaded nodes is left
+     * out now: the limit removes nodes (`nodeRelLimit`). The key stays for a reader of an older report.
+     */
     relLimit: Counts;
     /** Edges that say the same thing twice (same ends, type and qualifiers), and edges from a record to itself. */
     relRepeated: number;
@@ -137,8 +153,9 @@ export function schemaPredicates(root: string = ROOT): string[] {
 }
 
 /**
- * The order in which predicates are loaded: the five groups of the plan, then every other predicate in the order
- * of the schema, then the two hub predicates.
+ * The predicates that the projection knows, in a fixed order: the five groups of the plan, then every other
+ * predicate in the order of the schema, then the two hub predicates. A record with another predicate stops the
+ * projection. The order decides nothing about the load.
  */
 export function predicateOrder(predicates: readonly string[]): string[] {
   const hubs = new Set<string>(HUB_PREDICATES);
@@ -196,15 +213,15 @@ export function revisionOf(nodes: readonly GraphNode[], rels: readonly GraphRel[
 type Draft = { node: GraphNode; step: number; classRank: number; edges: [string, string, Record<string, unknown> | undefined][] };
 
 /**
- * Makes the projection of some records. Nodes are taken in the order of the Free-tier plan up to `maxNodes`;
- * relationships between loaded nodes are taken in the order of the plan up to `maxRels`. The report says what was
- * left out. The output is sorted: nodes by id, relationships by key.
+ * Makes the projection of some records. Nodes are taken in the order of the Free-tier plan. The load holds the
+ * largest number of nodes from the start of that order, at most `maxNodes`, whose relationships among themselves
+ * are at most `maxRels`; it holds every one of those relationships. The report says what was left out. The output
+ * is sorted: nodes by id, relationships by key.
  */
 export function project(records: Iterable<Rec>, options: ProjectOptions = {}): Projection {
   const maxNodes = options.maxNodes ?? LOAD_LIMIT.nodes;
   const maxRels = options.maxRels ?? LOAD_LIMIT.rels;
-  const order = predicateOrder(options.predicates ?? schemaPredicates());
-  const predicateRank = new Map(order.map((p, i) => [p, i]));
+  const known = new Set(predicateOrder(options.predicates ?? schemaPredicates()));
   const notLoaded = new Set<string>(NOT_LOADED);
   const upperPlaces = new Set<string>(UPPER_PLACE_KINDS);
   const placedBy = new Set<string>(PLACED_BY);
@@ -213,7 +230,7 @@ export function project(records: Iterable<Rec>, options: ProjectOptions = {}): P
 
   const report: Report = {
     records: 0, nodes: 0, rels: 0, nodesByClass: {}, relsByType: {},
-    left: { classNotLoaded: {}, nodeLimit: {}, nodeLimitByStep: {}, relEndNotLoaded: {}, relLimit: {}, relRepeated: 0, relToSelf: 0 },
+    left: { classNotLoaded: {}, nodeLimit: {}, nodeLimitByStep: {}, nodeRelLimit: {}, nodeRelLimitByStep: {}, relEndNotLoaded: {}, relLimit: {}, relRepeated: 0, relToSelf: 0 },
     limits: { nodes: maxNodes, rels: maxRels },
   };
 
@@ -228,7 +245,7 @@ export function project(records: Iterable<Rec>, options: ProjectOptions = {}): P
     if (notLoaded.has(cls)) { bump(report.left.classNotLoaded, cls); continue; }
     const edges: Draft['edges'] = [];
     for (const e of rec.rel ?? []) {
-      if (!predicateRank.has(e[0])) throw new Error(`projection: ${rec.id} uses the predicate "${e[0]}", which is not in schema/predicates.json`);
+      if (!known.has(e[0])) throw new Error(`projection: ${rec.id} uses the predicate "${e[0]}", which is not in schema/predicates.json`);
       edges.push([e[0], e[1], e[2]]);
       if (cls === 'object' && placedBy.has(e[0])) placed.add(rec.id);
       if (findspotBy.has(e[0])) findspots.add(e[1]);
@@ -237,7 +254,7 @@ export function project(records: Iterable<Rec>, options: ProjectOptions = {}): P
     drafts.push({ node: nodeOf(rec), step: 0, classRank: classRanks.get(cls) ?? CLASS_ORDER.length, edges });
   }
 
-  // 2. Put every node in its step, sort, and cut at the node limit.
+  // 2. Put every node in its step and sort. The first `maxNodes` nodes of the order are the candidates.
   for (const d of drafts) {
     const { cls, kind, imp, id } = d.node.props;
     if (imp <= 2) d.step = 0;
@@ -247,44 +264,73 @@ export function project(records: Iterable<Rec>, options: ProjectOptions = {}): P
   }
   drafts.sort((x, y) => x.step - y.step || (x.step === 1 ? x.classRank - y.classRank : 0) ||
     x.node.props.imp - y.node.props.imp || byText(x.node.id, y.node.id));
-  const rank = new Map<string, number>();
-  for (const [i, d] of drafts.entries()) {
-    if (i < maxNodes) { rank.set(d.node.id, i); continue; }
-    bump(report.left.nodeLimit, d.node.props.cls);
-    bump(report.left.nodeLimitByStep, NODE_STEPS[d.step]);
-  }
-  const loaded = drafts.slice(0, Math.max(0, maxNodes));
+  const candidates = Math.min(drafts.length, Math.max(0, maxNodes));
+  const position = new Map<string, number>();
+  for (let i = 0; i < candidates; i++) position.set(drafts[i].node.id, i);
 
-  // 3. Relationships between loaded nodes, sorted by the plan, cut at the relationship limit.
+  // 3. Read the edges of the candidates. `at` is the position of the record that carries the edge. `far` is the
+  // position of the later of its two ends: the relationship can be loaded when the nodes up to `far` are loaded.
+  const toSelf: number[] = [];
+  const noEnd: { at: number; type: string }[] = [];
+  const repeated: { at: number; far: number; type: string }[] = [];
+  const unique: { at: number; far: number; rel: GraphRel }[] = [];
+  /** For each position, the number of unique relationships whose later end is there. */
+  const endsAt = new Array<number>(candidates).fill(0);
   const seen = new Set<string>();
-  const candidates: { rel: GraphRel; order: number; near: number; far: number }[] = [];
-  for (const d of loaded) {
+  for (let at = 0; at < candidates; at++) {
+    const d = drafts[at];
     const a = d.node.id;
-    const ra = rank.get(a)!;
     for (const [predicate, target, qualifiers] of d.edges) {
       const b = alias.get(target) ?? target;
       const type = relType(predicate);
-      if (b === a) { report.left.relToSelf++; continue; }
-      const rb = rank.get(b);
-      if (rb === undefined) { bump(report.left.relEndNotLoaded, type); continue; }
+      if (b === a) { toSelf.push(at); continue; }
+      const other = position.get(b);
+      if (other === undefined) { noEnd.push({ at, type }); continue; }
       const rel = relOf(a, predicate, b, qualifiers);
-      if (seen.has(rel.key)) { report.left.relRepeated++; continue; }
+      const far = Math.max(at, other);
+      if (seen.has(rel.key)) { repeated.push({ at, far, type }); continue; }
       seen.add(rel.key);
-      candidates.push({ rel, order: predicateRank.get(predicate)!, near: Math.min(ra, rb), far: Math.max(ra, rb) });
+      unique.push({ at, far, rel });
+      endsAt[far]++;
     }
   }
-  candidates.sort((x, y) => x.order - y.order || x.near - y.near || x.far - y.far || byText(x.rel.key, y.rel.key));
-  for (const c of candidates.slice(Math.max(0, maxRels))) bump(report.left.relLimit, c.rel.type);
+
+  // 4. The cut. `keep` is the largest number of nodes, counted from the start of the order and not above the node
+  // limit, whose relationships among themselves are not above the relationship limit. Those nodes are loaded with
+  // all those relationships. So a limit removes whole nodes, the last of the order first, and a node that stays
+  // keeps every relationship to another node that stays.
+  let keep = 0;
+  for (let within = 0; keep < candidates && within + endsAt[keep] <= maxRels; keep++) within += endsAt[keep];
+  for (const [i, d] of drafts.entries()) {
+    if (i < keep) continue;
+    const overNodes = i >= candidates;
+    bump(overNodes ? report.left.nodeLimit : report.left.nodeRelLimit, d.node.props.cls);
+    bump(overNodes ? report.left.nodeLimitByStep : report.left.nodeRelLimitByStep, NODE_STEPS[d.step]);
+  }
+  const loaded = drafts.slice(0, keep);
+
+  // 5. What the loaded nodes carry. An edge is counted when the record that carries it is loaded.
+  for (const at of toSelf) if (at < keep) report.left.relToSelf++;
+  for (const e of noEnd) if (e.at < keep) bump(report.left.relEndNotLoaded, e.type);
+  for (const e of repeated) {
+    if (e.far < keep) report.left.relRepeated++;
+    else if (e.at < keep) bump(report.left.relEndNotLoaded, e.type);
+  }
+  const kept: GraphRel[] = [];
+  for (const e of unique) {
+    if (e.far < keep) kept.push(e.rel);
+    else if (e.at < keep) bump(report.left.relEndNotLoaded, e.rel.type);
+  }
 
   const nodes = loaded.map((d) => d.node).sort((x, y) => byText(x.id, y.id));
-  const rels = candidates.slice(0, Math.max(0, maxRels)).map((c) => c.rel).sort((x, y) => byText(x.key, y.key));
+  const rels = kept.sort((x, y) => byText(x.key, y.key));
   for (const n of nodes) bump(report.nodesByClass, n.props.cls);
   for (const r of rels) bump(report.relsByType, r.type);
   report.nodes = nodes.length;
   report.rels = rels.length;
   report.nodesByClass = sorted(report.nodesByClass);
   report.relsByType = sorted(report.relsByType);
-  for (const k of ['classNotLoaded', 'nodeLimit', 'nodeLimitByStep', 'relEndNotLoaded', 'relLimit'] as const) report.left[k] = sorted(report.left[k]);
+  for (const k of ['classNotLoaded', 'nodeLimit', 'nodeLimitByStep', 'nodeRelLimit', 'nodeRelLimitByStep', 'relEndNotLoaded'] as const) report.left[k] = sorted(report.left[k]);
   return { nodes, rels, rev: revisionOf(nodes, rels), report };
 }
 
@@ -310,8 +356,10 @@ export function reportLines(p: Projection): string[] {
     `left out, class not loaded: ${total(r.left.classNotLoaded)} (${list(r.left.classNotLoaded)})`,
     `left out, over the node limit: ${total(r.left.nodeLimit)} (${list(r.left.nodeLimit)})`,
     `left out, over the node limit, by step: ${list(r.left.nodeLimitByStep)}`,
+    `left out with all their relationships, to stay under the relationship limit: ${total(r.left.nodeRelLimit)} records (${list(r.left.nodeRelLimit)})`,
+    `left out to stay under the relationship limit, by step: ${list(r.left.nodeRelLimitByStep)}`,
     `left out, an end of the edge is not loaded: ${total(r.left.relEndNotLoaded)} (${list(r.left.relEndNotLoaded)})`,
-    `left out, over the relationship limit: ${total(r.left.relLimit)} (${list(r.left.relLimit)})`,
+    `left out, single edges between two loaded records: ${total(r.left.relLimit)} (a limit never removes one)`,
     `left out, edge written twice: ${r.left.relRepeated}; edge to the record itself: ${r.left.relToSelf}`,
   ];
 }

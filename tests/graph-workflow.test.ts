@@ -1,6 +1,9 @@
-// The sync workflow: its triggers, its permissions, its pinned actions, where the secrets go, and the decision
+// The sync workflow: its one trigger, its permissions, its pinned actions, where the secrets go, and the decision
 // whether a run writes. The decision is the shell script of the workflow itself, run here with a stand-in for
 // `node` that prints the arguments it was given. Nothing here starts a workflow or reaches a database.
+//
+// The founder starts every sync by hand. So the workflow has no timer, no recipe for one, and no script that would
+// write for a timer. A timer is a decision of the owner: it needs a change of the workflow and of the tests here.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { chmodSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -13,6 +16,7 @@ import { parseArgs } from '../tools/graph/sync.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
 const workflow = readFileSync(join(ROOT, '.github', 'workflows', 'neo4j-sync.yml'), 'utf8');
+const awake = readFileSync(join(ROOT, '.github', 'workflows', 'neo4j-awake.yml'), 'utf8');
 const validate = readFileSync(join(ROOT, '.github', 'workflows', 'validate.yml'), 'utf8');
 const uses = (text: string): string[] => [...text.matchAll(/^\s*uses:\s*(\S+)/gm)].map((m) => m[1]);
 /** The shell script of a step, without its indent. The workflow has two scripts: who may start it, and the sync. */
@@ -34,17 +38,27 @@ const scriptOf = (step: string): string => {
 const script = scriptOf('Sync');
 const minNodes = Number(/^\s*MIN_NODES: '(\d+)'$/m.exec(workflow)?.[1]);
 
-/** True when the workflow has a timer. It has none until the owner has done the first load (see the head of the file). */
-const timer = /^ {2}schedule:/m.test(workflow);
+/** The events that start a workflow: the keys of its `on:` block. */
+const triggers = (text: string): string[] => {
+  const on = /^on:\n((?: {2}.*\n|\n)*)/m.exec(text)?.[1] ?? '';
+  return on.split('\n').filter((line) => /^ {2}[a-z_]+:/.test(line)).map((line) => line.trim().replace(/:.*$/, ''));
+};
 
-test('the sync workflow starts by hand as a dry run; a timer, when it has one, is a Monday', () => {
+test('the sync workflow starts by hand only, as a dry run; it has no timer and no recipe for one', () => {
   assert.match(workflow, /^on:\n {2}workflow_dispatch:\n {4}inputs:\n {6}dry_run:\n(?: {8}.*\n)*? {8}type: boolean\n {8}default: true\n/m);
   assert.match(workflow, / {6}allow_large_delete:\n(?: {8}.*\n)*? {8}type: boolean\n {8}default: false\n/);
-  // Minute, hour, any day, any month, Monday.
-  if (timer) assert.match(workflow, /^ {2}schedule:\n(?: {4}#.*\n)? {4}- cron: '\d{1,2} \d{1,2} \* \* 1'$/m);
-  // The file says how the timer is added, so the day it is wanted needs no research.
-  else assert.match(workflow, /^# It has no timer yet\.[\s\S]*`- cron: '17 5 \* \* 1'`/m);
-  assert.ok(!/^\s*(push|pull_request|pull_request_target|workflow_run|repository_dispatch):/m.test(workflow), 'no other trigger');
+  for (const [name, text] of [['neo4j-sync.yml', workflow], ['neo4j-awake.yml', awake]] as const) {
+    assert.deepEqual(triggers(text), ['workflow_dispatch'], `${name}: started by hand is the only trigger`);
+    assert.equal([...text.matchAll(/^on:/gm)].length, 1, name);
+    // No word of a timer or of another trigger, in the workflow or in a comment: nothing is prepared to be switched on.
+    assert.ok(!/\b(schedule|push|pull_request|pull_request_target|workflow_run|workflow_call|repository_dispatch)\s*:/.test(text), `${name}: another trigger`);
+    // "A cron of Cloudflare" is the timer of the graph Worker, and a comment may name it. A cron line, a cron
+    // expression in quotes, or the word for a timer of GitHub is not there.
+    assert.ok(!/^\s*(#\s*)?-?\s*cron\s*:|`[^`\n]*cron[^`\n]*`|\bschedule[ds]?\b|['"`][\d*,/-]+( [\d*,/-]+){4}['"`]/im.test(text), `${name}: a timer, or the words for one`);
+    assert.ok(!/github\.event_name\s*[!=]=/.test(text), `${name}: a step that depends on what started the run`);
+    // The head says that a timer is a decision of the owner, and where the tests are.
+    assert.match(text, /^# .*It has no timer\. A timer is a(?:\n# )? ?decision of the owner, and it needs a change of this file and of its tests/m, name);
+  }
 });
 
 test('the sync workflow may read the repository and nothing else, and its actions are the pinned ones of Validate', () => {
@@ -62,18 +76,27 @@ test('the sync workflow may read the repository and nothing else, and its action
   assert.match(workflow, /^concurrency:\n {2}group: neo4j-sync\n {2}cancel-in-progress: false$/m);
 });
 
-test('by hand, only the owner or an admin starts the sync; the schedule needs nobody', (t) => {
-  const first = workflow.slice(workflow.indexOf('    steps:\n'));
-  // With a timer the guard asks only when a person started the run; without one it asks always.
-  assert.match(first, timer
-    ? /^ {4}steps:\n(?: {6}#.*\n)* {6}- name: Only the repository owner or an admin may start this workflow by hand\n {8}if: \$\{\{ github\.event_name == 'workflow_dispatch' \}\}\n/
-    : /^ {4}steps:\n(?: {6}#.*\n)* {6}- name: Only the repository owner or an admin may start this workflow by hand\n {8}env:\n/);
+test('only the owner or an admin starts the sync or the keep-awake run, and no condition skips the question', (t) => {
+  for (const [name, text] of [['neo4j-sync.yml', workflow], ['neo4j-awake.yml', awake]] as const) {
+    // The guard is the first step, and `env:` follows its name at once: it has no `if:`.
+    const steps = text.slice(text.indexOf('    steps:\n'));
+    assert.match(steps, /^ {4}steps:\n(?: {6}#.*\n)* {6}- name: Only the repository owner or an admin may start this workflow\n {8}env:\n/, name);
+    const guard = steps.split(/\n {6}- name: /)[1];
+    assert.ok(!/^\s*(if|continue-on-error):/m.test(guard), `${name}: the guard can be skipped or passed over`);
+    // No job and no step has a condition, so none runs after a guard that failed, and none leaves the guard out.
+    assert.ok(!/^\s*(-\s+)?(if|continue-on-error):/m.test(text), `${name}: a condition`);
+    assert.ok(!/always\(\)|failure\(\)|cancelled\(\)/.test(text), `${name}: a step that runs after a failure`);
+    // One job: no second job runs beside the guard.
+    assert.equal([...text.matchAll(/^ {4}runs-on:/gm)].length, 1, name);
+    // The step that holds the secrets comes after the guard.
+    assert.ok(text.indexOf('secrets.') > text.indexOf('may start this workflow\n'), name);
+  }
   const dir = mkdtempSync(join(tmpdir(), 'graph-guard-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   // A stand-in for `gh`: it knows two people besides the owner.
   writeFileSync(join(dir, 'gh'), '#!/bin/sh\ncase "$2" in\n  repos/o/r/collaborators/an-admin/permission) echo admin ;;\n  repos/o/r/collaborators/a-writer/permission) echo write ;;\n  *) exit 1 ;;\nesac\n');
   chmodSync(join(dir, 'gh'), 0o755);
-  writeFileSync(join(dir, 'guard.sh'), scriptOf('Only the repository owner or an admin may start this workflow by hand'));
+  writeFileSync(join(dir, 'guard.sh'), scriptOf('Only the repository owner or an admin may start this workflow'));
   const run = (actor: string, again = actor) => spawnSync('bash', ['-e', join(dir, 'guard.sh')], {
     encoding: 'utf8', env: { PATH: `${dir}:/usr/bin:/bin`, OWNER: 'owner', GH_REPO: 'o/r', ACTOR: actor, TRIGGERING_ACTOR: again },
   });
@@ -100,7 +123,7 @@ test('the four secrets reach one step through its environment and are never writ
   assert.match(script, /--summary "\$GITHUB_STEP_SUMMARY"/);
 });
 
-test('only a scheduled run, or a run started by hand on main with the box cleared, writes', (t) => {
+test('only a run started by hand on main with the box cleared writes; nothing else does, a timer included', (t) => {
   const dir = mkdtempSync(join(tmpdir(), 'graph-workflow-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   // A stand-in for `node`: it prints its arguments and runs nothing.
@@ -117,9 +140,6 @@ test('only a scheduled run, or a run started by hand on main with the box cleare
   };
   const base = `tools/graph/sync.ts --min-nodes ${minNodes} --summary /summary.md`;
 
-  // The schedule writes, and it may not do the first load. The inputs do not exist for it.
-  assert.deepEqual([run('schedule', '', '').status, run('schedule', '', '').args], [0, `${base} --no-first-load`]);
-  assert.equal(run('schedule', 'true', 'true').args, `${base} --no-first-load`);
   // Started by hand: a dry run unless the box is cleared.
   assert.equal(run('workflow_dispatch', 'true', 'false').args, `${base} --dry-run`);
   assert.equal(run('workflow_dispatch', 'true', 'true').args, `${base} --allow-large-delete --dry-run`);
@@ -127,15 +147,22 @@ test('only a scheduled run, or a run started by hand on main with the box cleare
   assert.equal(run('workflow_dispatch', 'false', 'true').args, `${base} --allow-large-delete`);
   // Anything that is not a clear "false" is a dry run.
   for (const value of ['', 'False', 'no', '0', 'true ']) assert.equal(run('workflow_dispatch', value, 'false').args, `${base} --dry-run`, JSON.stringify(value));
-  for (const event of ['push', 'pull_request', '']) assert.equal(run(event, 'false', 'true').args, `${base} --dry-run`, event);
+  // A run that no person started never writes, whatever its inputs say: the script has no branch for a timer.
+  for (const event of ['schedule', 'push', 'pull_request', 'workflow_run', 'repository_dispatch', 'Workflow_Dispatch', '']) {
+    for (const [dry, allow] of [['false', 'true'], ['false', 'false'], ['', ''], ['true', 'true']]) {
+      const r = run(event, dry, allow);
+      assert.deepEqual([r.status, r.args], [0, `${base} --dry-run`], `${event} ${dry} ${allow}`);
+      assert.match(r.out, /This run is a dry run\./);
+    }
+  }
+  assert.ok(!/schedule|--no-first-load/.test(script), 'the script knows no run by a timer');
   // A run that writes runs on main only; a dry run may run on any branch.
   const branch = run('workflow_dispatch', 'false', 'false', 'refs/heads/set-graph-service');
   assert.deepEqual([branch.status, branch.args], [1, null]);
   assert.match(branch.out, /::error::A sync that writes runs on main only/);
   assert.equal(run('workflow_dispatch', 'true', 'false', 'refs/heads/set-graph-service').args, `${base} --dry-run`);
-  assert.equal(run('schedule', '', '', 'refs/heads/other').status, 1);
   // Every list of arguments that the script can make is one that the sync accepts.
-  for (const args of [`${base} --no-first-load`, `${base} --dry-run`, `${base} --allow-large-delete --dry-run`, base, `${base} --allow-large-delete`]) {
+  for (const args of [`${base} --dry-run`, `${base} --allow-large-delete --dry-run`, base, `${base} --allow-large-delete`]) {
     assert.doesNotThrow(() => parseArgs(args.split(' ').slice(1)), args);
   }
 });

@@ -6,14 +6,15 @@ wikidata/labels/part-NNNNN.jsonl.gz under ROOT: one compact line per entity
   {"q": "Q5", "en": "human", "ar": "إنسان", "den": "...", "P279": ["Q154954"], "P31": [...]}
 Idempotent: ids already written are skipped. Licence of Wikidata data: CC0.
 
-  EGYPT_RAW=/Volumes/LaCie/egypt-museum-raw EGYPT_WORK=/Volumes/egypt-build/out uv run python scripts/wikidata_labels.py
+  MUSEUM_RAW=<the folder of the harvest> MUSEUM_WORK=<the work folder> uv run python scripts/wikidata_labels.py
+The script stops when MUSEUM_WORK is not set. ROOT is $MUSEUM_RAW, else the folder above scripts/ (common.py).
 """
 import glob, gzip, json, os, sys, urllib.parse
 from common import ROOT, RateLimiter, fetch, record, write_file
 
 API = "https://www.wikidata.org/w/api.php"
 LICENSE = "CC0 1.0 (Wikidata)"
-WORK = os.environ.get("EGYPT_WORK", "/Volumes/egypt-build/out")
+WORK = os.environ.get("MUSEUM_WORK")
 OUT = "wikidata/labels"
 BATCH, PART = 50, 2000
 
@@ -27,6 +28,8 @@ def ids_of(obj):
 
 
 def main():
+    if not WORK:
+        sys.exit("wikidata_labels.py: set MUSEUM_WORK to the work folder that holds wd/types.json and wd/refs.json.")
     want = []
     for name in ("types.json", "refs.json"):
         want += list(json.load(open(os.path.join(WORK, "wd", name), encoding="utf8")).keys())
