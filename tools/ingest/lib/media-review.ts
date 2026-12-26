@@ -13,6 +13,9 @@
 //            `sha256` is the fingerprint of the file that was looked at, written by tools/media/review-prints.ts. The line of a file
 //            that has other bytes today is no line, until a person has looked again; a line `hide` hides it all the same.
 //            No preview card is made of a picture that has no line `ok` (decision D71).
+//   waits    the pictures that wait for a person who reads Arabic (`id`, `since`). Such a picture has the line `hide`, and
+//            no other line is accepted until the row says who read the writing, when, and what it is (`read`: `by`,
+//            `at`, `says`). The row stays after that. Every tool that packs or uploads reads this list, so it stops too.
 //
 // An entry names a picture (`media/…`) or an object (`object/…`). An entry for an object holds for the object
 // and for every picture of it; an entry for a picture holds for that picture alone and is read after the
@@ -31,11 +34,15 @@ export type Looked = { set: string; pictures: number; how: string; at: string };
 export type FlagEntry = { id: string; flag: string; why: string };
 export type DropEntry = { id: string; why: string };
 export type PictureLine = { id: string; shows: string; say: 'ok' | 'veil' | 'hide'; why?: string; sha256?: string };
-export type ReviewFile = { about: string; looked: Looked[]; flag: FlagEntry[]; clear: FlagEntry[]; drop: DropEntry[]; pictures?: PictureLine[] };
+export type WaitEntry = { id: string; since: string; read?: { by: string; at: string; says: string } };
+export type ReviewFile = { about: string; looked: Looked[]; flag: FlagEntry[]; clear: FlagEntry[]; drop: DropEntry[]; pictures?: PictureLine[]; waits?: WaitEntry[] };
 export type ReviewEntry = { file: string; list: 'flag' | 'clear' | 'drop'; id: string; flag?: string; why: string };
 
 // The id of a picture begins with its source; the id of an object may be one word ("object/burnus").
 const ID = /^(?:media\/[a-z0-9]+(?:-[a-z0-9]+)+|object\/[a-z0-9]+(?:-[a-z0-9]+)*)$/;
+/** The beginning of the reason of a picture that waits for a reader. */
+const FOR_A_READER = 'for a reader of Arabic';
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && v === v.trim();
 const keysAre = (o: object, keys: string[]) => Object.keys(o).sort().join(',') === [...keys].sort().join(',');
 
@@ -44,9 +51,9 @@ export function reviewShapeProblems(file: string, data: unknown): string[] {
   const out: string[] = [];
   if (!data || typeof data !== 'object' || Array.isArray(data)) return [`${file}: is not an object`];
   const d = data as Record<string, unknown>;
-  if (!keysAre(d, ['about', 'looked', 'flag', 'clear', 'drop', ...(d.pictures === undefined ? [] : ['pictures'])])) out.push(`${file}: the keys must be about, looked, flag, clear and drop, and pictures where each picture has a line`);
+  if (!keysAre(d, ['about', 'looked', 'flag', 'clear', 'drop', ...(d.pictures === undefined ? [] : ['pictures']), ...(d.waits === undefined ? [] : ['waits'])])) out.push(`${file}: the keys must be about, looked, flag, clear and drop, and pictures where each picture has a line`);
   if (!isText(d.about)) out.push(`${file}: "about" must say in words what the file is`);
-  for (const k of ['looked', 'flag', 'clear', 'drop', ...(d.pictures === undefined ? [] : ['pictures'])]) if (!Array.isArray(d[k])) out.push(`${file}: "${k}" must be a list`);
+  for (const k of ['looked', 'flag', 'clear', 'drop', ...(d.pictures === undefined ? [] : ['pictures']), ...(d.waits === undefined ? [] : ['waits'])]) if (!Array.isArray(d[k])) out.push(`${file}: "${k}" must be a list`);
   if (out.length) return out;
   (d.looked as unknown[]).forEach((e, i) => {
     const at = `${file}: looked[${i}]`;
@@ -83,6 +90,18 @@ export function reviewShapeProblems(file: string, data: unknown): string[] {
     if (!isText(l.shows)) out.push(`${at}: "shows" must say what the picture shows`);
     if (!['ok', 'veil', 'hide'].includes(l.say)) out.push(`${at}: "say" must be ok, veil or hide`);
     if (l.say !== 'ok' && !isText(l.why)) out.push(`${at}: "why" must give the reason`);
+  });
+  ((d.waits ?? []) as unknown[]).forEach((e, i) => {
+    const at = `${file}: waits[${i}]`;
+    const w = e as WaitEntry;
+    if (!e || typeof e !== 'object' || !keysAre(e, ['id', 'since', ...(w.read === undefined ? [] : ['read'])])) return void out.push(`${at}: the keys must be id and since, and read when a reader has read it`);
+    if (!isText(w.id) || !ID.test(w.id) || !w.id.startsWith('media/')) out.push(`${at}: "${String(w.id)}" is not the id of a picture`);
+    if (!isText(w.since) || !DAY.test(w.since)) out.push(`${at}: "since" must be a day, as 2026-12-26`);
+    if (w.read === undefined) return;
+    if (!w.read || typeof w.read !== 'object' || !keysAre(w.read, ['by', 'at', 'says'])) return void out.push(`${at}: the keys of "read" must be by, at and says`);
+    if (!isText(w.read.by) || /\b(?:claude|gpt|gemini|ai|model|agent)\b/i.test(w.read.by)) out.push(`${at}: "by" names a person who reads Arabic`);
+    if (!isText(w.read.at) || !DAY.test(w.read.at)) out.push(`${at}: "at" must be a day, as 2026-12-26`);
+    if (!isText(w.read.says)) out.push(`${at}: "says" must tell what the writing is`);
   });
   return out;
 }
@@ -153,6 +172,15 @@ export class MediaReview {
         this.drops.set(e.id, e.why);
         this.entries.push({ file, list: 'drop', ...e });
       }
+    }
+    const waits = Object.values(files).flatMap((d) => (d as ReviewFile | undefined)?.waits ?? []);
+    if (!problems.length) {
+      for (const w of waits) {
+        if (seen.has(`${w.id} waits`)) problems.push(`${w.id}: is twice under "waits"`);
+        seen.add(`${w.id} waits`);
+        if (!w.read && this.lines.get(w.id)?.say !== 'hide') problems.push(`${w.id}: waits for a reader of Arabic, so its line says "hide" until a reader has read it (\`read\` under "waits")`);
+      }
+      for (const l of this.lines.values()) if (l.why?.startsWith(FOR_A_READER) && !waits.some((w) => w.id === l.id)) problems.push(`${l.id}: its reason says that it waits for a reader of Arabic; it needs a row under "waits"`);
     }
     for (const id of this.drops.keys()) {
       if (this.flagged.has(id) || this.cleared.has(id)) problems.push(`${id}: is dropped and has a flag entry; a dropped record needs no flag`);

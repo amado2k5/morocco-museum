@@ -41,9 +41,15 @@ export const THIN = ['mosque', 'church', 'cemetery', 'street', 'building', 'coin
 export const SENSITIVE_PROPS = ['P463', 'P102', 'P108', 'P106', 'P1344', 'P607', 'P793', 'P710', 'P39', 'P361', 'P138',
   'P921', 'P180', 'P54', 'P737', 'P1066', 'P112', 'P127'];
 
+/**
+ * An article that counts: in English, in Arabic, in Moroccan Arabic or in French, because much of the scholarship on
+ * the country is French. An article is a sign of substance and no tie: the tie rules (lib/wd-slice.ts) decide after it.
+ */
+export const hasArticle = (e: Pick<WdEntity, 'sl'>): boolean => Boolean(e.sl.en || e.sl.ar || e.sl.ary || e.sl.fr);
+
 /** One more sign that an entity of a thin kind is more than a name and a point. */
 export function substance(e: WdEntity): boolean {
-  return Boolean(e.sl.en || e.sl.ar || e.c.P18 || e.c.P571 || e.c.P580 || e.c.P585 || e.c.P373 || e.c.P84 ||
+  return Boolean(hasArticle(e) || e.c.P18 || e.c.P571 || e.c.P580 || e.c.P585 || e.c.P373 || e.c.P84 ||
     e.c.P112 || e.c.P88 || e.c.P1435 || e.c.P189 || e.c.P195);
 }
 
@@ -66,7 +72,7 @@ export function verdict(e: WdEntity, r: KeepRules): Verdict {
   // An entity that schema/wikidata-more.json asks for has a record already, or a page that needs one.
   if (r.thin.has(kind) && !r.asked.has(e.q) && !substance(e) && !(cls === 'monument' && isSite(e))) return out('another reason', `skip: thin ${kind}`);
   if (cls === 'person') {
-    if (!(e.sl.en || e.sl.ar || e.sl.ary || e.c.P39 || e.c.P97 || r.asked.has(e.q))) return out('another reason', 'skip: person with no article and no office');
+    if (!(hasArticle(e) || e.c.P39 || e.c.P97 || r.asked.has(e.q))) return out('another reason', 'skip: person with no article and no office');
     const occ = ids(e, 'P106').map((q) => r.labelOf(q) ?? '').join(' | ');
     if (!r.keep.has(e.q) && (r.personOccupation.test(occ) || r.personDesc.test(e.den ?? ''))) return out('another reason', 'skip: caution (the description of a person)');
   }

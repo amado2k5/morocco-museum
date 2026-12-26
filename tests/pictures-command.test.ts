@@ -59,7 +59,7 @@ function museum(c: Copy): void {
   ]);
   c.lines(join(c.repo, 'data', 'media', 'zz-test-00.jsonl'), [met('zz1'), met('zz2'), met('zz3', { lic: 'unknown' }), met('zz4', { page: `https://${closed}/1` })]);
   c.edit('schema/media-review/commons.json', (v) => { v.pictures = [901, 902, 903, 904, 905, 911, 913, 914, 921, 922, 930, 940, 941, 950, 951].map((n) => line(`media/commons-${n}`)); });
-  c.edit('schema/media-review/met.json', (v) => { v.pictures = ['zz1', 'zz3', 'zz4'].map((n) => line(`media/met-${n}`)); });
+  c.edit('schema/media-review/met.json', (v) => { v.waits = []; v.pictures = ['zz1', 'zz3', 'zz4'].map((n) => line(`media/met-${n}`)); });
   c.edit('schema/commons-places.json', (v) => { v.owners = [{ cat: 'Zz Shared', id: 'place/zz-two', read: 'a reader', at: '2026-12-26' }]; });
   c.edit('schema/picture-links.json', (v) => {
     v.add = ['zz1', 'zz2', 'zz3', 'zz4'].map((n) => ({ id: 'place/zz-b', img: `media/met-${n}`, why: 'x' }));

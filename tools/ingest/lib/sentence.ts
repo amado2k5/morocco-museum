@@ -29,3 +29,17 @@ export function firstSentence(text: string): string {
   const cut = clause >= 80 ? clause : head.lastIndexOf(' ');
   return `${head.slice(0, cut).replace(/[\s,;:—–-]+$/, '')} …`;
 }
+
+/** All the sentences of a text, in its order. */
+export function sentences(text: string): string[] {
+  const t = text.replace(/\s+/g, ' ').trim();
+  const out: string[] = [];
+  let from = 0;
+  for (const m of t.matchAll(/[.!?][”’")\]]*(?= [\p{Lu}\p{N}“‘"(\[])/gu)) {
+    if (m[0][0] === '.' && SHORT.test(t.slice(from, m.index))) continue;
+    out.push(t.slice(from, m.index + m[0].length).trim());
+    from = m.index + m[0].length;
+  }
+  if (t.slice(from).trim()) out.push(t.slice(from).trim());
+  return out;
+}
