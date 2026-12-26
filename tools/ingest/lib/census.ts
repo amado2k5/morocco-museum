@@ -281,7 +281,7 @@ export function joinUnit(u: Unit, candidates: WdEntity[], rank: (e: WdEntity) =>
 }
 
 /** The sums that the list must keep: the units below give the unit above. Returns the problems. */
-export function sumProblems(units: Pick<Unit, 'code' | 'kind' | 'parent' | 'population' | 'fr'>[], country: number): string[] {
+export function sumProblems(units: Pick<Unit, 'code' | 'kind' | 'parent' | 'population' | 'fr'>[], whole: number): string[] {
   const out: string[] = [];
   const by = new Map(units.map((u) => [u.code, u]));
   const provinceOf = (u: Pick<Unit, 'code' | 'kind' | 'parent'>): string | undefined => {
@@ -291,7 +291,7 @@ export function sumProblems(units: Pick<Unit, 'code' | 'kind' | 'parent' | 'popu
   };
   const regions = units.filter((u) => u.kind === 'region');
   const total = regions.reduce((a, u) => a + u.population, 0);
-  if (total !== country) out.push(`the regions give ${total}; the country has ${country}`);
+  if (total !== whole) out.push(`the regions give ${total}; the census list gives ${whole}`);
   const below = new Map<string, number>();
   for (const u of units) {
     const up = u.kind === 'province' || u.kind === 'prefecture' ? u.parent : u.kind === 'commune' ? provinceOf(u) : undefined;

@@ -244,10 +244,10 @@ a picture wait again. Decision D63; lesson `a-robots-file-can-name-the-agent`.
 
 **Measures** (at the end of the set, in the working copy on the internal disk). The build writes 1,982 pages (4,378 files) from 1,123 records. All 35 checks pass. The browser check found no problem on 56 pages at 14 sizes. The whole suite has 1,388 tests: 1,369 pass and 19 wait for records or files that a later set brings; none fails. The type check passes. The proof of the path holds in its 9 steps. The launch check lists 74 points that stand between the museum and its launch; it is not a failure of this set, it is the list of the work ahead.
 
-## Set 4 · Every commune of the kingdom, from the list of the census (26 December 2026)
+## Set 4 · Every unit of the census of 2024, from its list (26 December 2026)
 
 **What this set is.** The thin slice had the places of one land. This set gives a page to every region, province,
-prefecture, commune and arrondissement of the country: 1,631 units, from Tangier to La Güera. It is the first half
+prefecture, commune and arrondissement of the census list: 1,631 units. It is the first half
 of the places; the villages and the douars follow in the same set number as a second pull request.
 
 **The choice that made it possible.** The first plan was to take the communes from Wikidata, as the thin slice had
@@ -255,7 +255,7 @@ done. That gave 1,499 entities of three commune types for 1,503 communes, and no
 double. The Haut-Commissariat au Plan published the legal population of the census of 2024 as a list of every unit
 with its code, its French and Arabic name and its count, and the terms of its site allow reuse (CC BY 4.0). The
 list is complete and it adds up: the tool that reads it stops unless every sum is exact, up to the 36,828,330
-people of the country. So the list is now the spine (D56). A commune has a page because the census names it;
+people of the whole list. So the list is now the spine (D56). A commune has a page because the census names it;
 Wikidata adds an English label, a Tifinagh name, older counts and a point where it has them.
 
 **Two witnesses for every join.** An entity is joined to a unit only when it lies in the unit above and has the

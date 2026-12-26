@@ -8,7 +8,7 @@ import type { Rec } from '../tools/ingest/lib/types.ts';
 import { waitForSource } from './lib/records.ts';
 
 const CENSUS = { id: 'source/hcp-census-2024' };
-const LIST = { year: '2024', regions: 1, provinces: 2, communes: 3, country: 30 };
+const LIST = { year: '2024', regions: 1, provinces: 2, communes: 3, total: 30 };
 const LANDS = new Map([['Q1', 'land/a'], ['Q2', 'land/a']]);
 /** `urban`: the urban people that the list states for a province. A city and a town are urban communes, a commune is a rural one. */
 const rec = (id: string, kind: string, code: string, n: number, up?: string, prov?: string, urban?: number): Rec => ({
@@ -60,8 +60,8 @@ test('a province that is missing is counted, and its communes have no unit above
   assert.ok(found.includes('place/north: the 1 provinces and prefectures of this region give 20 people; the list gives 30'));
 });
 
-test('the regions give the country, and the arrondissements give their city', () => {
-  assert.deepEqual(placesCompleteProblems(tree(), LANDS, { ...LIST, country: 31 }).map((p) => p.message), ['the regions give 30 people; the list gives 31 for the country']);
+test('the regions give the sum of the whole list, and the arrondissements give their city', () => {
+  assert.deepEqual(placesCompleteProblems(tree(), LANDS, { ...LIST, total: 31 }).map((p) => p.message), ['the regions give 30 people; the census list gives 31']);
   assert.deepEqual(problems(change('place/a2', () => undefined)), ['place/c3: the 1 arrondissements of this city give 6 people; the list gives 10']);
 });
 
@@ -97,7 +97,7 @@ test('the museum has every unit of the list of 2024, and the list adds up', wait
   assert.equal(units.filter((r) => r.kind === 'region').length, LIST_2024.regions);
   assert.equal(units.filter((r) => r.kind === 'province' || r.kind === 'prefecture').length, LIST_2024.provinces);
   assert.equal(units.filter((r) => ['commune', 'town', 'city'].includes(r.kind)).length, LIST_2024.communes);
-  assert.equal(units.filter((r) => r.kind === 'region').reduce((a, r) => a + listCount(r, '2024')!, 0), LIST_2024.country);
+  assert.equal(units.filter((r) => r.kind === 'region').reduce((a, r) => a + listCount(r, '2024')!, 0), LIST_2024.total);
 });
 
 test('the Arabic name of a unit comes first, and a Latin form beside it is a reading of it', waitForSource('place', 'census-units'), () => {

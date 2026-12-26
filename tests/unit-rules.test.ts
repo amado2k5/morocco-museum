@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Unit } from '../tools/ingest/lib/census.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
-import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, unitLabel, urbanSumProblems } from '../tools/ingest/lib/unit-rules.ts';
+import { communeKind, communesWithDouars, giveUpTifinagh, isRural, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems } from '../tools/ingest/lib/unit-rules.ts';
 
 const unit = (code: string, kind: Unit['kind'], parent: string | null, population: number, more: Partial<Unit> = {}): Unit =>
   ({ code, kind, fr: code, ar: 'اسم', moroccans: population, foreigners: 0, population, households: 1, parent, ...more });
@@ -77,4 +77,17 @@ test('the label of a unit is the English label of its entity only when it is the
   assert.equal(label('Tazarine (Taza)', 'Tazarine', 'تزارين'), 'Tazarine');
   assert.equal(label(undefined, 'Mijik', 'ميجك'), 'Mijik');
   assert.equal(label('Ras Kebdana', 'Ras-El-Ma', 'رأس الماء', 'Ras Kebdana'), 'Ras Kebdana');
+});
+
+test('the line of every unit names the owner and the year of the division', () => {
+  assert.equal(unitLine.region(), "Region of Morocco's administrative division of 2015.");
+  assert.equal(unitLine.province('prefecture', 'Marrakesh-Safi'), "Prefecture of Morocco's administrative division of 2015, in the region of Marrakesh-Safi.");
+  assert.equal(unitLine.commune('city', 'Laâyoune Province', false), "City and commune of Morocco's administrative division of 2015, in Laâyoune Province.");
+  assert.equal(unitLine.commune('commune', 'Es Semara Province', true, 'Es-Semara'), "Rural commune of Morocco's administrative division of 2015, in the cercle of Es-Semara, Es Semara Province.");
+  assert.equal(unitLine.commune('commune', 'Marrakesh Prefecture', true), "Rural commune of Morocco's administrative division of 2015, in Marrakesh Prefecture.");
+  assert.equal(unitLine.commune('commune', 'Aousserd Province', false), "Commune of Morocco's administrative division of 2015, in Aousserd Province.");
+  assert.equal(unitLine.arrondissement('Fez'), "Arrondissement of Morocco's administrative division of 2015, in the city of Fez.");
+  assert.equal(unitLine.lower('settlement', 'the commune of Talilit'), 'Settlement in the commune of Talilit.');
+  assert.equal(unitLine.lower('settlement', 'the commune of Dcheira', 'Laâyoune Province'), "Settlement in Laâyoune Province of Morocco's administrative division of 2015.");
+  assert.equal(unitLine.lower('quarter', undefined), 'Quarter.');
 });

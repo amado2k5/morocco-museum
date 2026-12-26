@@ -110,7 +110,7 @@ test('an entity is joined by the name and the count, by the name, or by the coun
   assert.deepEqual(joinUnit(u, [both, { ...both, q: 'Q900036', nsl: 5 }]), { q: 'Q900036', by: 'name and count' });
 });
 
-test('the sums of the list are checked: regions give the country, provinces their region, communes their province', () => {
+test('the sums of the list are checked: regions give the whole list, provinces their region, communes their province', () => {
   const list = [
     { code: '1', kind: 'region', fr: 'North', parent: null, population: 30 },
     { code: '1001', kind: 'province', fr: 'A', parent: '1', population: 20 },
@@ -122,7 +122,7 @@ test('the sums of the list are checked: regions give the country, provinces thei
     { code: '10020101', kind: 'arrondissement', fr: 'a1', parent: '1002010', population: 10 },
   ] as Parameters<typeof sumProblems>[0];
   assert.deepEqual(sumProblems(list, 30), []);
-  assert.deepEqual(sumProblems(list, 31), ['the regions give 30; the country has 31']);
+  assert.deepEqual(sumProblems(list, 31), ['the regions give 30; the census list gives 31']);
   const short = list.filter((u) => u.code !== '10010101');
   assert.deepEqual(sumProblems(short, 30), ['the units of A (1001) give 12; the list says 20']);
 });

@@ -4,7 +4,7 @@
 // province, prefecture, commune and arrondissement of it has a record with the code of the list (`ext.hcp`). This
 // check does not keep a second copy of the list. It counts the units, and it uses the arithmetic of the list itself:
 // the communes of a province give the count of the province, the provinces of a region give the count of the
-// region, the regions give the country, the arrondissements of a city give the city. One commune too few, or a
+// region, the regions give the sum of the whole list, the arrondissements of a city give the city. One commune too few, or a
 // commune under the wrong province, breaks a sum.
 //
 // The list also states the urban people of each province. The communes that the records call urban, and the urban centres
@@ -25,7 +25,7 @@ import { ROOT, type Check, type Problem } from './lib.ts';
 
 export type UnitRec = Pick<Rec, 'id' | 'kind' | 'label' | 'names' | 'geo' | 'facts' | 'ext' | 'rel' | 'x'>;
 /** What the list holds. The four numbers are those of the published list; the ingest reads them from it and stops when they differ. */
-export const LIST_2024 = { year: '2024', regions: 12, provinces: 75, communes: 1503, country: 36_828_330 };
+export const LIST_2024 = { year: '2024', regions: 12, provinces: 75, communes: 1503, total: 36_828_330 };
 /** The source of a count that the check adds up. */
 const CENSUS = 'source/hcp-census-2024';
 const COMMUNE_KINDS = new Set(['commune', 'town', 'city']);
@@ -96,8 +96,8 @@ export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<stri
     sumBelow.set(up, (sumBelow.get(up) ?? 0) + n);
     countBelow.set(up, (countBelow.get(up) ?? 0) + 1);
   }
-  const country = regions.reduce((a, r) => a + (listCount(r, list.year) ?? 0), 0);
-  if (country !== list.country) say('place', `the regions give ${country} people; the list gives ${list.country} for the country`);
+  const total = regions.reduce((a, r) => a + (listCount(r, list.year) ?? 0), 0);
+  if (total !== list.total) say('place', `the regions give ${total} people; the census list gives ${list.total}`);
   for (const r of [...regions, ...provinces]) {
     const n = listCount(r, list.year);
     if (n === undefined) continue;

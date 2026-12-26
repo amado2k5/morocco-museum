@@ -33,7 +33,7 @@ test('the page of a commune shows its two names, the counts with the census as t
   const html = page('place/bni-mathar');
   // The Arabic name of the list, with the French name of the list as its reading.
   assert.match(html, /<p class="plate">.*بني مطهر.*<span class="lg" lang="ar-Latn">Bni Mathar<\/span>/s);
-  assert.match(html, /Rural commune in the cercle of Ain Bni Mathar, Jerada Province\./);
+  assert.match(html, /Rural commune of Morocco(&#39;|'|’)s administrative division of 2015, in the cercle of Ain Bni Mathar, Jerada Province\./);
   assert.match(html, /<dt>Population<\/dt><dd>10,887 \(2024\); 8,870 \(2014\)/);
   assert.match(html, /<dt>Households<\/dt><dd>2,223 \(2024\)/);
   assert.match(html, /<li>Geographic code of the census: 22750501<\/li>/);

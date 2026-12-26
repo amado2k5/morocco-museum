@@ -5,11 +5,15 @@
 // holds that no such page is built without it. Run `npm run build` first.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { flaggedByPoint } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
+import { DIVISION } from '../ingest/lib/unit-rules.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 /** The flag of a record that lies in, or is about, the territory. */
 export const FLAG = 'western-sahara';
+/** The records that lie on the ground: a holder outside the frame is not looked at. */
+const ON_THE_GROUND = /^(place|monument|event)\//;
 /** The heading of the note, as site/templates/territory.ts writes it. */
 export const MARK = 'id="h-territory"';
 
@@ -55,9 +59,30 @@ export function holderProblems(recs: Iterable<{ id: string; cls?: string; flags?
   return problems;
 }
 
+/**
+ * The flag and the line of a record. A place whose point lies south of the parallel has the flag. The line of a place with
+ * the flag names the owner of the division: it stands in cards and in search results, where no note stands beside it.
+ */
+export function recordProblems(recs: Iterable<{ id: string; flags?: string[]; geo?: [number, number]; desc?: string }>): Problem[] {
+  const problems: Problem[] = [];
+  for (const r of recs) {
+    const flagged = r.flags?.includes(FLAG) ?? false;
+    if (!flagged && r.geo && ON_THE_GROUND.test(r.id) && flaggedByPoint(r.geo)) problems.push({ file: r.id, message: `the point ${r.geo.join(', ')} lies south of the parallel of 27°40′, and the record has not the flag "${FLAG}": its page would carry no standing note` });
+    // A land is the museum's own division of the ground and no administrative unit (decision D43); its page has the note.
+    if (flagged && r.id.startsWith('place/') && !r.desc?.includes(DIVISION)) problems.push({ file: r.id, message: `the record has the flag "${FLAG}", and its line "${r.desc ?? ''}" does not say "${DIVISION}"` });
+  }
+  return problems;
+}
+
+/** The pages of records without the flag that carry the note all the same. A land that the schema marks has its note without a flag. */
+export function strayNotes(unflagged: Iterable<string>, lands: string[], pages: (address: string) => string | null): Problem[] {
+  return [...unflagged].filter((id) => !lands.includes(id) && pages(`${id}/`)?.includes(MARK))
+    .map((id) => ({ file: `dist/${id}/index.html`, message: `the page carries the standing note on Western Sahara, and the record has not the flag "${FLAG}"` }));
+}
+
 export const territoryCheck: Check = {
   name: 'territory',
-  about: 'every built page of a record or a land in Western Sahara carries the standing note, and so does a unit that holds such a place',
+  about: 'every built page of a record or a land in Western Sahara carries the standing note, and no other does; so does a unit that holds such a place; the line of such a record names the owner of the division',
   run(): Problem[] {
     const dist = join(ROOT, 'dist');
     if (!existsSync(dist)) return [{ file: 'dist', message: 'the site is not built; run `npm run build`' }];
@@ -71,6 +96,6 @@ export const territoryCheck: Check = {
       return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${address}${d.name}/`).sort() : [];
     };
     if (!lands.length) return [{ file: 'schema/lands.json', message: 'no land is marked with `territory_note`; the land from the Oued Noun to the Oued Eddahab must be' }];
-    return [...holderProblems(records), ...territoryProblems(flagged, lands, pages, under)];
+    return [...holderProblems(records), ...recordProblems(records), ...strayNotes(records.filter((r) => !r.flags?.includes(FLAG)).map((r) => r.id), lands, pages), ...territoryProblems(flagged, lands, pages, under)];
   },
 };
