@@ -144,7 +144,10 @@ test('the check schema: a hand-listed person exists, has the listed label and Wi
   const wrong = new Map<string, Person>([['person/a', { label: 'Another A', ext: { wikidata: 'Q2' } }], ['person/b', good.get('person/b')!]]);
   const got = listedProblems(listed, wrong);
   assert.equal(got.length, 3);
-  assert.match(got[0], /the hand list says "A", the record is "Another A"/);
+  assert.equal(got[0], 'person/a: records[0].label of the hand list is not the label of the record');
+  // The messages go to a public log and give no name.
+  for (const m of [...got, ...recordsOfEntities([{ wikidata: 'Q7', label: 'Some Name' }], [{ id: 'person/x', ext: { wikidata: 'Q7' } }])]) assert.doesNotMatch(m, /"|Another|Some Name/);
+  assert.match(recordsOfEntities([{ wikidata: 'Q7', label: 'Some Name' }], [{ id: 'person/x', ext: { wikidata: 'Q7' } }])[0]!, /^person\/x is made from Q7 \(entities\[0\]\), which the hand list names/);
   assert.match(got[1], /the hand list says Q1, the record has Q2/);
   assert.match(got[2], /does not carry the flag no-depiction/);
 });
@@ -166,6 +169,8 @@ test('the check licences reports a person who is never shown and has a picture',
 test('a person who is described as a prophet or a Companion and lost the flag is found; a priest of Amun is not', () => {
   const p = (label: string, desc: string, flags?: string[]) => unflaggedProphet({ id: 'person/x', label, desc, flags });
   assert.match(p('Joseph in Islam', 'Prophet and son of Jacob in Islam')!, /does not carry the flag/);
+  assert.match(p('Joseph in Islam', 'Prophet and son of Jacob in Islam')!, /^person\/x: its label or its desc /);
+  assert.doesNotMatch(p('Joseph in Islam', 'Prophet and son of Jacob in Islam')!, /Joseph|Jacob/);
   assert.match(p('A name', 'Companion of the Prophet')!, /does not carry the flag/);
   assert.match(p('A name', 'Biblical figure')!, /does not carry the flag/);
   assert.equal(p('Joseph in Islam', 'Prophet and son of Jacob in Islam', ['no-depiction']), undefined);
@@ -180,7 +185,7 @@ test('a record that is made from an entity of the hand list carries the flag', (
   assert.deepEqual(recordsOfEntities(entities, [{ id: 'person/a', ext: { wikidata: 'Q90000001' }, flags: ['no-depiction'] }, { id: 'person/b', ext: { wikidata: 'Q90000002' } }, { id: 'person/c' }]), []);
   const got = recordsOfEntities(entities, [{ id: 'person/a', ext: { wikidata: 'Q90000001' }, flags: ['contested'] }]);
   assert.equal(got.length, 1);
-  assert.match(got[0], /^person\/a is made from Q90000001 \("A person"\), which the hand list names, and does not carry the flag no-depiction/);
+  assert.match(got[0], /^person\/a is made from Q90000001 \(entities\[0\]\), which the hand list names, and does not carry the flag no-depiction/);
   // An entity that no record is made from is no problem: the list is ahead of the ingest.
   assert.deepEqual(recordsOfEntities(entities, []), []);
 });
