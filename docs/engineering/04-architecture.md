@@ -30,6 +30,8 @@ data/<class>/<source>-<nn>.jsonl                   the graph: one record a line
 derived/<name>/…                                   data computed by a tool on the Mac (library matches, media pack lists,
                                                    coverage); never edited by hand
 content/en/<class>/<slug>.md                       prose with citations (CC BY-SA 4.0)
+content/en/list/<name>.md                          the introduction of a hall or of the list of a class: 60 to 120 words, cited
+                                                   (<name>: the address with "-" for "/", as people.md, library-sources.md)
 content/en/pages/*.md                              the legal and method pages
 site/                                              the generator: templates, components, styles, scripts, fonts, strings
 tools/ingest/                                      harvested material → records (run on the Mac, not in CI)
