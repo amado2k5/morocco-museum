@@ -2,6 +2,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
+import { frameRatio } from './atlas-frame.ts';
 import type { Out } from './out.ts';
 import type { Store } from './store.ts';
 
@@ -21,10 +22,29 @@ const SITE = join(ROOT, 'site');
 const STYLE_ORDER = ['tokens.css', 'fonts.css', 'base.css', 'shell.css', 'parts.css', 'record.css', 'placemap.css',
   'turns.css', 'pages.css', 'calendar.css', 'room.css', 'print.css'];
 // Style files that are served on their own, to the pages that need them.
-const OWN_FILES = ['story.css', 'connections.css', 'av.css', 'time.css', 'perspectives.css'];
-// Files of other makers that a page loads, as their packages give them: [address, file]. The list is empty until
-// the atlas comes with the maps of the museum (Leaflet and PMTiles, and the museum's own basemap layer).
-const VENDOR: [string, string][] = [];
+const OWN_FILES = ['story.css', 'connections.css', 'av.css', 'time.css', 'atlas.css', 'perspectives.css'];
+// Files of other makers that the atlas loads: Leaflet (BSD 2-Clause) and PMTiles (BSD 3-Clause), as their packages
+// give them. The museum serves them itself, so the page asks no other host for anything.
+const VENDOR: [string, string][] = [
+  ['assets/vendor/leaflet.js', 'node_modules/leaflet/dist/leaflet.js'],
+  ['assets/vendor/leaflet.css', 'node_modules/leaflet/dist/leaflet.css'],
+  ['assets/vendor/pmtiles.js', 'node_modules/pmtiles/dist/pmtiles.js'],
+];
+// The licence of each script travels with it: <name>.LICENSE.txt beside <name>.js. The package of PMTiles has no licence
+// file, so its text is in site/vendor/. The script of PMTiles holds a second program, fflate, whose licence stands below it.
+const VENDOR_LICENCES: [string, string[]][] = [
+  ['assets/vendor/leaflet.LICENSE.txt', ['node_modules/leaflet/LICENSE']],
+  ['assets/vendor/pmtiles.LICENSE.txt', ['site/vendor/pmtiles.LICENSE.txt', 'node_modules/fflate/LICENSE']],
+];
+
+/** The scripts of other makers in a build that have no text of a licence beside them. */
+export function unlicensed(files: Iterable<string>, read: (file: string) => string): string[] {
+  const all = new Set(files);
+  return [...all].filter((f) => /^assets\/vendor\/.*\.m?js$/.test(f)).filter((f) => {
+    const beside = f.replace(/\.m?js$/, '.LICENSE.txt');
+    return !all.has(beside) || !/Redistribution and use in source and binary forms|Permission is hereby granted/.test(read(beside));
+  }).sort();
+}
 /** Removes comments and needless space from CSS. Strings are kept as they are. It renames and reorders nothing. */
 export function squeezeCss(css: string): string {
   const strings: string[] = [];
@@ -52,7 +72,8 @@ export function buildAssets(store: Store, out: Out): void {
   if (unknown.length) throw new Error(`Style files not in STYLE_ORDER or OWN_FILES of site/lib/assets.ts: ${unknown.join(', ')}`);
   // A tool that writes a style file names its fonts from the source folder (../fonts/); the site serves them
   // under /assets/fonts/.
-  const served = (css: string) => css.replaceAll('url(../fonts/', 'url(/assets/fonts/');
+  // The box of the atlas has the shape of the frame of the maps, which is computed. The site allows no style in a page.
+  const served = (css: string) => css.replaceAll('url(../fonts/', 'url(/assets/fonts/').replaceAll('FRAME_RATIO', frameRatio().toFixed(5));
   for (const f of OWN_FILES) if (have.includes(f)) out.write(`assets/${f}`, squeezeCss(served(readFileSync(join(dir, f), 'utf8'))));
   let css = '';
   for (const f of STYLE_ORDER) if (have.includes(f)) css += readFileSync(join(dir, f), 'utf8') + '\n';
@@ -68,6 +89,9 @@ export function buildAssets(store: Store, out: Out): void {
     // The source maps are not served, so the lines that name them are taken out.
     if (to.endsWith('.js')) body = Buffer.from(body.toString('utf8').replace(/\n\/\/# sourceMappingURL=\S+\s*$/, '\n'));
     out.write(to, body);
+  }
+  for (const [to, from] of VENDOR_LICENCES) {
+    out.write(to, from.map((f) => readFileSync(join(ROOT, f), 'utf8').trim()).join(`\n\n${'-'.repeat(78)}\n\nThis script also holds fflate, under this licence:\n\n`) + '\n');
   }
   for (const f of walk(join(SITE, 'fonts'))) {
     if (f.endsWith('.woff2')) out.write(`assets/fonts/${f}`, readFileSync(join(SITE, 'fonts', f)));
