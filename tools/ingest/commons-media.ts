@@ -19,7 +19,7 @@ import { FORMAT } from '../media/lib/format.ts';
 import { loadProbe, usablePictures } from '../media/lib/probe.ts';
 import { widthsFor } from '../media/lib/widths.ts';
 import {
-  categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, saidOf, unusableWhy, usGroundProblems, type Sidecar, type UsGrounds, clip,
+  categoriesOf, commonsFlagWords, commonsMediaRecord, fileTitle, localPd, lookedProblems, plain, saidOf, unusableWhy, usGroundProblems, type FromManifest, type Sidecar, type UsGrounds, clip,
 } from './lib/commons-media.ts';
 import { placeReader, placesProblems, tiedSets, type Places } from './lib/commons-places.ts';
 import { sourceTitle, TITLE_LIMIT, titleOf } from './lib/english-titles.ts';
@@ -77,6 +77,7 @@ function main(): void {
   const review = MediaReview.load();
   const us = new Map(readChecked<UsGrounds>(['schema', 'commons-us-grounds.json'], usGroundProblems).grounds.map((g) => [g.id, g.why]));
   const usMet = new Set<string>();
+  const { classes } = readChecked<{ classes: FromManifest['classes'] }>(['schema', 'licences.json'], () => []);
   // A picture that was chosen by hand may lie in a set that waits: it enters alone, as a picture of the set "hand-picked".
   const chosen = new Set([...readAdded().map((e) => e.img), ...listedMonuments().flatMap((m) => m.img ?? [])]);
   const waits = (path: string) => WAITING.some((w) => path.startsWith(`images/commons/${w}/`));
@@ -127,13 +128,13 @@ function main(): void {
       const line = manifest.get(p.path);
       if (!line) { refuse('no live line in the harvest manifest'); bump('no line in the harvest manifest'); continue; }
       const drop = review.dropped(id);
-      const made = commonsMediaRecord(side, { base: p.base, w: widthsFor(p.ow!), ow: p.ow!, oh: p.oh!, fmt: FORMAT }, line.timestamp_utc?.slice(0, 10), (flags) => review.apply(id, flags), us.get(id));
+      const made = commonsMediaRecord(side, { base: p.base, w: widthsFor(p.ow!), ow: p.ow!, oh: p.oh!, fmt: FORMAT }, line.timestamp_utc?.slice(0, 10), (flags) => review.apply(id, flags), us.get(id), { line, classes });
       if (us.has(id)) {
         usMet.add(id);
         // An entry that the file does not need would hide a change of its ground on Commons.
         if (!localPd(side)) throw new Error(`schema/commons-us-grounds.json: Commons names no ground of one country for ${id}; take the entry out`);
       }
-      if ('why' in made) { refuse(made.why); bump(made.why.replace(/"[^"]*"/, '…')); continue; }
+      if ('why' in made) { refuse(made.why); bump(made.why.replace(/"[^"]*"/g, '…')); continue; }
       // What a person saw in the picture is its alternative text; the text of the file page is cut and in the words of its author.
       const seen = review.lineOf(id, line.sha256)?.shows;
       if (seen) made.rec.desc = seen;

@@ -5,7 +5,7 @@ import { isHumanRemains, isHumanRemainsCaption, prophetWords, prophetWordsInHead
 import { closedHolder, closedNamed, holderWhy } from './closed.ts';
 import { tidy } from './jsonl.ts';
 import { country } from './country.ts';
-import { normaliseLicence } from './licence.ts';
+import { lineLicence, normaliseLicence } from './licence.ts';
 import type { Fact, Rec } from './types.ts';
 
 export type Sidecar = {
@@ -194,6 +194,30 @@ export function commonsLicence(s: Sidecar, elsewhere?: string): CommonsLicence {
   return { cls: lic.cls, copy: true, name };
 }
 
+/** The line of the harvest manifest for a file, and the classes of schema/licences.json. */
+export type FromManifest = { line: { license?: string; license_class?: string }; classes: Record<string, { copy: boolean; attribution?: boolean; share_alike?: boolean }> };
+
+/**
+ * The sidecar with the licence that stands, or the reason why the file is refused. The file page (the sidecar) and the line of the
+ * manifest each say a licence, and they can differ. When one of the two is not open, the file is refused, and the reason holds both. When
+ * both are open, the one that asks for more stands: the same licence before the credit, the credit before nothing.
+ */
+export function standingLicence(s: Sidecar, m: FromManifest, elsewhere?: string): { side: Sidecar } | { why: string } {
+  const page = commonsLicence(s, elsewhere);
+  const read = lineLicence(m.line, m.classes);
+  // The words of the line are read as those of the page are: with a version, and with the ground of the public domain.
+  const words = m.line.license?.trim() ? commonsLicence({ ...s, license: m.line.license }, elsewhere) : undefined;
+  const line = read.copy && words && !words.copy ? words : { ...read, why: undefined };
+  const refuse = (why?: string) => ({ why: `${why ? `${why}; ` : ''}the file page says "${plain(s.license)}" (${page.cls}) and the manifest line "${plain(m.line.license)}" (${line.cls})` });
+  if (!page.copy) return refuse(page.why);
+  if (!line.copy) return refuse(line.why ?? 'the manifest line is not open');
+  const asks = (cls: string): number => (m.classes[cls]?.share_alike ? 2 : m.classes[cls]?.attribution ? 1 : 0);
+  if (asks(line.cls) <= asks(page.cls)) return { side: s };
+  // A class without words of its own names no licence that the record could give.
+  if (words?.cls !== line.cls) return refuse('the class of the manifest line asks for more than its words and the file page say');
+  return { side: { ...s, license: m.line.license, license_url: undefined } };
+}
+
 /**
  * What a person found on the status in the United States of files that Commons holds as public domain by the law of one
  * country only: `schema/commons-us-grounds.json`. Each entry names one file and says why it is free there too.
@@ -268,16 +292,20 @@ export function commonsFlags(s: Sidecar): string[] {
 /**
  * The media record, or the reason why there is none. `picture` is the size from the probe index and the widths
  * to make; `at` is the month of the harvest; `look` gives the flags after a person looked at the picture (the
- * flags of the words, without those that the look cleared and with those that it added: `MediaReview.apply`).
+ * flags of the words, without those that the look cleared and with those that it added: `MediaReview.apply`). `manifest` is the
+ * line of the file: its licence counts beside the one of the file page.
  */
 export function commonsMediaRecord(
-  s: Sidecar, picture: { base: string; w: number[]; ow: number; oh: number; fmt: string }, at?: string,
-  look: (flags: string[]) => string[] = (flags) => flags, elsewhere?: string,
+  file: Sidecar, picture: { base: string; w: number[]; ow: number; oh: number; fmt: string }, at?: string,
+  look: (flags: string[]) => string[] = (flags) => flags, elsewhere?: string, manifest?: FromManifest,
 ): { rec: Rec } | { why: string } {
-  const id = String(s.pageid ?? '');
+  const id = String(file.pageid ?? '');
   if (!/^\d+$/.test(id)) return { why: 'no page id' };
-  const holder = closedHolder(s);
+  const holder = closedHolder([file, manifest?.line]);
   if (holder) return { why: holderWhy(holder) };
+  const stands = manifest ? standingLicence(file, manifest, elsewhere) : { side: file };
+  if ('why' in stands) return stands;
+  const s = stands.side;
   const lic = commonsLicence(s, elsewhere);
   if (!lic.copy) return { why: lic.why! };
   const ai = aiMade(s);

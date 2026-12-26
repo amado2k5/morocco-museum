@@ -382,3 +382,30 @@ test('a file whose record would name a site that says no gets no record, so the 
   const said = commonsMediaRecord({ ...side, description: `${'A temple at the river. '.repeat(11)}See britishmuseum.org.` }, picture);
   assert.match('why' in said ? said.why : 'a record', /would name britishmuseum/);
 });
+
+const classes = (JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')) as { classes: Record<string, { copy: boolean; attribution?: boolean; share_alike?: boolean }> }).classes;
+const both = (page: string, line: object, more: object = {}, us?: string) => commonsMediaRecord({ ...side, license: page, license_url: 'https://creativecommons.org/x', ...more }, picture, undefined, undefined, us, { line, classes });
+
+test('the file page and the manifest line each say a licence: when one of them is not open the file is refused with both statements', () => {
+  for (const [page, line, of] of [
+    ['CC BY 4.0', { license: 'All rights reserved' }, /the file page says "CC BY 4\.0" \(cc-by\) and the manifest line "All rights reserved" \(read-only\)/],
+    ['All rights reserved', { license: 'CC BY 4.0', license_class: 'cc-by' }, /says "All rights reserved" \(read-only\) and the manifest line "CC BY 4\.0" \(cc-by\)/],
+    ['CC BY 4.0', { license: 'CC BY 4.0', license_class: 'read-only' }, /the manifest line "CC BY 4\.0" \(read-only\)/],
+    ['CC BY 4.0', { license: 'CC BY' }, /names no version/], ['CC BY 4.0', { license: 'CC BY-NC 4.0' }, /\(nc\)/], ['CC BY 4.0', { license: 'CC BY 4.0 for the text' }, /\(unknown\)/],
+    ['CC BY 4.0', {}, /the manifest line "" \(unknown\)/], ['CC BY 4.0', { license: '', license_class: 'unknown' }, /the manifest line "" \(unknown\)/],
+    ['No restrictions', { license: 'No restrictions', license_class: 'unknown' }, /says "No restrictions" \(no-known-restrictions\) and the manifest line "No restrictions" \(no-known-restrictions\)/],
+    ['CC BY 4.0', { license: 'CC BY 4.0', license_class: 'cc-by-sa' }, /the manifest line "CC BY 4\.0" \(cc-by-sa\)/],
+  ] as [string, object, RegExp][]) { const made = both(page, line); assert.match('why' in made ? made.why : 'a record', of, `${page} and ${JSON.stringify(line)}`); }
+  const made = both('CC BY 4.0', { license: 'CC BY 4.0', credit: 'Smithsonian Institution' });
+  assert.match('why' in made ? made.why : 'a record', /closed holder/);
+});
+
+test('two open statements that differ: the stricter one stands on the record, with its own words', () => {
+  const rec = (page: string, line: object) => { const made = both(page, line); assert.ok('rec' in made, JSON.stringify(made)); return made.rec; };
+  const sa = rec('CC BY 4.0', { license: 'CC BY-SA 3.0', license_class: 'cc-by-sa' });
+  assert.deepEqual([sa.lic, sa.credit, sa.facts!.find((f) => f.k === 'licence')!.v, sa.x!.licence_url], ['cc-by-sa', 'Félix Bonfils, CC BY-SA 3.0, via Wikimedia Commons', 'CC BY-SA 3.0', undefined]);
+  assert.equal(rec('CC BY-SA 4.0', { license: 'CC BY 4.0' }).lic, 'cc-by-sa');
+  assert.equal(rec('Public domain', { license: 'CC BY 4.0' }).lic, 'cc-by');
+  assert.deepEqual([rec('CC BY 4.0', { license: 'CC BY 4.0', license_class: 'cc-by' }).lic, rec('CC BY 4.0', { license: 'CC BY 4.0' }).x!.licence_url], ['cc-by', 'https://creativecommons.org/x']);
+  assert.ok('rec' in both('Public domain', { license: 'Public domain', license_class: 'pd' }, { categories: 'PD France' }, 'It was printed before 1931, so it is free in the United States.'));
+});
