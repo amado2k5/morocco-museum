@@ -1,13 +1,18 @@
 // The private list of the hard block (tools/ingest/lib/private-ids.ts). Every id here is made up.
 import assert from 'node:assert/strict';
-import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { leftOutProblems } from '../tools/check/records.ts';
+import { idProblems, leftOutProblems } from '../tools/check/records.ts';
+import { baseRecord, isLeftOut, targetsWithout, type Context, type Im, type Target } from '../tools/ingest/lib/im.ts';
+import { IM_VERSIONS } from '../tools/ingest/lib/im-version.ts';
+import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import { privateIds, privateIdsIfThere } from '../tools/ingest/lib/private-ids.ts';
 import { blockedIds } from '../tools/ingest/lib/wd.ts';
 
+const ROOT = resolve(import.meta.dirname, '..');
 const dir = mkdtempSync(join(tmpdir(), 'private-ids-'));
 const file = (name: string, text: string): string => { const f = join(dir, name); writeFileSync(f, text); return f; };
 const many = Array.from({ length: 450 }, (_, i) => `Q${900000000 + i}`);
@@ -47,4 +52,63 @@ test('a record that holds an id of the list fails, and the message does not say 
   const found = leftOutProblems([['data/person/a-00.jsonl', '{"id":"person/one","ext":{"wikidata":"Q900000105"}}\n{"id":"person/two","ext":{"wikidata":"Q900000001"}}']], ['Q900000001']);
   assert.deepEqual(found.map((p) => [p.file, p.line]), [['data/person/a-00.jsonl', 2]]);
   assert.ok(!/Q\d/.test(found[0]!.message));
+});
+
+test('a record of islam.museum of such a person is left out, and no link names one', () => {
+  const rows: Target[] = [{ id: 'person/hidden', label: { en: 'A Made-up Name' }, ext: { wikidata: 'Q900000001' } }, { id: 'person/known', label: { en: 'Known' }, ext: { wikidata: 'Q900000105' } }];
+  const hidden = new Set(['Q900000001']), targets = targetsWithout(rows, hidden), gone = new Set(['person/hidden']);
+  const im = (more: Partial<Im>): Im => ({ id: 'person/one', class: 'person', label: { en: 'One' }, summary: { en: 'A person.' }, ...more });
+  assert.ok(isLeftOut(im({ external_ids: { wikidata: 'Q900000001' } }), hidden, gone));
+  assert.ok(isLeftOut(im({ summary: { en: 'A friend of [[person/hidden|a man]].' } }), hidden, gone));
+  assert.ok(!isLeftOut(im({ external_ids: { wikidata: 'Q900000105' }, summary: { en: 'A friend of [[person/known]].' } }), hidden, gone));
+  const kinds = JSON.parse(readFileSync(join(ROOT, 'schema', 'kinds.json'), 'utf8')).kinds as Context['kinds'];
+  const rec = baseRecord(im({ relations: [{ type: 'student_of', target: 'person/hidden' }, { type: 'student_of', target: 'person/known' }] }), 'person/one', { commit: 'x', targets, kinds, hasSource: () => false, resolve: () => undefined });
+  assert.ok(JSON.stringify(rec).includes('Known') && !JSON.stringify(rec).includes('Made-up'));
+});
+
+test('the tools that name entities stop without the list', () => {
+  const work = join(dir, 'tools');
+  mkdirSync(join(work, 'wd'), { recursive: true }); mkdirSync(join(work, 'im'), { recursive: true });
+  writeFileSync(join(work, 'wd', 'blocked.json'), JSON.stringify({ dropped: [], tied: [] }));
+  for (const f of ['records', 'targets']) writeFileSync(join(work, 'im', `${f}.jsonl`), '');
+  writeFileSync(join(work, 'im', 'meta.json'), JSON.stringify({ commit: Object.keys(IM_VERSIONS)[0], listed: 0 }));
+  for (const tool of ['tools/ingest/islam-museum.ts', 'tools/dev/left-out.ts', 'tools/ingest/must.ts']) {
+    const run = spawnSync(process.execPath, [tool], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_WORK: work, MUSEUM_RAW: join(dir, 'raw'), MUSEUM_HARD_BLOCK_IDS: join(dir, 'nothing.json') } });
+    assert.notEqual(run.status, 0, tool);
+    assert.match(run.stderr, /the private list of the hard block .* is missing/, tool);
+  }
+});
+
+test('the tool of a reader counts such an entity and shows nothing of it', () => {
+  const work = join(dir, 'reader');
+  // The corrections of single statements ask for their entities: each stands in the small file with the statement it names.
+  const corrected = new Map<string, { q: string; en: string; sl: object; nsl: number; c: Record<string, string[]> }>();
+  for (const [q, en, prop, value] of (JSON.parse(readFileSync(join(ROOT, 'schema', 'record-fixes.json'), 'utf8')) as { leftOut: [string, string, string, string][] }).leftOut) {
+    const e = corrected.get(q) ?? { q, en, sl: {}, nsl: 0, c: {} };
+    (e.c[prop] ??= []).push(value);
+    corrected.set(q, e);
+  }
+  mkdirSync(join(work, 'wd'), { recursive: true });
+  writeFileSync(join(work, 'wd', 'blocked.json'), JSON.stringify({ dropped: [], tied: [] }));
+  writeFileSync(join(work, 'wd', 'compact.jsonl'), [
+    ...[['Q900000001', 'Reader Hidden'], ['Q900000500', 'Reader Shown']].map(([q, en]) => ({ q, en, sl: {}, nsl: 50, c: { P31: ['Q5'] } as Record<string, string[]> })),
+    ...corrected.values(),
+  ].map((e) => JSON.stringify(e)).join('\n') + '\n');
+  const list = join(dir, 'list.json'), out = join(dir, 'out.tsv');
+  const run = (...args: string[]) => spawnSync(process.execPath, ['tools/dev/left-out.ts', ...args], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_WORK: work, MUSEUM_RAW: join(dir, 'raw'), MUSEUM_HARD_BLOCK_IDS: list } });
+  const found = run('--find', 'reader'), listed = run('--min', '0', '--out', out);
+  assert.equal(found.status, 0, found.stderr); assert.equal(listed.status, 0, listed.stderr);
+  for (const text of [found.stdout, readFileSync(out, 'utf8')]) assert.ok(text.includes('Q900000500') && !text.includes('Q900000001') && !text.includes('Hidden'));
+  assert.match(listed.stdout, /left out by the hard block and not shown 1/);
+});
+
+test('the check safety takes the private list, and reads the records and what is made from them', () => {
+  const fez = [...allRecords(['place'])].find((r) => r.id === 'place/fez')!.ext!.wikidata!;
+  assert.ok(idProblems([fez]).some((p) => p.file!.startsWith('data/place/')));
+  assert.deepEqual(idProblems(['Q900000001']), []);
+  const list = file('with-fez.json', JSON.stringify([...many, fez]));
+  const run = spawnSync(process.execPath, ['tools/check/run.ts', 'safety'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_WORK: '/nonexistent', MUSEUM_HARD_BLOCK_IDS: list } });
+  assert.notEqual(run.status, 0);
+  assert.match(run.stdout + run.stderr, /data\/place\//);
+  assert.ok(!(run.stdout + run.stderr).includes(fez));
 });
