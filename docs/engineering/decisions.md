@@ -460,3 +460,13 @@ beside the Arabic). For five it is another name or a translation (Casablanca, Or
 consonants of the two names in wide classes and leaves the Latin form out when they do not agree. The museum
 still does not make a transliteration of its own.
 
+**D60 · A unit that holds a place south of the parallel carries the standing note, and the note names the part.**
+D53 decided the note by the point of a record. A wide unit is not its point: Assa-Zag Province has its point
+north of 27°40′ and the commune of Mahbes south of it; Tarfaya Province has Daoura and El Hagounia south of it.
+The fresh review of Set 3 asked about the first, and the communes of Set 4 showed both. So a place that holds a
+place with the flag takes the flag too, to any depth (`flagHolders` in `tools/ingest/lib/frame.ts`): two
+provinces and the region of Guelmim-Oued Noun. The note on such a page begins with a line that states the
+museum's rule and no more: "This note stands on the page of every place south of the parallel of 27°40′ north. A
+part of Assa-Zag Province lies there: Mahbes. The other part lies north of the parallel." The line gives no name
+to the ground and no verdict; the sourced note of Set 11 names the parallel with its source and its date. The
+check `territory` now also fails when a place holds a flagged place and has not the flag.

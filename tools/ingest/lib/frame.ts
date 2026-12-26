@@ -28,3 +28,32 @@ export function framed(point: [number, number] | undefined): { geo: [number, num
  * with its source (docs/engineering/plan.md, the open items of the writing sets).
  */
 export const TERRITORY_NORTH = 27 + 40 / 60;
+/** The flag that puts the standing note on the page of a record. */
+export const TERRITORY_FLAG = 'western-sahara';
+
+/**
+ * A wide unit is not its point. A province can have its point north of the parallel and a commune south of it:
+ * Assa-Zag with Mahbes, Tarfaya with Daoura and El Hagounia. So a place that holds a place with the flag takes the
+ * flag too, to any depth: the province, and the region above it. The page then carries the standing note and names
+ * the part (site/templates/territory.ts). Returns the ids of the records that took the flag here.
+ */
+export function flagHolders(recs: { id: string; flags?: string[]; rel?: [string, string, unknown?][] }[], flag: string = TERRITORY_FLAG): string[] {
+  const byId = new Map(recs.map((r) => [r.id, r]));
+  const took: string[] = [];
+  for (const r of recs.filter((x) => x.flags?.includes(flag))) {
+    const seen = new Set([r.id]);
+    let above = [r];
+    while (above.length) {
+      const next: typeof above = [];
+      for (const low of above) for (const [name, to] of low.rel ?? []) {
+        const holder = name === 'located_in' ? byId.get(to) : undefined;
+        if (!holder || seen.has(holder.id)) continue;
+        seen.add(holder.id);
+        next.push(holder);
+        if (!holder.flags?.includes(flag)) { holder.flags = [...(holder.flags ?? []), flag].sort(); took.push(holder.id); }
+      }
+      above = next;
+    }
+  }
+  return took.sort();
+}

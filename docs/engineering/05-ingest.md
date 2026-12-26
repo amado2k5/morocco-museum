@@ -258,6 +258,12 @@ a code, and nowhere else). The code does three things:
 A region, a province and a prefecture keep the point of their entity: they are wide, and the point may be anywhere
 in them.
 
+**The standing note.** A place with its point south of the parallel of 27°40′ north gets the flag `western-sahara`
+(decision D53). A unit is not its point: a place that holds a flagged place takes the flag too, to any depth
+(`flagHolders`; decision D60). Today that adds Assa-Zag Province, Tarfaya Province and the region of
+Guelmim-Oued Noun. The page of such a unit names the part that lies south of the parallel
+(`territoryParts` in `site/templates/territory.ts`), and the check `territory` compares each unit with its parts.
+
 **Names.** The label is the English label of the joined entity, cleaned as in rule set 1; without an entity, the
 French name of the list. The first name is the Arabic name of the list. The French name of the list stands beside
 it as its Latin form only when it reads the Arabic (`readsAs`: the consonants agree, but for one, or for one in

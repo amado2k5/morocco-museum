@@ -34,13 +34,35 @@ export function territoryProblems(flagged: string[], lands: string[], pages: (ad
   return problems;
 }
 
+/**
+ * A wide unit is not its point: a place that holds a place with the flag must carry the flag too, or the page of a
+ * province with a commune in the territory has no note (tools/ingest/lib/frame.ts, `flagHolders`).
+ */
+export function holderProblems(recs: Iterable<{ id: string; cls?: string; flags?: string[]; rel?: [string, string, unknown?][] }>): Problem[] {
+  const list = [...recs];
+  const byId = new Map(list.map((r) => [r.id, r]));
+  const problems: Problem[] = [];
+  const said = new Set<string>();
+  for (const r of list) {
+    if (!r.flags?.includes(FLAG) || !r.id.startsWith('place/')) continue;
+    for (const [name, to] of r.rel ?? []) {
+      const holder = name === 'located_in' ? byId.get(to) : undefined;
+      if (!holder || !holder.id.startsWith('place/') || holder.flags?.includes(FLAG) || said.has(holder.id)) continue;
+      said.add(holder.id);
+      problems.push({ file: holder.id, message: `the place holds ${r.id}, which has the flag "${FLAG}", and has not the flag itself: its page would carry no standing note. Run the tool of the places again` });
+    }
+  }
+  return problems;
+}
+
 export const territoryCheck: Check = {
   name: 'territory',
-  about: 'every built page of a record or a land in Western Sahara carries the standing note',
+  about: 'every built page of a record or a land in Western Sahara carries the standing note, and so does a unit that holds such a place',
   run(): Problem[] {
     const dist = join(ROOT, 'dist');
     if (!existsSync(dist)) return [{ file: 'dist', message: 'the site is not built; run `npm run build`' }];
-    const flagged = [...allRecords()].filter((r) => r.flags?.includes(FLAG)).map((r) => r.id);
+    const records = [...allRecords()];
+    const flagged = records.filter((r) => r.flags?.includes(FLAG)).map((r) => r.id);
     const file = JSON.parse(readFileSync(join(ROOT, 'schema', 'lands.json'), 'utf8')) as { lands: { id: string; territory_note?: boolean }[] };
     const lands = file.lands.filter((l) => l.territory_note).map((l) => l.id);
     const pages = (address: string) => { const f = join(dist, address, 'index.html'); return existsSync(f) ? readFileSync(f, 'utf8') : null; };
@@ -49,6 +71,6 @@ export const territoryCheck: Check = {
       return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${address}${d.name}/`).sort() : [];
     };
     if (!lands.length) return [{ file: 'schema/lands.json', message: 'no land is marked with `territory_note`; the land from the Oued Noun to the Oued Eddahab must be' }];
-    return territoryProblems(flagged, lands, pages, under);
+    return [...holderProblems(records), ...territoryProblems(flagged, lands, pages, under)];
   },
 };

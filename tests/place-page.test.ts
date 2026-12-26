@@ -58,3 +58,25 @@ test('a commune of the south carries the note on the territory, and the count th
   assert.match(html, /The census of 2024 marks this count with a star: the figures were collected from the local administration\./);
   assert.doesNotMatch(html, /Town in/);
 });
+
+test('a unit on both sides of the parallel carries the standing note, and the note names the part', wait, () => {
+  const note = (id: string): string => /<aside class="notice territory".*?<\/aside>/s.exec(page(id))?.[0] ?? '';
+  const part = (id: string): string => (/<p class="territory-part">.*?<\/p>/s.exec(note(id))?.[0] ?? '').replace(/<[^>]+>/g, '');
+  // The line says by which rule the note stands here, and claims nothing more.
+  const RULE = 'This note stands on the page of every place south of the parallel of 27°40′ north.';
+  const REST = 'The other part lies north of the parallel.';
+  // The point of the province lies north of the parallel, and one commune of seven lies south of it.
+  assert.equal(part('place/assa-zag-province'), `${RULE} A part of Assa-Zag Province lies there: Mahbes. ${REST}`);
+  assert.match(note('place/assa-zag-province'), /<a href="\/place\/mahbes\/">Mahbes<\/a>/);
+  assert.equal(part('place/tarfaya-province'), `${RULE} A part of Tarfaya Province lies there: Daoura and El Hagounia. ${REST}`);
+  // The region above such a province: the note names the province, and says that it is a part of it.
+  assert.equal(part('place/guelmim-oued-noun'), `${RULE} A part of Guelmim-Oued Noun lies there: a part of Assa-Zag Province. ${REST}`);
+  assert.match(part('place/laayoune-sakia-el-hamra'), / A part of Laâyoune-Sakia El Hamra lies there: Boujdour Province, Es Semara Province, Laâyoune Province and a part of Tarfaya Province\. /);
+  // A unit that lies in the territory as a whole has the note with no such line; a unit north of it has no note.
+  for (const id of ['place/mahbes', 'place/daoura', 'place/dakhla-oued-ed-dahab', 'place/la-guera']) {
+    assert.match(note(id), /id="h-territory"/, id);
+    assert.equal(part(id), '', id);
+  }
+  for (const id of ['place/zag', 'place/tarfaya', 'place/souss-massa', 'place/guelmim-province']) assert.equal(note(id), '', id);
+});
+

@@ -19,7 +19,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusUnits, joinUnit, km, nameAgrees, nameWithin, olderCounts, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
 import { fixesFile } from './lib/fixes.ts';
-import { framed, TERRITORY_NORTH } from './lib/frame.ts';
+import { flagHolders, framed, TERRITORY_FLAG, TERRITORY_NORTH } from './lib/frame.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { ROOT } from './lib/paths.ts';
 import { placeLabel, unitName } from './lib/place-label.ts';
@@ -237,7 +237,7 @@ for (const p of places.values()) {
 type Position = Pick<Rec, 'geo' | 'geop' | 'flags'> & { from?: Src };
 /** The unit of OpenStreetMap as a source: its boundary, which carries the code of the census, and the seat that it names. */
 const osmSrc = (o: OsmUnit): Src => ({ id: 'source/openstreetmap', loc: `relation/${o.relation}${o.seat ? `, with its seat node/${o.seat.node}` : ''}`, url: `https://www.openstreetmap.org/relation/${o.relation}`, at: HARVESTED });
-const flagsOf = (lat: number): Pick<Rec, 'flags'> => (lat < TERRITORY_NORTH ? { flags: ['western-sahara'] } : {});
+const flagsOf = (lat: number): Pick<Rec, 'flags'> => (lat < TERRITORY_NORTH ? { flags: [TERRITORY_FLAG] } : {});
 function ownPoint(e: WdEntity | undefined): [number, number] | undefined {
   const own = e ? framed(val<[number, number] | undefined>(best(e, 'P625')[0])) : { why: 'none' as const };
   if (!('why' in own)) return own.geo;
@@ -480,6 +480,9 @@ for (const b of below) mint(b.key, b.label, b.province, b.named);
 for (const [key, id] of idOf) if (labelOf.has(key)) labelOf.set(id, labelOf.get(key)!);
 const otherRecs: Rec[] = [];
 for (const b of below) (b.key.startsWith('hcp:') || unitOfEntity.has(b.key.slice('wikidata:'.length)) ? unitRecs : otherRecs).push(b.make(idOf.get(b.key)!));
+
+// A unit whose point lies north of the parallel of the standing note, with a place south of it: the unit takes the flag.
+for (const id of flagHolders([...unitRecs, ...otherRecs])) { bump('a unit that holds a place with the flag of the standing note took the flag'); console.log(`  the standing note: ${id} holds a place south of the parallel`); }
 
 const written = new Set([...unitRecs, ...otherRecs].map((r) => r.id));
 const lost = registry.lost(written);
