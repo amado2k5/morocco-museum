@@ -102,6 +102,9 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
   D47 to D54, D61 to D63, D65 and D66. The proof of the whole path is `tools/dev/prove-path.mjs`. The slice first
   held 5 coins of the American Numismatic Society with 10 pictures; they were taken out before the merge, because the robots.txt of the
   host names ClaudeBot (decision D63).
+- **26 Dec** Phase A, the records of islam.museum, on the branch `phase-a-im`: the copy, the tool and the check for all
+  4,059 records of the list, and 26 records of Fez, Meknes and the Marinid state with 61 sources they cite
+  (decision D73, `05-ingest.md` section 7). Phase B runs the tool on the whole list, after the places and the states.
 
 ## 4a. What Set 2 set aside, and the set that brings it back
 
@@ -219,6 +222,14 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     carry the note when a unit inside it does (D53 decided by the point of the unit alone).
   - `monument/dar-al-magana` reads "House in Fez": the type of the source is right and says little; the writing
     sets give the monument its sentence.
+- From phase A, the records of islam.museum (26 December):
+  - Phase B: the tool writes the set of `reasonsOfPhaseA` only. The rule for the whole list is ready (a link to a place, a
+    state or a person of this museum) and today it keeps 150 of the 2,577 records that are neither a source nor of
+    a class left out, because most of the places have no record yet.
+  - 68 of the 95 records of the set are drafts at islam.museum and are left out (D73). When they are published there, a new
+    copy brings them. `$MUSEUM_WORK/im/report.json` lists them.
+  - The chapter of a person is ten years before the death: Idris I, who died in 791, stands in the chapter before the
+    Idrisids. Set 5 decides a better rule.
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 

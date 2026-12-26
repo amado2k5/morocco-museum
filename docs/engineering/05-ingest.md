@@ -115,7 +115,7 @@ folder, and the tests `leftout` and `calendar` then compare every label.
 ## 6. The tools of the thin slice, and the order to run them
 
 Each tool reads the work folder and writes shards under `data/`. No tool needs the harvest drive, except the first
-one. A second run writes the same bytes.
+one and the export of islam.museum (step 5). A second run writes the same bytes.
 
 | Order | Command | Reads | Writes |
 |---|---|---|---|
@@ -123,7 +123,10 @@ one. A second run writes the same bytes.
 | 2 | `node tools/ingest/base.ts` | `schema/periods.json`, `lands.json`, `doors.json` | chapters, lands, doors, the first sources |
 | 3 | `node tools/ingest/places.ts --land fez-meknes-sais` | the compact file, `schema/lands.json` | `data/place/wikidata-places-NN.jsonl` |
 | 4 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
-| 5 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
+| 5 | `python3 -I tools/ingest/im_export.py` | `existing-museum/morocco-records.jsonl` of the harvest, the local clone of islam.museum (read only) | `$MUSEUM_WORK/im/`: `records.jsonl`, `targets.jsonl`, `meta.json` |
+| 6 | `node tools/ingest/islam-museum.ts` | that copy, the records of steps 2 to 4, `$MUSEUM_WORK/im/joins/`, the compact file | `data/<class>/im-NN.jsonl`, `$MUSEUM_WORK/im/report.json` |
+| 7 | step 4, then step 6, once more | the same | the record that another tool made of a thing of islam.museum leaves `data/` |
+| 8 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
 
 The compact file (step 1) keeps the property ids (`P31`, `P131`), the labels in eleven more languages (`l`), the
 links to five wikis and the day of the last change. On 26 December 2026 it held 176,493 entities; the hard block
@@ -190,6 +193,59 @@ rules; three monuments with a founder and no date had no chapter. Known to be mi
 the Banu Marin (their office names no jurisdiction in the source), the Marinid Tombs (no date and no founder in the
 source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub" has two rules, 1358 and 1362 to
 1366: Set 5 compares every list of rulers with a printed list before it is shown as complete.
+
+## 7. The records of islam.museum
+
+Decision D73 has the rules; `lib/im.ts` has the code, and `tests/im.test.ts` holds each rule.
+
+**The copy.** `im_export.py` reads the 4,059 records of the list from the local clone at the commit `d61cb85f13d` of 23
+December 2026, as git holds it. It writes nothing there and fetches nothing. The list names no commit: the groundwork
+says "origin/main, 24 December 2026", which was this commit in the clone, and the tool stops unless every id, label and
+status of the list is the one of the commit. It needs PyYAML, because the records are YAML. No other tool, check or test does.
+
+**Which records.** The list does not say why a record touches Morocco: it has labels, a status and marks for text. So a
+record is imported only when one of its own links names a place, a state or a person of this museum. Person, place,
+object, event, work, group and source keep their class; building is `monument`, polity `state`, concept `topic`. Phase A
+writes what lies, took place, was born, died or was buried in Fez or Meknes, or ruled the Marinid state. A source comes
+with the record that cites it.
+
+**The join.** The writer of the shards (`writeShards`) puts the record that another tool made of a thing of islam.museum
+into `$MUSEUM_WORK/im/joins/` and not into `data/`. `islam-museum.ts` takes from there what it adds. That is why steps 4 and
+6 run twice on a first build. When the id of the joined record was another, the tool stops and prints the row for
+`former` in `schema/record-fixes.json`, so that the old address still leads to the page.
+
+**The line under the name** is the first sentence of the text, when it is whole and has at most 300 letters. Else there
+is no line, and the text stands alone. A locator in the text ("p. 285") is shown as islam.museum wrote it.
+
+**The counts of the first run (26 December 2026), whole list:**
+
+| | Records | By class |
+|---|---|---|
+| In the list | 4,059 | published 1,516, draft 2,543 |
+| Of a class that is not imported | 1,032 | passage 794, exhibit 40, question 37, invention 32, job 29, course 23, media 20, quote 16, screen 14, journey 8, practice 8, listing 7, figure 4 |
+| Sources | 450 | |
+| Names a place, a state or a person of this museum | 150 | person 109, event 21, building 14, place 4, polity 1, work 1 |
+| Names none of them | 2,427 | person 881, event 541, concept 423, work 225, place 152, building 86, group 66, polity 41, object 12 |
+| In the set of phase A | 95 | person 67, building 14, event 14 |
+| of these, a draft at islam.museum | 68 | person 43, building 13, event 12 |
+| of these, with no English label | 1 | `person/ibn-al-khatib` |
+| Written | 87 | person 23, event 2, building 1, and 61 sources |
+
+By reason (a record can have more than one): located in Fez 12, in Meknes 2; took place in Fez 13, in Meknes 1; born in Fez 26,
+in Meknes 1; died in Fez 38, in Meknes 3; buried in Fez 6, in Meknes 1; ruled the Marinid state 19.
+
+**Read after the first run.** All 26 records were read. Four rulers are one record with the ruler of Wikidata. No pair
+looked like one person and was not. No record of the set has words of the Qur'an, and none is of a person who is never
+shown. Put right after the read: a first sentence that was cut in the middle stood as the line under the name; a
+page number of islam.museum was called "of the scan"; "Born in Fez; died in Fez; buried in Fez" is one phrase now.
+
+**Open for phase B.**
+
+- 2,427 records name nothing of this museum. Most name a place that has no record yet ("Marrakesh", "Rabat", "Sijilmasa").
+  The gazetteer and the states must be complete before the whole list runs.
+- islam.museum gives Idris I a death in Meknes. This museum does not change it; islam.museum should look at it.
+- The chapter of a person with no other record is the one ten years before the death. Idris I, who died in 791, falls into the
+  chapter before his dynasty's for that reason.
 
 ## The hosts of the harvest and their robots.txt (read on 26 December 2026)
 
