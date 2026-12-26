@@ -22,7 +22,7 @@ empty answer, and the service away.
 
 ## 3. Inputs
 
-Printed on 26 December 2026 by `node tools/graph/project.ts` on `main` at `1ae1a81`. The museum was nearly empty that day.
+Printed on 26 December 2026 by `node tools/graph/project.ts` on `main` at `031c830`. The museum was nearly empty that day.
 
 | What | Number |
 |---|---|

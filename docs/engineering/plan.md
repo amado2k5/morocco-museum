@@ -73,18 +73,18 @@ A set ends with: commit, push, pull request, CI, fix, merge, a journal entry, th
 | 2 | The engine: Egypt's generator core, checks, deploy tools, Workers, tests and workflows copied and adapted, with the country as a parameter; `validate` green on an empty museum | merged 26 Dec (pull request 6) |
 | 3 | The thin slice: one land, one dynasty, a few objects through every layer (ingest, page, search, map, graph projection, plan-only publisher, Worker in the local runtime) | merged 26 Dec (pull request 7) |
 | 4 | Places: the administrative tree from the census list; lands; names in three scripts; the locator map | merged 26 Dec (pull request 10): the census list is the spine (1,631 units); the villages and douars are work order 01 |
-| 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | |
-| 6 | The library: source records, the citation tools, "In the library"; the pages that the ground work reads, exported from its index (the museum runs no OCR) | |
-| 7 | Objects, coins and pictures: every open collection on the drive, checked file by file; media derivatives, cards and packs | |
-| 8 | Maps: the terrain basemap in two themes as PMTiles, the atlas, the roads and crossings | |
-| 9 | Time: the chapters, the Turns, rulers in order, centuries, years, days | |
-| 10 | Writing, round 1: chapters, lands, doors, dynasties, rulers (writers with page citations, checked) | |
-| 11 | Writing, round 2: regions, provinces, cornerstone people, monuments, events, topics, stories, perspectives | |
-| 12 | Search, connections, the graph service and its sync tool | |
-| 13 | Legal pages, open data, method page with the measured coverage | |
-| 14 | Reviews with fresh eyes; the museum read against itself; picture review before the first media upload | |
-| 15 | Deploy workflows tested, runbook written, the founder asked | |
-| 16 | After the first deploy: the smoke test, a small second deploy. The door on islam.museum is work order 26: after the launch, on the founder's yes of that day | |
+| 5 | The backbone: islam.museum's records (read-only), Wikidata people, states, rulers, monuments, events, works, groups; the tie-to-Morocco rule; the name guard | one example of each class on `main`; the rest: orders 02 to 06 |
+| 6 | The library: source records, the citation tools, "In the library"; the pages that the ground work reads, exported from its index (the museum runs no OCR) | shelf, citation tools and first records on `main`; the rest: orders 07 to 09 |
+| 7 | Objects, coins and pictures: every open collection on the drive, checked file by file; media derivatives, cards and packs | tools, review and first packs on `main`; the rest: orders 10 to 12 |
+| 8 | Maps: the terrain basemap in two themes as PMTiles, the atlas, the roads and crossings | atlas with the terrain of one region on `main`; the rest: orders 13 and 14 |
+| 9 | Time: the chapters, the Turns, rulers in order, centuries, years, days | chapters, Turns and deep time on `main`; the rest: order 15 |
+| 10 | Writing, round 1: chapters, lands, doors, dynasties, rulers (writers with page citations, checked) | one finished account of each frame on `main`; the rest: orders 16 and 18 |
+| 11 | Writing, round 2: regions, provinces, cornerstone people, monuments, events, topics, stories, perspectives | one story and one subject on `main`; the rest: orders 17 to 19 |
+| 12 | Search, connections, the graph service and its sync tool | search, connections and the sync tool on `main`; the rest: orders 20 and 21 |
+| 13 | Legal pages, open data, method page with the measured coverage | pages on `main` with the numbers of the day; the rest: order 22 |
+| 14 | Reviews with fresh eyes; the museum read against itself; picture review before the first media upload | each large set of phase A was read by a fresh reviewer; the rest: orders 12, 23 and 24 |
+| 15 | Deploy workflows tested, runbook written, the founder asked | built and tested; one production preview by the founder's word (D78); the rest: order 25 |
+| 16 | After the first deploy: the smoke test, a small second deploy. The door on islam.museum is work order 26: after the launch, on the founder's yes of that day | orders 25 and 26 |
 
 Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its own pull request.
 
@@ -117,7 +117,7 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 - **26 Dec** Phase A, the records of islam.museum, on the branch `phase-a-im`: the copy, the tool and the check for all
   4,059 records of the list, and 26 records of Fez, Meknes and the Marinid state with 61 sources they cite
   (decision D73, `05-ingest.md` section 8). Phase B runs the tool on the whole list, after the places and the states.
-- **26 Dec, evening.** `main` is at `a9afbad`: the tools (pull request 26), the page types (27), the wider safety check with the source rules
+- **26 Dec, evening.** `main` is at `9b4b07b`: the tools (pull request 26), the page types (27), the wider safety check with the source rules
   (28) and the picture importer (29) are merged. Nothing of phase A's code is open. The founder split the rest into phase A and phase B: the state of
   phase A is in `phase-a.md`, and the sets from 5 on are the work orders of `docs/work-orders/`.
 

@@ -120,8 +120,15 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 23. The script `/.webmcp/bridge.js`, which the zone of islam.museum adds to pages at the edge. Those pages lose their ETag. Turn it off
     for this host, or say that it may stay. **This gates the launch** (work order 25, rule 5): the launch waits until you have
     done one of the two.
-29. The live preview is older than `main`: it was built from `4416d80`, and `main` was at `a9afbad` on the evening of 26 December. A second
+29. The live preview is older than `main`: it was built from `4416d80`, and `main` was at `9b4b07b` on the evening of 26 December. A second
     preview deploy needs your word.
+30. **The old commits that GitHub still shows.** The history is rewritten (D79), but GitHub keeps the commits of the 29
+    pull requests from before it readable by their address. Git cannot delete them. Two ways: ask GitHub Support to
+    remove the old commits of the pull requests (the repository, its releases and its secrets stay); or make the
+    repository private and start a fresh one of the same name (every secret is set again, and the pull requests are
+    lost). The builder's advice is the first. The repository had no fork on 26 December 2026.
+31. **The backup from before the rewrite**, `/Volumes/morocco-build/backup/morocco-museum-before-rewrite-20261226.bundle`,
+    holds the old rows. It is on the build disk only. Say when it may be deleted.
 
 ## E. For your information (no answer needed)
 

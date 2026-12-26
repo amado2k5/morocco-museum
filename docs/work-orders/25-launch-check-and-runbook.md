@@ -28,7 +28,7 @@ Counts of 26 December 2026.
 
 | Input | Count |
 |---|---|
-| Points of the launch check on `main` at `ee91b05`, without a build | 70: 27 notes, 7 empty classes, 19 Turns, 17 others |
+| Points of the launch check on `main` at `986e84a`, without a build | 70: 27 notes, 7 empty classes, 19 Turns, 17 others |
 | Workflows that the founder starts | 7: "Cloudflare secrets check", "Neo4j connection check", "Neo4j keep awake", "Neo4j sync", "Media", "Deploy UAT", "Deploy production". "Validate" runs by itself |
 | The free allowance of R2 | one million Class A operations a month for the whole Cloudflare account, islam.museum and every sister museum together; after it $4.50 for a million (Cloudflare's price page, as the sister museum read it on 23 December 2026) |
 | The sister museum's first deploy, for scale | 150,628 operations and 1,145 seconds; its media 88,259 files, 24 minutes; both hosts together about 478,000 operations |

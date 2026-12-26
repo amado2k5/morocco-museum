@@ -21,7 +21,7 @@ notice of the height model word for word. No note `verify-at-launch` is left wit
 
 ## 3. Inputs
 
-Counts of 26 December 2026, on `main` at `ee91b05`.
+Counts of 26 December 2026, on `main` at `986e84a`.
 
 | Input | Count |
 |---|---|

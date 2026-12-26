@@ -499,3 +499,18 @@ leave the repository at the launch (work order 25).
 each found it. The rule now reads only the languages that the museum keeps, never drops anything dated before 1900,
 and the ingest stops if it would. The lesson: a removal under the hard block is read by a person of the present
 case by case, by id, with the reason; a rule that widens it gets a second reader before it runs.
+
+## 26 December 2026, night: the history is rewritten, and phase A ends
+
+**The rewrite.** The founder had decided it ("Rewrite history"). A backup bundle was made and verified; the rewrite ran on a copy; the
+copy was read whole against the safety list; then 35 branches and the tag moved in one push, all or nothing. The files of `main` did not
+change by a byte. The first reading of the copy started two git processes for each of 3,620 files and had not ended after 40 minutes. The
+second read each distinct stretch of text once, in pieces, and ended in 17 seconds, commit messages and file names included. The same
+reading of the old history found the rows that had to go: a scan that finds nothing is believed only when it finds what is known to be there.
+
+**A gap in the hard block, found by a colleague.** The ground work saw that a person whose tie to a listed organisation stands only in
+words passes a screen of names and links. It keeps a private list of ids. Morocco's ingest knew most of them by its own rule for ties;
+14 people of the stored data would have passed. None had a record. The ingest now reads the list, writes nothing of it, and stops
+without it. The sister museum added that the opening of an article finds people whom no link finds; that became a rule of order 04.
+
+**Decision.** D79.
