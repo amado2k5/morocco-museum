@@ -24,7 +24,7 @@ Read this list after every compaction. A line is ticked only when a tool result 
 
 ### 1. The sets in work, landed
 
-- [ ] Set 3 merged (pull request 7): the library repairs joined, decisions D65 and D66.
+- [x] Set 3 merged (pull request 7, `a575225` on `main`): the library repairs joined, decisions D65 and D66.
 - [ ] Set 4 merged: the census spine; the units of OpenStreetMap through the Overpass API (D64); a fresh review.
 
 ### 2. Architecture, settled and written
