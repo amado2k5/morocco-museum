@@ -1,5 +1,5 @@
 // The Turns: for each chapter, where its leading power rose, where it sat and how far it reached, drawn on the
-// tile map. The tile map has one square for each of the fourteen lands, set roughly where the land lies. It draws
+// tile map. The tile map has one square for each land of the museum, set roughly where the land lies. It draws
 // no coast and no boundary, so it says which lands a power held and nothing about their edges.
 //
 // The statements come from schema/turns.json, each with the book and the page that says it. A chapter without
@@ -8,8 +8,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
-import { h, raw, type Raw } from './html.ts';
+import { h, numberWord, raw, type Raw } from './html.ts';
 import type { Land, Store } from './store.ts';
+import { t } from './strings.ts';
 
 /** One statement of a Turn: a land or a place, and the source that says it. */
 export type TurnMark = { land?: string; place?: string; from?: number; to?: number; s: Src };
@@ -23,7 +24,7 @@ export type Turn = {
   partly?: TurnMark[];
   /** Deep time has no power: the lands where the traces of the chapter are known. */
   sites?: TurnMark[];
-  /** What the power held outside the fourteen lands, in words. */
+  /** What the power held outside the lands of the museum, in words. */
   beyond?: { text: string; s: Src }[];
 };
 
@@ -34,15 +35,20 @@ export function turns(): Map<string, Turn> {
 }
 
 /**
- * Since this year the tile map says nothing of who held Western Sahara: a filled square would be a verdict on an
- * open question. The Turn of such a chapter shows the standing note, with the link to the positions side by side.
+ * Since this year the tile map says nothing of Western Sahara: a filled square, a seat or a star would be a verdict on
+ * an open question, and an empty square would be one too ("it was not held"). The square of such a land is hatched,
+ * "not drawn", with its words in the key and in the text of the map, and the Turn of such a chapter shows the standing
+ * note, with the link to the positions side by side.
  */
 export const OPEN_SINCE = 1956;
 export const openQuestion = (c: { start: number }): boolean => c.start >= OPEN_SINCE;
+/** The lands that the map of a chapter does not mark: those of Western Sahara, since 1956. */
+export const silentLands = (store: Pick<Store, 'lands'>, c: { start: number }): Set<string> =>
+  new Set(openQuestion(c) ? store.lands.filter((l) => l.territory_note).map((l) => l.id) : []);
 
 /**
  * Faults of schema/turns.json against the records: a chapter, a land or a place that is not there; and, in a chapter
- * since 1956, a land or a place of Western Sahara that the map would show as held.
+ * since 1956, a land or a place of Western Sahara that the map would mark in any way: as held, as a seat, as a rise, or as a site.
  */
 export function turnFaults(store: Pick<Store, 'lands' | 'chapters' | 'byId'>, list: Iterable<Turn> = turns().values()): string[] {
   const faults: string[] = [];
@@ -58,11 +64,11 @@ export function turnFaults(store: Pick<Store, 'lands' | 'chapters' | 'byId'>, li
         if (m.place && !store.byId.has(m.place)) faults.push(`${turn.chapter}, ${key}: ${m.place} is not in the museum`);
         if (!m.land && !m.place) faults.push(`${turn.chapter}, ${key}: a statement names neither a land nor a place`);
         if (!m.s?.id) faults.push(`${turn.chapter}, ${key}: a statement has no source`);
-        if (chapter && openQuestion(chapter) && (key === 'reached' || key === 'partly')) {
+        if (chapter && openQuestion(chapter)) {
           const place = m.place ? store.byId.get(m.place) : undefined;
           const land = landOf(store, m);
           if ((land && disputed.has(land)) || place?.flags?.includes('western-sahara')) {
-            faults.push(`${turn.chapter}, ${key}: ${m.place ?? land} is in Western Sahara; since ${OPEN_SINCE} the map says nothing of who held it (docs/engineering/decisions.md, D77)`);
+            faults.push(`${turn.chapter}, ${key}: ${m.place ?? land} is in Western Sahara; since ${OPEN_SINCE} the map does not mark it (docs/engineering/decisions.md, D77)`);
           }
         }
       }
@@ -83,6 +89,8 @@ const quarterOf = (l: Land) => l.quarter;
 export type TileOpts = {
   /** Lands that are filled, lands that are half filled, lands that carry the diamond (a seat) and the star (a rise). */
   on?: Set<string>; half?: Set<string>; seat?: Set<string>; rise?: Set<string>;
+  /** Lands that the map does not mark, by a rule of the museum: hatched, whatever the other sets say. */
+  silent?: Set<string>;
   /** The text that stands for the drawing. */
   label: string;
   cls?: string;
@@ -100,6 +108,11 @@ export function tileMap(store: Store, o: TileOpts): Raw {
     const [col, row] = l.tile;
     const x = col * STEP + GAP, y = row * STEP + GAP;
     const cx = x + CELL / 2, cy = y + CELL / 2;
+    if (o.silent?.has(l.id)) {
+      const half = CELL / 2;
+      parts.push(`<g data-q="${quarterOf(l)}"><rect class="silent" x="${x}" y="${y}" width="${CELL}" height="${CELL}"/><path class="hatch" d="M${x} ${y + half}l${half} -${half}M${x} ${y + CELL}l${CELL} -${CELL}M${x + half} ${y + CELL}l${half} -${half}"/></g>`);
+      continue;
+    }
     const state = o.on?.has(l.id) ? ' class="on"' : '';
     parts.push(`<g data-q="${quarterOf(l)}"><rect${state} x="${x}" y="${y}" width="${CELL}" height="${CELL}"/>`);
     if (!o.on?.has(l.id) && o.half?.has(l.id)) parts.push(`<path class="half" d="M${x} ${y + CELL}L${x + CELL} ${y}v${CELL}z"/>`);
@@ -114,26 +127,31 @@ export function tileMap(store: Store, o: TileOpts): Raw {
   return h`<svg class="tm${o.cls ? ' ' + o.cls : ''}" viewBox="0 0 ${w} ${ht}" width="${w}" height="${ht}"${name}>${raw(parts.join(''))}</svg>`;
 }
 
+/** The number of the lands, in a word: it is read from the records, never typed. */
+const landCount = (store: Pick<Store, 'lands'>): string => numberWord(store.lands.length);
+
 /** What the tile map of a chapter shows, and the same in words. */
 export function turnTiles(store: Store, chapterId: string): { opts: TileOpts; drawn: boolean } {
   const turn = turns().get(chapterId);
   const c = store.chapters.find((x) => x.id === chapterId)!;
   const names = (ids: Iterable<string>) => [...ids].map((id) => store.lands.find((l) => l.id === id)?.short ?? id).join(', ');
   const lands = (list: TurnMark[] | undefined) => new Set((list ?? []).map((m) => landOf(store, m)).filter((x): x is string => Boolean(x)));
+  const silent = silentLands(store, c);
+  const unmarked = silent.size ? ` ${t('turns.silent', names(silent))}` : '';
   // A map that is not drawn has dashed squares: an empty map of whole squares would say "it held no land".
-  if (!turn) return { drawn: false, opts: { cls: 'tm-none', label: `${c.label}: the fourteen lands. The museum has not yet drawn the Turn of this chapter.` } };
+  if (!turn) return { drawn: false, opts: { cls: 'tm-none', silent, label: `${c.label}: ${t('turns.lands', landCount(store))}. ${t('turn.none')}${unmarked}` } };
   if (turn.sites) {
     const on = lands(turn.sites);
-    return { drawn: true, opts: { on, label: `${c.label}. Traces are known in: ${names(on)}.` } };
+    return { drawn: true, opts: { on, silent, label: `${c.label}. Traces are known in: ${names(on)}.${unmarked}` } };
   }
   const rise = lands(turn.rose), seat = lands(turn.sat), on = lands(turn.reached), half = lands(turn.partly);
   const words = [`${c.label}.`, rise.size ? `Rose in: ${names(rise)}.` : '', seat.size ? `Sat in: ${names(seat)}.` : '',
     on.size ? `Reached: ${names(on)}.` : '', half.size ? `Reached in part: ${names(half)}.` : ''].filter(Boolean).join(' ');
-  return { drawn: true, opts: { on, half, seat, rise, label: words } };
+  return { drawn: true, opts: { on, half, seat, rise, silent, label: `${words}${unmarked}` } };
 }
 
 /** The tile map with one land marked: where a land lies among the others. */
 export function landTiles(store: Store, landId: string, cls = 'tm-land'): Raw {
   const land = store.lands.find((l) => l.id === landId);
-  return tileMap(store, { on: new Set([landId]), cls, label: land ? `${land.label} among the fourteen lands of the museum` : 'The fourteen lands of the museum' });
+  return tileMap(store, { on: new Set([landId]), cls, label: land ? t('land.tile', land.label, landCount(store)) : t('land.tiles', landCount(store)) });
 }

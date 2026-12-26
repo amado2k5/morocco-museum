@@ -163,6 +163,11 @@ export function num(n: number): string {
   return n.toLocaleString('en-US');
 }
 
+/** The words of the small numbers, for a sentence that reads better with a word. The number itself comes from the data. */
+export const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen',
+  'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
+export const numberWord = (n: number): string => NUMBER_WORDS[n] ?? num(n);
+
 /** "1 object", "3 objects". */
 export function count(n: number, one: string, many: string): string {
   return `${num(n)} ${n === 1 ? one : many}`;

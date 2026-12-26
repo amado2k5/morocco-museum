@@ -2,9 +2,9 @@
 // record is the one kind of page that no sitemap names.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import type { Store } from '../site/lib/store.ts';
+import { load, type Store } from '../site/lib/store.ts';
 import { t } from '../site/lib/strings.ts';
-import { openQuestion, turnFaults, type Turn, type TurnMark } from '../site/lib/turns.ts';
+import { openQuestion, silentLands, tileMap, turnFaults, turns, turnTiles, type Turn, type TurnMark } from '../site/lib/turns.ts';
 import { isEmptyDay, sitemapProblems } from '../tools/check/built.ts';
 import { MARK, strayNotes, territoryProblems } from '../tools/check/territory.ts';
 
@@ -17,20 +17,40 @@ const store = {
   })),
 } as unknown as Store;
 const s = { id: 'source/a-book' };
-const turn = (chapter: string, key: 'reached' | 'partly' | 'sat', mark: Omit<TurnMark, 's'>): Turn => ({ chapter, [key]: [{ ...mark, s }] });
+type Key = 'reached' | 'partly' | 'rose' | 'sat' | 'sites';
+const turn = (chapter: string, key: Key, mark: Omit<TurnMark, 's'>): Turn => ({ chapter, [key]: [{ ...mark, s }] });
 
-test('since 1956 a land or a place of Western Sahara is neither reached nor partly reached', () => {
-  for (const key of ['reached', 'partly'] as const) {
+test('since 1956 a land or a place of Western Sahara carries no mark of any kind', () => {
+  for (const key of ['reached', 'partly', 'rose', 'sat', 'sites'] as const) {
     for (const mark of [{ land: SOUTH }, { place: 'place/in-the-south' }, { place: 'place/flagged' }]) {
       const faults = turnFaults(store, [turn('period/since', key, mark)]);
       assert.equal(faults.length, 1, JSON.stringify(mark));
-      assert.match(faults[0]!, /is in Western Sahara; since 1956 the map says nothing of who held it/);
+      assert.match(faults[0]!, /is in Western Sahara; since 1956 the map does not mark it/);
     }
     assert.deepEqual(turnFaults(store, [turn('period/since', key, { land: NORTH }), turn('period/since', key, { place: 'place/north' })]), []);
     // The chapters before 1956 are history like any other.
     assert.deepEqual(turnFaults(store, [turn('period/before', key, { land: SOUTH })]), []);
   }
   assert.deepEqual([1955, 1956].map((start) => openQuestion({ start })), [false, true]);
+});
+
+test('since 1956 such a land is drawn hatched, "not drawn", in the picture and in its words, whatever the statements say', () => {
+  const museum = load();
+  const since = museum.chapters.filter(openQuestion);
+  assert.ok(since.length > 0);
+  for (const c of museum.chapters) {
+    const silent = silentLands(museum, c);
+    assert.equal(silent.size > 0, openQuestion(c), c.id);
+    const { opts } = turnTiles(museum, c.id);
+    const svg = String(tileMap(museum, opts));
+    assert.equal(svg.split('class="hatch"').length - 1, silent.size, c.id);
+    assert.equal(/does not mark this land for the years since 1956: see the note/.test(opts.label), openQuestion(c), c.id);
+  }
+  const id = [...silentLands(museum, since[0]!)][0]!;
+  const held = String(tileMap(museum, { on: new Set([id]), half: new Set([id]), seat: new Set([id]), rise: new Set([id]), silent: new Set([id]), label: 'x' }));
+  assert.ok(!/class="(?:on|half|seat|rise)"/.test(held), 'a statement that slipped in draws nothing');
+  assert.match(t('turns.key'), /key-silent.*not drawn/s);
+  assert.deepEqual(turnFaults(museum, turns().values()), []);
 });
 
 test('the faults of names are found as before', () => {

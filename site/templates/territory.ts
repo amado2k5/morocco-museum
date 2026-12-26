@@ -73,6 +73,6 @@ export function territoryNote(store: Store, notes: Notes, r?: R): Raw {
   const part = parts.length
     ? h`<p class="territory-part">${t('territory.part', r!.label)} ${inWords(parts.map((x) => h`${x.partly ? `${t('territory.part.of')} ` : ''}<a href="${x.place.url}">${x.place.label}</a>`))}. ${t('territory.part.rest')}</p>`
     : raw('');
-  return h`<aside class="notice territory" aria-labelledby="h-territory"><h2 id="h-territory">${t('territory.title')}</h2>
+  return h`<aside class="notice territory" aria-labelledby="h-territory"><h2 id="h-territory">${t(r ? 'territory.title' : 'territory.title.named')}</h2>
 ${part}<p>${t('territory.rule')}</p>${sourced || h`<p>${t('territory.pending')}</p>`}${story ? h`<p><a href="${story.url}">${t('territory.more')}</a></p>` : raw('')}</aside>`;
 }
