@@ -30,7 +30,7 @@ import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
 import { fixesFile, isRecordRow, withCare, type PartyOfRow } from './lib/fixes.ts';
-import { isPast, stopsByWords } from './lib/blocked-ties.ts';
+import { isPast, lastLook, stopsByWords } from './lib/blocked-ties.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
 import { listedMonuments, type ListedMonument } from './lib/listed-monuments.ts';
@@ -479,16 +479,13 @@ const push = (cls: Cls, rec: Rec, e: WdEntity) => {
   // An event has its kinds from its type too (careOfEvent); a record of another class has those of its row alone.
   rec = withCare(rec, CARE.get(e.q));
   // Last line of the hard block: the finished record is tested as a whole.
-  // History is never dropped: a name of it that meets the list is left out alone, and the run says so.
-  if (isPast(e) && rec.names?.some((n) => findBlocked(n.t).length)) {
-    rec = { ...rec, names: rec.names.filter((n) => !findBlocked(n.t).length) };
+  const look = lastLook(rec, e.q, isPast(e));
+  if (look.cut) {
     bump('a name of an entity of history that meets the content-safety list: the name is left out, the record stays');
     console.log(`  name left out: ${e.q}`);
   }
-  if (findBlocked(JSON.stringify(rec)).length) {
-    if (isPast(e)) throw new Error(`${e.q}: the record is history, and its words meet the content-safety list. Look at the entity.`);
-    bump('skip: content-safety (finished record)'); return;
-  }
+  if (!look.rec) { bump('skip: content-safety (finished record)'); return; }
+  rec = look.rec;
   const never = [...(cls === 'person' ? wdMarks(e, MARKS) : []), ...listedMark(rec.id, e.q, MARKS)];
   if (never.length) neverShown.push(`${rec.id} "${rec.label}": ${never.join('; ')}`);
   recs[cls].push({ ...rec, aliases: registry.aliasesOf(rec.id), ...(never.length ? { flags: [...(rec.flags ?? []), NO_DEPICTION] } : {}) });
