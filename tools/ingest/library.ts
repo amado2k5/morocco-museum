@@ -16,6 +16,8 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { documentLicence, documentRecord, documentSlugs, isDocScan, type DocScan } from './lib/documents.ts';
+import { noLineProblems } from '../check/imports.ts';
+import { importsFile, readImports } from './lib/imports.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import {
   bookOf, citedReading, compareVolumes, groupScans, idOf, langCodes, licenceOfBook, heldForSafety, otherReadings, printDates, remember, RULES_VERSION, scanKey, standsApart, xAlt, xVol,
@@ -218,6 +220,10 @@ for (const rec of recs) {
     folders.set(v.f, rec.id);
   }
 }
+
+// A class that allows copying needs a line of the manifests behind it (decision D75): the check `imports` has the same rule.
+const bare = noLineProblems(recs, readImports(), importsFile(), licences as Record<string, { copy: boolean }>);
+if (bare.length) throw new Error(`nothing was written:\n  ${bare.join('\n  ')}`);
 
 const written = writeShards('source', 'library', recs);
 
