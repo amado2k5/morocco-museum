@@ -48,6 +48,20 @@ export function roadProblems(roads: RoadRow[], sites: ClosedRow[]): string[] {
   return out;
 }
 
+/** The faults of the list of the hosts without a robots.txt of their own: host, reason, day. A row never opens a closed host. */
+export function hostProblems(hosts: string[][], sites: ClosedRow[]): string[] {
+  return hosts.flatMap((row) => {
+    const [host = '', reason = '', day = ''] = row;
+    const bad = (message: string): string => `the host ${host} ${message}`;
+    return [
+      ...(row.length !== 3 ? [bad('has a row without three parts')] : []),
+      ...(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) ? [bad('is no host name in small letters')] : closedSite(`https://${host}/`, sites) ? [bad('is closed (schema/closed-sites.json), and no row opens it')] : []),
+      ...(!reason.trim() ? [bad('has no reason')] : []),
+      ...(!/^\d{4}-\d\d-\d\d$/.test(day) || Number.isNaN(Date.parse(day)) ? [bad('has no date')] : []),
+    ];
+  });
+}
+
 /** The records that name a closed host in any of their values. */
 export function closedRecords(recs: Iterable<{ id: string; own?: string }>, sites: ClosedRow[]): string[] {
   const out: string[] = [];
@@ -78,13 +92,14 @@ export const closedCheck: Check = {
   run: (): Problem[] => {
     const sites = closedSites();
     const { sources } = JSON.parse(readFileSync(join(ROOT, 'schema/sources.json'), 'utf8')) as { sources: Source[] };
-    const { roads } = JSON.parse(readFileSync(join(ROOT, 'schema/api-roads.json'), 'utf8')) as { roads: RoadRow[] };
+    const { roads, hosts } = JSON.parse(readFileSync(join(ROOT, 'schema/api-roads.json'), 'utf8')) as { roads: RoadRow[]; hosts: string[][] };
     const lists = [...filesUnder(join(ROOT, 'schema')), ...filesUnder(join(ROOT, 'derived')), ...filesUnder(join(ROOT, 'scripts', 'countries'))]
       .filter((f) => /\.(json|jsonl|txt)$/.test(f) && relative(ROOT, f) !== join('schema', 'closed-sites.json'))
       .map((f): [string, string] => [relative(ROOT, f), readFileSync(f, 'utf8')]);
     return [
       ...closedProblems(sources, sites).map((message) => ({ file: 'schema/sources.json', message })),
       ...roadProblems(roads, sites).map((message) => ({ file: 'schema/api-roads.json', message })),
+      ...hostProblems(hosts, sites).map((message) => ({ file: 'schema/api-roads.json', message })),
       ...closedRecords(allRecords(), sites).map((message) => ({ file: 'data', message })),
       ...closedFiles(lists, sites),
     ];

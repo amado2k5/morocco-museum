@@ -6,7 +6,7 @@ import { after, beforeEach, test } from 'node:test';
 import { memoryBucket } from '../../tools/dev/bucket.mjs';
 import { EDGE_MARK, EDGE_TIME, MEMORY_MS, forget } from '../../workers/site/src/handler.js';
 import worker from '../../workers/site/src/index.js';
-import { FILE_CSP, IMMUTABLE, MEDIA_PREFIX, META_PREFIX, NOT_FOUND_KEY, PAGE_CSP, PERMISSIONS_POLICY, PREFIX, REDIRECTS_KEY, SITE_PREFIX, TILES_PREFIX, resolve } from '../../workers/site/src/route.js';
+import { FILE_CSP, IMMUTABLE, MEDIA_PREFIX, META_PREFIX, GONE_KEY, NOT_FOUND_KEY, PAGE_CSP, PERMISSIONS_POLICY, PREFIX, REDIRECTS_KEY, SITE_PREFIX, TILES_PREFIX, resolve } from '../../workers/site/src/route.js';
 
 const ORIGIN = 'https://morocco.islam.museum';
 const KEY = 'abcdef0123456789abcdef0123456789';
@@ -194,6 +194,23 @@ test('an address that is not there answers the built 404 page with status 404', 
   }
 });
 
+test('the address of a record that left without an heir answers the built 410 page', async () => {
+  const table = { 'morocco/_meta/redirects.json': '{"v":1,"map":{"/source/moved/":"/place/agadir/"},"gone":["/source/geonames/","/source/moved/","//evil.example/"]}' };
+  for (const path of ['/source/geonames/', '/source/geonames']) {
+    const response = await ask(production(site({ ...table, 'morocco/site/410.html': '<!doctype html><title>Left</title>it has left' })), path);
+    assert.equal(response.status, 410, path);
+    assert.equal(response.headers.get('content-type'), 'text/html; charset=utf-8');
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.match(await response.text(), /it has left/);
+  }
+  forget();
+  const plain = await ask(production(site(table)), '/source/geonames/');
+  assert.deepEqual([plain.status, await plain.text()], [410, 'Gone\n']);
+  // A former address with an heir goes to the heir; an address that never was is not there.
+  assert.equal((await ask(production(site(table)), '/source/moved/')).status, 301);
+  assert.equal((await ask(production(site(table)), '/source/never/')).status, 404);
+});
+
 test('without a built 404 page the answer is still 404', async () => {
   const bucket = site();
   bucket.objects.delete('morocco/site/404.html');
@@ -204,7 +221,7 @@ test('without a built 404 page the answer is still 404', async () => {
 });
 
 test('the deploy notes and the 404 page itself are not addresses', async () => {
-  for (const path of ['/_meta/manifest.json', '/_meta/redirects.json', '/_meta/', '/404.html']) {
+  for (const path of ['/_meta/manifest.json', '/_meta/redirects.json', '/_meta/', '/404.html', '/410.html']) {
     const bucket = site();
     const response = await ask(production(bucket), path);
     assert.equal(response.status, 404, path);
@@ -267,7 +284,7 @@ test('the folder of a sister museum in the same bucket, and the root of the buck
   assert.match(await (await ask(production(site(theirs)), '/')).text(), /<title>Home<\/title>/);
   // Every key that the rules can make begins with the folder of this museum.
   assert.equal(PREFIX, 'morocco/');
-  for (const key of [SITE_PREFIX, MEDIA_PREFIX, TILES_PREFIX, META_PREFIX, REDIRECTS_KEY, NOT_FOUND_KEY]) assert.ok(key.startsWith(PREFIX), key);
+  for (const key of [SITE_PREFIX, MEDIA_PREFIX, TILES_PREFIX, META_PREFIX, REDIRECTS_KEY, NOT_FOUND_KEY, GONE_KEY]) assert.ok(key.startsWith(PREFIX), key);
   for (const path of paths) {
     const found = resolve(path);
     if ('key' in found) assert.ok(found.key.startsWith(PREFIX) && !found.key.includes('..'), `${path} -> ${found.key}`);
@@ -275,7 +292,9 @@ test('the folder of a sister museum in the same bucket, and the root of the buck
   // The Worker asks the bucket for one object by its key, or for its label. It never lists, writes or deletes.
   const handler = readFileSync(new URL('../../workers/site/src/handler.js', import.meta.url), 'utf8');
   assert.deepEqual([...new Set([...handler.matchAll(/\bbucket\.(\w+)\(/g)].map((m) => m[1]))].sort(), ['get', 'head']);
-  assert.deepEqual([...new Set([...handler.matchAll(/\bbucket\.(?:get|head)\(([^,)]+)/g)].map((m) => m[1]))].sort(), ['NOT_FOUND_KEY', 'REDIRECTS_KEY', 'key', 'target.key']);
+  assert.deepEqual([...new Set([...handler.matchAll(/\bbucket\.(?:get|head)\(([^,)]+)/g)].map((m) => m[1]))].sort(), ['REDIRECTS_KEY', 'key', 'target.key']);
+  // The two built pages for an address without a page are read by their fixed keys, and by no other.
+  assert.deepEqual([...handler.matchAll(/\bplainPage\(bucket, (\w+), now\)/g)].map((m) => m[1]).sort(), ['GONE_KEY', 'NOT_FOUND_KEY', 'key']);
   assert.equal([...handler.matchAll(/SITE_BUCKET/g)].length, 2, 'the bucket is named once in a comment and once in the handler');
 });
 

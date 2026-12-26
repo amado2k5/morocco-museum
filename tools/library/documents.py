@@ -1,31 +1,46 @@
 #!/usr/bin/env python3
-"""The documents shelf: official documents whose pages the citation checker reads like the pages of a book.
+"""The documents shelf: documents and open articles whose pages the citation checker reads like the pages of a book.
 
-    python3 -I tools/library/documents.py                                   build the index of the shelf
-    python3 -I tools/library/documents.py --store <slug> <file> --fetched <UTC time>
-                                                                            put a fetched file on the shelf
+    python3 -I tools/library/documents.py                     build the index of the shelf
+    python3 -I tools/library/documents.py --entry <file>      print what the harvest and the file say of a document, as an
+                                                              entry for schema/documents.json; an article gives every field
 
-`schema/documents.json` lists the documents. The files are on the harvest drive and never in git:
+`schema/documents.json` lists the documents. The files are on the harvest drive and never in git. `file` of an entry is
+the path below $MUSEUM_RAW, and the file is taken only when that path has a live line in the manifests (decision D75).
+The museum writes nothing on the drive. The text of a document, one file for each page, is looked for in two places:
 
-    $MUSEUM_RAW/documents/official/<slug>/original.pdf or original.html     the file as it was fetched
-    $MUSEUM_RAW/documents/official/<slug>/pages/0001.txt, 0002.txt, …       the text, one file for each page
+    $MUSEUM_RAW/<folder of the file>/pages/0001.txt, …                     for a file named original.* that has them, and
+    $MUSEUM_WORK/documents-pages/<slug>/pages/0001.txt, …                  for every other. The tool makes these itself.
 
-`--store` copies the file, makes the page texts and adds one line for each stored file to
-$MUSEUM_WORK/pending-manifest.jsonl. The document must be in the list first, with the sha256 of the file. A PDF is
-read with `pdftotext -layout`, page by page. A web page is one page: the text of its main part (`web_text`).
+How a file becomes pages (`kind`, and `cut` where one kind has two ways):
+    pdf          each page of the PDF, with pdftotext: with its layout, or in the order of reading for an article,
+                 whose columns would else be mixed
+    web-page     one page: the text of the main part (`web_text`)
+      wikisource   one page for each page of the scan that the transcription marks
+      mjp-titles   a constitution on the site of the Digithèque MJP: the preamble, one page for each title, and at the
+                   end the introduction of the transcriber
+      nature-sections  an article as the journal's page of 2017 gives it: the abstract, then one page for each section of the
+                   first level, without the references, the thanks and the list of authors
+    wikitext     one page: the text without links, templates and notes, up to the words that `ends` gives
+    xml          the body of an article without a PDF: one page for each section of the first level
+    geojson      one page: the facts of one earthquake in the catalogue of the USGS
+    table        no page: the figures of a data file of the World Bank, by the code of the series and the year. A marker
+                 {cite:<slug> <series> <year>} is held against the figure itself
 
-The build checks every file against the list (sha256, number of pages, and that the first page prints the symbol and
-the day that the list gives) and writes $MUSEUM_WORK/index/documents.sqlite ($MUSEUM_DOCS_INDEX names another place)
-with the tables of the library index, so that tools/cite reads both in one way. A fault stops the build and the old
-index stays. The same list and files give the same bytes.
+The build checks every file against the list and against its manifest line, and the words that the list copies from the
+document against its text. It writes $MUSEUM_WORK/index/documents.sqlite ($MUSEUM_DOCS_INDEX names another place) with
+the tables of the library index, so that tools/cite reads both in one way. A fault stops the build and the old index
+stays. The same list and files give the same bytes.
 
-This tool makes no network request. Python standard library only; `--store` of a PDF needs poppler.
+This tool makes no network request. Python standard library only; the page texts of a PDF need poppler.
 See docs/engineering/10-library-and-citations.md, "The documents shelf".
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
+import io
 import json
 import os
 import re
@@ -33,18 +48,26 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import unicodedata
+import zipfile
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools' / 'cite'))
+sys.path.insert(0, str(ROOT / 'tools' / 'ingest' / 'lib'))
 import citelib  # noqa: E402
+import manifest  # noqa: E402
 
 LIST = ROOT / 'schema' / 'documents.json'
-SHELF = 'documents/official'   # under $MUSEUM_RAW; also the start of the folder names in the index and in `x.vols`
-ORIGINAL = {'pdf': 'original.pdf', 'web-page': 'original.html'}
-READ_BY = {'pdf': 'pdftotext', 'web-page': 'web_text'}
+OPEN_CLASSES = {c for c, row in json.loads((ROOT / 'schema' / 'licences.json').read_text(encoding='utf-8'))['classes'].items() if row['copy']}
+READ_BY = {'pdf': 'pdftotext', 'web-page': 'web_text', 'wikitext': 'wiki_text', 'xml': 'xml_sections', 'geojson': 'event_text', 'table': 'figures_of'}
 MONTHS = ('January February March April May June July August September October November December').split()
+MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 
 # The tables and columns of the library index (scripts/build_index.py), without the triggers for a change: this
 # index is always built anew.
@@ -53,6 +76,7 @@ CREATE TABLE books(book_id TEXT PRIMARY KEY, category TEXT, title TEXT, author T
                    year TEXT, language TEXT, status TEXT, source_url TEXT);
 CREATE TABLE volumes(vol_id INTEGER PRIMARY KEY, book_id TEXT, folder TEXT UNIQUE, source_pdf TEXT, pages INT, stamp TEXT);
 CREATE TABLE pages(rowid INTEGER PRIMARY KEY, vol_id INT, page INT, printed_page TEXT, text TEXT);
+CREATE TABLE figures(book_id TEXT, series TEXT, name TEXT, year INT, value TEXT, PRIMARY KEY (book_id, series, year));
 CREATE INDEX pages_vol ON pages(vol_id);
 CREATE VIRTUAL TABLE pages_fts USING fts5(text, content='pages', content_rowid='rowid', tokenize='unicode61 remove_diacritics 2');
 CREATE TRIGGER pages_ai AFTER INSERT ON pages BEGIN INSERT INTO pages_fts(rowid, text) VALUES (new.rowid, new.text); END;
@@ -71,6 +95,16 @@ def day_words(iso: str) -> str:
     """2024-10-01 gives "1 October 2024", as the documents print it."""
     y, m, d = (int(n) for n in iso.split('-'))
     return f'{d} {MONTHS[m - 1]} {y}'
+
+
+def day_forms(iso: str) -> list[str]:
+    """The forms in which a document may print its day: English and French. A month without a day: "Décembre 2024"; a year alone."""
+    if len(iso) == 4:
+        return [iso]
+    y, m, *d = (int(n) for n in iso.split('-'))
+    if not d:
+        return [f'{MONTHS[m - 1]} {y}', f'{MOIS[m - 1]} {y}']
+    return [day_words(iso), f'{d[0]}{"er" if d[0] == 1 else ""} {MOIS[m - 1]} {y}']
 
 
 class MainText(HTMLParser):
@@ -133,6 +167,178 @@ def web_text(page: str) -> str:
     return '\n'.join(line for line in lines if line) + '\n'
 
 
+class PlainText(HTMLParser):
+    """The text of a piece of a page, one line for each block. SKIP and the classes of NOT_TEXT are left out."""
+    SKIP = MainText.SKIP
+    # Wikisource marks what is not a part of the transcribed work: its own header, the numbers of the scan, the licence.
+    NOT_TEXT = {'ws-noexport', 'licenseContainer', 'noprint'}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.skipped, self.depth = '', 0
+        self.out: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        if self.skipped:
+            self.depth += tag == self.skipped
+        elif tag in self.SKIP or self.NOT_TEXT & set((dict(attrs).get('class') or '').split()):
+            self.skipped, self.depth = tag, 1
+        elif tag in MainText.BLOCK or tag == 'hr':
+            self.out.append('\n')
+
+    def handle_endtag(self, tag):
+        if self.skipped:
+            self.depth -= tag == self.skipped
+            if not self.depth:
+                self.skipped = ''
+        elif tag in MainText.BLOCK:
+            self.out.append('\n')
+
+    def handle_data(self, data):
+        if not self.skipped:
+            self.out.append(re.sub(r'\s+', ' ', data))
+
+
+def tidy(text: str) -> str:
+    lines = (re.sub(r'\s+', ' ', line.replace('\u200b', '')).strip() for line in text.split('\n'))
+    return '\n'.join(line for line in lines if line) + '\n'
+
+
+def plain(piece: str) -> str:
+    reader = PlainText()
+    reader.feed(piece)
+    reader.close()
+    return tidy(''.join(reader.out))
+
+
+def wikisource_pages(page: str) -> list[str]:
+    """The pages of a transcription on Wikisource, by the marks that it sets where a page of the scan begins."""
+    marks = [(m.start(), int(m.group(1))) for m in re.finditer(r'<span class="pagenum ws-pagenum"[^>]*\bdata-page-index="(\d+)"', page)]
+    if not marks or [n for _, n in marks] != list(range(1, len(marks) + 1)):
+        raise Fault('the page marks of the transcription are not 1, 2, 3, …')
+    ends = [at for at, _ in marks[1:]] + [len(page)]
+    return [plain(page[at:end]) for (at, _), end in zip(marks, ends)]
+
+
+def mjp_pages(page: str) -> tuple[list[str], list[str]]:
+    """A constitution of the Digithèque MJP: its pages and their names. The introduction of the transcriber comes last."""
+    at = {m.group(1): m.start() for m in re.finditer(r'<h[34][^>]*>\s*<a name="(pr|\d+)">', page)}
+    count = len(at) - 1
+    if set(at) != {'pr', *map(str, range(1, count + 1))} or count < 1:
+        raise Fault('the preamble and the titles of the constitution are not marked as expected')
+    starts = [at['pr'], *(at[str(n)] for n in range(1, count + 1))]
+    end = page.rfind('</blockquote>\n<hr width="100%">\n<blockquote>')
+    contents = page.rfind(f'<a href="#{count}">', 0, starts[0])
+    if end < starts[-1] or contents < 0 or starts != sorted(starts):
+        raise Fault('the end of the constitution or its list of titles is not where it is expected')
+    texts = [plain(page[a:b]) for a, b in zip(starts, [*starts[1:], end])]
+    names = []
+    for text in texts:
+        first, second = [*text.split('\n'), ''][:2]
+        names.append(first.rstrip('.') if first.startswith('Préambule') else f'{first.rstrip(".")}: {second.rstrip(".")}')
+    intro = page[page.index('</blockquote>', contents):starts[0]]
+    return [*texts, plain(intro)], [*names, 'the introduction of the transcriber']
+
+
+# The sections of a journal's page that are not the text of the article.
+NOT_THE_TEXT = {'references', 'acknowledgments', 'author-information', 'supplementary-information'}
+
+
+def nature_pages(page: str) -> tuple[list[str], list[str]]:
+    """An article on the page of the journal Nature: the abstract and the sections of the first level, and their names."""
+    texts, names = [], []
+    for piece in re.findall(r'<section><div class="section\b.*?</section>', page, re.S):
+        head = re.match(r'<section><div class="section[^"]*" id="([^"]+)">\s*<h1[^>]*>(.*?)</h1>', piece, re.S)
+        if head and head.group(1) in NOT_THE_TEXT:
+            continue
+        if not head and texts:
+            raise Fault('a section after the abstract has no name')
+        # After the abstract the same section shows the captions of all figures once more ("At a glance").
+        texts.append(plain(piece if head else re.split(r'<div[^>]*>\s*<h\d class="at-a-glance-heading"|<h2>Subject terms', piece)[0]))
+        names.append(plain(head.group(2)).strip() if head else 'the abstract')
+    if names[:2] != ['the abstract', 'Main']:
+        raise Fault('the page does not begin with the abstract and the main text')
+    return texts, names
+
+
+def nature_article(page: str) -> dict:
+    """What the page of the journal says of the article in its head."""
+    said: dict[str, list[str]] = {}
+    for name, value in re.findall(r'<meta name="((?:citation|prism)[^"]*)" content="([^"]*)"', page):
+        said.setdefault(name, []).append(unescape(value))
+    one = lambda name: said[name][0]
+    return {'label': one('citation_title'), 'authors': said['citation_author'], 'body': one('citation_journal_title'),
+            'volume': f"{one('citation_volume')} ({one('citation_issue')}), pp. {one('prism.startingPage')}-{one('prism.endingPage')}",
+            'doi': one('citation_doi').removeprefix('doi:'), 'date': one('citation_date')}
+
+
+def wiki_text(text: str, ends: str | None) -> str:
+    """Wikitext as plain text: the inside of links stays, templates, categories and marks of type go."""
+    while (new := re.sub(r'\{\{[^{}]*\}\}', '', text)) != text:
+        text = new
+    text = re.sub(r'\[\[Category:[^\]]*\]\]', '', text)
+    text = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', text)
+    text = tidy(unescape(re.sub(r'<[^>]+>', ' ', re.sub(r"'{2,}", '', text))))
+    if ends:
+        if text.count(ends) != 1:
+            raise Fault(f'the text shows "{ends}" {text.count(ends)} times: it must end there')
+        text = text[:text.index(ends) + len(ends)] + '\n'
+    return text
+
+
+def words_of(element) -> str:
+    return re.sub(r'\s+', ' ', ''.join(element.itertext())).strip() if element is not None else ''
+
+
+def xml_sections(root) -> tuple[list[str], list[str]]:
+    """The body of an article in the XML of PubMed Central: one page for each section of the first level, its title first."""
+    body = root.find('body')
+    if body is None:
+        raise Fault('the XML has no body')
+    texts, names = [], []
+    blocks = {'p', 'title', 'label', 'list-item', 'tr', 'disp-formula'}
+
+    def walk(e, out):
+        out.append('\n' if e.tag in blocks else '')
+        out.append(re.sub(r'\s+', ' ', e.text or ''))
+        for child in e:
+            walk(child, out)
+            out.append(re.sub(r'\s+', ' ', child.tail or ''))
+        out.append('\n' if e.tag in blocks else '')
+
+    loose: list = []
+    for part in body:
+        out: list[str] = []
+        walk(part, out)
+        if part.tag != 'sec':
+            loose += [*out, '\n']
+            continue
+        if ''.join(loose).strip():
+            texts.append(tidy(''.join(loose)))
+            names.append('the text before the first section')
+        loose = []
+        texts.append(tidy(''.join(out)))
+        names.append(words_of(part.find('title')) or f'section {len(texts)}')
+    if ''.join(loose).strip():
+        texts.append(tidy(''.join(loose)))
+        names.append('the text after the last section' if len(texts) > 1 else 'the text')
+    return texts, names
+
+
+def event_text(data: dict) -> str:
+    """The facts of one earthquake, each copied from the file of the USGS, and the text of its product `impact-text`."""
+    p = data['properties']
+    lon, lat, depth = data['geometry']['coordinates']
+    at = datetime.fromtimestamp(p['time'] / 1000, timezone.utc)
+    lines = [p['title'], f'Time: {day_words(at.date().isoformat())}, {at:%H:%M:%S} UTC ({at:%Y-%m-%dT%H:%M:%S}Z)', f'Place: {p["place"]}',
+             f'Position: latitude {lat}, longitude {lon}', f'Magnitude: {p["mag"]} ({p["magType"]})', f'Depth: {depth} km',
+             f'Identifier of the event: {data["id"]}', f'State of the event in the catalogue: {p["status"]}']
+    for product in p.get('products', {}).get('impact-text', []):
+        when = datetime.fromtimestamp(product['updateTime'] / 1000, timezone.utc)
+        lines.append(f'Impact text of the USGS, of {day_words(when.date().isoformat())}: {product["contents"][""]["bytes"].strip()}')
+    return tidy('\n'.join(lines))
+
+
 def poppler(tool: str) -> str:
     found = shutil.which(tool) or shutil.which(tool, path='/opt/homebrew/bin:/usr/local/bin')
     if not found:
@@ -140,12 +346,26 @@ def poppler(tool: str) -> str:
     return found
 
 
-def pdf_pages(path: Path) -> list[str]:
+def figures_of(path: Path) -> list[tuple[str, str, int, str]]:
+    """The figures of a data file of the World Bank for one country: (series, name of the series, year, value as the file writes it)."""
+    with zipfile.ZipFile(path) as z:
+        names = [n for n in z.namelist() if n.startswith('API_') and n.endswith('.csv')]
+        if len(names) != 1:
+            raise Fault(f'{path.name} holds {len(names)} tables of figures')
+        rows = list(csv.reader(io.StringIO(z.read(names[0]).decode('utf-8-sig'))))
+    at = next((i for i, row in enumerate(rows) if row[:4] == ['Country Name', 'Country Code', 'Indicator Name', 'Indicator Code']), None)
+    if at is None:
+        raise Fault(f'{path.name} has no head of a table')
+    years = rows[at][4:]
+    return [(row[3], row[2], int(year), value) for row in rows[at + 1:] for year, value in zip(years, row[4:]) if year and value]
+
+
+def pdf_pages(path: Path, layout: bool = True) -> list[str]:
     info = subprocess.run([poppler('pdfinfo'), str(path)], capture_output=True, check=True).stdout.decode('utf-8', 'replace')
     count = int(re.search(r'^Pages:\s+(\d+)', info, re.M).group(1))
     out = []
     for n in range(1, count + 1):
-        run = subprocess.run([poppler('pdftotext'), '-f', str(n), '-l', str(n), '-layout', '-enc', 'UTF-8', str(path), '-'],
+        run = subprocess.run([poppler('pdftotext'), '-f', str(n), '-l', str(n), *(['-layout'] if layout else []), '-enc', 'UTF-8', str(path), '-'],
                              capture_output=True, check=True)
         out.append(run.stdout.decode('utf-8').replace('\f', ''))
     return out
@@ -155,40 +375,207 @@ def read_list(path: Path) -> list[dict]:
     return json.loads(path.read_text(encoding='utf-8'))['documents']
 
 
-def shelf_of(raw: Path) -> Path:
-    return raw / SHELF
+def folder_of(entry: dict) -> str:
+    """The name of the document in the index and in `x.vols` of its record (`folderOf` in tools/ingest/lib/official-documents.ts)."""
+    folder, _, name = entry['file'].rpartition('/')
+    return folder if name.startswith('original.') else entry['file']
 
 
-def pages_of(entry: dict, raw: Path) -> list[str]:
-    """The page texts of one document, after every check against the list."""
+def texts_of(entry: dict, original: Path) -> tuple[list[str], list[str] | None]:
+    """The page texts made from the file, and the names of the pages where they have names."""
+    kind, cut = entry['kind'], entry.get('cut')
+    if kind == 'pdf':
+        # Soft hyphens and signs without a width, which a journal sets inside words, would hide the words from the checker.
+        return [re.sub('[\u00ad\u200b]', '', t) for t in pdf_pages(original, entry.get('record') != 'article')], None
+    if kind == 'xml':
+        return xml_sections(ET.parse(original).getroot())
+    if kind == 'geojson':
+        return [event_text(json.loads(original.read_text(encoding='utf-8')))], None
+    if kind == 'wikitext':
+        return [wiki_text(original.read_text(encoding='utf-8'), entry.get('ends'))], None
+    if cut == 'mjp-titles':
+        return mjp_pages(original.read_text(encoding='latin-1').replace('\r\n', '\n'))
+    page = original.read_text(encoding='utf-8')
+    if cut == 'nature-sections':
+        return nature_pages(page)
+    return (wikisource_pages(page) if cut == 'wikisource' else [web_text(page)]), None
+
+
+def article_of(xml: Path) -> dict:
+    """What the XML of an article says of itself: title, journal, authors, day, identifier and licence."""
+    root = ET.parse(xml).getroot()
+    meta = root.find('front/article-meta')
+    if meta is None:
+        raise Fault(f'{xml.name} is not the XML of one article')
+    dates = {d.get('pub-type') or d.get('date-type'): [int(words_of(d.find(k)) or 0) for k in ('year', 'month', 'day')] for d in meta.findall('pub-date')}
+    y, m, d = dates.get('epub') or dates.get('pub') or [0, 0, 0]
+    if not (y and m and d):
+        raise Fault(f'{xml.name} states no day of publication')
+    licence = meta.find('permissions/license')
+    links = [] if licence is None else [v for e in licence.iter() for v in [*e.attrib.values(), e.text or ''] if 'creativecommons.org' in v]
+    kinds = {k.group(1) for link in links for k in [re.search(r'creativecommons\.org/(licenses/[a-z-]+/\d\.\d|publicdomain/zero/1\.0)', link)] if k}
+    if len(kinds) != 1:
+        raise Fault(f'{xml.name} names {len(kinds)} licences')
+    path = kinds.pop()
+    names = []
+    for c in meta.findall("contrib-group/contrib[@contrib-type='author']"):
+        name = c.find('name')
+        names.append(' '.join(filter(None, [words_of(name.find('given-names')), words_of(name.find('surname'))])) if name is not None else words_of(c.find('collab')))
+    surname = words_of(meta.find("contrib-group/contrib[@contrib-type='author']/name/surname")) or names[0]
+    issue, first, last = (words_of(meta.find(k)) for k in ('issue', 'fpage', 'lpage'))
+    where = words_of(meta.find('elocation-id')) or (f'{first}–{last}' if last and last != first else first)
+    title = words_of(meta.find('title-group/article-title'))
+    return {
+        'label': title, 'body': words_of(root.find('front/journal-meta//journal-title')), 'authors': names, 'surname': surname,
+        'volume': words_of(meta.find('volume')) + (f' ({issue})' if issue else '') + (f', {where}' if where else ''),
+        'doi': next(words_of(i) for i in meta.findall('article-id') if i.get('pub-id-type') == 'doi'),
+        'date': f'{y:04d}-{m:02d}-{d:02d}', 'licence_url': f'https://creativecommons.org/{path}/',
+        'lic': {'licenses/by': 'cc-by', 'licenses/by-sa': 'cc-by-sa', 'publicdomain/zero': 'cc0'}.get(path.rpartition('/')[0], 'nc'),
+    }
+
+
+ARTICLE_KEYS = ('label', 'body', 'authors', 'volume', 'doi', 'date', 'licence_url', 'lic')
+
+
+def checked_file(path: str, raw: Path) -> tuple[Path, dict]:
+    """A file of the harvest with its live line. The bytes must be those of the line."""
+    line = manifest.live_line(path, raw)
+    if not (raw / path).is_file():
+        raise Fault(f'there is no file {raw / path}')
+    if sha256(raw / path) != line['sha256']:
+        raise Fault(f'the sha256 of {path} is not the one of its manifest line')
+    return raw / path, line
+
+
+# The words of a holder that forbid the copying of a document, whatever else the sentence opens (FORBIDS_COPY in tools/ingest/lib/licence.ts).
+FORBIDS_COPY = r'forbids? (?:any |all )?(?:other )?(?:reproduction|copying)|without (?:the )?prior (?:written )?permission|not the documents?\b'
+
+
+def class_of(line: dict) -> str | None:
+    """The licence class of a file by its manifest line: a sentence that forbids copying stands against an open class of the line."""
+    said = line.get('license') or ''
+    own = line.get('license_class') or ('cc-by' if re.match(r'CC BY \d', said) else None)
+    return 'read-only' if own in OPEN_CLASSES and re.search(FORBIDS_COPY, said.lower()) else own
+
+
+def pages_of(entry: dict, raw: Path, work: Path, taken: list[dict]) -> list[str]:
+    """The page texts of one document, after every check against the list and the manifests. `taken` gets the lines that were read."""
     slug = entry['slug']
-    original = shelf_of(raw) / entry['file']
-    if entry['file'] != f'{slug}/{ORIGINAL[entry["kind"]]}':
-        raise Fault(f'{slug}: `file` is {slug}/{ORIGINAL[entry["kind"]]}, not {entry["file"]}')
-    if not original.is_file():
-        raise Fault(f'{slug}: there is no file {original}')
-    if sha256(original) != entry['sha256']:
+    try:
+        original, line = checked_file(entry['file'], raw)
+    except (Fault, manifest.NotLive) as err:
+        raise Fault(f'{slug}: {err}') from err
+    taken.append(line)
+    if line['sha256'] != entry['sha256']:
         raise Fault(f'{slug}: the sha256 of {original} is not the one of the list')
-    # The names are checked and not only counted; the drive adds files of its own that begin with a dot.
-    names = sorted(p.name for p in (original.parent / 'pages').glob('*.txt') if not p.name.startswith('.'))
-    if names != [f'{n:04d}.txt' for n in range(1, entry['pages'] + 1)]:
-        raise Fault(f'{slug}: the list says {entry["pages"]} pages, and the folder pages/ holds {len(names)} files')
-    texts = [(original.parent / 'pages' / name).read_text(encoding='utf-8') for name in names]
+    given = class_of(line)
+    if given != entry['lic']:
+        raise Fault(f'{slug}: the class is {entry["lic"]} in the list and {given} in the manifest')
+    if entry.get('basis', line.get('license')) != line.get('license'):
+        raise Fault(f'{slug}: "basis" is not the licence statement of the manifest line: {line.get("license")}')
+    if entry.get('licence_url') and not entry.get('xml') and entry['licence_url'] not in (line.get('license') or ''):
+        raise Fault(f'{slug}: the manifest line does not name the address {entry["licence_url"]}')
+    if (line.get('timestamp_utc') or '')[:10] != entry['read']:
+        raise Fault(f'{slug}: the list says that the file was fetched on {entry["read"]}, the manifest {line.get("timestamp_utc")}')
+    if entry['url'] != line.get('source_url') and (entry['kind'] == 'pdf' or entry['url'] not in original.read_text(encoding='utf-8', errors='replace')):
+        raise Fault(f'{slug}: the address is neither the one of the manifest nor one that the file names')
+
+    if entry['kind'] == 'table':
+        return []
+    folder = original.parent / 'pages'
+    on_drive = {p: l for p, l in manifest.live_lines([f'{folder.relative_to(raw).as_posix()}/'], raw).items() if p.endswith('.txt')}
+    if original.name.startswith('original.') and on_drive:
+        # The names are checked and not only counted.
+        names = [f'{n:04d}.txt' for n in range(1, entry['pages'] + 1)]
+        if sorted(p.rpartition('/')[2] for p in on_drive) != names:
+            raise Fault(f'{slug}: the list says {entry["pages"]} pages, and the folder pages/ has {len(on_drive)} live files')
+        for path in sorted(on_drive):
+            taken.append(checked_file(path, raw)[1])
+        texts, parts = [(folder / name).read_text(encoding='utf-8') for name in names], None
+    else:
+        texts, parts = made_texts(entry, original, work)
+        if len(texts) != entry['pages']:
+            raise Fault(f'{slug}: the list says {entry["pages"]} pages, and the file gives {len(texts)}')
+    if parts != entry.get('parts'):
+        raise Fault(f'{slug}: the names of the pages (`parts`) are {json.dumps(parts, ensure_ascii=False)}')
+
     # The list was read from the document: its first page prints the symbol and the day. The text layer of a PDF can
-    # put a space inside a word, so spaces do not count.
-    first = re.sub(r'\s+', '', texts[0])
-    for what in (entry['symbol'], day_words(entry['date']) if entry['date'] else None):
-        if what and re.sub(r'\s+', '', what) not in first:
-            raise Fault(f'{slug}: page 1 does not print "{what}"')
+    # put a space inside a word, so spaces do not count. A document that is no PDF may print them on any page.
+    first = re.sub(r'\s+', '', texts[0] if entry['kind'] == 'pdf' else ''.join(texts)).casefold()
+    if entry.get('record') == 'article':
+        if entry.get('cut') == 'nature-sections':
+            for key, value in nature_article(original.read_text(encoding='utf-8')).items():
+                if value != entry.get(key):
+                    raise Fault(f'{slug}: `{key}` is {json.dumps(value, ensure_ascii=False)} on the page and {json.dumps(entry.get(key), ensure_ascii=False)} in the list')
+            if entry['doi'] != line.get('doi'):
+                raise Fault(f'{slug}: the DOI is {entry["doi"]} in the list and {line.get("doi")} in the manifest')
+        else:
+            taken += check_article(entry, raw) if entry.get('xml') else check_printed(entry, texts, line)
+    else:
+        for forms in ([entry['symbol']] if entry['symbol'] else [], day_forms(entry['date']) if entry['date'] else []):
+            if forms and not any(re.sub(r'\s+', '', f).casefold() in first for f in forms):
+                raise Fault(f'{slug}: {"page 1" if entry["kind"] == "pdf" else "the document"} does not print "{forms[0]}"')
     return texts
 
 
-def build(entries: list[dict], raw: Path, target: Path) -> int:
-    """Writes the index of the shelf. Returns the number of pages."""
+def check_article(entry: dict, raw: Path) -> list[dict]:
+    """The fields of an article against its XML and against the summary of PubMed Central beside it. Returns their lines."""
+    xml, line = checked_file(entry['xml'], raw)
+    said = article_of(xml)
+    for key in ARTICLE_KEYS:
+        if said[key] != entry.get(key):
+            raise Fault(f'{entry["slug"]}: `{key}` is {json.dumps(said[key], ensure_ascii=False)} in the XML and {json.dumps(entry.get(key), ensure_ascii=False)} in the list')
+    lines = [line] if entry['file'] != entry['xml'] else []
+    summary = entry['xml'].removesuffix('.xml') + '.json'
+    if summary in manifest.live_lines([summary], raw):
+        path, line = checked_file(summary, raw)
+        data = json.loads(path.read_text(encoding='utf-8'))
+        if data.get('is_retracted') or data.get('doi') != entry['doi']:
+            raise Fault(f'{entry["slug"]}: the summary {summary} says that the article was retracted, or names another article')
+        lines.append(line)
+    return lines
+
+
+def check_printed(entry: dict, texts: list[str], line: dict) -> list[dict]:
+    """
+    An article that came without an XML: its first three pages, or the address of the file, name the title, each author, the
+    place of publication and the year. Signs and spaces do not count. The identifier is the one of the manifest line.
+    """
+    letters = lambda t: ''.join(c for c in unicodedata.normalize('NFKD', t).casefold() if c.isalnum())
+    text = letters(' '.join(texts[:3])) + ' ' + letters(unquote(line['source_url']))
+    for what in (entry['label'], entry['body'], entry.get('volume'), entry['date'], *entry['authors']):
+        if what and letters(what) not in text:
+            raise Fault(f'{entry["slug"]}: the first pages do not print "{what}"')
+    if entry['doi'] != line.get('doi'):
+        raise Fault(f'{entry["slug"]}: the DOI is {entry["doi"]} in the list and {line.get("doi")} in the manifest')
+    return []
+
+
+def made_texts(entry: dict, original: Path, work: Path) -> tuple[list[str], list[str] | None]:
+    """The page texts that the museum makes, kept in the work folder until the file or the way of reading changes."""
+    folder = work / 'documents-pages' / entry['slug']
+    stamp = {'sha256': entry['sha256'], 'read_by': READ_BY[entry['kind']], 'cut': entry.get('cut'), 'ends': entry.get('ends'), 'record': entry.get('record'), 'v': 2}
+    note = folder / 'made.json'
+    old = json.loads(note.read_text(encoding='utf-8')) if note.exists() else {}
+    names = [f'{n:04d}.txt' for n in range(1, old.get('pages', 0) + 1)]
+    if old.get('from') == stamp and names and all((folder / 'pages' / name).is_file() for name in names):
+        return [(folder / 'pages' / name).read_text(encoding='utf-8') for name in names], old['parts']
+    texts, parts = texts_of(entry, original)
+    shutil.rmtree(folder / 'pages', ignore_errors=True)
+    (folder / 'pages').mkdir(parents=True)
+    for n, text in enumerate(texts, start=1):
+        (folder / 'pages' / f'{n:04d}.txt').write_text(text, encoding='utf-8')
+    note.write_text(json.dumps({'from': stamp, 'pages': len(texts), 'parts': parts}, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+    return texts, parts
+
+
+def build(entries: list[dict], raw: Path, target: Path, work: Path) -> tuple[int, list[dict]]:
+    """Writes the index of the shelf. Returns the number of pages and the manifest lines that were read."""
     slugs = [e['slug'] for e in entries]
     if len(set(slugs)) != len(slugs):
         raise Fault('two documents of the list have one slug')
-    texts = {e['slug']: pages_of(e, raw) for e in entries}
+    taken: list[dict] = []
+    texts = {e['slug']: pages_of(e, raw, work, taken) for e in entries}
     target.parent.mkdir(parents=True, exist_ok=True)
     new = target.with_name(target.name + '.new')
     new.unlink(missing_ok=True)
@@ -196,11 +583,13 @@ def build(entries: list[dict], raw: Path, target: Path) -> int:
     db.executescript(TABLES)
     for vol_id, e in enumerate(sorted(entries, key=lambda e: e['slug']), start=1):
         db.execute('INSERT INTO books VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-                   (e['slug'], 'official', e['label'], e['body'], READ_BY[e['kind']], (e['date'] or '')[:4] or None, None, e['lic'], e['url']))
+                   (e['slug'], 'articles' if e.get('record') == 'article' else 'official', e['label'], e['body'], READ_BY[e['kind']], (e['date'] or '')[:4] or None, None, e['lic'], e['url']))
         db.execute('INSERT INTO volumes VALUES (?, ?, ?, ?, ?, ?)',
-                   (vol_id, e['slug'], f'{SHELF}/{e["slug"]}', e['file'], e['pages'], e['sha256']))
+                   (vol_id, e['slug'], folder_of(e), e['file'], e['pages'], e['sha256']))
         db.executemany('INSERT INTO pages(vol_id, page, text) VALUES (?, ?, ?)',
                        [(vol_id, n, text) for n, text in enumerate(texts[e['slug']], start=1)])
+        if e['kind'] == 'table':
+            db.executemany('INSERT INTO figures VALUES (?, ?, ?, ?, ?)', [(e['slug'], *f) for f in figures_of(raw / e['file'])])
     db.commit()
     db.close()
     # An index that did not change keeps its file, and with it the time that the tools remember it by.
@@ -208,74 +597,67 @@ def build(entries: list[dict], raw: Path, target: Path) -> int:
         new.unlink()
     else:
         os.replace(new, target)
-    return sum(map(len, texts.values()))
+    return sum(map(len, texts.values())), taken
 
 
-def store(entry: dict, source: Path, fetched: str, raw: Path, work: Path) -> int:
-    """Puts one fetched file on the shelf, with its page texts and its lines of the manifest. Returns the number of pages."""
-    slug = entry['slug']
-    if not re.fullmatch(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ', fetched) or fetched[:10] != entry['read']:
-        raise Fault(f'{slug}: --fetched is a UTC time of the day {entry["read"]}, for example {entry["read"]}T09:30:00Z')
-    if sha256(source) != entry['sha256']:
-        raise Fault(f'{slug}: the sha256 of {source} is not the one of the list')
-    texts = pdf_pages(source) if entry['kind'] == 'pdf' else [web_text(source.read_text(encoding='utf-8'))]
-    if len(texts) != entry['pages']:
-        raise Fault(f'{slug}: the file has {len(texts)} pages and the list says {entry["pages"]}')
-    folder = shelf_of(raw) / slug
-    original = shelf_of(raw) / entry['file']
-    (folder / 'pages').mkdir(parents=True, exist_ok=True)
-    if not original.exists() or sha256(original) != entry['sha256']:
-        shutil.copyfile(source, original)
-    files = [original]
-    for n, text in enumerate(texts, start=1):
-        page = folder / 'pages' / f'{n:04d}.txt'
-        page.write_text(text, encoding='utf-8')
-        files.append(page)
+def slug_of(said: dict) -> str:
+    """The slug of an article: the surname of its first author, the year, and the first four words of its title that say something."""
+    text = unicodedata.normalize('NFKD', said['label']).encode('ascii', 'ignore').decode().lower().replace("'", '')
+    title = [w for w in re.findall(r'[a-z0-9]+', text) if w not in {'a', 'an', 'the', 'of', 'on', 'in', 'from', 'to', 'and', 'for', 'at'}][:4]
+    surname = re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', said['surname']).encode('ascii', 'ignore').decode().lower()).strip('-')
+    return '-'.join([surname, said['date'][:4], *title])
 
-    licence = json.loads((ROOT / 'schema' / 'licences.json').read_text(encoding='utf-8'))['classes'][entry['lic']]
-    manifest = work / 'pending-manifest.jsonl'
-    old = manifest.read_text(encoding='utf-8') if manifest.exists() else ''
-    known = {(d.get('local_path'), d.get('sha256')) for d in map(json.loads, filter(str.strip, old.splitlines()))}
-    lines = []
-    for file in files:
-        line = {'source': 'official-documents', 'source_id': slug, 'local_path': file.relative_to(raw).as_posix(), 'root': 'MUSEUM_RAW',
-                'source_url': entry['url'], 'license': f'{licence["label"]}. {licence["note"]}', 'license_class': entry['lic'],
-                'sha256': sha256(file), 'file_size_bytes': file.stat().st_size, 'timestamp_utc': fetched}
-        if file != original:
-            line['made_from'] = original.relative_to(raw).as_posix()
-        if (line['local_path'], line['sha256']) not in known:
-            lines.append(json.dumps(line, ensure_ascii=False) + '\n')
-    if lines:
-        manifest.parent.mkdir(parents=True, exist_ok=True)
-        with manifest.open('a', encoding='utf-8') as fh:
-            fh.write(('\n' if old and not old.endswith('\n') else '') + ''.join(lines))
-    return len(texts)
+
+def entry_of(path: str, raw: Path) -> dict:
+    """
+    What the harvest and the file say of a document, as an entry of the list. An article gives every field. For
+    another document a person reads the fields that stay empty from the document itself.
+    """
+    original, line = checked_file(path, raw)
+    base = {'read': line['timestamp_utc'][:10], 'url': line['source_url'], 'file': path, 'sha256': line['sha256']}
+    xml = path.rpartition('.')[0] + '.xml'
+    if xml in manifest.live_lines([xml], raw):
+        said = article_of(checked_file(xml, raw)[0])
+        kind = 'pdf' if path.endswith('.pdf') else 'xml'
+        e = {'slug': slug_of(said), 'label': said['label'], 'record': 'article', 'type': 'article', 'body': said['body'], 'authors': said['authors'],
+             'volume': said['volume'], 'doi': said['doi'], 'licence_url': said['licence_url'], 'symbol': None, 'date': said['date'], 'kind': kind, 'xml': xml, 'lic': said['lic']}
+    else:
+        kind = {'.zip': 'table', '.pdf': 'pdf', '.wikitext': 'wikitext', '.geojson': 'geojson'}.get(original.suffix, 'web-page')
+        e = {'slug': '', 'label': '', 'body': '', 'symbol': None, 'date': None, 'kind': kind, 'lic': class_of(line)}
+        page = original.read_text(encoding='utf-8', errors='replace')
+        if 'data-page-index="1"' in page:
+            e['cut'] = 'wikisource'
+        elif kind == 'web-page' and '<meta name="citation_title"' in page:
+            said = nature_article(page)
+            e.update(said, cut='nature-sections', record='article', type='article', slug=slug_of({**said, 'surname': said['authors'][0].split()[-1]}))
+        elif path.endswith('-mjp.htm'):
+            e['cut'] = 'mjp-titles'
+    texts, parts = ([], None) if e['kind'] == 'table' else texts_of(e, original)
+    if e['lic'] != 'official-cite':
+        address = re.search(r'https?://[^\s)\'",;]+', line.get('license') or '')
+        e = {**e, 'basis': line.get('license'), **({'licence_url': address.group(0)} if address and 'licence_url' not in e else {})}
+    return {**e, **base, 'pages': len(texts), **({'parts': parts} if parts else {})}
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description='The documents shelf: store a document, or build the index.')
+    ap = argparse.ArgumentParser(description='The documents shelf: build the index, or print the entry of a new document.')
     ap.add_argument('--list', type=Path, default=LIST, help='the list of the documents (default: schema/documents.json)')
-    ap.add_argument('--store', nargs=2, metavar=('SLUG', 'FILE'), help='put this fetched file on the shelf')
-    ap.add_argument('--fetched', help='with --store: the UTC time of the fetch, for example 2026-12-26T13:24:11Z')
+    ap.add_argument('--entry', metavar='FILE', help='print an entry for this file of the harvest: its path below $MUSEUM_RAW')
     args = ap.parse_args()
     raw, work = citelib.RAW, citelib.work_path()
-    entries = read_list(args.list)
     try:
         if not raw.is_dir():
             raise Fault(f'there is no folder {raw}: set MUSEUM_RAW')
-        if args.store:
-            slug, file = args.store
-            entry = next((e for e in entries if e['slug'] == slug), None)
-            if entry is None:
-                raise Fault(f'{slug} is not in {args.list}: write its entry first')
-            if not args.fetched:
-                raise Fault('--store needs --fetched')
-            print(f'{slug}: {store(entry, Path(file), args.fetched, raw, work)} pages stored in {shelf_of(raw) / slug}')
-        else:
-            target = citelib.docs_index_path()
-            pages = build(entries, raw, target)
-            print(f'{len(entries)} documents, {pages} pages: {target}')
-    except Fault as err:
+        if args.entry:
+            print(json.dumps(entry_of(args.entry, raw), ensure_ascii=False, indent=1))
+            return 0
+        entries = read_list(args.list)
+        target = citelib.docs_index_path()
+        pages, taken = build(entries, raw, target, work)
+        print(f'{len(entries)} documents, {pages} pages: {target}')
+        if args.list == LIST:
+            manifest.write_imports('documents', taken)
+    except (Fault, manifest.NotLive) as err:
         print(err, file=sys.stderr)
         return 1
     return 0

@@ -61,7 +61,7 @@ def line(rel_id, level, ref, tags, seat, nodes):
 
 def main():
     if not os.path.exists(ANSWER):
-        raise SystemExit(f"osm: {ANSWER} is not there. Run `python3 -I tools/ingest/osm_admin_fetch.py` first.")
+        raise SystemExit(f"osm: {ANSWER} is not there. Run `python3 -I tools/ingest/osm_admin_fetch.py --fetch` first.")
     with open(ANSWER, encoding="utf8") as f:
         answer = json.load(f)
     if answer.get("remark"):

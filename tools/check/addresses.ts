@@ -4,6 +4,7 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { classFolders } from '../ingest/lib/jsonl.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 /** The published version: the main branch as GitHub has it. A workflow names another commit here. */
@@ -44,7 +45,7 @@ export function compare(base = BASE): { today: Set<string>; lost: { file: string
   const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'classes.json'), 'utf8')).classes as Record<string, { page?: boolean }>;
   const list = loadFormer();
   const today = new Set<string>();
-  for (const cls of readdirSync(join(ROOT, 'data'))) {
+  for (const cls of classFolders()) {
     for (const f of readdirSync(join(ROOT, 'data', cls))) {
       if (!f.endsWith('.jsonl')) continue;
       const { ids, aliases } = idsOf(readFileSync(join(ROOT, 'data', cls, f), 'utf8'));

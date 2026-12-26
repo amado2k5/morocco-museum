@@ -6,7 +6,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
-import { listProblems, officialRecord, pairProblems, sentenceOf, type OfficialDocument } from '../tools/ingest/lib/official-documents.ts';
+import { NO_ADDRESS, listProblems, officialRecord, pairProblems, sentenceOf, type OfficialDocument } from '../tools/ingest/lib/official-documents.ts';
 import { load } from '../site/lib/store.ts';
 import { Notes, prose } from '../site/lib/prose.ts';
 import { recordPage } from '../site/templates/record.ts';
@@ -14,7 +14,7 @@ import { recordPage } from '../site/templates/record.ts';
 const ROOT = resolve(import.meta.dirname, '..');
 const schema = (name: string) => JSON.parse(readFileSync(join(ROOT, 'schema', name), 'utf8'));
 const list = schema('documents.json').documents as OfficialDocument[];
-const licences = schema('licences.json').classes as Record<string, { label: string; copy: boolean; note: string }>;
+const licences = schema('licences.json').classes as Record<string, { label: string; copy: boolean; note?: string }>;
 const by = (slug: string): OfficialDocument => list.find((d) => d.slug === slug)!;
 
 test('the sentence of a document is built from its parts', () => {
@@ -37,9 +37,15 @@ test('the list has no fault, and each fault is found', () => {
     [{ sha256: good.sha256.slice(1) }, /64 hex/], [{ sha256: good.sha256.toUpperCase() }, /64 hex/],
     [{ lic: 'no-such-class' }, /licence class/], [{ lic: 'toString' }, /licence class/],
     [{ date: '2024-02-30' }, /is not a day/], [{ date: null, date_is: 'last updated' }, /date_is/], [{ read: '' }, /"read"/],
-    [{ pages: 0 }, /"pages"/], [{ file: 'x/original.pdf' }, /the file is/], [{ type: undefined }, /needs a type/], [{ slug: 'A b' }, /slug is not legal/],
+    [{ pages: 0 }, /"pages"/], [{ file: 'documents/official/x/original.pdf' }, /in a folder with the slug/], [{ file: 'original.pdf' }, /path of the harvest/], [{ file: '../original.pdf' }, /path of the harvest/], [{ file: 'a/x.html' }, /ends as a pdf does/], [{ type: undefined }, /needs a type/], [{ slug: 'A b' }, /slug is not legal/],
   ];
   for (const [change, says] of cases) assert.match(listProblems([{ ...good, ...change }], licences).join('\n'), says, JSON.stringify(change));
+  // A document that is more than cited gives the statement of its holder; without an address the record says that there is none.
+  assert.match(listProblems([{ ...good, lic: 'read-only' }], licences).join(), /no basis/);
+  assert.match(listProblems([{ ...good, lic: 'read-only', basis: 'x', licence_url: 'the terms' }], licences).join(), /is not an address/);
+  assert.deepEqual(listProblems([{ ...good, lic: 'read-only', basis: 'x' }], licences), []);
+  assert.equal(officialRecord({ ...good, lic: 'read-only', basis: 'x' }, 'test').x!.basis, `harvest manifest: x${NO_ADDRESS}`);
+  assert.equal(officialRecord({ ...good, lic: 'pd', basis: 'x', licence_url: 'https://example.org/t' }, 'test').x!.basis, 'harvest manifest: x');
   assert.match(listProblems([good, good], licences).join('\n'), /two entries/);
 });
 
@@ -68,14 +74,30 @@ test('two runs of the ingest tool write the same bytes, and they are the bytes i
   } finally { rmSync(copy, { recursive: true, force: true }); }
 });
 
+test('the faults of an article, a dataset and a text that is cut', () => {
+  const article = list.find((d) => d.record === 'article')!;
+  const table = list.find((d) => d.record === 'dataset')!;
+  const cut = list.find((d) => d.parts)!;
+  const cases: [OfficialDocument, Partial<OfficialDocument>, RegExp][] = [
+    [article, { doi: 'x' }, /not a DOI/], [article, { date: null }, /has a date/], [by('un-s-2024-707'), { doi: '10.1000/x' }, /are for an article/],
+    [table, { record: undefined }, /a table is a dataset/], [table, { pages: 1 }, /"pages"/], [article, { record: 'dataset' }, /a dataset is a table/],
+    [cut, { pages: cut.pages + 1 }, /names of pages/], [article, { cut: 'wikisource' }, /for a web page/],
+  ];
+  for (const [d, change, says] of cases) assert.match(listProblems([{ ...d, ...change } as OfficialDocument], licences).join('\n'), says, JSON.stringify(change));
+});
+
 test('the page of a document shows the rule of its class, its own note and the link to its publisher', () => {
   const store = load();
   assert.equal(licences['official-cite']!.copy, false);
+  const days = (iso: string): string => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   for (const d of list) {
+    const rule = licences[d.lic]!;
     const html = recordPage(store, store.byId.get(`source/${d.slug}`)!).html;
-    assert.ok(html.includes(`<dt>Rights</dt><dd>${licences['official-cite']!.label}. ${licences['official-cite']!.note}</dd>`), d.slug);
+    // A class with a rule of its own shows it; for the others the museum says whether it copies.
+    const says = rule.note ?? (rule.copy ? 'The museum may copy from it, and names it as the source.' : 'The museum reads it and cites it, and copies nothing from it.');
+    assert.ok(html.includes(`<dt>Rights</dt><dd>${rule.label}. ${says}</dd>`), d.slug);
     assert.ok(html.includes(`<a href="${d.url}" rel="external">See it at the source</a>`), d.slug);
-    assert.match(html, /\(read on 26 December 2026\)/);
+    assert.ok(html.includes(`(read on ${days(d.read)})`), d.slug);
     assert.equal((html.match(/<dt>Date(?:d)?<\/dt>/g) ?? []).length, d.date && !d.date_is ? 1 : 0, `${d.slug}: the day stands once`);
     if (d.note) assert.ok(html.includes('<dt>Note</dt>'), d.slug);
   }

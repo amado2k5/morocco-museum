@@ -130,8 +130,11 @@ ${raw(html)}</article>`;
   return n;
 }
 
+/** The pages for an address that is not there (404.html) and for a record that left the museum without an heir (410.html). */
 export function notFoundPage(store: Store, out: Out): void {
-  const body: Raw = h`<article class="doc"><header class="rec-head"><h1>${t('notFound.title')}</h1><p class="lede">${t('notFound.text')}</p></header>
+  for (const [file, key] of [['404', 'notFound'], ['410', 'gone']] as const) {
+  const body: Raw = h`<article class="doc"><header class="rec-head"><h1>${t(`${key}.title`)}</h1><p class="lede">${t(`${key}.text`)}</p></header>
 <p><a href="/">${t('notFound.home')}</a> · <a href="/search/">${t('nav.search')}</a> · <a href="${CLASS_INDEX.place!}">${t('notFound.places')}</a> · <a href="${CLASS_INDEX.person!}">${t('notFound.people')}</a></p></article>`;
-  out.write('404.html', page(store, { url: '/404/', title: t('notFound.title'), index: false, layout: 'p-doc' }, body));
+  out.write(`${file}.html`, page(store, { url: `/${file}/`, title: t(`${key}.title`), index: false, layout: 'p-doc' }, body));
+  }
 }

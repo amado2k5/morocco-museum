@@ -113,17 +113,21 @@ export function quranRef(locator: string): { loc: string; url: string } {
   };
 }
 
-let documentKinds: Map<string, string> | undefined;
+let shelf: Map<string, { slug: string; kind: string; pages: number; parts?: string[] }> | undefined;
 /**
  * The place in an official document of the documents shelf (schema/documents.json), in words: "page 20 of the PDF".
- * A web page is one page for the citation checker, so its note names no page. Undefined for any other source.
+ * A text that is cut by its titles gives the title. A web page is one page for the citation checker, so its note names no page. Undefined for any other source.
  */
 function documentWords(slug: string, locator: string): string | undefined {
-  documentKinds ??= new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8')) as { documents: { slug: string; kind: string }[] }).documents.map((d) => [d.slug, d.kind]));
-  const kind = documentKinds.get(slug);
-  if (!kind) return undefined;
+  shelf ??= new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8')) as { documents: { slug: string; kind: string; pages: number; parts?: string[] }[] }).documents.map((d) => [d.slug, d]));
+  const d = shelf.get(slug);
+  if (!d) return undefined;
+  const figure = d.kind === 'table' ? /^(\S+) (\d{4})$/.exec(locator) : null;
+  if (figure) return t('rec.note.figure', figure[1]!, figure[2]!);
   const page = /^(?:v\.1 )?p\.(\d+)$/.exec(locator)?.[1];
-  return kind === 'pdf' && page ? t('rec.note.pdfPage', page) : '';
+  if (!page) return '';
+  if (d.parts) return d.parts[Number(page) - 1] ?? '';
+  return d.kind === 'pdf' ? t('rec.note.pdfPage', page) : d.pages > 1 ? t('rec.note.textPage', page) : '';
 }
 
 function withCites(html: string, notes: Notes, leaves?: Leaves, scan = true): string {
