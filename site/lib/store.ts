@@ -5,10 +5,11 @@ import { join } from 'node:path';
 import { middle } from './dates.ts';
 import { cleanPicture } from './pictext.ts';
 import { CHAPTERS, chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.ts';
-import { belowFloor, parentOf, rowAnchor, type Condition } from '../../tools/ingest/lib/floor.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictures.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
+import { CLASS_INDEX } from './class-index.ts';
+import { applyFloor, stepOver, type Lack } from './floor.ts';
 import { sortKey } from './sort-key.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
 import { t } from './strings.ts';
@@ -19,7 +20,10 @@ import type { TextPage } from './texts.ts';
 export type R = Rec & {
   cls: string;
   slug: string;
+  /** The address of its page; for a record below the floor, the address of the page that has its row. */
   url: string;
+  /** What the record lacks for a page of its own (site/lib/floor.ts). Absent: it has a page. */
+  below?: Lack[];
   /** A key for sorting by name without regard to case or accents. */
   sort: string;
   /** Inbound edges: [predicate, id of the record that holds the edge, qualifiers]. */
@@ -37,8 +41,6 @@ export type R = Rec & {
   ty?: number;
   /** Neighbours in time: earlier and later (record ids). */
   nb?: { e?: string; l?: string };
-  /** The conditions of the floor that the record does not meet (tools/ingest/lib/floor.ts). It has no page: `url` leads to its row on the page of its parent. */
-  low?: Condition[];
   /** The record on whose page a record below the floor is a row. None: the list of its class. */
   parent?: string;
 };
@@ -290,7 +292,7 @@ export function timeNeighbours(store: Pick<Store, 'byClass'>): void {
   const lines = new Map<string, R[]>();
   for (const cls of ['person', 'event', 'state', 'monument', 'object', 'work']) {
     for (const r of store.byClass.get(cls) ?? []) {
-      const key = r.ty === undefined || r.low ? undefined : timeLine(r);
+      const key = r.ty === undefined ? undefined : timeLine(r);
       if (key) { const l = lines.get(key); if (l) l.push(r); else lines.set(key, [r]); }
     }
   }
@@ -308,17 +310,12 @@ export function timeNeighbours(store: Pick<Store, 'byClass'>): void {
   }
 }
 
-/** Where the list of a class is, for the row of a record that has no parent. The record template sets it (CLASS_INDEX), so that this file needs no template. */
-export const LIST_OF: Record<string, string> = {
-  person: '/people/all/', group: '/people/groups/', place: '/land/places/', monument: '/doors/monuments/', route: '/land/routes/',
-  object: '/collection/all/', event: '/time/events/', work: '/library/works/', topic: '/stories/subjects/',
-};
 /** The rows of the page of a record, or of the list of a class (its address): the records below the floor that have it as their parent. */
 export function rowsOf(store: Pick<Store, 'byId'>, parent: string): R[] {
   let map = ROWS.get(store);
   if (!map) {
     map = new Map();
-    for (const r of store.byId.values()) if (r.low) { const k = r.parent ?? LIST_OF[r.cls]!; const l = map.get(k); if (l) l.push(r); else map.set(k, [r]); }
+    for (const r of store.byId.values()) if (r.below) { const k = r.parent ?? CLASS_INDEX[r.cls]!; const l = map.get(k); if (l) l.push(r); else map.set(k, [r]); }
     for (const l of map.values()) l.sort((a, b) => STORY_CLASSES.indexOf(a.cls) - STORY_CLASSES.indexOf(b.cls) || byTime(a, b));
     ROWS.set(store, map);
   }
@@ -326,21 +323,8 @@ export function rowsOf(store: Pick<Store, 'byId'>, parent: string): R[] {
 }
 const ROWS = new WeakMap<object, Map<string, R[]>>();
 
-/** The floor of a page: a record below it has no page, and its address is that of its row (decision D72). */
-function applyFloor(byId: Map<string, R>): void {
-  const low = belowFloor(byId);
-  const hasPage = (id: string) => byId.has(id) && !low.has(id);
-  for (const [id, lacks] of low) {
-    const r = byId.get(id)!;
-    r.low = lacks;
-    r.parent = parentOf(r, hasPage);
-    r.url = `${r.parent ? `/${r.parent}/` : LIST_OF[r.cls]}#${rowAnchor(id)}`;
-  }
-}
-
 function derive(store: Store): void {
   const { byId } = store;
-  applyFloor(byId);
   const all = [...byId.values()];
   const provLand = new Map<string, string>();
   for (const land of store.lands) {
@@ -457,4 +441,6 @@ function derive(store: Store): void {
     }
     if (chain.length) r.within = chain;
   }
+  applyFloor(store);
+  stepOver(store.byId);
 }

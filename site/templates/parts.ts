@@ -3,7 +3,7 @@ import { h, join, num, raw, type Raw } from '../lib/html.ts';
 import { span } from '../lib/dates.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { rowsOf, type R, type Store } from '../lib/store.ts';
-import { rowAnchor } from '../../tools/ingest/lib/floor.ts';
+import { rowAnchor } from '../lib/floor.ts';
 import { openingOf, type Opening } from '../lib/openings.ts';
 import { modelFigure } from './model.ts';
 
@@ -59,9 +59,15 @@ export function years(r: R): string {
   return span(r.start, r.end, { from: ['event', 'work', 'object', 'source'].includes(r.cls) ? '' : 'from', until: 'until' }).trim();
 }
 
-export function link(r: R): Raw {
-  return h`<a href="${r.url}">${r.label}</a>`;
+/**
+ * Words or a picture that lead to the page of a record. A record below the floor has no page (site/lib/floor.ts): then
+ * they are no link. Every template that prints a link to a record of the data asks this function.
+ */
+export function anchor(r: R, inner: Raw | string): Raw {
+  return r.below ? h`<span class="nopage" data-record="${r.id}">${inner}</span>` : h`<a href="${r.url}">${inner}</a>`;
 }
+/** The name of a record, as a link to its page. */
+export const link = (r: R): Raw => anchor(r, r.label);
 
 /** The first Arabic name of a record, if it has one. */
 export function arabicName(r: R): string | undefined {
@@ -150,9 +156,9 @@ export function card(store: Store, r: R, opts: { pic?: boolean; desc?: boolean; 
   // A connection that its source doubts says so, in the word of the source.
   const doubt = opts.cert?.get(r.id);
   const meta = join([r.kind === r.cls ? '' : kindLabel(store, r), where, years(r), doubt ? t('rec.cert', doubt) : ''], ' · ');
-  if (opts.ar && ar) return h`<li class="card"><a href="${r.url}">${foreign(ar, 'ar')}</a> ${r.label}<span class="meta">${meta}</span></li>`;
+  if (opts.ar && ar) return h`<li class="card">${anchor(r, foreign(ar, 'ar'))} ${r.label}<span class="meta">${meta}</span></li>`;
   const line = opts.lines?.[r.id] ?? (opts.desc !== false && r.desc && !saysNothing(kindLabel(store, r), r.desc) ? r.desc : '');
-  return h`<li class="card">${opts.pic ? thumb(store, r) : ''}<a href="${r.url}">${r.label}</a>${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${line ? h`<span class="desc">${line}</span>` : ''}</li>`;
+  return h`<li class="card">${opts.pic ? thumb(store, r) : ''}${link(r)}${ar ? h` ${foreign(ar, 'ar')}` : ''}<span class="meta">${meta}</span>${line ? h`<div class="desc">${line}</div>` : ''}</li>`;
 }
 
 export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boolean; cls?: string; ar?: boolean; from?: string; cert?: Map<string, string>; lines?: Record<string, string> } = {}): Raw {
@@ -162,7 +168,7 @@ export function cards(store: Store, list: R[], opts: { pic?: boolean; desc?: boo
 /**
  * The records below the floor of a page that have this page as their parent (`key` is the id of the record, or the address
  * of the list of a class): one row each, with the name, the kind, the years, the line and the sources. Each row has an
- * anchor, and the search and every link to such a record lead to it (decision D72).
+ * anchor. No page links to such a record by its name (decisions D72 and D77).
  */
 export function rowsSection(store: Store, key: string): Raw | '' {
   const list = rowsOf(store, key);
@@ -172,8 +178,8 @@ export function rowsSection(store: Store, key: string): Raw | '' {
     const ar = arabicName(r);
     const says = [r.desc, r.tie && !r.desc?.includes(r.tie.replace(/\.$/, '')) ? r.tie : ''].filter(Boolean).join(' ');
     const from = [...new Map(r.src.map((s) => [s.id + (s.url ?? ''), s])).values()];
-    return h`<li id="${rowAnchor(r.id)}"><b class="t">${r.label}</b>${ar ? h` ${foreign(ar, 'ar')}` : ''} <span class="meta">${kind.charAt(0).toUpperCase()}${kind.slice(1)}${years(r) ? `, ${years(r)}` : ''}</span>${
-      says ? h` <span class="desc">${says}</span>` : ''} <span class="meta">${t('rows.src')} ${join(from.map((s) => { const x = store.byId.get(s.id); return s.url ? h`<a href="${s.url}" rel="external">${x?.label ?? s.id}</a>` : x ? link(x) : s.id; }), ', ')}</span></li>`;
+    return h`<li id="${rowAnchor(r.id)}" data-record="${r.id}"><b class="t">${r.label}</b>${ar ? h` ${foreign(ar, 'ar')}` : ''}<div class="meta">${kind.charAt(0).toUpperCase()}${kind.slice(1)}${years(r) ? `, ${years(r)}` : ''}</div>${
+      says ? h`<div class="desc">${says}</div>` : ''}<div class="meta">${t('rows.src')} ${join(from.map((s) => { const x = store.byId.get(s.id); return s.url ? h`<a href="${s.url}" rel="external">${x?.label ?? s.id}</a>` : x ? link(x) : s.id; }), ', ')}</div></li>`;
   })}</ul></section>`;
 }
 
@@ -186,7 +192,7 @@ export function faces(store: Store, list: R[]): Raw {
     const ar = arabicName(r);
     const pic = thumb(store, r);
     const chapter = r.rel?.find((e) => e[0] === 'in_period')?.[1];
-    return h`<li${chapter ? h` data-c="${chapter.slice(chapter.indexOf('/') + 1)}"` : ''}><a href="${r.url}"><span class="face">${pic || h`<span class="face-name${(ar ?? r.label).length > 16 ? ' long' : ''}" aria-hidden="true">${ar ? foreign(ar, 'ar') : r.label}</span>`}</span><span class="t">${r.label}</span></a><span class="meta">${years(r)}</span></li>`;
+    return h`<li${chapter ? h` data-c="${chapter.slice(chapter.indexOf('/') + 1)}"` : ''}>${anchor(r, h`<span class="face">${pic || h`<span class="face-name${(ar ?? r.label).length > 16 ? ' long' : ''}" aria-hidden="true">${ar ? foreign(ar, 'ar') : r.label}</span>`}</span><span class="t">${r.label}</span>`)}<span class="meta">${years(r)}</span></li>`;
   })}</ul>`;
 }
 
@@ -318,7 +324,7 @@ export function openingFigure(store: Store, o: Opening | undefined): { html: Raw
   const x = openingOf(store, o);
   const pic = x && figure(store, x.media.id, true, x.of, x);
   if (!x || !pic) return undefined;
-  return { html: h`${pic}<p class="hall-of">${t('hall.pic')} <a href="${x.of.url}">${x.of.label}</a></p>`, tall: x.tall };
+  return { html: h`${pic}<p class="hall-of">${t('hall.pic')} ${link(x.of)}</p>`, tall: x.tall };
 }
 
 /** The same picture, small, beside the name of the chapter in a list. The link beside it has the words. */

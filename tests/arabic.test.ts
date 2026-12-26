@@ -17,9 +17,12 @@ test('the key of an Arabic name: no article, one form of alif, digits of both ki
 });
 
 test('a word has a list of its own only when many names begin with it; "أبو" and "بن" never have one', () => {
-  const many = Array.from({ length: GROUP_FROM + 1 }, (_x, i) => place(i, i % 2 ? `دوار ياسر ${i}` : `دوار البحر ${i}`));
+  const many = Array.from({ length: GROUP_FROM }, (_x, i) => place(i, i % 2 ? `دوار ياسر ${i}` : `دوار البحر ${i}`));
   const g = arabicGroups([...many, place(900, 'كفر الدوار'), place(901, 'أبو تيج'), place(902, 'الدوار'), place(903, 'دوار 7')]);
   assert.deepEqual(g.words.map((w) => w.slug), ['douar']);
+  // A hundred places are enough, and one fewer is not.
+  assert.equal(arabicGroups(many).words.length, 1);
+  assert.equal(arabicGroups(many.slice(1)).words.length, 0);
   const izba = g.words[0]!;
   // The next word gives the order, without its article: ب before ي. What has no second word stands at the end.
   assert.deepEqual([...izba.letters.keys()].sort(), ['ب', 'ي']);

@@ -1,0 +1,13 @@
+{
+  "about": "The English descriptions of Wikidata that more than 20 records share (decision D77), copied from the stored entities, trimmed. A record made from Wikidata carries the SHA-256 of the description of its entity (`x.dh`). The check `ledes` refuses a hash that more than 20 records share, unless it is the hash of one of these texts: so a hash that was typed or repeated does not pass where the stored descriptions are not at hand. The empty text stands for the entities without an English description. Source: Wikidata, CC0.",
+  "texts": [
+    "rural commune in Morocco",
+    "province of Morocco",
+    "city in Morocco",
+    "rural commune of Morocco",
+    "",
+    "City in Morocco",
+    "human settlement",
+    "human settlement in Morocco"
+  ]
+}
