@@ -31,7 +31,12 @@ for (const [name, word, lang, dir] of PAGES) {
 test('a right-to-left element without `dir` takes the direction of its place', () => {
   assert.match(said(`<p><span lang="ar">${AR}</span></p>`)[0]!, /needs dir="rtl"/);
   assert.deepEqual(said(`<div dir="rtl"><span lang="ar">${AR}</span></div>`), []);
-  assert.deepEqual(said(`<p><bdi lang="ar">${AR}</bdi></p>`), [], '<bdi> alone reads the direction from its letters');
+  // <bdi> names its direction: alone, or with "auto", it leaves it to the first letter, which may be a Latin one.
+  for (const [lang, word, dir] of [['ar', AR, 'rtl'], ['he', HE, 'rtl'], ['zgh', TF, 'ltr']]) {
+    for (const open of [`<bdi lang="${lang}">`, `<bdi lang="${lang}" dir="auto">`]) assert.match(said(`<p>${open}${word}</bdi></p>`)[0] ?? '', new RegExp(`has the direction auto; it needs dir="${dir}"`), open);
+  }
+  assert.match(said(`<p><span lang="ar" dir="rtl">${AR}</span></p>`)[0]!, /is not isolated/);
+  assert.match(said(`<table><tr><th lang="ar" dir="rtl">${AR}</th></tr></table>`)[0]!, /is not isolated/);
 });
 
 test('a bracket beside a run: isolated in a title and in an attribute, and never cut in two on a page', () => {
