@@ -15,7 +15,7 @@
     "roads": {"run": [], "waits": "work order 14"},
     "library": {"run": ["python3 -I tools/ingest/library_export.py", "node tools/ingest/library.ts"]},
     "documents": {"run": ["python3 -I tools/library/documents.py", "node tools/ingest/documents.ts"]},
-    "measures": {"run": ["node tools/ingest/must.ts", "node tools/check/coverage.ts"], "held": {"node tools/ingest/must.ts": "it has a known hole: a run would drop four rivers. Take this line out with the repair of the tool."}}
+    "measures": {"run": ["node tools/ingest/must.ts", "node tools/check/coverage.ts"]}
   },
   "tools": {
     "wikidata-compact": "places",

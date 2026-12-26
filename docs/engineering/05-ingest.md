@@ -260,8 +260,13 @@ calls some conquests "Battle of …"; the label stays that of the source.
 **Below the floor after the run:** 46 events, 11 groups, 5 topics and 10 places. They are rows until an account, a picture or a link lifts them.
 
 **What `must.ts` does (D72).** It copies the seven lists of `index/must-not-miss/` into `$MUSEUM_WORK/must/` once (with `MUSEUM_RAW` on the
-harvest), and then needs no drive. 5,638 rows, 4,987 items: 373 have a record, 3,370 are due and have none, 1,244 have no tie and a reason in
-`schema/gaps.json`. Run it after each ingest of `wikidata.ts`, and `coverage.ts` after it. `--open` prints the due items.
+harvest), and then needs no drive. 5,633 rows, 4,982 items: 373 have a record, 3,370 are due and have none, 1,238 have no tie and a reason in
+`schema/gaps.json`, and one has a tie and a row by hand that kept it out from the start. A row by hand in `schema/gaps.json`
+takes no item off the list: the Draa, the Tensift, the Ziz and the Loukkos have such a row, because the atlas cannot draw their
+lines yet, and stay due. (The Bou Regreg has a row too, and stands in none of the seven lists.) An item that would leave
+`schema/must.json` with no record and no row stops the tool: it names the item and writes nothing. An item that the
+content-safety rules take out is counted only. Run it after each ingest of `wikidata.ts`, and `coverage.ts` after it, as
+`import:new` does. `--open` prints the due items.
 
 **What `objects/met.ts` does (rule set 1, D71).** The Metropolitan Museum of Art, Open Access, CC0. The code of the tie
 is `lib/ties.ts` and its words are in `schema/ties.json`; the tests are `tests/object-ties.test.ts` and
@@ -598,6 +603,11 @@ was copied from (decision D75). `tests/harvest-closed.test.ts` asks both the sam
 - **d. A page that is only cited counts too.** Ask before you open it:
   `python3 -I tools/lib/guard.py --may-fetch <url>` prints `yes` or `no: <reason>` and ends with 0 or 1.
 
+`fetch-text.py` and `osm_admin_fetch.py` ask the network only when they are started with `--fetch`; without it they say what
+is there and end. With it, `fetch-text.py` asks for the files that are missing or have another hash, and `osm_admin_fetch.py`
+asks when no answer is stored (`--fetch --again`: also when one is), with up to three tries of its one query. `fetch-cited.py`
+has no such switch: it asks as soon as it has its `--out` folder, and `--plan` is the way to ask nobody.
+
 Every request of a script in `scripts/`, of `tools/cite/fetch-cited.py`, of `tools/fonts/fetch-text.py` and of
 `tools/ingest/osm_admin_fetch.py` passes a guard (`fetch`, `open_url`, `allowed` or `--may-fetch`), and `tests/harvest-guard.test.ts` fails on one that
 does not.
@@ -624,11 +634,12 @@ such a line, and writes down which lines it took.
   A change of any but the time is "changed", and the tool runs again. An e-mail address in a licence is left out.
 - **`data/_imports/_state.json`** is what the last plan saw: the hash of each manifest, and per tool the hash of its list
   and the number of new, changed and gone lines. `import:plan` writes it, and `import:new` ends with a plan.
-  Today `import:new` stops before `must.ts`, which has a known hole (`held` in `schema/imports.json`): run `import:plan` after it.
   `check:launch` holds a point for each tool whose list is not the one compared, or has a line open.
 - **The check `imports`** needs no drive. It reads the records of every class: a file that a record names, the file or folder
   of a source that it names (`origins` in `schema/imports.json`), or the sha256 of a picture must stand in a list. It also
-  fails when the class of a source allows copying and the licence of its manifest line does not.
+  fails when the class of a source allows copying and the licence of its manifest line does not, and when a record of a class
+  that allows copying stands on no line at all. A path that `schema/imports.json` settles with a reason passes. `library.ts`
+  asks the same before it writes.
 - **A new tool** asks for its lines, gives those that it took to `writeImports` (`write_imports`) at the end of its run, and
   gets its rows and its step in `schema/imports.json`.
 - **A trial.** `MUSEUM_IMPORTS=<folder>` sends the lists elsewhere, so that a run on a private work folder leaves git alone.

@@ -9,12 +9,7 @@ import type { Ledger, ManifestLine } from './manifest.ts';
 import { DATA, ROOT } from './paths.ts';
 
 /** A step of the ingest: the commands that it runs, or the work order that brings its tool. */
-export interface Step {
-  run: string[];
-  waits?: string;
-  /** Commands that `import:new` does not run, each with the reason. The run stops before the first of them. */
-  held?: Record<string, string>;
-}
+export interface Step { run: string[]; waits?: string }
 /** The files under a path: the tool that takes them, or why none does. The longest path that fits a file counts. */
 export interface Row { path: string; tool?: string; waits?: string; settled?: string }
 export interface Imports {
