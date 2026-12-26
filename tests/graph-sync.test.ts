@@ -218,9 +218,12 @@ test('the sync refuses a database that it does not own', async () => {
   // A database with a sync record under another name.
   const stamped = setup();
   stamped.fake.meta.set('sync', { id: 'sync', commit: 'abc', rev: 'r1' });
-  assert.match((await rejects(sync(stamped.client, want(), stamped.options()))).message, /carries the stamp "none", not "test-museum"/);
+  assert.match((await rejects(sync(stamped.client, want(), stamped.options()))).message, /carries the stamp of another museum/);
   stamped.fake.meta.set('sync', { id: 'sync', stamp: 'another-museum' });
-  assert.match((await rejects(sync(stamped.client, want(), stamped.options({ dryRun: true })))).message, /carries the stamp "another-museum"/);
+  const refused = (await rejects(sync(stamped.client, want(), stamped.options({ dryRun: true })))).message;
+  assert.match(refused, /carries the stamp of another museum\. The four NEO4J_ secrets point to an instance that this museum does not own\. Nothing was written\./);
+  // The words name no value of the other database: the log of a run is public.
+  assert.doesNotMatch(refused, /another-museum/);
   assert.equal(stamped.fake.writes, 0);
   // The heartbeat node of the Worker is not foreign: a first sync after a first deploy goes on.
   const fresh = setup();

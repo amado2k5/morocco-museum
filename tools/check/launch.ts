@@ -27,11 +27,24 @@ const FLOORS = { stories: 20, guides: 50, people: 40, typed: 12 };
  */
 export const MEDIA_PACKS = 'derived/media/packs.json';
 
+/**
+ * The sourced text of the standing note on Western Sahara, and the story that sets the three positions side by
+ * side. While one of them is not written, the note on the pages says only the museum's rule, and the museum is not
+ * ready for its public host (docs/engineering/decisions.md, D44).
+ */
+export const TERRITORY_NOTE = 'content/en/note/western-sahara.md';
+export const TERRITORY_STORY = 'story/western-sahara-perspectives';
+
 const json = (file: string): any => JSON.parse(readFileSync(join(ROOT, file), 'utf8'));
 const shards = (cls: string): string[] => {
   const dir = join(ROOT, 'data', cls);
   return existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.jsonl')).map((f) => join(dir, f)) : [];
 };
+/** True when a record with this id is in the files of its class. */
+export function hasRecord(id: string): boolean {
+  const mark = `"id":"${id}"`;
+  return shards(id.slice(0, id.indexOf('/'))).some((f) => readFileSync(f, 'utf8').split('\n').some((line) => line.includes(mark) && (JSON.parse(line) as { id?: string }).id === id));
+}
 /** The number of records of a class: the lines of its files that are not empty. */
 export function count(cls: string): number {
   let n = 0;
@@ -43,7 +56,11 @@ export function count(cls: string): number {
  * Every point that keeps the museum from its launch. `dist` is the built site, or null to leave its points out.
  * `has` says whether a file of the repository is there; a test replaces it.
  */
-export function launchPoints(dist: string | null = join(ROOT, 'dist'), has: (file: string) => boolean = (file) => existsSync(join(ROOT, file))): Problem[] {
+export function launchPoints(
+  dist: string | null = join(ROOT, 'dist'),
+  has: (file: string) => boolean = (file) => existsSync(join(ROOT, file)),
+  record: (id: string) => boolean = hasRecord,
+): Problem[] {
   const out: Problem[] = [];
   const say = (file: string, message: string, line?: number) => { out.push({ file, message, line }); };
 
@@ -89,7 +106,11 @@ export function launchPoints(dist: string | null = join(ROOT, 'dist'), has: (fil
   // the media packs is not in git.
   if (!has(MEDIA_PACKS)) say(MEDIA_PACKS, 'the index of the media packs is not in git, so a deploy stops before it publishes; tools/media/pack.ts writes it');
 
-  // 8. The built site.
+  // 8. Western Sahara. The standing note has its sourced text, and the story of the three positions is written.
+  if (!has(TERRITORY_NOTE)) say(TERRITORY_NOTE, 'the sourced text of the standing note on Western Sahara is not written: the pages say the rule of the museum only');
+  if (!record(TERRITORY_STORY)) say('data/story/', `the story "${TERRITORY_STORY}", which sets the three positions side by side with their dates and sources, is not written`);
+
+  // 9. The built site.
   if (dist) {
     if (!existsSync(join(dist, 'index.html'))) say('dist/', 'the site is not built; run `npm run build`');
     else {

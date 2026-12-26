@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { MEDIA_PACKS, count, launchPoints } from '../tools/check/launch.ts';
+import { MEDIA_PACKS, TERRITORY_NOTE, TERRITORY_STORY, count, hasRecord, launchPoints } from '../tools/check/launch.ts';
+import { PERSPECTIVES } from '../site/templates/territory.ts';
 
 // The deploy tools are plain scripts without type declarations, so this one is loaded by its path.
 const smokeParts: string = '../tools/deploy/smoke-parts.mjs';
@@ -47,6 +48,26 @@ test('a museum without the index of its media packs is not ready: a deploy would
   assert.deepEqual(launchPoints(null, (file) => file !== MEDIA_PACKS).filter((p) => p.file !== MEDIA_PACKS), there.filter((p) => p.file !== MEDIA_PACKS));
   // The repository as it is: the point stands exactly while the file is not in git.
   assert.equal(media(launchPoints(null)).length, existsSync(join(ROOT, MEDIA_PACKS)) ? 0 : 1);
+});
+
+test('the museum is not ready while the sourced note on Western Sahara or the story of the positions is not written', () => {
+  // The check and the page ask for the same file and the same story.
+  assert.equal(TERRITORY_STORY, PERSPECTIVES);
+  assert.equal(TERRITORY_NOTE, 'content/en/note/western-sahara.md');
+  // The two points of this rule. A note to verify in a page text may also name Western Sahara: it is another point.
+  const about = (points: { file: string; message: string }[]) => points.filter((p) => p.file === TERRITORY_NOTE || p.message.includes(`"${TERRITORY_STORY}"`));
+  // Both absent: two points. Each alone: one point. Both there: none.
+  assert.equal(about(launchPoints(null, (file) => file !== TERRITORY_NOTE, () => false)).length, 2);
+  const noNote = about(launchPoints(null, (file) => file !== TERRITORY_NOTE, () => true));
+  assert.deepEqual(noNote.map((p) => p.file), [TERRITORY_NOTE]);
+  const noStory = about(launchPoints(null, () => true, (id) => id !== TERRITORY_STORY));
+  assert.deepEqual(noStory.map((p) => p.file), ['data/story/']);
+  assert.deepEqual(about(launchPoints(null, () => true, () => true)), []);
+  // A record is found by its whole id, not by a part of it.
+  assert.equal(hasRecord('period/marinids'), true);
+  assert.equal(hasRecord('period/marinid'), false);
+  // The repository as it is: the points stand exactly while the two are not there.
+  assert.equal(about(launchPoints(null)).length, (existsSync(join(ROOT, TERRITORY_NOTE)) ? 0 : 1) + (hasRecord(TERRITORY_STORY) ? 0 : 1));
 });
 
 test('the built site is asked only when a folder is given', () => {
