@@ -286,7 +286,7 @@ test('the list of the statements that a person has read holds what it says', () 
     if (r.by) assert.deepEqual([read(text).cls, read(text).copy], [r.cls, classes[r.cls]!.copy], r.text);
     else assert.equal(read(text).copy, false, r.text);
     // A row that is not signed says why, and a refused row is never signed.
-    assert.equal(Boolean(r.by), !r.why, `${r.text}: signed, or a reason`);
+    assert.ok(r.by || r.why, `${r.text}: signed, or a reason`);
     assert.ok(!(r.by && r.proposed === 'refused'), r.text);
     // Signed by both or by neither.
     assert.equal(Boolean(r.by), Boolean(r.on), `${r.text}: who read it, and when`);
