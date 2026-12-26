@@ -173,7 +173,7 @@ export function placeNameProblems(recs: UnitRec[], hand: ByHand): { id: string; 
     const names = (r.names ?? []).filter((x) => x.s === 0 && !TIFINAGH.test(x.t)).flatMap((x) => (x.tr ? [x.t, x.tr] : [x.t]));
     if (hand.labels.get(r.ext.wikidata ?? '') !== r.label && !names.some((x) => sameName(label, x))) out.push({ id: r.id, message: `the label "${r.label}" agrees with no name of the list (${names.join(', ')}); take the name of the list, or write a row in schema/record-fixes.json (labels)` });
   }
-  const spelled = recs.flatMap((r) => (r.names ?? []).filter((n) => TIFINAGH.test(n.t)).map((n) => ({ id: r.id, tifinagh: n.t, ar: r.names!.find((x) => x.lang === 'ar')?.t, label: r.label })));
+  const spelled = recs.flatMap((r) => (r.names ?? []).filter((n) => TIFINAGH.test(n.t)).map((n) => ({ id: r.id, tifinagh: n.t, ar: r.names!.find((x) => x.lang === 'ar')?.t, label: r.label, also: r.names!.filter((x) => x.lang !== 'ar').map((x) => x.t) })));
   for (const g of sharedTifinagh(spelled)) out.push({ id: g[0]!.id, message: `one Tifinagh name, ${g[0]!.tifinagh}, stands on places with other Arabic names: ${g.map((x) => `${x.id} (${x.ar ?? 'none'})`).join(', ')}` });
   return out;
 }
