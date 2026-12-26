@@ -101,7 +101,10 @@ export function normaliseLicence(raw: string | undefined | null, reviewed: reado
   // A holder that knows of no right does not say that there is none: a class of its own, which nobody copies.
   if (noKnown) return done('no-known-restrictions');
 
-  // 2. What is open: the whole statement, or a sentence that a person has read.
+  // A mark that the eye does not see can turn the letters around it: what is read is not what stands there.
+  if (HIDDEN.test(raw ?? '')) return done('unknown');
+
+  // 2. What is open: the whole statement, or a sentence that a signed row names.
   const lic = open(s) ?? reviewedStatement(s, reviewed);
   if (lic) return lic;
   // A claim of copyright beside a CC0 or a public domain: the open word is about something else.
@@ -145,6 +148,8 @@ const WHOLE: [string, RegExp][] = GRAMMAR.map(([cls, name]) => [cls, new RegExp(
 
 /** The addresses of the open licences, whole, with nothing before the host and nothing behind the deed. */
 const ADDRESS = /(?<![^\s(<\[,;])<?(?:https?:\/\/)?(?:www\.)?(?:creativecommons\.org\/(?:licenses\/(by|by-sa)\/(\d\.\d)(?:\/([a-z]{2,3}))?|publicdomain\/(zero|mark)\/1\.0)|(opendatacommons\.org\/licenses\/odbl)(?:\/1[-.]0)?|nationalarchives\.gov\.uk\/doc\/open-government-licence\/version\/([123]))(?:\/(?:deed|legalcode)(?:\.[a-z]{2})?)?\/?(?:\?ref=chooser[\w-]*)?>?(?=$|[\s),;\].])/gi;
+/** Marks that are not shown: the controls of the writing direction, joiners, spaces of no width, soft hyphens, fillers. */
+const HIDDEN = /[\p{Cf}\p{Default_Ignorable_Code_Point}]|(?![\t\n\r])\p{Cc}/u;
 /** Signs that strike a letter through or enclose it: the eye sees a word that is crossed out. */
 const STRUCK = /[\u0334-\u0338\u20d0-\u20f0]/;
 
@@ -175,27 +180,39 @@ function open(s: string): Licence | null {
 }
 
 /**
- * A row of schema/licence-statements.json: the exact text of a statement that a person has read, and the class that the
- * person gave it, which may be one that nobody copies. `by` and `on` say who and when. A row without them gives nothing,
- * and `why` says what it waits for. `{ref}` in a text stands for the reference of one item.
+ * A row of schema/licence-statements.json: the exact text of a statement that was read, and the class that the
+ * reader gave it, which may be one that nobody copies. `by` names the reader, a person or the model that acted as architect,
+ * and `on` the day. A row without them gives nothing,
+ * and `why` says what it waits for. `{ref}` in a text stands for the reference of one item, in the shape
+ * that `ref` gives.
  */
-export type Statement = { text: string; cls: string; version?: string; name?: string; by?: string; on?: string; why?: string; proposed?: string; seen?: Record<string, number> };
+export type Statement = { text: string; ref?: string; cls: string; version?: string; name?: string; by?: string; on?: string; why?: string; proposed?: string; seen?: Record<string, number> };
 export const STATEMENTS_FILE = 'schema/licence-statements.json';
 export const readStatements = (): Statement[] => (JSON.parse(readFileSync(join(ROOT, STATEMENTS_FILE), 'utf8')) as { statements: Statement[] }).statements;
 const REVIEWED: readonly Statement[] = readStatements();
 
-/** The reference of an item: letters without accents, digits and four signs, no space, at least one digit. The one pattern of a row. */
-const REF = '[A-Za-z._/-]*[0-9][A-Za-z0-9._/-]*';
+/**
+ * The shapes that a slot may have, so that no word ever fits into one: letters in front only as a fixed prefix with its point
+ * ("RM\."), then digits, groups of digits behind hyphens, and one letter at the end at most; or several such forms with "|".
+ */
+const FORM = '(?:[A-Z]{1,3}\\\\\\.)?\\[0-9\\]\\+(?:-\\[0-9\\]\\+)*(?:\\[A-Z\\]\\?)?';
+const SHAPE = new RegExp(`^${FORM}(?:\\|${FORM})*$`);
 const patterns = new Map<string, RegExp>();
-function says(text: string, s: string): boolean {
-  if (!text.includes('{ref}')) return text === s;
-  let re = patterns.get(text);
-  if (!re) patterns.set(text, re = new RegExp(`^${text.split('{ref}').map((t) => t.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')).join(REF)}$`));
+/** True when the text of a row is this statement. The slots of one row take the same reference: a line speaks of one item. */
+function says(row: Statement, s: string): boolean {
+  if (!row.text.includes('{ref}')) return row.text === s;
+  if (!row.ref || !SHAPE.test(row.ref)) return false;
+  const key = `${row.ref}\n${row.text}`;
+  let re = patterns.get(key);
+  if (!re) {
+    const [head, ...rest] = row.text.split('{ref}').map((x) => x.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&'));
+    patterns.set(key, re = new RegExp(`^${head}(${row.ref})${rest.join('\\1')}$`));
+  }
   return re.test(s);
 }
 
 function reviewedStatement(s: string, list: readonly Statement[]): Licence | null {
-  const row = list.find((r) => r.by && r.on && says(r.text, s));
+  const row = list.find((r) => r.by && r.on && says(r, s));
   return row ? { ...done(row.cls, row.version), ...(row.name ? { name: row.name } : {}) } : null;
 }
 
@@ -212,9 +229,10 @@ type When = { y?: number; p?: string; note?: string };
 export function latestPrintYear(rec: { start?: When; end?: When }): number | undefined {
   const w = rec.end ?? rec.start;
   if (typeof w?.y !== 'number') return undefined;
-  const two = /^the catalogue gives (\d{4}) or (\d{4})$/.exec(w.note ?? '');
-  if (two && (w.p === 'circa' || w.p === 'year')) return Math.max(w.y, Number(two[1]), Number(two[2]));
-  return w.p === 'year' && (w.note === undefined || w.note === 'or earlier') ? w.y : undefined;
+  const two = (x: When): number[] => (/^the catalogue gives (\d{4}) or (\d{4})$/.exec(x.note ?? '')?.slice(1) ?? []).map(Number);
+  const known = two(w).length ? w.p === 'circa' || w.p === 'year' : w.p === 'year' && (w.note === undefined || w.note === 'or earlier');
+  // The later year of a range decides, in whatever order the two stand.
+  return known ? Math.max(w.y, ...two(w), ...(typeof rec.start?.y === 'number' ? [rec.start.y, ...two(rec.start)] : [])) : undefined;
 }
 
 /** The class of a line of the harvest manifest, and how its sentence and its own class differ, for the report of the tool. */
@@ -235,7 +253,7 @@ export function lineLicence(line: { license?: string; license_class?: string }, 
   const cls = line.license_class;
   if (cls === undefined || !Object.hasOwn(classes, cls) || cls === 'unknown') return said;
   const own: Licence = { cls, copy: classes[cls]!.copy };
-  if (!line.license?.trim()) return own;
+  if (!line.license || /^[ \t\r\n]*$/.test(line.license)) return own;
   if (said.cls === cls) return said;
   if (said.cls === 'unknown' && !own.copy) return own;
   const asks = (c: string): number => (classes[c]?.share_alike ? 2 : classes[c]?.attribution ? 1 : 0);
