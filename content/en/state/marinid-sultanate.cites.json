@@ -16,7 +16,7 @@
 {"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.4 p.85","hash":"88318feb4e132700","status":"verified","terms":["Tarifa"],"missing":["1275","Tangier"],"hint":["Tanger","Safer 674","Tarifa"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-4/page/n84"},
 {"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.4 p.89","hash":"b2465ca5fb069bca","status":"verified","terms":["Fez"],"missing":["Back","1276","Town"],"hint":["Fez","cour","VILLE-NEUVE"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-4/page/n88"},
 {"s":"source/wikidata","loc":"Q307564","hash":"ecd63650df580cc1","status":"unverifiable-by-index"},
-{"s":"source/wikidata","loc":"Q336990","hash":"0d6ff1e713e17a92","status":"unverifiable-by-index"},
-{"s":"source/wikidata","loc":"Q4702240","hash":"87f8f2491ea3b381","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q336990","hash":"2a630f453867ef32","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q4702240","hash":"7066d4c54836c11d","status":"unverifiable-by-index"},
 {"s":"source/wikidata","loc":"Q85764284","hash":"d17aec6b2a18771e","status":"unverifiable-by-index"}
 ]}
