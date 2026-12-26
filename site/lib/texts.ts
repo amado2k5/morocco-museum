@@ -98,6 +98,7 @@ export function emitTexts(store: Store, out: Out): { pages: number; passages: nu
   for (const [f, w] of [...byFile].sort((a, b) => (a[0] < b[0] ? -1 : 1))) write(`search/text/w/${f}.json`, { v: 1, w });
   for (let i = 0; i < passages.length; i += PASSAGES_PER_FILE) write(`search/text/p/${i / PASSAGES_PER_FILE}.json`, { v: 1, p: passages.slice(i, i + PASSAGES_PER_FILE) });
   const total = len.reduce((a, b) => a + b, 0);
-  write('search/text/index.json', { v: 1, n: passages.length, per: PASSAGES_PER_FILE, pages: pages.length, avg: passages.length ? Math.round((total / passages.length) * 10) / 10 : 1, len, page });
+  // `w` names the word files, so that the page never asks for a file that the build did not make.
+  write('search/text/index.json', { v: 1, n: passages.length, per: PASSAGES_PER_FILE, pages: pages.length, avg: passages.length ? Math.round((total / passages.length) * 10) / 10 : 1, len, page, w: [...byFile.keys()].sort() });
   return { pages: pages.length, passages: passages.length, words: words.size, files, bytes };
 }

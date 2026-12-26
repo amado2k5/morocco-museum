@@ -4,7 +4,7 @@
 // tool read statements through this module, so that a statement is carried over in one way.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { chapterForYear, dateFromWikidata, shortDate } from './chronology.ts';
+import { chapterForYear, dateFromWikidata, shortDate, yearsOfDate } from './chronology.ts';
 import { ROOT } from './paths.ts';
 import type { DateV, Rel, Src } from './types.ts';
 import { best, quals, val, type WdEntity, type WdTime } from './wd.ts';
@@ -49,21 +49,58 @@ export type OfficeDates = {
 
 const COARSE = new Set(['decade', 'century', 'millennium']);
 
+/** The words that open the note of a date for which the source has a second value. `otherYears` reads them back. */
+const ALSO = 'the source also gives ';
+/** The years that the note of a date names as other values of the source: 1362 for "the source also gives 1362". */
+export function otherYears(note: string | undefined): number[] {
+  return note?.startsWith(ALSO) ? (note.slice(ALSO.length).match(/\d{1,4}(?= BCE)|\d{3,4}/g) ?? []).map(Number) : [];
+}
+
+/** The time of a qualifier of a statement (the earliest date P1319, the latest date P1326), where it is a year or sharper. */
+function boundOf(item: unknown, p: string): DateV | undefined {
+  const q = quals(item)[p];
+  const d = dateFromWikidata((Array.isArray(q) ? q[0] : q) as WdTime | undefined);
+  return d && !COARSE.has(d.p ?? '') ? d : undefined;
+}
+
 /**
  * The date that the first statement of the first of these properties gives. A year, a month or a day that the source
- * marks as approximate (the qualifier P1480) is "about" that year. Where another statement of the same rank gives
- * another year, the date says so in its note: "the source also gives March 1969".
+ * marks as approximate (the qualifier P1480) is "about" that year.
+ *
+ * Another value of the source, of the same rank or of the rank below, that gives another year or another month stands
+ * in the note of the date: "the source also gives November 1358". A reader of the page must see that the source
+ * does not agree with itself.
+ *
+ * A date to the decade or the century is no year, and the first year of the decade must not stand for it: "the
+ * 1380s" stored as 1380 made a sultan die six years before his rule. Such a date is read with what the source says
+ * beside it:
+ * - another value of the property that is a year, and lies in the decade and inside the bounds, is the date;
+ * - an earliest and a latest date (P1319, P1326) give "about" the first of the two, and the note names both;
+ * - one bound alone leaves the decade as it is, and the note names the bound.
  */
 export function dateOf(e: WdEntity, about: Set<string>, ...props: string[]): DateV | undefined {
   for (const p of props) {
     const items = best(e, p);
     const d = dateFromWikidata(val<WdTime>(items[0]));
     if (!d) continue;
-    const others = items.slice(1).map((x) => dateFromWikidata(val<WdTime>(x))).filter((x): x is DateV => x !== undefined && x.y !== d.y && !COARSE.has(x.p ?? ''));
-    const note = others.length && !COARSE.has(d.p ?? '') ? `the source also gives ${[...new Set(others.map(shortDate))].slice(0, 3).join(' and ')}` : undefined;
+    const every = (e.c[p] ?? []).filter((x) => x !== items[0]).map((x) => dateFromWikidata(val<WdTime>(x))).filter((x): x is DateV => x !== undefined && !COARSE.has(x.p ?? ''));
+    if (COARSE.has(d.p ?? '')) {
+      const [earliest, latest] = [boundOf(items[0], 'P1319'), boundOf(items[0], 'P1326')];
+      const [a, b] = yearsOfDate(d);
+      const inside = every.filter((x) => x.y >= Math.max(a, earliest?.y ?? a) && x.y <= Math.min(b, latest?.y ?? b));
+      const years = new Set(inside.map((x) => x.y));
+      // The sharpest of the values that agree on one year.
+      if (years.size === 1) return inside.sort((x, y) => (y.d ? 2 : y.m ? 1 : 0) - (x.d ? 2 : x.m ? 1 : 0))[0]!;
+      if (earliest && latest) return earliest.y === latest.y ? { y: earliest.y, p: 'year' } : { y: earliest.y, p: 'circa', note: `the source gives a time from ${shortDate(earliest)} to ${shortDate(latest)}` };
+      if (earliest) return { ...d, note: `the source gives ${shortDate(earliest)} as the earliest date` };
+      if (latest) return { ...d, note: `the source gives ${shortDate(latest)} as the latest date` };
+      return d;
+    }
+    const others = every.filter((x) => x.y !== d.y || (x.m !== undefined && d.m !== undefined && x.m !== d.m));
+    const note = others.length ? `${ALSO}${[...new Set(others.map(shortDate))].slice(0, 3).join(' and ')}` : undefined;
     const q = quals(items[0]).P1480;
     const marks = q === undefined ? [] : Array.isArray(q) ? q : [q];
-    const out: DateV = !COARSE.has(d.p ?? '') && marks.some((m) => typeof m === 'string' && about.has(m)) ? { y: d.y, p: 'circa' } : d;
+    const out: DateV = marks.some((m) => typeof m === 'string' && about.has(m)) ? { y: d.y, p: 'circa' } : d;
     return note ? { ...out, note } : out;
   }
   return undefined;

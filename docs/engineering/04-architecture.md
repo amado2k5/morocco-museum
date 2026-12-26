@@ -190,7 +190,7 @@ run. The order of the **first** run decides who gets the plain slug:
 | 2 | `places` | the Wikidata administrative items, geoBoundaries, the census, the gazetteer, Pleiades | every `place` |
 | 3 | `islam-museum` | an export of islam.museum's `origin/main` at a recorded commit | read-only records with `own: "im"` and a link back |
 | 4 | `wikidata` | `index/wikidata/compact.jsonl.gz` | people, states, monuments, events, works, groups, topics, holders |
-| 5 | `objects-*` | the Met, Cleveland, the Rijksmuseum, the ANS, Princeton, Wellcome, the Smithsonian, the Walters, the Art Institute, Penn, Berlin | objects, coins and their media |
+| 5 | `objects-*` | the Met, Cleveland, the Rijksmuseum, Princeton, the Walters, the Art Institute, Berlin; the Smithsonian's open data without its pictures. Not the American Numismatic Society, the Wellcome Collection and the Penn Museum: their hosts are closed (`schema/closed-sites.json`, decision D63). Each host is read again before its tool is written | objects, coins and their media |
 | 6 | `commons` | the Commons sets, each picture with its JSON | media, linked to places and monuments |
 | 7 | `roads` | Itiner-e, al-Thurayya, `schema/routes.json` | routes with their stops |
 | 8 | `library` | the book index and the harvest lists | source records; "In the library" matches |

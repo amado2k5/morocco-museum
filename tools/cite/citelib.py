@@ -59,6 +59,31 @@ def _has_word(text: str) -> bool:
     return any(c.isalpha() or c.isnumeric() for c in text)
 
 
+# Words of grammar in the languages of the library, in small letters. A part of a hint that holds only such
+# words, or only words of one or two letters or digits, proves nothing: "de" is on every French page, and "12" is
+# a page number. `tools/cite/markers.ts` holds the same list; tests/cite/vectors.json holds both to one rule.
+HINT_STOP = frozenset('''
+and are for from the was with that this not but his her its
+aux ces dans des est les par pour que qui sur une avec son ses
+del los las con por una
+der die das und von den dem
+ibn bin ben abu abi ila ala min
+في من عن على إلى الى بن ابن
+'''.split())
+
+
+def weak_hint(part: str) -> bool:
+    """True for a part of a hint without a word of three letters or digits that is not a word of grammar."""
+    words, word = [], ''
+    for ch in part.lower() + ' ':
+        if ch.isalnum():
+            word += ch
+        elif word:
+            words.append(word)
+            word = ''
+    return not any(len(w) >= 3 and w not in HINT_STOP for w in words)
+
+
 def parse_marker(body: str) -> dict:
     """Reads the inside of a marker (the text between `{cite:` and `}`)."""
     rest = body.strip(' ')
@@ -69,6 +94,10 @@ def parse_marker(body: str) -> dict:
         hint = [w.strip(' ') for w in quoted.group(2).split('|') if w.strip(' ')]
         if not hint:
             return {'slug': '', 'loc': '', 'error': 'the hint is empty'}
+        weak = next((w for w in hint if weak_hint(w)), None)
+        if weak is not None:
+            return {'slug': '', 'loc': '', 'error': f'the hint "{weak}" proves nothing: a hint needs a word of three '
+                    'letters or more that is not a word of grammar'}
     elif re.search('["\u201c\u201d]', rest):
         return {'slug': '', 'loc': '', 'error': 'a quotation mark is not closed'}
     parts = [p for p in rest.split(' ') if p]
@@ -394,6 +423,11 @@ def needed(count: int) -> int:
     return 0 if count == 0 else max(min(2, count), (count + 1) // 2)
 
 
+def small_number(term: str) -> bool:
+    """True for a number of one or two digits. Such a number is on most pages: a page number, a day, a line."""
+    return term.isdigit() and len(term) < 3
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # The books: source records and the index
 
@@ -435,12 +469,32 @@ def open_index(path: Path | None = None) -> sqlite3.Connection:
     return sqlite3.connect(f'file:{path}?mode=ro', uri=True)
 
 
+def folder_forms(folder: str) -> list[str]:
+    """
+    The name of a folder as a record writes it (letters composed) and as an index may hold it (letter and mark
+    apart): the index keeps the name that the drive gave, and a record is written in composed letters.
+    """
+    return list(dict.fromkeys([folder, unicodedata.normalize('NFC', folder), unicodedata.normalize('NFD', folder)]))
+
+
+def volume_row(db: sqlite3.Connection, folder: str):
+    """(volume id, number of pages of the scan) of a folder of the index, or None when the index does not hold it."""
+    for name in folder_forms(folder):
+        row = db.execute('select vol_id, pages from volumes where folder = ?', (name,)).fetchone()
+        if row is not None:
+            return row
+    return None
+
+
 def leaf_address(source: dict, vol: dict, page: int | None) -> str | None:
     """
     The address of a page in the reader of the Internet Archive. The index counts pages from 1 and the reader
     counts leaves from 0, so page 121 is leaf n120. For one of several files of an item the address names the file
     (`file` of the volume: the name of the PDF without its ending); where the record does not know that name, the
-    address of the item is the best there is. `site/lib/scan.ts` makes the same address.
+    address of the item is the best there is. `site/lib/scan.ts` makes the same address of a page.
+
+    A page that is itself in `skip` is a leaf that the reader does not show. It has no address, and the address
+    of the leaf after it would open another page: the function raises ValueError.
     """
     if vol.get('pg'):
         return f'https://www.gutenberg.org/ebooks/{vol["pg"]}'
@@ -451,7 +505,13 @@ def leaf_address(source: dict, vol: dict, page: int | None) -> str | None:
     file = '/' + quote(vol['file'], safe="!'()*") if vol.get('file') else ''
     if page is None or not (alone or file):
         return f'https://archive.org/details/{ia}'
-    return f'https://archive.org/details/{ia}{file}/page/n{page - 1}'
+    # The index of a text that counts every leaf also counts the leaves that the reader does not show (`skip` of
+    # the volume). The reader counts only the leaves it shows.
+    skip = vol.get('skip', [])
+    if page in skip:
+        raise ValueError(f'page {page} of the index is a leaf that the reader of the Internet Archive does not show')
+    hidden = sum(1 for n in skip if n < page)
+    return f'https://archive.org/details/{ia}{file}/page/n{page - 1 - hidden}'
 
 
 def volume_spans(db: sqlite3.Connection, vol_ids: list[int], index: Path | None = None) -> dict[int, tuple[int, int]]:

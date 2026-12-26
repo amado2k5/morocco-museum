@@ -52,11 +52,10 @@ test('the table is in order', () => {
   assert.equal(titleProblems([{ id: 'media/commons-1', lang: 'en', en: 'x' }]).length, 1);
 });
 
-// An entry of the table names a picture or an object, so the table can only have entries when the museum has such records.
-test('the table has entries, and each entry names a record of the museum that has the title', waitFor('media', 'object'), () => {
+// How many entries the table must have is no rule: it has one for each title that is in another language, and the
+// test "no picture and no object has a caption in another language" below finds a title that has none (D47).
+test('each entry of the table names a record of the museum that has the title', waitFor('media', 'object'), () => {
   const titles = [...englishTitles().values()];
-  // The floor is the count of the sister museum. It is no fact of this museum; set it again when the table is filled.
-  assert.ok(titles.length > 250);
   for (const t of titles) {
     const r = records.get(t.id);
     assert.ok(r, `${t.id} is no record`);
@@ -72,6 +71,11 @@ const FOREIGN: Record<string, RegExp> = {
   French: /(?<![\p{L}-])(le|les|du|des|et|vue|avec|dans|aux|sur|une|tombeau\w*|grande|homme|femme|tête|stèle|musée|chapelle|chambre)(?![\p{L}-])/giu,
   German: /(?<![\p{L}-])(der|das|und|mit|von|über|marokko|gräber|für|aus)(?![\p{L}-])/giu,
   Latin: /(?<![\p{L}-])(liber|libri|quatuor|quorum)(?![\p{L}])/giu,
+  // The collections of Morocco are also in Spain, Portugal and Italy. "El" and "la" stand in names of places, and
+  // "do" and "no" are English words: they are not in these lists.
+  Spanish: /(?<![\p{L}-])(del|los|las|con|una|vista|desde|hacia|iglesia|calle|mezquita|puerta|plaza|ciudad|marruecos)(?![\p{L}-])/giu,
+  Portuguese: /(?<![\p{L}-])(dos|das|com|uma|igreja|rua|cidade|praça|fortaleza|não|marrocos)(?![\p{L}-])/giu,
+  Italian: /(?<![\p{L}-])(della|delle|degli|veduta|chiesa|città|gli|marocco)(?![\p{L}-])/giu,
 };
 const ENGLISH = /(?<!\p{L})(the|of|and|in|with|from|at|on|by|for|a)(?!\p{L})/giu;
 
@@ -85,4 +89,20 @@ test('no picture and no object has a caption in another language', waitFor('medi
     }
   }
   assert.deepEqual(found, [], 'write an English title in schema/english-titles.json, then run tools/ingest/retidy.ts');
+});
+
+test('the word lists find a title in each of their languages, and leave an English title alone', () => {
+  const languageOf = (label: string): string | undefined => {
+    const english = label.match(ENGLISH)?.length ?? 0;
+    return Object.entries(FOREIGN).find(([, words]) => { const n = label.match(words)?.length ?? 0; return n >= 1 && n > english; })?.[0];
+  };
+  assert.equal(languageOf('Vue de la mosquée avec le minaret'), 'French');
+  assert.equal(languageOf('Gezicht op de stad Tanger'), 'Dutch');
+  assert.equal(languageOf('Ansicht der Stadt und der Gräber von Tanger'), 'German');
+  assert.equal(languageOf('Vista de la ciudad desde la puerta'), 'Spanish');
+  assert.equal(languageOf('Fortaleza e igreja da cidade, com as muralhas'), 'Portuguese');
+  assert.equal(languageOf('Veduta della città e delle mura'), 'Italian');
+  assert.equal(languageOf('Gold dinar attributed to the Marinids, mint of Fez'), undefined);
+  assert.equal(languageOf('View of the gate of the Kasbah of the Udayas, Rabat'), undefined);
+  assert.equal(languageOf('El Jadida, the Portuguese cistern'), undefined);
 });

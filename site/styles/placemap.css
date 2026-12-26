@@ -1,0 +1,45 @@
+/* The locator map of a record (site/templates/locator.ts). The drawing is one file for the whole site; its colours
+   are the custom properties below, which pass into it through <use>. Every colour is a plain value, as in
+   tokens.css, so that both themes are complete in a browser that does not know light-dark(). The colours of Night
+   stand twice, in the same order: for the visitor whose device asks for a dark page, and for the visitor who chose
+   Night with the switch. The sea is the background of the figure. Higher ground is darker on Limewash and lighter
+   on Night, so in both themes the mountains stand out from the plain. */
+.pm {
+  --pm-sea: #c9d9e0; --pm-land: #efe7d3; --pm-h1: #e4d8ba; --pm-h2: #d6c49a; --pm-h3: #c0a672; --pm-h4: #9c7c49; --pm-river: #2f6187;
+  --pm-mark: #9a2617; --pm-halo: #fffdf8;
+  margin: 0 0 var(--s-5); max-width: 19rem;
+}
+/* Night, for the visitor who has chosen nothing: the device decides. */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .pm {
+    --pm-sea: #0a1422; --pm-land: #222a3a; --pm-h1: #2c3549; --pm-h2: #3a445c; --pm-h3: #515b78; --pm-h4: #747d9c; --pm-river: #7fb2e6;
+    --pm-mark: #ffb454; --pm-halo: #0a0e17;
+  }
+}
+/* Night, for the visitor who chose it. */
+@media screen {
+  :root[data-theme="dark"] .pm {
+    --pm-sea: #0a1422; --pm-land: #222a3a; --pm-h1: #2c3549; --pm-h2: #3a445c; --pm-h3: #515b78; --pm-h4: #747d9c; --pm-river: #7fb2e6;
+    --pm-mark: #ffb454; --pm-halo: #0a0e17;
+  }
+}
+.pm svg { display: block; width: 100%; height: auto; background: var(--pm-sea); border: 1px solid var(--line-strong); }
+.pm-dot { fill: var(--pm-mark); stroke: var(--pm-halo); stroke-width: 5; }
+.pm-ring { fill: none; stroke: var(--pm-mark); stroke-width: 6; paint-order: stroke; }
+.pm figcaption { padding-top: var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); }
+.pm figcaption p { margin: 0 0 var(--s-1); }
+.pm .credit a { color: var(--text-muted); }
+@media (forced-colors: active) {
+  .pm svg { background: Canvas; }
+  /* The three selectors: a rule of Night must not win over the colours of the system. */
+  .pm, :root:not([data-theme="light"]) .pm, :root[data-theme="dark"] .pm { --pm-land: Canvas; --pm-h1: Canvas; --pm-h2: Canvas; --pm-h3: Canvas; --pm-h4: Canvas; --pm-river: GrayText; }
+  .pm-dot { fill: Highlight; stroke: Canvas; }
+  .pm-ring { stroke: Highlight; }
+}
+/* On paper: black, white and greys, whatever theme the reader has chosen. */
+@media print {
+  .pm { --pm-land: #f4f4f4; --pm-h1: #e6e6e6; --pm-h2: #d2d2d2; --pm-h3: #b8b8b8; --pm-h4: #999; --pm-river: #444; max-width: 7cm; break-inside: avoid; }
+  .pm svg { background: #fff; border-color: #555; }
+  .pm-dot { fill: #000; stroke: #fff; }
+  .pm-ring { stroke: #000; }
+}

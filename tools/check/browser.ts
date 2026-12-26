@@ -129,7 +129,13 @@ function samplePages(): string[] {
   return quick ? pages.slice(0, 6) : pages;
 }
 /** Pages of records that the check always looks at, once the museum has them. */
-const PAGES_TO_KEEP: string[] = [];
+const PAGES_TO_KEEP: string[] = [
+  // Set 3. A state with the museum's own account and its notes; a city with the small map and many records that
+  // name it; a place with a name in Tifinagh; a coin with two pictures and an attribution in doubt; a ruler with
+  // the steps to the ruler before and after; a monument with two dates; a book of four volumes.
+  '/state/marinid-sultanate/', '/place/fez/', '/place/volubilis/', '/person/abu-inan-faris/',
+  '/monument/al-attarine-madrasa/', '/source/ibn-khaldun-histoire-des-berberes/',
+];
 
 /**
  * Pages whose script sends the visitor to another page, with the form of the address where the visitor must

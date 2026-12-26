@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { MEDIA_PACKS, TERRITORY_NOTE, TERRITORY_STORY, count, hasRecord, launchPoints } from '../tools/check/launch.ts';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { DEPLOY_FAMILIES, DEPLOY_MEDIA, FIRST_WORD_LISTS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
 import { PERSPECTIVES } from '../site/templates/territory.ts';
 
 // The deploy tools are plain scripts without type declarations, so this one is loaded by its path.
@@ -32,7 +34,8 @@ test('a hall with no record, an empty list and a note to verify are each a point
 });
 
 test('a museum without the index of its media packs is not ready: a deploy would stop before it publishes', () => {
-  const media = (points: { file: string; message: string }[]) => points.filter((p) => p.file === MEDIA_PACKS);
+  // The point about the file itself; the points about what the index lists have a test of their own below.
+  const media = (points: { file: string; message: string }[]) => points.filter((p) => p.file === MEDIA_PACKS && !p.message.startsWith('the index of the media lists no '));
   // The file is the one that a deploy looks for before it publishes, and the tool that the point names is there.
   assert.equal(MEDIA_PACKS, 'derived/media/packs.json');
   const asked = partFiles({ parts: PARTS, tilesList: 'derived/tiles/tiles.json', mediaIndex: 'derived/media' }).find((f) => f.part === 'media')!;
@@ -76,4 +79,77 @@ test('the built site is asked only when a folder is given', () => {
   const missing = launchPoints(join(ROOT, 'no-such-dist')).filter((p) => p.file.startsWith('dist/'));
   assert.equal(missing.length, 1);
   assert.match(missing[0]!.message, /not built/);
+});
+
+test('too few rulers and living people, no state of today and a missing word list are each a point', () => {
+  const about = (points: { file: string; message: string }[]) => points.filter((p) => /rulers have a ruler after them|who may be living|no state of today|no list of its own/.test(p.message));
+  const empty = about(launchPoints(null, () => true, () => true, { rulerSteps: 0, living: 0, today: false, words: new Set(), pictures: 0, leads: 0, media: new Set(), families: new Set<string>() }));
+  assert.equal(empty.length, 3 + FIRST_WORD_LISTS.length);
+  assert.ok(empty.some((p) => p.message === `0 rulers have a ruler after them on the page of the rulers; the floor is ${PEOPLE_FLOORS.rulerSteps}`));
+  assert.ok(empty.some((p) => p.message.includes(`Wikidata ${STATE_OF_TODAY}`)));
+  // At the floors, with the state and every list, nothing of this is open; one under a floor is a point again.
+  const full = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(DEPLOY_MEDIA)), families: new Set(Object.keys(DEPLOY_FAMILIES)) };
+  assert.deepEqual(about(launchPoints(null, () => true, () => true, full)), []);
+  assert.equal(about(launchPoints(null, () => true, () => true, { ...full, living: PEOPLE_FLOORS.living - 1 })).length, 1);
+  assert.equal(about(launchPoints(null, () => true, () => true, { ...full, words: new Set(FIRST_WORD_LISTS.slice(1)) })).length, 1);
+  // The museum itself is counted from its records, and the count is what the check reports.
+  const now = fullness();
+  assert.equal(about(launchPoints(null)).length,
+    Number(now.rulerSteps < PEOPLE_FLOORS.rulerSteps) + Number(now.living < PEOPLE_FLOORS.living) + Number(!now.today) + FIRST_WORD_LISTS.filter((w) => !now.words.has(w)).length);
+});
+
+test('a museum without the list of its tile archives, or without the word of the smoke test in its texts, is not ready', async () => {
+  // The names are those that a deploy uses.
+  const parts: string = '../tools/deploy/smoke-parts.mjs';
+  const { TEXTS_WORD } = await import(parts) as { TEXTS_WORD: string };
+  assert.equal(SMOKE_WORD, TEXTS_WORD);
+  const asked = partFiles({ parts: PARTS, tilesList: TILES_LIST, mediaIndex: 'derived/media' }).find((f) => f.part === 'atlas')!;
+  assert.deepEqual([asked.file, asked.tool], [TILES_LIST, 'tools/maps/tile-list.mjs']);
+  const tiles = (points: { file: string }[]) => points.filter((p) => p.file === TILES_LIST);
+  assert.equal(tiles(launchPoints(null, (file) => file !== TILES_LIST)).length, 1);
+  assert.equal(tiles(launchPoints(null, () => true)).length, 0);
+  // The texts: the word is found by its stem in the file of its first two letters, as the search page finds it.
+  const dist = mkdtempSync(join(tmpdir(), 'launch-texts-'));
+  assert.equal(textsHold(dist, SMOKE_WORD), false);
+  mkdirSync(join(dist, 'search', 'text', 'w'), { recursive: true });
+  writeFileSync(join(dist, 'search', 'text', 'w', 'at.json'), JSON.stringify({ v: 1, w: { atlantic: [0, 1] } }));
+  assert.equal(textsHold(dist, SMOKE_WORD), false);
+  // The files hold the stems of the words, as the search page asks for them.
+  const { stem } = await import('../site/scripts/search-text.js');
+  writeFileSync(join(dist, 'search', 'text', 'w', 'at.json'), JSON.stringify({ v: 1, w: { atlantic: [0, 1], [stem('atlas')]: [3, 2] } }));
+  assert.equal(textsHold(dist, SMOKE_WORD), true);
+});
+
+test('the media: a kind that a deploy asks for and the index does not list, and pictures without a review, are points', async () => {
+  const parts: string = '../tools/deploy/smoke-parts.mjs';
+  const { MEDIA_KINDS } = await import(parts) as { MEDIA_KINDS: string[] };
+  assert.deepEqual(Object.keys(DEPLOY_MEDIA).sort(), [...MEDIA_KINDS].sort());
+  const whole = { rulerSteps: PEOPLE_FLOORS.rulerSteps, living: PEOPLE_FLOORS.living, today: true, words: new Set(FIRST_WORD_LISTS), pictures: 0, leads: 0, media: new Set(Object.keys(DEPLOY_MEDIA)), families: new Set(Object.keys(DEPLOY_FAMILIES)) };
+  const media = (points: { file: string; message: string }[]) => points.filter((p) => p.file === MEDIA_PACKS).map((p) => p.message);
+  assert.deepEqual(media(launchPoints(null, () => true, () => true, whole)), []);
+  const few = media(launchPoints(null, () => true, () => true, { ...whole, media: new Set(['film']) }));
+  assert.equal(few.length, 2);
+  assert.match(few[0]!, /^the index of the media lists no model \(a file that ends in \.glb\)/);
+  assert.match(few[1]!, /^the index of the media lists no sound \(a file that ends in \.m4a\)/);
+  // Without the index the one point is that the index is absent.
+  assert.equal(media(launchPoints(null, (file) => file !== MEDIA_PACKS, () => true, { ...whole, media: new Set() })).length, 1);
+  // Pictures that nobody has looked at.
+  const review = (full: typeof whole) => launchPoints(null, () => true, () => true, full).filter((p) => p.file === 'schema/picture-links.json');
+  assert.equal(review({ ...whole, pictures: 12, leads: 0 }).length, 1);
+  assert.equal(review({ ...whole, pictures: 12, leads: 3 }).length, 0);
+  assert.equal(review({ ...whole, pictures: 0, leads: 0 }).length, 0);
+  // The reader of the index finds a kind by the ending of a key.
+  const dir = mkdtempSync(join(tmpdir(), 'launch-media-'));
+  assert.deepEqual([...mediaKinds(dir)], []);
+  writeFileSync(join(dir, 'files-00.jsonl'), `${JSON.stringify({ k: 'ans/1-960.avif', h: 'a'.repeat(64), n: 1, p: 'pack-0001.tar' })}\n`);
+  writeFileSync(join(dir, 'files-av00.jsonl'), `${JSON.stringify({ k: 'film/a-walk.mp4', h: 'b'.repeat(64), n: 9, p: 'av-0001.tar' })}\n`);
+  assert.deepEqual([...mediaKinds(dir)], ['film']);
+  // A family of pictures that the index lacks is a point too; a film is no picture of its family.
+  assert.deepEqual([...pictureFamilies(dir)], ['pack']);
+  writeFileSync(join(dir, 'files-share00.jsonl'), `${JSON.stringify({ k: 'share/1.jpg', h: 'c'.repeat(64), n: 3, p: 'share-0001.tar' })}\n`);
+  assert.deepEqual([...pictureFamilies(dir)].sort(), ['pack', 'share']);
+  const lacks = media(launchPoints(null, () => true, () => true, { ...whole, families: new Set(['pack', 'share']) }));
+  assert.equal(lacks.length, 1);
+  assert.match(lacks[0]!, /^the index of the media lists no picture of the family "av" \(/);
+  assert.equal(media(launchPoints(null, (file) => file !== MEDIA_PACKS, () => true, { ...whole, families: new Set() })).length, 1);
 });

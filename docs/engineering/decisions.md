@@ -341,3 +341,145 @@ lines is the same before and after the fonts arrive. `tests/name-plate.test.ts` 
 sheets. Rejected: `font-display: optional` (a first visit on a slow network would show Tifinagh in a font of the
 device, and many devices have none); a row above a chosen width (it broke again in the two-column head at 1024
 pixels with a wide font).
+
+<!-- D43 to D47 are kept for the review fixes of Set 2, which land first. -->
+
+**D47 · How many rulers, living people and word lists there must be is asked at launch, not in a test.**
+Four tests of the engine held a floor of the sister museum: more than 250 rulers with a ruler after them, more than
+1,000 people who may be living, the state of today on the page of the states, and a list of its own for five first
+words of the Arabic place names. A floor is fullness (D24), so the four moved to point 9 of
+`tools/check/launch.ts`; the tests keep the rule for each record. The floors are this museum's own, each from a
+count of the groundwork lists (`index/must-not-miss/`, read on 26 December 2026): 41 steps, because the list of
+the sultans of Morocco alone has 42 names; 800 living people, because 919 people of the list of 1,500 have no
+year of death and a year of birth from 1915, the first year of the guard, and the rules may leave some of them
+out; the Kingdom of Morocco (Wikidata Q1028); the words `oulad`, `ait`, `sidi`, `douar` and `ksar`. The set that
+gathers the rulers and the people (Set 5) raises the two numbers to what it measures.
+
+The first pictures (ten photographs of five coins) switched on five more tests of the same sort, and the same
+rule sorted them. Point 7 of the launch check now asks that the index of the media lists every kind that the
+smoke test of a deploy asks for (a 3D model, a film, a sound: Set 7 decides which of them this museum has, and
+takes the others out of `MEDIA_KINDS`), that the review of the pictures has chosen lead pictures, and that the
+list of the tile archives is in git. Point 10 asks that a text of the built site holds the word that the smoke
+test looks up ("Atlas"). Two tests about the pictures of Wikimedia Commons wait for a picture of that source
+(`waitForSource`), not for any picture. The floor of 250 English titles went without a successor: the test
+beside it finds a caption in Dutch, French, German, Latin, Spanish, Portuguese or Italian by the common words of
+the language. That is a word list, not a reader of every language: a caption in another language, or one with none
+of the listed words, is found only by the eye of the picture review (Sets 7 and 14).
+
+**D48 · A place carries the key of its province and of its region, and a land lists its provinces by key.**
+The key is the Wikidata id of the unit (`x.prov`, `x.region`). `schema/lands.json` names the 75 provinces and
+prefectures of the 14 lands by the same id, each with the label that the id has in the stored Wikidata; the places
+tool stops when a label differs. A place takes the land of its province. So no tool compares names of units, which
+are written in three languages and in many spellings. A place that the source ties to no province through its
+chain of parents waits for the boundary shapes (Set 4). Reverse: the keys are in one field of the record.
+
+**D49 · A commune that is a city or a town has that kind, and says in `x.commune` that it is a commune.**
+In the source a town is often one entity for the town and for its commune. A visitor looks for "the town of
+Sefrou", so the kind is `city` or `town`, and the page of the province still lists it among its communes (the
+templates ask `x.commune`). A rural commune has the kind `commune`. A place whose name says what it is ("Medina
+of", "Mellah of", "Kasbah of") takes that kind where the source says only "settlement" or "neighborhood".
+
+**D50 · French and Spanish letters stay in a name. Only a scholar's transliteration is made plain.**
+The engine took a circumflex or an acute on a place name for a mark of transliteration and removed it. Morocco's
+own lists write "Laâyoune", "Drâa-Tafilalet", "Tétouan" with them. They stay. The long vowels, the points below a
+letter and the two breathings of a transliteration are still made plain, and the scholar's form stays among the
+names. `tests/plain-names.test.ts` holds both.
+
+**D51 · The line under the name of a place is built from statements.**
+"City in Fez Prefecture." "Rural commune in Sefrou Province." "Province of Morocco's administrative division, in
+the region of Fès-Meknès." Each word comes from a typed statement of the source: the kind and the unit that holds
+the place. The description of Wikidata is never the line (target T7: no raw description as the opening of a page).
+A written account replaces the line when a set writes one.
+
+**D52 · The small map starts from the ground and has no boundary line.**
+The locator on a record page is one drawing for the whole site (`site/static/map-land.svg`): all the land of the
+frame as one shape, the ground above 500, 1,000, 2,000 and 3,000 metres, and the rivers. A page adds its own mark:
+a dot for a point, a ring for a wide place. The drawing holds no line between states or units, the template adds
+none, and `tests/locator.test.ts` fails when one appears. The words under the map name the province or prefecture.
+On a page that carries the standing note on Western Sahara they say "a unit of Morocco's administrative division",
+which is what the unit is, and they say no more. The heights are from the Copernicus DEM (mean of each minute of
+arc); the land and four rivers are from Natural Earth. More rivers (Draa, Tensift, Ziz) need OpenStreetMap and
+come with the atlas. The sister museum highlights the governorate as a shape; here the land of a place is said by
+the tile and the name of the land at the top of the page, and no shape of a unit is drawn. Reverse: one template.
+
+**D53 · The frame of the maps and the parallel of the standing note are tools, not borders.**
+`tools/ingest/lib/frame.ts` holds a frame in degrees (17.6 to 0.6 west, 20.4 to 36.6 north). It is used to draw
+and to find a position with latitude and longitude in the wrong order; a tool stops on such a position. The same
+file holds one parallel, 27°40′ north. A place that the sources put south of it gets the flag `western-sahara`,
+and the flag puts the standing note on its page. The flag is a switch for the note and states nothing about the
+ground. The sourced note (Set 11) names the parallel with its source and its date.
+
+**D54 · "Public domain" on the word of a holder alone is read and cited, not copied.**
+Arabic Collections Online states that the books it shows are in the public domain in their countries of
+publication. 281 of its 447 volumes in the library were printed after 1930 or have no known year, some as late as
+the 1950s. The museum copies text only from a source whose status it can state itself (rule 4 of the commission),
+and its own measure for a book is the year of print (before 1931, the rule of the harvest lists). So such a volume
+gets the class `stated-pd`: read and cite, copy nothing; the holder's statement and the year stay in `x.basis`, and
+the page says "Public domain, as its holder states". A volume printed in or before 1930 stays `pd`: two grounds
+agree. A book that a harvest list names keeps the status that a person gave it. The class `morocco-pd` set the
+example: it also is public domain by a statement that the museum has not checked for other countries, and it is not
+copied either. `tests/library-morocco.test.ts` holds the rule.
+
+**D61 · A date that the source knows to the decade stays a decade, and a second value of the source stands in the note.**
+(The numbers D55 to D60 are the decisions of Set 4, written on its branch on the same day.) The tool reads a
+coarse date of Wikidata with the other values and the qualifiers of the same statement: one exact year inside the
+range is the date; an earliest and a latest date make "about" with a note; else the date stays coarse. The page
+writes "the 1380s", never "c. 1380". An exact date keeps a note "the source also gives …" when the source holds a
+second value in another year, or in another month of the same year; the check of lives reads that note. The
+museum does not choose between two values of one source: the preferred one is the date, the other is shown.
+
+**D62 · The steps "Earlier" and "Later" between rulers follow the rules, not the persons.**
+A person can rule twice. The line of a state is the list of its rules in their order; the step back from a ruler
+is the person of the rule before his first rule, and the step on is the person of the rule after his last rule.
+For a ruler with one rule the two steps lead back to each other; for a ruler with two they need not. A test holds
+that no step contradicts a `successor_of` of the source.
+
+**D63 · A host that says no in its robots.txt is closed for everything, and a host that names an agent of Claude has said no to this harvest.**
+On 26 December 2026 the founder read two robots.txt files again and wrote to the builder. numismatics.org (the
+American Numismatic Society) says `User-agent: ClaudeBot` and `Disallow: /` for the whole site. ids.si.edu (the
+host of the Smithsonian's pictures) allows the search engines that it names and ends with `User-agent: *` and
+`Disallow: /`. The builder read both files again on the same day and found the same. The groundwork had gathered
+from both hosts under the harvest's own name. An AI agent runs this harvest, so a site that names ClaudeBot has
+said no to it under any name. What follows from that:
+
+1. The five coins of the Society, their ten photographs, the record of the holder, the source `source/ans-mantis`
+   and the tool that read them were taken out of Set 3 before it merged. The museum has no object and no picture
+   until Set 7 takes them from holders whose hosts allow it.
+2. Both hosts are rows of `schema/closed-sites.json`. One module reads the list (`tools/ingest/lib/closed.ts`).
+3. The reader of the harvest manifest leaves out every file whose line names a closed host (`manifestFor`,
+   `closedPaths`). The list of pictures for the media tools does the same, and it no longer lists the folders of
+   the Society, of the Smithsonian and of the Wellcome Collection (a row of the list since the sister museum).
+4. The check `closed` reads every record, every source and holder, every list of the schema and every line of
+   the picture index, and fails on the name of a closed host, as an address or as a bare name. The sister
+   museum's exception for a data file with an open licence is gone: the site said no to the program that would
+   fetch the file. Records copied from islam.museum stay outside the check, as before.
+5. The open data of the Smithsonian on its Open Access bucket (another host) may be used, without pictures.
+6. The harvest helper of this repository (`scripts/common.py`) refuses a request to a closed host before it
+   sends anything, and the harvest script of the Society is gone from the repository.
+7. The licences page and the method page name the Society, if at all, by a link only.
+
+The manifest of the groundwork folder is not changed by this museum: the groundwork session marks those lines as
+withdrawn there. The files stay on the drive and are not read.
+
+**D65 · A citation with a hint of two or more parts is checked by the hint, on the cited page alone.**
+The accounts are English. Most sources are French or Arabic. A date of the Hijra in the source is a Gregorian
+date in the sentence, and a name has another spelling there. So the terms of a sentence are often not on the page
+that supports it. The writer gives a hint for that: words of the source itself, as they stand in the passage.
+The fresh review of Set 3 found that a citation could pass on a neighbour page. The rule now:
+
+1. Only the cited page verifies. A pass on the page before or after is the status `neighbour-page`, which fails.
+2. A hint with two or more parts, each with a strong word, decides: every part is on the cited page. The result
+   says `by: hint`.
+3. A hint with one part adds proof: every part is on the cited page, and the quota of the terms holds.
+4. Without a hint the quota of the terms decides (`by: terms`). Small numbers alone prove nothing.
+5. The checker proves that the words are on the page. It does not prove that the page says what the sentence
+   says. That is the work of a reader: before a set of accounts merges, a fresh reader reads a sample of its
+   citations against the text of the pages. The method page says both things.
+
+**D66 · D54 amended: the year that decides is the latest possible year of print.**
+The catalogue of a library gives a date in many forms: one year, two years, a year with a question mark, an open
+date ("1930-"), a year of the Hijra alone, or none. For the class of a book that is "public domain" on the word
+of its holder (D54), the year that decides is the latest possible year of print of every cited volume. An open
+date, a year with a question mark, a year of the Hijra alone and no date are not a known year, and the book is
+`stated-pd`: it is read and cited and not copied. After the repairs of the review, 28 books moved from `pd` to
+`stated-pd` by this rule. The rule errs to the careful side on purpose.

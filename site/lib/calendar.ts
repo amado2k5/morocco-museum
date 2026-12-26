@@ -536,7 +536,22 @@ export type RulerChapter = {
   gaps: [number, number][];
   /** The rulers with no years of reign, by ruling house ('' where the record names none), in the order given. */
   undated: [string, Reign[]][];
+  /**
+   * Reigns in the years of this chapter that stand under another chapter, the one that their state is named for,
+   * each with that chapter. The page points to them, so that no chapter says "no ruler" for years that have one.
+   */
+  elsewhere: { reign: Reign; under: string }[];
 };
+
+/**
+ * The chapter that a state is named for: the one chapter that its record gives with `by: "name"` (the Marinid
+ * sultanate and the chapter of the Marinids). A state with no such chapter, or with two, has none here.
+ */
+export function namedChapter(state: { cls?: string; rel?: [string, string, { by?: string }?][] } | undefined): string | undefined {
+  if (state?.cls !== 'state') return undefined;
+  const named = (state.rel ?? []).filter((e) => e[0] === 'in_period' && e[2]?.by === 'name');
+  return named.length === 1 ? named[0]![1] : undefined;
+}
 
 /**
  * The rulers under their chapters. A reign with years stands under every chapter in whose own years it has a
@@ -576,7 +591,13 @@ export function rulersByChapter(reigns: Reign[], chapters: YearSpan[], chapterOf
       ...gaps.map((gap): RulerRow => (openEnds.has(yearBefore(gap[0])) ? { gap, open: true } : { gap }))];
     const first = (r: RulerRow) => (r.reign ? ruleYears(r.reign)![0] : r.gap[0]);
     rows.sort((p, q) => first(p) - first(q));
-    out.push({ id: c.id, rows, gaps, undated: [...(undated.get(c.id) ?? [])] });
+    const elsewhere = dated.flatMap((reign) => {
+      const under = houseOf(reign);
+      if (!under || under === c.id) return [];
+      const [a, b] = ruleYears(reign)!;
+      return own.some(([p, q]) => a <= q && b >= p) ? [{ reign, under }] : [];
+    });
+    out.push({ id: c.id, rows, gaps, undated: [...(undated.get(c.id) ?? [])], elsewhere });
   }
   // A reign in years that belong to no chapter stands at the end of the page, with the rulers of no chapter.
   unplaced.unshift(...dated.filter((x) => !placed.has(x)));

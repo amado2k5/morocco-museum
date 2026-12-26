@@ -11,6 +11,7 @@
     "open-attribution": {"label": "Open with attribution", "copy": true, "attribution": true, "note": "A provider's own open licence that allows reuse with credit, for example the Copernicus data licence."},
     "official": {"label": "Official document", "copy": true},
     "no-known-restrictions": {"label": "No known copyright restrictions", "copy": false, "url": "https://www.flickr.com/commons/usage/", "note": "The statement of a library, an archive or a museum that it knows of no copyright in the picture. It is a statement of the holder, not the public domain mark, so it has a class of its own. This museum reads and cites such material and does not copy it, until the founder decides otherwise (docs/kickoff/founder-decisions.md)."},
+    "stated-pd": {"label": "Public domain, as its holder states", "copy": false, "note": "The library that shows the book states that it is in the public domain in its country of publication. The museum has not confirmed this by the year of print (the book was printed after 1930, or no year is known), so it reads and cites the book and copies nothing from it."},
     "morocco-pd": {"label": "Public domain in Morocco", "copy": false, "note": "Read and cite; the status in other countries is checked work by work before anything is copied."},
     "read-only": {"label": "Read and cite only", "copy": false},
     "link-only": {"label": "Link only", "copy": false},

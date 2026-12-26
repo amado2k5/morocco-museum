@@ -1,31 +1,94 @@
-// Sites whose robots.txt says no (schema/closed-sites.json) are no source of the museum.
+// Sites whose robots.txt says no (schema/closed-sites.json): the museum takes nothing from them (decision D63).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { closedCheck, closedProblems, closedSite } from '../tools/check/closed-sites.ts';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { closedCheck, closedFiles, closedProblems, closedRecords, closedSite } from '../tools/check/closed-sites.ts';
+import { closedNamed, closedSites } from '../tools/ingest/lib/closed.ts';
+import { closedPaths, leftOutClosed, manifestFor, openLine } from '../tools/ingest/lib/manifest.ts';
+import { SOURCES } from '../tools/media/lib/originals.ts';
 
-const sites = [['example.com', 'Closed to all robots', '2026-12-24']];
+const sites = [['example.com', 'Closed to all robots', '2026-12-24'], ['pictures.example.org', 'Names ClaudeBot', '2026-12-26']];
 
 test('a host stands for its subdomains and for no other host', () => {
   assert.ok(closedSite('https://example.com/a', sites));
   assert.ok(closedSite('https://www.example.com/a', sites));
   assert.equal(closedSite('https://notexample.com/a', sites), undefined);
   assert.equal(closedSite('https://example.com.eg/a', sites), undefined);
+  assert.equal(closedSite('https://example.org/a', sites), undefined, 'the row names the host of the pictures, not the site above it');
   assert.equal(closedSite('no address', sites), undefined);
 });
 
-test('a source on a closed site is a problem, and so is a row without a day', () => {
+test('a text names a closed host as an address, as a subdomain and as a bare name', () => {
+  const named = (text: string): string[] => closedNamed(text, sites).map((r) => r[0]!);
+  assert.deepEqual(named('see https://example.com/collection/1'), ['example.com']);
+  assert.deepEqual(named('example.com/collection/1917.215.2692'), ['example.com']);
+  assert.deepEqual(named('{"img":"https://iiif.Pictures.Example.org/x.jpg","page":"http://data.example.com"}'), ['example.com', 'pictures.example.org']);
+  assert.deepEqual(named('The record is at example.com.'), ['example.com']);
+  // Another name that only holds the letters of the host is not the host.
+  assert.deepEqual(named('https://example.com.eg/a and https://notexample.com/b and my-example.com'), []);
+  assert.deepEqual(named('a coin of the Marinids, with no address'), []);
+});
+
+test('a source on a closed site is a problem, and so is a faulty row of the list', () => {
   assert.match(closedProblems([{ id: 'source/x', url: 'https://www.example.com/a' }], sites).join(), /source\/x is a page of example\.com/);
   assert.deepEqual(closedProblems([{ id: 'source/y', url: 'https://other.org/' }, { id: 'source/book' }], sites), []);
   assert.match(closedProblems([], [['example.com', 'why', '']]).join(), /without a host, a reason or a day/);
+  assert.match(closedProblems([], [...sites, ['example.com', 'again', '2026-12-26']]).join(), /the host example\.com has two rows/);
 });
 
-test('the data file that a museum gives out under an open licence is no page of its site', () => {
-  const museum = { id: 'source/museum', url: 'https://www.example.com/data', kind: 'museum-collection' };
-  assert.deepEqual(closedProblems([{ ...museum, lic: 'cc-by' }], sites), []);
-  assert.equal(closedProblems([{ ...museum, lic: 'link-only' }], sites).length, 1);
-  assert.equal(closedProblems([{ ...museum, kind: 'web-page', lic: 'cc-by' }], sites).length, 1);
+test('an open licence is no exception: the data file of a closed site is not taken', () => {
+  // The sister museum kept such a file. Here the site has said no to the program that would fetch the file.
+  const museum = { id: 'source/museum', url: 'https://www.example.com/data', kind: 'museum-collection', lic: 'cc-by' };
+  assert.equal(closedProblems([museum], sites).length, 1);
+  assert.equal(closedProblems([{ ...museum, lic: 'odbl' }], sites).length, 1);
 });
 
-test('the sources of today are open', async () => {
+test('a record, a picture or a holder that names a closed host is a problem; a record of islam.museum is not ours to judge', () => {
+  const coin = { id: 'object/coin-1', label: 'Gold dinar', src: [{ id: 'source/s', loc: '1917.215.2692', url: 'http://example.com/collection/1917.215.2692' }] };
+  const picture = { id: 'media/coin-1-obv', page: 'https://www.example.com/collection/1917.215.2692', x: { original: 'https://pictures.example.org/full/1.jpg' } };
+  const holder = { id: 'holder/h', label: 'A society', facts: [{ k: 'website', v: 'example.com' }] };
+  const fine = { id: 'place/fez', label: 'Fez', src: [{ id: 'source/wikidata', url: 'https://www.wikidata.org/wiki/Q1' }] };
+  const found = closedRecords([coin, picture, holder, fine, { ...coin, id: 'object/of-im', own: 'im' }], sites);
+  assert.deepEqual(found.map((m) => m.slice(0, m.indexOf(',')).replace(' names ', ' ')), ['object/coin-1 example.com', 'media/coin-1-obv example.com', 'media/coin-1-obv pictures.example.org', 'holder/h example.com']);
+  assert.match(found[0]!, /whose robots\.txt says no \(Closed to all robots\)/);
+});
+
+test('a list of the schema or a line of the picture index that names a closed host is a problem', () => {
+  const found = closedFiles([['schema/holders.json', '{"url":"https://example.com/"}'], ['derived/media/files-00.jsonl', '{"from":"https://ok.org/1.jpg"}']], sites);
+  assert.deepEqual(found.map((p) => p.file), ['schema/holders.json']);
+});
+
+test('the reader of the manifest leaves out every file of a closed host, and counts it', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'closed-'));
+  const file = join(dir, 'harvest_manifest.jsonl');
+  const host = closedSites()[0]![0]!;
+  writeFileSync(file, [
+    { source: 'a', local_path: 'museums/a/images/1.jpg', source_url: `https://${host}/1.jpg` },
+    { source: 'a', local_path: 'museums/a/images/2.jpg', source_url: `https://media.${host}/2.jpg` },
+    { source: 'a', local_path: 'museums/a/images/3.jpg', source_url: 'https://open.example.net/3.jpg' },
+    { source: 'a', local_path: 'museums/a/images/4.jpg' },
+    { source: 'b', local_path: 'museums/b/records.jsonl', source_url: `https://${host}/data.jsonl` },
+  ].map((l) => JSON.stringify(l)).join('\n') + '\n');
+  leftOutClosed.clear();
+  assert.deepEqual([...manifestFor(['museums/a/'], file).keys()], ['museums/a/images/3.jpg', 'museums/a/images/4.jpg']);
+  assert.deepEqual([...leftOutClosed], [[host, 2]]);
+  assert.deepEqual([...closedPaths(file)].sort(), ['museums/a/images/1.jpg', 'museums/a/images/2.jpg', 'museums/b/records.jsonl']);
+  assert.equal(openLine({ source_url: 'https://open.example.net/3.jpg' }), true);
+  assert.equal(openLine({}), true);
+});
+
+test('the two hosts of 26 December are on the list, and no tool lists their pictures', () => {
+  const real = closedSites();
+  assert.ok(closedSite('https://numismatics.org/collection/1917.215.2692', real));
+  assert.ok(closedSite('http://numismatics.org/collectionimages/19001949/1917/1917.215.2692.obv.width350.jpg', real));
+  assert.ok(closedSite('https://ids.si.edu/ids/deliveryService?id=NMAH-1', real));
+  // The open data of the Smithsonian comes from another host, and stays.
+  assert.equal(closedSite('https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmah/00.txt', real), undefined);
+  assert.deepEqual([...SOURCES], ['met', 'cleveland', 'walters', 'commons', 'later']);
+});
+
+test('nothing of the museum of today comes from a closed site', async () => {
   assert.deepEqual(await closedCheck.run(), []);
 });
