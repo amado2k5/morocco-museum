@@ -694,3 +694,43 @@ back with the first holder whose road is open, the Metropolitan Museum of Art. T
 
 Set aside: every object that the holder's search gives for "Morocco" or "Fez" (most of the 625: fezzes, shoes of
 morocco leather, objects of other countries); a review by samples; cards for all pictures, looked at later.
+
+**D77 · The checks that the work orders rest on: a rule stops a commit, and what is not yet full is a point with a name.**
+(The numbers D74 and D75 are left free on this branch.) Many hands fill the museum now. After every piece of work
+they run `npm run check`, which passes on a museum that is still being filled and fails on a fault. What is only not
+yet full is a point of `npm run check:launch`, by name.
+
+1. **A page (T6).** One function, `site/lib/floor.ts`, decides whether a record has a page; the generator, the graph
+   and the check `floor` ask it. A record needs an English label and a line of its own, a stated tie to Morocco, and
+   something to read or to see: a position (a place), an account, a picture that may be shown, or three kinds of facts
+   and links. A monument whose one Latin name is French passes with the tag `fr`. The name of a place or a person is
+   the same word in both languages, so its tag says nothing. A chapter that a tool worked out from a date is no tie
+   and no kind. A record below the floor is a row of its parent's page, an entry of the search and a line of the open
+   data; its address leads to the parent, and it is no node of the graph. A source always has its page, because
+   a citation leads to it; the chapters, lands, doors and stories are the museum's own.
+2. **What is written (T3 to T5).** The build measures the museum and writes `derived/coverage.json`. A text under the
+   floor of its kind is a fault, unless a row of `schema/gaps.json` gives the reason and three places that were
+   searched. `npm run coverage` writes the figures of the rows, and nobody else does. A chapter with such a row says
+   on its page that the open sources carry fewer records for its time. The shares of T4 and the chapters without a row
+   are launch points. An account is a text of the museum, or a text of islam.museum with the words of such a text.
+3. **Figures (T19).** A page prints a figure about the museum by its key (`site/lib/claims.ts`), which marks the element. The
+   build writes the keys to `derived/claims.json`, and the check `claims` compares pages, file and data. A typed count
+   is a fault, or has a row with a reason in `schema/claims-allowed.json`.
+4. **Scripts (T13).** On the built pages every run of Arabic, Tifinagh and Hebrew names its language and direction,
+   has both brackets of a pair or none, and is in the subset typeface.
+5. **Two builds (T17).** `npm run check:deterministic` builds the whole site twice, the second time in another time zone,
+   and compares every byte. It is a step of `validate` and no part of `npm run check`.
+6. **People without a date of death.** There is no number of them to reach (this replaces a floor of D47). Each has a
+   source whose `kind` is an official text (`document`, `official-journal`, `treaty-collection`) or an academic study
+   (`book`, `journal`, `article`, `thesis`, `encyclopedia`).
+7. **First words.** A list of its own is asked for a word with which the names of 100 records or more begin.
+8. **`MIN_NODES`** of the sync workflow is 80 percent of the measured nodes, rounded down to a thousand.
+   `npm run graph:min-nodes` prints it, and the launch check compares the two.
+9. **The Turns.** Since 1956 no Turn says that a land or a place of Western Sahara was reached, in whole or in part. The
+   Turn of such a chapter shows the standing note, which links to the positions side by side.
+10. **Sitemaps.** The page of a day without a record stays, open to every crawler, and no sitemap names it. It is the
+    one exception, and no page gets `noindex`.
+
+Set aside: a floor that `npm run check` asks of a chapter, because no first commit could pass it; `has` typed by the
+writer, because a typed figure is wrong after the next edit; the two derived files in git, because every commit would
+change them. To reverse it: each rule is one file named above, and its check is one line of `tools/check/run.ts`.

@@ -35,7 +35,7 @@ export function floorProblems(high: Iterable<string>, low: Low[], built: Built):
     if (built.page(`/${r.id}/`)) say('the record is below the floor and has a page');
     if (!built.rows(r.url).has(r.id)) say(`the record is no row of ${r.url}, the page of its parent`);
     // Very many objects of one name share one entry, which leads to the list of all of them.
-    if (!built.search.has(`${r.url}|${r.label}`) && !built.search.has(`named|${r.label}`)) say('the record is no entry of the search');
+    if (!built.search.has(`/${r.id}/|${r.label}`) && !built.search.has(`named|${r.label}`)) say('the record is no entry of the search');
     if (!built.data.has(r.id)) say('the record is no line of the open data');
   }
   return out;

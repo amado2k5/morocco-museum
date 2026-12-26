@@ -85,7 +85,7 @@ test('a record below the floor takes the address of its parent, and its name is 
 
 test('the check finds each fault of a built site', () => {
   const low: Low = { id: 'monument/a-gate', cls: 'monument', label: 'A gate', url: '/place/a-town/', lack: ['more'] };
-  const good: Built = { page: (u) => u === '/place/a-town/', rows: () => new Set(['monument/a-gate']), search: new Set(['/place/a-town/|A gate']), data: new Set(['monument/a-gate']) };
+  const good: Built = { page: (u) => u === '/place/a-town/', rows: () => new Set(['monument/a-gate']), search: new Set(['/monument/a-gate/|A gate']), data: new Set(['monument/a-gate']) };
   const faults = (built: Partial<Built>, high = ['place/a-town']) => floorProblems(high, [low], { ...good, ...built }).map((p) => p.message);
   assert.deepEqual(faults({}), []);
   assert.match(faults({ page: () => true })[0]!, /below the floor and has a page/);
