@@ -807,7 +807,7 @@ the line that the ground work writes for each file that it has finished. So:
 8. **The check `imports`** needs no drive. It fails when a record of any class stands on a file that no list holds, when a
    list holds a file of a source that the museum does not take, and when the class of a source allows copying while the
    licence of its manifest line does not. It also fails when a record of a class that allows copying stands on no line, unless
-   `schema/imports.json` settles the path with a reason.
+   `schema/imports.json` links or settles the record in `records`; the class must then be the one of what it is linked to.
 9. **No words of a source are in git.** The check `hygiene` refuses a page text under `data/`, `derived/` and `content/`, and
    a `.txt`, `.html`, `.xml` or `.wikitext` that is not named with its reason in `TEXT_OK`.
 10. **The guard of the museum's own requests** is `tools/lib/guard.py`. The three tools that ask the network use it. `fetch-text.py` and

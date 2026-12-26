@@ -638,8 +638,10 @@ such a line, and writes down which lines it took.
 - **The check `imports`** needs no drive. It reads the records of every class: a file that a record names, the file or folder
   of a source that it names (`origins` in `schema/imports.json`), or the sha256 of a picture must stand in a list. It also
   fails when the class of a source allows copying and the licence of its manifest line does not, and when a record of a class
-  that allows copying stands on no line at all. A path that `schema/imports.json` settles with a reason passes. `library.ts`
-  asks the same before it writes.
+  that allows copying stands on no line at all. `library.ts` asks the same before it writes. A record that names
+  no file, such as that of a dataset, has a row in `records` of `schema/imports.json`: the path that it describes, or the reason why it has
+  none. Its class must be the one that the reader gives the lines under that path. The plan writes their sentences into
+  `links` of `_state.json`. Where there is no line, `says` names a file of the repository and its sentence on the licence.
 - **A new tool** asks for its lines, gives those that it took to `writeImports` (`write_imports`) at the end of its run, and
   gets its rows and its step in `schema/imports.json`.
 - **A trial.** `MUSEUM_IMPORTS=<folder>` sends the lists elsewhere, so that a run on a private work folder leaves git alone.
