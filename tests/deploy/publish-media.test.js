@@ -6,15 +6,20 @@ import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { readUploadRule } from '../../tools/deploy/lib/uploadable.ts';
 import { USER_AGENT } from '../../tools/deploy/lib/environments.mjs';
 import { readTarIndex } from '../../tools/deploy/lib/tar.mjs';
+import * as tool from '../../tools/deploy/publish-media.mjs';
 import {
   MEDIA_INDEX, MEDIA_MANIFEST_KEY, formatMediaPlan, loadMediaIndex, main, makeMediaPlan, mediaKey, mediaRefusals, packUrl,
-  publishMedia, releaseDownloader,
+  releaseDownloader,
 } from '../../tools/deploy/publish-media.mjs';
+import { MediaReview } from '../../tools/ingest/lib/media-review.ts';
 import { bytesOf, fakeS3, jsonOf, sha256, tarOf, testStore, writeTree } from './helpers.js';
 
 const B = 'islam-museum-uat';
+/** The files of these tests are invented, so the rule of the records is replaced by one that allows all of them. */
+const publishMedia = (options) => tool.publishMedia({ whyNot: () => undefined, ...options });
 const quiet = { log: () => {}, pause: async () => {}, sameKeySpacingMs: 0 };
 
 const MEDIA = {
@@ -169,7 +174,7 @@ test('an index with a mistake is refused, and the message says where', async (t)
   await assert.rejects(loadMediaIndex(join(fx.root, 'nowhere')), /packs\.json cannot be read/);
 });
 
-test('the plan names only the packs that hold a missing or changed file', async (t) => {
+test('the plan names only the packs that hold a missing file, and it names what changed', async (t) => {
   const fx = await mediaFixture(t);
   const index = await loadMediaIndex(fx.index);
   const all = makeMediaPlan({ index });
@@ -187,11 +192,15 @@ test('the plan names only the packs that hold a missing or changed file', async 
   assert.equal(some.missing, 1);
   assert.equal(some.changed, 1);
   assert.equal(some.extra, 1);
-  assert.deepEqual(some.packs.map((p) => [p.name, p.files.map((f) => f.k)]), [['pack-0002.tar', ['bm/7-960.webp']], ['pack-0003.tar', ['models/astrolabe.glb']]]);
-  assert.equal(some.classA, 4);
+  assert.deepEqual(some.packs.map((p) => [p.name, p.files.map((f) => f.k)]), [['pack-0002.tar', ['bm/7-960.webp']]]);
+  assert.deepEqual(some.changedFiles, ['models/astrolabe.glb']);
+  assert.equal(some.writes, 1);
+  assert.equal(some.writeBytes, 900);
+  assert.equal(some.classA, 2);
   const text = formatMediaPlan(some, { environmentName: 'uat', bucket: B }).join('\n');
-  assert.match(text, /to upload: 2 files \(1 missing, 1 changed\)/);
-  assert.match(text, /WARNING: 1 file\(s\) are in the bucket under the same name with other bytes/);
+  assert.match(text, /to upload: 1 files, /);
+  assert.match(text, /CHANGED under an old name: 1 file\(s\)\. None of them is uploaded/);
+  assert.match(mediaRefusals(some, { maxWrites: 9 }).join(), /^1 media file\(s\) are in the bucket with other bytes \(models\/astrolabe\.glb\).* a new name/);
   assert.match(text, /1 file\(s\) of the media manifest are no longer in the index\. They stay in the bucket/);
   const none = makeMediaPlan({ index, live: { v: 1, files: Object.fromEntries([...index.files].map(([k, e]) => [k, { h: e.h, n: e.n }])) } });
   assert.equal(none.writes, 0);
@@ -260,6 +269,32 @@ test('new files of the index download only their pack; what left the index is ne
   // The manifest still knows the file that left the index: it is still in the bucket.
   assert.ok(Object.hasOwn(jsonOf(s3, MEDIA_MANIFEST_KEY).files, 'bm/7-960.webp'));
   assert.match(lines.join('\n'), /2 file\(s\) of the media manifest are no longer in the index/);
+});
+
+test('other bytes under a name that the bucket has stop the upload: the file needs a new name', async (t) => {
+  const old = await mediaFixture(t);
+  const s3 = fakeS3();
+  await publishMedia({ store: testStore(s3), index: await loadMediaIndex(old.index), download: old.download, ...quiet });
+  const held = () => [...s3.objects].map(([key, value]) => `${key} ${sha256(value.bytes)}`).sort();
+  const before = held();
+  // One picture changed and one file is new: the run stops before either of them.
+  const media = { ...MEDIA, 'met/2-960.avif': bytesOf(2500, 33), 'met/3-960.avif': bytesOf(800, 34) };
+  const next = await mediaFixture(t, { media, packs: { ...PACKS, 'pack-0004.tar': ['met/3-960.avif'] } });
+  const index = await loadMediaIndex(next.index);
+  const run = (options) => publishMedia({ store: testStore(s3), index, download: next.download, ...quiet, ...options });
+  await assert.rejects(run({}), /refused: 1 media file\(s\) are in the bucket with other bytes \(met\/2-960\.avif\).* a new name/);
+  // The check before a deploy stops too, and a plan says that a real run would.
+  await assert.rejects(run({ requireComplete: true }), /met\/2-960\.avif/);
+  assert.equal((await run({ planOnly: true })).refused.length, 1);
+  assert.deepEqual(next.downloads, []);
+  assert.deepEqual(held(), before);
+  // Under a new name it goes up, and the old file stays for the pages that still ask for it.
+  const { 'met/2-960.avif': changed, ...rest } = media;
+  const named = await mediaFixture(t, { media: { ...rest, 'met/2b-960.avif': changed }, packs: { ...PACKS, 'pack-0001.tar': ['met/1-960.avif', 'met/1-480.avif'], 'pack-0004.tar': ['met/2b-960.avif'] } });
+  await publishMedia({ store: testStore(s3), index: await loadMediaIndex(named.index), download: named.download, ...quiet });
+  assert.deepEqual(named.downloads, ['pack-0004.tar']);
+  assert.ok(s3.objects.get(`${B}/morocco/media/met/2-960.avif`).bytes.equals(MEDIA['met/2-960.avif']));
+  assert.ok(s3.objects.get(`${B}/morocco/media/met/2b-960.avif`).bytes.equals(changed));
 });
 
 test('a pack that is not the one the index describes is refused, and nothing of it is uploaded', async (t) => {
@@ -336,7 +371,7 @@ test('the check before a deploy: every media file of the index must be in the bu
   const fx = await mediaFixture(t);
   const s3 = fakeS3();
   const index = await loadMediaIndex(fx.index);
-  await assert.rejects(publishMedia({ store: testStore(s3), index, download: fx.download, requireComplete: true, ...quiet }), /6 media file\(s\) of the index are not in the bucket .* run the Media workflow for uat first/);
+  await assert.rejects(publishMedia({ store: testStore(s3), index, download: fx.download, requireComplete: true, ...quiet }), /6 media file\(s\) of the index are not in the bucket\. .* run the Media workflow for uat first/);
   assert.deepEqual(fx.downloads, []);
   assert.equal(s3.objects.size, 0);
   await publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet });
@@ -397,7 +432,7 @@ test('the command line reads derived/media by default and goes to the bucket of 
   const fx = await mediaFixture(t);
   const s3 = fakeS3();
   const makeStore = (target) => testStore(s3, { bucket: target.bucket });
-  const result = await main(['--environment', 'production', '--index', fx.index, '--max-writes', '100'], { env: {}, log: () => {}, makeStore, download: fx.download });
+  const result = await main(['--environment', 'production', '--index', fx.index, '--max-writes', '100'], { env: {}, log: () => {}, makeStore, download: fx.download, whyNot: () => undefined });
   assert.equal(result.published, true);
   assert.ok(s3.objects.has('islam-museum-search/morocco/media/met/1-960.avif'));
   assert.ok(![...s3.objects.keys()].some((key) => key.startsWith('islam-museum-uat/')));
@@ -406,11 +441,154 @@ test('the command line reads derived/media by default and goes to the bucket of 
   }
 });
 
+test('a file goes to the bucket only when the records allow it: the others are left out with the reason, and nothing is deleted', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const index = await loadMediaIndex(fx.index);
+  const uploaded = () => [...s3.objects.keys()].filter((key) => key.includes('/morocco/media/')).sort();
+  const rule = (k) => (k.startsWith('met/1-') ? 'media/met-1: it carries the flag prophet-depiction' : k === 'sound/adhan.mp3' ? 'no media record names it' : undefined);
+  const lines = [];
+  const first = await publishMedia({ store: testStore(s3), index, download: fx.download, whyNot: rule, ...quiet, log: (line) => lines.push(line) });
+  assert.deepEqual(uploaded(), ['bm/7-960.webp', 'met/2-960.avif', 'models/astrolabe.glb'].map((k) => `${B}/morocco/media/${k}`));
+  assert.deepEqual(first.plan.leftOut.map((x) => x.k).sort(), ['met/1-480.avif', 'met/1-960.avif', 'sound/adhan.mp3']);
+  assert.match(lines.join('\n'), /LEFT OUT: 3 file\(s\)[\s\S]*met\/1-960\.avif: media\/met-1: it carries the flag prophet-depiction[\s\S]*sound\/adhan\.mp3: no media record names it/);
+  assert.doesNotMatch(lines.join('\n'), /ATTENTION/);
+  // The check before a deploy asks for the files that may be there, and for no other.
+  await publishMedia({ store: testStore(s3), index, download: fx.download, whyNot: rule, requireComplete: true, ...quiet });
+  // A picture that is withheld later stays in the bucket, and the plan tells a person to take it away.
+  const later = [];
+  const second = await publishMedia({ store: testStore(s3), index, download: fx.download, whyNot: () => 'withheld', ...quiet, log: (line) => later.push(line) });
+  const said = later.join('\n');
+  assert.match(said, /WITHHELD AND IN THE BUCKET: 3 file\(s\)/);
+  for (const k of ['bm/7-960.webp', 'met/2-960.avif', 'models/astrolabe.glb']) assert.ok(later.includes(`    in the bucket and withheld: ${k}, withheld`), k);
+  // The other three were never there: they stand in the general list, and no file stands in both.
+  assert.match(said, /LEFT OUT: 3 file\(s\)/);
+  for (const k of index.files.keys()) assert.equal(later.filter((line) => line.includes(k)).length, 1, k);
+  assert.equal(second.plan.extra, 0);
+  assert.equal(uploaded().length, 3);
+  // Without the rule nothing is read and nothing is written.
+  s3.ops.length = 0;
+  await assert.rejects(tool.publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet }), /whyNot is missing/);
+  assert.deepEqual(s3.ops, []);
+});
+
+test('the check before a deploy says how many files were left out, and fails while a withheld file is in the bucket', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const index = await loadMediaIndex(fx.index);
+  const hidden = (k) => (k.startsWith('met/1-') ? 'media/met-1: it carries the flag prophet-depiction' : undefined);
+  await publishMedia({ store: testStore(s3), index, download: fx.download, whyNot: hidden, ...quiet });
+  const check = async (whyNot, whole = index) => {
+    const lines = [];
+    s3.ops.length = 0;
+    try { await publishMedia({ store: testStore(s3), index: whole, download: fx.download, whyNot, requireComplete: true, ...quiet, log: (line) => lines.push(line) }); } catch (error) { lines.push(`FAILED ${error.message}`); }
+    assert.deepEqual(s3.ops.map((op) => op.op), ['get'], 'the check only reads');
+    return lines.join('\n');
+  };
+  const good = await check(hidden);
+  assert.match(good, /4 media file\(s\) of the index may be shown and are in the bucket\. 2 file\(s\) of the index were left out/);
+  assert.doesNotMatch(good, /Every media file|FAILED/);
+  // The record of a picture gets a flag after its files went up.
+  const late = (k) => hidden(k) ?? (k === 'met/2-960.avif' ? 'media/met-2: it carries the flag prophet-depiction' : undefined);
+  assert.match(await check(late), /FAILED 1 withheld media file\(s\) are in the bucket \(met\/2-960\.avif\)/);
+  // The packer takes a hidden picture out of the index too. Its file is still in the bucket, and the record still says why.
+  const without = { packs: index.packs, files: new Map([...index.files].filter(([k]) => k !== 'met/2-960.avif')) };
+  const gone = await check(late, without);
+  assert.match(gone, /in the bucket and withheld: met\/2-960\.avif, media\/met-2: it carries the flag prophet-depiction/);
+  assert.match(gone, /FAILED 1 withheld media file/);
+  // A file that merely left the museum is no withheld file: the plan counts it, and the deploy goes on.
+  assert.doesNotMatch(await check((k) => hidden(k) ?? (k === 'met/2-960.avif' ? 'no media record names it' : undefined), without), /FAILED/);
+});
+
+test('the check before a deploy finds a hidden picture and a card of human remains by the review alone', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const index = await loadMediaIndex(fx.index);
+  await publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet });
+  // Neither picture is in the index, and the hidden one has no record: only the manifest of the bucket names them.
+  const review = new MediaReview({ 'test.json': { about: 'A list made up for the test.', looked: [], clear: [], drop: [], flag: [], pictures: [
+    { id: 'media/met-31753', shows: 'A picture made up for the test.', say: 'hide', why: 'a reason' }, { id: 'media/met-9', shows: 'A picture made up for the test.', say: 'veil', why: 'a reason' },
+  ] } });
+  const rule = readUploadRule({ records: [], links: [], licences: {}, review });
+  // What the index names passes here; the question is what the bucket holds beside it.
+  const whyNot = (k) => (index.files.has(k) ? undefined : rule(k));
+  const check = () => publishMedia({ store: testStore(s3), index, download: fx.download, whyNot, requireComplete: true, ...quiet });
+  await check();
+  const manifest = jsonOf(s3, MEDIA_MANIFEST_KEY);
+  const hold = (...keys) => s3.objects.set(`${B}/${MEDIA_MANIFEST_KEY}`, { bytes: Buffer.from(JSON.stringify({ ...manifest, files: { ...manifest.files, ...Object.fromEntries(keys.map((k) => [k, { h: 'a'.repeat(64), n: 5 }])) } })) });
+  for (const k of ['met/31753-960.avif', 'share/met/31753.jpg', 'share/met/9.jpg']) {
+    hold(k);
+    await assert.rejects(check(), new RegExp(`1 withheld media file\\(s\\) are in the bucket \\(${k.replaceAll('.', '\\.')}\\)`), k);
+  }
+  // A picture that only left the museum stops nothing.
+  hold('met/77-960.avif');
+  await check();
+});
+
+test('a file that the bucket holds and its manifest does not name is never overwritten', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const index = await loadMediaIndex(fx.index);
+  const run = (more = {}) => publishMedia({ store: testStore(s3), index, download: fx.download, ...quiet, ...more });
+  await run();
+  const whole = new Map(s3.objects);
+  // The manifest is lost, and one file has other bytes than the index gives: nothing at all is written.
+  s3.objects.delete(`${B}/${MEDIA_MANIFEST_KEY}`);
+  const at = `${B}/morocco/media/met/2-960.avif`;
+  s3.objects.set(at, { ...s3.objects.get(at), bytes: Buffer.from('an older picture') });
+  s3.ops.length = 0;
+  await assert.rejects(run(), /refused: 1 media file\(s\) are in the bucket with other bytes \(met\/2-960\.avif\).* a new name/);
+  assert.ok(s3.ops.every((op) => op.op === 'get'));
+  assert.equal(s3.objects.get(at).bytes.toString(), 'an older picture');
+  // The same with a manifest that lacks only this file.
+  s3.objects.set(`${B}/${MEDIA_MANIFEST_KEY}`, whole.get(`${B}/${MEDIA_MANIFEST_KEY}`));
+  const manifest = jsonOf(s3, MEDIA_MANIFEST_KEY);
+  delete manifest.files['met/2-960.avif'];
+  s3.objects.set(`${B}/${MEDIA_MANIFEST_KEY}`, { bytes: Buffer.from(JSON.stringify(manifest)) });
+  await assert.rejects(run(), /met\/2-960\.avif/);
+  assert.equal(s3.objects.get(at).bytes.toString(), 'an older picture');
+  // With the right bytes in place the file is taken into the manifest, and nothing is sent again.
+  s3.objects.set(at, whole.get(at));
+  s3.objects.delete(`${B}/${MEDIA_MANIFEST_KEY}`);
+  fx.downloads.length = 0;
+  s3.ops.length = 0;
+  await run();
+  assert.deepEqual(fx.downloads, []);
+  assert.deepEqual(s3.ops.filter((op) => op.op !== 'get').map((op) => [op.op, op.key]), [['put', MEDIA_MANIFEST_KEY]]);
+  assert.deepEqual(Object.keys(jsonOf(s3, MEDIA_MANIFEST_KEY).files), Object.keys(MEDIA).sort());
+});
+
+test('a plan that would be refused for changed bytes ends with a failure, after it printed the plan', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const args = { env: {}, makeStore: (target) => testStore(s3, { bucket: target.bucket }), download: fx.download, whyNot: () => undefined };
+  await publishMedia({ store: testStore(s3), index: await loadMediaIndex(fx.index), download: fx.download, ...quiet });
+  const plan = ['--environment', 'uat', '--index', fx.index, '--plan-only'];
+  await main(plan, { ...args, log: () => {} });
+  const manifest = jsonOf(s3, MEDIA_MANIFEST_KEY);
+  manifest.files['met/2-960.avif'].h = sha256('older bytes');
+  s3.objects.set(`${B}/${MEDIA_MANIFEST_KEY}`, { bytes: Buffer.from(JSON.stringify(manifest)) });
+  const lines = [];
+  await assert.rejects(main(plan, { ...args, log: (line) => lines.push(line) }), /1 media file\(s\) are in the bucket with other bytes/);
+  assert.match(lines.join('\n'), /A real run would be REFUSED: 1 media file/);
+  assert.match(lines.join('\n'), /nothing was written/);
+});
+
+test('the command line asks the records of the museum: files that no record names are not uploaded', async (t) => {
+  const fx = await mediaFixture(t);
+  const s3 = fakeS3();
+  const result = await main(['--environment', 'uat', '--index', fx.index], { env: {}, log: () => {}, makeStore: (target) => testStore(s3, { bucket: target.bucket }), download: fx.download });
+  assert.equal(result.plan.leftOut?.length, 6);
+  assert.ok(result.plan.leftOut.every((x) => x.why === 'no media record names it'));
+  assert.equal(s3.objects.size, 0);
+});
+
 // The guard of the shared bucket, on the index that this museum has in git and not only on an invented one.
 test('the plan for the media of the museum has every file of the index, all under morocco/media/, and writes nothing', async () => {
   const index = await loadMediaIndex(new URL('../../derived/media', import.meta.url).pathname);
   const s3 = fakeS3();
-  const run = await publishMedia({ store: testStore(s3), index, download: async () => assert.fail('a plan downloads nothing'), planOnly: true, ...quiet });
+  const { readUploadRule } = await import('../../tools/deploy/lib/uploadable.ts');
+  const run = await publishMedia({ store: testStore(s3), index, whyNot: readUploadRule(), download: async () => assert.fail('a plan downloads nothing'), planOnly: true, ...quiet });
   const keys = run.plan.packs.flatMap((pack) => pack.files.map((f) => mediaKey(f.k)));
   assert.equal(keys.length, index.files.size);
   assert.ok(keys.length > 0);
