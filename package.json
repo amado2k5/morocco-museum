@@ -11,7 +11,9 @@
   "scripts": {
     "build": "node site/build.ts && node tools/deploy/manifest.mjs dist",
     "check": "node tools/check/run.ts",
-    "check:data": "node tools/check/run.ts hygiene encoding residue safety honorifics quran ids addresses gaps closed schema sources ties im values rawtext lives positions places-complete ledes licences reviewed cites accounts textlinks perspectives voice care doclinks contrast",
+    "import:plan": "node tools/ingest/import-plan.ts",
+    "import:new": "node tools/ingest/import-new.ts",
+    "check:data": "node tools/check/run.ts hygiene encoding residue safety honorifics quran ids addresses gaps closed schema sources ties im imports values rawtext lives positions places-complete ledes licences reviewed cites accounts textlinks perspectives voice care doclinks contrast",
     "check:built": "node tools/check/run.ts html links empty images weight shell sitemaps manifest floor coverage claims scripts territory care search texts deterministic",
     "check:browser": "node tools/check/browser.ts",
     "check:launch": "node tools/check/launch.ts",

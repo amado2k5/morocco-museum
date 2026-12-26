@@ -1,8 +1,11 @@
 {
-  "about": "APIs that their operator publishes for programs, with a policy for them. Such an API is an invitation (decision D63; the question is put to the founder and stays open). A row lets the harvest helper (scripts/common.py) pass the robots.txt rule for that one host and path prefix, and nothing else. A row never opens a closed host (schema/closed-sites.json). Rows: host, path prefix, the page where the operator publishes this API for programs, the day. Read by scripts/common.py and by the check `closed`.",
+  "about": "APIs that their operator publishes for programs, with a policy for them. Such an API is an invitation (decision D63; the question is put to the founder and stays open). A row lets the guard of the museum (tools/lib/guard.py) and the harvest helper (scripts/common.py) pass the robots.txt rule for that one host and path prefix, and nothing else. A row never opens a closed host (schema/closed-sites.json). Rows: host, path prefix, the page where the operator publishes this API for programs, the day. `hosts`: a host that has no robots.txt of its own and may be asked, with the reason and the day; only the guard of the museum reads it. Read by the check `closed` too.",
   "roads": [
     ["www.wikidata.org", "/w/api.php", "https://www.mediawiki.org/wiki/API:Etiquette", "2026-12-26"],
     ["commons.wikimedia.org", "/w/api.php", "https://www.mediawiki.org/wiki/API:Etiquette", "2026-12-26"],
     ["overpass-api.de", "/api/interpreter", "https://dev.overpass-api.de/overpass-doc/en/preface/commons.html", "2026-12-26"]
+  ],
+  "hosts": [
+    ["thumb.wikimedia.org", "no robots.txt of its own; the addresses came from the API of Commons", "2026-12-26"]
   ]
 }

@@ -396,6 +396,40 @@ After it: 128 objects (81, 41 and 6), 110 pictures shown, 18 hidden.
 **Measures.** 3,931 pages (7,016 files), with the records of islam.museum merged in. All 37 checks pass. 1,566 tests:
 1,556 pass, 10 wait, none fails.
 
+## Phase A · The import by manifest, and more documents on the shelf (26 December 2026)
+
+**What it was.** The ground work still brings files, and withdraws some. The tools of the museum listed folders of the
+drive, or read one manifest of several, each in its own way. Nothing said what had been imported, so nobody could say what was
+new. Now one reader decides which lines are live, each tool leaves a list of the lines that it took, and
+`npm run import:plan` compares the two.
+
+**What was found.**
+- The manifests are twelve files today and not one. A withdrawal is written in four ways: a flag, a class, a status, a list of its own.
+- `harvest_manifest.classified.jsonl` is an older copy of the big manifest with licence classes. Read as a manifest, it
+  would have brought back lines that were withdrawn since.
+- The book index has a new name with a date. The name stands in one place now, `bookIndex` in `schema/imports.json`.
+- The licence sentence and the class of a line do not always agree. "Licence Ouverte" had no class at all.
+- The guard of the museum's own requests was a file of the ground work. It is a file of the museum now, with the same
+  answers; a test asks both.
+- An address of a record that was withdrawn had only two ends: a redirect or a page "not found". It has a third, 410.
+
+**The documents shelf** has 30 documents: articles on the first people, the constitution of 2011, resolutions on Western
+Sahara, the census note, the record of the earthquake of 2023, and a table of the World Bank, whose figures are cited by
+series and year.
+
+**What went wrong, and was put right.**
+- A tool was started with `--help` to read its options. It has none, and it ran: it fetched eleven font files into a folder
+  that git ignores. They were removed. Read how a tool takes its arguments before you start it. Both tools that worked
+  this way ask the network only with `--fetch` now, and a test runs `--help` of each under a guard that ends it at the first socket.
+- A fresh reader of the branch found that a change of licence on the same bytes went unnoticed, that a cut of a cut of a
+  closed file was live, and that the census note was `cc-by` although its holder opens the figures only. All three are repaired.
+- The lists then held the rights sentence of each line, and with it would have come the e-mail addresses of librarians. An
+  older test failed and showed it. The addresses are taken out, and the check refuses a list that holds one.
+- While this was built, the tools of the Met and of Commons came to the main branch and listed folders of the drive. They
+  take their files through the live lines now, and a changed file is read again; before, the work file kept the old one.
+
+**Decision.** D75.
+
 ## 26 December 2026 · Events, groups, works and subjects, and the floor of a page
 
 The Wikidata tool learned four more classes: 150 events, 12 groups, 2 works and 5 subjects. Most of what the harvest offers stayed out, and the

@@ -16,12 +16,13 @@ import { findBlocked } from '../safety/blocked.ts';
 import { stopsByWords } from './lib/blocked-ties.ts';
 import { gapsFile } from './lib/gaps.ts';
 import { gapsText, itemsOf, LISTS, mustFile, mustText, openItems, OWN_REASONS, verdictOf, type Item, type Must } from './lib/must.ts';
-import { RAW, ROOT, WORK } from './lib/paths.ts';
+import { rawFile } from './lib/manifest.ts';
+import { ROOT, WORK } from './lib/paths.ts';
 import { blockedIds, classify, wdEntities, type WdEntity } from './lib/wd.ts';
 
 const MARK = 'residue-ok: the name stands in the harvested list, and this row leaves it out';
 const COPIES = join(WORK, 'must');
-const harvest = join(RAW, 'index', 'must-not-miss');
+const harvest = rawFile('index/must-not-miss');
 const blocked = blockedIds();
 if (existsSync(harvest)) {
   mkdirSync(COPIES, { recursive: true });
