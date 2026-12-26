@@ -370,6 +370,14 @@ test('a book that is public domain on the word of its holder alone is copied onl
   assert.deepEqual(withOwnCheck({ cls: 'pd', basis: 'harvest list morocco-books.json: pd' }, false, 1985), { cls: 'pd', basis: 'harvest list morocco-books.json: pd' });
   // A class that is closed already stays as it is.
   assert.equal(withOwnCheck({ cls: 'read-only', basis: 'x' }, true, 1990).cls, 'read-only');
+  // A sentence that is read as the holder's statement (`stated-pd`) is confirmed by the year, on each side of the limit.
+  const said = { cls: 'stated-pd', basis: 'harvest manifest: Public domain (the library says so)' };
+  assert.deepEqual(withOwnCheck(said, true, 1930), { cls: 'pd', basis: said.basis });
+  assert.deepEqual(withOwnCheck(said, true, 1931), { cls: 'stated-pd', basis: `${said.basis}; printed in 1931, so the year of print does not confirm the statement` });
+  assert.equal(withOwnCheck(said, true, undefined).cls, 'stated-pd');
+  assert.match(withOwnCheck(said, true, undefined).basis, /no year of print is known/);
+  // The class that a person gave in a harvest list is not changed by the year.
+  assert.deepEqual(withOwnCheck({ cls: 'stated-pd', basis: 'harvest list x' }, false, 1900), { cls: 'stated-pd', basis: 'harvest list x' });
   // The new class is less open than every class that may be copied, and more open than "read and cite only".
   assert.equal(stricter('pd', 'stated-pd'), 'stated-pd');
   assert.equal(stricter('stated-pd', 'read-only'), 'read-only');

@@ -419,6 +419,9 @@ the page says "Public domain, as its holder states". A volume printed in or befo
 agree. A book that a harvest list names keeps the status that a person gave it. The class `morocco-pd` set the
 example: it also is public domain by a statement that the museum has not checked for other countries, and it is not
 copied either. `tests/library-morocco.test.ts` holds the rule.
+(Since 26 December 2026 the rule is a promotion and not a demotion. The statement of a holder is read as `stated-pd`, by a
+row of `schema/licence-statements.json`. A latest possible year of print of 1930 or earlier (D66) makes the book `pd`. After
+1930, or without a known year, it stays `stated-pd`. So a book whose year nobody reads is closed. No record changed its class.)
 
 **D55 · The working copy for the daily work is on the internal disk. The image on the drive keeps the main clone.**
 The build image lies on the shared drive. On 26 December 2026 the test suite took 183 to 463 s on the image (five
@@ -800,7 +803,9 @@ the line that the ground work writes for each file that it has finished. So:
 
    A row may hold `{ref}` in the place of an item's reference, so that the next map of a series needs no new row. It takes
    letters without accents, digits and the signs `. _ / -`, without a space and with at least one digit. Nothing else in a row
-   is a pattern. A row may also give a class that nobody copies (`stated-pd`).
+   is a pattern. A row may also give a class that nobody copies: `stated-pd` for the statement of a holder. The year of print
+   of the record then decides (D54): the check `imports` reads such a line as `pd` for a record printed in 1930 or earlier, and
+   as `stated-pd` for every other.
 
    When a line has a sentence, the sentence decides. If it is open neither by the grammar nor by a signed row, the line is
    not open, whatever `license_class` it carries. (Before 26 December 2026 the class of the line stood in that case, so
