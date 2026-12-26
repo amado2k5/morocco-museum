@@ -3,8 +3,10 @@
 import { forbiddenTies } from '../ingest/lib/living.ts';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { blockedInWork } from '../ingest/lib/blocked-ties.ts';
 import { classFolders, recordLine } from '../ingest/lib/jsonl.ts';
 import { listProblems, pairProblems, type OfficialDocument } from '../ingest/lib/official-documents.ts';
+import { WORK } from '../ingest/lib/paths.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
 import { CLASSES, type Rec } from '../ingest/lib/types.ts';
 import { findBlocked } from '../safety/blocked.ts';
@@ -240,12 +242,31 @@ export const sourcesCheck: Check = {
   },
 };
 
+/** The one place that may hold an id of the hard block: the list `leave_out` itself, which has ids and no name. */
+const LEAVE_OUT = 'schema/record-fixes.json';
+/**
+ * The hard block reaches further than words: an id that a reader left out, and an id or a name that the ingest drops
+ * because a statement ties it to a listed organisation (tools/ingest/lib/blocked-ties.ts), stands in no tracked list.
+ * The message gives the place and never the id or the name.
+ */
+export function leftOutProblems(files: Iterable<[file: string, text: string]>, ids: Iterable<string>, names: Iterable<string> = []): Problem[] {
+  const blocked = new Set(ids), said = [...names].filter((n) => n.length > 5);
+  const problems: Problem[] = [];
+  for (const [file, whole] of files) {
+    const text = file === LEAVE_OUT ? whole.replace(/"leave_out": \[[^{}]*?\n  \]/, (list) => list.replace(/[^\n]/g, '')) : whole;
+    text.split('\n').forEach((line, i) => {
+      if ((line.match(/\bQ\d+\b/g) ?? []).some((q) => blocked.has(q)) || said.some((n) => line.includes(n))) problems.push({ file, line: i + 1, message: 'the hard block: the line holds an entity that the museum names nowhere; remove the row' });
+    });
+  }
+  return problems;
+}
+
 // Files that hold the patterns themselves or test them.
 const SAFETY_EXEMPT = new Set(['tools/safety/blocked.ts', 'tests/safety.test.ts']);
 
 export const safetyCheck: Check = {
   name: 'safety',
-  about: 'no record, prose file or page source names a listed organisation (the content-safety rule)',
+  about: 'no record, prose file, page source or tracked list names a listed organisation, or a person whom the hard block leaves out (the content-safety rule)',
   run() {
     const problems: Problem[] = [];
     eachLine((file, line, text) => {
@@ -261,6 +282,10 @@ export const safetyCheck: Check = {
         for (const hit of findBlocked(text)) problems.push({ file, line: i + 1, message: `content-safety: the text matches the blocked entry "${hit.label}"` });
       });
     }
+    // Without the work folder the ids of the readers are known; with it, every id that the ingest drops.
+    const ids = blockedInWork(WORK, (schema('record-fixes.json') as { leave_out: string[][] }).leave_out.map((r) => r[0]!));
+    const lists = trackedFiles().filter((f) => (f.startsWith('index/') || f.startsWith('schema/')) && isText(f));
+    problems.push(...leftOutProblems(lists.map((f): [string, string] => [f, read(f).toString('utf8')]), ids.ids, ids.names));
     return problems;
   },
 };

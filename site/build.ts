@@ -10,12 +10,12 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { Out } from './lib/out.ts';
 import { byImportance, byName, load, type R } from './lib/store.ts';
 import { buildAssets } from './lib/assets.ts';
-import { h } from './lib/html.ts';
+import { h, raw } from './lib/html.ts';
 import { t } from './lib/strings.ts';
 import { fullName } from './lib/titles.ts';
 import { arabicIndex } from './templates/arabic.ts';
 import { azIndex, listPages } from './templates/lists.ts';
-import { hasThumb } from './templates/parts.ts';
+import { hasThumb, rowsSection } from './templates/parts.ts';
 import { CLASS_INDEX, GROUP_CAP, groupSlug, OWN_PAGES, recordPage } from './templates/record.ts';
 import { hallPages, placeWays } from './templates/halls.ts';
 import { doorPages } from './templates/doors.ts';
@@ -67,6 +67,7 @@ if (assetsOnly) {
   console.log(`assets: ${out.files.size} files`);
   process.exit(0);
 }
+out.moved = new Map([...store.byId.values()].filter((r) => r.low).map((r) => [`/${r.id}/`, r.url]));
 const counts: Record<string, number> = {};
 const bump = (k: string, n = 1) => { counts[k] = (counts[k] ?? 0) + n; };
 
@@ -79,6 +80,8 @@ for (const [cls, list] of store.byClass) {
   if (only && !only.includes(cls)) continue;
   let n = 0;
   for (const r of sample < Infinity ? sampled(list) : list) {
+    // A record below the floor of a page is a row on the page of its parent.
+    if (r.low) continue;
     if (n++ >= limit) break;
     const { html, groups } = recordPage(store, r);
     out.page(r.url, html);
@@ -108,8 +111,8 @@ if (!only) {
     bump('page:index', azIndex(store, out, {
       base, title, full: t('list.az', title), items: list, crumbs: hallCrumb, hall: c.hall,
       featured: list.filter((r) => r.imp === 1).sort(byImportance).slice(0, 100),
-      ...(cls === 'place' ? { top: placeWays(store) } : {}),
-      ...(beside ? { intro: t('list.states.intro'), top: h`<p><a href="${base}neighbours/">${t('list.states.neighbours')}</a></p>` } : {}),
+      ...(cls === 'place' ? { top: placeWays(store) } : {}), rows: rowsSection(store, base),
+      ...(beside ? { intro: t('list.states.intro'), top: h`<p><a href="${base}neighbours/">${t('list.states.neighbours')}</a></p><p>${raw(t('list.states.territory'))}</p>` } : {}),
     }));
     if (beside) {
       bump('page:index', listPages(store, out, {
