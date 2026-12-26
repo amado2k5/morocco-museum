@@ -9,7 +9,7 @@ carries its source and its date. This document says which maps exist, how each i
 |---|---|---|---|
 | Tile map | chapters, lands, the Turns strip | one square for each of the 14 lands; no coast, no line | built (Set 1 design, Set 2 engine) |
 | Locator | the page of a record with a position | the land, the high ground, the rivers, one mark | built (Set 3) |
-| Atlas | `/land/atlas/` | terrain, rivers, settlements, the points of the records | Set 8 |
+| Atlas | `/land/atlas/` | terrain, land cover, water, the points of the records; no line | built, with the tiles of one land as proof (D68) |
 
 ## 2. The locator
 
@@ -43,18 +43,83 @@ To make the drawing again:
 
     uv run tools/maps/build_locator.py --raw /Volumes/LaCie/morocco-museum-raw --work /Volumes/morocco-build/work
 
-## 3. Checked
+## 3. The atlas
+
+The rule is decision D68. The page is `/land/atlas/`.
+
+**The parts.**
+
+| Part | File |
+|---|---|
+| The page, complete without scripts | `site/templates/atlas.ts` |
+| The points: `/atlas/index.json`, `/atlas/top.json`, one file for each land | `site/lib/atlas.ts` |
+| The script of the map | `site/scripts/atlas.js` |
+| Which files of points are asked for, and what the page says about them | `site/scripts/atlas-points.js` |
+| The layer that reads the tiles | `site/scripts/basemap-layer.js` |
+| The styles | `site/styles/atlas.css` |
+| Leaflet and PMTiles, copied from `node_modules` into `assets/vendor/` | `site/lib/assets.ts` |
+| The overlays: the list and its rule | `schema/map-overlays.json`, `site/lib/overlays.ts` |
+| The land under the points | `tools/maps/build_basemap.py`, `tools/maps/styles.json` |
+
+**Without scripts** the page is the list of the 14 lands and the 12 regions, each with the drawing of the locator, its
+places as dots, and a link. The same lists stand under the map when scripts run. When the script of the map cannot
+run, they are the page again.
+
+**The land** is two PMTiles archives of WebP tiles, one for each theme. A tile has 512 pixels. It stands on 256 CSS
+pixels on a dense screen and on 512 on another. The script reads the zooms from the header of the archive. Where the
+archive has no tile, the layer draws the part of a wider tile that covers the same ground: less detail, never a hole.
+
+- The drawing has six kinds of ground: bare ground and sand, scrub and grass, cropped or irrigated land, forest,
+  built land, water. WorldCover has one class for bare ground and sand, so the atlas cannot tell them apart.
+- The sea and the inland water have one colour. WorldCover gives the open sea no value, and two colours would draw a
+  line between the two that is not on the ground.
+- The heights and the land cover on the drive end at 36.0 degrees north. The frame ends at 36.6. The drawing fades
+  into the page from 35.92 to 36.0 degrees, north of every place of the museum. The south of Iberia is not drawn.
+- `tests/basemap.test.ts` holds that a name is readable on every colour of the ground (4.5:1), that a point stands
+  out from it (3:1), and that the tool opens the two sources and nothing else.
+
+**The points** are the records of places and monuments with a position. The colour says the family of the land, the
+shape says the group: a town or village, a commune (a ring), an ancient place, a monument, a place of nature. A
+region, a province, a prefecture and a river are no points: one position does not say where they are. A record whose
+position the museum doubts is no point. Below zoom 8 the page asks for the best-known places only. From zoom 8 it asks
+for the files of the lands in view. A land that the visitor chooses comes whole at any zoom. The first view of a phone
+asks for two small files.
+
+**Three states of the points** are tested in `tests/atlas.test.js`, and in a browser by `npm run check:browser`: the
+points come; a land without a point says so; a file does not come, the map says so, and the lists stay.
+
+**The address** holds the view: `/land/atlas/?at=10/34.0433/-5.0033`, or a land: `/land/atlas/?land=draa`. The
+page of a place links to its point.
+
+**An overlay** is added in one place, `schema/map-overlays.json`:
+
+    {"id": "…", "label": "…", "file": "schema/overlays/….json", "source": "…", "url": "https://…", "date": "2015-02-20"}
+
+The file is GeoJSON with lines only. The build stops when the source, its address or the date is missing. The switch is
+off when the page opens; the source and the date stand beside it, with the sentence that the line is the source's. The
+list is empty in version 1. A line also needs its credit on the licences page.
+
+**The tiles.** The commands, the measured sizes and times, and the way from the proof to the full build are in
+[`tools/maps/README.md`](../../tools/maps/README.md). The archives are not in git: the hygiene check refuses them, as
+in the sister museum. `derived/tiles/tiles.json` holds their names, sizes and hashes. A deploy takes them from the
+release `media-packs`.
+
+## 4. Checked
 
 - Tangier, Fez, Oujda, Marrakesh, Laayoune and Dakhla were drawn as marks on the drawing and looked at: each lies
   where it lies on the ground (26 December 2026). The test holds the directions for four of them (target T9).
 - The page of Fez was looked at in both themes in the local server. No console message.
 
-## 4. Open
+## 5. Open
 
-- **Set 8.** More rivers. The Draa, the Tensift, the Ziz, the Bou Regreg and the Loukkos are not in Natural Earth.
-  The OpenStreetMap extract on the drive has them (ODbL: credit on the licences page).
-- **Set 8.** The atlas, and the choice of what it draws for a boundary. Any line needs its source and its date
-  beside it.
+- **Rivers.** The locator has four rivers from Natural Earth. The atlas has no river line at all: it does not use
+  Natural Earth (D68), and the OpenStreetMap extract on the drive is closed (D64). It shows open water only. Missing as
+  lines: the Moulouya, the Sebou, the Oum Er-Rbia, the Sous, the Draa, the Tensift, the Ziz, the Bou Regreg and the
+  Loukkos. They need a source that a program may read.
+- **The full build of the land**, zoom 5 to 11 for the whole frame (`tools/maps/README.md`), and the two archives in
+  the release before the first deploy.
+- **The overlay of the regions** (the administrative division of 2015), if a work order asks for it.
+- **The filter by chapter** that the design names (`03-design-system.md`) is not built.
 - **Set 4.** The shapes of the provinces (geoBoundaries ADM2) are needed to find the province of a place by its
   point. They are used for that sum only; no page draws them unless a decision says so, with source and date.
 - **Launch.** Compare the notice of the Copernicus DEM on the licences page word for word with the licence page.
