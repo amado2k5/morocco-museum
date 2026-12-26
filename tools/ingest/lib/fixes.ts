@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './paths.ts';
-import type { DateV, Src } from './types.ts';
+import type { DateV, Rec, Src } from './types.ts';
 
 export type PartiesRow = { wikidata: string; label: string; sides: [string, string][][]; src: Src; says: string };
 /** `in`: only in the events that are part of this one. */
@@ -34,7 +34,7 @@ export type FixFile = {
   descs: string[][];
   /** Dates that the stored Wikidata does not have, or has wrong (then `leftOut` names the wrong one), from a book; or the right date for a record of islam.museum (`im`), or `null` where that record has the date of a namesake. */
   dates: { wikidata?: string; im?: string; label: string; start?: DateV | null; end?: DateV | null; src: Src; says: string }[];
-  /** Wikidata id, label of the source, the kinds of the care notice (docs/editorial/frames.md, frame 4), reason. */
+  /** Wikidata id, label of the source, the kinds of the care notice (docs/editorial/frames.md, frame 4), reason; the record, where the entity has two. */
   care?: string[][];
   /** Wikidata id and label of an event, Wikidata id and label of the region that its statement names, the land of the museum, reason. */
   eventIn?: string[][];
@@ -60,6 +60,14 @@ export type FixFile = {
   /** Former id, id today. */
   former: string[][];
 };
+
+/** The record with the kinds of the care notice that its row of `care` names, beside those that it has. A fifth value is the one record that takes them, where an entity has two (a state and its house). */
+export function withCare(rec: Rec, row: string[] | undefined): Rec {
+  const more = row?.[2]?.split(',').map((k) => k.trim()).filter(Boolean) ?? [];
+  if (!more.length || (row![4] && row![4] !== rec.id)) return rec;
+  const had = Array.isArray(rec.x?.care) ? rec.x.care as string[] : [];
+  return { ...rec, flags: [...new Set([...(rec.flags ?? []), 'care'])], x: { ...rec.x, care: [...new Set([...had, ...more])] } };
+}
 
 let file: FixFile | undefined;
 export function fixesFile(): FixFile {

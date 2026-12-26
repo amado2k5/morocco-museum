@@ -95,8 +95,9 @@ jobs:
       - name: Print the plan
         env:
           # The sync refuses a projection with fewer nodes than this: a sign that records are missing from the
-          # checkout. Raise it as the museum grows, here and in the last step.
-          MIN_NODES: '15000'
+          # checkout. 80 percent of the measured nodes, rounded down to a thousand: `npm run graph:min-nodes`
+          # prints it, and the launch check compares the two. Never type it from memory. The last step has the same.
+          MIN_NODES: '1000'
         run: |
           node tools/graph/sync.ts --dry-run --offline --min-nodes "$MIN_NODES" --summary "$GITHUB_STEP_SUMMARY"
 
@@ -119,7 +120,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           ALLOW_LARGE_DELETE: ${{ inputs.allow_large_delete }}
           # The same floor as in the plan above.
-          MIN_NODES: '15000'
+          MIN_NODES: '1000'
         run: |
           args=(--min-nodes "$MIN_NODES" --summary "$GITHUB_STEP_SUMMARY")
           write=false

@@ -38,6 +38,10 @@ docs/kickoff/concepts-*/*.png
 /making-of/
 docs/kickoff/concepts-*/*.zip
 
+# What the build measures of itself (site/lib/coverage.ts, site/lib/claims.ts)
+/derived/coverage.json
+/derived/claims.json
+
 # Build output, dependencies and caches (they live only in the APFS build image)
 node_modules/
 /dist/

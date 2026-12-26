@@ -97,10 +97,11 @@ The identifiers in this example are left open on purpose: an identifier is never
 | `ext` | Identifiers in other systems |
 | `img[]` | Media record ids; the first is the lead picture |
 | `src[]` | The sources of the record. Every fact, name and edge points to one by index. At least one is required |
+| `x` | Further fields of a class. `x.ds`: the index in `src` of the source that `desc` is copied from. `x.dh`: the SHA-256 of the trimmed English description of the entity of Wikidata that the record is made from (the hash of the empty text where it has none); the check `ledes` compares it with `desc`. The ingest writes it; `tools/ingest/description-hash.ts` writes it into the records that are there |
 | `prov` | Which tool or model wrote the record, and its version |
 | `own` | `"im"` when islam.museum owns the record; such a record is never edited here |
 | `imp` | Importance: 1 cornerstone, 2 major, 3 the rest |
-| `flags[]` | Handling flags from `schema/flags.json`: `human-remains`, `prophet-depiction`, `no-depiction`, `contested`, `care`, `western-sahara`, `rough-position`, `romanised`, `below-floor` |
+| `flags[]` | Handling flags from `schema/flags.json`: `human-remains`, `prophet-depiction`, `no-depiction`, `contested`, `care`, `western-sahara`, `rough-position`, `romanised`, `below-floor` (reserved; the build works the floor out, and the check `floor` refuses the flag in `data/`) |
 
 **JSON Lines in shards, not one file a record.** A shard is a text file of about 8 MB at most, sorted by id, named by
 the source that owns it, and a record's shard is fixed by a hash of its id. More than 100,000 small files would be
@@ -201,8 +202,8 @@ Rules that every tool keeps:
 
 - **A tie to Morocco** (`tools/ingest/lib/belong.ts`): a person, event, work, group or topic gets a record only with a
   reason, and the reason is kept as data.
-- **The floor** (T6) is computed after all tools ran: a record below it keeps its line in `data/` with the flag
-  `below-floor`, is found by the search and stands in the lists and the open data, and gets no page.
+- **The floor** (T6) is worked out at each build (`site/lib/floor.ts`) and never written into `data/`: a record below it keeps its line there, is a
+  row on the page of its parent, is found by the search and stands in the lists and the open data, and gets no page.
 - **The name guard**: every alias and description from Wikidata passes the guard before it reaches a record; an
   Arabic alias that shares no word with the name is read by eye.
 - **The licence**: the class comes from `manifests/harvest_manifest.classified.jsonl` through `schema/licences.json`.
@@ -288,6 +289,21 @@ New here, one for each promise of the plan (`plan.md`, section 2): `places-compl
 cut-off slug. On the built site, `links` also refuses a link to a place inside a page (`/land/#h-regions`) when the
 page has no element with that id, and `empty` refuses a `<nav>` without a link and a list without an item: a
 template that has nothing to list says so in a sentence.
+
+The checks of decision D77, one line each:
+
+| Check | Holds | File |
+|---|---|---|
+| `floor` | a page exists exactly for each record at or above the floor; a record below it is a row with an anchor, a search entry and a line of the data, its address leads to its parent, and it is no node of the graph (T6); no page links to a record without a page | `tools/check/floor.ts`, the rule in `site/lib/floor.ts` |
+| `ties` | a person, object, monument, event, work or group that lies in no place of the museum says what ties it to Morocco (D72) | `tools/check/ties.ts` |
+| `coverage` | `derived/coverage.json` is the measure of the records of today; every text meets the floor of its kind, or a row of `schema/gaps.json` says why not, in 12 words or more of its own and with three known places that were searched (T3 to T5); `npm run coverage` writes the figures | `tools/check/coverage.ts` |
+| `claims` | every figure about the museum is printed by its key from the data, and the counts of a page's own lists are those that the build recorded; no number in digits or above twelve is typed beside a noun of the stock: in a string, in a template, on any built page (T19), and in a string, a page about the museum or the change log no number word from four on; the number of the chapters, lands, quarters and doors is that of the schema; `llms.txt` and the index of the open data say what the records say; the fixed facts stand in `schema/claims.json` | `tools/check/claims.ts`, the finder in `tools/check/counts.ts` |
+| `scripts` | Arabic, Tifinagh and Hebrew name their language and direction, are isolated from the words beside them, keep their brackets, and are in the subset typeface (T13) | `tools/check/scripts.ts` |
+| `sitemaps` | every page is in one sitemap; the one exception is a day of the calendar without a record | `tools/check/built.ts` |
+| `territory` | also: the page of a chapter since 1956 carries the standing note on Western Sahara | `tools/check/territory.ts` |
+| `deterministic` | a second build writes the bytes of `dist/`, and the generator reads no clock and no chance (T17); the last check of `npm run check` | `tools/check/deterministic.ts` |
+| `npm run check:deterministic` | two builds give the same bytes (T17); a command of its own and a step of `validate` | `tools/check/deterministic.ts` |
+| `npm run check:launch` | what is not yet full, by name: accounts, doors, title pages by volume, resolutions (`schema/standing.json`), records without the hash of their stored description, sources of people without a date of death, first words, `MIN_NODES` | `tools/check/launch.ts` |
 
 ## 11. Workflows
 

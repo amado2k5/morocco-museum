@@ -6,6 +6,7 @@ import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Fact, Src } from '../../tools/ingest/lib/types.ts';
 import { careNotice } from '../lib/care.ts';
 import { underCaution } from '../../tools/media/lib/published.ts';
+import { CLASS_INDEX, OWN_PAGES } from '../lib/class-index.ts';
 import { officeWords } from '../lib/calendar.ts';
 import { bounded, date, dayWords, hijriYears, isBound } from '../lib/dates.ts';
 import { IM_VERSIONS } from '../../tools/ingest/lib/im-version.ts';
@@ -14,7 +15,7 @@ import { dataSources, licenceOf } from '../lib/licence.ts';
 import { placeMapOf } from '../lib/locator.ts';
 import { accountSection, locWords, Notes, opensWith, plain, stripCites } from '../lib/prose.ts';
 import { volumeAndPage } from '../lib/scan.ts';
-import { byImportance, byName, LIST_OF, rowsOf, type Land, type R, type Store } from '../lib/store.ts';
+import { byImportance, byName, type Land, type R, type Store } from '../lib/store.ts';
 import { hasString, t } from '../lib/strings.ts';
 import { partsOf, type TextPage } from '../lib/texts.ts';
 import { cardsOf, type PageCards } from '../lib/views.ts';
@@ -42,13 +43,7 @@ export const UNIT_CAP = 150;
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 const sentence = (s: string) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : s);
 
-// Where the list of all records of a class is, and what the hall calls it.
-export const CLASS_INDEX: Record<string, string> = {
-  ...LIST_OF, holder: '/collection/holders/', state: '/time/states/', source: '/library/sources/',
-  story: '/stories/', period: '/time/', land: '/land/', door: '/doors/',
-};
-/** Classes whose pages another template makes: they have no list from A to Z and no record page of the common kind. */
-export const OWN_PAGES = ['period', 'land', 'door', 'story'];
+export { CLASS_INDEX, OWN_PAGES };
 
 export type Group = {
   key: string; title: string; list: R[];
@@ -73,7 +68,7 @@ export function connections(store: Store, r: R): Group[] {
   const add = (key: string, title: string, id: string, cert?: unknown) => {
     const x = store.byId.get(id);
     // A record without a page of its own that is a row of this page stands in the part "Also recorded here" only.
-    if (!x || (x.low && x.parent === r.id) || x.cls === 'media' || x.cls === 'period' || x.cls === 'land' || x.cls === 'door') return;
+    if (!x || (x.below && x.parent === r.id) || x.cls === 'media' || x.cls === 'period' || x.cls === 'land' || x.cls === 'door') return;
     let g = groups.get(key);
     // "Spouse" reads the same in both directions, and "Written by" is the other side of "author of": one list.
     g ??= [...groups.values()].find((o) => o.title === title);

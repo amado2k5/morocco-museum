@@ -420,7 +420,7 @@ export async function answer(q, index, load, file) {
 }
 
 // The early pictures are the one kind of result whose address does not begin with its class.
-/** The class of a result, read from its address: "/place/fes/" is a place, and "/place/fes/#row-event-a-siege" the row of an event on its page. */
+/** The class of a result, read from its address: "/place/fes/" is a place. Of an address that ends in the anchor of a row ("/place/fes/#row-event-a-siege") it is the class of the row. */
 export const classOf = (url) => /#row-([a-z]+)-/.exec(url)?.[1] ?? (url.startsWith('/collection/pictures/') ? 'pictures' : url.split('/')[1]);
 
 /** The classes that a form can limit the search to: the form "Find your town" of the home page sends `in=place`. */

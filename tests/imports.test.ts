@@ -10,7 +10,7 @@ import { importsFileProblems, licenceProblems, listProblems, pathsOf, recordProb
 import { closedSites } from '../tools/ingest/lib/closed.ts';
 import { importsFile, noManifestFor, planOf, readImports, rowOf, STATE, stateProblems, takenOf, writeImports, type Imports, type State, type Taken } from '../tools/ingest/lib/imports.ts';
 import { ledger, liveLine, liveLines, manifestFiles, rawFile, type ManifestLine } from '../tools/ingest/lib/manifest.ts';
-import { readStatements } from '../tools/ingest/lib/licence.ts';
+import { latestPrintYear, readStatements } from '../tools/ingest/lib/licence.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { importsCheck } from '../tools/check/imports.ts';
 
@@ -331,10 +331,11 @@ test('the statement of a holder is confirmed by the latest year of print of the 
   for (const dates of [{ start: year(1930) }, { start: year(1909), end: year(1930) }, { end: year(1930, { note: 'or earlier' }) }, { start: { y: 1928, p: 'circa', note: 'the catalogue gives 1928 or 1930' } }]) {
     assert.equal(says(dates), '', JSON.stringify(dates));
   }
-  for (const dates of [{}, { start: year(1931) }, { start: year(1926), end: year(1931) }, { start: year(1896, { note: 'or later' }) }, { start: { y: 1911, p: 'circa' } }, { start: year(1910), end: { y: 1911, p: 'circa' } },
+  for (const dates of [{}, { start: year(1931) }, { start: year(1935), end: year(1920) }, { start: { y: 1920, p: 'circa', note: 'the catalogue gives 1920 or 1935' }, end: year(1925) }, { start: year(1926), end: year(1931) }, { start: year(1896, { note: 'or later' }) }, { start: { y: 1911, p: 'circa' } }, { start: year(1910), end: { y: 1911, p: 'circa' } },
     { start: { y: 1930, p: 'circa', note: 'the catalogue gives 1930 or 1931' } }, { start: { y: 1920, p: 'decade' } }, { start: year(1920, { note: 'a note of another kind' }) }]) {
     assert.match(says(dates), /is stated-pd/, JSON.stringify(dates));
   }
+  assert.equal(latestPrintYear({ start: year(1935), end: year(1920) }), 1935, 'the later year of a range, in whatever order it stands');
   // The year confirms the statement of a holder and opens nothing else.
   assert.match(says({ start: year(1900) }, 'a/closed.json'), /is read-only/);
   assert.match(says({ start: year(1900) }, 'a/nc.json'), /is nc/);
@@ -388,6 +389,7 @@ test('schema/imports.json has no fault, and each fault is found', () => {
   const cases: [Partial<Imports>, RegExp][] = [
     [{ order: [...real.order, 'nowhere'] }, /the order names the step nowhere/], [{ order: ['base'] }, /is not in the order/],
     [{ steps: { ...real.steps, base: { run: ['node tools/none.ts'] } } }, /is no tool of this repository/], [{ steps: { ...real.steps, ancient: { run: [] } } }, /names no work order/],
+    [{ steps: { ...real.steps, base: { ...real.steps.base!, held: { 'node tools/none.ts': 'a hole' } } } }, /holds back/], [{ steps: { ...real.steps, base: { ...real.steps.base!, held: { [real.steps.base!.run[0]!]: ' ' } } } }, /gives no reason/],
     [{ tools: { ...real.tools, ghost: 'base' } }, /does not run the tool ghost/], [{ rows: [...real.rows, real.rows[0]!] }, /has two rows/],
     [{ rows: [{ path: 'x/' }] }, /must have a tool/], [{ rows: [{ path: 'x/', tool: 'ghost' }] }, /not in "tools"/],
     [{ noManifest: [] }, /the book index .* has no manifest line/], [{ noManifest: [['index/', [], '']] }, /names no tool or no reason/],
@@ -397,4 +399,13 @@ test('schema/imports.json has no fault, and each fault is found', () => {
 
 test('the lists in git and the records agree', async () => {
   assert.deepEqual(await importsCheck.run(), []);
+});
+
+test('import:new stops before must.ts, names the known hole, and runs nothing after it', () => {
+  const raw = harvest({ 'harvest_manifest.jsonl': [line('a/x')] });
+  // The stop stands before the branch of the dry run, so a dry run proves it and can write nothing if it is lost.
+  const run = spawnSync(process.execPath, ['tools/ingest/import-new.ts', '--from', 'measures', '--dry-run'], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_WORK: '/nonexistent' } });
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /stopped before "node tools\/ingest\/must\.ts": it has a known hole: a run would drop four rivers/);
+  assert.doesNotMatch(run.stdout, /must\.ts|coverage\.ts/);
 });

@@ -11,7 +11,7 @@
 //   4. The only bindings are the bucket (SITE_BUCKET) and the graph service (GRAPH).
 import {
   GONE_KEY, NOT_FOUND_KEY, NO_CACHE, NO_STORE, REDIRECTS_KEY, REDIRECT_CACHE, ROBOTS_DISALLOW_TEXT, ROBOTS_NOINDEX, cachePolicy,
-  contentType, etagMatches, indexNowKey, indexingAllowed, isGone, parseGone, parseRange, parseRedirects, redirectFor, resolve,
+  contentType, etagMatches, indexNowKey, indexingAllowed, isGone, parseGone, parseRange, parseRedirects, redirectFor, redirectStatus, resolve,
   securityHeaders,
 } from './route.js';
 
@@ -124,7 +124,7 @@ async function handle(request, env, ctx) {
   const key = indexNowKey(env);
   if (key && path === `/${key}.txt`) return respond(key, 200, { 'content-type': TEXT, 'cache-control': NO_CACHE });
 
-  const redirect = (location) => respond(null, 301, { location: `${location}${url.search}`, 'cache-control': REDIRECT_CACHE });
+  const redirect = (location, status = 301) => respond(null, status, { location: `${location}${url.search}`, 'cache-control': REDIRECT_CACHE });
   // What is not there is the built 404 page, with status 404: never a page that says "found".
   const notFound = async () => {
     const page = await plainPage(bucket, NOT_FOUND_KEY, now);
@@ -135,7 +135,7 @@ async function handle(request, env, ctx) {
   const movedOrMissing = async () => {
     const table = await redirectTable(bucket, now);
     const location = redirectFor(table.map, path);
-    if (location) return redirect(location);
+    if (location) return redirect(location, redirectStatus(table.map, path));
     if (!isGone(table.gone, path)) return notFound();
     const page = await plainPage(bucket, GONE_KEY, now);
     return respond(page ?? 'Gone\n', 410, { 'content-type': page ? HTML : TEXT, 'cache-control': NO_STORE });
