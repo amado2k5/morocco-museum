@@ -1,0 +1,149 @@
+# Work order 04 · People: the lists that must not be missed, and the floor of a page
+
+State: draft, 26 December 2026. "OPEN" with a number names a point of `OPEN.md` that no document decides. The
+builder answers it before this order is given out. A step that hangs on such a point says so.
+
+## 1. Goal
+
+Every person with a stated tie to Morocco by the rules has a record. Every person of the must-not-miss lists has a record
+or a written reason. A person below the floor of a page is a row and an entry of the search, and has no page.
+
+## 2. Before you start
+
+- Merged: work order 03, and `phase-a-classes` (decision D72): `tools/ingest/must.ts`, `schema/must.json`, `schema/ties.json`
+  as rules, the checks `ties` and `floor`. None of them was on GitHub on 26 December.
+- Read: `19-source-shapes.md`, section 1 rule 3, section 2 row "The must-not-miss lists", section 3 "Person";
+  `18-page-types.md`, section 2; `frames.md`, frames 5, 6 and 7; decisions D7, D42, D47, D61; `plan.md`, targets T1, T6, T7.
+- Lessons: `the-wikidata-backbone-is-modern-and-rural.md`, `a-title-can-match-the-safety-list.md`,
+  `a-decade-is-not-its-first-year.md`.
+
+## 3. Inputs
+
+| Input | Count, read on 26 December 2026 | Licence and robots |
+|---|---|---|
+| `/Volumes/LaCie/morocco-museum-raw/index/must-not-miss/people-top-1500.json` | 1,500 items; 267 lived before 1800 by their years; 3 have no year; the first is Aristotle | made from Wikidata, CC0 |
+| `/Volumes/LaCie/morocco-museum-raw/index/must-not-miss/gemini-coverage-checklist-resolved.json` | 335 items, of them 126 of the kind `person` | a lead: written by an AI, not a source |
+| `/Volumes/morocco-build/work/wd/compact.jsonl` | 176,493 lines | CC0; published API (D63) |
+| The records of places, states, works and groups on `main` | read them on the day | the museum's own |
+
+`$MUSEUM_WORK/must/`, the small copies that `must.ts` makes, does not exist yet.
+
+## 4. Output
+
+`data/person/wikidata-NN.jsonl`, written by `tools/ingest/wikidata.ts`; `schema/must.json`, written by `must.ts`; rows of
+`schema/gaps.json`.
+
+| Field | Rule |
+|---|---|
+| `label` | the English label of the source; a person without one has no page (`18-page-types.md`, section 2, condition 1) |
+| `names` | labels in Arabic, Tifinagh, French, Hebrew as the source gives them; aliases only through the name guard |
+| `start`, `end` | birth and death with their precision (D42, D61) |
+| `desc` | built by a rule from the statements, never the description of Wikidata (target T7; section 1, rule 5) |
+| `rel` | `born_in`, `died_in`, `buried_in`, `child_of`, `member_of`, `author_of`, offices with their years, `in_period` |
+| `tie` | one clause from the statement that ties the person |
+| `flags` | `below-floor`, `no-depiction`, `contested`, `western-sahara` by their rules (`schema/flags.json`) |
+| `src` | `source/wikidata` with the Q number |
+
+The model, from `origin/main`:
+
+```json
+{"id":"person/abu-al-salim-al-marini","kind":"person","label":"Abu al-Salim al-Marini","names":[{"t":"ابو السالم المريني","lang":"ar","s":0}],"desc":"Marinid sultan from 1359 to 1361, after Abu Bakr ibn Faris.","start":{"y":1335,"p":"year"},"end":{"y":1361,"p":"year"},"rel":[["ruler_of","state/marinid-sultanate",{"s":0,"from":1359,"to":1361}],["successor_of","person/abu-bakr-ibn-faris",{"s":0}],["child_of","person/abu-al-hasan-ali-ibn-uthman",{"s":0,"role":"father"}],["sibling_of","person/abu-inan-faris",{"s":0}],["sibling_of","person/muhammad-ben-yaqub",{"s":0}],["sibling_of","person/tashfin-ibn-ali",{"s":0}],["sibling_of","person/abu-faris-abdul-aziz-i-al-marini",{"s":0}],["sibling_of","person/abu-zayyan-muhammad-v-ibn-ali",{"s":0}],["born_in","place/fez",{"s":0}],["died_in","place/fez",{"s":0}],["in_period","period/marinids",{"s":0,"by":"state"}]],"ext":{"wikidata":"Q16847190"},"src":[{"id":"source/wikidata","loc":"Q16847190","url":"https://www.wikidata.org/wiki/Q16847190","at":"2026-12"}],"prov":{"by":"ingest/wikidata","v":1},"imp":2,"tie":"Marinid sultan, ruled 1359 to 1361."}
+```
+
+Its page: `/person/abu-al-salim-al-marini/`.
+
+## 5. Rules
+
+1. A person is kept when one of these holds: born in, died in, buried in or active in a place of the museum; holder of an
+   office of a state of the list; author of a work of the museum; member of a group of the museum
+   (`19-source-shapes.md`, section 3). Which statement means "active in" is OPEN 04-1.
+2. Citizenship of Morocco alone ties nobody, except a person on a must-not-miss list (same place).
+3. An item of the lists is due only when its statements give it a tie. An item without one gets one row in
+   `schema/gaps.json` with the reason "the list was made by links between pages, not by subject" (section 2, "The
+   must-not-miss lists"). The checklist is a lead: a name on it is looked up, and nothing is copied from it.
+4. **The same-person test.** Two entities are one person only when years and descriptions agree (section 3).
+5. **Offices against the years of a life.** An office outside them is dropped (same place; check `lives`).
+6. **Aliases.** An alias of Wikidata is a name only after the name guard. Its lists are empty: fill them with what
+   reading finds, and give each row its reason.
+7. **Living people.** The two documents differ on who is kept (OPEN 04-2). Until the answer: public office or published work
+   only. The page tells the office and the work, and nothing of private life, health, family, belief or wealth. A person
+   known for a trial, a protest or as a victim has no page and is not named (frame 7; `schema/living.json`,
+   `schema/caution.json`). Who may be alive is decided by `lib/living.ts`.
+8. The hard block runs before a record is made (`tools/safety/blocked.ts`). A name that only looks like a blocked one is
+   held back and asked about (handoff, section 3, rule 2).
+9. The list of people who are never shown runs before a record is made. Every person who died before 750 CE is read by hand
+   for the mark `no-depiction` (frame 5).
+10. **The floor.** A page needs an English label and a line of its own; a stated tie; and an account, or a picture, or
+    three or more sourced facts or links of different kinds (`18-page-types.md`, section 2). `plan.md` T6 and
+    `schema/flags.json` say "two connections" (OPEN 04-3). The check `floor` decides, not the hand.
+11. **Count what is missing before 1800.** The stored Wikidata is modern. After the run, count the people by chapter, name
+    the chapters with few, and list who is missing from the checklist and from the chronicles of the library. The list goes
+    to work order 23; nobody is added from memory.
+12. No text gives a person a people, a faith or a rank that no source states (`frames.md`, section 4). The word is
+    "profession", never "occupation", in an address or a string (`briefs/pages.md`, point 9).
+
+## 6. Steps
+
+Every command starts with `cd /private/tmp/claude-501/s/353991817364/scratchpad/int-wo-04 &&`. Two
+environments are used, each set in the same command as the tool:
+
+- **INGEST**: `MUSEUM_RAW=/Volumes/LaCie/morocco-museum-raw MUSEUM_WORK=/Volumes/morocco-build/work`
+- **BUILD**: `MUSEUM_RAW=/nonexistent MUSEUM_WORK=/nonexistent`
+
+1. Read `/Volumes/LaCie/country-museums/HARVEST-STATUS.md`. Run
+   `zsh /Volumes/LaCie/country-museums/harvest-status.sh morocco`. Stop nothing that it shows.
+2. Make the branch and the worktree, from the working clone:
+   `git fetch origin && git worktree add -b wo-04-people ../int-wo-04 origin/main && cp -Rc node_modules ../int-wo-04/node_modules`
+3. Read `sysctl vm.swapusage` and `memory_pressure` before each heavy step. Wait when free swap is under 1 GB.
+4. INGEST `node tools/ingest/must.ts`. Read its head first; it does not exist yet. Hold its totals against section 3.
+5. Widen the person rule in `tools/ingest/lib/wd-slice.ts`, a test for each branch in `tests/wikidata-slice.test.ts`.
+6. INGEST `node tools/ingest/wikidata.ts --list`, first as a trial: count who comes in by each branch of rule 1, before
+   and after 1800, living and dead. When one branch brings more than 2,000 people, see OPEN 04-4 before you write them.
+7. Read the first 300 lines of the list for wrong ties, blocked words and private persons. Repair the rule, not the row.
+8. INGEST `node tools/ingest/wikidata.ts`, `node tools/ingest/islam-museum.ts`, and both once more; then every later tool
+   of the fixed order.
+9. Write the rows of `schema/gaps.json`.
+10. Land it:
+
+- Compare with the published version: `git fetch origin main`, then
+  `node tools/ingest/former.ts --dry-run` (the addresses that are lost and their heirs), then
+  `git diff -U0 origin/main -- data | grep '^[-+]{'` (every line that is new, changed or gone). Read the full list
+  of changed records, not a sample. Run `former.ts` without `--dry-run` only when each heir is right.
+- With BUILD, in this order: `npm run typecheck`, `npm run build`, `npm run check`, `npm test`,
+  `PLAYWRIGHT_SKIP_BROWSER_GC=1 npm run check:browser`. Then `npm run check:launch`; copy its points into the pull
+  request.
+- Commit in small steps, push, open the pull request, read CI.
+
+## 7. Checks
+
+- `lives`, `ledes` (once with INGEST, so that it compares with the stored descriptions: `node tools/check/run.ts ledes`),
+  `gaps`, `ids`, `values`, `encoding`, `honorifics`, `safety`, `reviewed`, `addresses`, `sources`; `ties` and `floor`.
+- New tests: a citizen without another tie is left out; the same citizen on a list is kept; an office after the death is
+  dropped; two people of one name and other years stay two; an alias that names another person does not become a name.
+- Numbers to reach: rows that have a record + rows with a reason = all rows of the lists (1,500, and the 126 people of
+  the checklist); 800 or more people who may be living and passed the guard (`PEOPLE_FLOORS.living`, D47; OPEN 04-2 can
+  change it); no chapter from the Arab conquest on without a person.
+
+## 8. Read what you made
+
+- In full: every person before 1800; every person of importance 1; every person with a flag; 100 living people, chosen
+  at even steps through the list; the first 40, the last 40 and 40 from the middle of the rest.
+- Look for: a footballer's one match that made a tie; a visitor who only died here; a wrong century; a family name as a
+  label; a description that praises.
+- All ids against `main`, and the full list of changed records.
+
+## 9. Done when
+
+The pull request shows the numbers by branch of the tie rule, by chapter, before and after 1800, living and dead, with a page
+and below the floor; the rows of the lists with a record and with a reason; the new rows of the name guard; the list of
+changed records; checks and tests as printed. More than 500 records and living people: a fresh helper that had no part in the work reads the records and
+the pages, and reports what is wrong and what a page leaves out (`README.md`, "Rules of every work order"); the
+faults are repaired; both CI jobs pass.
+
+## 10. Stop and ask
+
+- A person of the lists is known only for a matter that frame 6 or frame 7 keeps out.
+- A name may be on the blocked list, or looks like it.
+- A person who may be a prophet, a Companion or of the Prophet's household has no mark.
+- Two sources give one person two peoples, two faiths or two birthplaces that parties dispute.
+- A must-not-miss person of importance has an entity without any statement that ties them.
