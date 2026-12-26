@@ -125,6 +125,8 @@ need the harvest drive. Only the fetch of step 3b needs the network. A second ru
 | 3b | `python3 -I tools/ingest/osm_admin_fetch.py`, once; then `python3 -I tools/ingest/osm_admin_export.py` | the Overpass API of OpenStreetMap, one query (D64); then the stored answer | `$MUSEUM_WORK/osm/overpass-admin.json` with its `.meta.json`; then `$MUSEUM_WORK/osm/admin-units.jsonl` |
 | 3c | `node tools/ingest/places.ts` | the compact file, the two files above, `schema/lands.json` | `data/place/census-units-NN.jsonl`, `data/place/wikidata-places-NN.jsonl` |
 | 4 | `node tools/ingest/wikidata.ts` | the compact file, the place records, `schema/states.json`, `rulers.json` | states, people, monuments |
+| 4a | `node tools/ingest/objects/run.ts` (one holder: `… run.ts met`; `node tools/ingest/objects/met.ts --list` prints each kept object with its rule) | `met-open-access/` of the harvest and its lines in the manifest, the place records, `schema/ties.json`, `holders.json`, `media-review/met.json` | `data/object/met-NN.jsonl`, `data/media/met-NN.jsonl` |
+| 4b | `node tools/ingest/commons-media.ts`, then step 4 again | the pictures of Wikimedia Commons that a list names | `data/media/commons-NN.jsonl` |
 | 5 | `node tools/ingest/library.ts` (after `tools/ingest/library_export.py`, see `10-library-and-citations.md`) | the export of the library | `data/source/library-NN.jsonl` |
 | 6 | `node tools/ingest/documents.ts` | `schema/documents.json` | `data/source/documents-00.jsonl` |
 | 7 | `uv run tools/maps/build_locator.py --raw … --work …` | Natural Earth, the heights | `site/static/map-land.svg` |
@@ -194,6 +196,33 @@ rules; three monuments with a founder and no date had no chapter. Known to be mi
 the Banu Marin (their office names no jurisdiction in the source), the Marinid Tombs (no date and no founder in the
 source), 280 monuments of the land with no date. The entity "Muhammad ben Yaqub" has two rules, 1358 and 1362 to
 1366: Set 5 compares every list of rulers with a printed list before it is shown as complete.
+
+**What `objects/met.ts` does (rule set 1, D71).** The Metropolitan Museum of Art, Open Access, CC0. The code of the tie
+is `lib/ties.ts` and its words are in `schema/ties.json`; the tests are `tests/object-ties.test.ts` and
+`tests/objects-met.test.ts`.
+
+- An object is kept by the first rule that holds: (a) a field of its place names Morocco, Western Sahara, a land or a
+  place of the museum; (b) its culture, dynasty, period or reign names a listed state; (c) its maker is a person of the
+  museum; (d) it is a picture and its title names one of these. The page prints the tie in words.
+- "Fez" and "Morocco" count only with a capital: a fez is a hat and morocco is a leather. "Oriental" never counts.
+- In a title, the name of a commune or a quarter alone is no tie: "Berger" is a quarter, a word and a surname. A city, a
+  town or an ancient city is enough.
+- An edge to a place is written only when the source says what the place is to the object: `made_in` ("Made in",
+  "Attributed to"), `found_at` ("From", "Found"), `depicts` (a title). The doubt of the source is the certainty.
+- The label is the title; a title that only names the thing gets the date ("Band, 18th century"). The number of the
+  holder is never in the address. The line under the name is built from the fields.
+- A kind that `schema/kinds.json` does not have is `artefact`, and the tool counts it.
+- `out` in `schema/ties.json` holds single objects whose tie is wrong, with the reason.
+
+**Read after the first run (26 December 2026).** 625 records read, 122 kept: 81 by (a), none by (b) or (c), 41 by (d).
+501 have no tie and 2 are in the list `out`. All 122 were read. Put right after the read: "by Probably by A. Chauffy" (the
+words of the Met for the part of a maker now stay); with the places of the census the first run took "Le Berger" and
+"Lulu Berger" for a quarter of a town (the rule on small places). The five objects of no kind are spurs, stirrups and a
+bridle band. A record whose only word is the culture "Moroccan" has no tie by these rules.
+
+**A monument by name.** `schema/listed-monuments.json` lets `wikidata.ts` take a monument that its rules do not reach.
+The first is Jebel Irhoud: the source gives it no province and no date, so its chapter comes from the file page of its
+picture.
 
 ## 7. The places: the census list is the spine (rule set 2, Set 4)
 

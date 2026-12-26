@@ -336,3 +336,26 @@ after the coins were taken out of Set 3 and that state was merged in, decision D
 the stored Wikidata that reach no province; the words of the eight doors in Arabic and Tifinagh. A place page
 shows its lines for the chapters only where its land has records, which is one land today.
 
+
+## Phase A · Objects, holders and pictures, through every layer (26 December 2026)
+
+**What it was.** The museum had no object and no picture since the coins were taken out (D63). One holder, the
+Metropolitan Museum of Art, now goes the whole road: 122 objects, 119 pictures, preview cards, packs, pages, search,
+the graph and the plan of the publisher. The modules are complete, so a later holder is a tool, a row and a review.
+The harvest inventory of phase A read both hosts of the files (`collectionapi` and `images.metmuseum.org`): neither has
+a robots.txt. No request was made for this set.
+
+**The decision** is D71. A tie to Morocco decides, and the page prints it. Of the 625 records of the harvest, 81 name
+Morocco as the place of the object and 41 in the title of a picture; 501 have no tie; 2 are left out by hand.
+
+**What reading and looking found.**
+- "The Emperor of Morocco" in one print is an insect, and the man who hunts it is Joseph Banks.
+- When the places of the census were merged in, six pictures came in by a wrong tie: "Berger" is a quarter of a town and
+  also a shepherd and a surname, and "Saâda" is a commune and also a woman. A small place alone in a title is no tie now.
+- A line read "by Probably by A. Chauffy". The words of the source for the part of a maker now stay as they are.
+- The line of the review is written by somebody who looked, so it became the alternative text of the picture.
+- Three objects carry Arabic writing that nobody has read yet. Their pictures wait for a reader.
+
+**Human remains.** Jebel Irhoud has its page, and its picture stands behind the notice: no card, no thumbnail.
+
+**Measures.** 3,788 pages (6,811 files). All 36 checks pass. 1,550 tests: 1,540 pass, 10 wait, none fails.
