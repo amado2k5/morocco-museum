@@ -317,12 +317,12 @@ async function lookAtAtlas(page: Page): Promise<void> {
   const note = async () => (await page.textContent('#atlas-note'))?.trim() ?? '';
   const listed = () => page.locator('#atlas-list li').count();
   await open(ATLAS);
-  if (files.sort().join() !== 'index,top') add('the first view', `it asks for ${files.join(', ')}, not only for the index and the best-known places`);
+  if (files.sort().join() !== 'index,rivers,top') add('the first view', `it asks for ${files.join(', ')}, not only for the index, the rivers and the best-known places`);
   if (!await listed() || await note()) add('the first view', `${await listed()} places are listed and the map says "${await note()}"`);
   await open(`${ATLAS}?at=10/34.0433/-5.0033`);
   if (!files.includes('fez-meknes-sais')) add('a view of Fez', 'it does not ask for the places of its land');
   const lands = await page.locator('#atlas-land option').count() - 1;
-  if (files.length - 2 >= lands) add('a view of Fez', 'it asks for the places of every land at once');
+  if (files.length - 3 >= lands) add('a view of Fez', 'it asks for the places of every land at once');
   // A land without a point: the build has none today, so the index is answered with one.
   await page.route('**/atlas/index.json', async (route) => {
     const index = await (await route.fetch()).json() as { files: { id: string; n: number; box: unknown }[] };

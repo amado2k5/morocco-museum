@@ -4,6 +4,7 @@
 |---|---|
 | `build_locator.py` | `site/static/map-land.svg`, the drawing on the page of a place (`docs/engineering/07-maps.md`, section 2) |
 | `build_basemap.py` with `styles.json` | the land under the atlas: one PMTiles archive for each theme (section 3 there, decision D68) |
+| `build_rivers.ts` | `data/_atlas/rivers.json`, the rivers of the atlas: a layer of its own, not a part of the tiles (`node tools/maps/build_rivers.ts`) |
 | `tile-list.mjs` | `derived/tiles/tiles.json`: the name, the size and the hash of each archive |
 
 `build_basemap.py` reads two folders of the harvest and nothing else: `datasets/elevation/copernicus-dem-glo30`

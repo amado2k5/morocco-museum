@@ -53,12 +53,12 @@ export function pointStore(get, indexUrl) {
         .sort((a, b) => b[6] - a[6] || (a[3] < b[3] ? -1 : 1));
     },
     /** The sentence about the points, or "" when all is well. `chosen` is the land that the visitor asked for. */
-    notice(S, lands, chosen) {
+    notice(S, lands, chosen, rivers = true) {
       if (!index) return S.noPoints;
       const failed = lands.filter((f) => state.get(f.id) === 'failed');
       if (failed.length) return say(S.noPointsOf, failed.map((f) => f.label).join(', '));
       const land = chosen && store.land(chosen);
-      return land && land.n === 0 ? say(S.emptyLand, land.label) : '';
+      return land && land.n === 0 ? say(S.emptyLand, land.label) : rivers ? '' : S.noRivers;
     },
   };
   return store;

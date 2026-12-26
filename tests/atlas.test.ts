@@ -69,8 +69,8 @@ test('a phone loads little: the first view, and the file of any one land, stay i
   const sizes = new Map<string, number>();
   const info = emitAtlas(store, { write: (path: string, body: string) => { sizes.set(path, Buffer.byteLength(body)); } } as never);
   assert.ok(info.points > 1000);
-  const first = sizes.get('atlas/index.json')! + sizes.get('atlas/top.json')!;
-  assert.ok(first <= 12_000, `the first view asks for ${first} bytes`);
+  const first = ['index', 'top', 'rivers'].reduce((n, f) => n + sizes.get(`atlas/${f}.json`)!, 0);
+  assert.ok(first <= 24_000, `the first view asks for ${first} bytes`);
   for (const [path, bytes] of sizes) assert.ok(bytes <= 25_000, `${path}: ${bytes} bytes`);
 });
 const body = (overlays: Overlay[] = []) => atlasBody(store, 10, overlays).s;

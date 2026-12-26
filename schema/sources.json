@@ -48,6 +48,16 @@
       "desc": "The free map of the world, made by its contributors."
     },
     {
+      "id": "source/natural-earth",
+      "kind": "dataset",
+      "label": "Natural Earth",
+      "publisher": "Tom Patterson, Nathaniel Vaughn Kelso and contributors",
+      "url": "https://www.naturalearthdata.com/",
+      "lic": "pd",
+      "terms": "Public domain",
+      "desc": "A map of the world at small scales, made for map makers. The museum takes the rivers of the atlas from it, and the land and the rivers of the small map of a place."
+    },
+    {
       "id": "source/pleiades",
       "kind": "dataset",
       "label": "Pleiades",

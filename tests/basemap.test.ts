@@ -55,6 +55,13 @@ test('the names on the map are readable on every ground, in both themes, and a p
   }
 });
 
+test('a river stands out from every flat ground', () => {
+  const [day, night] = [...atlasCss.matchAll(/--g-river: (#[0-9a-f]{6});/g)].map((m) => m[1]!);
+  for (const [river, s] of [[day!, styles.limewash], [night!, styles.night]] as const) {
+    for (const [what, colour] of groundOf(s).filter(([w]) => !/shadow|light/.test(w))) assert.ok(contrast(river, colour) >= 3, `${s.theme}: a river on ${what} is ${contrast(river, colour).toFixed(2)}:1; it needs 3:1`);
+  }
+});
+
 test('the legend shows the colours of the drawing', () => {
   for (const [selector, s] of [['.atlas {', styles.limewash], ['.atlas[data-style="dark"] {', styles.night]] as const) {
     const i = atlasCss.indexOf(`\n${selector}`);

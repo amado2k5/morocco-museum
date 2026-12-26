@@ -9,10 +9,10 @@
 [data-js]:not([data-broken]) .atlas:not([data-ready], [data-off]) ~ :is(section, aside) { visibility: hidden; }
 .atlas {
   margin: var(--s-5) 0;
-  --g-bare: #efe7d3; --g-scrub: #e3e0c4; --g-crops: #d3dcb4; --g-forest: #b9cea9; --g-built: #dccdbd; --g-water: #c9d9e0;
+  --g-bare: #efe7d3; --g-scrub: #e3e0c4; --g-crops: #d3dcb4; --g-forest: #b9cea9; --g-built: #dccdbd; --g-water: #c9d9e0; --g-river: #2f6580;
 }
 .atlas[data-style="dark"] {
-  --g-bare: #262d3c; --g-scrub: #253136; --g-crops: #203b2f; --g-forest: #184233; --g-built: #403c41; --g-water: #0a1422;
+  --g-bare: #262d3c; --g-scrub: #253136; --g-crops: #203b2f; --g-forest: #184233; --g-built: #403c41; --g-water: #0a1422; --g-river: #7fb2cf;
 }
 /* The drawing fades into the page at its edges, so the box has the colour of the page. */
 .atlas-map { height: min(72vh, 46rem); min-height: 22rem; border: 1px solid var(--line-strong); background: var(--bg); font: inherit; z-index: 0; }
@@ -63,8 +63,10 @@
 .atlas-map canvas.leaflet-tile { mix-blend-mode: plus-lighter; }
 /* A name on the map: the colour of the text, with a halo in the colour of the page. */
 .atlas-label { padding: 0; border: 0; background: none; box-shadow: none; color: var(--text); font: 600 .875rem/1.2 var(--sans); text-shadow: 0 0 3px var(--bg), 0 0 3px var(--bg), 0 0 2px var(--bg), 0 0 1px var(--bg); }
+.atlas-river { font-style: italic; font-weight: 500; }
+.atlas-river-key { width: 1.5rem; height: 2px; background: var(--g-river); }
 .atlas-label::before { display: none; }
 html[data-room] .atlas-map { height: 80vh; }
 html[data-room] .atlas-label { font-size: 1.1rem; }
-@media (forced-colors: active) { .atlas-swatch, .atlas-key .tile { forced-color-adjust: none; } }
+@media (forced-colors: active) { .atlas-swatch, .atlas-river-key, .atlas-key .tile { forced-color-adjust: none; } }
 @media print { .atlas { display: none; } }

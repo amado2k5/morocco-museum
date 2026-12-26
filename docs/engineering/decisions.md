@@ -586,10 +586,11 @@ its date. The atlas is where a visitor would look for a border first. What follo
    WorldCover 2021. It holds the shading of the hills, five kinds of ground, and water. The ground on both sides of
    every border in the frame is drawn in one way. The coast is the water of WorldCover, not a line of a data set.
 3. The picture holds no name, no road and no line. The names are text over it, in the colour of the text of the page.
-4. Rivers will be a layer of their own, with their own file, source and credit, never a part of the picture of the
-   land. The layer has no data yet: the lines on the drive (`places/osm/morocco-rivers.geojson`) were cut from the
-   Geofabrik extract, which this museum does not read (D64). Until then a river shows where WorldCover has open water.
-   Natural Earth is not in the atlas now. That is no rule for good: a copy from its own repository is on the drive.
+4. The rivers are a layer of their own, with their own file, source and credit, never a part of the picture of the
+   land. Version 1 draws the named rivers of Natural Earth 1:10m (`data/_atlas/rivers.json`): the Moulouya, the Oum
+   Er-Rbia, the Sebou and the Sous. The other five great rivers are rows of `schema/gaps.json` until an open source is
+   found, and the page says that it shows some of the great rivers, not all. The file of OpenStreetMap rivers was cut
+   from the Geofabrik extract (D64) and is withdrawn. No river is drawn by hand.
 5. An overlay is a line that a visitor can switch on. `schema/map-overlays.json` lists them. Each needs a source with
    its address, and a date; without them the build stops. It is off when the page opens. The legend shows the source
    and the date beside the switch, with the sentence "The line is the source’s. The museum draws no border of its

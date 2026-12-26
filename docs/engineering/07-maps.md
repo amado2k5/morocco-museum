@@ -9,7 +9,7 @@ carries its source and its date. This document says which maps exist, how each i
 |---|---|---|---|
 | Tile map | chapters, lands, the Turns strip | one square for each of the 14 lands; no coast, no line | built (Set 1 design, Set 2 engine) |
 | Locator | the page of a record with a position | the land, the high ground, the rivers, one mark | built (Set 3) |
-| Atlas | `/land/atlas/` | terrain, land cover, water, the points of the records; no line | built, with the tiles of one land as proof (D68) |
+| Atlas | `/land/atlas/` | terrain, land cover, water, rivers, the points of the records; no boundary line | built, with the tiles of one land as proof (D68) |
 
 ## 2. The locator
 
@@ -59,6 +59,7 @@ The rule is decision D68. The page is `/land/atlas/`.
 | The styles | `site/styles/atlas.css` |
 | Leaflet and PMTiles, copied from `node_modules` into `assets/vendor/` | `site/lib/assets.ts` |
 | The overlays: the list and its rule | `schema/map-overlays.json`, `site/lib/overlays.ts` |
+| The rivers | `tools/maps/build_rivers.ts`, `data/_atlas/rivers.json` |
 | The land under the points | `tools/maps/build_basemap.py`, `tools/maps/styles.json` |
 
 **Without scripts** the page is the list of the 14 lands and the 12 regions, each with the drawing of the locator, its
@@ -78,6 +79,13 @@ archive has no tile, the layer draws the part of a wider tile that covers the sa
 - `tests/basemap.test.ts` holds that a name is readable on every colour of the ground (4.5:1), that a point stands
   out from it (3:1), and that the tool opens the two sources and nothing else.
 
+**The rivers** are lines over the land and under the points, with their own colour in each theme.
+`node tools/maps/build_rivers.ts` reads the river lines of Natural Earth 1:10m from the harvest drive, checks them against
+the manifest, cuts them to the frame, keeps those with a name, and writes `data/_atlas/rivers.json` (8,182 bytes, four rivers).
+The folder `data/_atlas/` holds no records. The build copies the file to `/atlas/rivers.json`. The names are those of the
+source, in italics, from the first view on; a name that would cover a place of importance 1 or 2 waits for a nearer view.
+When the file does not come, the map says so and draws the rest.
+
 **The points** are the records of places and monuments with a position. The colour says the family of the land, the
 shape says the group: a town or village, a commune (a ring), an ancient place, a monument, a place of nature. A
 region, a province, a prefecture and a river are no points: one position does not say where they are. A record whose
@@ -86,7 +94,7 @@ place of the census that is the number of languages of Wikipedia that have it: 8
 from 15 languages; only a list made by hand gives it 1. On 26 December 2026 that is 73 of 1,646 points (9 and 64): 65 towns, 4
 monuments, 2 communes, Volubilis and Sijilmasa. From zoom 8 it asks
 for the files of the lands in view. A land that the visitor chooses comes whole at any zoom. The first view of a phone
-asks for two small files, 8 kilobytes together before compression. A test holds them under 12,000 bytes, and the file of a land
+asks for three small files, 16 kilobytes together before compression. A test holds them under 24,000 bytes, and the file of a land
 under 25,000.
 
 **Three states of the points** are tested in `tests/atlas.test.js`, and in a browser by `npm run check:browser`: the
@@ -116,13 +124,11 @@ release `media-packs`.
 
 ## 5. Open
 
-- **Rivers.** The locator has four rivers from Natural Earth. The atlas has no river line yet: it shows open water only.
-  The rivers will be a layer of their own (D68). A file of lines is on the drive, `places/osm/morocco-rivers.geojson`.
-  Its line in the manifest says that it was cut from the Geofabrik extract, which D64 closes, so it is not used. Two
-  roads are open: the same lines through the Overpass API, as D64 did for the units, or a decision that changes D64.
-  The layer then needs the credit "© OpenStreetMap contributors" (ODbL) beside the map and on the licences page.
-- **Natural Earth.** A copy from the project's own repository is on the drive (`places/natural-earth-git/`). The
-  locator may use it; the atlas does not use it now.
+- **Rivers.** The Draa, the Tensift, the Ziz, the Bou Regreg and the Loukkos are not in Natural Earth 1:10m. They are
+  rows of `schema/gaps.json`; an open source is being sought. The file of OpenStreetMap rivers on the drive was cut from
+  the Geofabrik extract, which D64 closes. It is withdrawn and not used.
+- **The locator** still has its land and rivers from the first copy of Natural Earth. The copy from the project's own
+  repository (`places/natural-earth-git/`) can replace it.
 - **The full build of the land**, zoom 5 to 11 for the whole frame (`tools/maps/README.md`), and the two archives in
   the release before the first deploy.
 - **The overlay of the regions** (the administrative division of 2015), if a work order asks for it.

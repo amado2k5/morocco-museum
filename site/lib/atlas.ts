@@ -1,6 +1,9 @@
 // The points of the atlas: which records are points, in which group, and in which file. There is one file for each of
 // the fourteen lands, so a phone never loads every place at once, and one small file with the best-known points of
 // all the lands for the first view. Design: docs/engineering/07-maps.md, section 3.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { inFrame, MAP_FRAME } from '../../tools/ingest/lib/frame.ts';
 import type { Out } from './out.ts';
 import type { R, Store } from './store.ts';
@@ -60,6 +63,7 @@ const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 
 /**
  * Writes /atlas/index.json, /atlas/top.json (the records of importance 1 and 2, for the first view) and
+ * /atlas/rivers.json (the lines of tools/maps/build_rivers.ts, as they are in git) and
  * /atlas/<land>.json for each land (all its points; the script of the page loads it when the land is near).
  * Returns counts for the build report.
  */
@@ -82,9 +86,10 @@ export function emitAtlas(store: Store, out: Out): { points: number; files: numb
     write(`atlas/${slugOf(l.id)}.json`, list);
     return { id: slugOf(l.id), label: l.label, q: l.quarter, n: list.length, box: list.length ? [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)] : null, file: `/atlas/${slugOf(l.id)}.json` };
   });
+  out.write('atlas/rivers.json', readFileSync(join(ROOT, 'data', '_atlas', 'rivers.json'), 'utf8'));
   write('atlas/top.json', points.filter((p) => p[5] <= 2));
   out.write('atlas/index.json', `${JSON.stringify({
-    v: 1, frame: [MAP_FRAME.west, MAP_FRAME.south, MAP_FRAME.east, MAP_FRAME.north], points: points.length, top: '/atlas/top.json', files,
+    v: 1, frame: [MAP_FRAME.west, MAP_FRAME.south, MAP_FRAME.east, MAP_FRAME.north], points: points.length, top: '/atlas/top.json', rivers: '/atlas/rivers.json', files,
   })}\n`);
-  return { points: points.length, files: files.length + 2, largest };
+  return { points: points.length, files: files.length + 3, largest };
 }

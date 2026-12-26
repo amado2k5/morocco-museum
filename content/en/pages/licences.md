@@ -36,11 +36,13 @@ The atlas in the hall Land lies on a picture of the land that the museum drew fr
 - The shading of the hills is worked out from the Copernicus DEM GLO-30, under the same terms as above.
 - The kinds of ground and the water, with the coast, are from ESA WorldCover 2021, a map of the land cover at 10 metres, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The museum joined its classes into six and coloured them. The credit of the source: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
 
+The rivers of the atlas are a layer of their own, from [Natural Earth](https://www.naturalearthdata.com/) at the scale of 1:10 million. Its licence says: "All versions of Natural Earth raster + vector map data found on this website are in the public domain." It asks for no credit and offers this one: Made with Natural Earth. The atlas shows some of the great rivers, not all: the source has the Moulouya, the Oum Er-Rbia, the Sebou and the Sous. It does not have the Draa, the Tensift, the Ziz, the Bou Regreg and the Loukkos. Seen from near, a line can lie some way beside the water.
+
 The atlas is shown with two open programs, Leaflet and PMTiles, which the museum serves itself.
 
 The small map and the atlas draw no boundary line. A map of the museum that draws one names the source and the date of the line beside it.
 
-<!-- verify-at-launch: map credits; the page of the provider of the Copernicus DEM names a licence and links to it, and the harvest holds no copy of that licence: read it (User Obligations, GLO-30, adapted data) and put the notice that it asks for here, on the atlas (atlas.credit) and in tools/maps/build_basemap.py; if the launch build shows any other map layer (rivers, a boundary), name the source, the licence and the credit of each layer here -->
+<!-- verify-at-launch: map credits; the page of the provider of the Copernicus DEM names a licence and links to it, and the harvest holds no copy of that licence: read it (User Obligations, GLO-30, adapted data) and put the notice that it asks for here, on the atlas (atlas.credit) and in tools/maps/build_basemap.py; if the launch build shows any other map layer (more rivers, a boundary), name the source, the licence and the credit of each layer here -->
 
 ## Pictures
 
