@@ -8,7 +8,8 @@ The library is the set of scanned books that the museum can cite. Each book is o
 470 PDF files of 434 Internet Archive items and 567 volumes of Arabic Collections Online. They make 830 books and
 volumes; 829 are records, and one is held back (see "Statuses and licence classes"). The records cite 1,004
 volumes, and 32 more scans are kept as other scans of a cited volume. The index
-(`$MUSEUM_RAW/index/books.sqlite`) holds text for 443 of the cited volumes.
+of Set 3 (`$MUSEUM_RAW/index/books.sqlite`) held text for 443 of the cited volumes. The index is a dated file now,
+`index/books-2026-12-26.sqlite`; `bookIndex` in `schema/imports.json` names it, and the old file is not read.
 
 ## The two steps
 

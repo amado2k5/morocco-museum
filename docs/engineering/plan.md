@@ -261,8 +261,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
     which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
   - Taznakht and Amtoudi lost an Arabic name because a commune with another label has the same one.
-  - The communes near the parallel (Tah lies 0.6 km north of it) keep the flag that the point of the seat
-    gives them (D60). No shapes of the communes come, so the test with areas is not made (work order 01).
+  - The communes near the parallel (Tah lies 0.6 km north of it) are decided: the flag
+    follows the point of the seat, for Tah as for every commune (D60). No shapes come, and the method page says so.
   - The check `places-complete` does not test the lines for the chapters: 1,034 pages have none until Set 5 fills the lands.
   - When a place reaches two provinces through its parents, the first in the order of the source is taken. The tool
     counts and lists such places now; today none of the 95 is one.

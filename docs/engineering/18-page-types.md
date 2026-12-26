@@ -27,6 +27,8 @@ A record of a class that gets pages has a page only when all three hold. Below t
 page of its parent and an entry of the search, and it is no node of the graph.
 
 1. It has a label in English and one line "In one line" that is not a raw description of a source.
+   One exception: a monument whose only Latin-letter name in a source is French. A proper name in Latin letters from a source
+   counts as its label, tagged `fr`.
 2. It has a stated tie to Morocco: a place of the museum, a state of the museum, a chapter, or a link to a
    record that has one (`schema/ties.json`).
 3. It has something to read or to see beyond its name: an account; or a picture; or three or more sourced facts
