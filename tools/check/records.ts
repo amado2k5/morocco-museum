@@ -10,7 +10,7 @@ import { listProblems, pairProblems, type OfficialDocument } from '../ingest/lib
 import { WORK } from '../ingest/lib/paths.ts';
 import { isSlug } from '../ingest/lib/slug.ts';
 import { CLASSES, type Rec } from '../ingest/lib/types.ts';
-import { findBlocked } from '../safety/blocked.ts';
+import { readTracked } from './hard-block.ts';
 import { ROOT, trackedFiles, read, isText, type Check, type Problem } from './lib.ts';
 
 const DATA = join(ROOT, 'data');
@@ -42,7 +42,12 @@ function eachLine(fn: (file: string, line: number, text: string, rec: Rec | null
 }
 
 const PRECISIONS = new Set(['day', 'month', 'year', 'circa', 'decade', 'century', 'millennium']);
-function dateProblem(d: unknown, name: string): string | null {
+/**
+ * The calendars that a date is stored in (docs/engineering/04-architecture.md, section 4); without a name it is the Gregorian one. A date that a source
+ * gives in the Hijri calendar is stored converted, with the words of the source in its note: everything that sorts, compares and prints a year reads it as a year of the common era.
+ */
+export const CALENDARS: readonly string[] = ['gregorian', 'julian'];
+export function dateProblem(d: unknown, name: string): string | null {
   if (d === undefined) return null;
   if (!d || typeof d !== 'object') return `${name} is not a date object`;
   const v = d as Record<string, unknown>;
@@ -50,7 +55,8 @@ function dateProblem(d: unknown, name: string): string | null {
   if (v.m !== undefined && (!Number.isInteger(v.m) || (v.m as number) < 1 || (v.m as number) > 12)) return `${name}.m is not a month`;
   if (v.d !== undefined && (!Number.isInteger(v.d) || (v.d as number) < 1 || (v.d as number) > 31)) return `${name}.d is not a day`;
   if (v.d !== undefined && v.m === undefined) return `${name} has a day and no month`;
-  if (v.p !== undefined && !PRECISIONS.has(v.p as string)) return `${name}.p "${v.p}" is not a precision`;
+  if (v.p !== undefined && !PRECISIONS.has(v.p as string)) return `${name}.p is not a precision`;
+  if (v.cal !== undefined && !CALENDARS.includes(v.cal as string)) return `${name}.cal is not ${CALENDARS.join(' or ')}`;
   return null;
 }
 
@@ -76,10 +82,10 @@ export type Listed = { id: string; wikidata?: string; label: string };
  */
 export function listedProblems(listed: Listed[], people: Map<string, Pick<Rec, 'label' | 'ext' | 'flags'>>): string[] {
   const out: string[] = [];
-  for (const l of listed) {
+  for (const [i, l] of listed.entries()) {
     const rec = people.get(l.id);
     if (!rec) { out.push(`${l.id} is in the hand list and no record has this id`); continue; }
-    if (rec.label !== l.label) out.push(`${l.id}: the hand list says "${l.label}", the record is "${rec.label}"`);
+    if (rec.label !== l.label) out.push(`${l.id}: records[${i}].label of the hand list is not the label of the record`);
     if (l.wikidata !== undefined && rec.ext?.wikidata !== l.wikidata) out.push(`${l.id}: the hand list says ${l.wikidata}, the record has ${rec.ext?.wikidata ?? 'no Wikidata id'}`);
     if (!rec.flags?.includes('no-depiction')) out.push(`${l.id} is in the hand list and its record does not carry the flag no-depiction; run the ingest tool of the record again`);
   }
@@ -92,11 +98,11 @@ export function listedProblems(listed: Listed[], people: Map<string, Pick<Rec, '
  * A record of islam.museum gets the flag by the marks of islam.museum, and is held to the same rule here. Pure.
  */
 export function entityProblems(entities: { wikidata: string; label: string }[], people: { id: string; ext?: Record<string, string>; flags?: string[] }[]): string[] {
-  const byId = new Map(entities.map((e) => [e.wikidata, e]));
+  const byId = new Map(entities.map((e, i) => [e.wikidata, i]));
   const out: string[] = [];
   for (const rec of people) {
-    const e = rec.ext?.wikidata === undefined ? undefined : byId.get(rec.ext.wikidata);
-    if (e && !rec.flags?.includes('no-depiction')) out.push(`${rec.id} is made from ${e.wikidata} ("${e.label}"), which the hand list names, and does not carry the flag no-depiction; run the ingest tool of the record again`);
+    const i = rec.ext?.wikidata === undefined ? undefined : byId.get(rec.ext.wikidata);
+    if (i !== undefined && !rec.flags?.includes('no-depiction')) out.push(`${rec.id} is made from ${rec.ext!.wikidata} (entities[${i}]), which the hand list names, and does not carry the flag no-depiction; run the ingest tool of the record again`);
   }
   return out;
 }
@@ -110,7 +116,7 @@ export function unflaggedProphet(rec: Pick<Rec, 'id' | 'label' | 'desc' | 'flags
   if (rec.flags?.includes('no-depiction')) return undefined;
   const says = `${rec.label}. ${rec.desc ?? ''}`;
   const holy = /(?:^|\. )(?:Islamic |Biblical |Hebrew |Quranic |Qur'anic )?prophets?(?: and| in| of (?:Islam|God|Israel)|,|\.|$)|\bcompanion of (?:the prophet|muhammad)\b|\b(?:biblical|quranic|qur'anic) (?:figure|character|patriarch|matriarch)\b/i;
-  return holy.test(says) ? `${rec.id}: "${rec.label}" is described as a prophet, a Companion or a figure of scripture and does not carry the flag no-depiction (schema/no-depiction.json)` : undefined;
+  return holy.test(says) ? `${rec.id}: its label or its desc speaks of a prophet, a Companion or a figure of scripture and does not carry the flag no-depiction (schema/no-depiction.json)` : undefined;
 }
 
 export const schemaCheck: Check = {
@@ -135,7 +141,7 @@ export const schemaCheck: Check = {
     eachLine((file, line, text, rec, cls) => {
       const bad = (message: string) => problems.push({ file, line, message });
       if (!rec) return bad('the line is not JSON');
-      if (typeof rec.id !== 'string' || !rec.id.startsWith(cls + '/')) return bad(`the id "${rec.id}" does not belong to the folder ${cls}`);
+      if (typeof rec.id !== 'string' || !rec.id.startsWith(cls + '/')) return bad(`the id does not belong to the folder ${cls}`);
       if (!(CLASSES as readonly string[]).includes(cls)) return bad(`"${cls}" is not a class`);
       if (file !== prevFile) { prev = ''; prevFile = file; }
       if (rec.id <= prev) bad(`${rec.id}: the shard is not sorted by id`);
@@ -155,7 +161,7 @@ export const schemaCheck: Check = {
       }
       for (const n of rec.names ?? []) {
         if (!n.t || !n.lang) bad(`${rec.id}: a name has no text or no language tag`);
-        else if (!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(n.lang)) bad(`${rec.id}: "${n.lang}" is not a language tag`);
+        else if (!/^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(n.lang)) bad(`${rec.id}: names[${rec.names!.indexOf(n)}].lang is not a language tag`);
       }
       for (const e of rec.rel ?? []) {
         if (!Array.isArray(e) || typeof e[0] !== 'string' || typeof e[1] !== 'string') { bad(`${rec.id}: an edge is not [predicate, target, qualifiers]`); continue; }
@@ -222,9 +228,32 @@ export function electionProblems(root: string, sources: ReadonlySet<string>): Pr
   } catch (e) { return [{ file, message: (e as Error).message.replace(`${file}: `, '') }]; }
 }
 
+/**
+ * The statements of one record that do not say where they come from. A name, a fact, an edge, a stop and a date may leave out
+ * the number of its source only when the record has exactly one: with two or more, a page would credit the first one for a
+ * statement that nobody traced. Pure.
+ */
+export function sourceFaults(rec: Rec, known: ReadonlySet<string>): string[] {
+  if (!Array.isArray(rec.src) || rec.src.length === 0) return [`${rec.id}: no source`];
+  // A message goes to a public log: it says the place of a statement in the record, and never repeats its words.
+  const out = rec.src.flatMap((s, i) => (known.has(s.id) ? [] : [`${rec.id}: src[${i}] is no source of the museum`]));
+  const n = rec.src.length;
+  const look = (s: unknown, what: string) => {
+    if (s === undefined) { if (n > 1) out.push(`${rec.id}: ${what} names no source, and the record has ${n}: say which one (s)`); return; }
+    if (!Number.isInteger(s) || (s as number) < 0 || (s as number) >= n) out.push(`${rec.id}: ${what} points to source ${s}, and the record has ${n}`);
+  };
+  for (const k of ['names', 'facts', 'stops'] as const) (rec[k] ?? []).forEach((x: { s?: unknown }, i: number) => look(x.s, `${k}[${i}]`));
+  (rec.rel ?? []).forEach((x, i) => look(x[2]?.s, `rel[${i}]`));
+  // A stretch always names its source: a net of roads is drawn from more than one book.
+  (rec.stretches ?? []).forEach((x, i) => { if (x.s === undefined) out.push(`${rec.id}: stretches[${i}] names no source`); else look(x.s, `stretches[${i}]`); });
+  if (rec.start) look(rec.start.s, 'start');
+  if (rec.end) look(rec.end.s, 'end');
+  return out;
+}
+
 export const sourcesCheck: Check = {
   name: 'sources',
-  about: 'every record has a source that exists; every name, fact and edge points to one of the record\'s sources; the official documents and their list (schema/documents.json) agree; every vote of derived/elections.json has its source, the place in it and its words',
+  about: 'every record has a source that exists; with two sources or more, every name, fact, edge, stop and date says which one it comes from; the official documents and their list (schema/documents.json) agree; every vote of derived/elections.json has its source, the place in it and its words',
   run() {
     const problems: Problem[] = [];
     const sources = new Set<string>();
@@ -235,19 +264,7 @@ export const sourcesCheck: Check = {
     problems.push(...electionProblems(ROOT, sources));
     eachLine((file, line, _t, rec) => {
       if (!rec?.id) return;
-      const bad = (message: string) => problems.push({ file, line, message });
-      if (!Array.isArray(rec.src) || rec.src.length === 0) return bad(`${rec.id}: no source`);
-      for (const s of rec.src) if (!sources.has(s.id)) bad(`${rec.id}: the source ${s.id} does not exist`);
-      const n = rec.src.length;
-      const idx = (s: unknown, what: string) => {
-        if (s === undefined) return;
-        if (!Number.isInteger(s) || (s as number) < 0 || (s as number) >= n) bad(`${rec.id}: ${what} points to source ${s}, and the record has ${n}`);
-      };
-      for (const x of rec.names ?? []) idx(x.s, 'a name');
-      for (const x of rec.facts ?? []) idx(x.s, `the fact "${x.k}"`);
-      for (const x of rec.rel ?? []) idx(x[2]?.s, `the edge ${x[0]}`);
-      for (const x of rec.stops ?? []) idx(x.s, 'a stop of the route');
-      for (const x of rec.stretches ?? []) { if (x.s === undefined) bad(`${rec.id}: the stretch from ${x.from?.t} to ${x.to?.t} names no source`); idx(x.s, 'a stretch of the route'); }
+      for (const message of sourceFaults(rec, sources)) problems.push({ file, line, message });
     });
     return problems;
   },
@@ -272,27 +289,12 @@ export function leftOutProblems(files: Iterable<[file: string, text: string]>, i
   return problems;
 }
 
-// Files that hold the patterns themselves or test them.
-const SAFETY_EXEMPT = new Set(['tools/safety/blocked.ts', 'tests/safety.test.ts']);
-
 export const safetyCheck: Check = {
   name: 'safety',
-  about: 'no record, prose file, page source or tracked list names a listed organisation, or a person whom the hard block leaves out (the content-safety rule)',
+  about: 'no tracked file that is text, and no file name, names a listed organisation, and no tracked list holds an entity that the hard block leaves out (the content-safety rule)',
   run() {
-    const problems: Problem[] = [];
-    eachLine((file, line, text) => {
-      for (const hit of findBlocked(text)) problems.push({ file, line, message: `content-safety: the text matches the blocked entry "${hit.label}"` });
-    });
-    for (const file of trackedFiles()) {
-      if (file.startsWith('data/') || SAFETY_EXEMPT.has(file) || !isText(file)) continue;
-      if (!(file.startsWith('content/') || file.startsWith('site/') || file.startsWith('schema/') ||
-        file.startsWith('workers/') || file.startsWith('docs/engineering/') || file.startsWith('docs/making-of/') ||
-        file.startsWith('changelog.d/'))) continue;
-      const lines = read(file).toString('utf8').split('\n');
-      lines.forEach((text, i) => {
-        for (const hit of findBlocked(text)) problems.push({ file, line: i + 1, message: `content-safety: the text matches the blocked entry "${hit.label}"` });
-      });
-    }
+    const { problems, note } = readTracked();
+    this.note = note;
     // Without the work folder the ids of the readers are known; with it, every id that the ingest drops.
     const ids = blockedInWork(WORK, (schema('record-fixes.json') as { leave_out: string[][] }).leave_out.map((r) => r[0]!));
     const lists = trackedFiles().filter((f) => (f.startsWith('index/') || f.startsWith('schema/')) && isText(f));

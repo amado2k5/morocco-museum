@@ -150,6 +150,13 @@ export function baseRecord(im: Im, id: string, c: Context): Rec {
   for (const s of (im.sources ?? []) as string[]) if (!at.has(s) && c.hasSource(s)) at.set(s, src.push({ id: s }) - 1);
   const cite = (list: unknown): number => (Array.isArray(list) ? list.map((s) => at.get(s)).find((n) => n !== undefined) : undefined) ?? 0;
 
+  /** A date with the first source that the date itself names there. Where it names none, the museum has the value from the record of islam.museum itself, and says so. */
+  const dated = (v: any): DateV | undefined => {
+    const d = dateOf(v);
+    const s = Array.isArray(v?.sources) ? v.sources.map((x: string) => at.get(x)).find((n: number | undefined) => n !== undefined) : undefined;
+    return d && { ...d, s: s ?? src.findIndex((x) => x.id === IM_SOURCE) };
+  };
+
   const names: Name[] = [];
   if (string(im.label?.ar)) names.push({ t: string(im.label.ar), lang: 'ar', s: 0 });
   for (const n of (im.names ?? []) as any[]) {
@@ -184,8 +191,8 @@ export function baseRecord(im: Im, id: string, c: Context): Rec {
   for (const a of (im.authors ?? []) as any[]) link('written_by', typeof a === 'string' ? a : a?.id);
 
   const date = im.date ?? {};
-  const start = dateOf(im.born ?? date.start ?? (typeof date.edtf === 'string' ? date : undefined) ?? im.built ?? im.start ?? im.founded ?? im.composed);
-  const end = dateOf(im.died ?? date.end ?? im.end);
+  const start = dated(im.born ?? date.start ?? (typeof date.edtf === 'string' ? date : undefined) ?? im.built ?? im.start ?? im.founded ?? im.composed);
+  const end = dated(im.died ?? date.end ?? im.end);
   const summary = string(im.summary?.en);
   const geo = Array.isArray(im.coordinates) && im.coordinates.length === 2 && im.coordinates.every((n: unknown) => typeof n === 'number') ? im.coordinates as [number, number] : undefined;
   const ext: Record<string, string> = { im: im.id };
