@@ -114,6 +114,12 @@ jobs:
         continue-on-error: ${{ inputs.plan_only }}
         run: npm run check:launch
 
+      # islam.museum cleans the same buckets. Its script must spare the folder of this museum, or the files would be deleted
+      # some weeks later. When its list cannot be read, the run stops. It needs no secret.
+      - name: Check that the cleanup of islam.museum spares the folder of the museum
+        continue-on-error: ${{ inputs.plan_only }}
+        run: node tools/deploy/protected-folder.mjs
+
       # Pages name media by address. A page must not go live before its pictures are in the bucket.
       # In a plan-only run a missing file is reported and the plan is still printed. The check is never left out:
       # a commit without the index of the media stops in the step "Check that the commit holds the files that the
