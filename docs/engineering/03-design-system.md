@@ -160,7 +160,7 @@ autoplay, no moving background.
 - **A door.** The drawing with its labels. The account. The same door in each chapter. Every example on a map and in
   a list by land. Its words. Its people and objects. "Show it on a big screen".
 - **An object.** The picture. Made in → kept in, as two points. The facts. The account. The place it came from.
-- **The atlas.** Terrain first. Filters by class (the filter by chapter is open, `07-maps.md`). Boundaries off by default, each with source and date.
+- **The atlas.** Terrain first. Filters by class (no filter by chapter in version 1, `07-maps.md`, section 5). Boundaries off by default, each with source and date.
 - **Search.** One field; names first, then passages of text; the province beside every place.
 
 ## 9. Accessibility rules that shape the design

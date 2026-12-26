@@ -43,6 +43,10 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 
 16. The issue of Morocco's official gazette and the letter of 2022 that the ground work names in its answer on Ceuta and
     Melilla. Only a browser can save them.
+24. Accounts and keys at collections that refused the ground work. Paris Musées, NYPL, Te Papa, Albert-Kahn, ETH e-pics, the
+    National Library of Israel and DVIDS need an account or an API key. The Library of Congress, Yale, Museums Victoria, Finna
+    and Open Siddur sit behind bot checks, which are not bypassed. Do you open accounts, or ask the institutions? None is
+    needed to start; until you decide, nothing is fetched from them.
 
 ## B. Pictures
 
@@ -74,6 +78,13 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
     it is, and the licences page says only what the file says (work order 22).
 18. Launch with waiting cards, or wait? Eleven of the sixteen remaining cards of the register wait for a source of one view;
     the list by name is in work order 18. Until your word each launch note of a waiting card is a point of the launch check.
+22. The texts of islam.museum, read by this museum's check of voice. A tool is being built that prints what the check would have said
+    about the texts that this museum copies from there. You read the report and decide what islam.museum changes. This museum
+    changes none of those texts, and nothing waits for the answer (work order 02).
+25. The films of the making of this museum. Three questions (`docs/making-of/recording-plan.md`, section 5): On what day are they
+    recorded? Where are they published: the film channels of islam.museum, the About page of this museum, or both? May OBS
+    be installed now, so that a test recording can be made? Installing it and granting its permissions is yours. Until you answer,
+    nothing is recorded; the launch does not wait for it.
 
 ## D. Hosting (the runbook has the exact fields; nothing here is started by an agent)
 
@@ -89,8 +100,11 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
     for FINAL, and no agent asks for a deploy (work order 25).
 20. On the day of the door: do you say yes to opening the pull request on islam.museum? Nothing public is opened there
     before that yes (work order 26).
-21. The first deploy: which host first? The test host needs nothing more. Production refuses an unfinished museum by its
-    launch check.
+21. Settled: which host first? The test host (work order 25, rule 6). Production refuses an unfinished museum by its launch
+    check. The unfinished museum is on its own host already, as a preview closed to search engines (decision D78).
+23. The script `/.webmcp/bridge.js`, which the zone of islam.museum adds to pages at the edge. Those pages lose their ETag. Turn it off
+    for this host, or say that it may stay. **This gates the launch** (work order 25, rule 5): the launch waits until you have
+    done one of the two.
 
 ## E. For your information (no answer needed)
 
@@ -102,9 +116,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
   is read.
 - The harvest manifest labels the height tiles of the Copernicus DEM `cc-by`; the licence PDF says otherwise. The museum
   uses its own class `copernicus-dem`; the ground work is told.
-- The first preview deploy is live (26 December 2026, `20261226T170957Z-4416d80`). The zone adds a script tag
-  (`/.webmcp/bridge.js`) to pages at the edge and those pages lose their ETag; if you did not turn this on for
-  islam.museum's zone, look at the zone's settings.
+- The first preview deploy is live (26 December 2026, `20261226T170957Z-4416d80`).
 - A look-alike of islam.museum's list lets one name of the present through: a phrase that the list clears for early
   history when the words "in the" follow it also begins the name of an armed group of today in the Sahara. This
   museum leaves that entity out by its id (`leave_out` in `schema/record-fixes.json`); the list itself is yours.

@@ -157,7 +157,13 @@ release `media-packs`.
   where it lies on the ground (26 December 2026). The test holds the directions for four of them (target T9).
 - The page of Fez was looked at in both themes in the local server. No console message.
 
-## 5. Open
+## 5. What version 1 leaves out
+
+- **The overlay of the regions** (the administrative division of 2015): version 1 has none (decision D68).
+- **A filter by chapter in the atlas.** The page of each chapter and the filter by class serve the need.
+- **The shapes of the provinces.** No boundary is used, fetched or asked for (work order 01, rule 14; decision D60).
+
+## 6. Open
 
 - **Rivers.** The Draa, the Tensift, the Ziz, the Bou Regreg and the Loukkos are not in Natural Earth 1:10m. They are
   rows of `schema/gaps.json`; an open source is being sought. The file of OpenStreetMap rivers on the drive was cut from
@@ -166,8 +172,4 @@ release `media-packs`.
   repository (`places/natural-earth-git/`) can replace it.
 - **The full build of the land**, zoom 5 to 11 for the whole frame (`tools/maps/README.md`), and the two archives in
   the release before the first deploy.
-- **The overlay of the regions** (the administrative division of 2015), if a work order asks for it.
-- **The filter by chapter** that the design names (`03-design-system.md`) is not built.
-- **Set 4.** The shapes of the provinces (geoBoundaries ADM2) are needed to find the province of a place by its
-  point. They are used for that sum only; no page draws them unless a decision says so, with source and date.
 - WebKit and Firefox have not been looked at yet for the locator; the browser check of the set does that.

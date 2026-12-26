@@ -723,6 +723,10 @@ back with the first holder whose road is open, the Metropolitan Museum of Art. T
    types no word of the text. A demeaning caricature, a staged "type" photograph of a person, a
    printed card of a series of "types", nations or "natives in costume", or a picture whose caption
    in the source uses a slur is `hide` until an account frames it. `picture-review.md` lists each hidden picture.
+   Changed on 26 December 2026: work order 12, rules 4 to 6, is the rule on writing and on persons. Writing on a building, a gate, a
+   tile panel in its place or a coin is shown and described as "Arabic writing". An object or a manuscript is shown when its holder
+   says what the writing is. What stays `hide` is a leaf or an object whose whole subject is the writing, where the holder does not
+   say what it is. A costume study and a studio photograph of an unnamed sitter are `hide` too.
 7. The museum holds pictures only: `MEDIA_KINDS` is empty. The set that brings a film, a sound or a 3D model names it.
 8. A monument that the rules do not reach can be taken by name (`schema/listed-monuments.json`), with its source. The
    first is Jebel Irhoud, whose picture proves the notice for human remains.

@@ -99,6 +99,21 @@ name of a list enters only by its tie.
     without a date of death passes frame 7, and it prints how many there are (`_phase-a-builds-3.md`, row 7). This order adds no
     person to reach a number.
 14. **A story on one person or one object** is not among the twenty of order 19. You may propose one, as one line in `QUESTIONS.md`.
+15. **One house form for each name of a unit.** Thirteen units have another English form than the unit above them (`plan.md`, section
+    4b: Marrakech in Marrakesh Prefecture, Laayoune in Laâyoune Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben
+    Salah Province). The form in Latin letters that the official census list gives the name wins, in both labels. The other form
+    stays among the names of the record, so that the search finds it. The rule is written in the tool of the places, not by hand in
+    `data/`. Where an address changes, `former.ts` keeps the old one.
+16. **Small work left from phase A.** Each row has its source of truth; without that source the row stays open and nothing is guessed.
+
+| Small work | Source of truth |
+|---|---|
+| The locator is drawn from the first copy of Natural Earth; draw it from the newer one (`tools/maps/build_locator.py`) | `places/natural-earth-git/` on the harvest drive |
+| The doors without a word in Arabic, and all eight without one in Tifinagh | a page of a book or dictionary of the index, cited; for Tifinagh a source of IRCAM |
+| Tifinagh names of places that failed the second witness, or that read like another word (`plan.md`, section 4b) | a source of IRCAM; until one is on the drive they wait |
+| `tools/ingest/lib/townfigures.ts`, used by one test and by no tool: adapt it or take it out | the code; `tests/tell-apart.test.ts` is the test |
+| Pages for the 213 cercles; optional | the census list of 2024; the relations of level 6 in the stored answer of OpenStreetMap |
+| `wdMarks` in `no-depiction.ts` reads P-ids where the stored copy names statements by words; the unit words of `namesAUnit` in `placenames.ts` are those of another country | the names of the statements in the stored copy of Wikidata; the labels of Morocco's unit types |
 
 ## 6. Steps
 

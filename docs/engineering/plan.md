@@ -142,7 +142,7 @@ On the branch of the atlas, with that state merged in and the tests of the tile 
 
 | What is missing | Tests that wait | Set |
 |---|---|---|
-| A projection of at least `MIN_NODES` nodes (`neo4j-sync.yml`; 15,000 is still the sister museum's number, and the museum has 1,961 nodes) | `tests/graph-workflow.test.ts` (1) | 12 sets the number from the measured graph |
+| Done: a projection of at least `MIN_NODES` nodes. The number is 1000, by the rule of D77, item 8; the museum has 2,071 nodes on 26 December | `tests/graph-workflow.test.ts` (1) runs | order 21 sets it anew from the measured graph |
 | Records of the class work | 1 test of sizes | 5, 6 |
 | The search guides, the list of names | 3 tests (`guides`, `arabic`, the page state) | 11, 12 |
 | The harvest of labels on this machine (`schema/rulers.json`) | 1 test | 5 |
@@ -163,8 +163,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   and Qunaytira, Ksar and Qasr, Oujda and Wagda; it does not join Djebel and Jebel, Tanger and Tanja, Guercif and
   Jarsif, Essaouira and Sawira. Set 12 measures it against the alternative names of the gazetteer and adds the
   French forms (dj, the soft c, the final -er, the article es-), each with a test.
-- Code comments name engineering documents that their sets still have to write: 10 (library and
-  citations), 11 (search), 14 (calendar), 15 (stories).
+- Done: the engineering documents that code comments name are written: 10 (library and citations), 11 (search),
+  14 (calendar), 15 (stories).
 - The deploy workflows check the tile archives of the atlas without a condition; a deploy stops there until the
   archives of `derived/tiles/tiles.json` are in the release and in the bucket. The start records of the Connections
   explorer (`schema/search-guides.json`, `start.connections`) are an empty list to fill.
@@ -185,8 +185,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
 - `tools/graph/sync.ts` still has `--no-first-load` although no workflow passes it (D37): it goes when the founder
   has decided about the timer.
 - From Set 3 (26 December):
-  - The launch check asks for at least 41 rulers with a ruler after them and 800 people who may be living (D47).
-    Set 5 raises both numbers to what it measures. Set 5 also gathers the four early Marinid emirs whose records
+  - The launch check asks for at least 41 rulers with a ruler after them (D47); Set 5 raises the number to what it
+    measures. People who may be living have no number to reach (D77, item 6). Set 5 also gathers the four early Marinid emirs whose records
     name no state, checks the lists of rulers against a printed list, and repairs one Wikidata entity that mixes
     two rulers (the successor that the page of Abu Inan Faris names).
   - The check `ledes` (T7) compares a description word for word with Wikidata only where the stored Wikidata is on
@@ -219,7 +219,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     `npm run check:launch` names no point.
   - The review of the pictures writes its refusals and its chosen lead pictures in `schema/picture-links.json`
     before the first upload of the media (Set 7, Set 14); the launch check waits for it.
-  - The day pages say "Records: 0" on a day with no record; Set 10 decides what an empty day shows.
+  - Settled: a day with no record keeps its page, which names the nearest days with one, and no sitemap names it (D77, item 11).
 - From the fresh review of Set 3 (26 December; the journal names what was repaired in the set):
   - Set 5, with the printed list of the rulers: the entity behind `person/muhammad-ben-yaqub` mixes two rulers and
     its page carries no word of doubt; the source gives "the 1340s, not before 1346" for the birth of Abu Bakr ibn
@@ -257,7 +257,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     relations of level 6 are there.
 - From the fresh review of Set 4 (26 December; the journal names what was repaired in the set):
   - 13 units have another English form than the unit above them (Marrakech in Marrakesh Prefecture, Laayoune in Laâyoune
-    Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). One house form for each name.
+    Province, Smara in Es Semara Province, Fkih Ben Saleh in Fquih Ben Salah Province). Decided: one house form for each name, the one of the census list
+    (work order 23, rule 15).
   - `place/karia` is "in El Jadida Province" and lies 2.4 km from Sidi Bennour, in another province; communes of El Jadida
     lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
     which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
@@ -280,8 +281,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     of a class left out.
   - 68 of the 95 records of the set are drafts at islam.museum and are left out (D73). When they are published there, a new
     copy brings them. `$MUSEUM_WORK/im/report.json` lists them.
-  - The chapter of a person is ten years before the death: Idris I, who died in 791, stands in the chapter before the
-    Idrisids. Set 5 decides a better rule.
+  - Settled: a person who held an office stands in the chapter of the office; ten years before the death is the rule for
+    a person without one (D72, item 8).
 
 ## 5. Open questions for the founder (asked once, when the answer is needed)
 
