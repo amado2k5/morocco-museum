@@ -1,8 +1,8 @@
 # Work order 24 · The museum read against itself
 
-State: written on 26 December 2026; the builder's earlier answers are in the rules, and what is still open is in `OPEN-3.md`. A
-question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
-10).
+State: written on 26 December 2026; the builder's decisions of that day are in the rules, and `OPEN-3.md` holds only what waits for
+the founder. A question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the
+file; section 10).
 
 ## 1. Goal
 
@@ -50,7 +50,7 @@ No new source is read, except the pages that the texts cite already.
    one of its names. A group is read when two or more pages stand in it and one sentence holds a year, a number, a "first",
    "last", "oldest", "largest" or "only", or a name of a person, a place or a dynasty. The script stays in your scratch folder;
    its counts go into the pull request.
-3. **All groups are read,** with no sample. When there are more than 3,000: OPEN-3, point 24-2.
+3. **All groups are read,** whatever their number, with no sample.
 4. The script compares the data with the texts too: the year of a birth, a death, a reign, a founding or a battle in a sentence
    against `start`, `end` and `facts` of the record; the ruler of a building against its link; a place in a chapter against the
    Turn of that chapter.
@@ -59,9 +59,9 @@ No new source is read, except the pages that the texts cite already.
    - The sources differ: every page that speaks of it gives the value of the first source of `frames.md`, section 2, and names the
      others once, on the page of the subject. The other pages link there and do not repeat the question.
    - Never the middle of two values, never "about" to hide a difference, never the value that more pages have.
-6. **A record of islam.museum** is not edited (D73). When a text or another record differs from it, the page says "The sources
-   differ" with both, and the matter goes on the list for the founder (OPEN-3, point 24-1). Idris I is on that list already:
-   islam.museum's record says that he died in Meknes.
+6. **A record of islam.museum** is not edited (D73). When a text or another record differs from it, the page of this museum says "The
+   sources differ" and names both, and the matter goes on the list for the founder. The page does not wait for the founder's answer.
+   Idris I is on that list already: islam.museum's record says that he died in Meknes.
 7. **Same words for every side.** Compare how two pages tell of a killing, a conquest or a revolt. A page that says "was killed"
    where another names who did it is an omission.
 8. **Names.** One spelling of a name for one person, place or dynasty in all texts: the label of the record. Another spelling
@@ -130,7 +130,8 @@ in the same command as the tool:
 ## 8. Read what you made
 
 - A fresh helper, who read no hall, takes 60 groups: 20 at random, 20 of the longest, 20 on war, faith or the protectorates. It
-  says for each whether the pages now agree. More than 2 that do not: the hall of those groups is read again.
+  says for each whether the pages now agree. More than 2 that do not (the builder's number of 26 December 2026): the hall of those groups
+  is read again.
 - It reads every repaired sentence beside its cited page, all of them.
 - Look for: a repair that broke another page; a difference that was repaired by taking the sentence out; "some sources" without a
   name.

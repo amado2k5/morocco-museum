@@ -1,8 +1,8 @@
 # Work order 20 · Search guides, the list of names, the sitemaps
 
-State: written on 26 December 2026; the builder's earlier answers are in the rules, and what is still open is in `OPEN-3.md`. A
-question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
-10).
+State: written on 26 December 2026; the builder's decisions of that day are in the rules, and `OPEN-3.md` holds only what waits for
+the founder. A question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the
+file; section 10).
 
 ## 1. Goal
 
@@ -59,8 +59,10 @@ No file of the harvest drive is an input. The names come from the records, where
 
 ## 5. Rules
 
-1. **The subjects of the guides** (OPEN-3, point 20-1). Until the builder answers, write the guides for the 21 chapters, the 8
-   doors, the 14 lands and every line of `schema/topics.json` that has a page, one guide each, and no others.
+1. **The subjects of the guides:** the 21 chapters, the 8 doors, the 14 lands and every line of `schema/topics.json` that has a
+   page, one guide each. When these give fewer than 50, the list is filled to 50 from records with an account: first of the class
+   `topic`, then `monument`, then `work`; in each class by the number of links that lead to the record, the most first, and by id
+   where two are equal. A script prints the list, and the list goes into the pull request. You choose nothing.
 2. **A guide leads to pages that have something to read.** The first target is the page of the subject. The others are, in this
    order: its state, its best-known ruler or person, a monument, a story part. A record without an account is no target.
 3. Every story and every hall (`/time/`, `/land/`, `/doors/`, `/people/`, `/collection/`, `/library/`, `/stories/`) stands in one
@@ -70,21 +72,25 @@ No file of the harvest drive is an input. The names come from the records, where
    to one guide only.
 5. `first` holds the names that more than one record carries (a city, its province and its prefecture; two rulers of one name).
    The city stands before its province; the ruler of importance 1 before the others.
-6. **The people to start with** (OPEN-3, point 20-2). Until the answer: people of importance 1 that have an account, at most three
-   for one chapter, each with a year of the record itself. No living person, no prophet and no Companion.
+6. **The people to start with:** people of importance 1 that have an account, at most three for one chapter, each with a year of
+   the record itself. Where a chapter has a woman of importance 1 or 2 with an account, one of its three is she: the first by
+   importance, then by id. No living person, no prophet and no Companion. The pull request prints how many of the 40 are women.
 7. `start.connections`: at least 6 records and 6 pairs, all of them nodes of the graph (importance 1, with ten or more links). For
    each pair the way must exist: try it in the local explorer (step 7). Order 21 reads the same lists.
 8. `typed`: at least 12 queries, three each in Arabic, French, Tifinagh and an English spelling that is not the label. The first
    address is what the record of that name has as its page.
 9. **The loose key** (`skeleton` in `search-keys.js`) joins Marrakech and Marrakush, Ouarzazate and Warzazat, Kenitra and
    Qunaytira, Ksar and Qasr, Oujda and Wagda. It does not join Djebel and Jebel, Tanger and Tanja, Guercif and Jarsif, Essaouira
-   and Sawira (measured on 26 December). You do not change this function (OPEN-3, point 20-3). A French form that a record holds
-   as a name is found without it; when one is missing, it is a line in the pull request.
-10. **The list of names.** The first words that the launch check asks for are `oulad`, `ait`, `sidi`, `douar` and `ksar`. A word
-    gets a list of its own when more than 100 names begin with it. Never lower that number and never add a name to reach it
-    (OPEN-3, point 20-4).
+   and Sawira (measured on 26 December). Phase A adds the French forms (dj and j, the soft c, the final -er, the article es-), each
+   with a test (`_phase-a-builds-3.md`, row 1). You do not change this function. Do not start step 6 until the test of row 1 exists.
+   A pair that still does not join is a line in the pull request.
+10. **The list of names.** The launch check named five first words on 26 December: `oulad`, `ait`, `sidi`, `douar` and `ksar`. It
+    asks for a list of a first word only where 100 or more records begin with it. A row on the page of a commune is no record and
+    does not count. Words that no record can reach are dropped from its list, and the check prints which (`_phase-a-builds-3.md`,
+    row 2). Never lower the number, and never add a name to reach it. Do not start step 10 until the check prints that line.
 11. **The sitemaps.** Every page is in exactly one map, at most 45,000 addresses to a file. A day without a record is left out of
-    the maps. On 26 December the check `sitemaps` still refused that (OPEN-3, point 20-5). Do not change the check.
+    the maps, and the check `sitemaps` knows this one exception (`_phase-a-builds-3.md`, row 3). No page gets `noindex` for it. Do
+    not start step 9 until the check knows the exception, and do not change the check yourself.
 12. `robots.txt` allows every crawler and names the sitemap. No line `Disallow` with a path.
 13. No guide and no typed query uses a word of the content-safety list. Western Sahara: the guide leads to the story of the
     perspectives and the note, and its title is "Western Sahara", no party's name for it.
@@ -127,7 +133,7 @@ in the same command as the tool:
   `tests/check-launch.test.ts`.
 - New test: one case for each query of `typed` that a visitor writes with accents or with the Arabic article.
 - Numbers to reach: 50 guides or more; 40 people or more; 12 typed queries or more, all with their page first; 0 pages in no
-  sitemap and 0 in two, by the rule that point 20-5 settles.
+  sitemap, except the days without a record, and 0 in two.
 - The launch check prints no line for `schema/search-guides.json`.
 
 ## 8. Read what you made
@@ -142,10 +148,11 @@ in the same command as the tool:
 
 ## 9. Done when
 
-The pull request shows: the number of guides, people, connections, pairs and typed queries; the 40 words of the helper, with 36 or
-more whose right page is among the first three, and each other one with its reason; 0 faults left of the read targets; the number
-of names for each first word; the number of pages, of addresses in the sitemaps and of files; checks and tests as printed. Both CI
-jobs pass.
+The pull request shows: the number of guides, people, connections, pairs and typed queries; the list of rule 1 as the script
+printed it; how many of the people are women; the 40 words of the helper, with 36 or more (the builder's number of 26 December 2026) whose
+right page is among the first three, and each other one with its reason; 0 faults left of the read targets; the number of records
+for each first word, and the words that the check dropped; the number of pages, of addresses in the sitemaps and of files; checks
+and tests as printed. Both CI jobs pass.
 
 ## 10. Stop and ask
 
