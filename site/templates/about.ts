@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import { esc, h, markScripts, raw, type Raw } from '../lib/html.ts';
 import { citesOfSource, claim } from '../lib/claims.ts';
-import { coverageOf } from '../lib/coverage.ts';
+import { coverageOf, NO_CHAPTER } from '../lib/coverage.ts';
 import type { Out } from '../lib/out.ts';
 import { anchorHeadings, Notes, prose } from '../lib/prose.ts';
 import { editionDay, EDITION_FILE } from '../lib/edition.ts';
@@ -64,14 +64,19 @@ function fill(store: Store, text: string, file: string, figures: string[]): stri
 function coverageTable(store: Store): string {
   const c = coverageOf(store);
   const cell = (key: string) => `<td class="num">${String(claim(store, key))}</td>`;
+  // The table is wider than a phone: the keyboard can reach the box and scroll it.
   const table = (caption: string, first: string, heads: string[], rows: string) =>
-    `\n\n<div class="table-wrap"><table><caption>${esc(caption)}</caption><thead><tr>${[first, ...heads].map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>\n\n`;
+    `\n\n<div class="table-wrap" role="region" tabindex="0" aria-label="${esc(caption)}"><table><caption>${esc(caption)}</caption><thead><tr>${[first, ...heads].map((x) => `<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>\n\n`;
   const classes = Object.keys(c.classes).filter((cls) => c.classes[cls]!.records > 0);
   const plural = (cls: string) => store.schema.classes[cls]!.plural.replace(/^./, (x) => x.toUpperCase());
-  return table(t('coverage.classes'), t('coverage.class'), ['records', 'pages', 'accounts', 'pictures'].map((f) => t(`coverage.${f}`)),
-    classes.map((cls) => `<tr><th scope="row">${esc(plural(cls))}</th>${['records', 'pages', 'accounts', 'pictures'].map((f) => cell(`coverage:${cls}:${f}`)).join('')}</tr>`).join(''))
-    + table(t('coverage.chapters'), t('coverage.chapter'), ['records', 'accounts', 'floor', 'pictures'].map((f) => t(`coverage.${f}`)),
-      store.chapters.map((x) => `<tr><th scope="row"><a href="/${x.id}/">${markScripts(esc(x.label))}</a></th>${['records', 'accounts', 'floor', 'pictures'].map((f) => cell(`coverage:${x.id}:${f}`)).join('')}</tr>`).join(''));
+  const row = (name: string, key: string, fields: string[]) => `<tr><th scope="row">${name}</th>${fields.map((f) => cell(`coverage:${key}:${f}`)).join('')}</tr>`;
+  const fields = ['records', 'pages', 'below', 'accounts', 'im', 'pictures'];
+  const heads = (list: string[]) => list.map((f) => t(`coverage.${f}`));
+  const ofChapter = ['records', 'pages', 'below', 'accounts', 'floor', 'im', 'pictures'];
+  // The records of no chapter have no floor to reach.
+  const none = `<tr><th scope="row">${esc(t('coverage.none'))}</th>${ofChapter.map((f) => (f === 'floor' ? '<td></td>' : cell(`coverage:${NO_CHAPTER}:${f}`))).join('')}</tr>`;
+  return table(t('coverage.classes'), t('coverage.class'), heads(fields), classes.map((cls) => row(esc(plural(cls)), cls, fields)).join(''))
+    + table(t('coverage.chapters'), t('coverage.chapter'), heads(ofChapter), store.chapters.map((x) => row(`<a href="/${x.id}/">${markScripts(esc(x.label))}</a>`, x.id, ofChapter)).join('') + none);
 }
 
 /** A page or an article that a text cites. It is no collection, so it stands in the library and not in the table. */
@@ -124,7 +129,7 @@ export function aboutPages(store: Store, out: Out): number {
     // A note to the builder about a sentence that must be checked before launch is no part of the page. The check
     // `claims` finds every such note, and the deploy refuses a museum that still has one.
     const figures: string[] = [];
-    const filled = fill(store, front.body.replace(LAUNCH_NOTE, ''), f, figures).replace(/\n\n<div class="table-wrap">[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
+    const filled = fill(store, front.body.replace(LAUNCH_NOTE, ''), f, figures).replace(/\n\n<div class="table-wrap"[^>]*>[\s\S]*?<\/div>\n\n/g, (m) => { holders.push(m.trim()); return `\n\nTABLEHOLDER${holders.length - 1}\n\n`; });
     let html = anchorHeadings(prose(filled, notes).s).replace(/CLAIMHOLDER(\d+)X/g, (_m, i: string) => figures[Number(i)]!);
     for (const id of FIXED_ANCHORS) html = html.replace(`id="a-${id}"`, `id="${id}"`);
     store.texts.push({ url, title: front.title, kind: t('foot.about'), parts: partsOf(html.replace(/<p>TABLEHOLDER\d+<\/p>/g, '')) });

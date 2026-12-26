@@ -12,6 +12,11 @@ export class Out {
   /** The counts that each page states of its own lists, by the file of the page (site/lib/claims.ts, `here`). */
   readonly counted = new Map<string, string[]>();
   private made = new Set<string>();
+  /**
+   * The addresses that have no page (site/lib/floor.ts). A text or a list of `schema/` may link to one of these records: the
+   * page prints the words without the link, because the record is only a row.
+   */
+  moved: ReadonlySet<string> = new Set();
 
   /** `keep` leaves the folder as it is (used to write the styles and scripts again on top of a finished build). */
   constructor(dir: string, keep = false) {
@@ -40,7 +45,8 @@ export class Out {
   /** Writes the page at an address that ends with a slash: `/person/x/` → `person/x/index.html`. */
   page(url: string, html: string): void {
     if (!url.startsWith('/') || !url.endsWith('/')) throw new Error(`A page address must start and end with "/": ${url}`);
-    this.write(`${url.slice(1)}index.html`, html);
+    const body = this.moved.size ? html.replace(/<a\b[^>]*?\shref="(\/[a-z]+\/[^"#?/]+\/)(?:[#?][^"]*)?"[^>]*>([\s\S]*?)<\/a>/g, (all, to: string, words: string) => (this.moved.has(to) ? `<span class="nopage">${words}</span>` : all)) : html;
+    this.write(`${url.slice(1)}index.html`, body);
   }
 
   has(path: string): boolean {

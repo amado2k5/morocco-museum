@@ -16,7 +16,7 @@ test('a figure is found by its key, is marked with it, and is written to the fil
   const people = num(store.byClass.get('person')?.length ?? 0);
   assert.equal(String(claim(store, 'n:person')), `<span data-claim="n:person">${people}</span>`);
   assert.equal(claimsFile(store).values['n:person'], people);
-  assert.match(String(claims(store, 'home.hall.people', 'n:person', 'n:group')), new RegExp(`<span data-claim="n:person">${people}</span>`));
+  assert.match(String(claims(store, 'home.doors.lede', 'n:person')), new RegExp(`<span data-claim="n:person">${people}</span>`));
   assert.throws(() => claimValue(store, 'n:unicorn'), /no figure/);
   assert.throws(() => claimValue(store, 'coverage:person:unicorns'), /no figure/);
 });

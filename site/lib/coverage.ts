@@ -39,7 +39,10 @@ export function accountFloor(chapters: { id: string; n: number; deep?: boolean }
   return c.deep ? ACCOUNT_FLOORS.deep : c.n < turn.n ? ACCOUNT_FLOORS.antiquity : ACCOUNT_FLOORS.later;
 }
 
-export type Row = { records: number; pages: number; accounts: number; pictures: number; words: number; citations: number };
+/** `below`: the records that are only a row (site/lib/floor.ts). `im`: those of the accounts that are texts of islam.museum. */
+export type Row = { records: number; pages: number; below: number; accounts: number; im: number; pictures: number; words: number; citations: number };
+/** The row of the records of STORY_CLASSES that belong to no chapter, among the chapters. */
+export const NO_CHAPTER = 'none';
 export type TextRow = { id: string; kind: TextKind } & Measure;
 export type Coverage = { v: 1; about: string; classes: Record<string, Row>; chapters: Record<string, Row>; texts: TextRow[] };
 
@@ -102,7 +105,7 @@ export function accountIds(store: Store): Set<string> {
 export function coverageOf(store: Store): Coverage {
   const hit = known.get(store);
   if (hit) return hit;
-  const empty = (): Row => ({ records: 0, pages: 0, accounts: 0, pictures: 0, words: 0, citations: 0 });
+  const empty = (): Row => ({ records: 0, pages: 0, below: 0, accounts: 0, im: 0, pictures: 0, words: 0, citations: 0 });
   const accounts = new Set<string>();
   const texts: TextRow[] = [];
   const rowOf = new Map<string, TextRow>();
@@ -119,7 +122,8 @@ export function coverageOf(store: Store): Coverage {
   const add = (row: Row, r: R) => {
     row.records++;
     if (store.schema.classes[r.cls]?.page && !r.below) row.pages++;
-    if (accounts.has(r.id)) row.accounts++;
+    if (r.below) row.below++;
+    if (accounts.has(r.id)) { row.accounts++; if (!rowOf.has(r.id)) row.im++; }
     if (hasThumb(store, r)) row.pictures++;
     row.words += rowOf.get(r.id)?.words ?? 0;
     row.citations += rowOf.get(r.id)?.citations ?? 0;
@@ -135,9 +139,11 @@ export function coverageOf(store: Store): Coverage {
     const row = chapters[c.id] = empty();
     for (const r of store.inChapter.get(c.id) ?? []) add(row, r);
   }
+  const loose = chapters[NO_CHAPTER] = empty();
+  for (const cls of STORY_CLASSES) for (const r of store.byClass.get(cls) ?? []) if (!r.chapter) add(loose, r);
   const out: Coverage = {
     v: 1,
-    about: 'Written by the build (site/lib/coverage.ts). accounts: records with a text of the museum, or with a text of islam.museum that has the words of such a text. words and citations: the texts of the museum alone. A chapter counts the records that belong to it, and not its own text, which stands under texts.',
+    about: 'Written by the build (site/lib/coverage.ts). accounts: records with a text of the museum, or with a text of islam.museum that has the words of such a text; im: the second kind. below: records without a page of their own. words and citations: the texts of the museum alone. A chapter counts the records that belong to it, and not its own text, which stands under texts.',
     classes, chapters, texts: texts.sort((a, b) => (a.id < b.id ? -1 : 1)),
   };
   withAccount.set(store, accounts);

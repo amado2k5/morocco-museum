@@ -14,9 +14,21 @@ export type Gaps = {
   about: string;
   /** The Wikidata id, the name, and the record. A fourth field says why the record does not carry the Wikidata id. */
   subjects: string[][];
-  /** The Wikidata id (or `<holder>:<number>` for an object without one), the name, and the reason why the museum has no record of it. */
+  /** The Wikidata id (or `<holder>:<number>` for an object without one), the name, and the reason why the museum has no record of it. A fourth field is the mark of the check `residue`. */
   left: string[][];
+  /** The texts under the floor of their kind and the chapters under theirs, each with its reason (site/lib/coverage.ts). `npm run coverage` writes their figures. */
+  texts?: unknown[];
+  chapters?: unknown[];
 };
+const oneLine = (v: unknown): string => {
+  if (Array.isArray(v)) return `[${v.map(oneLine).join(', ')}]`;
+  if (typeof v === 'object' && v !== null) return `{ ${Object.entries(v).map(([k, x]) => `${JSON.stringify(k)}: ${oneLine(x)}`).join(', ')} }`;
+  return JSON.stringify(v);
+};
+/** The file in its own form: one row on one line, so that a change of a row is a change of a line. */
+export function gapsText(gaps: object): string {
+  return `{\n${Object.entries(gaps).map(([k, v]) => `  ${JSON.stringify(k)}: ${Array.isArray(v) && v.length ? `[\n${v.map((r) => `    ${oneLine(r)}`).join(',\n')}\n  ]` : oneLine(v)}`).join(',\n')}\n}\n`;
+}
 export const gapsFile = (): Gaps => JSON.parse(readFileSync(join(ROOT, 'schema', 'gaps.json'), 'utf8'));
 
 /** Articles in this many languages, or more: many people know the subject. */
