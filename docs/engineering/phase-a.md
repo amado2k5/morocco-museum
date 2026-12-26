@@ -73,3 +73,22 @@ The working clone is on the internal disk since 26 December (the drive is shared
 (`int-set-04`, `int-phase-a`). A restart can clear that folder, so every finished step is pushed. A new clone is
 `git clone https://github.com/amado2k5/morocco-museum.git`, then `npm ci`. The work data stays on the build image
 (`/Volumes/morocco-build/work`), and the harvest on the LaCie drive, read only.
+
+## Egypt's handover, point by point (26 December 2026)
+
+The founder asked for a check against `/Volumes/LaCie/country-museums/egypt-handover-NEW-COUNTRY-MUSEUM.md`.
+"Done" was read from the code on the day; "phase A" is a line of the list above; "work order" names the brief.
+
+| Point | State | Where |
+|---|---|---|
+| 1. The Worker judges the age of its own edge copies | Done | `workers/site/src/handler.js`, `EDGE_TIME` (decision D14) |
+| 2. One configuration, tested; no key outside `morocco/` | Done | `tests/deploy/guard.test.js` (the folder, the two buckets, the Worker names, the graph Workers' own counters, the workflows) |
+| 3. The page head is final before the first deploy | Phase A | Cards are JPEG, 1200 × 630, none for human remains; the privacy page names `/.webmcp/bridge.js`. Open: font preloads and the last layout repairs, in the design pass (list 3) |
+| 4. The shared allowance of R2 writes | Phase A | The publisher plans and refuses above `max_writes`; the runbook gets the shared million and the write cost of each kind of deploy (list 2, deploy) |
+| 5. The smoke test tests all that the site promises; a second deploy; media, graph, site; `announce_all`; no delete of media | Done, and phase A | `tools/deploy/smoke-parts.mjs` compares every stylesheet and script; `06-hosting-and-deploy.md` has the order and `announce_all`; the publishers never delete. The planned small second deploy goes into the runbook |
+| 6. Records: fixed order, ids against the published version, the same person, aliases, offices against the life, museums by place, title pages, the count before 1800 | Done in part, and work orders | Order: `05-ingest.md`. Ids: check `addresses`. Aliases: `schema/names-guard.json`. Offices: check `lives`. The others are steps of the work orders for people, objects and the library |
+| 7. A second reader for sensitive pages; a flag's check on other data; picture review before cards | Work orders, and phase A | Decision D65, point 5; `docs/editorial/frames.md`; every writing brief ends with a fresh reader. The independent check of each flag is a line of list 2 |
+| 8. Three states of a filled page; a slow network; 740 × 360 and 844 × 390; a Worker exports only its handlers | Done | `tools/check/browser.ts` (14 sizes, the slow network, the empty answer); `workers/*/src/index.js` |
+| 9. One build at a time; no only copy on a memory disk; the Playwright switch; a scratch folder for each helper; robots.txt for single pages | Done, and phase A | Lessons `a-shared-disk-stalls-without-warning`, `an-installer-cleans-a-shared-cache`; every step is pushed. The robots.txt rule for a single page is part of the harvest helper (list 2) and of every brief |
+| 10. islam.museum's clean-up script protects `morocco/` | Work order | The brief of the door pull request |
+| 11. The gap in the list of blocked organisations; a movement whose legal status changed | To ask | `plan.md`, section 5; asked with the runbook |
