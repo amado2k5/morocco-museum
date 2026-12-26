@@ -28,6 +28,8 @@ test('a row of the care notice gives its kinds to a record of any class, beside 
   assert.deepEqual([got.flags, got.x], [['rough-position', 'care'], { prov: 'Q1', care: ['violence', 'famine'] }]);
   assert.deepEqual(withCare(got, ['Q2', 'Tarn', 'famine', 'why']), got, 'a kind stands once');
   assert.equal(withCare(rec, undefined), rec);
+  assert.equal(withCare(rec, ['Q2', 'Tarn', 'famine', 'why', 'group/tarn']), rec, 'the row is for the other record of the entity');
+  assert.deepEqual(withCare(rec, ['Q2', 'Tarn', 'famine', 'why', 'place/tarn']).x?.care, ['famine']);
 });
 
 test('words of islam.museum are changed, and words that no text has stop the run', () => {
