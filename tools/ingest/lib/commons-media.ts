@@ -157,7 +157,7 @@ export function commonsLicence(s: Sidecar, elsewhere?: string): CommonsLicence {
   if (NO_KNOWN.test(name)) return { cls: 'no-known-restrictions', copy: true, name: 'No known copyright restrictions' };
   const lic = normaliseLicence(s.license);
   if (!lic.copy) return { cls: lic.cls, copy: false, name, why: `the licence "${name}" does not allow copying` };
-  if ((lic.cls === 'cc-by' || lic.cls === 'cc-by-sa') && !lic.version) {
+  if ((lic.cls === 'cc-by' || lic.cls === 'cc-by-sa') && !lic.version && !lic.name) {
     return { cls: lic.cls, copy: false, name, why: `the licence "${name}" names no version` };
   }
   if (lic.cls === 'pd' && !elsewhere) {

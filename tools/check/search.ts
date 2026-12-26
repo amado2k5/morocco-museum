@@ -4,6 +4,7 @@
 // of them; every object is also found by the number that its museum gave to it, and by the short ways to write it.
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { classFolders } from '../ingest/lib/jsonl.ts';
 import { nameGroups, namesOf } from '../../site/lib/search.ts';
 import { museumNumber } from '../../site/templates/parts.ts';
 import { load as loadStore, type R } from '../../site/lib/store.ts';
@@ -122,8 +123,8 @@ export async function searchProblems(): Promise<Problem[]> {
    */
   const ask = async (r: R, cls: string, file: string, line?: number, shown: R = r): Promise<void> => {
     records++;
-    // A record below the floor of a page is found too: the entry leads to its row (check `floor`).
-    const url = r.url ?? (shown.low ? shown.url : `/${r.id}/`);
+    // A record below the floor of a page is found too: its entry has its own address, which leads to its parent (check `floor`).
+    const url = r.url ?? `/${r.id}/`;
     const number = museumNumber(r);
     // The numbers of other lists: each must lead back to the record.
     for (const [list, id] of Object.entries(r.ext ?? {})) {
@@ -175,7 +176,7 @@ export async function searchProblems(): Promise<Problem[]> {
       }
     }
   };
-  for (const cls of readdirSync(join(ROOT, 'data')).sort()) {
+  for (const cls of classFolders()) {
     if (classes[cls]?.page === false) continue;
     for (const shard of readdirSync(join(ROOT, 'data', cls)).filter((f) => f.endsWith('.jsonl')).sort()) {
       const file = `data/${cls}/${shard}`;

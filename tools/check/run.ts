@@ -10,12 +10,14 @@ import { closedCheck } from './closed-sites.ts';
 import { contrastCheck } from './contrast.ts';
 import { deterministicCheck } from './deterministic.ts';
 import { doclinks } from './doclinks.ts';
+import { coverageCheck } from './coverage.ts';
 import { encoding } from './encoding.ts';
-import { coverageCheck, floorCheck, tiesCheck } from './floor.ts';
+import { floorCheck } from './floor.ts';
 import { gapsCheck } from './gaps.ts';
 import { honorificsCheck } from './honorifics.ts';
 import { ledesCheck } from './ledes.ts';
 import { hygiene } from './hygiene.ts';
+import { importsCheck } from './imports.ts';
 import { imCheck } from './im.ts';
 import type { Check } from './lib.ts';
 import { licences } from './media.ts';
@@ -26,6 +28,7 @@ import { residue } from './residue.ts';
 import { idsCheck, safetyCheck, schemaCheck, sourcesCheck } from './records.ts';
 import { scriptsCheck } from './scripts.ts';
 import { searchCheck, textCheck } from './search.ts';
+import { tiesCheck } from './ties.ts';
 import { territoryCheck } from './territory.ts';
 import { livesCheck } from './lives.ts';
 import { placesCompleteCheck } from './places-complete.ts';
@@ -35,7 +38,7 @@ import { rawCheck, valuesCheck } from './words.ts';
 
 // Fast checks first, so a defect is reported in seconds. The checks of the built site come last; they need
 // `npm run build` first.
-export const CHECKS: Check[] = [hygiene, encoding, residue, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, gapsCheck, schemaCheck, sourcesCheck, tiesCheck, imCheck, closedCheck, valuesCheck, rawCheck, livesCheck, positionsCheck, placesCompleteCheck, ledesCheck, licences, reviewed, cites, accounts, textlinks, perspectivesCheck, voiceCheck, careCheck, doclinks,
+export const CHECKS: Check[] = [hygiene, encoding, residue, safetyCheck, honorificsCheck, quranCheck, idsCheck, addressesCheck, gapsCheck, schemaCheck, sourcesCheck, tiesCheck, imCheck, closedCheck, importsCheck, valuesCheck, rawCheck, livesCheck, positionsCheck, placesCompleteCheck, ledesCheck, licences, reviewed, cites, accounts, textlinks, perspectivesCheck, voiceCheck, careCheck, doclinks,
   contrastCheck, ...BUILT, floorCheck, coverageCheck, claimsCheck, scriptsCheck, territoryCheck, searchCheck, textCheck, deterministicCheck];
 
 const wanted = process.argv.slice(2);

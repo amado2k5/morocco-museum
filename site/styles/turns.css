@@ -6,6 +6,8 @@
 /* A map that the museum has not drawn yet: dashed squares, so that it is not read as "held no land". */
 .tm-none rect { stroke-dasharray: 3 2.5; }
 .tm .half { fill: var(--land); }
+/* A land that the map does not mark, by a rule of the museum: hatched, so that it is not read as "not held". */
+.tm .hatch { fill: none; stroke: var(--text-muted); stroke-width: 1; }
 /* The seat and the rise are drawn over a filled square in the colour of the page, and over an empty one in the colour of the land. */
 .tm .seat { fill: var(--bg); stroke: var(--bg); }
 .tm .rise { fill: none; stroke: var(--bg); stroke-width: 1.5; }
@@ -31,6 +33,7 @@
 .key { display: inline-block; width: .8em; height: .8em; margin-inline: .5em .1em; vertical-align: -.05em; border: 1px solid var(--line-strong); }
 .key-on { background: var(--heading); border-color: var(--heading); }
 .key-half { background: linear-gradient(to bottom right, transparent 50%, var(--heading) 50%); }
+.key-silent { background: repeating-linear-gradient(135deg, transparent 0 2px, var(--text-muted) 2px 3px); }
 .key-seat { width: .6em; height: .6em; background: var(--heading); border-color: var(--heading); transform: rotate(45deg); }
 .key-rise { position: relative; width: .7em; height: .7em; border-color: var(--heading); }
 .key-rise::after { content: ""; position: absolute; inset: -1px; border: 1px solid var(--heading); transform: rotate(45deg); }
@@ -89,6 +92,7 @@
 @media (forced-colors: active) {
   .tm rect { stroke: CanvasText; }
   .tm rect.on, .tm .half { fill: CanvasText; }
+  .tm .hatch { stroke: CanvasText; }
   .tm .seat { fill: Canvas; stroke: Canvas; }
   .tm .rise { stroke: Canvas; }
   .tm g:not(:has(.on)) .seat { fill: CanvasText; }

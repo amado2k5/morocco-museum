@@ -3,6 +3,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { linkBooks } from './book-authors.ts';
+import { withHashes } from './description-hash.ts';
 import { guardEarlyYears } from './early-years.ts';
 import { englishTitle } from './english-titles.ts';
 import { formerIdsOfFixes, withFormer } from './fixes.ts';
@@ -189,7 +190,8 @@ export function recordLine(rec: Rec): string {
   return inOrder(c);
 }
 
-function inOrder(c: Record<string, unknown>): string {
+/** The line of a record that is clean already: the keys in their fixed order. */
+export function inOrder(c: Record<string, unknown>): string {
   const out: Record<string, unknown> = {};
   for (const k of ORDER) if (k in c) out[k] = c[k];
   for (const k of Object.keys(c).sort()) if (!(k in out)) out[k] = c[k];
@@ -212,9 +214,13 @@ export function ownedByIm(recs: Iterable<Rec> = imRecords()): Map<string, string
   return out;
 }
 
+/** The class folders of `data/`, in order. A folder whose name begins with `_` holds no records (data/_imports/, decision D75). */
+export function classFolders(data = DATA): string[] {
+  return existsSync(data) ? readdirSync(data).filter((d) => !/^[._]/.test(d)).sort() : [];
+}
+
 function* imRecords(): Generator<Rec> {
-  if (!existsSync(DATA)) return;
-  for (const cls of readdirSync(DATA).sort()) {
+  for (const cls of classFolders()) {
     for (const f of readdirSync(join(DATA, cls)).sort()) if (/^im-\d\d\.jsonl$/.test(f)) yield* readJsonl<Rec>(join(DATA, cls, f));
   }
 }
@@ -245,7 +251,7 @@ function withoutOwned(cls: string, source: string, recs: Rec[]): Rec[] {
  * A record that a join made the heir of a former id (schema/record-fixes.json) gets that id among its aliases.
  */
 export function writeShards(cls: string, source: string, all: Rec[], shardsWanted?: number): number {
-  const recs = withoutOwned(cls, source, all);
+  const recs = withHashes(withoutOwned(cls, source, all));
   const dir = join(DATA, cls);
   mkdirSync(dir, { recursive: true });
   const seen = new Set<string>();
@@ -277,8 +283,7 @@ export function writeShards(cls: string, source: string, all: Rec[], shardsWante
 
 /** Every record in `data/`, optionally of some classes only. */
 export function* allRecords(classes?: string[]): Generator<Rec> {
-  if (!existsSync(DATA)) return;
-  for (const cls of readdirSync(DATA).sort()) {
+  for (const cls of classFolders()) {
     if (classes && !classes.includes(cls)) continue;
     const dir = join(DATA, cls);
     for (const f of readdirSync(dir).sort()) {

@@ -293,11 +293,18 @@ async function hostChecks({ origin, get, robots, build, dist, sample, changed, m
   // A former address of a record goes to the record's address of today.
   if (dist && existsSync(join(dist, REDIRECTS_PATH))) {
     const table = JSON.parse(await readFile(join(dist, REDIRECTS_PATH), 'utf8'));
+    const left = Array.isArray(table?.gone) ? table.gone[0] : undefined;
+    if (left) {
+      const gone = await get(left);
+      check(`the address ${left} of a record that left answers 410`, gone.status === 410, describe(gone));
+      await gone.body?.cancel();
+    }
     const first = Object.entries(table?.map ?? {}).sort(([a], [b]) => byCodeUnit(a, b))[0];
     if (first) {
       const [from, to] = first;
       const moved = await get(from);
-      check(`the former address ${from} redirects (301) to ${to}`, moved.status === 301 && header(moved, 'location') === to, `${describe(moved)}, location: ${header(moved, 'location')}`);
+      const status = table.temporary?.includes(from) ? 302 : 301;
+      check(`the former address ${from} redirects (${status}) to ${to}`, moved.status === status && header(moved, 'location') === to, `${describe(moved)}, location: ${header(moved, 'location')}`);
       await moved.body?.cancel();
     }
   }

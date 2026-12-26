@@ -37,7 +37,9 @@ The geographic code. `R` is the number of the region (1 to 12), so a code begins
 """
 import hashlib, html, json, os, re, sys, zipfile
 
-RAW = os.environ.get("MUSEUM_RAW", "/Volumes/LaCie/morocco-museum-raw")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
+import manifest
+
 WORK = os.environ.get("MUSEUM_WORK", "/Volumes/morocco-build/work")
 HCP = "modern/census/hcp"
 LEGAL = f"{HCP}/rgph-2024-population-legale.xlsx"
@@ -326,7 +328,9 @@ def write_lines(path, rows):
 
 
 def main():
-    legal, douars = os.path.join(RAW, LEGAL), os.path.join(RAW, DOUARS)
+    # Both files need a live line in the manifests of the harvest (decision D75).
+    taken = [manifest.live_line(p) for p in (LEGAL, DOUARS)]
+    legal, douars = manifest.raw_file(LEGAL), manifest.raw_file(DOUARS)
     for path in (legal, douars):
         if not os.path.exists(path):
             raise SystemExit(f"census: {path} is not there (is the harvest drive mounted, and MUSEUM_RAW set?)")
@@ -351,6 +355,7 @@ def main():
         f.write("\n")
     print(json.dumps({k: report[k] for k in ("units", "douars", "douars_with_commune")}, ensure_ascii=False))
     print(f"{len(unknown)} commune codes of the douar list are not communes of the legal list" if unknown else "every douar stands in a commune of the legal list")
+    manifest.write_imports("census_export", taken)
 
 
 if __name__ == "__main__":

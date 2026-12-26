@@ -1,5 +1,6 @@
-// The harvest helper of this repository (scripts/common.py) refuses a request to a host whose robots.txt says no,
-// before it sends anything (decision D63), and it reads the robots.txt of every other address (D69). No test starts a
+// The guard of the museum (tools/lib/guard.py, decision D75) and the harvest helper that it was copied from
+// (scripts/common.py) refuse a request to a host whose robots.txt says no, before they send anything (decision D63), and
+// they read the robots.txt of every other address (D69). Each test asks both, so the copy cannot come apart. No test starts a
 // request: a closed host is refused first, an open address is only looked up in the list, and the robots.txt of a
 // test is given as text or put into the cache of the module.
 import assert from 'node:assert/strict';
@@ -8,11 +9,13 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 
-const python = (code: string) => spawnSync('python3', ['-I', '-c', code], { cwd: join(ROOT, 'scripts'), encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: '/nonexistent' } });
-const HEAD = "import sys; sys.path.insert(0, '.'); import common\n";
+/** The two guards: the folder and the name of the module. */
+const GUARDS = [['tools/lib', 'guard'], ['scripts', 'common']] as const;
+type Guard = (typeof GUARDS)[number];
+const python = ([dir, module]: Guard, code: string) => spawnSync('python3', ['-I', '-c', `import sys; sys.path.insert(0, '.'); import ${module} as common\n${code}`], { cwd: join(ROOT, dir), encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: '/nonexistent' } });
 
 test('the harvest helper refuses the hosts of the closed list, their subdomains included', () => {
-  const run = python(`${HEAD}
+  const run = python(GUARDS[1], `
 for url in ['https://numismatics.org/collection/1917.215.2692', 'http://numismatics.org/search/results?q=x', 'https://ids.si.edu/ids/deliveryService?id=x&max=3000', 'https://iiif.wellcomecollection.org/image/x/full/max/0/default.jpg']:
     try:
         common.fetch(url, common.RateLimiter(1000))
@@ -27,8 +30,13 @@ print(common.closed_host('https://archive.org/details/x'))
 });
 
 /** Runs Python with `ask(url, robots, status)`, and `ROBOTS`, a short file that closes /w/. No request can leave. */
-function answers(code: string): string[] {
-  const run = python(`${HEAD}
+function answers(code: string, guard?: Guard): string[] {
+  if (!guard) {
+    const [own, copied] = GUARDS.map((g) => answers(code, g));
+    assert.deepEqual(own, copied, 'the guard of the museum and the harvest helper answer alike');
+    return own!;
+  }
+  const run = python(guard, `
 import urllib.request
 def no_network(*a, **k): raise AssertionError('a request was sent')
 urllib.request.OpenerDirector.open = no_network
@@ -139,16 +147,25 @@ for to in ['https://numismatics.org/x', 'https://a.example/w/x']:
     except PermissionError:
         print('refused')
 try:
-    common.fetch('https://a.example/w/x', common.RateLimiter(1000))
+    common.open_url(urllib.request.Request('https://a.example/w/x'))
 except PermissionError as e:
     print('refused')
 `);
   assert.deepEqual(got, ['yes', 'yes', 'yes', "['a.example', 'b.example']", 'refused', 'refused', 'refused']);
+  // The helper of the harvest has a second way out, `fetch`, and it asks as well.
+  assert.deepEqual(answers(`
+common._robots['a.example'] = (200, ROBOTS)
+for url in ['https://a.example/w/x', 'https://numismatics.org/x']:
+    try:
+        common.fetch(url, common.RateLimiter(1000))
+    except PermissionError as e:
+        print('refused')
+`, GUARDS[1]), ['refused', 'refused']);
 });
 
-test('the command --may-fetch prints yes or no and exits 0 or 1', () => {
+for (const [dir, module] of GUARDS) test(`the command --may-fetch of ${dir}/${module}.py prints yes or no and exits 0 or 1`, () => {
   // Only addresses that are decided without a robots.txt.
-  const may = (...args: string[]) => spawnSync('python3', ['-I', join(ROOT, 'scripts', 'common.py'), ...args], { encoding: 'utf8' });
+  const may = (...args: string[]) => spawnSync('python3', ['-I', join(ROOT, dir, `${module}.py`), ...args], { encoding: 'utf8' });
   const yes = may('--may-fetch', 'https://www.wikidata.org/w/api.php');
   assert.deepEqual([yes.status, yes.stdout], [0, 'yes\n'], yes.stderr);
   const no = may('--may-fetch', 'https://numismatics.org/x');
@@ -169,4 +186,21 @@ except PermissionError as e:
 print(common.robots_txt('A.example') == (200, ROBOTS), common.robots_txt('numismatics.org')[0])
 `);
   assert.deepEqual(got, ['refused', 'True None']);
+});
+
+test('the museum\'s guard refuses the closed hosts through open_url, and lets the host without a robots.txt pass', () => {
+  const got = answers(`
+for url in ['https://numismatics.org/collection/1917.215.2692', 'https://ids.si.edu/ids/deliveryService?id=x']:
+    try:
+        common.open_url(urllib.request.Request(url))
+        print('SENT', url)
+    except PermissionError as e:
+        print('refused')
+ask('https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/X.jpg/960px-X.jpg')
+common._robots['x.thumb.wikimedia.org'] = (200, 'User-agent: *\\nDisallow: /\\n')
+ask('https://x.thumb.wikimedia.org/a')
+common._open_hosts = [['numismatics.org', 'x', '2026-12-26']]
+ask('https://numismatics.org/a')
+`, GUARDS[0]);
+  assert.deepEqual(got.map((l) => l.split(':')[0]), ['refused', 'refused', 'yes', 'no', 'no']);
 });

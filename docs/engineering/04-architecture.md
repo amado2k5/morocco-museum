@@ -97,10 +97,11 @@ The identifiers in this example are left open on purpose: an identifier is never
 | `ext` | Identifiers in other systems |
 | `img[]` | Media record ids; the first is the lead picture |
 | `src[]` | The sources of the record. Every fact, name and edge points to one by index. At least one is required |
+| `x` | Further fields of a class. `x.ds`: the index in `src` of the source that `desc` is copied from. `x.dh`: the SHA-256 of the trimmed English description of the entity of Wikidata that the record is made from (the hash of the empty text where it has none); the check `ledes` compares it with `desc`. The ingest writes it; `tools/ingest/description-hash.ts` writes it into the records that are there |
 | `prov` | Which tool or model wrote the record, and its version |
 | `own` | `"im"` when islam.museum owns the record; such a record is never edited here |
 | `imp` | Importance: 1 cornerstone, 2 major, 3 the rest |
-| `flags[]` | Handling flags from `schema/flags.json`: `human-remains`, `prophet-depiction`, `no-depiction`, `contested`, `care`, `western-sahara`, `rough-position`, `romanised`, `below-floor` |
+| `flags[]` | Handling flags from `schema/flags.json`: `human-remains`, `prophet-depiction`, `no-depiction`, `contested`, `care`, `western-sahara`, `rough-position`, `romanised`, `below-floor` (reserved; the build works the floor out, and the check `floor` refuses the flag in `data/`) |
 
 **JSON Lines in shards, not one file a record.** A shard is a text file of about 8 MB at most, sorted by id, named by
 the source that owns it, and a record's shard is fixed by a hash of its id. More than 100,000 small files would be
@@ -118,7 +119,7 @@ Reused from islam.museum and Egypt with the same meaning: `person`, `place`, `ob
 
 Kinds that matter for the doors (class `monument` or `place`): `medina`, `kasbah`, `mellah`, `zawiya`, `ksar`,
 `souk`, `agadir`, `harbour`, and also `mosque`, `madrasa`, `funduq`, `gate`, `wall`, `palace`, `synagogue`, `church`,
-`necropolis`, `archaeological-site`, `cave`, `rock-art-site`, `granary`, `dam`, `bridge`, `lighthouse`.
+`necropolis`, `archaeological-site`, `cave`, `rock-art-site`, `fort`, `granary`, `dam`, `bridge`, `lighthouse`.
 
 ### 4c. Predicates
 
@@ -148,11 +149,11 @@ Egypt's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`
 ### 4e. Place
 
 - **The administrative tree**: region → province or prefecture → commune (with cercles and caïdats as facts, not
-  levels) → town, village, douar. The list is the census of 2024 of the
-  Haut-Commissariat au Plan (decision D56); Wikidata gives the English names and the positions, and the Overpass answer of
-  OpenStreetMap the seats (D64). Neither the gazetteer nor geoBoundaries is used: their files came by closed roads (D63).
-- A place outside the list finds its unit by the parent that the source states (Egypt's lesson: prefer the unit the source
-  states), never by a polygon.
+  levels) → town, village, douar. The list comes from the Wikidata items of the administrative units, checked against
+  the polygons of geoBoundaries (ADM1, ADM2) and the census files of the Haut-Commissariat au Plan.
+- **The gazetteer** (118,916 entries of Wikidata, GeoNames and OpenStreetMap) is joined to the tree by the parent
+  that the source states first, and by point-in-polygon only where no source states one (Egypt's lesson: prefer the
+  unit the source states). OpenStreetMap names stay out of the records' own names where the licence rule asks it.
 - **Fourteen lands** (`schema/lands.json`): each province belongs to one land; each land to one of six quarters.
 - **Ancient and medieval layers**: Pleiades, the Ancient World Mapping Center, al-Thurayya, Itiner-e. A modern place
   and an ancient place are linked by `same_as` only where a source records the identity; otherwise the page says
@@ -169,7 +170,7 @@ Egypt's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`
 - Prose cites with `{cite:<source-slug> p.<n>}`. The generator turns the marker into a numbered note with a link to
   the scanned page where the scan is open.
 - **A citation is never typed from memory.** `tools/cite/verify.py` looks up each marker in the full-text index
-  (the dated file that `bookIndex` of `schema/imports.json` names, and the Egypt index for the 154 books that are relevant to Morocco) and confirms that the
+  (the book index that `bookIndex` of `schema/imports.json` names, and the Egypt index for the 154 books that are relevant to Morocco) and confirms that the
   page exists and holds the words the sentence relies on. The result is committed beside the text
   (`<slug>.cites.json`); CI checks that every marker has a verified entry. The page number is the leaf of the scan.
 - **For a book that has both, the Apple Vision volume is searched**, never the Internet Archive text layer of an
@@ -184,34 +185,28 @@ Egypt's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`
 
 Each tool in `tools/ingest/` reads one family of material and writes shards under `data/`. It is deterministic. It
 asks the id registry for ids, so a re-run never changes a slug; an id that disappears becomes an alias or stops the
-run. The order of the **first** run decides who gets the plain slug. The order itself is the
-list `order` of `schema/imports.json`; this table says what each tool reads and writes:
+run. The order of the **first** run decides who gets the plain slug:
 
-| No. | Tool | Input | Output |
+| Order | Tool | Input | Output |
 |---|---|---|---|
 | 1 | `base` | `schema/periods.json`, `lands.json`, `doors.json`, `sources.json`, `holders.json` | chapters, lands, doors, sources, holders |
-| 2 | `places` | the census, the Wikidata administrative items, the seats of OpenStreetMap | every `place` of today |
-| 3 | `wikidata` | `index/wikidata/compact.jsonl.gz` | people, states, monuments, events, works, groups, topics, holders |
-| 4 | `islam-museum` | an export of islam.museum's `origin/main` at a recorded commit | read-only records with `own: "im"` and a link back |
-| 5 | `ancient` | Pleiades, the Heidelberg database of inscriptions | ancient places, inscriptions |
-| 6 | `lists` | the official lists of protected sites and of museums | facts of monuments, rows of province pages, holders |
-| 7 | `objects-*` | the Met, Cleveland, the Rijksmuseum, Princeton, the Walters, the Art Institute, Berlin; the Smithsonian's open data without its pictures. Not the American Numismatic Society, the Wellcome Collection and the Penn Museum: their hosts are closed (`schema/closed-sites.json`, decision D63). Each host is read again before its tool is written | objects, coins and their media |
-| 8 | `commons` | the Commons sets, each picture with its JSON | media, linked to places and monuments |
-| 9 | `roads` | Itiner-e, al-Thurayya, `schema/routes.json` | routes with their stops |
-| 10 | `library` | the book index and the harvest lists | source records; "In the library" matches |
-| 11 | `documents` | `schema/documents.json` and the documents shelf | source records with pages |
+| 2 | `places` | the Wikidata administrative items, geoBoundaries, the census, the gazetteer, Pleiades | every `place` |
+| 3 | `islam-museum` | an export of islam.museum's `origin/main` at a recorded commit | read-only records with `own: "im"` and a link back |
+| 4 | `wikidata` | `index/wikidata/compact.jsonl.gz` | people, states, monuments, events, works, groups, topics, holders |
+| 5 | `objects-*` | the Met, Cleveland, the Rijksmuseum, Princeton, the Walters, the Art Institute, Berlin; the Smithsonian's open data without its pictures. Not the American Numismatic Society, the Wellcome Collection and the Penn Museum: their hosts are closed (`schema/closed-sites.json`, decision D63). Each host is read again before its tool is written | objects, coins and their media |
+| 6 | `commons` | the Commons sets, each picture with its JSON | media, linked to places and monuments |
+| 7 | `roads` | Itiner-e, al-Thurayya, `schema/routes.json` | routes with their stops |
+| 8 | `library` | the book index and the harvest lists | source records; "In the library" matches |
 
 Rules that every tool keeps:
 
 - **A tie to Morocco** (`tools/ingest/lib/belong.ts`): a person, event, work, group or topic gets a record only with a
   reason, and the reason is kept as data.
-- **The floor** (T6) is computed after all tools ran: a record below it keeps its line in `data/` with the flag
-  `below-floor`, is found by the search and stands in the lists and the open data, and gets no page.
+- **The floor** (T6) is worked out at each build (`site/lib/floor.ts`) and never written into `data/`: a record below it keeps its line there, is a
+  row on the page of its parent, is found by the search and stands in the lists and the open data, and gets no page.
 - **The name guard**: every alias and description from Wikidata passes the guard before it reaches a record; an
   Arabic alias that shares no word with the name is read by eye.
-- **The licence**: the class comes from the licence sentence of the manifest line (`normaliseLicence`), and `schema/licences.json`
-  says what each class allows. `harvest_manifest.classified.jsonl` is not read. How the sentence and the class of the line are
-  put together: `19-source-shapes.md`, section 6, point 3.
+- **The licence**: the class comes from `manifests/harvest_manifest.classified.jsonl` through `schema/licences.json`.
   A file whose class is `withdrawn`, `nkcr`, `read-only`, `nc-nd`, `unknown` or `unclassified` is never copied.
 - **Every image file is checked again** before it becomes a media record: its type by its first bytes, its size, and
   that it decodes.
@@ -294,6 +289,21 @@ New here, one for each promise of the plan (`plan.md`, section 2): `places-compl
 cut-off slug. On the built site, `links` also refuses a link to a place inside a page (`/land/#h-regions`) when the
 page has no element with that id, and `empty` refuses a `<nav>` without a link and a list without an item: a
 template that has nothing to list says so in a sentence.
+
+The checks of decision D77, one line each:
+
+| Check | Holds | File |
+|---|---|---|
+| `floor` | a page exists exactly for each record at or above the floor; a record below it is a row with an anchor, a search entry and a line of the data, its address leads to its parent, and it is no node of the graph (T6); no page links to a record without a page | `tools/check/floor.ts`, the rule in `site/lib/floor.ts` |
+| `ties` | a person, object, monument, event, work or group that lies in no place of the museum says what ties it to Morocco (D72) | `tools/check/ties.ts` |
+| `coverage` | `derived/coverage.json` is the measure of the records of today; every text meets the floor of its kind, or a row of `schema/gaps.json` says why not, in 12 words or more of its own and with three known places that were searched (T3 to T5); `npm run coverage` writes the figures | `tools/check/coverage.ts` |
+| `claims` | every figure about the museum is printed by its key from the data, and the counts of a page's own lists are those that the build recorded; no number in digits or above twelve is typed beside a noun of the stock: in a string, in a template, on any built page (T19), and in a string, a page about the museum or the change log no number word from four on; the number of the chapters, lands, quarters and doors is that of the schema; `llms.txt` and the index of the open data say what the records say; the fixed facts stand in `schema/claims.json` | `tools/check/claims.ts`, the finder in `tools/check/counts.ts` |
+| `scripts` | Arabic, Tifinagh and Hebrew name their language and direction, are isolated from the words beside them, keep their brackets, and are in the subset typeface (T13) | `tools/check/scripts.ts` |
+| `sitemaps` | every page is in one sitemap; the one exception is a day of the calendar without a record | `tools/check/built.ts` |
+| `territory` | also: the page of a chapter since 1956 carries the standing note on Western Sahara | `tools/check/territory.ts` |
+| `deterministic` | a second build writes the bytes of `dist/`, and the generator reads no clock and no chance (T17); the last check of `npm run check` | `tools/check/deterministic.ts` |
+| `npm run check:deterministic` | two builds give the same bytes (T17); a command of its own and a step of `validate` | `tools/check/deterministic.ts` |
+| `npm run check:launch` | what is not yet full, by name: accounts, doors, title pages by volume, resolutions (`schema/standing.json`), records without the hash of their stored description, sources of people without a date of death, first words, `MIN_NODES` | `tools/check/launch.ts` |
 
 ## 11. Workflows
 

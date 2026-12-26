@@ -112,8 +112,8 @@ export function pageProblems(file: string, html: string, origin: string): string
   if (/<a\b[^>]*>\s*<\/a>/.test(html)) p.push('a link with no text');
   const noindex = /<meta name="robots" content="noindex">/.test(html);
   const canonical = /<link rel="canonical" href="([^"]*)">/.exec(html);
-  if (file === '404.html') {
-    if (!noindex) p.push('the "not found" page must carry noindex');
+  if (file === '404.html' || file === '410.html') {
+    if (!noindex) p.push('the pages for an address that is not there must carry noindex');
   } else {
     if (noindex) p.push('noindex on a page of the museum; every page is open to search engines');
     const want = `${origin}/${file.replace(/index\.html$/, '')}`;
@@ -242,6 +242,27 @@ export function pictureProblems(html: string, rules: PictureRules): string[] {
   return [...p];
 }
 
+/** What the page of a day without a record says (`cal.day.none` of site/strings/en.json). */
+const EMPTY_DAY = (JSON.parse(readFileSync(join(ROOT, 'site', 'strings', 'en.json'), 'utf8')) as Record<string, string>)['cal.day.none']!;
+/** True for the one kind of page that no sitemap names: a day of the calendar that says that it has no record. */
+export const isEmptyDay = (path: string, html: string): boolean => /^\/day\/[^/]+\/$/.test(path) && html.includes(`<p>${EMPTY_DAY}</p>`);
+
+/**
+ * Every page is in exactly one sitemap, and a sitemap names pages only. The one exception is a day without a record:
+ * its page stays, and it is in no sitemap (decision D77). `maps` counts each address in the sitemaps.
+ */
+export function sitemapProblems(pages: string[], emptyDays: ReadonlySet<string>, maps: ReadonlyMap<string, number>): string[] {
+  const out: string[] = [];
+  const all = new Set(pages);
+  for (const p of pages) {
+    const n = maps.get(p) ?? 0;
+    if (emptyDays.has(p)) { if (n) out.push(`${p} is the page of a day without a record and is in a sitemap; such a page is in none`); }
+    else if (n !== 1) out.push(`${p} is in ${n} sitemaps; it must be in one`);
+  }
+  for (const p of maps.keys()) if (!all.has(p)) out.push(`${p} is in a sitemap but is not a page`);
+  return out;
+}
+
 function scan(): Found {
   if (cache) return cache;
   const found: Found = { html: [], links: [], empty: [], images: [], weight: [], shell: [], sitemaps: [], manifest: [] };
@@ -267,6 +288,7 @@ function scan(): Found {
   };
   const rules = pictureRules();
   const pages: string[] = [];
+  const emptyDays = new Set<string>();
   // The links that lead to a place inside a page: the page that links, the page it leads to, and the place there.
   const fragments: { file: string; path: string; fragment: string }[] = [];
   // Two pages with one title are two tabs, two bookmarks and two answers of a search engine that nobody can tell apart.
@@ -292,7 +314,11 @@ function scan(): Found {
     if (!f.endsWith('.html')) continue;
     const html = buf.toString('utf8');
     const file = `dist/${f}`;
-    if (f !== '404.html') pages.push('/' + f.replace(/index\.html$/, ''));
+    if (f !== '404.html' && f !== '410.html') {
+      const path = '/' + f.replace(/index\.html$/, '');
+      pages.push(path);
+      if (isEmptyDay(path, html)) emptyDays.add(path);
+    }
     for (const message of pageProblems(f, html, origin)) found.html.push({ file, message });
     // A piece of a text keeps the whole text in memory: the copy lets the page go, and 140,000 pages with it.
     const title = Buffer.from(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '').toString();
@@ -350,7 +376,7 @@ function scan(): Found {
   const js = sizeOf('assets/theme.js') + sizeOf('assets/site.js');
   if (js > LIMITS.firstScripts) found.weight.push({ file: 'dist/assets/', message: `the scripts of every page are ${js} bytes; the limit is ${LIMITS.firstScripts}` });
 
-  // Sitemaps and robots.txt: every page is in exactly one sitemap, and nothing is closed to crawlers.
+  // Sitemaps and robots.txt: every page but a day without a record is in exactly one sitemap, and nothing is closed to crawlers.
   const inMaps = new Map<string, number>();
   for (const f of files.filter((x) => x.startsWith('sitemaps/'))) {
     for (const m of readFileSync(join(DIST, f), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)) {
@@ -358,9 +384,8 @@ function scan(): Found {
       inMaps.set(path, (inMaps.get(path) ?? 0) + 1);
     }
   }
-  const pageSet = new Set(pages);
-  for (const pth of pages) if (inMaps.get(pth) !== 1) found.sitemaps.push({ file: 'dist/sitemaps/', message: `${pth} is in ${inMaps.get(pth) ?? 0} sitemaps; it must be in one` });
-  for (const pth of inMaps.keys()) if (!pageSet.has(pth)) found.sitemaps.push({ file: 'dist/sitemaps/', message: `${pth} is in a sitemap but is not a page` });
+  for (const message of sitemapProblems(pages, emptyDays, inMaps)) found.sitemaps.push({ file: 'dist/sitemaps/', message });
+  sitemapsCheck.note = `left out: the pages of ${emptyDays.size} days without a record`;
   const index = have.has('sitemap.xml') ? readFileSync(join(DIST, 'sitemap.xml'), 'utf8') : '';
   for (const f of files.filter((x) => x.startsWith('sitemaps/'))) if (!index.includes(`${origin}/${f}`)) found.sitemaps.push({ file: 'dist/sitemap.xml', message: `${f} is not in the sitemap index` });
   const robots = have.has('robots.txt') ? readFileSync(join(DIST, 'robots.txt'), 'utf8') : '';
@@ -378,6 +403,6 @@ export const emptyCheck: Check = { name: 'empty', about: 'no built page holds an
 export const imagesCheck: Check = { name: 'images', about: 'no picture of a prophet or a Companion is shown; human remains stand behind their notice', run: () => scan().images };
 export const weightCheck: Check = { name: 'weight', about: 'pages, the stylesheet and the scripts are inside their budgets', run: () => scan().weight };
 export const shellCheck: Check = { name: 'shell', about: 'the header and the footer are the same on every page', run: () => scan().shell };
-export const sitemapsCheck: Check = { name: 'sitemaps', about: 'every page is in one sitemap and open to every crawler', run: () => scan().sitemaps };
+export const sitemapsCheck: Check = { name: 'sitemaps', about: 'every page is in one sitemap and open to every crawler; a day of the calendar without a record is a page in no sitemap', run: () => scan().sitemaps };
 export const manifestCheck: Check = { name: 'manifest', about: 'the manifest names every built file with its size and hash', run: () => scan().manifest };
 export const BUILT: Check[] = [htmlCheck, linksCheck, emptyCheck, imagesCheck, weightCheck, shellCheck, sitemapsCheck, manifestCheck];

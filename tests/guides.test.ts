@@ -46,7 +46,7 @@ test('the museum has guides for the words that visitors search most', { skip: fi
 test('every page of a guide and every person to start with is in the museum', () => {
   const ids = new Set<string>();
   for (const cls of readdirSync(join(ROOT, 'data'))) {
-    if (cls === 'source' || cls.startsWith('.')) continue;
+    if (cls === 'source' || /^[._]/.test(cls)) continue;
     for (const f of readdirSync(join(ROOT, 'data', cls))) {
       if (!f.endsWith('.jsonl') || f.startsWith('.')) continue;
       for (const m of readFileSync(join(ROOT, 'data', cls, f), 'utf8').matchAll(/^\{"id":"([^"]+)"/gm)) ids.add(m[1]);
