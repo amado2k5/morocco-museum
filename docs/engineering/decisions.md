@@ -681,6 +681,12 @@ Two museums that change each other's words end with two versions of one life, an
 6. Only a published record is copied. A draft of islam.museum is not finished, and a copy of it would publish it here
    as if it were. This follows the rule of `schema/im-more.json`. The run lists the drafts it left out.
 7. The hard block reads the whole record first. A record whose text has words of the Qur'an typed out is left out.
+8. A source that only people who may be living cite stands here with its label, its address and its date, and without the text and
+   the line that islam.museum wrote about it (`quietSources` in `tools/ingest/lib/im.ts`). Those texts tell what the page says of
+   the faith, the family and the quarrels of the person, and frame 7 leaves that out. This is the one place where a copy says less
+   than its original; it never says anything else.
+9. Point 6 is about the records that the museum tells of. A source that a published record cites comes with it, also when
+   islam.museum has not published the page of that source: a fact without its source would be worse.
 
 **D76 · The repairs of two pull requests of the sister museum, compared with this museum.**
 (The numbers D71 to D75 are left free on this branch.) The founder asked whether this museum holds the repairs of

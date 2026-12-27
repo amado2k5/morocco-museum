@@ -394,7 +394,8 @@ function derive(store: Store): void {
       }
       if (!r.land && r.cls !== 'place') {
         for (const e of r.rel ?? []) {
-          if (!KIN_PLACE.includes(e[0])) continue;
+          // A link that its source calls doubtful files nobody under a land.
+          if (!KIN_PLACE.includes(e[0]) || e[2]?.cert === 'low confidence') continue;
           const c = byId.get(e[1])?.land;
           if (c) { r.land = c; r.landBy = 'kin'; break; }
         }

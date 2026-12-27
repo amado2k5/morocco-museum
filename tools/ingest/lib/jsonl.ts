@@ -10,6 +10,7 @@ import { formerIdsOfFixes, pairReader, withFormer } from './fixes.ts';
 import { stripHonorifics } from './formulas.ts';
 import { houseStyle } from './house-style.ts';
 import { guardLiving } from './living.ts';
+import { guardNewYearsDay } from './new-years-day.ts';
 import { rankByHand } from './rank.ts';
 import { guardNames } from './names-guard.ts';
 import { DATA, ROOT, WORK } from './paths.ts';
@@ -185,6 +186,7 @@ export function recordLine(rec: Rec): string {
     if (others.length) c.names = others; else delete c.names;
   }
   guardEarlyYears(c);
+  guardNewYearsDay(c);
   if (typeof c.desc === 'string') c.desc = c.desc.replace(/[\s,;:]+$/, '');
   if (typeof c.desc === 'string' && unfitDescription(String(c.id), c.desc)) delete c.desc;
   return inOrder(c);

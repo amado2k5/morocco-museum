@@ -46,6 +46,10 @@ the data. The 15th century is 1401 to 1500.
   that check, and no page gets `noindex` (decision D77, item 11).
 - The home page shows at most four records of the day (`dayBest`).
 
+**1 January.** In the stored Wikidata this day most often stands for a year without a day. A birth, a death before 1950 or a work on 1 January
+is written as its year, with the note "the source gives 1 January" (`tools/ingest/lib/new-years-day.ts`). An event keeps the day. A record of
+islam.museum is not changed.
+
 ## 6. The rulers
 
 - A person ruled by an office of `schema/rulers.json`, by the relation "ruler of", or by a word of rule beside a ruling house. An

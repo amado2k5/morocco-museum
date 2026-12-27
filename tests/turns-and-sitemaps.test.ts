@@ -16,7 +16,7 @@ const store = {
     'place/in-the-south': { id: 'place/in-the-south', land: SOUTH }, 'place/flagged': { id: 'place/flagged', land: NORTH, flags: ['western-sahara'] }, 'place/north': { id: 'place/north', land: NORTH },
   })),
 } as unknown as Store;
-const s = { id: 'source/a-book' };
+const s = { id: 'source/a-book', loc: 'p. 12' };
 type Key = 'reached' | 'partly' | 'rose' | 'sat' | 'sites';
 const turn = (chapter: string, key: Key, mark: Omit<TurnMark, 's'>): Turn => ({ chapter, [key]: [{ ...mark, s }] });
 
@@ -58,6 +58,13 @@ test('since 1956 such a land is drawn hatched, "not drawn", in the picture and i
 test('the faults of names are found as before', () => {
   assert.match(turnFaults(store, [turn('period/none', 'sat', { land: NORTH })])[0]!, /is no chapter/);
   assert.match(turnFaults(store, [turn('period/since', 'sat', { land: 'land/none' })])[0]!, /is no land/);
+});
+
+test('a statement of a Turn without a page is a fault, in the marks and in the words beyond the lands', () => {
+  const bare = { id: 'source/a-book' };
+  assert.match(turnFaults(store, [{ chapter: 'period/before', sat: [{ land: NORTH, s: bare }] }])[0]!, /names source\/a-book and no page/);
+  assert.match(turnFaults(store, [{ chapter: 'period/before', beyond: [{ text: 'Tlemcen', s: bare }] }])[0]!, /beyond: a statement has no words, no source or no page/);
+  assert.deepEqual(turnFaults(store, [{ chapter: 'period/before', beyond: [{ text: 'Tlemcen', s }] }]), []);
 });
 
 test('the page of a chapter since 1956 must carry the standing note, and is no stray', () => {

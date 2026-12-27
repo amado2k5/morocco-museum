@@ -13,6 +13,8 @@ import { outsideLife } from './odd-facts.ts';
 import { chapterInOffice, type OfficeDates } from './rule.ts';
 import { related } from './names-guard.ts';
 import { firstSentence } from './sentence.ts';
+import { imPlacesOfFixes } from './fixes.ts';
+import { livingForPictures } from './living.ts';
 import { stateInSentence } from './states.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './types.ts';
 
@@ -103,11 +105,13 @@ export type Resolve = (imId: string) => string | undefined;
  * Finds the record of this museum for an id of islam.museum: the copy of it, or the record with the same Wikidata id, or
  * with the same id in GeoNames. The same slug alone proves nothing: two museums can give one slug to two things.
  */
-export function resolver(recs: Iterable<Pick<Rec, 'id' | 'ext' | 'own' | 'x'>>, targets: Map<string, Target>, aliases: Map<string, string> = new Map(), former: Map<string, string> = new Map()): Resolve {
+export function resolver(recs: Iterable<Pick<Rec, 'id' | 'ext' | 'own' | 'x'>>, targets: Map<string, Target>, aliases: Map<string, string> = new Map(), former: Map<string, string> = new Map(), byHand: Map<string, string> = imPlacesOfFixes()): Resolve {
   const byIm = new Map<string, string>();
   const byKey = new Map<string, string>();
+  const there = new Set<string>();
   for (const r of recs) {
     const id = former.get(r.id) ?? r.id;
+    there.add(id);
     if (r.own === 'im' && r.ext?.im) byIm.set(r.ext.im, id);
     for (const k of ['wikidata', 'geonames']) {
       const v = r.ext?.[k];
@@ -119,7 +123,8 @@ export function resolver(recs: Iterable<Pick<Rec, 'id' | 'ext' | 'own' | 'x'>>, 
   return (given) => {
     const imId = targets.has(given) || byIm.has(given) ? given : aliases.get(given) ?? given;
     const ext = targets.get(imId)?.ext;
-    return byIm.get(imId) ?? fits(imId, (ext?.wikidata ? byKey.get(`wikidata:${ext.wikidata}`) : undefined) ?? (ext?.geonames ? byKey.get(`geonames:${ext.geonames}`) : undefined));
+    const hand = byHand.get(imId);
+    return byIm.get(imId) ?? (hand && there.has(hand) ? hand : undefined) ?? fits(imId, (ext?.wikidata ? byKey.get(`wikidata:${ext.wikidata}`) : undefined) ?? (ext?.geonames ? byKey.get(`geonames:${ext.geonames}`) : undefined));
   };
 }
 
@@ -131,7 +136,25 @@ export type Context = {
   kinds: Record<string, Record<string, unknown>>;
   /** True when the museum has the source record, or is about to write it. */
   hasSource: (id: string) => boolean;
+  /** Sources that only people who may be living cite (`quietSources`). */
+  quiet?: ReadonlySet<string>;
 };
+
+/**
+ * The sources that no record cites but those of people who may be living. islam.museum's text on such a page tells what the page says of the
+ * person, faith, family and accusations too, and this museum tells of a living person an office, a work, sport or the arts (docs/editorial/frames.md,
+ * frame 7). Such a source stands here with its label, its address and its date, and without that text (decision D73, point 8).
+ */
+export function quietSources(recs: Iterable<Rec>): Set<string> {
+  const living = new Set<string>(), others = new Set<string>();
+  for (const r of recs) {
+    if (r.id.startsWith('source/')) continue;
+    const to = r.id.startsWith('person/') && livingForPictures(r) ? living : others;
+    for (const s of r.src ?? []) to.add(s.id);
+    for (const m of String(r.x?.summary ?? '').matchAll(/\{cite:([a-z0-9-]+)/g)) to.add(`source/${m[1]}`);
+  }
+  return new Set([...living].filter((s) => !others.has(s)));
+}
 
 /**
  * The line under the name: the first sentence of the text, whole. A first sentence that would be cut, or that is no
@@ -139,7 +162,8 @@ export type Context = {
  */
 const line = (text: string): string | undefined => {
   const s = firstSentence(linkWords(text));
-  return SENTENCE.test(s) ? s : undefined;
+  // Two full stops at the end are a cut that islam.museum made in its own text.
+  return SENTENCE.test(s) && !/\.\.["'”’)]*$/.test(s) ? s : undefined;
 };
 
 const string = (v: unknown): string => (typeof v === 'string' ? v.replace(/[\u2066-\u2069]/g, '').trim() : '');
@@ -154,7 +178,9 @@ export function baseRecord(im: Im, id: string, c: Context): Rec {
   if (cls === 'source') return sourceRecord(im, id, c);
   const src: Src[] = [{ id: IM_SOURCE, loc: im.id, url: imAddress(im.id), at: c.commit }];
   const at = new Map<string, number>();
-  for (const s of (im.sources ?? []) as string[]) if (!at.has(s) && c.hasSource(s)) at.set(s, src.push({ id: s }) - 1);
+  // A date can name a source that the list of the record does not have.
+  const ofDates = [im.born, im.died, im.date?.start, im.date?.end, im.date, im.start, im.end].flatMap((d: any) => (Array.isArray(d?.sources) ? d.sources as string[] : []));
+  for (const s of [...((im.sources ?? []) as string[]), ...ofDates]) if (!at.has(s) && c.hasSource(s)) at.set(s, src.push({ id: s }) - 1);
   const cite = (list: unknown): number => (Array.isArray(list) ? list.map((s) => at.get(s)).find((n) => n !== undefined) : undefined) ?? 0;
 
   /** A date with the first source that the date itself names there. Where it names none, the museum has the value from the record of islam.museum itself, and says so. */
@@ -227,7 +253,7 @@ function sourceRecord(im: Im, id: string, c: Context): Rec {
   const author = (Array.isArray(im.author) ? im.author.map((a: any) => a?.literal ?? a?.corporate ?? [a?.given, a?.family].filter(Boolean).join(' ')) : [im.author]).map(string).filter(Boolean).join('; ');
   const facts: Fact[] = [['author', author], ['publisher', string(im.publisher)], ['language', string(im.language)]]
     .filter(([, v]) => v).map(([k, v]) => ({ k: k!, v: v!, s: 0 }));
-  const text = string(im.summary?.en);
+  const text = c.quiet?.has(id) ? '' : string(im.summary?.en);
   const page = string(im.URL) || string(im.url);
   return {
     id, kind: kindOf('source', im.type ?? im.kind, c.kinds),

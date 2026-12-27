@@ -775,3 +775,18 @@ reaches neither. Its 38.6 km would have passed for the way between two places th
 Taza, Sijilmasa, Basra and Volubilis. The monument of Basra has no page yet, so five pages show the ways. The first run had joined Walila to the commune of Oualili, which has the same name and lies around the ruins; communes are out of the choice now.
 
 **The crossings wait.** A reader opened the pages of al-Bakri, al-Idrisi, Ibn Battuta, Foucauld and Lenz and found twelve ways, stop by stop. The order lets nobody write them before an answer. They stand in entry 38 of the questions.
+
+## 27 December 2026: the second run of the records of islam.museum, and the dates (work orders 02 and 15)
+
+**330 records, against 249.** After the states, the people and the monuments had come, more records of islam.museum name something here. They came with the runs of the orders between, a few at a time. A fresh reader then read
+them as one set, 34 new records with their pages and 52 changed ones, and compared them with the original.
+
+**What the reader found.** No wrong identity, no person twice, and no word of islam.museum changed. But the museum's own additions had faults. A sultan who died in 1790 lay in a palace of 1864, and a caliph died in Oujda although the text on his page says Tlemcen.
+A sheikh who proclaimed himself sultan in 1912 stood in the century before. Rules hold the first and the last kind now, and rows by hand the others.
+
+**The sources of living people.** The museum tells of a living person an office, a work, sport or the arts. The pages of their sources told more: faith, family, accusations. Such a source stands here with its name and address alone (decision D73, point 8).
+
+**1 January.** Thirty-five dates lay on that day, where chance gives about eight. A registry that knows the year of a birth and no day writes it so. A birth, a work or an old death on 1 January by Wikidata is a date of its year now, and the note says what the source gives.
+An event keeps its day: the battle of Castillejos was fought on 1 January 1860.
+
+**A wrong point.** Volubilis stood 3.7 km south of its ruins. It has the point of Pleiades now.
