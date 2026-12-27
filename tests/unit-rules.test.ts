@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Unit } from '../tools/ingest/lib/census.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
-import { arabicOfAnother, communeKind, communePoint, communesWithDouars, giveUpTifinagh, isRural, lowerKind, sharedTifinagh, pointOf, sameUnit, sameWords, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, wordsOf, type Point } from '../tools/ingest/lib/unit-rules.ts';
+import { arabicOfAnother, communeKind, communePoint, communesWithDouars, giveUpTifinagh, isRural, lowerKind, sharedTifinagh, pointOf, provinceLabel, sameUnit, sameWords, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, wordsOf, type Point } from '../tools/ingest/lib/unit-rules.ts';
 
 const unit = (code: string, kind: Unit['kind'], parent: string | null, population: number, more: Partial<Unit> = {}): Unit =>
   ({ code, kind, fr: code, ar: 'اسم', moroccans: population, foreigners: 0, population, households: 1, parent, ...more });
@@ -151,4 +151,12 @@ test('the kind of a place that is no unit passes over "city" and "town"', () => 
   // Sijilmasa has the types settlement and archaeological site; Banasa is an ancient city too.
   assert.equal(lowerKind(['settlement'], true), 'archaeological-site');
   assert.equal(lowerKind(['settlement', 'ancient-city'], true), 'ancient-city');
+});
+
+test('a province or prefecture takes the spelling of its namesake alone', () => {
+  const city = { ar: 'العيون', label: 'Laayoune' };
+  assert.equal(provinceLabel('Laâyoune Province', 'العيون', [city]), 'Laayoune Province');
+  assert.equal(provinceLabel('Marrakesh Prefecture', 'مراكش', [{ ar: 'مراكش', label: 'Marrakech' }]), 'Marrakech Prefecture');
+  assert.equal(provinceLabel('Laâyoune Province', 'العيون', [city, city]), 'Laâyoune Province');
+  assert.equal(provinceLabel('Tangier-Assilah Prefecture', 'طنجة-أصيلة', [{ ar: 'طنجة', label: 'Tangier' }]), 'Tangier-Assilah Prefecture');
 });

@@ -71,7 +71,7 @@ test('a unit on both sides of the parallel carries the standing note, and the no
   assert.equal(part('place/tarfaya-province'), `${RULE} A part of Tarfaya Province lies there: Daoura and El Hagounia. ${REST}`);
   // The region above such a province: the note names the province, and says that it is a part of it.
   assert.equal(part('place/guelmim-oued-noun'), `${RULE} A part of Guelmim-Oued Noun lies there: a part of Assa-Zag Province. ${REST}`);
-  assert.match(part('place/laayoune-sakia-el-hamra'), / A part of Laâyoune-Sakia El Hamra lies there: Boujdour Province, Es Semara Province, Laâyoune Province and a part of Tarfaya Province\. /);
+  assert.match(part('place/laayoune-sakia-el-hamra'), / A part of Laâyoune-Sakia El Hamra lies there: Boujdour Province, Laayoune Province, Smara Province and a part of Tarfaya Province\. /);
   // A unit that lies in the territory as a whole has the note with no such line; a unit north of it has no note.
   for (const id of ['place/mahbes', 'place/daoura', 'place/dakhla-oued-ed-dahab', 'place/la-guera']) {
     assert.match(note(id), /id="h-territory"/, id);
