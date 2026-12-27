@@ -7,8 +7,8 @@ import { join } from 'node:path';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Src } from '../../tools/ingest/lib/types.ts';
 
-/** derived/villages/<commune>.json. `people`: what the census gives; `s`: the source of the row in `src`, 0 when absent. */
-export type Villages = { v: 1; commune: string; src: Src[]; rows: { name: string; ar?: string; people?: number; at?: string; s?: number }[] };
+/** derived/villages/<commune>.json. `id`: the record of the village; `in`: its fraction, where two rows have one name; `people`: what the census gives; `s`: the source of the row in `src`, 0 when absent. */
+export type Villages = { v: 1; commune: string; src: Src[]; rows: { name: string; ar?: string; id?: string; in?: string; people?: number; at?: string; s?: number }[] };
 /** derived/protected/<province>.json. `ar`: the name on the official list. `act`: the words of the act in English. `date`: YYYY-MM-DD, or the year. */
 export type Protected = { v: 1; province: string; src: Src[]; rows: { ar: string; kind: 'classified' | 'listed'; act: string; date: string; s?: number }[] };
 /**

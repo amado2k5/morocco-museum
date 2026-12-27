@@ -217,21 +217,33 @@ export function sameName(a: string, b: string): boolean {
   const x = skeleton(a), y = skeleton(b);
   return !!x && !!y && distance(x, y) <= Math.max(1, Math.floor(Math.max(x.length, y.length) / 4));
 }
+// The words that a name of a place often begins with. Two names that begin with two of them are two names: "Sidi Youssef" is not أيت يوسف.
+const FIRST: [RegExp, RegExp][] = [[/^a[iï]th?$/i, /^[اأآٱ]يت$/u], [/^(?:oul[ae]d|awlad|wlad)$/i, /^[اأ]?ولاد$/u], [/^(?:b[eé]ni|bni)$/i, /^بني$/u], [/^sidi$/i, /^سيدي$/u],
+  [/^a[iï]n$/i, /^عين$/u], [/^bab$/i, /^باب$/u], [/^dar$/i, /^دار$/u]];
+/** The consonants of a name for a strict comparison: a letter two times running is one, and with `bare` an article that is written into the word is left out. */
+const strict = (words: string[], bare: boolean): string => words.map((w) => { const k = skeleton(w); return bare && k.length > 1 ? k.replace(/^l/, '') : k; }).join('').replace(/(.)\1+/g, '$1');
 /**
- * True when the label of a douar can stand for the name that the census prints: the two are one name (`sameName`), or
- * some words of the longer one, side by side, have just the consonants of the whole shorter one ("Douar Righa", ريغة).
- * Another name of the source for the place ("Aït Aazimène" for بني عزيمان) does not agree: the census is the spine.
+ * True when the label of a douar can stand for the name that the census prints: the two have the same consonants, or some words
+ * of the longer one, side by side, have just those of the whole shorter one ("Douar Righa", ريغة). `sameName` is too loose here: it
+ * lets one consonant differ, and most names of villages have two or three. A pair that a reader judged stands in schema/douar-names.json.
  */
 export function douarLabelAgrees(label: string, name: string): boolean {
-  if (sameName(label, name)) return true;
   const words = (t: string): string[] => t.split(/[\s-]+/).filter(Boolean);
-  const runs = (long: string, short: string): boolean => {
-    const w = words(long), whole = skeleton(short);
+  const [a, b] = [words(label), words(name)];
+  const first = (w: string | undefined, side: 0 | 1): number => (w ? FIRST.findIndex((x) => x[side].test(w.normalize('NFC').replace(/[\u064b-\u065f]/g, ''))) : -1);
+  const [x, y] = [first(a[0], 0), first(b[0], 1)];
+  if (x >= 0 && y >= 0 && x !== y) return false;
+  for (const l of [false, true]) for (const r of [false, true]) {
+    const [p, q] = [strict(a, l), strict(b, r)];
+    if (p && p === q) return true;
+  }
+  const runs = (long: string[], short: string[]): boolean => {
+    const whole = strict(short, false);
     if (whole.length < 2) return false;
-    for (let i = 0; i < w.length; i++) for (let j = i + 1; j <= w.length; j++) if (skeleton(w.slice(i, j).join(' ')) === whole) return true;
+    for (let i = 0; i < long.length; i++) for (let j = i + 1; j <= long.length; j++) if (strict(long.slice(i, j), false) === whole) return true;
     return false;
   };
-  return runs(label, name) || runs(name, label);
+  return runs(a, b) || runs(b, a);
 }
 /** True when a name agrees with the French or with the Arabic name of a unit. */
 export const agreesWith = (name: string, u: Pick<Unit, 'fr' | 'ar'>): boolean => sameName(name, u.fr) || sameName(name, u.ar);
