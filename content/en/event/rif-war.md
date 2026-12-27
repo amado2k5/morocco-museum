@@ -1,7 +1,7 @@
 ---
 by: Claude Fable 5.2
 written: 2026-12-26
-revised: Claude Opus 5.6, 2026-12-26
+revised: OpenAI Codex, 2026-12-27
 care: violence, famine
 ---
 
@@ -35,9 +35,11 @@ All through the summer of 1925 there was talk of peace. France and Spain settled
 
 French and Spanish aircraft dropped hundreds of tons of bombs on the villages of the Rif and the Jbala, and Harris states plainly that the Spaniards used gas. In 1925 a squadron of American volunteers who flew with the French bombed the town of [Chefchaouen](/place/chefchaouen/) at a time when its men of fighting age were known to be away. {cite:walter-b-harris-france-spain-and-the-rif p.305 "Spaniards used gas|open town of Sheshuan|American airmen"} Women and children who had no defence were killed there, and many others were maimed and blinded. {cite:walter-b-harris-france-spain-and-the-rif p.306 "were massacred|maimed and blinded"} Sheean saw the holes that gas bombs had left in the lanes of the village of Remla, near Tangier, where one or two women had been killed. {cite:vincent-sheean-an-american-among-the-riffi p.433 "gas-bombs|one or two women"}
 
-The museum's library holds no statement of the Spanish state on the gas, no study of what it did to people, and no text by an association of the Rif. When it does, the positions will stand side by side on this page.
+In 2005 the Esquerra Republicana group in the Spanish Congress proposed that Spain acknowledge responsibility for the use of chemical weapons in the Rif and make amends for the harm done. {cite:bocg-congreso-d-255-2005-09-07 p.5 "Esquerra Republicana|armamento químico|Rif"} On 14 February 2007 the Constitutional Committee rejected the motion by 33 votes to three. {cite:ds-congreso-comisiones-747-2007-02-14 p.29 "armamento químico|votos a favor|tres"}
 
-<!-- verify-at-launch: the card "Poison gas in the Rif War" of the register has its three views, each with a source on the shelf (the Spanish state; associations of the Rif; academic study); until then the page says that the library holds none -->
+The library has no statement from the Spanish government or from an association of the Rif and no academic study of the effects of the gas. The positions will stand side by side here when the sources are in hand.
+
+<!-- verify-at-launch: the card "Poison gas in the Rif War" of the register has its three views, each with a source on the shelf (the Spanish state; associations of the Rif; academic study); the two parliamentary records give the motion and the vote, and a statement of the Spanish government, a statement of an association of the Rif and an academic study of the effects are awaited -->
 
 ## The dead and the prisoners
 
@@ -51,4 +53,4 @@ At sunrise on 27 May 1926 the leader of the Rif gave himself up to the French at
 
 ## Who speaks here
 
-Almost every sentence above rests on two foreign reporters of the time, one British and one American, and on one later American study. The library holds no Spanish account of the war and no book by a Rifi author. The voice of the Rif is heard only in the letters and talks that Harris and Sheean printed. A visitor should read the page with that in mind.
+Almost every sentence above rests on two foreign reporters of the time, one British and one American, and on one later American study. The two records of the Spanish Congress concern the later debate over the gas. The library holds no book by a Rifi author. The voice of the Rif is heard only in the letters and talks that Harris and Sheean printed. A visitor should read the page with that in mind.
