@@ -45,6 +45,8 @@ export const PRED: Record<string, string> = {
 };
 /** The words of a relation that stays a fact, where the predicate read as words would say something else. */
 const SAID: Record<string, string> = { author_of: 'author of', in_reign_of: 'in the reign of' };
+/** The mark of a link that ties nothing: a link of "medium" confidence is shown with its mark, and still ties. */
+const LOW = 'low confidence';
 const words = (type: string): string => SAID[PRED[type] ?? ''] ?? (PRED[type] ?? type).replace(/_/g, ' ');
 
 const KIND: Record<string, Record<string, string>> = {
@@ -176,15 +178,21 @@ export function baseRecord(im: Im, id: string, c: Context): Rec {
     const pred = PRED[type];
     const target = pred ? c.resolve(to) : undefined;
     const s = cite(sources);
-    const low = confidence === 'low';
+    // What islam.museum itself calls "medium" (most often "pending a second source") or "low" is said on the page.
+    const cert = confidence === 'low' ? LOW : confidence === 'medium' ? 'medium confidence' : undefined;
+    // Said twice, once with a doubt: the link that has no doubt stands.
     if (pred && target) {
-      if (target !== id && !rel.some((r) => r[0] === pred && r[1] === target)) rel.push([pred, target, { s, ...(low ? { cert: 'low confidence' } : {}) }]);
+      if (target === id) return;
+      const there = rel.find((r) => r[0] === pred && r[1] === target);
+      if (!there) rel.push([pred, target, { s, ...(cert ? { cert } : {}) }]);
+      else if (!cert && there[2]?.cert) there[2] = { s };
       return;
     }
     const label = string(c.targets.get(to)?.label.en) || string(c.targets.get(to)?.label.ar);
     if (!label) return;
-    const v = `${label}${low ? ' (low confidence)' : ''}`;
-    if (!facts.some((f) => f.k === words(type) && f.v === v)) facts.push({ k: words(type), v, s });
+    const same = facts.find((f) => f.k === words(type) && String(f.v).replace(/ \((?:low|medium) confidence\)$/, '') === label);
+    if (!same) facts.push({ k: words(type), v: `${label}${cert ? ` (${cert})` : ''}`, s });
+    else if (!cert && same.v !== label) { same.v = label; same.s = s; }
   };
   for (const r of (im.relations ?? []) as any[]) link(String(r?.type), r?.target, r?.sources, r?.confidence);
   link('commissioned_by', im.patron);
@@ -354,8 +362,11 @@ export class Joiner {
     const { start, end } = rec;
     const c = person ? (end ? chapterForDate(end, end.y - 10) : start ? chapterForDate(start, start.y + 30) : undefined)
       : start ? chapterForDate(start, start.y, end) : end ? chapterForDate(end, end.y - 1 || -1) : undefined;
-    if (c) this.chapter(c.id, { s: this.from({ id: OWN_SOURCE, note: 'The cut of the story into chapters is the museum\'s own.' }), by: 'date' });
+    if (c) this.chapter(c.id, { s: this.own(), by: 'date' });
   }
+
+  /** The museum itself as the source of a chapter. */
+  own(): number { return this.from({ id: OWN_SOURCE, note: 'The cut of the story into chapters is the museum\'s own.' }); }
 
   tie(text: string): void { if (!this.rec.tie) { this.rec.tie = text; this.said.push('tie'); } }
   flag(f: string): void { if (!this.rec.flags?.includes(f)) { (this.rec.flags ??= []).push(f); this.said.push(`flag: ${f}`); } }
@@ -420,7 +431,8 @@ const LINE: [string, string][] = [
   ['ruler_of', 'held an office in'],
   ['lived_in', 'lived in'], ['worked_in', 'worked in'], ['travelled_to', 'travelled to'], ['founder_of', 'founded'], ['member_of', 'belonged to'],
   ['occurred_at', 'took place in'], ['located_in', 'in'], ['had_participant', 'with'], ['in_reign_of', 'in the reign of'], ['written_by', 'written by'],
-  ['child_of', 'child of'], ['student_of', 'student of'], ['teacher_of', 'teacher of'], ['author_of', 'wrote'], ['about', 'about'], ['part_of', 'part of'], ['related_to', 'connected with']];
+  ['child_of', 'child of'], ['student_of', 'student of'], ['teacher_of', 'teacher of'], ['author_of', 'wrote'], ['about', 'about'], ['part_of', 'part of'], ['sibling_of', 'sibling of'],
+  ['spouse_of', 'married to'], ['successor_of', 'followed'], ['built', 'built'], ['founded_by', 'founded by'], ['commissioned_by', 'commissioned by'], ['influenced_by', 'influenced by'], ['related_to', 'connected with']];
 
 /**
  * The line of the tie, built from the links of islam.museum's record that lead to a place, a state or a person of this
@@ -430,7 +442,7 @@ const LINE: [string, string][] = [
 export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): string | undefined {
   const parts: string[] = [];
   const named = (pred: string, only = /^(?:place|state|person)\//): string => {
-    const labels = (rec.rel ?? []).filter((x) => x[0] === pred && !x[2]?.cert && only.test(x[1]) && labelOf(x[1]))
+    const labels = (rec.rel ?? []).filter((x) => x[0] === pred && x[2]?.cert !== LOW && only.test(x[1]) && labelOf(x[1]))
       .map((x) => `${x[1].startsWith('state/') ? 'the ' : ''}${labelOf(x[1])}`);
     return labels.length > 1 ? `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}` : labels[0] ?? '';
   };
@@ -447,17 +459,17 @@ export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): st
   return `${line[0]!.toUpperCase()}${line.slice(1)}.`;
 }
 
-// The set of phase A -----------------------------------------------------------------------------------------------
+// Which records come -------------------------------------------------------------------------------------------------
 
-/** Fez and Meknes, and the state whose rulers the museum has. */
-export const PHASE_A = { places: ['place/fez', 'place/meknes'], state: 'state/marinid-sultanate' };
-const IN_SET: Record<string, string> = { located_in: 'located in', occurred_at: 'took place in', born_in: 'born in', died_in: 'died in', buried_in: 'buried in' };
-/** Why a record is in the set of phase A. Empty: it is not. */
-export function reasonsOfPhaseA(rec: Rec): string[] {
-  const out = (rec.rel ?? []).filter((x) => IN_SET[x[0]] && PHASE_A.places.includes(x[1])).map((x) => `${IN_SET[x[0]]} ${x[1].slice('place/'.length)}`);
-  if ((rec.rel ?? []).some((x) => x[0] === 'ruler_of' && x[1] === PHASE_A.state)) out.push('ruled the Marinid state');
-  return out;
-}
+/**
+ * The links of a record of islam.museum that name a place, a state or a person of this museum. None: the record does not
+ * come. A link that islam.museum itself holds for doubtful ties nothing: most of those were read out of a name like
+ * al-Fasi, which can be the name of the teacher.
+ */
+export const reasonsOf = (rec: Rec): string[] => [...new Set((rec.rel ?? []).filter((x) => /^(?:place|state|person)\//.test(x[1]) && x[2]?.cert !== LOW).map((x) => `${x[0]} ${x[1]}`))];
+
+/** Some published records of islam.museum say in their own text that they are drafts. The text decides, and the record waits. */
+export const saysDraft = (im: Im): boolean => /^\s*draft (?:card|record|entry)\b/i.test(String(im.summary?.en ?? ''));
 
 // The work folder ---------------------------------------------------------------------------------------------------
 

@@ -172,10 +172,13 @@ export function listProblems(list: OfficialDocument[], licences: Record<string, 
   return out;
 }
 
-/** The entries without a record of their kind, and the records of the shelf without an entry. */
-export function pairProblems(list: Pick<OfficialDocument, 'slug' | 'record'>[], records: Pick<Rec, 'id' | 'kind' | 'x'>[]): string[] {
+/**
+ * The entries without a record of their kind, and the records of the shelf without an entry. A document that islam.museum owns
+ * is no paper of this shelf: it stands here as it stands there, and the check `im` compares it with the copy.
+ */
+export function pairProblems(list: Pick<OfficialDocument, 'slug' | 'record'>[], records: Pick<Rec, 'id' | 'kind' | 'x' | 'own'>[]): string[] {
   const entries = new Map(list.map((d) => [`source/${d.slug}`, d.record ?? 'document']));
-  const shelf = new Map(records.filter((r) => r.id.startsWith('source/') && (r.kind === 'document' || r.x?.shelf === SHELF)).map((r) => [r.id, r.kind]));
+  const shelf = new Map(records.filter((r) => r.id.startsWith('source/') && ((r.kind === 'document' && r.own !== 'im') || r.x?.shelf === SHELF)).map((r) => [r.id, r.kind]));
   return [
     ...[...entries].filter(([id, kind]) => shelf.get(id) !== kind).map(([id, kind]) => `${id} is in the list and has no record of the kind "${kind}": run tools/ingest/documents.ts`),
     ...[...shelf].filter(([id]) => !entries.has(id)).map(([id, kind]) => `${id} is a record of the kind "${kind}" and is not in schema/documents.json`),

@@ -144,6 +144,10 @@ and is not edited (D73).
 21. **Sources and calendars.** Every name, fact, tie and date of a record with two or more sources has its `s`, and a date is Gregorian or
     Julian, with a Hijri wording in its `note` (order 00, rule 15).
 
+22. **From the review of order 02.** The steps "Earlier" and "Later" of a ruler pass over people whose reign the museum does not know: from Moulay
+    Ismail to Hassan I, from Moulay Slimane to Mohammed V, from Idris I past Idris II. Sultan, amir, caliph and king are one line. Idris II has no link to his
+    father or his dynasty, though the stored Wikidata has both. Look at these three pages when the offices are in.
+
 ## 6. Steps
 
 Every command starts with `cd /private/tmp/claude-501/s/353991817364/scratchpad/int-wo-03 &&`. Two

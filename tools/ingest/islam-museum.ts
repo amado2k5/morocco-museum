@@ -7,15 +7,16 @@
 //
 // Run it after `places`, then `wikidata`; on a first build both once more: see docs/engineering/05-ingest.md, sections 6 and 8.
 // The list of the harvest does not say why a record touches Morocco. So a record is imported only when one of its own
-// links names a place, a state or a person of this museum. Phase A writes the records of Fez, Meknes and the Marinid
-// state (`reasonsOfPhaseA`); the counts are of the whole list.
+// links names a place, a state or a person of this museum (`reasonsOf`). A person of this museum is one that another tool
+// made: a record that comes from islam.museum brings no further one, or the family of one scholar would bring the world.
+// A concept comes only when it has a row in schema/topics.json; the others are leads for that list.
 // Writes data/<class>/im-NN.jsonl and $MUSEUM_WORK/im/report.json.
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { quranIn } from '../check/quran.ts';
 import { findBlocked } from '../safety/blocked.ts';
-import { formerIdsOfFixes } from './lib/fixes.ts';
-import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, readCopy, reasonsOfPhaseA, resolver, sameThing, textLinks, tieOf,
+import { addedReader, formerIdsOfFixes } from './lib/fixes.ts';
+import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, readCopy, reasonsOf, resolver, sameThing, saysDraft, textLinks, tieOf,
   type Context, type Im } from './lib/im.ts';
 import { IM_VERSIONS } from './lib/im-version.ts';
 import { voiceReport } from './lib/im-voice.ts';
@@ -66,6 +67,13 @@ const chosen: Row[] = [];
 const quoted: string[] = [];
 const drafts: { id: string; reasons: string[] }[] = [];
 const noLabel: string[] = [];
+const saidDraft: string[] = [];
+/** Published records that were read and do not stand here, each with its reason. */
+const OUT = new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'im-out.json'), 'utf8')) as { records: { id: string; why: string }[] }).records.map((r) => [r.id, r.why]));
+const outRows = [...OUT];
+const doubted: string[] = [];
+const leads: { id: string; label: string; reasons: string[] }[] = [];
+const TOPICS = new Set((JSON.parse(readFileSync(join(ROOT, 'schema', 'topics.json'), 'utf8')) as { topics: string[][] }).topics.map((t) => t[1]!));
 const byClass = new Map<string, Rec[]>();
 for (const r of others) { const c = r.id.slice(0, r.id.indexOf('/')); byClass.set(c, [...(byClass.get(c) ?? []), r]); }
 for (const im of all) {
@@ -78,17 +86,20 @@ for (const im of all) {
   const base = baseRecord(im, `${cls}/${slug}`, first);
   const found = (byClass.get(cls) ?? []).map((o) => ({ o, v: sameThing(base, o) })).filter((x) => x.v);
   const one = found.find((x) => x.v!.one)?.o;
-  const reasons = [...new Set([...reasonsOfPhaseA(base), ...(one ? reasonsOfPhaseA(one) : [])])];
-  const named = (base.rel ?? []).some((x) => /^(?:place|state|person)\//.test(x[1]));
-  count(named || one ? 'names a place, a state or a person of this museum' : 'names none of them', im);
-  for (const why of reasons) count(`in the set: ${why}`, im);
-  if (reasons.length) count('in the set', im);
+  // A record that another tool made of the same thing names the country already.
+  const reasons = [...reasonsOf(base), ...(one ? [`is ${one.id}`] : [])];
+  if (!reasons.length && (base.rel ?? []).some((x) => x[2]?.cert && /^(?:place|state|person)\//.test(x[1]))) doubted.push(im.id);
+  count(reasons.length ? 'in the set: names a place, a state or a person of this museum' : 'left out: names none of them', im);
+  for (const way of new Set(reasons.map((x) => x.replace(/ .*/, '')))) count(`by the link: ${way}`, im);
   if (im.status?.review !== 'published') {
     count('left out: a draft at islam.museum', im);
     if (reasons.length) { count('in the set, and a draft', im); drafts.push({ id: im.id, reasons }); }
     continue;
   }
   if (!reasons.length) continue;
+  if (saysDraft(im)) { count('in the set, and left out: its own text calls it a draft', im); saidDraft.push(im.id); continue; }
+  if (OUT.delete(im.id)) { count('in the set, and left out: a row of schema/im-out.json', im); continue; }
+  if (cls === 'topic' && !TOPICS.has(String(im.external_ids?.wikidata ?? ''))) { count('in the set, and left out: a concept with no row in schema/topics.json', im); leads.push({ id: im.id, label: im.label?.en ?? '', reasons }); continue; }
   if (!isSlug(slug)) { count('in the set, and left out: the slug is not legal here', im); continue; }
   if (!base.label) { count('in the set, and left out: no English label', im); noLabel.push(im.id); continue; }
   // The hard block reads the whole record, in English and in Arabic, before anything is made of it.
@@ -99,6 +110,8 @@ for (const im of all) {
   if (cited.length) { count('in the set, and left out: the text cites a source that cannot stand here', im); console.log(`  ${im.id} cites ${cited.join(', ')}`); continue; }
   chosen.push({ im, ...(one ? { other: one } : {}), apart: found.filter((x) => x.o !== one).map((x) => ({ id: former.get(x.o.id) ?? x.o.id, why: x.v!.one ? 'a second record that fits' : x.v!.why })), reasons });
 }
+
+if (OUT.size) throw new Error(`schema/im-out.json names ${[...OUT.keys()].join(', ')}, which would not come anyway: take the row out`);
 
 // A record that was joined before and finds no partner today would lose what was added. The usual cause is that the work
 // folder is new: then the tool that makes the other record must run first.
@@ -138,10 +151,16 @@ const leadsTo = (r: Rec): Rec => ({ ...r, rel: (r.rel ?? []).map(([p, t, q]) => 
 const out = new Map<string, Rec[]>();
 const push = (r: Rec) => { const c = r.id.slice(0, r.id.indexOf('/')); out.set(c, [...(out.get(c) ?? []), r]); };
 const neverShown: string[] = [];
+/** What a person read and decided for one record: its tie, its chapter, its flag. Nothing of islam.museum's own words changes. */
+const byHand = addedReader();
 for (const c of chosen) {
   const id = idOf.get(c.im.id)!;
   const cls = CLASS[c.im.class]!;
   const j = new Joiner(baseRecord(c.im, id, second));
+  const hand = byHand.of(c.im.id, c.im.label.en);
+  if (hand.tie) j.tie(hand.tie);
+  if (hand.chapter) j.chapter(hand.chapter, { s: j.own(), by: 'hand' });
+  for (const f of hand.flags) j.flag(f);
   if (c.other) j.join(leadsTo(c.other));
   {
     const q = cls === 'person' ? String(c.im.external_ids?.wikidata ?? '') : '';
@@ -168,6 +187,7 @@ for (const c of chosen) {
   push(rec);
   count('written', c.im);
 }
+byHand.done();
 // A date that the reader of dates does not know is left out, and the run says so.
 const unread = chosen.flatMap((c) => ['born', 'died', 'start', 'end'].filter((k) => c.im[k]?.edtf && !dateOf(c.im[k])).map((k) => `${c.im.id} ${k} ${c.im[k].edtf}`));
 const known = new Set(valuesFile().occupation.known);
@@ -199,13 +219,17 @@ for (const [cls, recs] of [...out].sort()) n[cls] = writeShards(cls, 'im', recs)
 
 const joined = chosen.filter((c) => c.other).map((c) => ({ im: c.im.id, with: c.other!.ext?.wikidata ?? c.other!.id }));
 const pairs = chosen.flatMap((c) => c.apart.map((a) => ({ im: c.im.id, other: a.id, why: a.why })));
-writeFileSync(imFile(WORK, 'report.json'), JSON.stringify({ meta, counts, written: n, joined, pairs, quoted, noLabel, drafts, neverShown }, null, 1) + '\n');
+writeFileSync(imFile(WORK, 'report.json'), JSON.stringify({ meta, counts, written: n, joined, pairs, quoted, noLabel, leads, doubted, saidDraft, out: outRows, drafts, neverShown }, null, 1) + '\n');
 for (const [why, by] of Object.entries(counts)) console.log(`${String(Object.values(by).reduce((a, b) => a + b, 0)).padStart(6)}  ${why}: ${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([c, k]) => `${c} ${k}`).join(', ')}`);
 console.log('written', n);
 console.log(`one record with a record of another tool: ${joined.map((x) => `${x.im} (${x.with})`).join(', ') || 'none'}`);
 console.log(`two records that look like one person: ${pairs.map((p) => `${p.im} and ${p.other} (${p.why})`).join('; ') || 'none'}`);
 console.log(`people who are never shown: ${neverShown.join(' | ') || 'none'}`);
 if (quoted.length) console.log(`left out, words of the Qur'an as typed text: ${quoted.join(', ')}`);
+if (saidDraft.length) console.log(`left out, published and called a draft by its own text: ${saidDraft.join(', ')}`);
+for (const [id, why] of outRows) console.log(`left out, schema/im-out.json: ${id}. ${why}`);
+if (doubted.length) console.log(`left out, only a link that islam.museum holds for doubtful: ${doubted.join(', ')}`);
+if (leads.length) console.log(`concepts that are leads for schema/topics.json: ${leads.map((l) => l.id).join(', ')}`);
 if (noLabel.length) console.log(`left out, no English label: ${noLabel.join(', ')}`);
 if (unread.length) console.log(`dates that were not read: ${unread.join(', ')}`);
 if (newWords.length) console.log(`occupations that schema/values.json does not know: ${newWords.join(', ')}`);

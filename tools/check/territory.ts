@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { flaggedByPoint } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
+import type { Rec } from '../ingest/lib/types.ts';
 import { DIVISION } from '../ingest/lib/unit-rules.ts';
 import { openQuestion } from '../../site/lib/turns.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
@@ -75,6 +76,14 @@ export function recordProblems(recs: Iterable<{ id: string; flags?: string[]; ge
     if (flagged && r.id.startsWith('place/') && !r.desc?.includes(DIVISION)) problems.push({ file: r.id, message: `the record has the flag "${FLAG}", and its line "${r.desc ?? ''}" does not say "${DIVISION}"` });
   }
   return problems;
+}
+
+/** Names of the territory and of its matter in a text of islam.museum. A name that a text of an older age uses for the south of the country ("the southern provinces") is not among them: a reader decides that one. */
+const NAMED = /Western Sahara|Spanish Sahara|Saqiyat al-Hamra|Saguia el-Hamra|Sakia El Hamra|R[ií]o de Oro|Green March|Polisario|Sahrawi|\bSmara\b|La[aâ]youne/i;
+/** The records of islam.museum whose text names the territory and that have not the flag. The flag is a row of schema/record-fixes.json (`flags`). */
+export function textProblems(recs: Iterable<Pick<Rec, 'id' | 'own' | 'flags' | 'label' | 'desc' | 'x'>>): Problem[] {
+  return [...recs].filter((r) => r.own === 'im' && !r.id.startsWith('source/') && !r.flags?.includes(FLAG))
+    .flatMap((r) => { const m = NAMED.exec([r.label, r.desc, r.x?.summary].join(' ')); return m ? [{ file: r.id, message: `the text names "${m[0]}", and the record has not the flag "${FLAG}": add a row to schema/record-fixes.json (flags)` }] : []; });
 }
 
 /** The pages of records without the flag that carry the note all the same. A land that the schema marks, and a chapter since 1956, have the note without a flag: `lands` names them. */
@@ -162,7 +171,7 @@ export const territoryCheck: Check = {
       return existsSync(dir) ? readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${address}${d.name}/`).sort() : [];
     };
     if (!lands.length) return [{ file: 'schema/lands.json', message: 'no land is marked with `territory_note`; the land from the Oued Noun to the Oued Eddahab must be' }];
-    return [...partyProblems(records), ...holderProblems(records), ...recordProblems(records), ...strayNotes(records.filter((r) => !r.flags?.includes(FLAG)).map((r) => r.id), [...lands, ...chapters], pages), ...territoryProblems(flagged, lands, pages, under, chapters),
+    return [...partyProblems(records), ...holderProblems(records), ...recordProblems(records), ...textProblems(records), ...strayNotes(records.filter((r) => !r.flags?.includes(FLAG)).map((r) => r.id), [...lands, ...chapters], pages), ...territoryProblems(flagged, lands, pages, under, chapters),
       ...flagProblems(records, (JSON.parse(readFileSync(join(ROOT, 'schema', 'frames.json'), 'utf8')) as { spanish_city: unknown[] }).spanish_city.length, pages)];
   },
 };

@@ -88,7 +88,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 18. Launch with waiting cards, or wait? Eleven of the sixteen remaining cards of the register wait for a source of one view;
     the list by name is in work order 18. Until your word each launch note of a waiting card is a point of the launch check.
 22. The texts of islam.museum, read by this museum's check of voice. `npm run voice:im` prints what the check would have said about the texts
-    that this museum copies from there. On 26 December it named one sentence in the 87 records. After work order 02 there are more. You read the report and decide what islam.museum changes. This museum
+    that this museum copies from there. On 27 December it named four sentences in the 249 records of the first run of work order 02. The second run may bring more. You read the report and decide what islam.museum changes. This museum
     changes none of those texts, and nothing waits for the answer (work order 02).
 25. The films of the making of this museum. Three questions (`docs/making-of/recording-plan.md`, section 5): On what day are they
     recorded? Where are they published: the film channels of islam.museum, the About page of this museum, or both? May OBS

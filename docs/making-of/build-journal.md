@@ -568,3 +568,23 @@ version lead on to the new page or to the commune.
 **What the repairs broke.** They were merged before a build or a test had run, and `main` was red: the check `places-complete` refused 15 villages
 that the tool had let in. The tool read the reader's judgments and the check did not (lesson `two-places-that-decide-one-thing-drift-apart`).
 The check reads the same rows now, each for one label and one name only; a pair that the reader called two names fails.
+
+## 27 December 2026: the records of islam.museum (work order 02, first run)
+
+Every published record of islam.museum that names a place, a state or a person of this museum stands here now, unchanged, with a link to its
+page there: 249 in place of 87. They are 63 people, two events, one building and the 183 sources that they cite. Among the people are al-Qadi Iyad, Leo Africanus,
+Ma al-'Aynayn and Moulay Ismail. Seven are one record with a record of Wikidata, so nobody has two pages.
+
+**What stays out, and why.** 206 records that fit are drafts at islam.museum. 39 people are tied to a place here only by a link that islam.museum itself
+doubts: many were read out of a name, because a man whose teacher was called al-Fasi need not have seen Fez. One published record calls itself a
+draft. Three were read and left out by hand; one of them is a second record of one caliph.
+
+**What went wrong.** The new test of the whole import expected that a person drops out when the record is only linked to somebody who is left out. The rule, with a test of its
+own, says that the link goes and the record stays; the test holds that now. The check of the documents shelf took a paper that
+islam.museum owns for one of the shelf's own; it reads the owner now.
+
+**What the fresh review found.** A reader who had no part in the work read all 67 people, events and buildings with green checks beside them. The copying was
+right; what this museum adds by rule was not always. A king was introduced as "Born in Fez", and a ruler who fell in a battle outside Marrakesh as "Died
+in Marrakech". The links that islam.museum calls "medium" stood without that word. Two texts name Western Sahara and had no standing note. One man
+was the brother of a father and of his son, and a mosque of 808 was founded by a man who died in 791. The text of a living person told of a trial; that record
+does not stand here. Each fault is repaired, and where a check can see one, the check now looks: `lives` for the founder, the brother and the trial, `territory` for the words.

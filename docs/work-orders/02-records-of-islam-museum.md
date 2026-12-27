@@ -1,6 +1,6 @@
 # Work order 02 · The records of islam.museum that touch Morocco, read-only
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+State: the first run was done on 27 December 2026: 249 records (`05-ingest.md`, section 8). The second run waits for orders 03, 04 and 05. Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
 not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal
@@ -82,9 +82,8 @@ Its page here: `/person/abd-al-haqq-ii-marinid/`. Its page there:
     Every person with a death before 750 CE is read by hand for this mark.
 12. **Concepts.** A published concept becomes a topic only when it has a line in `schema/topics.json`. The
     others are printed in the report as leads for the list of topics; that list is the builder's.
-13. The code writes only the set of phase A (`reasonsOfPhaseA` in `tools/ingest/lib/im.ts`: Fez, Meknes and the Marinid
-    state). There is no option for the whole list. Widening it to rule 3 is the code change of this order; the tool
-    already counts that set as "named".
+13. `reasonsOf` in `tools/ingest/lib/im.ts` holds rule 3 for the whole list. A link marked "low confidence" there is no reason, a text that calls itself
+    a draft waits, and `schema/im-out.json` names what a reader left out (`05-ingest.md`, section 8).
 14. **The source of a date.** A date that names sources at islam.museum has as its `s` the first of them that this museum has. A date that names
     none points to the row `source/islam-museum`. `islam-museum.ts` writes it, and the check `sources` refuses a record of two sources without it.
 
