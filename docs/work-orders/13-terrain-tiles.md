@@ -1,6 +1,6 @@
 # Work order 13 · The terrain tiles of the whole land, in both themes
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does not answer
+State: done on 27 December 2026; the figures stand in `tools/maps/README.md`, and the two archives wait for the release `media-packs`. Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does not answer
 is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 ## 1. Goal
 
