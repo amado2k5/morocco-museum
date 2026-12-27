@@ -1,7 +1,7 @@
 ---
 title: The valley that was a road
 kind: exhibit
-line: Herders, armies, merchants and pilgrims came along the river Draa, and the people of its palm gardens had to live with each of them.
+line: Herders, armies, merchants and teachers came along the river Draa, and the people of its palm gardens had to live with each of them.
 care: violence, slavery, epidemic
 by: Claude Opus 5.6
 written: 2026-12-27
@@ -47,7 +47,7 @@ The [Almoravids](/period/almoravids/), veiled camel herders of the desert, took 
 
 :: period period/almohads
 
-A new power, the Almohads, came down from the High Atlas and had the Draa two years after [Abd al-Mu'min](/person/abd-al-mumin/) became their leader. {cite:ibn-khaldun-histoire-des-berberes v.2 p.182 "Deux années plus tard|grands avantages|Tedla"} The geographer al-Idrisi, who wrote in that century, noticed what grew there: henna, cumin and indigo. He found no walled town. {cite:al-idrisi-nuzhat-al-mushtaq p.102 "Sidjilmâsa|entourée ni de murs"} Fields and villages followed each other closely along the river instead. {cite:al-idrisi-nuzhat-al-mushtaq p.103 "on y cultive|rivière qui descend"} Water made the valley rich. A French study of the 1920s and later years says that such land could give three harvests in a year, where the hills had to wait for rain. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.88 "vallées du Dra|trois récoltes|bour"}
+A new power, the Almohads, came down from the High Atlas and had the Draa two years after [Abd al-Mu'min](/person/abd-al-mumin/) became their leader. {cite:ibn-khaldun-histoire-des-berberes v.2 p.182 "Deux années plus tard|grands avantages|Tedla"} The geographer al-Idrisi, who wrote in that century, noticed what grew there: henna, cumin and indigo. He found no walled town. {cite:al-idrisi-nuzhat-al-mushtaq p.102 "Sidjilmâsa|entourée ni de murs"} Fields and villages followed each other closely along the river instead. {cite:al-idrisi-nuzhat-al-mushtaq p.103 "on y cultive|rivière qui descend"} Water made the valley rich. A French study says that such land could give three harvests in a year, where the hills had to wait for rain. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.88 "vallées du Dra|trois récoltes|bour"}
 
 ## Heads on three walls
 
@@ -63,7 +63,7 @@ The map shows Tamegroute. By the thirteenth century Arab groups called the Maqil
 
 :: period period/wattasids-portuguese-coast
 
-[Leo Africanus](/person/leo-africanus/) saw another side of the road. Caravans went through the valley between Timbuktu and Fez, and goldsmiths worked in its castles. A merchant could stay a whole year as a guest in Beni Sabih, and on leaving he paid what seemed fair to him. The same town had two halves that quarrelled over water. Farmers helped the dates along by tying male flowers to the female palms, yet for most people bread was a dish for feasts. {cite:leo-africanus-the-history-and-description-of-africa v.3 p.95 "Beni Sabih|dates|goldsmithes"} The road also carried people who had no choice. Families here kept men and women enslaved who had been brought from south of the Sahara. {cite:leo-africanus-the-history-and-description-of-africa v.3 p.96 "slaues|Negros|women"}
+[Leo Africanus](/person/leo-africanus/) saw another side of the road. Caravans went through the valley between Timbuktu and Fez, and goldsmiths worked in its castles. A merchant could stay a whole year as a guest in Beni Sabih, and on leaving he paid what seemed fair to him. The same town had two halves that quarrelled over water. Farmers helped the dates along by tying male flowers to the female palms, yet for most people bread was a dish for feasts. {cite:leo-africanus-the-history-and-description-of-africa v.3 p.95 "Beni Sabih|dates|goldsmithes"} The road also carried people who had no choice. Leo says that families here kept enslaved people brought from south of the Sahara. {cite:leo-africanus-the-history-and-description-of-africa v.3 p.96 "slaues|Negros|women"}
 
 ## A family leaves the valley
 
@@ -79,7 +79,7 @@ The map shows Ternata. Once the valley sent out rulers of its own. [Al-Qa'im](/p
 
 :: period period/zawiyas-corsairs-first-alawis
 
-The seventeenth century brought soldiers again. The Saadian sultan Zaydan sent four hundred Andalusis of Salé to fight in the Draa, and most of them deserted. {cite:al-ifrani-nuzhat-al-hadi v.2 p.460 "Andalous|Salé|Zîdân"} The Alawi sharif Muhammad ibn al-Sharif fought Abu al-Hasan in the Draa. He later entered Fez in 1649. {cite:al-ifrani-nuzhat-al-hadi v.2 p.519 "Draâ|Fez|1059"} In the same century a road of another kind began. At [Tamegroute](/place/tamegroute/) the teacher [Mohammed ibn Nasir](/person/mohammed-ibn-nasir/) founded a brotherhood, the [Nasiriyya](/group/nasiriyya/), and it came to have houses in every town. {cite:archives-marocaines-vol-27 p.82 "Naciriya|Tame|dix-septième siècle|toutes les villes"} People who came to the valley now could be looking for a teacher.
+The seventeenth century brought soldiers again. The Saadian sultan Zaydan sent four hundred Andalusis of Salé to fight in the Draa, and most of them deserted. {cite:al-ifrani-nuzhat-al-hadi v.2 p.460 "Andalous|Salé|Zîdân"} The Alawi sharif Muhammad ibn al-Sharif drove Abu Hassun from the Draa and entered Fez in 1649. {cite:al-ifrani-nuzhat-al-hadi v.2 p.519 "Draâ|Fez|1059"} In the same century a road of another kind began. At [Tamegroute](/place/tamegroute/) the teacher [Mohammed ibn Nasir](/person/mohammed-ibn-nasir/) founded a brotherhood, the [Nasiriyya](/group/nasiriyya/), and it came to have houses in every town. {cite:archives-marocaines-vol-27 p.82 "Naciriya|Tame|dix-septième siècle|toutes les villes"} People who came to the valley now could be looking for a teacher.
 
 ## Empty land
 
