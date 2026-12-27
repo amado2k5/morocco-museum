@@ -5,11 +5,21 @@
 // `remember` the registry still knows which id each of them had: the entity gets the same id again, and no other
 // entity gets it, even when the first one is gone. An id in `aliases` is taken for good as well: it is an old
 // address of the record that carries it. `forget` names ids that the tool gives up, because no published version has
-// them: they are free again. An id is taken for good too that a join took away (schema/record-fixes.json, `former`).
+// them: they are free again. An id is taken for good too that a join took away (schema/record-fixes.json, `former`),
+// and an old address that schema/former.json sends to another record: a new record there would take the visitors of the old one.
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { formerIdsOfFixes } from './fixes.ts';
 import { allRecords } from './jsonl.ts';
+import { ROOT } from './paths.ts';
 import { isSlug } from './slug.ts';
 import type { Rec } from './types.ts';
+
+/** The old addresses of schema/former.json. */
+const formerAddresses = (): string[] => {
+  const f = join(ROOT, 'schema', 'former.json');
+  return existsSync(f) ? Object.keys((JSON.parse(readFileSync(f, 'utf8')) as { former?: Record<string, string> }).former ?? {}) : [];
+};
 
 export class Registry {
   /** External key ("wikidata:Q79", "met:546454") to record id. */
@@ -34,6 +44,7 @@ export class Registry {
     // An id that a join took away is taken for good, and what the old record of it held belongs to its heir.
     const former = formerIdsOfFixes();
     for (const id of former.keys()) r.claim(id);
+    for (const id of formerAddresses()) r.claim(id);
     const heirs: [string, string[]][] = [];
     for (const rec of recs) {
       const own = skipSource?.(rec) ?? false;

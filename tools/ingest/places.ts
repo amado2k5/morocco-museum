@@ -1,4 +1,4 @@
-// The places of the museum. Rule set 2.
+// The places of the museum. Rule sets 2 and 3.
 //
 //   node tools/ingest/places.ts [--land <slug>]... [--give-up <id>]...
 //
@@ -8,17 +8,20 @@
 // in other scripts, when an entity is joined to the unit by two witnesses. The boundary of the
 // unit in OpenStreetMap, which carries the code of the census, is a third witness: it names the seat of the unit.
 // Below the communes the tool keeps the places of the stored Wikidata as in rule set 1: cities and towns, the old
-// cities and the quarters. Without `--land` it reads every land. Douars come with the next rule set.
+// cities and the quarters. Without `--land` it reads every land.
+// A douar of the census is a row on the page of its commune (derived/villages/). It has a record only with an entity, an
+// English label and a position (lib/douars.ts; work order 01).
 // See docs/engineering/05-ingest.md, sections 6 and 7.
 //
 // Reads $MUSEUM_WORK/wd/compact.jsonl (tools/ingest/wikidata-compact.ts), $MUSEUM_WORK/census/units-2024.jsonl
 // and douars-2024.jsonl
 // (tools/ingest/census_export.py), $MUSEUM_WORK/osm/admin-units.jsonl (tools/ingest/osm_admin_export.py) and
 // schema/lands.json.
-// Writes data/place/census-units-NN.jsonl and data/place/wikidata-places-NN.jsonl. Needs no network.
-import { readFileSync, writeFileSync } from 'node:fs';
+// Writes data/place/census-units-NN.jsonl, wikidata-places-NN.jsonl and census-douars-NN.jsonl, and derived/villages/. Needs no network.
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusDouars, censusUnits, foldArabic, joinUnit, km, nameAgrees, nameWithin, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
+import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusDouars, censusUnits, douarLabelAgrees, foldArabic, joinUnit, km, nameAgrees, namesOf, nameWithin, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
+import { joinDouars, villageRow } from './lib/douars.ts';
 import { fixesFile, withCare } from './lib/fixes.ts';
 import { flagHolders, framed, TERRITORY_FLAG, TERRITORY_NORTH } from './lib/frame.ts';
 import { writeShards } from './lib/jsonl.ts';
@@ -30,9 +33,11 @@ import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
 import { communeKind, arabicOfAnother, communePoint, communesWithDouars, giveUpTifinagh, HOLDER_NEAR_KM, isOwnThing, isRural, lowerKind, nearestKm, PROVINCE_NEAR_KM, sameUnit, sameWords, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, type NamedPoint, type Point } from './lib/unit-rules.ts';
 import { best, classify, HARVESTED, ids, placeKinds, quals, val, wdEntities, type WdEntity } from './lib/wd.ts';
 
-const PROV = { by: 'ingest/places', v: 2 };
+const PROV = { by: 'ingest/places', v: 3 };
 const UNITS = 'census-units';
 const SOURCE = 'wikidata-places';
+const DOUARS = 'census-douars';
+const DOUAR = 'Q23925393', FRACTION = 'Q28912853';
 // The types of the units. Each id is in schema/wikidata-types.json with the label that was read back.
 const REGION = 'Q845643', PROVINCE = 'Q15629582', PREFECTURE = 'Q15623950';
 const COMMUNE = new Set(['Q2989400', 'Q3327862', 'Q17318027']);
@@ -74,9 +79,13 @@ const places = new Map<string, Place>();
 const parentsOf = (e: WdEntity): string[] => (e.c.P131 ?? []).filter((x) => !quals(x).P582).map((x) => val<unknown>(x)).filter((v): v is string => typeof v === 'string');
 /** The parents of every entity, a place or not: a douar lies in a fraction, which is no place of the museum, and the fraction in a commune. */
 const parents = new Map<string, string[]>();
+const douarEntities: WdEntity[] = [];
+const fractions = new Map<string, WdEntity>();
 for (const e of wdEntities()) {
   const up = parentsOf(e);
   if (up.length) parents.set(e.q, up);
+  if (ids(e, 'P31').includes(DOUAR)) douarEntities.push(e);
+  if (ids(e, 'P31').includes(FRACTION)) fractions.set(e.q, e);
   const c = classify(e);
   if (!c || c === 'skip' || c.cls !== 'place') continue;
   places.set(e.q, { e, kind: c.kind, parents: up });
@@ -119,7 +128,8 @@ const wrongSums = sumProblems(units, whole);
 if (wrongSums.length) throw new Error(`The list of the census does not add up:\n  ${wrongSums.join('\n  ')}`);
 // Urban or rural: the list of the douars of the rural communes decides, and the urban people that the list states for
 // each province prove the reading.
-const withDouars = communesWithDouars(censusDouars());
+const douars = [...censusDouars()];
+const withDouars = communesWithDouars(douars);
 const rural = (u: Unit): boolean => isRural(u, (code) => unitBy.get(code)?.kind, withDouars);
 const wrongUrban = urbanSumProblems(units, withDouars);
 if (wrongUrban.length) throw new Error(`The urban people of the list do not add up:\n  ${wrongUrban.join('\n  ')}`);
@@ -608,10 +618,60 @@ for (const [key, id] of idOf) if (labelOf.has(key)) labelOf.set(id, labelOf.get(
 const otherRecs: Rec[] = [];
 for (const b of below) (b.key.startsWith('hcp:') || unitOfEntity.has(b.key.slice('wikidata:'.length)) ? unitRecs : otherRecs).push(b.make(idOf.get(b.key)!));
 
+// 6. The douars. Every line of the census is a row of its commune. The ids are given last, so that a douar takes no
+// address from a place that is a unit or a quarter.
+const communes = new Map(units.filter((u) => u.kind === 'commune').map((u) => [u.code, u]));
+for (const d of douars) if (!communes.has(d.commune)) throw new Error(`the douar ${d.code} of the census names the commune ${d.commune}, which the list of the units does not have`);
+const communeOfEntity = new Map([...communes.keys()].flatMap((code) => { const e = entityOf.get(code); return e ? [[e.q, code] as [string, string]] : []; }));
+const { joined: douarOf, report: douarReport } = joinDouars(douars, douarEntities, parents, communeOfEntity, (q) => { const f = fractions.get(q); return f && namesOf(f).arabic; });
+for (const [why, n] of Object.entries(douarReport)) left[why] = n;
+const douarRecs: Rec[] = [];
+/** The label of the record of a douar, by the code of the census: of its own record, or of a record that its entity has already. */
+const douarLabel = new Map<string, string>();
+{
+  type Own = { code: string; e: WdEntity; label: string; geo: Point };
+  const own: Own[] = [];
+  for (const [code, { row, e }] of douarOf) {
+    const u = communes.get(row.commune)!, has = idOf.get(`wikidata:${e.q}`);
+    if (has) { bump('a douar of the census whose entity has a record of another kind'); if (labelOf.has(has)) douarLabel.set(code, labelOf.get(has)!); continue; }
+    const seat = positionOf.get(u.code)!.geo, points = pointsOf(e);
+    const geo = seat ? [...points].sort((a, b) => km(a, seat) - km(b, seat))[0] : points[0];
+    if (!geo) { bump('a douar with an entity and no position: a row'); continue; }
+    if (!e.en || !/\p{Script=Latin}/u.test(e.en)) { bump('a douar with a position and no English label: a row'); continue; }
+    if (seat && km(geo, seat) > HOLDER_NEAR_KM) {
+      bump(`a douar whose point lies more than ${HOLDER_NEAR_KM} km from the seat of its commune: a row`);
+      console.log(`  douar, far: ${e.q} ${e.en} (${row.ar}): ${Math.round(km(geo, seat))} km from ${u.fr}`);
+      continue;
+    }
+    if (!douarLabelAgrees(handLabel(e) ?? e.en, row.ar)) {
+      bump('a douar whose English label is another name than that of the census: a row');
+      console.log(`  douar, another name: ${e.q} ${e.en} (${row.ar}, ${u.fr})`);
+      continue;
+    }
+    own.push({ code, e, label: cleanLabel(e, entityOf.get(provinceUnitOf(u).code)!.q), geo });
+  }
+  own.sort((a, b) => b.e.nsl - a.e.nsl || Number(a.e.q.slice(1)) - Number(b.e.q.slice(1)));
+  for (const { code, e, label, geo } of own) {
+    const row = douarOf.get(code)!.row, u = communes.get(row.commune)!, prov = provinceRecord(u);
+    const commune = idOf.get(keyOf(u))!, holder = labelOf.get(commune)!;
+    const kind = places.get(e.q)?.kind === 'village' ? 'village' : 'douar';
+    const id = mint(`wikidata:${e.q}`, label, holder.replace(/^the commune of /, ''));
+    douarLabel.set(code, label);
+    douarRecs.push({
+      id, kind, label,
+      names: [{ t: row.ar, lang: 'ar', s: 0 }, ...tifinagh(e, [row.ar, e.l?.fr, label], 1)],
+      desc: unitLine.lower(kind, holder), ...at(geo), rel: [['located_in', commune, { s: 0 }]],
+      facts: [{ k: 'population', v: row.population, at: String(CENSUS_YEAR), s: 0 }, { k: 'households', v: row.households, at: String(CENSUS_YEAR), s: 0 }],
+      ext: { ...ext(e), hcp: code }, x: { gs: 1, prov: prov.q, region: prov.region },
+      src: [{ id: CENSUS_SOURCE, loc: `geographic code ${code}`, url: CENSUS_URL.douars, at: HARVESTED }, wdSrc(e)], prov: PROV, imp: imp(e, 3),
+    });
+  }
+}
+
 // One Tifinagh form on two places with other Arabic names is wrong on one of them at least.
 const isTifinagh = (n: Name): boolean => /[\u2d30-\u2d7f]/u.test(n.t);
 {
-  const all = new Map([...unitRecs, ...otherRecs].map((r) => [r.id, r]));
+  const all = new Map([...unitRecs, ...otherRecs, ...douarRecs].map((r) => [r.id, r]));
   // The Arabic name of the source, also where the record does not show it (it is the name of a unit with another label).
   const arabicOf = (r: Rec): string | undefined => r.names!.find((x) => x.lang === 'ar')?.t ?? places.get(r.ext?.wikidata ?? '')?.e.ar;
   const spelled = [...all.values()].flatMap((r) => (r.names ?? []).filter(isTifinagh).map((n) => ({ id: r.id, tifinagh: n.t, ar: arabicOf(r), label: r.label })));
@@ -630,23 +690,40 @@ const isTifinagh = (n: Name): boolean => /[\u2d30-\u2d7f]/u.test(n.t);
 }
 
 // A unit whose point lies north of the parallel of the standing note, with a place south of it: the unit takes the flag.
-for (const id of flagHolders([...unitRecs, ...otherRecs])) { bump('a unit that holds a place with the flag of the standing note took the flag'); console.log(`  the standing note: ${id} holds a place south of the parallel`); }
+for (const id of flagHolders([...unitRecs, ...otherRecs, ...douarRecs])) { bump('a unit that holds a place with the flag of the standing note took the flag'); console.log(`  the standing note: ${id} holds a place south of the parallel`); }
 
 // The care notice of a place whose account tells of painful history (schema/record-fixes.json, `care`).
 {
   const rows = new Map((fixesFile().care ?? []).map((r) => [r[0]!, r]));
-  for (const list of [unitRecs, otherRecs]) list.forEach((r, i) => { list[i] = withCare(r, rows.get(r.ext?.wikidata ?? '')); });
+  for (const list of [unitRecs, otherRecs, douarRecs]) list.forEach((r, i) => { list[i] = withCare(r, rows.get(r.ext?.wikidata ?? '')); });
 }
 
-const written = new Set([...unitRecs, ...otherRecs].map((r) => r.id));
+const written = new Set([...unitRecs, ...otherRecs, ...douarRecs].map((r) => r.id));
 const lost = registry.lost(written);
 if (lost.length) throw new Error(`These ids of the run before are gone, and no record has them as an alias: ${lost.join(', ')}`);
 const nUnits = writeShards('place', UNITS, unitRecs);
 const nOther = writeShards('place', SOURCE, otherRecs);
-const all = [...unitRecs, ...otherRecs];
+const nDouars = writeShards('place', DOUARS, douarRecs);
+// The rows of the douars, one file for each commune that has some. The folder is this tool's own: a file of a commune that has none goes.
+{
+  const dir = join(ROOT, 'derived', 'villages');
+  mkdirSync(dir, { recursive: true });
+  const rows = new Map<string, typeof douars>();
+  for (const d of douars) rows.set(d.commune, [...(rows.get(d.commune) ?? []), d]);
+  const files = new Set<string>();
+  for (const [code, list] of rows) {
+    const commune = idOf.get(keyOf(communes.get(code)!))!, name = `${commune.slice('place/'.length)}.json`;
+    files.add(name);
+    const src: Src[] = [{ id: CENSUS_SOURCE, loc: `the douars of the commune ${code}`, url: CENSUS_URL.douars, at: HARVESTED }];
+    writeFileSync(join(dir, name), `${JSON.stringify({ v: 1, commune, src, rows: list.map((d) => villageRow(d, CENSUS_YEAR, douarLabel.get(d.code))) })}\n`);
+  }
+  for (const f of readdirSync(dir)) if (f.endsWith('.json') && !files.has(f)) rmSync(join(dir, f));
+  console.log(`douars of the census: ${douars.length} rows in ${files.size} communes, ${nDouars} with a record`);
+}
+const all = [...unitRecs, ...otherRecs, ...douarRecs];
 const kinds = (k: string) => all.filter((r) => r.kind === k).length;
 const main = ['region', 'province', 'prefecture', 'city', 'town', 'commune', 'arrondissement'];
-console.log(`places written ${nUnits + nOther} (${nUnits} units of the census, ${nOther} other places): ${main.map((k) => `${k} ${kinds(k)}`).join(', ')}, other ${all.length - main.reduce((a, k) => a + kinds(k), 0)}`);
+console.log(`places written ${nUnits + nOther + nDouars} (${nUnits} units of the census, ${nOther} other places, ${nDouars} douars): ${main.map((k) => `${k} ${kinds(k)}`).join(', ')}, other ${all.length - main.reduce((a, k) => a + kinds(k), 0)}`);
 console.log(`units of the census without a position: ${unitRecs.filter((r) => !r.geo).length}; without an entity of the stored Wikidata: ${unitRecs.filter((r) => !r.ext?.wikidata).length}`);
 console.log(`lands read below the commune: ${wanted.size === lands.length ? 'all' : [...wanted].join(', ')}`);
 for (const [why, k] of Object.entries(left).sort((a, b) => b[1] - a[1])) console.log(`  ${k.toLocaleString('en-US').padStart(7)}  ${why}`);

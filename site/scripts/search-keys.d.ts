@@ -13,7 +13,7 @@ export function score(name: Cut, query: Cut): number;
 export function scoreLoose(name: Cut, query: Cut): number;
 export type Hit = { url: string; label: string; hint: string; imp: number; name: string; points: number; own: number };
 export type IndexFile = { v: number; more?: boolean; r: [string, string, string, number][]; n: (number | [number, string])[] };
-export type Index = { v: number; records: number; names: number; split: string[]; common: string[]; sk: string[]; skCommon: string[]; /** The provinces, prefectures and regions: the label of each, then its keys. */ provinces?: [label: string, ...keys: string[]][] };
+export type Index = { v: number; records: number; names: number; /** The villages that are a line of their commune and no record. */ rows?: number; split: string[]; common: string[]; sk: string[]; skCommon: string[]; /** The provinces, prefectures and regions: the label of each, then its keys. */ provinces?: [label: string, ...keys: string[]][] };
 export const LOOSE_BELOW: number;
 export function idxUrl(key: string, split: { has(prefix: string): boolean }): string;
 export function skUrl(key: string, split: { has(prefix: string): boolean }): string;

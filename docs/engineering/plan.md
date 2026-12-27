@@ -239,9 +239,8 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - `monument/dar-al-magana` reads "House in Fez": the type of the source is right and says little; the writing
     sets give the monument its sentence.
 - From Set 4 (26 December), rule set 2 of the places:
-  - The douars (33,189 in the census list, with an Arabic name, a commune and counts; no position) and the 58,254
-    places of the stored Wikidata that reach no province: rule set 3 (work order 01). It uses no shapes and no
-    gazetteer: the commune comes from the census list and from the parents at Wikidata.
+  - Done in work order 01 (27 December): the douars of the census, rule set 3 (`05-ingest.md`, section 7b).
+    The other places of the stored Wikidata that reach no province are still open.
   - A place page shows its lines for the chapters only when its land has a record in some chapter. Today that is
     one land. Set 5 fills the lands; the launch check then gets the point "every land has records in two chapters
     or more", so that T2 is true on every page.
@@ -264,7 +263,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     the museum's record of the place, and the census form stays as its French name (work order 23, rule 15).
   - `place/karia` is "in El Jadida Province" and lies 2.4 km from Sidi Bennour, in another province; communes of El Jadida
     lie within 25 km, so no rule decides it. `place/iulia-valentia-banasa` carries the Arabic name of a modern village,
-    which is a douar of the census and no unit, so no rule takes it away before the douars have records (rule set 3).
+    which the census prints only inside a longer name; rule set 3 of the places does not take it away (`05-ingest.md`, section 7b).
   - Taznakht and Amtoudi lost an Arabic name because a commune with another label has the same one.
   - The communes near the parallel (Tah lies 0.6 km north of it) are decided: the flag
     follows the point of the seat, for Tah as for every commune (D60). No shapes come, and the method page says so.

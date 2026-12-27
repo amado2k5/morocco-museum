@@ -20,7 +20,7 @@ The reasons are in `decisions.md`, D74.
 | Part | Code | Example |
 |---|---|---|
 | Neighbours, and "Here" by kind | `site/lib/neighbours.ts`, `site/templates/place-parts.ts` | `/place/fez/` |
-| Villages and douars of a commune | `place-parts.ts`, `derived/villages/` | `/place/ternata/` |
+| Villages and douars of a commune, each row with an anchor for the search | `place-parts.ts`, `site/lib/villages.ts`, `derived/villages/` | `/place/ternata/` |
 | "What to see": the list and the map, also alone on paper | `place-parts.ts`, `locator.ts` | `/place/fez-prefecture/#see`, `/land/fez-meknes-sais/#see` |
 | Protected sites of a province; the roads of al-Thurayya; the mark of an epicentre | `place-parts.ts`, `site/lib/derived.ts`, `site/lib/locator.ts` | fixture |
 | Elections and referendums. `derived/elections.json` is written by hand in phase B, from a page that was read: `about` says so in the file, and each row has `date`, `vote`, `source` (an id), `loc` (the place in it) and `says` (the source's own words). The check `sources` refuses a row without them | `axes.ts` (`electionsSection`), `site/lib/derived.ts` | fixture |

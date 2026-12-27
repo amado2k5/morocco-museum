@@ -25,6 +25,8 @@ or words of a text. A query of one letter finds nothing (`MIN` is 2).
 
 - Every record with a name is in it, by its label and by every one of its names. A record below the floor of a page keeps an address
   of its own there, which leads to the page of its parent (`entryUrl`).
+- A douar without a record is in it too, by the name of the census (`site/lib/villages.ts`). Its entry leads to its line on the page of the
+  commune, `#row-place-list-<number>`. `/search/index.json` counts these entries apart (`rows`).
 - `norm` gives the plain form: lower case, no accents, no vowel marks, one form for the letters that writers of Arabic exchange. The
   words of `STOP` and the Arabic article are no keys.
 - One file stands for each beginning of a key: `/search/idx/<beginning>.json`. A file with more than 1,500 entries is split by one
@@ -78,7 +80,7 @@ It shows the A–Z lists, and `/search/subjects/` shows every guide as plain lin
 
 ## 8. What each result says
 
-The label, the kind, the place or the holder, the years, and "islam.museum" for a record that comes from there (`hintOf`). One short
+The label, the kind, the place or the holder (for a douar the commune and the province), the years, and "islam.museum" for a record that comes from there (`hintOf`). One short
 line above the list says what the answer is; a screen reader reads that line and not the list.
 
 ## 9. The guides

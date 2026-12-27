@@ -7,6 +7,9 @@ export const NEAR = 8;
 /** From this zoom every point is shown; from NEAR to here only the records of importance 1 and 2. */
 export const CLOSE = 9;
 
+/** From this zoom the villages of a land that keeps them in files of their own are asked for, only those in view. */
+export const VILLAGES = 10;
+
 /** Puts words into a sentence: {0}, {1}. */
 export const say = (text, ...args) => text.replace(/\{(\d)\}/g, (_, i) => String(args[Number(i)]));
 
@@ -48,6 +51,8 @@ export function landRings(svg, [w, s, e, n]) {
   });
 }
 
+const meets = (box, view) => box[0] <= view[2] && box[2] >= view[0] && box[1] <= view[3] && box[3] >= view[1];
+
 export function pointStore(get, indexUrl) {
   const points = new Map();
   // The state of the file of each land: absent (never asked), 'asked', 'here' or 'failed'. A failed file is asked for again.
@@ -73,9 +78,14 @@ export function pointStore(get, indexUrl) {
      */
     near(view, zoom, chosen = '') {
       if (!index) return [];
-      return index.files.filter((f) => f.box && (f.id === chosen || zoom >= NEAR) && f.box[0] <= view[2] && f.box[2] >= view[0] && f.box[1] <= view[3] && f.box[3] >= view[1]);
+      return index.files.filter((f) => f.box && (f.id === chosen || zoom >= NEAR) && meets(f.box, view));
     },
-    /** Asks for the files that are not here yet. The lands whose file did not come are remembered. */
+    /** The files of villages that a near view needs, each with the name of its land. */
+    villages(view, zoom) {
+      if (!index || zoom < VILLAGES) return [];
+      return index.files.flatMap((f) => (f.parts ?? []).filter((p) => meets(p.box, view)).map((p) => ({ ...p, id: p.file, label: f.label })));
+    },
+    /** Asks for the files that are not here yet, of lands and of villages. The lands whose file did not come are remembered. */
     async want(lands) {
       await Promise.all(lands.filter((f) => f.n > 0 && !['asked', 'here'].includes(state.get(f.id))).map(async (f) => {
         state.set(f.id, 'asked');
@@ -91,12 +101,15 @@ export function pointStore(get, indexUrl) {
         .sort((a, b) => b[6] - a[6] || (a[3] < b[3] ? -1 : 1));
     },
     /** The sentence about the points, or "" when all is well. `chosen` is the land that the visitor asked for. */
-    notice(S, lands, chosen, rivers = true) {
+    notice(S, lands, chosen, rivers = true, zoom = VILLAGES) {
       if (!index) return S.noPoints;
       const failed = lands.filter((f) => state.get(f.id) === 'failed');
-      if (failed.length) return say(S.noPointsOf, failed.map((f) => f.label).join(', '));
+      if (failed.length) return say(S.noPointsOf, [...new Set(failed.map((f) => f.label))].join(', '));
       const land = chosen && store.land(chosen);
-      return land && land.n === 0 ? say(S.emptyLand, land.label) : rivers ? '' : S.noRivers;
+      if (land && land.n === 0) return say(S.emptyLand, land.label);
+      if (!rivers) return S.noRivers;
+      const waiting = zoom >= CLOSE && zoom < VILLAGES ? lands.filter((f) => f.parts) : [];
+      return waiting.length ? say(S.villages, waiting.map((f) => f.label).join(', ')) : '';
     },
   };
   return store;
