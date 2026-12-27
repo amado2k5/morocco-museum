@@ -5,7 +5,7 @@
 // fraction and the fraction into a commune, so the commune is looked for in two steps. Where two lines of one commune share
 // a name, a third witness decides: the fraction, else the count of people. Nothing is guessed: a line or an entity that
 // still cannot be told apart joins nothing.
-import { foldArabic, namesOf, populations, type Douar } from './census.ts';
+import { CENSUS_YEAR, foldArabic, namesOf, populations, type Douar } from './census.ts';
 import { tidy } from './jsonl.ts';
 import type { WdEntity } from './wd.ts';
 
@@ -47,6 +47,9 @@ export function joinDouars(rows: Iterable<Douar>, entities: Iterable<WdEntity>, 
     }
     if (left.length > 1) { bump('an entity of a douar whose name stands on several lines of its commune: joined to none'); continue; }
     const row = left[0]!.row;
+    // The entity gives a count for the year of the census, and it is the count of another line: the two do not agree on what the place is.
+    const counts = populations(e).filter((p) => p.year === CENSUS_YEAR);
+    if (counts.length && !counts.some((p) => p.n === row.population)) { bump('an entity of a douar that gives another count for the year of the census: joined to none'); continue; }
     found.set(row.code, [...(found.get(row.code) ?? []), { row, e, by }]);
   }
   const joined = new Map<string, DouarJoin>();
@@ -64,6 +67,16 @@ export const printedName = (name: string): string => {
   return (t.match(/\(/g)?.length ?? 0) === (t.match(/\)/g)?.length ?? 0) ? t : t.replace(/[()]/g, ' ').replace(/ +/g, ' ').trim();
 };
 
-/** One row of derived/villages/<commune>.json (site/lib/derived.ts). A douar with a record is named as its record is, with the name of the census beside it. */
-export const villageRow = (d: Douar, year: number, label?: string): { name: string; ar?: string; people: number; at: string } =>
-  ({ name: label ?? printedName(d.ar), ...(label ? { ar: printedName(d.ar) } : {}), people: d.population, at: String(year) });
+export type VillageRow = { name: string; ar?: string; id?: string; in?: string; people: number; at: string };
+/**
+ * The rows of derived/villages/<commune>.json (site/lib/derived.ts), in the order of the census. A douar with a record is named as its
+ * record is, with its id and with the name of the census beside it. Two lines of one name in two fractions say which fraction each is in.
+ */
+export function villageRowsOf(list: Douar[], year: number, record: (code: string) => { id: string; label: string } | undefined): VillageRow[] {
+  const same = Map.groupBy(list, (d) => printedName(d.ar));
+  return list.map((d) => {
+    const r = record(d.code), name = printedName(d.ar);
+    const apart = new Set(same.get(name)!.map((x) => x.fraction_ar)).size > 1;
+    return { name: r?.label ?? name, ...(r ? { ar: name, id: r.id } : {}), ...(apart && d.fraction_ar ? { in: printedName(d.fraction_ar) } : {}), people: d.population, at: String(year) };
+  });
+}

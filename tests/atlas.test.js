@@ -71,6 +71,9 @@ test('the villages of a crowded land come from a nearer zoom, only those in view
   assert.equal(store.notice(S, lands, '', true, CLOSE), 'Come closer to see the villages of: Fez, Meknes and the Saïs.');
   const near = store.villages(SAIS, VILLAGES);
   assert.deepEqual(near.map((f) => f.file), ['/atlas/v1.json']);
+  // A land that the visitor chose comes whole from far away too.
+  assert.deepEqual(store.villages(SAIS, NEAR - 1, 'fez-meknes-sais').map((f) => f.file), ['/atlas/v1.json']);
+  assert.equal(store.notice(S, lands, 'fez-meknes-sais', true, CLOSE), '');
   await store.want([...lands, ...near]);
   assert.deepEqual(names(store.seen(SAIS, VILLAGES, ALL)), ['Fez', 'Sefrou', 'Hamlet']);
   assert.equal(store.notice(S, [...lands, ...near], '', true, VILLAGES), '');

@@ -235,7 +235,7 @@ async function start() {
     const b = map.getBounds().pad(0.05);
     const view = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
     const lands = store.near(view, zoom, chosen);
-    const villages = store.villages(view, zoom);
+    const villages = store.villages(view, zoom, chosen);
     await store.want([...lands, ...villages]);
     if (mine !== round) return; // the visitor moved on while a file came
     const seen = store.seen(view, zoom, groups, chosen);

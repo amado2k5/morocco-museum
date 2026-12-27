@@ -1,0 +1,23 @@
+{
+  "about": "Labels of villages in Latin letters that a reader compared with the Arabic name of the census, where the rule of tools/ingest/lib/census.ts (douarLabelAgrees) judges wrongly. Each row of `pairs`: the Wikidata id, the label, the name of the census, and whether the two are one name. The tool of the places stops when a row no longer fits. Read on 27 December 2026.",
+  "pairs": [
+    ["Q27511757", "Serhine", "سرغينة", true],
+    ["Q28880485", "Tachirt", "تيزيرت", false],
+    ["Q28880569", "Irhouriane", "اغوريان", true],
+    ["Q28880581", "Yasousène", "اعزوزن", false],
+    ["Q28883887", "Abdelhamid", "عبد الحميد", true],
+    ["Q28884184", "Talat Rihane", "تلاريحان", true],
+    ["Q28884574", "Aakil", "آغيل نعام", false],
+    ["Q28892834", "Akhchab Oumrhar", "أَخَشَابْ أَمْغَار", true],
+    ["Q28898172", "Irherbiouène", "إغربيون", true],
+    ["Q28901409", "Douar Lahchayecha", "الهشايشة", true],
+    ["Q28901935", "Berhout", "برغوت", true],
+    ["Q28905610", "Hajrat Ali", "حجرة علي", true],
+    ["Q28905833", "Darlouta", "دار الوطا", true],
+    ["Q28906504", "Zaouïat Ben Smim", "زاوية بن صميم", true],
+    ["Q28906530", "Zaouiat Ribat", "زاوية رباط", true],
+    ["Q28906661", "Azrhoul", "زْغُولْ", true],
+    ["Q28907202", "Sakheret el Kett", "صخرة القط", true],
+    ["Q28917383", "Douar Lahmoumi", "الحمومي", true]
+  ]
+}

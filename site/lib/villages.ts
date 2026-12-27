@@ -12,9 +12,8 @@ export function villageEntries(store: Store): R[] {
   for (const c of [...(store.byClass.get('place') ?? [])].sort((a, b) => (a.id < b.id ? -1 : 1))) {
     const file = c.x?.commune ? villagesOf(c.id) : undefined;
     if (!file) continue;
-    const said = new Set(c.inb.filter((e) => e[0] === 'located_in').map((e) => store.byId.get(e[1])?.label));
     file.rows.forEach((row, i) => {
-      if (said.has(row.name)) return;
+      if (row.id) return;
       const names = row.ar && row.ar !== row.name ? [{ t: row.ar, lang: 'ar', s: 0 }] : [];
       out.push({ id: `${c.id}#${i + 1}`, cls: 'place', kind: 'douar', label: row.name, names, url: `${c.url}#${villageAnchor(i)}`, within: [...(c.within ?? []), c.id], imp: 3, src: [], inb: [] } as unknown as R);
     });

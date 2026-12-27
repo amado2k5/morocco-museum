@@ -80,10 +80,9 @@ export function pointStore(get, indexUrl) {
       if (!index) return [];
       return index.files.filter((f) => f.box && (f.id === chosen || zoom >= NEAR) && meets(f.box, view));
     },
-    /** The files of villages that a near view needs, each with the name of its land. */
-    villages(view, zoom) {
-      if (!index || zoom < VILLAGES) return [];
-      return index.files.flatMap((f) => (f.parts ?? []).filter((p) => meets(p.box, view)).map((p) => ({ ...p, id: p.file, label: f.label })));
+    /** The files of villages that a view needs, each with the name of its land: near by, those in view; from far away, those of the land that the visitor chose. */
+    villages(view, zoom, chosen = '') {
+      return (index?.files ?? []).filter((f) => zoom >= VILLAGES || f.id === chosen).flatMap((f) => (f.parts ?? []).filter((p) => meets(p.box, view)).map((p) => ({ ...p, id: p.file, label: f.label })));
     },
     /** Asks for the files that are not here yet, of lands and of villages. The lands whose file did not come are remembered. */
     async want(lands) {
@@ -108,7 +107,7 @@ export function pointStore(get, indexUrl) {
       const land = chosen && store.land(chosen);
       if (land && land.n === 0) return say(S.emptyLand, land.label);
       if (!rivers) return S.noRivers;
-      const waiting = zoom >= CLOSE && zoom < VILLAGES ? lands.filter((f) => f.parts) : [];
+      const waiting = zoom >= CLOSE && zoom < VILLAGES ? lands.filter((f) => f.parts && f.id !== chosen) : [];
       return waiting.length ? say(S.villages, waiting.map((f) => f.label).join(', ')) : '';
     },
   };

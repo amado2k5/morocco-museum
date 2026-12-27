@@ -119,7 +119,7 @@ under 25,000.
 
 **A land with very many villages** (the Strait and Jbala, the Rif) does not fit in one such file. Its douars then stand in files of their own,
 `/atlas/<land>-villages-<n>.json`, each for one area; `partsOf` halves the list across its longer side until each part is small enough.
-The index names the box of each part (`parts`). From zoom 10 (`VILLAGES`) the page asks for the parts in view. At zoom 9 a sentence says that the
+The index names the box of each part (`parts`). From zoom 10 (`VILLAGES`) the page asks for the parts in view, and at any zoom for those of a land that the visitor chose. At zoom 9 a sentence says that the
 villages of the land wait until the visitor comes closer. The build decides by the size, so a land that grows is divided without a change of the code.
 
 **Three states of the points** are tested in `tests/atlas.test.js`, and in a browser by `npm run check:browser`: the
