@@ -249,7 +249,7 @@
   "villages.title": "Villages and douars",
   "villages.note": "Places of this commune that have no page of their own yet.",
   "villages.people": "{0} people",
-  "villages.person": "1 person",
+  "villages.person": "{0} person",
   "villages.fraction": "in the fraction",
   "villages.note.census": "The villages of this commune in the census of 2024. A name that is a link has a page of its own.",
   "protected.title": "Protected sites of this province, from the official list",

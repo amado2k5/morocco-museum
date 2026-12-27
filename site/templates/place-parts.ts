@@ -39,7 +39,7 @@ const VILLAGE = new Set(['settlement', 'village', 'douar', 'hamlet', 'former-set
 export const villageRows = (store: Store, r: R): R[] => (r.cls === 'place' && r.x?.commune ? (store.byClass.get('place') ?? []).filter((x) => x.below && x.parent === r.id && VILLAGE.has(x.kind)).sort(byName) : []);
 
 /** "234 people (2024)", "1 person (2024)". */
-export const peopleWords = (n: number, at?: string): string => { const said = n === 1 ? t('villages.person') : t('villages.people', num(n)); return at ? `${said} (${at})` : said; };
+export const peopleWords = (n: number, at?: string): string => { const said = n === 1 ? t('villages.person', num(n)) : t('villages.people', num(n)); return at ? `${said} (${at})` : said; };
 
 export function villagesSection(store: Store, r: R, notes: Notes, file: Villages | undefined = r.cls === 'place' && r.x?.commune ? villagesOf(r.id) : undefined): Raw | '' {
   type Row = { name: string; ar?: string; people?: number; at?: string; id?: string; row?: string; page?: R; in?: string; mark: Raw | '' };

@@ -300,7 +300,7 @@ export const claimsCheck: Check = {
       pagesRead++;
       marked += html.split('data-claim=').length - 1;
       const rows = villageWords(f);
-      out.push(...markProblems(`dist/${f}`, html, claims), ...pageCounts(`dist/${f}`, html, fixed, about ? () => false : (words) => printed(words) || (rows !== '' && rows.includes(words)), met, strings, chapters));
+      out.push(...markProblems(`dist/${f}`, html, claims), ...pageCounts(`dist/${f}`, html, fixed, about ? () => false : (words) => (rows !== '' && rows.includes(words)) || printed(words), met, strings, chapters));
       if (MUST_MARK.includes(f) && !html.includes('data-claim=')) out.push({ file: `dist/${f}`, message: 'the page speaks of the museum and marks no figure' });
     }
     for (const r of fixed) if (r.where && !met.has(r)) out.push({ file: FIXED_FILE, message: `${r.where}, "${r.text}": no built page says these words any more; take the row out` });
