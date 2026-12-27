@@ -156,6 +156,8 @@
     "source/copernicus-dem": {"path": "datasets/elevation/copernicus-dem-glo30/"},
     "source/esa-worldcover": {"path": "datasets/landcover/esa-worldcover-2021/"},
     "source/pleiades": {"path": "places/pleiades/"},
+    "source/itiner-e": {"path": "datasets/itiner-e/route-segments-morocco.geojson"},
+    "source/al-thurayya": {"path": "places/al-thurayya-git/master/routes.json"},
     "source/epigraphic-database-heidelberg": {"path": "datasets/edh/"},
     "source/arab-andalusian-metadata": {"path": "datasets/zenodo/arab-andalusian-metadata/"},
     "source/morocco-museum": {"settled": "the museum's own work; its licence is the one the repository's LICENSE files and the data page state", "says": [["LICENSE.md", "The museum's records (`data/`, `schema/`, `index/`, `derived/`): the museum's own work on them is CC0 1.0."], ["content/en/pages/data.md", "The museum's own work on them is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)."]]}

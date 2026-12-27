@@ -119,6 +119,8 @@ export function kindsOf(store: Look, r: R): Set<string> {
 /** Something to read or to see beyond the name. `has` says whether the account of a record is written; a test gives its own. */
 export function hasMore(store: Look, r: R, has: (r: R) => boolean = written): boolean {
   if (r.cls === 'place' && r.geo) return true;
+  // A road is read along its way: two places with a record on it, each named by a source (work order 14, rule 17). Nothing else makes a page of it.
+  if (r.cls === 'route') return new Set((r.rel ?? []).filter((e) => e[0] === 'passes' && typeof e[2]?.s === 'number' && r.src[e[2]!.s as number] && store.byId.has(e[1])).map((e) => e[1])).size >= 2;
   if (has(r) || (typeof r.x?.summary === 'string' && r.x.summary.trim() !== '' && r.x.summary !== r.desc)) return true;
   if (!r.flags?.includes('no-depiction') && (r.img ?? []).some((id) => { const m = store.byId.get(id); return Boolean(m?.file) && !m!.flags?.includes('prophet-depiction'); })) return true;
   return kindsOf(store, r).size >= KINDS;

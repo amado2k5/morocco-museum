@@ -292,6 +292,8 @@ and the second text that was read is an article of Wikipedia.
 
 **Pick:** 1, built. Order 10 may make the records, because the land is its subject.
 
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose 2: a record for each, so that each site can carry its own pages. Built stays 1 until `schema/kinds.json` has a kind for a landscape; the change belongs to the second pass of the places.
+
 ## 25. Order 05: rows of the lists that could be a record of the museum, and are not joined
 
 **Found.** For some rows a record has nearly the same name, and nothing that was read says that the two are one: the minaret of Bourmada, the entrance of the Fondouk Tetouaniyine, the pavilion of the Menara, the madrasa of
@@ -349,6 +351,8 @@ parliament. The report of the human rights council for 2003 puts local elections
 
 **Pick:** 1, built, until the account of the expedition is written in order 16.
 
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose 1: the day of each source, with a note.
+
 ## 31. Order 07: two sites have the name Sidi Said
 
 **Found.** Wikidata has a Sidi Said beside Volubilis and gives it the id 275721 of Pleiades. Pleiades puts that id 20 km further south, at Meknes. The two are two sites of one name.
@@ -369,6 +373,8 @@ brackets. The page shows them as they are.
 
 **Pick:** 1 is built, and 2 is the next step. 3 changes the words of the source, and a wrong turn would be hard to see.
 
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose 2: the signs stay, and a line under the text explains them from the guide of the database.
+
 ## 33. Order 07: the old name of the museum of Rabat
 
 **Found.** The source says that five of the stones are in the archaeological museum of Rabat. Wikidata gives that name as another name of the museum of history and civilisations.
@@ -387,6 +393,8 @@ museum tells of it, so the object stands without its setting.
 2. It waits until a page tells of the quarter from an academic study.
 
 **Pick:** 1, built. The quarter is a lead for the texts of the protectorate (order 16), and the picture is not used.
+
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose 1: the record with facts and no picture.
 
 ## 35. Order 10: the captions that Allen Ginsberg wrote under his photographs
 
@@ -453,6 +461,8 @@ Spartell and the Villa Muneria in Tangier (Washington 61198 and 154198) and a ha
 
 **Pick:** 1. Rule 11 lets nobody write a row before the answer, so `schema/routes.json` has no row. The tool and its checks are ready for it.
 
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose to write no page yet. It called the matches of Ksar es-Seghir and Ksabi Moulouya clear, and asked for a check of the six others that it judged; for Taza it names the gap and not the town. So the advice is against the pick, and the rows wait for the founder or the builder of phase A.
+
 ## 39. Order 14: the 28 stretches of the Roman roads, as a lead for named roads (rule 18)
 
 **Found.** Itiner-e has no order of the stretches and no name for a road. Its field for the itinerary could join some of them to one.
@@ -492,6 +502,8 @@ Spartell and the Villa Muneria in Tangier (Washington 61198 and 154198) and a ha
 2. A second reader lays the rows with the word "Itinerarium Antonini" beside the text of the itinerary, and makes its two roads of Tingitana from them.
 
 **Pick:** 1, built, as rule 2 says. 2 needs the text of the itinerary on the shelf.
+
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose 2: the two roads of the Antonine Itinerary, after its text was read.
 
 ## 40. Order 14: an end of a stretch that is near a place with another name
 

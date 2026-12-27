@@ -127,3 +127,33 @@ export function dotsMap(points: (readonly [number, number])[], words: string): R
   return h`<figure class="pm pm-many"><svg viewBox="0 0 ${WIDE} ${high}" role="img" aria-label="${t('pm.alt', words)}"><svg width="${WIDE}" height="${high}" viewBox="${x} ${y} ${w} ${hgt}"><use href="${MAP_FILE}#${MAP_GROUP}"/></svg>${at.map((p) => h`<circle class="pm-tag" cx="${one((p[0] - x) * unit)}" cy="${one((p[1] - y) * unit)}" r="6"/>`)}</svg>
 <figcaption><p>${words}</p><p class="credit"><a href="/about/licences/#a-maps">${t('pm.credit')}</a></p></figcaption></figure>`;
 }
+
+/**
+ * A map of a net of ways: the ways as lines, and the places on them as dots with their names. A name stands beside its dot where it
+ * covers no other name and no dot; one that finds no room is left out, because the list under the map has every name.
+ */
+export function netMap(places: { at: readonly [number, number]; name: string }[], words: string, lines: (readonly [number, number])[][]): Raw | '' {
+  const drawn = lines.map((l) => l.filter((p) => inFrame(p[0], p[1])).map((p) => mapXY(p[0], p[1]))).filter((l) => l.length > 1);
+  const shown = places.filter((p) => inFrame(p.at[0], p.at[1])).map((p) => ({ name: p.name, at: mapXY(p.at[0], p.at[1]) }));
+  if (!drawn.length && !shown.length) return '';
+  const { x, y, w, h: hgt } = windowOf([...drawn.flat(), ...shown.map((p) => p.at)]);
+  const unit = WIDE / w, high = Math.round(hgt * unit);
+  const one = (v: number) => Math.round(v * 10) / 10;
+  const put = (p: [number, number]): [number, number] => [one((p[0] - x) * unit), one((p[1] - y) * unit)];
+  const dots = shown.map((p) => ({ name: p.name, at: put(p.at) })).sort((a, b) => a.at[1] - b.at[1] || a.at[0] - b.at[0]);
+  type Box = [number, number, number, number];
+  const taken: Box[] = dots.map(({ at: [a, b] }) => [a - 5, b - 5, a + 5, b + 5]);
+  const names = dots.flatMap(({ name, at: [a, b] }) => {
+    const long = name.length * 7 + 2;
+    for (const [left, base] of [[a - 8 - long, b + 4], [a + 8, b + 4], [a - long / 2, b - 9], [a - long / 2, b + 19]] as const) {
+      const box: Box = [left, base - 11, left + long, base + 3];
+      if (box[0] < 2 || box[2] > WIDE - 2 || box[1] < 2 || box[3] > high - 2) continue;
+      if (taken.some((o) => box[0] < o[2] && o[0] < box[2] && box[1] < o[3] && o[1] < box[3])) continue;
+      taken.push(box);
+      return [h`<text class="pm-name" x="${one(left + long / 2)}" y="${one(base)}" font-size="13">${name}</text>`];
+    }
+    return [];
+  });
+  return h`<figure class="pm pm-many pm-net"><svg viewBox="0 0 ${WIDE} ${high}" role="img" aria-label="${t('pm.alt', words)}"><svg width="${WIDE}" height="${high}" viewBox="${x} ${y} ${w} ${hgt}"><use href="${MAP_FILE}#${MAP_GROUP}"/></svg>${drawn.map((l) => h`<polyline class="pm-way" points="${l.map((p) => put(p).join(',')).join(' ')}"/>`)}${dots.map(({ at }) => h`<circle class="pm-tag" cx="${at[0]}" cy="${at[1]}" r="4"/>`)}${names}</svg>
+<figcaption><p>${words}</p><p class="credit"><a href="/about/licences/#a-maps">${t('pm.credit')}</a></p></figcaption></figure>`;
+}
