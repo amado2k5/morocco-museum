@@ -23,3 +23,7 @@ Morocco claimed land that, in its view, France had cut away from it. {cite:us-ar
 ## What it left
 
 In the summer of 1963 Morocco had accused Algeria of helping a plot against the throne. {cite:us-army-area-handbook-series p.97 "During the summer|of 1963"} By the government's account a party of the opposition was deep in it: 23 of its 28 members of parliament were arrested, and ten of its leaders were sentenced to death. The war quieted the critics for a time. {cite:us-army-area-handbook-series p.98 "According to the government|parliamentary representatives|were sentenced to death|muted potential criticism"} Abroad it opened a long rivalry between the neighbours that lasted into the middle of the 1980s, by the study's count. {cite:us-army-area-handbook-series p.339 "long period of fluctuating hostility|mid-1980s"} In 1972 the two states made an agreement that defined their common border. {cite:us-army-area-handbook-series p.339 "agreement in 1972|defined the common border"} The [war in Western Sahara](/event/western-sahara-war/) later set them against each other again. Anyone who follows the eastern edge of Morocco on the map, south from [Figuig](/place/figuig/), follows the line behind this war.
+
+The library holds neither government’s own statement on the border dispute and the war of 1963, nor the decisions of the Organisation of African Unity on the dispute.
+
+<!-- verify-at-launch: the library holds the statements of Algeria and Morocco on the border and the war of 1963 and the decisions of the Organisation of African Unity -->

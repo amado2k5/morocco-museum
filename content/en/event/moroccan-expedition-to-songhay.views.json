@@ -1,0 +1,34 @@
+{
+  "by": "Claude Opus 5.6",
+  "written": "2026-12-27",
+  "cards": [
+    {
+      "id": "reasons-and-results",
+      "matter": "Why was the army sent, and what did the expedition bring?",
+      "order": "parties",
+      "views": [
+        {
+          "label": "The Moroccan chroniclers",
+          "holder": "Al-Ifrani, who quotes al-Fishtali, in the French translation of 1889",
+          "kind": "tradition",
+          "stated": "1889",
+          "says": "Al-Fishtali, as al-Ifrani quotes him, has the sultan himself give the reasons. He wished to join all the forces of Islam in one thought, and the taxes of a rich country would strengthen the Muslim armies. {cite:al-ifrani-nuzhat-al-hadi v.2 p.180 \"les forces de|pays fort riche\"} The ruler of the Songhay had refused to submit: he was master of his own country, he answered, and owed obedience to nobody. {cite:al-ifrani-nuzhat-al-hadi v.2 p.180 \"maître absolu|obéissance à personne\"} He had no lawful title, the sultan argued, because he was not of the family of Quraysh. {cite:al-ifrani-nuzhat-al-hadi v.2 p.181 \"Qoreïch|déchu\"} His council objected that a desert without water lay between, and that no earlier dynasty had tried it. {cite:al-ifrani-nuzhat-al-hadi v.2 p.181 \"désert sans eau|Almoravides\"} The sultan answered that the way to al-Andalus was closed, that the Turks held Algeria, {cite:al-ifrani-nuzhat-al-hadi v.2 p.182 \"Andalousie|Turcs\"} and that the Sudan was richer than Ifriqiya and easier to win with firearms. The council then approved. Al-Ifrani questions the claim about earlier dynasties. He had read that the Almoravids ruled Ghana and took tribute there. {cite:al-ifrani-nuzhat-al-hadi v.2 p.183 \"riche que|approuva\"} Al-Fishtali claims the sultan's authority stretched from the Atlantic to Nubia. {cite:al-ifrani-nuzhat-al-hadi v.2 p.187 \"autorité de Elmansour|Nubie\"} Al-Ifrani writes that so much gold dust came in after the victory that the sultan paid his officials in pure gold and was named the Golden, and that embassies came from all sides to congratulate him. {cite:al-ifrani-nuzhat-al-hadi v.2 p.188 \"poudre d'or|surnom\"} Al-Ifrani counts forty loads of gold dust in Mahmud’s gift. {cite:al-ifrani-nuzhat-al-hadi v.2 p.190 \"esclaves|quarante charges\"}"
+        },
+        {
+          "label": "Academic study",
+          "holder": "Henry de Castries (1923) and Maurice Delafosse (1924)",
+          "kind": "scholars",
+          "stated": "1923",
+          "says": "De Castries repeats the judgement of a Spanish account that the desire for gold moved the sultan, {cite:hesperis-vol-3 p.530 \"convoitise|aurifère\"} and holds that to tie the Sudan to North Africa was a chimera. He counts about four decades of effective rule on the Niger. {cite:hesperis-vol-3 p.514 \"chimère|domination effective\"} In his account the second commander conquered the land almost without a fight, reached the goldfields and sent gold to Marrakesh. {cite:hesperis-vol-3 p.531 \"coup férir|trente mules\"} Yet he finds just the judgement of that same Spanish account that, glory apart, the undertaking was a disaster. {cite:hesperis-vol-3 p.532 \"désastreuse|clairvoyance\"} He quotes the sultan's son Zidan, from the chronicle of al-Sadi: of 23,000 soldiers sent to the Sudan, all but 500 died there. The rest came home to die. {cite:hesperis-vol-3 p.532 \"Es-Sadi|exception de 5oo\"} Delafosse answers that the second commander won little and came near no land of gold. {cite:hesperis-vol-4 p.215 \"aurifères|Zergoun\"} He calls the name of a Moroccan rule in the Sudan quite unfit. These soldiers, he writes, were renegades from Spain; murder and plunder were their daily business, and they knew no law but their own pleasure. {cite:hesperis-vol-4 p.210 \"renégats|impropre|meurtre et le pillage\"} In Timbuktu the sultans' authority lasted twenty years, indirect and far away, and brought them very little. {cite:hesperis-vol-4 p.211 \"vingt ans|diocre bénéfice\"}"
+        },
+        {
+          "label": "The writers of Timbuktu",
+          "holder": "As reported by Maurice Delafosse and al-Ifrani",
+          "kind": "tradition",
+          "stated": "1924",
+          "says": "No chronicle of Timbuktu speaks in the museum's library; this side is told here through a historian and a Moroccan chronicler. Delafosse, who published the Tarikh al-Fattash, writes that its principal author, Mahmud Ka'ti, sat in the king's war council and left Gao on the morning of the battle. He saw Judar enter Timbuktu and died in 1593. A grandson wrote this part from his words and notes. {cite:hesperis-vol-4 p.214 \"petits-fils|Mahmoud Kôti\"} Reading that chronicle, Delafosse concludes that the gold sent to Marrakesh was the private wealth of the notables of Timbuktu. He doubts that more than a few of the thirty mules carried gold. {cite:hesperis-vol-4 p.215 \"notables de Tombouctou|Madoc\"} He says the pashas feared the influence of the scholars and persecuted them. {cite:hesperis-vol-4 p.210 \"prestige et une influence|Tombouctou\"} Al-Ifrani gives the words of one of them, Ahmad Baba, to the sultan. What need was there to plunder his goods and books, and to bring him in chains from Timbuktu? {cite:al-ifrani-nuzhat-al-hadi v.2 p.191 \"saccager|chaînes\"} The sultan said he had hoped the scholar's submission would bring that of his fellow citizens. Ahmad Baba asked why, if the unity of the Muslims was the aim, the sultan had not sought it with the Turks of Tlemcen, who were much nearer. {cite:al-ifrani-nuzhat-al-hadi v.2 p.191 \"Turcs de Tlemcen|rapprochés\"}"
+        }
+      ]
+    }
+  ]
+}
