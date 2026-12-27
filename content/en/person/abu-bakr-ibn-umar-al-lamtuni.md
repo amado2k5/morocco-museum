@@ -1,0 +1,13 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+
+Between the desert and the north Abu Bakr had to choose more than once. He won the south of present Morocco for the Almoravids, and ended his life ruling only his own country in the Sahara.
+
+He took command in place of his brother [Yahya](/person/yahya-ibn-umar-al-lamtuni/). {cite:al-bakri-description-de-lafrique-septentrionale p.315 "Amedagnou|commandement"} In 448 of the Hijra he led the Almoravids into the Sous and took Taroudant, and the next year Aghmat. {cite:ibn-khaldun-histoire-des-berberes v.2 p.81 "Sous|Taroudant"} There he married [Zaynab al-Nafzawiyya](/person/zaynab-an-nafzawiyyah/), the widow of its lord, who had lost his life when the Almoravids overran Tadla. Ibn Khaldun praises both her beauty and her skill in politics. {cite:ibn-khaldun-histoire-des-berberes v.2 p.81 "Zeinab|beauté"} When [Abd Allah ibn Yasin](/person/abd-allah-ibn-yasin/) had fallen in battle with the [Barghawata](/state/barghawata/), Abu Bakr marched against them, and his men killed or captured all whom they could catch. The chronicle of Fez says that he meant to wipe them out, and that the survivors took up Islam. {cite:ibn-abi-zar-roudh-el-kartas p.208 "Berghouata|prisonniers"} In 452 of the Hijra he stormed the town of Lawata and had the Zenata in it put to the sword. {cite:ibn-khaldun-histoire-des-berberes v.2 p.82 "Louata|Zenata"}
+
+Then news came that his own peoples in the desert were quarrelling. {cite:ibn-khaldun-histoire-des-berberes v.2 p.82 "Lemtouna|Messoufa"} He divorced Zaynab, so that she could marry his cousin [Yusuf ibn Tashfin](/person/youssef-ibn-tashfin/), and left the Maghrib in his hands. {cite:ibn-khaldun-histoire-des-berberes v.2 p.82 "Zeinab|divorça"} The record, copied from islam.museum, gives another reason, the tears of an old woman over a stolen camel. The pages read here do not have that story.
+
+In the south he led campaigns against peoples of the Sudan, ninety days' march away, says Ibn Khaldun. {cite:ibn-khaldun-histoire-des-berberes v.2 p.82 "Soudan|quatre-vingt"} When he came north again, Yusuf greeted him from the saddle, with a large army behind him. {cite:ibn-abi-zar-roudh-el-kartas p.211 "monture|armée"} Abu Bakr understood. To avoid a war he gave up the Maghrib. {cite:ibn-khaldun-histoire-des-berberes v.2 p.82 "conflit|céda"} He died in his own country in 480 (1087 to 1088). {cite:ibn-khaldun-histoire-des-berberes v.2 p.83 "mourut|480"} The chronicle of Fez says that he died of a wound from a poisoned arrow, in his war against peoples who were not Muslims. {cite:ibn-abi-zar-roudh-el-kartas p.212 "flèche empoisonnée|martyr"} How the peoples of the Sudan told of his wars, no page read here says.
