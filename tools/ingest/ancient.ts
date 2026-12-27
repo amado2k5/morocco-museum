@@ -9,7 +9,7 @@
 // Wikidata write its Pleiades id into it (tools/ingest/lib/pleiades.ts).
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { becomes, corpusNumber, csvRows, datesOf, doubted, isRomanCity, kmWords, labelOf, leftOut, literatureOf, modernPlace, oldNames, peopleOf, roughKm, sizeOf, word, type PleiadesPlace, type TypeRow, type Words } from './lib/ancient.ts';
+import { becomes, corpusNumber, csvRows, datesOf, doubted, isRomanCity, kmWords, labelOf, leftOut, literatureOf, modernPlace, oldNames, peopleOf, roughKm, sizeOf, word, type PleiadesPlace, type TypeRow, type Words, erased, periodsOf } from './lib/ancient.ts';
 import { chapterForYear } from './lib/chronology.ts';
 import { fixesFile } from './lib/fixes.ts';
 import { distanceKm } from './lib/geo.ts';
@@ -31,6 +31,8 @@ const LIST = process.argv.includes('--list');
 const json = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 type Hand = {
   types: Record<string, TypeRow>; joined: string[][]; entities: string[][]; modern: string[][]; apart: string[][]; east: string[][]; held: string[][];
+  /** An own fact from the words of the source: the key, the fact, the value, the words that carry it. It stands in the place of a fact that the tool reads under the same name; an empty value takes that one away. */
+  notes: [string, string, string, string][];
   found: [string, string, string | null, string][]; holders: Record<string, [string, string]>;
 };
 const hand = json<Hand>(join(ROOT, 'schema', 'ancient.json'));
@@ -51,6 +53,18 @@ const registry = Registry.load((r) => r.prov.by === BY, { remember: true });
 const stop = (what: string): never => { throw new Error(what); };
 
 // 1. The entities of Wikidata that carry an id of Pleiades. Each of them in the frame is joined, taken, or refused with a reason.
+const noted = new Map<string, [string, string, string, string][]>(), usedNotes = new Set<string>();
+for (const r of hand.notes) noted.set(r[0], [...(noted.get(r[0]) ?? []), r]);
+/** The facts with the notes of schema/ancient.json; `source` holds everything that the source says, and the words of each note must stand in it. */
+const withNotes = (key: string, facts: Fact[], source: string): Fact[] => {
+  usedNotes.add(key);
+  for (const [, k, v, says] of noted.get(key) ?? []) {
+    if (!source.includes(says)) stop(`schema/ancient.json (notes): ${key}: the source does not say "${says}"`);
+    facts = facts.filter((f) => f.k !== k);
+    if (v) facts.push({ k, v, s: 0 });
+  }
+  return facts;
+};
 const joined = new Map(hand.joined.map(([p, , id]) => [p!, id!]));
 const entityOf = new Map(hand.entities.map(([p, q]) => [p!, q!]));
 const refused = new Set([...hand.apart, ...hand.modern].map(([p, q]) => `${p} ${q}`));
@@ -102,10 +116,13 @@ for (const { p, word: w, fact, near, km } of kept) {
   const whole = p.at.map((x) => recordOf.get(x)).find((x) => x);
   const rel: Rel[] = [['near', near.id, { s: 0, km: Math.round(km * 10) / 10 }]];
   if (whole) rel.unshift(['part_of', whole, { s: 0 }]);
-  const facts: Fact[] = [{ k: 'type', v: fact, s: 0 }];
+  let facts: Fact[] = [{ k: 'type', v: fact, s: 0 }];
+  const periods = periodsOf(p);
+  if (periods) facts.push({ k: 'periods', v: periods, s: 0 });
   if (doubt) facts.push({ k: 'name', v: 'the source is not sure of the ancient name', s: 0 });
   const today = modernPlace(p);
   if (today) facts.push({ k: 'place today', v: today, s: 0 });
+  facts = withNotes(p.id, facts, `${p.description}\n${p.details}`);
   const names = oldNames(p, label).map((n) => ({ ...n, s: 0 }));
   if (e?.ar) names.unshift({ t: e.ar.replace(/\s*\([^)]*\)$/, ''), lang: 'ar', s: 1 });
   const id = registry.mint('place', [slugify(bare), slugify(`${bare} ancient ${w}`)], [`pleiades:${p.id}`]);
@@ -127,6 +144,8 @@ const placeRecord = (id: string): Rec => own.get(id) ?? byId.get(id) ?? stop(`th
 const objects: Rec[] = [], noPlace: string[] = [];
 const cap = (s: string): string => s[0]!.toUpperCase() + s.slice(1);
 const article = (s: string): string => (/^[aeiou]/.test(s) ? `an ${s}` : `a ${s}`);
+const numbered = new Map<string, number>();
+for (const r of rows) { const n = corpusNumber(literatureOf(r.literatur!)); if (n) numbered.set(n, (numbered.get(n) ?? 0) + 1); }
 for (const r of rows) {
   const hd = r.hd_nr!;
   let to: string | undefined;
@@ -148,7 +167,7 @@ for (const r of rows) {
   const what = type && !type.doubt ? cap(type.word) : 'Inscription', abroad = r.land !== 'ma';
   const named = place ? `${near ? 'near ' : ''}${title}` : abroad ? 'Septem' : 'Morocco';
   if (!place) noPlace.push(`${hd} "${r.fo_antik}" / "${r.fo_modern}": ${byHand![3]}`);
-  const tie = abroad ? 'From Septem, a town of the Roman province of Mauretania Tingitana' : `Found ${place && !near ? 'at' : near ? '' : 'in'} ${named}${unsure && place ? ', as the source supposes' : ''}`.replace(/\s+/g, ' ');
+  const tie = abroad ? 'From Septem, a town of the Roman province of Mauretania Tingitana' : `Found ${place && !near ? 'at' : near && place ? '' : 'in'} ${named}${unsure && place ? ', as the source supposes' : noted.get(hd)?.some((x) => x[1] === 'on the place') ? ', as the source gives the country' : ''}`.replace(/\s+/g, ' ');
   const holder = hand.holders[r.aufbewahrung!]?.[0];
   if (holder && !byId.has(holder)) stop(`schema/ancient.json (holders): no record ${holder}`);
   const { start, end } = datesOf(r);
@@ -158,23 +177,26 @@ for (const r of rows) {
   const chapter = start ? chapterForYear(Math.round((start.y + end!.y) / 2)) : undefined;
   if (chapter) rel.push(['in_period', chapter.id, { s: 0, by: 'date' }]);
   const lang = r.nl_text === 'G' ? 'grc' : 'la';
-  const facts: Fact[] = ([['text', r.btext!], ['reading', r.atext!]] as const).filter(([, v]) => !findBlocked(v).length).map(([k, v]) => ({ k, v, s: 0, lang }));
+  const facts: Fact[] = ([['text', r.btext!], ['reading', r.atext!]] as const).filter(([, v]) => !findBlocked(v).length).map(([k, v]) => ({ k, v: erased(v), s: 0, lang }));
   const say = (k: string, v: string | undefined, l?: string) => { if (v) facts.push({ k, v, s: 0, ...(l ? { lang: l } : {}) }); };
   say('type', type && doubted(type)); say('carrier', support && doubted(support)); say('material', material && doubted(material)); say('size', sizeOf(r));
   say('ancient place', r.fo_antik!.replace(/^(.*), bei(\??)$/, 'near $1$2').replace(/^(.*) - (.*), inter$/, 'between $1 and $2'));
-  say('found at', [r.fo_modern!.replace(/^(.*), bei$/, 'near $1').replace(/^(.*) - (.*), zwischen$/, 'between $1 and $2'), spot && doubted(spot)].filter(Boolean).join(', '));
+  say('found at', [r.fo_modern!.replace(/\bTanger\b/, 'Tangier').replace(/^(.*), bei$/, 'near $1').replace(/^(.*) - (.*), zwischen$/, 'between $1 and $2'), spot && doubted(spot)].filter(Boolean).join(', '));
   say('kept at', keeps && doubted(keeps));
   say('people named', peopleOf(r).join('; '), 'la');
   say('literature', literature.join('; '));
-  const label = `${what} from ${named} (${number})`;
+  // The corpus of Morocco has one number for two stones once: the number of the other corpus tells them apart.
+  const second = numbered.get(number)! > 1 ? literature.find((x) => x.startsWith('AE ') && /, S?\d/.test(x)) : undefined;
+  const label = `${what} from ${named} (${number}${second ? `; ${second}` : ''})`;
   const id = registry.mint('object', [slugify(`inscription from ${named} ${number}`)], [`edh:${hd}`]);
   const on = support && !support.doubt ? ` on ${article(support.word)}${material && !material.doubt ? ` of ${material.word}` : ''}` : material && !material.doubt ? ` in ${material.word}` : '';
   objects.push({
     id, kind: 'inscription', label, desc: `${lang === 'grc' ? 'Greek' : 'Latin'} ${what === 'Inscription' ? 'inscription' : what[0]!.toLowerCase() + what.slice(1)}${on}, ${tie[0]!.toLowerCase()}${tie.slice(1)}.`, tie,
-    ...(start ? { start, end } : {}), rel, facts, ext: { edh: hd }, x: { titled: 'museum' },
+    ...(start ? { start, end } : {}), rel, facts: withNotes(hd, facts, `${r.kommentar} ${r.koordinaten1}`), ext: { edh: hd }, x: { titled: 'museum' },
     src: [{ id: EDH, loc: hd, url: `https://edh.ub.uni-heidelberg.de/edh/inschrift/${hd}`, at: HARVESTED }], prov: PROV, imp: 3,
   });
 }
+for (const k of noted.keys()) if (!usedNotes.has(k)) stop(`schema/ancient.json (notes): ${k} makes no record`);
 for (const id of found.keys()) if (!read.has(id)) stop(`schema/ancient.json (found): the source has no ${id}`);
 for (const r of repaired.values()) if (!usedFix.has(r[0]!)) stop(`schema/record-fixes.json (pleiadesOf): no inscription carries ${r[0]}`);
 if (rows.length !== objects.length) stop('an inscription is missing');

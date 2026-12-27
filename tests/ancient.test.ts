@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { becomes, corpusNumber, csvRows, datesOf, EAST_READ, isRomanCity, kmWords, labelOf, leftOut, literatureOf, modernPlace, NEAR_KM, NORTH_LIMIT, oldNames, peopleOf, roughKm, sizeOf, word, type TypeRow } from '../tools/ingest/lib/ancient.ts';
+import { becomes, corpusNumber, csvRows, datesOf, EAST_READ, erased, isRomanCity, kmWords, labelOf, leftOut, literatureOf, modernPlace, NEAR_KM, NORTH_LIMIT, oldNames, peopleOf, roughKm, sizeOf, word, type TypeRow } from '../tools/ingest/lib/ancient.ts';
 import { readJsonl } from '../tools/ingest/lib/jsonl.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { pleiadesOf } from '../tools/ingest/lib/pleiades.ts';
@@ -26,7 +26,7 @@ test('a place more than 40 km from every commune is left out, and so is one nort
   assert.equal(leftOut([34, -5], NEAR_KM, '1', read), undefined);
   assert.equal(leftOut([NORTH_LIMIT + 0.01, -5.6], 2, '1', read), 'north of the strait');
   assert.equal(leftOut([34.8, EAST_READ + 0.1], 5, '7', read), 'It is a town of Algeria.');
-  assert.equal(leftOut([34.8, EAST_READ - 0.1], 5, '7', read), undefined, 'the reader read the east only');
+  assert.equal(leftOut([34.8, EAST_READ - 0.1], 5, '1', read), undefined, 'a place that no reader left out stays');
 });
 
 test('a name keeps its first form, a doubt is told, and a place without a name says what is known of it', () => {
@@ -66,6 +66,30 @@ test('the date, the size, the people and the literature of an inscription', () =
   assert.deepEqual(peopleOf({ name: 'C. Flavi. Pud. | [---] | C. Flavi. Pud.' }), ['C. Flavi. Pud.']);
   assert.deepEqual(csvRows('a,b\n"x, ""y""",2\n'), [{ a: 'x, "y"', b: '2' }]);
   assert.throws(() => csvRows('a,b\n1\n'), /1 cells/);
+});
+
+test('the literature keeps its pages, and a page is no number of a corpus', () => {
+  assert.deepEqual(literatureOf('AE 1924, p. 37 s. n. 130. # IAM 2, 391. #'), ['AE 1924, p. 37, under no. 130', 'IAM 2, 391']);
+  assert.deepEqual(literatureOf('AE 1919, p. 9 s. n. 22. # AE 1919, p. 21 s. n. 50. #').length, 2);
+  assert.deepEqual(literatureOf('IAM 2, 315bis. # AE 1924, 0034a-d. # IAM 2, 857 add. p. 121-122. #'), ['IAM 2, 315bis', 'AE 1924, 34a-d', 'IAM 2, 857, addendum p. 121-122']);
+  assert.deepEqual(literatureOf('AE 1983, 0995. (BC) # IAM 2, 311. (B) #'), ['AE 1983, 995', 'IAM 2, 311']);
+  assert.equal(corpusNumber(['AE 1924, p. 37, under no. 130', 'AE 1949, 73']), 'AE 1949, 73');
+  assert.equal(corpusNumber(['IAM 2, 857, addendum p. 121-122']), 'IAM 2, 857');
+  for (const r of objects) assert.ok(!/(?:^|; )AE \d{4}(?:;|$)|\bu\. \d|Hrsg|Taf\./.test(String(fact(r, 'literature')?.v)), `${r.id}: ${fact(r, 'literature')?.v}`);
+});
+
+test('a name that was chiselled out is marked as erased, and a full date keeps its day', () => {
+  assert.equal(erased('AVR [[PROBI]] / [[[ ]]]'), 'AVR ⟦PROBI⟧ / ⟦[ ]⟧');
+  assert.ok(objects.filter((r) => /⟦.+⟧/s.test(String(fact(r, 'reading')?.v))).length >= 20);
+  assert.deepEqual(datesOf({ dat_jahr_a: '144', dat_monat: '10', dat_tag: '28' }).start, { y: 144, m: 10, d: 28, p: 'day' });
+  assert.deepEqual(datesOf({ dat_jahr_a: '171', dat_jahr_e: '300', dat_monat: '8', dat_tag: '21' }), { start: { y: 171, p: 'year' }, end: { y: 300, p: 'year' } });
+});
+
+test('a place on the coast between the border river and 1.95 degrees west is Algeria\'s when a reader found it so', () => {
+  assert.equal(leftOut([35.07, -2.1], 12, '1', new Map([['1', 'It lies in Algeria.']])), 'It lies in Algeria.');
+  assert.equal(leftOut([35.07, -2.1], 12, '2', new Map()), undefined);
+  assert.ok(!places.some((r) => r.label === 'Lemnis'));
+  assert.ok(objects.every((r) => !/^Found (?!at |in |near )/.test(String(r.tie))));
 });
 
 test('a record that the museum had carries its Pleiades id, and no second record stands for it', () => {

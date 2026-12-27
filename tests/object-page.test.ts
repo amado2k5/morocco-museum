@@ -71,7 +71,7 @@ test('no tie says more than its holder: only an excavated thing is "found", and 
     // Every row of the inscriptions is a find, and the source names the place or the country alone: then the tie has the country and no place.
     const placed = r.facts?.some((f) => f.k === 'found at' || f.k === 'ancient place');
     if (r.ext?.edh && !placed) {
-      assert.equal(tie, 'Found in Morocco', r.id);
+      assert.match(tie, /^Found in Morocco(?:, as the source gives the country)?$/, r.id);
       assert.ok(!r.rel?.some((e) => e[0] === 'found_at'), r.id);
       continue;
     }

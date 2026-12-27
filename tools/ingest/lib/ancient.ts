@@ -10,7 +10,7 @@ export type TypeRow = { word?: string; fact?: string; lead?: string; out?: boole
 
 /** North of this parallel the shore is Spain's. */
 export const NORTH_LIMIT = 35.95;
-/** East of this meridian a place can lie in Algeria, so each one is read. */
+/** East of this meridian a place can lie in Algeria, so each one is read; on the coast the border lies further west, at the river Kiss. */
 export const EAST_READ = -1.95;
 /** How far a place may lie from the nearest seat of a commune. */
 export const NEAR_KM = 40;
@@ -25,12 +25,11 @@ export function becomes(types: string[], table: Record<string, TypeRow>): { word
   return lead ? { lead } : 'out';
 }
 
-/** Why the circle does not keep a built place, or undefined when it keeps it. `read` holds the places in the east that a reader left out. */
+/** Why the circle does not keep a built place, or undefined when it keeps it. `read` holds the places near the eastern border that a reader left out. */
 export function leftOut(geo: [number, number], km: number, id: string, read: Map<string, string>): string | undefined {
   if (km > NEAR_KM) return `more than ${NEAR_KM} km from every seat of a commune`;
   if (geo[0] > NORTH_LIMIT) return 'north of the strait';
-  if (geo[1] > EAST_READ) return read.get(id);
-  return undefined;
+  return read.get(id);
 }
 
 const SIDE: Record<string, string> = { N: 'north', S: 'south', E: 'east', W: 'west', NE: 'northeast', NW: 'northwest', SE: 'southeast', SW: 'southwest' };
@@ -64,6 +63,11 @@ export function labelOf(p: Pick<PleiadesPlace, 'title' | 'details'>, word: strin
 
 /** Pleiades writes a colony or a municipium into a name of the place: "Col. Iulia Constantia Zilil". */
 export const isRomanCity = (p: Pick<PleiadesPlace, 'types' | 'names'>): boolean => p.types.includes('urban') || p.names.some((n) => /^(?:Col|Mun)\. /.test(n.romanized));
+
+const PERIODS: [RegExp, string][] = [[/^4th-millen/, '4th millennium BCE'], [/^3rd-millen/, '3rd millennium BCE'], [/^archaic$/, 'Archaic'], [/^classical$/, 'Classical'],
+  [/^hellenistic-republican$/, 'Hellenistic and Roman Republican'], [/^roman/, 'Roman'], [/late-antique$/, 'Late Antique']];
+/** The periods of antiquity in which the source has the place, the oldest first. That it is also known today is no period of an ancient place. */
+export const periodsOf = (p: Pick<PleiadesPlace, 'periods'>): string => PERIODS.filter(([re]) => p.periods.some((x) => re.test(x))).map(([, w]) => w).join(', ');
 
 /** A Latin or Greek form of the name as Pleiades has it, with its language. A form of today is left to the records of today. */
 export function oldNames(p: Pick<PleiadesPlace, 'names'>, label: string): { t: string; lang: string }[] {
@@ -99,6 +103,9 @@ export function datesOf(r: EdhRow): { start?: DateV; end?: DateV } {
   const year = (s: string | undefined): number | undefined => (s && /^-?\d+$/.test(s) && Number(s) !== 0 ? Number(s) : undefined);
   const a = year(r.dat_jahr_a), e = year(r.dat_jahr_e);
   if (a === undefined) return {};
+  const m = Number(r.dat_monat) || 0, d = Number(r.dat_tag) || 0;
+  // A day belongs to one year. Where the source gives it beside a span of years, it is the day of the feast or the act, and the year is open.
+  if (m && d && (e === undefined || e === a)) { const one: DateV = { y: a, m, d, p: 'day' }; return { start: one, end: one }; }
   const at = (y: number): DateV => ({ y, p: y < -264 ? 'circa' : 'year' });
   return { start: at(a), end: at(e ?? a) };
 }
@@ -113,23 +120,30 @@ export function sizeOf(r: EdhRow): string | undefined {
   return parts.join(', ') + (parts.some((p) => p.includes('(')) ? '; a size in brackets is that of the part that is left' : '');
 }
 
-const CORPUS = /^(IAM|AE|CIL|ILAfr|ILM|RMD|ILS) (\d{1,4}(?:\/\d{2})?)(?:, (S?)0*(\d+[a-z]?))?/;
+const CORPUS = /^(IAM|AE|CIL|ILAfr|ILM|RMD|ILS) (\d{1,4}(?:\/\d{2})?)(?:, (?:(S?)0*(\d+(?:bis|[a-z](?:-[a-z])?)?)(?!\d)|p\. (\d+(?:-\d+)?)(?: s\. n\. (\d+))?))?( add\. p\. \d+(?:-\d+)?)?/;
 /** One entry of the literature without the marks of the database: "AE 1983, 0998. (C)" is "AE 1983, 998". */
 export function literatureOf(raw: string): string[] {
   const out: string[] = [];
-  for (const part of raw.split('#')) {
-    let t = part.replace(/\s*\((?:[A-C]|[A-C], ?[A-C])\)/g, '').replace(/\s+-\s+(?:AE|CRAI|IAM|CIL)\b[^#]*$/, '').replace(/;?\s*(?:Fotos?|Zeichnung)\b\.?/g, '').replace(/\bNr\. /g, 'no. ').replace(/\(2\. Aufl\.\)/g, '(2nd ed.)').replace(/\s+/g, ' ').trim().replace(/[.;,]+$/, '');
+  // Once the mark between two entries is missing: "RMD 011. - AE. V J. Marion, BAM 4".
+  for (const part of raw.replace(' - AE. V J. Marion', ' # J. Marion').split('#')) {
+    let t = part.replace(/\s*\([A-C](?:, ?[A-C]|[A-C])*\)/g, '').replace(/\s+-\s+(?:AE|CRAI|IAM|CIL)\b[^#]*$/, '').replace(/;?\s*(?:Fotos?|Zeichnung)\b\.?/g, '').replace(/\bNr\. /g, 'no. ').replace(/\bTaf\. /g, 'pl. ').replace(/(\d ?[a-z]?) u\. (?=\d)/g, '$1 and ').replace(/\(Hrsg\.\)/g, '(ed.)').replace(/\(2\. Aufl\.\)/g, '(2nd ed.)').replace(/\s+/g, ' ').trim().replace(/[.;,]+$/, '');
     const c = CORPUS.exec(t);
-    if (c) t = `${c[1]} ${c[2]!.replace(/^0+/, '')}${c[4] ? `, ${c[3]}${c[4]}` : ''}`;
+    if (c) t = `${c[1]} ${c[2]!.replace(/^0+/, '')}${c[4] ? `, ${c[3]}${c[4]}` : c[5] ? `, p. ${c[5]}${c[6] ? `, under no. ${c[6]}` : ''}` : ''}${c[7] ? `, addendum${c[7].slice(5)}` : ''}`;
     if (t && !out.includes(t)) out.push(t);
   }
   return out;
 }
 /** The number by which scholars call the inscription: that of the corpus of Morocco (IAM) before the Année épigraphique (AE) and the CIL. */
 export function corpusNumber(literature: string[]): string | undefined {
-  for (const c of ['IAM ', 'AE ', 'CIL ']) { const l = literature.find((x) => x.startsWith(c) && x.includes(', ')); if (l) return l; }
+  for (const c of ['IAM ', 'AE ', 'CIL ']) { const l = literature.find((x) => x.startsWith(c) && /, S?\d/.test(x)); if (l) return l.replace(/, addendum.*$/, ''); }
   return undefined;
 }
+
+/**
+ * A name or a line that was chiselled out in antiquity stands in "[[ ]]" at the source. The usual sign of the editions is ⟦ ⟧, and the
+ * writer of the records would take the other for the mark of a link and drop it.
+ */
+export const erased = (text: string): string => text.replace(/\[\[\[/g, '⟦[').replace(/\]\]\]/g, ']⟧').replace(/\[\[/g, '⟦').replace(/\]\]/g, '⟧');
 
 /** The people whom an inscription names, as the database reads them. A name of which nothing is left is no name. */
 export const peopleOf = (r: EdhRow): string[] => [...new Set((r.name ?? '').split('|').map((x) => x.trim()).filter((x) => /\p{L}{2}/u.test(x)))];
