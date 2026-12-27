@@ -53,6 +53,8 @@ institute 28, people 23.
 
 - That record belongs to islam.museum and is never edited here. A record of this order has the same fields without `own`.
 
+The works of the people that work order 04 added are in already: `wikidata.ts` reads the works a second time after the people.
+
 ## 5. Rules
 
 1. **Trial list first.** The tool writes no record at its first run. It writes a list to `$MUSEUM_WORK/trial/06-<class>.tsv`: id,

@@ -229,3 +229,35 @@ gave the years and the part for Carthage, the Vandal kingdom, the Byzantine empi
 2. A line of the museum's own says it: "ruled in the south" for the two Saadis, and "the Polisario Front" in every line of the war.
 
 **Pick:** 1, built. Then 2, with a page of a book for the Saadis in order 16. The label and the two statements of islam.museum are for its builders.
+
+## 20. Order 04: politicians of the Polisario Front and of the territory, tied by a birthplace
+
+**Found.** 52 people carry the flag `western-sahara`. For some of them the only tie that the source states is a birth in a place that Morocco holds or claims. The page says "Born in …" and the standing
+note on Western Sahara stands with it. A reader can take the tie as a claim that the person is Moroccan.
+
+1. They stay, with the birthplace as the source has it, and with the note. No page calls them Moroccan.
+2. People whose own office is one of the Polisario Front or of the Sahrawi Arab Democratic Republic have no page, only a row.
+3. They stand on one page about the question, and have none of their own.
+
+**Pick:** 1, built. The museum tells the three positions, and leaving out one party would take a side.
+
+## 21. Order 04: people whom the source text sets beside a crime or a trial
+
+**Found.** The caution reads the first sentence of the English article. It held back 63 people. Seven others were read by hand and stay, each with its reason in `schema/caution.json` (`keep`): they are known for an office, a
+book or their journalism.
+
+1. The seven stay, and the 63 have no page.
+2. All of them wait for a person who reads them.
+
+**Pick:** 1, built. The founder may strike any of the seven rows; the page then goes with the next run.
+
+## 22. Order 04: people who may be living and have no official text or academic study
+
+**Found.** Decision D77, item 6, asks for one of the two for each person who may be living. The launch check counts 3,452 people without a date of death, and none has such a text yet. Their only source is Wikidata,
+and the second text that was read is an article of Wikipedia.
+
+1. The pages stay in the preview, and the launch check keeps naming them until work order 23 finds the texts.
+2. The pages of those people are held back now, and each comes with its text.
+3. The rule is changed: a public office, a work or a sport record in Wikidata is enough.
+
+**Pick:** 1, built. Which of the three holds at the launch is the founder's.

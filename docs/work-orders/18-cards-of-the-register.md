@@ -75,6 +75,8 @@ The model of a view without an author of its own tradition, from `idrisid-dynast
 {"label": "The Zaydi and Shia reading", "holder": "As reported by Abdallah Laroui", "kind": "tradition", "stated": "1977", "says": "No Zaydi or Shia author speaks for this reading in the museum's library; it is told here through a historian. Laroui holds that … {cite:abdallah-laroui-the-history-of-the-maghrib p.117 \"rlnsth|propagiinda\"}"}
 ```
 
+The record of islam.museum on Ibn Zuhr waits for a card of this order (`schema/im-out.json`, `person/ibn-zuhr`). When the card stands, take that row out; until then the record of Wikidata stands.
+
 ## 5. Rules
 
 1. **One card, one pull request,** in the order of section 3. A story of the register holds its cards in one pull request. A card that

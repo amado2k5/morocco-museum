@@ -647,3 +647,22 @@ the Kingdom of England, because the states stood in one line by their first year
 began in one year, and about five rulers whose sources do not agree on the end of their lives. What rests on the words of a source is entry 19 of `QUESTIONS.md`.
 
 **What waits.** Four entities stand for the state of the 'Alawi sultans, and they do not agree about its years. Until the founder answers, the sultans stand under their office.
+
+## 27 December 2026: people (work order 04)
+
+The museum had about 160 people. It has 5,285 now. A person comes in by a birth, a death, a grave or work in a place of the museum, by an office of one
+of its states, by a work or a group of the museum, or by a must-not-miss list. Two people of every three have no date of death in the source. For
+them the page tells an office, a work or a record in sport or the arts, and nothing of a private life.
+
+**Who has no page.** 1,951 people have a tie and no second text that was read. 297 have no English label, and 232 who may be living have no public office, work or record in the source. The
+counts are written by the tool; the names stay in the work folder.
+
+**What went wrong.** The first samples had people whose only tie was a citizenship, and offices told in the words of Wikidata. The rules were repaired, not the rows. A mosque of about 1600 had a
+patron who died in 1540, and a building begun outside a life names no founder now.
+
+**One person, two pages.** Nine people stood twice, once from islam.museum and once from Wikidata. Two pairs stayed apart because a third person had a like name and near years, and two because one source says
+"mystic" where the other says "Sufi". The rules are repaired. The other five are joined by hand, each with its evidence. Leo Africanus is one of them: islam.museum has him die about 1554, and Wikidata some time from
+1527 to 1555. islam.museum itself had the historian al-Nasiri twice, and a book of al-Qadi Iyad stood twice.
+
+**What waits.** The stored Wikidata is modern: 4,469 of the people belong to the last two chapters. The first three chapters and "After Rome" have nobody. 34 of the 126 people of the checklist have no
+record; work order 23 has the list. The chronicles of the library were not searched for more names.
