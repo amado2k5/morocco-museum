@@ -270,6 +270,14 @@ checker reads the cited page of the document itself.
 - **The page texts** are looked for in two places. A file named `original.*` may have them beside it on the drive, in
   `pages/0001.txt`, `0002.txt`, …, each with a line of its own (the 14 first documents). For every other document the tool
   makes them, and keeps them in `$MUSEUM_WORK/documents-pages/<slug>/pages/`. They are never in git.
+- **A scan** has no text of its own (fewer than 20 letters on a page, taken over the whole file). Its pages are the ones that the ground work
+  read by machine, `$MUSEUM_RAW/ocr/<folder>__<file>/pages.json`; page `n` there is page `n` of the PDF. Without such a reading
+  the build stops. A file with a text of its own never takes one. The `note` of the record says that the text was read by machine: a
+  passage is compared with the picture of its page before it is quoted.
+- **The date** must stand on the first page of a PDF, or on the page that `printed_on` names (the legal deposit of a book, the
+  second page of an issue of the Bulletin officiel). `prints_day` knows the English, French, Arabic and numeric forms.
+- **Matter after the document.** A saved web page can carry menus and news below the text. `ends` gives the last words of the document, and
+  they must stand on the page once.
 - **The index** is `$MUSEUM_WORK/index/documents.sqlite` (`MUSEUM_DOCS_INDEX` names another place). It has the tables
   of the library index, and one for the figures of a dataset. The build stops when the sha256, the class, the day of
   the fetch, the number of pages, the names of the pages, or what the list copies from the document is not right. The same
@@ -280,7 +288,7 @@ checker reads the cited page of the document itself.
   shelves and names the shelf of each hit. When one of the two indexes is not there, it stops.
 - **The class** is the one of the manifest line, unless the words of the holder in that line forbid copying: then it is
   `read-only`, whatever else they open. The census authority opens its figures under CC BY 4.0 and closes its documents, so
-  its note is read and cited, and never copied. `basis` holds the licence statement of the line, word for word, and
+  its note is read and cited, and never copied. A line of the class `official` (a law, by article 8 of Law 2-00) gives `official-cite`. `basis` holds the licence statement of the line, word for word, and
   `licence_url` its address. The tool compares both with the line. Where the line gives no address, the record says so. `official-cite`: the museum cites the document and may quote one short
   phrase under the name of its author. `read-only`: it cites the text, tells it in its own words, and quotes nothing.
   The museum copies neither a file nor its text, and the page of the source says the rule.

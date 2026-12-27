@@ -290,6 +290,70 @@ class Shelf(unittest.TestCase):
         ts = (ROOT / 'tools/ingest/lib/licence.ts').read_text(encoding='utf-8')
         self.assertIn(f'FORBIDS_COPY = /{documents.FORBIDS_COPY}/;', ts)
 
+    def test_an_official_text_is_cited_and_not_copied(self):
+        self.assertEqual(documents.class_of({'license': 'Official text: excluded from protection', 'license_class': 'official'}), 'official-cite')
+        self.assertEqual(documents.class_of({'license': 'UN document, no open licence stated: read and cite only', 'license_class': 'read-only'}), 'read-only')
+
+    def test_a_day_is_found_as_a_document_prints_it(self):
+        found = lambda iso, text: documents.prints_day(text, iso)
+        for iso, text in (('2024-10-01', 'Distr.: General 1 October 2024'), ('2005-10-01', 'du 1er octobre 2005'), ('2011-03-09', 'mercredi 09 mars 2011'),
+                          ('2016-02-18', '9 Joumada I 1437 (18-2-2016)'), ('2015-11-06', 'vendredi 06/11/2015'), ('2015-11-06', '06 نونبر 2015'),
+                          ('2022-03-14', '11شعبان 14( 1443مارس )2022'), ('2011-07-30', '28 شعبان 1432 (30 يوليو 2011)'), ('2020-03', 'ﻣﺎرس 2020'), ('2004-04', 'Avril 2004'), ('2011', 'EDITION 2011')):
+            self.assertTrue(found(iso, text), (iso, text))
+        for iso, text in (('2024-10-01', '2 October 2024'), ('2016-02-18', '19-2-2016'), ('2015-11-06', '6/12/2015'), ('2015-01-06', '16/01/2015'), ('2022-03-14', '14( 1443أبريل )2022'), ('2020-03', 'مارس 2021')):
+            self.assertFalse(found(iso, text), (iso, text))
+
+    def test_the_page_that_prints_the_date_can_be_named(self):
+        texts = ['A cover.\n', PAGES[0], PAGES[1]]
+        with mock.patch.object(documents, 'made_texts', lambda *_: (texts, None)):
+            for name in ('0001.txt', '0002.txt'):
+                del self.lines[f'{SHELF}/a-report/pages/{name}']
+            self.manifest()
+            with self.assertRaisesRegex(documents.Fault, 'page 1 does not print "S/2001/1"'):
+                self.build([{**REPORT, 'pages': 3}])
+            self.build([{**REPORT, 'pages': 3, 'printed_on': 2}])
+            with self.assertRaisesRegex(documents.Fault, 'page 3 does not print'):
+                self.build([{**REPORT, 'pages': 3, 'printed_on': 3}])
+
+    def test_a_scan_takes_the_reading_of_the_ground_work_and_a_text_of_its_own_stays(self):
+        original = self.tmp / 'raw' / 'laws' / 'a-law.pdf'
+        reading = documents.reading_of(original, self.raw)
+        self.assertEqual(reading, self.raw / 'ocr' / 'laws__a-law' / 'pages.json')
+        scan, own = ['7\n', ''], ['The harbour law has nine articles.\n', 'The council signed it.\n']
+        read = lambda: documents.texts_of({'kind': 'pdf'}, original, self.raw)[0]
+        with mock.patch.object(documents, 'pdf_pages', lambda *_: scan):
+            with self.assertRaisesRegex(documents.Fault, 'has not read it'):
+                read()
+            reading.parent.mkdir(parents=True)
+            reading.write_text(json.dumps([{'page': 1, 'text': 'Article one.\n\n'}]), encoding='utf-8')
+            with self.assertRaisesRegex(documents.Fault, 'does not have the 2 pages'):
+                read()
+            reading.write_text(json.dumps([{'page': 1, 'text': 'Article one.\n\n'}, {'page': 2, 'text': 'Article two.'}]), encoding='utf-8')
+            self.assertEqual(read(), ['Article one.\n', 'Article two.\n'])
+        with mock.patch.object(documents, 'pdf_pages', lambda *_: own):
+            self.assertEqual(read(), own)
+
+    def test_a_new_reading_of_a_scan_is_read_anew(self):
+        original = self.tmp / 'raw' / 'laws' / 'a-law.pdf'
+        reading = documents.reading_of(original, self.raw)
+        reading.parent.mkdir(parents=True)
+        law = {'slug': 'a-law', 'kind': 'pdf', 'sha256': 'ab' * 32}
+        with mock.patch.object(documents, 'pdf_pages', lambda *_: ['']):
+            for words in ('First reading.\n', 'Better reading.\n'):
+                reading.write_text(json.dumps([{'page': 1, 'text': words}]), encoding='utf-8')
+                self.assertEqual(documents.made_texts(law, original, self.raw, self.work)[0], [words])
+
+    def test_the_shapes_of_arabic_letters_become_the_letters(self):
+        with mock.patch.object(documents, 'pdf_pages', lambda *_: ['ﻣﺎرس \ufdfa ' + 'word ' * 9]):
+            self.assertTrue(documents.texts_of({'kind': 'pdf'}, self.tmp / 'x.pdf', self.raw)[0][0].startswith('مارس \ufdfa word'))
+
+    def test_a_web_page_ends_where_its_document_ends(self):
+        page = self.tmp / 'speech.html'
+        page.write_text('<main><p>The speech. Peace be with you.</p><p>Latest news: a match.</p></main>', encoding='utf-8')
+        self.assertEqual(documents.texts_of({'kind': 'web-page', 'ends': 'Peace be with you.'}, page, self.raw)[0], ['The speech. Peace be with you.\n'])
+        with self.assertRaisesRegex(documents.Fault, '0 times'):
+            documents.texts_of({'kind': 'web-page', 'ends': 'Farewell.'}, page, self.raw)
+
     def test_the_pages_of_an_article_are_its_sections(self):
         def section(head: str, words: str) -> str:
             return f'<section><div class="section{head}<nav>Menu</nav><div class="content"><p>{words}</p></div></div></section>'

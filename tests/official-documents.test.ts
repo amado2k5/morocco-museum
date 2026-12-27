@@ -38,8 +38,13 @@ test('the list has no fault, and each fault is found', () => {
     [{ lic: 'no-such-class' }, /licence class/], [{ lic: 'toString' }, /licence class/],
     [{ date: '2024-02-30' }, /is not a day/], [{ date: null, date_is: 'last updated' }, /date_is/], [{ read: '' }, /"read"/],
     [{ pages: 0 }, /"pages"/], [{ file: 'documents/official/x/original.pdf' }, /in a folder with the slug/], [{ file: 'original.pdf' }, /path of the harvest/], [{ file: '../original.pdf' }, /path of the harvest/], [{ file: 'a/x.html' }, /ends as a pdf does/], [{ type: undefined }, /needs a type/], [{ slug: 'A b' }, /slug is not legal/],
+    [{ printed_on: 1 }, /printed_on/], [{ printed_on: 18 }, /printed_on/], [{ printed_on: 2, date: null, symbol: null }, /printed_on/], [{ ends: 'the end' }, /`ends`/],
   ];
   for (const [change, says] of cases) assert.match(listProblems([{ ...good, ...change }], licences).join('\n'), says, JSON.stringify(change));
+  assert.deepEqual(listProblems([{ ...good, printed_on: 2 }], licences), []);
+  const page = by('un-webtv-sc-10260');
+  assert.deepEqual(listProblems([{ ...page, ends: 'the end' }], licences), []);
+  assert.match(listProblems([{ ...page, ends: 'the end', cut: 'wikisource' }], licences).join(), /`ends`/);
   // A document that is more than cited gives the statement of its holder; without an address the record says that there is none.
   assert.match(listProblems([{ ...good, lic: 'read-only' }], licences).join(), /no basis/);
   assert.match(listProblems([{ ...good, lic: 'read-only', basis: 'x', licence_url: 'the terms' }], licences).join(), /is not an address/);

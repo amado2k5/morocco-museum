@@ -27,11 +27,13 @@ export interface OfficialDocument {
   date: string | null;
   /** "last updated" where a web page prints the day of its last change and no date of its own. */
   date_is?: 'last updated';
+  /** A PDF: the page that prints the symbol and the date, where the first page does not. */
+  printed_on?: number;
   read: string;
   kind: 'pdf' | 'web-page' | 'wikitext' | 'xml' | 'geojson' | 'table';
   /** How a web page of more than one page is cut (tools/library/documents.py). */
   cut?: 'wikisource' | 'mjp-titles' | 'nature-sections';
-  /** Wikitext: the last words of the document in the file. */
+  /** Wikitext and web pages: the last words of the document in the file, where other matter follows. */
   ends?: string;
   /** The names of the pages, where the document has titles in the place of numbered pages. */
   parts?: string[];
@@ -151,13 +153,14 @@ export function listProblems(list: OfficialDocument[], licences: Record<string, 
     if (d.symbol === undefined) bad('no symbol: write null when the document has none');
     if (d.date !== null && !dateOf(d.date)) bad(`the date "${d.date}" is not a day such as 2024-10-01: write null when the document prints none`);
     if (d.date_is !== undefined && (d.date_is !== 'last updated' || !d.date)) bad('date_is may only be "last updated", beside a date');
+    if (d.printed_on !== undefined && (d.kind !== 'pdf' || !Number.isInteger(d.printed_on) || d.printed_on < 2 || d.printed_on > d.pages || (!d.date && !d.symbol))) bad('`printed_on` is the page of a PDF, after the first, that prints the date or the symbol');
     if (!dayOf(d.read)) bad(`"read" is not a day: ${d.read}`);
     if (!URL.canParse(d.url) || new URL(d.url).protocol !== 'https:') bad(`the address is not an https address: ${d.url}`);
     // A file named original.* lies in a folder with the slug; any other lies where its manifest line says.
     if (!/^[^/]+\/.*[^/]$/.test(d.file) || d.file.split('/').includes('..') || !ENDINGS[d.kind].test(d.file)) bad(`the file is a path of the harvest that ends as a ${d.kind} does, not ${d.file}`);
     else if (folderOf(d.file) !== d.file && !folderOf(d.file).endsWith(`/${d.slug}`)) bad(`the file is in a folder with the slug ${d.slug}, not ${d.file}`);
     if (d.of !== undefined && !/^source\/[a-z0-9-]+$/.test(d.of)) bad(`"of" is the id of a source, not ${d.of}`);
-    if ((d.cut !== undefined && d.kind !== 'web-page') || (d.ends !== undefined && d.kind !== 'wikitext')) bad('`cut` is for a web page and `ends` for wikitext');
+    if ((d.cut !== undefined && d.kind !== 'web-page') || (d.ends !== undefined && ((d.kind !== 'wikitext' && d.kind !== 'web-page') || d.cut !== undefined))) bad('`cut` is for a web page, and `ends` for wikitext or a web page that is not cut');
     if (d.parts && d.parts.length !== d.pages) bad(`there are ${d.parts.length} names of pages for ${d.pages} pages`);
     if (!/^[0-9a-f]{64}$/.test(d.sha256 ?? '')) bad('sha256 is not 64 hex digits');
     if (!Number.isInteger(d.pages) || (d.kind === 'table' ? d.pages !== 0 : d.pages < 1) || (d.kind !== 'pdf' && d.kind !== 'xml' && d.kind !== 'table' && !d.cut && d.pages !== 1)) bad(`"pages" is not right: ${d.pages}`);
