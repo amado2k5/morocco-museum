@@ -89,6 +89,8 @@
  "pages": {
   "/people/occupation/scholar/": "/people/profession/scholar/",
   "/people/occupation/writer/": "/people/profession/writer/",
-  "/time/events/kind/migration/": "/time/events/"
+  "/time/events/kind/migration/": "/time/events/",
+  "/year/944/": "/century/10/",
+  "/year/1586/": "/century/16/"
  }
 }

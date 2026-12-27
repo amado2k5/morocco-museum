@@ -1,0 +1,13 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+Tall, dark and strongly bearded, a fighter whom people feared: so the chronicle of Fez describes Ali al-Sa'id. His father was the caliph [al-Ma'mun](/person/al-mamun-almohad/). His mother was an enslaved Nubian woman, and the chronicle does not give her name. {cite:ibn-abi-zar-roudh-el-kartas p.392 "esclave|barbe"} He was proclaimed in December 1242, the day after his brother [al-Rashid](/person/al-rashid-almohad/) died. {cite:ibn-abi-zar-roudh-el-kartas p.392 "proclamé|lendemain"}
+
+He began by putting several Almohad leaders in prison and taking their goods. For support he turned to the Arab Jusham, and gave one of their chiefs the head seat in his council. {cite:ibn-khaldun-histoire-des-berberes v.2 p.252 "Djochem|conseil"} The far provinces were falling away. Ceuta, Seville and Sijilmasa declared for the Hafsid emir of Ifriqiya. {cite:ibn-khaldun-histoire-des-berberes v.2 p.252 "hafside|Ceuta"} He won [Sijilmasa](/place/sijilmasa/) back and had its governor put to death. {cite:ibn-khaldun-histoire-des-berberes v.2 p.252 "jilmessa|Hererdji subit"} He had Sa'id ibn Zakariya, one of his own leaders, put to death, and made a truce with the Banu Marin. {cite:ibn-khaldun-histoire-des-berberes v.2 p.253 "trève|mort"} The people of Meknes murdered their governor and swore to the Hafsid. Soon they changed their minds and sent their most pious men to ask al-Sa'id's pardon, and he accepted their excuses. {cite:ibn-khaldun-histoire-des-berberes v.2 p.254 "piété|excuses"}
+
+In the spring of 1248 he set out to win back Tlemcen and Ifriqiya. Even the Marinid emir sent him troops. {cite:ibn-khaldun-histoire-des-berberes v.2 p.254 "renfort|Tlemcen"} In May or June he came to the castle of Temsesdekt, where Yaghmurasan, the lord of Tlemcen, had taken refuge, and there he was killed by Yaghmurasan's people. It was said that the Khult had betrayed him; they plundered his camp. {cite:ibn-khaldun-histoire-des-berberes v.2 p.254 "Safer|trahison"} The chronicle gives the last day of Safar 646 of the Hijra, after a reign of five years and eight months. {cite:ibn-abi-zar-roudh-el-kartas p.392 "safar|château"}
+
+The army turned for home with his son Abd Allah at its head. Near [Taza](/place/taza/) the Banu Marin fell on it, and Abd Allah was killed. {cite:ibn-khaldun-histoire-des-berberes v.2 p.255 "Abd-Allab|mêlée"} In the same year of the Hijra, 646, Seville fell to the Christian king. {cite:ibn-khaldun-histoire-des-berberes v.2 p.254 "roi chrétien|Séville"} [Al-Murtada](/person/abu-hafs-umar-al-murtada/) was the next caliph.

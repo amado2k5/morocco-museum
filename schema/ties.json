@@ -4,6 +4,7 @@
   "books": [],
   "im": [],
   "entities": [
+    ["Q4870380", "Battle of Bagdoura", "A battle of the great revolt, on the river Sebou.", "Ibn al-Athir (p. 71) and Ibn Khaldun (v.1 p. 364) have the battle on the river Sebou. The source gives Fez as a presumption, and that place is left out (schema/record-fixes.json)."],
     ["Q2748649", "Abid al-Bukhari", "The army of Black soldiers, most of them enslaved, that the sultan Moulay Ismail raised."],
     ["Q760008", "1958 Rif riots", "A rising in the Rif against the government of the new state."],
     ["Q589285", "Battle of Tondibi", "The army of the Saadian sultan Ahmad al-Mansur won it on the Niger."],

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.424","hash":"6c7648e92576951a","status":"verified","by":"hint","terms":["1627"],"missing":["Zaydan","Marrakesh"],"hint":["1037","1627"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n422"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.425","hash":"2acc19cd4e69f34a","status":"verified","by":"hint","terms":["Ahmad","Fez","1627"],"hint":["Fez","monnaies"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n423"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.425","hash":"a37350144937929a","status":"verified","by":"hint","terms":["Fez"],"missing":["Mamun","Zaydan"],"hint":["Abdelmâlek","1627"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n423"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.426","hash":"52d8c79ce0afb9b9","status":"verified","by":"hint","hint":["femmes","palais"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n424"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.426","hash":"7ab1348635d356db","status":"verified","by":"hint","terms":["Muhammad"],"missing":["Walid"],"hint":["Eloualîd","Zîdân"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n424"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.426","hash":"a37dcc7a9604b92b","status":"verified","by":"hint","hint":["renégats","ivresse"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n424"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.427","hash":"5a6a181e8dc7f733","status":"verified","by":"hint","missing":["Walid"],"hint":["10 mars 1631","proclamé souverain"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n425"},
+{"s":"source/hesperis-annual-volume-1951","loc":"p.379","hash":"192e61b57d99a348","status":"verified","by":"hint","terms":["Razilly"],"missing":["French"],"hint":["Razilly","1629"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1951/page/n378"}
+]}

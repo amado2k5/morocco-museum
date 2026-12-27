@@ -1,0 +1,33 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+South of the Atlas, on a salty plain at the edge of the desert, a market place became a capital. Two stories tell how. In the one that al-Bakri tells first, Abu al-Qasim Samgu of the Miknasa grazed his flocks there. Men of the Sufri teaching, a branch of the Kharijites, joined him, and when they were forty they chose a chief, Isa ibn Mazyad, a Black man, and began to build in 104 of the Hijra (722 to 723). {cite:al-bakri-description-de-lafrique-septentrionale p.283 "troupeaux|quarante|104"} In the other story a blacksmith named Midrar came to a fair where people traded leather bags. He pitched his tent, and others settled around him. {cite:al-bakri-description-de-lafrique-septentrionale p.284 "outres|Midrar|forgeron"} In a third place al-Bakri himself gives another year for the founding, 140 (757 to 758). {cite:al-bakri-description-de-lafrique-septentrionale p.281 "Sidjilmessa|140|757"} The record of this museum counts the emirate from 758.
+
+## The house of Midrar
+
+Isa ruled for fifteen years. Then a man named Abu al-Khattab said before the others that all Black people were thieves, and pointed at him. His companions seized him, tied him to a tree on a hill and left him there until he died; the hill was named after him. {cite:al-bakri-description-de-lafrique-septentrionale p.285 "Eiça|quinze ans|Khattab"} Power passed to Samgu and stayed in his family, the Banu Midrar.
+
+His son al-Yasa made the town a real capital. In 199 (814 to 815) he paid for a wall with twelve gates, eight of them of iron, and he shared out the ground among the tribes. {cite:al-bakri-description-de-lafrique-septentrionale p.282 "douze portes|El-Yaça|199"} He took the oases to the south and a fifth of what the mines of the Draa gave. {cite:ibn-khaldun-histoire-des-berberes v.1 p.388 "quint|Derâ|oesis"} He married his son to Arwa, a daughter of the Rustamid ruler of Tahert. {cite:ibn-khaldun-histoire-des-berberes v.1 p.388 "Sidjilmesss|palais|Rostem"} Two grandsons later fought each other for three years, and the townspeople took a hand: they deposed one ruler and called in another. {cite:al-bakri-description-de-lafrique-septentrionale p.286 "Meimoun|trois ans|Midrar"}
+
+## Gold, dates and people for sale
+
+[Sijilmasa](/place/sijilmasa/) had a solid Friday mosque, gardens, dates and grapes; the drinking water was brackish. {cite:al-bakri-description-de-lafrique-septentrionale p.282 "djamé|dattes|désert"} Gold coins were taken by count and not by weight, and leeks by weight and not by count, which al-Bakri found odd. {cite:al-bakri-description-de-lafrique-septentrionale p.288 "récoltes|trois ans|compile"} The mason's trade was left to Jews. From the town it was two months' walk to Ghana, through empty desert. {cite:al-bakri-description-de-lafrique-septentrionale p.283 "maçon|juifs|Ghana"}
+
+This road made the emirate rich, and part of what it carried was human beings. A study of 1934 describes a great desert port of the tenth century, the capital of a kingdom that held Tafilalt and the valley of the Ziz, where caravans arrived at Targa with enslaved people and gold dust. {cite:hesperis-annual-volume-1934 p.164 "caravanes|esclaves|poudre"} None of the pages read here gives their number, their names or their words.
+
+## A prisoner who became a caliph
+
+Around 900 two travellers came to the town, Ubayd Allah and his son. Al-Yasa, a later ruler of the same name, was loyal to the caliph in Baghdad, had been warned, and put them in prison. {cite:ibn-khaldun-histoire-des-berberes v.1 p.389 "Obeid|incarcérer|Baghdod"} In 296 (908 to 909) an army from the east, led by Abu Abd Allah, stormed Sijilmasa to free them. Al-Yasa lost his life, and Ubayd Allah left as the first ruler of the Fatimid house. {cite:ibn-khaldun-histoire-des-berberes v.1 p.389 "Raccada|délivrer|296"} Al-Bakri has al-Yasa flee when his capital fell, in 297 (910). {cite:al-bakri-description-de-lafrique-septentrionale p.286 "297|enfuit"} The townspeople soon killed Ibrahim, the governor whom the victors left behind, with his soldiers: after fifty days, says al-Bakri; {cite:al-bakri-description-de-lafrique-septentrionale p.287 "massacrèrent|Ghaleb|Ouaçoul"} after two years, says Ibn Khaldun. {cite:ibn-khaldun-histoire-des-berberes v.1 p.389 "Deux années|Ibrahim"}
+
+The Fatimids came back. In 309 (921) their general Masala took the town by storm, and the ruler, Ahmad, was killed. {cite:al-bakri-description-de-lafrique-septentrionale p.287 "Messala|assaut|309"} When a boy of thirteen inherited, his grandmother governed for him, but only for two months. A cousin, Muhammad, drove him out. {cite:al-bakri-description-de-lafrique-septentrionale p.287 "treize ans|direction des affaires|El-Montecer"} Muhammad left the Sufri teaching for the school of Malik, called himself commander of the faithful and struck his own gold and silver coins. {cite:al-bakri-description-de-lafrique-septentrionale p.287 "Malek|commandant des croyants|dinars"} In 347 (958) the Fatimid general Jawhar took Sijilmasa. Muhammad slipped back in disguise to see how things stood; he was recognised on the road and handed over. {cite:al-bakri-description-de-lafrique-septentrionale p.288 "Djouher|347|prisonnier"}
+
+## A second dynasty
+
+One name covers two ruling houses. In 366 (976 to 977) Khazrun, of the Maghrawa, beat the last of the Banu Midrar, took the town and its treasure, and sent the dead ruler's head to Cordoba. {cite:ibn-khaldun-histoire-des-berberes v.1 p.391 "Khazroun|Cordoue|trésor"} Prayers were said there for the Umayyad caliph for the first time. {cite:ibn-khaldun-histoire-des-berberes v.3 p.265 "Oméïades|Beni-Midrar|dynastio"} Khazrun's family then ruled Sijilmasa until the [Almoravids](/period/almoravids/) came. {cite:ibn-khaldun-histoire-des-berberes v.3 p.268 "Sidji|Maghraoua"}
+
+## The end
+
+The last lord, Mas'ud, died in battle in the Draa. Ibn Khaldun says that he had hurried there to save his herds. {cite:ibn-khaldun-histoire-des-berberes v.3 p.268 "Masoud|Sidjilmessa|cha"} The Almoravids left a garrison in the town. In 446 (1054 to 1055) the people attacked it in the mosque and killed nearly all of it. {cite:al-bakri-description-de-lafrique-septentrionale p.314 "Sidjilmessa|Mesaoud|garnison"} The record of this museum closes the emirate in 1055. The chronicle of Ibn Abi Zar tells of killing by the Almoravids: their leader Ibn Yasin put to death every Maghrawa he found there. He also had musical instruments broken and wine shops burned, and he ended the taxes that the law of Islam does not know. {cite:ibn-abi-zar-roudh-el-kartas p.199 "Maghraoua|Sidjilmessa|musique"}

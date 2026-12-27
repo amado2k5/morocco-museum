@@ -65,7 +65,7 @@ export type FixFile = {
   ties: string[][];
   /** The same for the chapter: the id there, the label there, the chapter, the reason. */
   chapters: string[][];
-  /** The same for a flag of schema/flags.json: the id there, the label there, the flag, the reason. */
+  /** The same for a flag of schema/flags.json: the id there, the label there, the flag, the reason. The care notice stands with its kinds: "care: violence, famine". */
   flags: string[][];
   /** Former id, id today. */
   former: string[][];

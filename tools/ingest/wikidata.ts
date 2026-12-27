@@ -693,8 +693,6 @@ for (const s of states.values()) {
   }, e);
 }
 
-RELS.done();
-
 const territory = (places: Place[], inStates: string[] = []): boolean => places.some((p) => p.flags?.includes('western-sahara')) || inStates.some((s) => states.get(s)?.row.flag === 'western-sahara');
 // Who came after whom, from the statement "replaced by" of the one before; and the children that a parent names.
 /** The chapter of each ruler, for a monument that has no date and names the ruler as its founder. */
@@ -790,6 +788,14 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
       if (!has(pred, target)) rel.push([pred, target, { s: 0 }]);
     }
   }
+  // A place of the life that a page of a book gives (schema/record-fixes.json, `rels`), where the entity has none or a wrong one that was left out.
+  for (const row of RELS.of(e)) {
+    const place = [...placeOf.values()].find((p) => p.id === row.target);
+    if (alone || !['born_in', 'died_in', 'buried_in'].includes(row.pred) || !place) throw new Error(`schema/record-fixes.json (rels): ${e.q} "${row.label}": a person of the past can be given the place of the birth, the death or the grave, and a place of the museum`);
+    if (place.label !== row.targetLabel) throw new Error(`schema/record-fixes.json (rels) calls ${row.target} "${row.targetLabel}"; the record is "${place.label}"`);
+    if (rel.some((x) => x[0] === row.pred)) throw new Error(`schema/record-fixes.json (rels): ${e.q} "${row.label}" has "${row.pred}" already; a wrong statement goes to "leftOut" first`);
+    rel.push([row.pred, place.id, { s: src.push(row.src) - 1 }]);
+  }
   // The people and the house that the statements name.
   for (const [p, house] of [['P53', true], ['P172', false], ['P463', false]] as const) for (const q of ids(e, p)) {
     // Nobody of our time is given a people or a house.
@@ -853,6 +859,8 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
     tie: rules.length ? tieOfRuler(words) : tieOf({ id, rel } as Rec, (x) => labelAt.get(x)) ?? line, ...datesOfEntity(src, e.q, start, end), rel, ext: { wikidata: e.q }, src, prov: PROV, imp: 2,
   }, e);
 }
+
+RELS.done();
 
 for (const m of monuments) {
   const { e } = m;

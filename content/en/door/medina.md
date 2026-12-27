@@ -1,0 +1,35 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery, famine
+---
+
+Around 1885 the French officer Jules Erckmann wrote down a rule he had learned in Morocco: a town with high walls of rammed earth was called a medina, and an open town was not. {cite:jules-erckmann-le-maroc-moderne p.160 "hautes murailles en pisé|ville ouverte|médina"} The geographer Augustin Bernard put it another way. A place became a medina, that is, a town, once it had a wall, a kasbah, a minaret and some markets. {cite:augustin-bernard-le-maroc p.195 "quelques souks|médina|minaret"}
+
+## How to know one
+
+The word has a wide sense and a narrow one. In the narrow sense it is the town proper, beside two other walled parts. The diplomat Eugène Aubin, who described [Marrakesh](/place/marrakech/) in the first years of the twentieth century, named the three: the [kasbah](/door/kasbah/) for the government, the medina for the Muslim people, and the [mellah](/door/mellah/) for the Jews. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.59 "trois parties essentielles|population musulmane|mellah pour les juifs"} In the inland towns walls kept these parts well apart; on the coast they ran into one another. {cite:jules-erckmann-le-maroc-moderne p.160 "forteresse|quartier des juifs|nettement séparés"}
+
+At sunset the gates of Marrakesh were shut, and again on Friday at noon, during the prayer. One small gate stayed open late for the sultan's messengers. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.59 "les portes se ferment|coucher du soleil|courriers du sultan"} A traveller who came after dark had to sleep outside the walls, where there was a danger of robbers. {cite:hippolyte-bardon-a-travers-le-maroc p.73 "hors des rem|pillards|coucher du soleil"} On the great square, Jemaa el-Fna, the heads of people who had risen against the state were put on show. {cite:hippolyte-bardon-a-travers-le-maroc p.73 "Djamaa el Fnà|rebelles"}
+
+Inside, many medinas were divided again. Each quarter had its own gate, shut at night, and a man called a *mokaddem* at the head of its police. The quarter was called a *houma*. {cite:augustin-bernard-le-maroc p.196 "houma|mokaddem|fermées pendant la nuit"} The passage through a town gate usually bent twice, which made it easier to defend. {cite:augustin-bernard-le-maroc p.196 "coudé deux fois|stratégique"} Not every town followed the pattern. In [Tangier](/place/tangier/) the quarters outside the kasbah had no gates and no fixed edges. {cite:villes-et-tribus-du-maroc-vol-7 p.251 "quartiers ne sont pas définis|empiètent"}
+
+The great mosque, the colleges and the markets stand close together. In [Meknes](/place/meknes/) a French guidebook of the protectorate years found the halls of cloth and of carpets, the stalls of spices, food and leather, the great mosque and three colleges all in one quarter. {cite:le-maroc-monmarche p.248 "kisaria|médersas|marchands d'épices"} A governor ruled the town, and an officer called the *muhtasib* looked after its cleaning, its weights and measures and the price of some foods. {cite:augustin-bernard-le-maroc p.274 "mohtasseb|poids et des mesures|nettoyage de la ville"}
+
+## How they came to be
+
+For [Fez](/place/fez/), the chronicle of [Ibn Abi Zar](/person/ibn-abi-zar/) tells the making of a medina step by step. Ibn Abi Zar, who wrote five centuries later, dates the start to 192 of the Hijra (808); yet a silver coin struck at Fez is dated 185 (801). {cite:hesperis-annual-volume-1936 p.122 "dirham anonyme|Kharkoff"} In his telling [Idris II](/person/idris-ibn-idris/) first began the wall of one bank of the river, and a year later the wall of the other. {cite:ibn-abi-zar-roudh-el-kartas p.67 "premiers fondements|murs d'enceinte|808"} Then came the mosques, his own house, and a covered market beside the mosque, with shops and open places round it. {cite:ibn-abi-zar-roudh-el-kartas p.67 "Kaysserïa|boutiques|mosquée"} Anyone who built or planted on a piece of ground before the walls were finished could keep it. {cite:ibn-abi-zar-roudh-el-kartas p.68 "arbres fruitiers|emplacement assez vaste|propriétaires"}
+
+Walls did not keep hunger out. The same chronicle, no friend of the Zanata emirs who ruled Fez before the [Almoravids](/group/almoravids/), tells of a famine under them. Their chiefs looked for smoke from cooking fires, broke into the houses and took the food, and had people killed who complained. {cite:ibn-abi-zar-roudh-el-kartas p.181 "famine sans exemple|pillaient|fumée"} [Leo Africanus](/person/leo-africanus/) writes that a sultan of Fez camped before Meknes for two months and laid waste its lands, until some of his friends inside opened a gate. {cite:leo-africanus-description-de-lafrique v.2 p.67 "ouvrir une porte|assiégée|deux moys"} He also describes its water, which came from three miles away by a channel to the mosques, colleges and baths. {cite:leo-africanus-description-de-lafrique v.2 p.67 "conduit|troys milles|temples"}
+
+Some medinas were made by people who had lost another home. [Tétouan](/place/tetouan/) was destroyed in 1400 by Henry III of Castile, who took its people to Spain. Around 1492 Jewish and Muslim refugees from Spain settled it again. {cite:hesperis-annual-volume-1935 p.262 "détruite en 1400|réfugiés juifs et musulmans|Castille"} [Essaouira](/place/essaouira/) was built on the order of the sultan [Mohammed ben Abdallah](/person/mohammed-ben-abdallah/). Aubin dates it to 1760, and says that the work was given to Christian captives and to Europeans who had become Muslims, under Cornut, an architect from Avignon. Its quarters have walls in the Moroccan way, but its streets are straight. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.25 "captifs chrétiens et de renégats|Cornut|1760"}
+
+In the years of colonial rule by France, set up by treaty in 1912, the first resident general, Lyautey, had the new towns for Europeans built at some distance from the old ones. {cite:le-maroc-monmarche p.68 "général Lyautey|villes nouvelles|quelque distance"} The law on the regions, printed in the official bulletin in 2016, names the repair of medinas among the tasks that a region shares with the state. {cite:organic-law-111-14-regions-fr p.14 "réhabilitation des médinas|développement social|compétences partagées"}
+
+## Three to visit in the museum
+
+- [Medina of Fez](/place/medina-of-fez/): the town of the two banks, whose making Ibn Abi Zar tells. He gives one of its two sides six gates, with many gardens and water mills. {cite:ibn-abi-zar-roudh-el-kartas p.70 "six portes|moulins à eau|jardins"}
+- [Medina of Marrakech](/place/medina-of-marrakech/): the town that Aubin took as the perfect type of a Moroccan city, with its kasbah and its mellah. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.59 "type parfait|ville marocaine|Marrakech"}
+- [Medina of Essaouira](/place/medina-of-essaouira/): the straight streets of the eighteenth century, by the sea.
+
+For the years after 1880 these pages come from officers, diplomats and travellers from abroad. The museum has not yet found a description from those years by a Moroccan who lived in a medina.

@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+
+[Fez](/place/fez/) had two new rulers in 1526. Ahmad, a son of [Muhammad al-Burtuqali](/person/abu-abd-allah-al-burtuqali-muhammad-ibn-muhammad/), arrested his uncle [Abu Hassun](/person/ali-abu-hassun/) and took the throne. {cite:al-ifrani-nuzhat-al-hadi v.2 p.79 "neveu|septembre 1526"} The jurists of Fez signed the oath to him. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.552 "jurisconsultes|proclamation"}
+
+The [Saadians](/state/saadi-dynasty/) pressed him from the south, so he made peace with the Portuguese. A preacher of war, al-Bahluli, swore that he would never see him again. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.553 "serment|Portugal"} The Saadians beat Ahmad at a ford of the Wadi al-Abid in 1536. {cite:al-ifrani-nuzhat-al-hadi v.2 p.60 "1536|vaincu"} Scholars also worked out a division of the land. The Saadians kept the south up to Tadla, and Ahmad kept the north. {cite:al-ifrani-nuzhat-al-hadi v.2 p.61 "Tadela|paix"} [Al-Ifrani](/person/muhammad-al-ifrani/) places that treaty in 940 of the Hijra, 1533 or 1534, which is before the battle that he tells first. {cite:al-ifrani-nuzhat-al-hadi v.2 p.62 "1533|protocole"} [Al-Nasiri](/person/ahmad-ibn-khalid-al-nasiri/) thinks that peace was made twice. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.560 "deux reprises|Bouagba"}
+
+In 1544 he had the Rcif bridge at Fez rebuilt. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.560 "Récif|1544"} Al-Nasiri also repeats a story about a rich merchant, a convert to Islam. Forty witnesses said that he owed more than he had. Ahmad had him killed and gave his goods to the treasury. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.565 "Mandjour|quarante témoins"}
+
+War came back. In 1545 al-Nasiri has Ahmad's brother captured in battle on the Wadi Derna. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.562 "Derna|1545"} Marmol says that Ahmad himself was taken. His horse threw him into the river, and he was wounded in the head. {cite:luis-del-marmol-carvajal-lafrique v.1 p.509 "cheval|Buhaçon"} His son [al-Qasri](/person/nasir-ad-din-al-qasri-muhammad-ibn-ahmad/) ruled until Ahmad was set free, in return for [Meknes](/place/meknes/). {cite:luis-del-marmol-carvajal-lafrique v.1 p.513 "Méquinez|liberté"}
+
+Early in 1549 the Saadian [Muhammad al-Shaykh](/person/muhammad-al-shaykh/) took Fez and captured him. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.562 "captura|année"} The victor sent the [Wattasids](/state/wattasid-dynasty/) whom he found there to [Marrakesh](/place/marrakech/) in chains. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.563 "enchaînés|Marrakech"} The books differ on the end of Ahmad. One says that he died at Marrakesh about 960 of the Hijra (1552 to 1553). A Spanish writer says that Muhammad al-Shaykh had Ahmad's throat cut in the Draa. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.563 "égorgé|960"} In Marmol's book the Saadian had the king and his sons killed at the same time, in Marrakesh and [Taroudant](/place/taroudant/). {cite:luis-del-marmol-carvajal-lafrique v.1 p.517 "Tarudant|Maroc"}

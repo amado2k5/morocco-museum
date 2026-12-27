@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+Under the walls of Santarém, in 1184, the army swore loyalty to a new caliph, whose father [Abu Yaqub Yusuf](/person/abu-yaqub-yusuf-i/) had just died. {cite:ibn-khaldun-histoire-des-berberes v.2 p.213 "Santarem|Gibraltar"} Back in Marrakesh, Yaqub began by ending abuses, and he sat as a judge himself. {cite:ibn-khaldun-histoire-des-berberes v.2 p.214 "remédier|Maroc"}
+
+A brother and an uncle had hoped for the throne while he was at war in the east. He had them locked up at Rabat, or at Salé across the river, and then put to death. {cite:ibn-khaldun-histoire-des-berberes v.2 p.220 "ordonna leur mort|princes"} {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.265 "583|Salé|geôlier"} In that war he had stormed Tozeur, in present Tunisia, and killed all whom he found there. {cite:ibn-khaldun-histoire-des-berberes v.2 p.219 "Touser|assaut"} In 1189 he laid waste the country round Lisbon and brought home three thousand women and children as captives. {cite:ibn-abi-zar-roudh-el-kartas p.324 "Lisbonne|trois mille femmes"}
+
+In July 1195 he beat the king of Castile in the [Battle of Alarcos](/event/battle-of-alarcos/). Thirty thousand Christians were killed, writes Ibn Khaldun. The figure is the winning side's. {cite:ibn-khaldun-histoire-des-berberes v.2 p.221 "trente mille|taillés en pièces"} His title al-Mansur means "the victorious". {cite:ibn-abi-zar-roudh-el-kartas p.320 "victorieux|sour bi"} The chronicle of Fez says that he freed his prisoners, and that his own people blamed him for it. {cite:ibn-abi-zar-roudh-el-kartas p.336 "prisonniers|Almohades"} Ibn Khaldun says that leading men who had given themselves up were exchanged for as many Muslims. {cite:ibn-khaldun-histoire-des-berberes v.2 p.222 "Mansour les|musulmans"} In a later campaign he took Salamanca, says the chronicle, killed the whole garrison, took the women captive and razed the town. {cite:ibn-abi-zar-roudh-el-kartas p.338 "garnison|femmes prisonnières"}
+
+He ordered the kasbah of [Marrakesh](/place/marrakech/) with its [mosque](/monument/al-mansour-mosque/), the [Koutoubia](/monument/koutoubia-mosque/), and the town of [Rabat](/place/rabat/). {cite:ibn-abi-zar-roudh-el-kartas p.338 "Koutoubyn|Alarcos"} Late in the reign he made the Jews of his lands wear dark blue clothes with very wide sleeves, and a cap that al-Marrakushi himself calls ugly. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.289 "juifs|bleu|calotte"} He had the philosopher [Ibn Rushd](/person/ibn-rushd/) imprisoned for his opinions, and later freed him and called him to Marrakesh. {cite:ibn-khaldun-histoire-des-berberes v.2 p.222 "emprisonner|cadi"}
+
+Saladin sent an envoy to ask for his fleet. Al-Mansur excused himself, though some said that he sent ships later. {cite:ibn-khaldun-histoire-des-berberes v.2 p.224 "Acre|ambassadeur"} He fell ill at home, left a written testament and died in 595 of the Hijra (1199). {cite:ibn-khaldun-histoire-des-berberes v.2 p.223 "maladie|écrit"} His son [Muhammad al-Nasir](/person/muhammad-al-nasir/) followed him.

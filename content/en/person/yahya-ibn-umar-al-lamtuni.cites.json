@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.312","hash":"9b2781514658e11b","status":"verified","by":"hint","missing":["Lamtuna"],"hint":["prit . pour chef Yahya","Telaggaguin"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n311"},
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.314","hash":"6ea6f46a31c87136","status":"verified","by":"hint","hint":["Mesaoud","Sidjil"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n313"},
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.314","hash":"83ac3a888b0a068e","status":"verified","by":"hint","missing":["Yasin"],"hint":["coups de fouet","chef"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n313"},
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.315","hash":"966c5873e59a5415","status":"verified","by":"hint","terms":["Yahya"],"hint":["Tebferilla","trouva"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n314"},
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.316","hash":"2af2c9831d1ca718","status":"verified","by":"hint","hint":["Aoudaghast","violèrent"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n315"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.197","hash":"55209ed7cd3a43cf","status":"verified","by":"hint","terms":["Yasin"],"missing":["Fez","Yahya"],"hint":["général","fekhy"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n193"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.2 p.81","hash":"1c88d63dde622126","status":"verified","by":"hint","terms":["447"],"hint":["447","successeur"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n80"}
+]}

@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+
+A caliph sat on his shield before a red tent and watched his army break. That is how the chronicle of Fez shows al-Nasir on the day in July 1212 that the Arabic writers call al-Uqab, and the Spanish ones [Las Navas de Tolosa](/event/battle-of-las-navas-de-tolosa/). {cite:ibn-abi-zar-roudh-el-kartas p.365 "bouclier|tambours"}
+
+He had followed his father, [Yaqub al-Mansur](/person/abu-yusuf-yaqub-al-mansur/), in 1199. {cite:ibn-khaldun-histoire-des-berberes v.2 p.224 "Nacer|champion"} For years his enemy was the family of the Banu Ghaniya, who came from the Almoravids. His fleet took Majorca from them, stormed the town and killed its people. {cite:ibn-khaldun-histoire-des-berberes v.2 p.226 "Maïorque|En-Nacer ft"} He went to war against them in Ifriqiya as well, and there his troops took Tunis and killed their supporters. {cite:ibn-khaldun-histoire-des-berberes v.2 p.229 "Tunis|massacrer"}
+
+In 607 of the Hijra (1210 to 1211) he went to war in al-Andalus, though the governor of Ifriqiya, whom he had asked, advised against it, and took the castle of Salvatierra. {cite:ibn-khaldun-histoire-des-berberes v.2 p.232 "Salvatierra|neige"} Meanwhile Ibn Qadis, the commander of Calatrava, ran out of food and gave up that town. He came to explain himself, and al-Nasir had him put to death. {cite:ibn-khaldun-histoire-des-berberes v.2 p.232 "mis à mort|monarque"} The chronicle blames the vizier, who had hidden the commander's calls for help, {cite:ibn-khaldun-histoire-des-berberes v.2 p.233 "Calatrava|vizir supprima"} and says that the soldiers of al-Andalus never forgave it. {cite:ibn-abi-zar-roudh-el-kartas p.364 "kaïds andalous|étranglés"} In the battle they rode away. {cite:ibn-abi-zar-roudh-el-kartas p.365 "kaïds Andalous|fuite"} Al-Marrakushi, who lived then, gives another cause. Almohad soldiers told him that they had not fought, because they had not been paid. {cite:ibn-khaldun-histoire-des-berberes v.2 p.233 "solde|quatre mois"}
+
+The volunteers were killed to the last man, says the chronicle, {cite:ibn-abi-zar-roudh-el-kartas p.365 "lontaires furent exterminés|Almohades"} and Alfonso's heralds called out that no prisoner was to be taken. {cite:ibn-abi-zar-roudh-el-kartas p.366 "Alphonse criaient|sacrer"} The Black guards round the tent were killed where they stood. At the last moment al-Nasir got away on another man's horse. {cite:ibn-abi-zar-roudh-el-kartas p.366 "jument|dix mille"}
+
+He went home to Marrakesh and died in the month of Sha'ban 610 of the Hijra (December 1213 or January 1214). {cite:ibn-khaldun-histoire-des-berberes v.2 p.234 "Maroc|châban"} The chronicle says that his ministers had him poisoned with a cup of wine. {cite:ibn-abi-zar-roudh-el-kartas p.368 "empoisonné|coupe"} Al-Marrakushi held it for certain that it was an illness of the brain. {cite:ibn-khaldun-histoire-des-berberes v.2 p.234 "cerveau|Merrakchi"} His son [Yusuf](/person/al-mustansir-yusuf-almohad/) was a boy of about sixteen. {cite:ibn-khaldun-histoire-des-berberes v.2 p.235 "seize ans|Youçof"}

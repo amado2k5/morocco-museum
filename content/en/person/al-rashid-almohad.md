@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery, famine, epidemic
+---
+
+A mother made this caliph. Habab, a Christian captive in the household of [al-Ma'mun](/person/al-mamun-almohad/), hid his death in October 1232 and sent for three generals. She gave them large sums and promised them the city of Marrakesh if they raised her son, who was fourteen. {cite:ibn-abi-zar-roudh-el-kartas p.389 "captive|quatorze ans"} {cite:ibn-abi-zar-roudh-el-kartas p.390 "sommes|proclamation"}
+
+They did. The young al-Rashid beat his rival [Yahya](/person/al-muhtadid-yahya-almohad/) before the walls. The people of Marrakesh opened the gates only when he had promised them safety and paid the generals for the town, five hundred thousand dinars, it is said. {cite:ibn-abi-zar-roudh-el-kartas p.390 "aman|dinars"}
+
+To win back the Almohad leaders he restored the customs of [Ibn Tumart](/person/ibn-tumart/) that his father had abolished. {cite:ibn-khaldun-histoire-des-berberes v.2 p.247 "institutions du Mehdi|rétablir"} With the Arab Khult he took another way. Their chief Mas'ud had fallen on Almohad leaders on their way to the court and killed them all. {cite:ibn-khaldun-histoire-des-berberes v.2 p.247 "surprit|massacra"} Al-Rashid invited him and his companions to a meeting, and had them killed in the audience hall. {cite:ibn-khaldun-histoire-des-berberes v.2 p.248 "salle d'audience|lutte"} The Khult answered by calling Yahya back, and Marrakesh was besieged and hungry. Al-Rashid left for [Sijilmasa](/place/sijilmasa/), gathered an army and retook his capital with great slaughter. {cite:ibn-khaldun-histoire-des-berberes v.2 p.248 "vivres|déroute"} He had the Arab prisoners held in Marrakesh put to death. {cite:ibn-khaldun-histoire-des-berberes v.2 p.249 "tous les Arabes|prisonniers"} Later he called the chiefs of the Khult to him, arrested them, laid waste their camps and had them killed. {cite:ibn-khaldun-histoire-des-berberes v.2 p.250 "Kholt|mort des prisonniers"}
+
+Seville and Ceuta came back to him for a time. {cite:ibn-khaldun-histoire-des-berberes v.2 p.250 "Séville|Ceuta"} In the north the Banu Marin overran the countryside and beat his army three times. {cite:ibn-khaldun-histoire-des-berberes v.2 p.251 "Mérinides|expédition"} In 1241 or 1242 he had his secretary put to death, after a letter to a prince of the family fell into his hands by mistake. {cite:ibn-khaldun-histoire-des-berberes v.2 p.251 "secrétaire|correspondance"} The chronicle of Fez also remembers want, and a plague that left most of the land without people. {cite:ibn-abi-zar-roudh-el-kartas p.391 "disette|Adoua"} {cite:ibn-abi-zar-roudh-el-kartas p.392 "peste|blé"}
+
+He died on 4 December 1242. The chronicle says that he drowned in a pool. {cite:ibn-abi-zar-roudh-el-kartas p.391 "bassin|noya"} Ibn Khaldun has two reports: he was found drowned in a cistern of the palace, or he was pulled out alive and died of fever. {cite:ibn-khaldun-histoire-des-berberes v.2 p.251 "citernes|fièvre"} His brother [al-Sa'id](/person/said-al-mutadid-almohad/) followed.

@@ -1,6 +1,6 @@
 # Work order 16 · Accounts, round 1: chapters, lands, doors, dynasties, rulers
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A
+State: begun on 27 December 2026. Written and read twice: 18 chapters, 14 lands, 8 doors, 25 states and 77 rulers; the 'Alawi rulers and three chapters are open (`QUESTIONS.md`, 45 and 46). Written on 26 December 2026; the builder's decisions of that day are in the rules. A
 question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
 10).
 
