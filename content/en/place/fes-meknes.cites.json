@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/bulletin-officiel-6340-2015-fr","loc":"p.35","hash":"3d2591c6ca858863","status":"verified","by":"hint","terms":["2015"],"hint":["Fès-Meknès","Ifrane","Taza"],"offset":0,"leaf":"https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6340_Fr.pdf#page=35"},
+{"s":"source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume","loc":"p.68","hash":"6ce57bcc89eae952","status":"verified","by":"hint","missing":["Fez"],"hint":["Sfrou","laines","cèdre"],"offset":0,"leaf":"https://archive.org/details/reconnaissanceaufouc/page/n64"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.4 p.148","hash":"1c9d2c75413d6ee2","status":"verified","by":"hint","terms":["Tlemcen"],"missing":["Marinid","1297"],"hint":["Teza","château","Tlemcen"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-4/page/n147"},
+{"s":"source/le-maroc-monmarche","loc":"p.241","hash":"f3ebb00690daa50f","status":"verified","by":"hint","terms":["Miknasa","Meknes","Meknassa","Taza"],"hint":["Meknassa Taza","Meknassa Ez Zitoun"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n239"},
+{"s":"source/leo-africanus-the-history-and-description-of-africa","loc":"v.2 p.356","hash":"a415ff0690855e41","status":"verified","by":"hint","hint":["Tezza","thirde citie","corrupt water"],"offset":0,"leaf":"https://archive.org/details/historydescripti93leoa/page/n334"},
+{"s":"source/maurice-de-perigny-au-maroc-casablanca","loc":"p.288","hash":"5858e2069f3b9e14","status":"verified","by":"hint","terms":["Azrou"],"hint":["Azrou","bûche","Forêts"],"offset":0,"leaf":"https://archive.org/details/aumaroccasablanc00pruoft/page/n286"}
+]}

@@ -586,3 +586,30 @@ A language model (Gemini) was asked for its view on the general question. It adv
 2. It waits for more books.
 
 **Pick:** 1, done.
+
+## 47. Order 17: how many texts one pull request holds
+
+**Found.** The order allows twenty texts of one class in a pull request. It has some 280 texts in nine classes. Each pull request needs a run of every record tool, a full build and the browser check.
+
+1. The limit stays.
+2. As in entry 45: a pull request holds a package of texts that a second reader has read whole, and read again after the repair. Its text names every account.
+
+**Pick:** 2, done. The reader's batch, and not the pull request, is the unit that somebody holds in mind: no reader had more than twenty-six texts at a time.
+
+## 48. Orders 17 and 20: the women of the past had no account, because of their rank
+
+**Found.** The list of people for the search (order 20, rule 6) wants a woman for each chapter that has one of the first or the second rank. By the records there is one such woman, a sociologist of our time. Sayyida al-Hurra, Zaynab an-Nafzawiyya, Fatima al-Fihriya and Lalla Masuda have the third rank, which a count of articles gave them, and order 17 asks for accounts of the third rank only for rulers.
+
+1. The rules stay. The museum then tells of its past almost without women, and the search offers forty-two men.
+2. The women of the past for whom the library has pages get an account in order 17, whatever their rank, and count for rule 6 of order 20. The first rank is filled by hand, as the field `about` of `schema/first-rank.json` says.
+
+**Pick:** 2. A count of articles is no measure of a life. A legend is told as a legend, with its first teller.
+
+## 49. Order 17: where and when Sayyida al-Hurra died
+
+**Found.** La Véronne (Hespéris, 1956, p. 248) identifies the ruler of Tetouan with Ibn Askar's mother and gives her death at Ksar el-Kebir. Dawud (Mukhtasar Tarikh Titwan, p. 52) says that the writer's mother was another Aisha. Removing the correction brings back the Wikidata claim of a death in Chefchaouen in 1561.
+
+1. Keep the Wikidata date and place and set out the disagreement in the account.
+2. Leave the date and place open in the record and give the two readings in the account. Check the passages on both towns against it.
+
+**Pick:** 2. The identification is disputed. The town accounts and the record need to agree with the account of the ruler.

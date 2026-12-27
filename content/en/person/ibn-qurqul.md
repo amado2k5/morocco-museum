@@ -1,0 +1,11 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+Hamza, a place near Msila in Algeria, was the home of Ibn Qurqul's family, but he was born and raised in Almería. He studied with his mother's father, Abu al-Qasim ibn Ward {cite:ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla p.88 "المسيلة|المرية"}. He was born in Safar 505 of the Hijra {cite:ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla p.89 "بألمرية|صفر"}. He learned from [Abu Bakr ibn al-Arabi](/person/abu-bakr-ibn-al-arabi/) and from [Iyyad](/person/al-qadi-iyyad/), the judge of Ceuta {cite:ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla p.89 "العربى|عياض"}.
+
+Ibn al-Qadi calls him a great traveller in search of learning. On the island of Júcar he met the poet Ibn Khafaja and took his collected poems away with him. At [Meknes](/place/meknes/) he studied with Abu al-Qasim ibn al-Abrash. He had been to Tlemcen as a young man, and then lived at Málaga until he moved to Ceuta in 564, and from there to [Salé](/place/sale/) {cite:ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla p.89 "خفاجة|تلمسان"}.
+
+His book, Matali' al-anwar, follows the plan of Iyyad's Mashariq. It shortens the older work and adds to it {cite:kattani-al-risalah-al-mustatrafah-li-bayan-mashhur-kutub p.122 "مطالع|قرقول"}. Some people held this against him. They said that Iyyad had left his work in a copy that was hard to read, and that Ibn Qurqul had borrowed it and copied out what he could {cite:ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla p.89 "المطالع|وصعوبتها"}. The historian Ibn Khatima answered that he had never heard of Ibn Qurqul claiming the book as his own {cite:ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla p.89 "المطالع|خاتمة"}.
+
+Ibn al-Qadi dates his death in [Fez](/place/fez/) to Friday, 6 Sha'ban 569, and says that he was buried near a tower called Burj al-Kawkab {cite:ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla p.89 "الكوكب|فاس"}. Seven years later a holy man from Tadla was laid to rest in the same plot {cite:ibn-al-zayyat-al-tadili-al-tashawwuf-ila-rijal-al-tasawwuf-second-scan p.244 "قرقول|التادلي"}. A visitor meets Ibn Qurqul here because he studied at Meknes, lived at Salé, and lies buried in Fez.

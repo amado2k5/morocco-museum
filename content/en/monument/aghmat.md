@@ -1,0 +1,17 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+In some winters the river froze inside the town, and the children of Aghmat slid on the ice. The geographer al-Idrisi says that he saw this several times {cite:al-idrisi-nuzhat-al-mushtaq p.108 "ne se rompt pas|plusieurs fois témoin"}.
+
+There were two towns of the name. Al-Bakri, who wrote before him, says that merchants and travellers lodged in Aghmat of the Ourika, for no stranger was allowed to live in Aghmat of the Ilan {cite:al-bakri-description-de-lafrique-septentrionale p.290 "marchands et les voyageurs|cune dans une plaine"}. On Sundays the market used up more than a hundred oxen and a thousand sheep. In earlier times the people had chosen a new emir every year, by agreement {cite:al-bakri-description-de-lafrique-septentrionale p.291 "mille mou|par un autre que le peuple"}.
+
+The merchants sent copper, wool clothing, glass beads and iron tools across the desert to the south. Servants or enslaved people led the caravans for them. Al-Idrisi knew of no richer people under the [Almoravids](/group/almoravids/) {cite:al-idrisi-nuzhat-al-mushtaq p.108 "ses esclaves possède|cuivre rouge"}. A man showed his fortune by setting posts beside his door. The [Almohad](/group/almohads/) conquest cost the town much of its wealth {cite:al-idrisi-nuzhat-al-mushtaq p.109 "soliveaux|pertes considérables"}. According to al-Idrisi, [Youssef ibn Tashfin](/person/youssef-ibn-tashfin/) had bought the site of [Marrakesh](/place/marrakech/) from the people of Aghmat, and paid dearly for it {cite:al-idrisi-nuzhat-al-mushtaq p.109 "acheté fort cher|Aghmât"}. Of the second town he writes that only Jews lived there {cite:al-idrisi-nuzhat-al-mushtaq p.111 "exclusivement par des juifs|Ailan"}. The emir [Ali ibn Yusuf](/person/ali-ibn-yusuf/) forbade them to settle in Marrakesh or to spend a night there. Anyone found after sunset had no protection for life or goods {cite:al-idrisi-nuzhat-al-mushtaq p.112 "passer la nuit|châtiments les plus sévères"}.
+
+When the Almoravids took Seville, they looted the city, raped women and led noblewomen into captivity. They sent its ruler, [al-Mu'tamid ibn Abbad](/person/al-mutamid-ibn-abbad/), to Aghmat as a prisoner with his children. His daughters had to spin thread for a living {cite:ibn-al-athir-al-kamil p.499 "réduites en captivité|filer pour gagner"}. He died here in 488 of the Hijra, never set free {cite:ibn-al-athir-al-kamil p.512 "jamais recouvré sa liberté|Aghmât"}. The Andalusi writer [Ibn al-Khatib](/person/ibn-al-khatib/) stood at the grave in 761 of the Hijra. Beside it he saw the grave of I'timad, [al-Rumaikiyya](/person/al-rumaikiyya/). He calls her the king's favourite, once bound to a man named Rumayk; the museum's record calls her the king's wife. The historian al-Maqqari found both graves in 1010 of the Hijra {cite:al-maqqari-nafh-al-tib v.1 p.417 "المعتمد بن عباد|حظيته مولاة"}.
+
+[Leo Africanus](/person/leo-africanus/) found wolves, foxes and deer in the empty town, and a hermit with a hundred followers. He stayed ten days with them, and found among them a man who had studied with him in Fez {cite:leo-africanus-the-history-and-description-of-africa v.2 p.66 "certaine Hermite|foxes, deere"}. A guidebook of 1919 lists a madrasa with some thirty students, a stone bridge, a bathhouse, a cemetery and a village {cite:le-maroc-monmarche p.147 "trentaine d'étudiants|pont en pierre"}.
+
+Marrakesh grew on land that Aghmat sold. The visitor finds here the older town, whose trade and water came first.

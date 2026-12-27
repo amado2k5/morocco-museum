@@ -1,0 +1,15 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.103","hash":"eaf825259fd5b854","status":"verified","by":"hint","missing":["Black","Ismail"],"hint":["Abids","registre","noirs"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n102"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.185","hash":"df6aad0f912ecbee","status":"verified","by":"hint","missing":["Abid","Bukhari"],"hint":["Eddéhébi","ordre"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n184"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.186","hash":"8a06067edd27ece9","status":"verified","by":"hint","hint":["Ichcho","mort"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n185"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.191","hash":"1c648df1354c8a90","status":"verified","by":"hint","hint":["meurtre","Elkhamis","mortiers"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n190"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.191","hash":"c3022668ae48f7a0","status":"verified","by":"hint","terms":["Ali"],"missing":["Ishshu","Amazigh"],"hint":["joug d’airain","Ichcho"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n190"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.192","hash":"42794a2d204442a1","status":"verified","by":"hint","terms":["Fez"],"missing":["Abd","Malik"],"hint":["déposition","bombes","Oûdêya"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n191"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.193","hash":"185079421757ae9c","status":"verified","by":"hint","missing":["1140"],"hint":["Ahmed","palais"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n192"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.196","hash":"686246d68f81c77f","status":"verified","by":"hint","terms":["Ahmad"],"missing":["Abid"],"hint":["Eddéhébi","seconde"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n195"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.198","hash":"44a2a120b68e87d3","status":"verified","by":"hint","hint":["décombres","cinq mois"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n197"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.199","hash":"6d16e06adc43dbf2","status":"verified","by":"hint","terms":["Ahmad"],"hint":["malade","Eddehebi"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n198"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.200","hash":"a57441c3f2082f22","status":"verified","by":"hint","hint":["étranglé","frivolité"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n199"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.200","hash":"b945e1110dc930c4","status":"verified","by":"hint","terms":["Ahmad"],"hint":["frivolité","plaisir"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n199"},
+{"s":"source/wikidata","loc":"Q2827462","hash":"4963fd20080ee95a","status":"unverifiable-by-index"}
+]}

@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.103","hash":"672b84cd9796ec43","status":"verified","by":"hint","missing":["Abid","Black","Ismail"],"hint":["Abids","registre","noirs"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n102"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.242","hash":"5770478140bb188d","status":"verified","by":"hint","terms":["1154","Meknes"],"hint":["Errîfi","Tanger"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n241"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.242","hash":"5e4aab1c96b89671","status":"verified","by":"hint","terms":["Sefrou","Bani"],"missing":["Officers","Abid","Bukhari","Yazgha"],"hint":["Sefrou","enchaîné"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n241"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.243","hash":"0586593f9620b9cf","status":"verified","by":"hint","terms":["Fez","Oudaya"],"hint":["solde","Oûdêya"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n242"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.243","hash":"ba34e320f38e39ed","status":"verified","by":"hint","hint":["doux","généreux"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n242"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.243","hash":"d8f785fbeb418e80","status":"verified","by":"hint","terms":["Oudaya","Meknes"],"hint":["jardins","incendié"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n242"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.244","hash":"3e0fa64c87207890","status":"verified","by":"hint","terms":["Abdallah","Fez","Meknes"],"missing":["Zayn","Abidin"],"hint":["lendemain","Abdallah"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n243"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.244","hash":"4b16fac7716be3db","status":"verified","by":"hint","hint":["ignoré","mort"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n243"},
+{"s":"source/wikidata","loc":"Q638863","hash":"149af3690914a402","status":"unverifiable-by-index"}
+]}

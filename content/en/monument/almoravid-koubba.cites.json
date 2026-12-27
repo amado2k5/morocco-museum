@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/al-baydhaq-akhbar-al-mahdi-ibn-tumart","loc":"p.267","hash":"7842144920aaef6a","status":"verified","by":"hint","hint":["en partie seulement","les femmes furent vendues"],"offset":0,"leaf":"https://archive.org/details/AkhbarAlMahdi/page/n266"},
+{"s":"source/al-idrisi-nuzhat-al-mushtaq","loc":"p.111","hash":"7192528727d0aaeb","status":"verified","by":"hint","missing":["Almohads"],"hint":["ne termina pas cet ouvrage","achevèrent les travaux"],"offset":0,"leaf":"https://archive.org/details/bub_gb_XQqWkwi7hWAC/page/n110"},
+{"s":"source/hesperis-annual-volume-1956","loc":"p.524","hash":"2dd60b8a8d1d7416","status":"verified","by":"hint","missing":["Hespéris","1956"],"hint":["El-Baadiyn","restés inconnus"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1956/page/n523"},
+{"s":"source/hesperis-vol-4","loc":"p.253","hash":"c277650ec03b6a99","status":"verified","by":"hint","missing":["French","Henri","Basset","Terrasse","1924"],"hint":["éreusa des bassins","partie inférieure"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n251"},
+{"s":"source/revue-africaine-vol-101","loc":"p.220","hash":"0da98528a51d948a","status":"verified","by":"hint","hint":["huit arceaux","Quatre piliers"],"offset":0,"leaf":"https://archive.org/details/fr301afrique101/page/n219"},
+{"s":"source/revue-africaine-vol-101","loc":"p.220","hash":"4ced94c8a7696e0f","status":"verified","by":"hint","hint":["quatre exhaussements","dernier état"],"offset":0,"leaf":"https://archive.org/details/fr301afrique101/page/n219"},
+{"s":"source/revue-africaine-vol-101","loc":"p.220","hash":"4da72f00cf2ccf80","status":"verified","by":"hint","missing":["Twenty"],"hint":["vingt-deux cabinets","Meunié"],"offset":0,"leaf":"https://archive.org/details/fr301afrique101/page/n219"},
+{"s":"source/revue-africaine-vol-101","loc":"p.220","hash":"5bb3fa1ccdf7dba1","status":"verified","by":"hint","terms":["Charles","Allain","Deverdun","Ali","Yusuf"],"missing":["Gaston","Almoravid"],"hint":["fondation de l’Almoravide","Allain"],"offset":0,"leaf":"https://archive.org/details/fr301afrique101/page/n219"}
+]}

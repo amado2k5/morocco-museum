@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla","loc":"p.221","hash":"8175c07384354415","status":"verified","by":"hint","missing":["Muhammad","Yahya","Fez","Arabic","Dharr"],"hint":["الخشنى","بالصدفي"],"offset":0,"leaf":"https://archive.org/details/red122-ch_live_20171014_1832/page/n220"},
+{"s":"source/ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla","loc":"p.271","hash":"c65a4be84a694f77","status":"verified","by":"hint","missing":["Tahir","Basra","Sibawayh"],"hint":["سيبويه","الخشني"],"offset":0,"leaf":"https://archive.org/details/red122-ch_live_20171014_1832/page/n270"},
+{"s":"source/ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla","loc":"p.336","hash":"1ac494c5d84c28dc","status":"verified","by":"hint","missing":["Dharr","Seville","Lakhmi"],"hint":["اللخمى","اشبيلية"],"offset":0,"leaf":"https://archive.org/details/red122-ch_live_20171014_1832/page/n335"},
+{"s":"source/ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla","loc":"p.336","hash":"8afb83561c135042","status":"verified","by":"hint","missing":["Fez"],"hint":["مصعب","فاس"],"offset":0,"leaf":"https://archive.org/details/red122-ch_live_20171014_1832/page/n335"},
+{"s":"source/manuni-al-ulum-wa-al-adab-wa-al-funun-ala-ahd-al-muwahiddin","loc":"p.68","hash":"273fb5432b94882f","status":"verified","by":"hint","hint":["العروض","الخشني"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/gtht7hxt"},
+{"s":"source/manuni-al-ulum-wa-al-adab-wa-al-funun-ala-ahd-al-muwahiddin","loc":"p.68","hash":"ee82bb91db59dbb8","status":"verified","by":"hint","terms":["535","604"],"missing":["Dharr","Hijra"],"hint":["604","535"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/gtht7hxt"}
+]}

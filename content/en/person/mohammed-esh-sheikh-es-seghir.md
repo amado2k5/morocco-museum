@@ -12,4 +12,4 @@ An answer in verse reached the sultan from the [Tafilalt](/land/tafilalt-and-ziz
 
 The chronicle remembers his years as a time of cheap food, except for the dearth of 1060 AH, 1650. {cite:al-ifrani-nuzhat-al-hadi v.2 p.448 "1060|disette"}
 
-Al-Ifrani tells of no murder this time. He puts the death in 1064 AH, that is 1653 to 1654. {cite:al-ifrani-nuzhat-al-hadi v.2 p.448 "1064|1653"} The museum's record gives 30 January 1655. {cite:wikidata Q3819486} His son [Ahmad al-Abbas](/person/ahmed-al-abbas/) followed him. We hear the sultan and the men of Dila in their letters, but not the farmers who lived through the lost campaigns.
+Al-Ifrani tells of no murder this time. He puts the death in 1064 AH, that is 1653 to 1654. {cite:al-ifrani-nuzhat-al-hadi v.2 p.448 "1064|1653"} Wikidata gives 30 January 1655. {cite:wikidata Q3819486} His son [Ahmad al-Abbas](/person/ahmed-al-abbas/) followed him. We hear the sultan and the men of Dila in their letters, but not the farmers who lived through the lost campaigns.

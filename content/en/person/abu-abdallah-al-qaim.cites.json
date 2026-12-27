@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.35","hash":"8ee05d3a2fa01b1c","status":"verified","by":"hint","hint":["généalogie","noblesse"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n33"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.40","hash":"e86b75bbc73566ba","status":"verified","by":"hint","terms":["Medina"],"hint":["lions","Médine"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n38"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.41","hash":"e9e719fd61232a5c","status":"verified","by":"hint","terms":["Sous"],"missing":["Christians","Wattasid","Fez"],"hint":["Sous","chrétiens"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n39"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.42","hash":"eb2b71aa738e0b1a","status":"verified","by":"hint","terms":["Draa"],"hint":["Mobârek","Tagmadart"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n40"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.53","hash":"b8ed0c7ee347993d","status":"verified","by":"hint","terms":["Teftent","Fonti","Agadir"],"missing":["Christians"],"hint":["Teftent","Agadir"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n51"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.54","hash":"b51f27b4572c8864","status":"verified","by":"hint","terms":["Muhammad","Sous"],"missing":["Shaykh"],"hint":["Haha","cadet"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n52"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.56","hash":"e329c9794f740ccb","status":"verified","by":"hint","terms":["Ahmad"],"missing":["Marrakech"],"hint":["Maroc","corps"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n54"},
+{"s":"source/hesperis-vol-4","loc":"p.328","hash":"3e35d784839da5f9","status":"verified","by":"hint","terms":["Qaim","923","1517"],"missing":["Afoughal","Hijra"],"hint":["923","ghal"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n326"},
+{"s":"source/hesperis-vol-4","loc":"p.328","hash":"b7b846c170ca4f2f","status":"verified","by":"hint","terms":["Muhammad","Jazuli"],"hint":["Djazouli","tombeau"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n326"}
+]}

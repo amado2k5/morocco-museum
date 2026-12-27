@@ -35,7 +35,7 @@ import { begunOutsideLife } from './lib/odd-facts.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
 import { editionYear } from '../../site/lib/edition.ts';
-import { fixesFile, isRecordRow, relReader, withCare, type PartyOfRow } from './lib/fixes.ts';
+import { careRowsOf, fixesFile, isRecordRow, relReader, withCare, withCareById, type PartyOfRow } from './lib/fixes.ts';
 import { isPast, lastLook, stopsByWords } from './lib/blocked-ties.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
@@ -724,11 +724,14 @@ const trialRows: Record<string, unknown>[] = [];
 /** True for a person of our time who rules nothing: the page says the office, the work or the record, and nothing of the family (frame 7). */
 const isPrivate = (q: string): boolean => { const a = keptOf.get(q)?.age; return a === 'alive?' || a === 'undated'; };
 for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(k.start ? { start: k.start } : {}), ...(k.end ? { end: k.end } : {}) }))]) {
-  const { e, rules, start, end } = r;
+  const { e, rules } = r;
   const mine = keptOf.get(e.q);
   const alone = isPrivate(e.q);
   const id = idOf.get(e.q)!;
   const src: Src[] = [srcOf(e.q)];
+  // A birth or a death that a page of a book corrects: of a person of the past, never of one who may be living.
+  if (alone && FIXED_DATES.has(e.q)) throw new Error(`schema/record-fixes.json (dates): ${e.q} "${e.en}" may be living, and a book gives no date to a living person`);
+  const { start, end } = datesFrom(e, src, r.start, r.end);
   const rel: Rel[] = rules.map(rulerOf);
   const has = (pred: string, target: string) => rel.some((x) => x[0] === pred && x[1] === target);
   /** A person record of this tool, by the Wikidata id. */
@@ -1149,6 +1152,8 @@ for (const [q, t] of TOPICS) {
 }
 
 // A row of the care notice names a record of this run, or a place, which tools/ingest/places.ts writes.
+// A group of schema/groups.json has no Wikidata id of its own: its row of `care` names it by the id of the record.
+recs.group = withCareById(recs.group, careRowsOf(['group']));
 const cared = new Set(Object.values(recs).flatMap((l) => l.map((r) => r.ext?.wikidata)));
 // The row of a door is for tools/ingest/base.ts.
 const doorIds = new Set((JSON.parse(readFileSync(join(ROOT, 'schema', 'doors.json'), 'utf8')).doors as { wikidata?: string }[]).map((d) => d.wikidata));

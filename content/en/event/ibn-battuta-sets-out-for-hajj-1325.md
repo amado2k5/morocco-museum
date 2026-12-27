@@ -1,0 +1,22 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+
+On a Thursday in June 1325 a young man rode out of [Tangier](/place/tangier/) alone, with no friend beside him and no caravan to join. [Ibn Battuta](/person/ibn-battuta/) wanted to make the pilgrimage to Mecca and to visit the tomb of the Prophet at Medina. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.54 "LEFT Tangier|alone, finding no companion|with the intention of making the Pilgrimage"} He gave the day himself: 2 Rajab 725, which the English edition converts to 14 June. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.54 "my birthplace, on Thursday|14th June, 1325"}
+
+His parents were alive, and the parting was hard on him and on them. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.54 "it weighed grievously upon|me to part from them"} He says that he was twenty-two, counting in lunar years. The translator, H. A. R. Gibb, calls him a young man of twenty-one, and so does the record of this museum. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.54 "time twenty-two|years of age"} {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.14 "a young|man of twenty-one"} He came from a family of judges, long settled in Tangier and belonging to the Luwata. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.13 "had produced a succession of|settled in Tangier for some"}
+
+## Fever, theft and a strip of cloth
+
+At Tlemcen he heard that two envoys of the sultan of Tunis had just left, and he hurried after them. Both fell ill in the summer heat, and one died. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.54 "two ambassadors of the Sultan of Tunis|one of them grew worse, and died"} He went on with merchants. At Bijaya the governor seized three thousand gold dinars that one of them, dead on the road, had left for his heirs. It was the first injustice by the officials of Tunis that he saw, Ibn Battuta remarks. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.55 "leaving three thousand dinars of gold|forcibly seized the money"}
+
+There he caught a fever. A friend advised him to wait; he answered that if he had to die, it should be on the way to Mecca. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.55 "I fell ill of a fever|on the road with my face set toward Mecca"} At Constantine the rain soaked his clothes. The governor had them washed and sent him a fine Syrian headcloth with two gold dinars knotted into the end, the first alms of his journey. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.55 "my clothes all soiled by the rain|tied two gold dinars"} Later the fever came back, and he bound himself to the saddle so as not to fall. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.56 "saddle with|a turban-cloth"}
+
+## Nobody to greet him
+
+The people of Tunis came out to welcome the travellers. Everyone had someone there except him, and he wept. One of the pilgrims noticed and talked kindly with him until they were inside the city. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.56 "not a soul greeted me|wept bitterly"} Some weeks on, the pilgrim caravan was formed and he was named its judge. It left early in November. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.56 "they nominated me as their|We left Tunis early in November"}
+
+He married twice on the road that winter. A quarrel with the first bride's father ended the first marriage; the second bride was the daughter of a student from [Fez](/place/fez/). {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.56 "marriage at Sfax|one of the syndics"} {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.57 "the daughter of a|student from Fez"} Neither woman's name nor what she thought of it is given. In April 1326 he reached Alexandria.
+
+There a holy man told him that he would visit India, Sind and China, and gave him greetings to carry to three friends. He had not thought of going so far, he says, but the idea took hold. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.58 "You mu|the idea of going to these countries"} All this is told from memory about thirty years later, by a man who knew how the story ended. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.358 "was finished on|9th December 1355"} What had begun as one pilgrimage from Tangier kept him from Morocco until [1349](/event/ibn-battuta-returns-to-fez-1349/).

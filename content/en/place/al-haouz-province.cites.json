@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.290","hash":"2bbf75ce1650982c","status":"verified","by":"hint","hint":["Ourika","marchands","étranger"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n289"},
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.291","hash":"83d0da70a02f20b4","status":"verified","by":"hint","hint":["Niffis","scorpions","dimanche"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n290"},
+{"s":"source/edmond-doutte-missions-au-maroc","loc":"p.150","hash":"8383d19e3b43185d","status":"verified","by":"hint","hint":["fusils modernes à répétition","caïd"],"offset":0,"leaf":"https://archive.org/details/missionsaumaroce00dout/page/n148"},
+{"s":"source/hesperis-vol-2","loc":"p.207","hash":"9d091fa67c4d883a","status":"verified","by":"hint","hint":["sédition","Mahdi","supplice"],"offset":0,"leaf":"https://archive.org/details/hesprisarchive02raba/page/n205"},
+{"s":"source/le-maroc-monmarche","loc":"p.143","hash":"be0a68096164fca8","status":"verified","by":"hint","terms":["Amizmiz"],"missing":["1919","Tuesday"],"hint":["Amizmiz","Goundafi"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n141"},
+{"s":"source/usgs-al-haouz-earthquake-2023","loc":"p.1","hash":"b1a631d81dacfee3","status":"verified","by":"hint","terms":["2,946","5,674"],"hint":["8 September 2023","2,946 people","5,674"],"offset":0,"leaf":"https://earthquake.usgs.gov/earthquakes/eventpage/us7000kufc"}
+]}

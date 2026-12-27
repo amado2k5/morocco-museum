@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/al-baydhaq-akhbar-al-mahdi-ibn-tumart","loc":"p.267","hash":"1b8894b6f8fc4d61","status":"verified","by":"hint","hint":["mauvaise orientation","en partie seulement","les femmes furent vendues","les enfants"],"offset":0,"leaf":"https://archive.org/details/AkhbarAlMahdi/page/n266"},
+{"s":"source/al-idrisi-nuzhat-al-mushtaq","loc":"p.111","hash":"99be515372fd52aa","status":"verified","by":"hint","hint":["fermer la porte","scènes de pillage"],"offset":0,"leaf":"https://archive.org/details/bub_gb_XQqWkwi7hWAC/page/n110"},
+{"s":"source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4","loc":"p.180","hash":"f0752d27889bf965","status":"verified","by":"hint","missing":["Moulay","Slimane"],"hint":["أسسه على بن يوسف","وأزال منارته"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-051995/page/n179"},
+{"s":"source/hesperis-annual-volume-1944","loc":"p.65","hash":"4185936b9b1e662e","status":"verified","by":"hint","terms":["1938"],"missing":["Worms"],"hint":["retrouvé en 1938","adoul"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1944/page/n64"},
+{"s":"source/hesperis-annual-volume-1944","loc":"p.66","hash":"4d24faa16f0b976b","status":"verified","by":"hint","terms":["Sidi","1761"],"missing":["Abdallah","Muhammad"],"hint":["cinq cents ouvrages","donation de quelques livres"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1944/page/n65"},
+{"s":"source/hesperis-annual-volume-1944","loc":"p.68","hash":"c9c93eefcb32e62e","status":"verified","by":"hint","missing":["Brothers"],"hint":["148 opérations","domestique"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1944/page/n67"},
+{"s":"source/hesperis-vol-4","loc":"p.253","hash":"d452bb7888c0896d","status":"verified","by":"hint","terms":["Almoravid","Ali","Yusuf"],"hint":["mosquée monumentale","partie inférieure de la ville"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n251"}
+]}

@@ -1,0 +1,13 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+
+In 1913 the Mejless, the Muslim town council of [Fez](/place/fez/), had this gate built by local workers. The guidebook of 1919 calls it simply the New Gate of Bou Jeloud {cite:le-maroc-monmarche p.272 "Conseil municipal musul|main-d'œuvre locale"}. The guidebook of 1924 describes blue enamel on one side and green on the other, on a ground of baked clay. Two minarets stand framed in the arch. One belongs to the [Bou Inania Madrasa](/monument/bou-inania-madrasa/), the other to the small mosque of Sidi Lezzaz, with a stork's nest on top {cite:prosper-ricard-morocco p.210 "green enamel|stork's nest"}.
+
+The name is far older than the gate. A fortress called Bou Jeloud stood nearby. According to the guidebook, the Almohad caliph [al-Nasir](/person/muhammad-al-nasir/) built it over an earlier one that [Abd al-Mu'min](/person/abd-al-mumin/) had razed. The first Marinid princes lived in it, and little of it was left in 1919 {cite:le-maroc-monmarche p.286 "ancienne kasba rasée|premiers princes mérinides"}. Another "new gate" had stood on this ground before. Sultan [Moulay Slimane](/person/moulay-slimane/) built one on the open space of Bou Jeloud, writes the historian [al-Nasiri](/person/ahmad-ibn-khalid-al-nasiri/) {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.180 "والباب الجديد على براح|وباب بنى مسافر"}.
+
+People also fought at a gate of this name. [Allal al-Fassi](/person/allal-al-fassi/), a leader of the national movement, tells of clashes in Fez after his party asked for independence on 11 January 1944 {cite:fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah p.283 "يناير سنة ١٩٤٤|ميثاق الاستقلال"}. By his count sixty Moroccans died on 31 January, about a hundred were wounded and two thousand were imprisoned. On 1 February Senegalese soldiers of the French army could not force Bab Bou Jeloud to reach the old city. The crowds later killed a Senegalese soldier, and someone killed a Moroccan informer inside the Qarawiyyin mosque {cite:fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah p.288 "والجيش السنغالى|باب ابى الجلود|جاسوسا مغربيا"}. The guidebook of 1919 knew a second gate called Bou Jeloud, which led to the public garden and the French Residence {cite:le-maroc-monmarche p.286 "porte Bou Jeloud|jardin public"}. Al-Fassi does not say which gate he means.
+
+The museum's record gives no builder and no date. The walks through Fez in both guidebooks began at this gate {cite:le-maroc-monmarche p.272 "point de départ|porte Neuve"} {cite:prosper-ricard-morocco p.210 "starting point|Porte Neuve"}. A visitor enters Fez here through the work of its own council, in the second year of the protectorate.

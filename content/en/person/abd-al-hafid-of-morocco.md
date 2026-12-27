@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+In 1908 Abd al-Hafid took the throne from his half-brother [Abd al-Aziz](/person/abdelaziz-of-morocco/), and in 1912 he gave it up. {cite:wikidata Q276936} He had proclaimed himself sultan at [Marrakesh](/place/marrakech/), in the south {cite:walter-b-harris-morocco-that-was p.148 "rebellion|southern capital"}; the rising had begun by October 1907. {cite:augustin-bernard-le-maroc p.357 "octobre|Merrakech"} In August 1908 the men of the Glaoui beat his brother's army for him. {cite:augustin-bernard-le-maroc p.357 "19 août|Glaoui"} He had come to power on a wave of anger at foreigners, notes the geographer Augustin Bernard, but he had to accept the treaties that his brother had signed. {cite:augustin-bernard-le-maroc p.358 "xénophobe|Algésiras"}
+
+[Fez](/place/fez/) took him on the condition that he would levy no taxes. The journalist Walter Harris says that he kept his word for a few weeks. {cite:walter-b-harris-morocco-that-was p.149 "taxation|Fez"} To raise an army he invited the Gnawa, Black men of a brotherhood and mostly poor workers, to a feast in the palace. The gates were closed on them, and the next day they were drilled as soldiers. {cite:walter-b-harris-morocco-that-was p.150 "Gennaoua|army"} He had the pretender [Bou Hmara](/person/bou-hmara/) shown in a cage and put before the lions, and then ordered him shot, Harris writes. {cite:walter-b-harris-morocco-that-was p.142 "shot|lions"}
+
+Tribes besieged him in Fez and he called in French troops: in early 1912, says Harris {cite:walter-b-harris-morocco-that-was p.150 "1912|besieged"}; before November 1911, says the introduction to the treaty. {cite:treaty-of-fez-1912-fr p.2 "assiégé|1911"} On 30 March 1912 he signed the [Treaty of Fez](/event/treaty-of-fes/), which put Morocco under French protection. {cite:treaty-of-fez-1912-fr p.2 "Hafid|30 mars"} On whether this treaty was protection or conquest, the French government of the time, the Moroccan nationalists and historians hold different positions. In April people of Fez massacred the French there, then plundered and burned the [Jewish quarter](/place/mellah-of-fez/). Men were killed and women were raped. {cite:nahum-slouschz-travels-in-north-africa p.389 "massacred|violated|ransacked"}
+
+He bargained hard over his abdication, and took a last cheque for forty thousand pounds on the quay at [Rabat](/place/rabat/). {cite:walter-b-harris-morocco-that-was p.152 "cheque|Rabat"} The night before, he had burned the crimson parasol and the litter of the sultans, so that they would end with him. {cite:walter-b-harris-morocco-that-was p.152 "parasol|palanquin"} The act is dated 12 August 1912. {cite:p-f-rabbe-au-maroc p.31 "12 août 1912|Hafid"}
+
+Harris dealt with him for months and paints him as witty, cruel and greedy, but says that he had begun with the wish to save the country's independence. {cite:walter-b-harris-morocco-that-was p.153 "independence|cruel"} He died in 1937. {cite:wikidata Q276936} The Gnawa in the locked courtyard are not asked in this story what they thought.

@@ -1,6 +1,9 @@
 # Work order 17 · Accounts, round 2: towns, regions, provinces, people, rulers, monuments, events, groups, works, subjects
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A
+State: under way since 27 December 2026. On `main` with this file: 9 main towns and 5 of Western Sahara, 52 regions,
+provinces and prefectures, 28 monuments, 19 people of learning and of the old states, 19 events, 5 groups. The other towns and
+provinces, more people, the objects and the subjects follow in pull requests of their own (entry 47 of the questions).
+Written on 26 December 2026; the builder's decisions of that day are in the rules. A
 question that this order does not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section
 10).
 

@@ -1,0 +1,31 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+On 16 July 1212 the Almohad caliph [Muhammad al-Nasir](/person/muhammad-al-nasir/) sat on his shield before a red tent, on a hill in the south of Spain, and watched his army being destroyed. {cite:ibn-abi-zar-roudh-el-kartas p.365 "s'assit sur son|bouclier"} {cite:ibn-abi-zar-roudh-el-kartas p.367 "16 juillet|seul Musulman vivant"} Spaniards call the place Las Navas de Tolosa. In Arabic books it is al-Uqab, after a castle near by. {cite:ibn-abi-zar-roudh-el-kartas p.364 "Hisn el-Oukab|Las navas de Tolosa"}
+
+Most of what follows comes from the Rawd al-Qirtas of [Ibn Abi Zar](/person/ibn-abi-zar/), written under the dynasty that came next, more than a hundred years after the battle.
+
+## Eight months before a castle
+
+In 608 of the Hijra the caliph laid siege to Salvatierra, a fort on a high mountain with one narrow path. Forty catapults did nothing to it. He stayed so long, people said, that swallows nested in his tent, and their young grew up and flew away. {cite:ibn-abi-zar-roudh-el-kartas p.361 "quarante catapultes|les hirondelles|huit mois"} Winter came, food ran short, and the soldiers lost heart. {cite:ibn-abi-zar-roudh-el-kartas p.361 "les vivres devinrent de plus|en plus rares"}
+
+Meanwhile Alfonso VIII of Castile besieged Calatrava, which Ibn Qadis held with seventy horsemen. Ibn Qadis wrote for help every day. The vizier Ibn Jami hid the letters from the caliph. {cite:ibn-abi-zar-roudh-el-kartas p.362 "soixante et dix cavaliers|celui-ci les cachait soigneusement"} So he gave up the place, on condition that all in it were spared. {cite:ibn-abi-zar-roudh-el-kartas p.363 "et auraient|leur liberté"} When he came to the camp to explain, the vizier turned the caliph against him, and al-Nasir had him and his brother-in-law strangled. The Andalusi commanders were outraged, and the vizier told them to leave the army. {cite:ibn-abi-zar-roudh-el-kartas p.364 "son beau-frère furent étranglés|outrés d'un"} Salvatierra fell to the caliph at last, at the end of 608. {cite:ibn-abi-zar-roudh-el-kartas p.364 "contre Salvatierra|sans coup férir"}
+
+## The battle
+
+The Christian kings had a crusade behind them, preached by Pope Innocent III. {cite:leon-godard-description-et-histoire-du-maroc p.352 "Innocent III|la croisade"} Many of the crusaders from other countries turned back before the fight, and plundered on their way the people they had come to defend. {cite:ernest-mercier-histoire-de-lafrique-septentrionale v.2 p.148 "les croisés|pillant sur la route"}
+
+The attack hit the volunteers first. The Christians killed them to the last man, says the chronicle, while the Almohads, the Arabs and the Andalusis looked on and did not move. Then the Andalusi commanders fled with all their men, in revenge for Ibn Qadis. The Almohads fled after them. {cite:ibn-abi-zar-roudh-el-kartas p.365 "exterminés jusqu'au dernier|sous les yeux|la vengeance et la haine"} Al-Marrakushi gives another cause for the flight: the Almohads had not been paid on time, and some told him that they had not drawn their swords. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.305 "leur solde|ne tirèrent pas leurs sabres"} Round the tent stood the caliph's Black guards. The Christians killed more than ten thousand of them. An Arab put al-Nasir on his own mare, and he got away. {cite:ibn-abi-zar-roudh-el-kartas p.366 "dix mille nègres|contre cette jument"} Who these guards were, and how they had come into his service, the chronicle does not stop to say.
+
+The killing went on until night. Alfonso's heralds called out that no prisoner was to be taken, and that whoever brought one would die with him. {cite:ibn-abi-zar-roudh-el-kartas p.366 "ne point faire de prisonniers|jusqu'à la nuit"} Then the king went on to Baeza, burned its houses and wrecked its great mosque, and stormed Úbeda, where people who had fled from the battle were sheltering. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.305 "Baêza|Ubeda|la grande mosquée"} The town was given over to killing and plunder. So many women and children were taken prisoner, writes al-Marrakushi, that they flooded the Christian lands. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.306 "femmes et|inonder le pays chrétien"} The chronicle of [Fez](/place/fez/) prints the name as Évora and says that all the inhabitants were put to death. {cite:ibn-abi-zar-roudh-el-kartas p.367 "la ville d'Évora|mettre à mort tous les habitants"} The translator of al-Marrakushi calls that name a faulty reading. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.305 "leçon fautive|Ubeda"}
+
+## How many
+
+The chronicle gives the caliph 160,000 volunteers, 300,000 soldiers, 30,000 Black guards and 10,000 others besides, and lets one man in a thousand escape. {cite:ibn-abi-zar-roudh-el-kartas p.368 "trois cent mille soldats|trente mille nègres"} {cite:ibn-abi-zar-roudh-el-kartas p.366 "jusqu'au dernier|un sur mille"} Léon Godard found figures for the Muslim dead between 50,000 and 500,000, and noted that the Arab writers had swelled them most. {cite:leon-godard-description-et-histoire-du-maroc p.352 "cinquante à cinq cent mille|le plus enflé les chiffres"} No count made at the time was found, and no page read here counts the Christian dead.
+
+## What it changed
+
+By Ibn Abi Zar, Muslim power in al-Andalus was broken that day and did not rise again; one place after another was lost. {cite:ibn-abi-zar-roudh-el-kartas p.367 "détruite en Andalousie et ne|se releva plus"} The caliph went home to [Marrakesh](/place/marrakech/), named his son as heir and shut himself in his palace. {cite:ibn-abi-zar-roudh-el-kartas p.368 "se retira dans son palais|Maroc"} Within about a year and a half he was dead. The chronicle of Fez says that his ministers had him poisoned; {cite:ibn-abi-zar-roudh-el-kartas p.368 "empoisonné par ses ministres|une coupe de vin"} al-Marrakushi says that he died of a stroke. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.306 "attaque|apoplexie"} In Morocco the [Almohad](/state/almohad-caliphate/) state began to come apart, and four years after the battle the [Banu Marin](/group/banu-marin/) beat one of its armies in the north. {cite:ibn-khaldun-histoire-des-berberes v.4 p.37 "la victoire demeura aux Mérinides|1216-7"}

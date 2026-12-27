@@ -1,0 +1,27 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery, famine
+---
+
+On Friday 23 October 1086 the army of [Yusuf ibn Tashfin](/person/youssef-ibn-tashfin/), emir of the [Almoravids](/period/almoravids/), met that of Alfonso VI of Castile on the plain near Badajoz that Arabic writers call al-Zallaqa and Spaniards Sagrajas. {cite:hesperis-annual-volume-1953 p.66 "gran llano de Zalaca|23 de octubre 1086"} The emir had crossed the Strait with troops from Morocco because the Muslim kings of al-Andalus had asked for help against Alfonso, who had taken Toledo after hunger and misery had cut down its people. {cite:ibn-khaldun-histoire-des-berberes v.2 p.87 "Tolède|assistance|décimé la population"} They were waiting for him at Algeciras, [al-Mu'tamid](/person/al-mutamid-ibn-abbad/) of Seville among them. {cite:ibn-abi-zar-roudh-el-kartas p.228 "débarqua à Algéziras|Moutamed ben Abbed|qui l'attendaient"}
+
+## The day, as the chronicle tells it
+
+The fullest story read here is in the Rawd al-Qirtas of [Ibn Abi Zar](/person/ibn-abi-zar/), written in [Fez](/place/fez/) more than two centuries later. The two sides, it says, agreed to fight on the Monday. {cite:ibn-abi-zar-roudh-el-kartas p.230 "fixer la bataille|au lundi"} Alfonso came at dawn on the Friday. {cite:ibn-abi-zar-roudh-el-kartas p.230 "l'aurore du vendredi|l'ennemi s'était mis en mouvement"} It was the twelfth of Rajab, by this chronicle {cite:ibn-abi-zar-roudh-el-kartas p.234 "le vendredi|de radjeb"} and by [Ibn Idhari](/person/ibn-idhari/), who finished his book in 1299. {cite:hesperis-annual-volume-1953 p.55 "viernes 12 de Rajab|acaba en 1299"}
+
+Alfonso struck the Almoravid vanguard, and nearly all of it was destroyed. The Andalusi commanders fled to Badajoz; only al-Mu'tamid held his ground. {cite:ibn-abi-zar-roudh-el-kartas p.231 "presque tous détruits|Tous les chefs andalous s'enfuirent"} Yusuf went round to Alfonso's camp instead. He burned it, killed the guards, and his men took the king's women captive. {cite:ibn-abi-zar-roudh-el-kartas p.232 "incendia le camp et massacra|ses femmes faites prisonnières"} The fighting lasted until sunset, when Alfonso fled with about five hundred horsemen. {cite:ibn-abi-zar-roudh-el-kartas p.233 "coucher du soleil|cinq cents cavaliers environ"}
+
+## The heads
+
+All night the victors killed, took prisoners and gathered plunder. {cite:ibn-abi-zar-roudh-el-kartas p.234 "tuant ou faisant prisonniers leurs ennemis|ramassant du butin"} Yusuf had the heads of the dead cut off and piled up. The chronicle says that he sent ten thousand to each of five cities of al-Andalus, and forty thousand to the Maghrib, to be shown in the towns. {cite:ibn-abi-zar-roudh-el-kartas p.234 "que l'on coupât les têtes|dix mille têtes à Séville"} {cite:ibn-abi-zar-roudh-el-kartas p.237 "réparties dans les|exposées aux regards"} In thanks for the victory people gave alms and freed enslaved people. {cite:ibn-abi-zar-roudh-el-kartas p.237 "donnèrent la liberté|à des esclaves"}
+
+## Numbers that do not hold
+
+Ibn Abi Zar counts some three thousand Muslims killed. {cite:ibn-abi-zar-roudh-el-kartas p.234 "Environ trois mille|en combattant"} Of the Christian dead he gives a figure that "is said": 80,000 horsemen and 200,000 on foot. {cite:ibn-abi-zar-roudh-el-kartas p.237 "On dit que le nombre des Chrétiens|deux cent mille fantassins"} A later chronicle, al-Hulal, written in 1381, {cite:hesperis-annual-volume-1953 p.56 "redactado cincuenta y cinco|1381"} has 300,000. {cite:hesperis-annual-volume-1953 p.57 "Mata en esta|batalla a 300.000 cristianos"} Ibn Idhari puts the whole Christian army at 60,000, again as something that people say. {cite:hesperis-annual-volume-1953 p.55 "Se dice que su número|era de 60.000"} He alone among the Arabic writers says that both sides shared the losses, and that this clouded the victory. {cite:hesperis-annual-volume-1953 p.56 "único autor árabe|las pérdidas se repartieron"} By his account the men of al-Andalus suffered most. {cite:hesperis-annual-volume-1953 p.55 "los más castigados|fueron los andaluces"}
+
+One man who was there also wrote: Abd Allah, the last Zirid king of Granada. In his memoirs the Christians ran three miles in heavy arms, arrived tired and were beaten; they left dead on the field, and he does not say how many. {cite:hesperis-annual-volume-1953 p.45 "las tres millas|dejan muertos"} The losses on his own side were very small, and he treats the day as a moderate victory. {cite:hesperis-annual-volume-1953 p.45 "ni da cifras|moderada victoria"} The historian Ambrosio Huici Miranda, who compared these books in 1953, counts the Rawd al-Qirtas among the least trustworthy of them. {cite:hesperis-annual-volume-1953 p.54 "Rawd al-Qirtas una de las|fuentes menos dignas"}
+
+## What came of it
+
+The Muslims won, Huici Miranda concludes, but neither easily nor completely. {cite:hesperis-annual-volume-1953 p.67 "la victoria no fué|fácil ni completa"} News that his son had died at Ceuta sent Yusuf home, the chronicle says. {cite:ibn-abi-zar-roudh-el-kartas p.241 "la nouvelle de la mort de son fils|revint en toute hâte"} He left a garrison in Seville, by Ibn Khaldun's account. {cite:ibn-khaldun-histoire-des-berberes v.2 p.88 "une garnison|dans Séville"} Four years later he began to take the lands of the Muslim kings for himself, Granada first. {cite:ibn-khaldun-histoire-des-berberes v.2 p.90 "Grenade|Malaga"} So a field in Spain belongs to the history of [Marrakesh](/place/marrakech/), where the emir had his capital.

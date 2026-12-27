@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/ibn-abi-zar-al-anis-al-mutrib-bi-rawd-al-qirtas","loc":"p.6","hash":"1e078e8df4b56a5c","status":"verified","by":"hint","missing":["Ahmad","Qarawiyyin","Mosque"],"hint":["القرويين","أحمد"],"offset":0,"leaf":"https://archive.org/details/rawdolkirtas/page/n5"},
+{"s":"source/ibn-abi-zar-al-anis-al-mutrib-bi-rawd-al-qirtas","loc":"p.6","hash":"322e02ee34bbeb91","status":"verified","by":"hint","missing":["Rabat"],"hint":["العدول","شاهدا"],"offset":0,"leaf":"https://archive.org/details/rawdolkirtas/page/n5"},
+{"s":"source/ibn-abi-zar-al-anis-al-mutrib-bi-rawd-al-qirtas","loc":"p.6","hash":"5bf8dd4e3be6b1f3","status":"verified","by":"hint","missing":["Jazna","Oxford"],"hint":["الجزنائى","أكسفورد"],"offset":0,"leaf":"https://archive.org/details/rawdolkirtas/page/n5"},
+{"s":"source/ibn-abi-zar-al-anis-al-mutrib-bi-rawd-al-qirtas","loc":"p.6","hash":"a75bc50c804a9ff7","status":"verified","by":"hint","missing":["Qadi","Muhammad"],"hint":["زعم","شخص"],"offset":0,"leaf":"https://archive.org/details/rawdolkirtas/page/n5"},
+{"s":"source/ibn-abi-zar-al-anis-al-mutrib-bi-rawd-al-qirtas","loc":"p.7","hash":"c394af5e59a49c55","status":"verified","by":"hint","missing":["Salih","Abd","Halim","Granadan","Marinids"],"hint":["صالح","غرناطى"],"offset":0,"leaf":"https://archive.org/details/rawdolkirtas/page/n6"},
+{"s":"source/ibn-abi-zar-al-anis-al-mutrib-bi-rawd-al-qirtas","loc":"p.8","hash":"31262fa8bf568a22","status":"verified","by":"hint","missing":["Idrisids","Marinid"],"hint":["الادريسية","المرينى"],"offset":0,"leaf":"https://archive.org/details/rawdolkirtas/page/n7"},
+{"s":"source/ibn-abi-zar-al-anis-al-mutrib-bi-rawd-al-qirtas","loc":"p.8","hash":"66448d5a75a9a10a","status":"verified","by":"hint","missing":["Besides"],"hint":["الأسعار","نجوم"],"offset":0,"leaf":"https://archive.org/details/rawdolkirtas/page/n7"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.26","hash":"6244c2dff04dd0fa","status":"verified","by":"hint","missing":["Idrisids","Marinid"],"hint":["Othman","victorieux"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n24"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.28","hash":"a17933043eb254ec","status":"verified","by":"hint","hint":["recueil","moyenne"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n26"}
+]}

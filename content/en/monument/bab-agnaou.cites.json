@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1","loc":"p.185","hash":"1ca22195e0b4d254","status":"verified","by":"hint","missing":["Marrakesh"],"hint":["كناو","قصبة مراكش"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-134740/page/n184"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.132","hash":"3ba44c1f1afa58ba","status":"verified","by":"hint","hint":["sans corne","al-Kuhl"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n131"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.132","hash":"76c33904006ca12f","status":"verified","by":"hint","hint":["Aucun texte ne permet","xixe siècle"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n131"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.132","hash":"ef034b90bacde0b4","status":"verified","by":"hint","hint":["al-Kuhl","têtes de suppliciés","se faire craindre"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n131"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.134","hash":"194aff033215552d","status":"verified","by":"hint","terms":["Sidi","Muhammad"],"missing":["Abdallah"],"hint":["deux bastions","très probablement"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n133"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.134","hash":"5b67c3d4b645421a","status":"verified","by":"hint","terms":["Bab","Kuhl"],"missing":["Common","Sadat"],"hint":["porte des seigneurs","le peuple"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n133"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.135","hash":"ded5840c5117c2ad","status":"verified","by":"hint","missing":["Behind"],"hint":["koufiques","corps de garde"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n134"},
+{"s":"source/le-maroc-monmarche","loc":"p.129","hash":"3ac438037d5f7b6b","status":"verified","by":"hint","hint":["grès rouge","Bab Aguenaou"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n127"},
+{"s":"source/prosper-ricard-morocco","loc":"p.138","hash":"1d9f2bc7840af07c","status":"verified","by":"hint","terms":["Spain"],"missing":["Muslims"],"hint":["bit by bit","Bab Aguenau"],"offset":0,"leaf":"https://archive.org/details/ldpd_6352554_000/page/n137"}
+]}
