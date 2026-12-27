@@ -1,0 +1,34 @@
+{
+  "by": "Claude Opus 5.6",
+  "written": "2026-12-27",
+  "cards": [
+    {
+      "id": "the-treaty",
+      "matter": "What did the treaty of 1912 set up, and how did it come about?",
+      "order": "parties",
+      "views": [
+        {
+          "label": "Academic study",
+          "holder": "Abdallah Laroui (1977) and the country study edited by Harold D. Nelson (1986)",
+          "kind": "scholars",
+          "stated": "1977",
+          "says": "Laroui holds that by 1880 the Moroccan state was little more than a fiction, kept up for reasons that were not only diplomatic. {cite:abdallah-laroui-the-history-of-the-maghrib p.332 \"Under|dip- loiiiaLk\"} By the treaty the sultan lost the power to propose laws, and reforms were a matter for the representative of France. {cite:abdallah-laroui-the-history-of-the-maghrib p.347 \"Tunisia and Morocco lost|representative of France\"} In the two protectorates, he writes, loyalty to treaties that named no political reform was the pretext; the purpose was to control the people by keeping them subjects. {cite:abdallah-laroui-the-history-of-the-maghrib p.350 \"pretext|slams as subjects\"} The country study puts the weight elsewhere. In strict law, it says, the treaty did not take from Morocco its standing as a sovereign state, though all external powers and most internal ones passed to France. The sultan reigned but did not rule. In practice power lay with the French resident general, the Spanish high commissioner and, in Tangier, the international committee. {cite:us-army-area-handbook-series p.72 \"strictly legal|he did not rule\"} The sultan was caught between foreign intervention and growing disorder, signed, and then refused to put the treaty into effect. {cite:us-army-area-handbook-series p.72 \"increasing chaos|refused to put it\"} Within weeks riots broke out in Fez against his surrender. {cite:us-army-area-handbook-series p.73 \"riots broke out|surrender\"}"
+        },
+        {
+          "label": "The French government of the time",
+          "holder": "The French Republic, in the treaty (1912), and its Residency in Rabat (1922)",
+          "kind": "state",
+          "stated": "1912-03-30",
+          "says": "The treaty names its aim: a regular order in Morocco, resting on peace inside the country and general security, that will allow reforms and secure economic growth. It presents this as agreed by both governments. {cite:treaty-of-fez-1912-fr p.1 \"régime régulier|développement économique\"} The new order protects the religious position, the respect and the traditional prestige of the sultan, and France promises him constant support against any danger to his person or his throne. {cite:treaty-of-fez-1912-fr p.1 \"prestige traditionnel|constant appui\"} It lets France bring in the reforms that it judges useful, and occupy land with its army after notice to the makhzen. {cite:treaty-of-fez-1912-fr p.1 \"jugera utile|occupations militaires\"} Ten years later the Residency wrote that Morocco is a protectorate and not a colony, that it is an error to see the sultan as a mere fiction, and that France made it a point of honour to respect its signature. {cite:residence-generale-la-renaissance-du-maroc p.126 \"une colonie|sa signature\"} It read in the treaty the principle that the sultan keeps his sovereignty inside the country, under French control. France alone represents him abroad. He issues decrees, {cite:residence-generale-la-renaissance-du-maroc p.133 \"souveraineté interne|droit de contrôle\"} but the resident general gives them force of law. France takes the lead in reforms and supplies the help the Residency judged necessary. {cite:residence-generale-la-renaissance-du-maroc p.134 \"Aide et collaboration|quatre principes\"}"
+        },
+        {
+          "label": "The Moroccan nationalists",
+          "holder": "The Istiqlal Party (1944 and 1951) and Allal al-Fasi (1948)",
+          "kind": "movement",
+          "stated": "1944-01-11",
+          "says": "The manifesto of 1944 holds that Morocco had always been a free and sovereign state until a protectorate was imposed on it. {cite:manifesto-of-independence-1944-fr p.1 \"treize siècles|imposé\"} The protectorate was meant to bring reforms without touching the sovereignty of the Moroccan people under their king, but its authorities put direct rule in its place, for the benefit of French settlers. It says Moroccans lost public freedoms and any effective voice in government. {cite:manifesto-of-independence-1944-fr p.1 \"administration directe|colonie française\"} Al-Fasi says the people had looked to the sultan for democratic rule. International pressure and France's refusal to recognise him led to concessions and popular anger. Matters ended with the attack of the French army on Fez and the declaration of the protectorate, {cite:fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah p.127 \"هجوم الجيش الفرنسى|واعلان الحماية\"} and he calls the treaty a contract between a strong state and a weak one, a test of French good faith that ended in direct rule. The people, he says, were never consulted. {cite:fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah p.312 \"التعاون الصادق|حكم مباشر\"} The party's book of 1951 says that the sultan was forced to sign. In law, it argues, Morocco kept its own international legal standing and France had to respect the foundations of its constitution. {cite:al-maghrib-al-aqsa-marrakush p.68 \"أرغم مولاى عبد الحفيظ|وشخصية قانونية\"} In practice, it holds, a protectorate is a colonial institution, the result of pressure backed by force under the cover of a contract. {cite:al-maghrib-al-aqsa-marrakush p.64 \"مؤسسة استعمارية|ضغط معزز بالقوة\"}"
+        }
+      ]
+    }
+  ]
+}
