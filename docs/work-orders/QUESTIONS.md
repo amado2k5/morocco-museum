@@ -1,0 +1,47 @@
+# Questions that came up in phase B
+
+The form is in [the handoff](../HANDOFF-PHASE-B.md), section 7: the work order, what was found, the ways out, and the one that the
+builder of phase B would take. The work goes on meanwhile with the pick, or without the thing, as each entry says.
+
+## 1. Order 00: the class of a paper of the United Nations whose line says "read and cite only"
+
+**Found.** The manifest lines of 51 papers of the United Nations that came on 26 December 2026 have the class `read-only` and the
+sentence "UN document, no open licence stated: read and cite only". Order 00, rule 12, lets the class of the line stand when both the
+sentence and the class forbid copying: `read-only`. Order 08, rule 14, gives an official text the class `official-cite` whatever
+its line says. The older papers of the same series on the shelf are `official-cite`. The difference is one thing: from an `official-cite`
+text the museum may quote one short phrase under the name of its author; from a `read-only` text it quotes nothing.
+
+1. Keep `read-only`, as the line says. No resolution of these 51 is quoted; each is cited and told in the museum's own words.
+2. Give every paper of the United Nations on the shelf `official-cite`, by a rule in `class_of` with a test.
+3. Ask the ground work to change the sentence of the lines to "Official document, read and cited", which the reader of licences knows.
+
+**Pick:** 1 until it is answered, because it is the stricter; then 2.
+
+## 2. Order 00: two files that no row of `schema/imports.json` names
+
+**Found.** The plan prints "no tool" for `/Volumes/LaCie/country-museums/osm/extracts/morocco.osm.pbf` (an extract of OpenStreetMap) and
+for `index/wikipedia-openings/openings.jsonl` (the openings of Wikipedia articles). Neither was imported.
+
+1. The extract: a row for the tool of order 14 (roads and crossings), in the place of further requests to a public server. The
+   openings: a row in `noTool`, as an index that helps a reader to find people and that no record is made from.
+2. Leave both out for good.
+
+**Pick:** 1, each in the pull request of the order that first uses it.
+
+## 3. Order 00: fourteen files for "Morocco today" that the shelf cannot read
+
+**Found.** They have live lines and no row in `schema/documents.json`, so the plan goes on showing them as new. Below
+`documents/official/morocco-since-1999/`:
+
+- `ier/`, the seven files in Arabic (`ier-vol1-ar.pdf` to `ier-vol6-ar.pdf`, `ier-summary-ar.pdf`): the text layer gives other signs
+  than the page shows. The same seven texts are on the shelf in French.
+- `regions-2015/bo-6380-ar.pdf`, the organic laws in Arabic: the same fault. The three laws are on the shelf in French.
+- `cndh/rapport-annuel-2021-amz.pdf`: no text layer, and not read by machine (Tifinagh).
+- `hcp-census/rgph2014-first-results-note-ar.pdf`: the text layer turns the figures round ("4102" for 2014).
+- `hcp-census/`, one `.docx`, two `.doc` and one `.xlsx`: the shelf has no form for them, and they have no pages to cite.
+
+1. Ask the ground work for a machine reading of the first ten, and for a PDF of the four files of the census authority if its site has one.
+2. Teach the shelf to read `.docx` and `.xlsx`, with a paragraph or a cell in the place of a page. That is a new kind of locator.
+3. Leave them out.
+
+**Pick:** 1. The ground work has the request. Nothing waits for them: no order names one of the fourteen as its only source.
