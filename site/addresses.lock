@@ -844,6 +844,7 @@
 /door/harbour/in/nineteenth-century-crises/
 /door/harbour/in/protectorates/
 /door/kasbah/in/almohads/
+/door/kasbah/in/almoravids/
 /door/kasbah/in/moulay-ismail-successors/
 /door/kasbah/in/sidi-mohammed-to-isly/
 /door/kasbah/in/wattasids-portuguese-coast/
@@ -858,6 +859,7 @@
 /door/zawiya/in/saadians/
 /door/zawiya/in/sidi-mohammed-to-isly/
 /door/zawiya/in/wattasids-portuguese-coast/
+/door/zawiya/in/zawiyas-corsairs-first-alawis/
 /door/zawiya/land/fez-meknes-sais/
 /door/zawiya/land/strait-and-jbala/
 /doors/
@@ -925,6 +927,7 @@
 /doors/monuments/kind/tomb/
 /doors/monuments/kind/tower/
 /doors/monuments/kind/villa/
+/doors/monuments/kind/wall/
 /doors/monuments/kind/water-work/
 /doors/monuments/kind/zawiya/
 /doors/monuments/l/
@@ -1005,6 +1008,7 @@
 /land/gharb-and-sebou/place/
 /land/high-atlas/person/
 /land/high-atlas/place/
+/land/middle-atlas/monument/
 /land/middle-atlas/person/
 /land/middle-atlas/place/
 /land/moulouya-east-figuig/monument/
@@ -1416,6 +1420,7 @@
 /period/wattasids-portuguese-coast/person/
 /period/zawiyas-corsairs-first-alawis/object/
 /period/zawiyas-corsairs-first-alawis/person/
+/period/zenata-emirates/person/
 /person/leo-africanus/i-features/
 /place/agadir/i-born-in-person/
 /place/agadir/i-died-in-person/
