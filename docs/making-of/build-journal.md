@@ -656,3 +656,10 @@ archive. The estimate was 6.7 hours; the run took two and a quarter.
 **What was looked at.** 80 views of the built atlas, in both themes, by the builder and then by a fresh helper who had no part in the work. Neither found a fault in the ground: no seam, no hole, no tile of the wrong theme.
 The helper named three things in the lines that lie on the ground, which the tiles do not draw. The river Sous makes a hook beside its mouth near Inezgane from zoom 9 on, the Sebou runs in
 straight pieces at zoom 11, and the coast of Spain is coarse. The lines come from Natural Earth, which is drawn for smaller scales.
+
+## 27 December 2026: the first start of the graph sync
+
+The founder started the sync, and it stopped at its first step: it could not find the package that turns Markdown into HTML. The job installs no package, because it holds the secrets of
+the database. The sync reads the stories, and the file of the stories had begun to use the file that writes Markdown. A test holds the rule, but it followed the imports of the checks and not those of the sync.
+
+The part of a written text that needs no package has a file of its own now (`site/lib/written.ts`), and the test follows the sync too. The job still installs nothing.
