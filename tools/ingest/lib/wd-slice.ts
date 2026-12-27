@@ -481,10 +481,10 @@ export function lineOfMonument(kind: string, kindWord: string, place: string | u
  * seat and gives no years for it. "Its seat was Fez" beside the years of the state says that Fez was the seat from
  * the first year, and the Marinids took Fez in 1248: so the line says "a seat", which claims no year.
  */
-export function lineOfState(kindWord: string, start: DateV | undefined, end: DateV | undefined, seats: string[]): string {
+export function lineOfState(kindWord: string, start: DateV | undefined, end: DateV | undefined, seats: string[], today = false): string {
   const exact = isExactDate(start) && isExactDate(end);
   const years = exact ? `, ${yearInWords(start.y)} to ${yearInWords(end.y)}` : isExactDate(start) && !end ? `, from ${yearInWords(start.y)}` : '';
-  const seat = seats.length > 1 ? `; seats of the state were ${listed(seats)}` : seats.length ? `; a seat of the state was ${seats[0]}` : '';
+  const seat = seats.length > 1 ? `; seats of the state ${today ? 'are' : 'were'} ${listed(seats)}` : seats.length ? `; a seat of the state ${today ? 'is' : 'was'} ${seats[0]}` : '';
   return `${capital(kindWord)}${years}${seat}.`;
 }
 

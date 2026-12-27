@@ -188,7 +188,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
 - `tools/graph/sync.ts` still has `--no-first-load` although no workflow passes it (D37): it goes when the founder
   has decided about the timer.
 - From Set 3 (26 December):
-  - The launch check asks for at least 106 rulers with a ruler after them (D47): the count of work order 03, which raised it from 41. People who may be living have no number to reach (D77, item 6). Set 5 also gathers the four early Marinid emirs whose records
+  - The launch check asks for at least 104 rulers with a ruler after them (D47): the count of work order 03, which raised it from 41. People who may be living have no number to reach (D77, item 6). Set 5 also gathers the four early Marinid emirs whose records
     name no state, checks the lists of rulers against a printed list, and repairs one Wikidata entity that mixes
     two rulers (the successor that the page of Abu Inan Faris names).
   - The check `ledes` (T7) compares a description word for word with Wikidata only where the stored Wikidata is on

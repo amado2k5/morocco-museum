@@ -165,6 +165,7 @@ test('the line of a ruler and the line of the tie are built from the statements 
   assert.equal(lineOfState('sultanate', y(1215), y(1465), ['Fez']), 'Sultanate, 1215 to 1465; a seat of the state was Fez.');
   assert.equal(lineOfState('sultanate', y(1215), y(1465), ['Fez', 'Marrakesh']), 'Sultanate, 1215 to 1465; seats of the state were Fez and Marrakesh.');
   assert.equal(lineOfState('sultanate', y(1200, 'century'), y(1465), []), 'Sultanate.');
+  assert.equal(lineOfState('kingdom', y(1956), undefined, ['Rabat'], true), 'Kingdom, from 1956; a seat of the state is Rabat.');
 });
 
 test('a birth and a death that contradict each other: the doubtful date is left out, and none is guessed', () => {

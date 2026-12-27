@@ -45,6 +45,8 @@ test('the steps of the rulers follow the rules in their order, and never contrad
       // The Marinid Abu Yusuf Yaqub follows the last Almohad caliph in the source, and a Marinid in the line of his own state: the step keeps to the state.
       const over = (p: string): Set<string> => new Set(dated.filter((x) => x.person === p).map((x) => stateOfRule(x.officeId ?? '', ruleYears(x)![0], table)));
       const share = (p: string): boolean => [...over(p)].some((x) => over(id).has(x));
+      // The last Idrisid ruled to 974 and the first Almoravid from 1042: more than fifty years apart is no step.
+      if (began(id) - Math.max(...dated.filter((x) => x.person === e[1]).map((x) => ruleYears(x)![1])) > 50) continue;
       const own = r.nb?.e !== undefined && !share(e[1]) && share(r.nb.e);
       // One who ruled more than once has one step before the first rule and one after the last: a rule between them follows by its years.
       const years = (p: string): [number, number][] => dated.filter((x) => x.person === p).map((x) => ruleYears(x)!);
@@ -81,21 +83,22 @@ test('a ruler who ruled two times: "earlier" is the ruler before the first rule,
 });
 
 test('a governor with no ruler above stands in the line of the rulers', () => {
-  const s = succession([ruler('e', 'topic/king', 610, 641), ruler('w', 'topic/governor', 640, 664), ruler('t', 'topic/king', 700, 720)], RULES, () => false);
+  const s = succession([ruler('e', 'topic/king', 610, 641), ruler('w', 'topic/governor', 640, 664), ruler('t', 'topic/king', 690, 720)], RULES, () => false);
   assert.deepEqual([s.get('person/e')?.l, s.get('person/w')?.l, s.get('person/t')?.e], ['person/w', 'person/t', 'person/w']);
 });
 
-test('succession: the same office comes first, then a rule whose years touch; a hundred years apart is no neighbour', () => {
+test('succession: the same office comes first, then a rule whose years touch; more than fifty years apart is no neighbour', () => {
   const people = [
     ruler('a', 'topic/king', 100, 110), ruler('b', 'topic/king', 110, 120), ruler('g', 'topic/governor', 105, 112),
-    ruler('h', 'topic/governor', 112, 125), ruler('far', 'topic/king', 400, 410),
+    ruler('h', 'topic/governor', 112, 125), ruler('far', 'topic/king', 171, 180),
   ];
   const s = succession(people, RULES, () => false);
   assert.deepEqual(s.get('person/b'), { e: 'person/a' });
   // The governor of the same years is no neighbour of the king while a king stands beside him.
   assert.equal(s.get('person/a')?.l, 'person/b');
   assert.equal(s.get('person/g')?.l, 'person/h');
-  assert.equal(s.get('person/far'), undefined);
+  // It has an entry without a step: nobody who only lived in the same years takes the place.
+  assert.deepEqual(s.get('person/far'), {});
 });
 
 test('the steps stay in the line of one state; the last ruler leads to the next state when that one began to rule later', () => {
@@ -245,5 +248,18 @@ test('the rulers of the museum: no ruler of a named state stands under another c
       const named = namedChapter(store.byId.get(row.reign.officeId ?? ''));
       if (named) assert.equal(c.id, named, `${row.reign.person} stands under ${c.id}`);
     }
+  }
+});
+
+test('a living ruler who still rules leaves no gap; an open rule of long ago does', () => {
+  const chapters = [{ id: 'period/old', start: 700, end: 800 }, { id: 'period/now', start: 1999, end: null }] as never;
+  const reign = (person: string, from: number, to?: number): Reign => ({ person, kind: 'office', via: 'held_office', office: 'King', from, ...(to === undefined ? {} : { to }) });
+  const got = rulersByChapter([reign('person/a', 749), reign('person/b', 760, 799), reign('person/k', 1999)], chapters, (y) => (y < 800 ? 'period/old' : 'period/now'), () => undefined, 2026, undefined, (x) => x.person !== 'person/b');
+  assert.deepEqual(got.chapters.map((c) => c.gaps), [[[750, 759]], []]);
+});
+
+test('no state has a step to another by its years alone', () => {
+  for (const s of store.byClass.get('state')!) for (const n of [s.nb?.e, s.nb?.l]) {
+    if (n) assert.ok([...(s.rel ?? []), ...(store.byId.get(n)!.rel ?? [])].some((e) => (e[0] === 'follows' || e[0] === 'successor_of') && (e[1] === n || e[1] === s.id)), `${s.id} -> ${n}`);
   }
 });

@@ -25,7 +25,7 @@ export function rulerRules(root: string, chapters: { id: string; start: number; 
 }
 
 /** Beyond this many years the ruler before is no neighbour. */
-const FAR = 100;
+const FAR = 50;
 
 /** What the order of the rulers needs of one rule: who, the years, and the number of the dynasty where there is one. */
 export type Place = { person: string; a: number; b: number; dynasty?: number };
@@ -120,6 +120,8 @@ export function succession(people: Iterable<Person>, rules: RulerRules, isHouse:
     const order = states.flatMap((state) => inOrder(here.filter((r) => r.state === state), (x) => x, said));
     // From one state to the next: both of the line, and the later one began to rule later.
     const joins = (p: (typeof order)[number], q: (typeof order)[number]) => p.state === q.state || (main.includes(p.state) && main.includes(q.state) && p.a <= q.a);
+    // Every ruler has an entry, also without a neighbour: nobody who only lived in the same years stands in its place.
+    for (const r of order) out.set(r.person, {});
     const [firstAt, lastAt] = [new Map<string, number>(), new Map<string, number>()];
     order.forEach((r, i) => { if (!firstAt.has(r.person)) firstAt.set(r.person, i); lastAt.set(r.person, i); });
     // The nearest rule of another person, before the first rule and after the last rule.

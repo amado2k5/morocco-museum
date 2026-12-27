@@ -27,7 +27,7 @@
     ["state/french-protectorate-in-morocco", "Q907234", "French protectorate in Morocco", "The protectorate of France in Morocco.", "protectorate"],
     ["state/spanish-protectorate-in-morocco", "Q457242", "Spanish protectorate in Morocco", "The protectorate of Spain in Morocco.", "protectorate"],
     ["state/france", "Q142", "France", "Held the protectorate in Morocco from 1912 to 1956.", "state", "", "1912/1956"],
-    ["state/spain", "Q29", "Spain", "Held the protectorate in the north of Morocco, Spanish Sahara, and Sidi Ifni until 1969.", "state", "", "1884/1976"],
+    ["state/spain", "Q29", "Spain", "Held the protectorate in the north of Morocco until 1956, Sidi Ifni until 1969, and Spanish Sahara until 1976.", "state", "", "1884/1976"],
     ["state/mauritania", "Q1025", "Mauritania", "Held a part of Western Sahara from 1976 to 1979.", "republic", "western-sahara", "1976/1979"],
     ["state/tangier-international-zone", "Q3497642", "Tangier International Zone", "The international zone of Tangier.", "international-zone"],
     ["state/spanish-sahara", "Q689837", "Spanish Sahara", "The colony of Spain in Western Sahara.", "colony", "western-sahara"],

@@ -25,6 +25,7 @@
 // Writes data/<class>/wikidata-NN.jsonl for state, person, monument, event, group, work and topic.
 // Needs no network.
 import { readFileSync } from 'node:fs';
+import { year as yearInWords } from '../../site/lib/dates.ts';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
@@ -522,10 +523,18 @@ for (const s of states.values()) {
   const seats: string[] = [];
   for (const item of best(e, 'P36')) {
     const place = placeOf.get(val<string>(item));
-    if (!place) { bump('seat of a state that is no place record: no relation'); continue; }
     const [from, to] = [year(quals(item).P580), year(quals(item).P582)];
+    // A seat for a part of the time is said with its years: Temsamane was the seat of Nekor from 710 to 760, and then Nekor.
+    const during = (name: string): string => (from !== undefined && to !== undefined && (from !== s.start?.y || to !== s.end?.y) ? `${name} (${yearInWords(from)} to ${yearInWords(to)})` : name);
+    if (!place) {
+      const name = nameOf(val<string>(item));
+      // The capital of a power abroad says nothing of its part here (Rio de Janeiro, for the Portuguese empire).
+      if (name && isLatin(name) && !s.row.here) seats.push(during(name));
+      bump('seat of a state that is no place record: no relation, its name in the line');
+      continue;
+    }
     rel.push(['seat_at', place.id, { s: 0, ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) }]);
-    seats.push(place.label);
+    seats.push(during(place.label));
   }
   // A seat that the entity lacks, from a page of a book (schema/record-fixes.json, `rels`).
   const paged: Src[] = [];
@@ -549,7 +558,7 @@ for (const s of states.values()) {
   // The comparison of the rulers with a printed list, where a person made it.
   const compared = COMPARED.get(s.id);
   push('state', {
-    id: s.id, kind: s.kind, label: s.label, names, desc: lineOfState(s.kindWord, s.start, s.end, seats),
+    id: s.id, kind: s.kind, label: s.label, names, desc: lineOfState(s.kindWord, s.start, s.end, seats, e.q === country().wikidata),
     ...(s.row.tie ? { tie: s.row.tie } : {}), ...datesOfEntity(compared ? [...from, compared[3]] : from, e.q, s.start, s.end), rel, ext: { wikidata: e.q }, src: compared ? [...from, compared[3]] : from, prov: PROV,
     ...(compared ? { x: { compared: { from: compared[1], to: compared[2], s: from.length } } } : {}), imp: s.row.line ? 1 : 2, ...(s.row.flag ? { flags: [s.row.flag] } : {}),
   }, e);
@@ -576,6 +585,8 @@ for (const r of rulers) {
 }
 
 /** The states, or the offices, that each ruler held. */
+/** True for one of two who began to rule in one year over one state: rivals, and neither came after the other. */
+const beganWith = (rule: { replaces?: string; over: string; from?: number }): boolean => rulers.find((r) => r.e.q === rule.replaces)?.rules.some((s) => s.over === rule.over && s.from !== undefined && s.from === rule.from && (s.to ?? s.from) - s.from >= 2) ?? false;
 const ruledOver = new Map(rulers.map((r) => [r.e.q, new Set(r.rules.map((s) => s.over))]));
 for (const r of rulers) {
   const { e, rules, start, end } = r;
@@ -657,7 +668,7 @@ for (const r of rulers) {
 
   const words = rules.map((s) => ({ ...s, stateLabel: states.get(s.over)?.label ?? OFFICE_RECORDS.get(s.over)!, kindWord: states.get(s.over)?.kindWord ?? '', officeWord: OFFICES.get(s.office) ?? STATE_OFFICES.find((o) => o.wikidata === s.office)?.word ?? '', ...(states.get(s.over)?.years ? { stateYears: states.get(s.over)!.years! } : {}) }));
   // "After" is said of the ruler before in the same state: the first Almoravid did not come after the last Idrisid.
-  const before = rules.length === 1 && rules[0]!.replaces && ruledOver.get(rules[0]!.replaces)?.has(rules[0]!.over) ? person(rules[0]!.replaces) : undefined;
+  const before = rules.length === 1 && rules[0]!.replaces && ruledOver.get(rules[0]!.replaces)?.has(rules[0]!.over) && !beganWith(rules[0]!) ? person(rules[0]!.replaces) : undefined;
   const otherNumber = numberDiffers(e.en!, e.ar);
   if (otherNumber) { bump('Arabic name of a ruler with another number than the English label: not shown'); console.log(`  another number: ${e.q} "${e.en}" and "${e.ar}"`); }
   const wrote = AUTHORS.get(e.q);
@@ -882,9 +893,11 @@ for (const [slug, label, q, , stateId, name] of GROUPS.houses as [string, string
   const e = s?.e.q === q ? s.e : houseEntities.get(q);
   if (!s || !e) throw new Error(`schema/groups.json (houses): ${stateId} is no state of the museum, or the stored file has no ${q}`);
   if (!e.aen?.includes(name)) throw new Error(`schema/groups.json (houses): ${q} has no name "${name}" in the stored Wikidata`);
-  const line = lineOfHouse(s.label, s.years), alone = e !== s.e, src = [srcOf(q)];
+  // The 'Alawi house is older than the kingdom of today: it is a house of the country.
+  const older = s.e.q === country().wikidata && (dateOf(e, ABOUT, 'P571')?.y ?? Infinity) < (s.start?.y ?? -Infinity);
+  const line = older ? `Ruling house of ${country().name}.` : lineOfHouse(s.label, s.years), alone = e !== s.e, src = [srcOf(q)];
   push('group', {
-    id: `group/${slug}`, kind: 'family', label, names: alone ? namesWith(e, label) : [{ t: name, lang: 'en', type: 'variant', s: 0 }], desc: line, tie: `Ruling house of the ${s.label}.`,
+    id: `group/${slug}`, kind: 'family', label, names: alone ? namesWith(e, label) : [{ t: name, lang: 'en', type: 'variant', s: 0 }], desc: line, tie: older ? line : `Ruling house of the ${s.label}.`,
     ...(alone ? { ...datesOfEntity(src, q, dateOf(e, ABOUT, 'P571'), dateOf(e, ABOUT, 'P576')), ext: { wikidata: q } } : {}),
     rel: [['house_of', stateId, { s: 0 }], ...(s.chapter ? [['in_period', s.chapter, { s: 0, by: 'state' }] as Rel] : [])], src, prov: PROV, imp: 2,
   }, e);

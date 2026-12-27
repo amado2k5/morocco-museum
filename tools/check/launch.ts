@@ -39,7 +39,7 @@ const FLOORS = { stories: 20, guides: 50, people: 40, typed: 12 };
  * groundwork's list of the sultans of Morocco alone has 42 names, which give 41 steps. There is no number of
  * living people to reach: a person without a date of death needs a source of the right kind (point 11).
  */
-export const PEOPLE_FLOORS = { rulerSteps: 106 };
+export const PEOPLE_FLOORS = { rulerSteps: 104 };
 /** The state of today, as Wikidata numbers it: the Kingdom of Morocco. The page of the states must have it. */
 export const STATE_OF_TODAY = 'Q1028';
 

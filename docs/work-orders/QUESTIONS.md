@@ -178,13 +178,18 @@ their rules go to 1227 and 1229. It lets Abu Bakr ibn Faris be born in 1340, and
 
 **Found.** Six states were compared, each name and year against the page image. The museum's list is never corrected to the book. A difference of one year is not named here.
 
-- Idrisids, p. 35: the book ends with Hasan (922) and gives the dynasty until 985. The museum has three more rulers, to 974.
+- Idrisids, p. 35: the book ends with Hasan (922, in the museum 925) and gives the dynasty until 985. The museum has three more rulers, to 974. The book begins Idris II in 793, the museum in 791, the year in which
+  the source lets him be born and rule; the account of the state tells of the oath at eleven.
 - Almoravids, pp. 41-43: the book begins with Abu Bakr in 1056 and gives Yusuf from 1087. The museum has two emirs before, from 1042, and Yusuf from 1061, beside Abu Bakr.
 - Almohads, pp. 45-47: the book counts Abd al-Mu'min from 1130, the museum from 1147, the year of Marrakech. The thirteen caliphs are the same.
 - Marinids, pp. 57-59: the book has rulers whom the museum has not: Abd al-Halim (1361), Abd al-Rahman beside Ahmad (1374), al-Muntasir (1384), Faris (no year), Sa'id and Ya'kub (1416). It gives Abu Sa'id from 1408, the museum
   from 1398; Abd Allah from 1424, where the museum has Abd al-Haqq II from 1420; and the sharif from 1470, the museum from 1465. The museum has Umar (1258 to 1259), whom the book has not.
-- Wattasids, p. 58: the first three begin in 1470, 1500 and 1530 in the book, and in 1472, 1504 and 1526 in the museum. The last, Muhammad, begins in 1550 in the book and in 1545 in the museum. Ali Abu Hassun is not in the book.
-- Saadis, p. 61: the book begins with Muhammad in 1544. The museum has his father and his brother before him, from the office "Sultan of Morocco".
+- Wattasids, p. 58: the first is "Sa'id, Shaykh Wat'as" in the book and Muhammad al-Shaykh in the museum. The first three begin in 1470, 1500 and 1530 in the book, and in 1472, 1504 and 1526 in the museum. The last, Muhammad, begins in 1550 in the book and in 1545 in the museum. Ali Abu Hassun is not in the book.
+- Saadis, p. 61: the book calls Shaykh, Abu Faris and Zaydan rivals from 1603, and gives Zaydan alone from 1608. The museum has the three from 1603, and the page of the rulers says that they began in one year.
+  The book begins with Muhammad in 1544. The museum has his father and his brother before him, from the office "Sultan of Morocco".
+
+- 'Alawis, p. 61 ("Filali Sharifs"): the book begins al-Rashid in 1664, the museum in 1666. It has Hisham in 1792, whom the museum has not, and Sulayman from 1795, the museum from 1792. These sultans have no state
+  record, so no page says that they were compared.
 
 1. The lists stay, each page says with which pages it was compared, and this entry holds the differences.
 2. A second printed list is found, and the rulers whom only the book has are looked for there.
@@ -210,3 +215,17 @@ gave the years and the part for Carthage, the Vandal kingdom, the Byzantine empi
 2. The names come from the shelf now, by a search for the rulers of Fez between 974 and 1069.
 
 **Pick:** 1, built. The search belongs to order 16, which reads the books for the chapter of these years.
+
+## 19. Order 03: words of the sources about rulers and parties, which a reader can misread
+
+**Found** by the fresh reader. Four points rest on the words of a source, and no other page on the shelf was read against them.
+
+- Abu Abdallah al-Qa'im (until 1517) and Ahmad al-A'raj (1517 to 1544) held the south. The stored Wikidata gives them the office "Sultan of Morocco", in the years of the Wattasid sultans at Fez. The Saadi state begins in 1549 in the same source.
+- The sultan Zaydan stands under the heading "Abu al-Maali", which is the label of islam.museum. His page has "Zidan al-Nasir" among the names. islam.museum also says that he lived in Iran, with low confidence.
+- islam.museum lets an agent of al-Mansur poison Idris I. The account of the Idrisids puts his flight after 786.
+- The battles of the Western Sahara war name "the Sahrawi Arab Democratic Republic" where the source does, and the war names "the Polisario Front". `frames.md` has the first as a term of its holder.
+
+1. The words stay as each source has them, with the source beside each.
+2. A line of the museum's own says it: "ruled in the south" for the two Saadis, and "the Polisario Front" in every line of the war.
+
+**Pick:** 1, built. Then 2, with a page of a book for the Saadis in order 16. The label and the two statements of islam.museum are for its builders.

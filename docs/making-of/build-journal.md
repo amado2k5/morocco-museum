@@ -642,4 +642,8 @@ to Abd el-Krim. Each state has its own line now.
 
 **The printed list.** Six lists were compared with Stanley Lane-Poole's tables of 1894, from the images of the pages. The differences stand in `QUESTIONS.md`, and no record was changed to follow the book.
 
+**The fresh reader** read every state, every ruler, their pages and the events of the Western Sahara war, and named 22 points. The page of the rulers had put a gap after the reigning king. The page of the Idrisids led on to
+the Kingdom of England, because the states stood in one line by their first years. The page of the kingdom did not say where the sultans before 1956 are. These are repaired, and so are the words about seats, about three sultans who
+began in one year, and about five rulers whose sources do not agree on the end of their lives. What rests on the words of a source is entry 19 of `QUESTIONS.md`.
+
 **What waits.** Four entities stand for the state of the 'Alawi sultans, and they do not agree about its years. Until the founder answers, the sultans stand under their office.
