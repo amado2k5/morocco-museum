@@ -46,7 +46,7 @@ function stretchesPart(store: Store, r: R, notes: Notes): Raw {
   // The number on the map stands in the middle of the longest line of the stretch.
   const marks = rows.flatMap((x, i) => { const l = [...(x.line ?? [])].sort((a, b) => b.length - a.length)[0]; return l?.length ? [{ n: i + 1, at: l[Math.floor(l.length / 2)]! }] : []; });
   const map = marksMap(marks, t('road.stretches.map'), rows.flatMap((x) => x.line ?? []));
-  return h`<section class="road" aria-labelledby="h-stretches">${countHead(2, t('road.stretches'), rows.length, 'h-stretches')}<p class="tally-note">${t('road.stretches.note')}</p>
+  return h`<section class="road" aria-labelledby="h-stretches">${countHead(2, t('road.stretches'), rows.length, 'h-stretches')}<p class="tally-note">${t('road.stretches.note')}${r.src.some((s) => s.id === 'source/itiner-e') ? ` ${t('road.cert.note')}` : ''}</p>
 ${map}<div class="table-wrap" tabindex="0" role="region" aria-label="${t('road.stretches')}"><table class="rows"><thead><tr><th scope="col">${t('road.number')}</th><th scope="col">${t('road.from')}</th><th scope="col">${t('road.to')}</th><th scope="col">${t('road.length')}</th><th scope="col">${t('road.cert')}</th></tr></thead><tbody>${rows.map((x, i) =>
     h`<tr><td>${i + 1}</td><td>${end(x.from)}</td><td>${end(x.to)}</td><td>${length(x.km)}</td><td>${x.cert ?? ''}${r.src[x.s ?? -1] ? notes.mark(r.src[x.s!]!) : ''}</td></tr>`)}</tbody></table></div></section>`;
 }

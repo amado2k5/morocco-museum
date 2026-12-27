@@ -708,6 +708,7 @@
   "road.map.gap": "Straight lines join the stops that have a position; they do not show where the road ran.",
   "road.stretches": "The stretches of this road",
   "road.stretches.note": "Each row is the way between two ends as the source names them. The word in the column “How sure” is the word of the source.",
+  "road.cert.note": "Itiner-e uses three words: Certain, Conjectured and Hypothetical. Its data file does not define them. The museum does not say that a road ran where a line is conjectured or hypothetical.",
   "road.stretches.map": "The lines are the ways as the source draws them.",
   "road.number": "Number",
   "road.from": "From",

@@ -68,7 +68,7 @@
     "edition": {"out": "Editions in the library", "in": "An edition of"},
     "same_as": {"out": "The same as", "in": "The same as"},
     "near": {"out": "Near", "in": "Ancient places and structures near here"},
-    "on_route": {"out": "On the road", "in": "Places on this road"},
+    "passes": {"out": "Places on this road", "in": "On the road"},
     "namesake_near": {"out": "A place with a like name near here", "in": "A place with a like name near here", "sym": true}
   }
 }

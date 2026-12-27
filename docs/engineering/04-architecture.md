@@ -134,7 +134,7 @@ Egypt's names where the meaning is the same (`located_in`, `part_of`, `ruler_of`
 `capital_of`, `built`, `commissioned`, `held_by`, `made_in`, `found_at`, `depicts`, `occurred_at`, `author_of`,
 `member_of`, `parent_of`, `spouse_of`, `teacher_of`, `born_in`, `died_in`, `buried_in`, `in_period`, `under_state`,
 `about`, `same_as`, `example_of`, `made_of`) and adds what Morocco needs: `in_land` (place → land), `rose_in`,
-`seat_at`, `reached` (state or period → land or place: the three marks of the Turns), `on_route` (place → route),
+`seat_at`, `reached` (state or period → land or place: the three marks of the Turns), `passes` (route → place: the edge stands in the record of the road, because the records of the places belong to other tools),
 `minted_at` (coin → place), `of_people` (person or place → group: tribe, confederation, community), `of_order`
 (person or zawiya → Sufi order), `signed_at`, `party_to` (state → treaty).
 

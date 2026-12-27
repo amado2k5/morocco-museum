@@ -78,7 +78,7 @@ export function protectedSection(r: R, notes: Notes, file: Protected | undefined
 }
 
 /** "al-Thurayya joins this place to …": the routes that no book of the museum names. */
-export function thurayyaLine(store: Store, r: R, notes: Notes, file: Thurayya | undefined = r.cls === 'place' ? thurayya() : undefined): Raw | '' {
+export function thurayyaLine(store: Store, r: R, notes: Notes, file: Thurayya | undefined = r.cls === 'place' || r.cls === 'monument' ? thurayya() : undefined): Raw | '' {
   const rows = (file?.rows ?? []).filter((x) => x.place === r.id);
   if (!rows.length) return '';
   return h`<section class="thurayya" aria-labelledby="h-thurayya"><h2 id="h-thurayya">${t('thurayya.title')}</h2><p>${t('thurayya.joins')} ${rows.map((x, i) => {
