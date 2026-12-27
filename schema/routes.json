@@ -1,0 +1,4 @@
+{
+  "about": "The roads that a reader took from the pages of a book (work order 14, rule 11), read by tools/ingest/roads.ts. A row has `id`, `kind` (schema/kinds.json), `label`, `desc`, `stops` in the order of the road (`id` a record, or `t` the words of the book), and `stretches`, one for each way between two stops, with its `source` and the page in it (`loc`); `chapter` when the book gives the age; `by` and `on` name the reader and the day. The page was opened as a picture. No row is written from memory. The candidates stand in docs/work-orders/QUESTIONS.md and wait for an answer.",
+  "rows": []
+}

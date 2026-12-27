@@ -33,7 +33,8 @@ page of its parent and an entry of the search, and it is no node of the graph.
 2. It has a stated tie to Morocco: a place of the museum, a state of the museum, a chapter, or a link to a
    record that has one (`schema/ties.json`).
 3. It has something to read or to see beyond its name: an account; or a picture; or three or more sourced facts
-   or links of different kinds; or, for a place, a position.
+   or links of different kinds; or, for a place, a position. For a road only one thing counts: two places with a record
+   on it, each named by a source (work order 14, rule 17).
 
 The generator applies the floor, the check `gaps` counts what lies below it by class and chapter, and the
 method page states the numbers.

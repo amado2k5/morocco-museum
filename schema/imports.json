@@ -13,7 +13,7 @@
     "objects": {"run": ["node tools/ingest/objects/met.ts", "node tools/ingest/objects/aic.ts", "node tools/ingest/objects/cleveland.ts", "node tools/ingest/objects/mia.ts", "node tools/ingest/objects/princeton.ts", "node tools/ingest/objects/nga.ts", "node tools/ingest/objects/berlin.ts", "node tools/ingest/objects/walters.ts"]},
     "commons": {"run": ["node tools/ingest/commons-media.ts"]},
     "pictures": {"run": ["node tools/ingest/pictures.ts --most 3 --total 3000"]},
-    "roads": {"run": [], "waits": "work order 14"},
+    "roads": {"run": ["node tools/ingest/roads.ts"]},
     "library": {"run": ["python3 -I tools/ingest/library_export.py", "node tools/ingest/library.ts"]},
     "documents": {"run": ["python3 -I tools/library/documents.py", "node tools/ingest/documents.ts"]},
     "measures": {"run": ["node tools/ingest/must.ts", "node tools/check/coverage.ts"]}
@@ -24,7 +24,7 @@
     "build_rivers": "atlas",
     "met": "objects", "aic": "objects", "cleveland": "objects", "mia": "objects", "princeton": "objects", "nga": "objects", "berlin": "objects", "walters": "objects",
     "commons-media": "commons",
-    "ancient": "ancient", "lists": "lists", "library_export": "library",
+    "ancient": "ancient", "roads": "roads", "lists": "lists", "library_export": "library",
     "documents": "documents"
   },
   "rows": [
@@ -108,8 +108,11 @@
     {"path": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.dbf", "tool": "build_rivers"},
     {"path": "places/natural-earth-git/", "waits": "work order 13"},
     {"path": "places/osm/", "waits": "work order 13: the river lines, a layer of their own"},
-    {"path": "datasets/itiner-e/", "waits": "work order 14"},
-    {"path": "places/al-thurayya-git/", "waits": "work order 14"},
+    {"path": "datasets/itiner-e/route-segments-morocco.geojson", "tool": "roads"},
+    {"path": "datasets/itiner-e/", "settled": "the same segments in another form, and the filter that cut them from the world file; the tool reads the GeoJSON"},
+    {"path": "places/al-thurayya-git/master/routes.json", "tool": "roads"},
+    {"path": "places/al-thurayya-git/master/places.json", "tool": "roads"},
+    {"path": "places/al-thurayya-git/", "settled": "the rest of the copy: second forms of the two files that the tool reads, the code of the project and its pages"},
     {"path": "periods/periodo/", "settled": "the dates of the chapters were taken by hand in Set 3"},
     {"path": "scripts-and-languages/", "settled": "the typefaces of the site and their list of letters are done"},
     {"path": "places/natural-earth/", "settled": "the robots.txt of the host could not be read; the Git copy takes its place. Only the drawing of the locator map was made from these files"},
@@ -153,6 +156,8 @@
     "source/copernicus-dem": {"path": "datasets/elevation/copernicus-dem-glo30/"},
     "source/esa-worldcover": {"path": "datasets/landcover/esa-worldcover-2021/"},
     "source/pleiades": {"path": "places/pleiades/"},
+    "source/itiner-e": {"path": "datasets/itiner-e/route-segments-morocco.geojson"},
+    "source/al-thurayya": {"path": "places/al-thurayya-git/master/routes.json"},
     "source/epigraphic-database-heidelberg": {"path": "datasets/edh/"},
     "source/arab-andalusian-metadata": {"path": "datasets/zenodo/arab-andalusian-metadata/"},
     "source/morocco-museum": {"settled": "the museum's own work; its licence is the one the repository's LICENSE files and the data page state", "says": [["LICENSE.md", "The museum's records (`data/`, `schema/`, `index/`, `derived/`): the museum's own work on them is CC0 1.0."], ["content/en/pages/data.md", "The museum's own work on them is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)."]]}

@@ -29,6 +29,16 @@ const storeOf = (...list: R[]) => {
 const no = () => false;
 const fez = () => rec('place/a-town', { geo: [34, -5] });
 
+test('a road has a page when a source names two places with a record on it, and else none', () => {
+  const town = rec('place/b-town', { geo: [34, -5] });
+  const road = (rel: unknown[]) => { const r = rec('route/a-road', { desc: 'A road.', rel } as unknown as Partial<R>); return lacks(storeOf(fez(), town, r), r, no); };
+  assert.deepEqual(road([['passes', 'place/a-town', { s: 0 }], ['passes', 'place/b-town', { s: 0 }]]), []);
+  assert.deepEqual(road([['passes', 'place/a-town', { s: 0 }]]), ['more']);
+  assert.deepEqual(road([['passes', 'place/a-town', { s: 0 }], ['passes', 'place/a-town', { s: 0 }]]), ['more']);
+  assert.deepEqual(road([['passes', 'place/a-town', { s: 0 }], ['passes', 'place/b-town']]), ['more']);
+  assert.deepEqual(road([['passes', 'place/a-town', { s: 0 }], ['passes', 'place/no-record', { s: 0 }]]), ['more']);
+});
+
 test('a record has a page only when the label, the tie and something to read or see all hold', () => {
   const two = rec('monument/a-gate', { rel: [['located_in', 'place/a-town', { s: 0 }]], start: { y: 1300, p: 'year' } } as Partial<R>);
   const s = storeOf(fez(), two);

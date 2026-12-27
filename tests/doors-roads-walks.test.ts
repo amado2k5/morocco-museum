@@ -77,6 +77,10 @@ test('the stretches of a net of roads are rows: the ends as words, the lengths, 
   assert.match(html, /<td>1<\/td><td><a href="\/place\/volubilis\/">Volubilis<\/a><\/td><td>Somewhere<\/td><td>12\.3 km \+ 5 km<\/td><td>Conjectured<sup/);
   assert.match(html, /<a href="\/place\/fez\/">Fez<\/a> \(Fes\)/);
   assert.equal(html.match(/<polyline/g)?.length, 2);
+  // The map names the ends with a record, as the source writes them, and no number hides a line.
+  assert.match(html, /<text class="pm-name"[^>]*>Volubilis<\/text>/);
+  assert.match(html, /<text class="pm-name"[^>]*>Fes<\/text>/);
+  assert.doesNotMatch(html, /pm-no|Somewhere<\/text>/);
 });
 
 test('a walk shows at each stop the picture of its place, the text and the question, and ends with what you saw', () => {

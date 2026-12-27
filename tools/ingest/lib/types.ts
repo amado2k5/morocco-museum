@@ -25,9 +25,9 @@ export type End = { t: string; id?: string };
 /**
  * One stretch of a road that has no order of stops: its two ends, the lengths that the source gives in kilometres (one, or one for
  * each segment when they form no chain), the word of the source for how sure it is, the source, and the lines of the
- * segments as [latitude, longitude].
+ * segments as [latitude, longitude]. `short`: an end, in the words of the source, that the line does not come near to.
  */
-export type Stretch = { from: End; to: End; km?: number[]; cert?: string; s?: number; line?: [number, number][][] };
+export type Stretch = { from: End; to: End; km?: number[]; cert?: string; short?: string[]; s?: number; line?: [number, number][][] };
 
 /** A literal fact that is not an edge. */
 /** `lang`: the language of a value that is text of its own, such as the words of an inscription. */

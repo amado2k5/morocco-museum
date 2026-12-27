@@ -31,6 +31,8 @@
 .pm-way { fill: none; stroke: var(--pm-mark); stroke-width: 2.5px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 .pm-lead { stroke: var(--pm-mark); stroke-width: 2px; }
 .pm-tag { fill: var(--pm-mark); stroke: var(--pm-halo); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.pm-net { max-width: 40rem; }
+.pm-name { fill: var(--text); stroke: var(--pm-land); stroke-width: 3px; paint-order: stroke; stroke-linejoin: round; font-family: var(--sans); font-weight: 600; text-anchor: middle; }
 .pm-no { fill: var(--pm-halo); font-family: var(--sans); font-weight: 600; text-anchor: middle; }
 .pm figcaption { padding-top: var(--s-2); font: 400 var(--t--1)/1.45 var(--sans); }
 .pm figcaption p { margin: 0 0 var(--s-1); }
@@ -43,6 +45,7 @@
   .pm-ring, .pm-way, .pm-lead { stroke: Highlight; }
   .pm-tag { fill: Highlight; stroke: Canvas; }
   .pm-no { fill: HighlightText; }
+  .pm-name { fill: CanvasText; stroke: Canvas; }
 }
 /* On paper: black, white and greys, whatever theme the reader has chosen. */
 @media print {
@@ -53,4 +56,5 @@
   .pm-many { max-width: 11cm; }
   .pm-tag { fill: #000; stroke: #fff; }
   .pm-no { fill: #fff; }
+  .pm-name { fill: #000; stroke: #fff; }
 }
