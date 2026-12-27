@@ -1,10 +1,8 @@
 {"v": 1, "province": "place/rabat-prefecture", "src": [
   {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-des-batiments-historiques-de-la-region-rabat-sale-kenitra.doc","url":"https://data.gov.ma/data/fr/dataset/b9c95cc1-d5b6-4c79-b870-39bab2cf1334/resource/36145495-904c-43f0-b820-c06a4925a228/download/-__.doc","at":"2026-12"}
 ], "rows": [
-  {"ar":"أسوار مدينة الرباط","kind":"classified","act":"Dahir","date":"1914-06-22"},
   {"ar":"المنطقة المحيطة بصومعة حسان","kind":"classified","act":"Vizirial order","date":"1917-05-15"},
   {"ar":"منطقة الحماية على طول جزء من أسوار مدينة الرباط","kind":"classified","act":"Dahir","date":"1920-02-11"},
-  {"ar":"البقايا الأثرية لموقع شالة","kind":"classified","act":"Dahir","date":"1920-11-19"},
   {"ar":"مختلف مناطق الحماية","kind":"classified","act":"Dahir","date":"1920-11-19"},
   {"ar":"منطقة الحماية على طول الأسوار بين باب التبن وسيدي مخلوف","kind":"classified","act":"Dahir","date":"1922-03-01"},
   {"ar":"صومعة مسجد مولين بالرباط","kind":"classified","act":"Dahir","date":"1924-06-28"},
@@ -12,8 +10,7 @@
   {"ar":"سور موقع شالة","kind":"classified","act":"Vizirial order","date":"1932-08-05"},
   {"ar":"موقع مصب وادي أبي رقراق بالرباط","kind":"classified","act":"Vizirial order","date":"1954-01-13"},
   {"ar":"قطعة أرض قرب باب الرواح بالرباط","kind":"classified","act":"Vizirial order","date":"1954-03-31"},
-  {"ar":"موقع دار السلطان","kind":"classified","act":"Decree","date":"1986-02-07"},
-  {"ar":"سينما الملكي","kind":"classified","act":"Decree","date":"2000-06-08"},
+  {"ar":"موقع دار السلطان","kind":"classified","act":"Decree no. 2-85-926","date":"1986-02-07"},
   {"ar":"« Dubois Roquebert » مصحة","kind":"listed","act":"Order no. 2066.66","date":"2006-08-28"},
   {"ar":"البناية التي تضم صيدلية النهضة","kind":"listed","act":"Order no. 2354.11","date":"2011-06-20"},
   {"ar":"البناية التي كانت تضم سابقا مقر وزارة الاتصال","kind":"listed","act":"Order no. 2354.11","date":"2011-06-20"},

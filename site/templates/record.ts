@@ -31,7 +31,7 @@ import { placeMap } from './locator.ts';
 import { modelSection } from './model.ts';
 import { cardTexts, PERSPECTIVES_CSS, perspectivesSection } from './perspectives.ts';
 import { roadSection } from './route.ts';
-import { hereByKind, neighboursSection, protectedSection, seeSection, thurayyaLine, villageRows, villagesSection } from './place-parts.ts';
+import { hereByKind, neighboursSection, PROTECTION, protectedSection, seeSection, thurayyaLine, villageRows, villagesSection } from './place-parts.ts';
 import { cardOf, chapterYears, page } from './shell.ts';
 import { inTerritory, outsideNote, spanishNote, territoryNote } from './territory.ts';
 
@@ -212,7 +212,13 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
       const links = [...new Set([r.start, one ? undefined : r.end].filter((d) => d !== undefined).map((d) => String(calendarLink(store, r, d))))];
       ways = h`${one ? hijri(r.start!) : ''}${raw(links.join(''))}`;
     }
-    row(sentence(k), h`${values.map((v, i) => h`${i ? '; ' : ''}${list[i]!.lang ? foreign(v, list[i]!.lang!) : v}${last(i) ? mark(list[i]!.s) : ''}`)}${ways}`);
+    // The Arabic word of the list stands beside the English at its first use on the page (work order 05, rule 4).
+    const word = (i: number): Raw | '' => {
+      if (k !== 'protection') return '';
+      const kind = String(list[i]!.v).startsWith('Classified') ? 'classified' : 'listed';
+      return list.findIndex((f) => String(f.v).startsWith('Classified') === (kind === 'classified')) === i ? h` (${foreign(PROTECTION[kind], 'ar')})` : '';
+    };
+    row(sentence(k), h`${values.map((v, i) => h`${i ? '; ' : ''}${list[i]!.lang ? foreign(v, list[i]!.lang!) : v}${word(i)}${last(i) ? mark(list[i]!.s) : ''}`)}${ways}`);
   }
   // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
   const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
@@ -452,7 +458,9 @@ function descCredit(store: Store, r: R, hidden: boolean): Raw | '' {
     if ((s.lic !== 'odbl' && s.lic !== 'cc-by-sa') || s.id === 'source/openstreetmap') continue;
     const lic = licenceOf(store, s);
     const licence = lic ? (lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : h`${lic.label}`) : h``;
-    lines.push(h`<p class="credit">${raw(t('rec.data.by', String(h`<a href="${s.url}">${s.label}</a>`), String(licence)))}</p>`);
+    // The lists of protected sites give the facts of the protection only: the record itself is made from other sources.
+    const layer = r.ownSrc !== undefined && !r.src.slice(0, r.ownSrc).some((x) => x.id === s.id);
+    lines.push(h`<p class="credit">${raw(t(layer ? 'rec.layer.by' : 'rec.data.by', String(h`<a href="${s.url}">${s.label}</a>`), String(licence)))}</p>`);
   }
   return lines.length ? h`${lines}` : '';
 }

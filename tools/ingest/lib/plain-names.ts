@@ -68,4 +68,15 @@ export function plainLabel(rec: Record<string, unknown>): void {
 }
 
 /** A label without its slips of the keyboard: "Aoulouz  dam". The words stay as they are. */
-export const tidyLabel = (label: string): string => label.replace(/\s+/g, ' ').replace(/\(\s+/g, '(').replace(/\s+(?=[),])/g, '').trim();
+const SIGNS: Record<string, string> = { '&#39;': "'", '&quot;': '"', '&amp;': '&' };
+export const tidyLabel = (label: string): string => label.replace(/&(?:#39|quot|amp);/g, (x) => SIGNS[x]!).replace(/\s+/g, ' ').replace(/\(\s+/g, '(').replace(/\s+(?=[),])/g, '').trim();
+
+/** A name whose brackets stand in pairs: "(A church (El Jadida" was typed with two that open and none that closes. A name in order stays as it is. */
+export function pairedBrackets(name: string): string {
+  const open = (s: string): number => (s.match(/\(/g)?.length ?? 0) - (s.match(/\)/g)?.length ?? 0);
+  if (open(name) === 0) return name;
+  const inner = name.replace(/^\(\s*/, '');
+  if (open(inner) === 0) return inner;
+  if (open(inner) === 1) return `${inner})`;
+  return name.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim();
+}

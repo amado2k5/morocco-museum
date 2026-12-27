@@ -18,6 +18,8 @@ export type FixFile = {
   about: string;
   /** Wikidata id, label, property or 'desc', value in the stored file, evidence. */
   leftOut: string[][];
+  /** Wikidata id, label, the unit that the source names (P131), the unit that holds it, the label of that unit, evidence: a thing whose point lies far from its unit. */
+  within?: string[][];
   /** Wikidata id, label of the source, label of the record, reason. */
   labels: string[][];
   /** Wikidata id, label of the source, the words that a statement with this value prints, reason. */
@@ -146,6 +148,32 @@ export function relReader(rows: FixFile['rels'] = fixesFile().rels) {
     },
     done(): void {
       for (const r of rows) if (!used.has(r)) throw new Error(`schema/record-fixes.json (rels): no record that takes a relation is ${r.wikidata} "${r.label}"`);
+    },
+  };
+}
+
+/** Puts a thing in the unit that holds it (`within`). `apply` runs over every entity; `done` stops the run when a row found nothing. */
+export function withinReader(rows: string[][] = fixesFile().within ?? []) {
+  const byQ = new Map(rows.map((r) => [r[0]!, r])), holders = new Map(rows.map((r) => [r[3]!, r[4]!]));
+  const used = new Set<string>(), read = new Set<string>();
+  return {
+    apply(e: Entity): void {
+      if (holders.has(e.q)) {
+        if (e.en !== holders.get(e.q)) throw new Error(`schema/record-fixes.json (within) calls ${e.q} "${holders.get(e.q)}"; the stored file has "${e.en}"`);
+        read.add(e.q);
+      }
+      const row = byQ.get(e.q);
+      if (!row) return;
+      if (e.en !== row[1]) throw new Error(`schema/record-fixes.json (within) expects the label "${row[1]}" for ${e.q}; the stored file has "${e.en}"`);
+      if (!(e.c.P131 ?? []).some((x) => plain(x) === row[2])) return;
+      e.c.P131 = [row[3]!];
+      used.add(e.q);
+    },
+    done(): void {
+      for (const r of rows) {
+        if (!used.has(r[0]!)) throw new Error(`schema/record-fixes.json (within): ${r[0]} "${r[1]}" does not stand in ${r[2]} in the stored file`);
+        if (!read.has(r[3]!)) throw new Error(`schema/record-fixes.json (within): the stored file has no entity ${r[3]} (${r[4]})`);
+      }
     },
   };
 }

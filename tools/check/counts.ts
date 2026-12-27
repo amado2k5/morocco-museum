@@ -40,7 +40,7 @@ export function countFinder(labels: string[] = []): Finder {
   return (text, shares = false) => {
     const out: { phrase: string; sentence: string }[] = [];
     const clean = text.replace(/<!--[\s\S]*?-->/g, ' ').replace(/\{\d\}/g, '\u25a1').replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ');
-    for (const sentence of clean.split(/(?<=[.!?]["”’)]?) (?=[\p{Lu}“"□{])| \| /u)) {
+    for (const sentence of clean.split(/(?<=[.!?]["”’)]?) (?=[\p{Lu}“"□{])|(?: \|)+ /u)) {
       // The names keep their length, so that the places of the sentence stay the same.
       const open = sentence.replace(NAMES, (m) => '\u00a7'.repeat(m.length));
       for (const m of open.matchAll(NUMBERS)) {

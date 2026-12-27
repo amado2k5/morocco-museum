@@ -3,7 +3,6 @@
 ], "rows": [
   {"ar":"المقبرة الفينيقية المتواجدة بمرشان","kind":"classified","act":"Law","date":"1934-03-24"},
   {"ar":"اسوار و حصون المدينة القديمة لطنجة","kind":"classified","act":"Decree","date":"1940-08-30"},
-  {"ar":"مسجد عيساوة","kind":"classified","act":"Decree","date":"1940-08-30"},
   {"ar":"الساقية العمومية بزنقة الصياغين","kind":"classified","act":"Decree","date":"1940-08-30"},
   {"ar":"باب دار النيابة","kind":"classified","act":"Decree","date":"1940-08-30"},
   {"ar":"القصر المسمى\" York Castel\"","kind":"classified","act":"Decree","date":"1940-08-30"},
@@ -13,7 +12,7 @@
   {"ar":"منظر شارع باستور","kind":"classified","act":"Decree","date":"1947-07-30"},
   {"ar":"منظر صخرة سيدي اعمار","kind":"classified","act":"Decree","date":"1947-07-30"},
   {"ar":"ساحة قصبة طنجة و النواحي","kind":"classified","act":"Decree","date":"1947-12-09"},
-  {"ar":"موقع القصر الصغير","kind":"classified","act":"Decree no. 678-73-2","date":"1974-05-27"},
+  {"ar":"موقع القصر الصغير","kind":"classified","act":"Decree no. 2-73-678","date":"1974-05-27"},
   {"ar":"فندق فيلا فرنسا","kind":"classified","act":"Decree","date":"2004-10-12"},
   {"ar":"فندق كونتينونطال","kind":"classified","act":"Decree","date":"2005-05-03"},
   {"ar":"«Renchaussen » الملك المسمى","kind":"classified","act":"Decree","date":"2005-05-03"},
@@ -37,7 +36,6 @@
   {"ar":"بناية قنصلية انجلترا سابقا","kind":"listed","act":"Order no. 1724.07","date":"2007-09-13"},
   {"ar":"فيلا هاريس","kind":"listed","act":"Order no. 1724.07","date":"2007-09-13"},
   {"ar":"قصر مولاي حفيظ المسمى \"بلازودل انستييسيوني ايطالياني\"","kind":"listed","act":"Order no. 1724.07","date":"2007-09-13"},
-  {"ar":"بناية دار السلف","kind":"listed","act":"Order no. 1724.07","date":"2007-09-13"},
   {"ar":"فيلا ويلكم","kind":"listed","act":"Order no. 1724.07","date":"2007-09-13"},
   {"ar":"فيلا الامانة","kind":"listed","act":"Order no. 1724.07","date":"2007-09-13"},
   {"ar":"عمارة مدعوة \"لي سابل دوليون\"","kind":"listed","act":"Order no. 1724.07","date":"2007-09-13"},
@@ -56,8 +54,6 @@
   {"ar":"بناية فندق المنزه","kind":"listed","act":"Order no. 683.16","date":"2016-03-09"},
   {"ar":"بناية ثانوية رينيو","kind":"listed","act":"Order no. 683.16","date":"2016-03-09"},
   {"ar":"ساحة الثيران","kind":"listed","act":"Order no. 684.16","date":"2016-03-09"},
-  {"ar":"بناية سينما موريطانيا","kind":"listed","act":"Order no. 685.16","date":"2016-03-09"},
-  {"ar":"بناية الكنيسة الفرنسية جان دارك","kind":"listed","act":"Order no. 685.16","date":"2016-03-09"},
   {"ar":"بناية طوليدانو 10","kind":"listed","act":"Order no. 2345.16","date":"2016-06-06"},
   {"ar":"بناية طوليدانو 11","kind":"listed","act":"Order no. 2345.16","date":"2016-06-06"},
   {"ar":"بناية ايميليا 2","kind":"listed","act":"Order no. 2345.16","date":"2016-06-06"},
@@ -116,5 +112,5 @@
   {"ar":"بناية Pension Miami","kind":"listed","act":"Order no. 1809.17","date":"2017-07-14"},
   {"ar":"بناية Pension Madrid","kind":"listed","act":"Order no. 1809.17","date":"2017-07-14"},
   {"ar":"كولف مدينة طنجة","kind":"listed","act":"Order no. 3266.17","date":"2017-11-27"},
-  {"ar":"أسوار المدينة العتيقة لأصيلة","kind":"classified","act":"Decree no. 892-95-2","date":"1996-01-24"}
+  {"ar":"أسوار المدينة العتيقة لأصيلة","kind":"classified","act":"Decree no. 2-95-892","date":"1996-01-24"}
 ]}

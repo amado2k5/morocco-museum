@@ -38,7 +38,7 @@ test('the neighbours of a place are the six nearest of its rank or higher, and n
 
 test('the monuments of a place stand under "Here" by kind', () => {
   const html = recordPage(store, at('place/fez')).html;
-  assert.match(html, /<h3>Here <span class="count">\d+<\/span><\/h3><h4 class="here-kind">Madrasas<\/h4>[\s\S]*<h4 class="here-kind">Mosques<\/h4>/);
+  assert.match(html, /<h3>Here <span class="count">\d+<\/span><\/h3><h4 class="here-kind">Madrasas<\/h4>[\s\S]*<h4 class="here-kind">Mosques?<\/h4>/);
   assert.equal(String(hereByKind(store, [])), '');
 });
 

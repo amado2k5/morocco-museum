@@ -3,6 +3,11 @@
 ], "rows": [
   {"ar":"اسوار قصبة موحى وحمو","kind":"classified","act":"Dahir","date":"1933-12-26"},
   {"ar":"موقع أكلمان أزيكزا","kind":"classified","act":"Vizirial order","date":"1942-04-09"},
+  {"ar":"موقع أكلمان أزيكزا","kind":"classified","act":"Vizirial order","date":"1949-07-29"},
+  {"ar":"موقع أكلمان أزيكزا","kind":"classified","act":"Vizirial order","date":"1950-03-28"},
   {"ar":"موقع اجدير","kind":"classified","act":"Vizirial order","date":"1942-04-09"},
-  {"ar":"موقع تكلممن","kind":"classified","act":"Vizirial order","date":"1949-07-29"}
+  {"ar":"موقع اجدير","kind":"classified","act":"Vizirial order","date":"1949-07-29"},
+  {"ar":"موقع اجدير","kind":"classified","act":"Vizirial order","date":"1950-03-28"},
+  {"ar":"موقع تكلممن","kind":"classified","act":"Vizirial order","date":"1949-07-29"},
+  {"ar":"موقع تكلممن","kind":"classified","act":"Vizirial order","date":"1950-03-28"}
 ]}

@@ -1,7 +1,7 @@
 // Shared reading of the compact Wikidata work file and of the harvested labels.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT } from './fixes.ts';
+import { isArabicText, leftOutReader, SAYS_ONLY_A_CONTINENT, withinReader } from './fixes.ts';
 import { readJsonl } from './jsonl.ts';
 import { liveLines } from './manifest.ts';
 import { RAW, ROOT, WORK } from './paths.ts';
@@ -39,9 +39,10 @@ export type WdLabel = { q: string; en?: string; ar?: string; den?: string; P31?:
  * Arabic one where that is missing), and a description that says only a kind and a continent ("building in Africa").
  */
 export function* wdEntities(): Generator<WdEntity> {
-  const leftOut = leftOutReader();
+  const leftOut = leftOutReader(), within = withinReader();
   for (const e of readJsonl<WdEntity>(join(WORK, 'wd', 'compact.jsonl'))) {
     leftOut.apply(e);
+    within.apply(e);
     // Cyrus the Great has fourteen names in Thai letters in the English field.
     if (e.aen?.some((x) => /\p{Script=Thai}/u.test(x))) e.aen = e.aen.filter((x) => !/\p{Script=Thai}/u.test(x));
     if (e.den && isArabicText(e.den)) { e.dar ??= e.den; delete e.den; }
@@ -49,6 +50,7 @@ export function* wdEntities(): Generator<WdEntity> {
     yield e;
   }
   leftOut.done();
+  within.done();
 }
 
 /** The entities that are fetched from Wikidata because the harvest does not hold them: the id, the label, the reason. */

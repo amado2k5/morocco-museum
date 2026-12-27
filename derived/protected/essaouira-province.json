@@ -1,9 +1,7 @@
 {"v": 1, "province": "place/essaouira-province", "src": [
   {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-marrakech-safi.doc","url":"https://data.gov.ma/data/fr/dataset/bc1cca2c-254d-4833-82f2-202b144f9981/resource/4007f27e-9181-49ca-8831-7e38f06dab16/download/-.doc","at":"2026-12"}
 ], "rows": [
-  {"ar":"أسوار موكادور","kind":"classified","act":"Dahir","date":"1924-08-30"},
   {"ar":"قصبة بن حميدوش","kind":"classified","act":"Dahir","date":"1928-10-26"},
-  {"ar":"قصبة الصويرة القديمة","kind":"classified","act":"Dahir","date":"1943-02-23"},
   {"ar":"موقع خليج تافلني وإمسوان","kind":"classified","act":"Vizirial order","date":"1949-01-21"},
   {"ar":"منظر الكهوف القديمة","kind":"classified","act":"Decree","date":"1956-09-18"}
 ]}
