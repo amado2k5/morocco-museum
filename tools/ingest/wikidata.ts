@@ -828,7 +828,7 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
     const tie = (mine.offices.length ? lineOfOffices(mine.offices, 1) : undefined) ?? tieOf({ id, rel } as Rec, (x) => labelAt.get(x))
       ?? (written ? `Author of ${labelAt.get(idOf.get(written.e.q)!)}.` : group ? `Belonged to the ${labelAt.get(group)!.replace(/^the /i, '')}.` : mine.by.includes('listed citizen') ? subjectWords(mine) : undefined);
     if (!tie) throw new Error(`${e.q} (${e.en}): kept by the rule "${mine.by.join(', ')}", and no words say the tie`);
-    const desc = line && lineOfItsOwn(line, e.den, tie);
+    const desc = line && lineOfItsOwn(line, e.den, tie, mine.work[0]);
     const facts: Fact[] = [...mine.work.map((v): Fact => ({ k: 'occupation', v, s: 0 })),
       ...mine.allOffices.map((h): Fact => ({ k: 'office', v: h.office, ...(h.from !== undefined || h.to !== undefined ? { at: `${h.from ?? ''}/${h.to ?? ''}` } : {}), s: 0 }))]
       .filter((f, i, all) => all.findIndex((g) => g.k === f.k && g.v === f.v && g.at === f.at) === i);

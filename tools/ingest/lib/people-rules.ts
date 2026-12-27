@@ -89,12 +89,16 @@ const SEAT = /^(?:member|deputy|senator|substitute member)\b|^Knesset member$/i;
 /** At most two offices, or `most`, each with all its years. A seat in a parliament comes after an office of one person. */
 export function lineOfOffices(list: Held[], most = 2): string {
   const by = new Map<string, Held[]>();
-  for (const h of list) by.set(h.office, [...(by.get(h.office) ?? []), h]);
+  // "Prime Minister" and "prime Minister" are one office.
+  const written = new Map<string, string>();
+  for (const h of list) { const key = h.office.toLowerCase(); if (!written.has(key)) written.set(key, h.office); by.set(written.get(key)!, [...(by.get(written.get(key)!) ?? []), h]); }
   // The head of a state or a government first, then a minister, any other office of one person, an ambassador, a seat.
   const seat = (o: string): number => (SEAT.test(o) ? 4 : /\bambassador\b/i.test(o) ? 3 : !OF_A_BODY.test(o) && /^(?:sultan|king|queen|emir|amir|caliph|emperor|regent|prime minister|head of government|president of (?!the (?:house|senate|chamber)))\b/i.test(o) ? 0 : /\bminister\b/i.test(o) ? 1 : 2);
   // Three terms that follow each other are one span: "from 2007 to 2021".
   for (const [o, held] of by) by.set(o, held.sort((a, b) => (a.from ?? a.to ?? 0) - (b.from ?? b.to ?? 0)).reduce<Held[]>((l, h) => {
     const last = l.at(-1);
+    // A term inside the span before it says nothing more.
+    if (last?.to !== undefined && h.from !== undefined && h.from < last.to && (h.to === undefined || h.to <= last.to)) return l;
     if (last?.to !== undefined && last.to === h.from) { l[l.length - 1] = { office: o, ...(last.from !== undefined ? { from: last.from } : {}), ...(h.to !== undefined ? { to: h.to } : {}) }; return l; }
     return [...l, h];
   }, []));
@@ -125,9 +129,11 @@ export function lineOfPerson(t: Told): string | undefined {
  * The line where the source happens to have the same words as its description: "Association football player." The museum copies no description of
  * Wikidata (target T7), so the line says the tie too.
  */
-export const lineOfItsOwn = (line: string, theirs: string | undefined, tie: string): string => {
+export const lineOfItsOwn = (line: string, theirs: string | undefined, tie: string, work?: string): string => {
   const bare = (s: string): string => s.normalize('NFKC').toLowerCase().replace(/[.?!\s]+$/u, '').replace(/\s+/g, ' ').trim();
   if (theirs === undefined || bare(theirs) !== bare(line)) return line;
+  // The tie can be the same office: then the work stands beside it.
+  if (bare(tie) === bare(line)) return work ? `${work.charAt(0).toUpperCase()}${work.slice(1)}, ${line}` : line;
   return `${line.replace(/\.$/, '')}, ${tie.charAt(0).toLowerCase()}${tie.slice(1)}`;
 };
 
