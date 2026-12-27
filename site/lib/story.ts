@@ -7,7 +7,7 @@ import { CARE_FLAG, careOfFront } from './care.ts';
 import { cardsOf, type PageCards } from './views.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { Rec } from '../../tools/ingest/lib/types.ts';
-import { dropLaunchNotes, splitFront, wordCount, type Written } from './prose.ts';
+import { dropLaunchNotes, splitFront, wordCount, type Written } from './written.ts';
 
 export const STORY_DIR = join(ROOT, 'content', 'en', 'story');
 

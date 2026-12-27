@@ -5,7 +5,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { findViewMarkers, withoutMarkers } from '../../tools/cite/markers.ts';
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
-import { leavesOf, wordCount, type Leaves } from './prose.ts';
+import { leavesOf, wordCount, type Leaves } from './written.ts';
 import { sortKey } from './sort-key.ts';
 
 /** What kind of holder a position has. */

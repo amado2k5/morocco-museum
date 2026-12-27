@@ -45,7 +45,7 @@ To see it:
     node tools/dev/serve.mjs --dist dist --tiles /Volumes/morocco-build/work/maps/tiles-proof-4
     npm run prove -- --tiles /Volumes/morocco-build/work/maps/tiles-proof-4
 
-## The full build (not made)
+## The full build (made on 27 December 2026, edition 1)
 
 Zoom 5 to 11 for the whole frame: 14,241 tiles in each archive. Give it an edition of its own: a name never means other
 bytes. Use an empty folder for `--out`, because `tile-list.mjs` lists every archive that it finds.
@@ -76,9 +76,21 @@ as a rate times the number of tiles:
 | 11 | 10,608 | 48 | 1.643 | 4,647 | 3,643 | 291 min | 49.3 MB | 38.6 MB |
 | all | 14,241 | | | | | 6.7 hours | 71 MB | 57 MB |
 
-The sample is small at zoom 11 (48 tiles of 10,608), and a tile of mountains and fields is much larger than a tile of
-sea or desert: in the box of Fez a tile of zoom 10 has 24,595 bytes. So the size can differ much from the table. The time
-depends on what else uses the drive.
+The sample was small at zoom 11 (48 tiles of 10,608), so the size could differ much from the table.
+
+**What it took.** One run from 01:46:46 to 04:01:48 on 27 December 2026, without a restart. The seconds below are
+the seconds of the drawing of a zoom, as the tool wrote them in `report-1.json`: 4,969 in all.
+
+| Zoom | Tiles | Seconds a tile | Limewash, bytes a tile | Night, bytes a tile | Drawing | Limewash | Night |
+|---|---|---|---|---|---|---|---|
+| 5 | 6 | 2.28 | 3,064 | 2,744 | 13.7 s | 0.0 MB | 0.0 MB |
+| 6 | 16 | 1.12 | 4,354 | 3,887 | 18.0 s | 0.1 MB | 0.1 MB |
+| 7 | 49 | 0.86 | 5,502 | 4,842 | 41.9 s | 0.3 MB | 0.2 MB |
+| 8 | 182 | 0.69 | 5,845 | 5,157 | 125.3 s | 1.1 MB | 0.9 MB |
+| 9 | 676 | 0.49 | 5,828 | 5,066 | 327.9 s | 3.9 MB | 3.4 MB |
+| 10 | 2,704 | 0.47 | 5,375 | 4,618 | 1,267.5 s | 14.5 MB | 12.5 MB |
+| 11 | 10,608 | 0.30 | 4,223 | 3,528 | 3,174.4 s | 44.8 MB | 37.4 MB |
+| all | 14,241 | | | | 4,969 s | 62.1 MB | 52.0 MB |
 
 ## The format
 
