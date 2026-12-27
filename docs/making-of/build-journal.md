@@ -772,7 +772,7 @@ reaches neither. Its 38.6 km would have passed for the way between two places th
 **A near place is not yet the right one.** The rule joined an end to any listed place within two kilometres. The Sidi Moussa end of one road would then have led to Bou Rebaa. An end now needs the name as well, and 12 have a record.
 
 **The medieval routes.** The gazetteer al-Thurayya gives no source for a single route, so a route is a line on the page of a place and no road of its own. A place joins a record only when the Arabic name fits and it lies within 10 kilometres. Six do: Fez, Tangier,
-Taza, Sijilmasa, Basra and Volubilis. The first run had joined Walila to the commune of Oualili, which has the same name and lies around the ruins; communes are out of the choice now.
+Taza, Sijilmasa, Basra and Volubilis. The monument of Basra has no page yet, so five pages show the ways. The first run had joined Walila to the commune of Oualili, which has the same name and lies around the ruins; communes are out of the choice now.
 
 **The crossings wait.** A reader opened the pages of al-Bakri, al-Idrisi, Ibn Battuta, Foucauld and Lenz and found twelve ways, stop by stop. The order lets nobody write them before an answer. They stand in entry 38 of the questions.
 
