@@ -263,7 +263,7 @@ note on Western Sahara stands with it. A reader can take the tie as a claim that
 
 ## 22. Order 04: people who may be living and have no official text or academic study
 
-**Found.** Decision D77, item 6, asks for one of the two for each person who may be living. The launch check counts 3,452 people without a date of death, and none has such a text yet. Their only source is Wikidata,
+**Found.** Decision D77, item 6, asks for one of the two for each person who may be living. The launch check counts 3,418 people without a date of death, and none has such a text yet. Their only source is Wikidata,
 and the second text that was read is an article of Wikipedia.
 
 1. The pages stay in the preview, and the launch check keeps naming them until work order 23 finds the texts.
