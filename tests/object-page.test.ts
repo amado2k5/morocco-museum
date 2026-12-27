@@ -45,7 +45,7 @@ const page = (html: string) => /<article[\s\S]*<\/article>/.exec(html)![0];
 test('every object page says whose title it is, and why it has no picture', { skip: !ready }, () => {
   for (const r of objects) {
     const html = text(page(recordPage(store, r).html));
-    assert.match(html, r.ext?.edh ? /This museum made the name, from the kind of the inscription/ : /Title as [^.]+ gives it(?:, with the (?:date|accession number) added)?\.|No title from [^:]+: this is its name for the kind of object\./, r.id);
+    assert.match(html, r.ext?.edh ? /This museum made the name, from the kind of the inscription/ : /Title as [^.]+ gives it(?:, with the (?:date|accession number) added)?\.|This museum wrote the English title\. The title that [^.]+ gives stands among the names\.|No title from [^:]+: this is its name for the kind of object\./, r.id);
     if (r.x?.held_back) assert.ok(html.includes('The museum holds back the picture of this object:'), r.id);
     else assert.ok(!html.includes('holds back'), r.id);
   }
