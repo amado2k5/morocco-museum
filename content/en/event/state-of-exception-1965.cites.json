@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/constitution-of-morocco-1962-fr","loc":"p.3","hash":"d867c9ddfaf4a3e5","status":"verified","by":"hint","hint":["présidents","exception","décret royal"],"offset":0,"leaf":"https://mjp.univ-perp.fr/constit/ma1962.htm"},
+{"s":"source/ier-final-report-vol-1-fr","loc":"p.36","hash":"f2fdcf9b5b98669d","status":"verified","by":"hint","terms":["1994"],"hint":["1935","1965","1994"],"offset":0,"leaf":"https://cndh.ma/sites/default/files/2024-01/ier_volume_1-fr.pdf#page=36"},
+{"s":"source/ier-final-report-vol-1-fr","loc":"p.45","hash":"d374a3dc8f0af5ff","status":"verified","by":"hint","missing":["Parliament"],"hint":["mars 1965","dissolution","cinq ans"],"offset":0,"leaf":"https://cndh.ma/sites/default/files/2024-01/ier_volume_1-fr.pdf#page=45"},
+{"s":"source/ier-final-report-vol-1-fr","loc":"p.68","hash":"8a18b7ef5ddde88e","status":"verified","by":"hint","hint":["Casablanca","1965","victimes"],"offset":0,"leaf":"https://cndh.ma/sites/default/files/2024-01/ier_volume_1-fr.pdf#page=68"},
+{"s":"source/us-army-area-handbook-series","loc":"p.101","hash":"af46874831d485ae","status":"verified","by":"hint","hint":["June 1965","exception","prime minister"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n100"},
+{"s":"source/us-army-area-handbook-series","loc":"p.98","hash":"4de0bca5fc22ac57","status":"verified","by":"hint","terms":["Casablanca"],"hint":["Casablanca","students","400"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n97"}
+]}
