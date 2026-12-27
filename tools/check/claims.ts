@@ -21,9 +21,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { claimValue, PAGE_COUNT, type Claims } from '../../site/lib/claims.ts';
-import { listedPlaces, villagesOf } from '../../site/lib/derived.ts';
-import { num, NUMBER_WORDS } from '../../site/lib/html.ts';
-import { t } from '../../site/lib/strings.ts';
+import { villagesOf } from '../../site/lib/derived.ts';
+import { NUMBER_WORDS } from '../../site/lib/html.ts';
+import { peopleWords } from '../../site/templates/place-parts.ts';
 import { load } from '../../site/lib/store.ts';
 import { coverageOf, NO_CHAPTER } from '../../site/lib/coverage.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
@@ -231,11 +231,15 @@ function printedWords(): (words: string) => boolean {
   for (const f of readdirSync(join(ROOT, 'content', 'en'), { recursive: true, encoding: 'utf8' })) {
     if (/\.(?:md|json)$/.test(f) && !f.startsWith('pages/')) parts.push(readFileSync(join(ROOT, 'content', 'en', f), 'utf8').replace(/[*_`]|\[\^?[^\]]*\](?!\()|\]\([^)]*\)|\[/g, ''));
   }
-  // The rows of the villages (derived/villages/) are data too: a page prints each count with its year.
-  for (const id of listedPlaces('villages')) for (const row of villagesOf(id)!.rows) if (row.people !== undefined && row.at) parts.push(t('villages.people.at', num(row.people), row.at));
   const all = parts.join('\n').replace(/[^\S\n]+/g, ' ').replace(/([^\n])\n(?!\n)/g, '$1 ');
   const seen = new Map<string, boolean>();
   return (words) => { let x = seen.get(words); if (x === undefined) seen.set(words, x = all.includes(words)); return x; };
+}
+
+/** The rows of the villages (derived/villages/) are data too: the page of a commune prints the count of each. They excuse the words of that one page. */
+function villageWords(file: string): string {
+  const slug = /^place\/([^/]+)\/index\.html$/.exec(file)?.[1];
+  return (slug ? villagesOf(`place/${slug}`)?.rows ?? [] : []).flatMap((r) => (r.people === undefined ? [] : [peopleWords(r.people, r.at)])).join('\n');
 }
 
 /** The files of the site whose literals reach a reader. */
@@ -295,7 +299,8 @@ export const claimsCheck: Check = {
       const about = f === 'index.html' || (f.startsWith('about/') && f !== 'about/changelog/index.html');
       pagesRead++;
       marked += html.split('data-claim=').length - 1;
-      out.push(...markProblems(`dist/${f}`, html, claims), ...pageCounts(`dist/${f}`, html, fixed, about ? () => false : printed, met, strings, chapters));
+      const rows = villageWords(f);
+      out.push(...markProblems(`dist/${f}`, html, claims), ...pageCounts(`dist/${f}`, html, fixed, about ? () => false : (words) => printed(words) || (rows !== '' && rows.includes(words)), met, strings, chapters));
       if (MUST_MARK.includes(f) && !html.includes('data-claim=')) out.push({ file: `dist/${f}`, message: 'the page speaks of the museum and marks no figure' });
     }
     for (const r of fixed) if (r.where && !met.has(r)) out.push({ file: FIXED_FILE, message: `${r.where}, "${r.text}": no built page says these words any more; take the row out` });

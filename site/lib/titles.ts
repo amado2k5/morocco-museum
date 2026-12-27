@@ -25,7 +25,7 @@ export function shortKeptBy(store: Store, r: R): string {
 /** What a record can say of itself beside its name, the strongest first. */
 function partsOf(store: Store, r: R): string[] {
   const kind = kindLabel(store, r);
-  const units = [...(r.within ?? [])].reverse().map((id) => store.byId.get(id)?.label ?? '');
+  const units = [...(r.within ?? [])].reverse().map((id) => store.byId.get(id)?.label ?? '').filter((u) => u !== r.label);
   // The line of a record is a good mark when it is short: "Marinid sultan".
   const line = r.desc && r.desc.length <= 70 ? r.desc.replace(/\.$/, '') : '';
   const when = years(r);

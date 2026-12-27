@@ -21,7 +21,7 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusDouars, censusUnits, douarLabelAgrees, foldArabic, joinUnit, km, nameAgrees, namesOf, nameWithin, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
-import { joinDouars, villageRow } from './lib/douars.ts';
+import { joinDouars, villageRowsOf } from './lib/douars.ts';
 import { fixesFile, withCare } from './lib/fixes.ts';
 import { flagHolders, framed, TERRITORY_FLAG, TERRITORY_NORTH } from './lib/frame.ts';
 import { writeShards } from './lib/jsonl.ts';
@@ -626,14 +626,16 @@ const communeOfEntity = new Map([...communes.keys()].flatMap((code) => { const e
 const { joined: douarOf, report: douarReport } = joinDouars(douars, douarEntities, parents, communeOfEntity, (q) => { const f = fractions.get(q); return f && namesOf(f).arabic; });
 for (const [why, n] of Object.entries(douarReport)) left[why] = n;
 const douarRecs: Rec[] = [];
-/** The label of the record of a douar, by the code of the census: of its own record, or of a record that its entity has already. */
-const douarLabel = new Map<string, string>();
+/** The record of a line of the census: its own, or one that its entity has already. */
+const douarLabel = new Map<string, { id: string; label: string }>();
+/** Pairs of a label and a name of the census that a reader judged: [Wikidata id, label, name of the census, same]. */
+const judged = new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'douar-names.json'), 'utf8')) as { pairs: [string, string, string, boolean][] }).pairs.map((p) => [p[0], p]));
 {
   type Own = { code: string; e: WdEntity; label: string; geo: Point };
   const own: Own[] = [];
   for (const [code, { row, e }] of douarOf) {
     const u = communes.get(row.commune)!, has = idOf.get(`wikidata:${e.q}`);
-    if (has) { bump('a douar of the census whose entity has a record of another kind'); if (labelOf.has(has)) douarLabel.set(code, labelOf.get(has)!); continue; }
+    if (has) { bump('a douar of the census whose entity has a record of another kind'); if (labelOf.has(has)) douarLabel.set(code, { id: has, label: labelOf.get(has)! }); continue; }
     const seat = positionOf.get(u.code)!.geo, points = pointsOf(e);
     const geo = seat ? [...points].sort((a, b) => km(a, seat) - km(b, seat))[0] : points[0];
     if (!geo) { bump('a douar with an entity and no position: a row'); continue; }
@@ -643,20 +645,26 @@ const douarLabel = new Map<string, string>();
       console.log(`  douar, far: ${e.q} ${e.en} (${row.ar}): ${Math.round(km(geo, seat))} km from ${u.fr}`);
       continue;
     }
-    if (!douarLabelAgrees(handLabel(e) ?? e.en, row.ar)) {
+    const hand = judged.get(e.q);
+    judged.delete(e.q);
+    if (hand && (hand[1] !== (handLabel(e) ?? e.en) || hand[2] !== row.ar)) throw new Error(`schema/douar-names.json judges ${e.q} as "${hand[1]}" and ${hand[2]}; today it is "${handLabel(e) ?? e.en}" and ${row.ar}`);
+    if (!(hand ? hand[3] : douarLabelAgrees(handLabel(e) ?? e.en, row.ar))) {
       bump('a douar whose English label is another name than that of the census: a row');
       console.log(`  douar, another name: ${e.q} ${e.en} (${row.ar}, ${u.fr})`);
       continue;
     }
     own.push({ code, e, label: cleanLabel(e, entityOf.get(provinceUnitOf(u).code)!.q), geo });
   }
+  if (judged.size) throw new Error(`schema/douar-names.json judges ${[...judged.keys()].join(', ')}, and no douar asks: take the rows out`);
   own.sort((a, b) => b.e.nsl - a.e.nsl || Number(a.e.q.slice(1)) - Number(b.e.q.slice(1)));
   for (const { code, e, label, geo } of own) {
     const row = douarOf.get(code)!.row, u = communes.get(row.commune)!, prov = provinceRecord(u);
     const commune = idOf.get(keyOf(u))!, holder = labelOf.get(commune)!;
     const kind = places.get(e.q)?.kind === 'village' ? 'village' : 'douar';
-    const id = mint(`wikidata:${e.q}`, label, holder.replace(/^the commune of /, ''));
-    douarLabel.set(code, label);
+    // A douar often has the name of its commune: then the province tells it apart.
+    const near = holder.replace(/^the commune of /, '');
+    const id = mint(`wikidata:${e.q}`, label, near === label ? labelOf.get(idOf.get(keyOf(provinceUnitOf(u)))!)! : near);
+    douarLabel.set(code, { id, label });
     douarRecs.push({
       id, kind, label,
       names: [{ t: row.ar, lang: 'ar', s: 0 }, ...tifinagh(e, [row.ar, e.l?.fr, label], 1)],
@@ -715,7 +723,7 @@ const nDouars = writeShards('place', DOUARS, douarRecs);
     const commune = idOf.get(keyOf(communes.get(code)!))!, name = `${commune.slice('place/'.length)}.json`;
     files.add(name);
     const src: Src[] = [{ id: CENSUS_SOURCE, loc: `the douars of the commune ${code}`, url: CENSUS_URL.douars, at: HARVESTED }];
-    writeFileSync(join(dir, name), `${JSON.stringify({ v: 1, commune, src, rows: list.map((d) => villageRow(d, CENSUS_YEAR, douarLabel.get(d.code))) })}\n`);
+    writeFileSync(join(dir, name), `${JSON.stringify({ v: 1, commune, src, rows: villageRowsOf(list, CENSUS_YEAR, (c) => douarLabel.get(c)) })}\n`);
   }
   for (const f of readdirSync(dir)) if (f.endsWith('.json') && !files.has(f)) rmSync(join(dir, f));
   console.log(`douars of the census: ${douars.length} rows in ${files.size} communes, ${nDouars} with a record`);

@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { placesCompleteProblems } from '../tools/check/places-complete.ts';
-import { DOUAR_FILE, douarLabelAgrees, type Douar } from '../tools/ingest/lib/census.ts';
-import { communesOf, joinDouars, printedName, villageRow } from '../tools/ingest/lib/douars.ts';
+import { DOUAR_FILE, douarLabelAgrees, populations, type Douar } from '../tools/ingest/lib/census.ts';
+import { communesOf, joinDouars, printedName, villageRowsOf } from '../tools/ingest/lib/douars.ts';
 import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
 import { listedPlaces, villagesOf } from '../site/lib/derived.ts';
@@ -36,18 +36,29 @@ test('two rows of one name join nothing, unless the fraction or the count tells 
   assert.equal(join(rows, [entity('Q3', 'أغبال')]).joined.size, 0);
 });
 
+test('an entity that gives another count for the year of the census joins nothing', () => {
+  const counted = (n: number) => ({ ...entity('Q1', 'أغبال'), c: { P1082: [{ v: n, q: { P585: { t: '+2024-09-01T00:00:00Z', p: 11 } } }] } }) as unknown as WdEntity;
+  assert.deepEqual(populations(counted(100)), [{ year: 2024, n: 100 }]);
+  assert.equal(join([row('a', 'أغبال', 'x')], [counted(100)]).joined.size, 1);
+  assert.equal(join([row('a', 'أغبال', 'x')], [counted(97)]).joined.size, 0);
+});
+
 test('two entities that claim one row are both left out', () => {
   assert.equal(join([row('a', 'أغبال', 'x')], [entity('Q1', 'أغبال'), entity('Q2', 'أغبال')]).joined.size, 0);
 });
 
 test('the English label must be the name of the census, whole or a part of it', () => {
-  for (const [label, ar] of [['Aghbal', 'أغبال'], ['Douar Righa', 'ريغة'], ['Agla', 'أكلا أحدادين']]) assert.ok(douarLabelAgrees(label!, ar!), label);
-  for (const [label, ar] of [['Aït Aazimène', 'بني عزيمان'], ['Torres Castle', 'طوريس القلعة'], ['Azmamra', 'المعصرة']]) assert.ok(!douarLabelAgrees(label!, ar!), label);
+  for (const [label, ar] of [['Aghbal', 'أغبال'], ['Douar Righa', 'ريغة'], ['Agla', 'أكلا أحدادين'], ['El Brahma', 'لبراهمة'], ['Laghouazi', 'الغوازي'], ['Bou Abbad', 'بوعباد'], ['Oulad Bouachate', 'بوعشات']]) assert.ok(douarLabelAgrees(label!, ar!), label);
+  for (const [label, ar] of [['Aït Aazimène', 'بني عزيمان'], ['Torres Castle', 'طوريس القلعة'], ['Azmamra', 'المعصرة'],
+    // Short names: one consonant that differs is another name; so is another first word.
+    ['Amlaouk', 'املوحة'], ['Aouacha', 'أوجا'], ['Timisse', 'تينيس'], ['Sidi Youssef', 'أيت يوسف'], ['Aïn Mayyit', 'آيت مايت'], ['Bou Chia', 'بني شيا']]) assert.ok(!douarLabelAgrees(label!, ar!), label);
 });
 
 test('a row has the name of the census, or the label of its record with that name beside it; a lone bracket goes', () => {
-  assert.deepEqual(villageRow(row('a', 'أغبال', 'x'), 2024), { name: 'أغبال', people: 100, at: '2024' });
-  assert.deepEqual(villageRow(row('a', 'أغبال', 'x'), 2024, 'Aghbal'), { name: 'Aghbal', ar: 'أغبال', people: 100, at: '2024' });
+  const rows = (list: Douar[]) => villageRowsOf(list, 2024, (c) => (c === 'b' ? { id: 'place/aghbal', label: 'Aghbal' } : undefined));
+  assert.deepEqual(rows([row('a', 'أغبال', 'x'), row('c', 'أغبال', 'x')])[0], { name: 'أغبال', people: 100, at: '2024' });
+  // Two lines of one name in two fractions say which fraction each is in.
+  assert.deepEqual(rows([row('a', 'أغبال', 'x'), row('b', 'أغبال', 'y')]), [{ name: 'أغبال', in: 'x', people: 100, at: '2024' }, { name: 'Aghbal', ar: 'أغبال', id: 'place/aghbal', in: 'y', people: 100, at: '2024' }]);
   assert.equal(printedName('(بن شرو'), 'بن شرو');
   assert.equal(printedName('علوانة (2)'), 'علوانة (2)');
 });
@@ -61,14 +72,14 @@ test('the rows of all communes are the whole list, and no douar without a positi
   assert.deepEqual([files.length, rows.length, rows.reduce((a, r) => a + r.people!, 0)], [1279, 33189, 13551229]);
   if (existsSync(DOUAR_FILE)) assert.equal(rows.length, readFileSync(DOUAR_FILE, 'utf8').trim().split('\n').length);
   assert.ok(douars.length > 1000 && douars.every((r) => r.geo && r.ext!.wikidata));
-  assert.equal(rows.filter((r) => r.ar).length, douars.length);
+  assert.equal(rows.filter((r) => r.id).length, douars.length);
 });
 
 test('every row without a record is an entry of the search that leads to its own line', () => {
   const store = load();
   const entries = villageEntries(store);
   assert.equal(new Set(entries.map((e) => e.url)).size, entries.length);
-  const rows = listedPlaces('villages').reduce((n, id) => n + villagesOf(id)!.rows.filter((r) => !r.ar).length, 0);
+  const rows = listedPlaces('villages').reduce((n, id) => n + villagesOf(id)!.rows.filter((r) => !r.id).length, 0);
   assert.equal(entries.length, rows);
   assert.equal(classOf(entries[0]!.url!), 'place');
   assert.ok(entries[0]!.url!.endsWith(villageAnchor(villagesOf(entries[0]!.id.split('#')[0]!)!.rows.findIndex((r) => r.name === entries[0]!.label))));
