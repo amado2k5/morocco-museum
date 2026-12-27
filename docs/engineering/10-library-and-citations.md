@@ -360,23 +360,26 @@ World Bank for one country; another form of table needs a reader in `figures_of`
 An article with an XML gives every field; its slug is the surname of the first author, the year, and four words of the
 title. No tool here makes a network request. A document that is not on the drive is asked from the ground work.
 
-### What the shelf holds (26 December 2026)
+### What the shelf holds (27 December 2026)
 
-30 documents, 306 pages and one table:
+162 documents and articles, 8,227 pages, and one table:
 
-- the 14 documents on Western Sahara of the decision D70, 106 pages;
-- four more of the same subject (`official-cite`): resolution 1514 (XV) of the General Assembly, seven pages of a
-  transcription, of which 6 and 7 hold the resolution; resolutions 380 (1975) and 1754 (2007) of the Security Council;
-  and the list of resolutions of the mission MINURSO, cited for numbers and dates only;
-- eight articles on the first people: five from PubMed Central and one from Zenodo (CC BY), and two that are read-only,
-  the accepted manuscript of the fossils of Jebel Irhoud and the archived page of their dating;
-- the constitution of 2011 in French (`read-only`, because the terms of the transcription are not stated), 16 pages;
-- the note of the census authority on the results of 2024 (`read-only`: its terms open the figures, not the document), 24 pages;
-- the record of the earthquake of 8 September 2023 at the USGS (public domain), one page;
-- the World Development Indicators for Morocco (CC BY), a table.
+- 68 papers of the United Nations on Western Sahara: reports of the Secretary-General, resolutions and lists of the Security Council,
+  resolution 1514 (XV) of the General Assembly in a transcription, and pages of the mission MINURSO, which are cited for numbers and
+  dates only. Newer ones, S/2025/612 and S/2026/781, could not be fetched;
+- the overview of the case of 1975 by the International Court of Justice, and a decision of the African Union;
+- constitutions: the draft of 1908 and the texts of 1962 to 1996 in French, and the constitution of 2011 in Arabic, French and English;
+- treaties and declarations from 1845 to 1975 in French, and the volume of the State Department with the treaties of many states to
+  1917 in English (public domain), 916 pages. The transcriptions of the Digithèque MJP are cut at each heading, and the last page holds
+  the editor's introduction, which is not the words of the treaty;
+- 12 texts of the official gazette and of the General Secretariat of the Government, three speeches of the king (one in three languages), and the reports of the state's own councils and commissions since 1999;
+- 13 publications of the census authority on 2014 and 2024 (`read-only`: its terms open the figures, not the document);
+- 23 articles on the first people and on old DNA, 21 of them CC BY;
+- the record of the earthquake of 8 September 2023 at the USGS (public domain);
+- the World Development Indicators for Morocco (CC BY), the table.
 
-Some of the documents on Western Sahara were followed by newer ones that the museum could not fetch: the reports
-S/2025/612 and S/2026/781.
+By class: 109 `read-only`, 30 `official-cite`, 22 `cc-by`, one `us-gov`, one `pd`. Two scans have no text yet and wait for the ground
+work: the convention of Madrid of 1880 and the treaty of Fez of 1912 in the treaty series of France.
 
 ## Open for Set 6
 
