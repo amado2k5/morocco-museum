@@ -27,6 +27,8 @@ export function withQuake(rec: Rec, file: QuakeFile, source: string): Rec {
   const day = rec.start && [rec.start.y, rec.start.m, rec.start.d].map((n, i) => String(n ?? 0).padStart(i ? 2 : 4, '0')).join('-');
   if (day !== quake.day) throw new Error(`${rec.id}: the record says ${day}, and the file of ${source} says ${quake.day}`);
   const s = rec.src.length;
+  // The record has two sources now, so its day says whose it is: the first one's.
+  const own = (d: Rec['start']) => (d && d.s === undefined ? { ...d, s: 0 } : d);
   const src: Src = { id: source, url: quake.url };
-  return { ...rec, geo: quake.geo, facts: [...(rec.facts ?? []), ...quake.facts.map((f) => ({ ...f, s }))], x: { ...rec.x, epicentre: { s } }, src: [...rec.src, src] };
+  return { ...rec, start: own(rec.start), ...(rec.end ? { end: own(rec.end) } : {}), geo: quake.geo, facts: [...(rec.facts ?? []), ...quake.facts.map((f) => ({ ...f, s }))], x: { ...rec.x, epicentre: { s } }, src: [...rec.src, src] };
 }
