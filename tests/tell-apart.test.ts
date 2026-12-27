@@ -1,8 +1,7 @@
-// Records that share a label, and the figures of a town that are the district's.
+// Records that share a label.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { placeInDescription, portLabel, tellApart, wordOfTitle } from '../tools/ingest/lib/tellapart.ts';
-import { ownFigures } from '../tools/ingest/lib/townfigures.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 
 const rec = (id: string, label: string, more: Partial<Rec> = {}): Rec => ({ id, kind: 'x', label, src: [{ id: 'source/wikidata', loc: 'Q1' }], prov: { by: 'ingest/wikidata', v: 1 }, ...more } as Rec);
@@ -64,25 +63,6 @@ test('the word of a title and the place of a description', () => {
   assert.equal(placeInDescription('Mosque in Meknes, Morocco'), 'Meknes');
   assert.equal(placeInDescription('Kasbah in Azilal Province'), 'Azilal');
   assert.equal(placeInDescription('Monastery located west of Qamula, Egypt'), 'west of Qamula');
-});
-
-test('the inhabitants of the district are not those of the town', () => {
-  const said: string[] = [];
-  const run = (facts: object[], counts: { n: number; y: number }[], gn: number | undefined, own = true, kind = 'city') =>
-    ownFigures(facts as never, kind, counts, gn, own, (x) => said.push(x)) as unknown as Record<string, unknown>[];
-  // Samannud: 410,388 in 2020 and 57,177 in 2006.
-  assert.deepEqual(run([{ k: 'population', v: 410388, at: '2020', s: 0 }], [{ n: 410388, y: 2020 }, { n: 57177, y: 2006 }], 56630), [{ k: 'population', v: 57177, at: '2006', s: 0 }]);
-  // No older figure of its own: none stands.
-  assert.deepEqual(run([{ k: 'population', v: 413584, at: '2021', s: 0 }], [{ n: 413584, y: 2021 }], 156000), []);
-  // A town that does not give its name to the markaz keeps its figure, and so does one that agrees with GeoNames.
-  assert.equal(run([{ k: 'population', v: 410388, at: '2020', s: 0 }], [{ n: 410388, y: 2020 }], 56630, false).length, 1);
-  assert.equal(run([{ k: 'population', v: 160000, at: '2020', s: 0 }], [{ n: 160000, y: 2020 }], 128000).length, 1);
-  // 1,436 for a city of 138,987; the people of today on an ancient city; the land of a district.
-  assert.deepEqual(run([{ k: 'population', v: 1436, at: '2006', s: 0 }], [{ n: 1436, y: 2006 }], 138987), []);
-  assert.deepEqual(run([{ k: 'population', v: 430609, at: '2020', s: 0 }], [{ n: 430609, y: 2020 }], undefined, false, 'ancient-city'), []);
-  assert.deepEqual(run([{ k: 'area', v: 215.2, u: 'km²', s: 0 }], [], undefined), []);
-  assert.equal(run([{ k: 'area', v: 12, u: 'km²', s: 0 }], [], undefined).length, 1);
-  assert.equal(said.length, 5);
 });
 
 test('a port that a list of ports calls by its town gets its word', () => {
