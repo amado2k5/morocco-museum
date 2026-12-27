@@ -8,7 +8,7 @@ import { careNotice } from '../lib/care.ts';
 import { underCaution } from '../../tools/media/lib/published.ts';
 import { CLASS_INDEX, OWN_PAGES } from '../lib/class-index.ts';
 import { officeWords } from '../lib/calendar.ts';
-import { bounded, date, hijriYears, isBound } from '../lib/dates.ts';
+import { bounded, date, hijriYears, isBound, year } from '../lib/dates.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import { dataSources, licenceOf } from '../lib/licence.ts';
 import { placeMapOf } from '../lib/locator.ts';
@@ -132,6 +132,21 @@ export function comparedLine(store: Pick<Store, 'byId'>, r: Pick<R, 'cls' | 'inb
   if (!c) return h`<p class="derived">${t('rec.rulers.open')}</p>`;
   const late = rulers.some((e) => { const q = e[2] as { from?: number; to?: number } | undefined; return Math.max(q?.from ?? -9999, q?.to ?? -9999) > LANE_POOLE; });
   return h`<p class="derived">${t('rec.rulers.compared', c.from === c.to ? `p. ${c.from}` : `pp. ${c.from}–${c.to}`)}${r.src[c.s] ? notes.mark(r.src[c.s]!) : ''}${late ? ` ${t('rec.rulers.late')}` : ''}</p>`;
+}
+/** The rulers of the country before the first year of this state, where they stand under an office (schema/rulers.json, `lines`). */
+export function officeBefore(store: Pick<Store, 'byId'>, r: Pick<R, 'cls' | 'id' | 'start'>): Raw | '' {
+  const row = r.cls === 'state' ? RULER_LINES.find((x) => x[2] === r.id && r.start !== undefined && x[1] < r.start.y) : undefined;
+  const office = row && store.byId.get(row[0]);
+  return office ? h`<p class="derived">${raw(t('rec.rulers.office', year(r.start!.y), String(h`${office.label}`)))}</p>` : '';
+}
+const RULER_LINES = (JSON.parse(readFileSync(join(ROOT, 'schema', 'rulers.json'), 'utf8')) as { lines: [string, number, string, string][] }).lines;
+
+/** One source ends a life before another source ends the rule of the same person (al-Adil, about 1224, and a rule to 1227): the page says so. */
+export function datesApart(r: Pick<R, 'cls' | 'end' | 'rel'>): Raw | '' {
+  if (r.cls !== 'person' || !r.end || !['year', 'circa'].includes(r.end.p ?? 'year')) return '';
+  const died = r.end.y;
+  const last = Math.max(...(r.rel ?? []).filter((e) => (e[0] === 'ruler_of' || e[0] === 'held_office') && e[2]?.s !== r.end!.s && typeof e[2]?.to === 'number').map((e) => e[2]!.to as number));
+  return last > died ? h`<p class="derived">${t('rec.dates.apart', year(died), year(last))}</p>` : '';
 }
 /** The last year that the printed list of 1894 can know of. */
 const LANE_POOLE = 1893;
@@ -492,7 +507,7 @@ export function recordPage(store: Store, r: R, views: PageCards | undefined = ca
     const scans = g.key === 'o-edition' ? g.list.filter((x) => x.page) : [];
     const shown = g.list.slice(0, g.cap ?? GROUP_CAP);
     const rest = g.list.length - shown.length;
-    return h`<section class="group">${countHead(3, g.title, g.list.length)}${g.key === 'i-ruler_of-person' ? comparedLine(store, r, notes) : ''}${g.key === 'i-located_in-monument' && r.cls === 'place' ? hereByKind(store, shown, { from: r.id, cert: g.cert }) : cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
+    return h`<section class="group">${countHead(3, g.title, g.list.length)}${g.key === 'i-ruler_of-person' ? h`${comparedLine(store, r, notes)}${officeBefore(store, r)}` : ''}${g.key === 'i-located_in-monument' && r.cls === 'place' ? hereByKind(store, shown, { from: r.id, cert: g.cert }) : cards(store, shown, { desc: false, from: r.id, cert: g.cert })}${
       scans.length ? h`<ul class="scans">${scans.map((x) => h`<li><a href="${String(x.page)}" rel="external">${t('rec.scan', x.label)}</a></li>`)}</ul>` : ''}${
       rest > 0 ? h`<p class="more"><a href="${r.url}${groupSlug(g.key)}/">${t('rec.seeAll', num(g.list.length))}</a></p>` : ''}</section>`;
   });
@@ -515,6 +530,7 @@ ${plate}
 ${when && !r.label.toLowerCase().endsWith(when.toLowerCase()) ? h`<p class="when">${when}</p>` : ''}
 ${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
 ${descCredit(store, r, repeated || r.own === 'im')}
+${datesApart(r)}
 ${tie ? h`<p class="tie"><span class="k">${t('rec.tie', String(store.site.country?.name ?? ''))}</span> ${tie}</p>` : ''}
 ${door ? h`<p class="door-link">${raw(t('rec.door', String(h`<a href="/${door.id}/">${door.label}</a>`)))}</p>` : ''}
 ${r.own === 'im' ? h`<aside class="notice kept"><h2>${t('rec.keptBy')}</h2><p>${t('rec.keptBy.text')} <a href="https://islam.museum/en/${r.ext?.im ?? r.id}/" rel="external">${t('rec.keptBy.link')}</a>.</p>${imCredit(store, r)}</aside>` : ''}

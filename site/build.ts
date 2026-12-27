@@ -120,7 +120,7 @@ if (!only) {
       base, title, full: t('list.az', title), items: list, crumbs: hallCrumb, hall: c.hall,
       featured: list.filter((r) => r.imp === 1).sort(byImportance).slice(0, 100),
       ...(cls === 'place' ? { top: placeWays(store) } : {}), rows: rowsSection(store, base),
-      ...(beside ? { intro: t('list.states.intro'), top: h`<p><a href="${base}neighbours/">${t('list.states.neighbours')}</a></p><p>${raw(t('list.states.territory'))}</p>` } : {}),
+      ...(beside ? { intro: t('list.states.intro'), top: h`${beside.size ? h`<p><a href="${base}neighbours/">${t('list.states.neighbours')}</a></p>` : ''}<p>${raw(t('list.states.sultans'))}</p><p>${raw(t('list.states.territory'))}</p>` } : {}),
     }));
     if (beside) {
       bump('page:index', listPages(store, out, {

@@ -5,6 +5,7 @@
     ["tamazight", "Q25448", "Tamazight", "language", "The Amazigh languages of Morocco and of North Africa."],
     ["mellah", "Q1331767", "Mellah", "subject", "Jewish quarter of a Moroccan town.", "mellah"],
     ["maliki-law", "Q48221", "Maliki law", "law", "One of the four schools of Sunni law."],
-    ["makhzen", "Q1684735", "Makhzen", "term", "The sultan's government, in the usage of Moroccan history."]
+    ["makhzen", "Q1684735", "Makhzen", "term", "The sultan's government, in the usage of Moroccan history."],
+    ["sultan-of-morocco", "Q14566713", "Sultan of Morocco", "office", "The office of the rulers of Morocco before the king took the title of king in 1957."]
   ]
 }

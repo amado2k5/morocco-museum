@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { country } from './country.ts';
 import { ROOT } from './paths.ts';
+import { abroadIn, stateFile } from './states.ts';
 import type { Fact, Rec, Src } from './types.ts';
 
 export type TiesFile = {
@@ -143,8 +144,11 @@ export class TieNames {
     this.cultures = new Set(file.culture.map((x) => x.word));
     const own = country().name;
     this.names.push({ words: own, label: own }, { words: 'Western Sahara', label: 'Western Sahara' });
+    const abroad = abroadIn(stateFile()).ids;
     for (const r of records) {
       const cls = r.id.slice(0, r.id.indexOf('/'));
+      // A power abroad ties nothing, and the state of today is the country, whose name stands in the list already.
+      if (abroad.has(r.id) || (cls === 'state' && r.ext?.wikidata === country().wikidata)) continue;
       if ((cls === 'person' || cls === 'state') && r.ext?.wikidata) this.issuing.set(r.ext.wikidata, { id: r.id, label: r.label });
       if (cls === 'person') { if (r.ext?.wikidata) this.people.set(r.ext.wikidata, { id: r.id, label: r.label }); continue; }
       if (cls !== 'place' && cls !== 'land' && cls !== 'state') continue;

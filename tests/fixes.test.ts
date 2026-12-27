@@ -1,7 +1,7 @@
 // The repairs of single records (schema/record-fixes.json) and the rules of dates that go with them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addedReader, betterLine, fixesFile, formerTable, leftOutReader, textReader, withCare, withCareById, withFormer } from '../tools/ingest/lib/fixes.ts';
+import { addedReader, betterLine, fixesFile, formerTable, leftOutReader, pairReader, relReader, textReader, withCare, withCareById, withFormer } from '../tools/ingest/lib/fixes.ts';
 import { activeText, CHAPTERS, chaptersOfSpan, signIsMissing, twoParents } from '../tools/ingest/lib/chronology.ts';
 import type { Rec, Rel } from '../tools/ingest/lib/types.ts';
 
@@ -20,6 +20,27 @@ test('a statement that the table names is left out, and a row that finds nothing
   assert.deepEqual(c.c, { P27: ['Q90000002'] });
   assert.doesNotThrow(() => reader.done());
   assert.throws(() => leftOutReader(rows).apply({ q: 'Q1', en: 'Another label', c: {} }), /expects the label/);
+});
+
+test('a row of leftOut can name one of several statements by a qualifier, or take one qualifier away', () => {
+  const at = (t: string) => ({ t, p: 9, j: 1 });
+  const e = { q: 'Q1', en: 'A Ruler', c: { P39: [{ v: 'Q9', q: { P580: at('+1362-00-00'), P1366: 'Q5' } }, { v: 'Q9', q: { P580: at('+1358-00-00') } }, 'Q9'] } };
+  const reader = leftOutReader([['Q1', 'A Ruler', 'P39', 'Q9 P580=+1358-00-00', 'why'], ['Q1', 'A Ruler', 'P39/P1366', 'Q5', 'why']]);
+  reader.apply(e); reader.done();
+  assert.deepEqual(e.c.P39, [{ v: 'Q9', q: { P580: at('+1362-00-00') } }, 'Q9']);
+  const other = leftOutReader([['Q1', 'A Ruler', 'P39/P1366', 'Q6', 'why']]);
+  other.apply({ q: 'Q1', en: 'A Ruler', c: { P39: [{ v: 'Q9', q: { P1366: 'Q5' } }] } });
+  assert.throws(() => other.done(), /has no P39\/P1366/);
+});
+
+test('a relation from a page of a book needs the label of its entity, and an entity', () => {
+  const row = { wikidata: 'Q1', label: 'A State', pred: 'seat_at', target: 'place/a', targetLabel: 'A', src: { id: 'source/a-book', loc: 'p.1' }, says: 'the words of the page' };
+  const reader = relReader([row]);
+  assert.throws(() => reader.done(), /no record that takes a relation is Q1/);
+  assert.deepEqual(reader.of({ q: 'Q2', en: 'Another' }), []);
+  assert.throws(() => reader.of({ q: 'Q1', en: 'Another' }), /calls Q1 "A State"/);
+  assert.deepEqual(reader.of({ q: 'Q1', en: 'A State' }), [row]);
+  reader.done();
 });
 
 test('a row of the care notice gives its kinds to a record of any class, beside the flags and values that it has', () => {
@@ -136,4 +157,24 @@ test('the tie, the chapter and the flag that a person decided reach one record, 
   assert.deepEqual(r.of('person/b', 'B'), { flags: ['western-sahara'] });
   r.done();
   assert.throws(() => addedReader(file).of('person/a', 'Another'), /calls person\/a "A"/);
+});
+
+test('a join by hand is read back from both sides, and a row that finds nothing stops the run', () => {
+  const other = { id: 'person/idris-ii', label: 'Idris II', ext: { wikidata: 'Q2' } } as unknown as Rec;
+  const rows = { wikidataOf: [['person/abu', 'Abu', 'Q2', 'Idris II', 'evidence']], onePerson: [] as string[][] };
+  const pairs = pairReader(rows);
+  assert.equal(pairs.of('person/abu'), 'Q2');
+  assert.equal(pairs.partner({ id: 'person/else', label: 'Else' }, [other]), undefined);
+  assert.throws(() => pairs.done(), /person\/abu is no record/);
+  assert.throws(() => pairs.partner({ id: 'person/abu', label: 'Another' }, [other]), /at islam\.museum/);
+  assert.throws(() => pairs.partner({ id: 'person/abu', label: 'Abu', wikidata: 'Q3' }, [other]), /look at it again/);
+  assert.throws(() => pairs.partner({ id: 'person/abu', label: 'Abu' }, []), /Run tools\/ingest\/wikidata\.ts first/);
+  assert.throws(() => pairs.partner({ id: 'person/abu', label: 'Abu' }, [{ ...other, label: 'Idris' } as Rec]), /the record of that id/);
+  assert.equal(pairs.partner({ id: 'person/abu', label: 'Abu' }, [other])?.id, 'person/idris-ii');
+  pairs.done();
+  // `onePerson`: islam.museum names the entity itself.
+  const one = pairReader({ wikidataOf: [], onePerson: [['person/abu', 'Q2', 'Idris II', 'evidence']] });
+  assert.throws(() => one.partner({ id: 'person/abu', label: 'Abu', wikidata: 'Q3' }, [other]), /in the row/);
+  assert.equal(one.partner({ id: 'person/abu', label: 'Abu', wikidata: 'Q2' }, [other])?.id, 'person/idris-ii');
+  assert.throws(() => pairReader({ wikidataOf: rows.wikidataOf, onePerson: [['person/else', 'Q2', 'Idris II', 'evidence']] }), /one entity twice/);
 });

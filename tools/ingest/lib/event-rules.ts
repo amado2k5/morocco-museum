@@ -99,8 +99,11 @@ export function partiesAmong(list: string[], sortOf: (q: string) => Sort, nameOf
   return { parties: open.filter(told), untold: open.filter((q) => !told(q)), barred: list.length - open.length };
 }
 
-/** The parties of an event on contested ground: all of them, or none. One side named and the other not named takes a side. */
-export const allOrNone = <T>(matter: boolean, named: T[], unnamed: number): T[] => (matter && unnamed ? [] : named);
+/**
+ * The parties of an event on contested ground: all of them, or none. One side named and the other not named takes a side. `absent` says that
+ * the source of the event names nobody of one side of the war: Algeria and Morocco stand at the first battle of Amgala, and no Sahrawi party.
+ */
+export const allOrNone = <T>(matter: boolean, named: T[], unnamed: number, absent = false): T[] => (matter && (unnamed || absent) ? [] : named);
 
 /** Where an event took place, when the museum has no record of the place: the name, the state of today, and whether the source marks the place as uncertain. */
 export type Elsewhere = { name: string; country?: string; near?: true };

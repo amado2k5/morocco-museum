@@ -21,6 +21,7 @@ import { stopsByWords } from './lib/blocked-ties.ts';
 import { gapsFile } from './lib/gaps.ts';
 import { gapsText, itemsOf, lostItems, LISTS, mustFile, mustText, openItems, OWN_REASONS, sortItems, verdictOf, type Item, type Must } from './lib/must.ts';
 import { rawFile } from './lib/manifest.ts';
+import { abroadIn, stateFile } from './lib/states.ts';
 import { ROOT, WORK } from './lib/paths.ts';
 import { blockedIds, classify, wdEntities, type WdEntity } from './lib/wd.ts';
 
@@ -65,8 +66,11 @@ for (const x of items.values()) {
   if (blocked.has(x.id)) { bump('left out: the hard block (tied to a listed organisation, or left out by a reader)'); continue; }
   open.push(x);
 }
+/** A power abroad has a record, and it ties nothing: "country: France" is no reason to be missed here. */
+const abroad = abroadIn(stateFile()).entities;
+const tieTo = (q: string): string | undefined => (abroad.has(q) ? undefined : has(q));
 const nameOf = (x: Item): string => { const e = entities.get(x.id); return e?.en ?? x.en ?? e?.ar ?? x.id; };
-const sorted = sortItems(open, new Set(old.map((r) => r[0]!)), handled, (x) => { const e = entities.get(x.id); return has(x.id) ? { due: 'record' } : verdictOf(e, x.list, has, e ? classify(e) : null); });
+const sorted = sortItems(open, new Set(old.map((r) => r[0]!)), handled, (x) => { const e = entities.get(x.id); return has(x.id) ? { due: 'record' } : verdictOf(e, x.list, tieTo, e ? classify(e) : null); });
 for (const [x, tie] of sorted.due) {
   due.push([x.id, nameOf(x), x.list, tie]);
   bump(tie === 'record' ? 'due: has its record' : handled.has(x.id) ? 'due: no record yet, and a line by hand in schema/gaps.json' : 'due: no record yet');

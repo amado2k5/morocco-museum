@@ -8,6 +8,7 @@ import { framed, TERRITORY_NORTH } from './frame.ts';
 import { outsideLife } from './odd-facts.ts';
 import { officeStatements, otherYears, type OfficeDates, type OfficeStatement, type RuleFile } from './rule.ts';
 import { slugify } from './slug.ts';
+import { STATE_WORD, stateInSentence } from './states.ts';
 import { isIrcam } from './tifinagh.ts';
 import type { DateV, Name, Rec, Rel } from './types.ts';
 import { best, quals, val, type WdEntity } from './wd.ts';
@@ -26,7 +27,11 @@ export type SliceRules = {
   generic_offices: string[];
   generic_office_ids: GenericOffice[];
   ruler_of: string[];
+  /** The offices of rule that have a record of their own (`topic/…`): they carry a ruler where no state of the list is named. */
+  offices?: { id: string; wikidata: string; label: string }[];
   about_dates: RuleFile['about_dates'];
+  /** The entity of the country in all times. A statement that names it ("Amir" of Morocco, 1258) says no state. */
+  country?: string;
 };
 /** The first and the last year of a state, or of the time that a date can mean. */
 export type Years = [first: number, last: number];
@@ -76,20 +81,36 @@ export function rulesProblems(rules: SliceRules, labelOf: (q: string) => string 
  * and the statement must name a listed jurisdiction. Where the jurisdiction is the seat of a state ("sultan of
  * Fez"), the statement counts only when it gives a year and every year of it lies inside the years of that state:
  * the same town was the seat of other states before and after.
+ *
+ * Two more readings:
+ * - A statement that names no jurisdiction ("sultan of Morocco") is rule over the state of the person's house
+ *   (`houses`, P53), where the source has one entity for the house and the state, and the years stand in or close beside its own.
+ * - A statement that names a state and lies wholly outside its years, by more than a man's rule, is no rule over it:
+ *   a sultan of 1465 whom the source ties to the Idrisid state was a man of that family.
  */
-export function ruleOver(st: OfficeStatement, rules: SliceRules, yearsOf: (state: string) => Years | undefined): string | undefined {
+export function ruleOver(st: OfficeStatement, rules: SliceRules, yearsOf: (state: string) => Years | undefined, houses: string[] = []): string | undefined {
+  const of = st.of === rules.country ? undefined : st.of;
   if (!rules.generic_office_ids.some((o) => o.wikidata === st.office)) return undefined;
-  const j = st.of === undefined ? undefined : rules.jurisdictions.find((x) => x.wikidata === st.of);
+  const j = rules.jurisdictions.find((x) => (of === undefined ? !x.seat_of && houses.includes(x.wikidata) : x.wikidata === of));
   if (!j) return undefined;
-  if (!j.seat_of) return j.id;
-  const span = yearsOf(j.seat_of);
   const said = [st.from, st.to, st.at].filter((y): y is number => y !== undefined);
+  if (!j.seat_of && of !== undefined) {
+    const own = yearsOf(j.id);
+    return own && said.length && (Math.max(...said) < own[0] - BESIDE || Math.min(...said) > own[1] + BESIDE) ? undefined : j.id;
+  }
+  const over = j.seat_of ?? j.id;
+  const span = yearsOf(over);
   // A date to the decade or coarser is no year. It cannot say that the statement lies inside the years.
   if (!span || !said.length || st.fromd || st.tod || st.atd) return undefined;
-  return said.every((y) => y >= span[0] && y <= span[1]) ? j.seat_of : undefined;
+  // The first leaders of a house stand a few years before the first year of its state.
+  const near = j.seat_of ? 0 : BESIDE;
+  return said.every((y) => y >= span[0] - near && y <= span[1] + near) ? over : undefined;
 }
 
-/** One statement of rule: the statement of the office, and the state that it is rule over. */
+/** The years beside a state in which a statement that names it still counts: the source can date the founding later than the first of the house. */
+const BESIDE = 25;
+
+/** One statement of rule: the statement of the office, and the state that it is rule over; or the record of the office (`topic/…`), where no state of the list is named. */
 export type Rule = OfficeStatement & { over: string };
 
 const DATE_KEYS = ['from', 'to', 'fromd', 'tod', 'at', 'atd'] as const;
@@ -103,6 +124,9 @@ const firstYear = (s: OfficeDates): number => s.from ?? s.at ?? s.to ?? Infinity
  * that the rule began in the first year and that it ended in the last year, and it names no end between them. So
  * the page says "from 1259 to 1286" and not "from 1259 and from 1269 to 1286", which reads as two rules. A third
  * statement between the two keeps them apart. The result is in the order of time.
+ *
+ * The other way round, a statement that lies inside a rule of the same person over the same state ("909 to 913 and
+ * from 910"; "sultan from 1603 to 1627" and "sultan of Morocco from 1608 to 1627") says nothing more, and goes.
  */
 export function joinOpenRules<T extends OfficeDates & { over: string; office: string }>(list: T[]): { rules: T[]; joined: number } {
   const order = [...list].sort((a, b) => firstYear(a) - firstYear(b));
@@ -113,6 +137,9 @@ export function joinOpenRules<T extends OfficeDates & { over: string; office: st
     const open = before && before.over === r.over && before.office === r.office
       && before.from !== undefined && before.to === undefined && before.at === undefined
       && r.from !== undefined && r.to !== undefined && r.from > before.from;
+    const inside = before && before.over === r.over && r.from !== undefined && before.from !== undefined && before.to !== undefined
+      && r.from >= before.from && (r.to ?? r.from) <= before.to;
+    if (inside) { joined++; continue; }
     if (open) {
       const { fromd: _fromd, ...rest } = r;
       out[out.length - 1] = { ...rest, from: before.from, ...(before.fromd !== undefined ? { fromd: before.fromd } : {}) } as T;
@@ -130,8 +157,9 @@ export function joinOpenRules<T extends OfficeDates & { over: string; office: st
 export function rulesOf(e: WdEntity, rules: SliceRules, yearsOf: (state: string) => Years | undefined): Rule[] {
   const about = new Set(rules.about_dates.values.map((v) => v.wikidata));
   const all: Rule[] = [];
+  const houses = (e.c.P53 ?? []).map((h) => val<unknown>(h)).filter((h): h is string => typeof h === 'string');
   for (const st of officeStatements(e, about)) {
-    const over = ruleOver(st, rules, yearsOf);
+    const over = ruleOver(st, rules, yearsOf, houses) ?? rules.offices?.find((o) => o.wikidata === st.office)?.id;
     if (over) all.push({ ...st, over });
   }
   const seen = new Set<string>();
@@ -177,13 +205,16 @@ export function chapterOfRuler(rules: Rule[], chapterOf: (state: string) => { id
   return said.every((y) => y >= c.start && (c.end === null || y <= c.end)) ? c.id : undefined;
 }
 
-/** The relation "ruler of" of one statement, with its years as the source gives them. */
+/** The relation "ruler of" of one statement, or "held office" where the office has the record, with its years as the source gives them. */
 export function rulerOf(r: Rule): Rel {
   const qual: Record<string, unknown> = { s: 0 };
   for (const k of DATE_KEYS) if (r[k] !== undefined) qual[k] = r[k];
   if (r.circa) qual.circa = true;
-  return ['ruler_of', r.over, qual];
+  return [isOffice(r.over) ? 'held_office' : 'ruler_of', r.over, qual];
 }
+
+/** True for the record of an office, which stands in a rule where no state of the list is named. */
+export const isOffice = (over: string): boolean => over.startsWith('topic/');
 
 /** The years of one statement in words: "1286 to 1307", "in 1386", "from 1259", "until 1307". Empty with no year. */
 function yearsInWords(s: OfficeDates, long: boolean): string {
@@ -204,12 +235,15 @@ export function houseWord(state: string, kindWord: string): string | undefined {
 }
 
 /** A statement of rule with the words that a line needs: the label of the state, the word of its kind, the label of the office. */
-export type WordedRule = Rule & { stateLabel: string; kindWord: string; officeWord: string };
+export type WordedRule = Rule & { /** The label of the state, or of the record of the office. */ stateLabel: string; kindWord: string; officeWord: string; /** The years of the state, for the line of a ruler whose own years nobody gives. */ stateYears?: Years };
 
-/** "Marinid sultan", or "Sultan of the Kingdom of Fez" for a state whose label does not end in the word of its kind. */
+/** "Sultan of Morocco" for an office with a record of its own; "Marinid sultan", or "Sultan of the Kingdom of Fez" for a state whose label does not end in the word of its kind. */
 function who(w: WordedRule): string {
+  if (isOffice(w.over)) return w.stateLabel;
   const house = houseWord(w.stateLabel, w.kindWord);
-  return house ? `${house} ${w.officeWord.toLowerCase()}` : `${capital(w.officeWord.toLowerCase())} of the ${w.stateLabel}`;
+  // "Sultan of Morocco" keeps the capital of the country: only the first letter of the office is made small.
+  const office = w.officeWord[0]!.toLowerCase() + w.officeWord.slice(1);
+  return house ? `${house} ${office}` : `${capital(office)}${office.includes(' of ') ? ', of' : ' of'} ${stateInSentence(w.stateLabel)}`;
 }
 
 /** The statements of one office over one state, in the order of time. */
@@ -231,7 +265,7 @@ export function tieOfRuler(list: WordedRule[]): string {
     // "ruled from 1259 and from 1269 to 1286": beside an open rule, a span is written with "from" as well.
     const open = g.some((s) => s.from !== undefined && s.to === undefined);
     const years = g.map((s) => yearsInWords(s, open)).filter(Boolean);
-    return `${who(g[0]!)}${years.length ? `, ruled ${years.join(' and ')}` : ''}`;
+    return `${who(g[0]!)}${years.length ? `, ruled ${listed(years)}` : ''}`;
   });
   return parts.length ? `${capital(parts.join('; '))}.` : '';
 }
@@ -244,7 +278,9 @@ export function tieOfRuler(list: WordedRule[]): string {
 export function lineOfRuler(list: WordedRule[], before?: string): string {
   const parts = groups(list).map((g) => {
     const years = g.map((s) => yearsInWords(s, true)).filter(Boolean);
-    return `${who(g[0]!)}${years.length ? ` ${years.join(' and ')}` : ''}`;
+    // "Amir of the Emirate of Sijilmassa (758 CE to 1055)": with no year of the rule, the years of the state say the time.
+    const span = years.length ? undefined : g[0]!.stateYears;
+    return `${who(g[0]!)}${years.length ? `${who(g[0]!).includes(', ') ? ',' : ''} ${listed(years)}` : span ? ` (${yearInWords(span[0])} to ${yearInWords(span[1])})` : ''}`;
   });
   if (!parts.length) return '';
   return `${capital(parts.join('; '))}${before && list.length === 1 ? `, after ${before}` : ''}.`;
@@ -445,10 +481,10 @@ export function lineOfMonument(kind: string, kindWord: string, place: string | u
  * seat and gives no years for it. "Its seat was Fez" beside the years of the state says that Fez was the seat from
  * the first year, and the Marinids took Fez in 1248: so the line says "a seat", which claims no year.
  */
-export function lineOfState(kindWord: string, start: DateV | undefined, end: DateV | undefined, seats: string[]): string {
+export function lineOfState(kindWord: string, start: DateV | undefined, end: DateV | undefined, seats: string[], today = false): string {
   const exact = isExactDate(start) && isExactDate(end);
-  const years = exact ? `, ${yearInWords(start.y)} to ${yearInWords(end.y)}` : '';
-  const seat = seats.length > 1 ? `; seats of the state were ${listed(seats)}` : seats.length ? `; a seat of the state was ${seats[0]}` : '';
+  const years = exact ? `, ${yearInWords(start.y)} to ${yearInWords(end.y)}` : isExactDate(start) && !end ? `, from ${yearInWords(start.y)}` : '';
+  const seat = seats.length > 1 ? `; seats of the state ${today ? 'are' : 'were'} ${listed(seats)}` : seats.length ? `; a seat of the state ${today ? 'is' : 'was'} ${seats[0]}` : '';
   return `${capital(kindWord)}${years}${seat}.`;
 }
 
@@ -489,7 +525,8 @@ export function kindAbove(types: string[], above: (q: string) => string[], known
 export type Verdict = { keep: true } | { keep: false; why: string };
 /**
  * Whether an event has a record. The statements must tie it: a place of the museum where it took place, a state of
- * the museum that took part, or a row of schema/ties.json. "Country: Morocco" is no tie: a thousand things that
+ * the museum that took part, or a row of schema/ties.json. A power abroad that ruled a part of this ground for a time (a row of
+ * `others` with its years) is no such state: France fought at sea and in Chad too. "Country: Morocco" is no tie: a thousand things that
  * have it are no event of the history of the country.
  */
 export function keepEvent(kind: string, ties: { places: number; states: number; row: boolean }): Verdict {
@@ -539,16 +576,18 @@ const span = (start: DateV | undefined, end: DateV | undefined): string => {
 };
 /** A name inside a sentence: a state takes the article, by its record or by the word that its name has. */
 export type Party = { id?: string; label: string };
-const STATE_WORD = /\b(?:caliphate|sultanate|empire|kingdom|republic|dynasty|emirate|imamate|monarchy|protectorate|zawiya|crown|front|army)\b/i;
-const inSentence = (p: Party): string => (p.id?.startsWith('state/') || (!/^(?:person|event)\//.test(p.id ?? '') && STATE_WORD.test(p.label) && !/^the /i.test(p.label)) ? `the ${p.label}` : p.label.replace(/^The (?=\p{Lu})/u, 'the '));
+const inSentence = (p: Party): string => (!/^(?:person|event)\//.test(p.id ?? '') && STATE_WORD.test(p.label) ? stateInSentence(p.label) : p.label.replace(/^The (?=\p{Lu})/u, 'the '));
+
+/** So many parties stand in the line of an event by name. */
+const MOST_PARTIES = 5;
 
 /**
  * The line under the name of an event, from its statements: "Battle of 1437 at Tangier.", "Battle of 1921 at X,
  * between A and B." The word "between" needs two sides (`sides`); a list of two participants says that both took part. Two are named only when the source names two and both have a name: with one of
  * three missing, "between" would be wrong. `parties` are all that the source names. `sides` are the two sides of a war, from a page
- * that was read (schema/record-fixes.json, `parties`).
+ * that was read (schema/record-fixes.json, `parties`). `open` says that the source gives a first year and no last one: "War from 1121".
  */
-export function lineOfEvent(kind: string, kindWord: string, start: DateV | undefined, end: DateV | undefined, places: LinePlace[], parties: (Party | undefined)[], sides?: Party[][] | 'opposed' | 'allied'): string {
+export function lineOfEvent(kind: string, kindWord: string, start: DateV | undefined, end: DateV | undefined, places: LinePlace[], parties: (Party | undefined)[], sides?: Party[][] | 'opposed' | 'allied', open = false): string {
   // A law is known by its day.
   const when = kind === 'law' && start && !doubtful(start) ? dateInWords(start) : span(start, end), where = whereOf(kind, places);
   const known = parties.filter((p): p is Party => p !== undefined);
@@ -557,9 +596,11 @@ export function lineOfEvent(kind: string, kindWord: string, start: DateV | undef
     : both && sides === 'opposed' ? `, between ${inSentence(known[0]!)} and ${inSentence(known[1]!)}`
       : both ? `; ${inSentence(known[0]!)} and ${inSentence(known[1]!)} took part${sides === 'allied' ? '; the source names no other party' : ''}` : '';
   const states = known.filter((p) => p.id?.startsWith('state/'));
-  const told = !between && !where && states.length ? `; ${listed(states.map(inSentence))} took part` : '';
+  // Whom the source names stands here in full, and "others" says that there were more: the Sand War is no war of Morocco and France alone.
+  const shown = known.slice(0, MOST_PARTIES).map(inSentence);
+  const told = !between && !where && states.length ? `; ${listed(shown.length < parties.length ? [...shown, 'others'] : shown)} took part` : '';
   const signed = kind === 'treaty' && where ? `, signed ${where.replace(/^in /, 'in ')}` : where ? ` ${where}` : '';
-  return `${capital(kindWord)}${when ? ` of ${when}` : ''}${signed}${between}${told}.`;
+  return `${capital(kindWord)}${when ? ` ${open ? 'from' : 'of'} ${when}` : ''}${signed}${between}${told}.`;
 }
 
 /** The clause that ties an event outside the places of the museum: the states of the museum that took part. */

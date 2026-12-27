@@ -89,9 +89,9 @@ function unit(s: Snak): string | undefined {
 }
 
 mkdirSync(join(WORK, 'wd'), { recursive: true });
-// The live parts, folder by folder: an entity that stands in two parts is taken from the first (decision D75).
+// The live parts, folder by folder (a part that came by request has a word in its name: part-states-20261227): an entity that stands in two parts is taken from the first (decision D75).
 const taken = ['wikidata/entities/', 'wikidata/entities-extra/'].flatMap((dir) => [...liveLines([dir]).values()]
-  .filter((l) => /^part-\d+\.jsonl\.gz$/.test(l.local_path.slice(dir.length))).sort((a, b) => (a.local_path < b.local_path ? -1 : 1)));
+  .filter((l) => /^part-[a-z0-9-]+\.jsonl\.gz$/.test(l.local_path.slice(dir.length))).sort((a, b) => (a.local_path < b.local_path ? -1 : 1)));
 if (!taken.length) throw new Error(`the manifests in ${RAW}/manifests have no live line for the entities of Wikidata: set MUSEUM_RAW`);
 const out = createWriteStream(join(WORK, 'wd', 'compact.jsonl'));
 const more = join(WORK, 'wd', 'more.jsonl.gz');

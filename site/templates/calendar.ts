@@ -10,7 +10,7 @@ import type { DateV } from '../../tools/ingest/lib/types.ts';
 import { allDays, calendarOf, centuriesOf, centuryUrl, centuryYears, chaptersIn, dayKey, dayName, dayNeighbours, dayUrl, DAYS_IN, isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignWords, reignYears, ruleYears, rulersByChapter, surpriseList, whenWords, yearsWords, yearUrl, CALENDAR_CLASSES, SPAN_CLASSES, type Calendar, type DayEntry, type Reign, type RulerRules, namedChapter } from '../lib/calendar.ts';
 import { centuryName, centuryOf, hijriYears, year } from '../lib/dates.ts';
 import { counts } from '../lib/claims.ts';
-import { h, join as joinParts, num, type Raw } from '../lib/html.ts';
+import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
 import { byImportance, byTime, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
@@ -326,7 +326,7 @@ export function rulersOf(store: Store): { got: ReturnType<typeof rulersByChapter
   const placeOf = (x: Reign) => person(x).chapter ?? (x.house ? store.byId.get(x.house)?.chapter : undefined);
   const houseOrder = (id?: string) => { const s = id ? store.byId.get(id) : undefined; return s ? s.ty ?? 99999 : 100000; };
   const byHouse = reigns.slice().sort((p, q) => houseOrder(p.house) - houseOrder(q.house) || (person(p).ty ?? 99999) - (person(q).ty ?? 99999) || person(p).sort.localeCompare(person(q).sort));
-  const got = rulersByChapter(byHouse, store.chapters, (y) => chapterForYear(y)?.id, placeOf, editionYear(), houseOf);
+  const got = rulersByChapter(byHouse, store.chapters, (y) => chapterForYear(y)?.id, placeOf, editionYear(), houseOf, (x) => person(x).end === undefined);
   // The page and the steps "Earlier" and "Later" of the rulers keep one order (succession.ts).
   const said = namedBefore(store.byClass.get('person') ?? [], rules);
   const at = (r: (typeof got.chapters)[number]['rows'][number]): Place => {
@@ -368,14 +368,14 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     return h`<li>${link(p)} <span class="meta">${officeWords(store, x, !inList)}${coarse ? h` · ${t('cal.rulers.coarse', coarse)}` : ''}${life ? h` · ${t('cal.rulers.life', life)}` : ''}</span>${p.desc && (saysMore(p.desc) || (!x.house && /dynasty/i.test(p.desc))) ? h`<div class="desc">${p.desc}</div>` : ''}</li>`;
   };
   // The name of a house is a link in its first row of a chapter: the page is long, and the rows after it say the same.
-  const datedRow = (x: Reign, linkHouse = true) => {
+  const datedRow = (x: Reign, linkHouse = true, rivals: Reign[] = []) => {
     const p = person(x);
     // The office of a state that came to the country later: the row gives the years of the office as the record
     // has them, and says which of them the page counts.
     const all = reignYears(x);
     const counts = ruleYears(x);
     const cut = all && counts && (all[0] !== counts[0] || all[1] !== counts[1]) ? h` · ${t('cal.rulers.cut', yearsWords(counts[0], counts[1]))}` : '';
-    return h`<li><span class="when">${reignWords(x)}</span> <span class="what">${link(p)} <span class="meta">${officeWords(store, x, true, linkHouse)}${cut}</span></span></li>`;
+    return h`<li><span class="when">${reignWords(x)}</span> <span class="what">${link(p)} <span class="meta">${officeWords(store, x, true, linkHouse)}${cut}${rivals.length ? h` · ${raw(t('cal.rulers.rivals', String(joinParts(rivals.map((o) => link(person(o))), ', '))))}` : ''}</span></span></li>`;
   };
   // A reign that stands under two chapters is one row of the count.
   const counted = new Set<Reign>(got.unplaced);
@@ -390,7 +390,10 @@ export function rulersPage(store: Store, out: Pick<Out, 'page'>): { pages: numbe
     const firstOf = (x: Reign) => { const first = !linked.has(x.house ?? ''); linked.add(x.house ?? ''); return first; };
     const dated = c.rows.length ? h`<ol class="reigns">${c.rows.map((r) => {
       if (r.gap) return h`<li class="gap"><span class="when">${yearsWords(r.gap[0], r.gap[1])}</span> <div class="what">${t(r.open ? 'cal.rulers.gap.open' : 'cal.rulers.gap')}</div></li>`;
-      return datedRow(r.reign, firstOf(r.reign));
+      // Two who began in one year over one state, and who ruled on side by side: the three sons of Ahmad al-Mansur, 1603.
+      const y = ruleYears(r.reign)!;
+      const rivals = c.rows.flatMap((o) => { const z = o.reign && ruleYears(o.reign); return z && o.reign!.person !== r.reign!.person && o.reign!.officeId === r.reign!.officeId && z[0] === y[0] && Math.min(z[1], y[1]) - y[0] >= 2 ? [o.reign!] : []; });
+      return datedRow(r.reign, firstOf(r.reign), rivals);
     })}</ol>` : '';
     const undated = c.undated.length ? h`<h3 id="u-${slug}">${t('cal.rulers.undated')}</h3>${!c.rows.length ? h`<p>${t('cal.rulers.noyears')}</p>` : ''}${c.undated.map(([house, list]) => {
       const s = house ? store.byId.get(house) : undefined;

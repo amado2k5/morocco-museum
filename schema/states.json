@@ -1,15 +1,45 @@
 {
-  "about": "The states of the museum. `line` is the line of the states and dynasties that ruled Morocco or the greater part of it: the record id, the Wikidata id, the label of the record, the kind of the record (schema/kinds.json). Where the stored Wikidata has another label than the record, schema/record-fixes.json (`labels`) says so with the reason. A test holds that each has a record. `dynasties` is not used here and stays empty. `eras` are names of times that are in use for Morocco. `others` are states and ruling houses abroad, or inside a part of the country (the emirate of Nekor, the republic of Salé, the Rif Republic), each with what ties it to Morocco, the kind of the record (schema/kinds.json) and, where one is needed, a flag. They have a record, their rulers and their events; they do not bring in the monuments of a time. The Wikidata tool makes a state only of an entity on this list; a new one stops the run, and a person decides. `compared` has one row for each state whose list of rulers a person compared with the printed list of S. Lane-Poole (1894): the record id, the first and the last printed page, and the source with the number of the scan; the page of a state without a row says that its list was not compared. `out` are entities that Wikidata types as a state and that are none.",
+  "about": "The states of the museum. `line` is the line of the states and dynasties that ruled Morocco or the greater part of it: the record id, the Wikidata id, the label of the record, the kind of the record (schema/kinds.json). Where the stored Wikidata has another label than the record, schema/record-fixes.json (`labels`) says so with the reason. A test holds that each has a record. `dynasties` is not used here and stays empty. `eras` are names of times that are in use for Morocco. `others` are states and ruling houses abroad, or inside a part of the country (the emirate of Nekor, the republic of Salé, the Rif Republic), each with what ties it to Morocco, the kind of the record (schema/kinds.json) and, where one is needed, a flag. For a power abroad the last field gives the first and the last year of its rule here, from the statements on the records of the places: its chapters come from them, and not from all its years. They have a record, their rulers and their events; they do not bring in the monuments of a time. The Wikidata tool makes a state only of an entity on this list; a new one stops the run, and a person decides. `compared` has one row for each state whose list of rulers a person compared with the printed list of S. Lane-Poole (1894): the record id, the first and the last printed page, and the source with the number of the scan; the page of a state without a row says that its list was not compared. `out` are entities that Wikidata types as a state and that are none.",
   "line": [
     ["state/idrisid-dynasty", "Q431575", "Idrisid dynasty", "dynasty"],
-    ["state/marinid-sultanate", "Q582861", "Marinid Sultanate", "sultanate"]
+    ["state/almoravid-emirate", "Q75613", "Almoravid Emirate", "emirate"],
+    ["state/almohad-caliphate", "Q199688", "Almohad Caliphate", "caliphate"],
+    ["state/marinid-sultanate", "Q582861", "Marinid Sultanate", "sultanate"],
+    ["state/wattasid-dynasty", "Q970799", "Wattasid dynasty", "dynasty"],
+    ["state/saadi-dynasty", "Q1136188", "Saadi dynasty", "dynasty"],
+    ["state/kingdom-of-morocco", "Q1028", "Kingdom of Morocco", "kingdom"]
   ],
   "dynasties": [],
   "eras": [],
   "others": [
+    ["state/kingdom-of-mauretania", "Q31723", "Kingdom of Mauretania", "An ancient kingdom of the region Mauretania.", "kingdom"],
+    ["state/roman-empire", "Q2277", "Roman Empire", "Ruled Volubilis from 44 to 285, and the province Mauretania Tingitana.", "empire", "", "44/285"],
+    ["state/mauretania-tingitana", "Q1244742", "Mauretania Tingitana", "A province of Rome with its capital at Tangier.", "province"],
+    ["state/barghawata", "Q808139", "Barghawata", "A people and their state on the plains between Salé and Safi.", "confederation"],
+    ["state/emirate-of-nekor", "Q1709337", "Emirate of Nekor", "An emirate in the Rif, in the north of Morocco.", "emirate"],
+    ["state/emirate-of-sijilmassa", "Q3588911", "Emirate of Sijilmassa", "An emirate with its capital at Sijilmasa.", "emirate"],
+    ["state/zawiya-dila-iya", "Q1225399", "Zawiya Dila'iya", "The state of a zawiya in Morocco.", "state"],
+    ["state/kingdom-of-tazeroualt", "Q3574793", "Kingdom of Tazeroualt", "A kingdom with its capital at Iligh.", "kingdom"],
+    ["state/republic-of-sale", "Q2412900", "Republic of Salé", "A city-state at the mouth of the Bou Regreg.", "republic"],
+    ["state/portuguese-empire", "Q200464", "Portuguese Empire", "Ruled towns of the coast, among them Asilah, Tangier, Safi, Agadir and Mazagan, between 1471 and 1769.", "empire", "", "1471/1769"],
+    ["state/english-tangier", "Q5378393", "English Tangier", "Tangier as a colony of England.", "colony"],
+    ["state/kingdom-of-england", "Q179876", "Kingdom of England", "Ruled Tangier from 1661 to 1684.", "kingdom", "", "1661/1684"],
+    ["state/french-protectorate-in-morocco", "Q907234", "French protectorate in Morocco", "The protectorate of France in Morocco.", "protectorate"],
+    ["state/spanish-protectorate-in-morocco", "Q457242", "Spanish protectorate in Morocco", "The protectorate of Spain in Morocco.", "protectorate"],
+    ["state/france", "Q142", "France", "Held the protectorate in Morocco from 1912 to 1956.", "state", "", "1912/1956"],
+    ["state/spain", "Q29", "Spain", "Held the protectorate in the north of Morocco until 1956, Sidi Ifni until 1969, and Spanish Sahara until 1976.", "state", "", "1884/1976"],
+    ["state/mauritania", "Q1025", "Mauritania", "Held a part of Western Sahara from 1976 to 1979.", "republic", "western-sahara", "1976/1979"],
+    ["state/tangier-international-zone", "Q3497642", "Tangier International Zone", "The international zone of Tangier.", "international-zone"],
     ["state/spanish-sahara", "Q689837", "Spanish Sahara", "The colony of Spain in Western Sahara.", "colony", "western-sahara"],
     ["state/republic-of-the-rif", "Q37102", "Republic of the Rif", "A government in the Rif, in the north of Morocco.", "republic"]
   ],
-  "compared": [],
+  "compared": [
+    ["state/idrisid-dynasty", 35, 35, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.72", "url": "https://archive.org/details/mohammedandynast00lane/page/n71"}],
+    ["state/almoravid-emirate", 41, 43, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.78", "url": "https://archive.org/details/mohammedandynast00lane/page/n77"}],
+    ["state/almohad-caliphate", 45, 47, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.82", "url": "https://archive.org/details/mohammedandynast00lane/page/n81"}],
+    ["state/marinid-sultanate", 57, 59, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.94", "url": "https://archive.org/details/mohammedandynast00lane/page/n93"}],
+    ["state/wattasid-dynasty", 58, 58, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.95", "url": "https://archive.org/details/mohammedandynast00lane/page/n94"}],
+    ["state/saadi-dynasty", 61, 61, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.98", "url": "https://archive.org/details/mohammedandynast00lane/page/n97"}]
+  ],
   "out": []
 }

@@ -625,3 +625,25 @@ A fresh reader found that the new article could not be built: its journal prints
 first run had stopped there and its last command had still ended well, so the run looked green. The check reads both forms now.
 
 **What was slow.** The shelf step read 8,000 small files one after another from a slow drive and took twelve minutes. It reads four documents at a time now.
+
+## 27 December 2026: states and dynasties (work order 03)
+
+The museum had four states. It has 27 now, from the Kingdom of Mauretania to the Kingdom of Morocco. The rulers of the seven great states stand in the order of their rules, and
+so do the emirs of Nekor and of Sijilmassa. The list that the work began from has 123 items; more than half of them are tribes and families. Each one is a record or has its
+reason in a row.
+
+**What went wrong.** France, Spain and England got a record because they ruled a part of this ground. At once their wars came in as events, and almanacs printed in Paris came in as objects. A power abroad
+ties nothing now.
+
+**The step from one ruler to the next.** All rulers stood in one line by their years. When two states ruled side by side, an Almohad caliph led to a Marinid emir and back, and "Earlier" on the page of Mohammed V led
+to Abd el-Krim. Each state has its own line now.
+
+**One entity, two sultans.** The entity of the sultan of 1362 also carried the rule of 1358. Two books on the shelf have no such sultan in 1358, so that statement is left out, with the pages.
+
+**The printed list.** Six lists were compared with Stanley Lane-Poole's tables of 1894, from the images of the pages. The differences stand in `QUESTIONS.md`, and no record was changed to follow the book.
+
+**The fresh reader** read every state, every ruler, their pages and the events of the Western Sahara war, and named 22 points. The page of the rulers had put a gap after the reigning king. The page of the Idrisids led on to
+the Kingdom of England, because the states stood in one line by their first years. The page of the kingdom did not say where the sultans before 1956 are. These are repaired, and so are the words about seats, about three sultans who
+began in one year, and about five rulers whose sources do not agree on the end of their lives. What rests on the words of a source is entry 19 of `QUESTIONS.md`.
+
+**What waits.** Four entities stand for the state of the 'Alawi sultans, and they do not agree about its years. Until the founder answers, the sultans stand under their office.

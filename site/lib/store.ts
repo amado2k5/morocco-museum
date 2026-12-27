@@ -10,6 +10,7 @@ import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictu
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 import { CLASS_INDEX } from './class-index.ts';
 import { applyFloor, stepOver, type Lack } from './floor.ts';
+import { rulesOnce } from './rule-years.ts';
 import { sortKey } from './sort-key.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
 import { t } from './strings.ts';
@@ -195,6 +196,7 @@ export function load(links: Link[] = readLinks()): Store {
             if (cls === 'media') { const c = cleanPicture(r.label, r.desc); r.label = c.label; r.desc = c.desc; if (c.unnamed) unnamed.add(r.id); }
             r.sort = sortKey(r.label);
             r.inb = [];
+            if (cls === 'person' && r.rel) r.rel = rulesOnce(r.rel);
             byId.set(r.id, r);
             list.push(r);
           }
@@ -285,13 +287,14 @@ export function timeLine(r: R): string | undefined {
 }
 
 /**
- * Neighbours in time: in the line of the record, the nearest year before its own and the nearest year after it. Of
+ * Neighbours in time: in the line of the record, the nearest year before its own and the nearest year after it. A
+ * state has no neighbour by its years: only its own links say which state it came after (England is no successor of the Idrisids). Of
  * the records of one year the best known stands for the year. Two records of the same year are no earlier and no
  * later than each other. Rulers follow their succession, which `derive` lays over this (succession.ts).
  */
 export function timeNeighbours(store: Pick<Store, 'byClass'>): void {
   const lines = new Map<string, R[]>();
-  for (const cls of ['person', 'event', 'state', 'monument', 'object', 'work']) {
+  for (const cls of ['person', 'event', 'monument', 'object', 'work']) {
     for (const r of store.byClass.get(cls) ?? []) {
       const key = r.ty === undefined ? undefined : timeLine(r);
       if (key) { const l = lines.get(key); if (l) l.push(r); else lines.set(key, [r]); }
@@ -418,7 +421,10 @@ function derive(store: Store): void {
   const isHouse = (id: string) => rules.houses.includes(id);
   for (const [id, nb] of succession(store.byClass.get('person') ?? [], rules, isHouse, () => undefined)) {
     const r = byId.get(id)!;
-    r.nb = { ...(r.nb ?? {}), e: nb.e, l: nb.l };
+    // The one ruler of a state beside the line (the zawiya of Dila) keeps the ruler before whom the source names. Nobody
+    // else stands in: a pasha of the same years is no step from the president of the Rif.
+    const named = nb.e || nb.l ? undefined : r.rel?.find((e) => e[0] === 'successor_of' && byId.has(e[1]))?.[1];
+    r.nb = { ...(r.nb ?? {}), e: nb.e ?? named, l: nb.l };
   }
 
   // The administrative places that hold a place or a monument: the chain of "located in", from the top down.

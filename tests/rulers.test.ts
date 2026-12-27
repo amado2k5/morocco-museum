@@ -5,10 +5,12 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { namedChapter, ruleYears, rulersByChapter, type Reign, type RulerRules } from '../site/lib/calendar.ts';
 import { load } from '../site/lib/store.ts';
-import { succession, type Person } from '../site/lib/succession.ts';
+import { rulerRules, stateOfRule, succession, type Person } from '../site/lib/succession.ts';
 import { rulersOf, rulersPage, saysMore } from '../site/templates/calendar.ts';
 import { CHAPTERS } from '../tools/ingest/lib/chronology.ts';
 import { chapterInOffice, ruleReader, type ReignRow, type RuleFile } from '../tools/ingest/lib/rule.ts';
+import { ROOT } from '../tools/ingest/lib/paths.ts';
+import { stateFile } from '../tools/ingest/lib/states.ts';
 import type { Rel, Src } from '../tools/ingest/lib/types.ts';
 import { waitFor } from './lib/records.ts';
 
@@ -19,16 +21,37 @@ test('the steps of the rulers follow the rules in their order, and never contrad
   const dated = reigns.filter((x) => x.kind === 'office' && ruleYears(x));
   const rules = new Map<string, number>();
   for (const x of dated) rules.set(x.person, (rules.get(x.person) ?? 0) + 1);
+  // A state beside the line of the states (the zawiya of Dila) has a line of its own, and its one ruler keeps the step that the source names.
+  const table = rulerRules(ROOT, store.chapters);
+  const main = new Set(stateFile().line.map((x) => x[0]));
+  const beside = (p: string): string | undefined => dated.find((x) => x.person === p && x.officeId?.startsWith('state/') && !main.has(x.officeId))?.officeId;
   for (const id of rules.keys()) {
     const r = store.byId.get(id)!;
+    // A ruler without a page of their own has no steps, and the steps of the others pass over them.
+    if (r.below) continue;
     // Between two rulers with one rule each, "later" and then "earlier" leads back to the same page.
-    if (r.nb?.l && rules.get(id) === 1 && rules.get(r.nb.l) === 1) assert.equal(store.byId.get(r.nb.l)!.nb?.e, id, `${id} -> ${r.nb.l} does not lead back`);
-    if (r.nb?.e && rules.get(id) === 1 && rules.get(r.nb.e) === 1) assert.equal(store.byId.get(r.nb.e)!.nb?.l, id, `${r.nb.e} -> ${id} does not lead on`);
+    if (r.nb?.l && beside(id) === beside(r.nb.l) && rules.get(id) === 1 && rules.get(r.nb.l) === 1) assert.equal(store.byId.get(r.nb.l)!.nb?.e, id, `${id} -> ${r.nb.l} does not lead back`);
+    if (r.nb?.e && beside(id) === beside(r.nb.e) && rules.get(id) === 1 && rules.get(r.nb.e) === 1) assert.equal(store.byId.get(r.nb.e)!.nb?.l, id, `${r.nb.e} -> ${id} does not lead on`);
     // A ruler whom the source names as the one before is the step "earlier" of this ruler, or this ruler is the step
     // "later" of that one. The page shows both lines side by side ("Succeeded by", "Later").
     for (const e of r.rel ?? []) {
-      if (e[0] !== 'successor_of' || !rules.has(e[1])) continue;
-      assert.ok(r.nb?.e === e[1] || store.byId.get(e[1])!.nb?.l === id, `${id} follows ${e[1]} in the source, and no step says so`);
+      if (e[0] !== 'successor_of' || !rules.has(e[1]) || store.byId.get(e[1])!.below) continue;
+      // Rivals began to rule in one year (the three sons of Ahmad al-Mansur, 1603), and the source sets each after another,
+      // in a ring: they stand by their last years. Only such a rival may stand between a ruler and the one before.
+      const began = (p: string): number => Math.min(...dated.filter((x) => x.person === p).map((x) => ruleYears(x)![0]));
+      if (began(e[1]) === began(id)) continue;
+      let at = r.nb?.e;
+      for (let n = 0; at && at !== e[1] && began(at) === began(id) && n < 5; n++) at = store.byId.get(at)!.nb?.e;
+      // The Marinid Abu Yusuf Yaqub follows the last Almohad caliph in the source, and a Marinid in the line of his own state: the step keeps to the state.
+      const over = (p: string): Set<string> => new Set(dated.filter((x) => x.person === p).map((x) => stateOfRule(x.officeId ?? '', ruleYears(x)![0], table)));
+      const share = (p: string): boolean => [...over(p)].some((x) => over(id).has(x));
+      // The last Idrisid ruled to 974 and the first Almoravid from 1042: more than fifty years apart is no step.
+      if (began(id) - Math.max(...dated.filter((x) => x.person === e[1]).map((x) => ruleYears(x)![1])) > 50) continue;
+      const own = r.nb?.e !== undefined && !share(e[1]) && share(r.nb.e);
+      // One who ruled more than once has one step before the first rule and one after the last: a rule between them follows by its years.
+      const years = (p: string): [number, number][] => dated.filter((x) => x.person === p).map((x) => ruleYears(x)!);
+      const again = rules.get(id)! + rules.get(e[1])! > 2 && years(id).some(([from]) => years(e[1]).some(([, to]) => to === from));
+      assert.ok(at === e[1] || own || again || store.byId.get(e[1])!.nb?.l === id, `${id} follows ${e[1]} in the source, and no step says so`);
     }
   }
   // How many rulers must have a step is a matter of fullness: the launch check counts them (D47).
@@ -60,21 +83,65 @@ test('a ruler who ruled two times: "earlier" is the ruler before the first rule,
 });
 
 test('a governor with no ruler above stands in the line of the rulers', () => {
-  const s = succession([ruler('e', 'topic/king', 610, 641), ruler('w', 'topic/governor', 640, 664), ruler('t', 'topic/king', 700, 720)], RULES, () => false);
+  const s = succession([ruler('e', 'topic/king', 610, 641), ruler('w', 'topic/governor', 640, 664), ruler('t', 'topic/king', 690, 720)], RULES, () => false);
   assert.deepEqual([s.get('person/e')?.l, s.get('person/w')?.l, s.get('person/t')?.e], ['person/w', 'person/t', 'person/w']);
 });
 
-test('succession: the same office comes first, then a rule whose years touch; a hundred years apart is no neighbour', () => {
+test('succession: the same office comes first, then a rule whose years touch; more than fifty years apart is no neighbour', () => {
   const people = [
     ruler('a', 'topic/king', 100, 110), ruler('b', 'topic/king', 110, 120), ruler('g', 'topic/governor', 105, 112),
-    ruler('h', 'topic/governor', 112, 125), ruler('far', 'topic/king', 400, 410),
+    ruler('h', 'topic/governor', 112, 125), ruler('far', 'topic/king', 171, 180),
   ];
   const s = succession(people, RULES, () => false);
   assert.deepEqual(s.get('person/b'), { e: 'person/a' });
   // The governor of the same years is no neighbour of the king while a king stands beside him.
   assert.equal(s.get('person/a')?.l, 'person/b');
   assert.equal(s.get('person/g')?.l, 'person/h');
-  assert.equal(s.get('person/far'), undefined);
+  // It has an entry without a step: nobody who only lived in the same years takes the place.
+  assert.deepEqual(s.get('person/far'), {});
+});
+
+test('the steps stay in the line of one state; the last ruler leads to the next state when that one began to rule later', () => {
+  const two: RulerRules = { ...RULES, ruler_of: ['state/old', 'state/new', 'state/last', 'state/beside'], line: ['state/old', 'state/new', 'state/last'], lines: [['topic/king', 200, 'state/last', 'the kings after 200']] };
+  const over = (id: string, state: string, from: number, to: number): Person => ({ id: `person/${id}`, cls: 'person', label: id, rel: [['ruler_of', state, { s: 0, from, to }]] });
+  const people = [
+    over('o1', 'state/old', 100, 120), over('n1', 'state/new', 110, 125), over('o2', 'state/old', 120, 140), over('n2', 'state/new', 125, 200),
+    over('x', 'state/beside', 121, 124), over('y', 'state/beside', 124, 130), ruler('k', 'topic/king', 200, 210), over('l', 'state/last', 210, 220),
+  ];
+  const s = succession(people, two, () => false);
+  assert.deepEqual(s.get('person/o1'), { l: 'person/o2' });
+  // The first ruler of the new state began before the last one of the old state: no step says "later" of the two.
+  assert.deepEqual([s.get('person/o2'), s.get('person/n1')], [{ e: 'person/o1' }, { l: 'person/n2' }]);
+  // An office of many houses stands in the line of the state of its years.
+  assert.deepEqual([s.get('person/n2'), s.get('person/k'), s.get('person/l')], [{ e: 'person/n1', l: 'person/k' }, { e: 'person/n2', l: 'person/l' }, { e: 'person/k' }]);
+  // A state beside the line has a line of its own.
+  assert.deepEqual([s.get('person/x'), s.get('person/y')], [{ l: 'person/y' }, { e: 'person/x' }]);
+});
+
+test('the steps of the rulers of the museum, by name', waitFor('state'), () => {
+  // Read from the statements of the stored Wikidata and from the lists of S. Lane-Poole (1894), pp. 35, 41, 45, 57, 58 and 61.
+  const lines = [
+    ['idris-ibn-abdallah', 'idris-ibn-idris', 'muhammad-ibn-idris', 'ali-ibn-muhammad', 'yahya-ibn-muhammad'],
+    ['youssef-ibn-tashfin', 'ali-ibn-yusuf', 'tashfin-ibn-ali-almoravid', 'ibrahim-ibn-tashfin', 'ishaq-ibn-ali', 'abd-al-mumin', 'abu-yaqub-yusuf-i', 'abu-yusuf-yaqub-al-mansur', 'muhammad-al-nasir'],
+    ['abd-al-haqq-i', 'abu-said-uthman-i-marinid', 'muhammad-ibn-abd-al-haqq', 'abu-yahya-ibn-abd-al-haqq'],
+    ['abu-al-hasan-ali-ibn-uthman', 'abu-inan-faris', 'abu-bakr-ibn-faris'],
+    ['ahmad-al-araj', 'muhammad-al-shaykh', 'abdallah-al-ghalib', 'abu-abdallah-mohammed-ii-saadi', 'abu-marwan-abd-al-malik-i-saadi', 'ahmad-al-mansur'],
+    ['al-rashid-of-morocco', 'moulay-ismail', 'abul-abbas-ahmad-of-morocco'],
+    ['mohammed-ben-abdallah', 'yazid-of-morocco', 'moulay-slimane', 'abd-al-rahman-of-morocco', 'muhammad-iv-of-morocco', 'hassan-i-of-morocco', 'abdelaziz-of-morocco', 'abd-al-hafid-of-morocco', 'yusef-of-morocco', 'mohammed-v-of-morocco', 'hassan-ii-of-morocco', 'mohammed-vi-of-morocco'],
+  ];
+  for (const line of lines) for (let i = 1; i < line.length; i++) assert.equal(store.byId.get(`person/${line[i]}`)?.nb?.e, `person/${line[i - 1]}`, `the ruler before ${line[i]}`);
+  // The last ruler of the Almohads leads to no Marinid who began before the Almohad did.
+  assert.equal(store.byId.get('person/abu-dabbous')!.nb?.l, undefined);
+});
+
+test('the page of the rulers: who stands there by name, and who does not', waitFor('state'), () => {
+  const there = new Set(reigns.map((x) => x.person));
+  for (const id of ['idris-ibn-idris', 'youssef-ibn-tashfin', 'abu-dabbous', 'abu-inan-faris', 'ahmad-al-mansur', 'moulay-ismail', 'mohammed-v-of-morocco', 'abd-el-krim']) assert.ok(there.has(`person/${id}`), id);
+  // A pasha and a caid of the south held an office under the sultan, and no rule.
+  for (const id of ['thami-el-glaoui', 'madani-el-glaoui']) {
+    assert.ok(store.byId.has(`person/${id}`), id);
+    assert.ok(!there.has(`person/${id}`), id);
+  }
 });
 
 const row = (more: Partial<ReignRow> = {}): ReignRow => ({ wikidata: 'Q90000020', label: 'X', office: 'topic/king', from: 100, to: 110, src: 'source/book', loc: 'p. 1', says: 'from 100 to 110', ...more });
@@ -166,7 +233,10 @@ test('the page of the rulers: a chapter names the rulers of its years who stand 
     assert.doesNotMatch(c, /<span class="says">The museum has no record of the rulers of this chapter yet\.<\/span>/, slug);
   }
   assert.match(chapter('wattasids-portuguese-coast'), /Abd al-Haqq II al-Marinid<\/a> \(1420 to 1465\)/);
-  assert.doesNotMatch(chapter('marinids'), /reign-else/);
+  // One ruler of another state ruled into the years of the Marinid chapter: the last Almohad caliph.
+  const beside = /<p class="reign-else">.*?<\/p>/s.exec(chapter('marinids'))?.[0] ?? '';
+  assert.deepEqual([...beside.matchAll(/href="(\/person\/[^"]+)"/g)].map((m) => m[1]), ['/person/abu-dabbous/']);
+  assert.match(beside, /under the chapter <a href="#c-almohads">The Almohads<\/a>/);
   assert.match(html, /The other chapter then names them and points to their rows\./);
 });
 
@@ -178,5 +248,18 @@ test('the rulers of the museum: no ruler of a named state stands under another c
       const named = namedChapter(store.byId.get(row.reign.officeId ?? ''));
       if (named) assert.equal(c.id, named, `${row.reign.person} stands under ${c.id}`);
     }
+  }
+});
+
+test('a living ruler who still rules leaves no gap; an open rule of long ago does', () => {
+  const chapters = [{ id: 'period/old', start: 700, end: 800 }, { id: 'period/now', start: 1999, end: null }] as never;
+  const reign = (person: string, from: number, to?: number): Reign => ({ person, kind: 'office', via: 'held_office', office: 'King', from, ...(to === undefined ? {} : { to }) });
+  const got = rulersByChapter([reign('person/a', 749), reign('person/b', 760, 799), reign('person/k', 1999)], chapters, (y) => (y < 800 ? 'period/old' : 'period/now'), () => undefined, 2026, undefined, (x) => x.person !== 'person/b');
+  assert.deepEqual(got.chapters.map((c) => c.gaps), [[[750, 759]], []]);
+});
+
+test('no state has a step to another by its years alone', () => {
+  for (const s of store.byClass.get('state')!) for (const n of [s.nb?.e, s.nb?.l]) {
+    if (n) assert.ok([...(s.rel ?? []), ...(store.byId.get(n)!.rel ?? [])].some((e) => (e[0] === 'follows' || e[0] === 'successor_of') && (e[1] === n || e[1] === s.id)), `${s.id} -> ${n}`);
   }
 });

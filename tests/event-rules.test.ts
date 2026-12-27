@@ -9,6 +9,7 @@ import { fixesFile } from '../tools/ingest/lib/fixes.ts';
 import { ROOT, WORK } from '../tools/ingest/lib/paths.ts';
 import { allRecords } from '../tools/ingest/lib/jsonl.ts';
 import { blockedTies, historyIn, wordsOfEntity, type Why } from '../tools/ingest/lib/blocked-ties.ts';
+import { partyOfItsTime } from '../tools/ingest/lib/states.ts';
 import { allOrNone, careOfEvent, datesOfEvent, dayInWords, elsewhere, inherited, insideWhole, MASSACRE, partiesAmong, type Sort } from '../tools/ingest/lib/event-rules.ts';
 import { dateOf } from '../tools/ingest/lib/rule.ts';
 import { unnamedParties } from '../tools/ingest/lib/wd-slice.ts';
@@ -119,6 +120,9 @@ test('an event of the matter that names one side alone fails', () => {
   assert.deepEqual(partyProblems([{ id: 'event/y', facts: [{ k: 'participant', v: 'An Army' }, { k: 'participant', v: unnamedParties(1) }] }]), []);
   assert.deepEqual(allOrNone(true, ['Morocco'], 1), []);
   assert.deepEqual(allOrNone(false, ['Morocco'], 1), ['Morocco']);
+  // Nobody of one side of the war: no party is named.
+  assert.deepEqual(allOrNone(true, ['Algeria', 'Morocco'], 0, true), []);
+  assert.deepEqual(allOrNone(true, ['Morocco', 'Polisario Front'], 0, false), ['Morocco', 'Polisario Front']);
 });
 
 test('a part of the war without the flag fails: its page would carry no standing note', () => {
@@ -179,4 +183,13 @@ test('a tracked list that holds an id or a name of the hard block fails, and the
   assert.ok(found.every((p) => !/Q9|Made-up/.test(p.message)));
   // No file is excused.
   assert.deepEqual(leftOutProblems([['schema/record-fixes.json', '{"words": [["Q90000011"]]}']], ['Q90000011']).map((p) => p.line), [1]);
+});
+
+test('the state of today is no party of an event before it began', () => {
+  const kingdom = { start: { y: 1956 } };
+  assert.equal(partyOfItsTime(kingdom, { start: { y: 1851 }, end: { y: 1851 } }), false);
+  assert.equal(partyOfItsTime(kingdom, { start: { y: 1950 }, end: { y: 1957 } }), true);
+  assert.equal(partyOfItsTime(kingdom, { start: { y: 1963 } }), true);
+  // An event without a year, or a state without one: nothing speaks against the source.
+  assert.deepEqual([partyOfItsTime(kingdom, {}), partyOfItsTime({}, { start: { y: 1851 } }), partyOfItsTime(undefined, { start: { y: 1851 } })], [true, true, true]);
 });

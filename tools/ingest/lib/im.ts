@@ -4,6 +4,7 @@
 // two readers of the work folder at the end.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { hasYears, isRule } from '../../../site/lib/rule-years.ts';
 import { SENTENCE } from '../../check/ledes.ts';
 import { chapterForDate, COARSE, shortDate } from './chronology.ts';
 import { linkWords } from './house-style.ts';
@@ -12,6 +13,7 @@ import { outsideLife } from './odd-facts.ts';
 import { chapterInOffice, type OfficeDates } from './rule.ts';
 import { related } from './names-guard.ts';
 import { firstSentence } from './sentence.ts';
+import { stateInSentence } from './states.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './types.ts';
 
 /** A record of islam.museum as tools/ingest/im_export.py writes it. */
@@ -112,10 +114,12 @@ export function resolver(recs: Iterable<Pick<Rec, 'id' | 'ext' | 'own' | 'x'>>, 
       if (v && !(k === 'wikidata' && r.x?.apart) && (!byKey.has(`${k}:${v}`) || r.own === 'im')) byKey.set(`${k}:${v}`, id);
     }
   }
+  /** A place there is no state here: the country Morocco of islam.museum is the land in all times, and the state of that entity began in 1956. */
+  const fits = (imId: string, id: string | undefined) => (id?.startsWith('state/') && imId.startsWith('place/') ? undefined : id);
   return (given) => {
     const imId = targets.has(given) || byIm.has(given) ? given : aliases.get(given) ?? given;
     const ext = targets.get(imId)?.ext;
-    return byIm.get(imId) ?? (ext?.wikidata ? byKey.get(`wikidata:${ext.wikidata}`) : undefined) ?? (ext?.geonames ? byKey.get(`geonames:${ext.geonames}`) : undefined);
+    return byIm.get(imId) ?? fits(imId, (ext?.wikidata ? byKey.get(`wikidata:${ext.wikidata}`) : undefined) ?? (ext?.geonames ? byKey.get(`geonames:${ext.geonames}`) : undefined));
   };
 }
 
@@ -327,8 +331,13 @@ export class Joiner {
       r[k] = { ...d, s: source(d.s) };
       this.said.push(k);
     }
-    for (const [pred, target, q] of other.rel ?? []) {
-      if (pred === 'in_period' || target === r.id || r.rel?.some((x) => x[0] === pred && x[1] === target)) continue;
+    const own = [...(r.rel ?? [])];
+    for (const e of other.rel ?? []) {
+      const [pred, target, q] = e;
+      if (pred === 'in_period' || target === r.id) continue;
+      // Where islam.museum says only that somebody ruled a state, each statement with its years comes in beside it.
+      const said = isRule(e) && hasYears(e) ? own.some((x) => x[0] === pred && x[1] === target && hasYears(x)) : r.rel?.some((x) => x[0] === pred && x[1] === target);
+      if (said) continue;
       if (ONCE.has(pred) && (r.rel?.some((x) => x[0] === pred) || r.facts?.some((f) => f.k === words(pred)))) continue;
       (r.rel ??= []).push([pred, target, { ...q, s: source(q?.s) }]);
       this.said.push(`rel: ${pred} ${target}`);
@@ -443,7 +452,7 @@ export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): st
   const parts: string[] = [];
   const named = (pred: string, only = /^(?:place|state|person)\//): string => {
     const labels = (rec.rel ?? []).filter((x) => x[0] === pred && x[2]?.cert !== LOW && only.test(x[1]) && labelOf(x[1]))
-      .map((x) => `${x[1].startsWith('state/') ? 'the ' : ''}${labelOf(x[1])}`);
+      .map((x) => x[1].startsWith('state/') ? stateInSentence(labelOf(x[1])!) : labelOf(x[1])!);
     return labels.length > 1 ? `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}` : labels[0] ?? '';
   };
   // "Born, died and buried in Fez." One place is named once.
@@ -463,10 +472,10 @@ export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): st
 
 /**
  * The links of a record of islam.museum that name a place, a state or a person of this museum. None: the record does not
- * come. A link that islam.museum itself holds for doubtful ties nothing: most of those were read out of a name like
+ * come. "In the reign of" alone gives a date and no tie: a physician of Cairo lived in the reign of an Almohad caliph. A link that islam.museum itself holds for doubtful ties nothing: most of those were read out of a name like
  * al-Fasi, which can be the name of the teacher.
  */
-export const reasonsOf = (rec: Rec): string[] => [...new Set((rec.rel ?? []).filter((x) => /^(?:place|state|person)\//.test(x[1]) && x[2]?.cert !== LOW).map((x) => `${x[0]} ${x[1]}`))];
+export const reasonsOf = (rec: Rec): string[] => [...new Set((rec.rel ?? []).filter((x) => x[0] !== 'in_reign_of' && /^(?:place|state|person)\//.test(x[1]) && x[2]?.cert !== LOW).map((x) => `${x[0]} ${x[1]}`))];
 
 /** Some published records of islam.museum say in their own text that they are drafts. The text decides, and the record waits. */
 export const saysDraft = (im: Im): boolean => /^\s*draft (?:card|record|entry)\b/i.test(String(im.summary?.en ?? ''));

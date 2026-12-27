@@ -7,6 +7,7 @@ import { baseRecord, CLASS, difference, hasCopy, IM_PROV, IM_SOURCE, imAddress, 
 import { IM_VERSIONS } from '../ingest/lib/im-version.ts';
 import { formerIdsOfFixes } from '../ingest/lib/fixes.ts';
 import { allRecords, recordLine } from '../ingest/lib/jsonl.ts';
+import { hasYears, isRule } from '../../site/lib/rule-years.ts';
 import { WORK } from '../ingest/lib/paths.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { blockedIds } from '../ingest/lib/wd.ts';
@@ -33,7 +34,11 @@ export function shapeProblems(r: Rec): string[] {
   // An addition has a source of its own: never the record of islam.museum.
   const from = (what: string, s: unknown) => { if (said.has(what) && (typeof s !== 'number' || s === 0 || !r.src[s])) bad(`the addition "${what}" has no source of its own`); };
   for (const n of r.names ?? []) from(`name: ${n.t}`, n.s);
-  for (const x of r.rel ?? []) from(`rel: ${x[0]} ${x[1]}`, x[2]?.s);
+  for (const x of r.rel ?? []) {
+    // islam.museum's own statement of a rule without years stands before the added ones with their years.
+    const own = isRule(x) && !hasYears(x) && r.rel!.find((y) => y[0] === x[0] && y[1] === x[1]) === x && r.rel!.some((y) => y !== x && y[0] === x[0] && y[1] === x[1] && hasYears(y));
+    if (!own) from(`rel: ${x[0]} ${x[1]}`, x[2]?.s);
+  }
   from('start', r.start?.s); from('end', r.end?.s);
   if (r.geo) from('geo', r.x?.gs);
   return out;

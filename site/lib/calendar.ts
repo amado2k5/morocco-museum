@@ -264,6 +264,10 @@ export type RulerRules = {
   generic_offices: string[];
   /** Targets of a "ruler_of" relation that count. */
   ruler_of: string[];
+  /** The states that ruled the country one after the other (`line` of schema/states.json): the steps between rulers follow it. */
+  line?: string[];
+  /** An office of several houses: from which year on its rulers stand in the line of which state, and why. */
+  lines?: [office: string, from: number, state: string, why: string][];
   /** Values of an "occupation" or "title" fact that are words of rule. */
   words: string[];
   /** Values that name the wife or the husband of a ruler. A person with one of them is not listed by a word alone. */
@@ -504,6 +508,9 @@ export function ownYears(chapters: YearSpan[], id: string, chapterOf: (y: number
   return out;
 }
 
+/** No rule of a living person is longer than this. */
+const LIFETIME = 90;
+
 /** The parts of the spans `own` that no reign covers. First and last year included; there is no year 0. */
 export function gapsIn(own: [number, number][], reigns: Reign[]): [number, number][] {
   const covered = reigns.map(ruleYears).filter((y): y is [number, number] => y !== undefined).sort((p, q) => p[0] - q[0]);
@@ -568,7 +575,7 @@ export function namedChapter(state: { cls?: string; rel?: [string, string, { by?
  * find no chapter are returned as `unplaced`.
  */
 export function rulersByChapter(reigns: Reign[], chapters: YearSpan[], chapterOf: (y: number) => string | undefined,
-  placeOf: (x: Reign) => string | undefined, lastYear: number, houseOf: (x: Reign) => string | undefined = () => undefined): { chapters: RulerChapter[]; unplaced: Reign[] } {
+  placeOf: (x: Reign) => string | undefined, lastYear: number, houseOf: (x: Reign) => string | undefined = () => undefined, alive: (x: Reign) => boolean = () => false): { chapters: RulerChapter[]; unplaced: Reign[] } {
   const dated = reigns.filter((x) => ruleYears(x) !== undefined).sort(byReign);
   const begin = dated.length ? ruleYears(dated[0])![0] : Infinity;
   const known = new Set(chapters.map((c) => c.id));
@@ -588,7 +595,9 @@ export function rulersByChapter(reigns: Reign[], chapters: YearSpan[], chapterOf
     const own = ownYears(chapters, c.id, chapterOf, lastYear);
     const here = dated.filter((x) => { const h = houseOf(x); if (h) return h === c.id; const [a, b] = ruleYears(x)!; return own.some(([p, q]) => a <= q && b >= p); });
     for (const x of here) placed.add(x);
-    const gaps = here.length ? gapsIn(own, dated).filter((g) => g[0] > begin) : [];
+    // A living ruler who began within a lifetime and has no last year still rules: the years to today are no gap.
+    const lasting = dated.find((x) => x.from !== undefined && x.to === undefined && !x.tod && lastYear - x.from <= LIFETIME && alive(x));
+    const gaps = here.length ? gapsIn(own, dated).filter((g) => g[0] > begin && !(lasting && g[0] > lasting.from!)) : [];
     // A rule with a first year and no last year covers one year. The gap after it is marked: the page says that
     // the record gives no last year, and does not say that no record names a ruler.
     const openEnds = new Set(dated.filter((x) => x.from !== undefined && x.to === undefined && !x.tod).map((x) => ruleYears(x)![1]));

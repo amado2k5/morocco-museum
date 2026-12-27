@@ -11,7 +11,7 @@ export type StateFile = {
   line: string[][];
   dynasties: string[][];
   eras: string[][];
-  /** Record id, Wikidata id, label, what ties it to the country, the kind of the record, and a flag where one is needed. */
+  /** Record id, Wikidata id, label, what ties it to the country, the kind of the record, a flag where one is needed (else empty), and for a power abroad the years of its rule here ("1471/1769"): its chapters come from them. */
   others: string[][];
   /** Wikidata id, label, reason. */
   out: string[][];
@@ -39,9 +39,32 @@ export function stateReader(f: StateFile, joined: Set<string>): { has(e: WdEntit
   };
 }
 
-export type StateRow = { id: string; wikidata: string; label: string; kind: string; line: boolean; tie?: string; flag?: string };
+/**
+ * The powers abroad: they ruled a part of this ground for some years, and what they did elsewhere, a book about them and
+ * an object from their land are no part of this museum. So their records tie nothing.
+ */
+export const abroadIn = (f: Pick<StateFile, 'line' | 'others'>): { ids: Set<string>; entities: Set<string> } => {
+  const rows = stateRowsOf(f).filter((r) => r.here);
+  return { ids: new Set(rows.map((r) => r.id)), entities: new Set(rows.map((r) => r.wikidata)) };
+};
+
+/**
+ * Whether an event can name the record of the state of today as a party. The source gives one entity for Morocco of all times; the record
+ * begins with the kingdom of 1956. At the bombardment of Salé, 1851, the name "Morocco" stands without a link.
+ */
+export const partyOfItsTime = (state: { start?: { y: number } } | undefined, event: { start?: { y: number }; end?: { y: number } }): boolean => {
+  const last = event.end?.y ?? event.start?.y;
+  return state?.start === undefined || last === undefined || last >= state.start.y;
+};
+
+/** The words of a name that takes the article: "the Marinid Sultanate", and "France", "Barghawata", "English Tangier" without one. */
+export const STATE_WORD = /\b(?:caliphate|sultanate|empire|kingdom|republic|dynasty|emirate|imamate|monarchy|protectorate|zawiya|zone|crown|front|army|united states)\b/i;
+/** The name of a state inside a sentence. */
+export const stateInSentence = (label: string): string => (STATE_WORD.test(label) && !/^the /i.test(label) ? `the ${label}` : label);
+
+export type StateRow = { id: string; wikidata: string; label: string; kind: string; line: boolean; tie?: string; flag?: string; here?: [number, number] };
 /** Every state that has a record: the states of the line, and the others with their tie. */
 export const stateRowsOf = (f: Pick<StateFile, 'line' | 'others'>): StateRow[] => [
   ...f.line.map(([id, q, label, kind]) => ({ id: id!, wikidata: q!, label: label!, kind: kind!, line: true })),
-  ...f.others.map(([id, q, label, tie, kind, flag]) => ({ id: id!, wikidata: q!, label: label!, kind: kind!, line: false, tie: tie!, ...(flag ? { flag } : {}) })),
+  ...f.others.map(([id, q, label, tie, kind, flag, here]) => ({ id: id!, wikidata: q!, label: label!, kind: kind!, line: false, tie: tie!, ...(flag ? { flag } : {}), ...(here ? { here: here.split('/').map(Number) as [number, number] } : {}) })),
 ];

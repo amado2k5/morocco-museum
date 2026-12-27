@@ -1,6 +1,12 @@
 {
-  "about": "How the records say that a person ruled Morocco or a part of it, for the page /time/rulers/, and which statements of the stored Wikidata the ingest carries over as statements of rule. The generator and the ingest read this file and hold no list of their own. `offices` are records of an office of rule: `label` is the label that the record must have and `wikidata` the Wikidata id that it must have (a test compares both); `within` names a chapter when the office is rule only in the years of that chapter; `under` marks an office that ruled under another power (a governor of a province, a resident-general). `about_dates` is the mark by which a statement says that its dates are approximate: the qualifier and its values; a year with this mark is shown with the word \"about\". `jurisdictions` are the records that a statement can name as its jurisdiction (the qualifier P1001): the record, its Wikidata id and the label of the record. A row with `seat_of` is the seat of a state and no state itself: a statement that names it is a statement of rule over that state only where all its years lie inside the years of the state. `generic_offices` are the offices that name no country, as the words of the source (\"sultan\", \"Amir\"); `generic_office_ids` gives each its Wikidata id with the label of the stored Wikidata. A statement of such an office is a statement of rule only where it names a listed jurisdiction; the ingest then writes a relation \"ruler of\" with the years of the statement. `state_offices` are the offices whose own name names the state (the id and the label of the stored Wikidata, the word for the office, the record of the state): a statement of such an office is a statement of rule with no jurisdiction. `ruler_of` are the records that a relation \"ruler of\" may name. `office_facts`, `words`, `consort` and `doubt` are the other rules of reading; `houses` are the ruling houses; `reigns` are reigns entered by hand from a cited page where the stored Wikidata gives none; `exclude` are people whom a rule would wrongly take for rulers, each with the reason. Every list but `about_dates` starts empty and is filled by the set that builds the rulers, each row with its source. tools/ingest/wikidata.ts reads every Wikidata id of `jurisdictions` and `generic_office_ids` back from the stored Wikidata at each run, and stops where a label differs.",
-  "offices": [],
+  "about": "How the records say that a person ruled Morocco or a part of it, for the page /time/rulers/, and which statements of the stored Wikidata the ingest carries over as statements of rule. The generator and the ingest read this file and hold no list of their own. `offices` are records of an office of rule: `label` is the label that the record must have and `wikidata` the Wikidata id that it must have (a test compares both); `within` names a chapter when the office is rule only in the years of that chapter; `under` marks an office that ruled under another power (a governor of a province, a resident-general). `about_dates` is the mark by which a statement says that its dates are approximate: the qualifier and its values; a year with this mark is shown with the word \"about\". `jurisdictions` are the records that a statement can name as its jurisdiction (the qualifier P1001): the record, its Wikidata id and the label of the record. A row with `seat_of` is the seat of a state and no state itself: a statement that names it is a statement of rule over that state only where all its years lie inside the years of the state. `generic_offices` are the offices that name no country, as the words of the source (\"sultan\", \"Amir\"); `generic_office_ids` gives each its Wikidata id with the label of the stored Wikidata. A statement of such an office is a statement of rule where it names a listed jurisdiction; or where it names none, the house of the person (P53) is itself the entity of a listed state, and every year lies inside the years of that state. The ingest then writes a relation \"ruler of\" with the years of the statement. An office that also stands in `offices` carries the ruler by \"held office\" where no listed state is found: so the 'Alawi sultans stand in the line while no state before 1956 has a record. `state_offices` are the offices whose own name names the state (the id and the label of the stored Wikidata, the word for the office, the record of the state): a statement of such an office is a statement of rule with no jurisdiction. `ruler_of` are the records that a relation \"ruler of\" may name. `office_facts`, `words`, `consort` and `doubt` are the other rules of reading; `houses` are the ruling houses; `reigns` are reigns entered by hand from a cited page where the stored Wikidata gives none; `exclude` are people whom a rule would wrongly take for rulers, each with the reason. Every list but `about_dates` starts empty and is filled by the set that builds the rulers, each row with its source. tools/ingest/wikidata.ts reads every Wikidata id of `jurisdictions` and `generic_office_ids` back from the stored Wikidata at each run, and stops where a label differs.",
+  "offices": [
+    {
+      "id": "topic/sultan-of-morocco",
+      "wikidata": "Q14566713",
+      "label": "Sultan of Morocco"
+    }
+  ],
   "jurisdictions": [
     {
       "id": "state/idrisid-dynasty",
@@ -11,6 +17,31 @@
       "id": "state/marinid-sultanate",
       "wikidata": "Q582861",
       "label": "Marinid Sultanate"
+    },
+    {
+      "id": "state/almohad-caliphate",
+      "wikidata": "Q199688",
+      "label": "Almohad Caliphate"
+    },
+    {
+      "id": "state/wattasid-dynasty",
+      "wikidata": "Q970799",
+      "label": "Wattasid dynasty"
+    },
+    {
+      "id": "state/saadi-dynasty",
+      "wikidata": "Q1136188",
+      "label": "Saadi dynasty"
+    },
+    {
+      "id": "state/emirate-of-sijilmassa",
+      "wikidata": "Q3588911",
+      "label": "Emirate of Sijilmassa"
+    },
+    {
+      "id": "state/zawiya-dila-iya",
+      "wikidata": "Q1225399",
+      "label": "Zawiya Dila'iya"
     },
     {
       "id": "place/fez",
@@ -32,7 +63,11 @@
   "office_facts": [],
   "generic_offices": [
     "sultan",
-    "Amir"
+    "Amir",
+    "Emir",
+    "sheikh",
+    "sultan of Morocco",
+    "regent"
   ],
   "generic_office_ids": [
     {
@@ -42,9 +77,49 @@
     {
       "wikidata": "Q166382",
       "label": "Amir"
+    },
+    {
+      "wikidata": "Q6417829",
+      "label": "Emir"
+    },
+    {
+      "wikidata": "Q185166",
+      "label": "sheikh"
+    },
+    {
+      "wikidata": "Q14566713",
+      "label": "sultan of Morocco"
+    },
+    {
+      "wikidata": "Q477406",
+      "label": "regent"
     }
   ],
   "state_offices": [
+    {
+      "wikidata": "Q14959045",
+      "label": "Almoravid emir",
+      "word": "emir",
+      "over": "state/almoravid-emirate"
+    },
+    {
+      "wikidata": "Q14723495",
+      "label": "Almohad caliph",
+      "word": "caliph",
+      "over": "state/almohad-caliphate"
+    },
+    {
+      "wikidata": "Q14655219",
+      "label": "King of Nekor",
+      "word": "king",
+      "over": "state/emirate-of-nekor"
+    },
+    {
+      "wikidata": "Q14566719",
+      "label": "King of Morocco",
+      "word": "king",
+      "over": "state/kingdom-of-morocco"
+    },
     {
       "wikidata": "Q105117094",
       "label": "President of the Republic of the Rif",
@@ -54,8 +129,21 @@
   ],
   "ruler_of": [
     "state/idrisid-dynasty",
+    "state/almoravid-emirate",
+    "state/almohad-caliphate",
     "state/marinid-sultanate",
+    "state/wattasid-dynasty",
+    "state/saadi-dynasty",
+    "state/kingdom-of-morocco",
+    "state/emirate-of-nekor",
+    "state/emirate-of-sijilmassa",
+    "state/zawiya-dila-iya",
     "state/republic-of-the-rif"
+  ],
+  "lines": [
+    ["topic/sultan-of-morocco", 1465, "state/marinid-sultanate", "The sultan of 1465 came after the last Marinid, before the Wattasids."],
+    ["topic/sultan-of-morocco", 1472, "state/saadi-dynasty", "The first Saadi rulers hold the office and name no state in the source."],
+    ["topic/sultan-of-morocco", 1666, "state/kingdom-of-morocco", "The 'Alawi sultans, and the kings after them."]
   ],
   "words": [],
   "consort": [],

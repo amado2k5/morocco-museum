@@ -8,10 +8,11 @@ import { DOOR_EXAMPLES, doorPictures, duePoints, isScan, unseenScans } from '../
 import { scriptProblems, subsets } from '../tools/check/scripts.ts';
 import { flagProblems } from '../tools/check/territory.ts';
 import { gapsFile, gapsText } from '../tools/ingest/lib/gaps.ts';
+import { abroadIn, stateFile } from '../tools/ingest/lib/states.ts';
 import { itemsOf, lostItems, mustFile, mustText, OWN_REASONS, sortItems, verdictOf } from '../tools/ingest/lib/must.ts';
 import { markScripts } from '../site/lib/html.ts';
 import { Notes } from '../site/lib/prose.ts';
-import { comparedLine } from '../site/templates/record.ts';
+import { comparedLine, datesApart, officeBefore } from '../site/templates/record.ts';
 import { clause, outsideNote, spanishNote, spanishSources } from '../site/templates/territory.ts';
 
 const FIXED = { chapters: 21, lands: 14, quarters: 6, doors: 8 };
@@ -98,6 +99,9 @@ test('must: an item is due when a statement ties it; the country alone ties no e
   assert.deepEqual(v({ P27: ['Q1'] }, 'people-top-1500'), { due: 'P27' });
   assert.deepEqual(v({ P276: ['Q2'], P17: ['Q1'] }, 'events-top-800'), { due: 'P276' });
   assert.match((v({ P17: ['Q1'] }, 'events-top-800') as { why: string }).why, /the country alone/);
+  // A power abroad has a record, and it ties nothing (tools/ingest/must.ts gives no record for it).
+  const abroad = abroadIn(stateFile());
+  assert.ok(abroad.entities.has('Q142') && abroad.ids.has('state/france') && !abroad.entities.has('Q582861') && !abroad.ids.has('state/emirate-of-nekor'));
   assert.match((v({ P19: ['Q3'] }, 'people-top-1500') as { why: string }).why, /^The list was made by links between pages, not by subject\.$/);
   assert.match((v({ P131: ['Q2'] }, 'buildings-and-sites-top-800', 'skip') as { why: string }).why, /leave this kind of thing out/);
   assert.match((verdictOf(undefined, 'works-top-500', has, null, home) as { why: string }).why, /has no entity of it/);
@@ -144,6 +148,22 @@ test('the rulers of a state: the list says whether it was compared with a printe
   const src = [{ id: 'source/wikidata' }, { id: 'source/book', loc: 'p. 57' }];
   const line = (x: object | undefined, to: number) => String(comparedLine({ byId: new Map() }, { id: 'state/s', cls: 'state', src, x, inb: [['ruler_of', 'person/a', { to }]] } as never, new Notes())).replace(/<sup.*?<\/sup>/g, '*').replace(/<[^>]+>/g, '');
   assert.equal(line(undefined, 1400), 'This list has not yet been compared with a printed list of rulers.');
-  assert.equal(line({ compared: { from: 57, to: 59, s: 1 } }, 1465), 'Compared with the list of S. Lane-Poole (1894), pp. 57–59.*');
-  assert.equal(line({ compared: { from: 61, to: 61, s: 1 } }, 1908), 'Compared with the list of S. Lane-Poole (1894), p. 61.* The rulers after 1893 have not been compared with a printed list.');
+  assert.equal(line({ compared: { from: 57, to: 59, s: 1 } }, 1465), 'Compared with the list of S. Lane-Poole (1894), pp. 57–59. Names and years can differ from it.*');
+  assert.equal(line({ compared: { from: 61, to: 61, s: 1 } }, 1908), 'Compared with the list of S. Lane-Poole (1894), p. 61. Names and years can differ from it.* The rulers after 1893 have not been compared with a printed list.');
+});
+
+test('two sources that end a life in different years: the page says so, and names no year that is only a repeat', () => {
+  const words = (end: object, rel: unknown[]) => String(datesApart({ cls: 'person', end, rel } as never)).replace(/<[^>]+>/g, '');
+  const rule = (to: number, s: number) => ['ruler_of', 'state/x', { from: 1224, to, s }];
+  assert.equal(words({ y: 1224, p: 'circa', s: 0 }, [rule(1227, 6)]), 'The sources do not agree on this life: one puts the end about 1224, and another gives a rule to 1227.');
+  assert.equal(words({ y: 1227, p: 'year', s: 0 }, [rule(1227, 6)]), '');
+  assert.equal(words({ y: 1224, p: 'circa', s: 6 }, [rule(1227, 6)]), '');
+});
+
+test('the page of the kingdom points to the sultans before 1956, who stand under their office', () => {
+  const store = { byId: new Map([['topic/sultan-of-morocco', { url: '/topic/sultan-of-morocco/', label: 'Sultan of Morocco' }]]) } as never;
+  const words = (id: string, y: number) => String(officeBefore(store, { cls: 'state', id, start: { y } } as never)).replace(/<[^>]+>/g, '');
+  assert.equal(words('state/kingdom-of-morocco', 1956), 'The rulers before 1956 stand under their office, Sultan of Morocco, on the page The rulers in order.');
+  assert.equal(words('state/saadi-dynasty', 1549), 'The rulers before 1549 stand under their office, Sultan of Morocco, on the page The rulers in order.');
+  assert.equal(words('state/marinid-sultanate', 1215), '');
 });

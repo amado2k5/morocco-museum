@@ -46,7 +46,7 @@ test('the import run whole: one link is enough, a draft waits, two people stay t
   put(join(museum, 'schema', 'im-out.json'), '{"records": []}');
   // The rows by hand name records of the real copy, and a row that finds nothing stops the run.
   const fixes = JSON.parse(readFileSync(join(museum, 'schema', 'record-fixes.json'), 'utf8'));
-  put(join(museum, 'schema', 'record-fixes.json'), JSON.stringify({ ...fixes, ties: [], chapters: [], flags: [] }));
+  put(join(museum, 'schema', 'record-fixes.json'), JSON.stringify({ ...fixes, ties: [], chapters: [], flags: [], wikidataOf: [], onePerson: [], rels: [] }));
   put(join(museum, 'data', 'place', 'a-00.jsonl'), lines([{ id: 'place/reed', kind: 'city', label: 'Reed Town', ext: { wikidata: 'Q900000200' }, src: [{ id: 'source/wikidata' }], prov: { by: 'ingest/places', v: 1 } }]));
   put(join(museum, 'data', 'source', 'base-00.jsonl'), lines(['wikidata', 'islam-museum', 'morocco-museum'].map((x) => ({ id: `source/${x}`, kind: 'dataset', label: x, src: [], prov: { by: 'ingest/base', v: 1 } }))));
   put(join(museum, 'data', 'person', 'wikidata-00.jsonl'), lines([{ id: 'person/pair-of-the-sea', kind: 'person', label: 'A pair', desc: 'Sultan of a land by the sea.', start: { y: 1300, p: 'year' }, end: { y: 1350, p: 'year' }, facts: [{ k: 'occupation', v: 'sultan', s: 0 }], ext: { wikidata: 'Q900000301' }, src: [{ id: 'source/wikidata' }], prov: { by: 'ingest/wikidata', v: 1 } }]));
