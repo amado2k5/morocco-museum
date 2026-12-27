@@ -642,7 +642,7 @@ export function groupScans(scans: Scan[], prev: Map<string, string> = new Map(),
   for (const [, list] of [...drafts].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
     const byVol = new Map<string, Draft[]>();
     for (const d of list) {
-      const v = d.volume ?? '';
+      const v = rules.byHand?.get(scanKey(d.scan)) ?? d.volume ?? '';
       (byVol.get(v) ?? byVol.set(v, []).get(v)!).push(d);
     }
     const numbered = [...byVol.keys()].filter((v) => v !== '').sort(compareVolumes);
