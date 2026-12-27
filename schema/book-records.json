@@ -718,7 +718,8 @@
       "imp": 3,
       "ext": {
         "wikidata": "Q108756217"
-      }
+      },
+      "tie": "A cave on the Atlantic coast in the Rabat and Temara region."
     },
     {
       "id": "monument/ifri-n-ammar",
@@ -774,7 +775,8 @@
       "imp": 3,
       "ext": {
         "wikidata": "Q104903027"
-      }
+      },
+      "tie": "A site in northern Morocco."
     }
   ]
 }
