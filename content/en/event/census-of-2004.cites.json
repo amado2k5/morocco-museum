@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/hcp-census-2004-national-report-fr","loc":"p.13","hash":"0d32cdfc4be38f38","status":"verified","by":"hint","terms":["1994","26,073,717"],"hint":["29.891.708","26.073.717","1960"],"offset":0,"leaf":"https://www.hcp.ma/region-drda/attachment/396872/#page=13"},
+{"s":"source/hcp-census-2004-national-report-fr","loc":"p.14","hash":"8309d275c30e4d24","status":"verified","by":"hint","terms":["2004","55.1"],"hint":["population urbaine","1994","tableau"],"offset":0,"leaf":"https://www.hcp.ma/region-drda/attachment/396872/#page=14"},
+{"s":"source/hcp-census-2004-national-report-fr","loc":"p.23","hash":"806da7d0d1f850ae","status":"verified","by":"hint","terms":["60.5","29.4"],"hint":["analphabétisme","rural","urbain"],"offset":0,"leaf":"https://www.hcp.ma/region-drda/attachment/396872/#page=23"}
+]}

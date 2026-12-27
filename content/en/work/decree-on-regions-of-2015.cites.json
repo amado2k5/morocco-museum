@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/bulletin-officiel-6340-2015-fr","loc":"p.34","hash":"2467c7580c4a25ba","status":"verified","by":"hint","hint":["20 février 2015","douze","élection"],"offset":0,"leaf":"https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6340_Fr.pdf#page=34"},
+{"s":"source/bulletin-officiel-6340-2015-fr","loc":"p.35","hash":"fcd733e119e36c11","status":"verified","by":"hint","hint":["Tanger-Assilah","Oujda-Angad","préfectures"],"offset":0,"leaf":"https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6340_Fr.pdf#page=35"},
+{"s":"source/bulletin-officiel-6340-2015-fr","loc":"p.36","hash":"8492dfdeacb05e42","status":"verified","by":"hint","terms":["Errachidia","Ouarzazate","Midelt","Tinghir","Zagora"],"missing":["Alongside"],"hint":["Errachidia","Midelt","Zagora"],"offset":0,"leaf":"https://www.sgg.gov.ma/BO/bo_fr/2015/BO_6340_Fr.pdf#page=36"}
+]}

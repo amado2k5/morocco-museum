@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/hcp-census-2014-national-report-fr","loc":"p.15","hash":"fd1ab3e21d221632","status":"verified","by":"hint","hint":["1er septembre 2014","33.848.242","population légale"],"offset":0,"leaf":"https://www.hcp.ma/file/230034/#page=15"},
+{"s":"source/hcp-census-2014-quality-report-en","loc":"p.10","hash":"ede2d76fbe051998","status":"verified","by":"hint","hint":["door-to-door","questionnaires","nomadic households"],"offset":0,"leaf":"https://www.hcp.ma/file/249065/#page=10"},
+{"s":"source/hcp-census-2014-quality-report-en","loc":"p.11","hash":"665e640ff0351c9b","status":"verified","by":"hint","hint":["four main dwellings","random number table","neighbouring dwellings"],"offset":0,"leaf":"https://www.hcp.ma/file/249065/#page=11"},
+{"s":"source/hcp-census-2014-quality-report-en","loc":"p.12","hash":"30060c980399fa6d","status":"verified","by":"hint","hint":["daily reports","logbook","delays"],"offset":0,"leaf":"https://www.hcp.ma/file/249065/#page=12"}
+]}

@@ -4756,6 +4756,210 @@
         }
       ],
       "tie": "The law governing Morocco’s communes."
+    },
+    {
+      "id": "event/census-of-2004",
+      "kind": "event",
+      "label": "Morocco’s census of 2004",
+      "desc": "The census that recorded 29,891,708 inhabitants on 1 September 2004.",
+      "start": {
+        "y": 2004,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Legal population",
+          "v": "29,891,708",
+          "s": 0
+        },
+        {
+          "k": "Urban share",
+          "v": "55.1 per cent",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/hcp-census-2004-national-report-fr",
+          "loc": "p.13"
+        },
+        {
+          "id": "source/hcp-census-2004-national-report-fr",
+          "loc": "p.14"
+        },
+        {
+          "id": "source/hcp-census-2004-national-report-fr",
+          "loc": "p.23"
+        }
+      ],
+      "tie": "The national census of Morocco."
+    },
+    {
+      "id": "event/census-of-2014",
+      "kind": "event",
+      "label": "Morocco’s census of 2014",
+      "desc": "The census that recorded 33,848,242 inhabitants on 1 September 2014.",
+      "start": {
+        "y": 2014,
+        "p": "year",
+        "s": 3
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 3,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Fieldwork",
+          "v": "1 to 20 September 2014",
+          "s": 0
+        },
+        {
+          "k": "Questionnaires",
+          "v": "Paper forms",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/hcp-census-2014-quality-report-en",
+          "loc": "p.10"
+        },
+        {
+          "id": "source/hcp-census-2014-quality-report-en",
+          "loc": "p.11"
+        },
+        {
+          "id": "source/hcp-census-2014-quality-report-en",
+          "loc": "p.12"
+        },
+        {
+          "id": "source/hcp-census-2014-national-report-fr",
+          "loc": "p.15"
+        }
+      ],
+      "tie": "The national census of Morocco."
+    },
+    {
+      "id": "event/health-emergency-of-2020",
+      "kind": "epidemic",
+      "label": "Morocco’s health emergency in 2020",
+      "desc": "The restrictions on movement and assembly during the Covid-19 epidemic.",
+      "start": {
+        "y": 2020,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Beginning",
+          "v": "20 March 2020",
+          "s": 0
+        },
+        {
+          "k": "Easing of restrictions",
+          "v": "11 June 2020",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cndh-annual-report-2020-ar",
+          "loc": "p.31"
+        },
+        {
+          "id": "source/cndh-annual-report-2020-ar",
+          "loc": "p.32"
+        },
+        {
+          "id": "source/cndh-annual-report-2020-ar",
+          "loc": "p.87"
+        }
+      ],
+      "tie": "The state of health emergency across Morocco.",
+      "x": {
+        "care": [
+          "epidemic"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "work/decree-on-regions-of-2015",
+      "kind": "law-text",
+      "label": "Decree on Morocco’s regions of 2015",
+      "desc": "Decree no. 2-15-40 on the names, seats and composition of the regions.",
+      "start": {
+        "y": 2015,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Decree",
+          "v": "2-15-40",
+          "s": 0
+        },
+        {
+          "k": "Regions",
+          "v": "Twelve",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/bulletin-officiel-6340-2015-fr",
+          "loc": "p.34"
+        },
+        {
+          "id": "source/bulletin-officiel-6340-2015-fr",
+          "loc": "p.35"
+        },
+        {
+          "id": "source/bulletin-officiel-6340-2015-fr",
+          "loc": "p.36"
+        }
+      ],
+      "tie": "Morocco’s administrative division of 2015."
     }
   ]
 }
