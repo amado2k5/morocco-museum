@@ -30,7 +30,8 @@ test('no import runs without the list, with a broken file or with too few ids, a
     [file('empty.json', '[]'), /holds 0 ids, fewer than 400/],
     [file('short.json', '["Q900000001"]'), /holds 1 ids, fewer than 400/],
   ];
-  for (const [f, why] of stops) assert.throws(() => privateIds(f), (e: Error) => why.test(e.message) && !/Q\d/.test(e.message));
+  // The random name of the folder of the test may hold a Q before a digit: it is taken out before the message is read.
+  for (const [f, why] of stops) assert.throws(() => privateIds(f), (e: Error) => why.test(e.message) && !/Q\d/.test(e.message.replaceAll(dir, '')));
 });
 
 test('a check runs where the list is not, and stops on a broken one', () => {
