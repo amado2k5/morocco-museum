@@ -888,8 +888,13 @@ for (const m of monuments) {
   if (img.length < (m.row?.img?.length ?? 0)) bump('listed monument whose picture has no record yet: run tools/ingest/commons-media.ts, then this tool again');
   const kindWord = KINDS.monument?.[m.kind]?.[0];
   if (!kindWord) throw new Error(`${e.q} (${e.en}): schema/wikidata-types.json gives the kind "${m.kind}", which schema/kinds.json does not have for a monument`);
+  const monumentLine = (place: string): string => lineOfMonument(m.kind, kindWord, place, start, { founded: by.founded_by, commissioned: by.commissioned_by });
+  // The museum's line that happens to be Wikidata's description says the kind of the place too (decision D77: no copied line).
+  const placeWord = m.up && KINDS.place?.[m.up.kind]?.[0];
+  const same = (a: string, b: string): boolean => a.toLowerCase().replace(/[.\s]+$/, '') === b.toLowerCase().replace(/[.\s]+$/, '');
+  if (!m.row?.line && e.den && placeWord && same(e.den, monumentLine(m.up!.label))) bump('monument whose line was the description of Wikidata: the kind of the place stands in it');
   push('monument', {
-    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, start, { founded: by.founded_by, commissioned: by.commissioned_by }),
+    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? (e.den && placeWord && same(e.den, monumentLine(m.up!.label)) ? monumentLine(`the ${placeWord} of ${m.up!.label}`) : monumentLine(m.up?.label ?? country().name)),
     // A monument that no place of the museum holds is there by the list, and the line of the list says what ties it to the country.
     ...(m.up || !m.row ? {} : { tie: m.row.line }), ...datesOfEntity(src, e.q, start), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
     imp: e.nsl >= 15 ? 2 : 3,

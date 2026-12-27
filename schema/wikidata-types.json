@@ -354,7 +354,13 @@
     ["Q2821300", "Abdessamad Ouhaki", "A second entity of Abdessamad Ouhakki (Q3603365): the same name, the same birth on 2 May 1988 in Casablanca and the same work. One person has one page."],
     ["Q55600214", "Youssef Es-Saidy", "A second entity of Youssef Essaiydy (Q17042713): the same name, the same birth on 16 August 1994 in Casablanca and the same work. One person has one page."],
     ["Q110042839", "Alaeddine Ajaray", "A second entity of Alaeddine Ajaraie (Q101856074): the same name, the same birth on 5 January 1993 and the same work. One person has one page."],
-    ["Q3319020", "Mohammed Bourkadi", "A second entity of Mohammed Amine El Bourkadi (Q2843415): the same name, a birth in Fez in the same month and the same work. One person has one page."]
+    ["Q3319020", "Mohammed Bourkadi", "A second entity of Mohammed Amine El Bourkadi (Q2843415): the same name, a birth in Fez in the same month and the same work. One person has one page."],
+    ["Q131416584", "Darb Al Bishara Mosque", "A second entity of Q131137531: the same Arabic name in Fez, and no point or date that tells them apart. One building has one page."],
+    ["Q131416588", "Darb Bouhaj Mosque", "A second entity of Q131137533: the same Arabic name in Fez, and no point or date that tells them apart. One building has one page."],
+    ["Q131416555", "Mausoleum of Sidi Abdallah Benhassoun", "A second entity of Q131137431: the same name in Salé, here called a mosque and there a mausoleum. One building has one page."],
+    ["Q131416556", "Mausoleum of Sidi Moussa", "A second entity of Q67195360: the same Arabic name in Salé, here called a mosque and there a mausoleum. One building has one page."],
+    ["Q91968847", "Zawiya of Sidi Abdelkader El Fassi", "A second entity of Q96415997: the same Arabic name in Fez, and the other entity has the point. One building has one page."],
+    ["Q36144564", "Rialto Cinema", "A second entity of Q61043439: the same Arabic name in Casablanca, and the other entity has the point. One building has one page."]
   ],
   "same": []
 }

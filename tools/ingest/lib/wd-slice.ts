@@ -1,6 +1,7 @@
 // The rules of the first rule set of the Wikidata tool: one state, its rulers, and the monuments of a land that
 // belong to the time of that state. Every function here is pure. tools/ingest/wikidata.ts reads the files and
 // writes the records; tests/wikidata-slice.test.ts asks these functions with made-up entities.
+import { pairedBrackets } from './plain-names.ts';
 import { date as dateInWords, year as yearInWords } from '../../../site/lib/dates.ts';
 import { stopsByWords } from './blocked-ties.ts';
 import { isExactDate, lifeCannotBe, yearsOfDate } from './chronology.ts';
@@ -418,7 +419,7 @@ export function positionOf(e: WdEntity): Pick<Rec, 'geo' | 'geop' | 'flags'> | {
 export function namesOf(e: WdEntity, label: string, langs: ('ar' | 'zgh' | 'fr')[] = ['ar', 'zgh', 'fr']): { names: Name[]; odd?: true } {
   const names: Name[] = [];
   let odd: true | undefined;
-  if (langs.includes('ar') && e.ar) names.push({ t: e.ar, lang: 'ar', s: 0 });
+  if (langs.includes('ar') && e.ar) names.push({ t: pairedBrackets(e.ar), lang: 'ar', s: 0 });
   const zgh = langs.includes('zgh') && e.l?.zgh && /[\u2d30-\u2d7f]/u.test(e.l.zgh) ? e.l.zgh : undefined;
   if (zgh && isIrcam(zgh)) names.push({ t: zgh, lang: 'zgh', s: 0 });
   else if (zgh) odd = true;

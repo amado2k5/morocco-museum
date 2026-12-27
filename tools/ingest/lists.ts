@@ -97,8 +97,10 @@ function make(q: string, cls: 'monument' | 'place', kind: string, province: stri
   const witness = geo && nearest(geo, communes);
   if (witness && !inside && provinceOf(witness.r.id) !== province) console.log(`  the point of ${q} ${n.label_en} is nearest to ${witness.r.id} in ${provinceOf(witness.r.id)}, and the list has it in ${province}`);
   // The town that the point lies in the middle of, or the province.
-  const near = geo && nearest(geo, townsWithPoint.filter((r) => provinceOf(r.id) === province));
-  const up = inside ? byId.get(inside) : near && near.km <= 3 ? near.r : byId.get(province)!;
+  // A city before a town: the communes of the royal quarters (Al Machouar) are towns to the administration, and lie inside a city.
+  const inProvince = townsWithPoint.filter((r) => provinceOf(r.id) === province);
+  const city = geo && nearest(geo, inProvince.filter((r) => r.kind === 'city')), near = geo && nearest(geo, inProvince);
+  const up = inside ? byId.get(inside) : city && city.km <= 5 ? city.r : near && near.km <= 3 ? near.r : byId.get(province)!;
   if (!up) throw new Error(`schema/listed-sites.json: there is no record ${inside}`);
   const word = KINDS[cls]?.[kind]?.[0];
   if (!word) throw new Error(`${q}: "${kind}" is no kind of the class ${cls}`);
