@@ -3,7 +3,7 @@
 // With the work folder, each record is made again from the copy of islam.museum ($MUSEUM_WORK/im/) and compared.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { baseRecord, CLASS, difference, hasCopy, IM_PROV, IM_SOURCE, imAddress, imFile, isLocated, NEEDS_TIE, readCopy, resolver, type Context, type Im } from '../ingest/lib/im.ts';
+import { baseRecord, CLASS, difference, hasCopy, IM_PROV, IM_SOURCE, imAddress, imFile, isLocated, NEEDS_TIE, quietSources, readCopy, resolver, type Context, type Im } from '../ingest/lib/im.ts';
 import { IM_VERSIONS } from '../ingest/lib/im-version.ts';
 import { formerIdsOfFixes } from '../ingest/lib/fixes.ts';
 import { allRecords, recordLine } from '../ingest/lib/jsonl.ts';
@@ -65,7 +65,7 @@ export function contextOf(recs: Rec[], work: string): { c: Context; copy: Map<st
   const ids = new Set(recs.map((r) => r.id));
   const kinds = JSON.parse(readFileSync(join(ROOT, 'schema', 'kinds.json'), 'utf8')).kinds as Context['kinds'];
   const { commit } = JSON.parse(readFileSync(imFile(work, 'meta.json'), 'utf8')) as { commit: string };
-  return { copy, c: { commit, targets, kinds, hasSource: (id) => ids.has(id), resolve: resolver(recs, targets, aliases, formerIdsOfFixes()) } };
+  return { copy, c: { commit, targets, kinds, quiet: quietSources(recs), hasSource: (id) => ids.has(id), resolve: resolver(recs, targets, aliases, formerIdsOfFixes()) } };
 }
 
 export const imCheck: Check = {

@@ -23,6 +23,8 @@ function ordinal(n: number): string {
   return `${n}${['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'}`;
 }
 
+/** The century of a date. The decade "the 1200s" begins with the last year of the century before it, and lies in the next one. */
+export const centuryOfDate = (d: { y: number; p?: string }): number => centuryOf(d.p === 'decade' && d.y > 0 && d.y % 100 === 0 ? d.y + 1 : d.y);
 /** The century of a year: 1 for 1–100 CE, -1 for 100–1 BCE. */
 export function centuryOf(y: number): number {
   return y > 0 ? Math.ceil(y / 100) : -Math.ceil(-y / 100);

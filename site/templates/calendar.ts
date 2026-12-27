@@ -8,7 +8,7 @@ import { chapterForYear, type Chapter } from '../../tools/ingest/lib/chronology.
 import { ROOT } from '../../tools/ingest/lib/paths.ts';
 import type { DateV } from '../../tools/ingest/lib/types.ts';
 import { allDays, calendarOf, centuriesOf, centuryUrl, centuryYears, chaptersIn, dayKey, dayName, dayNeighbours, dayUrl, DAYS_IN, isExact, knowsCentury, MONTHS, reignsIn, reignsOf, reignWords, reignYears, ruleYears, rulersByChapter, surpriseList, whenWords, yearsWords, yearUrl, CALENDAR_CLASSES, SPAN_CLASSES, type Calendar, type DayEntry, type Reign, type RulerRules, namedChapter } from '../lib/calendar.ts';
-import { centuryName, centuryOf, hijriYears, year } from '../lib/dates.ts';
+import { centuryName, centuryOf, centuryOfDate, hijriYears, year } from '../lib/dates.ts';
 import { counts } from '../lib/claims.ts';
 import { h, join as joinParts, num, raw, type Raw } from '../lib/html.ts';
 import type { Out } from '../lib/out.ts';
@@ -66,7 +66,7 @@ export function calendarLink(store: Store, r: R, d: DateV): Raw | '' {
   const { cal } = indexOf(store);
   const span = SPAN_CLASSES.has(r.cls) && r.start !== undefined && r.end !== undefined && r.start.y !== r.end.y;
   if (!span && isExact(d) && cal.years.has(d.y)) return h` <a class="cal-link" href="${yearUrl(d.y)}">${t('cal.link.year', year(d.y))}</a>`;
-  const c = centuryOf(d.y);
+  const c = centuryOfDate(d);
   if (knowsCentury(d) && cal.centuries.has(c) && (!span || centuriesOf(r).includes(c))) return h` <a class="cal-link" href="${centuryUrl(c)}">${t('cal.link.century', centuryName(c))}</a>`;
   return '';
 }
