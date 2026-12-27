@@ -1,6 +1,6 @@
 # Work order 15 · Time: centuries, years and days; the Turns for every chapter
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does not answer
+State: the dates (steps 4 and 5, and the tests) were done on 27 December 2026, with the second run of order 02; the Turns are open. Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does not answer
 is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 ## 1. Goal
 

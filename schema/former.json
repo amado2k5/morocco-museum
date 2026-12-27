@@ -73,13 +73,22 @@
   "source/wikipedia-french-montana-en": "person/french-montana",
   "source/wikipedia-hassan-el-fakiri-ar": "person/hassan-el-fakiri",
   "source/wikipedia-hassan-el-fakiri-en": "person/hassan-el-fakiri",
-  "source/wikipedia-hassan-el-fakiri-ur": "person/hassan-el-fakiri"
+  "source/wikipedia-hassan-el-fakiri-ur": "person/hassan-el-fakiri",
+  "event/ibn-al-abbar-embassy-tunis-635": "person/abu-zakariya-al-hafsi",
+  "event/ibn-al-abbar-settles-tunis-636": "person/abu-zakariya-al-hafsi",
+  "source/nafh-tib-maqqari": "source/al-maqqari-nafh-al-tib",
+  "source/wikidata-ahmed-raissouni": "person/ahmed-raissouni",
+  "source/wikipedia-ahmed-raissouni-ar": "person/ahmed-raissouni",
+  "source/wikipedia-ahmed-raissouni-en": "person/ahmed-raissouni",
+  "source/wikipedia-ahmed-raissouni-fr": "person/ahmed-raissouni",
+  "source/wikipedia-ahmed-raissouni-ur": "person/ahmed-raissouni"
  },
  "gone": {
   "source/geonames": "The record named GeoNames as a source of the museum. The host of its data files is closed to all robots (schema/closed-sites.json, decision D63), and no record of the museum took anything from it."
  },
  "pages": {
   "/people/occupation/scholar/": "/people/profession/scholar/",
-  "/people/occupation/writer/": "/people/profession/writer/"
+  "/people/occupation/writer/": "/people/profession/writer/",
+  "/time/events/kind/migration/": "/time/events/"
  }
 }
