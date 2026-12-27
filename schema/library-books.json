@@ -101,6 +101,7 @@
   ],
   "years": [],
   "volumes": [
+    {"scan": "RitualAndBeliefInMorocco", "v": "2", "says": "Title page, PDF leaf 3: Edward Westermarck, Ritual and Belief in Morocco, Vol. II, Macmillan and Co., Limited, London, 1926. The harvest list describes both volumes in one file."},
     {"scan": "travelsalibeyps00beygoog", "v": "2", "says": "Title page: Ali Bey, Travels of Ali Bey in Morocco and other countries, 1803–1807, vol. II, 1816, printed for John Conrad, Philadelphia, William Fry, printer, PDF leaf 12"},
     {"scan": "travelsalibeyps01beygoog", "v": "1", "says": "Title page: Ali Bey, Travels of Ali Bey in Morocco and other countries, 1803–1807, vol. I, 1816, printed for John Conrad, Philadelphia, James Maxwell, printer, PDF leaf 12"},
     {"scan": "ARCHIVESMAROCAINESVOL341917", "file": "ARCHIVES MAROCAINES1932", "v": "32", "says": "The harvest list names the volumes 22, 23, 31, 32 and 34 for this item. Four files carry 22, 23, 31 and 34 in their names; this file carries a year. Nobody has read its title page yet."},
@@ -328,6 +329,7 @@
     {"scan": "fr301afrique92", "leaf": 2, "year": 1948, "reprint": "Office des Publications Universitaires, Algiers, without a year", "says": "Title page: Revue africaine, Vol. 92, Alger, Au siège de la Société historique algérienne, Faculté des Lettres (Institut de Géographie), 1948, with the added imprint of Office des Publications universitaires, Alger, at the foot, so this is a reprint; no year of the reprint stands on the page; the cover (leaf 1) prints Revue africaine, numéro 92, année 1948, Office des Publications universitaires."}
   ],
   "seen": [
+    ["source/edward-westermarck-ritual-and-belief-in-morocco", "2", "2026-12-27", "Title page, PDF leaf 3: Edward Westermarck, Ritual and Belief in Morocco, Vol. II, Macmillan and Co., Limited, London, 1926. The harvest list describes both volumes in one file."],
     ["source/warthilani-nuzhat-al-anzar-fi-fadl-ilm-al-tarikh-wa-al-akhbar", "1", "2026-12-27", "Title page: الحسين بن محمد الورثيلاني، نزهة الأنظار في فضل علم التاريخ والأخبار، 1326 / 1908، مطبعة بيير فونتانا الشرقية, PDF leaf 7"],
     ["source/william-lempriere-a-tour-from-gibraltar-to-tangier", "1", "2026-12-27", "Title page: William Lempriere, A Tour from Gibraltar to Tangier, Sallee, Mogodore, Santa Cruz, Tarudant, and thence, over Mount Atlas, to Morocco, 1791, printed for the author, PDF leaf 1"],
     ["source/william-marcais-textes-arabes-de-tanger", "1", "2026-12-27", "Title page: W. Marçais, Textes arabes de Tanger, transcription, traduction annotée, glossaire, 1911, Ernest Leroux, PDF leaf 9"],
@@ -512,7 +514,7 @@
     ["source/maqqari-nafh-al-tib-min-ghusn-al-andalus-al-ratib-wa-dhikr", "6", "2026-12-27", "Title page: أحمد بن محمد المقري التلمساني، نفح الطيب من غصن الأندلس الرطيب وذكر وزيرها لسان الدين بن الخطيب، الجزء السادس، 1949، المكتبة التجارية الكبرى (PDF leaf 6)، PDF leaf 5"],
     ["source/maqqari-nafh-al-tib-min-ghusn-al-andalus-al-ratib-wa-dhikr", "7", "2026-12-27", "Title page: أحمد بن محمد المقري التلمساني، نفح الطيب من غصن الأندلس الرطيب وذكر وزيرها لسان الدين بن الخطيب، الجزء السابع، 1949، المكتبة التجارية الكبرى (PDF leaf 8)، PDF leaf 7"],
     ["source/maqqari-nafh-al-tib-min-ghusn-al-andalus-al-ratib-wa-dhikr", "8", "2026-12-27", "Title page: أحمد بن محمد المقري التلمساني، نفح الطيب من غصن الأندلس الرطيب وذكر وزيرها لسان الدين بن الخطيب، الجزء الثامن، 1949، المكتبة التجارية الكبرى (PDF leaf 6)، PDF leaf 5"],
-    ["source/maqqari-nafh-al-tib-min-ghusn-al-andalus-al-ratib-wa-dhikr", "9", "2026-12-27", "Title page: أحمد بن محمد المقري التلمساني، نفح الطيب من غصن الأندلس الرطيب وذكر وزيرها لسان الدين بن الخطيب، الجزء التاسع، 1949، المكتبة التجارية الكبرى (PDF leaf 6)، PDF leaf 5"],
+    ["source/maqqari-nafh-al-tib-min-ghusn-al-andalus-al-ratib-wa-dhikr", "9", "2026-12-27", "Title page: أحمد بن محمد المقري التلمساني، نفح الطيب من غصن الأندلس الرطيب وذكر وزيرها لسان الدين بن الخطيب، الجزء التاسع، 1949، المكتبة التجارية الكبرى (PDF leaf 8)، PDF leaf 7"],
     ["source/maqrizi-kitab-al-niza-wa-al-takhasum-fi-ma-bayna-bani-umayyah", "1", "2026-12-27", "Title page: أحمد بن علي المقريزي، كتاب النزاع والتخاصم فيما بين بني أمية وبني هاشم، مكتبة الأهرام (PDF leaf 8)، PDF leaf 7"],
     ["source/marius-bernard-dalger-a-tanger", "1", "2026-12-27", "Title page: Marius Bernard, D’Alger à Tanger, Henri Laurens, Librairie Renouard, Paris, PDF leaf 9"],
     ["source/marquis-de-segonzac-au-coeur-de-latlas", "1", "2026-12-27", "Title page: Marquis de Segonzac, Au Cœur de l’Atlas, mission au Maroc 1904–1905, 1910, Émile Larose, Paris, PDF leaf 5"],
