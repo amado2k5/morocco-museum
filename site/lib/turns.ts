@@ -58,12 +58,14 @@ export function turnFaults(store: Pick<Store, 'lands' | 'chapters' | 'byId'>, li
     const chapter = store.chapters.find((c) => c.id === turn.chapter);
     if (!chapter) faults.push(`${turn.chapter} is no chapter`);
     for (const id of turn.who ?? []) if (!store.byId.has(id)) faults.push(`${turn.chapter}: ${id} is not in the museum`);
+    for (const b of turn.beyond ?? []) if (!b.text?.trim() || !b.s?.id || !b.s.loc?.trim()) faults.push(`${turn.chapter}, beyond: a statement has no words, no source or no page`);
     for (const key of ['rose', 'sat', 'reached', 'partly', 'sites'] as const) {
       for (const m of turn[key] ?? []) {
         if (m.land && !lands.has(m.land)) faults.push(`${turn.chapter}, ${key}: ${m.land} is no land`);
         if (m.place && !store.byId.has(m.place)) faults.push(`${turn.chapter}, ${key}: ${m.place} is not in the museum`);
         if (!m.land && !m.place) faults.push(`${turn.chapter}, ${key}: a statement names neither a land nor a place`);
         if (!m.s?.id) faults.push(`${turn.chapter}, ${key}: a statement has no source`);
+        else if (!m.s.loc?.trim()) faults.push(`${turn.chapter}, ${key}: a statement names ${m.s.id} and no page`);
         if (chapter && openQuestion(chapter)) {
           const place = m.place ? store.byId.get(m.place) : undefined;
           const land = landOf(store, m);
