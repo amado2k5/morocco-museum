@@ -3276,6 +3276,244 @@
           "s": 2
         }
       ]
+    },
+    {
+      "id": "monument/volubilis-christian-cemetery",
+      "kind": "cemetery",
+      "label": "Christian cemetery at Volubilis",
+      "desc": "Burials near the arch of the Severan emperors, in the heart of the Roman town.",
+      "tie": "The graves at Volubilis.",
+      "rel": [
+        [
+          "in_period",
+          "period/after-rome",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "located_in",
+          "place/volubilis",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.248"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.245"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1936",
+          "loc": "p.48"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1951",
+          "loc": "p.533"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Near the triumphal arch",
+          "s": 0
+        },
+        {
+          "k": "burials",
+          "v": "Stone coffins and graves lined with slabs",
+          "s": 1
+        },
+        {
+          "k": "epitaphs",
+          "v": "Read as 599, 605 and 655",
+          "s": 2
+        }
+      ]
+    },
+    {
+      "id": "person/julius-of-volubilis",
+      "kind": "person",
+      "label": "Julius of Volubilis",
+      "desc": "Man commemorated by his sons on a Christian gravestone.",
+      "tie": "The inscription from the cemetery at Volubilis.",
+      "rel": [
+        [
+          "in_period",
+          "period/after-rome",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.248"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.247"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.245"
+        },
+        {
+          "id": "source/epigraphic-database-heidelberg",
+          "loc": "HD024348"
+        }
+      ],
+      "facts": [
+        {
+          "k": "name",
+          "v": "Julius, in the reading proposed by Raymond Thouvenot",
+          "s": 0
+        },
+        {
+          "k": "age",
+          "v": "About 64 in the reading of Thouvenot",
+          "s": 0
+        },
+        {
+          "k": "date on the stone",
+          "v": "605 in the reading of Thouvenot",
+          "s": 0
+        },
+        {
+          "k": "possible office",
+          "v": "Head of the town, in the reading of Carcopino",
+          "s": 1
+        },
+        {
+          "k": "other reading",
+          "v": "DCXLII for the year of the province",
+          "s": 3
+        }
+      ]
+    },
+    {
+      "id": "person/gaiseric",
+      "kind": "person",
+      "label": "Gaiseric",
+      "desc": "King of the Vandals who led them from Spain to North Africa.",
+      "tie": "The disputed route through Tingitana in 429.",
+      "rel": [
+        [
+          "in_period",
+          "period/after-rome",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-7",
+          "loc": "p.66"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.202"
+        },
+        {
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p.36"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-7",
+          "loc": "p.67"
+        }
+      ],
+      "facts": [
+        {
+          "k": "people",
+          "v": "Vandals",
+          "s": 0
+        },
+        {
+          "k": "crossing",
+          "v": "May 429",
+          "s": 0
+        },
+        {
+          "k": "landing",
+          "v": "Tangier and the mouth of the Moulouya are among the suggestions",
+          "s": 1
+        },
+        {
+          "k": "capital",
+          "v": "Carthage",
+          "s": 2
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence",
+          "slavery"
+        ]
+      }
+    },
+    {
+      "id": "person/julian-of-ceuta",
+      "kind": "person",
+      "label": "Julian of Ceuta",
+      "desc": "Christian governor named in accounts of the first Arab armies at the strait.",
+      "tie": "His dealings at Ceuta and his contact with the governor of Tangier.",
+      "rel": [
+        [
+          "in_period",
+          "period/arab-conquest-great-revolt",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-7",
+          "loc": "p.67"
+        },
+        {
+          "id": "source/ibn-idhari-al-bayan-al-mughrib-fagnan",
+          "loc": "v.1 p.303"
+        },
+        {
+          "id": "source/ibn-idhari-al-bayan-al-mughrib-fagnan",
+          "loc": "v.2 p.23"
+        }
+      ],
+      "facts": [
+        {
+          "k": "seat",
+          "v": "Ceuta, according to the handbook of Tangier",
+          "s": 0
+        },
+        {
+          "k": "other seat",
+          "v": "Algeciras, according to Arib",
+          "s": 2
+        },
+        {
+          "k": "negotiations",
+          "v": "Contact with Musa ibn Nusayr through Tariq ibn Ziyad",
+          "s": 2
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/ibn-idhari-al-bayan-al-mughrib-fagnan","loc":"v.1 p.303","hash":"ef82b8831b3fd299","status":"verified","by":"hint","missing":["Udhri"],"hint":["Julien","Okba","présents"],"offset":0,"leaf":"https://archive.org/details/bub_gb_MiyHAAAAMAAJ/page/n301"},
+{"s":"source/ibn-idhari-al-bayan-al-mughrib-fagnan","loc":"v.2 p.23","hash":"688bdce6dfad170e","status":"verified","by":"hint","terms":["Julian","Goth"],"missing":["Byzantine","Amazigh"],"hint":["Goth","Byzantin","Berbère"],"offset":0,"leaf":"https://archive.org/details/HistoireDeLafriqueEtDeLespagneIntituleacuteeAl-bayanol-mogrib/page/n22"},
+{"s":"source/villes-et-tribus-du-maroc-vol-7","loc":"p.67","hash":"44d663cbea23c3d5","status":"verified","by":"hint","terms":["Ceuta","Ghomara"],"missing":["Byzantium","Visigoths","Spain"],"hint":["Julien","Ghomara","Wisigoths"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu07missuoft/page/n65"}
+]}

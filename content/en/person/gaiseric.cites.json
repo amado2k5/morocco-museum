@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1957","loc":"p.202","hash":"e340c6c8a7e6dc70","status":"verified","by":"hint","terms":["Moulouya"],"hint":["Tarifa","Tanger","Moulouya"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n201"},
+{"s":"source/us-army-area-handbook-series","loc":"p.36","hash":"b682dacde6676eac","status":"verified","by":"hint","terms":["Tingitana","Gaiseric","Carthage"],"missing":["United","States","Army"],"hint":["Gaiseric","Carthage","pillage"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n35"},
+{"s":"source/villes-et-tribus-du-maroc-vol-7","loc":"p.66","hash":"0d836cd283e58955","status":"verified","by":"hint","terms":["80,000"],"hint":["429","Genséric","esclaves"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu07missuoft/page/n64"},
+{"s":"source/villes-et-tribus-du-maroc-vol-7","loc":"p.66","hash":"4c4d164f3c7c385f","status":"verified","by":"hint","terms":["Tangier"],"missing":["Ceuta"],"hint":["Tanger","Vandales","passer"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu07missuoft/page/n64"},
+{"s":"source/villes-et-tribus-du-maroc-vol-7","loc":"p.67","hash":"4c4d164f3c7c385f","status":"verified","by":"hint","terms":["Tangier","Ceuta"],"hint":["Tanger","Ceuta","tributaires"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu07missuoft/page/n65"}
+]}

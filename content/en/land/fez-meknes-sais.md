@@ -10,6 +10,8 @@ Fez lies in the gap between the mountains of the Rif and the Atlas. Two old road
 
 A Roman road ran inland from Tangier to [Volubilis](/place/volubilis/), and a little further to a post at Tocolosida. {cite:augustin-bernard-le-maroc p.99 "Volubilis|Tocolosida"} The peoples around had chiefs of their own. A stone in the town tells of a meeting between them and the Roman governor. {cite:augustin-bernard-le-maroc p.99 "principes gentium|procurateur"}
 
+At the [Christian cemetery](/monument/volubilis-christian-cemetery/) near the triumphal arch, the sons of a man perhaps named [Julius](/person/julius-of-volubilis/) left a stone that Raymond Thouvenot dated to 605. {cite:hesperis-annual-volume-1935 p.248 "Julius|605|nécropole"}
+
 A chronicle of the fourteenth century tells how [Idris ibn Abd Allah](/person/idris-ibn-abdallah/) became ruler at Walila, in 172 of the Hijra. The Awraba, an Amazigh people, came first to greet him. The Zenata, the Miknasa and the Ghomara followed. {cite:ibn-abi-zar-roudh-el-kartas p.38 "Ouaraba|saluer souverain|commandement"} His line was the [Idrisid dynasty](/state/idrisid-dynasty/). [Leo Africanus](/person/leo-africanus/) described the old town on Mount Zerhoun seven centuries later, with its thick walls of cut stone. {cite:leo-africanus-the-history-and-description-of-africa v.2 p.296 "Gualili|Romanes|Zarhon"}
 
 ## Two towns that became one

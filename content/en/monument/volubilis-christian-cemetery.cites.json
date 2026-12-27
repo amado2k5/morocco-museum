@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/epigraphic-database-heidelberg","loc":"HD024348","hash":"a6a024d66e5cb03e","status":"unverifiable-by-index"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.245","hash":"39de50aa4aca6cec","status":"verified","by":"hint","hint":["sarcophages","dalles","cadre"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n244"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.248","hash":"cf47748afca5ddcc","status":"verified","by":"hint","missing":["Raymond","Thouvenot"],"hint":["nécropole","quartier","Sévères"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n247"},
+{"s":"source/hesperis-annual-volume-1936","loc":"p.48","hash":"6e8cefabd46f2c9b","status":"verified","by":"hint","terms":["655"],"missing":["Christian"],"hint":["Volubilis","599 et 605","655"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1936/page/n47"},
+{"s":"source/hesperis-annual-volume-1951","loc":"p.533","hash":"303c0728e3a1c01b","status":"verified","by":"hint","terms":["Taza"],"hint":["formules","Oranie","Taza"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1951/page/n532"}
+]}
