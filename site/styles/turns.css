@@ -41,6 +41,8 @@
 /* The Turn of one chapter: its map large, and the same in words beside it. */
 .turn-cols { display: grid; gap: var(--s-4) var(--s-6); grid-template-columns: minmax(0, 1fr); align-items: start; }
 .turn-cols .tm { max-width: 13rem; }
+/* Each line holds links and a number: with this room they are 24 pixels apart from those of the next line (WCAG 2.2, 2.5.8). */
+.turn-cols li { padding-block: .4rem; }
 @media (min-width: 34em) { .turn-cols { grid-template-columns: 13rem minmax(0, 1fr); } }
 
 /* The rosette: the eight doors as the eight points of the star. Without this sheet it is a list. */

@@ -555,6 +555,19 @@ its additions come from (Q2031919); both are the one son who died in 1627.
 
 **Pick:** 1.
 
+## 44. Order 15, the Turns: how the map shows the chapters since 1912
+
+**Found.** From 1912 to 1956 two protecting powers, a zone around Tangier and a sultan shared the government, and since 1956 the map leaves Western Sahara out (decision D77). A filled square that says "held" would give a land to a power,
+and thirteen filled squares beside a hatched one would say more than the museum wants to say.
+
+1. The map marks seats of government alone. What the treaties and the declarations say of zones stands in words, each with its page. A note says that an unmarked square does not mean that nobody governed there.
+2. The zones are drawn: France, Spain and Tangier each with a sign of its own. That needs a new mark, and a line between two zones that no square can show.
+3. The three chapters stay without a map.
+
+A language model (Gemini) was asked for its view on the general question. It advised the first way too, and named two objections: a visitor cannot compare these chapters with the older ones by eye, and silence can look like evasion. That is advice, not a source and not a yes of the founder.
+
+**Pick:** 1, built. The note on the page answers the second objection in one sentence.
+
 ## 45. Order 16, the first accounts: many texts in one pull request, written by several copies of one writer
 
 **Found.** Rule 16 of the order allows one chapter, two lands, two doors, three states or ten rulers in a pull request. Rule 4 wants the texts from the builder and from no cheaper helper. By these two rules the round would take about fifty pull requests, one behind the other.

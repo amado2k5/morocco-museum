@@ -6,6 +6,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterRecords } from './lib/chapters.ts';
 import { withCareOfSchema } from './lib/fixes.ts';
+import { turnRelations } from './lib/turn-relations.ts';
+import { turns } from '../../site/lib/turns.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { classOf } from './lib/types.ts';
 import { fromZip, worldBankFacts } from './lib/world-bank.ts';
@@ -25,6 +27,13 @@ const today = chapterRecs.find((r) => r.id === 'period/morocco-today')!;
 const bank = worldBankFacts(fromZip(readFileSync(join(RAW, BANK)), 'API_MAR_'), today.src.length);
 today.facts = [...(today.facts ?? []), ...bank.facts];
 today.src = [...today.src, ...bank.src];
+
+// What the Turns say of a chapter: where its power rose, where it sat and what it reached, each with its page (schema/turns.json).
+// What was held in part is on the tile map alone: an edge would say more than the source.
+for (const r of chapterRecs) {
+  const said = turnRelations(r.src, turns().get(r.id));
+  if (said.rel.length) { r.rel = [...(r.rel ?? []), ...said.rel]; r.src = said.src; }
+}
 
 // The lands.
 const landFile = read('lands.json') as { lands: any[]; quarters: { id: string; label: string }[] };

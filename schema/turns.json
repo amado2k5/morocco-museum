@@ -1,4 +1,452 @@
 {
   "about": "The Turns: for each chapter, where its leading power rose, where it sat and how far it reached, as the tile map shows it. `rose`: the lands where the power began. `sat`: its seats, each a place record, with the years where a source gives them. `reached`: the lands that it held at its greatest extent; `partly` are lands that it held in part or for a short time. `beyond` names in words what it held outside the fourteen lands (al-Andalus, the Sahel), which the tile map cannot show. `who` is the state record of the power. Every statement names the book and the page that says it (`cite`: the source slug and the page of the scan), and the check `cites` reads the page. A chapter that is not here has a tile map with no mark, and the page says that the museum has not yet drawn it. tools/ingest/base.ts writes the statements as relations of the chapter record (rose_in, seat_at, reached).",
-  "turns": []
+  "turns": [
+    {
+      "chapter": "period/phoenician-punic-shores",
+      "sites": [
+        {"place": "place/lixus", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.2 p.191"}},
+        {"place": "place/tamuda", "s": {"id": "source/hesperis-annual-volume-1956", "loc": "p.266"}},
+        {"land": "land/rif", "s": {"id": "source/hesperis-annual-volume-1956", "loc": "p.266"}},
+        {"place": "monument/chellah", "s": {"id": "source/hesperis-annual-volume-1956", "loc": "p.266"}},
+        {"place": "place/mehdya", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.2 p.195"}},
+        {"place": "place/essaouira", "s": {"id": "source/hesperis-annual-volume-1954", "loc": "p.484"}}
+      ]
+    },
+    {
+      "chapter": "period/kingdom-of-mauretania",
+      "who": ["state/kingdom-of-mauretania"],
+      "sat": [
+        {"place": "place/tangier", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.5 p.140"}},
+        {"place": "place/volubilis", "s": {"id": "source/hesperis-annual-volume-1933", "loc": "p.197"}}
+      ],
+      "reached": [
+        {"place": "place/lixus", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.5 p.259"}},
+        {"place": "place/volubilis", "s": {"id": "source/hesperis-annual-volume-1933", "loc": "p.197"}}
+      ],
+      "partly": [
+        {"place": "monument/chellah", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.8 p.224"}},
+        {"place": "place/essaouira", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.8 p.224"}},
+        {"land": "land/moulouya-east-figuig", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.8 p.223"}},
+        {"land": "land/gharb-and-sebou", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.8 p.215"}}
+      ],
+      "beyond": [
+        {"text": "The land of today's Algeria as far as the Ampsaga, a river north-west of Constantine", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.8 p.223"}},
+        {"text": "Iol, which Juba II named Caesarea (Cherchell), his capital", "s": {"id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "loc": "v.8 p.235"}},
+        {"text": "The scholars differ on the seats: Gsell has Tangier as a capital of the kings, Carcopino has Volubilis and takes Tangier for a centre of royal dissent", "s": {"id": "source/hesperis-annual-volume-1933", "loc": "p.197"}}
+      ]
+    },
+    {
+      "chapter": "period/roman-tingitana",
+      "who": ["state/mauretania-tingitana"],
+      "sat": [
+        {"place": "place/volubilis", "s": {"id": "source/hesperis-annual-volume-1933", "loc": "p.199"}},
+        {"place": "place/tangier", "s": {"id": "source/hesperis-annual-volume-1951", "loc": "p.532"}}
+      ],
+      "reached": [
+        {"place": "place/tangier", "s": {"id": "source/augustin-bernard-le-maroc", "loc": "p.96"}},
+        {"place": "place/iulia-valentia-banasa", "s": {"id": "source/augustin-bernard-le-maroc", "loc": "p.99"}},
+        {"place": "monument/chellah", "s": {"id": "source/augustin-bernard-le-maroc", "loc": "p.99"}},
+        {"place": "place/volubilis", "s": {"id": "source/augustin-bernard-le-maroc", "loc": "p.99"}}
+      ],
+      "partly": [
+        {"land": "land/rif", "s": {"id": "source/hesperis-annual-volume-1934", "loc": "p.343"}},
+        {"place": "place/essaouira", "s": {"id": "source/hesperis-annual-volume-1951", "loc": "p.532"}}
+      ],
+      "beyond": [
+        {"text": "The two seats are one after the other, and both are conclusions of scholars: Volubilis first, by Carcopino, against the common view; Tangier since Diocletian", "s": {"id": "source/hesperis-annual-volume-1951", "loc": "p.532"}}
+      ]
+    },
+    {
+      "chapter": "period/after-rome",
+      "sites": [
+        {"place": "place/volubilis", "s": {"id": "source/hesperis-annual-volume-1951", "loc": "p.533"}},
+        {"place": "place/tangier", "s": {"id": "source/augustin-bernard-le-maroc", "loc": "p.100"}},
+        {"place": "place/essaouira", "s": {"id": "source/hesperis-annual-volume-1955", "loc": "p.219"}},
+        {"place": "monument/chellah", "s": {"id": "source/al-nasiri-kitab-el-istiqca-tome-1", "loc": "p.53"}}
+      ]
+    },
+    {
+      "chapter": "period/arab-conquest-great-revolt",
+      "sites": [
+        {"place": "place/tangier", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.51"}},
+        {"place": "place/volubilis", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.45"}},
+        {"place": "place/taroudant", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.45"}},
+        {"place": "place/safi", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.45"}},
+        {"land": "land/draa", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.51"}},
+        {"land": "land/tamesna-and-chaouia", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.58"}},
+        {"place": "place/sijilmasa", "s": {"id": "source/al-bakri-description-de-lafrique-septentrionale", "loc": "p.281"}}
+      ]
+    },
+    {
+      "chapter": "period/idrisids-first-emirates",
+      "who": ["state/idrisid-dynasty"],
+      "rose": [
+        {"place": "place/volubilis", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.73"}}
+      ],
+      "sat": [
+        {"place": "place/volubilis", "from": 788, "s": {"id": "source/al-bakri-description-de-lafrique-septentrionale", "loc": "p.230"}},
+        {"place": "place/fez", "from": 808, "s": {"id": "source/al-bakri-description-de-lafrique-septentrionale", "loc": "p.239"}}
+      ],
+      "reached": [
+        {"place": "place/tangier", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.80"}},
+        {"place": "monument/basra", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.80"}},
+        {"place": "place/sale", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.80"}},
+        {"place": "place/azemmour", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.80"}},
+        {"place": "place/taza", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.80"}},
+        {"land": "land/tadla-and-haouz", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.80"}},
+        {"land": "land/middle-atlas", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.80"}},
+        {"place": "monument/aghmat", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.79"}},
+        {"land": "land/souss-and-anti-atlas", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.80"}},
+        {"land": "land/rif", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.89"}}
+      ],
+      "partly": [
+        {"land": "land/draa", "s": {"id": "source/al-bakri-description-de-lafrique-septentrionale", "loc": "p.294"}}
+      ],
+      "beyond": [
+        {"text": "Tlemcen", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1", "loc": "p.79"}}
+      ]
+    },
+    {
+      "chapter": "period/zenata-emirates",
+      "sat": [
+        {"place": "place/fez", "to": 1069, "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.3 p.264"}}
+      ],
+      "reached": [
+        {"place": "place/fez", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.165"}},
+        {"place": "place/oujda", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.3 p.253"}}
+      ],
+      "partly": [
+        {"place": "place/sijilmasa", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.184"}},
+        {"place": "monument/chellah", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.3 p.231"}},
+        {"land": "land/tadla-and-haouz", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.3 p.231"}}
+      ],
+      "beyond": [
+        {"text": "Tlemcen and the country as far as the Zab", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.3 p.253"}},
+        {"text": "Lost by Fez to the Beni Ifren: Chella and the part of Tadla that belonged to it", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.3 p.231"}},
+        {"text": "According to Ibn Khaldun, not held by Fez: Sijilmasa and the Draa, under the Beni Khazrun", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.3 p.267"}}
+      ]
+    },
+    {
+      "chapter": "period/almoravids",
+      "who": ["state/almoravid-emirate"],
+      "rose": [
+        {"land": "land/sahara-oued-noun-to-oued-eddahab", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.82"}}
+      ],
+      "sat": [
+        {"place": "monument/aghmat", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.208"}},
+        {"place": "place/marrakech", "to": 1147, "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.189"}}
+      ],
+      "reached": [
+        {"place": "place/fez", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.264"}},
+        {"place": "place/taroudant", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.200"}},
+        {"place": "monument/aghmat", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.201"}},
+        {"land": "land/doukkala-abda-haha", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.201"}},
+        {"land": "land/tamesna-and-chaouia", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.223"}},
+        {"place": "place/marrakech", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.223"}},
+        {"land": "land/draa", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.223"}},
+        {"place": "place/sijilmasa", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.223"}},
+        {"land": "land/middle-atlas", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.223"}},
+        {"place": "place/tangier", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.224"}},
+        {"land": "land/rif", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.224"}},
+        {"place": "place/oujda", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.224"}},
+        {"land": "land/sahara-oued-noun-to-oued-eddahab", "s": {"id": "source/al-bakri-description-de-lafrique-septentrionale", "loc": "p.317"}}
+      ],
+      "beyond": [
+        {"text": "al-Andalus, from Fraga to Santarem and Lisbon", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.214"}},
+        {"text": "Tlemcen, Ténès, Oran and the Chelif as far as Algiers", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.224"}},
+        {"text": "The Balearic islands", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.257"}}
+      ]
+    },
+    {
+      "chapter": "period/almohads",
+      "who": ["state/almohad-caliphate"],
+      "rose": [
+        {"place": "monument/igiliz", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.176"}},
+        {"place": "monument/great-mosque-of-tinmal", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.179"}}
+      ],
+      "sat": [
+        {"place": "monument/great-mosque-of-tinmal", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.179"}},
+        {"place": "place/marrakech", "to": 1269, "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.286"}}
+      ],
+      "reached": [
+        {"place": "place/marrakech", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.189"}},
+        {"place": "place/fez", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.293"}},
+        {"place": "place/sale", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.291"}},
+        {"land": "land/doukkala-abda-haha", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.294"}},
+        {"place": "monument/aghmat", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.294"}},
+        {"place": "place/tangier", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.294"}},
+        {"place": "place/sijilmasa", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.296"}},
+        {"land": "land/draa", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.290"}},
+        {"land": "land/middle-atlas", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.290"}},
+        {"land": "land/rif", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.184"}},
+        {"land": "land/moulouya-east-figuig", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.184"}},
+        {"land": "land/gharb-and-sebou", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.1 p.175"}},
+        {"land": "land/souss-and-anti-atlas", "s": {"id": "source/abd-al-wahid-al-marrakushi-al-mujib-fagnan", "loc": "p.222"}}
+      ],
+      "partly": [
+        {"land": "land/sahara-oued-noun-to-oued-eddahab", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.312"}}
+      ],
+      "beyond": [
+        {"text": "al-Andalus, from Toledo to Santarem", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.312"}},
+        {"text": "Ifriqiya, from Barka to Tlemcen", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.306"}}
+      ]
+    },
+    {
+      "chapter": "period/marinids",
+      "who": ["state/marinid-sultanate"],
+      "rose": [
+        {"land": "land/moulouya-east-figuig", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.36"}},
+        {"place": "place/guercif", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.426"}}
+      ],
+      "sat": [
+        {"place": "place/fez", "to": 1465, "s": {"id": "source/al-nasiri-kitab-el-istiqca-tome-4", "loc": "p.501"}}
+      ],
+      "reached": [
+        {"place": "place/fez", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.46"}},
+        {"place": "place/taza", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.444"}},
+        {"place": "place/sale", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.448"}},
+        {"place": "place/casablanca", "s": {"id": "source/al-nasiri-kitab-el-istiqca-tome-4", "loc": "p.46"}},
+        {"place": "place/sijilmasa", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.448"}},
+        {"land": "land/draa", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.448"}},
+        {"place": "place/tangier", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.452"}},
+        {"place": "place/oujda", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.148"}},
+        {"land": "land/rif", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.144"}},
+        {"land": "land/middle-atlas", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.49"}},
+        {"place": "monument/aghmat", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.173"}},
+        {"place": "place/marrakech", "s": {"id": "source/al-nasiri-kitab-el-istiqca-tome-4", "loc": "p.152"}},
+        {"place": "place/azemmour", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.430"}},
+        {"land": "land/souss-and-anti-atlas", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.286"}}
+      ],
+      "partly": [
+        {"land": "land/gharb-and-sebou", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.39"}}
+      ],
+      "beyond": [
+        {"text": "In al-Andalus: Málaga, Ronda, Algeciras and Tarifa", "s": {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.452"}},
+        {"text": "Tlemcen", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.231"}},
+        {"text": "Tunis and Ifriqiya, for a short time", "s": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.4 p.261"}}
+      ]
+    },
+    {
+      "chapter": "period/wattasids-portuguese-coast",
+      "who": ["state/wattasid-dynasty"],
+      "rose": [
+        {"land": "land/rif", "s": {"id": "source/al-nasiri-kitab-el-istiqca-tome-4", "loc": "p.503"}},
+        {"place": "place/asilah", "s": {"id": "source/al-nasiri-kitab-el-istiqca-tome-4", "loc": "p.506"}}
+      ],
+      "sat": [
+        {"place": "place/fez", "from": 1472, "to": 1549, "s": {"id": "source/al-nasiri-kitab-el-istiqca-tome-4", "loc": "p.506"}},
+        {"place": "place/fez", "from": 1554, "to": 1554, "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.90"}}
+      ],
+      "reached": [
+        {"place": "place/fez", "s": {"id": "source/al-nasiri-kitab-el-istiqca-tome-4", "loc": "p.506"}},
+        {"place": "place/meknes", "s": {"id": "source/leo-africanus-description-de-lafrique", "loc": "v.2 p.67"}},
+        {"land": "land/tamesna-and-chaouia", "s": {"id": "source/leo-africanus-description-de-lafrique", "loc": "v.2 p.20"}},
+        {"land": "land/gharb-and-sebou", "s": {"id": "source/leo-africanus-description-de-lafrique", "loc": "v.2 p.234"}}
+      ],
+      "partly": [
+        {"land": "land/strait-and-jbala", "s": {"id": "source/leo-africanus-description-de-lafrique", "loc": "v.2 p.247"}},
+        {"land": "land/rif", "s": {"id": "source/leo-africanus-description-de-lafrique", "loc": "v.2 p.340"}},
+        {"place": "place/debdou", "s": {"id": "source/leo-africanus-description-de-lafrique", "loc": "v.2 p.358"}},
+        {"land": "land/tadla-and-haouz", "s": {"id": "source/leo-africanus-description-de-lafrique", "loc": "v.1 p.371"}},
+        {"land": "land/middle-atlas", "s": {"id": "source/leo-africanus-description-de-lafrique", "loc": "v.1 p.115"}},
+        {"land": "land/doukkala-abda-haha", "s": {"id": "source/leo-africanus-description-de-lafrique", "loc": "v.1 p.314"}}
+      ],
+      "beyond": [
+        {"text": "Portugal: Ceuta, Ksar es-Seghir, Tangier, Asilah, Agadir, Safi, Mazagan and Azemmour, at different dates", "s": {"id": "source/louis-massignon-le-maroc-dans-les-premieres-annees-du-xvie", "loc": "p.188"}},
+        {"text": "Spain: Melilla", "s": {"id": "source/louis-massignon-le-maroc-dans-les-premieres-annees-du-xvie", "loc": "p.188"}},
+        {"text": "The Hintata chiefs: Marrakesh and the Haouz", "s": {"id": "source/louis-massignon-le-maroc-dans-les-premieres-annees-du-xvie", "loc": "p.187"}},
+        {"text": "The Saadians: Marrakesh, from about 1524", "s": {"id": "source/al-nasiri-kitab-el-istiqca-tome-4", "loc": "p.550"}},
+        {"text": "Tlemcen: Oujda; Figuig under its own assembly", "s": {"id": "source/louis-massignon-le-maroc-dans-les-premieres-annees-du-xvie", "loc": "p.187"}}
+      ]
+    },
+    {
+      "chapter": "period/saadians",
+      "who": ["state/saadi-dynasty"],
+      "rose": [
+        {"land": "land/draa", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.53"}},
+        {"land": "land/souss-and-anti-atlas", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.53"}}
+      ],
+      "sat": [
+        {"place": "place/marrakech", "to": 1659, "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.268"}},
+        {"place": "place/fez", "from": 1549, "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.75"}}
+      ],
+      "reached": [
+        {"place": "place/marrakech", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.59"}},
+        {"place": "place/agadir", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.97"}},
+        {"place": "place/meknes", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.73"}},
+        {"place": "place/fez", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.75"}},
+        {"place": "place/taza", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.305"}},
+        {"land": "land/draa", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.311"}},
+        {"place": "place/sijilmasa", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.311"}},
+        {"place": "place/azemmour", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.89"}},
+        {"place": "place/sale", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.309"}},
+        {"land": "land/tadla-and-haouz", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.312"}},
+        {"land": "land/high-atlas", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.295"}},
+        {"land": "land/rif", "s": {"id": "source/archives-marocaines-vol-27", "loc": "p.200"}}
+      ],
+      "partly": [
+        {"place": "place/debdou", "s": {"id": "source/h-de-castries-sources-inedites-1re-serie-archives-et-bibliotheques-despagne-t-1", "loc": "p.289"}},
+        {"land": "land/gharb-and-sebou", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.193"}},
+        {"land": "land/sahara-oued-noun-to-oued-eddahab", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.73"}},
+        {"land": "land/strait-and-jbala", "s": {"id": "source/archives-marocaines-vol-27", "loc": "p.200"}}
+      ],
+      "beyond": [
+        {"text": "Tlemcen and the country up to the Chelif, for a time from 1550", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.76"}},
+        {"text": "Touat and Gourara", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.176"}},
+        {"text": "Timbuktu and towns on the Niger, from 1591", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.186"}}
+      ]
+    },
+    {
+      "chapter": "period/zawiyas-corsairs-first-alawis",
+      "rose": [
+        {"place": "place/sijilmasa", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.49"}}
+      ],
+      "sat": [
+        {"place": "place/fez", "to": 1672, "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.283"}}
+      ],
+      "reached": [
+        {"place": "place/fez", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.280"}},
+        {"place": "place/taza", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.280"}},
+        {"place": "place/sijilmasa", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.270"}},
+        {"place": "place/oujda", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.270"}},
+        {"place": "place/tetouan", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.281"}},
+        {"place": "place/marrakech", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.282"}},
+        {"land": "land/draa", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.520"}},
+        {"land": "land/rif", "s": {"id": "source/archives-marocaines-vol-27", "loc": "p.203"}}
+      ],
+      "partly": [
+        {"land": "land/gharb-and-sebou", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.280"}},
+        {"land": "land/middle-atlas", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.281"}},
+        {"land": "land/sahara-oued-noun-to-oued-eddahab", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.283"}},
+        {"place": "place/taroudant", "s": {"id": "source/ernest-mercier-histoire-de-lafrique-septentrionale", "loc": "v.3 p.283"}}
+      ]
+    },
+    {
+      "chapter": "period/moulay-ismail-successors",
+      "rose": [
+        {"place": "place/sijilmasa", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.49"}}
+      ],
+      "sat": [
+        {"place": "place/meknes", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.88"}}
+      ],
+      "reached": [
+        {"place": "place/meknes", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.93"}},
+        {"place": "place/mehdya", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.527"}},
+        {"place": "place/larache", "s": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.528"}},
+        {"place": "place/marrakech", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.95"}},
+        {"place": "place/taroudant", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.121"}},
+        {"place": "place/oujda", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.111"}},
+        {"place": "place/azrou", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.117"}},
+        {"land": "land/tadla-and-haouz", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.151"}},
+        {"land": "land/draa", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.151"}},
+        {"place": "place/sijilmasa", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.151"}},
+        {"land": "land/tamesna-and-chaouia", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.105"}},
+        {"land": "land/doukkala-abda-haha", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.105"}},
+        {"land": "land/rif", "s": {"id": "source/archives-marocaines-vol-27", "loc": "p.206"}}
+      ],
+      "partly": [
+        {"land": "land/high-atlas", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.260"}},
+        {"land": "land/sahara-oued-noun-to-oued-eddahab", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.105"}}
+      ],
+      "beyond": [
+        {"text": "Lands towards the Sudan and, in the east, as far as Biskra, as al-Ifrani tells it", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.167"}}
+      ]
+    },
+    {
+      "chapter": "period/sidi-mohammed-to-isly",
+      "rose": [
+        {"place": "place/sijilmasa", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.49"}}
+      ],
+      "sat": [
+        {"place": "place/marrakech", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.262"}},
+        {"place": "place/meknes", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4", "loc": "p.101"}},
+        {"place": "place/fez", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.304"}}
+      ],
+      "reached": [
+        {"place": "place/marrakech", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.300"}},
+        {"place": "place/meknes", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4", "loc": "p.101"}},
+        {"place": "place/el-jadida", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.345"}},
+        {"place": "place/essaouira", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.361"}},
+        {"place": "place/casablanca", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.361"}},
+        {"place": "place/mehdya", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.361"}},
+        {"place": "place/taroudant", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.361"}},
+        {"place": "place/larache", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.330"}},
+        {"land": "land/rif", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.330"}},
+        {"place": "place/sijilmasa", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.367"}},
+        {"land": "land/draa", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4", "loc": "p.148"}},
+        {"place": "place/oujda", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4", "loc": "p.146"}},
+        {"place": "place/figuig", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4", "loc": "p.150"}}
+      ],
+      "partly": [
+        {"land": "land/middle-atlas", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.352"}},
+        {"land": "land/high-atlas", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.320"}}
+      ],
+      "beyond": [
+        {"text": "Touat and Gourara, which paid taxes under Moulay Slimane", "s": {"id": "source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4", "loc": "p.150"}}
+      ]
+    },
+    {
+      "chapter": "period/nineteenth-century-crises",
+      "rose": [
+        {"place": "place/sijilmasa", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.1 p.49"}}
+      ],
+      "sat": [
+        {"place": "place/marrakech", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.392"}},
+        {"place": "place/fez", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.388"}}
+      ],
+      "reached": [
+        {"place": "place/marrakech", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.392"}},
+        {"place": "place/fez", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.388"}},
+        {"place": "place/casablanca", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.322"}},
+        {"place": "place/el-jadida", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.322"}},
+        {"place": "place/oujda", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.327"}},
+        {"place": "place/debdou", "s": {"id": "source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume", "loc": "p.414"}},
+        {"land": "land/gharb-and-sebou", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.303"}},
+        {"place": "place/tangier", "s": {"id": "source/archives-marocaines-vol-27", "loc": "p.210"}},
+        {"land": "land/tadla-and-haouz", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.334"}},
+        {"place": "place/tiznit", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.346"}},
+        {"place": "place/demnate", "s": {"id": "source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume", "loc": "p.107"}}
+      ],
+      "partly": [
+        {"place": "place/ouarzazate", "s": {"id": "source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume", "loc": "p.319"}},
+        {"land": "land/middle-atlas", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.384"}},
+        {"place": "place/guelmim", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.353"}},
+        {"land": "land/tafilalt-and-ziz", "s": {"id": "source/al-nasiri-kitab-el-istiqca", "loc": "v.2 p.391"}},
+        {"place": "place/selouane", "s": {"id": "source/archives-marocaines-vol-27", "loc": "p.210"}}
+      ]
+    },
+    {
+      "chapter": "period/protectorates",
+      "who": ["state/french-protectorate-in-morocco", "state/spanish-protectorate-in-morocco", "state/tangier-international-zone"],
+      "sat": [
+        {"place": "place/rabat", "s": {"id": "source/residence-generale-la-renaissance-du-maroc", "loc": "p.268"}},
+        {"place": "place/tetouan", "s": {"id": "source/us-army-area-handbook-series", "loc": "p.81"}}
+      ],
+      "beyond": [
+        {"text": "The treaty signed at Fez on 30 March 1912 set up the protectorate of France, and left the interests of Spain and the special character of Tangier to other agreements.", "s": {"id": "source/treaty-of-fez-1912-fr", "loc": "p.1"}},
+        {"text": "By an agreement of 27 November 1912 Spain had a zone in the north and one in the south. Both stayed under the civil and religious authority of the sultan, and his khalifa was to live at Tetouan.", "s": {"id": "source/franco-spanish-agreements-on-morocco-1904-1912-fr", "loc": "p.3"}},
+        {"text": "By a convention of 18 December 1923 Tangier and the land around it became a zone of its own, neutral for ever.", "s": {"id": "source/statute-of-tangier-1923-fr", "loc": "p.1"}}
+      ]
+    },
+    {
+      "chapter": "period/independence-hassan-ii",
+      "who": ["state/kingdom-of-morocco"],
+      "sat": [
+        {"place": "place/rabat", "from": 1956, "s": {"id": "source/us-army-area-handbook-series", "loc": "p.13"}}
+      ],
+      "beyond": [
+        {"text": "France recognised the independence of Morocco on 2 March 1956,", "s": {"id": "source/declarations-of-the-independence-of-morocco-1955-1956-fr", "loc": "p.2"}},
+        {"text": "and Spain on 7 April 1956.", "s": {"id": "source/declarations-of-the-independence-of-morocco-1955-1956-fr", "loc": "p.3"}},
+        {"text": "The international zone of Tangier ended by a declaration of 29 October 1956.", "s": {"id": "source/declarations-of-the-independence-of-morocco-1955-1956-fr", "loc": "p.4"}},
+        {"text": "Spain handed over Tarfaya in April 1958 and Ifni in 1969.", "s": {"id": "source/us-army-area-handbook-series", "loc": "p.91"}}
+      ]
+    },
+    {
+      "chapter": "period/morocco-today",
+      "who": ["state/kingdom-of-morocco"],
+      "sat": [
+        {"place": "place/rabat", "s": {"id": "source/wikidata", "loc": "Q1028"}}
+      ]
+    }
+  ]
 }

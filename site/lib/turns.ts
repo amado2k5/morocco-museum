@@ -28,6 +28,13 @@ export type Turn = {
   beyond?: { text: string; s: Src }[];
 };
 
+/**
+ * A Turn that marks seats of government alone: the chapters since 1912. The zones of two protecting powers and of
+ * Tangier are told in words from the treaties, and since 1956 no land is marked, so that no square says whose it is.
+ */
+export const seatsOnly = (turn: Partial<Turn> | undefined): boolean =>
+  Boolean(turn?.sat?.length) && !turn!.rose?.length && !turn!.reached?.length && !turn!.partly?.length && !turn!.sites?.length;
+
 let cache: Map<string, Turn> | undefined;
 export function turns(): Map<string, Turn> {
   cache ??= new Map((JSON.parse(readFileSync(join(ROOT, 'schema', 'turns.json'), 'utf8')).turns as Turn[]).map((x) => [x.chapter, x]));

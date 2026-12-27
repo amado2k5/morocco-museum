@@ -13,7 +13,7 @@ import { accountSection, Notes } from '../lib/prose.ts';
 import { byName, byTime, type Land, type R, type Store } from '../lib/store.ts';
 import { t } from '../lib/strings.ts';
 import { openings } from '../lib/openings.ts';
-import { openQuestion, landTiles, silentWords, tileMap, turns, turnTiles, type Turn, type TurnMark } from '../lib/turns.ts';
+import { openQuestion, landTiles, silentWords, tileMap, turns, seatsOnly, turnTiles, type Turn, type TurnMark } from '../lib/turns.ts';
 import { DEEP_URL } from './deep.ts';
 import { listDay } from '../lib/protection.ts';
 import { listDate, seeSection } from './place-parts.ts';
@@ -116,7 +116,8 @@ ${drawnCount < store.chapters.length ? h`<p class="turns-progress">${claims(stor
 }
 
 /** The heading of the Turn of a chapter: who held which land; in deep time where traces are known; and in a chapter of history that has `sites` alone, its places. */
-export const turnTitle = (c: { id: string; deep?: boolean }, turn: Pick<Turn, 'sites'> | undefined = turns().get(c.id)): string => t(c.deep ? 'turn.title.deep' : turn?.sites ? 'turn.title.sites' : 'turn.title');
+export const turnTitle = (c: { id: string; deep?: boolean }, turn: Partial<Turn> | undefined = turns().get(c.id)): string =>
+  t(c.deep ? 'turn.title.deep' : turn?.sites ? 'turn.title.sites' : seatsOnly(turn) ? 'turn.title.seats' : 'turn.title');
 
 /** The Turn of one chapter in words, each statement with its source. */
 export function turnSection(store: Store, c: Store['chapters'][number], notes: Notes, turn: Turn | undefined = turns().get(c.id)): Raw {
@@ -139,8 +140,8 @@ export function turnSection(store: Store, c: Store['chapters'][number], notes: N
   return h`<section class="turn" aria-labelledby="h-turn"><h2 id="h-turn">${title}</h2><div class="turn-cols">${map}<dl class="facts">${
     who.length ? h`<div><dt>${t('turn.who')}</dt><dd>${who.map((x, i) => h`${i ? ', ' : ''}${link(x)}`)}</dd></div>` : ''}${
     row('sites', turn.sites, c.deep ? 'turn.sites' : 'turn.sites.history')}${row('rose', turn.rose)}${row('sat', turn.sat)}${row('reached', turn.reached)}${row('partly', turn.partly)}${
-    turn.beyond?.length ? h`<div><dt>${t('turn.beyond')}</dt><dd>${turn.beyond.map((b, i) => h`${i ? ' ' : ''}${b.text}${notes.mark(b.s)}`)}</dd></div>` : ''}</dl></div>
-<p class="tally-note">${t(turn.sites && !c.deep ? 'turn.note.sites' : 'turn.note')}</p>${quiet}${open}</section>`;
+    turn.beyond?.length ? h`<div><dt>${t(seatsOnly(turn) ? 'turn.words' : 'turn.beyond')}</dt><dd>${turn.beyond.map((b, i) => h`${i ? ' ' : ''}${b.text}${notes.mark(b.s)}`)}</dd></div>` : ''}</dl></div>
+<p class="tally-note">${t(turn.sites && !c.deep ? 'turn.note.sites' : seatsOnly(turn) ? 'turn.note.seats' : 'turn.note')}</p>${quiet}${open}</section>`;
 }
 
 /** The chapters whose page has the table of the votes: those since 1956. */
