@@ -696,7 +696,7 @@ The part of a written text that needs no package has a file of its own now (`sit
 
 ## 27 December 2026: the monuments and the protected sites (work order 05)
 
-The museum had 44 monuments and has 1,413. 661 of them are mosques, because the stored Wikidata has many mosques and few granaries, markets and houses. 136 have a date and 694 a point on the map.
+The museum had 44 monuments and has 1,414. 661 of them are mosques, because the stored Wikidata has many mosques and few granaries, markets and houses. 136 have a date and 695 a point on the map.
 
 **The lists of the Ministry of Culture.** The ten files hold 611 rows, in Arabic, and most sites have no name in Latin letters there. A row is joined to a record only with evidence: 87 by hand, 36 through a second list with
 French names, 19 by the name itself. 453 stand on the page of their province, in Arabic, as the list has them, and 16 are procedures that were still open. The licence of the files asks for the same terms for what is made
