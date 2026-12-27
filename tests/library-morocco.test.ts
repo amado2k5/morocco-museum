@@ -477,6 +477,16 @@ test('the catalogue of Arabic Collections Online: year, publisher, copies of one
   assert.deepEqual(archivePrint('London : Methuen & Co.'), { place: 'London', publisher: 'Methuen & Co.' });
   assert.deepEqual(archivePrint('Oxford, UK ; Cambridge, USA : Blackwell'), { place: 'Oxford, UK ; Cambridge, USA', publisher: 'Blackwell' });
   assert.deepEqual(archivePrint('E. J. Brill'), { publisher: 'E. J. Brill' });
+  // Without the colon a town of the list parts the two, before or after the publisher; a university keeps its town.
+  assert.deepEqual(archivePrint('Paris E. Leroux'), { place: 'Paris', publisher: 'E. Leroux' });
+  assert.deepEqual(archivePrint('London, Macmillan and co.'), { place: 'London', publisher: 'Macmillan and co.' });
+  assert.deepEqual(archivePrint('New York, London, The Century Co'), { place: 'New York, London', publisher: 'The Century Co' });
+  assert.deepEqual(archivePrint('Jules Carbonel (Alger)'), { place: 'Alger', publisher: 'Jules Carbonel' });
+  assert.deepEqual(archivePrint('Routledge Kegan Paul Ltd. London'), { place: 'London', publisher: 'Routledge Kegan Paul Ltd.' });
+  assert.deepEqual(archivePrint('Alger'), { place: 'Alger' });
+  assert.deepEqual(archivePrint('Cambridge [Eng.] University Press'), { publisher: 'Cambridge [Eng.] University Press' });
+  assert.deepEqual(archivePrint('[éditeur inconnu] (فاس); [éditeur inconnu] (Fās)'), { place: 'فاس' });
+  assert.deepEqual(marcPrint({ place: 'Misr :', publisher: ': Ṭubiʻa bi-Miṣr' }), { place: 'Misr', publisher: 'Ṭubiʻa bi-Miṣr' });
   assert.deepEqual(archivePrint('[S.l.] : [s.n.]'), {});
   // A volume without a catalogue record: the list of the chosen volumes writes a field in two scripts, and one date.
   assert.deepEqual(marcPrint({ place: '| Dimashq | دمشق :', publisher: '| al-Maṭbaʻah al-ʻumūmiyah |  |' }), { place: 'Dimashq', publisher: 'al-Maṭbaʻah al-ʻumūmiyah' });
