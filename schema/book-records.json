@@ -4960,6 +4960,174 @@
         }
       ],
       "tie": "Morocco’s administrative division of 2015."
+    },
+    {
+      "id": "event/public-hearings-in-rabat-2004",
+      "kind": "event",
+      "label": "Public hearings in Rabat in December 2004",
+      "desc": "The first two public hearings of the Equity and Reconciliation Commission.",
+      "start": {
+        "y": 2004,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "First sittings",
+          "v": "21 and 22 December 2004",
+          "s": 0
+        },
+        {
+          "k": "Series",
+          "v": "Seven hearings in six regions",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.32"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.31"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.11"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.6"
+        }
+      ],
+      "tie": "Hearings in Rabat about grave violations of human rights in Morocco.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/contract-teachers-in-rabat-2019",
+      "kind": "event",
+      "label": "The contract teachers’ sit-in in Rabat",
+      "desc": "A night protest by teachers in April 2019 and the police intervention.",
+      "start": {
+        "y": 2019,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Night sit-in",
+          "v": "23 April 2019",
+          "s": 0
+        },
+        {
+          "k": "Investigation announced",
+          "v": "28 May 2019",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.45"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.44"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.46"
+        }
+      ],
+      "tie": "The protest took place in Rabat.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "work/regionalisation-report-2023",
+      "kind": "written-work",
+      "label": "The Court of Accounts report on regionalisation",
+      "desc": "The 2023 review of the new regional administration and its finances.",
+      "start": {
+        "y": 2023,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Report",
+          "v": "October 2023",
+          "s": 0
+        },
+        {
+          "k": "Scope",
+          "v": "The regional administration and its finances",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cour-des-comptes-regionalisation-2023-summary-ar",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/cour-des-comptes-regionalisation-2023-summary-ar",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/cour-des-comptes-regionalisation-2023-summary-ar",
+          "loc": "p.7"
+        },
+        {
+          "id": "source/cour-des-comptes-regionalisation-2023-summary-ar",
+          "loc": "p.11"
+        }
+      ],
+      "tie": "The Moroccan Court of Accounts examined the twelve regions."
     }
   ]
 }
