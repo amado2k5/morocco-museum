@@ -6,7 +6,7 @@ care: violence, slavery, famine, epidemic
 
 In 1216 herders from the edge of the desert, the Banu Marin of the Zenata, an Amazigh people, came near Fez for the first time and beat the Almohad governor who went out against them. {cite:ibn-khaldun-histoire-des-berberes v.2 p.236 "Beni-Merin|Fez|613"} In 1248 they held the town, in 1269 Marrakesh, and their sultans ruled from Fez until 1465. {cite:ibn-khaldun-histoire-des-berberes v.4 p.46 "Fotouh|1248"} {cite:ibn-khaldun-histoire-des-berberes v.4 p.64 "Maroc|1269"} {cite:al-nasiri-kitab-el-istiqca-tome-4 p.477 "tranchée|dynastie|marocains"} Several colleges that they built for students stand in [Fez](/place/fez/), and this chapter is about the country round those colleges: its students and herders, its captives, its Jews, its dead of the plague.
 
-Ibn Abi Zar wrote in Fez under the Marinids, and Ibn Khaldun served them. Al-Nasiri, a Moroccan historian of the nineteenth century, copied older books that the museum has not seen. No page used here was written by a Jew of Fez, by an enslaved person or by a woman.
+Ibn Abi Zar wrote in Fez under the Marinids, and [Ibn Khaldun](/person/ibn-khaldun/) served them. Al-Nasiri, a Moroccan historian of the nineteenth century, copied older books that the museum has not seen. No page used here was written by a Jew of Fez, by an enslaved person or by a woman.
 
 ## From the desert to the plain
 
@@ -29,6 +29,8 @@ In 1275 Abu Yusuf crossed from Tangier to Tarifa to fight Castile, with men call
 ## Gold, a giraffe and people for sale
 
 The road through the desert led to Mali. A poet and builder from al-Andalus put up a domed hall for its ruler, Mansa Musa, who paid him in gold dust. The builder died at Timbuktu. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.249 "Moussa|poudre d’or|Tombouctou"} Envoys of Mali reached Fez in the winter of 1360 to 1361, and one of their gifts was a giraffe. The people of the town ran down from the heights and filled the plain to look at it. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.387 "girafe|Malli|foule"}
+
+At Fez, [Muhammad ibn Juzayy](/person/muhammad-ibn-juzayy/) wrote down Ibn Battuta’s travels at the sultan’s command. {cite:ibn-battuta-travels-in-asia-and-africa-1325-1354 p.22 "Fez|secretaries|Juzayy"}
 
 Enslaved people came along the same roads. [Ibn Battuta](/person/ibn-battuta/), the traveller from Tangier, saw that the people of Takedda, a trading town beyond the desert, lived in wealth and were proud of how many men and women they owned. {cite:ibn-battuta-voyages v.4 p.454 "Tacaddâ|esclaves|richesse"} He bought an enslaved woman there himself, for twenty-five ducats, exchanged her for another, and in the end agreed to give the second back too. {cite:ibn-battuta-voyages v.4 p.455 "ducats|esclave|contrat"} He does not give the name of either. Al-Nasiri names one enslaved woman. Shams al-Duha, a Christian, was the mother of Abu Inan. Her tomb was at [Chellah](/monument/chellah/), where al-Nasiri read the date of her death in 1349 cut in marble. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.297 "Chems|Ghella|marbre"}
 

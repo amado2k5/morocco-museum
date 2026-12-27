@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/abd-al-wahid-al-marrakushi-al-mujib-fagnan","loc":"p.143","hash":"66f0126acef8bafd","status":"verified","by":"hint","hint":["Aghmât","tombeau","Miknâsa"],"offset":0,"leaf":"https://archive.org/details/histoiredesalmo00margoog/page/n142"},
+{"s":"source/abd-al-wahid-al-marrakushi-al-mujib-fagnan","loc":"p.150","hash":"b9c56330fac308ae","status":"verified","by":"hint","hint":["filles","filer","garde"],"offset":0,"leaf":"https://archive.org/details/histoiredesalmo00margoog/page/n149"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.242","hash":"229eed82b1273ffc","status":"verified","by":"hint","terms":["Sebou"],"missing":["Mamora"],"hint":["Ben Abbed","Sebou","secours"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n238"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.246","hash":"c694111518c3c309","status":"verified","by":"hint","terms":["Seville"],"missing":["Almoravids","Mutamid","Alfonso","Castile"],"hint":["1091","Séville","Alphonse"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n242"},
+{"s":"source/wikidata","loc":"Q299578","hash":"eea828bdf3823199","status":"unverifiable-by-index"}
+]}
