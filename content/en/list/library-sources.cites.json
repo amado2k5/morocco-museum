@@ -1,7 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/arabic-collections-online","loc":"","hash":"579cbc4d4e56d07d","status":"unverifiable-by-index"},
-{"s":"source/hesperis-vol-5","loc":"p.203","hash":"ce20dcd57ce5325c","status":"verified","by":"hint","terms":["1850"],"missing":["Hespéris"],"hint":["pillage du mellah","détruit en 1912"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1925_5/page/n201"},
 {"s":"source/internet-archive","loc":"","hash":"18959660925cb091","status":"unverifiable-by-index"},
 {"s":"source/islam-museum","loc":"","hash":"8cac75f9b05ab786","status":"unverifiable-by-index"},
-{"s":"source/nahum-slouschz-travels-in-north-africa","loc":"p.389","hash":"04f97992e41b24b5","status":"verified","by":"hint","terms":["Jews"],"hint":["ransacked and fired","French Pro"],"offset":0,"leaf":"https://archive.org/details/travelsinnorthaf027930mbp/page/n387"}
+{"s":"source/jaznai-kitab-zahrat-al-as-fi-bina-madinat-fas","loc":"p.193","hash":"6f5e0210c5fdc7fb","status":"verified","by":"hint","terms":["726"],"missing":["Hijra"],"hint":["Qirtâs","726"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/44j0zxc4"}
 ]}
