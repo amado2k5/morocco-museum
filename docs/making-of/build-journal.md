@@ -647,3 +647,10 @@ the Kingdom of England, because the states stood in one line by their first year
 began in one year, and about five rulers whose sources do not agree on the end of their lives. What rests on the words of a source is entry 19 of `QUESTIONS.md`.
 
 **What waits.** Four entities stand for the state of the 'Alawi sultans, and they do not agree about its years. Until the founder answers, the sultans stand under their office.
+
+## 27 December 2026: the first start of the graph sync
+
+The founder started the sync, and it stopped at its first step: it could not find the package that turns Markdown into HTML. The job installs no package, because it holds the secrets of
+the database. The sync reads the stories, and the file of the stories had begun to use the file that writes Markdown. A test holds the rule, but it followed the imports of the checks and not those of the sync.
+
+The part of a written text that needs no package has a file of its own now (`site/lib/written.ts`), and the test follows the sync too. The job still installs nothing.

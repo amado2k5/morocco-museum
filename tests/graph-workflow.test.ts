@@ -162,7 +162,7 @@ test('a run that writes from another branch is refused before anything is fetche
   }
 });
 
-test('the checks of the records need Node alone, and they are the checks of `npm run check`', () => {
+test('the sync and the checks of the records need Node alone, and the checks are the checks of `npm run check`', () => {
   // The job that holds the secrets installs no package. Every file that the tool loads imports files of the museum and Node.
   const seen = new Set<string>();
   const load = (file: string): void => {
@@ -174,6 +174,8 @@ test('the checks of the records need Node alone, and they are the checks of `npm
     }
   };
   load(join(ROOT, 'tools', 'check', 'records-only.ts'));
+  // The sync itself: it runs in the same job, before and after the checks.
+  load(join(ROOT, 'tools', 'graph', 'sync.ts'));
   assert.ok(seen.size > 5);
   const names = RECORD_CHECKS.map((c) => c.name);
   assert.equal(new Set(names).size, names.length);
