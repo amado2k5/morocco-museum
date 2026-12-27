@@ -7,7 +7,8 @@
     ["Q1794524", "Kusaila", "person/kusayla", "The name Kusaila is written Kusayla here. Ibn Khaldun, v.1 pp.337–338, describes the Awraba chief held by Uqba."],
     ["Q6399606", "Khalid ibn Hamid al-Zanati", "person/khalid-ibn-hamid", "Ibn Khaldun, v.1 p.343, names Khalid ibn Hamid of the Zenata. The last word of the list name gives his people."],
     ["Q2420224", "Salih ibn Tarif", "person/salih-ibn-tarif", "Al-Bakri p.259 names the son of Tarif and his command in Tamasna."],
-    ["Q6084894", "Ismail ibn Ubayd Allah ibn Abi al-Muhajir", "person/ismail-ibn-ubayd-allah-ibn-abi-al-muhajir", "Ibn Khaldun v.1 p.482 identifies the governor appointed by Umar II. The son of Ibn al-Habhab in the revolt is a different man."]
+    ["Q6084894", "Ismail ibn Ubayd Allah ibn Abi al-Muhajir", "person/ismail-ibn-ubayd-allah-ibn-abi-al-muhajir", "Ibn Khaldun v.1 p.482 identifies the governor appointed by Umar II. The son of Ibn al-Habhab in the revolt is a different man."],
+    ["Q296478", "Hanno the Navigator", "person/hanno-the-navigator", "Gsell, v.1 pp.478 and 488, identifies the Carthaginian leader who sailed past the strait and founded Thymiaterion in the account of the voyage."]
   ],
   "left": [
     ["Q285662", "El-Ouali Mustapha Sayed", "The places of birth and of death that the source gives lie outside the ground of the museum, and the work location is a state, which is no place (work order 04, rule 1)."],
@@ -304,7 +305,6 @@
     ["Q285574", "Al-Qasim al-Ma'mun", "The list was made by links between pages, not by subject."],
     ["Q286997", "Al-Jazuli Daf'allah", "The list was made by links between pages, not by subject."],
     ["Q290451", "Samia Yusuf Omar", "The list was made by links between pages, not by subject."],
-    ["Q296478", "Hanno the Navigator", "The list was made by links between pages, not by subject."],
     ["Q298403", "Umar II", "The list was made by links between pages, not by subject."],
     ["Q299200", "Judah Halevi", "The list was made by links between pages, not by subject."],
     ["Q305820", "Abbadid dynasty", "The list was made by links between pages, not by subject."],

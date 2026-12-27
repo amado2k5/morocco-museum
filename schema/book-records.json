@@ -2095,6 +2095,212 @@
           "s": 2
         }
       ]
+    },
+    {
+      "id": "person/hanno-the-navigator",
+      "kind": "person",
+      "label": "Hanno the Navigator",
+      "desc": "Carthaginian leader whose voyage took him along the Atlantic coast.",
+      "tie": "The voyage beyond the strait and the settlements on the Atlantic coast of Morocco.",
+      "rel": [
+        [
+          "in_period",
+          "period/phoenician-punic-shores",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.1 p.488"
+        },
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.1 p.478"
+        },
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.1 p.492"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.239"
+        }
+      ],
+      "facts": [
+        {
+          "k": "departure",
+          "v": "By decision of the Carthaginians",
+          "s": 1
+        },
+        {
+          "k": "first settlement in the account",
+          "v": "Thymiaterion",
+          "s": 0
+        },
+        {
+          "k": "later settlements in the account",
+          "v": "Five",
+          "s": 2
+        }
+      ]
+    },
+    {
+      "id": "place/thymiaterion",
+      "kind": "ancient-place",
+      "label": "Thymiaterion",
+      "desc": "First settlement in the account of Hanno’s voyage beyond the strait.",
+      "tie": "The Atlantic coast, with proposed sites at Mehdia and Tangier.",
+      "rel": [
+        [
+          "in_period",
+          "period/phoenician-punic-shores",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.1 p.488"
+        },
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.1 p.489"
+        },
+        {
+          "id": "source/revue-africaine-vol-93",
+          "loc": "p.104"
+        }
+      ],
+      "facts": [
+        {
+          "k": "description",
+          "v": "Above a wide plain",
+          "s": 0
+        },
+        {
+          "k": "first proposed site",
+          "v": "Mehdia in the study by Gsell",
+          "s": 1
+        },
+        {
+          "k": "other proposed site",
+          "v": "Tangier in the Revue africaine",
+          "s": 2
+        }
+      ]
+    },
+    {
+      "id": "monument/mogador-island-site",
+      "kind": "archaeological-site",
+      "label": "Mogador Island site",
+      "desc": "Remains of a settlement and pottery on the island off Essaouira.",
+      "tie": "The island off Essaouira on the Atlantic coast.",
+      "rel": [
+        [
+          "in_period",
+          "period/phoenician-punic-shores",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/doukkala-abda-haha",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1954",
+          "loc": "p.484"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1954",
+          "loc": "p.485"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1954",
+          "loc": "p.487"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "South-east end of the island",
+          "s": 0
+        },
+        {
+          "k": "finds",
+          "v": "Pottery with letters related to the Phoenician alphabet",
+          "s": 0
+        },
+        {
+          "k": "later occupation",
+          "v": "Roman period",
+          "s": 2
+        }
+      ]
+    },
+    {
+      "id": "monument/phoenician-wall-of-lixus",
+      "kind": "wall",
+      "label": "Phoenician wall of Lixus",
+      "desc": "Parts of the wall around the plateau of Lixus attributed to the Phoenicians by Gsell.",
+      "tie": "The plateau above the Loukkos at Lixus.",
+      "rel": [
+        [
+          "in_period",
+          "period/phoenician-punic-shores",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "part_of",
+          "place/lixus",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.2 p.192"
+        },
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.2 p.191"
+        },
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.1 p.379"
+        }
+      ],
+      "facts": [
+        {
+          "k": "shape",
+          "v": "Five sides",
+          "s": 0
+        },
+        {
+          "k": "construction",
+          "v": "Stone blocks laid without mortar",
+          "s": 0
+        },
+        {
+          "k": "largest blocks",
+          "v": "Up to 3.60 metres long",
+          "s": 0
+        }
+      ]
     }
   ]
 }

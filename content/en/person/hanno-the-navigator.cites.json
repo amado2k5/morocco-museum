@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1957","loc":"p.239","hash":"991a784d6257301f","status":"verified","by":"hint","missing":["1957","Greek"],"hint":["amplificateur","Périple","Hannon"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n238"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.1 p.478","hash":"d5a879a8faf0c67d","status":"verified","by":"hint","missing":["Carthaginians"],"hint":["Hannon","magistrat","Carthaginois"],"offset":0,"leaf":"https://archive.org/details/histoireancienne01gsel/page/n476"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.1 p.482","hash":"10dc76e8a258a080","status":"verified","by":"hint","hint":["inscription","Hannon","Carthage"],"offset":0,"leaf":"https://archive.org/details/histoireancienne01gsel/page/n480"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.1 p.488","hash":"763e2627a788f943","status":"verified","by":"hint","terms":["Thymiaterion"],"missing":["Pillars","Heracles"],"hint":["Hannon","Thymiatérion","plaine"],"offset":0,"leaf":"https://archive.org/details/histoireancienne01gsel/page/n486"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.1 p.492","hash":"5788699a99ded6b7","status":"verified","by":"hint","terms":["Agadir"],"hint":["impossible","Mogador","Agadir"],"offset":0,"leaf":"https://archive.org/details/histoireancienne01gsel/page/n490"}
+]}

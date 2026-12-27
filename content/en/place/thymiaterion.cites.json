@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/revue-africaine-vol-93","loc":"p.104","hash":"3c6dfaeeb6252da6","status":"verified","by":"hint","hint":["Thymiatérion","Tanger","pilotes"],"offset":0,"leaf":"https://archive.org/details/fr301afrique93/page/n103"},
+{"s":"source/revue-africaine-vol-93","loc":"p.110","hash":"1d72260268e3c327","status":"verified","by":"hint","missing":["Pillars"],"hint":["Colonnes","Abyla","Tanger"],"offset":0,"leaf":"https://archive.org/details/fr301afrique93/page/n109"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.1 p.488","hash":"8f6f532c4a5007a6","status":"verified","by":"hint","hint":["deux jours","Thymiatérion","plaine"],"offset":0,"leaf":"https://archive.org/details/histoireancienne01gsel/page/n486"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.1 p.488","hash":"9211ddc150c1fde0","status":"verified","by":"hint","terms":["Soloeis"],"hint":["Soloeis","arbres","Poséidon"],"offset":0,"leaf":"https://archive.org/details/histoireancienne01gsel/page/n486"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.1 p.489","hash":"389ffd9da9f8eac9","status":"verified","by":"hint","terms":["250"],"hint":["Méhédia","Sebou","250 kilomètres"],"offset":0,"leaf":"https://archive.org/details/histoireancienne01gsel/page/n487"}
+]}
