@@ -52,6 +52,8 @@ export type FixFile = {
   imSame: string[][];
   /** Id at islam.museum, Wikidata id, label there, evidence: one person, though the years of life of the two differ widely. */
   onePerson: string[][];
+  /** A point of the stored Wikidata that is wrong: the id, the label, the point there, the right point (latitude, longitude), the id of the place in Pleiades that has it, evidence. */
+  points: string[][];
   /** Wikidata id, label, Pleiades id, title there, evidence. */
   pleiadesOf: string[][];
   /** Wikidata id, label, a Tifinagh form of the source that is a true other name of the place, evidence. */

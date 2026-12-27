@@ -373,7 +373,17 @@ const farFrom = new Set<string>();
   const about = 'Written by tools/ingest/places.ts, not by hand. For each unit of the census, by its code: the seat (the node "admin_centre" of its boundary relation in OpenStreetMap), and the points of its entity in Wikidata when it has more than one. The check positions reads it. The seats are from OpenStreetMap, © OpenStreetMap contributors, Open Database License 1.0.';
   writeFileSync(join(ROOT, 'schema', 'unit-points.json'), `{\n "about": ${JSON.stringify(about)},\n "units": {\n${rows.join(',\n')}\n }\n}\n`);
 }
+const pointFixes = new Map(fixesFile().points.map((r) => [r[0]!, r]));
+/** The right point of an entity whose own is wrong, with its source. A row whose old point is no longer the one of the entity stops the tool. */
+function fixedPoint(e: WdEntity): Position | undefined {
+  const row = pointFixes.get(e.q);
+  if (!row) return undefined;
+  if (row[1] !== e.en || row[2] !== pointsOf(e)[0]?.join(',')) throw new Error(`schema/record-fixes.json (points): ${e.q} is "${e.en}" at ${pointsOf(e)[0]?.join(',')}, and the row says "${row[1]}" at ${row[2]}`);
+  return { ...at(row[3]!.split(',').map(Number) as Point), from: { id: 'source/pleiades', loc: row[4]!, url: `https://pleiades.stoa.org/places/${row[4]}`, at: HARVESTED } };
+}
 function position(e: WdEntity): Position {
+  const fixed = fixedPoint(e);
+  if (fixed) return fixed;
   const geo = farFrom.has(e.q) ? undefined : pointsOf(e)[0];
   if (!geo) { bump('no position'); return {}; }
   return at(geo);
@@ -599,13 +609,13 @@ for (const c of chosen) {
       // The place that holds this one: the nearest parent with a record, else the province.
       const up = holderOf(c);
       const rel: Rel[] = [['located_in', up, { s: 0 }]];
-      const geo = position(c.e);
+      const { from, ...geo } = position(c.e);
       return {
         id, kind: c.kind, label: c.label, names: names(c.e, c.label, arabicStays(c)),
         desc: unitLine.lower(KINDS[c.kind]![0], farFrom.has(c.e.q) ? undefined : labelOf.get(up)!, geo.flags?.includes(TERRITORY_FLAG) ? labelOf.get(idOf.get(`wikidata:${c.prov}`)!) : undefined),
         ...geo, rel, facts: c.kind === 'ancient-city' || c.kind === 'archaeological-site' ? [] : population(c.e), ext: ext(c.e),
-        x: { prov: c.prov, region: regionOf(places.get(c.prov)!) },
-        src: [wdSrc(c.e)], prov: PROV, imp: imp(c.e, 3),
+        x: { prov: c.prov, region: regionOf(places.get(c.prov)!), ...(from ? { gs: 1 } : {}) },
+        src: [wdSrc(c.e), ...(from ? [from] : [])], prov: PROV, imp: imp(c.e, 3),
       };
     },
   });
