@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.311","hash":"38c1eb9c67ba6f53","status":"verified","by":"hint","terms":["Lamtuna"],"hint":["soixante et dix","Lemtouna"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n310"},
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.311","hash":"fd870d117a1b3d90","status":"verified","by":"hint","terms":["Waggag","Yahya"],"missing":["Yasin","Ibrahim"],"hint":["Ouaggag","Tin Izamaren","Yacîn"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n310"},
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.312","hash":"38c1eb9c67ba6f53","status":"verified","by":"hint","missing":["Lamtuna"],"hint":["butin","troupeaux"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n311"},
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.317","hash":"114535fa24d49b34","status":"verified","by":"hint","terms":["451"],"missing":["Hijra"],"hint":["1059","tombeau","Aghmat"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n316"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.193","hash":"73aa85f4205533a8","status":"verified","by":"hint","missing":["Fez","Yahya"],"hint":["ermitage","Djedâla"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n189"},
+{"s":"source/wikidata","loc":"Q552693","hash":"48038e00e3549306","status":"unverifiable-by-index"}
+]}

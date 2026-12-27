@@ -4,7 +4,7 @@ written: 2026-12-27
 care: violence
 ---
 
-A question asked in Kairouan started the story of the Almoravids. Yahya, a chief of the Guddala, who lived in the desert near the ocean, had been on the pilgrimage to Mecca. On the way home he met the jurist Abu Imran, a man from Fez, who asked him about the religion of his people. {cite:al-bakri-description-de-lafrique-septentrionale p.310 "membre de la tribu|Djoddala"} {cite:al-bakri-description-de-lafrique-septentrionale p.310 "pèlerinage|Abou Amran"}
+A question asked in Kairouan started the story of the Almoravids. Yahya, a chief of the Guddala, who lived in the desert near the ocean, had been on the pilgrimage to Mecca. On the way home he met the jurist [Abu Imran](/person/abu-imran-al-fasi/), a man from Fez, who asked him about the religion of his people. {cite:al-bakri-description-de-lafrique-septentrionale p.310 "membre de la tribu|Djoddala"} {cite:al-bakri-description-de-lafrique-septentrionale p.310 "pèlerinage|Abou Amran"}
 
 Yahya's answer is told in two ways. In al-Bakri he says that the teachers who came to the desert had neither piety nor knowledge. {cite:al-bakri-description-de-lafrique-septentrionale p.311 "Ouaggag|désigna"} In the chronicle of Fez he says that his people were ignorant, but wished to learn. {cite:ibn-abi-zar-roudh-el-kartas p.190 "ignorants|Koran"} He asked for a pupil of Abu Imran to take home. None of them wanted to go. So he was sent on to a scholar named Waggag, in the south of present Morocco, who gave him [Abd Allah ibn Yasin](/person/abd-allah-ibn-yasin/). {cite:al-bakri-description-de-lafrique-septentrionale p.311 "Ouaggag|désigna"}
 

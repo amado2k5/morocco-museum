@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/manuel-l-ortega-los-hebreos-en-marruecos","loc":"p.50","hash":"0b1e13d43f34b1e4","status":"verified","by":"hint","terms":["Dunash","Levi"],"hint":["Dunash","Hayyuy","español"],"offset":0,"leaf":"https://archive.org/details/loshebreosenmarr00orte/page/n48"},
+{"s":"source/nahum-slouschz-travels-in-north-africa","loc":"p.380","hash":"5fc48c807ad38712","status":"verified","by":"hint","terms":["Fez","Kairouan","Judah","Quraysh","Tahert"],"hint":["Dunash","prosody","Kairuan"],"offset":0,"leaf":"https://archive.org/details/travelsinnorthaf027930mbp/page/n378"},
+{"s":"source/nahum-slouschz-travels-in-north-africa","loc":"p.386","hash":"3e591671360eff5d","status":"verified","by":"hint","missing":["Sahara"],"hint":["Dunash","Fez","caravans"],"offset":0,"leaf":"https://archive.org/details/travelsinnorthaf027930mbp/page/n384"},
+{"s":"source/wikidata","loc":"Q720129","hash":"3033e9a8e8e25ff0","status":"unverifiable-by-index"}
+]}
