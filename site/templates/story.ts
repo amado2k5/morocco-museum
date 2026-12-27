@@ -111,7 +111,7 @@ function readingPage(store: Store, story: Story, r: R): string {
     const text = `${p.text ? prose(p.text, notes, 1, leaves).s : ''}${(views(p, notes, leaves, 3) || raw('')).s}${p.after ? prose(p.after, notes, 1, leaves).s : ''}${askLine(p, notes, leaves)}`;
     const picture = pictureOf(store, story, p);
     texts.push({ id: `s-${p.n}`, heading: p.title, html: text.replace(t('story.views.note'), '') });
-    const body = raw(`<section class="story-part" id="s-${p.n}" aria-labelledby="h-s-${p.n}"><h2 id="h-s-${p.n}"><span class="n">${p.n}</span> ${h`${p.title}`.s}</h2>
+    const body = raw(`<section class="story-part" id="s-${p.n}" aria-labelledby="h-s-${p.n}"><h2 id="h-s-${p.n}"><span class="n">${p.n}.</span> ${h`${p.title}`.s}</h2>
 ${whereLine(store, p) ? (whereLine(store, p) as Raw).s : ''}
 <div class="part-cols">${picture ? `<div class="part-pic">${(figure(store, picture) || raw('')).s}</div>` : ''}<div class="part-text">${text}${(seeLine(store, p) || raw('')).s}</div></div></section>`);
     return body;
