@@ -1994,6 +1994,107 @@
         "p": "year",
         "s": 0
       }
+    },
+    {
+      "id": "person/salih-ibn-tarif",
+      "kind": "person",
+      "label": "Salih ibn Tarif",
+      "desc": "Chief of the Barghawata who succeeded his father Tarif.",
+      "tie": "The rule of the Barghawata on the plain of Tamasna.",
+      "rel": [
+        [
+          "in_period",
+          "period/arab-conquest-great-revolt",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tamesna-and-chaouia",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/al-bakri-description-de-lafrique-septentrionale",
+          "loc": "p.259"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.136"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-1",
+          "loc": "p.180"
+        }
+      ],
+      "facts": [
+        {
+          "k": "father",
+          "v": "Tarif Abu Salih",
+          "s": 0
+        },
+        {
+          "k": "command",
+          "v": "The Barghawata in Tamasna",
+          "s": 0
+        },
+        {
+          "k": "account of his rise",
+          "v": "The envoy Zammur",
+          "s": 1
+        }
+      ]
+    },
+    {
+      "id": "person/ismail-ibn-ubayd-allah-ibn-abi-al-muhajir",
+      "kind": "person",
+      "label": "Ismail ibn Ubayd Allah ibn Abi al-Muhajir",
+      "desc": "Governor of Ifriqiya appointed by the caliph Umar II.",
+      "tie": "Ibn Khaldun credits him with spreading Islam through the Maghreb after Tariq left Tangier.",
+      "rel": [
+        [
+          "in_period",
+          "period/arab-conquest-great-revolt",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.1 p.341"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.1 p.482"
+        },
+        {
+          "id": "source/ibn-idhari-al-bayan-al-mughrib-fagnan",
+          "loc": "v.1 p.54"
+        }
+      ],
+      "facts": [
+        {
+          "k": "office",
+          "v": "Governor of Ifriqiya",
+          "s": 1
+        },
+        {
+          "k": "appointed by",
+          "v": "Umar II",
+          "s": 1
+        },
+        {
+          "k": "teaching",
+          "v": "Ten teachers helped him according to Ibn Idhari",
+          "s": 2
+        }
+      ]
     }
   ]
 }
