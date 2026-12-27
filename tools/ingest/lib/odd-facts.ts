@@ -63,6 +63,18 @@ interface Day { y: number; p?: string }
 type Statement = readonly [string, string, Record<string, unknown>?];
 
 /**
+ * Whether a building was begun outside the life of the person who is named as its founder, patron or architect. A year
+ * "about" may be a generation off; a century or a decade decides nothing. The source then contradicts itself, and the
+ * museum does not say who built it.
+ */
+export function begunOutsideLife(begun?: Day, born?: Day, died?: Day): boolean {
+  const known = (d?: Day): d is Day => d !== undefined && d.y > 0 && (SURE.has(d.p ?? '') || d.p === 'circa');
+  if (!known(begun)) return false;
+  const room = (d: Day) => (begun.p === 'circa' || d.p === 'circa' ? 25 : 1);
+  return (known(died) && begun.y > died.y + room(died)) || (known(born) && begun.y < born.y - (begun.p === 'circa' || born.p === 'circa' ? 25 : 0));
+}
+
+/**
  * Whether the first year of a statement lies outside the life of the person: 'statement' when all of it goes, 'year'
  * when only its years go. 'end' when it began in the life and its last year lies after the death: that year goes. One
  * year after the death is allowed, because two sources count the years in two ways.

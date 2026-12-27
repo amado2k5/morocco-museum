@@ -31,6 +31,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { year as yearInWords } from '../../site/lib/dates.ts';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
+import { begunOutsideLife } from './lib/odd-facts.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
 import { editionYear } from '../../site/lib/edition.ts';
@@ -680,6 +681,7 @@ const territory = (places: Place[], inStates: string[] = []): boolean => places.
 // Who came after whom, from the statement "replaced by" of the one before; and the children that a parent names.
 /** The chapter of each ruler, for a monument that has no date and names the ruler as its founder. */
 const chapterOfPerson = new Map<string, string>();
+const lifeOfPerson = new Map<string, [start: DateV | undefined, end: DateV | undefined]>();
 const cameAfter = new Map<string, string[]>();
 const childOf = new Map<string, string[]>();
 const childDoubt = new Map<string, string>();
@@ -786,6 +788,7 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
   // The chapter of the state that the person ruled; else the chapter in which the person ruled for the most years;
   // with no year of rule, the chapter of the life.
   const ofState = chapterOfRuler(rules, (state) => CHAPTERS.find((c) => c.id === states.get(state)?.chapter));
+  lifeOfPerson.set(id, [start, end]);
   // A minister belongs to the years of the office, as in the records of islam.museum (lib/im.ts).
   const inOffice = ofState ? undefined : chapterInOffice(mine ? mine.allOffices : rules);
   // A person who founded a state and has no year of rule: the first year of the state.
@@ -847,6 +850,7 @@ for (const m of monuments) {
       const target = typeof q === 'string' && idOf.get(q)?.startsWith('person/') ? idOf.get(q) : undefined;
       if (!target) { bump(`${pred}: the other one is no record: no relation`); continue; }
       if (rel.some((x) => x[0] === pred && x[1] === target)) continue;
+      if (pred !== 'named_after' && begunOutsideLife(start, ...(lifeOfPerson.get(target) ?? []))) { bump(`${pred}: the building was begun outside the life of the person: no relation`); continue; }
       rel.push([pred, target, { s: 0 }]);
       (by[pred] ??= []).push(labelAt.get(target)!);
     }

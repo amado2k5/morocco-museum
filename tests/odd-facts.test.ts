@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BEFORE_CONQUEST, oddFact, outsideLife } from '../tools/ingest/lib/odd-facts.ts';
+import { BEFORE_CONQUEST, begunOutsideLife, oddFact, outsideLife } from '../tools/ingest/lib/odd-facts.ts';
 
 // The year that the rule of the public life names. It is the first year of the chapter of the Arab conquest.
 const YEAR = new RegExp(String(BEFORE_CONQUEST));
@@ -88,4 +88,14 @@ test('an office outside a life belongs to a namesake, and a marriage loses its i
   assert.equal(outsideLife(['spouse_of', 'person/mohamed-ali-fattouh', { from: 1935, to: 1950 }], { y: 1926, p: 'day' }), 'year', 'a wedding at nine years');
   assert.equal(outsideLife(['held_office', 'topic/sultan-of-egypt', { from: 1421 }], { y: 1419, p: 'year' }), undefined, 'a sultan of two years');
   assert.equal(outsideLife(['died_in', 'place/cairo', { from: 1950 }], ...life), undefined);
+});
+
+test('a founder who died long before the building was begun is not named as its founder', () => {
+  assert.equal(begunOutsideLife({ y: 1600, p: 'circa' }, { y: 1440, p: 'year' }, { y: 1540, p: 'year' }), true);
+  assert.equal(begunOutsideLife({ y: 1261, p: 'year' }, undefined, { y: 1314, p: 'year' }), false);
+  assert.equal(begunOutsideLife({ y: 1550, p: 'circa' }, undefined, { y: 1540, p: 'year' }), false, 'about 1550 may be 1540');
+  assert.equal(begunOutsideLife({ y: 1550, p: 'year' }, undefined, { y: 1540, p: 'year' }), true);
+  assert.equal(begunOutsideLife({ y: 1500, p: 'century' }, undefined, { y: 1410, p: 'year' }), false, 'a century is no year');
+  assert.equal(begunOutsideLife({ y: 1200, p: 'year' }, { y: 1230, p: 'year' }, { y: 1290, p: 'year' }), true);
+  assert.equal(begunOutsideLife(undefined, { y: 1230, p: 'year' }), false);
 });
