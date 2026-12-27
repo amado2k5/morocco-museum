@@ -479,7 +479,9 @@ export function lineOfMonument(kind: string, kindWord: string, place: string | u
   const verb = FOUNDED.has(kind) ? 'founded' : 'built';
   const what = `${capital(kindWord)}${place ? ` in ${place}` : ''}`;
   if (start && !start.note) return `${what}, ${verb} ${when(start)}.`;
-  if (by.founded?.length) return `${what}, founded by ${listed(by.founded)}.`;
+  // The first founder and the ruler who built what stands there can be two people: the line names both.
+  const later = (by.commissioned ?? []).filter((x) => !by.founded?.includes(x));
+  if (by.founded?.length) return `${what}, founded by ${listed(by.founded)}${later.length ? `, commissioned by ${listed(later)}` : ''}.`;
   if (by.commissioned?.length) return `${what}, commissioned by ${listed(by.commissioned)}.`;
   return `${what}.`;
 }

@@ -4,12 +4,9 @@
   {"ar":"الأسوار الداخلية لفاس الجديد","kind":"classified","act":"Dahir","date":"1914-08-25"},
   {"ar":"قصبة فيلالة","kind":"classified","act":"Dahir","date":"1914-08-25"},
   {"ar":"الأسوار الخارجية لفاس","kind":"classified","act":"Dahir","date":"1914-08-25"},
-  {"ar":"أسوار فاس","kind":"classified","act":"Dahir","date":"1914-08-25"},
-  {"ar":"باب الدكاكن","kind":"classified","act":"Dahir","date":"1914-08-31"},
   {"ar":"منطقة الحماية حول اسوار مدينة فاس","kind":"classified","act":"Dahir","date":"1920-11-19"},
   {"ar":"منطقتا الحماية داخل سور مدينة وأكدال بفاس","kind":"classified","act":"Dahir","date":"1921-04-09"},
   {"ar":"قانون لحماية المدينة من الناحية الجمالية بفاس البالي وفاس الجديد","kind":"classified","act":"Vizirial order","date":"1923-04-23"},
-  {"ar":"جامع الأزهر","kind":"classified","act":"Dahir","date":"1923-12-25"},
   {"ar":"دار البيضا أو قصر بوجلود","kind":"classified","act":"Dahir","date":"1924-01-23"},
   {"ar":"قنطرة واد النجا","kind":"classified","act":"Dahir","date":"1924-09-06"},
   {"ar":"قنطرة بن طاطو على واد فاس","kind":"classified","act":"Dahir","date":"1925-04-24"},
@@ -20,6 +17,5 @@
   {"ar":"موقع ضريح سيدي احمد البرنوصي","kind":"classified","act":"Vizirial order","date":"1950-03-10"},
   {"ar":"ضريح سيدي مسحور","kind":"classified","act":"Decree no. 2.56.722","date":"1956-09-11"},
   {"ar":"موقع الغابة المقدسة لسيدي المسحور","kind":"classified","act":"Decree no. 2.57.1628","date":"1957-09-10"},
-  {"ar":"بناية دار مكوار","kind":"listed","act":"Order no. 330.07","date":"2007-02-26"},
-  {"ar":"سينما بيجو","kind":"listed","act":"Order no. 718.11","date":"2011-03-24"}
+  {"ar":"بناية دار مكوار","kind":"listed","act":"Order no. 330.07","date":"2007-02-26"}
 ]}

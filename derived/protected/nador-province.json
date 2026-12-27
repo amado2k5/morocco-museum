@@ -1,7 +1,6 @@
 {"v": 1, "province": "place/nador-province", "src": [
   {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-de-l-oriental.doc","url":"https://data.gov.ma/data/fr/dataset/db99c843-44bf-43bf-8756-cc20a3566ae8/resource/a300f502-a50e-4de7-879e-63293fdbf686/download/-.doc","at":"2026-12"}
 ], "rows": [
-  {"ar":"موقع تازوظا","kind":"listed","act":"Order no. 2674.14","date":"2014-07-17"},
   {"ar":"بناية النادي البحري","kind":"listed","act":"Order no. 674.17","date":"2017-06-05"},
   {"ar":"محكمة قضاء الاسرة","kind":"listed","act":"Order no. 3265.17","date":"2017-11-27"},
   {"ar":"الخزان المائي (العروي)","kind":"listed","act":"Order no. 675.17","date":"2017-06-05"},

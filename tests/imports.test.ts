@@ -481,7 +481,7 @@ test('import:new runs must.ts and coverage.ts at its end; with nothing new the l
   writeFileSync(join(work, 'trial', 'people-held.jsonl'), '');
   // The corrections of single statements ask for entities that this small work folder does not hold.
   const fixes = join(copy, 'schema', 'record-fixes.json');
-  writeFileSync(fixes, JSON.stringify({ ...JSON.parse(readFileSync(fixes, 'utf8')), leftOut: [] }));
+  writeFileSync(fixes, JSON.stringify({ ...JSON.parse(readFileSync(fixes, 'utf8')), leftOut: [], within: [] }));
   const file = join(copy, 'schema', 'must.json');
   // Four rivers without a record, each with a row by hand, and Fez, which has its record.
   const keep = mustFile().due.filter((r) => ['Q486636', 'Q2371903', 'Q207053', 'Q52598', 'Q80985'].includes(r[0]!));

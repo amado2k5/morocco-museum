@@ -19,7 +19,7 @@ import { writeImports } from './lib/imports.ts';
 import { allRecords, readJsonl, writeShards } from './lib/jsonl.ts';
 import { liveLines } from './lib/manifest.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
-import { foldArabic, inNamesFile, listedSitesProblems, protectionOf, rowKey, SiteIndex, townOfList, type ListedSites, type NameLine, type OfficialList, type ProtectionRow } from './lib/protected-sites.ts';
+import { foldArabic, inNamesFile, listedSitesProblems, protectionsOf, rowKey, SiteIndex, townOfList, type ListedSites, type NameLine, type OfficialList, type ProtectionRow } from './lib/protected-sites.ts';
 import { Registry } from './lib/registry.ts';
 import type { Rec, Src } from './lib/types.ts';
 import { slugify } from './lib/slug.ts';
@@ -121,7 +121,7 @@ lists.forEach((list, s) => {
     const bump = (what: string): void => { count[what] = (count[what] ?? 0) + 1; (byList[list.file] ??= {})[what] = (byList[list.file]![what] ?? 0) + 1; };
     const province = hand.provinces[row.province];
     if (!province) throw new Error(`"${row.province}" is no province of schema/listed-sites.json (${row.site})`);
-    const said = protectionOf(row);
+    const said = protectionsOf(row);
     if ('why' in said) {
       bump(said.why === 'open' ? 'open procedure' : said.why);
       gaps.push([province, row.site, said.why === 'open' ? 'The list says that a procedure is open: the site is not yet protected.' : 'The list gives no act or no date that can be read.']);
@@ -136,7 +136,8 @@ lists.forEach((list, s) => {
       if (!have && !(j.cls && j.kind)) throw new Error(`schema/listed-sites.json: ${j.to} (${j.label}) is no record`);
       to = have ?? make(j.to, j.cls!, j.kind!, province, j.in);
       if (to.label !== j.label && !(to.names ?? []).some((n) => n.t === j.label)) throw new Error(`schema/listed-sites.json calls ${j.to} "${j.label}"; the record is "${to.label}"`);
-      if (!arabic(to).some((n) => foldArabic(n) === foldArabic(j.ar))) throw new Error(`schema/listed-sites.json: ${j.to} (${j.label}) has no Arabic name "${j.ar}", but ${arabic(to).join(', ') || 'none'}`);
+      if (j.none && !j.ar) { if (arabic(to).length) throw new Error(`schema/listed-sites.json: ${j.to} (${j.label}) has the Arabic name ${arabic(to).join(', ')} now: name it in the row`); }
+      else if (!arabic(to).some((n) => foldArabic(n) === foldArabic(j.ar))) throw new Error(`schema/listed-sites.json: ${j.to} (${j.label}) has no Arabic name "${j.ar}", but ${arabic(to).join(', ') || 'none'}`);
       if (have && provinceOf(to.id) !== undefined && provinceOf(to.id) !== province) console.log(`  another province: ${to.id} lies in ${provinceOf(to.id)}, and the list has it in ${province}`);
       how = have ? 'joined to a record, read by hand' : 'joined through the French names';
     } else {
@@ -149,7 +150,7 @@ lists.forEach((list, s) => {
     if (to) {
       bump(how);
       // One act for one site: a list has some rows twice.
-      if (!layer.some((x) => x.id === to!.id && x.kind === said.kind && x.act === said.act && x.date === said.date)) layer.push({ id: to.id, ar: row.site, ...said, s });
+      for (const one of said) if (!layer.some((x) => x.id === to!.id && x.kind === one.kind && x.act === one.act && x.date === one.date)) layer.push({ id: to.id, ar: row.site, ...one, s });
       if (LIST) console.log(`${how}\t${row.province}\t${row.site}\t${to.id}\t${to.label}`);
       continue;
     }
@@ -158,7 +159,7 @@ lists.forEach((list, s) => {
     pageSrc.set(province, src);
     let at = src.findIndex((x) => x.loc === list.file);
     if (at < 0) at = src.push(layerSrc[s]!) - 1;
-    pages.set(province, [...(pages.get(province) ?? []), { ar: row.site.replace(/\u0640/g, ''), kind: said.kind, act: capital(said.act), date: said.date, ...(at ? { s: at } : {}) }]);
+    pages.set(province, [...(pages.get(province) ?? []), ...said.map((one) => ({ ar: row.site.replace(/\u0640/g, ''), kind: one.kind, act: capital(one.act), date: one.date, ...(at ? { s: at } : {}) }))]);
     gaps.push([province, row.site, 'No name in Latin letters in a source.']);
     if (LIST) console.log(`row\t${row.province}\t${row.site}`);
   }

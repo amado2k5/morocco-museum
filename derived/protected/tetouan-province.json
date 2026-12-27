@@ -1,8 +1,7 @@
 {"v": 1, "province": "place/tetouan-province", "src": [
   {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-tanger-tetouan-el-hoceima.doc","url":"https://data.gov.ma/data/fr/dataset/31d60148-d184-4709-acd3-26e850ff385d/resource/dc73262e-e828-4c5d-8eaa-1c3f8403383e/download/-__.doc","at":"2026-12"}
 ], "rows": [
-  {"ar":"برج مارتيل","kind":"classified","act":"Decree no. 133-01-2","date":"2001-02-26"},
-  {"ar":"موقع \"تامودة\"","kind":"classified","act":"Decree no. 765-05-2","date":"2005-04-04"},
+  {"ar":"برج مارتيل","kind":"classified","act":"Decree no. 2-01-133","date":"2001-02-26"},
   {"ar":"القرية السياحية \"كابو نيكرو\"","kind":"listed","act":"Order no. 2406.06","date":"2006-10-23"},
   {"ar":"حي الاناتشي","kind":"listed","act":"Order no. 638.15","date":"2015-02-25"},
   {"ar":"موقع جنان حصار ( الملك المسمى جنان حصار)","kind":"listed","act":"Order no. 686.16","date":"2016-03-09"}

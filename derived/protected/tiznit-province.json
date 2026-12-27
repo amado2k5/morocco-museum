@@ -1,7 +1,6 @@
 {"v": 1, "province": "place/tiznit-province", "src": [
   {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-souss-massa.doc","url":"https://data.gov.ma/data/fr/dataset/48b7738d-daf1-4a2b-8d16-6c5b29e5bc0e/resource/0d8d445e-4154-401f-9804-84b96a2bc15e/download/-.doc","at":"2026-12"}
 ], "rows": [
-  {"ar":"أسوار وأبواب وحصن تيزنيت","kind":"classified","act":"Dahir","date":"1932-07-04"},
   {"ar":"موقع تيزنيت","kind":"classified","act":"Dahir","date":"1932-12-20"},
   {"ar":"مواقع ملحقة الشؤون الأهلية بتفراوت","kind":"classified","act":"Vizirial order","date":"1950-05-13"}
 ]}

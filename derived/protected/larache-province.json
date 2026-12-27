@@ -1,7 +1,6 @@
 {"v": 1, "province": "place/larache-province", "src": [
   {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-tanger-tetouan-el-hoceima.doc","url":"https://data.gov.ma/data/fr/dataset/31d60148-d184-4709-acd3-26e850ff385d/resource/dc73262e-e828-4c5d-8eaa-1c3f8403383e/download/-__.doc","at":"2026-12"}
 ], "rows": [
-  {"ar":"موقع ليكسوس و المناكق المحيطة به","kind":"classified","act":"Decree no. 199-00-2","date":"2001-02-07"},
   {"ar":"حصن الفتح","kind":"listed","act":"Order no. 454.06","date":"2006-02-27"},
   {"ar":"دار المخزن المعروفة بالكومانداسيا","kind":"listed","act":"Order no. 259.07","date":"2007-01-25"},
   {"ar":"برج اليهودي","kind":"listed","act":"Order no. 260.07","date":"2007-01-25"},

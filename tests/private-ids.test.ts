@@ -113,6 +113,13 @@ test('the tool of a reader counts such an entity and shows nothing of it', () =>
     else (e.c[prop] ??= []).push(p && at ? { v: alone, q: { [p]: { t: at, p: 9 } } } : value);
     corrected.set(q, e);
   }
+  // A thing that a row puts in another unit stands in the old one, and the new unit is in the file under its label.
+  for (const [q, en, from, to, unit] of (JSON.parse(readFileSync(join(ROOT, 'schema', 'record-fixes.json'), 'utf8')) as { within: [string, string, string, string, string][] }).within) {
+    const e = corrected.get(q) ?? { q, en, sl: {}, nsl: 0, c: {} };
+    (e.c.P131 ??= []).push(from);
+    corrected.set(q, e);
+    if (!corrected.has(to)) corrected.set(to, { q: to, en: unit, sl: {}, nsl: 0, c: {} });
+  }
   mkdirSync(join(work, 'wd'), { recursive: true });
   writeFileSync(join(work, 'wd', 'blocked.json'), JSON.stringify({ dropped: [], tied: [] }));
   writeFileSync(join(work, 'wd', 'compact.jsonl'), [
