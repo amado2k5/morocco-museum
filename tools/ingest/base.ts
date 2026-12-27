@@ -53,7 +53,7 @@ const doorRecs: Rec[] = (read('doors.json').doors as any[]).map((d) => ({
   ...(d.wikidata ? { ext: { wikidata: d.wikidata as string } } : {}),
   x: { order: d.order, plural: d.plural, kinds: d.kinds },
   src: [{ id: OWN, note: 'The eight doors are a choice of the museum.' },
-    ...(d.wikidata ? [{ id: 'source/wikidata', loc: d.wikidata, url: `https://www.wikidata.org/wiki/${d.wikidata}`, ...(d.ar_note ? { note: d.ar_note } : {}) } as Src] : [])],
+    ...(d.ar_source ? [d.ar_source as Src] : d.wikidata ? [{ id: 'source/wikidata', loc: d.wikidata, url: `https://www.wikidata.org/wiki/${d.wikidata}`, ...(d.ar_note ? { note: d.ar_note } : {}) } as Src] : [])],
   prov: PROV, imp: 1,
 }) satisfies Rec);
 

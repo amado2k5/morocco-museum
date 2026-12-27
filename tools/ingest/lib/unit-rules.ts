@@ -145,6 +145,16 @@ export function unitLabel(en: string | undefined, u: Pick<Unit, 'fr' | 'ar'>, by
   return { label: cleaned, rule: cleaned === en ? 'the source' : 'the source, without its words for the unit' };
 }
 
+/** A province named after a commune takes that commune’s English spelling. A shared part of
+ * a compound name or an ambiguous match gives no reason to change the whole name. */
+export function provinceLabel(label: string, arabic: string, communes: { ar: string; label: string }[]): string {
+  const name = foldArabic(arabic);
+  if (!name) return label;
+  const matches = communes.filter(c => foldArabic(c.ar) === name);
+  if (matches.length !== 1) return label;
+  return label.replace(/^.+ (Province|Prefecture)$/, (_, kind) => `${matches[0]!.label} ${kind}`);
+}
+
 /** The owner and the year of the division, in the words of the museum (decision D43). */
 export const DIVISION = "Morocco's administrative division of 2015";
 /**
