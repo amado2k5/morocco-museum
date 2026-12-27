@@ -4149,6 +4149,238 @@
           "s": 2
         }
       ]
+    },
+    {
+      "id": "work/family-code-2004",
+      "kind": "law-text",
+      "label": "Family Code of 2004",
+      "desc": "Law no. 70-03 on marriage and family relations in Morocco.",
+      "start": {
+        "y": 2004,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "law",
+          "v": "70-03",
+          "s": 0
+        },
+        {
+          "k": "marriage",
+          "v": "Mutual consent",
+          "s": 1
+        },
+        {
+          "k": "ordinary age for marriage",
+          "v": "Eighteen",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/bulletin-officiel-5358-2005-fr",
+          "loc": "p.3"
+        },
+        {
+          "id": "source/bulletin-officiel-5358-2005-fr",
+          "loc": "p.7"
+        },
+        {
+          "id": "source/bulletin-officiel-5358-2005-fr",
+          "loc": "p.9"
+        },
+        {
+          "id": "source/bulletin-officiel-5358-2005-fr",
+          "loc": "p.10"
+        }
+      ],
+      "tie": "Promulgated at Rabat by the Moroccan king."
+    },
+    {
+      "id": "work/constitution-of-morocco-2011",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 2011",
+      "desc": "The constitution adopted by referendum in July 2011.",
+      "start": {
+        "y": 2011,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "referendum",
+          "v": "1 July 2011",
+          "s": 0
+        },
+        {
+          "k": "promulgation",
+          "v": "29 July 2011",
+          "s": 0
+        },
+        {
+          "k": "official languages",
+          "v": "Arabic and Amazigh",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-2011-sgg-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-2011-sgg-fr",
+          "loc": "p.7"
+        },
+        {
+          "id": "source/constitution-of-morocco-2011-sgg-fr",
+          "loc": "p.8"
+        },
+        {
+          "id": "source/constitution-of-morocco-2011-sgg-fr",
+          "loc": "p.65"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "event/census-of-2024",
+      "kind": "event",
+      "label": "Morocco’s census of 2024",
+      "desc": "The seventh count of the population and housing since independence.",
+      "start": {
+        "y": 2024,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "count since independence",
+          "v": "Seventh",
+          "s": 0
+        },
+        {
+          "k": "coverage",
+          "v": "Population and housing",
+          "s": 0
+        },
+        {
+          "k": "collection",
+          "v": "Digital forms",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/hcp-census-2024-national-report-fr",
+          "loc": "p.12"
+        },
+        {
+          "id": "source/hcp-census-2024-national-report-fr",
+          "loc": "p.13"
+        }
+      ],
+      "tie": "The national census of Morocco."
+    },
+    {
+      "id": "work/equity-and-reconciliation-commission-summary",
+      "kind": "written-work",
+      "label": "Summary of the Equity and Reconciliation Commission’s report",
+      "desc": "The report on grave violations of human rights in Morocco from 1956 to 1999.",
+      "start": {
+        "y": 2006,
+        "p": "year",
+        "s": 4
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 4,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "period examined",
+          "v": "1956 to 1999",
+          "s": 0
+        },
+        {
+          "k": "cases clarified",
+          "v": "742",
+          "s": 1
+        },
+        {
+          "k": "cases for further inquiry",
+          "v": "66",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.6"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.13"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.15"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.36"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.49"
+        }
+      ],
+      "tie": "The commission investigated the conduct of Moroccan public authorities.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
     }
   ]
 }
