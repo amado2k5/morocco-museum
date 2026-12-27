@@ -508,10 +508,13 @@ const keptOf = new Map<string, Kept>();
   const readOpenings = new Map<string, 'clean' | 'hit'>(), textOf = new Map<string, string>(), englishOf = new Map<string, string>();
   const NAMES = /\b(?:Moroc|Maroc|Marok)|مغرب/iu;
   const openings = rawFile('index/wikipedia-openings/openings.jsonl');
+  // The ground work reads more on request, into a file of its own.
+  const asked = rawFile('index/wikipedia-openings/openings-people-20261227.jsonl');
   // The second text on a person: the opening of the article. Without the file nobody of our time could be judged.
   if (!existsSync(openings)) throw new Error(`${openings} is missing: run this tool with MUSEUM_RAW on the harvest`);
-  for (const r of readJsonl<{ id: string; lang?: string; title?: string; text?: string }>(openings)) {
-    if ((r.text ?? '').length < 40) continue;
+  for (const r of [openings, asked].flatMap((f) => [...readJsonl<{ id: string; lang?: string; title?: string; text?: string; wiki?: string }>(f)])) {
+    // Two sentences of the Simple English Wikipedia are no second text on a person.
+    if ((r.text ?? '').length < 40 || r.wiki === 'simplewiki') continue;
     textOf.set(r.id, `${textOf.get(r.id) ?? ''} ${r.text}`);
     if (r.lang === 'en') englishOf.set(r.id, r.text!);
     const hit = findBlocked(`${r.title ?? ''} \n ${r.text}`).length > 0;
@@ -563,7 +566,7 @@ const keptOf = new Map<string, Kept>();
       return { ...h, office: namesTheState(h.office, label) || /^(?:sultan|king|queen|emir|amir) of /i.test(h.office) ? h.office : `${h.office} in ${ofCountry(st!) ? country().name : stateInSentence(label)}` };
     }));
     // The values are read last: a value of somebody who gets no record needs no reader.
-    const asked = { ...(isLatin(e.en) ? { label: e.en } : {}), age, read: stopsByWords(e) ? 'hit' as const : readOpenings.get(e.q) ?? 'none' as const, minor: isMinor(life.start, life.end, thisYear) };
+    const asked = { ...(isLatin(e.en) ? { label: e.en } : {}), age, read: stopsByWords(e) ? 'hit' as const : cautionKeep.has(e.q) && readOpenings.has(e.q) ? 'clean' as const : readOpenings.get(e.q) ?? 'none' as const, minor: isMinor(life.start, life.end, thisYear) };
     const early = heldBack({ ...asked, publicLife: true, does: true });
     const work = early ? [] : ids(e, 'P106').flatMap((q) => word('occupation', q) ?? []);
     const why = early ?? heldBack({ ...asked, does: held(inLife).length > 0 || work.length > 0, publicLife: held(inLife).length > 0 || work.some((w) => enough.has(w)) });
