@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/epigraphic-database-heidelberg","loc":"","hash":"de35077e221cecb5","status":"unverifiable-by-index"},
+{"s":"source/hesperis-annual-volume-1946","loc":"p.429","hash":"f4d3088fbcb82526","status":"verified","by":"hint","terms":["Banasa","Caracalla"],"hint":["Caracalla","Banasa","bronze"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1946/page/n428"},
+{"s":"source/minneapolis-institute-of-art-data","loc":"","hash":"2455b8dc34e7be60","status":"unverifiable-by-index"},
+{"s":"source/national-gallery-of-art-open-data","loc":"","hash":"3ed6e7179cb3c5b6","status":"unverifiable-by-index"}
+]}
