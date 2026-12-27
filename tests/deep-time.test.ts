@@ -58,7 +58,9 @@ test('the Turn of a chapter of history with `sites` alone speaks of its places, 
   const deep = store.chapters.find((x) => x.deep)!;
   assert.equal(turnTitle(deep, turn), 'Where traces are known');
   assert.match(String(turnSection(store, deep, new Notes(), { ...turn, chapter: deep.id })), /Lands with known traces/);
-  assert.equal(turnTitle(c, undefined), 'Who held which land');
+  // A chapter with a power that led, and a chapter whose Turn is not written.
+  assert.equal(turnTitle(c, { chapter: c.id, sat: turn.sites! }), 'Who held which land');
+  assert.equal(turnTitle({ ...c, id: 'period/without-a-turn' }, undefined), 'Who held which land');
 });
 
 test('a chapter without a site keeps its heading and says nothing of what the museum does not have', () => {
