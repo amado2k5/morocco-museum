@@ -28,6 +28,7 @@ import { flagHolders, framed, TERRITORY_FLAG, TERRITORY_NORTH } from './lib/fram
 import { writeShards } from './lib/jsonl.ts';
 import { ROOT } from './lib/paths.ts';
 import { placeLabel, unitName } from './lib/place-label.ts';
+import { pleiadesOf } from './lib/pleiades.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
@@ -426,7 +427,7 @@ const imp = (e: WdEntity | undefined, least: 2 | 3): 1 | 2 | 3 => (!e ? least : 
 const wdSrc = (e: WdEntity): Src => ({ id: 'source/wikidata', loc: e.q, url: `https://www.wikidata.org/wiki/${e.q}`, at: HARVESTED });
 const ext = (e: WdEntity) => {
   const geonames = val<unknown>(best(e, 'P1566')[0]);
-  return { wikidata: e.q, ...(typeof geonames === 'string' ? { geonames } : {}) };
+  return { wikidata: e.q, ...(typeof geonames === 'string' ? { geonames } : {}), ...pleiadesOf(e.q) };
 };
 const count = (n: number): string => n.toLocaleString('en-US');
 

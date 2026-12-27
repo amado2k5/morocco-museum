@@ -9,6 +9,8 @@ const licences = {
   'cc-by': { label: 'CC BY', copy: true, attribution: true },
   odbl: { label: 'ODbL 1.0', copy: false, attribution: true, share_alike: true },
   'cc-by-sa': { label: 'CC BY-SA', copy: true, attribution: true, share_alike: true },
+  // A third share-alike licence, which no data file has a rule for.
+  'art-libre': { label: 'Free Art Licence', copy: true, attribution: true, share_alike: true },
   'link-only': { label: 'Link only', copy: false },
 };
 
@@ -51,6 +53,21 @@ test('a record has the terms of the strictest data source that it names', () => 
   assert.deepEqual(dataSources(s, s.byId.get('person/e')!), []);
   // The record that describes a source names itself as its source. It is the museum's own text.
   assert.equal(terms('source/credit-list'), 'cc0');
+});
+
+test('records from a source under CC BY-SA are in a file of their own, and no record keeps two share-alike licences', () => {
+  const texts = { id: 'source/inscriptions', kind: 'dataset', lic: 'cc-by-sa', label: 'The Inscriptions', x: { terms: 'CC BY-SA 4.0' } };
+  const s = store([...SOURCES, texts,
+    { id: 'object/a', kind: 'inscription', src: src('source/inscriptions', 'source/credit-list') },
+    { id: 'object/b', kind: 'vase', src: src('source/open-list') },
+  ]);
+  assert.equal(termsOf(s, s.byId.get('object/a')!), 'by-sa');
+  const f = dataFiles(s).find((x) => x.name === 'object-by-sa.jsonl.gz')!;
+  assert.deepEqual([[...f.ids], f.licence, f.terms], [['object/a'], 'CC BY-SA 4.0', 'by-sa']);
+  assert.deepEqual([...dataFiles(s).find((x) => x.name === 'object.jsonl.gz')!.ids], ['object/b']);
+  assert.match(dataTermsLine(s), /; records from The Inscriptions are CC BY-SA\.$/);
+  const both = store([...SOURCES, texts, { id: 'object/c', kind: 'inscription', src: src('source/inscriptions', 'source/street-map') }]);
+  assert.throws(() => termsOf(both, both.byId.get('object/c')!), /cannot keep both licences/);
 });
 
 test('records under the ODbL are in a file of their own, and a file names the sources to credit', () => {
@@ -108,9 +125,9 @@ test('with open sources only, the line says CC0 and nothing more', () => {
   assert.deepEqual(dataFiles(s).map((f) => [f.name, f.licence]), [['place.jsonl.gz', 'CC0 1.0'], ['source.jsonl.gz', 'CC0 1.0']]);
 });
 
-test('a data source under a share-alike licence other than the ODbL stops the build', () => {
+test('a data source under a share-alike licence that the data files have no rule for stops the build', () => {
   const s = store([...SOURCES,
-    { id: 'source/share-list', kind: 'dataset', lic: 'cc-by-sa' },
+    { id: 'source/share-list', kind: 'dataset', lic: 'art-libre' },
     { id: 'place/f', kind: 'village', src: src('source/share-list') },
   ]);
   assert.throws(() => termsOf(s, s.byId.get('place/f')!), /share-alike licence/);

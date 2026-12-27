@@ -1,7 +1,7 @@
 # Work order 07 · Ancient places and inscriptions: Pleiades and the Latin inscriptions of Tingitana
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
-not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
+State: built on 27 December 2026; what was found stands in `docs/making-of/build-journal.md`, and the open points are entries 31 to 33 of
+`docs/work-orders/QUESTIONS.md`.
 
 ## 1. Goal
 

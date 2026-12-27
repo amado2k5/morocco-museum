@@ -1,7 +1,8 @@
 # Work order 06 · Events, works, groups and subjects
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does not answer
-is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
+State: built on 27 December 2026; what was found stands in `docs/making-of/build-journal.md`, and the open points are entries 27 to 30 of
+`docs/work-orders/QUESTIONS.md`.
+
 ## 1. Goal
 
 The events, the written works, the groups and the subjects that the sources tie to Morocco have records, each with its tie in one

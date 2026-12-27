@@ -10,7 +10,7 @@
  */
 export const REL_TYPES = Object.freeze([
   'LOCATED_IN', 'PART_OF', 'IN_LAND', 'IN_PERIOD', 'UNDER_STATE', 'IN_REIGN_OF', 'FOLLOWS', 'SUCCESSOR_OF', 'RULER_OF',
-  'HELD_OFFICE', 'CAPITAL_OF', 'ROSE_IN', 'SEAT_AT',
+  'HELD_OFFICE', 'CAPITAL_OF', 'ROSE_IN', 'SEAT_AT', 'HOUSED_IN',
   'REACHED', // residue-ok: `reached` is a predicate of this museum (state or chapter -> land or place)
   'MEMBER_OF', 'OF_PEOPLE', 'OF_ORDER', 'CHILD_OF', 'SPOUSE_OF', 'SIBLING_OF', 'RELATIVE_OF', 'BORN_IN', 'DIED_IN',
   'BURIED_IN', 'LIVED_IN', 'WORKED_IN', 'TRAVELLED_TO', 'EDUCATED_AT', 'STUDENT_OF', 'TEACHER_OF', 'INFLUENCED_BY',
