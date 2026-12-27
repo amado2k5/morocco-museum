@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/bouzouggar-2018-90-000-year-old","loc":"p.2","hash":"18a6f300582d732d","status":"verified","by":"hint","terms":["Armand","Ruhlmann","Dar","Soltan","1937","1938"],"hint":["Dar es-Soltan 1","Ruhlmann","1937"],"offset":0,"leaf":"https://pmc-oa-opendata.s3.amazonaws.com/PMC6169849.1/PMC6169849.1.pdf#page=2"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.385","hash":"88e578794054d7ad","status":"verified","by":"hint","terms":["Dar","Soltan"],"hint":["Dar Es-Soltan","profil","pointillées"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n384"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.389","hash":"3cdda3b0584d36ef","status":"verified","by":"hint","hint":["peigne de bois","chevron","cuisson"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n388"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.389","hash":"83d11d766a43bbb6","status":"verified","by":"hint","terms":["Casablanca","Azemmour"],"missing":["André","Jodin"],"hint":["Oued Merzeg","Denis","1936"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n388"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.389","hash":"9b0287b415c5606a","status":"verified","by":"hint","missing":["Atlantic","Iberia"],"hint":["importations campaniformes","fabrications locales","Tage"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n388"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.389","hash":"f89c7cb3ad5c175d","status":"verified","by":"hint","hint":["outillage lithique","niveau B","contemporanéité"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n388"},
+{"s":"source/le-maroc-monmarche","loc":"p.152","hash":"98ebb97b983f37cb","status":"verified","by":"hint","hint":["Merzeg","gué","Anfa"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n150"}
+]}

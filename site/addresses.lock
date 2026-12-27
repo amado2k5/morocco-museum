@@ -1416,6 +1416,7 @@
 /period/wattasids-portuguese-coast/person/
 /period/zawiyas-corsairs-first-alawis/object/
 /period/zawiyas-corsairs-first-alawis/person/
+/person/leo-africanus/i-features/
 /place/agadir/i-born-in-person/
 /place/agadir/i-died-in-person/
 /place/al-hoceima/i-born-in-person/
@@ -1498,11 +1499,16 @@
 /stories/subjects/s/
 /stories/subjects/t/
 /story/ceuta-and-melilla-perspectives/show/
+/story/crafts/show/
 /story/doukkala-abda-haha/show/
 /story/draa/show/
 /story/fez-meknes-sais/show/
 /story/gharb-and-sebou/show/
 /story/high-atlas/show/
+/story/law/show/
+/story/middle-atlas/show/
+/story/moulouya-east-figuig/show/
+/story/rif/show/
 /story/sahara-oued-noun-to-oued-eddahab/show/
 /story/science/show/
 /story/souss-and-anti-atlas/show/
@@ -1510,6 +1516,10 @@
 /story/tadla-and-haouz/show/
 /story/tafilalt-and-ziz/show/
 /story/tamesna-and-chaouia/show/
+/story/trade/show/
+/story/walk-moulouya/show/
+/story/walk-oum-er-rbia/show/
+/story/walk-roman-roads/show/
 /story/water/show/
 /story/western-sahara-perspectives/show/
 /surprise/
