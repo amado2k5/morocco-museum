@@ -45,11 +45,17 @@ test('the monuments of a place stand under "Here" by kind', () => {
 test('a village without a page is a row of its commune: from a record below the floor and from the list', () => {
   const r = at('place/ternata');
   const low = { id: 'place/trial-douar', cls: 'place', kind: 'settlement', label: 'Trial Douar', names: [{ t: 'دوار', lang: 'ar', s: 0 }], facts: [{ k: 'population', v: 1250, at: '2024', s: 0 }], src: SRC, below: ['more'], parent: r.id, url: r.url, rel: [], inb: [] } as unknown as R;
-  const s = { ...store, byClass: new Map([...store.byClass, ['place', [...store.byClass.get('place')!, low]]]) } as Store;
-  const file = { v: 1 as const, commune: r.id, src: SRC, rows: [{ name: 'Another Douar', people: 40 }, { name: 'Trial Douar' }] };
+  const s = { ...store, byId: new Map([...store.byId, [low.id, low]]), byClass: new Map([...store.byClass, ['place', [...store.byClass.get('place')!, low]]]) } as Store;
+  const file = { v: 1 as const, commune: r.id, src: SRC, rows: [{ name: 'Another Douar', people: 40 }, { name: 'Trial Douar', id: 'place/trial-douar' }] };
   const html = String(villagesSection(s, r, new Notes(), file));
   assert.match(html, /Villages and douars <span class="count">3<\/span>/);
   assert.match(html, /data-record="place\/aghlan"[\s\S]*Another Douar<\/b> <span class="meta">40 people<\/span>[\s\S]*id="row-place-trial-douar"[\s\S]*<bdi lang="ar" dir="rtl">دوار<\/bdi> <span class="meta">1,250 people \(2024\)/);
+  // The id says that a line is the record, and not the name: another line of that name is another village, and a row of its own.
+  const two = String(villagesSection(s, r, new Notes(), { ...file, rows: [...file.rows, { name: 'Trial Douar', in: 'فخدة', people: 1 }] }));
+  assert.match(two, /Villages and douars <span class="count">4<\/span>/);
+  assert.equal(two.match(/<b class="t">Trial Douar<\/b>/g)?.length, 2);
+  assert.match(two, /<span class="meta">1 person<\/span>/);
+  assert.throws(() => villagesSection(s, r, new Notes(), { ...file, rows: [{ name: 'x', id: 'place/nowhere-x' }] }), /no record place\/nowhere-x/);
   assert.equal(String(villagesSection(store, at('place/fez-prefecture'), new Notes())), '');
 });
 

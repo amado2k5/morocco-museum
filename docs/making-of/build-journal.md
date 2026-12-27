@@ -556,5 +556,15 @@ Arabic label alone, and the tool also reads the other Arabic names of an entity.
 old addresses, and does now. A rule that tied Merzouga to a line of its name was written and taken out: the only line with just that name is
 a hamlet somewhere else.
 
-**What is uneven.** 1,051 of the 1,241 pages lie in the region Tangier-Tetouan-Al Hoceima. The source has positions there and few elsewhere. The lines
+**What is uneven.** 1,009 of the 1,181 pages lie in the region Tangier-Tetouan-Al Hoceima. The source has positions there and few elsewhere. The lines
 cover the whole country.
+
+**What the fresh review found.** A reader who had no part in the work read the first version, which had 1,241 pages. Some villages had the
+English name of another village, because one consonant could differ; the rule is strict now, and the pairs that it judges wrongly stand in
+`schema/douar-names.json` with a reader's judgment. Nine records stood on an entity that gives another count for 2024. On a phone, the atlas hid the
+villages of a chosen land. The list of a commune left out the douars that have a page. All five were repaired, and 65 addresses of the first
+version lead on to the new page or to the commune.
+
+**What the repairs broke.** They were merged before a build or a test had run, and `main` was red: the check `places-complete` refused 15 villages
+that the tool had let in. The tool read the reader's judgments and the check did not (lesson `two-places-that-decide-one-thing-drift-apart`).
+The check reads the same rows now, each for one label and one name only; a pair that the reader called two names fails.

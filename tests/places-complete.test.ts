@@ -123,7 +123,7 @@ test('the Arabic name of a unit comes first, and a Latin form beside it is a rea
 const named = (id: string, ar: string, fr: string, tf: string, lang = 'tzm', q = 'Q0'): Rec => ({
   id, kind: 'commune', label: fr, names: [{ t: ar, lang: 'ar', tr: fr, s: 0 }, { t: tf, lang, s: 0 }], ext: { hcp: '1', wikidata: q }, src: [CENSUS], prov: { by: 'test', v: 1 },
 });
-const nameProblems = (...recs: Rec[]) => placeNameProblems(recs, { tifinagh: new Map([['Q216939', 'ⵎⵓⴳⴰⴷⵓⵔ']]), labels: new Map() }).map((p) => `${p.id}: ${p.message}`);
+const nameProblems = (...recs: Rec[]) => placeNameProblems(recs, { tifinagh: new Map([['Q216939', 'ⵎⵓⴳⴰⴷⵓⵔ']]), labels: new Map(), douars: new Map() }).map((p) => `${p.id}: ${p.message}`);
 
 test('a Tifinagh name of another place is a problem', () => {
   assert.deepEqual(nameProblems(named('place/abadou', 'أبادو', 'Abadou', 'ⴰⴱⴰⴷⵓ')), []);
@@ -154,10 +154,25 @@ test('a label that is the name of another place, or carries a word for a unit, i
   assert.match(nameProblems(commune('Al-Gharbiyyah Commune', 'الغربية', 'Lgharbia'))[0]!, /carries a word/);
   assert.match(nameProblems(commune('Imlil, Tadla-Azilal', 'امليل', 'Imlil'))[0]!, /carries a word/);
   assert.deepEqual(nameProblems(commune('Marrakech', 'مراكش', 'Marrakech')), []);
-  const hand = { tifinagh: new Map(), labels: new Map([['Q1004716', 'Ras Kebdana']]) };
+  const hand = { tifinagh: new Map(), labels: new Map([['Q1004716', 'Ras Kebdana']]), douars: new Map() };
   assert.deepEqual(placeNameProblems([commune('Ras Kebdana', 'رأس الماء', 'Ras-El-Ma', 'Q1004716')], hand), []);
   // The row allows one label, and no other.
   assert.equal(placeNameProblems([commune('Tangier', 'رأس الماء', 'Ras-El-Ma', 'Q1004716')], hand).length, 1);
+});
+
+test('the label of a village stands on the strict rule, or on what a reader judged of just that label and that name', () => {
+  const village = (label: string, ar: string, q: string): Rec => ({ id: 'place/x', kind: 'douar', label, names: [{ t: ar, lang: 'ar', s: 0 }], ext: { hcp: '1234567890123', wikidata: q }, src: [CENSUS], prov: { by: 'test', v: 1 } });
+  const hand = { tifinagh: new Map(), labels: new Map(), douars: new Map([['Q1', { label: 'Berhout', name: 'برغوت', same: true }], ['Q2', { label: 'Tachirt', name: 'تيزيرت', same: false }]]) };
+  const n = (r: Rec): number => placeNameProblems([r], hand).length;
+  assert.equal(n(village('Berhout', 'برغوت', 'Q1')), 0);
+  // Without its row the pair fails; the row says nothing of another village, another label, another name or a commune.
+  assert.equal(n(village('Berhout', 'برغوت', 'Q9')), 1);
+  assert.equal(n(village('Tangier', 'برغوت', 'Q1')), 1);
+  assert.equal(n(village('Berhout', 'مراكش', 'Q1')), 1);
+  assert.equal(n({ ...village('Berhout', 'مراكش', 'Q1'), kind: 'commune' }), 1);
+  // A pair that the reader called two names is a problem, also where the consonants agree.
+  assert.equal(n(village('Tachirt', 'تيزيرت', 'Q2')), 1);
+  assert.equal(n(village('Aghbal', 'أغبال', 'Q9')), 0);
 });
 
 test('every Tifinagh name of the museum agrees with the name of its place', waitForSource('place', 'census-units'), () => {

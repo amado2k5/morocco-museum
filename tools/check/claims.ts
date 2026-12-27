@@ -233,7 +233,22 @@ function printedWords(): (words: string) => boolean {
   }
   const all = parts.join('\n').replace(/[^\S\n]+/g, ' ').replace(/([^\n])\n(?!\n)/g, '$1 ');
   const seen = new Map<string, boolean>();
-  return (words) => { let x = seen.get(words); if (x === undefined) seen.set(words, x = all.includes(words)); return x; };
+  // Words with a count are looked for only where their count stands. The pages of the communes ask for tens of thousands of names with a
+  // count, few counts differ, and most of them stand nowhere.
+  const spots = new Map<string, number[]>();
+  const spotsOf = (count: string): number[] => {
+    let at = spots.get(count);
+    if (!at) { at = []; for (let i = all.indexOf(count); i >= 0; i = all.indexOf(count, i + 1)) at.push(i); spots.set(count, at); }
+    return at;
+  };
+  return (words) => {
+    let x = seen.get(words);
+    if (x === undefined) {
+      const m = /\d[\d,.]* \p{L}+/u.exec(words);
+      seen.set(words, x = m ? spotsOf(m[0]).some((i) => i >= m.index && all.startsWith(words, i - m.index)) : all.includes(words));
+    }
+    return x;
+  };
 }
 
 /** The rows of the villages (derived/villages/) are data too: the page of a commune prints the count of each. They excuse the words of that one page. */

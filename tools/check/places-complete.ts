@@ -166,16 +166,20 @@ export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<stri
   return out;
 }
 
-/** The rows of schema/record-fixes.json that a name of a place may stand on, by Wikidata id. */
-export type ByHand = { tifinagh: Map<string, string>; labels: Map<string, string> };
-export const byHand = (): ByHand => ({ tifinagh: new Map(fixesFile().tifinagh.map((r) => [r[0]!, r[2]!])), labels: new Map(fixesFile().labels.map((r) => [r[0]!, r[2]!])) });
+/** A pair of schema/douar-names.json: the label of a village and the name of the census that a reader compared, and whether they are one name. */
+export type JudgedPair = { label: string; name: string; same: boolean };
+/** The rows of schema/record-fixes.json and of schema/douar-names.json that a name of a place may stand on, by Wikidata id. */
+export type ByHand = { tifinagh: Map<string, string>; labels: Map<string, string>; douars: Map<string, JudgedPair> };
+const judgedPairs = (): [string, string, string, boolean][] => (JSON.parse(readFileSync(resolve(ROOT, 'schema', 'douar-names.json'), 'utf8')) as { pairs: [string, string, string, boolean][] }).pairs;
+export const byHand = (): ByHand => ({ douars: new Map(judgedPairs().map(([q, label, name, same]) => [q, { label, name, same }])), tifinagh: new Map(fixesFile().tifinagh.map((r) => [r[0]!, r[2]!])), labels: new Map(fixesFile().labels.map((r) => [r[0]!, r[2]!])) });
 
 const TIFINAGH = /[\u2d30-\u2d7f]/u;
 /**
  * The problems of the names of the places. A Tifinagh form has the tag of its language, begins with no word for a kind
  * of unit, agrees with the Arabic or the French name of the place, and stands on no place with another Arabic name.
  * The label of a unit of the list agrees with one of the two names of the list, or is a label of
- * schema/record-fixes.json; and no label of a commune or an arrondissement carries a word for a unit.
+ * schema/record-fixes.json; and no label of a commune or an arrondissement carries a word for a unit. A village follows the
+ * rule of its tool: the strict comparison, or what a reader said of just this label and this name in schema/douar-names.json.
  */
 export function placeNameProblems(recs: UnitRec[], hand: ByHand): { id: string; message: string }[] {
   const out: { id: string; message: string }[] = [];
@@ -193,7 +197,10 @@ export function placeNameProblems(recs: UnitRec[], hand: ByHand): { id: string; 
     const label = wide ? r.label.replace(/ (Province|Prefecture)$/, '') : r.label;
     if (!wide && carriesUnitWord(label)) out.push({ id: r.id, message: `the label "${label}" carries a word that says what or where the unit is` });
     const names = (r.names ?? []).filter((x) => x.s === 0 && !TIFINAGH.test(x.t)).flatMap((x) => (x.tr ? [x.t, x.tr] : [x.t]));
-    if (hand.labels.get(r.ext.wikidata ?? '') !== r.label && !names.some((x) => (isDouar(r) ? douarLabelAgrees(label, x) : sameName(label, x)))) out.push({ id: r.id, message: `the label "${r.label}" agrees with no name of the list (${names.join(', ')}); take the name of the list, or write a row in schema/record-fixes.json (labels)` });
+    const pair = isDouar(r) ? hand.douars.get(r.ext.wikidata ?? '') : undefined;
+    const judged = pair && pair.label === label && names.includes(pair.name) ? pair.same : undefined;
+    const agrees = (x: string): boolean => (isDouar(r) ? judged ?? douarLabelAgrees(label, x) : sameName(label, x));
+    if (hand.labels.get(r.ext.wikidata ?? '') !== r.label && !names.some(agrees)) out.push({ id: r.id, message: `the label "${r.label}" agrees with no name of the list (${names.join(', ')}); take the name of the list, or write a row in schema/record-fixes.json (labels)` });
   }
   const spelled = recs.flatMap((r) => (r.names ?? []).filter((n) => TIFINAGH.test(n.t)).map((n) => ({ id: r.id, tifinagh: n.t, ar: r.names!.find((x) => x.lang === 'ar')?.t, label: r.label, also: r.names!.filter((x) => x.lang !== 'ar').map((x) => x.t) })));
   for (const g of sharedTifinagh(spelled)) out.push({ id: g[0]!.id, message: `one Tifinagh name, ${g[0]!.tifinagh}, stands on places with other Arabic names: ${g.map((x) => `${x.id} (${x.ar ?? 'none'})`).join(', ')}` });

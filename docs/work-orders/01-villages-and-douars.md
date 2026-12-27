@@ -1,6 +1,6 @@
 # Work order 01 · Villages and douars
 
-State: done on 27 December 2026 (`05-ingest.md`, section 7b). Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+State: done on 27 December 2026 with 1,181 records, after a fresh review and its repairs (`05-ingest.md`, section 7b). Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
 not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal
@@ -40,7 +40,7 @@ hand, and none are asked for (rule 14).
    `villagesOf` in `site/lib/derived.ts`, and the build stops at a file that does not keep the form: `v` (1), `commune`, `src` (one
    source or more, in the form of a record's `src`) and `rows`. A row has `name`, and where known `ar`, `people`, `at` (the day of the count)
    and `s` (the row of `src`, 0 when absent). The census gives an Arabic name only: `name` is then that name, without `ar`; the page tags its
-   script. For a douar with a record `name` is the label of the record and `ar` the name of the census, so that the page shows it once
+   script. For a douar with a record `name` is the label of the record, `ar` the name of the census and `id` the record, so that the page shows it once and links it; `in` is the fraction, where two rows of one commune share a name
    (`villagesSection` in `site/templates/place-parts.ts`). These files are the only source of the rows (rule 15).
 2. Records of the class `place`, kind `douar` (or `village`, as the source types it; both are in `schema/kinds.json`),
    for the douars that rule 3 lets in, written by `tools/ingest/places.ts` with `writeShards`. File: a shard of the
