@@ -45,7 +45,7 @@ const page = (html: string) => /<article[\s\S]*<\/article>/.exec(html)![0];
 test('every object page says whose title it is, and why it has no picture', { skip: !ready }, () => {
   for (const r of objects) {
     const html = text(page(recordPage(store, r).html));
-    assert.match(html, /Title as the Metropolitan Museum of Art gives it|No title from the Metropolitan/, r.id);
+    assert.match(html, r.ext?.edh ? /This museum made the name, from the kind of the inscription/ : /Title as the Metropolitan Museum of Art gives it|No title from the Metropolitan/, r.id);
     if (r.x?.held_back) assert.ok(html.includes('The museum holds back the picture of this object:'), r.id);
     else assert.ok(!html.includes('holds back'), r.id);
   }
@@ -68,7 +68,14 @@ test('the date of an object stands once at the head and once in the facts', { sk
 test('no tie says more than its holder: only an excavated thing is "found", and alternatives have no place of making', { skip: !ready }, () => {
   for (const r of objects) {
     const tie = String(r.tie);
-    const type = String((r.x?.findspot as { type?: string } | undefined)?.type ?? '');
+    // Every row of the inscriptions is a find, and the source names the place or the country alone: then the tie has the country and no place.
+    const placed = r.facts?.some((f) => f.k === 'found at' || f.k === 'ancient place');
+    if (r.ext?.edh && !placed) {
+      assert.match(tie, /^Found in Morocco(?:, as the source gives the country)?$/, r.id);
+      assert.ok(!r.rel?.some((e) => e[0] === 'found_at'), r.id);
+      continue;
+    }
+    const type = r.ext?.edh ? 'found' : String((r.x?.findspot as { type?: string } | undefined)?.type ?? '');
     if (/^Found/.test(tie)) assert.match(type, /found|excavated/i, r.id);
     for (const e of r.rel ?? []) if (e[0] === 'found_at') assert.match(type, /found|excavated/i, r.id);
     if (/ or /.test(tie)) assert.ok(!r.rel?.some((e) => e[0] === 'made_in' || e[0] === 'under_state'), r.id);
