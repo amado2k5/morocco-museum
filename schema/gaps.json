@@ -1,6 +1,11 @@
 {
   "about": "The well-known subjects of Morocco. 'subjects': the Wikidata id, the name and the record of the museum. 'left': the Wikidata id, or for an object without one the key of its holder and its number there (`met:141587`), the name and the reason why the museum has no record of it. The check `gaps` fails when a subject has lost its record, and when a row of the must-not-miss lists (index/must-not-miss/) stands in neither list (target T1 of docs/engineering/plan.md). When a subject must go, move its row to 'left' and write the reason. 'texts': a text of content/en/ that stays under the floor of its kind (docs/editorial/writing.md, section 3): 'id', 'has' (the words, the citations and the sources, written by `npm run coverage` and never by hand), 'reason' (a sentence of twelve words or more, its own and not that of another row) and 'searched' (three or more different places where more was looked for: the id of a source record, the name of a harvest in the manifests, or an address). 'chapters': a chapter with fewer records with an account than its floor: 'chapter', 'floor' and 'has' (written by the tool), 'reason' and 'searched'; the page of such a chapter says that the open sources carry fewer records for its time. 'holders': a holder of the harvest that gives the museum no object: 'holder' (the key of the harvest), 'name', 'has' (the rows of its catalogue, the rows that a rule ties, the pictures on the drive; written by `node tools/ingest/objects/holder-gap.ts --write`) and 'reason'. 'articles': an open article that is not on the documents shelf: its number at PubMed Central, its title and the reason; no link. 'sites': a row of the official lists of protected sites that is no record: its province, its Arabic name and the reason (written by tools/ingest/lists.ts). 'datasets': a set of research data on the harvest drive that the museum does not use: its folder below datasets/, its title and the reason; no link.",
   "subjects": [
+    ["Q230497", "Tariq ibn Ziyad", "person/tariq-ibn-ziyad", "Ibn Idhari, v.1 p.45, names the commander appointed at Tangier. Al-Nasiri p.211 describes the crossing to Spain."],
+    ["Q301261", "Musa ibn Nusayr", "person/musa-ibn-nusayr", "Ibn Idhari, v.1 p.45, names the governor who appointed Tariq at Tangier."],
+    ["Q423772", "Uqba ibn Nafi", "person/uqba-ibn-nafi", "Ibn Khaldun, v.1 pp.337–338, describes the commander who led the expedition to the Sous."],
+    ["Q1794524", "Kusaila", "person/kusayla", "The name Kusaila is written Kusayla here. Ibn Khaldun, v.1 pp.337–338, describes the Awraba chief held by Uqba."],
+    ["Q6399606", "Khalid ibn Hamid al-Zanati", "person/khalid-ibn-hamid", "Ibn Khaldun, v.1 p.343, names Khalid ibn Hamid of the Zenata. The last word of the list name gives his people."],
     ["Q2420224", "Salih ibn Tarif", "person/salih-ibn-tarif", "Al-Bakri p.259 names the son of Tarif and his command in Tamasna."],
     ["Q6084894", "Ismail ibn Ubayd Allah ibn Abi al-Muhajir", "person/ismail-ibn-ubayd-allah-ibn-abi-al-muhajir", "Ibn Khaldun v.1 p.482 identifies the governor appointed by Umar II. The son of Ibn al-Habhab in the revolt is a different man."]
   ],
@@ -275,7 +280,6 @@
     ["Q216853", "Camaiore", "The list was made by links between pages, not by subject."],
     ["Q216907", "Gelibolu", "The list was made by links between pages, not by subject."],
     ["Q217568", "Serekunda", "The list was made by links between pages, not by subject."],
-    ["Q230497", "Tariq ibn Ziyad", "The list was made by links between pages, not by subject."],
     ["Q231041", "Layla El", "The list was made by links between pages, not by subject."],
     ["Q233505", "Second Barbary War", "The list was made by links between pages, not by subject."],
     ["Q234627", "Mélissa Theuriau", "The list was made by links between pages, not by subject."],
@@ -303,7 +307,6 @@
     ["Q296478", "Hanno the Navigator", "The list was made by links between pages, not by subject."],
     ["Q298403", "Umar II", "The list was made by links between pages, not by subject."],
     ["Q299200", "Judah Halevi", "The list was made by links between pages, not by subject."],
-    ["Q301261", "Musa ibn Nusayr", "The list was made by links between pages, not by subject."],
     ["Q305820", "Abbadid dynasty", "The list was made by links between pages, not by subject."],
     ["Q307429", "Abd ar-Rahman IV", "The list was made by links between pages, not by subject."],
     ["Q307447", "Abd al-Rahman Sanchuelo", "The list was made by links between pages, not by subject."],
@@ -337,7 +340,6 @@
     ["Q401392", "Ahmed Mohamed ag Hamani", "The list was made by links between pages, not by subject."],
     ["Q414110", "Academy of Arts, Berlin", "The list was made by links between pages, not by subject."],
     ["Q423638", "Emmanuele de Gregorio", "The list was made by links between pages, not by subject."],
-    ["Q423772", "Uqba ibn Nafi", "The list was made by links between pages, not by subject."],
     ["Q442501", "João Manuel, Prince of Portugal", "The list was made by links between pages, not by subject."],
     ["Q445880", "Countess Emilia of Nassau", "The list was made by links between pages, not by subject."],
     ["Q446765", "Peter Karlotus", "The list was made by links between pages, not by subject."],
@@ -447,7 +449,6 @@
     ["Q1752043", "King Saud University", "The list was made by links between pages, not by subject."],
     ["Q1773926", "Congo Crisis", "The list was made by links between pages, not by subject."],
     ["Q1794458", "Soudouré", "The list was made by links between pages, not by subject."],
-    ["Q1794524", "Kusaila", "The list was made by links between pages, not by subject."],
     ["Q1806916", "First Melillan campaign", "The source names the country alone, and for an event or a work that is no tie (decision D72)."],
     ["Q1814658", "Or Akiva", "The list was made by links between pages, not by subject."],
     ["Q1887379", "Operation Portcullis", "The list was made by links between pages, not by subject."],
