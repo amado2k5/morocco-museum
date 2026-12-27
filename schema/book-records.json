@@ -1994,6 +1994,170 @@
         "p": "year",
         "s": 0
       }
+    },
+    {
+      "id": "monument/achakar-cave",
+      "kind": "archaeological-site",
+      "label": "Achakar Cave",
+      "desc": "Cave near Cape Spartel where Henry Koehler studied pottery.",
+      "tie": "The coast near Cape Spartel and Tangier.",
+      "rel": [
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 2
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.385"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.388"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1958",
+          "loc": "p.190"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1956",
+          "loc": "p.521"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1936",
+          "loc": "p.378"
+        }
+      ],
+      "facts": [
+        {
+          "k": "location",
+          "v": "Near Cape Spartel",
+          "s": 0
+        },
+        {
+          "k": "pottery",
+          "v": "Fragments compared with Iberian pottery in 1931",
+          "s": 0
+        },
+        {
+          "k": "comparison",
+          "v": "Grooved pottery at Caf Taht el Gar",
+          "s": 1
+        }
+      ]
+    },
+    {
+      "id": "monument/oued-merzeg-cave",
+      "kind": "archaeological-site",
+      "label": "Oued Merzeg Cave",
+      "desc": "Cave in a cliff south of Casablanca with decorated pottery and stone tools.",
+      "tie": "The coastal road from Casablanca to Azemmour.",
+      "rel": [
+        [
+          "in_land",
+          "land/tamesna-and-chaouia",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.389",
+          "note": "Jodin compared the stone tools with those from level B at Dar es-Soltan, and the pottery with the ware of the bell beaker period."
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.385"
+        },
+        {
+          "id": "source/le-maroc-monmarche",
+          "loc": "p.152"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Above the Oued Merzeg",
+          "s": 0
+        },
+        {
+          "k": "excavation",
+          "v": "1936",
+          "s": 0
+        },
+        {
+          "k": "pottery",
+          "v": "Chevron designs and parallel lines",
+          "s": 0
+        }
+      ]
+    },
+    {
+      "id": "monument/oued-mellah-site",
+      "kind": "archaeological-site",
+      "label": "Oued Mellah site",
+      "desc": "Coastal site where Antoine found pottery among stone tools.",
+      "tie": "The Atlantic coast of Morocco.",
+      "rel": [
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.388"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.389"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.391"
+        }
+      ],
+      "facts": [
+        {
+          "k": "finder",
+          "v": "Antoine",
+          "s": 0
+        },
+        {
+          "k": "tools",
+          "v": "Neolithic in character",
+          "s": 0
+        },
+        {
+          "k": "pottery",
+          "v": "Fragments decorated with a punch",
+          "s": 0
+        }
+      ]
     }
   ]
 }
