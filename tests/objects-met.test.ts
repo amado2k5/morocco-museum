@@ -1,7 +1,10 @@
 // The objects of the Metropolitan Museum of Art (tools/ingest/objects/met.ts) and the part that every holder shares
 // (tools/ingest/objects/lib.ts): the label, the sentence, the kind, the date, the picture. The records are made up.
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { test } from 'node:test';
+import { ROOT } from '../tools/ingest/lib/paths.ts';
 import { Importance, importanceByRule, importanceProblems } from '../tools/ingest/lib/object-importance.ts';
 import { objectKind } from '../tools/ingest/lib/object-kind.ts';
 import { parseDateText, titleAgainstDate } from '../tools/ingest/lib/object-date.ts';
@@ -191,7 +194,8 @@ test('the rules hold for every holder: the years decide, an open bound is in the
 });
 
 test('run.ts knows the tools that there are', () => {
-  assert.deepEqual(SOURCES, ['met']);
+  assert.deepEqual(SOURCES, ['met', 'aic', 'cleveland', 'mia', 'princeton', 'nga', 'berlin', 'walters']);
+  for (const s of SOURCES) assert.ok(existsSync(join(ROOT, 'tools', 'ingest', 'objects', `${s}.ts`)), s);
 });
 
 test('everybody in the sentence has the role that the Met gives; only a maker gets the bare "by"', () => {

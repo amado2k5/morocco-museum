@@ -92,7 +92,13 @@ export type ObjectTie = {
   /** Rule b: the state. Rule c: the maker, or the ruler or the state that issued the coin. */
   of?: string;
 };
-export type ObjectTies = { capital: { word: string; why: string }[]; /** Rule e: the word for the culture of the country. */ culture: { word: string; why: string }[]; never: { word: string; why: string }[]; out: { key: string; label: string; why: string }[] };
+export type ObjectTies = { capital: { word: string; why: string }[]; /** Rule e: the word for the culture of the country. */ culture: { word: string; why: string }[]; never: { word: string; why: string }[]; out: { key: string; label: string; why: string }[];
+  /** An old spelling that the title of a holder brings: the word, the place, the holder's record as its source. `places.ts` gives it to the place as a variant name. */
+  spelled?: { word: string; place: string; src: { id: string; loc: string; url: string }; why: string }[];
+  /** A work whose title names a place that the work does not show: the tie stands, and there is no edge. */
+  shows_none?: { key: string; label: string; why: string }[];
+  /** A fact from the longer text of the holder, in the museum's words: `says` must stand in that text. With `place`, the thing was made there. */
+  notes?: { key: string; label: string; k: string; v: string; says: string; place?: string }[] };
 
 /** The fields that the rules read, under the names of the source shapes. */
 export type TieFields = {
@@ -171,12 +177,19 @@ export class TieNames {
     if (!text) return [];
     const t = ` ${fold(text)} `;
     const low = t.toLowerCase();
-    return this.names.filter((n) => {
+    const hits = this.names.filter((n) => {
       const w = fold(n.words);
       const l = w.toLowerCase();
       if (!l || this.never.has(l)) return false;
       if (!this.capital.has(l)) return low.includes(` ${l} `);
       return t.includes(` ${w} `) || t.includes(` ${w.toUpperCase()} `);
+    });
+    // "Fez-Meknes" is a region and neither of its towns: a name inside the longer name of a unit, a land or a state does not count.
+    const wide = hits.filter((n) => !n.id).map((n) => ` ${fold(n.words).toLowerCase()} `);
+    return hits.filter((n) => {
+      const w = ` ${fold(n.words).toLowerCase()} `;
+      const longer = wide.filter((x) => x !== w && x.includes(w));
+      return !longer.length || longer.reduce((s, x) => s.replaceAll(x, ' | '), low).includes(w);
     });
   }
 
@@ -231,8 +244,9 @@ export function objectTie(o: TieFields, names: TieNames): ObjectTie | undefined 
     }
     const type = line(o.placeType);
     const attributed = /\battributed to$/i.test(type);
-    const origin = /\bcountry of origin$/i.test(type);
-    const made = attributed || origin || /\bmade in$/i.test(type);
+    const origin = /\b(?:country|place) of origin$/i.test(type);
+    const made = attributed || origin || /\bmade(?: in)?$/i.test(type);
+    const depicted = /\bdepicted$/i.test(type);
     const dug = /\b(?:found|excavated)\b/i.test(type) || Boolean(line(o.excavation));
     const typeDoubt = DOUBT.exec(`${type} `)?.[1]?.toLowerCase();
     // A doubt stands at the part that it is about: "Morocco, probably Fez". A doubt about the whole goes to the verb.
@@ -248,11 +262,12 @@ export function objectTie(o: TieFields, names: TieNames): ObjectTie | undefined 
     const cultureWords = DOUBT.test(culture) ? culture[0]!.toLowerCase() + culture.slice(1) : culture;
     const phrase = attributed ? verb('attributed', 'to') : dug ? verb('found', 'at') : made && !origin ? verb('made', 'in') : undefined;
     const tie = phrase ? `${phrase}${differs ? `; ${inside} gives its culture as ${cultureWords}` : ''}`
+      : depicted ? `${holder} gives the place that it shows as ${where}`
       : differs ? `${holder} gives its ${what} as ${where} and its culture as ${cultureWords}`
         : origin ? `${holder} gives its ${what} of origin as ${where}`
           : /\bfrom$/i.test(type) ? `${holder} gives its place as ${typeDoubt ? `${typeDoubt} ` : ''}from ${where}` : `${holder} gives its ${what} as ${where}`;
     // "From" and a field with no word before it do not say what the place is to the object: the edge says only that.
-    const p = made ? 'made_in' as const : dug ? 'found_at' as const : 'related_to' as const;
+    const p = made ? 'made_in' as const : dug ? 'found_at' as const : depicted ? 'depicts' as const : 'related_to' as const;
     const doubt = [...new Set([typeDoubt, ...parts.map((x) => x.doubt)])].filter(Boolean);
     const cert = [...doubt, attributed ? 'attributed' : ''].filter(Boolean).join(', ');
     return {
@@ -288,6 +303,22 @@ export function objectTie(o: TieFields, names: TieNames): ObjectTie | undefined 
   const culture = fields.some(Boolean) ? undefined : names.culture(o.culture);
   if (culture && o.holder) return { letter: 'e', tie: `${o.holder} gives its culture as ${culture}` };
   return undefined;
+}
+
+/** The reason why a work shows nothing of the place that its title names (an abstract print): it gets no edge to the place. */
+export function showsNone(key: string, title: string, f: ObjectTies = tiesFile().objects): string | undefined {
+  const row = f.shows_none?.find((x) => x.key === key);
+  if (row && row.label !== title) throw new Error(`schema/ties.json expects the title "${row.label}" for ${key}; the source has "${title}"`);
+  return row?.why;
+}
+
+/** The notes on one object, from the longer text of its holder. A note whose words the text no longer has stops the tool. */
+export function notesOn(key: string, title: string, text: string, f: ObjectTies = tiesFile().objects): { k: string; v: string; place?: string }[] {
+  return (f.notes ?? []).filter((x) => x.key === key).map((x) => {
+    if (x.label !== title) throw new Error(`schema/ties.json (notes) expects the title "${x.label}" for ${key}; the source has "${title}"`);
+    if (!text.includes(x.says)) throw new Error(`schema/ties.json (notes): the text of ${key} does not say "${x.says}"`);
+    return { k: x.k, v: x.v, ...(x.place ? { place: x.place } : {}) };
+  });
 }
 
 /** The reason why the list takes an object out although a rule gives it a tie. A title that changed stops the run. */

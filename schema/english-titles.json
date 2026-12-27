@@ -1,6 +1,8 @@
 {
   "about": "English titles of the pictures and objects whose title at the source is in another language, written by hand from the words of the source. Every tool that writes records uses them (tools/ingest/lib/english-titles.ts). The title of the source stays on the record as a name with its language. `own` is true when the source describes the picture in English: that description stays as the alternative text. A name in quotation marks is a name that the source gives and that the museum does not follow or cannot place.",
-  "by": "",
-  "written": "",
-  "titles": []
+  "by": "Claude Opus 5.6, builder",
+  "written": "2026-12-27",
+  "titles": [
+    {"id": "object/socco-grande-tangier", "lang": "es", "en": "The Grand Socco, Tangier", "own": true}
+  ]
 }

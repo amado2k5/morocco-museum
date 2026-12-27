@@ -90,7 +90,7 @@ export function recordProblems(recs: Iterable<Named>, lists: Map<string, Taken[]
     for (const s of r.src ?? []) {
       const form = f.origins?.[s.id];
       if (!form) continue;
-      const path = (s.loc ? form.replace('{loc}', s.loc) : form.replace(/\{loc\}.*$/, '')).replace(/\/$/, '');
+      const path = (s.loc ? form.replaceAll('{loc}', s.loc) : form.replace(/\{loc\}.*$/, '')).replace(/\/$/, '');
       if (!held.has(path.normalize('NFC'))) out.push(`${r.id} stands on ${s.id}${s.loc ? ` ${s.loc}` : ''}, and no list of data/_imports/ holds ${path}`);
     }
     const sha = (r.x as { sha256?: unknown } | undefined)?.sha256;
@@ -179,7 +179,7 @@ export function noLineProblems(recs: Iterable<Named & { lic?: string }>, lists: 
       const bare = [...items, ...files].filter((i) => !linesOfRecord(i, byFolder).length && !rowOf(i.name, f.rows)?.settled);
       if (bare.length) say(`no line of the manifests is known for ${bare.map((i) => i.name).join(', ')}`);
     } else {
-      const paths = (r.src ?? []).flatMap((s) => (f.origins?.[s.id] ? [(s.loc ? f.origins[s.id]!.replace('{loc}', s.loc) : f.origins[s.id]!.replace(/\{loc\}.*$/, '')).normalize('NFC')] : []));
+      const paths = (r.src ?? []).flatMap((s) => (f.origins?.[s.id] ? [(s.loc ? f.origins[s.id]!.replaceAll('{loc}', s.loc) : f.origins[s.id]!.replace(/\{loc\}.*$/, '')).normalize('NFC')] : []));
       if (!paths.some((p) => byFolder.has(p.replace(/\/$/, '')))) say('it names no file, no item and no path of the harvest');
     }
   }

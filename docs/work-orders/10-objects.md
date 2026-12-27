@@ -1,7 +1,7 @@
 # Work order 10 · Objects: one tool for each open holder
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does not answer
-is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
+State: built on 27 December 2026; what was found stands in `docs/making-of/build-journal.md`, and the open points are entries 34 to 37 of
+`docs/work-orders/QUESTIONS.md`. The pictures wait for work order 12.
 ## 1. Goal
 
 Every object of an open holder that a field of its own record ties to Morocco has a record, with its tie in words, its holder and,
@@ -29,7 +29,8 @@ on the records of that day (letters: `a` place, `b` state or dynasty, `c` maker,
 | National Gallery of Art: `datasets/nga/*.csv` and `images/nga` | 123 rows; 37 images of 28 objects | 62 by `d`, 61 none | CC0 |
 | Berlin coin cabinet: `images/berlin-muenzkabinett/<id>/` | 8 coins, 16 images | 8 by the issuer (rule 14) | texts CC BY-SA 4.0, pictures `pdm` |
 
-**No tool for the Walters Art Museum.** The rule ties 0 of the 22,193 rows of `museums/walters/art.csv`, and no picture is on the
+**The Walters Art Museum, as built:** the old form "Tangiers" (rule 6) ties one row, `walters:19983`, so the holder has a tool of its own,
+`walters.ts`, and is no gap any more. Before that the order said: **No tool for the Walters Art Museum.** The rule ties 0 of the 22,193 rows of `museums/walters/art.csv`, and no picture is on the
 drive. The holder is one row of `schema/gaps.json` (`holders`) with that reason; `node tools/ingest/objects/holder-gap.ts --write` writes its
 figures, and the check `gaps` holds them.
 

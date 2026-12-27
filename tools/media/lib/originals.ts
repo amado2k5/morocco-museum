@@ -33,10 +33,15 @@ export function laterBase(museum: string, sid: string | number): string {
   return `later/${museum}-${sid}`;
 }
 
+/** The base of a picture of the National Gallery of Art: the number of the work, and the first eight signs of the name that the gallery gives the picture. A work can have several. */
+export const ngaBase = (objectid: string, uuid: string): string => `nga/${objectid}-${uuid.slice(0, 8).toLowerCase()}`;
+/** The base of a side of a coin of Berlin: `vs` is the front, `rs` the back, as in the names of its files. */
+export const berlinBase = (id: string | number, side: 'vs' | 'rs'): string => `berlin/${id}-${side}`;
+
 // Not on the list, because the host of their pictures says no in its robots.txt (schema/closed-sites.json; decision
 // D63): the American Numismatic Society (numismatics.org), the Smithsonian (ids.si.edu) and the Wellcome Collection
 // (wellcomecollection.org). The harvest still holds such files; a line that names a closed host is never live.
-export const SOURCES = ['met', 'cleveland', 'walters', 'commons', 'later'] as const;
+export const SOURCES = ['met', 'cleveland', 'walters', 'nga', 'berlin', 'commons', 'later'] as const;
 export type SourceName = (typeof SOURCES)[number];
 
 /** Every harvested picture of the named sources (all when none is named) that has a live line, in a stable order. */
@@ -53,6 +58,17 @@ export function* originals(sources: readonly string[] = SOURCES, live: Iterable<
       const stem = f.slice(0, f.lastIndexOf('.'));
       if (!/^[A-Za-z0-9-]+$/.test(stem)) continue;
       yield { base: `${source}/${stem.toLowerCase()}`, path: `${dir}/${f}`, source };
+    }
+  }
+  // One folder for each work or coin.
+  if (sources.includes('nga')) {
+    for (const id of list('images/nga')) for (const f of list(`images/nga/${id}`)) if (/^[0-9a-f-]{36}\.jpg$/.test(f)) yield { base: ngaBase(id, f), path: `images/nga/${id}/${f}`, source: 'nga' };
+  }
+  if (sources.includes('berlin')) {
+    const root = 'images/berlin-muenzkabinett';
+    for (const id of list(root)) for (const f of list(`${root}/${id}`)) {
+      const side = /_(vs|rs)\.jpg$/.exec(f)?.[1] as 'vs' | 'rs' | undefined;
+      if (side) yield { base: berlinBase(id, side), path: `${root}/${id}/${f}`, source: 'berlin' };
     }
   }
   // The later objects (from late Roman times to the 20th century) were harvested after the first packs were made.

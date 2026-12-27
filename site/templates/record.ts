@@ -250,6 +250,9 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
   return rows;
 }
 
+/** Whether the label ends with the date, so that the date does not stand twice. The number of a holder behind it is no part of the name. */
+const dateEnds = (r: R, when: string): boolean => (r.x?.titled === 'numbered' ? r.label.replace(/ \([^()]*\)$/, '') : r.label).toLowerCase().endsWith(when.toLowerCase());
+
 /**
  * The name plate: under the English name, the Arabic form and the Tifinagh form, each with its Latin form. The Latin
  * form of the Arabic is the one that a source gives (`tr`); the museum does not guess vowels. The Latin form of the
@@ -536,7 +539,7 @@ ${crumbs(trail)}
 ${kept ? h`<p class="rec-no">${kept}</p>` : ''}
 ${titleLine(store, r)}
 ${plate}
-${when && !r.label.toLowerCase().endsWith(when.toLowerCase()) ? h`<p class="when">${when}</p>` : ''}
+${when && !dateEnds(r, when) ? h`<p class="when">${when}</p>` : ''}
 ${desc && !repeated ? h`<p class="lede">${desc}</p>` : ''}
 ${descCredit(store, r, repeated || r.own === 'im')}
 ${datesApart(r)}

@@ -8,6 +8,62 @@
       "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
       "licence": "The Met marks these pictures as open access (public domain). Licence: CC0 1.0.",
       "source": "source/met-open-access"
+    },
+    {
+      "id": "holder/art-institute-of-chicago",
+      "label": "The Art Institute of Chicago",
+      "city": "Chicago",
+      "url": "https://www.artic.edu/open-access",
+      "licence": "The Art Institute marks these works as public domain and gives its records freely. Licence: CC0 1.0.",
+      "source": "source/art-institute-of-chicago-data"
+    },
+    {
+      "id": "holder/cleveland-museum-of-art",
+      "label": "The Cleveland Museum of Art",
+      "city": "Cleveland",
+      "url": "https://www.clevelandart.org/open-access",
+      "licence": "The Cleveland Museum of Art gives these records and pictures freely (Open Access). Licence: CC0 1.0.",
+      "source": "source/cleveland-open-access"
+    },
+    {
+      "id": "holder/minneapolis-institute-of-art",
+      "label": "The Minneapolis Institute of Art",
+      "city": "Minneapolis",
+      "url": "https://collections.artsmia.org/",
+      "licence": "The Minneapolis Institute of Art gives its records freely. Licence of the records: CC0 1.0.",
+      "source": "source/minneapolis-institute-of-art-data"
+    },
+    {
+      "id": "holder/princeton-university-art-museum",
+      "label": "The Princeton University Art Museum",
+      "city": "Princeton",
+      "url": "https://artmuseum.princeton.edu/",
+      "licence": "The museum takes facts from the records of Princeton, and copies no text and no picture.",
+      "source": "source/princeton-art-museum-data"
+    },
+    {
+      "id": "holder/national-gallery-of-art",
+      "label": "The National Gallery of Art",
+      "city": "Washington",
+      "url": "https://www.nga.gov/open-access-images.html",
+      "licence": "The National Gallery of Art gives its data and its open pictures freely. Licence: CC0 1.0.",
+      "source": "source/national-gallery-of-art-open-data"
+    },
+    {
+      "id": "holder/muenzkabinett-berlin",
+      "label": "The Münzkabinett of Berlin",
+      "city": "Berlin",
+      "url": "https://ikmk.smb.museum/",
+      "licence": "The coin cabinet gives its texts and data under CC BY-SA 4.0, and its pictures under the Public Domain Mark 1.0.",
+      "source": "source/berlin-muenzkabinett"
+    },
+    {
+      "id": "holder/walters-art-museum",
+      "label": "The Walters Art Museum",
+      "city": "Baltimore",
+      "url": "https://thewalters.org/",
+      "licence": "The Walters Art Museum gives its data freely. Licence: CC0 1.0.",
+      "source": "source/walters-art-museum-data"
     }
   ]
 }

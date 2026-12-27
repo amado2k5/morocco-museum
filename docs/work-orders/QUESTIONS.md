@@ -377,3 +377,43 @@ brackets. The page shows them as they are.
 2. The holder is a fact in the words of the source, without a tie.
 
 **Pick:** 1, built.
+
+## 34. Order 10: a photograph of Bousbir
+
+**Found.** The National Gallery of Art has a photograph by Denise Bellon with the title "Bousbir Bordello, Casablanca, Morocco" (number 164405). Bousbir was a walled quarter of Casablanca in the years of the protectorate. No page of the
+museum tells of it, so the object stands without its setting.
+
+1. The object has its record with facts, in the holder's title, and no picture.
+2. It waits until a page tells of the quarter from an academic study.
+
+**Pick:** 1, built. The quarter is a lead for the texts of the protectorate (order 16), and the picture is not used.
+
+## 35. Order 10: the captions that Allen Ginsberg wrote under his photographs
+
+**Found.** The titles of many photographs of the National Gallery of Art are the captions of the photographer, on named people of his circle in Tangier. Three of them tell of the private life of a person, and they are out, each with
+its reason in `schema/ties.json`. Four more name Tangier in passing and were taken elsewhere; they are out too. The others stay in the holder's words, the longest cut in the title and whole in the facts.
+
+1. The captions stay as the holder prints them, without the three.
+2. The museum gives each photograph a short title of its own, marked as such, and the caption stands in the facts.
+3. Only the photographs of writers with a record of their own stay.
+
+**Pick:** 1, built. A title of the museum's own would replace the source.
+
+## 36. Order 10: objects that a person can tie to Morocco and no rule does
+
+**Found.** The two readers of the rows left out named nine. Four are by makers from Morocco who have no record (Minneapolis 119427, 119429 and 146551; Princeton 137157). Three have a place that the list of names does not hold: Cape
+Spartell and the Villa Muneria in Tangier (Washington 61198 and 154198) and a hanging of the Ida ou Nadif that its holder places in Algeria (Minneapolis 12217). Two have no word on Morocco in a field that is read (Cleveland 662030, Minneapolis 56128).
+
+1. They wait. A maker who gets a record ties the work by rule `c` at the next run.
+2. Each is tied by hand in `schema/ties.json` with its reason.
+
+**Pick:** 1, built. The four makers are leads for the people of the arts (order 04, second pass).
+
+## 37. Order 10: five fragments and their set
+
+**Found.** Cleveland has one record for "Five fragments of a furnishing textile" (1918.41) and one for each of the five (1918.41.a to e). A reader of the list meets six rows for five things.
+
+1. Six records, as the holder has them.
+2. The set is the record, and the five are facts on its page.
+
+**Pick:** 1, built. The five have measures and addresses of their own at the holder. A tie "part of" between them is the next step, when the museum has such a tie for objects.

@@ -36,6 +36,10 @@
       {
         "word": "oriental",
         "why": "The region has the name Oriental, and \"Oriental\" is also a word for half of Asia."
+      },
+      {
+        "word": "medina",
+        "why": "The Medina of Tétouan has the short name Medina, and every old town of the country is a medina: \"2 Merchants in Medina, Fez\" is of Fez."
       }
     ],
     "out": [
@@ -58,6 +62,197 @@
         "key": "met:141590",
         "label": "Necklace",
         "why": "The holder's culture is doubted in review; the object awaits a specialist (schema/gaps.json)."
+      },
+      {
+        "key": "nga:114274",
+        "label": "Voyons! M'ame Rabat-joie, tais ton bec! ... (plate 26)",
+        "why": "\"Rabat-joie\" is French for a killjoy. The print has nothing of the city of Rabat."
+      },
+      {
+        "key": "nga:31286",
+        "label": "The Ambassador of Morocco on a Special Embassy",
+        "why": "A London satire of 1809 on the affair of Mary Anne Clarke: another print of the set joins the two titles. The holder says nothing of Morocco, and \"morocco\" is also a leather."
+      },
+      {
+        "key": "nga:31740",
+        "label": "The Ambassador of Morocco on a Special Embassy",
+        "why": "A London satire of 1809 on the affair of Mary Anne Clarke: another print of the set joins the two titles. The holder says nothing of Morocco, and \"morocco\" is also a leather."
+      },
+      {
+        "key": "nga:31785",
+        "label": "Mrs. Clarke's Levee; The Ambassador of Morocco or a Special Embassy",
+        "why": "A London satire of 1809 on the affair of Mary Anne Clarke: another print of the set joins the two titles. The holder says nothing of Morocco, and \"morocco\" is also a leather."
+      },
+      {
+        "key": "nga:142164",
+        "label": "Gregory Corso, his attic room 9 Rue Gît-le-Coeur, wooden angel hung from wall right, window looked on courtyard and across Seine halfblock away to spires of St. Chapelle on Ile St. Louis. Gregory’s _Gasoline_ was ready at City Lights, in attic he prepared “Marriage,” “Power,” “Army,” “Police,” “Hair” and “Bomb” for _Happy Birthday of Death book_. Henri Michaux visited, liked Corso’s “mad children of soda-caps” phrasing Burroughs came from Tanger to live one flight below, shaping _Naked Lunch_ manuscript, Peter Orlovsky and I had window on street two flights downstairs, room with two-burner gas stove, we ate together often, rent $30 a month. I’d begun Kaddish litany, Peter his “Frist Poem.”",
+        "why": "The caption tells of Tangier in passing. The photograph was taken in Paris, 9 Rue Gît-le-Coeur."
+      },
+      {
+        "key": "nga:157057",
+        "label": "William S. Burroughs serious, sad lover's eyes, afternoon light in window, cover of just-published Ace Paperback Junkie in shadow propped on couch-back above right shoulder. Japanese kite against old hot-water-flat wallpaper. Finishing compilation of Yage Letters and Queer manuscript he visioned first Inter-zone \"Market\" routines looking out South window at fire escapes & clotheslines criss-crossing Lower East Side apartment house courtyards--sailed to Tangier in December. New York, Fall 1953.",
+        "why": "The caption tells of Tangier in passing. The photograph was taken in New York in the autumn of 1953."
+      },
+      {
+        "key": "nga:205246",
+        "label": "Wise-eyed Alan Ansen, Polymath expatriate & eccentric, at San Sammuelle motorscaffe station, half-street from his apartment 3219 della Carrozza where Peter Orlovsky & I spent happy summer 1957- Ansen also hosted Wm. Burroughs & Gregory Corso. Harvard Classics summa cum laude 1942, Poet, critic, he was secretary & Prosodic Conscience to W.H. Auden during early 40’s _Age of Anxiety_, thereafter lifelong intimate of Auden & companion Chester Kallman-- as with William Burroughs whose _Naked Lunch_ & later ravings he helped type & edit in Tangier 1957 & 1961. A familiar at San Remo village bar & Kerouac's companions' revels in late 1940's, he's sketched as \"Rollo Grab\" in _On the Road_, \"Ronald Swenson\" in _Visons of Cody_ and _Book of Dreams_, \"Austin Bromberg\" in _The Subterraneans_ & Amadeus Baroque, _Doctor Sex_....",
+        "why": "The caption tells of Tangier in passing. The photograph was taken in Venice, at the landing stage of San Samuele."
+      },
+      {
+        "key": "nga:208443",
+        "label": "Gathering at Henry Geldzahler's West 9th street backyard patio the afternoon of Francesco Clemente's double vernissage Mary Boone/Leo Castelli Galleries,-- John Giorno Poet, Geldzahler art critic curator self Clemente Naples born painter William Burroughs novelist-painter arm round shoulder of old friend poet secretary Alan Ansen (who'd typed mss. of _Naked Lunch_ in Tangier a quarter Century earlier); behind them James Grauerholz, Burroughs' secretary & his boyfriend at the time Ira Silverberg peeking over Burroughs' left shoulder, March 30, 1985 Manhattan-- my Rolleiflex in Raymond Foye's hands.",
+        "why": "The caption tells of Tangier in passing. The photograph was taken in New York on 30 March 1985."
+      },
+      {
+        "key": "nga:213282",
+        "label": "Peter O. sleeping in our small room Tangier 1961. Did \"Sex Experiments\" there.",
+        "why": "The caption tells of the private life of a named person in a rented room, and nothing of the city."
+      },
+      {
+        "key": "nga:160733",
+        "label": "Lance Hendrickson, Tangier, 1961. We met in street, he was hiking thru Europe, stayed a week, chaste, but allowed me to photograph him thus. Saw him again in San Francisco 1963 w/ a motorcycle.",
+        "why": "An intimate photograph of a named private person. The name of the town in its title is no ground to show it."
+      },
+      {
+        "key": "nga:163953",
+        "label": "I couldn't get over his beauty, he allowed me to photograph him thus. Lance Hendrickson, Tangier 1961, was hitchhiking thru.",
+        "why": "An intimate photograph of a named private person. The name of the town in its title is no ground to show it."
+      }
+    ],
+    "spelled": [
+      {
+        "word": "Tangiers",
+        "place": "place/tangier",
+        "src": {
+          "id": "source/national-gallery-of-art-open-data",
+          "loc": "184172",
+          "url": "https://www.nga.gov/collection/art-object-page.184172.html"
+        },
+        "why": "An old English form of the name, in the title \"A Street in Tangiers\" (1860 or 1862)."
+      },
+      {
+        "word": "Tetuan",
+        "place": "place/tetouan",
+        "src": {
+          "id": "source/national-gallery-of-art-open-data",
+          "loc": "8893",
+          "url": "https://www.nga.gov/collection/art-object-page.8893.html"
+        },
+        "why": "An old English and Spanish form of the name, in the title \"Tetuan\" (1913)."
+      },
+      {
+        "word": "Marrakesh",
+        "place": "place/marrakech",
+        "src": {
+          "id": "source/national-gallery-of-art-open-data",
+          "loc": "47079",
+          "url": "https://www.nga.gov/collection/art-object-page.47079.html"
+        },
+        "why": "An English form of the name, in the title \"Marrakesh\" (1938)."
+      },
+      {
+        "word": "Fez-Meknes",
+        "place": "place/fes-meknes",
+        "src": {
+          "id": "source/princeton-art-museum-data",
+          "loc": "140546",
+          "url": "https://artmuseum.princeton.edu/art/collection/object/140546"
+        },
+        "why": "The holder writes the region of today so, as the place of a Hanukkah lamp. Without the row its two towns would both be read in the word."
+      },
+      {
+        "word": "Xauen",
+        "place": "place/chefchaouen",
+        "src": {
+          "id": "source/national-gallery-of-art-open-data",
+          "loc": "213283",
+          "url": "https://www.nga.gov/collection/art-object-page.213283.html"
+        },
+        "why": "The Spanish form of the name, in the title \"Dead creature, Xauen, Morocco 1957.\""
+      }
+    ],
+    "shows_none": [
+      {
+        "key": "nga:55616",
+        "label": "Untitled (Rabat)",
+        "why": "An abstract print of coloured stripes. Its title names the city, and the print shows nothing of it."
+      },
+      {
+        "key": "nga:143453",
+        "label": "Untitled (Rabat)",
+        "why": "An abstract print of coloured stripes. Its title names the city, and the print shows nothing of it."
+      },
+      {
+        "key": "nga:72537",
+        "label": "Tetuan III",
+        "why": "An abstract print of the painter Frank Stella. Its title names the city, and the holder does not say that the print shows it."
+      },
+      {
+        "key": "princeton:50940",
+        "label": "Untitled (Rabat)",
+        "why": "An abstract print of coloured stripes. Its title names the city, and the print shows nothing of it."
+      },
+      {
+        "key": "mia:77237",
+        "label": "Map of Fez and Morocco",
+        "why": "Its Latin title has the two kingdoms, \"Fessae, et Marocchi Regna\". The map shows a country and no town."
+      },
+      {
+        "key": "mia:72043",
+        "label": "Puissant maître!. . .on annonce que l'armée espagnole est maîtresse de Tétouan!. . . (Actualités), from Le Charivari",
+        "why": "A French caricature. Its title tells of the capture of the town, and the picture is no view of it."
+      }
+    ],
+    "notes": [
+      {
+        "key": "mia:27653",
+        "label": "Pillow Cover",
+        "k": "place of making",
+        "v": "Fez, as the text of the holder says",
+        "says": "were made in the city of Fez",
+        "place": "place/fez"
+      },
+      {
+        "key": "mia:114454",
+        "label": "Carpet",
+        "k": "people of the maker",
+        "v": "Beni Ouarain, as the text of the holder says",
+        "says": "the rugs of the Beni Ouarain"
+      },
+      {
+        "key": "mia:114455",
+        "label": "Carpet",
+        "k": "people of the maker",
+        "v": "Ait Ouagharda, as the text of the holder says",
+        "says": "a design by the Ait Ouagharda people"
+      },
+      {
+        "key": "mia:41006",
+        "label": "Man's Bag",
+        "k": "on the provenance",
+        "v": "bought in the Siroua Mountains in the 1990s",
+        "says": "acquired in the Siroua Mountains in southern Morocco in the 1990's"
+      },
+      {
+        "key": "mia:1978",
+        "label": "Convulsionists of Tangier",
+        "k": "on the picture",
+        "v": "The painter made it years after the journey of 1832. The holder says that studies, memories and invention come together in it.",
+        "says": "weaving together his studies, memories, and fiction"
+      },
+      {
+        "key": "mia:799",
+        "label": "View of Tangier from the Seashore",
+        "k": "on the picture",
+        "v": "The painter made it many years after his journey. The holder says that memory shaped it more than what he had seen.",
+        "says": "allowed his memories and impressions to influence the painting more than the reality of his observations"
+      },
+      {
+        "key": "cleveland:111411",
+        "label": "Wall Hanging (msimsim)",
+        "k": "on the kind",
+        "v": "The holder says that hangings of this kind are made in Tétouan, and that a groom gives them to his bride.",
+        "says": "are made in the Moroccan city of Tétouan, and gifted by a groom to his bride"
       }
     ]
   }

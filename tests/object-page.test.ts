@@ -45,19 +45,23 @@ const page = (html: string) => /<article[\s\S]*<\/article>/.exec(html)![0];
 test('every object page says whose title it is, and why it has no picture', { skip: !ready }, () => {
   for (const r of objects) {
     const html = text(page(recordPage(store, r).html));
-    assert.match(html, r.ext?.edh ? /This museum made the name, from the kind of the inscription/ : /Title as the Metropolitan Museum of Art gives it|No title from the Metropolitan/, r.id);
+    assert.match(html, r.ext?.edh ? /This museum made the name, from the kind of the inscription/ : /Title as [^.]+ gives it(?:, with the (?:date|accession number) added)?\.|This museum wrote the English title\. The title that [^.]+ gives stands among the names\.|No title from [^:]+: this is its name for the kind of object\./, r.id);
     if (r.x?.held_back) assert.ok(html.includes('The museum holds back the picture of this object:'), r.id);
     else assert.ok(!html.includes('holds back'), r.id);
   }
 });
 
 test('the date of an object stands once at the head and once in the facts', { skip: !ready }, () => {
-  const count = (s: string, w: string) => s.toLowerCase().split(w.toLowerCase()).length - 1;
+  // An Arabic word in the date stands in a mark of its own, so the spaces are not compared.
+  const bare = (s: string) => s.toLowerCase().replace(/\s+/g, '');
+  const count = (s: string, w: string) => bare(s).split(bare(w)).length - 1;
   for (const r of objects) {
     const said = String(r.facts?.find((f) => f.k === 'date')?.v ?? '');
     if (!said) continue;
     const html = page(recordPage(store, r).html);
-    const head = text(/<header class="rec-head">[\s\S]*?<\/header>/.exec(html)![0]);
+    // The number of the holder can hold a year of its own ("x1972-41").
+    const number = String(r.facts?.find((f) => f.k === 'accession number')?.v ?? '');
+    const head = text(/<header class="rec-head">[\s\S]*?<\/header>/.exec(html)![0]).replace(number, '');
     assert.equal(count(head, said), 1, `${r.id}: "${said}" at the head`);
     const facts = /<dl class="facts">[\s\S]*?<\/dl>/.exec(html)![0];
     assert.equal(count(facts, '<dt>Date</dt>'), 1, r.id);
