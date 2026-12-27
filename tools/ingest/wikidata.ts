@@ -423,6 +423,7 @@ const byArticles = <T extends { e: WdEntity }>(list: T[]): T[] => list.sort((a, 
 const yearsLast = (d: DateV): number => yearsOfDate(d)[1] + (d.p === 'circa' ? 15 : 0);
 /** The people whose words must be read by hand before they have a record: printed for the reader, and written nowhere. */
 const handReading: string[] = [];
+const heldList: { q: string; label?: string; why: string }[] = [];
 const ABROAD = abroadIn(STATES).ids;
 const ofThisGround = (id: string): boolean => !ABROAD.has(id);
 
@@ -484,34 +485,34 @@ for (const [q, t] of TOPICS) {
 
 type Work = { e: WdEntity; kind: string; authors: string[]; subjects: string[] };
 const works: Work[] = [];
-for (const { e, kind } of wanted.work) {
-  const by = [...new Set(ids(e, 'P50').flatMap((q) => recordOf(q, 'person') ?? []))];
-  const on = [...new Set(ids(e, 'P921').flatMap((q) => recordOf(q, 'person', 'place', 'state', 'event', 'monument', 'group', 'topic') ?? []))];
-  const got = keepWork(by.length, on.filter(ofThisGround).length);
-  if (!got.keep) { bump(got.why); continue; }
-  if (!isLatin(e.en)) { bump('work with a tie and no English name'); console.log(`  no English name: ${e.q} (work)`); continue; }
-  if (unsafe(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
-  works.push({ e, kind, authors: by, subjects: on });
+/** The works whose author is a person of the museum, or whose subject is a record. Read twice: the authors of the first round are people of work order 04, whose own works come after them. */
+function readWorks(): void {
+  for (const { e, kind } of wanted.work) {
+    if (works.some((w) => w.e.q === e.q)) continue;
+    const by = [...new Set(ids(e, 'P50').flatMap((q) => recordOf(q, 'person') ?? []))];
+    const on = [...new Set(ids(e, 'P921').flatMap((q) => recordOf(q, 'person', 'place', 'state', 'event', 'monument', 'group', 'topic') ?? []))];
+    const got = keepWork(by.length, on.filter(ofThisGround).length);
+    if (!got.keep) { bump(got.why); continue; }
+    if (!isLatin(e.en)) { bump('work with a tie and no English name'); console.log(`  no English name: ${e.q} (work)`); continue; }
+    if (unsafe(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
+    works.push({ e, kind, authors: by, subjects: on });
+  }
 }
+readWorks();
 for (const w of WORKS.keys()) if (!works.some((x) => x.e.q === w)) throw new Error(`schema/works.json lists ${w}, and the rules make no record of it`);
-for (const w of byArticles(works)) {
-  const id = registry.mint('work', slugsOf(w.e.en!, w.authors.map((a) => labelAt.get(a) ?? '')), [`wikidata:${w.e.q}`]);
-  idOf.set(w.e.q, id);
-  labelAt.set(id, imLabel.get(id) ?? w.e.en!);
-}
 // 6c. The people with a stated tie who are no rulers (work order 04, section 5). First the choice and the ids, then the records.
-type Kept = { e: WdEntity; by: Branch[]; age: Age; start?: DateV; end?: DateV; offices: Held[]; work: string[]; allOffices: Held[] };
+type Kept = { e: WdEntity; by: Branch[]; age: Age; subjectOf?: string; start?: DateV; end?: DateV; offices: Held[]; work: string[]; allOffices: Held[] };
 const kept: Kept[] = [];
 const keptOf = new Map<string, Kept>();
 {
-  const readOpenings = new Map<string, 'clean' | 'hit'>(), namesCountry = new Set<string>();
+  const readOpenings = new Map<string, 'clean' | 'hit'>(), textOf = new Map<string, string>();
   const NAMES = /\b(?:Moroc|Maroc|Marok)|مغرب/iu;
   const openings = rawFile('index/wikipedia-openings/openings.jsonl');
   // The second text on a person: the opening of the article. Without the file nobody of our time could be judged.
   if (!existsSync(openings)) throw new Error(`${openings} is missing: run this tool with MUSEUM_RAW on the harvest`);
   for (const r of readJsonl<{ id: string; title?: string; text?: string }>(openings)) {
     if ((r.text ?? '').length < 40) continue;
-    if (NAMES.test(r.text!)) namesCountry.add(r.id);
+    textOf.set(r.id, `${textOf.get(r.id) ?? ''} ${r.text}`);
     const hit = findBlocked(`${r.title ?? ''} \n ${r.text}`).length > 0;
     if (hit || !readOpenings.has(r.id)) readOpenings.set(r.id, hit ? 'hit' : 'clean');
   }
@@ -524,6 +525,7 @@ const keptOf = new Map<string, Kept>();
   const have = new Set(rulers.map((r) => r.e.q));
   const writers = new Set(works.flatMap((w) => ids(w.e, 'P50')));
   const thisYear = editionYear();
+  const ofCountry = (st: string): boolean => st === idOf.get(country().wikidata);
   for (const e of allPeople.values()) {
     if (have.has(e.q)) continue;
     const at = (p: string): boolean => ids(e, p).some((q) => recordOf(q, 'place', 'monument') !== undefined);
@@ -537,19 +539,23 @@ const keptOf = new Map<string, Kept>();
     if (inLife.length < stated.length) bump('office of a person outside the years of the life: left out', stated.length - inLife.length);
     const ofState = inLife.filter((s) => officeOfTheState(labelOf.get(s.office)!) && [...(officeOver.get(s.office) ?? []), ...(s.of ? [s.of] : [])].some((q) => { const st = recordOf(q, 'state'); return st !== undefined && ofThisGround(st); }));
     const age = ageOf(life.start, life.end, thisYear);
+    // A subject of a state of the list counts as a citizen does: Ibn Tumart has the Almohad Caliphate, and no Morocco.
+    const subjectOf = ids(e, 'P27').map((q) => recordOf(q, 'state')).find((s) => s !== undefined && ofThisGround(s));
+    const words = `${e.den ?? ''} ${textOf.get(e.q) ?? ''}`;
     // The house of a family is a tie of the past: nobody of our time comes in by birth (frame 7).
     const by = branchesOf({
       office: ofState.length > 0, author: writers.has(e.q), born: at('P19'), died: at('P20'), buried: at('P119'), active: at('P937'),
       member: [...ids(e, 'P463'), ...(age === 'old' ? ids(e, 'P53') : [])].some((q) => houseOf.has(q) || recordOf(q, 'group') !== undefined),
-      citizen: ids(e, 'P27').includes(country().wikidata), listed: onList.has(e.q), named: namesCountry.has(e.q) || NAMES.test(e.den ?? ''),
+      citizen: subjectOf !== undefined, listed: onList.has(e.q),
+      // The second text guards against a citizenship of our time that nothing else bears out; the articles on people of the past were not harvested.
+      named: subjectOf !== undefined && (age === 'old' || NAMES.test(words) || (!ofCountry(subjectOf) && namesTheState(words, labelAt.get(subjectOf)!))),
     });
     if (!by.length) { bump(ids(e, 'P27').includes(country().wikidata) ? 'person: a citizen with no other tie' : 'person with no tie'); continue; }
     if (LEFT_BY_NAME.has(e.q)) { bump('left out by name (schema/wikidata-types.json, `out`)'); continue; }
     const rawWork = ids(e, 'P106').map((q) => labelOf.get(q) ?? '');
-    if (!cautionKeep.has(e.q) && (rawWork.some((w) => cautionWork.test(w)) || cautionDesc.test(e.den ?? ''))) { bump('person: the caution of the museum (schema/caution.json)'); if (age === 'old') console.log(`  caution: ${e.q} "${e.en}" (${life.start?.y ?? '?'} to ${life.end?.y ?? '?'})`); continue; }
+    if (!cautionKeep.has(e.q) && (rawWork.some((w) => cautionWork.test(w)) || cautionDesc.test(e.den ?? ''))) { heldList.push({ q: e.q, label: e.en, why: 'caution' }); bump('person: the caution of the museum (schema/caution.json)'); if (age === 'old') console.log(`  caution: ${e.q} "${e.en}" (${life.start?.y ?? '?'} to ${life.end?.y ?? '?'})`); continue; }
     const held = (list: typeof stated): Held[] => list.flatMap((s) => { const w = word('office', s.office); return w ? [{ office: w, ...(s.from !== undefined ? { from: s.from } : {}), ...(s.to !== undefined ? { to: s.to } : {}) }] : []; });
     // "Minister of Justice" does not say whose: the line names the state.
-    const ofCountry = (st: string): boolean => st === idOf.get(country().wikidata);
     const heldFor = (list: typeof stated): Held[] => list.flatMap((s) => held([s]).map((h) => {
       const st = [...(officeOver.get(s.office) ?? []), ...(s.of ? [s.of] : [])].map((q) => recordOf(q, 'state')).find((x) => x !== undefined && ofThisGround(x));
       const label = labelAt.get(st!)!;
@@ -560,11 +566,11 @@ const keptOf = new Map<string, Kept>();
     const early = heldBack({ ...asked, publicLife: true, does: true });
     const work = early ? [] : ids(e, 'P106').flatMap((q) => word('occupation', q) ?? []);
     const why = early ?? heldBack({ ...asked, does: held(inLife).length > 0 || work.length > 0, publicLife: held(inLife).length > 0 || work.some((w) => enough.has(w)) });
-    if (why) { bump(`person: ${why}`); if (why.includes('by hand')) handReading.push(`${e.q} ${age}`); continue; }
+    if (why) { heldList.push({ q: e.q, label: e.en, why }); bump(`person: ${why}`); if (why.includes('by hand')) handReading.push(`${e.q} ${age}`); continue; }
     if (life.left) { bump(`dates: ${life.left}`); console.log(`  dates of a life: ${e.q} "${e.en}": ${life.left}`); }
     const living = age === 'alive?' || age === 'undated';
     const start = living ? yearOnly(life.start) : life.start;
-    const k: Kept = { e, by, age, ...(start ? { start } : {}), ...(life.end ? { end: life.end } : {}), offices: heldFor(ofState), allOffices: held(inLife), work: [...new Set(work)] };
+    const k: Kept = { e, by, age, ...(subjectOf ? { subjectOf } : {}), ...(start ? { start } : {}), ...(life.end ? { end: life.end } : {}), offices: heldFor(ofState), allOffices: held(inLife), work: [...new Set(work)] };
     kept.push(k);
     keptOf.set(e.q, k);
   }
@@ -575,6 +581,12 @@ for (const k of byArticles(kept)) {
   const id = registry.mint('person', slugsOf(k.e.en!, [...(k.end ?? k.start ? [String((k.end ?? k.start)!.y)] : []), ...near]), [`wikidata:${k.e.q}`]);
   idOf.set(k.e.q, id);
   labelAt.set(id, imLabel.get(id) ?? k.e.en!);
+}
+readWorks();
+for (const w of byArticles(works)) {
+  const id = registry.mint('work', slugsOf(w.e.en!, w.authors.map((a) => labelAt.get(a) ?? '')), [`wikidata:${w.e.q}`]);
+  idOf.set(w.e.q, id);
+  labelAt.set(id, imLabel.get(id) ?? w.e.en!);
 }
 for (const [cls, list] of Object.entries({ event: events, group: groups, work: works })) {
   if (list.length > 2000) throw new Error(`${list.length} records of the class ${cls}: a person must look at the rule first. The first: ${list.slice(0, 30).map((x) => x.e.en).join('; ')}`);
@@ -683,6 +695,8 @@ for (const r of rulers) {
 /** True for one of two who began to rule in one year over one state: rivals, and neither came after the other. */
 const beganWith = (rule: { replaces?: string; over: string; from?: number }): boolean => rulers.find((r) => r.e.q === rule.replaces)?.rules.some((s) => s.over === rule.over && s.from !== undefined && s.from === rule.from && (s.to ?? s.from) - s.from >= 2) ?? false;
 const ruledOver = new Map(rulers.map((r) => [r.e.q, new Set(r.rules.map((s) => s.over))]));
+/** "Citizen of Morocco.", and of a life of the past "From Morocco." or "Subject of the Almohad Caliphate.". */
+const subjectWords = (k: Kept): string => (k.subjectOf !== idOf.get(country().wikidata) ? `Subject of ${stateInSentence(labelAt.get(k.subjectOf!)!)}.` : k.age === 'old' ? `From ${country().name}.` : `Citizen of ${country().name}.`);
 const PLAIN_WORK = new Set(livingFile().occupations);
 const trialRows: Record<string, unknown>[] = [];
 /** True for a person of our time who rules nothing: the page says the office, the work or the record, and nothing of the family (frame 7). */
@@ -785,7 +799,7 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
     const group = rel.find((x) => x[0] === 'of_people')?.[1];
     const written = works.find((w) => ids(w.e, 'P50').includes(e.q));
     const tie = (mine.offices.length ? lineOfPerson({ offices: mine.offices.slice(0, 1), work: [], living: true }) : undefined) ?? tieOf({ id, rel } as Rec, (x) => labelAt.get(x))
-      ?? (written ? `Author of ${labelAt.get(idOf.get(written.e.q)!)}.` : group ? `Belonged to ${labelAt.get(group)}.` : mine.by.includes('listed citizen') ? `Citizen of ${country().name}.` : undefined);
+      ?? (written ? `Author of ${labelAt.get(idOf.get(written.e.q)!)}.` : group ? `Belonged to ${labelAt.get(group)}.` : mine.by.includes('listed citizen') ? subjectWords(mine) : undefined);
     if (!tie) throw new Error(`${e.q} (${e.en}): kept by the rule "${mine.by.join(', ')}", and no words say the tie`);
     const facts: Fact[] = [...mine.work.map((v): Fact => ({ k: 'occupation', v, s: 0 })),
       ...mine.allOffices.map((h): Fact => ({ k: 'office', v: h.office, ...(h.from !== undefined || h.to !== undefined ? { at: `${h.from ?? ''}/${h.to ?? ''}` } : {}), s: 0 }))]
@@ -1101,6 +1115,7 @@ writeFileSync(join(WORK, 'trial', 'people.jsonl'), trialRows.map((r) => `${JSON.
 for (const b of BRANCHES) console.log(`people by the rule "${b}": ${trialRows.filter((r) => r.rule === b).length} first, ${kept.filter((k) => k.by.includes(b)).length} in all`);
 for (const a of ['old', 'modern', 'alive?', 'undated'] as Age[]) console.log(`people, ${a}: ${kept.filter((k) => k.age === a).length}`);
 if (handReading.length) console.log(`people whose words must be read by hand: ${handReading.length}`);
+writeFileSync(join(WORK, 'trial', 'people-held.jsonl'), heldList.map((r) => `${JSON.stringify(r)}\n`).join(''));
 if (trial) {
   for (const [why, k] of Object.entries(left).sort((a, b) => b[1] - a[1])) if (/person|office|dates/.test(why)) console.log(`  ${k}  ${why}`);
   process.exit(0);
