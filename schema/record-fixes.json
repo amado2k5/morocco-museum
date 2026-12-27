@@ -233,6 +233,9 @@
     {"wikidata": "Q5217674", "label": "Mohammed al-Hajj ibn Abu Bakr Ad-Dila'i", "end": {"y": 1671, "p": "year"}, "src": {"id": "source/archives-marocaines-vol-27", "loc": "p.82", "url": "https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n81"}, "says": "Mohammed El-Hadj envoyé par Moulay Rechid avec sa famille à Tlemcen, où il mourut en 1671"}
   ],
   "care": [
+    ["Q552693", "Abd Allah ibn Yasin", "violence", "The account tells of the fighting with the Lamtuna and his death (docs/editorial/frames.md, frame 4)."],
+    ["Q1004719", "Bologhine ibn Ziri", "violence", "The account tells of the killing of al-Khayr and the campaign against the Zenata (docs/editorial/frames.md, frame 4)."],
+    ["Q3483262", "Sidi al-Ayachi", "violence", "The account tells of the battles of Salé and his killing (docs/editorial/frames.md, frame 4)."],
     ["Q3517448", "Temim Ibn Ziri", "violence, slavery", "The account tells of violence and slavery from cited pages (docs/editorial/frames.md, frame 4)."],
     ["Q3303037", "Maysara al-Matghari", "violence, slavery", "The account tells of violence and slavery from cited pages (docs/editorial/frames.md, frame 4)."],
     ["Q4870380", "Battle of Bagdoura", "violence", "The account tells of violence from cited pages (docs/editorial/frames.md, frame 4)."],

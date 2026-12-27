@@ -28,6 +28,8 @@ In the Anti-Atlas a village kept its goods in an *agadir*, a common granary behi
 
 ## The sultan and the coast
 
+In the seventeenth century the [religious house of Iligh](/monument/iligh-zawiya/) near Tiznit held sway across the Sous. {cite:hesperis-vol-1 p.159 "Tiznit|Tazeroualt|Iligh"} {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.722 "Iligh|Tafilelt|Atlantique"}
+
 In 1882 Sultan Hassan I marched into the Sous with up to forty thousand men. He chose [Tiznit](/place/tiznit/), where he had camped, as the place for a walled town with mosques and a Jewish quarter. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.383 "Tiznit|Moulei|Tazeroualt"} Thirty years later, in 1912, Ahmed al-Hiba was proclaimed sultan in Tiznit, against the French, and soon the whole Sous followed him. He entered Marrakesh in August. In September a French column defeated him at Sidi Bou Othman, and many of his men were killed. {cite:augustin-bernard-le-maroc p.378 "Ahmed-el-Hiba|Tiznit|reconnu"}
 
 ## Agadir, 1960

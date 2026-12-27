@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/epigraphic-database-heidelberg","loc":"HD024348","hash":"d43f22081f7e0c73","status":"unverifiable-by-index"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.245","hash":"09299c66c59b3383","status":"verified","by":"hint","hint":["Juli","lettres","NCIPI"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n244"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.247","hash":"fb43b18c887161ce","status":"verified","by":"hint","terms":["Julius"],"missing":["Rome"],"hint":["Julius","Carcopino","Chef de la Cité"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n246"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.248","hash":"7c1a6ed405872866","status":"verified","by":"hint","hint":["Julius","64 ans","605"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n247"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.248","hash":"ff7f9797e0b5aea8","status":"verified","by":"hint","terms":["566","605"],"missing":["Christian"],"hint":["566","605","crochet"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n247"}
+]}

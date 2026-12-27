@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.470","hash":"6e8f608901b496c6","status":"verified","by":"hint","missing":["Ayyashi"],"hint":["Andalous","Dilâ","refusa"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n468"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.471","hash":"bcfdcd7e9e1a7387","status":"verified","by":"hint","terms":["Ain","Elqosob","Salé"],"hint":["Dilâ","Kholth","assassiné"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n469"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.472","hash":"e4e79ead5d44fc47","status":"verified","by":"hint","terms":["Salé","30","1641"],"hint":["assassiné","1051","1641"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n470"},
+{"s":"source/h-de-castries-sources-inedites-1re-serie-france","loc":"v.3 p.320","hash":"88d7bbdb237ea850","status":"verified","by":"hint","terms":["Salé"],"missing":["Henri","Ceuta","Mazagan","Hornachos"],"hint":["Ayachi","Hornacheros","Salé"],"offset":0,"leaf":"https://archive.org/details/pt03lessourcesindi01castuoft/page/n312"},
+{"s":"source/h-de-castries-sources-inedites-1re-serie-france","loc":"v.3 p.321","hash":"ea220251fc4bff48","status":"verified","by":"hint","terms":["Tangier"],"hint":["Harrison","Gharb","Kasba"],"offset":0,"leaf":"https://archive.org/details/pt03lessourcesindi01castuoft/page/n313"},
+{"s":"source/h-de-castries-sources-inedites-1re-serie-france","loc":"v.3 p.722","hash":"88d7bbdb237ea850","status":"verified","by":"hint","terms":["Salé"],"missing":["Henri","Ceuta","Mazagan","Hornachos"],"hint":["Ayachi","tribus","Espagnols"],"offset":0,"leaf":"https://archive.org/details/pt03lessourcesindi01castuoft/page/n700"},
+{"s":"source/wikidata","loc":"Q3483262","hash":"e0a11ba05256c7cd","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q3483262","hash":"e4e79ead5d44fc47","status":"unverifiable-by-index"}
+]}

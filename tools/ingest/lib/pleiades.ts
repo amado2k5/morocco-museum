@@ -12,3 +12,8 @@ export function pleiadesOf(q: string, rows?: string[][]): { pleiades?: string } 
   const id = map.get(q);
   return id ? { pleiades: id } : {};
 }
+
+/** For a joined monument, the chapter of the periods that the ancient gazetteer gives it. */
+export function joinedChapter(id: string, rows: string[][]): string | undefined {
+  return rows.find(([p]) => p === id)?.[1];
+}

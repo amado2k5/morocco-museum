@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/le-maroc-monmarche","loc":"p.239","hash":"fb4684f3a6a468af","status":"verified","by":"hint","hint":["piste muletière","Beht","franchit"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n237"},
+{"s":"source/pleiades","loc":"594703044","hash":"0c7e08e458a3240c","status":"unverifiable-by-index"},
+{"s":"source/pleiades","loc":"594703044","hash":"ea08342257b08d8c","status":"unverifiable-by-index"},
+{"s":"source/pleiades","loc":"594703044","hash":"eca335579b401575","status":"unverifiable-by-index"},
+{"s":"source/prosper-ricard-morocco","loc":"p.182","hash":"863d0826c6d493de","status":"verified","by":"hint","terms":["Beht"],"missing":["English"],"hint":["ravines","valley","Beht"],"offset":0,"leaf":"https://archive.org/details/ldpd_6352554_000/page/n181"},
+{"s":"source/wikidata","loc":"Q141636099","hash":"eca335579b401575","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q141814080","hash":"eca335579b401575","status":"unverifiable-by-index"}
+]}

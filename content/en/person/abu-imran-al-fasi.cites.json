@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.310","hash":"4864d839aab98652","status":"verified","by":"hint","terms":["Yahya"],"hint":["Abou Amran","Fez","Ibrahîm"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n309"},
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.311","hash":"9af2727e79e65df4","status":"verified","by":"hint","terms":["Waggag","Melkous"],"hint":["Cairouan","Melkous","Abou Amran"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n310"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.190","hash":"6af3b4741e3ce216","status":"verified","by":"hint","missing":["None"],"hint":["Abou Amram","élèves","dangers"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n186"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.191","hash":"0a6ac3cbc416d9eb","status":"verified","by":"hint","terms":["Abd","Allah","Yasin"],"missing":["Waggag"],"hint":["lettre","Néfys","Yassyn"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n187"},
+{"s":"source/wikidata","loc":"Q3818646","hash":"c4f2255a43277681","status":"unverifiable-by-index"}
+]}

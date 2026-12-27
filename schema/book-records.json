@@ -3276,6 +3276,580 @@
           "s": 2
         }
       ]
+    },
+    {
+      "id": "monument/volubilis-christian-cemetery",
+      "kind": "cemetery",
+      "label": "Christian cemetery at Volubilis",
+      "desc": "Burials near the arch of the Severan emperors, in the heart of the Roman town.",
+      "tie": "The graves at Volubilis.",
+      "rel": [
+        [
+          "in_period",
+          "period/after-rome",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "located_in",
+          "place/volubilis",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.248"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.245"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1936",
+          "loc": "p.48"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1951",
+          "loc": "p.533"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Near the triumphal arch",
+          "s": 0
+        },
+        {
+          "k": "burials",
+          "v": "Stone coffins and graves lined with slabs",
+          "s": 1
+        },
+        {
+          "k": "epitaphs",
+          "v": "Read as 599, 605 and 655",
+          "s": 2
+        }
+      ]
+    },
+    {
+      "id": "person/julius-of-volubilis",
+      "kind": "person",
+      "label": "Julius of Volubilis",
+      "desc": "Man commemorated by his sons on a Christian gravestone.",
+      "tie": "The inscription from the cemetery at Volubilis.",
+      "rel": [
+        [
+          "in_period",
+          "period/after-rome",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.248"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.247"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.245"
+        },
+        {
+          "id": "source/epigraphic-database-heidelberg",
+          "loc": "HD024348"
+        }
+      ],
+      "facts": [
+        {
+          "k": "name",
+          "v": "Julius, in the reading proposed by Raymond Thouvenot",
+          "s": 0
+        },
+        {
+          "k": "age",
+          "v": "About 64 in the reading of Thouvenot",
+          "s": 0
+        },
+        {
+          "k": "date on the stone",
+          "v": "605 in the reading of Thouvenot",
+          "s": 0
+        },
+        {
+          "k": "possible office",
+          "v": "Head of the town, in the reading of Carcopino",
+          "s": 1
+        },
+        {
+          "k": "other reading",
+          "v": "DCXLII for the year of the province",
+          "s": 3
+        }
+      ]
+    },
+    {
+      "id": "person/gaiseric",
+      "kind": "person",
+      "label": "Gaiseric",
+      "desc": "King of the Vandals who led them from Spain to North Africa.",
+      "tie": "The disputed route through Tingitana in 429.",
+      "rel": [
+        [
+          "in_period",
+          "period/after-rome",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-7",
+          "loc": "p.66"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.202"
+        },
+        {
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p.36"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-7",
+          "loc": "p.67"
+        }
+      ],
+      "facts": [
+        {
+          "k": "people",
+          "v": "Vandals",
+          "s": 0
+        },
+        {
+          "k": "crossing",
+          "v": "May 429",
+          "s": 0
+        },
+        {
+          "k": "landing",
+          "v": "Tangier and the mouth of the Moulouya are among the suggestions",
+          "s": 1
+        },
+        {
+          "k": "capital",
+          "v": "Carthage",
+          "s": 2
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence",
+          "slavery"
+        ]
+      }
+    },
+    {
+      "id": "person/julian-of-ceuta",
+      "kind": "person",
+      "label": "Julian of Ceuta",
+      "desc": "Christian governor named in accounts of the first Arab armies at the strait.",
+      "tie": "His dealings at Ceuta and his contact with the governor of Tangier.",
+      "rel": [
+        [
+          "in_period",
+          "period/arab-conquest-great-revolt",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-7",
+          "loc": "p.67"
+        },
+        {
+          "id": "source/ibn-idhari-al-bayan-al-mughrib-fagnan",
+          "loc": "v.1 p.303"
+        },
+        {
+          "id": "source/ibn-idhari-al-bayan-al-mughrib-fagnan",
+          "loc": "v.2 p.23"
+        }
+      ],
+      "facts": [
+        {
+          "k": "seat",
+          "v": "Ceuta, according to the handbook of Tangier",
+          "s": 0
+        },
+        {
+          "k": "other seat",
+          "v": "Algeciras, according to Arib",
+          "s": 2
+        },
+        {
+          "k": "negotiations",
+          "v": "Contact with Musa ibn Nusayr through Tariq ibn Ziyad",
+          "s": 2
+        }
+      ]
+    },
+    {
+      "id": "person/abu-bakr-al-dilai",
+      "kind": "person",
+      "label": "Abu Bakr al-Dilai",
+      "desc": "Founder of the religious house of Dila in the Middle Atlas.",
+      "tie": "The foundation at Dila.",
+      "rel": [
+        [
+          "in_period",
+          "period/saadians",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/middle-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.81"
+        },
+        {
+          "id": "source/h-de-castries-sources-inedites-1re-serie-france",
+          "loc": "v.3 p.725"
+        },
+        {
+          "id": "source/al-ifrani-nuzhat-al-hadi",
+          "loc": "v.2 p.476"
+        }
+      ],
+      "facts": [
+        {
+          "k": "people",
+          "v": "Sanhaja",
+          "s": 0
+        },
+        {
+          "k": "years",
+          "v": "1536 to 1612",
+          "s": 0
+        },
+        {
+          "k": "foundation",
+          "v": "The house of Dila",
+          "s": 0
+        },
+        {
+          "k": "offerings",
+          "v": "Wheat and barley from pilgrims",
+          "s": 1
+        }
+      ]
+    },
+    {
+      "id": "person/mohammed-ibn-abu-bakr-al-dilai",
+      "kind": "person",
+      "label": "Mohammed ibn Abu Bakr al-Dilai",
+      "desc": "Scholar who succeeded his father at Dila.",
+      "tie": "Teaching and hospitality in the Middle Atlas.",
+      "rel": [
+        [
+          "in_period",
+          "period/zawiyas-corsairs-first-alawis",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/middle-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.81"
+        },
+        {
+          "id": "source/h-de-castries-sources-inedites-1re-serie-france",
+          "loc": "v.3 p.726"
+        },
+        {
+          "id": "source/h-de-castries-sources-inedites-1re-serie-france",
+          "loc": "v.3 p.727"
+        }
+      ],
+      "facts": [
+        {
+          "k": "years",
+          "v": "1560 to 1636",
+          "s": 0
+        },
+        {
+          "k": "succession",
+          "v": "1612",
+          "s": 1
+        },
+        {
+          "k": "pupil",
+          "v": "Ahmad al-Maqqari",
+          "s": 0
+        },
+        {
+          "k": "son",
+          "v": "Mohammed al-Hajj",
+          "s": 2
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence",
+          "famine"
+        ]
+      }
+    },
+    {
+      "id": "person/abu-hassun-of-iligh",
+      "kind": "person",
+      "label": "Abu Hassun of Iligh",
+      "desc": "Ruler of Tazeroualt, known also as Ali Bou Dmia.",
+      "tie": "The house of Iligh in the Sous.",
+      "rel": [
+        [
+          "in_period",
+          "period/zawiyas-corsairs-first-alawis",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/souss-and-anti-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1950",
+          "loc": "p.145"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1950",
+          "loc": "p.144"
+        },
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.1 p.47"
+        },
+        {
+          "id": "source/al-ifrani-nuzhat-al-hadi",
+          "loc": "v.2 p.519"
+        }
+      ],
+      "facts": [
+        {
+          "k": "seat",
+          "v": "Iligh",
+          "s": 0
+        },
+        {
+          "k": "other name",
+          "v": "Ali ibn Mohammed",
+          "s": 1
+        },
+        {
+          "k": "prisoner",
+          "v": "Moulay al-Sharif",
+          "s": 2
+        },
+        {
+          "k": "death",
+          "v": "1659 in the family account",
+          "s": 0
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence",
+          "slavery"
+        ]
+      }
+    },
+    {
+      "id": "person/mohammed-ibn-ali-of-iligh",
+      "kind": "person",
+      "label": "Mohammed ibn Ali of Iligh",
+      "desc": "Son and successor of Abu Hassun in the Sous.",
+      "tie": "The end of the rule of his family in Iligh.",
+      "rel": [
+        [
+          "in_period",
+          "period/zawiyas-corsairs-first-alawis",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/souss-and-anti-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1950",
+          "loc": "p.145"
+        },
+        {
+          "id": "source/al-ifrani-nuzhat-al-hadi",
+          "loc": "v.2 p.523"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1950",
+          "loc": "p.144"
+        }
+      ],
+      "facts": [
+        {
+          "k": "father",
+          "v": "Ali Bou Dmia",
+          "s": 0
+        },
+        {
+          "k": "reign",
+          "v": "Eleven years in the family account",
+          "s": 0
+        },
+        {
+          "k": "opponent",
+          "v": "Moulay al-Rashid",
+          "s": 0
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      }
+    },
+    {
+      "id": "monument/iligh-zawiya",
+      "kind": "zawiya",
+      "label": "Zawiya of Iligh",
+      "desc": "Religious house of Tazeroualt near Tiznit.",
+      "tie": "The house of Sidi Ahmed Ou Moussa in the Sous.",
+      "rel": [
+        [
+          "in_period",
+          "period/zawiyas-corsairs-first-alawis",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/souss-and-anti-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/h-de-castries-sources-inedites-1re-serie-france",
+          "loc": "v.3 p.722"
+        },
+        {
+          "id": "source/hesperis-vol-1",
+          "loc": "p.159"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1950",
+          "loc": "p.144"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1950",
+          "loc": "p.145"
+        },
+        {
+          "id": "source/al-ifrani-nuzhat-al-hadi",
+          "loc": "v.2 p.523"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Tazeroualt, near Tiznit",
+          "s": 1
+        },
+        {
+          "k": "founder",
+          "v": "Ahmed Ou Moussa",
+          "s": 2
+        },
+        {
+          "k": "head",
+          "v": "Ali ibn Mohammed",
+          "s": 0
+        },
+        {
+          "k": "siege",
+          "v": "By Moulay al-Rashid",
+          "s": 4
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      }
     }
   ]
 }

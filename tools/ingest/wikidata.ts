@@ -47,7 +47,7 @@ import { typesFile } from './lib/leftout.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { wasPublished } from './lib/published.ts';
-import { pleiadesOf } from './lib/pleiades.ts';
+import { joinedChapter, pleiadesOf } from './lib/pleiades.ts';
 import { Registry } from './lib/registry.ts';
 import { datesOfEntity } from './lib/date-source.ts';
 import { livingFile } from './lib/living.ts';
@@ -359,6 +359,7 @@ const ruledBy = new Map(rulers.map((r) => [r.e.q, new Set(r.rules.map((s) => s.o
 
 // 6. The monuments of the lands, where they belong to the time of a listed state.
 type Monument = { e: WdEntity; kind: string; start?: DateV; up?: Place; row?: ListedMonument; /** The rule that brought the monument, for the trial list. */ by: MonumentRule };
+const ancientPeriods = (JSON.parse(readFileSync(join(ROOT, 'schema', 'ancient.json'), 'utf8')) as { joinedPeriods: string[][] }).joinedPeriods;
 const monuments: Monument[] = [];
 const up = (q: string) => parents.get(q) ?? [];
 const inLand = (q: string) => { const p = placeOf.get(q); return p?.prov !== undefined && provincesRead.has(p.prov); };
@@ -891,10 +892,16 @@ for (const m of monuments) {
   // ruler, when every such ruler has the same chapter.
   const chapter = start ? chapterForDate(start, yearFor(start))?.id : undefined;
   if (chapter && m.row?.chapter && chapter !== m.row.chapter) throw new Error(`${e.q} (${e.en}): schema/listed-monuments.json gives the chapter ${m.row.chapter}, and the date lies in ${chapter}`);
+  const ancientId = pleiadesOf(e.q).pleiades;
+  const ancientChapter = ancientId && joinedChapter(ancientId, ancientPeriods);
   const ofFounders = new Set(rel.filter((x) => x[0] === 'commissioned_by' || x[0] === 'founded_by').map((x) => chapterOfPerson.get(x[1])));
   // The chapter that a page names stays the evidence, also where a date agrees with it.
   if (chapter && !(start!.s !== undefined && m.row?.chapter)) rel.push(['in_period', chapter, { s: start!.s ?? 0, by: 'date' }]);
   else if (m.row?.chapter) rel.push(['in_period', m.row.chapter, { s: src.push(m.row.src!) - 1, by: 'source' }]);
+  else if (ancientId && ancientChapter) {
+    const s = src.push({ id: 'source/pleiades', loc: ancientId, url: `https://pleiades.stoa.org/places/${ancientId}`, at: HARVESTED }) - 1;
+    rel.push(['in_period', ancientChapter, { s, by: 'source' }]);
+  }
   else if (ofFounders.size === 1 && [...ofFounders][0]) { rel.push(['in_period', [...ofFounders][0]!, { s: 0, by: 'founder' }]); bump('monument with no date: the chapter of the ruler who founded it'); }
   const at = positionOf(e);
   if ('why' in at) bump(at.why === 'none' ? 'monument with no position' : 'position outside the frame of the maps: not kept');
