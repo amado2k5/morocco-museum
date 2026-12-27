@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 
 // One tool for each holder, and only holders whose hosts allow the harvest (decisions D63 and D71).
-export const SOURCES: string[] = ['met', 'aic', 'cleveland', 'mia', 'princeton', 'nga', 'berlin'];
+export const SOURCES: string[] = ['met', 'aic', 'cleveland', 'mia', 'princeton', 'nga', 'berlin', 'walters'];
 
 function main(): void {
   const asked = process.argv.slice(2);

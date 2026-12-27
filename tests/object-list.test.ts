@@ -11,7 +11,7 @@ test('the sentence over the objects is true of every object: the title is the ho
   const said = t('coll.objects.intro');
   const objects = store.byClass.get('object')!.filter((r) => !r.below);
   const dated = objects.filter((r) => r.x?.titled === 'dated');
-  assert.ok(objects.every((r) => ['holder', 'named', 'dated', 'museum'].includes(String(r.x?.titled))), 'each object says whose title it has');
+  assert.ok(objects.every((r) => ['holder', 'named', 'dated', 'numbered', 'museum'].includes(String(r.x?.titled))), 'each object says whose title it has');
   assert.ok(dated.length > 0);
   // Only an inscription has a name of the museum's own: its source gives none.
   for (const r of objects) assert.equal(r.x?.titled === 'museum', r.kind === 'inscription' && Boolean(r.ext?.edh), r.id);

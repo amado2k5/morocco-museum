@@ -1,10 +1,13 @@
 // The well-known subjects (schema/gaps.json): a record or a written reason, and never a silent loss.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { country } from '../tools/ingest/lib/country.ts';
 import { csvRows } from '../tools/ingest/lib/csv.ts';
 import { gapProblems, gapReader, gapsFile, isWellKnown, WELL_KNOWN, type Gaps, type RecordKeys } from '../tools/ingest/lib/gaps.ts';
 import { recordKeys } from '../tools/check/gaps.ts';
+import { ROOT } from '../tools/ingest/lib/paths.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
 
 // The subjects of these tests are made up: the ids name nothing.
@@ -104,7 +107,9 @@ test('a holder that gives no object has a row with its reason, and its figures c
   assert.match(of({ has: undefined })[0]!, /figures are missing/);
   assert.match(of({ has: { rows: 5, tied: 2, pictures: 0 } })[0]!, /needs a tool of its own/);
   assert.match(of({ holder: 'met' })[0]!, /has one of it/);
-  assert.ok(gapsFile().holders?.some((h) => h.holder === 'walters'));
+  // The Walters was such a holder until the old spelling "Tangiers" tied one of its rows; it has a tool of its own now.
+  assert.ok(!gapsFile().holders?.some((h) => h.holder === 'walters'));
+  assert.ok(existsSync(join(ROOT, 'tools', 'ingest', 'objects', 'walters.ts')));
 });
 
 test('a comma-separated file: quotes, commas and line ends inside a field, and a cut file stops', () => {

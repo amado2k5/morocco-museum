@@ -1037,9 +1037,7 @@
     { "id": "period/morocco-today", "has": { "words": 748, "citations": 11, "sources": 6 }, "reason": "The chapter is told only from official texts and from the dated record of the United Nations, and the library holds six such documents for the years since 1999; more were asked of the harvest on 26 December 2026, and the account grows when they arrive.", "searched": ["source/constitution-of-morocco-2011-fr", "source/hcp-census-2024-main-results-fr", "source/minurso-background", "source/usgs-al-haouz-earthquake-2023", "source/un-webtv-sc-10260"] }
   ],
   "chapters": [],
-  "holders": [
-    { "holder": "walters", "name": "The Walters Art Museum", "has": { "rows": 22193, "tied": 0, "pictures": 0 }, "reason": "No row of the catalogue of the holder is tied to Morocco by a rule of decision D71, and the harvest holds no picture of it. The file gives a place and a maker only as numbers of its own, without their names. The titles of a few maps in an Ottoman book name Morocco; a map is no picture in the sense of rule d." }
-  ],
+  "holders": [],
   "articles": [
     ["PMC11531600", "Late pleistocene exploitation of Ephedra in a funerary context in Morocco.", "The list that names this article came from a host that closes its pages to programs, so the museum does not use that list. The article may come in when an open source names it."],
     ["PMC8478944", "A worked bone assemblage from 120,000-90,000 year old deposits at Contrebandiers Cave, Atlantic Coast, Morocco.", "The list that names this article came from a host that closes its pages to programs, so the museum does not use that list. The article may come in when an open source names it."]

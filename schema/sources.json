@@ -218,6 +218,15 @@
       "desc": "Records and pictures of works, released under CC0. The museum harvested the records that a search for Morocco and its places gave in December 2026."
     },
     {
+      "id": "source/walters-art-museum-data",
+      "kind": "museum-collection",
+      "label": "The Walters Art Museum: open data",
+      "publisher": "The Walters Art Museum",
+      "url": "https://github.com/WaltersArtMuseum/api-thewalters-org",
+      "lic": "cc0",
+      "desc": "The catalogue of the Walters Art Museum in one file, released under CC0. The museum harvested it in December 2026, without the pictures."
+    },
+    {
       "id": "source/minneapolis-institute-of-art-data",
       "kind": "museum-collection",
       "label": "The Minneapolis Institute of Art: collection records",
@@ -254,6 +263,7 @@
       "terms": "CC BY-SA 4.0",
       "credit": "Münzkabinett der Staatlichen Museen zu Berlin",
       "desc": "The catalogue of the coin cabinet. Its texts and data are under CC BY-SA 4.0, and its pictures under the Public Domain Mark 1.0. The museum took eight coins of Juba II, from a hoard that was found in Morocco in 1907."
-    }
+    },
+    {"id": "source/sefaria", "kind": "database", "label": "Sefaria", "publisher": "Sefaria", "url": "https://www.sefaria.org/", "lic": "cc0", "desc": "A library of Jewish texts. The museum takes the title and the author of one work from its list of versions, and copies no text."}
   ]
 }

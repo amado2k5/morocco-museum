@@ -12,14 +12,11 @@ import { allRecords } from '../lib/jsonl.ts';
 import { liveLines } from '../lib/manifest.ts';
 import { RAW, ROOT } from '../lib/paths.ts';
 import { objectTie, TieNames, type TieFields } from '../lib/ties.ts';
+import { CATALOGUE, waltersFields } from './walters.ts';
 
-/** The fields of a row of the Walters under the names that the rules read. The file gives a place and a maker as numbers of its own only, which name nothing. */
-export const waltersFields = (r: Record<string, string>): TieFields => ({
-  holder: 'The Walters Art Museum', called: 'The Walters', culture: r.Culture, dynasty: r.Dynasty, reign: r.Reign, period: r.Period,
-  title: r.Title, name: r.ObjectName, classification: r.Classification,
-});
+/** The catalogues that this tool can read. The Walters was a gap until the old spelling "Tangiers" tied one of its rows; its tool is walters.ts. */
 const HOLDERS: Record<string, { file: string; fields: (r: Record<string, string>) => TieFields; title: (r: Record<string, string>) => string }> = {
-  walters: { file: 'museums/walters/art.csv', fields: waltersFields, title: (r) => `${r.ObjectID}\t${r.Title}` },
+  walters: { file: CATALOGUE, fields: waltersFields, title: (r) => `${r.ObjectID}\t${r.Title}` },
 };
 
 function main(): void {

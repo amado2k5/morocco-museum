@@ -56,6 +56,14 @@
       "url": "https://ikmk.smb.museum/",
       "licence": "The coin cabinet gives its texts and data under CC BY-SA 4.0, and its pictures under the Public Domain Mark 1.0.",
       "source": "source/berlin-muenzkabinett"
+    },
+    {
+      "id": "holder/walters-art-museum",
+      "label": "The Walters Art Museum",
+      "city": "Baltimore",
+      "url": "https://thewalters.org/",
+      "licence": "The Walters Art Museum gives its data freely. Licence: CC0 1.0.",
+      "source": "source/walters-art-museum-data"
     }
   ]
 }
