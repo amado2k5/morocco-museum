@@ -162,6 +162,9 @@ export const SETTLEMENT_KINDS = new Set(['region', 'province', 'prefecture', 'ce
 const SAYS_LITTLE = 'archaeological-site';
 const SAYS_MORE = new Set(['tomb', 'temple', 'monastery', 'church', 'mosque', 'fortress', 'palace', 'cemetery', 'necropolis', 'mausoleum']);
 
+// "Building" and "monument" say nothing of the use: a cinema that is typed as a building too is a cinema.
+const NO_KIND = new Set(['building', 'monument']);
+
 /** True for an entity that the source types as an archaeological site, whatever else it is. */
 export const isSite = (e: WdEntity): boolean => ids(e, 'P31').some((t) => TYPE_MAP.get(t)?.[0] === 'monument' && TYPE_MAP.get(t)?.[1] === SAYS_LITTLE);
 
@@ -188,6 +191,10 @@ export function classify(e: WdEntity): { cls: string; kind: string } | 'skip' | 
   const [cls, kind] = TYPE_MAP.get(t)!;
   if (cls === 'monument' && kind === SAYS_LITTLE) {
     const exact = TYPE_ORDER.find((x) => types.includes(x) && TYPE_MAP.get(x)![0] === 'monument' && SAYS_MORE.has(TYPE_MAP.get(x)![1]));
+    if (exact) return { cls, kind: TYPE_MAP.get(exact)![1] };
+  }
+  if (cls === 'monument' && NO_KIND.has(kind)) {
+    const exact = TYPE_ORDER.find((x) => types.includes(x) && TYPE_MAP.get(x)![0] === 'monument' && !NO_KIND.has(TYPE_MAP.get(x)![1]) && TYPE_MAP.get(x)![1] !== SAYS_LITTLE);
     if (exact) return { cls, kind: TYPE_MAP.get(exact)![1] };
   }
   return { cls, kind };
