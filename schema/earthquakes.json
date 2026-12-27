@@ -1,0 +1,7 @@
+{
+  "about": "The earthquakes whose place, depth, strength and time come from the catalogue of the USGS. A row: the Wikidata id of the event, its label there, and the slug of the document in schema/documents.json, whose file the tool reads. tools/ingest/wikidata.ts puts the facts on the record of the event.",
+  "rows": [
+    ["Q698056", "1960 Agadir earthquake", "usgs-agadir-earthquake-1960"],
+    ["Q122351413", "2023 Marrakesh-Safi earthquake", "usgs-al-haouz-earthquake-2023"]
+  ]
+}

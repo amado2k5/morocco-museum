@@ -40,11 +40,12 @@ import { isPast, lastLook, stopsByWords } from './lib/blocked-ties.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
 import { listedMonuments, type ListedMonument } from './lib/listed-monuments.ts';
+import { withQuake } from './lib/usgs.ts';
 import { allOrNone, careOfEvent, datesOfEvent, elsewhere, inherited, insideWhole, partiesAmong, type Sort } from './lib/event-rules.ts';
 import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
 import { typesFile } from './lib/leftout.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
-import { ROOT, WORK } from './lib/paths.ts';
+import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { wasPublished } from './lib/published.ts';
 import { Registry } from './lib/registry.ts';
 import { datesOfEntity } from './lib/date-source.ts';
@@ -1048,6 +1049,18 @@ for (const v of events) {
     ...(tie ? { tie } : {}), ...datesOfEntity(src, e.q, start, end), rel, facts, ext: { wikidata: e.q }, src, prov: PROV,
     imp: e.nsl >= 20 ? 2 : 3, ...(flags.length ? { flags } : {}), ...(care.length ? { x: { care } } : {}),
   }, e);
+}
+
+// The two earthquakes have their point, depth, strength and time from the catalogue of the USGS (schema/earthquakes.json).
+{
+  const files = new Map((json<{ documents: { slug: string; file: string }[] }>('documents.json')).documents.map((d) => [d.slug, d.file]));
+  for (const [q, name, slug] of json<{ rows: [string, string, string][] }>('earthquakes.json').rows) {
+    const i = recs.event.findIndex((r) => r.ext?.wikidata === q);
+    if (i < 0) throw new Error(`schema/earthquakes.json: no event of this run is ${q} "${name}"`);
+    const file = files.get(slug);
+    if (!file) throw new Error(`schema/earthquakes.json: schema/documents.json has no document ${slug}`);
+    recs.event[i] = withQuake(recs.event[i]!, JSON.parse(readFileSync(join(RAW, file), 'utf8')), `source/${slug}`);
+  }
 }
 
 for (const r of PARTY_OF) if (!labelAt.has(r.target)) throw new Error(`schema/record-fixes.json (partyOf): no record ${r.target}`);

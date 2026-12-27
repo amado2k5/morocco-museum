@@ -3225,6 +3225,24 @@
       "lic": "official-cite"
     },
     {
+      "slug": "usgs-agadir-earthquake-1960",
+      "label": "M 5.9 - 2 km WNW of Agadir, Morocco: the event in the earthquake catalogue of the USGS",
+      "type": "catalogue entry",
+      "body": "United States Geological Survey (USGS)",
+      "symbol": null,
+      "date": "1960-02-29",
+      "read": "2026-12-25",
+      "kind": "geojson",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/iscgem878424",
+      "file": "modern/usgs/agadir-1960-02-29/event.geojson",
+      "sha256": "8e417ae4ee4372e9739f20a3b0da648fe8b2ba075e2f575135da984c5468ad89",
+      "pages": 1,
+      "lic": "pd",
+      "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "basis": "Public domain (U.S. Geological Survey: 'USGS-authored or produced data and information are considered to be in the U.S. Public Domain', https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)",
+      "note": "The page holds the title, the time, the place, the strength and the depth of the earthquake and the text on its effects, each copied from the data file of the event as it was fetched. The catalogue may change later."
+    },
+    {
       "slug": "usgs-al-haouz-earthquake-2023",
       "label": "M 6.8 - Al Haouz, Morocco: the event in the earthquake catalogue of the USGS",
       "type": "catalogue entry",

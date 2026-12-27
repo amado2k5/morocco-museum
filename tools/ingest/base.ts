@@ -2,13 +2,14 @@
 // sources and the holders. Run it first; every other ingest tool points to these records.
 //
 //   node tools/ingest/base.ts
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chapterRecords } from './lib/chapters.ts';
 import { withCareOfSchema } from './lib/fixes.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { classOf } from './lib/types.ts';
-import { ROOT } from './lib/paths.ts';
+import { fromZip, worldBankFacts } from './lib/world-bank.ts';
+import { RAW, ROOT } from './lib/paths.ts';
 import type { Rec, Src } from './lib/types.ts';
 
 const splitByClass = (recs: Rec[]): [Rec[], Rec[], Rec[]] => [recs.filter((r) => classOf(r.id) === 'period'), recs.filter((r) => classOf(r.id) === 'land'), recs.filter((r) => classOf(r.id) === 'door')];
@@ -17,6 +18,13 @@ const PROV = { by: 'ingest/base', v: 1 };
 const OWN = 'source/morocco-museum';
 
 const chapterRecs: Rec[] = chapterRecords();
+// The chapter of today has five figures of the World Bank, from the file of the harvest (work order 06, rule 16).
+const BANK = 'modern/world-bank/wdi-morocco-all-indicators.zip';
+if (!existsSync(join(RAW, BANK))) throw new Error(`${join(RAW, BANK)} is missing: run this tool with MUSEUM_RAW on the harvest`);
+const today = chapterRecs.find((r) => r.id === 'period/morocco-today')!;
+const bank = worldBankFacts(fromZip(readFileSync(join(RAW, BANK)), 'API_MAR_'), today.src.length);
+today.facts = [...(today.facts ?? []), ...bank.facts];
+today.src = [...today.src, ...bank.src];
 
 // The lands.
 const landFile = read('lands.json') as { lands: any[]; quarters: { id: string; label: string }[] };
