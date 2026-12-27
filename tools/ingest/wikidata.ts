@@ -44,7 +44,7 @@ import { wasPublished } from './lib/published.ts';
 import { Registry } from './lib/registry.ts';
 import { datesOfEntity } from './lib/date-source.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleFile } from './lib/rule.ts';
-import { abroadIn, stateFile, stateInSentence, stateRowsOf, type StateRow } from './lib/states.ts';
+import { abroadIn, partyOfItsTime, stateFile, stateInSentence, stateRowsOf, type StateRow } from './lib/states.ts';
 import { tellApart } from './lib/tellapart.ts';
 import { tiesFile } from './lib/ties.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
@@ -408,18 +408,20 @@ const byArticles = <T extends { e: WdEntity }>(list: T[]): T[] => list.sort((a, 
 const ABROAD = abroadIn(STATES).ids;
 const ofThisGround = (id: string): boolean => !ABROAD.has(id);
 
+const todayTakesPart = (when: { start?: { y: number }; end?: { y: number } }): boolean => partyOfItsTime(states.get(idOf.get(country().wikidata) ?? ''), when);
+
 type Event = { e: WdEntity; kind: string; src: Src[]; start?: DateV; end?: DateV; places: Place[]; states: string[] };
 const events: Event[] = [];
 for (const { e, kind } of wanted.event) {
   if (LEFT_BY_NAME.has(e.q)) { bump('left out by name (schema/wikidata-types.json, `out`)'); continue; }
   const places = placesIn(e, 'P276', 'P131');
-  const states = [...new Set(ids(e, 'P710').flatMap((q) => recordOf(q, 'state') ?? []))];
+  const when = datesOfEvent(e, ABOUT);
+  const states = [...new Set(ids(e, 'P710').flatMap((q) => (q === country().wikidata && !todayTakesPart(when) ? [] : recordOf(q, 'state') ?? [])))];
   const got = keepEvent(kind, { places: places.length, states: states.filter(ofThisGround).length, row: TIED.has(e.q) || PARTIES.has(e.q) });
   if (!got.keep) { bump(got.why); continue; }
   if (!isLatin(e.en)) { bump('event with a tie and no English name'); console.log(`  no English name: ${e.q} (event)`); continue; }
   if (unsafe(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
   const src = [srcOf(e.q)];
-  const when = datesOfEvent(e, ABOUT);
   for (const why of when.left) { bump(why); console.log(`  ${why}: ${e.q} "${e.en}"`); }
   events.push({ e, kind, src, places, states, ...datesFrom(e, src, when.start, when.end) });
 }
@@ -773,7 +775,7 @@ for (const v of events) {
   if (told.untold.length) {
     unshown = true; bump('participant of no known type in a list that holds people: not called a party', told.untold.length); console.log(`  a list of people: ${e.q} "${e.en}", ${told.untold.length} with no type`); }
   let parties: (Party | undefined)[] = told.parties.map((q) => {
-    const target = recordOf(q, 'state', 'person', 'group');
+    const target = q === country().wikidata && !todayTakesPart(v) ? undefined : recordOf(q, 'state', 'person', 'group');
     if (target) { add('had_participant', target); return { id: target, label: labelAt.get(target)! }; }
     const row = PARTY_OF.find((r) => r.wikidata === q && (!r.in || partOf.get(e.q)!.includes(r.in)));
     if (row) tied.push(row);
@@ -849,10 +851,10 @@ for (const v of events) {
   // An event of a war whose sides a page names: the line of the tie names the war, and not one party of it.
   const whole = partOf.get(e.q)!.find((w) => PARTIES.has(w));
   const ofWar = whole && `Part of the ${PARTIES.get(whole)!.label}.`;
-  const tie = places.length ? undefined : TIED.get(e.q)?.[2] ?? ofWar ?? tieOfEvent(parties) ?? (sides?.flat().some((p) => p.label === country().name) ? `${country().name} was one of the parties.` : undefined);
+  const tie = places.length ? undefined : TIED.get(e.q)?.[2] ?? ofWar ?? tieOfEvent(parties.filter((p) => !p?.id || ofThisGround(p.id))) ?? (sides?.flat().some((p) => p.label === country().name) ? `${country().name} was one of the parties.` : undefined);
   push('event', {
     id, kind, label, names: namesWith(e, label),
-    desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : []), parties, sides ?? (opposed ? 'opposed' : allied ? 'allied' : undefined)),
+    desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : []), parties, sides ?? (opposed ? 'opposed' : allied ? 'allied' : undefined), kind === 'war' && !e.c.P585 && !end),
     ...(tie ? { tie } : {}), ...datesOfEntity(src, e.q, start, end), rel, facts, ext: { wikidata: e.q }, src, prov: PROV,
     imp: e.nsl >= 20 ? 2 : 3, ...(flags.length ? { flags } : {}), ...(care.length ? { x: { care } } : {}),
   }, e);

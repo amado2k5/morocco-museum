@@ -265,7 +265,7 @@ export function tieOfRuler(list: WordedRule[]): string {
     // "ruled from 1259 and from 1269 to 1286": beside an open rule, a span is written with "from" as well.
     const open = g.some((s) => s.from !== undefined && s.to === undefined);
     const years = g.map((s) => yearsInWords(s, open)).filter(Boolean);
-    return `${who(g[0]!)}${years.length ? `, ruled ${years.join(' and ')}` : ''}`;
+    return `${who(g[0]!)}${years.length ? `, ruled ${listed(years)}` : ''}`;
   });
   return parts.length ? `${capital(parts.join('; '))}.` : '';
 }
@@ -280,7 +280,7 @@ export function lineOfRuler(list: WordedRule[], before?: string): string {
     const years = g.map((s) => yearsInWords(s, true)).filter(Boolean);
     // "Amir of the Emirate of Sijilmassa (758 CE to 1055)": with no year of the rule, the years of the state say the time.
     const span = years.length ? undefined : g[0]!.stateYears;
-    return `${who(g[0]!)}${years.length ? ` ${years.join(' and ')}` : span ? ` (${yearInWords(span[0])} to ${yearInWords(span[1])})` : ''}`;
+    return `${who(g[0]!)}${years.length ? `${who(g[0]!).includes(', ') ? ',' : ''} ${listed(years)}` : span ? ` (${yearInWords(span[0])} to ${yearInWords(span[1])})` : ''}`;
   });
   if (!parts.length) return '';
   return `${capital(parts.join('; '))}${before && list.length === 1 ? `, after ${before}` : ''}.`;
@@ -578,13 +578,16 @@ const span = (start: DateV | undefined, end: DateV | undefined): string => {
 export type Party = { id?: string; label: string };
 const inSentence = (p: Party): string => (!/^(?:person|event)\//.test(p.id ?? '') && STATE_WORD.test(p.label) ? stateInSentence(p.label) : p.label.replace(/^The (?=\p{Lu})/u, 'the '));
 
+/** So many parties stand in the line of an event by name. */
+const MOST_PARTIES = 5;
+
 /**
  * The line under the name of an event, from its statements: "Battle of 1437 at Tangier.", "Battle of 1921 at X,
  * between A and B." The word "between" needs two sides (`sides`); a list of two participants says that both took part. Two are named only when the source names two and both have a name: with one of
  * three missing, "between" would be wrong. `parties` are all that the source names. `sides` are the two sides of a war, from a page
- * that was read (schema/record-fixes.json, `parties`).
+ * that was read (schema/record-fixes.json, `parties`). `open` says that the source gives a first year and no last one: "War from 1121".
  */
-export function lineOfEvent(kind: string, kindWord: string, start: DateV | undefined, end: DateV | undefined, places: LinePlace[], parties: (Party | undefined)[], sides?: Party[][] | 'opposed' | 'allied'): string {
+export function lineOfEvent(kind: string, kindWord: string, start: DateV | undefined, end: DateV | undefined, places: LinePlace[], parties: (Party | undefined)[], sides?: Party[][] | 'opposed' | 'allied', open = false): string {
   // A law is known by its day.
   const when = kind === 'law' && start && !doubtful(start) ? dateInWords(start) : span(start, end), where = whereOf(kind, places);
   const known = parties.filter((p): p is Party => p !== undefined);
@@ -593,9 +596,11 @@ export function lineOfEvent(kind: string, kindWord: string, start: DateV | undef
     : both && sides === 'opposed' ? `, between ${inSentence(known[0]!)} and ${inSentence(known[1]!)}`
       : both ? `; ${inSentence(known[0]!)} and ${inSentence(known[1]!)} took part${sides === 'allied' ? '; the source names no other party' : ''}` : '';
   const states = known.filter((p) => p.id?.startsWith('state/'));
-  const told = !between && !where && states.length ? `; ${listed(states.map(inSentence))} took part` : '';
+  // Whom the source names stands here in full, and "others" says that there were more: the Sand War is no war of Morocco and France alone.
+  const shown = known.slice(0, MOST_PARTIES).map(inSentence);
+  const told = !between && !where && states.length ? `; ${listed(shown.length < parties.length ? [...shown, 'others'] : shown)} took part` : '';
   const signed = kind === 'treaty' && where ? `, signed ${where.replace(/^in /, 'in ')}` : where ? ` ${where}` : '';
-  return `${capital(kindWord)}${when ? ` of ${when}` : ''}${signed}${between}${told}.`;
+  return `${capital(kindWord)}${when ? ` ${open ? 'from' : 'of'} ${when}` : ''}${signed}${between}${told}.`;
 }
 
 /** The clause that ties an event outside the places of the museum: the states of the museum that took part. */

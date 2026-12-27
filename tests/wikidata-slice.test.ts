@@ -467,10 +467,12 @@ test('the line of an event is built from its statements, and names two sides onl
   assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, land, [s, p]), 'Battle of 1437 in A Province; the A Sultanate and the Kingdom of B took part.');
   assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, land, [s, p], 'allied'), 'Battle of 1437 in A Province; the A Sultanate and the Kingdom of B took part; the source names no other party.');
   assert.equal(lineOfEvent('battle', 'battle', y(1437), undefined, town, [s, undefined]), 'Battle of 1437 at A Town.');
-  assert.equal(lineOfEvent('war', 'war', y(1859), y(1860), [], [s, undefined, p]), 'War of 1859 to 1860; the A Sultanate took part.');
+  assert.equal(lineOfEvent('war', 'war', y(1859), y(1860), [], [s, undefined, p]), 'War of 1859 to 1860; the A Sultanate, the Kingdom of B and others took part.');
+  assert.equal(lineOfEvent('war', 'war', y(1121), undefined, [], [s, p], undefined, true), 'War from 1121; the A Sultanate and the Kingdom of B took part.');
   assert.equal(lineOfEvent('treaty', 'treaty', y(1912), undefined, town, []), 'Treaty of 1912, signed at A Town.');
   assert.equal(lineOfEvent('law', 'law', { y: 1930, m: 5, d: 16, p: 'day' }, undefined, [], []), 'Law of 16 May 1930.');
   assert.equal(lineOfEvent('battle', 'battle', { ...y(1437), note: 'or 1438' }, undefined, town, []), 'Battle at A Town.');
+  assert.equal(lineOfEvent('war', 'war', y(1978), undefined, [], [s, { label: 'United States' }]), 'War of 1978; the A Sultanate and the United States took part.');
   assert.equal(tieOfEvent([s, p]), 'The A Sultanate took part.');
   assert.equal(tieOfEvent([p, undefined]), undefined);
   assert.equal(tieOfEvent([{ id: 'state/france', label: 'France' }, s]), 'France and the A Sultanate took part.');
