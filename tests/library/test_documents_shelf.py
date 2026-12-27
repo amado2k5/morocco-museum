@@ -296,7 +296,7 @@ class Shelf(unittest.TestCase):
 
     def test_a_day_is_found_as_a_document_prints_it(self):
         found = lambda iso, text: documents.prints_day(text, iso)
-        for iso, text in (('2024-10-01', 'Distr.: General 1 October 2024'), ('2005-10-01', 'du 1er octobre 2005'), ('2011-03-09', 'mercredi 09 mars 2011'),
+        for iso, text in (('2005-09-07', '7 de septiembre de 2005'), ('2007-02-14', '14 de febrero de 2007'), ('2024-10-01', 'Distr.: General 1 October 2024'), ('2005-10-01', 'du 1er octobre 2005'), ('2011-03-09', 'mercredi 09 mars 2011'),
                           ('2016-02-18', '9 Joumada I 1437 (18-2-2016)'), ('2015-11-06', 'vendredi 06/11/2015'), ('2015-11-06', '06 نونبر 2015'),
                           ('2022-03-14', '11شعبان 14( 1443مارس )2022'), ('2011-07-30', '28 شعبان 1432 (30 يوليو 2011)'), ('2020-03', 'ﻣﺎرس 2020'), ('2004-04', 'Avril 2004'), ('2011', 'EDITION 2011')):
             self.assertTrue(found(iso, text), (iso, text))
