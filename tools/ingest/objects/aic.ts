@@ -21,7 +21,7 @@ const PEOPLE = /\bConfederation$/;
 
 /**
  * The holder writes the place twice: "Morocco" as the place of origin, and the whole of it on the line of the artist:
- * "Morocco, Fès", "Probably Morocco", "Morocco, Egypt, Syria, … or Persia". The longer line has the town and the doubt.
+ * "Morocco, Fès", "Probably Morocco", "Morocco, Syria, … or Persia". The longer line has the town and the doubt.
  */
 export function placeOf(a: Pick<Aic, 'place_of_origin' | 'artist_display'>): { country?: string; city?: string } {
   const country = clean(a.place_of_origin) || undefined;

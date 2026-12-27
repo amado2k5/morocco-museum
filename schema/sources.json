@@ -264,6 +264,6 @@
       "credit": "Münzkabinett der Staatlichen Museen zu Berlin",
       "desc": "The catalogue of the coin cabinet. Its texts and data are under CC BY-SA 4.0, and its pictures under the Public Domain Mark 1.0. The museum took eight coins of Juba II, from a hoard that was found in Morocco in 1907."
     },
-    {"id": "source/sefaria", "kind": "database", "label": "Sefaria", "publisher": "Sefaria", "url": "https://www.sefaria.org/", "lic": "cc0", "desc": "A library of Jewish texts. The museum takes the title and the author of one work from its list of versions, and copies no text."}
+    {"id": "source/sefaria", "kind": "database", "label": "Sefaria", "publisher": "Sefaria", "url": "https://www.sefaria.org/", "lic": "read-only", "desc": "A library of Jewish texts. Each version of a text there has a licence of its own. The museum takes the title and the author of one work, and copies no text."}
   ]
 }

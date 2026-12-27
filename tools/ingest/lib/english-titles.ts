@@ -44,7 +44,7 @@ export function titleProblems(titles: EnglishTitle[]): string[] {
   return out;
 }
 
-type Line = { id?: unknown; label?: unknown; desc?: unknown; names?: unknown; src?: unknown };
+type Line = { x?: unknown; id?: unknown; label?: unknown; desc?: unknown; names?: unknown; src?: unknown };
 
 /** The whole title at the source: a label that was cut with "…" gives way to the name of the file or to the description. */
 export function sourceTitle(rec: Line): string {
@@ -75,4 +75,6 @@ export function englishTitle(rec: Line, titles: Map<string, EnglishTitle> = engl
   if (!names.some((n) => n.t === old)) rec.names = [{ t: old, lang: t.lang }, ...names];
   if (String(rec.id).startsWith('media/') && !t.own) rec.desc = t.en;
   rec.label = t.en;
+  // The page says whose title stands at its head: it is the holder's no more.
+  if (rec.x && typeof rec.x === 'object' && 'titled' in rec.x) rec.x = { ...rec.x, titled: 'translated' };
 }
