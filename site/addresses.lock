@@ -1123,6 +1123,7 @@
 /people/profession/conductor/
 /people/profession/critic/
 /people/profession/dancer/
+/people/profession/deputy/
 /people/profession/designer/
 /people/profession/diplomat/
 /people/profession/director/
@@ -1152,12 +1153,12 @@
 /people/profession/illustrator/
 /people/profession/installation-artist/
 /people/profession/islamic-jurist/
+/people/profession/islamic-scholar/
 /people/profession/islamicist/
 /people/profession/journalist/
 /people/profession/judge/
 /people/profession/judoka/
 /people/profession/jurist/
-/people/profession/kickboxer/
 /people/profession/lawyer/
 /people/profession/legal-scholar/
 /people/profession/linguist/
@@ -1166,10 +1167,10 @@
 /people/profession/long-distance-runner/
 /people/profession/marathon-runner/
 /people/profession/mathematician/
+/people/profession/member-of-the-armed-forces/
 /people/profession/merchant/
 /people/profession/middle-distance-runner/
 /people/profession/military-officer/
-/people/profession/military-personnel/
 /people/profession/minister/
 /people/profession/model/
 /people/profession/muhaddith/
@@ -1202,6 +1203,7 @@
 /people/profession/racing-driver/
 /people/profession/radio-personality/
 /people/profession/rapper/
+/people/profession/record-producer/
 /people/profession/researcher/
 /people/profession/resistance-fighter/
 /people/profession/rugby-union-player/
@@ -1236,7 +1238,6 @@
 /people/profession/theologian/
 /people/profession/trade-unionist/
 /people/profession/translator/
-/people/profession/ulema/
 /people/profession/university-teacher/
 /people/profession/visual-artist/
 /people/profession/volleyball-player/
@@ -2021,7 +2022,6 @@
 /year/1966/people/
 /year/1967/
 /year/1968/
-/year/1968/people/
 /year/1969/
 /year/1969/people/
 /year/1970/
