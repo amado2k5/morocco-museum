@@ -218,9 +218,9 @@ for (const s of [...used].sort()) {
   count('written', im);
 }
 
-// 6. Write. An id of the last run must still have its record.
+// 6. Write. An id of the last run must still have its record, here or in another tool (the record from Wikidata takes the place of one that schema/im-out.json sends away).
 const written = new Set([...out.values()].flat().map((r) => r.id));
-const lost = registry.lost(written).filter((id) => !id.startsWith('source/'));
+const lost = registry.lost(written).filter((id) => !id.startsWith('source/') && !registry.has(id));
 if (lost.length) throw new Error(`These ids of the run before are gone, and no record has them as an alias: ${lost.join(', ')}`);
 const n: Record<string, number> = {};
 for (const cls of classFolders()) {

@@ -12,7 +12,7 @@ import { houseStyle } from './house-style.ts';
 import { guardLiving } from './living.ts';
 import { rankByHand } from './rank.ts';
 import { guardNames } from './names-guard.ts';
-import { DATA, WORK } from './paths.ts';
+import { DATA, ROOT, WORK } from './paths.ts';
 import { plainLabel } from './plain-names.ts';
 import type { Rec } from './types.ts';
 
@@ -206,12 +206,15 @@ function fnv1a(s: string): number {
 
 const SHARD_BYTES = 6 * 1024 * 1024;
 
+/** The records of islam.museum that a row of schema/im-out.json sends away: the record from Wikidata takes the place and the address. */
+const sentAway = (): Set<string> => new Set((JSON.parse(readFileSync(join(ROOT, 'schema', 'im-out.json'), 'utf8')) as { records: { id: string }[] }).records.map((r) => r.id));
+
 /** The Wikidata id of each record that islam.museum owns here, with its class ("person Q336990"), to its id. */
-export function ownedByIm(recs: Iterable<Rec> = imRecords(), byHand: Pick<ReturnType<typeof pairReader>, 'of'> = pairReader()): Map<string, string> {
+export function ownedByIm(recs: Iterable<Rec> = imRecords(), byHand: Pick<ReturnType<typeof pairReader>, 'of'> = pairReader(), away = sentAway()): Map<string, string> {
   const out = new Map<string, string>();
   // A record that only looks like the same thing (`x.apart`) does not stand for the entity.
   // One that a person joined with an entity (schema/record-fixes.json) does, also before the two were joined for the first time.
-  for (const r of recs) if (r.own === 'im') {
+  for (const r of recs) if (r.own === 'im' && !away.has(r.ext?.im ?? '')) {
     const q = byHand.of(r.ext?.im ?? '') ?? (r.x?.apart ? undefined : r.ext?.wikidata);
     if (q) out.set(`${r.id.slice(0, r.id.indexOf('/'))} ${q}`, r.id);
   }

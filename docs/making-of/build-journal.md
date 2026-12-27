@@ -650,11 +650,11 @@ began in one year, and about five rulers whose sources do not agree on the end o
 
 ## 27 December 2026: people (work order 04)
 
-The museum had about 160 people. It has 5,285 now. A person comes in by a birth, a death, a grave or work in a place of the museum, by an office of one
+The museum had about 160 people. It has 5,242 now. A person comes in by a birth, a death, a grave or work in a place of the museum, by an office of one
 of its states, by a work or a group of the museum, or by a must-not-miss list. Two people of every three have no date of death in the source. For
 them the page tells an office, a work or a record in sport or the arts, and nothing of a private life.
 
-**Who has no page.** 1,951 people have a tie and no second text that was read. 297 have no English label, and 232 who may be living have no public office, work or record in the source. The
+**Who has no page.** 1,951 people have a tie and no second text that was read. 295 have no English label, and 219 who may be living have no public office, work or record in the source. The
 counts are written by the tool; the names stay in the work folder.
 
 **What went wrong.** The first samples had people whose only tie was a citizenship, and offices told in the words of Wikidata. The rules were repaired, not the rows. A mosque of about 1600 had a
@@ -664,8 +664,15 @@ patron who died in 1540, and a building begun outside a life names no founder no
 "mystic" where the other says "Sufi". The rules are repaired. The other five are joined by hand, each with its evidence. Leo Africanus is one of them: islam.museum has him die about 1554, and Wikidata some time from
 1527 to 1555. islam.museum itself had the historian al-Nasiri twice, and a book of al-Qadi Iyad stood twice.
 
-**What waits.** The stored Wikidata is modern: 4,469 of the people belong to the last two chapters. The first three chapters and "After Rome" have nobody. 34 of the 126 people of the checklist have no
+**What waits.** The stored Wikidata is modern: 4,431 of the people belong to the last two chapters. The first three chapters and "After Rome" have nobody. 34 of the 126 people of the checklist have no
 record; work order 23 has the list. The chronicles of the library were not searched for more names.
+
+**The fresh reader** read the pages and named faults that no check had seen. Offices stood in the order of the source, so a minister was told first as a member of a party; they stand by rank now. The first
+sentence of an article alone was read for a word of a crime or a trial; the whole opening is read now for a person who may be living, and 19 people stay by hand, each with its reason. Some words of the source
+were wrong in English and have a row in `schema/values.json`.
+
+**What the reader found and the source does not repair.** At least eight people have died, by the opening of an article, and Wikidata has no date of death: their pages give the birth alone. A person with an office of the Sahrawi Arab
+Democratic Republic has it among the facts and not in the line under the name (entry 20 of `QUESTIONS.md`). The lines of Ibn Tumart, Fatima al-Fihriya and Maysara wait for the accounts of work orders 16 and 17.
 
 ## 27 December 2026: the land under the atlas (work order 13)
 
