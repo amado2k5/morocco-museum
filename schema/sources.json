@@ -127,7 +127,7 @@
       "lic": "cc-by",
       "terms": "CC BY 4.0",
       "credit": "Itiner-e: the digital atlas of ancient roads, © 2024 Brughmans, Pazout, de Soto and Bjerregaard Vahlstrup, CC BY 4.0",
-      "desc": "An atlas of the roads of the Roman world, drawn segment by segment, each with a word for how sure it is and often with its literature. The museum takes the 57 segments on land that lie wholly west of 1.95° west."
+      "desc": "An atlas of the roads of the Roman world, drawn segment by segment, each with a word for how sure it is and often with its literature. The museum takes the stretches on land that lie wholly west of 1.95° west."
     },
     {
       "id": "source/al-thurayya",
@@ -137,8 +137,8 @@
       "url": "https://github.com/althurayya/althurayya.github.io",
       "lic": "cc-by",
       "terms": "CC BY 4.0",
-      "credit": "al-Thurayya, Masoumeh Seydi and Maxim Romanov, CC BY 4.0",
-      "desc": "A gazetteer of the early Islamic world with its places and the routes between them. It names no source for a single route, so the museum shows a route only as a line on the page of a place."
+      "credit": "al-Ṯurayyā Gazetteer Project, https://github.com/althurayya/althurayya.github.io, licensed under CC BY 4.0; the museum took single places and routes from it and changed the spelling of the names",
+      "desc": "A gazetteer of the early Islamic world with its places and the routes between them. Its places and almost all its routes were taken from the maps of Georgette Cornu, Atlas du monde arabo-islamique à l'époque classique (Leiden, 1983). It names no source for a single route, so the museum shows a route only as a line on the page of a place."
     },
     {
       "id": "source/epigraphic-database-heidelberg",

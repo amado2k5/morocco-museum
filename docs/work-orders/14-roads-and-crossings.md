@@ -2,7 +2,8 @@
 
 State: built on 27 December 2026, but for the crossings of rule 11, which wait for an answer (entry 38 of
 [the questions](QUESTIONS.md)). Entries 39 to 41 say where the build differs from the text below. The gazetteer has 47 routes with an
-end in the frame of the maps, 41 of them with both; the 37 below were counted in a smaller box.
+end in the frame of the maps, 41 of them with both; the 37 below were counted in a smaller box. Three segments are second
+copies of others, so two rows form no chain and not five.
 
 ## 1. Goal
 

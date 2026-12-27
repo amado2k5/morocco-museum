@@ -763,10 +763,13 @@ tell the private life of a named person.
 
 ## 27 December 2026: the roads (work order 14)
 
-**The Roman roads of Tingitana.** One route with 29 stretches, from 57 of the 109 segments that the atlas Itiner-e has in and around Morocco. Of the others, 25 are sea lanes, 25 lie in Algeria and 2 cross the line between. Each row has its two ends, its length, the
-word of the source for how sure it is, and the literature that the source names. Five rows have segments that do not follow one another, so they give the length of each and no sum.
+**The Roman roads of Tingitana.** One route with 28 stretches, from 56 of the 109 segments that the atlas Itiner-e has in and around Morocco. Of the others, 25 are sea lanes, 25 lie east of 1.95° west, 2 cross that line, and one is the rest of a stretch that crosses it. The longest
+of those left out is a hypothetical road of 431 km from Volubilis to Numerus Syrorum. Each row has its two ends, its length, the word of the source for how sure it is, and the literature where the source names some.
 
-**A near place is not yet the right one.** The rule joined an end to any listed place within two kilometres. A stretch of Volubilis would then have led to Koudia Aicha. An end now needs the name as well, and 12 have a record.
+**What the length means.** A fresh reader compared every row with the source. Three lines stood there two times and were counted twice. Worse, the atlas gives a piece of way that two roads share to one of them only: the line called Thamusida to Volubilis
+reaches neither. Its 38.6 km would have passed for the way between two places that lie 91 km apart. Such a row now says which end it does not reach.
+
+**A near place is not yet the right one.** The rule joined an end to any listed place within two kilometres. The Sidi Moussa end of one road would then have led to Bou Rebaa. An end now needs the name as well, and 12 have a record.
 
 **The medieval routes.** The gazetteer al-Thurayya gives no source for a single route, so a route is a line on the page of a place and no road of its own. A place joins a record only when the Arabic name fits and it lies within 10 kilometres. Six do: Fez, Tangier,
 Taza, Sijilmasa, Basra and Volubilis. The first run had joined Walila to the commune of Oualili, which has the same name and lies around the ruins; communes are out of the choice now.

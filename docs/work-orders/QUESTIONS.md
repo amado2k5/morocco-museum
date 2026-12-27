@@ -441,65 +441,66 @@ Spartell and the Villa Muneria in Tangier (Washington 61198 and 154198) and a ha
 
 - Three of the ways are the journey of one traveller (Foucauld 1883 and 1884, Lenz 1880), and a fourth that of Ibn Battuta. Their title must say so: "the way that Foucauld took".
 - al-Bakri's road from Sijilmasa to Aghmat crosses the High Atlas and names no pass. The way through the gap of Taza names the gap and not the town. The Strait is three distances from three pages and no journey told in order.
+- The way through the gap of Taza is cut at Djeraoua, though the book goes on to Kairouan, and the way over the Tizi n'Telouet at Telouet, though Foucauld goes on to Tikirt.
 - Five stops are matches to a commune of today with the name (Telouet, Guers Tiaallaline, En-Nzala, Ksabi Moulouya, Mzouda). "Qçar es Souq" is Errachidia, "Caçr Maçmouda" Ksar es-Seghir and "Ourzazat" Ouarzazate by the
   reader's judgment, and no record says so yet.
 - No book of the shelf gives the Tizi n'Test in stages, and none gives Fez, Taza and Oujda in stages with their times.
 
-1. The nine get a page, each with its pages as the source of every stretch, and a stop whose match is only a judgment stays in words.
-2. Only the roads that a book of roads gives (al-Bakri: Fez to Sijilmasa, Sijilmasa to Aghmat, Tangier to Fez, Aghmat to Fez, the way through the gap of Taza) get a page; the journeys of travellers wait for a kind of their own.
-3. None yet.
+1. The nine get a page, each with its pages as the source of every stretch, and the eight matches just named are approved with them.
+2. The matches are not approved and stay in words. Then the Strait, the Tizi n'Telouet and the Tizi n'Talghemt fall below two records and get no page. Five or six pages are left; the way through the gap of Taza hangs on whether the gap may stand for the town.
+3. Only the roads that a book of roads gives (al-Bakri: Fez to Sijilmasa, Sijilmasa to Aghmat, Tangier to Fez, Aghmat to Fez, the way through the gap of Taza) get a page; the journeys of travellers wait for a kind of their own.
+4. None yet.
 
 **Pick:** 1. Rule 11 lets nobody write a row before the answer, so `schema/routes.json` has no row. The tool and its checks are ready for it.
 
-## 39. Order 14: the 29 stretches of the Roman roads, as a lead for named roads (rule 18)
+## 39. Order 14: the 28 stretches of the Roman roads, as a lead for named roads (rule 18)
 
 **Found.** Itiner-e has no order of the stretches and no name for a road. Its field for the itinerary could join some of them to one.
 
-| Row | Ends | Segments | Itinerary | How sure |
-|---|---|---|---|---|
-| 1 | Tingi – Tamuda | 963, 4400, 19013 | none named | Conjectured |
-| 2 | Ad Mercuri – Zilil | 970, 4407, 19019, 19020 | Itinerarium Antonini | Conjectured |
-| 3 | Tabernae – Lixus | 978, 4415, 19026 | Itinerarium Antonini | Conjectured |
-| 4 | Cottae – Zilil | 4404, 19017 | none named | Hypothetical |
-| 5 | Aquae Dacicae – Sidi Moussa Bou Fri | 4433, 19042 | none named | Conjectured |
-| 6 | Sidi Moussa – Volubilis | 4434, 19044 | none named | Conjectured |
-| 7 | Tingi – Zilil | 19014, 19015, 19016, 19021 | none named | Conjectured |
-| 8 | Tingi – Cottae | 19018 | none named | Hypothetical |
-| 9 | Ad Mercuri – Ad Novas | 19022, 19023 | Itinerarium Antonini | Conjectured |
-| 10 | Zilil – Tabernae | 19024, 19025 | Itinerarium Antonini | Conjectured |
-| 11 | Oppidum Novum – Ad Novas | 19027, 19028 | Itinerarium Antonini | Conjectured |
-| 12 | Oppidum Novum – Ferme Priou | 19029, 19030, 19031 | Itinerarium Antonini | Conjectured |
-| 13 | Lixus – Banasa | 19032 | Itinerarium Antonini | Conjectured |
-| 14 | Banasa – Thamusida | 19033 | Itinerarium Antonini | Conjectured |
-| 15 | Thamusida – Sala | 19034 | Itinerarium Antonini | Conjectured |
-| 16 | Banasa – Vopiscianis | 19035 | none named | Conjectured |
-| 17 | Ferme Priou – Thamusida | 19036, 19037 | none named | Conjectured |
-| 18 | Aquae Dacicae – Volubilis | 19038, 19039, 19054 | Itinerarium Antonini | Conjectured (38 km), Certain (0.8 km) |
-| 19 | Ferme Priou – Aquae Dacicae | 19040, 19041 | none named | Conjectured |
-| 20 | Sidi Moussa Bou Fri – Tocolosida | 19045, 19058, 19059 | none named | Conjectured |
-| 21 | Volubilis – Tocolosida | 19046, 19047 | Itinerarium Antonini | Certain |
-| 22 | Tamuda – Septem | 19048 | none named | Hypothetical |
-| 23 | Tabernae – Ad Novas | 19049 | none named | Hypothetical |
-| 24 | Zilil – Ad Novas | 19050 | none named | Conjectured |
-| 25 | Vopiscianis – Aquae Dacicae | 19051 | Itinerarium Antonini | Conjectured |
-| 26 | Thamusida – Volubilis | 19052, 19053 | none named | Conjectured |
-| 27 | Tingi – Ad Mercuri | 19055, 19056, 19057 | Itinerarium Antonini | Conjectured |
-| 28 | Lemnis – Ad Fratres | 19221 | Itinerarium Antonini | Conjectured |
-| 29 | Rusaddir – Lemnis | 19301 | Itinerarium Antonini | Conjectured |
+| Row | Ends | Segments | Itinerary | How sure | The line does not reach |
+|---|---|---|---|---|---|
+| 1 | Tingi – Tamuda | 963, 4400, 19013 | none named | Conjectured |  |
+| 2 | Ad Mercuri – Zilil | 970, 4407, 19019, 19020 | Itinerarium Antonini | Conjectured |  |
+| 3 | Tabernae – Lixus | 978, 4415, 19026 | Itinerarium Antonini | Conjectured |  |
+| 4 | Cottae – Zilil | 4404, 19017 | none named | Hypothetical | Zilil |
+| 5 | Aquae Dacicae – Sidi Moussa Bou Fri | 4433, 19042 | none named | Conjectured |  |
+| 6 | Sidi Moussa – Volubilis | 4434, 19044 | none named | Conjectured |  |
+| 7 | Tingi – Zilil | 19014, 19015, 19016, 19021 | none named | Conjectured | Tingi |
+| 8 | Tingi – Cottae | 19018 | none named | Hypothetical | Tingi |
+| 9 | Ad Mercuri – Ad Novas | 19022, 19023 | Itinerarium Antonini | Conjectured |  |
+| 10 | Zilil – Tabernae | 19024, 19025 | Itinerarium Antonini | Conjectured |  |
+| 11 | Oppidum Novum – Ad Novas | 19027, 19028 | Itinerarium Antonini | Conjectured |  |
+| 12 | Oppidum Novum – Ferme Priou | 19029, 19030, 19031 | Itinerarium Antonini | Conjectured |  |
+| 13 | Lixus – Banasa | 19032 | Itinerarium Antonini | Conjectured |  |
+| 14 | Banasa – Thamusida | 19033 | Itinerarium Antonini | Conjectured |  |
+| 15 | Thamusida – Sala | 19034 | Itinerarium Antonini | Conjectured |  |
+| 16 | Banasa – Vopiscianis | 19035 | none named | Conjectured |  |
+| 17 | Ferme Priou – Thamusida | 19036, 19037 | none named | Conjectured |  |
+| 18 | Aquae Dacicae – Volubilis | 19038, 19039, 19054 | Itinerarium Antonini | Conjectured (38 km), Certain (0.8 km) |  |
+| 19 | Ferme Priou – Aquae Dacicae | 19040, 19041 | none named | Conjectured |  |
+| 20 | Sidi Moussa Bou Fri – Tocolosida | 19045, 19058, 19059 | none named | Conjectured |  |
+| 21 | Volubilis – Tocolosida | 19046, 19047 | Itinerarium Antonini | Certain |  |
+| 22 | Tamuda – Septem | 19048 | none named | Hypothetical |  |
+| 23 | Tabernae – Ad Novas | 19049 | none named | Hypothetical |  |
+| 24 | Zilil – Ad Novas | 19050 | none named | Conjectured | Zilil |
+| 25 | Vopiscianis – Aquae Dacicae | 19051 | Itinerarium Antonini | Conjectured |  |
+| 26 | Thamusida – Volubilis | 19052, 19053 | none named | Conjectured | Thamusida and Volubilis |
+| 27 | Tingi – Ad Mercuri | 19055, 19056, 19057 | Itinerarium Antonini | Conjectured |  |
+| 28 | Rusaddir – Lemnis | 19301 | Itinerarium Antonini | Conjectured |  |
 
-1. One route with 29 rows, as built.
+1. One route with 28 rows, as built. The order counts 29: Lemnis – Ad Fratres is out, because one of its two segments crosses 1.95° west and half a stretch would pass for the whole.
 2. A second reader lays the rows with the word "Itinerarium Antonini" beside the text of the itinerary, and makes its two roads of Tingitana from them.
 
 **Pick:** 1, built, as rule 2 says. 2 needs the text of the itinerary on the shelf.
 
 ## 40. Order 14: an end of a stretch that is near a place with another name
 
-**Found.** Rule 3 joins an end to a listed place within 2 km. For some ends that place is another one: Ain Dalia, Rirha, Fghaina, Bou Rebaa and Koudia Aicha lie near an end that the segment calls by another name.
+**Found.** Rule 3 joins an end to a listed place within 2 km. For some ends that place is another one: Ain Dalia, Rirha, Fghaina, Bou Rebaa and Koudia Aicha lie near an end that the segment calls by another name. The other way round, six ends stay in words although a record has that name: Tabernae, Cottae, Aquae Dacicae and Sidi Moussa lie about 2.5 to 4 km from it, Vopiscianis about 14 km and Ad Novas 20 km or more.
 
 1. An end joins a place only when the name fits too. A name means one place in the whole data set, so it joins in every row once it lay within 2 km in one.
-2. The distance alone joins, as the rule says. Then a stretch of Volubilis would lead to Koudia Aicha.
+2. The distance alone joins, as the rule says. Then the Sidi Moussa end of the road from Volubilis would lead to Bou Rebaa.
 
-**Pick:** 1, built: 12 ends have a record. Sidi Moussa and Sidi Moussa Bou Fri stay two names.
+**Pick:** 1, built: 12 ends have a record. Ad Mercuri is an exception: the point of Pleiades is within 2 km of a joint of the segments and 2.1 to 2.5 km from their end, and Pleiades marks the place as not sure. The source of each such row says so. Sidi Moussa and Sidi Moussa Bou Fri stay two names.
 
 ## 41. Order 14: three things that the sources do not give
 

@@ -13,7 +13,7 @@ import { writeImports } from './lib/imports.ts';
 import { allRecords, writeShards } from './lib/jsonl.ts';
 import { liveLines } from './lib/manifest.ts';
 import { RAW, ROOT } from './lib/paths.ts';
-import { handProblems, handRecord, isBend, joinedBy, joinTown, placesOfEnds, romanRows, whyOut, type HandRoute, type Segment, type Town, type Way } from './lib/roads.ts';
+import { handProblems, handRecord, isBend, joinedBy, joinTown, placesOfEnds, romanRows, sortOut, type HandRoute, type Segment, type Town, type Way } from './lib/roads.ts';
 import type { Rec, Src } from './lib/types.ts';
 import { HARVESTED } from './lib/wd.ts';
 
@@ -31,16 +31,17 @@ const byPleiades = new Map(records.flatMap((r) => [r.ext?.pleiades ?? []].flat()
 
 // 1. The Roman route.
 const segments = json<{ features: Segment[] }>(join(RAW, ITINER)).features;
-const used = segments.filter((f) => !whyOut(f)), out = segments.flatMap((f) => whyOut(f) ?? []);
+const { used, out } = sortOut(segments);
 const { joined, other } = placesOfEnds(used);
 const recordOf = (end: string): string | undefined => { const p = joined.get(end); return p && byPleiades.get(p.pleiades); };
-const rows = romanRows(used, recordOf, { id: 'source/itiner-e', url: lineOf(ITINER).source_url!, at: HARVESTED });
+const rows = romanRows(used, joined, recordOf, { id: 'source/itiner-e', url: lineOf(ITINER).source_url!, at: HARVESTED });
 const passes = [...new Set(rows.flatMap((r) => [r.stretch.from.id, r.stretch.to.id]).filter((x): x is string => !!x))].sort();
 const roman: Rec = {
   id: 'route/roman-roads-of-tingitana', kind: 'roman-road', label: 'Roman roads of Tingitana',
-  desc: 'The Roman roads of northern Morocco, stretch by stretch, as the atlas Itiner-e draws them.',
-  rel: [['in_period', 'period/roman-tingitana', { s: 0, by: 'text' }], ...passes.map((id) => ['passes', id, { s: rows.find((r) => r.stretch.from.id === id || r.stretch.to.id === id)!.stretch.s! }] as [string, string, Record<string, unknown>])],
-  stretches: rows.map((r) => r.stretch), src: rows.map((r) => r.src), prov: PROV, imp: 2,
+  desc: 'Roman roads in northern Morocco and just east of it, stretch by stretch, as the atlas Itiner-e draws them.',
+  // The chapter is this museum's own judgment: the source gives no date.
+  rel: [['in_period', 'period/roman-tingitana', { s: rows.length, by: 'text' }], ...passes.map((id) => ['passes', id, { s: rows.find((r) => r.stretch.from.id === id || r.stretch.to.id === id)!.stretch.s! }] as [string, string, Record<string, unknown>])],
+  stretches: rows.map((r) => r.stretch), src: [...rows.map((r) => r.src), { id: 'source/morocco-museum', loc: 'the chapter of the Roman roads', note: 'The atlas gives no date for these roads. The museum puts them in the chapter of the Roman province.' }], prov: PROV, imp: 2,
 } as Rec;
 
 // 2. The roads that a reader took from books.
@@ -53,7 +54,7 @@ const routes = [roman, ...hand.map((r) => handRecord(r, PROV))];
 type Feature<P> = { geometry: { coordinates: P }; properties: Record<string, never> };
 const towns = new Map(json<{ features: Feature<[number, number]>[] }>(join(RAW, THURAYYA, 'places.json')).features.map((f): [string, Town] => {
   const c = (f.properties as unknown as { cornuData: Record<string, string> }).cornuData, [lon, lat] = f.geometry.coordinates;
-  return [c.cornu_URI!, { key: c.cornu_URI!, en: (c.toponym_search || c.toponym_translit!).split(',')[0]!.trim(), ar: `${c.toponym_arabic ?? ''}،${c.toponym_arabic_other ?? ''}`.split(/[،,]/).map((s) => s.trim()).filter(Boolean), geo: [Number(lat), Number(lon)] }];
+  return [c.cornu_URI!, { key: c.cornu_URI!, en: (c.toponym_search || c.toponym_translit!).split(',').map((s) => s.trim()).filter((s, i, l) => s && l.indexOf(s) === i).slice(0, 2).join(' or '), ar: `${c.toponym_arabic ?? ''}،${c.toponym_arabic_other ?? ''}`.split(/[،,]/).map((s) => s.trim()).filter(Boolean), geo: [Number(lat), Number(lon)] }];
 }));
 const inBox = ([lon, lat]: [number, number]): boolean => !('why' in framed([lat, lon]));
 const allWays = json<{ features: Feature<[number, number][]>[] }>(join(RAW, THURAYYA, 'routes.json')).features.map((f) => {
@@ -65,6 +66,8 @@ const TOWNS = new Set(['city', 'town', 'ancient-city', 'ancient-place', 'archaeo
 const candidates = records.filter((r) => TOWNS.has(r.kind));
 const near = allWays.filter((w) => w.ends > 0), keys = [...new Set(near.flatMap((w) => [w.from, w.to]))].filter((k) => !isBend(k)).sort();
 const recordOfTown = new Map(keys.flatMap((k) => { const t = towns.get(k), j = t && joinTown(t, candidates); return j ? [[k, j] as const] : []; }));
+const twice = [...recordOfTown].filter(([k, j]) => [...recordOfTown].some(([x, y]) => x !== k && y.id === j.id));
+if (twice.length) throw new Error(`two places of al-Thurayya join one record: ${twice.map(([k, j]) => `${k} ${j.id}`).join(', ')}`);
 const gazetteer: Src[] = [], medieval: { place: string; to: string; id?: string; s: number }[] = [], shown = new Set<string>();
 for (const [key, j] of [...recordOfTown].sort((a, b) => (a[1].id < b[1].id ? -1 : 1))) {
   for (const w of joinedBy(key, allWays as Way[])) {
@@ -78,17 +81,17 @@ for (const [key, j] of [...recordOfTown].sort((a, b) => (a[1].id < b[1].id ? -1 
   }
 }
 
-console.log(`Itiner-e: ${segments.length} segments = ${used.length} used + ${count(out)}`);
+console.log(`Itiner-e: ${segments.length} segments = ${used.length} used + ${count(out.map((x) => x.why))}`);
 console.log(`rows ${rows.length}; by certainty (segments): ${count(used.map((f) => f.properties.properties.segmentCertainty))}; ends with a record: ${passes.length}`);
 console.log(`al-Thurayya: ${near.length} routes with an end in the box (${near.filter((w) => w.ends === 2).length} with both); joined places ${recordOfTown.size}; routes shown ${near.filter((w) => shown.has(w.id)).length} of the ${near.length}, and ${allWays.filter((w) => !w.ends && shown.has(w.id)).length} beyond; lines on pages ${medieval.length}`);
 if (LIST) {
   for (const [i, r] of rows.entries()) {
     const e = (x: { t: string; id?: string }) => `${x.t}${x.id ? ` [${x.id}]` : ''}`;
-    console.log(`  ${i + 1}. ${e(r.stretch.from)} – ${e(r.stretch.to)} | ${r.stretch.km!.join(' + ')} km | ${r.stretch.cert} | ${r.src.loc} | ${r.src.note}`);
+    console.log(`  ${i + 1}. ${e(r.stretch.from)} – ${e(r.stretch.to)} | ${r.stretch.km!.join(' + ')} km${r.stretch.short ? `, does not come near ${r.stretch.short.join(' and ')}` : ''} | ${r.stretch.cert} | ${r.src.loc} | ${r.src.note}`);
   }
   for (const [name, p] of joined) console.log(`  end "${name}" = ${p.name} (Pleiades ${p.pleiades}), ${p.km.toFixed(2)} km: ${byPleiades.get(p.pleiades) ?? 'no record, stays in words'}`);
   for (const p of other) console.log(`  near, under another name, not joined: ${p.name} (${byPleiades.get(p.pleiades) ?? 'no record'}), ${p.km.toFixed(2)} km from an end of ${p.at}`);
-  for (const f of segments) { const why = whyOut(f); if (why) console.log(`  out: ${f.properties.properties._id} ${f.properties.properties.name}: ${why}`); }
+  for (const { f, why } of out) console.log(`  out: ${f.properties.properties._id} ${f.properties.properties.name}, ${f.properties.properties._lengthInKm.toFixed(1)} km: ${why}`);
   for (const k of keys) { const j = recordOfTown.get(k), t = towns.get(k)!; console.log(`  ${k} ${t.en} ${t.ar.join(', ')}: ${j ? `${j.id}, ${j.km.toFixed(1)} km` : 'no record, stays in words'}`); }
   for (const m of medieval) console.log(`  ${m.place} – ${m.to}${m.id ? ` [${m.id}]` : ''}: ${gazetteer[m.s]!.loc}`);
   for (const w of near) if (!shown.has(w.id)) console.log(`  route not shown, no end with a record: ${w.from} – ${w.to}`);

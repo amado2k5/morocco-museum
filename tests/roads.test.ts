@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { thurayya } from '../site/lib/derived.ts';
 import { load } from '../site/lib/store.ts';
-import { handProblems, handRecord, isChain, joinedBy, joinTown, placesOfEnds, romanRows, whyOut, type HandRoute, type Segment } from '../tools/ingest/lib/roads.ts';
+import { handProblems, handRecord, isChain, joinedBy, joinTown, placesOfEnds, romanRows, sortOut, whyOut, type HandRoute, type Segment } from '../tools/ingest/lib/roads.ts';
 
 type P = [number, number];
 const seg = (id: number, name: string, line: P[], more: Record<string, unknown> = {}, places: Segment['properties']['pleiadesPlaces'] = []): Segment => ({
@@ -13,7 +13,7 @@ const seg = (id: number, name: string, line: P[], more: Record<string, unknown> 
 });
 const A: P = [-5.8, 35.7], B: P = [-5.9, 35.5], C: P = [-6, 35.3];
 const src = { id: 'source/itiner-e' };
-const rows = (l: Segment[]) => romanRows(l, (t) => (t === 'Alpha' ? 'place/tangier' : undefined), src);
+const rows = (l: Segment[]) => romanRows(l, placesOfEnds(l).joined, (t) => (t === 'Alpha' ? 'place/tangier' : undefined), src);
 
 test('two segments with their ends turned round are one row, in the same order on every run', () => {
   const list = [seg(7, 'Beta-Alpha', [C, B]), seg(3, 'Alpha-Beta', [A, B]), seg(5, 'Beta-Gamma', [C, A])];
@@ -27,7 +27,10 @@ test('two segments with their ends turned round are one row, in the same order o
 });
 
 test('a row whose segments form no chain gives the length of each and no sum', () => {
-  assert.deepEqual(rows([seg(1, 'Alpha-Beta', [A, B]), seg(2, 'Alpha-Beta', [A, B], { _lengthInKm: 11 })])[0]!.stretch.km, [10, 11]);
+  assert.deepEqual(rows([seg(1, 'Alpha-Beta', [A, B]), seg(2, 'Alpha-Beta', [A, [-5.7, 35.6], B], { _lengthInKm: 11 })])[0]!.stretch.km, [10, 11]);
+  // The same line two times counts once, and both numbers are cited.
+  const [twice] = rows([seg(1, 'Alpha-Beta', [A, B]), seg(2, 'Alpha-Beta', [A, B]), seg(3, 'Alpha-Beta', [B, C])]);
+  assert.deepEqual([twice!.stretch.km, twice!.stretch.line!.length, twice!.src.loc], [[20], 2, 'segments 1, 2, 3']);
   assert.deepEqual(rows([seg(1, 'Alpha-Beta', [A, [-5.85, 35.6]]), seg(2, 'Alpha-Beta', [B, C])])[0]!.stretch.km, [10, 10]);
   const fork: P[][] = [[A, B], [B, C], [B, [-6.2, 35.5]]];
   assert.equal(isChain(fork), false);
@@ -47,6 +50,10 @@ test('a segment in Algeria, one across the line and a sea lane are left out, eac
   assert.equal(whyOut(seg(1, 'X-Y', [[-2.1, 35], [-1.2, 35]])), 'across 1.95° west');
   assert.equal(whyOut(seg(1, 'X-Y', [A, B], { type: 'Sea Lane' })), 'a sea lane');
   assert.equal(whyOut(seg(1, 'X-Y', [A, B])), undefined);
+  assert.throws(() => whyOut(seg(1, 'X-Y', [A, B], { type: 'River' })), /no rule says/);
+  // A stretch is whole or it is out.
+  const { used, out } = sortOut([seg(1, 'X-Y', [A, B]), seg(2, 'Y-X', [[-2.1, 35], [-1.2, 35]]), seg(3, 'X-Z', [A, B])]);
+  assert.deepEqual([used.length, out.map((x) => x.why)], [1, ['the rest of a stretch that crosses 1.95° west', 'across 1.95° west']]);
 });
 
 test('an end is a listed place only by its name and within 2 km; a near place with another name is reported', () => {
@@ -54,6 +61,13 @@ test('an end is a listed place only by its name and within 2 km; a near place wi
   const { joined, other } = placesOfEnds([seg(1, 'Alpha-Beta', [A, B], {}, [place(10, 'Alpha?', [-5.8, 35.71]), place(11, 'Beta', [-5.9, 35.473]), place(12, 'Delta', [-5.9, 35.505])])]);
   assert.deepEqual([...joined.keys()], ['Alpha']);
   assert.deepEqual(other.map((x) => x.name), ['Delta']);
+});
+
+test('a line that stops short of a place that is known says so, and is silent where the place is not sure', () => {
+  const place = (id: number, name: string, at: P) => ({ id, geometry: { coordinates: at }, properties: { name } });
+  const list = [seg(1, 'Alpha-Beta', [A, B], {}, [place(10, 'Alpha', A), place(11, 'Beta?', B)]), seg(2, 'Alpha-Gamma', [[-5.8, 35.6], C]), seg(3, 'Beta-Gamma', [[-5.9, 35.4], C])];
+  assert.deepEqual(rows(list).map((r) => r.stretch.short), [undefined, ['Alpha'], undefined]);
+  assert.match(rows(list)[2]!.src.note!, /marks the place of Beta as not sure/);
 });
 
 test('a medieval place joins a record by its Arabic name and by its distance, never by one of them', () => {

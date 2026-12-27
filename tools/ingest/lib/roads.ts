@@ -18,12 +18,23 @@ export interface Segment {
     pleiadesPlaces?: { id: number; geometry?: { coordinates: unknown }; properties: { name: string; reprPoint?: [number, number] } }[];
   };
 }
-export type Why = 'a sea lane' | 'east of 1.95° west' | 'across 1.95° west';
+export type Why = 'a sea lane' | 'east of 1.95° west' | 'across 1.95° west' | 'the rest of a stretch that crosses 1.95° west';
 /** Why a segment is no part of the Roman route, or undefined. */
 export function whyOut(f: Segment): Why | undefined {
-  if (/sea/i.test(f.properties.properties.type)) return 'a sea lane';
+  const p = f.properties.properties;
+  if (f.geometry.type !== 'LineString') throw new Error(`segment ${p._id} is a ${f.geometry.type}: no rule reads it`);
+  if (/^sea lane$/i.test(p.type)) return 'a sea lane';
+  if (!/^(?:main|secondary) road$/i.test(p.type)) throw new Error(`segment ${p._id} is of the type "${p.type}": no rule says if it is a road`);
   const x = f.geometry.coordinates.map((c) => c[0]);
   return Math.max(...x) < EAST ? undefined : Math.min(...x) >= EAST ? 'east of 1.95° west' : 'across 1.95° west';
+}
+
+const keyOf = (f: Segment): string => endsOf(f.properties.properties.name).sort().join('|');
+/** The segments of the route, and the reason for each that is left out. A stretch is whole or it is out: a part of one would pass for the whole. */
+export function sortOut(list: Segment[]): { used: Segment[]; out: { f: Segment; why: Why }[] } {
+  const why = new Map(list.map((f) => [f, whyOut(f)])), cut = new Set(list.filter((f) => why.get(f) && why.get(f) !== 'a sea lane').map(keyOf));
+  const reason = (f: Segment): Why | undefined => why.get(f) ?? (cut.has(keyOf(f)) ? 'the rest of a stretch that crosses 1.95° west' : undefined);
+  return { used: list.filter((f) => !reason(f)), out: list.flatMap((f) => { const w = reason(f); return w ? [{ f, why: w }] : []; }) };
 }
 
 const endsOf = (name: string): [string, string] => {
@@ -60,7 +71,7 @@ function certainty(list: Segment[]): string {
 
 /** The names that Pleiades gives a place: "Zilil/Zilis" has two, and the question mark of "Ad Mercuri?" is no part of the name. */
 const namesOf = (name: string): string[] => name.split('/').map((s) => s.replace(/\?/g, '').trim());
-export type Near = { name: string; pleiades: string; at: string; km: number };
+export type Near = { name: string; pleiades: string; at: string; km: number; point: [number, number] };
 /**
  * The listed place that bears the name of an end and lies within 2 km of the end of a segment that has the name. The name of an end means
  * one place in the whole data set, so one such segment is enough. The places that lie as near and have another name come back beside it.
@@ -77,7 +88,7 @@ export function placesOfEnds(list: Segment[]): { joined: Map<string, Near>; othe
       const name = names.find((n) => namesOf(q.properties.name).includes(n));
       const into = name ? joined : other, key = name ?? q.properties.name, old = into.get(key);
       if (old && name && old.pleiades !== String(q.id)) throw new Error(`"${name}" is two places of Pleiades: ${old.pleiades} and ${q.id}`);
-      if (!old || km < old.km) into.set(key, { name: q.properties.name, pleiades: String(q.id), at: f.properties.properties.name, km });
+      if (!old || km < old.km) into.set(key, { name: q.properties.name, pleiades: String(q.id), at: f.properties.properties.name, km, point: [at[1], at[0]] });
     }
   }
   return { joined, other: [...other.values()] };
@@ -85,26 +96,31 @@ export function placesOfEnds(list: Segment[]): { joined: Map<string, Near>; othe
 
 export type Row = { stretch: Stretch; src: Src; segments: number[] };
 /**
- * The rows of the Roman route: the segments with the same two ends, in either order, are one. The length is one number when the
- * segments form a chain, and else one for each segment. A date of 0 says nothing, so another one stops the tool: nobody has read it.
+ * The rows of the Roman route: the segments with the same two ends, in either order, are one, and a line that the source has two times counts
+ * once. The length is one number when the segments form a chain, and else one for each segment. A date of 0 says nothing, so another one
+ * stops the tool: nobody has read it. `short` names an end that the line does not come near to: the source gives a piece of way that two
+ * roads share to one of them only. An end whose place is not sure ("Ad Mercuri?") or not known is never called short.
  */
-export function romanRows(list: Segment[], recordOf: (end: string) => string | undefined, source: Omit<Src, 'loc'>): Row[] {
+export function romanRows(list: Segment[], places: Map<string, Near>, recordOf: (end: string) => string | undefined, source: Omit<Src, 'loc'>): Row[] {
   const groups = new Map<string, Segment[]>();
   for (const f of [...list].sort((a, b) => a.properties.properties._id - b.properties.properties._id)) {
     const p = f.properties.properties;
     if (p.lowerDate || p.upperDate) throw new Error(`segment ${p._id} has a date (${p.lowerDate}, ${p.upperDate}): no rule says how to show it`);
-    const key = endsOf(p.name).sort().join('|');
+    const key = keyOf(f);
     groups.set(key, [...(groups.get(key) ?? []), f]);
   }
   return [...groups.values()].map((g, s) => {
     const first = g[0]!.properties.properties, [a, b] = endsOf(first.name);
     const end = (t: string): End => { const id = recordOf(t); return id ? { t, id } : { t }; };
-    const lines = g.map((f) => f.geometry.coordinates), km = g.map((f) => f.properties.properties._lengthInKm);
+    const once = [...new Map(g.map((f) => [JSON.stringify(f.geometry.coordinates), f])).values()];
+    const lines = once.map((f) => f.geometry.coordinates), km = once.map((f) => f.properties.properties._lengthInKm);
+    const short = [a, b].filter((t) => { const p = places.get(t); return p && !p.name.includes('?') && lines.every((l) => l.every(([lon, lat]) => distanceKm([lat, lon], p.point) > NEAR_KM)); });
+    const unsure = [a, b].filter((t) => places.get(t)?.name.includes('?'));
     const said = (k: 'itinerary' | 'bibliography'): string => [...new Set(g.map((f) => f.properties.properties[k]?.trim()).filter(Boolean))].join('; ');
     const segments = g.map((f) => f.properties.properties._id), itinerary = said('itinerary'), books = said('bibliography');
     return {
-      stretch: { from: end(a), to: end(b), km: (isChain(lines) ? [km.reduce((x, y) => x + y, 0)] : km).map((x) => Math.round(x * 10) / 10), cert: certainty(g), s, line: lines.map((l) => l.map(point)) },
-      src: { ...source, loc: `${segments.length === 1 ? 'segment' : 'segments'} ${segments.join(', ')}`, note: [itinerary && `Itinerary: ${itinerary}.`, books ? `Bibliography: ${books}.` : 'The segment has no bibliography.'].filter(Boolean).join(' ') },
+      stretch: { from: end(a), to: end(b), km: (isChain(lines) ? [km.reduce((x, y) => x + y, 0)] : km).map((x) => Math.round(x * 10) / 10), cert: certainty(once), ...(short.length ? { short } : {}), s, line: lines.map((l) => l.map(point)) },
+      src: { ...source, loc: `${segments.length === 1 ? 'segment' : 'segments'} ${segments.join(', ')}`, note: [itinerary && `Itinerary: ${itinerary}.`, books ? `Bibliography: ${books}.` : 'The segment has no bibliography.', ...unsure.map((t) => `Pleiades marks the place of ${t} as not sure.`)].filter(Boolean).join(' ') },
       segments,
     };
   });
@@ -149,7 +165,8 @@ export function joinedBy(start: string, ways: Way[]): { to: string; ids: string[
 export type HandRoute = { id: string; kind: string; label: string; desc: string; chapter?: string; stops: { id?: string; t?: string }[]; stretches: { source: string; loc: string }[]; by: string; on: string };
 /** What is wrong with the hand-made rows. A stretch without a source is never written, and a page needs two stops with records (rules 1 and 17). */
 export function handProblems(rows: HandRoute[]): string[] {
-  return rows.flatMap((r) => [
+  return rows.flatMap((r, n) => [
+    ...(rows.findIndex((x) => x.id === r.id) === n ? [] : [`${r.id}: two rows have this id`]),
     ...(r.by && r.on ? [] : [`${r.id}: no reader and no day`]),
     ...(r.stretches.length === r.stops.length - 1 ? [] : [`${r.id}: ${r.stops.length} stops need ${r.stops.length - 1} stretches`]),
     ...r.stretches.flatMap((x, i) => (x.source && x.loc ? [] : [`${r.id}: stretch ${i + 1} names no source and page`])),
