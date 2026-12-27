@@ -790,3 +790,11 @@ A sheikh who proclaimed himself sultan in 1912 stood in the century before. Rule
 An event keeps its day: the battle of Castillejos was fought on 1 January 1860.
 
 **A wrong point.** Volubilis stood 3.7 km south of its ruins. It has the point of Pleiades now.
+
+## 27 December 2026: the Turns, who governed where in each chapter (work order 15)
+
+**What stands there now.** Nineteen of the 21 chapters have statements on who held which land, 245 in all, each with its page. The first two chapters wait for articles that the library does not hold.
+
+**What two readers found.** They opened the pages behind the statements. Of 84 that the first one read, 62 were right and 22 had a fault; of 154 that the second one read, 134 were right and 20 had one. All were repaired.
+
+**The chapters since 1912.** From 1912 to 1956 the map marks seats of government alone, and words with their pages tell of the zones. A filled square would have given a land to a protecting power (entry 44 of the questions).

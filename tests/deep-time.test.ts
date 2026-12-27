@@ -5,7 +5,7 @@ import { date, span } from '../site/lib/dates.ts';
 import type { Out } from '../site/lib/out.ts';
 import { Notes } from '../site/lib/prose.ts';
 import { load, type R, type Store } from '../site/lib/store.ts';
-import type { Turn } from '../site/lib/turns.ts';
+import { seatsOnly, type Turn } from '../site/lib/turns.ts';
 import { turnSection, turnTitle } from '../site/templates/axes.ts';
 import { deepChapters, deepDrawing, deepPage, deepSites } from '../site/templates/deep.ts';
 
@@ -58,8 +58,8 @@ test('the Turn of a chapter of history with `sites` alone speaks of its places, 
   const deep = store.chapters.find((x) => x.deep)!;
   assert.equal(turnTitle(deep, turn), 'Where traces are known');
   assert.match(String(turnSection(store, deep, new Notes(), { ...turn, chapter: deep.id })), /Lands with known traces/);
-  // A chapter with a power that led, and a chapter whose Turn is not written.
-  assert.equal(turnTitle(c, { chapter: c.id, sat: turn.sites! }), 'Who held which land');
+  // A Turn without `sites`, and a chapter whose Turn is not written.
+  assert.equal(turnTitle(c, {}), 'Who held which land');
   assert.equal(turnTitle({ ...c, id: 'period/without-a-turn' }, undefined), 'Who held which land');
 });
 
@@ -68,4 +68,16 @@ test('a chapter without a site keeps its heading and says nothing of what the mu
   assert.equal(none.match(/<h3 id="h-deep-\d">/g)?.length, deepChapters(store).length);
   assert.doesNotMatch(none, /has no site|<h4>/);
   assert.doesNotMatch(pageOf(store), /has no site/);
+});
+
+test('a Turn with seats alone has its own title, and one that also marks a land has not', () => {
+  const c = store.chapters.find((x) => !x.deep)!;
+  const s = { id: 'source/x', loc: 'p.1' };
+  const seats: Partial<Turn> = { sat: [{ place: 'place/rabat', s }], beyond: [{ text: 'A zone in words', s }] };
+  assert.equal(seatsOnly(seats), true);
+  assert.equal(turnTitle(c, seats), 'Where power sat');
+  assert.equal(seatsOnly({ ...seats, partly: [{ land: 'land/rif', s }] }), false);
+  assert.equal(turnTitle(c, { ...seats, reached: [{ land: 'land/rif', s }] }), 'Who held which land');
+  assert.equal(seatsOnly({}), false);
+  assert.equal(seatsOnly(undefined), false);
 });
