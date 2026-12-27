@@ -1,0 +1,11 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+Asila on the Atlantic, [Asilah](/place/asilah/), gave al-Asili his name. Ibn al-Faradi, who had heard him speak, listed him among the "strangers" in his book on the scholars of al-Andalus, as one of the people of that town {cite:ibn-al-faradi-tarikh-al-ulama-wa-al-ruwat-lil-ilm-bi-al-andalus v.1 p.294 "الغرباء|أصيلة"}. Al-Asili told him about his studies. He came to Cordoba in the year 342 of the Hijra and heard its teachers. From there he went to Guadalajara, to Wahb ibn Masarra, and stayed with him for seven months {cite:ibn-al-faradi-tarikh-al-ulama-wa-al-ruwat-lil-ilm-bi-al-andalus v.1 p.294 "وادى|أشهر"}.
+
+In Muharram 351 he set out for the East. In Baghdad he heard Abu Bakr al-Shafi'i, Abu Ali al-Sawwaf and Abu Bakr al-Abhari, and studied the law of Malik {cite:ibn-al-faradi-tarikh-al-ulama-wa-al-ruwat-lil-ilm-bi-al-andalus v.1 p.294 "بغداد|الصواف"}. He was back in al-Andalus at the end of the reign of al-Mustansir. Al-Asili was consulted on questions of law, and people read the collection of al-Bukhari with him {cite:ibn-al-faradi-tarikh-al-ulama-wa-al-ruwat-lil-ilm-bi-al-andalus v.1 p.294 "المستنصر|رواية"}. Ibn al-Faradi found him short-tempered. He also names al-Asili's book, al-Dala'il, on the points where Malik, al-Shafi'i and Abu Hanifa differ {cite:ibn-al-faradi-tarikh-al-ulama-wa-al-ruwat-lil-ilm-bi-al-andalus v.1 p.294 "اختلاف|الدلائل"}. A scholar known as al-Buni studied with him in Cordoba {cite:jilali-tarikh-al-jazair-al-amm-1953 v.1 p.369 "البوني|الأصيلي"}.
+
+Al-Mansur, who held the power at Cordoba, threw books of philosophy from the libraries of the caliph al-Hakam into the flames {cite:ibn-idhari-al-bayan-al-mughrib-fagnan v.2 p.503 "philosophiques|flammes"}. He did it with his own hand, before the chief scholars, and the chronicler Ibn Idhari names al-Asili among them {cite:ibn-idhari-al-bayan-al-mughrib-fagnan v.2 p.504 "bibliothèques|savants"}.
+
+Al-Asili died in Dhu al-Hijja 392 and was buried in the cemetery of al-Rusafa {cite:ibn-al-faradi-tarikh-al-ulama-wa-al-ruwat-lil-ilm-bi-al-andalus v.1 p.295 "الرصافة|القاضى"}. A visitor meets him here because he carried the name of Asilah to Cordoba and Baghdad.

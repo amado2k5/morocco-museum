@@ -815,3 +815,19 @@ killed, and the text said that they were "seized". A sentence in the passive hid
 **A flag without its words.** The records of islam.museum that are joined with an entity of Wikidata took over the flag of the care notice and not its kinds, and the build stopped. The kinds come with the flag now, and a test holds it.
 
 **Records that the pages correct.** Statements of the stored Wikidata went out of use on the evidence of cited pages, eight of them outside that house: the mosque of Bab Doukkala is of 1557, not 1586; the Spanish protectorate begins with the convention of 27 November 1912; Muhammad al-Nasir died in Marrakesh and not in Rabat.
+
+## 27 December 2026: the 'Alawi rulers, towns, regions, provinces, monuments, events and scholars (work orders 16 and 17)
+
+**The page says more than the text.** The same fault came back in every class. A text on a gate gave its stones and its date, and passed over the line of the same page on people who were killed or sold there. The readers got one more question: what does the cited page say that the text leaves out?
+
+**No name of a victim.** The report of the truth commission names people who were shot. One name had come into the marker of a citation, where nobody looks. The museum says how a person died and gives no name, and that holds for the markers too.
+
+**Two answers to one date.** For several monuments no page that was read prints the year of the record. The text says so and does not repeat the year as if a page had it.
+
+**A false charge.** A text laid home-made explosives on "young people" of a town. The report that it cited says that unknown persons threw them. The second reader opened the page, and the sentence never reached the museum. It is the best reason for the second reader that this work has given.
+
+**Both sides of a war.** The page on the war in Western Sahara counted the prisoners of one side only, and the breaches of the ceasefire too. Each sentence was true, and the page leaned. Now a sentence on one side has its counterpart where the library has a page for it, and where it has none, the text says that the count is missing.
+
+**Who is "he"?** A sentence pasted between two others takes the pronoun away from the second. After the repairs a reader went through the texts for this alone and found it in nearly every one.
+
+**A life corrected from a book.** Five people had a day of death that the page of a chronicle or of a study contradicts. The table of corrections took such dates for states, events and monuments; now it takes them for a person of the past, and never for one who may be living.

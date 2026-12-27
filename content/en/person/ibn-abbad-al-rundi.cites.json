@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/al-maqqari-nafh-al-tib","loc":"v.2 p.187","hash":"4dfe09d15a94a53d","status":"verified","by":"hint","missing":["Abbad","Qur"],"hint":["رندة","سبع"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-150224/page/n186"},
+{"s":"source/al-maqqari-nafh-al-tib","loc":"v.2 p.188","hash":"72f31df245bbff9a","status":"verified","by":"hint","hint":["رجب","نعشه"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-150224/page/n187"},
+{"s":"source/al-maqqari-nafh-al-tib","loc":"v.2 p.188","hash":"91224d8edfa8f7fc","status":"verified","by":"hint","missing":["Tangier","Marwan","Abd","Malik"],"hint":["عاشر","السلامة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-150224/page/n187"},
+{"s":"source/al-maqqari-nafh-al-tib","loc":"v.2 p.189","hash":"31b750730103cbfd","status":"verified","by":"hint","missing":["Abbad","Qarawiyyin","Fez","Bab","Ftouh"],"hint":["الفتوح","بكدية"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-150224/page/n188"},
+{"s":"source/al-maqqari-nafh-al-tib","loc":"v.2 p.189","hash":"69a5f4a94fd54d05","status":"verified","by":"hint","hint":["بالطيب","مرقعة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-150224/page/n188"},
+{"s":"source/al-maqqari-nafh-al-tib","loc":"v.2 p.189","hash":"903a6baa9ba6971a","status":"verified","by":"hint","missing":["Tlemcen","Fez"],"hint":["تلسان","لفاس"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-150224/page/n188"},
+{"s":"source/al-maqqari-nafh-al-tib","loc":"v.2 p.189","hash":"a32078c5eba40061","status":"verified","by":"hint","missing":["Ashir","Qarawiyyin","Mosque","Fez"],"hint":["القرويين","عشرة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-150224/page/n188"},
+{"s":"source/hesperis-annual-volume-1934","loc":"p.104","hash":"d15b06d17a146a2b","status":"verified","by":"hint","terms":["Hikam","Ata","Allah"],"missing":["Egyptian","Sufi"],"hint":["Hikam","commentaire"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1934/page/n103"},
+{"s":"source/hesperis-annual-volume-1936","loc":"p.249","hash":"2d8168d995f63ac8","status":"verified","by":"hint","terms":["1930"],"hint":["cordonniers","moussem"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1936/page/n248"}
+]}

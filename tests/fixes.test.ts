@@ -1,7 +1,7 @@
 // The repairs of single records (schema/record-fixes.json) and the rules of dates that go with them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addedReader, betterLine, fixesFile, formerTable, leftOutReader, pairReader, relReader, textReader, withCare, withCareById, withFormer } from '../tools/ingest/lib/fixes.ts';
+import { addedReader, betterLine, careRowsOf, fixesFile, formerTable, leftOutReader, pairReader, relReader, textReader, withCare, withCareById, withFormer } from '../tools/ingest/lib/fixes.ts';
 import { activeText, CHAPTERS, chaptersOfSpan, signIsMissing, twoParents } from '../tools/ingest/lib/chronology.ts';
 import type { Rec, Rel } from '../tools/ingest/lib/types.ts';
 
@@ -61,6 +61,8 @@ test('a row keyed by the id of a record gives the care notice to a record withou
   assert.throws(() => withCareById(recs, [['period/four', 'Four', 'famine', 'why']]), /no record is period\/four/);
   assert.throws(() => withCareById(recs, [['period/two', 'Too', 'famine', 'why']]), /calls period\/two "Too"; the record is "Two"/);
   assert.throws(() => withCareById(recs, [['door/three', 'Three', 'famine', 'why']]), /has the Wikidata id Q3/);
+  // The row of a group is for the tool that writes the groups.
+  assert.deepEqual(careRowsOf(['group'], [['group/a', 'A', 'violence', 'why'], ['period/two', 'Two', 'famine', 'why'], ['Q3', 'Three', 'famine', 'why']]).map((r) => r[0]), ['group/a']);
 });
 
 test('words of islam.museum are changed, and words that no text has stop the run', () => {

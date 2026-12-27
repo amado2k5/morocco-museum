@@ -58,7 +58,7 @@
         },
         {
           "k": "the battle at Tondibi",
-          "v": "13 March 1591",
+          "v": "12 March 1591",
           "s": 2
         },
         {
@@ -69,7 +69,8 @@
       ],
       "x": {
         "care": [
-          "violence"
+          "violence",
+          "slavery"
         ]
       },
       "src": [
@@ -83,8 +84,10 @@
           "note": "The page dates the battle to 16 Jumada I 999."
         },
         {
-          "id": "source/hesperis-annual-volume-1953",
-          "loc": "p. 194"
+          "id": "source/hesperis-vol-4",
+          "loc": "p. 208",
+          "url": "https://archive.org/details/hesperis-tamuda_1924_4/page/n206",
+          "note": "Hespéris 1953, p. 193, gives 13 March 1591."
         }
       ],
       "imp": 2,
