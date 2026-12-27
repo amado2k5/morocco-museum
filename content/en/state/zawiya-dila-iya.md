@@ -10,7 +10,7 @@ The museum's record gives the zawiya no dates. What is told here comes from [al-
 
 ## Teachers on the mountain
 
-The founder was Abu Bakr, of the Amazigh people called Sanhaja. He lived from 1536 to 1612. His son M'hammad was a scholar, and among those who studied there was al-Maqqari, the author of a book on al-Andalus, the *Nafh al-Tib*. {cite:archives-marocaines-vol-27 p.81 "Dila|Cenhadja"} For the founding itself the books differ: Castries puts it between 1560 and 1580, {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.725 "Dila|caravanes"} while a French survey of 1915 puts it earlier, under the [Marinids](/state/marinid-sultanate/). {cite:villes-et-tribus-du-maroc-vol-1 p.220 "Dila|Çinhàdja"}
+The founder was [Abu Bakr](/person/abu-bakr-al-dilai/), of the Amazigh people called Sanhaja. He lived from 1536 to 1612. His son [M'hammad](/person/mohammed-ibn-abu-bakr-al-dilai/) was a scholar, and among those who studied there was al-Maqqari, the author of a book on al-Andalus, the *Nafh al-Tib*. {cite:archives-marocaines-vol-27 p.81 "Dila|Cenhadja"} For the founding itself the books differ: Castries puts it between 1560 and 1580, {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.725 "Dila|caravanes"} while a French survey of 1915 puts it earlier, under the [Marinids](/state/marinid-sultanate/). {cite:villes-et-tribus-du-maroc-vol-1 p.220 "Dila|Çinhàdja"}
 
 These were hard times in the plains. Famines and the wars of the last [Saadians](/state/saadi-dynasty/) sent people looking for food and for shelter. {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.726 "famines|Zidàn"}
 

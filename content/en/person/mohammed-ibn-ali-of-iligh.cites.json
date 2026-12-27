@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.523","hash":"92dfe95803e8ed00","status":"verified","by":"hint","missing":["Iligh","Hassun","Rashid"],"hint":["Ilegh","Aboulhasen","siège"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n521"},
+{"s":"source/hesperis-annual-volume-1950","loc":"p.144","hash":"51884e65f86ed4c0","status":"verified","by":"hint","terms":["1936","Tazeroualt","Iligh"],"hint":["1936","Tazeroualt","document"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1950/page/n143"},
+{"s":"source/hesperis-annual-volume-1950","loc":"p.145","hash":"51884e65f86ed4c0","status":"verified","by":"hint","terms":["Tazeroualt","Iligh"],"missing":["1936"],"hint":["vaincu","successeur","Mohammed"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1950/page/n144"},
+{"s":"source/hesperis-annual-volume-1950","loc":"p.145","hash":"59815f936ce61e40","status":"verified","by":"hint","terms":["Ali","Bou","Dmia"],"hint":["1659","Mohammed","onze ans"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1950/page/n144"},
+{"s":"source/hesperis-annual-volume-1950","loc":"p.145","hash":"63e334750dcff961","status":"verified","by":"hint","terms":["Iligh"],"hint":["arganier","Rechid","Iligh"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1950/page/n144"}
+]}

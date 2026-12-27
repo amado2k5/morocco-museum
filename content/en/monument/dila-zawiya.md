@@ -4,7 +4,7 @@ written: 2026-12-27
 care: violence
 ---
 
-In the sixteenth century Abu Bakr al-Dilai founded a religious house in the Middle Atlas that became the seat of the [Zawiya Dila'iya](/state/zawiya-dila-iya/). The precise site is uncertain. A study of the Chaouia places it among the Ait Ishaq, between the country of the Zayan and the Tadla. {cite:villes-et-tribus-du-maroc-vol-1 p.220 "Dila|Ishaq|emplacement"}
+In the sixteenth century [Abu Bakr al-Dilai](/person/abu-bakr-al-dilai/) founded a religious house in the Middle Atlas that became the seat of the [Zawiya Dila'iya](/state/zawiya-dila-iya/). The precise site is uncertain. A study of the Chaouia places it among the Ait Ishaq, between the country of the Zayan and the Tadla. {cite:villes-et-tribus-du-maroc-vol-1 p.220 "Dila|Ishaq|emplacement"}
 
 What did a traveller find there? The house kept an open table. Great dishes of porridge went out to one group of guests after another. Caravans spread word of the welcome, and pilgrims brought wheat and barley as offerings. Henri de Castries puts the founding between 1560 and 1580. {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.725 "Dila|caravanes|orge"}
 

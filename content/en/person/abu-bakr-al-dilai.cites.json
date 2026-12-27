@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.476","hash":"7cd83d2c5e727173","status":"verified","by":"hint","terms":["Majjat","Sanhaja"],"hint":["Medjâth","Senhâdja","Dilâ"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n474"},
+{"s":"source/archives-marocaines-vol-27","loc":"p.81","hash":"52ec2c118b6f6586","status":"verified","by":"hint","terms":["Odinot"],"missing":["Captain"],"hint":["Odinot","mosquée","qoubbas"],"offset":0,"leaf":"https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n80"},
+{"s":"source/archives-marocaines-vol-27","loc":"p.81","hash":"7cd83d2c5e727173","status":"verified","by":"hint","terms":["Sanhaja"],"missing":["Ifrani","Majjat"],"hint":["Dila","1536","1612"],"offset":0,"leaf":"https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n80"},
+{"s":"source/h-de-castries-sources-inedites-1re-serie-france","loc":"v.3 p.725","hash":"6143b9f767186b0a","status":"verified","by":"hint","missing":["Caravans"],"hint":["assida","caravanes","orge"],"offset":0,"leaf":"https://archive.org/details/pt03lessourcesindi01castuoft/page/n703"},
+{"s":"source/h-de-castries-sources-inedites-1re-serie-france","loc":"v.3 p.726","hash":"2dd475b2140374f7","status":"verified","by":"hint","terms":["Mohammed","1612"],"hint":["1612","père","Zidân"],"offset":0,"leaf":"https://archive.org/details/pt03lessourcesindi01castuoft/page/n704"},
+{"s":"source/villes-et-tribus-du-maroc-vol-1","loc":"p.220","hash":"12983f406f681499","status":"verified","by":"hint","missing":["Chaouia","Marinids"],"hint":["Dila","Çinhàdja"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu01missuoft/page/n210"}
+]}
