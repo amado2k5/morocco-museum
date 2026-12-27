@@ -61,8 +61,9 @@ sites, elections, the al-Thurayya row, an epicentre, the stops and stretches of 
 door, the walk, the introduction of a list, a Turn by its sites, the token `{{fact:…}}`, care lines on lands and doors. The first real
 record of each is looked at in both themes, at 390 and at 1440.
 
-**What waits for somebody else:** the founder's list (`docs/engineering/for-the-founder.md`); the openings of the Wikipedia articles, which
-the ground work is reading (order 04, rule 8); the state FINAL for Morocco in `HARVEST-STATUS.md`.
+**What waits for somebody else:** the founder's list (`docs/engineering/for-the-founder.md`), and the state FINAL for Morocco in
+`HARVEST-STATUS.md`. Two deliveries of the ground work are there and are not read yet: the openings of the Wikipedia articles (order 04, rule 8)
+and the extract of OpenStreetMap (order 14, rule 15).
 
 ## 3. The rules that bind phase B
 
@@ -162,7 +163,7 @@ writing in that one folder and running its script; nothing of it is committed). 
 - **Environment.** Build, checks and tests: `MUSEUM_WORK=/nonexistent MUSEUM_RAW=/nonexistent`. An ingest tool or
   a citation tool on the Mac: `MUSEUM_RAW=/Volumes/LaCie/morocco-museum-raw MUSEUM_WORK=/Volumes/morocco-build/work`,
   set in the same command. Python runs with `-I`.
-- **The history was rewritten on 26 December 2026** (D79). Never push a branch or a clone from before that evening, and
+- **The history was rewritten twice on 26 December 2026** (D79). Never push a branch or a clone from before that evening, and
   never run git in `/Volumes/morocco-build/morocco-museum` or `wt-set-03`, which hold the old history.
 - **No search from the top of a disk.** The LaCie drive is shared by four sessions and stalls under a wide search:
   on 26 December 2026 one `find /` of a helper ran for seven hours and slowed everybody. Never search from `/`,

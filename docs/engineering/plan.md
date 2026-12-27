@@ -117,7 +117,7 @@ Sets 6 to 12 overlap: helpers work in their own git worktrees and each opens its
 - **26 Dec** Phase A, the records of islam.museum, on the branch `phase-a-im`: the copy, the tool and the check for all
   4,059 records of the list, and 26 records of Fez, Meknes and the Marinid state with 61 sources they cite
   (decision D73, `05-ingest.md` section 8). Phase B runs the tool on the whole list, after the places and the states.
-- **26 Dec, evening.** `main` is at `9b4b07b`: the tools (pull request 26), the page types (27), the wider safety check with the source rules
+- **26 Dec, evening.** `main` is at `6ca4eaa`: the tools (pull request 26), the page types (27), the wider safety check with the source rules
   (28) and the picture importer (29) are merged. Nothing of phase A's code is open. The founder split the rest into phase A and phase B: the state of
   phase A is in `phase-a.md`, and the sets from 5 on are the work orders of `docs/work-orders/`.
 

@@ -82,8 +82,9 @@ Its page: `/person/abu-al-salim-al-marini/`.
      Wikidata calls by a trade alone. Before a person who died after 1900, may be living, or has no date gets a page, the
      opening of the person's Wikipedia article (English; Arabic or French where there is no English one) is read through
      `findBlocked`. The ground work reads them into
-     `index/wikipedia-openings/openings.jsonl` of the harvest (id, language, title, revision, text); read the file only after its message
-     that it is complete. About 5,500 of the 13,869 people have no article in the three languages: a modern or undated one of them gets no page
+     `index/wikipedia-openings/openings.jsonl` of the harvest (id, language, title, revision, text). Its message of
+     26 December 2026 says that the file is complete: 9,428 articles. 105 of those asked gave no opening, and 39 have under 40 characters: both
+     count as no article. It judged none of them. About 5,500 of the 13,869 people have no article in the three languages: a modern or undated one of them gets no page
      until a second source on the person was read. Each hit is read by hand: a victim, a lawyer, a negotiator or a person who left
      may stay, and a tie of a relative is a reason to read, not to remove. Whom you leave
      out goes to the ground work by the mailbox, for its private list, and into no file of the repository: a public row that marks an id says it
