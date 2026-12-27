@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { classFolders } from '../ingest/lib/jsonl.ts';
 import { nameGroups, namesOf } from '../../site/lib/search.ts';
+import { villageEntries } from '../../site/lib/villages.ts';
 import { museumNumber } from '../../site/templates/parts.ts';
 import { load as loadStore, type R } from '../../site/lib/store.ts';
 import { loadStories, storyRecord } from '../../site/lib/story.ts';
@@ -190,6 +191,25 @@ export async function searchProblems(): Promise<Problem[]> {
   }
   // A story is a file of content/ and not a line of data/: the index has a record for each.
   for (const s of loadStories()) await ask({ ...storyRecord(s, () => true), cls: 'story' } as unknown as R, 'story', s.file);
+  // The villages without a record: each is found by its name, and its entry leads to a line that the page of the commune has.
+  const rows = villageEntries(store);
+  const pages = new Map<string, string>();
+  for (const e of rows) {
+    const file = `derived/villages/${e.id.slice('place/'.length).split('#')[0]}.json`;
+    const [page, anchor] = e.url!.split('#') as [string, string];
+    if (!pages.has(page)) { const f = join(DIST, page, 'index.html'); pages.set(page, existsSync(f) ? readFileSync(f, 'utf8') : ''); }
+    if (!pages.get(page)!.includes(` id="${anchor}"`)) problems.push({ file, message: `the page ${page} has no line "${anchor}" for the village ${e.label}` });
+    for (const name of namesOf(e)) {
+      let found = asked.get(name);
+      if (!found) {
+        const res = await lookup(name, index, load, { loose: false, titles: false });
+        found = { short: Boolean(res.short), at: new Map(res.hits.map((h, n) => [h.url, n])) };
+        asked.set(name, found);
+      }
+      if (!found.short && !found.at.has(e.url!)) problems.push({ file, message: `the village ${name} (${e.url}) is not found by its name` });
+    }
+  }
+  if (rows.length !== index.rows) problems.push({ file: 'dist/search/index.json', message: `the index holds ${index.rows} villages without a record; the lists have ${rows.length}: build again` });
   // The whole answer of the page: the famous names and the titles before a name.
   const guideFile = load('search/guides.json') as unknown as GuideFile | null;
   if (!guideFile) problems.push({ file: 'dist/search/guides.json', message: 'the file of the guides is not built' });

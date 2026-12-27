@@ -28,6 +28,7 @@ import { inFrame } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { arabicOfAnother, HOLDER_NEAR_KM, isOwnThing, nearestKm, PROVINCE_NEAR_KM, sameUnit, sameWords, WIDE_NEAR_KM, type NamedPoint, type Point } from '../ingest/lib/unit-rules.ts';
+import { isDouar } from './places-complete.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 type Spot = Pick<Rec, 'id' | 'kind' | 'geo' | 'flags' | 'rel'>;
@@ -103,7 +104,8 @@ export function unitPositionProblems(recs: Placed[], known: UnitPoints, kept: Ma
   const out: { id: string; message: string }[] = [];
   const say = (id: string, message: string) => out.push({ id, message });
   const places = recs.filter((r) => r.id.startsWith('place/'));
-  const units = places.filter((r) => r.ext?.hcp !== undefined);
+  // A douar has a code of the census too, and is no unit: it is a line of the second list, often with the name of its commune.
+  const units = places.filter((r) => r.ext?.hcp !== undefined && !isDouar(r));
   const communes = units.filter((r) => r.x?.commune !== undefined);
   const seatOf = (r: Placed) => known[String(r.ext?.hcp)]?.seat;
   // One province (Al Haouz) and twelve arrondissements have no seat in the source; every commune has one.
@@ -137,17 +139,18 @@ export function unitPositionProblems(recs: Placed[], known: UnitPoints, kept: Ma
   const arabic = small.flatMap((r) => { const ar = r.names?.find((n) => n.lang === 'ar')?.t; return ar ? [{ id: r.id, label: r.label, ar }] : []; });
   const byId = new Map(communes.map((r) => [r.id, r]));
   for (const r of places) {
-    if (r.ext?.hcp !== undefined || typeof r.x?.prov !== 'string') continue;
-    const twins = isOwnThing(r.kind) ? [] : sameWords(r.label, labelled.filter((u) => u.prov === r.x!.prov));
+    if ((r.ext?.hcp !== undefined && !isDouar(r)) || typeof r.x?.prov !== 'string') continue;
+    const own = isOwnThing(r.kind) || isDouar(r);
+    const twins = own ? [] : sameWords(r.label, labelled.filter((u) => u.prov === r.x!.prov));
     if (twins.length === 1) say(r.id, `the label "${r.label}" has the words of ${twins[0]!.id}, a unit of the same province: one place has two records`);
-    for (const n of r.names ?? []) {
+    if (!isDouar(r)) for (const n of r.names ?? []) {
       const other = n.lang === 'ar' && kept.get(r.ext?.wikidata ?? '') !== n.t ? arabicOfAnother(n.t, r.label, arabic) : undefined;
       if (other) say(r.id, `the Arabic name ${n.t} is the name of ${other.id}, a unit with another label`);
     }
     if (!r.geo) continue;
     const up = byId.get(r.rel?.find((e) => e[0] === 'located_in')?.[1] ?? '');
     if (up?.geo && km(up.geo, r.geo) > HOLDER_NEAR_KM) say(r.id, `the place lies ${Math.round(km(up.geo, r.geo))} km from ${up.id}, which is said to hold it; more than ${HOLDER_NEAR_KM} km, and the province holds it`);
-    const same = isOwnThing(r.kind) ? undefined : sameUnit([r.label, r.names?.find((n) => n.lang === 'ar')?.t].filter((n): n is string => !!n), r.geo, named);
+    const same = own ? undefined : sameUnit([r.label, r.names?.find((n) => n.lang === 'ar')?.t].filter((n): n is string => !!n), r.geo, named);
     if (same) say(r.id, `the place lies ${km(r.geo, same.geo).toFixed(1)} km from ${same.id} and has its name: one place has two records`);
     const near = nearestKm(r.geo, communes.filter((c) => c.geo && c.x?.prov === r.x!.prov).map((c) => c.geo!));
     if (Number.isFinite(near) && near > PROVINCE_NEAR_KM) say(r.id, `the point lies ${Math.round(near)} km from the nearest commune of the province that the record names; more than ${PROVINCE_NEAR_KM} km is the point, or the province, of another place`);

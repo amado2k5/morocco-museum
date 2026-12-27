@@ -799,6 +799,9 @@
 /land/arabic/6/
 /land/arabic/7/
 /land/arabic/8/
+/land/arabic/ait/
+/land/arabic/beni/
+/land/arabic/oulad/
 /land/arabic/sidi/
 /land/atlas/
 /land/doukkala-abda-haha/place/
@@ -828,6 +831,7 @@
 /land/places/kind/arrondissement/
 /land/places/kind/city/
 /land/places/kind/commune/
+/land/places/kind/douar/
 /land/places/kind/former-settlement/
 /land/places/kind/medina/
 /land/places/kind/mellah/

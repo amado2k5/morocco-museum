@@ -57,8 +57,28 @@ export function pointOf(r: R, lands: string[]): Point | null {
     r.names?.find((n) => n.lang === 'ar')?.t ?? '', land, r.flags?.includes('western-sahara') ? 1 : 0];
 }
 
-/** The entry of one land in the index. A land with no point has no box, and the page says in words that it has none. */
-export type LandFile = { id: string; label: string; q: string; n: number; box: [number, number, number, number] | null; file: string };
+/** Some villages of a land in a file of their own. */
+export type Part = { file: string; n: number; box: [number, number, number, number] };
+/** The kinds that wait in the parts of a land whose file is too large for a phone. */
+const SMALL = new Set(['douar', 'village', 'hamlet']);
+/** The most bytes of one file of points. A land above it gives its villages to parts, by area. */
+export const FILE_MOST = 24_000;
+const boxOf = (list: Point[]): [number, number, number, number] => {
+  const lats = list.map((p) => p[0]), lons = list.map((p) => p[1]);
+  return [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)];
+};
+/** Halves a list across its longer side until each part is small enough. */
+export function partsOf(list: Point[], most = FILE_MOST): Point[][] {
+  if (list.length < 2 || Buffer.byteLength(JSON.stringify(list)) <= most) return list.length ? [list] : [];
+  const [w, s, e, n] = boxOf(list);
+  const by = e - w > n - s ? 1 : 0;
+  const sorted = [...list].sort((a, b) => a[by] - b[by] || (a[2] < b[2] ? -1 : 1));
+  const half = sorted.length >> 1;
+  return [...partsOf(sorted.slice(0, half), most), ...partsOf(sorted.slice(half), most)];
+}
+
+/** The entry of one land in the index. `n` counts all its points. `parts`: its villages, when they do not fit in its own file. A land with no point has no box, and the page says in words that it has none. */
+export type LandFile = { id: string; label: string; q: string; n: number; box: [number, number, number, number] | null; file: string; parts?: Part[] };
 
 const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
 
@@ -66,15 +86,17 @@ const slugOf = (id: string) => id.slice(id.indexOf('/') + 1);
  * Writes /atlas/index.json, /atlas/top.json (the records of importance 1 and 2, for the first view) and
  * /atlas/rivers.json (the lines of tools/maps/build_rivers.ts, as they are in git), /atlas/land.svg (the still picture
  * of the whole frame) and
- * /atlas/<land>.json for each land (all its points; the script of the page loads it when the land is near).
+ * /atlas/<land>.json for each land (its points; the script of the page loads it when the land is near). A land with very
+ * many villages keeps them in /atlas/<land>-villages-<n>.json, by area, and the script asks for those in view from a nearer zoom.
  * Returns counts for the build report.
  */
 export function emitAtlas(store: Store, out: Out): { points: number; files: number; largest: number } {
   const lands = store.lands.map((l) => l.id);
   const byLand: Point[][] = lands.map(() => []);
+  const villages = new Set<Point>();
   const all = [...(store.byClass.get('place') ?? []), ...(store.byClass.get('monument') ?? [])]
     .sort((a, b) => (a.imp ?? 3) - (b.imp ?? 3) || (a.id < b.id ? -1 : 1));
-  for (const r of all) { const p = pointOf(r, lands); if (p) byLand[p[8]]!.push(p); }
+  for (const r of all) { const p = pointOf(r, lands); if (p) { byLand[p[8]]!.push(p); if (p[5] === 3 && SMALL.has(r.kind)) villages.add(p); } }
   const points = byLand.flat();
   let largest = 0;
   const write = (path: string, list: Point[]) => {
@@ -82,11 +104,19 @@ export function emitAtlas(store: Store, out: Out): { points: number; files: numb
     largest = Math.max(largest, Buffer.byteLength(body));
     out.write(path, body);
   };
+  let extra = 0;
   const files: LandFile[] = store.lands.map((l, i) => {
     const list = byLand[i]!;
-    const lats = list.map((p) => p[0]), lons = list.map((p) => p[1]);
-    write(`atlas/${slugOf(l.id)}.json`, list);
-    return { id: slugOf(l.id), label: l.label, q: l.quarter, n: list.length, box: list.length ? [Math.min(...lons), Math.min(...lats), Math.max(...lons), Math.max(...lats)] : null, file: `/atlas/${slugOf(l.id)}.json` };
+    const wide = Buffer.byteLength(JSON.stringify(list)) > FILE_MOST;
+    const small = (p: Point): boolean => wide && villages.has(p);
+    const parts = partsOf(list.filter(small)).map((points, k): Part => {
+      const path = `atlas/${slugOf(l.id)}-villages-${k + 1}.json`;
+      write(path, points);
+      extra++;
+      return { file: `/${path}`, n: points.length, box: boxOf(points) };
+    });
+    write(`atlas/${slugOf(l.id)}.json`, list.filter((p) => !small(p)));
+    return { id: slugOf(l.id), label: l.label, q: l.quarter, n: list.length, box: list.length ? boxOf(list) : null, file: `/atlas/${slugOf(l.id)}.json`, ...(parts.length ? { parts } : {}) };
   });
   out.write('atlas/rivers.json', readFileSync(join(ROOT, 'data', '_atlas', 'rivers.json'), 'utf8'));
   out.write(STILL_FILE.slice(1), stillLand(readFileSync(join(ROOT, 'site', 'static', 'map-land.svg'), 'utf8')));
@@ -94,5 +124,5 @@ export function emitAtlas(store: Store, out: Out): { points: number; files: numb
   out.write('atlas/index.json', `${JSON.stringify({
     v: 1, frame: [MAP_FRAME.west, MAP_FRAME.south, MAP_FRAME.east, MAP_FRAME.north], points: points.length, top: '/atlas/top.json', rivers: '/atlas/rivers.json', files,
   })}\n`);
-  return { points: points.length, files: files.length + 4, largest };
+  return { points: points.length, files: files.length + extra + 4, largest };
 }

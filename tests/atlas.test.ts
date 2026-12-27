@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { emitAtlas, groupOf, GROUPS, pointOf, rankOf, type Point } from '../site/lib/atlas.ts';
+import { emitAtlas, FILE_MOST, groupOf, GROUPS, partsOf, pointOf, rankOf, type LandFile, type Point } from '../site/lib/atlas.ts';
 import { frameRatio, mercator, STILL_FILE, STILL_H, STILL_W, stillLand, stillXY, toMercator } from '../site/lib/atlas-frame.ts';
 import { emitOverlays, overlayProblems, overlaySwitches, registered, type Overlay } from '../site/lib/overlays.ts';
 import { load, type R, type Store } from '../site/lib/store.ts';
@@ -73,6 +73,26 @@ test('a phone loads little: the first view, and the file of any one land, stay i
   const first = ['index', 'top', 'rivers'].reduce((n, f) => n + sizes.get(`atlas/${f}.json`)!, 0);
   assert.ok(first <= 24_000, `the first view asks for ${first} bytes`);
   for (const [path, bytes] of sizes) assert.ok(bytes <= 25_000, `${path}: ${bytes} bytes`);
+});
+
+test('a land with very many villages keeps each of them once, in files that a phone can load', () => {
+  const files = new Map<string, string>();
+  const info = emitAtlas(store, { write: (path: string, text: string) => { files.set(path, text); } } as never);
+  const index = JSON.parse(files.get('atlas/index.json')!) as { files: LandFile[] };
+  const all = index.files.flatMap((f) => {
+    const own = [f.file, ...(f.parts ?? []).map((p) => p.file)].flatMap((file) => JSON.parse(files.get(file.slice(1))!) as Point[]);
+    assert.equal(own.length, f.n, f.id);
+    for (const p of f.parts ?? []) for (const x of JSON.parse(files.get(p.file.slice(1))!) as Point[]) assert.ok(x[1] >= p.box[0] && x[0] >= p.box[1] && x[1] <= p.box[2] && x[0] <= p.box[3], x[2]);
+    // A record below the floor of a page has the address of its parent, so its place is asked too.
+    return own.map((p) => p.join('|'));
+  });
+  assert.equal(all.length, info.points);
+  assert.equal(new Set(all).size, all.length);
+  assert.ok(index.files.some((f) => f.parts));
+  const many = Array.from({ length: 900 }, (_, i): Point => [35 + (i % 30) / 100, -5 - i / 1000, `place/x-${i}`, `Village ${i}`, 's', 3, 5, '', 0, 0]);
+  const parts = partsOf(many);
+  assert.ok(parts.length > 1 && parts.every((p) => Buffer.byteLength(JSON.stringify(p)) <= FILE_MOST));
+  assert.equal(parts.flat().length, many.length);
 });
 const body = (overlays: Overlay[] = []) => atlasBody(store, 10, overlays).s;
 

@@ -5,6 +5,7 @@ import type { DateV } from '../../tools/ingest/lib/types.ts';
 import { date } from '../lib/dates.ts';
 import { protectedOf, thurayya, villagesOf, type Protected, type Thurayya, type Villages } from '../lib/derived.ts';
 import { rowAnchor } from '../lib/floor.ts';
+import { villageAnchor } from '../lib/villages.ts';
 import { h, num, type Raw } from '../lib/html.ts';
 import { neighboursOf } from '../lib/neighbours.ts';
 import type { Notes } from '../lib/prose.ts';
@@ -32,23 +33,24 @@ export function hereByKind(store: Store, list: R[], opts: { from?: string; cert?
   return h`${kinds.map(([kind, items]) => h`<h4 class="here-kind">${cap(items.length === 1 ? kindLabel(store, items[0]!) : store.schema.kinds.monument?.[kind]?.[1] ?? kind)}</h4>${cards(store, items, { desc: false, ...opts })}`)}`;
 }
 
+const isArabic = (s: string): boolean => /\p{Script=Arabic}/u.test(s) && !/\p{Script=Latin}/u.test(s);
 const VILLAGE = new Set(['settlement', 'village', 'douar', 'hamlet', 'former-settlement']);
 /** The records of a commune's villages that have no page: rows of the part "Villages and douars" and of no other part. */
 export const villageRows = (store: Store, r: R): R[] => (r.cls === 'place' && r.x?.commune ? (store.byClass.get('place') ?? []).filter((x) => x.below && x.parent === r.id && VILLAGE.has(x.kind)).sort(byName) : []);
 
 export function villagesSection(store: Store, r: R, notes: Notes, file: Villages | undefined = r.cls === 'place' && r.x?.commune ? villagesOf(r.id) : undefined): Raw | '' {
-  type Row = { name: string; ar?: string; people?: number; at?: string; id?: string; mark: Raw | '' };
+  type Row = { name: string; ar?: string; people?: number; at?: string; id?: string; row?: string; mark: Raw | '' };
   const own: Row[] = villageRows(store, r).map((x) => {
     const f = x.facts?.find((q) => q.k === 'population');
     return { name: x.label, ar: arabicName(x), ...(typeof f?.v === 'number' ? { people: f.v, at: f.at } : {}), id: x.id, mark: x.src[0] ? notes.mark(x.src[0]) : '' };
   });
   // A village that has a record is not a second row from the list.
   const said = new Set([...own.map((x) => x.name), ...r.inb.filter((e) => e[0] === 'located_in').map((e) => store.byId.get(e[1])?.label)]);
-  const more: Row[] = (file?.rows ?? []).filter((x) => !said.has(x.name)).map((x) => ({ name: x.name, ar: x.ar, people: x.people, at: x.at, mark: notes.mark(file!.src[x.s ?? 0]!) }));
+  const more: Row[] = (file?.rows ?? []).flatMap((x, i) => (said.has(x.name) ? [] : [{ x, i }])).map(({ x, i }) => ({ row: villageAnchor(i), name: x.name, ar: x.ar, people: x.people, at: x.at, mark: notes.mark(file!.src[x.s ?? 0]!) }));
   const rows = [...own, ...more].sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
   if (!rows.length) return '';
   return h`<section class="villages" aria-labelledby="h-villages">${countHead(2, t('villages.title'), rows.length, 'h-villages')}<p class="tally-note">${t('villages.note')}</p><ul class="village-list">${rows.map((x) =>
-    h`<li${x.id ? h` id="${rowAnchor(x.id)}" data-record="${x.id}"` : ''}><b class="t">${x.name}</b>${x.ar ? h` ${foreign(x.ar, 'ar')}` : ''}${x.people !== undefined ? h` <span class="meta">${x.at ? t('villages.people.at', num(x.people), x.at) : t('villages.people', num(x.people))}</span>` : ''}${x.mark}</li>`)}</ul></section>`;
+    h`<li${x.id ? h` id="${rowAnchor(x.id)}" data-record="${x.id}"` : h` id="${x.row}"`}><b class="t">${isArabic(x.name) ? foreign(x.name, 'ar') : x.name}</b>${x.ar ? h` ${foreign(x.ar, 'ar')}` : ''}${x.people !== undefined ? h` <span class="meta">${x.at ? t('villages.people.at', num(x.people), x.at) : t('villages.people', num(x.people))}</span>` : ''}${x.mark}</li>`)}</ul></section>`;
 }
 
 /** "1962-12-07" of a list as a date of the museum; "1962" is a year. */

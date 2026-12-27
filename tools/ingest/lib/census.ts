@@ -217,6 +217,22 @@ export function sameName(a: string, b: string): boolean {
   const x = skeleton(a), y = skeleton(b);
   return !!x && !!y && distance(x, y) <= Math.max(1, Math.floor(Math.max(x.length, y.length) / 4));
 }
+/**
+ * True when the label of a douar can stand for the name that the census prints: the two are one name (`sameName`), or
+ * some words of the longer one, side by side, have just the consonants of the whole shorter one ("Douar Righa", ريغة).
+ * Another name of the source for the place ("Aït Aazimène" for بني عزيمان) does not agree: the census is the spine.
+ */
+export function douarLabelAgrees(label: string, name: string): boolean {
+  if (sameName(label, name)) return true;
+  const words = (t: string): string[] => t.split(/[\s-]+/).filter(Boolean);
+  const runs = (long: string, short: string): boolean => {
+    const w = words(long), whole = skeleton(short);
+    if (whole.length < 2) return false;
+    for (let i = 0; i < w.length; i++) for (let j = i + 1; j <= w.length; j++) if (skeleton(w.slice(i, j).join(' ')) === whole) return true;
+    return false;
+  };
+  return runs(label, name) || runs(name, label);
+}
 /** True when a name agrees with the French or with the Arabic name of a unit. */
 export const agreesWith = (name: string, u: Pick<Unit, 'fr' | 'ar'>): boolean => sameName(name, u.fr) || sameName(name, u.ar);
 

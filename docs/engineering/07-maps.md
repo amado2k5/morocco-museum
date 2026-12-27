@@ -114,8 +114,13 @@ from 15 languages; only a list made by hand gives it 1. On 26 December 2026 that
 monuments, 2 communes, Volubilis and Sijilmasa. From zoom 8 it asks
 for the files of the lands in view. A land that the visitor chooses comes whole at any zoom. The first view of a phone
 asks for three small files, 16 kilobytes together before compression. The still picture
-is one more, 23 kilobytes before compression. A test holds them under 24,000 bytes, and the file of a land
+is one more, 23 kilobytes before compression. A test holds them under 24,000 bytes, and every file of points
 under 25,000.
+
+**A land with very many villages** (the Strait and Jbala, the Rif) does not fit in one such file. Its douars then stand in files of their own,
+`/atlas/<land>-villages-<n>.json`, each for one area; `partsOf` halves the list across its longer side until each part is small enough.
+The index names the box of each part (`parts`). From zoom 10 (`VILLAGES`) the page asks for the parts in view. At zoom 9 a sentence says that the
+villages of the land wait until the visitor comes closer. The build decides by the size, so a land that grows is divided without a change of the code.
 
 **Three states of the points** are tested in `tests/atlas.test.js`, and in a browser by `npm run check:browser`: the
 points come; a land without a point says so; a file does not come, the map says so, and the lists stay.

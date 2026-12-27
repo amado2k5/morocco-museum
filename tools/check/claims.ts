@@ -21,7 +21,9 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { claimValue, PAGE_COUNT, type Claims } from '../../site/lib/claims.ts';
-import { NUMBER_WORDS } from '../../site/lib/html.ts';
+import { listedPlaces, villagesOf } from '../../site/lib/derived.ts';
+import { num, NUMBER_WORDS } from '../../site/lib/html.ts';
+import { t } from '../../site/lib/strings.ts';
 import { load } from '../../site/lib/store.ts';
 import { coverageOf, NO_CHAPTER } from '../../site/lib/coverage.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
@@ -229,6 +231,8 @@ function printedWords(): (words: string) => boolean {
   for (const f of readdirSync(join(ROOT, 'content', 'en'), { recursive: true, encoding: 'utf8' })) {
     if (/\.(?:md|json)$/.test(f) && !f.startsWith('pages/')) parts.push(readFileSync(join(ROOT, 'content', 'en', f), 'utf8').replace(/[*_`]|\[\^?[^\]]*\](?!\()|\]\([^)]*\)|\[/g, ''));
   }
+  // The rows of the villages (derived/villages/) are data too: a page prints each count with its year.
+  for (const id of listedPlaces('villages')) for (const row of villagesOf(id)!.rows) if (row.people !== undefined && row.at) parts.push(t('villages.people.at', num(row.people), row.at));
   const all = parts.join('\n').replace(/[^\S\n]+/g, ' ').replace(/([^\n])\n(?!\n)/g, '$1 ');
   const seen = new Map<string, boolean>();
   return (words) => { let x = seen.get(words); if (x === undefined) seen.set(words, x = all.includes(words)); return x; };

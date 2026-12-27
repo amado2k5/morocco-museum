@@ -235,7 +235,8 @@ async function start() {
     const b = map.getBounds().pad(0.05);
     const view = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
     const lands = store.near(view, zoom, chosen);
-    await store.want(lands);
+    const villages = store.villages(view, zoom);
+    await store.want([...lands, ...villages]);
     if (mine !== round) return; // the visitor moved on while a file came
     const seen = store.seen(view, zoom, groups, chosen);
     const { drawn, more } = listed(seen);
@@ -256,7 +257,7 @@ async function start() {
     }
     // The same places as a list, every one that the map draws: the way in for a keyboard or a screen reader.
     listEl.replaceChildren(...(drawn.length ? [el('ul', { class: 'cards' }, ...drawn.map((p) => entry(p, S, land(p))))] : []), ...(more ? [el('p', { class: 'atlas-more' }, say(S.listMore, more))] : []));
-    noteEl.textContent = store.notice(S, lands, chosen, rivers !== null);
+    noteEl.textContent = store.notice(S, [...lands, ...villages], chosen, rivers !== null, zoom);
     countEl.textContent = !store.index ? '' : more ? say(S.countMost, drawn.length, seen.length) : say(zoom < CLOSE ? S.countZoom : S.count, seen.length);
     // The whole frame has a zoom of its own on every screen, so its address is the plain one.
     const c = map.getCenter();

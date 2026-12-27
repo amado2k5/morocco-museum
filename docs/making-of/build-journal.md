@@ -540,3 +540,21 @@ speeches and two reports print no date, and their records have none.
 
 **Fourteen files wait.** Some Arabic PDFs hold a text that is not what the page shows: one turns "2014" into "4102". They are not on the shelf, and the
 ground work has been asked for a machine reading. The first questions of phase B are in `docs/work-orders/QUESTIONS.md`.
+
+## 27 December 2026: every village of the census (work order 01)
+
+The census of 2024 lists 33,189 douars in 1,279 rural communes. Each is now a line on the page of its commune, with its name in Arabic and its
+count of people, and each is found by the search: a visitor who types the name of a hamlet of twelve people comes to its line. 1,241 of them have
+a page, because the stored Wikidata gives them a position and an English name.
+
+**What decides a page.** The commune and the Arabic name join a line to an entity. The fraction, or the count of people, tells two lines of one
+name apart. Then the English label must be the name of the census too: 34 labels were another name ("Aït Aazimène" for بني عزيمان), and
+those douars stay lines. Two points lay 71 and 196 km from the commune. The probe of the work order had counted 1,121; it asked the
+Arabic label alone, and the tool also reads the other Arabic names of an entity.
+
+**What went wrong.** A village called Ajdir took the old address of the town of Ajdir, which leads to Aknoul: the registry did not know the list of
+old addresses, and does now. A rule that tied Merzouga to a line of its name was written and taken out: the only line with just that name is
+a hamlet somewhere else.
+
+**What is uneven.** 1,051 of the 1,241 pages lie in the region Tangier-Tetouan-Al Hoceima. The source has positions there and few elsewhere. The lines
+cover the whole country.

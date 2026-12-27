@@ -16,13 +16,16 @@
 // chapters come from the land, and stand there only when the land has a record in some chapter; this check does not ask that.
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { sameName } from '../ingest/lib/census.ts';
+import { douarLabelAgrees, sameName } from '../ingest/lib/census.ts';
 import { fixesFile } from '../ingest/lib/fixes.ts';
 import { inFrame } from '../ingest/lib/frame.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
 import type { Rec } from '../ingest/lib/types.ts';
 import { beginsWithUnitWord, carriesUnitWord, sharedTifinagh } from '../ingest/lib/unit-rules.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
+
+/** A douar of the census is a line of the second list, and no unit: its code has 13 digits (decision D7, work order 01). A unit that is called a village is still a fault. */
+export const isDouar = (r: Pick<Rec, 'kind' | 'ext'>): boolean => /^\d{13}$/.test(r.ext?.hcp ?? '') && (r.kind === 'douar' || r.kind === 'village');
 
 export type UnitRec = Pick<Rec, 'id' | 'kind' | 'label' | 'names' | 'geo' | 'facts' | 'ext' | 'rel' | 'x'>;
 /** What the list holds. The four numbers are those of the published list; the ingest reads them from it and stops when they differ. */
@@ -44,7 +47,7 @@ export function listCount(r: UnitRec, year: string): number | undefined {
 export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<string, string>, list = LIST_2024): { id: string; message: string }[] {
   const out: { id: string; message: string }[] = [];
   const say = (id: string, message: string) => out.push({ id, message });
-  const units = recs.filter((r) => r.ext?.hcp !== undefined);
+  const units = recs.filter((r) => r.ext?.hcp !== undefined && !isDouar(r));
   const byId = new Map(recs.map((r) => [r.id, r]));
   const byCode = new Map<string, UnitRec>();
   for (const r of units) {
@@ -88,6 +91,25 @@ export function placesCompleteProblems(recs: UnitRec[], landOfProvince: Map<stri
     // The page of a place takes its lines for the chapters from the land of its province.
     const prov = typeof r.x?.prov === 'string' ? r.x.prov : undefined;
     if (!prov || !landOfProvince.has(prov)) say(r.id, `the record is in no land of schema/lands.json (its province is ${prov ?? 'not given'}), so its page has no line for the chapters`);
+  }
+
+  // Each douar with a record: its code of 13 digits begins with the code of its commune without the number of the region, so a
+  // douar on the page of another commune is found here. It has a position, an Arabic name and the two counts of the list.
+  const codes = new Map<string, string>();
+  for (const r of recs.filter(isDouar) as Rec[]) {
+    const code = r.ext!.hcp!, up = byId.get(r.rel?.find((e) => e[0] === 'located_in')?.[1] ?? '');
+    if (codes.has(code)) say(r.id, `the code ${code} of the list also stands on ${codes.get(code)}`);
+    codes.set(code, r.id);
+    if (!up || !COMMUNE_KINDS.has(up.kind) || up.ext?.hcp === undefined) say(r.id, 'the douar lies in no commune of the list');
+    else if (up.ext.hcp.slice(-7) !== code.slice(0, 7)) say(r.id, `the code ${code} is of another commune than ${up.id} (${up.ext.hcp})`);
+    if (!/\p{Script=Latin}/u.test(r.label)) say(r.id, `the name "${r.label}" has no Latin letters`);
+    if (!r.names?.some((n) => n.lang === 'ar' && /\p{Script=Arabic}/u.test(n.t))) say(r.id, 'the record has no name in Arabic letters');
+    if (!r.geo) say(r.id, 'the record has no position');
+    if (!r.ext?.wikidata) say(r.id, 'the record has no second source: a douar with the list alone is a row of its commune');
+    for (const k of ['population', 'households']) {
+      const f = r.facts?.filter((x) => x.k === k) ?? [];
+      if (f.length !== 1 || f[0]!.at !== list.year || typeof f[0]!.s !== 'number' || r.src?.[f[0]!.s]?.id !== CENSUS) say(r.id, `the douar needs one count "${k}", that of ${list.year}, with the list of the census as its source`);
+    }
   }
 
   // The sums of the list.
@@ -171,7 +193,7 @@ export function placeNameProblems(recs: UnitRec[], hand: ByHand): { id: string; 
     const label = wide ? r.label.replace(/ (Province|Prefecture)$/, '') : r.label;
     if (!wide && carriesUnitWord(label)) out.push({ id: r.id, message: `the label "${label}" carries a word that says what or where the unit is` });
     const names = (r.names ?? []).filter((x) => x.s === 0 && !TIFINAGH.test(x.t)).flatMap((x) => (x.tr ? [x.t, x.tr] : [x.t]));
-    if (hand.labels.get(r.ext.wikidata ?? '') !== r.label && !names.some((x) => sameName(label, x))) out.push({ id: r.id, message: `the label "${r.label}" agrees with no name of the list (${names.join(', ')}); take the name of the list, or write a row in schema/record-fixes.json (labels)` });
+    if (hand.labels.get(r.ext.wikidata ?? '') !== r.label && !names.some((x) => (isDouar(r) ? douarLabelAgrees(label, x) : sameName(label, x)))) out.push({ id: r.id, message: `the label "${r.label}" agrees with no name of the list (${names.join(', ')}); take the name of the list, or write a row in schema/record-fixes.json (labels)` });
   }
   const spelled = recs.flatMap((r) => (r.names ?? []).filter((n) => TIFINAGH.test(n.t)).map((n) => ({ id: r.id, tifinagh: n.t, ar: r.names!.find((x) => x.lang === 'ar')?.t, label: r.label, also: r.names!.filter((x) => x.lang !== 'ar').map((x) => x.t) })));
   for (const g of sharedTifinagh(spelled)) out.push({ id: g[0]!.id, message: `one Tifinagh name, ${g[0]!.tifinagh}, stands on places with other Arabic names: ${g.map((x) => `${x.id} (${x.ar ?? 'none'})`).join(', ')}` });

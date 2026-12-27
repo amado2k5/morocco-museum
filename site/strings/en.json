@@ -180,6 +180,7 @@
   "atlas.noRivers": "The map could not load its rivers.",
   "atlas.noPoints": "The map could not load its points. The lists of the lands and the regions below lead to every place.",
   "atlas.noPointsOf": "The map could not load the points of: {0}. Move the map to try again. The lists below lead to every place.",
+  "atlas.villages": "Come closer to see the villages of: {0}.",
   "atlas.emptyLand": "The museum has no point on the map in this land yet: {0}.",
   "atlas.noLine": "The map draws the ground: heights, land cover, water and rivers. It shows some of the great rivers, not all. It draws no border and no boundary line.",
   "atlas.lines": "Lines over the land",

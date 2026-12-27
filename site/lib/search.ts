@@ -6,6 +6,7 @@ import { keptBy, kindLabel, museumNumber, years } from '../templates/parts.ts';
 import { num } from './html.ts';
 import type { Out } from './out.ts';
 import type { R, Store } from './store.ts';
+import { villageEntries } from './villages.ts';
 
 /** A file with more entries than this is split by one more letter. */
 export const SPLIT_ABOVE = 1500;
@@ -101,7 +102,8 @@ export function hintOf(store: Store, r: R): string {
   if ((r.cls === 'place' || r.cls === 'monument') && r.within?.length) {
     const chain = r.within.map((id) => store.byId.get(id)?.label).filter((x): x is string => Boolean(x));
     // The most exact unit that holds the place, then the widest.
-    const shown = chain.length > 1 ? [chain[chain.length - 1], chain[0]] : chain;
+    // Many douars share a name, also in one region: a douar says its commune and its province.
+    const shown = r.kind === 'douar' && chain.length > 2 ? [chain[chain.length - 1], chain[chain.length - 2]] : chain.length > 1 ? [chain[chain.length - 1], chain[0]] : chain;
     parts.push(shown.join(', '));
   }
   // Two objects of one name are told apart by the museum that holds them and by the number that it gave.
@@ -248,7 +250,7 @@ export function emitIds(store: Store, out: Out): number {
  * to the list of the group; the objects of the group are not filed under that name, and stay filed under their
  * other names and their museum numbers. Returns counts for the build report.
  */
-export function emitSearch(store: Store, out: Out, groups: Map<string, NameGroup> = new Map()): { records: number; names: number; files: number; bytes: number; groups: number } {
+export function emitSearch(store: Store, out: Out, groups: Map<string, NameGroup> = new Map()): { records: number; names: number; rows: number; files: number; bytes: number; groups: number } {
   const strict: Entry[] = [];
   const loose: Entry[] = [];
   let records = 0;
@@ -263,6 +265,12 @@ export function emitSearch(store: Store, out: Out, groups: Map<string, NameGroup
       for (const key of keysOf(name)) strict.push({ key, rec: r, name });
       for (const key of skeletonsOf(name)) loose.push({ key, rec: r, name });
     }
+  }
+  // The villages that are rows of their commune: they are no records, and are counted apart.
+  const rows = villageEntries(store);
+  for (const r of rows) for (const name of namesOf(r)) {
+    for (const key of keysOf(name)) strict.push({ key, rec: r, name });
+    for (const key of skeletonsOf(name)) loose.push({ key, rec: r, name });
   }
   for (const g of groups.values()) {
     // The entry of a group stands in the index as a record of the first rank: it is the answer to its name.
@@ -286,7 +294,7 @@ export function emitSearch(store: Store, out: Out, groups: Map<string, NameGroup
   const b = shards(loose, 3, 0);
   write('idx', a);
   write('sk', b);
-  out.write('search/index.json', JSON.stringify({ v: 1, records, names, split: a.split, common: a.common, sk: b.split, skCommon: b.common, provinces: provincesOf(store.byClass.get('place') ?? []) }) + '\n');
+  out.write('search/index.json', JSON.stringify({ v: 1, records, names, rows: rows.length, split: a.split, common: a.common, sk: b.split, skCommon: b.common, provinces: provincesOf(store.byClass.get('place') ?? []) }) + '\n');
   // The self-check of the index: every key leads to the file that holds it.
   const splitA = new Set(a.split);
   const held = new Map<string, Set<Entry>>();
@@ -295,5 +303,5 @@ export function emitSearch(store: Store, out: Out, groups: Map<string, NameGroup
   for (const e of strict) {
     if (!commonA.has(e.key) && !held.get(shardOf(e.key, splitA, 2))?.has(e)) throw new Error(`search index: the key "${e.key}" of ${e.rec.id} is not in its file`);
   }
-  return { records, names, files: files + 1, bytes, groups: groups.size };
+  return { records, names, rows: rows.length, files: files + 1, bytes, groups: groups.size };
 }

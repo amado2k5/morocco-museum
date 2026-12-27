@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import { ancestor, stepsToTry } from '../site/scripts/basemap-layer.js';
-import { CLOSE, entry, landRings, listed, MOST, NEAR, pointStore, popup, say } from '../site/scripts/atlas-points.js';
+import { CLOSE, entry, landRings, listed, MOST, NEAR, pointStore, popup, say, VILLAGES } from '../site/scripts/atlas-points.js';
 import { stillLand } from '../site/lib/atlas-frame.ts';
 import { atlasStrings } from '../site/templates/atlas.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
@@ -57,6 +57,23 @@ test('points arrive: the best known first, then the files of the lands in view, 
   // A land that the visitor chose comes whole, also when a phone shows it from far away.
   assert.deepEqual(store.near(SAIS, NEAR - 1, 'fez-meknes-sais').map((f) => f.id), ['fez-meknes-sais']);
   assert.deepEqual(names(store.seen(SAIS, NEAR - 1, ALL, 'fez-meknes-sais')), ['Fez', 'Sefrou']);
+});
+
+test('the villages of a crowded land come from a nearer zoom, only those in view, and until then a sentence says that they wait', async () => {
+  const web = server();
+  const parts = [{ file: '/atlas/v1.json', n: 1, box: [-5.4, 33.7, -5.3, 33.8] }, { file: '/atlas/v2.json', n: 1, box: [-3.9, 34.6, -3.8, 34.7] }];
+  const HAMLET = [33.75, -5.35, 'place/h', 'Hamlet', 's', 3, 4, '', 0, 0];
+  const get = async (url) => (url === '/atlas/index.json' ? { ...INDEX, files: INDEX.files.map((f, i) => (i ? f : { ...f, parts })) } : url === '/atlas/v1.json' ? [HAMLET] : web.get(url));
+  const store = pointStore(get, '/atlas/index.json');
+  await store.open();
+  const lands = store.near(SAIS, CLOSE);
+  assert.deepEqual(store.villages(SAIS, CLOSE), []);
+  assert.equal(store.notice(S, lands, '', true, CLOSE), 'Come closer to see the villages of: Fez, Meknes and the Saïs.');
+  const near = store.villages(SAIS, VILLAGES);
+  assert.deepEqual(near.map((f) => f.file), ['/atlas/v1.json']);
+  await store.want([...lands, ...near]);
+  assert.deepEqual(names(store.seen(SAIS, VILLAGES, ALL)), ['Fez', 'Sefrou', 'Hamlet']);
+  assert.equal(store.notice(S, [...lands, ...near], '', true, VILLAGES), '');
 });
 
 test('a land with no point says so in words, and its file is not asked for', async () => {

@@ -50,3 +50,9 @@ test('an id that the tool gives up is free again, and its record gets an id from
   assert.equal(free.mint('place', ['bni-chiker'], ['wikidata:Q1']), 'place/bni-chiker');
   assert.deepEqual(free.lost(new Set(['place/bni-chiker'])), []);
 });
+
+test('an old address of schema/former.json is given to no new record', () => {
+  const r = Registry.fromRecords([]);
+  // A village of the census is called Ajdir too; the old address of the town leads to Aknoul.
+  assert.equal(r.mint('place', ['ajdir', 'ajdir-temsamane'], ['wikidata:Q0']), 'place/ajdir-temsamane');
+});

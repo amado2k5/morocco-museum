@@ -490,9 +490,8 @@ second records, and `territory` the flag, the note and the line of a place in We
 
 **Open after this rule set.**
 
-- 58,254 places of the stored Wikidata reach no province through their parents; 31,472 of them are douars. The
-  33,189 douars of the census have an Arabic name, a commune and counts, and no position. Work order 01 joins
-  them by the commune and the name. It uses no boundary of a commune.
+- 58,254 places of the stored Wikidata reach no province through their parents; 31,472 of them are douars. The douars of
+  the census came with rule set 3 (section 7b).
 - OpenStreetMap gives a Tifinagh name (`name:zgh`, `name:ber`) for 462 units with a code. Many read like a letter
   by letter copy of the Arabic or the French name. They are not taken until a sample is read against a source
   that IRCAM made.
@@ -501,6 +500,55 @@ second records, and `territory` the flag, the note and the line of a place in We
 - The line "This record is made from OpenStreetMap data" stands on a record that takes only its position or its
   seat from there. The line should say which part (Set 13, with the open data page).
 - `schema/place-notes.json` is still empty: no unit needed a rule written by hand.
+
+## 7b. The douars: rule set 3 (work order 01)
+
+**Every line of the list is a row.** The census lists 33,189 douars in 1,279 communes. `places.ts` writes them to
+`derived/villages/<commune>.json`, one file for each commune, and the page of the commune prints them. The name is that of the
+census, in Arabic: the museum makes no Latin form of it. A bracket without its partner is taken out (one line). Rows of one name
+are not put together and not added up: the list gives some douars in parts.
+
+**Every row is found by the search.** `site/lib/villages.ts` gives each row an anchor and an entry in the names index. The result
+leads to the line itself and says the commune and the province, because many douars share a name.
+
+**A record needs more than the list.** A douar has a page when all of this holds (`lib/douars.ts`, tests `tests/douars.test.ts`):
+
+1. One entity of the type "douar in Morocco" is joined to its line. The witnesses are the commune and the Arabic name. The source puts
+   most douars into a *fraction*, and the fraction into the commune, so the commune is looked for in two steps.
+2. Where two lines of one commune share the name, the fraction decides, else the count of people. When neither does, nothing is
+   joined. A line that two entities claim is joined to neither.
+3. The entity has a position inside the frame, at most 25 km from the seat of the commune (`HOLDER_NEAR_KM`).
+4. The entity has an English label, and the label is the name of the census, whole or some words of it (`douarLabelAgrees`). "Aït
+   Aazimène" for بني عزيمان is another name: the douar stays a row.
+
+The result of 27 December 2026, as the tool printed it:
+
+| What became of the entities and the lines | Count |
+|---|---|
+| Records | 1,241 |
+| Entities that reach no commune of the census | 24,905 |
+| Entities whose commune has no line of their name | 13,233 |
+| Entities whose name stands on several lines: joined to none | 88 |
+| Joined, and no position: a row | 16,287 |
+| Joined, with a position and no English label: a row | 246 |
+| Joined, and the label is another name than that of the census: a row | 34 |
+| Joined, and the point lies more than 25 km from the seat: a row (71 and 196 km) | 2 |
+
+**Open after this rule set.** Meski, Sidi R'bat and Tifoultoute are settlements with a page, which their source puts into a province
+and no commune; each is also a line of the census, and stands among the rows of its commune. The name alone may not tie them:
+the only line with just the Arabic name of Merzouga is another place, of 78 people. Banasa carries the Arabic name of a modern village
+(`plan.md`, section 4b); the census prints that name only inside a longer one, so no rule takes it away.
+
+**The records are uneven, and the source is the reason.** 1,051 of the 1,241 lie in the region Tangier-Tetouan-Al Hoceima and 170 in
+Oriental: there the stored Wikidata has positions for the douars. No douar south of the parallel of the standing note has a record. The
+rows cover every region.
+
+**An old address is taken for good.** A village is called Ajdir, as the town was whose old address leads to Aknoul
+(`schema/former.json`). The registry now treats every address of that list as taken, for every tool.
+
+**The checks.** `places-complete` compares the code of each douar with the code of its commune, and asks for both counts, the
+position, the second source and the agreement of the names. `positions` asks how far the douar lies from its commune. A douar
+may have the name of its commune: it is a line of its own in the list, and no second record of one place.
 
 ## 8. The records of islam.museum
 
