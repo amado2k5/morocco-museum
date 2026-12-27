@@ -2,7 +2,7 @@
 // the list for "Surprise me". These are pure functions: they read records and return lists. The pages are in
 // site/templates/calendar.ts. The rules and their reasons are in docs/engineering/14-calendar.md.
 import type { DateV, Fact, Rel } from '../../tools/ingest/lib/types.ts';
-import { centuryOf, date, year } from './dates.ts';
+import { centuryOf, centuryOfDate, date, year } from './dates.ts';
 import { editionYear } from './edition.ts';
 
 /** The fields of a record that the calendar reads. A record of the build (`R`) has all of them. */
@@ -113,8 +113,8 @@ export function centuriesOf(r: Item): number[] {
   const { start: s, end: e } = r;
   // A span of making from 1800 to 1825 is one of the 19th century: many sources count a century from its year 00.
   const from00 = SPAN_CLASSES.has(r.cls) && s && e && s.y > 0 && s.y % 100 === 0 && e.y > s.y;
-  const cs = knowsCentury(s) ? centuryOf(from00 ? s.y + 1 : s.y) : undefined;
-  const ce = knowsCentury(e) ? centuryOf(e.y) : undefined;
+  const cs = knowsCentury(s) ? from00 ? centuryOf(s.y + 1) : centuryOfDate(s) : undefined;
+  const ce = knowsCentury(e) ? centuryOfDate(e) : undefined;
   if (SPAN_CLASSES.has(r.cls)) {
     if (s && e) {
       if (cs === undefined || ce === undefined || e.y < s.y || yearsBetween(s.y, e.y) > SPAN_MAX) return [];

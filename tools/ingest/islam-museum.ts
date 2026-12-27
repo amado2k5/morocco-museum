@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import { quranIn } from '../check/quran.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { addedReader, formerIdsOfFixes, pairReader } from './lib/fixes.ts';
-import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, readCopy, reasonsOf, resolver, sameThing, saysDraft, textLinks, tieOf,
+import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, quietSources, readCopy, reasonsOf, resolver, sameThing, saysDraft, textLinks, tieOf,
   type Context, type Im } from './lib/im.ts';
 import { IM_VERSIONS } from './lib/im-version.ts';
 import { voiceReport } from './lib/im-voice.ts';
@@ -209,10 +209,11 @@ const newWords = [...new Set([...out.values()].flat().filter((r) => r.id.startsW
 
 // 5. The sources that the records cite, in a row or in the text.
 const used = new Set([...out.values()].flat().flatMap((r) => [...r.src.map((s) => s.id), ...[...String(r.x?.summary ?? '').matchAll(/\{cite:([a-z0-9-]+)/g)].map((m) => `source/${m[1]}`)]));
+const withoutText: Context = { ...second, quiet: quietSources([...others, ...[...out.values()].flat()]) };
 for (const s of [...used].sort()) {
   const im = sources.get(s);
   if (heldSources.has(s) || !im || s === 'source/quran') continue;
-  const j = new Joiner(baseRecord(im, s, second));
+  const j = new Joiner(baseRecord(im, s, withoutText));
   j.importance(3);
   push(j.done());
   count('written', im);

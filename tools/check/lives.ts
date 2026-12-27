@@ -77,6 +77,13 @@ export function madeAfterDeath(pred: string, thing: Pick<Rec, 'start'>, maker: L
   return MADE_BY.has(pred) && began !== undefined && died !== undefined && began > died ? `begins in ${began}, and ${maker.id} died in ${died}` : undefined;
 }
 
+/** A birth, a death or a grave in a building that was begun after the person had died. Older graves are moved into a cemetery, so it proves nothing. */
+const IN_BUILDING = new Set(['born_in', 'died_in', 'buried_in']);
+export function beforeItWasBuilt(pred: string, who: Life, building: Pick<Rec, 'id' | 'kind' | 'start'>): string | undefined {
+  const [began, died] = [year(building.start), year(who.end)];
+  return IN_BUILDING.has(pred) && building.id.startsWith('monument/') && building.kind !== 'cemetery' && began !== undefined && died !== undefined && began > died ? `died in ${died}, and ${building.id} begins in ${began}` : undefined;
+}
+
 /** One man is not the brother of a father and of his child. `rels` gives the links of a person by the id. */
 export function siblingOfTwoAges(rec: Pick<Rec, 'id' | 'rel'>, rels: (id: string) => Rec['rel']): string | undefined {
   const siblings = (rec.rel ?? []).filter((x) => x[0] === 'sibling_of').map((x) => x[1]);
@@ -115,6 +122,7 @@ export const livesCheck: Check = {
         });
       }
     }
+    const built = new Map<string, Pick<Rec, 'id' | 'kind' | 'start'>>();
     const relOf = new Map(people.map((p) => [p.rec.id, p.rec.rel]));
     const now = editionYear();
     for (const cls of ['monument', 'state', 'work', 'group']) {
@@ -123,6 +131,7 @@ export const livesCheck: Check = {
       for (const f of readdirSync(dir).filter((x) => x.endsWith('.jsonl')).sort()) readFileSync(join(dir, f), 'utf8').split('\n').forEach((text, i) => {
         if (!text) return;
         const rec = JSON.parse(text) as Rec;
+        if (cls === 'monument') built.set(rec.id, { id: rec.id, kind: rec.kind, start: rec.start });
         for (const [pred, to] of rec.rel ?? []) {
           const maker = life.get(to);
           const why = maker && madeAfterDeath(pred, rec, maker);
@@ -137,7 +146,8 @@ export const livesCheck: Check = {
       if (trial) problems.push({ file, line, message: `${rec.id}: the text of a living person has the words of a trial ("${trial}")` });
       for (const [pred, to] of rec.rel ?? []) {
         const other = life.get(to);
-        const why = other && notAtOneTime(pred, rec, other);
+        const building = built.get(to);
+        const why = other ? notAtOneTime(pred, rec, other) : building && beforeItWasBuilt(pred, rec, building);
         if (why) problems.push({ file, line, message: `${rec.id} ${pred} ${to}: ${rec.label} ${why}` });
       }
       const outside = ruleOutsideLife(rec);

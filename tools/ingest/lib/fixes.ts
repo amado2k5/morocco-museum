@@ -59,6 +59,8 @@ export type FixFile = {
   /** Wikidata id, label, a Tifinagh form of the source that is a true other name of the place, evidence. */
   tifinagh: string[][];
   arabic: string[][];
+  /** A place of islam.museum that names no identifier: its id and label there, the record here, evidence. */
+  imPlaces: string[][];
   /** What this museum adds to a record of islam.museum where the rule reads the links wrongly: the id there, the label there, the line of the tie, the reason. */
   ties: string[][];
   /** The same for the chapter: the id there, the label there, the chapter, the reason. */
@@ -250,6 +252,9 @@ export function textReader(rows: string[][] = fixesFile().texts) {
     },
   };
 }
+
+/** Places of islam.museum without an identifier, each with the record of this museum that a person found for it. */
+export const imPlacesOfFixes = (rows: string[][] = fixesFile().imPlaces ?? []): Map<string, string> => new Map(rows.map((r) => [r[0]!, r[2]!]));
 
 /**
  * The tie, the chapter and the flags that a person decided for a record of islam.museum. `of` gives them for one record;

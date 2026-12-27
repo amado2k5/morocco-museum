@@ -526,3 +526,31 @@ Spartell and the Villa Muneria in Tangier (Washington 61198 and 154198) and a ha
 2. The order waits for the three.
 
 **Pick:** 1, built.
+
+## 42. Order 02, second run: reigns of rivals in the line "Earlier" and "Later"
+
+**Found.** Three sons of Ahmad al-Mansur fought over the rule from 1603. islam.museum gives them as successors of each other, and the page shows
+them in one line. The two emirs of Fez and of Marrakesh ruled side by side. The same record names an entity of Wikidata (Q41799422) other than the one that
+its additions come from (Q2031919); both are the one son who died in 1627.
+
+1. The links stay as islam.museum has them, and islam.museum gets the note. The account of the Saadians (order 16) tells of the rival courts.
+2. This museum hides the line for reigns that overlap.
+
+**Pick:** 1.
+
+## 43. Order 02, second run: what the builders of islam.museum should look at
+
+**Found.** The fresh reading of the second run names faults in texts and dates of islam.museum, which this museum does not change:
+
+- `person/al-muhtadid-yahya-almohad` and `person/al-adil-abdallah-almohad`: both die "about 1224", and their own records let them rule to 1229 and 1227.
+- `person/abu-bakr-ibn-faris`: born in 1340, and five years old in AH 759 by the text.
+- `event/mahdiyya-yaqub-596`: a rising against Yaqub al-Mansur dated AH 596. He died in AH 595: look at the page of Ibn al-Athir.
+- `person/merebbi-rebbu`: "for twenty-three years, until Kerdous fell in 1934", counted from 1919, is fifteen.
+- `person/abu-al-maali-poet` "lived in Iran", `person/abu-ishaq-hafsi` "lived in Seville" and `person/merebbi-rebbu` "lived in France": no sentence of the text bears these out.
+- `person/abdellatif-hammouchi`: the occupation "politician" for an official of the police.
+- Four sources speak of the workshop in their public text (`source/kamil-ibn-al-athir`, `source/nafh-tib-maqqari`, `source/al-shifa-al-qadi-iyad`, `source/al-rawd-al-unf`).
+
+1. The founder or the session of islam.museum repairs them there, and the next copy brings the repair.
+2. Rows of `schema/record-fixes.json` hide them here.
+
+**Pick:** 1.

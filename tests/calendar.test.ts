@@ -80,6 +80,9 @@ test('century pages: the century of each moment, every century of a state, a sho
   assert.equal(whenWords({ ...item('object', { start: { y: 1800, p: 'circa' }, end: { y: 1825, p: 'circa' } }), facts: [{ k: 'date', v: 'early 19th century' }] }), 'early 19th century');
   assert.deepEqual(centuriesOf(item('person', { start: { y: 1250, p: 'circa' }, end: { y: 1310, p: 'year' } })), [13, 14]);
   assert.deepEqual(centuriesOf(item('person', { start: { y: 1890, p: 'year' }, end: { y: 1899, p: 'year' } })), [19]);
+  // The decade "the 1200s" is of the 13th century, the year 1200 of the 12th.
+  assert.deepEqual(centuriesOf(item('person', { start: { y: 1200, p: 'decade' } })), [13]);
+  assert.deepEqual(centuriesOf(item('person', { start: { y: 1200, p: 'year' } })), [12]);
   // A person is not listed in the centuries between birth and death.
   assert.deepEqual(centuriesOf(item('person', { start: { y: 1199, p: 'year' }, end: { y: 1301, p: 'year' } })), [12, 14]);
   assert.deepEqual(centuriesOf(item('state', { start: { y: -305, p: 'year' }, end: { y: -30, p: 'year' } })), [-4, -3, -2, -1]);

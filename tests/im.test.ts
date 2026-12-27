@@ -9,7 +9,7 @@ import { hintOf } from '../site/lib/search.ts';
 import { Notes, plain } from '../site/lib/prose.ts';
 import type { R, Store } from '../site/lib/store.ts';
 import { copyProblems, shapeProblems } from '../tools/check/im.ts';
-import { baseRecord, CLASS, dateOf, Joiner, kindOf, reasonsOf, resolver, sameThing, saysDraft, tieOf, type Context, type Im, type Target } from '../tools/ingest/lib/im.ts';
+import { baseRecord, CLASS, dateOf, Joiner, kindOf, quietSources, reasonsOf, resolver, sameThing, saysDraft, tieOf, type Context, type Im, type Target } from '../tools/ingest/lib/im.ts';
 import { ownedByIm, recordLine } from '../tools/ingest/lib/jsonl.ts';
 import { Registry } from '../tools/ingest/lib/registry.ts';
 import type { Rec, Rel } from '../tools/ingest/lib/types.ts';
@@ -243,4 +243,32 @@ test('a link that is said twice, once with a doubt, stands once and without the 
   const twice = (target: string) => [{ type: 'born_in', target, confidence: 'medium' }, { type: 'born_in', target }];
   for (const list of [twice('place/granada'), twice('place/granada').reverse()]) assert.deepEqual(links(list).facts, [{ k: 'born in', v: 'Granada', s: 0 }]);
   for (const list of [twice('place/fez'), twice('place/fez').reverse()]) assert.deepEqual(links(list).rel, [['born_in', 'place/fez', { s: 0 }]]);
+});
+
+test('a source that only people who may be living cite stands without its text, and with it when somebody else cites it', () => {
+  const page: Im = { id: 'source/page', class: 'source', label: { en: 'A page' }, summary: { en: 'It tells of the family and the faith of the player.' }, URL: 'https://example.org/p' };
+  const cites = (id: string, more: Partial<Rec> = {}): Rec => ({ ...wd(more), id, src: [{ id: 'source/page' }] });
+  const player = cites('person/player', { start: { y: 1984, p: 'year' }, end: undefined });
+  assert.deepEqual([...quietSources([player])], ['source/page']);
+  assert.deepEqual([...quietSources([player, cites('person/old')])], [], 'a person who died');
+  assert.deepEqual([...quietSources([player, cites('event/match')])], []);
+  assert.equal(quietSources([{ ...player, src: [], x: { summary: 'He played {cite:page p. 3}.' } }]).has('source/page'), true, 'a marker in the text counts');
+  const quiet = baseRecord(page, 'source/page', { ...context, quiet: new Set(['source/page']) });
+  assert.deepEqual([quiet.label, quiet.page, quiet.desc, quiet.x?.summary], ['A page', 'https://example.org/p', undefined, undefined]);
+  assert.equal(baseRecord(page, 'source/page', context).x?.summary, 'It tells of the family and the faith of the player.');
+});
+
+test('a date names its own source, also one that the list of the record does not have', () => {
+  const r = base(person({ died: { edtf: '1350', sources: ['source/book'] }, sources: [] }));
+  assert.equal(r.src[r.end!.s!]!.id, 'source/book');
+});
+
+test('a line that islam.museum cut with two full stops gives no line under the name', () => {
+  assert.equal(base(person({ summary: { en: "Entry on the caliph al-Sa'id of Marrakesh.. And more." } })).desc, undefined);
+});
+
+test('a place without an identifier is found by the hand row, and only where the record is there', () => {
+  const rows = new Map([['place/far', 'place/reed']]);
+  assert.equal(resolver(museum, targets, new Map(), new Map(), rows)('place/far'), 'place/reed');
+  assert.equal(resolver([], targets, new Map(), new Map(), rows)('place/far'), undefined);
 });
