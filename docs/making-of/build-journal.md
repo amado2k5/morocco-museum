@@ -693,3 +693,20 @@ The founder started the sync, and it stopped at its first step: it could not fin
 the database. The sync reads the stories, and the file of the stories had begun to use the file that writes Markdown. A test holds the rule, but it followed the imports of the checks and not those of the sync.
 
 The part of a written text that needs no package has a file of its own now (`site/lib/written.ts`), and the test follows the sync too. The job still installs nothing.
+
+## 27 December 2026: the monuments and the protected sites (work order 05)
+
+The museum had 44 monuments and has 1,413. 661 of them are mosques, because the stored Wikidata has many mosques and few granaries, markets and houses. 136 have a date and 694 a point on the map.
+
+**The lists of the Ministry of Culture.** The ten files hold 611 rows, in Arabic, and most sites have no name in Latin letters there. A row is joined to a record only with evidence: 87 by hand, 36 through a second list with
+French names, 19 by the name itself. 453 stand on the page of their province, in Arabic, as the list has them, and 16 are procedures that were still open. The licence of the files asks for the same terms for what is made
+from them. So the protection is a layer of its own beside the CC0 data, with its own file, and a page that shows it names the list.
+
+**What the lists get wrong.** Some numbers and dates stand reversed or one row too low, and one row can hold several acts. The tool repairs what the row itself proves, and a test holds each case. The Souira Qedima stands in two
+lists, under Safi and under Essaouira: it is one record.
+
+**What the fresh reader found.** Buildings outside Morocco or never built, a kind that the source has too wide, doubles under two spellings, sites in the wrong province because the nearest town lies across
+a border, and labels with the code of an apostrophe in them. Each has a row with its reason in the files of the schema, or a rule with a test.
+
+**What is not done.** Five museums stand in historic buildings, and the pages do not tie the two yet: Dar Batha, Dar Si Said, Dar Jamai, Dar el Bacha and Bab el-Okla. The burial place of al-Suhayli waits for a source. Entries 23 to 26 of
+`QUESTIONS.md` have the open choices.
