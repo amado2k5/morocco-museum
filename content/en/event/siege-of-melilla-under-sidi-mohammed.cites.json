@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.348","hash":"5a51a31ec28c5641","status":"verified","by":"hint","hint":["Melilla","1185","mortiers"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n347"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.349","hash":"614de8e3fd043f76","status":"verified","by":"hint","missing":["Spain"],"hint":["paix","mer","villes"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n348"},
+{"s":"source/hesperis-annual-volume-1941","loc":"p.103","hash":"7a9ce2c710f48719","status":"verified","by":"hint","terms":["1774"],"hint":["Melilla","1774","Miranda"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1941/page/n102"},
+{"s":"source/louis-de-chenier-the-present-state-of-the-empire-of-morocco","loc":"v.2 p.374","hash":"20d32d078dc9405a","status":"verified","by":"hint","terms":["Spain"],"hint":["1774","Melilla","Spain"],"offset":0,"leaf":"https://archive.org/details/presentstateofem02chen/page/n372"},
+{"s":"source/louis-de-chenier-the-present-state-of-the-empire-of-morocco","loc":"v.2 p.374","hash":"6ad1218cb127eae7","status":"verified","by":"hint","terms":["1780","Ben","Otman"],"hint":["1780","Ben-Otman","peace"],"offset":0,"leaf":"https://archive.org/details/presentstateofem02chen/page/n372"}
+]}

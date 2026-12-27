@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.406","hash":"4d74a061ffd4d5fe","status":"verified","by":"hint","terms":["Tangier"],"hint":["Yazid","ambassadeur","Tanger"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n405"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.407","hash":"05b4bb2403dcbf61","status":"verified","by":"hint","terms":["Anfa"],"missing":["Marrakesh"],"hint":["redoutes","Salé","Ceuta"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n406"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.408","hash":"023f054cd1384c5c","status":"verified","by":"hint","missing":["Haouz","Hisham"],"hint":["Hichêãm","Hoûz","Rhûmna"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n407"},
+{"s":"source/leon-godard-description-et-histoire-du-maroc","loc":"p.587","hash":"a6727180d1ccfb15","status":"verified","by":"hint","terms":["Madrid","1791"],"hint":["Ceuta","Madrid","1791"],"offset":0,"leaf":"https://archive.org/details/descriptionethis00goda/page/n585"},
+{"s":"source/leon-godard-description-et-histoire-du-maroc","loc":"p.587","hash":"d78bfc094fe3e103","status":"verified","by":"hint","terms":["Yazid"],"missing":["Hisham"],"hint":["Tanger","prisonniers","siège"],"offset":0,"leaf":"https://archive.org/details/descriptionethis00goda/page/n585"}
+]}

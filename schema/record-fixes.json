@@ -233,6 +233,8 @@
     {"wikidata": "Q5217674", "label": "Mohammed al-Hajj ibn Abu Bakr Ad-Dila'i", "end": {"y": 1671, "p": "year"}, "src": {"id": "source/archives-marocaines-vol-27", "loc": "p.82", "url": "https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n81"}, "says": "Mohammed El-Hadj envoyé par Moulay Rechid avec sa famille à Tlemcen, où il mourut en 1671"}
   ],
   "care": [
+    ["Q2909607", "Larache expedition", "violence", "The account tells of violence and deaths during the attack (docs/editorial/frames.md, frame 4)."],
+    ["Q116769248", "Siege of Mazagan (1769)", "violence", "The account tells of violence and deaths during the attack (docs/editorial/frames.md, frame 4)."],
     ["Q3411960", "1465 Fez revolt", "violence", "The account tells of the killing of the Jews of New Fez and the execution of the sultan (docs/editorial/frames.md, frame 4)."],
     ["Q2887914", "Battle of Azemmour", "violence", "The account tells of the death of Sidi Mansur and the flight of the inhabitants (docs/editorial/frames.md, frame 4)."],
     ["Q5162432", "Conquest of Asilah", "violence", "The account tells of the capture of the royal family (docs/editorial/frames.md, frame 4)."],

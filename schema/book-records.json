@@ -5597,6 +5597,216 @@
         }
       ],
       "tie": "The decrees concerned ownership in Morocco."
+    },
+    {
+      "id": "event/siege-of-melilla-under-sidi-mohammed",
+      "kind": "siege",
+      "label": "The siege of Melilla under Sidi Mohammed",
+      "desc": "The siege of the Spanish-held town during the reign of Sidi Mohammed ben Abdallah.",
+      "start": {
+        "y": 1774,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/sidi-mohammed-to-isly",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Date in Chenier",
+          "v": "Late 1774",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/louis-de-chenier-the-present-state-of-the-empire-of-morocco",
+          "loc": "v.2 p.374"
+        },
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.1 p.348"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1941",
+          "loc": "p.103"
+        }
+      ],
+      "tie": "The army of the sultan of Morocco besieged Melilla.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/siege-of-ceuta-under-yazid",
+      "kind": "siege",
+      "label": "Yazid’s siege of Ceuta",
+      "desc": "The attack on the Spanish-held town of Ceuta during the reign of Moulay Yazid.",
+      "start": {
+        "y": 1791,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/sidi-mohammed-to-isly",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Negotiations",
+          "v": "January 1791",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/leon-godard-description-et-histoire-du-maroc",
+          "loc": "p.587"
+        },
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.1 p.407"
+        }
+      ],
+      "tie": "The sultan of Morocco and his forces besieged Ceuta.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/famine-of-1776",
+      "kind": "famine",
+      "label": "The famine that began in 1776",
+      "desc": "Drought and hunger during the reign of Sidi Mohammed ben Abdallah.",
+      "start": {
+        "y": 1776,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/sidi-mohammed-to-isly",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Beginning",
+          "v": "1190 of the Hijra",
+          "s": 0
+        },
+        {
+          "k": "Return of the rain",
+          "v": "1197 of the Hijra",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.1 p.411"
+        },
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.1 p.362"
+        }
+      ],
+      "tie": "The famine affected the towns and countryside of Morocco.",
+      "x": {
+        "care": [
+          "famine"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/plague-of-1799",
+      "kind": "epidemic",
+      "label": "The plague of 1799",
+      "desc": "The outbreak in Fez and the spread of plague through Morocco.",
+      "start": {
+        "y": 1799,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/sidi-mohammed-to-isly",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Outbreak",
+          "v": "April 1799",
+          "s": 0
+        },
+        {
+          "k": "First town named",
+          "v": "Old Fez",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/james-grey-jackson-an-account-of-the-empire-of-marocco",
+          "loc": "p.307"
+        },
+        {
+          "id": "source/james-grey-jackson-an-account-of-the-empire-of-marocco",
+          "loc": "p.308"
+        },
+        {
+          "id": "source/james-grey-jackson-an-account-of-the-empire-of-marocco",
+          "loc": "p.310"
+        },
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.2 p.29"
+        }
+      ],
+      "tie": "The outbreak in Fez and the deaths in the household of Moulay Slimane.",
+      "x": {
+        "care": [
+          "epidemic"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
     }
   ]
 }

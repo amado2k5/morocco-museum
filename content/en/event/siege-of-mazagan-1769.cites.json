@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.343","hash":"a72d9dc4ded79447","status":"verified","by":"hint","terms":["Luiz","Maria","1768"],"hint":["Luiz","Eljedida","1768"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n342"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.344","hash":"5aad0e4caae16bf8","status":"verified","by":"hint","hint":["35 canons","bombes","constructions"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n343"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.345","hash":"27261362037eac6a","status":"verified","by":"hint","terms":["Mazagan"],"missing":["Lisbon","Brazil"],"hint":["Portugais","mines","Bresil"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n344"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.346","hash":"1c2a8ea761a4cd85","status":"verified","by":"hint","missing":["Dukkala"],"hint":["Doûkkûla","repeupla"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n345"},
+{"s":"source/ernest-mercier-histoire-de-lafrique-septentrionale","loc":"v.3 p.408","hash":"1f3b4c2b268f4f6d","status":"verified","by":"hint","missing":["Portuguese"],"hint":["Mazagan","canons","capitulation"],"offset":0,"leaf":"https://archive.org/details/histoiredelafriq03merc_0/page/n406"},
+{"s":"source/louis-de-chenier-the-present-state-of-the-empire-of-morocco","loc":"v.2 p.377","hash":"68fe0fbbdca68060","status":"verified","by":"hint","missing":["French"],"hint":["February","1769","Mazagan"],"offset":0,"leaf":"https://archive.org/details/presentstateofem02chen/page/n375"},
+{"s":"source/wikidata","loc":"Q116769248","hash":"e1817c208fc3eb31","status":"unverifiable-by-index"}
+]}
