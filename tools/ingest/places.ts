@@ -32,7 +32,7 @@ import { pleiadesOf } from './lib/pleiades.ts';
 import { Registry } from './lib/registry.ts';
 import { slugify } from './lib/slug.ts';
 import type { Fact, Name, Rec, Rel, Src } from './lib/types.ts';
-import { communeKind, arabicOfAnother, communePoint, communesWithDouars, giveUpTifinagh, HOLDER_NEAR_KM, isOwnThing, isRural, lowerKind, nearestKm, PROVINCE_NEAR_KM, sameUnit, sameWords, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, type NamedPoint, type Point } from './lib/unit-rules.ts';
+import { communeKind, arabicOfAnother, communePoint, communesWithDouars, giveUpTifinagh, HOLDER_NEAR_KM, isOwnThing, isRural, lowerKind, nearestKm, PROVINCE_NEAR_KM, provinceLabel, sameUnit, sameWords, tifinaghForms, tifinaghOf, unitLabel, unitLine, urbanSumProblems, widePoint, type NamedPoint, type Point } from './lib/unit-rules.ts';
 import { best, classify, HARVESTED, ids, placeKinds, quals, val, wdEntities, type WdEntity } from './lib/wd.ts';
 
 const PROV = { by: 'ingest/places', v: 3 };
@@ -445,7 +445,7 @@ const count = (n: number): string => n.toLocaleString('en-US');
  * The parts that every record of a unit of the census shares. Source 0 is the list of the census; source 1 is the
  * entity of the stored Wikidata, when one is joined; the last source is that of the position, when it is neither.
  */
-function unitParts(u: Unit, label: string): Pick<Rec, 'names' | 'facts' | 'ext' | 'src' | 'geo' | 'geop' | 'flags'> & { x: Record<string, unknown>; seat?: Rel } {
+function unitParts(u: Unit, label: string, keepFrench = false): Pick<Rec, 'names' | 'facts' | 'ext' | 'src' | 'geo' | 'geop' | 'flags'> & { x: Record<string, unknown>; seat?: Rel } {
   const e = entityOf.get(u.code);
   const src: Src[] = [{ id: CENSUS_SOURCE, loc: `geographic code ${u.code}`, url: CENSUS_URL.units, at: HARVESTED }];
   if (e) src.push(wdSrc(e));
@@ -459,7 +459,7 @@ function unitParts(u: Unit, label: string): Pick<Rec, 'names' | 'facts' | 'ext' 
   const out: Name[] = [{ t: u.ar, lang: 'ar', ...(readsAs(u.ar, u.fr) ? { tr: u.fr } : {}), s: 0 }];
   if (e) out.push(...tifinagh(e, [u.ar, u.fr], 1));
   // The French name of the list stands on every record: as the Latin form of the Arabic, or as a name of its own.
-  if (fold(u.fr) !== fold(label) || out[0]!.tr === undefined) out.push({ t: u.fr, lang: 'fr', type: 'official', s: 0 });
+  if (keepFrench || fold(u.fr) !== fold(label) || out[0]!.tr === undefined) out.push({ t: u.fr, lang: 'fr', type: 'official', s: 0 });
   if (e?.l?.fr && fold(e.l.fr) !== fold(label) && fold(e.l.fr) !== fold(u.fr)) out.push({ t: e.l.fr, lang: 'fr', s: 1 });
   // One count of people and one of households, both of the list. The older counts of the source are not carried: some are
   // exchanged between two communes, and the page would show them beside a count of the census (schema/gaps.json).
@@ -499,9 +499,15 @@ for (const u of units.filter((x) => x.kind === 'region')) {
 }
 for (const u of units.filter((x) => x.kind === 'province' || x.kind === 'prefecture')) {
   const e = entityOf.get(u.code)!;
-  const { label } = placeLabel(e.en!, [], true);
+  const { label: original } = placeLabel(e.en!, [], true);
+  const namesakes = units.filter(c => c.kind === 'commune' && provinceUnitOf(c) === u).map(c => {
+    const entity = entityOf.get(c.code);
+    return { ar: c.ar, label: unitLabel(entity?.en, c, entity && handLabel(entity)).label };
+  });
+  const label = provinceLabel(original, u.ar, namesakes);
+  if (label !== original) console.log(`  unit: ${u.code} "${original}" takes the name "${label}"`);
   const region = entityOf.get(u.parent!)!;
-  const parts = unitParts(u, unitName(label));
+  const parts = unitParts(u, unitName(label), label !== original);
   unitRecs.push({
     id: mint(keyOf(u), label), kind: u.kind, label, ...parts,
     desc: unitLine.province(u.kind as 'province' | 'prefecture', region.en!),
