@@ -44,7 +44,7 @@ export type FixFile = {
   notes: { im?: string; wikidata?: string; label: string; at: 'start' | 'end'; year: number; day?: string; note: string; src: Src; says: string }[];
   /** Id at islam.museum (or "*" for every record), words of the text there, words here, reason, and a source that goes with the words. */
   texts: string[][];
-  /** Id at islam.museum, label there, Wikidata id, label there, evidence. */
+  /** Id at islam.museum, label there, Wikidata id, label there, evidence; and the id that islam.museum gives, where Wikidata has two entities for the person. */
   wikidataOf: string[][];
   /** Id at islam.museum, label there, id at islam.museum of the record that stays, evidence: two records there for one thing. */
   imSame: string[][];
@@ -204,6 +204,40 @@ export function addedReader(file: Pick<FixFile, 'ties' | 'chapters' | 'flags'> =
     },
     done(): void {
       for (const list of ['ties', 'chapters', 'flags'] as const) for (const r of file[list]) if (!used.has(r)) throw new Error(`schema/record-fixes.json (${list}): no record of islam.museum that stands here is ${r[0]} "${r[1]}"`);
+    },
+  };
+}
+
+/**
+ * The records of islam.museum that a person joined with an entity of Wikidata: `wikidataOf`, where islam.museum names no
+ * entity, and `onePerson`, where it names the entity and the years differ too widely for the rule. `of` gives the
+ * entity of one record; `partner` reads the label of the entity back; `done` stops the run when a row was not used.
+ */
+export function pairReader(file: Pick<FixFile, 'wikidataOf' | 'onePerson'> = fixesFile()) {
+  const rows = [...file.wikidataOf.map((r) => ({ list: 'wikidataOf', im: r[0]!, imLabel: r[1]!, q: r[2]!, label: r[3]!, theirs: r[5] })),
+    ...file.onePerson.map((r) => ({ list: 'onePerson', im: r[0]!, imLabel: undefined, q: r[1]!, label: r[2]!, theirs: undefined }))];
+  const by = new Map(rows.map((r) => [r.im, r]));
+  if (by.size !== rows.length) throw new Error('schema/record-fixes.json (wikidataOf, onePerson) names one record of islam.museum twice');
+  if (new Set(rows.map((r) => r.q)).size !== rows.length) throw new Error('schema/record-fixes.json (wikidataOf, onePerson) names one entity twice');
+  const used = new Set<string>();
+  return {
+    of: (im: string): string | undefined => by.get(im)?.q,
+    /** The record of the entity among those of its class. The row must fit what both sides say. */
+    partner(im: { id: string; label: string; wikidata?: string }, others: Rec[]): Rec | undefined {
+      const row = by.get(im.id);
+      if (!row) return undefined;
+      const at = `schema/record-fixes.json (${row.list}): ${im.id}`;
+      if (row.imLabel !== undefined && row.imLabel !== im.label) throw new Error(`${at} is "${im.label}" at islam.museum, and "${row.imLabel}" in the row`);
+      if (row.list === 'wikidataOf' && im.wikidata !== row.theirs) throw new Error(`${at} has the Wikidata id ${im.wikidata ?? '(none)'} at islam.museum now, and ${row.theirs ?? '(none)'} in the row: look at it again`);
+      if (row.list === 'onePerson' && im.wikidata !== row.q) throw new Error(`${at} has the Wikidata id ${im.wikidata ?? '(none)'} at islam.museum, and ${row.q} in the row`);
+      const other = others.find((r) => r.ext?.wikidata === row.q);
+      if (!other) throw new Error(`${at} is ${row.q} "${row.label}", and no record of another tool has that id. Run tools/ingest/wikidata.ts first.`);
+      if (other.label !== row.label) throw new Error(`${at} is ${row.q} "${row.label}"; the record of that id is "${other.label}"`);
+      used.add(im.id);
+      return other;
+    },
+    done(): void {
+      for (const r of rows) if (!used.has(r.im)) throw new Error(`schema/record-fixes.json (${r.list}): ${r.im} is no record that stands here`);
     },
   };
 }

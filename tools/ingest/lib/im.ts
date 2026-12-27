@@ -112,10 +112,12 @@ export function resolver(recs: Iterable<Pick<Rec, 'id' | 'ext' | 'own' | 'x'>>, 
       if (v && !(k === 'wikidata' && r.x?.apart) && (!byKey.has(`${k}:${v}`) || r.own === 'im')) byKey.set(`${k}:${v}`, id);
     }
   }
+  /** A place there is no state here: the country Morocco of islam.museum is the land in all times, and the state of that entity began in 1956. */
+  const fits = (imId: string, id: string | undefined) => (id?.startsWith('state/') && imId.startsWith('place/') ? undefined : id);
   return (given) => {
     const imId = targets.has(given) || byIm.has(given) ? given : aliases.get(given) ?? given;
     const ext = targets.get(imId)?.ext;
-    return byIm.get(imId) ?? (ext?.wikidata ? byKey.get(`wikidata:${ext.wikidata}`) : undefined) ?? (ext?.geonames ? byKey.get(`geonames:${ext.geonames}`) : undefined);
+    return byIm.get(imId) ?? fits(imId, (ext?.wikidata ? byKey.get(`wikidata:${ext.wikidata}`) : undefined) ?? (ext?.geonames ? byKey.get(`geonames:${ext.geonames}`) : undefined));
   };
 }
 
@@ -463,10 +465,10 @@ export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): st
 
 /**
  * The links of a record of islam.museum that name a place, a state or a person of this museum. None: the record does not
- * come. A link that islam.museum itself holds for doubtful ties nothing: most of those were read out of a name like
+ * come. "In the reign of" alone gives a date and no tie: a physician of Cairo lived in the reign of an Almohad caliph. A link that islam.museum itself holds for doubtful ties nothing: most of those were read out of a name like
  * al-Fasi, which can be the name of the teacher.
  */
-export const reasonsOf = (rec: Rec): string[] => [...new Set((rec.rel ?? []).filter((x) => /^(?:place|state|person)\//.test(x[1]) && x[2]?.cert !== LOW).map((x) => `${x[0]} ${x[1]}`))];
+export const reasonsOf = (rec: Rec): string[] => [...new Set((rec.rel ?? []).filter((x) => x[0] !== 'in_reign_of' && /^(?:place|state|person)\//.test(x[1]) && x[2]?.cert !== LOW).map((x) => `${x[0]} ${x[1]}`))];
 
 /** Some published records of islam.museum say in their own text that they are drafts. The text decides, and the record waits. */
 export const saysDraft = (im: Im): boolean => /^\s*draft (?:card|record|entry)\b/i.test(String(im.summary?.en ?? ''));

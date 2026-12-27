@@ -15,7 +15,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { quranIn } from '../check/quran.ts';
 import { findBlocked } from '../safety/blocked.ts';
-import { addedReader, formerIdsOfFixes } from './lib/fixes.ts';
+import { addedReader, formerIdsOfFixes, pairReader } from './lib/fixes.ts';
 import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, readCopy, reasonsOf, resolver, sameThing, saysDraft, textLinks, tieOf,
   type Context, type Im } from './lib/im.ts';
 import { IM_VERSIONS } from './lib/im-version.ts';
@@ -23,6 +23,7 @@ import { voiceReport } from './lib/im-voice.ts';
 import { allRecords, classFolders, JOINS, readJsonl, writeShards } from './lib/jsonl.ts';
 import { imMarks, listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
+import { wasPublished } from './lib/published.ts';
 import { Registry } from './lib/registry.ts';
 import { officeStatements, ruleFile } from './lib/rule.ts';
 import { isSlug } from './lib/slug.ts';
@@ -47,7 +48,7 @@ const count = (why: string, r: Im) => { (counts[why] ??= {})[r.class] = (counts[
 for (const im of left) if (im._listed) count('left out: the hard block, by id', im);
 
 // 1. The records of this museum: those in data/, and those that wait because islam.museum owns the record.
-const former = formerIdsOfFixes();
+const former = new Map(formerIdsOfFixes());
 const mine = [...allRecords()].filter((r) => r.own !== 'im');
 const waiting = existsSync(JOINS) ? readdirSync(JOINS).filter((f) => f.endsWith('.jsonl')).sort().flatMap((f) => [...readJsonl<Rec>(join(JOINS, f))]) : [];
 const others = [...mine, ...waiting.filter((w) => !mine.some((m) => m.id === w.id))];
@@ -61,6 +62,10 @@ const goodSources = new Set([...sources.values()].filter((s) => isSlug(s.id.slic
 const context = (resolve: Context['resolve']): Context => ({ commit: meta.commit, resolve, targets, kinds: KINDS, hasSource: (id) => heldSources.has(id) || goodSources.has(id) });
 
 // 2. Every record of the list goes through the rules, and the count says where it stops.
+/** The joins that a person decided, each with its evidence. */
+const pairs = pairReader();
+/** The Wikidata id of a record: islam.museum's own, or that of the entity it was joined with by hand. */
+const wikidataId = (im: Im): string => String(pairs.of(im.id) ?? im.external_ids?.wikidata ?? '');
 type Row = { im: Im; other?: Rec; apart: { id: string; why: string }[]; reasons: string[] };
 const first = context(resolver(others, targets, aliases, former));
 const chosen: Row[] = [];
@@ -84,8 +89,10 @@ for (const im of all) {
   if (cls === 'source') { count('a source: imported when an imported record cites it', im); continue; }
   const slug = im.id.slice(im.id.indexOf('/') + 1);
   const base = baseRecord(im, `${cls}/${slug}`, first);
-  const found = (byClass.get(cls) ?? []).map((o) => ({ o, v: sameThing(base, o) })).filter((x) => x.v);
-  const one = found.find((x) => x.v!.one)?.o;
+  // A record that a person joined with an entity is compared as one that names it: a like name is then no pair.
+  const probe = pairs.of(im.id) ? { ...base, ext: { ...base.ext, wikidata: pairs.of(im.id)! } } : base;
+  const found = (byClass.get(cls) ?? []).map((o) => ({ o, v: sameThing(probe, o) })).filter((x) => x.v);
+  const one = pairs.partner({ id: im.id, label: base.label, wikidata: base.ext?.wikidata }, byClass.get(cls) ?? []) ?? found.find((x) => x.v!.one)?.o;
   // A record that another tool made of the same thing names the country already.
   const reasons = [...reasonsOf(base), ...(one ? [`is ${one.id}`] : [])];
   if (!reasons.length && (base.rel ?? []).some((x) => x[2]?.cert && /^(?:place|state|person)\//.test(x[1]))) doubted.push(im.id);
@@ -111,6 +118,7 @@ for (const im of all) {
   chosen.push({ im, ...(one ? { other: one } : {}), apart: found.filter((x) => x.o !== one).map((x) => ({ id: former.get(x.o.id) ?? x.o.id, why: x.v!.one ? 'a second record that fits' : x.v!.why })), reasons });
 }
 
+pairs.done();
 if (OUT.size) throw new Error(`schema/im-out.json names ${[...OUT.keys()].join(', ')}, which would not come anyway: take the row out`);
 
 // A record that was joined before and finds no partner today would lose what was added. The usual cause is that the work
@@ -129,13 +137,17 @@ for (const c of chosen) {
   if (!id) throw new Error(`${wanted} and ${wanted}-im both belong to other records`);
   registry.claim(id, [`im:${c.im.id}`]);
   idOf.set(c.im.id, id);
-  if (c.other && c.other.id !== id && former.get(c.other.id) !== id) rows.push([c.other.id, id]);
+  if (c.other && c.other.id !== id && former.get(c.other.id) !== id) {
+    if (wasPublished(c.other.id)) rows.push([c.other.id, id]);
+    // The other tool gave this id a moment ago, and no version of the museum has it: it leads to the record in this run, and the next run of that tool gives the new one.
+    else former.set(c.other.id, id);
+  }
 }
 // An id is permanent. The id that the joined record had must lead to the record that stands now.
 if (rows.length) throw new Error(`Add to schema/record-fixes.json (former), because islam.museum owns the record now:\n${rows.map((r) => `    ${JSON.stringify(r)}`).join(',\n')}`);
 
 // 4. The records.
-const second = context(resolver([...others, ...chosen.map((c) => ({ id: idOf.get(c.im.id)!, own: 'im', ext: { im: c.im.id, ...(c.im.external_ids?.wikidata && !c.apart.length ? { wikidata: String(c.im.external_ids.wikidata) } : {}) } }))], targets, aliases, former));
+const second = context(resolver([...others, ...chosen.map((c) => ({ id: idOf.get(c.im.id)!, own: 'im', ext: { im: c.im.id, ...(wikidataId(c.im) && !c.apart.length ? { wikidata: wikidataId(c.im) } : {}) } }))], targets, aliases, former));
 for (const c of chosen) labels.set(idOf.get(c.im.id)!, c.im.label.en);
 const MARKS = loadMarks();
 /** The values of the mark "about" on a date (schema/rulers.json). */
@@ -144,7 +156,7 @@ const entities = new Map<string, { q: string; c: Record<string, unknown[]> }>();
 {
   const file = join(WORK, 'wd', 'compact.jsonl');
   if (!existsSync(file)) throw new Error(`${file} is not there: the marks of the people who are never shown are read from it`);
-  const wanted = new Set(chosen.filter((c) => c.im.class === 'person').map((c) => String(c.im.external_ids?.wikidata ?? '')));
+  const wanted = new Set(chosen.filter((c) => c.im.class === 'person').map((c) => wikidataId(c.im)));
   for (const e of readJsonl<{ q: string; c: Record<string, unknown[]> }>(file)) if (wanted.has(e.q)) entities.set(e.q, e);
 }
 const leadsTo = (r: Rec): Rec => ({ ...r, rel: (r.rel ?? []).map(([p, t, q]) => [p, former.get(t) ?? t, ...(q ? [q] : [])] as NonNullable<Rec['rel']>[number]) });
@@ -163,13 +175,13 @@ for (const c of chosen) {
   for (const f of hand.flags) j.flag(f);
   if (c.other) j.join(leadsTo(c.other));
   {
-    const q = cls === 'person' ? String(c.im.external_ids?.wikidata ?? '') : '';
+    const q = cls === 'person' ? wikidataId(c.im) : '';
     const e = c.apart.length ? undefined : entities.get(q);
     j.chapterOfDates(e ? officeStatements(e as WdEntity, ABOUT) : [], { id: 'source/wikidata', loc: q, url: `https://www.wikidata.org/wiki/${q}`, at: HARVESTED });
   }
   if (c.im.sensitivity || c.im.perspectives) j.flag('contested');
   if (cls === 'person') {
-    const q = c.im.external_ids?.wikidata === undefined ? undefined : String(c.im.external_ids.wikidata);
+    const q = wikidataId(c.im) || undefined;
     const e = q ? entities.get(q) : undefined;
     const why = [...imMarks(c.im, MARKS), ...(e ? wdMarks(e, MARKS) : []), ...listedMark(id, q, MARKS)];
     if (why.length) { j.flag(NO_DEPICTION); neverShown.push(`${id}: ${why.join('; ')}`); }
@@ -218,12 +230,12 @@ for (const cls of classFolders()) {
 for (const [cls, recs] of [...out].sort()) n[cls] = writeShards(cls, 'im', recs);
 
 const joined = chosen.filter((c) => c.other).map((c) => ({ im: c.im.id, with: c.other!.ext?.wikidata ?? c.other!.id }));
-const pairs = chosen.flatMap((c) => c.apart.map((a) => ({ im: c.im.id, other: a.id, why: a.why })));
-writeFileSync(imFile(WORK, 'report.json'), JSON.stringify({ meta, counts, written: n, joined, pairs, quoted, noLabel, leads, doubted, saidDraft, out: outRows, drafts, neverShown }, null, 1) + '\n');
+const lookAlike = chosen.flatMap((c) => c.apart.map((a) => ({ im: c.im.id, other: a.id, why: a.why })));
+writeFileSync(imFile(WORK, 'report.json'), JSON.stringify({ meta, counts, written: n, joined, pairs: lookAlike, quoted, noLabel, leads, doubted, saidDraft, out: outRows, drafts, neverShown }, null, 1) + '\n');
 for (const [why, by] of Object.entries(counts)) console.log(`${String(Object.values(by).reduce((a, b) => a + b, 0)).padStart(6)}  ${why}: ${Object.entries(by).sort((a, b) => b[1] - a[1]).map(([c, k]) => `${c} ${k}`).join(', ')}`);
 console.log('written', n);
 console.log(`one record with a record of another tool: ${joined.map((x) => `${x.im} (${x.with})`).join(', ') || 'none'}`);
-console.log(`two records that look like one person: ${pairs.map((p) => `${p.im} and ${p.other} (${p.why})`).join('; ') || 'none'}`);
+console.log(`two records that look like one person: ${lookAlike.map((p) => `${p.im} and ${p.other} (${p.why})`).join('; ') || 'none'}`);
 console.log(`people who are never shown: ${neverShown.join(' | ') || 'none'}`);
 if (quoted.length) console.log(`left out, words of the Qur'an as typed text: ${quoted.join(', ')}`);
 if (saidDraft.length) console.log(`left out, published and called a draft by its own text: ${saidDraft.join(', ')}`);

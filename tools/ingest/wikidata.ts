@@ -29,6 +29,7 @@ import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
+import { editionYear } from '../../site/lib/edition.ts';
 import { fixesFile, isRecordRow, withCare, type PartyOfRow } from './lib/fixes.ts';
 import { isPast, lastLook, stopsByWords } from './lib/blocked-ties.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
@@ -39,6 +40,7 @@ import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
 import { typesFile } from './lib/leftout.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { ROOT, WORK } from './lib/paths.ts';
+import { wasPublished } from './lib/published.ts';
 import { Registry } from './lib/registry.ts';
 import { datesOfEntity } from './lib/date-source.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleFile } from './lib/rule.ts';
@@ -64,11 +66,15 @@ type LandRow = { id: string; territory_note?: boolean; provinces: { wikidata: st
 const LANDS = json<{ lands: LandRow[] }>('lands.json').lands;
 const KINDS = json<{ kinds: Record<string, Record<string, [string, string]>> }>('kinds.json').kinds;
 const STATES = stateFile();
-const RULES = ruleFile() as unknown as SliceRules;
+const RULES: SliceRules = { ...(ruleFile() as unknown as SliceRules), country: country().wikidata };
 const MARKS = loadMarks();
 const FIXED_LABELS = new Map(fixesFile().labels.map((row) => [row[0]!, row]));
 const ABOUT = new Set(RULES.about_dates.values.map((v) => v.wikidata));
 const OFFICES = new Map(RULES.generic_office_ids.map((o) => [o.wikidata, o.label]));
+/** The type "sovereign state" of Wikidata. */
+const SOVEREIGN = 'Q3624078';
+/** The offices of rule that have a record of their own, by the id of the record. */
+const OFFICE_RECORDS = new Map((RULES.offices ?? []).map((o) => [o.id, o.label]));
 const JURISDICTIONS = new Set(RULES.jurisdictions.map((j) => j.wikidata));
 const STATE_OFFICES = (json<{ state_offices?: StateOffice[] }>('rulers.json').state_offices ?? []);
 for (const o of STATE_OFFICES) OFFICES.set(o.wikidata, o.word);
@@ -178,7 +184,7 @@ for (const e of wdEntities()) {
   }
   if (cls === 'state') { bump('typed as a state and not on the list of schema/states.json: waits for the set of the states'); continue; }
   if (cls === 'person') {
-    const names = officeStatements(e, ABOUT).some((s) => OFFICES.has(s.office) && s.of !== undefined && JURISDICTIONS.has(s.of));
+    const names = officeStatements(e, ABOUT).some((s) => OFFICES.has(s.office) && ((s.of !== undefined && JURISDICTIONS.has(s.of)) || RULES.offices?.some((o) => o.wikidata === s.office)));
     if (names || officeStatements(e, ABOUT).some((s) => STATE_OFFICES.some((o) => o.wikidata === s.office)) || ids(e, 'P53').some((q) => stateRows.has(q))) people.set(e.q, e);
     continue;
   }
@@ -244,6 +250,8 @@ function datesFrom(e: WdEntity, src: Src[], start: DateV | undefined, end: DateV
 
 // 4. The states of the list.
 const registry = Registry.load((rec) => rec.prov.by === PROV.by, { remember: true });
+// A record of islam.museum that stands for an entity has its key, also where only a row of schema/record-fixes.json joins the two.
+for (const [key, id] of ownedByIm()) registry.claim(id, [`wikidata:${key.slice(key.indexOf(' ') + 1)}`]);
 type State = { e: WdEntity; row: StateRow; src: Src[]; id: string; label: string; kind: string; kindWord: string; start?: DateV; end?: DateV; years?: Years;
   /** The chapter that the name of the state says ("Marinid Sultanate"), where its years allow it. */
   chapter?: string };
@@ -317,7 +325,7 @@ for (const e of authors.values()) {
 const first = (r: Ruler) => Math.min(...r.rules.map((s) => s.from ?? s.at ?? s.to ?? Infinity));
 rulers.sort((a, b) => (first(a) === first(b) ? 0 : first(a) - first(b)) || number(a.e.q) - number(b.e.q));
 for (const r of rulers) {
-  const state = r.rules.length ? states.get(r.rules[0]!.over)! : undefined;
+  const state = r.rules.length ? states.get(r.rules[0]!.over) : undefined;
   const year = first(r);
   const id = registry.mint('person', slugsOf(r.e.en!, [...(state ? [houseWord(state.label, state.kindWord) ?? state.label] : []), ...(Number.isFinite(year) ? [String(year)] : [])]), [`wikidata:${r.e.q}`]);
   idOf.set(r.e.q, id);
@@ -498,7 +506,9 @@ for (const s of states.values()) {
   if (e.en && e.en !== s.label) names.push({ t: e.en, lang: 'en', type: 'variant', s: 0 });
   const rel: Rel[] = [];
   if (s.chapter) rel.push(['in_period', s.chapter, { s: 0, by: 'name' }]);
-  else for (const c of chaptersOfSpan(s.start, s.end)) rel.push(['in_period', c, { s: 0, by: 'date' }]);
+  else for (const c of s.row.here ? chaptersOfSpan({ y: s.row.here[0], p: 'year' }, { y: s.row.here[1], p: 'year' })
+    // A sovereign state of today has no last year in the source: it lives on.
+    : chaptersOfSpan(s.start, s.end ?? (ids(s.e, 'P31').includes(SOVEREIGN) ? { y: editionYear(), p: 'year' } : undefined))) rel.push(['in_period', c, { s: 0, by: 'date' }]);
   const seats: string[] = [];
   for (const item of best(e, 'P36')) {
     const place = placeOf.get(val<string>(item));
@@ -543,6 +553,8 @@ for (const r of rulers) {
   }
 }
 
+/** The states, or the offices, that each ruler held. */
+const ruledOver = new Map(rulers.map((r) => [r.e.q, new Set(r.rules.map((s) => s.over))]));
 for (const r of rulers) {
   const { e, rules, start, end } = r;
   const id = idOf.get(e.q)!;
@@ -621,8 +633,9 @@ for (const r of rulers) {
   if (chapter) { rel.push(['in_period', chapter, { s: 0, by: ofState ? 'state' : inOffice ? 'office' : founded ? 'founder' : 'date' }]); chapterOfPerson.set(id, chapter); }
   if (ofState && ofState !== chapterInOffice(rules)) bump('chapter of a ruler by the state, where the years of the rule alone give another chapter');
 
-  const words = rules.map((s) => ({ ...s, stateLabel: states.get(s.over)!.label, kindWord: states.get(s.over)!.kindWord, officeWord: OFFICES.get(s.office)! }));
-  const before = rules.length === 1 && rules[0]!.replaces ? person(rules[0]!.replaces) : undefined;
+  const words = rules.map((s) => ({ ...s, stateLabel: states.get(s.over)?.label ?? OFFICE_RECORDS.get(s.over)!, kindWord: states.get(s.over)?.kindWord ?? '', officeWord: OFFICES.get(s.office) ?? STATE_OFFICES.find((o) => o.wikidata === s.office)?.word ?? '', ...(states.get(s.over)?.years ? { stateYears: states.get(s.over)!.years! } : {}) }));
+  // "After" is said of the ruler before in the same state: the first Almoravid did not come after the last Idrisid.
+  const before = rules.length === 1 && rules[0]!.replaces && ruledOver.get(rules[0]!.replaces)?.has(rules[0]!.over) ? person(rules[0]!.replaces) : undefined;
   const otherNumber = numberDiffers(e.en!, e.ar);
   if (otherNumber) { bump('Arabic name of a ruler with another number than the English label: not shown'); console.log(`  another number: ${e.q} "${e.en}" and "${e.ar}"`); }
   const wrote = AUTHORS.get(e.q);
@@ -913,7 +926,10 @@ for (const cls of ['event', 'group', 'work'] as const) for (const c of tellApart
 }
 
 // 9. Write. An id is permanent: an id of the run before must be the id of a record of today, or an alias of one.
-const lost = registry.lost(alive);
+const gone = registry.lost(alive);
+// An id of a run of this branch that no published version has can go: its entity got another record, or none.
+const lost = gone.filter((id) => wasPublished(id));
+if (gone.length > lost.length) console.log(`  ids of the run before that go, and that no published version has: ${gone.filter((id) => !lost.includes(id)).join(', ')}`);
 if (lost.length) throw new Error(`These ids of the run before are gone, and no record has them as an alias: ${lost.join(', ')}`);
 const n = Object.fromEntries((Object.keys(recs) as Cls[]).map((cls) => [cls, writeShards(cls, SOURCE, recs[cls])]));
 console.log(`written: ${Object.entries(n).map(([cls, k]) => `${cls} ${k}`).join(', ')}`);

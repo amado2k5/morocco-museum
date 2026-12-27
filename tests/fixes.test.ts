@@ -1,7 +1,7 @@
 // The repairs of single records (schema/record-fixes.json) and the rules of dates that go with them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addedReader, betterLine, fixesFile, formerTable, leftOutReader, textReader, withCare, withCareById, withFormer } from '../tools/ingest/lib/fixes.ts';
+import { addedReader, betterLine, fixesFile, formerTable, leftOutReader, pairReader, textReader, withCare, withCareById, withFormer } from '../tools/ingest/lib/fixes.ts';
 import { activeText, CHAPTERS, chaptersOfSpan, signIsMissing, twoParents } from '../tools/ingest/lib/chronology.ts';
 import type { Rec, Rel } from '../tools/ingest/lib/types.ts';
 
@@ -136,4 +136,24 @@ test('the tie, the chapter and the flag that a person decided reach one record, 
   assert.deepEqual(r.of('person/b', 'B'), { flags: ['western-sahara'] });
   r.done();
   assert.throws(() => addedReader(file).of('person/a', 'Another'), /calls person\/a "A"/);
+});
+
+test('a join by hand is read back from both sides, and a row that finds nothing stops the run', () => {
+  const other = { id: 'person/idris-ii', label: 'Idris II', ext: { wikidata: 'Q2' } } as unknown as Rec;
+  const rows = { wikidataOf: [['person/abu', 'Abu', 'Q2', 'Idris II', 'evidence']], onePerson: [] as string[][] };
+  const pairs = pairReader(rows);
+  assert.equal(pairs.of('person/abu'), 'Q2');
+  assert.equal(pairs.partner({ id: 'person/else', label: 'Else' }, [other]), undefined);
+  assert.throws(() => pairs.done(), /person\/abu is no record/);
+  assert.throws(() => pairs.partner({ id: 'person/abu', label: 'Another' }, [other]), /at islam\.museum/);
+  assert.throws(() => pairs.partner({ id: 'person/abu', label: 'Abu', wikidata: 'Q3' }, [other]), /look at it again/);
+  assert.throws(() => pairs.partner({ id: 'person/abu', label: 'Abu' }, []), /Run tools\/ingest\/wikidata\.ts first/);
+  assert.throws(() => pairs.partner({ id: 'person/abu', label: 'Abu' }, [{ ...other, label: 'Idris' } as Rec]), /the record of that id/);
+  assert.equal(pairs.partner({ id: 'person/abu', label: 'Abu' }, [other])?.id, 'person/idris-ii');
+  pairs.done();
+  // `onePerson`: islam.museum names the entity itself.
+  const one = pairReader({ wikidataOf: [], onePerson: [['person/abu', 'Q2', 'Idris II', 'evidence']] });
+  assert.throws(() => one.partner({ id: 'person/abu', label: 'Abu', wikidata: 'Q3' }, [other]), /in the row/);
+  assert.equal(one.partner({ id: 'person/abu', label: 'Abu', wikidata: 'Q2' }, [other])?.id, 'person/idris-ii');
+  assert.throws(() => pairReader({ wikidataOf: rows.wikidataOf, onePerson: [['person/else', 'Q2', 'Idris II', 'evidence']] }), /one entity twice/);
 });

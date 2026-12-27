@@ -172,6 +172,10 @@ test('islam.museum owns the entity of its record, and not when the record is a s
   assert.deepEqual([...ownedByIm([rec])], [['person Q9', 'person/scribe']]);
   assert.deepEqual([...ownedByIm([{ ...rec, x: { apart: ['person/scribe-q9'] } }])], []);
   assert.deepEqual([...ownedByIm([wd()])], []);
+  // A join by hand counts before the two records were joined, and for a record that the rule keeps apart.
+  const byHand = { of: (im: string) => (im === rec.ext!.im ? 'Q9' : undefined) };
+  assert.deepEqual([...ownedByIm([{ ...rec, ext: { im: rec.ext!.im! } }], byHand)], [['person Q9', 'person/scribe']]);
+  assert.deepEqual([...ownedByIm([{ ...rec, x: { apart: ['person/scribe-q9'] } }], byHand)], [['person Q9', 'person/scribe']]);
   // Another tool finds the record by the Wikidata id, so a link of that tool leads to it.
   assert.equal(Registry.fromRecords([rec]).lookup(['wikidata:Q9']), 'person/scribe');
   assert.equal(Registry.fromRecords([{ ...rec, x: { apart: ['person/scribe-q9'] } }]).lookup(['wikidata:Q9']), undefined);

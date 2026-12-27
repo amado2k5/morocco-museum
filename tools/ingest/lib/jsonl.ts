@@ -6,7 +6,7 @@ import { linkBooks } from './book-authors.ts';
 import { withHashes } from './description-hash.ts';
 import { guardEarlyYears } from './early-years.ts';
 import { englishTitle } from './english-titles.ts';
-import { formerIdsOfFixes, withFormer } from './fixes.ts';
+import { formerIdsOfFixes, pairReader, withFormer } from './fixes.ts';
 import { stripHonorifics } from './formulas.ts';
 import { houseStyle } from './house-style.ts';
 import { guardLiving } from './living.ts';
@@ -207,10 +207,14 @@ function fnv1a(s: string): number {
 const SHARD_BYTES = 6 * 1024 * 1024;
 
 /** The Wikidata id of each record that islam.museum owns here, with its class ("person Q336990"), to its id. */
-export function ownedByIm(recs: Iterable<Rec> = imRecords()): Map<string, string> {
+export function ownedByIm(recs: Iterable<Rec> = imRecords(), byHand: Pick<ReturnType<typeof pairReader>, 'of'> = pairReader()): Map<string, string> {
   const out = new Map<string, string>();
   // A record that only looks like the same thing (`x.apart`) does not stand for the entity.
-  for (const r of recs) if (r.own === 'im' && r.ext?.wikidata && !r.x?.apart) out.set(`${r.id.slice(0, r.id.indexOf('/'))} ${r.ext.wikidata}`, r.id);
+  // One that a person joined with an entity (schema/record-fixes.json) does, also before the two were joined for the first time.
+  for (const r of recs) if (r.own === 'im') {
+    const q = byHand.of(r.ext?.im ?? '') ?? (r.x?.apart ? undefined : r.ext?.wikidata);
+    if (q) out.set(`${r.id.slice(0, r.id.indexOf('/'))} ${q}`, r.id);
+  }
   return out;
 }
 
