@@ -790,3 +790,16 @@ A sheikh who proclaimed himself sultan in 1912 stood in the century before. Rule
 An event keeps its day: the battle of Castillejos was fought on 1 January 1860.
 
 **A wrong point.** Volubilis stood 3.7 km south of its ruins. It has the point of Pleiades now.
+
+## 27 December 2026: the first accounts of chapters, lands, doors, states and rulers (work order 16)
+
+**Who wrote and who read.** A language model wrote the texts, several copies of it at a time. For each text another one, which had not seen it being written, opened every cited page and compared. The writer repaired, and the reader looked again.
+
+**What the readers found.** Few sentences were wrong. More were a shade too strong: a report told as a fact, one region made into a whole country, a town that "never" did a thing. The commonest hard fault was softness. A chronicle says that a king had a family
+killed, and the text said that they were "seized". A sentence in the passive hid who did the killing. The readers were told to look for this, and it is why the texts say plainly what the pages say.
+
+**A repair makes new faults.** A sentence put between another sentence and its marker takes the marker away from it. Nearly every second look found one. A pronoun loses its noun in the same way: "he" becomes the wrong king.
+
+**Dates in a scan.** Two years in the chapter of the Idrisids came from the machine-read text, which had an 8 for a 3. The reader who had given them looked at the picture of the page in the second round and took them back.
+
+**Records that the pages correct.** Eight statements of the stored Wikidata went out of use on the evidence of cited pages: the mosque of Bab Doukkala is of 1557, not 1586; the Spanish protectorate begins with the convention of 27 November 1912; Muhammad al-Nasir died in Marrakesh and not in Rabat.

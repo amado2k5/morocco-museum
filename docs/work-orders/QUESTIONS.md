@@ -554,3 +554,22 @@ its additions come from (Q2031919); both are the one son who died in 1627.
 2. Rows of `schema/record-fixes.json` hide them here.
 
 **Pick:** 1.
+
+## 45. Order 16, the first accounts: many texts in one pull request, written by several copies of one writer
+
+**Found.** Rule 16 of the order allows one chapter, two lands, two doors, three states or ten rulers in a pull request. Rule 4 wants the texts from the builder and from no cheaper helper. By these two rules the round would take about fifty pull requests, one behind the other.
+
+1. The limits stay as they are.
+2. Copies of the builder, with the same model and the same knowledge of the work, write in parallel. Every text of the batch has a fresh second reader who opens every cited page, not only the texts that the order names, and the same reader looks again after the repair. The pull request is larger, and its text lists the accounts.
+3. Fewer accounts.
+
+**Pick:** 2, done. The limits were there so that a reader can hold a whole batch in mind; each reader had two to twenty-one short texts.
+
+## 46. Order 16: a chapter that rests on few pages
+
+**Found.** "After Rome" has 37 citations from 13 sources, but they stand on 17 different pages, and the floor of a chapter is 25. The library has few pages on this land between the fifth century and the first Arab armies.
+
+1. The chapter goes out as it is, with a row in `schema/gaps.json` that says where was looked.
+2. It waits for more books.
+
+**Pick:** 1, done.
