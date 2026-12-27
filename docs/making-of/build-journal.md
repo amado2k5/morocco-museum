@@ -831,3 +831,5 @@ killed, and the text said that they were "seized". A sentence in the passive hid
 **Who is "he"?** A sentence pasted between two others takes the pronoun away from the second. After the repairs a reader went through the texts for this alone and found it in nearly every one.
 
 **A life corrected from a book.** Five people had a day of death that the page of a chronicle or of a study contradicts. The table of corrections took such dates for states, events and monuments; now it takes them for a person of the past, and never for one who may be living.
+
+**A date in two places.** The account of Ali of Morocco gave the museum's record as its source for a death in Fez. The record now leaves the date and place open. The account names Wikidata and gives the later evidence from al-Nasiri. The account of Muhammad IV likewise names Wikidata for the date that differs from the one in the record.

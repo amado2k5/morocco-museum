@@ -604,3 +604,12 @@ A language model (Gemini) was asked for its view on the general question. It adv
 2. The women of the past for whom the library has pages get an account in order 17, whatever their rank, and count for rule 6 of order 20. The first rank is filled by hand, as the field `about` of `schema/first-rank.json` says.
 
 **Pick:** 2. A count of articles is no measure of a life. A legend is told as a legend, with its first teller.
+
+## 49. Order 17: where and when Sayyida al-Hurra died
+
+**Found.** La Véronne (Hespéris, 1956, p. 248) identifies the ruler of Tetouan with Ibn Askar's mother and gives her death at Ksar el-Kebir. Dawud (Mukhtasar Tarikh Titwan, p. 52) says that the writer's mother was another Aisha. Removing the correction brings back the Wikidata claim of a death in Chefchaouen in 1561.
+
+1. Keep the Wikidata date and place and set out the disagreement in the account.
+2. Leave the date and place open in the record and give the two readings in the account. Check the passages on both towns against it.
+
+**Pick:** 2. The identification is disputed. The town accounts and the record need to agree with the account of the ruler.

@@ -102,12 +102,11 @@
     ["Q2836397", "Ali of Morocco", "P20", "Q80985", "Al-Nasiri (tr. Fumey, v.1 p. 223) has him alive in 1169 of the Hijra (1755-1756), when his brother gave him land at Meknes and then sent him to the Tafilalt, where he stayed until his death."],
     ["Q11903975", "Abu Muhammad Abd Allah ibn Muhammad", "P22", "Q11904040", "Ibn Khaldun (v.1 p. 391) makes him a son of al-Shakir and the brother of al-Muntasir, whom he drove from the throne in 352 of the Hijra (963)."],
     ["Q11904040", "Abu l-Muntasir Muhammad ibn Muhammad", "P40", "Q11903975", "Ibn Khaldun (v.1 p. 391) makes him a son of al-Shakir and the brother of al-Muntasir, whom he drove from the throne in 352 of the Hijra (963)."],
-    ["Q4299447", "Sayyida al-Hurra", "P20", "Q676778", "A study in Hespéris (1956, p. 248) has her leave Chefchaouen for Ksar el-Kebir, where she spent the end of her life, died on 14 July 1562 and was buried outside Bab Sebta."],
     ["Q5217674", "Mohammed al-Hajj ibn Abu Bakr Ad-Dila'i", "P570", "+1665-00-00", "He led the army of Dila at the battle of 1078 of the Hijra (1668), and al-Rashid then sent him to Tlemcen, where he died (al-Nasiri, tr. Fumey, v.1 pp. 77 and 81). A lecture of 1927 gives 1671 (Archives marocaines 27, p. 82)."],
     ["Q30082153", "Lalla Masuda", "P570", "+1591-00-00", "Al-Ifrani (v.2 p. 161) gives 26 Safar 999 of the Hijra, 24 December 1590."],
+    ["Q3819486", "Mohammed esh-Sheikh es-Seghir", "P39/P582", "+1655-01-01", "The end of the reign falls after the death that al-Ifrani dates to 1064 of the Hijra (v.2 p. 448). The year of the death alone does not date the end of the reign."],
     ["Q3819486", "Mohammed esh-Sheikh es-Seghir", "P570", "+1655-01-30", "Al-Ifrani (v.2 p. 448) gives the year 1064 of the Hijra, which ended on 11 November 1654."],
     ["Q962860", "Muhammad IV of Morocco", "P570", "+1873-09-16", "Al-Nasiri (tr. Fumey, v.2 p. 288), who lived at the time, gives 18 Rajab 1290; Revue africaine 61 (p. 47) gives 11 September 1873."],
-    ["Q4299447", "Sayyida al-Hurra", "P570", "+1561-00-00", "A study in Hespéris (1956, p. 248) has her leave Chefchaouen for Ksar el-Kebir, where she spent the end of her life, died on 14 July 1562 and was buried outside Bab Sebta."],
     ["Q1891008", "Sand War", "P710", "Q142", "No page read here has France take part: the area handbook of the United States Army (pp. 97-98 and 339) names Morocco and Algeria as the two sides."],
     ["Q2836397", "Ali of Morocco", "P569", "+1750-00-00", "The source means the 18th century, and the page would read it as the year 1750. He was made sultan in 1147 of the Hijra (1734-1735; al-Nasiri, tr. Fumey, v.1 pp. 217-218), and his father died in 1727."]
   ],
@@ -131,6 +130,7 @@
     ["Q43093062", "Lighthouse of Sidi Mesbah", "Q7110407", "Q599606", "El Jadida Province", "The point lies 21 km from the commune that the source names, and nearer to El Jadida: the record names the province."]
   ],
   "labels": [
+    ["Q28499995", "Siege of Fez", "Siege of Fez (1665–1666)", "Al-Nasiri (vol. 4, pp. 25–26) dates the first attack to Safar 1076 and the entry into Fez to Dhu al-Hijja 1076."],
     ["Q760008", "1958 Rif riots", "Rif uprising (1958)", "\"Riots\" is the word of one side. The register of the museum has the event as an uprising (docs/editorial/frames.md, section 5)."],
     ["Q25448", "Berber", "Tamazight", "The museum does not use the word Berber in its own voice (docs/editorial/frames.md, section 6). Tamazight is one of the English names of the entity in the source."],
     ["Q48221", "Malikism", "Maliki law", "The record is the school of law. The source has \"Maliki\" among its names, and the title of its English article is \"Maliki school\"."],
@@ -230,8 +230,7 @@
     {"wikidata": "Q30082153", "label": "Lalla Masuda", "end": {"y": 1590, "m": 12, "d": 24, "p": "day", "note": "26 Safar 999 of the Hijra"}, "src": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.161", "url": "https://archive.org/details/nozhetelhadihist02ifra/page/n159"}, "says": "Elle mourut à l'aube du mardi, 26 de safar de l'année 999 (24 décembre 1590)"},
     {"wikidata": "Q3819486", "label": "Mohammed esh-Sheikh es-Seghir", "end": {"y": 1654, "p": "year", "note": "AH 1064 (22 November 1653 to 11 November 1654)"}, "src": {"id": "source/al-ifrani-nuzhat-al-hadi", "loc": "v.2 p.448", "url": "https://archive.org/details/nozhetelhadihist02ifra/page/n446"}, "says": "Ce prince mourut en l'année 1064 (22 novembre 1653-11 novembre 1654)"},
     {"wikidata": "Q962860", "label": "Muhammad IV of Morocco", "end": {"y": 1873, "m": 9, "d": 11, "p": "day", "note": "18 Rajab 1290 of the Hijra; another book gives 17 September"}, "src": {"id": "source/revue-africaine-vol-61", "loc": "p.47", "url": "https://archive.org/details/fr301afrique61/page/n46"}, "says": "Le Sultan Mouley Mohammed mourut sur ces entrefaites, le 11 septembre 1873"},
-    {"wikidata": "Q5217674", "label": "Mohammed al-Hajj ibn Abu Bakr Ad-Dila'i", "end": {"y": 1671, "p": "year"}, "src": {"id": "source/archives-marocaines-vol-27", "loc": "p.82", "url": "https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n81"}, "says": "Mohammed El-Hadj envoyé par Moulay Rechid avec sa famille à Tlemcen, où il mourut en 1671"},
-    {"wikidata": "Q4299447", "label": "Sayyida al-Hurra", "end": {"y": 1562, "m": 7, "d": 14, "p": "day", "note": "AH 969"}, "src": {"id": "source/hesperis-annual-volume-1956", "loc": "p.248", "url": "https://archive.org/details/hesperis-tamuda-1956/page/n247"}, "says": "Elle y mourut en odeur de sainteté le 14 juillet 1562 (12 doul qada 969 H)"}
+    {"wikidata": "Q5217674", "label": "Mohammed al-Hajj ibn Abu Bakr Ad-Dila'i", "end": {"y": 1671, "p": "year"}, "src": {"id": "source/archives-marocaines-vol-27", "loc": "p.82", "url": "https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n81"}, "says": "Mohammed El-Hadj envoyé par Moulay Rechid avec sa famille à Tlemcen, où il mourut en 1671"}
   ],
   "care": [
     ["Q766437", "Rif War", "violence, famine", "The account tells of killings, of gas bombs, and of the famine of the last year of the war (docs/editorial/frames.md, frame 4)."],
@@ -412,7 +411,7 @@
     ["Q19951051", "Guelmim-Oued Noun", "slavery, violence, famine", "The account tells of slavery, violence and famine from cited pages (docs/editorial/frames.md, frame 4)."],
     ["Q1662264", "Inezgane-Aït Melloul Prefecture", "violence", "The account tells of violence from cited pages (docs/editorial/frames.md, frame 4)."],
     ["Q19951088", "Laâyoune-Sakia El Hamra", "violence", "The account tells of violence from cited pages (docs/editorial/frames.md, frame 4)."],
-    ["Q47837", "Laayoune", "violence", "The account tells of violence from cited pages (docs/editorial/frames.md, frame 4)."],
+    ["Q47837", "Laayoune", "violence, epidemic", "The account tells of violence and an epidemic from cited pages (docs/editorial/frames.md, frame 4)."],
     ["Q101625", "Marrakech", "violence, slavery, epidemic", "The account tells of violence, slavery and epidemic from cited pages (docs/editorial/frames.md, frame 4)."],
     ["Q1673256", "Marrakesh Prefecture", "violence", "The account tells of violence from cited pages (docs/editorial/frames.md, frame 4)."],
     ["Q19951125", "Marrakesh-Safi", "violence, earthquake", "The account tells of violence and earthquake from cited pages (docs/editorial/frames.md, frame 4)."],
@@ -526,8 +525,7 @@
   ],
   "rels": [
     {"wikidata": "Q715749", "label": "Muhammad al-Nasir", "pred": "died_in", "target": "place/marrakech", "targetLabel": "Marrakech", "src": {"id": "source/ibn-khaldun-histoire-des-berberes", "loc": "v.2 p.234", "url": "https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n233"}, "says": "En-Nacer s'en retourna à Maroc où il mourut"},
-    {"wikidata": "Q1136188", "label": "Saadi dynasty", "pred": "seat_at", "target": "place/marrakech", "targetLabel": "Marrakech", "src": {"id": "source/prosper-ricard-morocco", "loc": "p.208", "url": "https://archive.org/details/ldpd_6352554_000/page/n207"}, "says": "Fez fell into the power of the Saadian Sheriffs, and was no longer exclusively the capital of the Empire: Marrakesh was frequently preferred to it"},
-    {"wikidata": "Q4299447", "label": "Sayyida al-Hurra", "pred": "died_in", "target": "place/ksar-el-kebir", "targetLabel": "Ksar el-Kebir", "src": {"id": "source/hesperis-annual-volume-1956", "loc": "p.248", "url": "https://archive.org/details/hesperis-tamuda-1956/page/n247"}, "says": "elle partit pour el-Ksar où elle passa la fin de sa vie. Elle y mourut"}
+    {"wikidata": "Q1136188", "label": "Saadi dynasty", "pred": "seat_at", "target": "place/marrakech", "targetLabel": "Marrakech", "src": {"id": "source/prosper-ricard-morocco", "loc": "p.208", "url": "https://archive.org/details/ldpd_6352554_000/page/n207"}, "says": "Fez fell into the power of the Saadian Sheriffs, and was no longer exclusively the capital of the Empire: Marrakesh was frequently preferred to it"}
   ],
   "names": [],
   "notes": [],

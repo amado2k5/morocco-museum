@@ -14,6 +14,6 @@ On 4 August 1578 three kings met in battle near [Ksar el-Kebir](/place/ksar-el-k
 
 Most of the land was in the [Spanish zone](/state/spanish-protectorate-in-morocco/) after 1912. In July 1921 Rif fighters shot down the Spanish garrison of Annual from every side as it withdrew. General Silvestre and his staff were killed or killed themselves; some 3,000 survivors reached Monte Arruit, across a land almost without water. {cite:walter-b-harris-france-spain-and-the-rif p.84 "Anual|shot down from every side|committed suicide|3,000 survivors|waterless"} The men of Monte Arruit surrendered and were then killed by the Rifis; the Spanish troops who came back found 2,600 bodies. {cite:walter-b-harris-france-spain-and-the-rif p.85 "Monte Arruit|treacherously massacred|2,600 Spanish soldiers"}
 
-Living in towns: {{fact:urban-population}}. Living in villages: {{fact:rural-population}}.
+The urban population is {{fact:urban-population}}. The rural population is {{fact:rural-population}}.
 
 A visitor meets this region first of all as a shore that faces another one, and will find Spain, Portugal and al-Andalus in the story of many of its towns.

@@ -14,6 +14,6 @@ Under the protectorate Inezgane gave its name to a district, {cite:hesperis-annu
 
 The decree of 2015 lists the prefecture under the region of [Souss-Massa](/place/souss-massa/). {cite:bulletin-officiel-6340-2015-fr p.36 "Inezgane|Souss-Massa"} Besides the four towns it holds two other communes, Temsia and Oulad Dahou. {cite:hcp-census-2024-legal-population p.120 "Temsia|Oulad Dahou"}
 
-In the towns: {{fact:urban-population}}. Outside them: {{fact:rural-population}}.
+The urban population is {{fact:urban-population}}. Outside them: {{fact:rural-population}}.
 
 Most visitors land here without knowing it, for the [airport](/monument/agadir-al-massira-airport/) that carries the name of Agadir lies in this prefecture.

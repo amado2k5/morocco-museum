@@ -14,4 +14,4 @@ In 1280 AH an envoy came from London to ask that the Jews of Morocco be free, li
 
 Al-Nasiri portrays him as calm, moderate and loath to shed blood. When owners went to court over gardens that he wanted for his palace at [Rabat](/place/rabat/), he came to terms and paid them. {cite:al-nasiri-kitab-el-istiqca v.2 p.289 "avocat|compromis"} He also kept informers in every town. {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.242 "العيون|العوام"}
 
-He died at Marrakesh on 18 Rajab 1290 AH, after a purge, it was said. {cite:al-nasiri-kitab-el-istiqca v.2 p.288 "rejeb|purge"} The museum's record has a later day, 16 September 1873. {cite:wikidata Q962860} The Rhamna are seen only from the walls that they besieged.
+He died at Marrakesh on 18 Rajab 1290 AH, after a purge, it was said. {cite:al-nasiri-kitab-el-istiqca v.2 p.288 "rejeb|purge"} Wikidata gives a later day, 16 September 1873. {cite:wikidata Q962860} The Rhamna are seen only from the walls that they besieged.

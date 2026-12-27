@@ -1,7 +1,7 @@
 ---
 by: Claude Opus 5.6
 written: 2026-12-27
-care: violence
+care: violence, epidemic
 ---
 
 In 1991 the United Nations set up a mission for Western Sahara, MINURSO, and placed its headquarters in Laayoune, the main city of the territory; there the Special Representative of the Secretary-General had an office, beside a clinic and a stores base. {cite:minurso-about p.1 "established in 1991|headquarters has been located in Laayoune"} The same page says that the mission ceased its work on 1 November 2026. {cite:minurso-about p.1 "ceased its operations|1 November 2026"} The count of the census that Morocco held is {{fact:population}} for people and {{fact:households}} for households.

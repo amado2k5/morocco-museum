@@ -945,6 +945,8 @@
 /event/rif-war/o-had-participant/
 /event/western-sahara-war/i-part-of/
 /group/alawi-dynasty/i-of-people/
+/group/banu-marin/i-of-people/
+/group/polisario-front/i-related-to/
 /holder/art-institute-of-chicago/i-held-by-object/
 /holder/cleveland-museum-of-art/i-held-by-object/
 /holder/minneapolis-institute-of-art/i-held-by-object/
@@ -1861,6 +1863,7 @@
 /year/1587/
 /year/1588/
 /year/1589/
+/year/1590/
 /year/1591/
 /year/1593/
 /year/1594/
@@ -1898,6 +1901,7 @@
 /year/1647/
 /year/1650/
 /year/1652/
+/year/1654/
 /year/1655/
 /year/1659/
 /year/1660/
