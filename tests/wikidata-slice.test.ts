@@ -81,6 +81,48 @@ test('a statement over the seat of the state is rule over the state only inside 
     ['ruler_of', 'state/a-sultanate', { s: 0, from: 1374, to: 1384 }], ['ruler_of', 'state/a-sultanate', { s: 0, from: 1387, to: 1393 }]]);
 });
 
+test('a statement with no jurisdiction, or with the country alone, is rule over the state of the house, in the years of the state or close beside them', () => {
+  const COUNTRY = 'Q90000020', rules = { ...RULES, country: COUNTRY };
+  const at = (of: string | undefined, from: number | undefined, houses: string[]) => ruleOver({ office: SULTAN, ...(of ? { of } : {}), ...(from !== undefined ? { from } : {}) }, rules, yearsOf, houses);
+  assert.equal(at(undefined, 1300, [STATE]), 'state/a-sultanate');
+  assert.equal(at(COUNTRY, 1300, [STATE]), 'state/a-sultanate');
+  // The first leaders of a house stand a few years before its state; a man of the house 200 years later does not rule it.
+  assert.equal(at(undefined, 1195, [STATE]), 'state/a-sultanate');
+  assert.equal(at(undefined, 1700, [STATE]), undefined);
+  // No year, no house, or another house: nothing says which state.
+  assert.equal(at(undefined, undefined, [STATE]), undefined);
+  assert.equal(at(COUNTRY, 1300, []), undefined);
+  assert.equal(at(undefined, 1300, [ELSEWHERE]), undefined);
+  // A seat is no house.
+  assert.equal(at(undefined, 1300, [SEAT]), undefined);
+  assert.deepEqual(rulesOf(entity({ P39: [held(SULTAN, { P580: time('+1300-00-00') })], P53: [STATE] }), rules, yearsOf).map((r) => r.over), ['state/a-sultanate']);
+});
+
+test('a statement that names a state and lies wholly outside its years is no rule over it', () => {
+  const at = (from: number, to: number) => ruleOver({ office: SULTAN, of: STATE, from, to }, RULES, yearsOf);
+  assert.equal(at(1700, 1710), undefined);
+  assert.equal(at(1000, 1010), undefined);
+  assert.equal(at(1460, 1480), 'state/a-sultanate');
+  assert.equal(at(1195, 1217), 'state/a-sultanate');
+});
+
+test('an office with a record of its own carries the ruler where no state of the list is named', () => {
+  const OFFICE = 'Q90000030', rules = { ...RULES, offices: [{ id: 'topic/an-office', wikidata: OFFICE, label: 'Sultan of a Country' }] };
+  const e = entity({ P39: [held(OFFICE, { P580: time('+1700-00-00'), P582: time('+1710-00-00') })] });
+  assert.deepEqual(rulesOf(e, rules, yearsOf).map(rulerOf), [['held_office', 'topic/an-office', { s: 0, from: 1700, to: 1710 }]]);
+  const w = { ...worded({ from: 1700, to: 1710 }), over: 'topic/an-office', stateLabel: 'Sultan of a Country', kindWord: '' };
+  assert.equal(tieOfRuler([w]), 'Sultan of a Country, ruled 1700 to 1710.');
+});
+
+test('a statement inside another one of the same person over the same state says nothing more', () => {
+  const rule = (r: Partial<Rule>): Rule => ({ office: SULTAN, over: 'state/a-sultanate', ...r });
+  assert.deepEqual(joinOpenRules([rule({ from: 1303, to: 1327 }), rule({ from: 1308, to: 1327, office: AMIR })]).rules, [rule({ from: 1303, to: 1327 })]);
+  assert.deepEqual(joinOpenRules([rule({ from: 1309, to: 1313 }), rule({ from: 1310 })]).rules, [rule({ from: 1309, to: 1313 })]);
+  // Two rules that only touch, and a rule over another state, stay.
+  assert.equal(joinOpenRules([rule({ from: 1303, to: 1310 }), rule({ from: 1308, to: 1327 })]).joined, 0);
+  assert.equal(joinOpenRules([rule({ from: 1303, to: 1327 }), { ...rule({ from: 1308, to: 1310 }), over: 'state/b' }]).joined, 0);
+});
+
 test('a statement with no date beside one with a date, and a second statement of the same first year, are repeats', () => {
   const e = entity({ P39: [
     held(SULTAN, { P1001: STATE, P580: time('+1361-00-00'), P582: time('+1362-00-00') }),
@@ -114,6 +156,11 @@ test('the line of a ruler and the line of the tie are built from the statements 
   assert.equal(houseWord('Marinid Sultanate', 'sultanate'), 'Marinid');
   assert.equal(houseWord('Kingdom of Fez', 'kingdom'), undefined);
   assert.equal(tieOfRuler([{ ...worded({ from: 1500, to: 1510 }), stateLabel: 'Kingdom of Fez', kindWord: 'kingdom' }]), 'Sultan of the Kingdom of Fez, ruled 1500 to 1510.');
+  // An office whose name holds the country keeps its capital, and a state without a kind word in its name takes no article.
+  assert.equal(tieOfRuler([worded({ from: 1557, to: 1574 }, 'Sultan of Morocco')]), 'Marinid sultan of Morocco, ruled 1557 to 1574.');
+  assert.equal(tieOfRuler([{ ...worded({ from: 1659, to: 1665 }, 'Sultan of Morocco'), stateLabel: "Zawiya Dila'iya", kindWord: 'state' }]), "Sultan of Morocco, of the Zawiya Dila'iya, ruled 1659 to 1665.");
+  assert.equal(tieOfRuler([{ ...worded({}, 'King'), stateLabel: 'Barghawata', kindWord: 'confederation' }]), 'King of Barghawata.');
+  assert.equal(lineOfState('kingdom', y(1956), undefined, []), 'Kingdom, from 1956.');
   // A seat with no years in the source is "a seat": the line does not say that it was the seat from the first year.
   assert.equal(lineOfState('sultanate', y(1215), y(1465), ['Fez']), 'Sultanate, 1215 to 1465; a seat of the state was Fez.');
   assert.equal(lineOfState('sultanate', y(1215), y(1465), ['Fez', 'Marrakesh']), 'Sultanate, 1215 to 1465; seats of the state were Fez and Marrakesh.');
@@ -426,6 +473,7 @@ test('the line of an event is built from its statements, and names two sides onl
   assert.equal(lineOfEvent('battle', 'battle', { ...y(1437), note: 'or 1438' }, undefined, town, []), 'Battle at A Town.');
   assert.equal(tieOfEvent([s, p]), 'The A Sultanate took part.');
   assert.equal(tieOfEvent([p, undefined]), undefined);
+  assert.equal(tieOfEvent([{ id: 'state/france', label: 'France' }, s]), 'France and the A Sultanate took part.');
   assert.match(unnamedParties(1), /^one more party, for which/);
   assert.match(unnamedParties(3), /^3 more parties, for which/);
 });

@@ -4,6 +4,7 @@
 // two readers of the work folder at the end.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { hasYears, isRule } from '../../../site/lib/rule-years.ts';
 import { SENTENCE } from '../../check/ledes.ts';
 import { chapterForDate, COARSE, shortDate } from './chronology.ts';
 import { linkWords } from './house-style.ts';
@@ -12,6 +13,7 @@ import { outsideLife } from './odd-facts.ts';
 import { chapterInOffice, type OfficeDates } from './rule.ts';
 import { related } from './names-guard.ts';
 import { firstSentence } from './sentence.ts';
+import { stateInSentence } from './states.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './types.ts';
 
 /** A record of islam.museum as tools/ingest/im_export.py writes it. */
@@ -329,8 +331,13 @@ export class Joiner {
       r[k] = { ...d, s: source(d.s) };
       this.said.push(k);
     }
-    for (const [pred, target, q] of other.rel ?? []) {
-      if (pred === 'in_period' || target === r.id || r.rel?.some((x) => x[0] === pred && x[1] === target)) continue;
+    const own = [...(r.rel ?? [])];
+    for (const e of other.rel ?? []) {
+      const [pred, target, q] = e;
+      if (pred === 'in_period' || target === r.id) continue;
+      // Where islam.museum says only that somebody ruled a state, each statement with its years comes in beside it.
+      const said = isRule(e) && hasYears(e) ? own.some((x) => x[0] === pred && x[1] === target && hasYears(x)) : r.rel?.some((x) => x[0] === pred && x[1] === target);
+      if (said) continue;
       if (ONCE.has(pred) && (r.rel?.some((x) => x[0] === pred) || r.facts?.some((f) => f.k === words(pred)))) continue;
       (r.rel ??= []).push([pred, target, { ...q, s: source(q?.s) }]);
       this.said.push(`rel: ${pred} ${target}`);
@@ -445,7 +452,7 @@ export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): st
   const parts: string[] = [];
   const named = (pred: string, only = /^(?:place|state|person)\//): string => {
     const labels = (rec.rel ?? []).filter((x) => x[0] === pred && x[2]?.cert !== LOW && only.test(x[1]) && labelOf(x[1]))
-      .map((x) => `${x[1].startsWith('state/') ? 'the ' : ''}${labelOf(x[1])}`);
+      .map((x) => x[1].startsWith('state/') ? stateInSentence(labelOf(x[1])!) : labelOf(x[1])!);
     return labels.length > 1 ? `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}` : labels[0] ?? '';
   };
   // "Born, died and buried in Fez." One place is named once.

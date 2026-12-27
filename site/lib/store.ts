@@ -10,6 +10,7 @@ import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictu
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 import { CLASS_INDEX } from './class-index.ts';
 import { applyFloor, stepOver, type Lack } from './floor.ts';
+import { rulesOnce } from './rule-years.ts';
 import { sortKey } from './sort-key.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
 import { t } from './strings.ts';
@@ -195,6 +196,7 @@ export function load(links: Link[] = readLinks()): Store {
             if (cls === 'media') { const c = cleanPicture(r.label, r.desc); r.label = c.label; r.desc = c.desc; if (c.unnamed) unnamed.add(r.id); }
             r.sort = sortKey(r.label);
             r.inb = [];
+            if (cls === 'person' && r.rel) r.rel = rulesOnce(r.rel);
             byId.set(r.id, r);
             list.push(r);
           }

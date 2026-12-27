@@ -30,7 +30,7 @@ import { findBlocked } from '../safety/blocked.ts';
 import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
 import { editionYear } from '../../site/lib/edition.ts';
-import { fixesFile, isRecordRow, withCare, type PartyOfRow } from './lib/fixes.ts';
+import { fixesFile, isRecordRow, relReader, withCare, type PartyOfRow } from './lib/fixes.ts';
 import { isPast, lastLook, stopsByWords } from './lib/blocked-ties.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
@@ -44,7 +44,7 @@ import { wasPublished } from './lib/published.ts';
 import { Registry } from './lib/registry.ts';
 import { datesOfEntity } from './lib/date-source.ts';
 import { chapterInOffice, dateOf, officeStatements, ruleFile } from './lib/rule.ts';
-import { stateFile, stateRowsOf, type StateRow } from './lib/states.ts';
+import { abroadIn, stateFile, stateInSentence, stateRowsOf, type StateRow } from './lib/states.ts';
 import { tellApart } from './lib/tellapart.ts';
 import { tiesFile } from './lib/ties.ts';
 import type { DateV, Fact, Name, Rec, Rel, Src } from './lib/types.ts';
@@ -146,6 +146,9 @@ const people = new Map<string, WdEntity>();
 const inUnits: { e: WdEntity; c: ReturnType<typeof classify> }[] = [];
 const wanted: Record<'event' | 'group' | 'work', { e: WdEntity; kind: string }[]> = { event: [], group: [], work: [] };
 const topicEntities = new Map<string, WdEntity>();
+/** The entities of the ruling houses (schema/groups.json), which a type would sort among the states. */
+const HOUSES = new Set(GROUPS.houses.map((h) => h[2]!));
+const houseEntities = new Map<string, WdEntity>();
 const authors = new Map<string, WdEntity>();
 // The types above each entity that is a type itself. An entity whose own type is in no table takes the kind of the
 // nearest type above it, for the three classes of `wanted` only.
@@ -170,6 +173,7 @@ for (const e of wdEntities()) {
   if (up.length) parents.set(e.q, up);
   if (stateRows.has(e.q)) { stateEntities.set(e.q, e); continue; }
   if (TOPICS.has(e.q)) { topicEntities.set(e.q, e); continue; }
+  if (HOUSES.has(e.q)) houseEntities.set(e.q, e);
   if (AUTHORS.has(e.q)) { authors.set(e.q, e); continue; }
   if (LISTED.has(e.q)) listedEntities.set(e.q, e);
   const c = classify(e);
@@ -234,6 +238,7 @@ const nameOf = (q: string): string | undefined => WORDS.get(q)?.[2] ?? labelOf.g
 /** The label of an entity whose label a person may set (schema/record-fixes.json): a state, a subject, an event. */
 const handLabel = (e: WdEntity): string | undefined => FIXED_LABELS.get(e.q)?.[2] ?? e.en;
 /** The dates of a book in the place of those that the entity has not, or has wrong (schema/record-fixes.json, `dates`). */
+const RELS = relReader();
 const FIXED_DATES = new Map(fixesFile().dates.filter((d) => d.wikidata).map((d) => [d.wikidata!, d]));
 const usedDates = new Set<string>();
 function datesFrom(e: WdEntity, src: Src[], start: DateV | undefined, end: DateV | undefined): { start?: DateV; end?: DateV } {
@@ -400,13 +405,16 @@ const unsafe = (e: WdEntity): boolean => stopsByWords(e);
 const placesIn = (e: WdEntity, ...props: string[]): Place[] => [...new Set(props.flatMap((p) => best(e, p).map((x) => val<unknown>(x))))].flatMap((q) => (typeof q === 'string' && placeOf.has(q) ? [placeOf.get(q)!] : []));
 const byArticles = <T extends { e: WdEntity }>(list: T[]): T[] => list.sort((a, b) => b.e.nsl - a.e.nsl || number(a.e.q) - number(b.e.q));
 
+const ABROAD = abroadIn(STATES).ids;
+const ofThisGround = (id: string): boolean => !ABROAD.has(id);
+
 type Event = { e: WdEntity; kind: string; src: Src[]; start?: DateV; end?: DateV; places: Place[]; states: string[] };
 const events: Event[] = [];
 for (const { e, kind } of wanted.event) {
   if (LEFT_BY_NAME.has(e.q)) { bump('left out by name (schema/wikidata-types.json, `out`)'); continue; }
   const places = placesIn(e, 'P276', 'P131');
   const states = [...new Set(ids(e, 'P710').flatMap((q) => recordOf(q, 'state') ?? []))];
-  const got = keepEvent(kind, { places: places.length, states: states.length, row: TIED.has(e.q) || PARTIES.has(e.q) });
+  const got = keepEvent(kind, { places: places.length, states: states.filter(ofThisGround).length, row: TIED.has(e.q) || PARTIES.has(e.q) });
   if (!got.keep) { bump(got.why); continue; }
   if (!isLatin(e.en)) { bump('event with a tie and no English name'); console.log(`  no English name: ${e.q} (event)`); continue; }
   if (unsafe(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
@@ -459,7 +467,7 @@ const works: Work[] = [];
 for (const { e, kind } of wanted.work) {
   const by = [...new Set(ids(e, 'P50').flatMap((q) => recordOf(q, 'person') ?? []))];
   const on = [...new Set(ids(e, 'P921').flatMap((q) => recordOf(q, 'person', 'place', 'state', 'event', 'monument', 'group', 'topic') ?? []))];
-  const got = keepWork(by.length, on.length);
+  const got = keepWork(by.length, on.filter(ofThisGround).length);
   if (!got.keep) { bump(got.why); continue; }
   if (!isLatin(e.en)) { bump('work with a tie and no English name'); console.log(`  no English name: ${e.q} (work)`); continue; }
   if (unsafe(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
@@ -517,6 +525,16 @@ for (const s of states.values()) {
     rel.push(['seat_at', place.id, { s: 0, ...(from !== undefined ? { from } : {}), ...(to !== undefined ? { to } : {}) }]);
     seats.push(place.label);
   }
+  // A seat that the entity lacks, from a page of a book (schema/record-fixes.json, `rels`).
+  const paged: Src[] = [];
+  for (const row of RELS.of(e)) {
+    const place = [...placeOf.values()].find((p) => p.id === row.target);
+    if (row.pred !== 'seat_at' || !place) throw new Error(`schema/record-fixes.json (rels): ${e.q} "${row.label}": only a seat that is a place of the museum can be given to a state`);
+    if (place.label !== row.targetLabel) throw new Error(`schema/record-fixes.json (rels) calls ${row.target} "${row.targetLabel}"; the record is "${place.label}"`);
+    rel.push(['seat_at', place.id, { s: s.src.length + paged.push(row.src) - 1 }]);
+    seats.push(place.label);
+  }
+  const from = [...s.src, ...paged];
   // The state before, and the founder: only where the other one is a record of the museum.
   for (const [p, pred] of [['P155', 'follows'], ['P1365', 'successor_of'], ['P112', 'founded_by']] as const) {
     for (const q of ids(e, p)) {
@@ -530,10 +548,12 @@ for (const s of states.values()) {
   const compared = COMPARED.get(s.id);
   push('state', {
     id: s.id, kind: s.kind, label: s.label, names, desc: lineOfState(s.kindWord, s.start, s.end, seats),
-    ...(s.row.tie ? { tie: s.row.tie } : {}), ...datesOfEntity(compared ? [...s.src, compared[3]] : s.src, e.q, s.start, s.end), rel, ext: { wikidata: e.q }, src: compared ? [...s.src, compared[3]] : s.src, prov: PROV,
-    ...(compared ? { x: { compared: { from: compared[1], to: compared[2], s: s.src.length } } } : {}), imp: s.row.line ? 1 : 2, ...(s.row.flag ? { flags: [s.row.flag] } : {}),
+    ...(s.row.tie ? { tie: s.row.tie } : {}), ...datesOfEntity(compared ? [...from, compared[3]] : from, e.q, s.start, s.end), rel, ext: { wikidata: e.q }, src: compared ? [...from, compared[3]] : from, prov: PROV,
+    ...(compared ? { x: { compared: { from: compared[1], to: compared[2], s: from.length } } } : {}), imp: s.row.line ? 1 : 2, ...(s.row.flag ? { flags: [s.row.flag] } : {}),
   }, e);
 }
+
+RELS.done();
 
 // Who came after whom, from the statement "replaced by" of the one before; and the children that a parent names.
 /** The chapter of each ruler, for a monument that has no date and names the ruler as its founder. */
@@ -850,13 +870,16 @@ for (const g of groups) {
 }
 for (const [slug, label, q, , stateId, name] of GROUPS.houses as [string, string, string, string, string, string][]) {
   const s = states.get(stateId);
-  if (!s || s.e.q !== q) throw new Error(`schema/groups.json (houses): ${stateId} is no state with the entity ${q}`);
-  if (!s.e.aen?.includes(name)) throw new Error(`schema/groups.json (houses): ${q} has no name "${name}" in the stored Wikidata`);
-  const line = lineOfHouse(s.label, s.years);
+  // One entity for the state and the house, or an entity of the house alone.
+  const e = s?.e.q === q ? s.e : houseEntities.get(q);
+  if (!s || !e) throw new Error(`schema/groups.json (houses): ${stateId} is no state of the museum, or the stored file has no ${q}`);
+  if (!e.aen?.includes(name)) throw new Error(`schema/groups.json (houses): ${q} has no name "${name}" in the stored Wikidata`);
+  const line = lineOfHouse(s.label, s.years), alone = e !== s.e, src = [srcOf(q)];
   push('group', {
-    id: `group/${slug}`, kind: 'family', label, names: [{ t: name, lang: 'en', type: 'variant', s: 0 }], desc: line, tie: `Ruling house of the ${s.label}.`,
-    rel: [['house_of', stateId, { s: 0 }], ...(s.chapter ? [['in_period', s.chapter, { s: 0, by: 'state' }] as Rel] : [])], src: [srcOf(q)], prov: PROV, imp: 2,
-  }, s.e);
+    id: `group/${slug}`, kind: 'family', label, names: alone ? namesWith(e, label) : [{ t: name, lang: 'en', type: 'variant', s: 0 }], desc: line, tie: `Ruling house of the ${s.label}.`,
+    ...(alone ? { ...datesOfEntity(src, q, dateOf(e, ABOUT, 'P571'), dateOf(e, ABOUT, 'P576')), ext: { wikidata: q } } : {}),
+    rel: [['house_of', stateId, { s: 0 }], ...(s.chapter ? [['in_period', s.chapter, { s: 0, by: 'state' }] as Rel] : [])], src, prov: PROV, imp: 2,
+  }, e);
 }
 for (const g of GROUPS.listed) {
   push('group', {
@@ -882,7 +905,7 @@ for (const w of works) {
   if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]);
   const names = (l: string[]) => l.map((x) => labelAt.get(x)!);
   push('work', {
-    id, kind: w.kind, label: e.en!, names: namesWith(e, e.en!), desc: lineOfWork(kindWordOf('work', w.kind, `${e.q} (${e.en})`), start, names(w.authors), names(w.subjects)),
+    id, kind: w.kind, label: e.en!, names: namesWith(e, e.en!), desc: lineOfWork(kindWordOf('work', w.kind, `${e.q} (${e.en})`), start, names(w.authors), w.subjects.map((x) => (x.startsWith('state/') ? stateInSentence(labelAt.get(x)!) : labelAt.get(x)!))),
     tie: tieOf({ id, rel } as Rec, (x) => labelAt.get(x))!, ...datesOfEntity(src, e.q, start), rel, facts: titlesOf(e).map((v) => ({ k: 'title', v, s: 0 })), ext: { wikidata: e.q }, src, prov: PROV, imp: 3,
   }, e);
 }

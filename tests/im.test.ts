@@ -4,6 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { test } from 'node:test';
+import { rulesOnce } from '../site/lib/rule-years.ts';
 import { hintOf } from '../site/lib/search.ts';
 import { Notes, plain } from '../site/lib/prose.ts';
 import type { R, Store } from '../site/lib/store.ts';
@@ -124,6 +125,24 @@ test('a join adds what does not contradict, each with its own source, and lists 
   assert.equal(r.own, 'im');
   assert.deepEqual(copyProblems(JSON.parse(recordLine(r)) as Rec, person(), context), []);
   assert.deepEqual(shapeProblems(r), []);
+});
+
+test('a rule without years at islam.museum gets the years of the joined record, and a page says the rule once', () => {
+  const b = base(); b.rel = [...(b.rel ?? []), ['ruler_of', 'state/house', { s: 0 }]];
+  const twice = wd(); twice.rel = [...(twice.rel ?? []).filter((x) => x[0] !== 'ruler_of'), ['ruler_of', 'state/house', { s: 0, from: 1320, to: 1330 }], ['ruler_of', 'state/house', { s: 0, from: 1340 }]];
+  const j = new Joiner(b); j.join(twice);
+  const r = j.done(), at = r.src.findIndex((s) => s.loc === 'Q9');
+  const rules = (x: Rec['rel']) => (x ?? []).filter((e) => e[0] === 'ruler_of').map((e) => e[2]);
+  assert.deepEqual(rules(r.rel), [{ s: 0 }, { s: at, from: 1320, to: 1330 }, { s: at, from: 1340 }]);
+  assert.deepEqual(rules(rulesOnce(r.rel!)), [{ s: at, from: 1320, to: 1330 }, { s: at, from: 1340 }]);
+  assert.deepEqual(shapeProblems(r), []);
+  // An added statement still needs a source of its own.
+  const bad = structuredClone(r); bad.rel!.filter((e) => e[0] === 'ruler_of')[1]![2]!.s = 0;
+  assert.match(shapeProblems(bad).join(), /has no source of its own/);
+  // Where islam.museum gives years, they stand alone.
+  b.rel = [...b.rel.slice(0, -1), ['ruler_of', 'state/house', { s: 0, from: 1319 }]];
+  const k = new Joiner(b); k.join(twice);
+  assert.deepEqual(rules(k.done().rel), [{ s: 0, from: 1319 }]);
 });
 
 test('the check finds an edit, an addition that is not listed, and a record with no tie', () => {

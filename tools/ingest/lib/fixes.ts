@@ -124,6 +124,32 @@ export function betterLine(own: string | undefined, other: string | undefined): 
 /** A description that says only what kind of thing it is and on which continent: "building in Africa". */
 export const SAYS_ONLY_A_CONTINENT = /^[\p{L} -]{2,40} in (?:north |northern |north-?east(?:ern)? )?africa$/iu;
 
+/** Whether a statement has a qualifier with one value: an entity, or a time as the stored file writes it. */
+function qualifierIs(x: unknown, prop: string, value: string): boolean {
+  const q = (x as { q?: Record<string, unknown> } | null)?.q?.[prop];
+  return q !== undefined && !Array.isArray(q) && (typeof q === 'object' && q !== null ? (q as { t?: string }).t : q) === value;
+}
+
+/**
+ * The relations that a page of a book gives to an entity (`rels`). `of` gives those of one entity, `done` stops the run
+ * when a row found no entity.
+ */
+export function relReader(rows: FixFile['rels'] = fixesFile().rels) {
+  const used = new Set<FixFile['rels'][number]>();
+  return {
+    of(e: { q: string; en?: string }): FixFile['rels'] {
+      return rows.filter((r) => r.wikidata === e.q).map((r) => {
+        if (r.label !== e.en) throw new Error(`schema/record-fixes.json (rels) calls ${e.q} "${r.label}"; the stored file has "${e.en}"`);
+        used.add(r);
+        return r;
+      });
+    },
+    done(): void {
+      for (const r of rows) if (!used.has(r)) throw new Error(`schema/record-fixes.json (rels): no record that takes a relation is ${r.wikidata} "${r.label}"`);
+    },
+  };
+}
+
 /**
  * The statements that no tool reads. `apply` changes an entity as it is read; `done` stops the run when a row found
  * nothing. The label of the row must be the label of the stored file.
@@ -148,9 +174,18 @@ export function leftOutReader(rows: string[][] = fixesFile().leftOut) {
           if (e.aar) e.aar = e.aar.filter((x) => x !== value);
           if (e.aen) e.aen = e.aen.filter((x) => x !== value);
           if (all() === before) continue;
+        } else if (prop.includes('/')) {
+          // One qualifier of a statement ("P39/P1366"): the statement stays, and says no longer who came after.
+          const [of, qualifier] = prop.split('/') as [string, string];
+          const holds = (e.c[of] ?? []).filter((x) => qualifierIs(x, qualifier, value));
+          if (!holds.length) continue;
+          for (const x of holds) delete (x as { q: Record<string, unknown> }).q[qualifier];
         } else {
           const all = e.c[prop] ?? [];
-          const rest = all.filter((x) => plain(x) !== value);
+          // "Q43292 P580=+1358-00-00" names one of several statements with the same value.
+          const [alone, only] = value.split(' ') as [string, string | undefined];
+          const [p, v] = only?.split('=') ?? [];
+          const rest = all.filter((x) => (p && v ? plain(x) !== alone || !qualifierIs(x, p, v) : plain(x) !== value));
           if (rest.length === all.length) continue;
           if (rest.length) e.c[prop] = rest; else delete e.c[prop];
         }

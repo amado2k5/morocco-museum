@@ -33,6 +33,13 @@
     ["state/spanish-sahara", "Q689837", "Spanish Sahara", "The colony of Spain in Western Sahara.", "colony", "western-sahara"],
     ["state/republic-of-the-rif", "Q37102", "Republic of the Rif", "A government in the Rif, in the north of Morocco.", "republic"]
   ],
-  "compared": [],
+  "compared": [
+    ["state/idrisid-dynasty", 35, 35, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.72", "url": "https://archive.org/details/mohammedandynast00lane/page/n71"}],
+    ["state/almoravid-emirate", 41, 43, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.78", "url": "https://archive.org/details/mohammedandynast00lane/page/n77"}],
+    ["state/almohad-caliphate", 45, 47, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.82", "url": "https://archive.org/details/mohammedandynast00lane/page/n81"}],
+    ["state/marinid-sultanate", 57, 59, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.94", "url": "https://archive.org/details/mohammedandynast00lane/page/n93"}],
+    ["state/wattasid-dynasty", 58, 58, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.95", "url": "https://archive.org/details/mohammedandynast00lane/page/n94"}],
+    ["state/saadi-dynasty", 61, 61, {"id": "source/s-lane-poole-the-mohammadan-dynasties", "loc": "p.98", "url": "https://archive.org/details/mohammedandynast00lane/page/n97"}]
+  ],
   "out": []
 }

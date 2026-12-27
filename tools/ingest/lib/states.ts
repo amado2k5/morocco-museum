@@ -39,6 +39,20 @@ export function stateReader(f: StateFile, joined: Set<string>): { has(e: WdEntit
   };
 }
 
+/**
+ * The powers abroad: they ruled a part of this ground for some years, and what they did elsewhere, a book about them and
+ * an object from their land are no part of this museum. So their records tie nothing.
+ */
+export const abroadIn = (f: Pick<StateFile, 'line' | 'others'>): { ids: Set<string>; entities: Set<string> } => {
+  const rows = stateRowsOf(f).filter((r) => r.here);
+  return { ids: new Set(rows.map((r) => r.id)), entities: new Set(rows.map((r) => r.wikidata)) };
+};
+
+/** The words of a name that takes the article: "the Marinid Sultanate", and "France", "Barghawata", "English Tangier" without one. */
+export const STATE_WORD = /\b(?:caliphate|sultanate|empire|kingdom|republic|dynasty|emirate|imamate|monarchy|protectorate|zawiya|zone|crown|front|army)\b/i;
+/** The name of a state inside a sentence. */
+export const stateInSentence = (label: string): string => (STATE_WORD.test(label) && !/^the /i.test(label) ? `the ${label}` : label);
+
 export type StateRow = { id: string; wikidata: string; label: string; kind: string; line: boolean; tie?: string; flag?: string; here?: [number, number] };
 /** Every state that has a record: the states of the line, and the others with their tie. */
 export const stateRowsOf = (f: Pick<StateFile, 'line' | 'others'>): StateRow[] => [

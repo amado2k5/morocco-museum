@@ -8,6 +8,7 @@ import { framed, TERRITORY_NORTH } from './frame.ts';
 import { outsideLife } from './odd-facts.ts';
 import { officeStatements, otherYears, type OfficeDates, type OfficeStatement, type RuleFile } from './rule.ts';
 import { slugify } from './slug.ts';
+import { STATE_WORD, stateInSentence } from './states.ts';
 import { isIrcam } from './tifinagh.ts';
 import type { DateV, Name, Rec, Rel } from './types.ts';
 import { best, quals, val, type WdEntity } from './wd.ts';
@@ -240,7 +241,9 @@ export type WordedRule = Rule & { /** The label of the state, or of the record o
 function who(w: WordedRule): string {
   if (isOffice(w.over)) return w.stateLabel;
   const house = houseWord(w.stateLabel, w.kindWord);
-  return house ? `${house} ${w.officeWord.toLowerCase()}` : `${capital(w.officeWord.toLowerCase())} of the ${w.stateLabel}`;
+  // "Sultan of Morocco" keeps the capital of the country: only the first letter of the office is made small.
+  const office = w.officeWord[0]!.toLowerCase() + w.officeWord.slice(1);
+  return house ? `${house} ${office}` : `${capital(office)}${office.includes(' of ') ? ', of' : ' of'} ${stateInSentence(w.stateLabel)}`;
 }
 
 /** The statements of one office over one state, in the order of time. */
@@ -522,7 +525,8 @@ export function kindAbove(types: string[], above: (q: string) => string[], known
 export type Verdict = { keep: true } | { keep: false; why: string };
 /**
  * Whether an event has a record. The statements must tie it: a place of the museum where it took place, a state of
- * the museum that took part, or a row of schema/ties.json. "Country: Morocco" is no tie: a thousand things that
+ * the museum that took part, or a row of schema/ties.json. A power abroad that ruled a part of this ground for a time (a row of
+ * `others` with its years) is no such state: France fought at sea and in Chad too. "Country: Morocco" is no tie: a thousand things that
  * have it are no event of the history of the country.
  */
 export function keepEvent(kind: string, ties: { places: number; states: number; row: boolean }): Verdict {
@@ -572,8 +576,7 @@ const span = (start: DateV | undefined, end: DateV | undefined): string => {
 };
 /** A name inside a sentence: a state takes the article, by its record or by the word that its name has. */
 export type Party = { id?: string; label: string };
-const STATE_WORD = /\b(?:caliphate|sultanate|empire|kingdom|republic|dynasty|emirate|imamate|monarchy|protectorate|zawiya|crown|front|army)\b/i;
-const inSentence = (p: Party): string => (p.id?.startsWith('state/') || (!/^(?:person|event)\//.test(p.id ?? '') && STATE_WORD.test(p.label) && !/^the /i.test(p.label)) ? `the ${p.label}` : p.label.replace(/^The (?=\p{Lu})/u, 'the '));
+const inSentence = (p: Party): string => (!/^(?:person|event)\//.test(p.id ?? '') && STATE_WORD.test(p.label) ? stateInSentence(p.label) : p.label.replace(/^The (?=\p{Lu})/u, 'the '));
 
 /**
  * The line under the name of an event, from its statements: "Battle of 1437 at Tangier.", "Battle of 1921 at X,
