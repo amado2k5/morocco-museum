@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.60","hash":"c878d148f257df63","status":"verified","by":"hint","hint":["1536","populations","partage"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n58"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.61","hash":"cde0c074e9a5d5b2","status":"verified","by":"hint","terms":["Fez"],"hint":["paix","Tadela","Sous"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n59"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.61","hash":"df338aff45d7fec9","status":"verified","by":"hint","terms":["Omar","Fez"],"missing":["Khattab"],"hint":["Elaaredj","Elkhettâb","Fez"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n59"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.62","hash":"995b33398724fea0","status":"verified","by":"hint","terms":["Fez"],"missing":["Malik"],"hint":["grand-cadi","protocole","traité"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n60"},
+{"s":"source/wikidata","loc":"Q7837247","hash":"dd77104d1840647d","status":"unverifiable-by-index"}
+]}

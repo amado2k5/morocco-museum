@@ -233,6 +233,12 @@
     {"wikidata": "Q5217674", "label": "Mohammed al-Hajj ibn Abu Bakr Ad-Dila'i", "end": {"y": 1671, "p": "year"}, "src": {"id": "source/archives-marocaines-vol-27", "loc": "p.82", "url": "https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n81"}, "says": "Mohammed El-Hadj envoyé par Moulay Rechid avec sa famille à Tlemcen, où il mourut en 1671"}
   ],
   "care": [
+    ["Q3411960", "1465 Fez revolt", "violence", "The account tells of the killing of the Jews of New Fez and the execution of the sultan (docs/editorial/frames.md, frame 4)."],
+    ["Q2887914", "Battle of Azemmour", "violence", "The account tells of the death of Sidi Mansur and the flight of the inhabitants (docs/editorial/frames.md, frame 4)."],
+    ["Q5162432", "Conquest of Asilah", "violence", "The account tells of the capture of the royal family (docs/editorial/frames.md, frame 4)."],
+    ["Q5432140", "Fall of Agadir", "violence", "The account tells of the killing, captivity and forced marriage after the siege (docs/editorial/frames.md, frame 4)."],
+    ["Q109312783", "Siege of Ksar es-Seghir", "violence", "The account tells of the attack on the walls and the sieges (docs/editorial/frames.md, frame 4)."],
+    ["Q7837247", "Treaty of Tadla", "violence", "The account tells of the deaths in the fighting before the peace (docs/editorial/frames.md, frame 4)."],
     ["Q43060723", "Rachid Al-Awrabi", "violence", "The account tells of his pursuit of the man accused of killing Idris (docs/editorial/frames.md, frame 4)."],
     ["Q552693", "Abd Allah ibn Yasin", "violence", "The account tells of the fighting with the Lamtuna and his death (docs/editorial/frames.md, frame 4)."],
     ["Q1004719", "Bologhine ibn Ziri", "violence", "The account tells of the killing of al-Khayr and the campaign against the Zenata (docs/editorial/frames.md, frame 4)."],

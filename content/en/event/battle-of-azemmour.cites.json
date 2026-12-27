@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1954","loc":"p.394","hash":"1ea9388312a87669","status":"verified","by":"hint","terms":["Sahara"],"missing":["Leo","Africanus"],"hint":["Azemmour","septembre 1513","Léon"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1954/page/n393"},
+{"s":"source/leon-godard-description-et-histoire-du-maroc","loc":"p.432","hash":"ea871c92d56f49c8","status":"verified","by":"hint","terms":["Sidan"],"missing":["Portuguese"],"hint":["tribut","aloses","Sidan"],"offset":0,"leaf":"https://archive.org/details/descriptionethis00goda/page/n430"},
+{"s":"source/leon-godard-description-et-histoire-du-maroc","loc":"p.432","hash":"fe89591f5babe876","status":"verified","by":"hint","terms":["Sidan","Sidi","Mansur"],"hint":["Bragance","Mazagan","Sidan"],"offset":0,"leaf":"https://archive.org/details/descriptionethis00goda/page/n430"},
+{"s":"source/leon-godard-description-et-histoire-du-maroc","loc":"p.433","hash":"2a144f05ec475cd9","status":"verified","by":"hint","missing":["Portuguese"],"hint":["Sidi-Mansour","mellah","mosquée"],"offset":0,"leaf":"https://archive.org/details/descriptionethis00goda/page/n431"},
+{"s":"source/wikidata","loc":"Q2887914","hash":"35676c3fc1f6b00d","status":"unverifiable-by-index"}
+]}
