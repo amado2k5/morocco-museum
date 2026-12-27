@@ -19,6 +19,8 @@
     ["place/tetouan-province", "The province is of our time; the old books call the land of a governor the province of Tetouan."]
   ],
   "another": [
+    ["place/nador", "source/hesperis-vol-2", "The Nador there is a height on the coast of the Atlantic, near the lagoon of the Daoura."],
+    ["place/nador", "source/h-de-castries-sources-inedites-1re-serie-france", "The scan breaks the Spanish word governador in two."],
     ["place/nador", "source/jean-gattefosse-voyage-detudes-au-maroc", "The plateau of Nador lies at the Loukkos, near Larache."],
     ["place/nador", "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord", "The Nador of the list of ruins is in Algeria."],
     ["work/description-of-africa", "source/h-m-p-de-la-martiniere-morocco", "The page names the book of al-Idrisi, of nearly the same title."],

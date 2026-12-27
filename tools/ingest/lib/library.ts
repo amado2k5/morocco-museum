@@ -1379,8 +1379,14 @@ function printOf(place: string, publisher: string): Print {
   return { ...(at ? { place: at } : {}), ...(by ? { publisher: by } : {}) };
 }
 
-/** The place and the printer or publisher as the catalogue writes them. A part that the cataloguer did not find ("[publisher not identified]") is left out. */
-export const marcPrint = (m: Marc): Print => printOf(marcPart(m.place), marcPart(m.publisher));
+/**
+ * The place and the printer or publisher as the catalogue writes them. A part that the cataloguer did not find ("[publisher not identified]") is left out.
+ * Two cards write both in the field of the place ("[Cairo] : Jamʻyat al-thaqāfah"); where the field of the publisher is empty, they part at the " : ".
+ */
+export const marcPrint = (m: Marc): Print => {
+  const place = marcPart(m.place), publisher = marcPart(m.publisher), parts = place.split(' : ').map((p) => p.trim()).filter((p) => /\p{L}/u.test(p));
+  return !publisher && parts.length === 2 ? printOf(parts[0], parts[1]) : printOf(place, publisher);
+};
 
 /** The field "publisher" of the Internet Archive: "place : publisher" in the way of a catalogue, or the publisher alone. The last " : " parts the two. */
 export function archivePrint(v: string | undefined): Print {

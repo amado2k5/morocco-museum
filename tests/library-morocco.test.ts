@@ -473,6 +473,7 @@ test('the catalogue of Arabic Collections Online: year, publisher, copies of one
   assert.deepEqual(marcPrint({ place: '[Morocco] :', publisher: '[publisher not identified],' }), { place: '[Morocco]' });
   assert.deepEqual(marcPrint({ place: '[al-Qāhirah :', publisher: 'Maṭbaʿat Būlāq],' }), { place: '[al-Qāhirah]', publisher: '[Maṭbaʿat Būlāq]' });
   assert.deepEqual(marcPrint({ place: 'Tūnis :', publisher: 'Maṭbaʻat al-ʻArab,' }), { place: 'Tūnis', publisher: 'Maṭbaʻat al-ʻArab' });
+  assert.deepEqual(marcPrint({ place: '[Cairo] : Jamʻyat al-thaqāfah al-islāmiyah,' }), { place: '[Cairo]', publisher: 'Jamʻyat al-thaqāfah al-islāmiyah' });
   assert.deepEqual(archivePrint('London : Methuen & Co.'), { place: 'London', publisher: 'Methuen & Co.' });
   assert.deepEqual(archivePrint('Oxford, UK ; Cambridge, USA : Blackwell'), { place: 'Oxford, UK ; Cambridge, USA', publisher: 'Blackwell' });
   assert.deepEqual(archivePrint('E. J. Brill'), { publisher: 'E. J. Brill' });
