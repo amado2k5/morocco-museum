@@ -267,7 +267,7 @@ export function yearsOfTwo(a: Known, b: Known): 'agree' | 'contradict' | 'nothin
 const OFFICES = /\b(?:sultan|amir|emir|king|caliph|ruler|vizier|jurist|judge|qadi|scholar|historian|poet|mystic|sufi|physician|geographer|traveller|saint)\b/gi;
 /** The descriptions contradict when both name what the person was, and they have no such word in common. */
 export function descriptionsAgree(a: string, b: string): boolean {
-  const said = (s: string) => new Set((s.match(OFFICES) ?? []).map((w) => { const l = w.toLowerCase(); return /^(?:sultan|amir|emir|king|caliph|ruler)$/.test(l) ? 'ruler' : l === 'qadi' ? 'judge' : l; }));
+  const said = (s: string) => new Set((s.match(OFFICES) ?? []).map((w) => { const l = w.toLowerCase(); return /^(?:sultan|amir|emir|king|caliph|ruler)$/.test(l) ? 'ruler' : l === 'qadi' ? 'judge' : l === 'mystic' ? 'sufi' : l; }));
   const [x, y] = [said(a), said(b)];
   return !x.size || !y.size || [...x].some((w) => y.has(w));
 }

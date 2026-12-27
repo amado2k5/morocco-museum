@@ -786,7 +786,8 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
   // The chapter of the state that the person ruled; else the chapter in which the person ruled for the most years;
   // with no year of rule, the chapter of the life.
   const ofState = chapterOfRuler(rules, (state) => CHAPTERS.find((c) => c.id === states.get(state)?.chapter));
-  const inOffice = ofState ? undefined : chapterInOffice(rules);
+  // A minister belongs to the years of the office, as in the records of islam.museum (lib/im.ts).
+  const inOffice = ofState ? undefined : chapterInOffice(mine ? mine.allOffices : rules);
   // A person who founded a state and has no year of rule: the first year of the state.
   const founded = ofState || inOffice ? undefined : [...states.values()].find((s) => s.start && ids(s.e, 'P112').includes(e.q))?.start;
   const chapter = ofState ?? inOffice ?? (founded ? chapterForDate(founded, yearFor(founded)) : end ? chapterForDate(end, yearFor(end) - 10) : start ? chapterForDate(start, yearFor(start) + 30) : undefined)?.id;

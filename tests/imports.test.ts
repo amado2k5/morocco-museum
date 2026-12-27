@@ -477,6 +477,8 @@ test('import:new runs must.ts and coverage.ts at its end; with nothing new the l
   const raw = harvest({ 'harvest_manifest.jsonl': [line('a/x')] }), work = join(raw, 'work'), lists = join(raw, 'index', 'must-not-miss');
   mkdirSync(lists, { recursive: true });
   mkdirSync(join(work, 'wd'), { recursive: true });
+  mkdirSync(join(work, 'trial'), { recursive: true });
+  writeFileSync(join(work, 'trial', 'people-held.jsonl'), '');
   // The corrections of single statements ask for entities that this small work folder does not hold.
   const fixes = join(copy, 'schema', 'record-fixes.json');
   writeFileSync(fixes, JSON.stringify({ ...JSON.parse(readFileSync(fixes, 'utf8')), leftOut: [] }));

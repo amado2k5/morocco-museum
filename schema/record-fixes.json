@@ -101,11 +101,17 @@
     ["person/al-mustansir-yusuf-almohad", "al-Mustansir Yusuf al-Muwahhidi", "Q2142023", "Yusuf II al-Mustansir", "Both are the Almohad Yusuf al-Mustansir, son and successor of Muhammad al-Nasir. islam.museum gives AH 620 (about 1223) as his end, Wikidata January 1224, which is the last month of that year."],
     ["person/abd-al-wahid-al-makhlu-almohad", "Abd al-Wahid al-Makhlu (the Deposed), Almohad", "Q2627497", "Abdul-Wahid I, Almohad Caliph", "Both are Abd al-Wahid ibn Yusuf ibn Abd al-Mu'min, called al-Makhlu, the Almohad who followed al-Mustansir and was deposed. islam.museum gives AH 621 (about 1224) as his end, Wikidata September 1224."],
     ["person/abu-dabbous", "Abu Dabbous al-Wathiq bi-Allah", "Q2822103", "Idris II", "Both are Abu al-Ala Idris al-Wathiq bi-Allah, called Abu Dabbus, the last Almohad ruler. Both give 1269 as his end; Wikidata gives his rule as 1266 to 1269."],
-    ["person/al-adil-abdallah-almohad", "al-Adil Abdallah al-Muwahhidi", "Q307610", "Abdallah al-Adil", "Both are Abu Muhammad Abd Allah al-Adil, son of the Almohad Ya'qub al-Mansur, who rose against Abd al-Wahid. The end differs by three years: AH 621 (about 1224) at islam.museum, October 1227 in Wikidata."]
+    ["person/al-adil-abdallah-almohad", "al-Adil Abdallah al-Muwahhidi", "Q307610", "Abdallah al-Adil", "Both are Abu Muhammad Abd Allah al-Adil, son of the Almohad Ya'qub al-Mansur, who rose against Abd al-Wahid. The end differs by three years: AH 621 (about 1224) at islam.museum, October 1227 in Wikidata."],
+    ["person/ibn-abbad-al-rundi", "Ibn 'Abbad al-Rundi", "Q5293550", "Ibn Abbad al-Rundi", "Both are the Sufi of Ronda who died in Fez in 1390 (AH 792). islam.museum gives AH 733 for the birth, which is 1332 or 1333; Wikidata gives 1333."],
+    ["person/ibn-munim-al-abdari", "Ibn Munim al-Abdari", "Q4695524", "Ahmad ibn Munim al-Abdari", "Both are the mathematician who taught and died in Marrakesh, and who died in 1228 (AH 626)."],
+    ["person/ibn-qurqul", "Ibn Qurqul al-Hamawi", "Q3147451", "Ibn Qurqul", "Both are the scholar Ibrahim ibn Yusuf ibn Qurqul, who died in Fez in 1174 (AH 569)."],
+    ["person/lalla-essaydi", "Lalla Essaydi", "Q19628669", "Lalla Essaydi", "Both are the photographer of this name who was born in Marrakesh in 1956."],
+    ["work/al-shifa-bi-tarif-huquq-al-mustafa", "al-Shifa bi-Ta'rif Huquq al-Mustafa", "Q4120006", "al-Shifa", "Both are the book of al-Qadi Iyad of Ceuta that is known as al-Shifa, and both name him as its author."]
   ],
   "imSame": [],
   "onePerson": [
-    ["person/al-muhtadid-yahya-almohad", "Q3083966", "Yahya, Almohad Caliph", "islam.museum names this entity itself, and its text tells of the same man: Yahya, son of Muhammad al-Nasir, chosen at Marrakesh against Idris al-Ma'mun. Its end, AH 621 (about 1224), is the year in which he was chosen; Wikidata gives his rule from 1227 and his death in 1236."]
+    ["person/al-muhtadid-yahya-almohad", "Q3083966", "Yahya, Almohad Caliph", "islam.museum names this entity itself, and its text tells of the same man: Yahya, son of Muhammad al-Nasir, chosen at Marrakesh against Idris al-Ma'mun. Its end, AH 621 (about 1224), is the year in which he was chosen; Wikidata gives his rule from 1227 and his death in 1236."],
+    ["person/leo-africanus", "Q332790", "Leo Africanus", "islam.museum names this entity itself, and both tell of al-Hasan ibn Muhammad al-Wazzan of Fez, the author of the Description of Africa, born about 1494. The end of the life is not known: islam.museum gives about 1554, and Wikidata a time from 1527 to 1555."]
   ],
   "pleiadesOf": [],
   "arabic": [
@@ -140,6 +146,7 @@
   "former": [
     ["person/abd-al-wahid-ibn-idris-almohad", "person/al-rashid-almohad"],
     ["person/abd-al-haqq-ii", "person/abd-al-haqq-ii-marinid"],
-    ["person/al-qasim-guennoun", "person/al-qasim-gannun"]
+    ["person/al-qasim-guennoun", "person/al-qasim-gannun"],
+    ["work/al-shifa", "work/al-shifa-bi-tarif-huquq-al-mustafa"]
   ]
 }
