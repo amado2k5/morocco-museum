@@ -1,0 +1,7 @@
+{
+  "about": "Published records of islam.museum that link to this country and do not stand here, each with the reason. A row is written by hand, after the record was read; the tool (tools/ingest/islam-museum.ts) stops when a row names a record that it would not have taken, so no row outlives its reason. A record that the content-safety rules leave out never has a row here.",
+  "records": [
+    {"id": "person/abd-al-wahid-ii-almohad", "why": "The same caliph as person/abd-al-wahid-al-makhlu-almohad: a son of Yusuf ibn Abd al-Mu'min who ruled nine months and was strangled in 621 AH. One person has one page, and the other record has the fuller text and the name that he is known by."},
+    {"id": "work/allamani-al-tarikh-program", "why": "A television programme on the falls and risings of the whole Muslim world. The Marinids are one of its twenty-two subjects, and nothing else ties it to the country."}
+  ]
+}

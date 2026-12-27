@@ -45,3 +45,33 @@ for `index/wikipedia-openings/openings.jsonl` (the openings of Wikipedia article
 3. Leave them out.
 
 **Pick:** 1. The ground work has the request. Nothing waits for them: no order names one of the fourteen as its only source.
+
+## 4. Order 02: two published records of islam.museum are one caliph
+
+**Found.** `person/abd-al-wahid-al-makhlu-almohad` and `person/abd-al-wahid-ii-almohad` are both the son of Yusuf ibn Abd al-Mu'min who
+ruled nine months and was strangled in 621 AH. The second also says that he followed al-Murtada, who died 42 years later.
+
+1. islam.museum joins the two; the next import takes the one that stays.
+2. Both stand here, and a visitor meets one man on two pages.
+
+**Pick:** 1. Until then the first stands here and the second has a row in `schema/im-out.json`.
+
+## 5. Order 02: people whose only link is one that islam.museum doubts
+
+**Found.** 39 records of the list, drafts included, name a place, a state or a person of this museum only through links marked "low
+confidence". Many were read out of a name: al-Siyuri of Kairouan is tied to Fez because his teacher was called al-Fasi. Others belong here without
+doubt, such as al-Wansharisi, Ibn al-Banna al-Marrakushi and Ahmad al-Mansur.
+
+1. They wait. The second run, after the states and the people, brings those with a second link. islam.museum gets the list.
+2. They come, and the tie says "Perhaps lived in Fez".
+
+**Pick:** 1. A tie that is wrong is a false statement about a person.
+
+## 6. Order 02: a television programme about many lands
+
+**Found.** `work/allamani-al-tarikh-program` has the Marinids as one of its 22 subjects.
+
+1. It stays out, by a row in `schema/im-out.json`.
+2. It stands here as a work about the Marinid Sultanate.
+
+**Pick:** 1.

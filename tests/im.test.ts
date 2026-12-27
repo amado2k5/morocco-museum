@@ -8,7 +8,7 @@ import { hintOf } from '../site/lib/search.ts';
 import { Notes, plain } from '../site/lib/prose.ts';
 import type { R, Store } from '../site/lib/store.ts';
 import { copyProblems, shapeProblems } from '../tools/check/im.ts';
-import { baseRecord, CLASS, dateOf, Joiner, kindOf, reasonsOfPhaseA, resolver, sameThing, tieOf, type Context, type Im, type Target } from '../tools/ingest/lib/im.ts';
+import { baseRecord, CLASS, dateOf, Joiner, kindOf, reasonsOf, resolver, sameThing, saysDraft, tieOf, type Context, type Im, type Target } from '../tools/ingest/lib/im.ts';
 import { ownedByIm, recordLine } from '../tools/ingest/lib/jsonl.ts';
 import { Registry } from '../tools/ingest/lib/registry.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
@@ -153,9 +153,18 @@ test('the tie is built from the links of the record', () => {
   assert.equal(tie(['about', 'topic/x']), undefined);
 });
 
-test('the set of phase A: Fez, Meknes and the rulers of the Marinid state', () => {
-  assert.deepEqual(reasonsOfPhaseA({ ...base(), rel: [['born_in', 'place/fez'], ['ruler_of', 'state/marinid-sultanate']] }), ['born in fez', 'ruled the Marinid state']);
-  assert.deepEqual(reasonsOfPhaseA({ ...base(), rel: [['lived_in', 'place/fez'], ['died_in', 'place/taza']] }), []);
+test('a record comes when one of its own links names a place, a state or a person of this museum', () => {
+  assert.deepEqual(reasonsOf({ ...base(), rel: [['lived_in', 'place/fez'], ['ruler_of', 'state/marinid-sultanate'], ['student_of', 'person/x'], ['lived_in', 'place/fez', { s: 1 }]] }),
+    ['lived_in place/fez', 'ruler_of state/marinid-sultanate', 'student_of person/x']);
+  // A link that islam.museum holds for doubtful brings no record.
+  assert.deepEqual(reasonsOf({ ...base(), rel: [['lived_in', 'place/fez', { s: 0, cert: 'low confidence' }]] }), []);
+  // A chapter, a subject, a people or a source ties nothing to the country; a place that has no record here is a fact and no link.
+  assert.deepEqual(reasonsOf({ ...base(), rel: [['in_period', 'period/marinids'], ['about', 'topic/x'], ['of_people', 'group/x']], facts: [{ k: 'born_in', v: 'Kufa', s: 0 }] } as unknown as Rec), []);
+});
+
+test('a published record whose own text calls it a draft waits', () => {
+  assert.ok(saysDraft({ id: 'event/x', class: 'event', summary: { en: 'Draft card for the battle; its sources are not yet checked on the page.' } }));
+  assert.ok(!saysDraft({ id: 'event/x', class: 'event', summary: { en: 'The battle of 740. A draft of the treaty survives.' } }));
 });
 
 test('islam.museum owns the entity of its record, and not when the record is a second person', () => {

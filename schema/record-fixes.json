@@ -90,6 +90,7 @@
     ["Q1980885", "Errachidia", "ⵉⵎⵜⵖⵔⵏ", "Imteghren, the older name of the town. The fresh review of Set 4 names it as a true other name."]
   ],
   "former": [
-    ["person/abd-al-haqq-ii", "person/abd-al-haqq-ii-marinid"]
+    ["person/abd-al-haqq-ii", "person/abd-al-haqq-ii-marinid"],
+    ["person/al-qasim-guennoun", "person/al-qasim-gannun"]
   ]
 }

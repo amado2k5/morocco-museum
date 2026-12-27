@@ -420,7 +420,8 @@ const LINE: [string, string][] = [
   ['ruler_of', 'held an office in'],
   ['lived_in', 'lived in'], ['worked_in', 'worked in'], ['travelled_to', 'travelled to'], ['founder_of', 'founded'], ['member_of', 'belonged to'],
   ['occurred_at', 'took place in'], ['located_in', 'in'], ['had_participant', 'with'], ['in_reign_of', 'in the reign of'], ['written_by', 'written by'],
-  ['child_of', 'child of'], ['student_of', 'student of'], ['teacher_of', 'teacher of'], ['author_of', 'wrote'], ['about', 'about'], ['part_of', 'part of'], ['related_to', 'connected with']];
+  ['child_of', 'child of'], ['student_of', 'student of'], ['teacher_of', 'teacher of'], ['author_of', 'wrote'], ['about', 'about'], ['part_of', 'part of'], ['sibling_of', 'sibling of'],
+  ['spouse_of', 'married to'], ['successor_of', 'followed'], ['built', 'built'], ['founded_by', 'founded by'], ['commissioned_by', 'commissioned by'], ['influenced_by', 'influenced by'], ['related_to', 'connected with']];
 
 /**
  * The line of the tie, built from the links of islam.museum's record that lead to a place, a state or a person of this
@@ -447,17 +448,17 @@ export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): st
   return `${line[0]!.toUpperCase()}${line.slice(1)}.`;
 }
 
-// The set of phase A -----------------------------------------------------------------------------------------------
+// Which records come -------------------------------------------------------------------------------------------------
 
-/** Fez and Meknes, and the state whose rulers the museum has. */
-export const PHASE_A = { places: ['place/fez', 'place/meknes'], state: 'state/marinid-sultanate' };
-const IN_SET: Record<string, string> = { located_in: 'located in', occurred_at: 'took place in', born_in: 'born in', died_in: 'died in', buried_in: 'buried in' };
-/** Why a record is in the set of phase A. Empty: it is not. */
-export function reasonsOfPhaseA(rec: Rec): string[] {
-  const out = (rec.rel ?? []).filter((x) => IN_SET[x[0]] && PHASE_A.places.includes(x[1])).map((x) => `${IN_SET[x[0]]} ${x[1].slice('place/'.length)}`);
-  if ((rec.rel ?? []).some((x) => x[0] === 'ruler_of' && x[1] === PHASE_A.state)) out.push('ruled the Marinid state');
-  return out;
-}
+/**
+ * The links of a record of islam.museum that name a place, a state or a person of this museum. None: the record does not
+ * come. A link that islam.museum itself holds for doubtful ties nothing: most of those were read out of a name like
+ * al-Fasi, which can be the name of the teacher.
+ */
+export const reasonsOf = (rec: Rec): string[] => [...new Set((rec.rel ?? []).filter((x) => /^(?:place|state|person)\//.test(x[1]) && !x[2]?.cert).map((x) => `${x[0]} ${x[1]}`))];
+
+/** Some published records of islam.museum say in their own text that they are drafts. The text decides, and the record waits. */
+export const saysDraft = (im: Im): boolean => /^\s*draft (?:card|record|entry)\b/i.test(String(im.summary?.en ?? ''));
 
 // The work folder ---------------------------------------------------------------------------------------------------
 
