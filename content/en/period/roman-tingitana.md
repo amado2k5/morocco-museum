@@ -8,7 +8,7 @@ Rome made a province of the land west of the Moulouya and named it Mauretania Ti
 
 ## A province made by war
 
-The kingdom of Mauretania was annexed in the year 40, after the emperor Caligula had its last king killed. {cite:us-army-area-handbook-series p.34 "annexed|Ptolemy|Caligula"} The Mauri rose under Aedemon, whom the king had freed from slavery. Rome brought soldiers from Spain, and the Roman writer Pliny tells of several campaigns, as far as the Atlas. {cite:hesperis-annual-volume-1934 p.344 "Aedemon|Espagne|Atlas"} These pages give no number of the dead.
+The kingdom of Mauretania was annexed in the year 40, after the emperor Caligula had its last king killed. {cite:us-army-area-handbook-series p.34 "annexed|Ptolemy|Caligula"} The Mauri rose under [Aedemon](/person/aedemon/), whom the king had freed from slavery. Rome brought soldiers from Spain, and the Roman writer Pliny tells of several campaigns, as far as the Atlas. {cite:hesperis-annual-volume-1934 p.344 "Aedemon|Espagne|Atlas"} These pages give no number of the dead.
 
 Volubilis took the side of Rome. Before the province it had been governed by magistrates with a Punic title, the suffetes. The emperor Claudius rewarded the town with the rank of a municipium and with Roman citizenship for its citizens. {cite:hesperis-annual-volume-1933 p.198 "sufétes|municipe|Claude"} He made Tangier a colony. {cite:hesperis-annual-volume-1948 p.125 "Claude|colonie|Julia Tingi"} Lixus, the old Phoenician town, became a Roman colony in his reign too. {cite:archives-marocaines-1904 p.358 "Lixus|colonie romaine|Claude"}
 

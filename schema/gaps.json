@@ -8,7 +8,8 @@
     ["Q6399606", "Khalid ibn Hamid al-Zanati", "person/khalid-ibn-hamid", "Ibn Khaldun, v.1 p.343, names Khalid ibn Hamid of the Zenata. The last word of the list name gives his people."],
     ["Q2420224", "Salih ibn Tarif", "person/salih-ibn-tarif", "Al-Bakri p.259 names the son of Tarif and his command in Tamasna."],
     ["Q6084894", "Ismail ibn Ubayd Allah ibn Abi al-Muhajir", "person/ismail-ibn-ubayd-allah-ibn-abi-al-muhajir", "Ibn Khaldun v.1 p.482 identifies the governor appointed by Umar II. The son of Ibn al-Habhab in the revolt is a different man."],
-    ["Q296478", "Hanno the Navigator", "person/hanno-the-navigator", "Gsell, v.1 pp.478 and 488, identifies the Carthaginian leader who sailed past the strait and founded Thymiaterion in the account of the voyage."]
+    ["Q296478", "Hanno the Navigator", "person/hanno-the-navigator", "Gsell, v.1 pp.478 and 488, identifies the Carthaginian leader who sailed past the strait and founded Thymiaterion in the account of the voyage."],
+    ["Q40058", "Cleopatra Selene II", "person/cleopatra-selene-ii", "Gsell, v.8 pp.228–230, names the daughter of Cleopatra and Mark Antony who ruled with Juba II."]
   ],
   "left": [
     ["Q285662", "El-Ouali Mustapha Sayed", "The places of birth and of death that the source gives lie outside the ground of the museum, and the work location is a state, which is no place (work order 04, rule 1)."],
@@ -198,7 +199,6 @@
     ["Q37327", "Samuel Beckett", "The list was made by links between pages, not by subject."],
     ["Q38380", "Angers", "The list was made by links between pages, not by subject."],
     ["Q39526", "Sliema", "The list was made by links between pages, not by subject."],
-    ["Q40058", "Cleopatra Selene II", "The list was made by links between pages, not by subject."],
     ["Q40840", "Tampere", "The list was made by links between pages, not by subject."],
     ["Q40844", "Breda", "The list was made by links between pages, not by subject."],
     ["Q40898", "Nancy", "The list was made by links between pages, not by subject."],
