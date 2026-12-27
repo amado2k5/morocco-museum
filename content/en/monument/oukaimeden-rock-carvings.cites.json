@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1951","loc":"p.520","hash":"072d06b25c4525bc","status":"verified","by":"hint","hint":["Yagour","cupules","hallebarde"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1951/page/n519"},
+{"s":"source/hesperis-annual-volume-1951","loc":"p.520","hash":"cf0e8f0da69e54d7","status":"verified","by":"hint","missing":["Iberia"],"hint":["premier bronze","tribus ibéres"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1951/page/n519"},
+{"s":"source/hesperis-annual-volume-1953","loc":"p.259","hash":"bfdecbeebc01071d","status":"verified","by":"hint","hint":["Oukaimeden","trois cent cinquante","Yagour"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1953/page/n258"},
+{"s":"source/hesperis-annual-volume-1953","loc":"p.260","hash":"7a26cee5b5047027","status":"verified","by":"hint","terms":["Oukaimeden"],"hint":["Oukaïmeden","Azibs"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1953/page/n259"},
+{"s":"source/hesperis-annual-volume-1953","loc":"p.262","hash":"7a26cee5b5047027","status":"verified","by":"hint","missing":["Oukaimeden"],"hint":["hallebardes","lames triangulaires"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1953/page/n261"},
+{"s":"source/hesperis-annual-volume-1953","loc":"p.267","hash":"9a99abf03d93985e","status":"verified","by":"hint","hint":["chronologie","attendre","fouilles"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1953/page/n266"},
+{"s":"source/hesperis-annual-volume-1958","loc":"p.341","hash":"d5c64410a1b62f40","status":"verified","by":"hint","terms":["1958"],"missing":["Neolithic","Oukaimeden"],"hint":["Marrakech","station","Djebel Yagour"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1958/page/n340"}
+]}

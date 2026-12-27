@@ -912,6 +912,7 @@
 /doors/monuments/kind/prison/
 /doors/monuments/kind/railway-station/
 /doors/monuments/kind/ribat/
+/doors/monuments/kind/rock-art-site/
 /doors/monuments/kind/school/
 /doors/monuments/kind/souk/
 /doors/monuments/kind/square/
@@ -1502,8 +1503,12 @@
 /story/gharb-and-sebou/show/
 /story/high-atlas/show/
 /story/sahara-oued-noun-to-oued-eddahab/show/
+/story/science/show/
 /story/souss-and-anti-atlas/show/
 /story/strait-and-jbala/show/
+/story/tadla-and-haouz/show/
+/story/tafilalt-and-ziz/show/
+/story/tamesna-and-chaouia/show/
 /story/water/show/
 /story/western-sahara-perspectives/show/
 /surprise/

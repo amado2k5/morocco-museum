@@ -779,6 +779,308 @@
       "tie": "A site in northern Morocco."
     },
     {
+      "id": "monument/oukaimeden-rock-carvings",
+      "kind": "rock-art-site",
+      "label": "Oukaimeden rock carvings",
+      "desc": "Rock carvings near the summer pastures of the High Atlas.",
+      "tie": "The high pastures south of Marrakech.",
+      "rel": [
+        [
+          "in_land",
+          "land/high-atlas",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.259"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1951",
+          "loc": "p.520",
+          "note": "Malhomme compared the halberds with weapons of the Copper and early Bronze ages. The carvings as a whole have no secure date."
+        },
+        {
+          "id": "source/hesperis-annual-volume-1958",
+          "loc": "p.341"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1951",
+          "loc": "p.526"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Summer pastures",
+          "s": 0
+        },
+        {
+          "k": "engravings counted in 1953",
+          "v": 350,
+          "s": 0
+        },
+        {
+          "k": "rock",
+          "v": "Sandstone",
+          "s": 1
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/yagour-rock-carvings",
+      "kind": "rock-art-site",
+      "label": "Yagour rock carvings",
+      "desc": "Engravings on the sandstone of the Yagour plateau in the High Atlas.",
+      "tie": "The plateau above the Ourika valley.",
+      "rel": [
+        [
+          "in_land",
+          "land/high-atlas",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1951",
+          "loc": "p.520",
+          "note": "Malhomme compared the halberds with weapons of the Copper and early Bronze ages. The carvings as a whole have no secure date."
+        },
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.262"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.265"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "High Atlas",
+          "s": 0
+        },
+        {
+          "k": "subjects",
+          "v": "Weapons and animals",
+          "s": 0
+        },
+        {
+          "k": "overlapping carvings",
+          "v": "A halberd cut over animals",
+          "s": 2
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/caf-taht-el-gar",
+      "kind": "cave-site",
+      "label": "Caf Taht el Gar",
+      "desc": "Cave near Tétouan with layers of pottery of different kinds.",
+      "tie": "The vicinity of Tétouan in northern Morocco.",
+      "rel": [
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.388"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.392"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Near Tétouan",
+          "s": 0
+        },
+        {
+          "k": "lower pottery",
+          "v": "Cardial ware",
+          "s": 0
+        },
+        {
+          "k": "later pottery",
+          "v": "Bell beakers",
+          "s": 1
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/gar-cahal",
+      "kind": "cave-site",
+      "label": "Gar Cahal",
+      "desc": "Cave near Ceuta with fragments of bell beakers beneath later pottery.",
+      "tie": "The cave lies near Ceuta in the north.",
+      "rel": [
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.388"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.392",
+          "note": "Jodin places the bell beakers at the beginning of the age of metal in Spain. The cave also held later pottery."
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Near Ceuta",
+          "s": 0
+        },
+        {
+          "k": "lower layer",
+          "v": "Fragments of bell beakers",
+          "s": 0
+        },
+        {
+          "k": "upper layer",
+          "v": "Arabic pottery",
+          "s": 0
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/taouz-rock-carvings",
+      "kind": "rock-art-site",
+      "label": "Taouz rock carvings",
+      "desc": "Three groups of rock carvings on the right bank of the Ziz near Taouz.",
+      "tie": "The Ziz valley near Taouz.",
+      "rel": [
+        [
+          "in_land",
+          "land/tafilalt-and-ziz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1956",
+          "loc": "p.52"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1956",
+          "loc": "p.58"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1956",
+          "loc": "p.62"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Right bank of the Ziz",
+          "s": 0
+        },
+        {
+          "k": "sites",
+          "v": 3,
+          "s": 0
+        },
+        {
+          "k": "subjects",
+          "v": "Animals and chariots",
+          "s": 1
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/koudiat-el-mouissira",
+      "kind": "rock-art-site",
+      "label": "Koudiat el Mouissira",
+      "desc": "Rock carvings damaged by quarrying near Marrakech.",
+      "tie": "The Frouga district near Marrakech.",
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.265"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.267"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Frouga",
+          "s": 0
+        },
+        {
+          "k": "height",
+          "v": "565 metres",
+          "s": 0
+        },
+        {
+          "k": "rock",
+          "v": "Calcareous sandstone",
+          "s": 1
+        }
+      ],
+      "imp": 3
+    },
+    {
       "id": "person/uqba-ibn-nafi",
       "kind": "person",
       "label": "Uqba ibn Nafi",
