@@ -1,0 +1,8 @@
+{"v": 1, "province": "place/sefrou-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-fes-meknes.doc","url":"https://data.gov.ma/data/fr/dataset/4527049a-9483-4959-b789-1479366f0537/resource/6b3657d5-b7d0-4c5e-a4cd-ef3e99cdc960/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"أسوار وحصون صفرو","kind":"classified","act":"Dahir","date":"1926-11-02"},
+  {"ar":"مدينة صفرو","kind":"classified","act":"Vizirial order","date":"1926-12-18"},
+  {"ar":"موقع المنزل","kind":"classified","act":"Vizirial order","date":"1949-03-16"},
+  {"ar":"موقع البهاليل","kind":"classified","act":"Vizirial order","date":"1950-02-08"}
+]}

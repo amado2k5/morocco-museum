@@ -1,0 +1,16 @@
+{"v": 1, "province": "place/al-haouz-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-marrakech-safi.doc","url":"https://data.gov.ma/data/fr/dataset/bc1cca2c-254d-4833-82f2-202b144f9981/resource/4007f27e-9181-49ca-8831-7e38f06dab16/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"البقايا الاثرية لقشلة \"اكوشتيم\" بموقع تينمل","kind":"classified","act":"Dahir","date":"1934-09-19"},
+  {"ar":"مختلف البقايا الأثرية لموقع تينمل","kind":"classified","act":"Dahir","date":"1935-07-13"},
+  {"ar":"موقع آسني","kind":"classified","act":"Dahir","date":"1944-01-15"},
+  {"ar":"موقع أرمد","kind":"classified","act":"Dahir","date":"1944-01-15"},
+  {"ar":"موقع تاشديرت","kind":"classified","act":"Dahir","date":"1944-01-15"},
+  {"ar":"موقع أوريكا","kind":"classified","act":"Dahir","date":"1944-01-15"},
+  {"ar":"موقع تاحناوت","kind":"classified","act":"Dahir","date":"1944-04-12"},
+  {"ar":"موقع تيميشي","kind":"classified","act":"Vizirial order","date":"1949-08-19"},
+  {"ar":"موقع أكايمدن للنقوش الصخرية","kind":"classified","act":"Vizirial order","date":"1951-03-10"},
+  {"ar":"موقع أكايمدن للنقوش الصخرية","kind":"classified","act":"Vizirial order","date":"1952-05-02"},
+  {"ar":"ستي فاطمة","kind":"classified","act":"Vizirial order","date":"1953-11-18"},
+  {"ar":"البقايا الاثرية لحمام اغمات","kind":"listed","act":"Order no. 790.07","date":"2009-04-27"}
+]}

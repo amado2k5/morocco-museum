@@ -15,6 +15,7 @@ import { partsOf } from '../lib/texts.ts';
 import { dataFiles, licenceName, licenceOf, odblSources, sourceNames } from '../lib/licence.ts';
 import { byName, type Store } from '../lib/store.ts';
 import { TEXTS_FILE, TEXTS_LICENCE } from '../lib/writings.ts';
+import { LAYER_FILE, layerLines } from '../lib/protection.ts';
 import { t } from '../lib/strings.ts';
 import { crumbs } from './parts.ts';
 import { CLASS_INDEX } from './record.ts';
@@ -118,6 +119,8 @@ function dataTable(store: Store): string {
     const credit = f.credit.map((x) => `<a href="${x.source.url}">${markScripts(esc(x.source.label))}</a> (${esc(licenceName(store, x.source))}, ${String(claim(store, `data:${f.name}:${x.source.id}`))})`).join('; ');
     return `<tr><th scope="row"><a href="/data/${f.name}">${f.name}</a></th><td>${what}</td><td class="num">${String(claim(store, `data:${f.name}`))}</td><td>${esc(f.licence)}</td><td>${credit}</td></tr>`;
   });
+  const layer = layerLines().length;
+  if (layer) rows.push(`<tr><th scope="row"><a href="/data/${LAYER_FILE}">${LAYER_FILE}</a></th><td>Protected sites of the official lists, a layer of its own</td><td class="num">${String(claim(store, 'n:protected'))}</td><td>ODbL 1.0, as the licence of data.gov.ma adapts it</td><td><a href="/source/protected-sites-morocco/">Ministry of Culture of Morocco</a></td></tr>`);
   rows.push(`<tr><th scope="row"><a href="/data/${TEXTS_FILE}">${TEXTS_FILE}</a></th><td>Texts written for the museum: accounts, chapters and exhibits</td><td class="num">${String(claim(store, 'n:texts'))}</td><td>${TEXTS_LICENCE}</td><td>${esc(String(store.site.host))}; each line names the sources that the text cites</td></tr>`);
   return `\n\n<div class="table-wrap"><table><caption>The records, one file for each class, with the terms of each file</caption><thead><tr><th scope="col">File</th><th scope="col">What it holds</th><th scope="col">Records</th><th scope="col">Terms</th><th scope="col">Credit these sources (their licence, the records that name them)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
 }

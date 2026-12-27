@@ -1,0 +1,19 @@
+{"v": 1, "province": "place/marrakesh-prefecture", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-marrakech-safi.doc","url":"https://data.gov.ma/data/fr/dataset/bc1cca2c-254d-4833-82f2-202b144f9981/resource/4007f27e-9181-49ca-8831-7e38f06dab16/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"أسوار مراكش","kind":"classified","act":"Dahir","date":"1914-08-11"},
+  {"ar":"مدرسة مولاي يوسف","kind":"classified","act":"Dahir","date":"1916-01-28"},
+  {"ar":"منطقة الحماية حول الكتبية","kind":"classified","act":"Dahir","date":"1920-11-19"},
+  {"ar":"منطقة الحماية حول الكتبية","kind":"classified","act":"Dahir","date":"1926-07-15"},
+  {"ar":"منطقة الحماية داخل و خارج اسوار المدينة القديمة و حول سور اكدال بمراكش","kind":"classified","act":"Dahir","date":"1920-11-19"},
+  {"ar":"قنطرة نفيس","kind":"classified","act":"Dahir","date":"1922-01-22"},
+  {"ar":"خمس قناطر قديمة على واد ايسيل شرق مدينة مراكش","kind":"classified","act":"Dahir","date":"1922-01-22"},
+  {"ar":"منطقة الحماية على طول الاسوار الغربية لمراكش و على طول الشارع الجديد للكتبية من كيليز الى داخل اسوار مدينة مراكش","kind":"classified","act":"Dahir","date":"1922-02-01"},
+  {"ar":"قانون حماية المدينة من الناحية الجمالية","kind":"classified","act":"Vizirial order","date":"1922-07-20"},
+  {"ar":"الجناح وقاعة الماء بحدائق المنارة","kind":"classified","act":"Dahir","date":"1925-03-30"},
+  {"ar":"موقع النخيل","kind":"classified","act":"Dahir","date":"1929-03-25"},
+  {"ar":"موقع النخيل","kind":"classified","act":"Dahir","date":"1941-08-16"},
+  {"ar":"موقع النخيل","kind":"classified","act":"Decree no. 2-56-400","date":"1956"},
+  {"ar":"منطقة الحماية للموقع الممتد بجنوبي عراصي المنارة و محج المنارة","kind":"classified","act":"Dahir","date":"1931-03-02"},
+  {"ar":"بنايات الأملاك المخزنية المتواجدة بجوانب مسجد الكتبية","kind":"classified","act":"Dahir","date":"1933-06-20"}
+]}

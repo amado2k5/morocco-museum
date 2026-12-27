@@ -47,11 +47,13 @@ test('an object whose picture is held back has a plain card', () => {
 test('the page of the holders gives each its place, its objects and its licence in plain words', () => {
   const html = pages.get('/collection/holders/')!;
   for (const r of store.byClass.get('holder')!) {
-    assert.ok(html.includes(`<a href="${r.url}">`));
+    // A museum that has no page yet is a row with its name.
+    if (r.below) assert.ok(html.includes(`data-record="${r.id}"`), r.id);
+    else assert.ok(html.includes(`<a href="${r.url}">`), r.id);
     assert.notEqual(String(holderLicence(store, r)), '', `${r.id} has a licence`);
   }
   assert.match(html, /New York[\s\S]*objects of the collection[\s\S]*free for any use/);
-  assert.doesNotMatch(html, /class="az"/, 'one holder needs no letters');
+  assert.match(html, /class="az"/, 'holders of several letters have their letters');
 });
 
 test('a monument shows its period when its record has one, and nothing when it has none', () => {

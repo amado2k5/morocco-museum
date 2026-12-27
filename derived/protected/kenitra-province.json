@@ -1,0 +1,30 @@
+{"v": 1, "province": "place/kenitra-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-des-batiments-historiques-de-la-region-rabat-sale-kenitra.doc","url":"https://data.gov.ma/data/fr/dataset/b9c95cc1-d5b6-4c79-b870-39bab2cf1334/resource/36145495-904c-43f0-b820-c06a4925a228/download/-__.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"منطقة الحماية حول قصبة مهدية","kind":"classified","act":"Vizirial order","date":"1921-08-12"},
+  {"ar":"منطقة الحماية بموقع بناصا المسمى حاليا \"سيدي علي بوجنون\"","kind":"classified","act":"Dahir","date":"1930-06-18"},
+  {"ar":"بقايا اسوار مدينة البصرة الاثرية","kind":"classified","act":"Dahir","date":"1930-08-13"},
+  {"ar":"موقع ضاية سيدي بوغابة","kind":"classified","act":"Vizirial order","date":"1951-09-15"},
+  {"ar":"موقع البقايا الأثرية الرومانية لسوق أربعاء الغرب","kind":"classified","act":"Vizirial order","date":"1954-10-20"},
+  {"ar":"موقع ريغا","kind":"classified","act":"Decree no. 2.01.1860","date":"2001-07-13"},
+  {"ar":"الساعة الحائطية للقنيطرة","kind":"classified","act":"Decree","date":"2004-01-12"},
+  {"ar":"Voile Gautier بناية","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"Vergne et Fédide بناية","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"Compagnie de Navigationpaquet بناية","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"Compagnie algérienne بناية","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"CastellanoI بناية","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"بناية 13 زنقة معمورة","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"S.I.A.L بناية","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"Régie Tabac بناية","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"Europe فندق","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"Alégrée فندق","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"La Rotonde فندق","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"بناية بلدية المعمورة","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"بناية بنك المغرب","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"مدرسة شوقي","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"سينما بلاص","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"الاقواس","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"Rouge فيلا","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"Deux فيلا","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"},
+  {"ar":"Morély II فيلا","kind":"listed","act":"Order no. 2067.06","date":"2006-08-28"}
+]}

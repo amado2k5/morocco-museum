@@ -282,6 +282,7 @@
   "rec.flag.romanised": "The source gives this name in Arabic only. The spelling in Latin letters is the museum's own: each word is spelled as GeoNames spells it in other place names.",
   "rec.group.unitPlaces": "Places in this commune",
   "rec.desc.by": "The description is the text of {0}, under the licence {1}.",
+  "rec.layer.by": "The facts of the protection on this page are from {0}, under the licence {1}.",
   "rec.data.by": "This record is made from data of {0}, under the licence {1}.",
   "rec.osm.credit": "This record is made from OpenStreetMap data. © OpenStreetMap contributors, under the Open Database License (ODbL 1.0).",
   "rec.lang.ar": "Arabic",

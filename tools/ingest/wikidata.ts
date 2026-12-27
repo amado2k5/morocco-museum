@@ -49,6 +49,7 @@ import { wasPublished } from './lib/published.ts';
 import { Registry } from './lib/registry.ts';
 import { datesOfEntity } from './lib/date-source.ts';
 import { livingFile } from './lib/living.ts';
+import { tidyLabel } from './lib/plain-names.ts';
 import { ageOf, BRANCHES, branchesOf, chargeIn, heldBack, isMinor, cautionIn, saysWhere, lineOfItsOwn, lineOfOffices, lineOfPerson, namesTheState, officeOfTheState, yearOnly, type Age, type Branch, type Held } from './lib/people-rules.ts';
 import { rawFile } from './lib/manifest.ts';
 import { valueReader, valuesFile } from './lib/values.ts';
@@ -61,7 +62,7 @@ import { best, blockedIds, classify, HARVESTED, ids, needQualifiers, quals, type
 import {
   chapterOfRuler, GROUP_PLACES, houseWord, innermost, unnamedParties, titlesOf, isEdition, joinOpenRules, keepEvent, keepGroup, keepWork, kindAbove, lifeDates, lineOfEvent, lineOfGroup,
   lineOfHouse, lineOfMonument, lineOfParty, lineOfRuler, lineOfState, lineOfWork, namesOf, nearestAbove, numberDiffers, ofTheTime, parentsOfToday, positionOf, rulerOf,
-  rulesInLife, yearsOfDate, rulesOf, rulesProblems, slugsOf, stateRulesOf, tieOfEvent, tieOfRuler, type Party, type Rule, type SliceRules, type StateOffice, type Years,
+  rulesInLife, yearsOfDate, rulesOf, rulesProblems, slugsOf, stateRulesOf, tieOfEvent, tieOfRuler, type Party, type Rule, type SliceRules, type StateOffice, type Years, MONUMENT_RULES, monumentRule, type MonumentRule,
 } from './lib/wd-slice.ts';
 
 const PROV = { by: 'ingest/wikidata', v: 2 };
@@ -355,7 +356,7 @@ for (const r of rulers) {
 const ruledBy = new Map(rulers.map((r) => [r.e.q, new Set(r.rules.map((s) => s.over))]));
 
 // 6. The monuments of the lands, where they belong to the time of a listed state.
-type Monument = { e: WdEntity; kind: string; start?: DateV; up?: Place; row?: ListedMonument };
+type Monument = { e: WdEntity; kind: string; start?: DateV; up?: Place; row?: ListedMonument; /** The rule that brought the monument, for the trial list. */ by: MonumentRule };
 const monuments: Monument[] = [];
 const up = (q: string) => parents.get(q) ?? [];
 const inLand = (q: string) => { const p = placeOf.get(q); return p?.prov !== undefined && provincesRead.has(p.prov); };
@@ -364,6 +365,7 @@ const rulersIn = (e: WdEntity, props: string[], state?: string) =>
   [...new Set(props.flatMap((p) => best(e, p).map((x) => val<unknown>(x))))].filter((q): q is string => typeof q === 'string' && (state ? ruledBy.get(q)?.has(state) === true : ruledBy.has(q)));
 for (const { e, c } of inUnits) {
   if (!nearestAbove(e.q, up, inLand)) continue;
+  if (LEFT_BY_NAME.has(e.q)) { bump('left out by name (schema/wikidata-types.json, `out`)'); continue; }
   if (c === 'skip') { bump('in the lands: kind skipped (a type that schema/wikidata-types.json leaves out on purpose)'); continue; }
   if (!c) { bump('in the lands: type not in the table (schema/wikidata-types.json)'); continue; }
   if (c.cls !== 'monument') { bump(`in the lands: of the class ${c.cls}, which this rule set does not read`); continue; }
@@ -378,10 +380,14 @@ for (const { e, c } of inUnits) {
     if (!got.keep) { why = got.why; continue; }
     if (got.left) { bump(`monument: ${got.left}`); console.log(`  date left out: ${e.q} "${e.en}"`); }
     // The land holds the monument, so a place record stands above it.
-    kept = { e, kind: c.kind, ...(got.start ? { start: got.start } : {}), up: placeOf.get(nearestAbove(e.q, up, (q) => placeOf.has(q))!)! };
+    kept = { e, kind: c.kind, by: 'state', ...(got.start ? { start: got.start } : {}), up: placeOf.get(nearestAbove(e.q, up, (q) => placeOf.has(q))!)! };
     break;
   }
-  if (!kept) { bump(`monument not of the time: ${why}`); continue; }
+  // A monument of no listed state: it is in by its place, and the floor decides whether it has a page (work order 05, rule 1).
+  if (!kept) {
+    bump(`monument of no listed state, in by its place: ${why}`);
+    kept = { e, kind: c.kind, by: monumentRule({ dated: date !== undefined, founder: ids(e, 'P88').length + ids(e, 'P112').length > 0, articles: e.nsl }), ...(date ? { start: date } : {}), up: placeOf.get(nearestAbove(e.q, up, (q) => placeOf.has(q))!)! };
+  }
   if (stopsByWords(e)) { bump('skip: content-safety (the words of the entity)'); continue; }
   monuments.push(kept);
 }
@@ -396,8 +402,10 @@ for (const row of LISTED.values()) {
   if (monuments.some((m) => m.e.q === e.q)) throw new Error(`${row.wikidata} (${row.label}): the rules of this tool take it already; take it out of schema/listed-monuments.json`);
   const above = nearestAbove(e.q, up, (q) => placeOf.has(q));
   const start = dateOf(e, ABOUT, 'P571');
-  monuments.push({ e, kind: c.kind, row, ...(start ? { start } : {}), ...(above ? { up: placeOf.get(above)! } : {}) });
+  monuments.push({ e, kind: c.kind, by: 'list', row, ...(start ? { start } : {}), ...(above ? { up: placeOf.get(above)! } : {}) });
 }
+// The words of the source with their slips taken out, or the label by hand (schema/record-fixes.json, `labels`).
+for (const m of monuments) { const label = tidyLabel(handLabel(m.e)!); if (label !== m.e.en) { bump('label of a monument repaired'); m.e = { ...m.e, en: label }; } }
 // The monument with more articles takes the plain name; the other one takes the name with its place.
 monuments.sort((a, b) => b.e.nsl - a.e.nsl || number(a.e.q) - number(b.e.q));
 for (const m of monuments) {
@@ -881,17 +889,24 @@ for (const m of monuments) {
   if (img.length < (m.row?.img?.length ?? 0)) bump('listed monument whose picture has no record yet: run tools/ingest/commons-media.ts, then this tool again');
   const kindWord = KINDS.monument?.[m.kind]?.[0];
   if (!kindWord) throw new Error(`${e.q} (${e.en}): schema/wikidata-types.json gives the kind "${m.kind}", which schema/kinds.json does not have for a monument`);
+  const monumentLine = (place: string): string => lineOfMonument(m.kind, kindWord, place, start, { founded: by.founded_by, commissioned: by.commissioned_by });
+  // The museum's line that happens to be Wikidata's description says the kind of the place too (decision D77: no copied line).
+  const placeWord = m.up && KINDS.place?.[m.up.kind]?.[0];
+  const same = (a: string, b: string): boolean => a.toLowerCase().replace(/[.\s]+$/, '') === b.toLowerCase().replace(/[.\s]+$/, '');
+  if (!m.row?.line && e.den && placeWord && same(e.den, monumentLine(m.up!.label))) bump('monument whose line was the description of Wikidata: the kind of the place stands in it');
+  // A monument with no point stands in the territory when the place that holds it does.
+  const inTerritory = !('flags' in at && at.flags) && m.up?.flags?.includes('western-sahara');
   push('monument', {
-    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, start, { founded: by.founded_by, commissioned: by.commissioned_by }),
+    id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? (e.den && placeWord && same(e.den, monumentLine(m.up!.label)) ? monumentLine(`the ${placeWord} of ${m.up!.label}`) : monumentLine(m.up?.label ?? country().name)),
     // A monument that no place of the museum holds is there by the list, and the line of the list says what ties it to the country.
     ...(m.up || !m.row ? {} : { tie: m.row.line }), ...datesOfEntity(src, e.q, start), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
-    imp: e.nsl >= 15 ? 2 : 3,
+    imp: e.nsl >= 15 ? 2 : 3, ...(inTerritory ? { flags: ['western-sahara'] } : {}),
   }, e);
 }
 
 // A label by hand is read for a state, a subject and an event. A row for a ruler or a monument would change nothing.
 for (const [q, row] of FIXED_LABELS) {
-  if (idOf.has(q) && !/^(?:state|topic|event)\//.test(idOf.get(q)!)) throw new Error(`schema/record-fixes.json (labels) names ${q} (${row[1]}); this rule set gives a label by hand to a state, a subject or an event only`);
+  if (idOf.has(q) && !/^(?:state|topic|event|monument)\//.test(idOf.get(q)!)) throw new Error(`schema/record-fixes.json (labels) names ${q} (${row[1]}); this rule set gives a label by hand to a state, a subject, an event or a monument only`);
 }
 
 // 7b. The events, the groups, the works and the subjects.
@@ -1136,6 +1151,11 @@ for (const cls of ['event', 'group', 'work'] as const) for (const c of tellApart
 // The trial list of the people (work order 04, rule 13): the work folder has it, and git does not.
 mkdirSync(join(WORK, 'trial'), { recursive: true });
 writeFileSync(join(WORK, 'trial', 'people.jsonl'), trialRows.map((r) => `${JSON.stringify(r)}\n`).join(''));
+// The trial list of the monuments (work order 05, rule 18).
+const ruleOf = new Map(monuments.map((m) => [m.e.q, m.by]));
+const monumentTrial = recs.monument.map((r) => ({ id: r.id, label: r.label, kind: r.kind, tie: r.rel?.find((x) => x[0] === 'located_in')?.[1] ?? r.tie, rule: ruleOf.get(r.ext!.wikidata!), desc: r.desc, q: r.ext!.wikidata }));
+writeFileSync(join(WORK, 'trial', 'monuments.jsonl'), monumentTrial.map((r) => `${JSON.stringify(r)}\n`).join(''));
+for (const b of MONUMENT_RULES) console.log(`monuments by the rule "${b}": ${monumentTrial.filter((r) => r.rule === b).length}`);
 for (const b of BRANCHES) console.log(`people by the rule "${b}": ${trialRows.filter((r) => r.rule === b).length} first, ${kept.filter((k) => k.by.includes(b)).length} in all`);
 for (const a of ['old', 'modern', 'alive?', 'undated'] as Age[]) console.log(`people, ${a}: ${kept.filter((k) => k.age === a).length}`);
 if (handReading.length) console.log(`people whose words must be read by hand: ${handReading.length}`);

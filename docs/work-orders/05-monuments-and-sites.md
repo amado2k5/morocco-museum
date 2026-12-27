@@ -1,6 +1,7 @@
 # Work order 05 · Monuments and sites; the examples of the eight doors
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+State: built on 27 December 2026; what was found stands in `docs/making-of/build-journal.md`, and the open points are entries 23 to 26 of
+`QUESTIONS.md`. Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
 not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal

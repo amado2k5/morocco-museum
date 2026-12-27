@@ -10,6 +10,7 @@ import { LINK_CLASSES, readLinks, type Link } from '../../tools/ingest/lib/pictu
 import type { Rec } from '../../tools/ingest/lib/types.ts';
 import { CLASS_INDEX } from './class-index.ts';
 import { applyFloor, stepOver, type Lack } from './floor.ts';
+import { applyProtection, readProtection } from './protection.ts';
 import { rulesOnce } from './rule-years.ts';
 import { sortKey } from './sort-key.ts';
 import { loadStories, storyRecord, type Story } from './story.ts';
@@ -42,6 +43,8 @@ export type R = Rec & {
   ty?: number;
   /** Neighbours in time: earlier and later (record ids). */
   nb?: { e?: string; l?: string };
+  /** How many of `src` are the record's own; the others came with the layer of the protected sites (protection.ts). */
+  ownSrc?: number;
   /** The record on whose page a record below the floor is a row. None: the list of its class. */
   parent?: string;
 };
@@ -226,6 +229,7 @@ export function load(links: Link[] = readLinks()): Store {
     stories.set(s.slug, s);
   }
   applyPictureLinks(byId, links);
+  applyProtection(byId, readProtection());
   // A picture whose source gave it a file name and nothing else takes the name of the record that it shows. One that
   // no record shows takes the words of the interface string `fig.unnamed`: a raw file name is never a caption.
   if (unnamed.size) {

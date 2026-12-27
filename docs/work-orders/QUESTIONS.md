@@ -273,3 +273,41 @@ and the second text that was read is an article of Wikipedia.
 **Pick:** 1, built. Which of the three holds at the launch is the founder's.
 
 **Asked of Gemini, 27 December 2026 (advice, no source).** It chose: short pages with the office, the work, the sport or the art and the year of birth alone, and nothing of family, belief or health. It is near to way 3.
+
+## 23. Order 05: a kasbah that the list has in one province and the map in another
+
+**Found.** The list of the Oriental has the Kasba Saïdia under Oujda. The town of Saïdia belongs to the province of Berkane in the census of 2024. The act is of 1951, when the provinces were others.
+
+1. The record says "in Saïdia", and the row of the list keeps the words of the list.
+2. The row goes to the page of the prefecture of Oujda-Angad, and no record is made.
+
+**Pick:** 1, built. The other rows of the list stay under the province that the list names.
+
+## 24. Order 05: a waterfall, a natural bridge and a palm grove among the protected sites
+
+**Found.** The lists protect land also: the falls of Ouzoud, the natural bridge of Imi n'Ifri and the palm grove of Marrakesh, whole oases and whole towns. They are no monuments.
+
+1. They stand as rows on the page of their province, with the act and its date.
+2. Each has a record of the class place, of a kind for landscapes, which `schema/kinds.json` does not have yet.
+
+**Pick:** 1, built. Order 10 may make the records, because the land is its subject.
+
+## 25. Order 05: rows of the lists that could be a record of the museum, and are not joined
+
+**Found.** For some rows a record has nearly the same name, and nothing that was read says that the two are one: the minaret of Bourmada, the entrance of the Fondouk Tetouaniyine, the pavilion of the Menara, the madrasa of
+Moulay Youssef, the bridge over the Nfis, the Kasbah Filala, the forts of Rabat, the fondouk of Askour, the walls of Basra and the zone of Banasa.
+
+1. They stay as rows on the page of the province.
+2. They are joined now, on the name alone.
+
+**Pick:** 1, built. A joined row says "classified by a dahir", and a wrong join would say it of the wrong building. A person who knows the towns can settle most of them in an hour.
+
+## 26. Order 05: the doors of the medina, the souk and the agadir are thin
+
+**Found.** The door of the agadir has one example, that of the medina 11 and that of the souk 20. The stored Wikidata has few collective granaries and few weekly markets, and the lists of the Ministry name the
+granaries by a village.
+
+1. The doors say what they hold, and work order 23 fills them from the books of the shelf.
+2. A door with fewer than five examples is not shown until then.
+
+**Pick:** 1, built.

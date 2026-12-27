@@ -1,0 +1,8 @@
+{"v": 1, "province": "place/settat-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-casablanca-settat.doc","url":"https://data.gov.ma/data/fr/dataset/3ae1adac-b0d4-4cdf-9e11-34c482534945/resource/913f28ef-3b82-48e7-b459-ccd1283c6e62/download/-_.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"قبة سيدي الغليمي","kind":"classified","act":"Vizirial order no. 2-57-1145","date":"1957-08-12"},
+  {"ar":"مسجد العين","kind":"classified","act":"Vizirial order no. 2-57-1145","date":"1957-08-12"},
+  {"ar":"موقع المجال الحضري لسطات – والملكيات الخاصة داخل قصبة المزامزة","kind":"classified","act":"Decree","date":"1958-05-19"},
+  {"ar":"لزاوية التاغية","kind":"classified","act":"Decree","date":"2006-05-02"}
+]}

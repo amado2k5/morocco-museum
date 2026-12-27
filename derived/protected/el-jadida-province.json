@@ -1,0 +1,14 @@
+{"v": 1, "province": "place/el-jadida-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-casablanca-settat.doc","url":"https://data.gov.ma/data/fr/dataset/3ae1adac-b0d4-4cdf-9e11-34c482534945/resource/913f28ef-3b82-48e7-b459-ccd1283c6e62/download/-_.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"أسوار مدينة مزكان","kind":"classified","act":"The act in the Bulletin officiel no. 370","date":"1919-11-24"},
+  {"ar":"القاعة القديمة للأسلحة بمزكان","kind":"classified","act":"The act in the Bulletin officiel no. 370","date":"1919-11-24"},
+  {"ar":"موقع بحيرة سيدي موسى","kind":"classified","act":"Vizirial order","date":"1953-06-02"},
+  {"ar":"الخنزيرة ( الرأس الأبيض)","kind":"classified","act":"Decree no. 2.57.0803","date":"1957-06-29"},
+  {"ar":"موقع وبقايا الوليدية","kind":"classified","act":"Decree no. 2.57.1437","date":"1957-10-15"},
+  {"ar":"المجمع الفندقي فندق المغرب فندق فرنسا و فندق الميناء","kind":"listed","act":"Order no. 0048.18","date":"2017-03-02"},
+  {"ar":"الأسوار البرتغالية بأزمور","kind":"classified","act":"Dahir","date":"1927-11-09"},
+  {"ar":"بقايا القلعة البرتغالية بأزمور","kind":"classified","act":"Dahir","date":"1927-11-09"},
+  {"ar":"الضفة اليمنى لواد أم الربيع","kind":"classified","act":"Dahir","date":"1929-03-25"},
+  {"ar":"منطقة حماية الخنادق القديمة والأراضي المحيطة بأسوار أزمور","kind":"classified","act":"Dahir","date":"1931-05-02"}
+]}

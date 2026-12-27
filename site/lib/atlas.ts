@@ -59,9 +59,9 @@ export function pointOf(r: R, lands: string[]): Point | null {
 
 /** Some villages of a land in a file of their own. */
 export type Part = { file: string; n: number; box: [number, number, number, number] };
-/** The kinds that wait in the parts of a land whose file is too large for a phone. */
+/** The kinds of places that wait in the parts of a land whose file is too large for a phone; so do its lesser monuments. */
 const SMALL = new Set(['douar', 'village', 'hamlet']);
-/** The most bytes of one file of points. A land above it gives its villages to parts, by area. */
+/** The most bytes of one file of points. A land above it gives its villages and its lesser monuments to parts, by area. */
 export const FILE_MOST = 24_000;
 const boxOf = (list: Point[]): [number, number, number, number] => {
   const lats = list.map((p) => p[0]), lons = list.map((p) => p[1]);
@@ -96,7 +96,7 @@ export function emitAtlas(store: Store, out: Out): { points: number; files: numb
   const villages = new Set<Point>();
   const all = [...(store.byClass.get('place') ?? []), ...(store.byClass.get('monument') ?? [])]
     .sort((a, b) => (a.imp ?? 3) - (b.imp ?? 3) || (a.id < b.id ? -1 : 1));
-  for (const r of all) { const p = pointOf(r, lands); if (p) { byLand[p[8]]!.push(p); if (p[5] === 3 && SMALL.has(r.kind)) villages.add(p); } }
+  for (const r of all) { const p = pointOf(r, lands); if (p) { byLand[p[8]]!.push(p); if (p[5] === 3 && (SMALL.has(r.kind) || r.cls === 'monument')) villages.add(p); } }
   const points = byLand.flat();
   let largest = 0;
   const write = (path: string, list: Point[]) => {

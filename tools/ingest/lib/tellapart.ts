@@ -44,7 +44,7 @@ const NO_PLACE = new RegExp(`^(?:${HOME}|the |North|Northeast|Northwest|Africa)`
 
 /** The place in a description: "Mosque in Meknes, Morocco", "Kasbah of Tangier, Morocco", "Ruins … west of Meknes, Morocco". */
 export function placeInDescription(desc: string | undefined): string | undefined {
-  const m = /\b((?:north|south|east|west) of|near|in|of) ((?:(?:el|al|ad|ed)-)?\p{Lu}[^,;()]*?)(?:, \p{Lu}[^,;()]*)?$/u.exec(desc ?? '');
+  const m = /\b((?:north|south|east|west) of|near|in|of) ((?:(?:el|al|ad|ed)-)?\p{Lu}[^,;()]*?)(?:, \p{Lu}[^,;()]*)?$/u.exec((desc ?? '').replace(/\.$/, ''));
   if (!m || NO_PLACE.test(m[2]!)) return undefined;
   const where = m[2]!.replace(/ (?:town|city|province|prefecture)$/i, '');
   return /of$|near/.test(m[1]!) && m[1] !== 'of' ? `${m[1]} ${where}` : where;

@@ -11,9 +11,10 @@ const DATA_KINDS = new Set(['dataset', 'museum-collection']);
 export type Terms = 'cc0' | 'by' | 'odbl';
 
 /** The data sources of a record. */
-export function dataSources(store: Store, r: R): R[] {
+export function dataSources(store: Store, r: R, own = false): R[] {
   const out: R[] = [];
-  for (const s of r.src) {
+  // `own`: without the sources of a layer, which is no part of the record in the open data.
+  for (const s of own ? r.src.slice(0, r.ownSrc) : r.src) {
     const x = store.byId.get(s.id);
     // The record that describes a source names itself; it is the museum's own text, not data of that source.
     if (x && x !== r && DATA_KINDS.has(x.kind) && !out.includes(x)) out.push(x);
@@ -47,7 +48,7 @@ export function licenceName(store: Store, source: R): string {
 
 /** The terms that a record carries: share-alike (ODbL) before credit (CC BY and the like) before none (CC0). */
 export function termsOf(store: Store, r: R): Terms {
-  const sources = dataSources(store, r);
+  const sources = dataSources(store, r, true);
   const lics = sources.map((s) => (s.lic ? store.schema.licences[s.lic] : undefined));
   if (sources.some((s) => s.lic === 'odbl')) return 'odbl';
   // The data files have a rule for one share-alike licence, the ODbL. Another one must not pass as credit only.
@@ -95,7 +96,7 @@ export function dataFiles(store: Store): DataFile[] {
       const f = terms === 'odbl' ? odbl : main;
       f.ids.add(r.id);
       if (terms === 'by') main.terms = 'by';
-      for (const s of dataSources(store, r)) {
+      for (const s of dataSources(store, r, true)) {
         const l = s.lic ? store.schema.licences[s.lic] : undefined;
         if (l?.attribution) count.get(f)!.set(s, (count.get(f)!.get(s) ?? 0) + 1);
       }

@@ -1,7 +1,7 @@
 {
   "about": "The words that the museum prints as an occupation, an office or a title of a person (tools/ingest/lib/values.ts). Wikidata links these statements to any item, so a disease of the nails can stand as the office of a king and an insect as the office of a general. `known`: the values that are written. `out`: values that are no occupation, office or title, or that are a charge, a crime or a judgement, with the reason. `as`: a value in another language or spelling, and the word that is written for it. A value that stands in none of the three lists stops the ingest, so a new harvest cannot bring one in unread. The lists were read for the harvest of the sister museum on 24 December 2026, and the rows that belong to that museum alone were taken out on 26 December 2026. The values of the people of Morocco were read on 27 December 2026 (work order 04). A value that no list holds is read first, and then it is added to one of the lists. For a person who may be living, schema/living.json is stricter.",
   "occupation": {
-    "known": ["printer", "crime fiction writer", "hellenist", "etcher", "numismatist", "local historian", "Church Father", "executive director",
+    "known": ["printer", "bobsledder", "crime fiction writer", "hellenist", "etcher", "numismatist", "local historian", "Church Father", "executive director",
       "hotel owner", "sports official", "academic", "academic administrator", "acarologist", "accordionist", "accountant", "accounting manager",
       "acoustical engineer", "acting president", "activist", "actor", "actress", "administrator", "admiral", "adventurer", "adviser", "advocate",
       "Africanist", "agricultural engineer", "agronomist", "air force member", "aircraft pilot", "alchemist", "Aliyah Bet activist", "Almeh",
@@ -379,7 +379,7 @@
     }
   },
   "office": {
-    "known": ["Secretary-General of the United Nations", "secretary", "apostle", "Chief Executive Officer of the Wikimedia Foundation",
+    "known": ["Secretary-General of the United Nations", "emir of Seville", "emir of Granada", "secretary", "apostle", "Chief Executive Officer of the Wikimedia Foundation",
       "chief operating officer", "Vice President of Sudan", "President of the High Executive Council of the Southern Sudan Autonomous Region",
       "President of the African Paralympic Committee", "Mayor of Châteauneuf-le-Rouge", "provincial superior", "Agha of the Janissaries",
       "Abbasid caliph", "Abbasid governor of Tarsus", "abbess", "abbot", "Abbot of Cluny", "Admiral president of the Royal Naval College",

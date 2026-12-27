@@ -325,7 +325,7 @@ test('the line of a monument says its kind, its place and its date, or who found
   assert.equal(lineOfMonument('mosque', 'mosque', 'Fez', y(1400, 'century')), 'Mosque in Fez, founded in the 14th century.');
   assert.equal(lineOfMonument('gate', 'gate', 'Fez', y(1276, 'circa')), 'Gate in Fez, built about 1276.');
   assert.equal(lineOfMonument('mosque', 'mosque', 'Fez', undefined, { founded: ['A Sultan'] }), 'Mosque in Fez, founded by A Sultan.');
-  assert.equal(lineOfMonument('madrasa', 'madrasa', 'Meknes', undefined, { founded: ['A Son'], commissioned: ['A Father'] }), 'Madrasa in Meknes, founded by A Son.');
+  assert.equal(lineOfMonument('madrasa', 'madrasa', 'Meknes', undefined, { founded: ['A Son'], commissioned: ['A Father'] }), 'Madrasa in Meknes, founded by A Son, commissioned by A Father.');
   assert.equal(lineOfMonument('madrasa', 'madrasa', 'Fez', undefined, { commissioned: ['A Sultan', 'A Son'] }), 'Madrasa in Fez, commissioned by A Sultan and A Son.');
   // The source gives two years: the line names none, and the page prints the date with its note.
   assert.equal(lineOfMonument('madrasa', 'madrasa', 'Fez', { y: 1320, p: 'year', note: 'the source also gives 1323' }, { commissioned: ['A Sultan'] }), 'Madrasa in Fez, commissioned by A Sultan.');

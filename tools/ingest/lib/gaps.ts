@@ -24,6 +24,8 @@ export type Gaps = {
   holders?: HolderGap[];
   /** The number of an article at its archive, its title, and the reason why it is not on the documents shelf. No link: the row says what is left out. */
   articles?: string[][];
+  /** The province, the Arabic name of a site of the official lists of protected sites, and the reason why it is no record. `tools/ingest/lists.ts` writes the rows. */
+  sites?: string[][];
   /** The folder of a set of research data on the harvest drive, its title, and the reason why the museum does not use it. No link. */
   datasets?: string[][];
 };
@@ -88,6 +90,10 @@ export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
     if ((why ?? '').trim().length < 12) out.push(`${id} ${title}: no reason`);
     if (/https?:|www\./.test(`${title} ${why}`)) out.push(`${id}: a row of an article that is left out carries no link`);
     if (recs.shelf?.has(id!)) out.push(`${id}: the list says that the article is left out, and it is on the documents shelf`);
+  }
+  for (const [province, name, why] of gaps.sites ?? []) {
+    if (!recs.ids.has(province ?? '') || !name?.trim()) out.push(`${province} | ${name}: a row of a protected site has its province and its name`);
+    if ((why ?? '').trim().length < 12) out.push(`${province} ${name}: no reason`);
   }
   const datasets = new Set<string>();
   for (const [path, title, why] of gaps.datasets ?? []) {

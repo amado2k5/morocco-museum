@@ -447,13 +447,13 @@ const LINE: [string, string][] = [
   ['spouse_of', 'married to'], ['successor_of', 'followed'], ['built', 'built'], ['founded_by', 'founded by'], ['commissioned_by', 'commissioned by'], ['influenced_by', 'influenced by'], ['related_to', 'connected with']];
 
 /**
- * The line of the tie, built from the links of islam.museum's record that lead to a place, a state or a person of this
+ * The line of the tie, built from the links of islam.museum's record that lead to a place, a state, a monument or a person of this
  * museum: "Born in Fez; died in Meknes." The links of rule and life come first and stand together; another link
  * stands alone, and only where none of those is there. `undefined`: no link says what ties the record to the country.
  */
 export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): string | undefined {
   const parts: string[] = [];
-  const named = (pred: string, only = /^(?:place|state|person)\//): string => {
+  const named = (pred: string, only = /^(?:place|monument|state|person)\//): string => {
     const labels = (rec.rel ?? []).filter((x) => x[0] === pred && x[2]?.cert !== LOW && only.test(x[1]) && labelOf(x[1]))
       .map((x) => x[1].startsWith('state/') ? stateInSentence(labelOf(x[1])!) : labelOf(x[1])!);
     return labels.length > 1 ? `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}` : labels[0] ?? '';

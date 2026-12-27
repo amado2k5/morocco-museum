@@ -1,0 +1,19 @@
+{"v": 1, "province": "place/meknes-prefecture", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-fes-meknes.doc","url":"https://data.gov.ma/data/fr/dataset/4527049a-9483-4959-b789-1479366f0537/resource/6b3657d5-b7d0-4c5e-a4cd-ef3e99cdc960/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"باب الفشلة","kind":"classified","act":"Dahir","date":"1914-10-08"},
+  {"ar":"أبواب وأسوار مكناس","kind":"classified","act":"Dahir","date":"1914-10-18"},
+  {"ar":"إصطبلات مولاي إسماعيل القديمة","kind":"classified","act":"Dahir","date":"1914-10-18"},
+  {"ar":"دار البيضا","kind":"classified","act":"Dahir","date":"1914-10-18"},
+  {"ar":"قاعة المولى إسماعيل للوضوء","kind":"classified","act":"Dahir","date":"1914-10-19"},
+  {"ar":"منطقة الحماية حول الموقع الاثري وليلي","kind":"classified","act":"Dahir","date":"1920-11-19"},
+  {"ar":"قانون لحماية مدينة مكناس من الناحية الجمالية","kind":"classified","act":"Vizirial order","date":"1922-09-23"},
+  {"ar":"سقاية لالة عائشة عدوية","kind":"classified","act":"Dahir","date":"1923-12-31"},
+  {"ar":"شقاية كرشتون","kind":"classified","act":"Dahir","date":"1923-12-31"},
+  {"ar":"سقاية القدور","kind":"classified","act":"Dahir","date":"1923-12-31"},
+  {"ar":"مسيد مولاي عبد الله الداع","kind":"classified","act":"Dahir","date":"1923-12-31"},
+  {"ar":"\" Poeymiran\" ساحة","kind":"classified","act":"Vizirial order","date":"1927-01-07"},
+  {"ar":"منطقة الحماية حول موقع دار البيضا","kind":"classified","act":"Dahir","date":"1931-10-10"},
+  {"ar":"الأسوار المحاطة بأكدال","kind":"classified","act":"Dahir","date":"1932-08-30"},
+  {"ar":"موقع المدينة العتيقة","kind":"classified","act":"Vizirial order","date":"1955-06-01"}
+]}

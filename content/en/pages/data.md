@@ -13,6 +13,8 @@ Each file is gzip-compressed JSON Lines: one record on each line.
 
 {{data-table}}
 
+The official lists of protected sites have a file of their own, `protected-sites-odbl.jsonl.gz`. It gives each site its Arabic name, the kind of protection, the act and its date, and the record or the province that it belongs to. The lists come from the ministry of culture of Morocco, under the open licence of [data.gov.ma](https://data.gov.ma/fr/node/14), which adapts the ODbL: who builds a database on this file shares it under the same terms.
+
 A list of the files for programs is at [/data/index.json](/data/index.json).
 
 ## The records by century
