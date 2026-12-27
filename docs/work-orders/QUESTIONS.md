@@ -417,3 +417,99 @@ Spartell and the Villa Muneria in Tangier (Washington 61198 and 154198) and a ha
 2. The set is the record, and the five are facts on its page.
 
 **Pick:** 1, built. The five have measures and addresses of their own at the holder. A tie "part of" between them is the next step, when the museum has such a tie for objects.
+
+## 38. Order 14: the crossings that the concept names, with their pages (rule 11)
+
+**Found.** A reader searched the index of the library and opened the picture of every page below. Twelve ways stand in books of the shelf. Nine have two stops with a record, which rule 17 asks for. The stops are in the words of the books.
+
+| Way | Book and pages | Stops in their order | Stops with a record | Can have a page |
+|---|---|---|---|---|
+| Fez to Sijilmasa | `source/al-bakri-description-de-lafrique-septentrionale`, p. 280 (leaf 279) | Fez – Sofrouï – El-Asnam – El-Mezi – Tasaghmert – Amghak – Sidjilmessa | `place/fez`, `place/sefrou`, `place/sijilmasa` | yes |
+| Sijilmasa to Aghmat | `source/al-bakri-description-de-lafrique-septentrionale`, p. 290 (leaf 289), 291 (leaf 290) | Sidjilmessa – Tîhammamîn – Ouadi Dera – Adamest – Ourzazat – établissements d'une tribu nommée Hezerdja – Aghmat | `place/sijilmasa`, `place/ouarzazate`, `monument/aghmat` | yes |
+| Aghmat to Fez | `source/al-bakri-description-de-lafrique-septentrionale`, p. 293 (leaf 292), 294 (leaf 293), 295 (leaf 294) | Aghmat – Abd el-Khalec ibn Si – Fahs Nezar – Ouadi Ouancîfen – Fahs Imellou – Beni Ouareth – territoire de Zouagha – Hisn Daï – Derna – Maghîla – Aouzeccour – Souc Fencour – Oulhaça – Guezennaïya – Ourzîgha – Âghîgha – Macîta – Fez | `monument/aghmat`, `place/fez` | yes |
+| Tangier to Fez | `source/al-bakri-description-de-lafrique-septentrionale`, p. 215 (leaf 214), 216 (leaf 215), 217 (leaf 216), 218 (leaf 217) | Tanger – Cala-t-ibn Kharroub – Souc Kotama – Casr Denhadja – El-Basra – Redat, fleuve au pied de Kort – Hannaoua (Djenyara) – petit village sur le Sebou – Fez | `place/tangier`, `monument/basra`, `place/fez` | yes |
+| Taza corridor: Fez eastward by the gap of Taza | `source/al-bakri-description-de-lafrique-septentrionale`, p. 272 (leaf 271), 273 (leaf 272) | Fez – Sebou – Acaba-t-el-Bacar – Khandoc el-Foul – Cala Gormat – Oulîli – Feddj de Tèza – Ouadi Ouarogguîn – rivière Za – Djeraoua | `place/fez`, `place/taza` | yes |
+| Fez to Tlemcen | `source/al-idrisi-nuzhat-al-mushtaq`, p. 90 (leaf 122), 91 (leaf 123), 92 (leaf 124) | Fèz – Sabou – Nomâlta – Carânta – Bâb Zenâta – Cal'at Gormata – Mazâwir – rivière de Masoun – Çâ' – Tornâna (Barcâna) – al-Alawîin – Tlemcen | `place/fez` | no: one record |
+| The Strait: Tangier, Ksar es-Seghir, Tarifa, Algeciras | `source/al-idrisi-nuzhat-al-mushtaq`, p. 201 (leaf 233), 199 (leaf 231), 212 (leaf 244) | Tanger (Tandja) – Caçr Maçmouda (Alcazar) – Tarîfa – Algéziras | `place/tangier`, `place/ksar-es-seghir` | yes |
+| High Atlas, Tizi n'Telouet: the way that Foucauld took, 9 to 14 October 1883 | `source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume`, p. 80 (leaf 109), 82 (leaf 111), 83 (leaf 112), 84 (leaf 113), 85 (leaf 114) | Zaouïa Sidi Rehal – Enzel – Tagmout – Titoula Tahtia – Titoula Fouqia – col Tizi n Telouet – Aït Baddou | `place/sidi-rahhal`, `place/telouet` | yes |
+| High Atlas, Tizi n'Talghemt (Telremt): the way that Foucauld took, 2 to 6 May 1884 | `source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume`, p. 229 (leaf 268), 230 (leaf 269), 231 (leaf 270), 232 (leaf 271), 234 (leaf 273), 235 (leaf 274), 236 (leaf 275) | Qçar es Souq – Tiallalin (Qcîba el Ihoud) – Kheneg el Abbarat – Nezala – col de Telremt – Qaçba el Makhzen (Qçâbi ech Cheurfa) | `place/errachidia`, `place/guers-tiaallaline`, `place/en-nzala`, `place/ksabi-moulouya` | yes |
+| High Atlas, Bibaoun (Bibauan): the way that Lenz took, 10 to 15 March 1880 | `source/oskar-lenz-timbuktu`, p. 270 (leaf 323), 271 (leaf 324), 272 (leaf 325), 273 (leaf 326), 274 (leaf 327), 275 (leaf 328), 276 (leaf 329), 277 (leaf 330), 280 (leaf 333), 281 (leaf 334) | Mzudi – Qasbah Seksaua – Imintjanut – Nachtquartier am Dschebel Tissi – Argan (Quelle) – kleines Scheluhdorf – Landschaft Aglau – Bibauan – Emnislah – Tarudant | `place/mzouda`, `place/imintanoute`, `place/taroudant` | yes |
+| Sahara: Sijilmasa, Taghaza, Walata: the way that Ibn Battuta took, 1352 | `source/ibn-battuta-voyages`, p. 377 (leaf 392), 379 (leaf 394), 381 (leaf 396), 385 (leaf 400) | Segelmessa – Taghâza – Tâçarahlâ – Îouâlâten | `place/sijilmasa` | no: one record |
+| Sahara: Sijilmasa, Tamdult, Awdaghust | `source/al-bakri-description-de-lafrique-septentrionale`, p. 302 (leaf 301), 296 (leaf 295), 297 (leaf 296), 298 (leaf 297), 299 (leaf 298) | Sidjilmessa – Tamédelt – Bîr el-Djemmalîn – Azouer (montagne) – Ten-Defès – puits « de Heiloun » – Tazecca – puits d'Abd er-Rahman ibn Habîb – Ouîttounan – Aougazent – Ouanou Zemîn – grand puits à la limite des Beni Ouareth – Agharef – Agguer Tendi – Azgounan (montagne) – Bîr-Ouaran – haute colline qui domine Aoudaghast – Aoudaghast | `place/sijilmasa` | no: one record |
+
+**What to read before an answer.**
+
+- Three of the ways are the journey of one traveller (Foucauld 1883 and 1884, Lenz 1880), and a fourth that of Ibn Battuta. Their title must say so: "the way that Foucauld took".
+- al-Bakri's road from Sijilmasa to Aghmat crosses the High Atlas and names no pass. The way through the gap of Taza names the gap and not the town. The Strait is three distances from three pages and no journey told in order.
+- Five stops are matches to a commune of today with the name (Telouet, Guers Tiaallaline, En-Nzala, Ksabi Moulouya, Mzouda). "Qçar es Souq" is Errachidia, "Caçr Maçmouda" Ksar es-Seghir and "Ourzazat" Ouarzazate by the
+  reader's judgment, and no record says so yet.
+- No book of the shelf gives the Tizi n'Test in stages, and none gives Fez, Taza and Oujda in stages with their times.
+
+1. The nine get a page, each with its pages as the source of every stretch, and a stop whose match is only a judgment stays in words.
+2. Only the roads that a book of roads gives (al-Bakri: Fez to Sijilmasa, Sijilmasa to Aghmat, Tangier to Fez, Aghmat to Fez, the way through the gap of Taza) get a page; the journeys of travellers wait for a kind of their own.
+3. None yet.
+
+**Pick:** 1. Rule 11 lets nobody write a row before the answer, so `schema/routes.json` has no row. The tool and its checks are ready for it.
+
+## 39. Order 14: the 29 stretches of the Roman roads, as a lead for named roads (rule 18)
+
+**Found.** Itiner-e has no order of the stretches and no name for a road. Its field for the itinerary could join some of them to one.
+
+| Row | Ends | Segments | Itinerary | How sure |
+|---|---|---|---|---|
+| 1 | Tingi – Tamuda | 963, 4400, 19013 | none named | Conjectured |
+| 2 | Ad Mercuri – Zilil | 970, 4407, 19019, 19020 | Itinerarium Antonini | Conjectured |
+| 3 | Tabernae – Lixus | 978, 4415, 19026 | Itinerarium Antonini | Conjectured |
+| 4 | Cottae – Zilil | 4404, 19017 | none named | Hypothetical |
+| 5 | Aquae Dacicae – Sidi Moussa Bou Fri | 4433, 19042 | none named | Conjectured |
+| 6 | Sidi Moussa – Volubilis | 4434, 19044 | none named | Conjectured |
+| 7 | Tingi – Zilil | 19014, 19015, 19016, 19021 | none named | Conjectured |
+| 8 | Tingi – Cottae | 19018 | none named | Hypothetical |
+| 9 | Ad Mercuri – Ad Novas | 19022, 19023 | Itinerarium Antonini | Conjectured |
+| 10 | Zilil – Tabernae | 19024, 19025 | Itinerarium Antonini | Conjectured |
+| 11 | Oppidum Novum – Ad Novas | 19027, 19028 | Itinerarium Antonini | Conjectured |
+| 12 | Oppidum Novum – Ferme Priou | 19029, 19030, 19031 | Itinerarium Antonini | Conjectured |
+| 13 | Lixus – Banasa | 19032 | Itinerarium Antonini | Conjectured |
+| 14 | Banasa – Thamusida | 19033 | Itinerarium Antonini | Conjectured |
+| 15 | Thamusida – Sala | 19034 | Itinerarium Antonini | Conjectured |
+| 16 | Banasa – Vopiscianis | 19035 | none named | Conjectured |
+| 17 | Ferme Priou – Thamusida | 19036, 19037 | none named | Conjectured |
+| 18 | Aquae Dacicae – Volubilis | 19038, 19039, 19054 | Itinerarium Antonini | Conjectured (38 km), Certain (0.8 km) |
+| 19 | Ferme Priou – Aquae Dacicae | 19040, 19041 | none named | Conjectured |
+| 20 | Sidi Moussa Bou Fri – Tocolosida | 19045, 19058, 19059 | none named | Conjectured |
+| 21 | Volubilis – Tocolosida | 19046, 19047 | Itinerarium Antonini | Certain |
+| 22 | Tamuda – Septem | 19048 | none named | Hypothetical |
+| 23 | Tabernae – Ad Novas | 19049 | none named | Hypothetical |
+| 24 | Zilil – Ad Novas | 19050 | none named | Conjectured |
+| 25 | Vopiscianis – Aquae Dacicae | 19051 | Itinerarium Antonini | Conjectured |
+| 26 | Thamusida – Volubilis | 19052, 19053 | none named | Conjectured |
+| 27 | Tingi – Ad Mercuri | 19055, 19056, 19057 | Itinerarium Antonini | Conjectured |
+| 28 | Lemnis – Ad Fratres | 19221 | Itinerarium Antonini | Conjectured |
+| 29 | Rusaddir – Lemnis | 19301 | Itinerarium Antonini | Conjectured |
+
+1. One route with 29 rows, as built.
+2. A second reader lays the rows with the word "Itinerarium Antonini" beside the text of the itinerary, and makes its two roads of Tingitana from them.
+
+**Pick:** 1, built, as rule 2 says. 2 needs the text of the itinerary on the shelf.
+
+## 40. Order 14: an end of a stretch that is near a place with another name
+
+**Found.** Rule 3 joins an end to a listed place within 2 km. For some ends that place is another one: Ain Dalia, Rirha, Fghaina, Bou Rebaa and Koudia Aicha lie near an end that the segment calls by another name.
+
+1. An end joins a place only when the name fits too. A name means one place in the whole data set, so it joins in every row once it lay within 2 km in one.
+2. The distance alone joins, as the rule says. Then a stretch of Volubilis would lead to Koudia Aicha.
+
+**Pick:** 1, built: 12 ends have a record. Sidi Moussa and Sidi Moussa Bou Fri stay two names.
+
+## 41. Order 14: three things that the sources do not give
+
+**Found.**
+
+- The page should explain the words Certain, Conjectured and Hypothetical. The data file of Itiner-e has no definition of them, and the page says so.
+- Septem (Ceuta) and Rusaddir (Melilla) should carry the sentence of the frames. `spanish_city` in `schema/frames.json` is empty, because the sources of its three sentences are not on the shelf.
+- The relation `on_route` should stand in the records of the places. Other tools write those records anew at each run.
+
+1. The page says what the source does not say. The two cities stand by their ancient names, with no link and no word on today. The relation is `passes`, in the record of the road, and the page of a place shows it as "On the road".
+2. The order waits for the three.
+
+**Pick:** 1, built.
