@@ -11,7 +11,7 @@ The account is told from official texts, from the reports of Moroccan councils a
 
 ## A language, a truth commission and a family law, 1999 to 2004
 
-In his first years the king set up a Royal Institute of Amazigh Culture. He sealed its decree at [Khenifra](/place/khenifra/); the page of his speech gives no year. He said there that Amazigh belongs to all Moroccans, and called its promotion a duty of the nation. {cite:royal-speech-ircam-dahir-fr p.1 "Khénifra|appartient à tous les Marocains|responsabilité nationale"}
+In his first years the king set up a [Royal Institute of Amazigh Culture](/event/founding-of-ircam-2001/). He sealed its decree at [Khenifra](/place/khenifra/); the page of his speech gives no year. He said there that Amazigh belongs to all Moroccans, and called its promotion a duty of the nation. {cite:royal-speech-ircam-dahir-fr p.1 "Khénifra|appartient à tous les Marocains|responsabilité nationale"}
 
 On 16 May 2003 members of an armed group attacked places in [Casablanca](/place/casablanca/); the human rights council of the time counted the dead and injured in dozens, and by a decree of 28 May 2003 the state promulgated law no. 03-03. {cite:ccdh-human-rights-report-2003-fr p.43 "Casablanca|dizaines de morts|blessés"} {cite:ccdh-human-rights-report-2003-fr p.38 "28 mai 2003|promulguée par le dahir"}
 
@@ -23,7 +23,7 @@ In [its report](/work/equity-and-reconciliation-commission-summary/) the commiss
 
 ## The constitution of 2011
 
-On 9 March 2011 the king spoke to the nation. He announced a reform of the whole constitution on seven foundations, among them the Amazigh part of the nation's identity and a wider field of liberties. The councils of the regions were to be elected by direct vote. {cite:royal-speech-2011-03-09-fr p.1 "réforme constitutionnelle globale|sept fondements|suffrage universel direct"} A commission was to hear parties, unions and associations and to hand over its work in June. {cite:royal-speech-2011-03-09-fr p.1 "syndicats|mois de juin|référendum"}
+[On 9 March 2011 the king spoke to the nation](/work/speech-on-constitutional-reform-2011/). He announced a reform of the whole constitution on seven foundations, among them the Amazigh part of the nation's identity and a wider field of liberties. The councils of the regions were to be elected by direct vote. {cite:royal-speech-2011-03-09-fr p.1 "réforme constitutionnelle globale|sept fondements|suffrage universel direct"} A commission was to hear parties, unions and associations and to hand over its work in June. {cite:royal-speech-2011-03-09-fr p.1 "syndicats|mois de juin|référendum"}
 
 The editor of the French text of the constitution notes that demonstrations took place in several Arab countries in the winter and spring of 2011, and in Morocco too. The draft was published in French in the official bulletin on 17 June 2011 and was adopted by referendum on 1 July 2011. {cite:constitution-of-morocco-2011-fr p.16 "manifestations ont également eu lieu au Maroc|1er juillet 2011|17 juin 2011"}
 
@@ -41,7 +41,7 @@ In October 2023 the Court of Accounts [reported](/work/regionalisation-report-20
 
 ## Protests and the epidemic, 2019 to 2022
 
-The National Human Rights Council reported for 2019 an average of 46 protests a day, with claims about work, land, health and schools. {cite:cndh-annual-report-2019-en p.43 "average of 46 protests|Akal|Contract teachers"} Some went by without trouble, and others were broken up by force. In April that year police on motorcycles broke up [a night sit-in of contract teachers in Rabat](/event/contract-teachers-in-rabat-2019/). The council found the force excessive; the Ministry of the Interior called it proportionate. {cite:cndh-annual-report-2019-en p.45 "motorcycle police|disproportionate force|proportionate"} For 2022 the council counts 11,874 demonstrations in public space. {cite:cndh-annual-report-2022-summary-fr p.24 "11874|MANIFESTATIONS"}
+The National Human Rights Council [reported for 2019](/work/human-rights-report-2019/) an average of 46 protests a day, with claims about work, land, health and schools. {cite:cndh-annual-report-2019-en p.43 "average of 46 protests|Akal|Contract teachers"} Some went by without trouble, and others were broken up by force. In April that year police on motorcycles broke up [a night sit-in of contract teachers in Rabat](/event/contract-teachers-in-rabat-2019/). The council found the force excessive; the Ministry of the Interior called it proportionate. {cite:cndh-annual-report-2019-en p.45 "motorcycle police|disproportionate force|proportionate"} [For 2022](/work/human-rights-summary-2022/) the council counts 11,874 demonstrations in public space. {cite:cndh-annual-report-2022-summary-fr p.24 "11874|MANIFESTATIONS"}
 
 In March 2020 the epidemic of Covid-19 closed the country. [A state of health emergency](/event/health-emergency-of-2020/) held everywhere from 20 March, and people had to stay at home. {cite:cndh-annual-report-2020-ar p.31 "2020|مارس"} From 11 June the rules were eased step by step, and they were set again in towns where the disease spread. {cite:cndh-annual-report-2020-ar p.31 "يونيو|بؤر"}
 

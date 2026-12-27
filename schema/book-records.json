@@ -5128,6 +5128,210 @@
         }
       ],
       "tie": "The Moroccan Court of Accounts examined the twelve regions."
+    },
+    {
+      "id": "event/founding-of-ircam-2001",
+      "kind": "event",
+      "label": "Founding of the Royal Institute of Amazigh Culture",
+      "desc": "The royal decree establishing the institute for Amazigh culture and language.",
+      "start": {
+        "y": 2001,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Decree",
+          "v": "17 October 2001",
+          "s": 0
+        },
+        {
+          "k": "Work",
+          "v": "Teaching and research on Amazigh",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ier-final-report-vol-4-fr",
+          "loc": "p.22"
+        },
+        {
+          "id": "source/ier-final-report-vol-4-fr",
+          "loc": "p.23"
+        },
+        {
+          "id": "source/royal-speech-ircam-dahir-fr",
+          "loc": "p.1"
+        }
+      ],
+      "tie": "The king sealed the decree in Khenifra."
+    },
+    {
+      "id": "work/speech-on-constitutional-reform-2011",
+      "kind": "written-work",
+      "label": "The speech on constitutional reform of 9 March 2011",
+      "desc": "The king’s address to the nation on the proposed constitutional changes.",
+      "start": {
+        "y": 2011,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Date",
+          "v": "9 March 2011",
+          "s": 0
+        },
+        {
+          "k": "Proposal",
+          "v": "A commission to revise the constitution",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/royal-speech-2011-03-09-fr",
+          "loc": "p.1"
+        }
+      ],
+      "tie": "The proposals concerned Morocco’s government, parliament and regions."
+    },
+    {
+      "id": "work/human-rights-report-2019",
+      "kind": "written-work",
+      "label": "The human rights report on Morocco in 2019",
+      "desc": "The National Human Rights Council’s account of the year’s public meetings and protests.",
+      "start": {
+        "y": 2020,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Year examined",
+          "v": "2019",
+          "s": 0
+        },
+        {
+          "k": "Report date",
+          "v": "March 2020",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.43"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.44"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.95"
+        }
+      ],
+      "tie": "The report records events in Morocco."
+    },
+    {
+      "id": "work/human-rights-summary-2022",
+      "kind": "written-work",
+      "label": "The human rights report summary for 2022",
+      "desc": "The National Human Rights Council’s summary of its findings for Morocco in 2022.",
+      "start": {
+        "y": 2022,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Year examined",
+          "v": "2022",
+          "s": 0
+        },
+        {
+          "k": "Complaints and requests",
+          "v": "3,245",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.9"
+        },
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.10"
+        },
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.20"
+        },
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.24"
+        }
+      ],
+      "tie": "The report concerns rights in Morocco.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
     }
   ]
 }
