@@ -32,7 +32,7 @@ export interface OfficialDocument {
   read: string;
   kind: 'pdf' | 'web-page' | 'wikitext' | 'xml' | 'geojson' | 'table';
   /** How a web page of more than one page is cut (tools/library/documents.py). */
-  cut?: 'wikisource' | 'mjp-titles' | 'nature-sections';
+  cut?: 'wikisource' | 'mjp-titles' | 'mjp-heads' | 'nature-sections';
   /** Wikitext and web pages: the last words of the document in the file, where other matter follows. */
   ends?: string;
   /** The names of the pages, where the document has titles in the place of numbered pages. */

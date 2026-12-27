@@ -22,6 +22,9 @@ How a file becomes pages (`kind`, and `cut` where one kind has two ways):
       wikisource   one page for each page of the scan that the transcription marks
       mjp-titles   a constitution on the site of the Digithèque MJP: the preamble, one page for each title, and at the
                    end the introduction of the transcriber
+      mjp-heads    an older page of the same site, whose parts have headings and no marks: a constitution, a treaty or a group
+                   of declarations. One page for each part that has a heading of its own, with the words before the first
+                   heading as a page where there are any; the introduction of the transcriber comes last
       nature-sections  an article as the journal's page of 2017 gives it: the abstract, then one page for each section of the
                    first level, without the references, the thanks and the list of authors
     wikitext     one page: the text without links, templates and notes, up to the words that `ends` gives
@@ -260,6 +263,34 @@ def mjp_pages(page: str) -> tuple[list[str], list[str]]:
     return [*texts, plain(intro)], [*names, 'the introduction of the transcriber']
 
 
+def mjp_heads(page: str) -> tuple[list[str], list[str]]:
+    """
+    An older page of the Digithèque MJP: its pages and their names. The text stands between the second rule of the page and the
+    words of the site at its foot; before the second rule are the title that the site gives and the introduction of the transcriber, which come last. A heading
+    that is a number alone ("II.") belongs to the part that it stands in.
+    """
+    rules = [m.start() for m in re.finditer(r'<hr\b', page, re.I)]
+    foot = re.search(r"Pour\s+obtenir\s+davantage\s+d(?:'|&rsquo;|\x92)informations", page)
+    before = [at for at in rules if foot and at < foot.start()]
+    opening = re.search(r'<blockquote>', page, re.I)
+    if len(before) < 3 or not opening or not before[0] < opening.start() < before[1]:
+        raise Fault('the introduction, the text and the foot of the page are not where they are expected')
+    begin, end = before[1], before[-1]
+    heads = [(begin + m.start(), plain(m.group(0)).strip()) for m in re.finditer(r'<h3\b[^>]*>.*?</h3>', page[begin:end], re.S | re.I)]
+    heads = [(at, ' '.join(name.split()).rstrip('.')) for at, name in heads if re.search(r'[^\W\dIVXLC.]', name)]
+    texts, names = [], []
+    first = plain(page[begin:heads[0][0] if heads else end]).strip()
+    if first:
+        texts.append(first)
+        named = ' '.join(first.split('\n')[0].split()).rstrip('.')
+        names.append('the text' if not heads else 'the articles before the first heading' if named.startswith('Article') else named)
+    for (at, name), stop in zip(heads, [*(at for at, _ in heads[1:]), end]):
+        texts.append(plain(page[at:stop]))
+        names.append(re.sub(r'^((?:Titre|Chapitre) \w+)\. ', r'\1: ', name))
+    title = next((m.start() for m in re.finditer(r'<h([23])\b[^>]*>(.*?)</h\1>', page[:begin], re.S | re.I) if plain(m.group(2)).strip()), opening.start())
+    return [*texts, plain(page[title:begin])], [*names, 'the introduction of the transcriber']
+
+
 # The sections of a journal's page that are not the text of the article.
 NOT_THE_TEXT = {'references', 'acknowledgments', 'author-information', 'supplementary-information'}
 
@@ -445,6 +476,8 @@ def texts_of(entry: dict, original: Path, raw: Path) -> tuple[list[str], list[st
         return [wiki_text(original.read_text(encoding='utf-8'), entry.get('ends'))], None
     if cut == 'mjp-titles':
         return mjp_pages(original.read_text(encoding='latin-1').replace('\r\n', '\n'))
+    if cut == 'mjp-heads':
+        return mjp_heads(original.read_text(encoding='latin-1').replace('\r\n', '\n'))
     page = original.read_text(encoding='utf-8')
     if cut == 'nature-sections':
         return nature_pages(page)
@@ -462,7 +495,9 @@ def article_of(xml: Path) -> dict:
     if not (y and m and d):
         raise Fault(f'{xml.name} states no day of publication')
     licence = meta.find('permissions/license')
-    links = [] if licence is None else [v for e in licence.iter() for v in [*e.attrib.values(), e.text or ''] if 'creativecommons.org' in v]
+    # The statement for machines (ali:license_ref) is the licence of the article. The words beside it may name a second one, for its data.
+    own = [] if licence is None else [e.text or '' for e in licence.iter('{http://www.niso.org/schemas/ali/1.0/}license_ref')]
+    links = own if own else [] if licence is None else [v for e in licence.iter() for v in [*e.attrib.values(), e.text or ''] if 'creativecommons.org' in v]
     kinds = {k.group(1) for link in links for k in [re.search(r'creativecommons\.org/(licenses/[a-z-]+/\d\.\d|publicdomain/zero/1\.0)', link)] if k}
     if len(kinds) != 1:
         raise Fault(f'{xml.name} names {len(kinds)} licences')
@@ -694,6 +729,10 @@ def entry_of(path: str, raw: Path) -> dict:
             e.update(said, cut='nature-sections', record='article', type='article', slug=slug_of({**said, 'surname': said['authors'][0].split()[-1]}))
         elif path.endswith('-mjp.htm'):
             e['cut'] = 'mjp-titles'
+            try:
+                texts_of(e, original, raw)
+            except Fault:
+                e['cut'] = 'mjp-heads'
     texts, parts = ([], None) if e['kind'] == 'table' else texts_of(e, original, raw)
     if e['lic'] != 'official-cite':
         address = re.search(r'https?://[^\s)\'",;]+', line.get('license') or '')

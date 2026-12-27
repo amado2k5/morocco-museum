@@ -21,8 +21,8 @@ import { importsFile, readImports } from './lib/imports.ts';
 import { readJsonl, writeShards } from './lib/jsonl.ts';
 import {
   bookOf, citedReading, compareVolumes, groupScans, idOf, langCodes, licenceOfBook, heldForSafety, otherReadings, printDates, remember, RULES_VERSION, scanKey, standsApart, xAlt, xVol,
-  yearFact, yearsOf,
-  type Before, type Book, type Group, type Scan, type XVol,
+  PAGE_PARTS, pageNote, readPages, yearFact, yearsOf,
+  type Before, type Book, type Group, type Scan, type PagePart, type TitlePage, type XVol,
 } from './lib/library.ts';
 import { DATA, ROOT, WORK } from './lib/paths.ts';
 import { plainLetters } from './lib/plain-names.ts';
@@ -36,17 +36,20 @@ const licences = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 
 // the reading to cite where it is not the one that the rule gives (schema/library-books.json).
 // `ids`: a word for the id of a book that the material does not tell apart from another book (lib/library.ts, idOf).
 type ByHand = { volumes?: { scan: string; file?: string; v: string; says: string }[]; readings?: { scan: string; file?: string; reading: 'ia' | 'vision'; says: string }[];
-  ids?: { scan: string; file?: string; word: string; says: string }[] };
+  ids?: { scan: string; file?: string; word: string; says: string }[]; title_pages?: TitlePage[] };
 const hand = JSON.parse(readFileSync(join(ROOT, 'schema', 'library-books.json'), 'utf8')) as ByHand;
 const handKey = (r: { scan: string; file?: string }): string => (r.file ? `ia:${r.scan}/${r.file.normalize('NFC')}` : /_aco\d+$/.test(r.scan) ? `aco:${r.scan}` : `ia:${r.scan}`);
 const byHand = new Map((hand.volumes ?? []).map((r) => [handKey(r), r.v]));
 const chosen = new Map((hand.readings ?? []).map((r) => [handKey(r), r.reading]));
 const idWords = new Map((hand.ids ?? []).map((r) => [handKey(r), r.word]));
+// `title_pages`: what the title page says where the catalogue is silent or wrong (lib/library.ts, readPages).
+const pageOf = new Map((hand.title_pages ?? []).map((r) => [handKey(r), r]));
+if (pageOf.size !== (hand.title_pages ?? []).length) throw new Error('schema/library-books.json, title_pages: a scan has two rows');
 
 const lines = [...readJsonl<Scan | DocScan>(join(WORK, 'library', 'scans.jsonl'))];
 const scans = lines.filter((s): s is Scan => !isDocScan(s));
 const docScans = lines.filter(isDocScan);
-for (const key of [...byHand.keys(), ...chosen.keys(), ...idWords.keys()]) {
+for (const key of [...byHand.keys(), ...chosen.keys(), ...idWords.keys(), ...pageOf.keys()]) {
   if (!scans.some((s) => scanKey(s) === key)) throw new Error(`schema/library-books.json names the scan ${key}, which the export does not have`);
 }
 
@@ -107,7 +110,8 @@ function buildX(g: Group, cls: string): X {
 const ordered = [...groups].sort((a, b) => (scanKey(a.vols[0].scan) < scanKey(b.vols[0].scan) ? -1 : 1));
 // Plain letters for a label: no mark over or under a letter, and no prime between two letters ("Adʹham").
 const plain = (t: string): string => plainLetters(t).normalize('NFD').replace(/[\u0300-\u036f\u02b9\u02ba]/g, '').normalize('NFC');
-const books = new Map<Group, Book>(ordered.map((g) => [g, bookOf(g, plain)]));
+const pagesOf = (g: Group): TitlePage[] => g.vols.flatMap((v) => pageOf.get(scanKey(v.scan)) ?? []);
+const books = new Map<Group, Book>(ordered.map((g) => [g, bookOf(g, plain, pagesOf(g))]));
 // A word that a person gave to a scan makes one more slug for its book, after the slugs of the rule.
 for (const [g, book] of books) {
   const word = g.vols.map((v) => idWords.get(scanKey(v.scan))).find(Boolean);
@@ -159,17 +163,29 @@ for (const g of ordered) {
     src.push({ id: OWN, note: 'The list that the museum worked from when it gathered its library names the author, the title, the editor or translator, the volume and the year.' });
   }
 
+  // A person looked at the title page: what it says has the scan itself as its source, with the leaf.
+  const pages = pagesOf(g).filter((r) => r.closed || PAGE_PARTS.some((k) => r[k] !== undefined));
+  const said = readPages(pages, g.vols.length);
+  const sPage = src.length;
+  if (pages.length) {
+    const cover = pages.every((r) => r.on === 'cover');
+    src.push({ id, loc: pages.length === 1 ? `${cover ? 'cover' : 'title page'}, leaf ${pages[0].leaf} of the scan` : `${cover ? 'covers' : 'title pages'} of the scans`, note: pageNote(said, pages.length, cover) });
+  }
+  const by = (k: PagePart, other: number): number => (said[k] !== undefined ? sPage : other);
+  const sYear = said.years ? sPage : sWords;
+
   const facts: Fact[] = [];
-  if (book.author) facts.push({ k: 'author', v: book.author, s: sWords });
+  if (book.author) facts.push({ k: 'author', v: book.author, s: by('author', sWords) });
   if (book.body) facts.push({ k: 'issued by', v: book.body, s: sWords });
-  if (book.editor) facts.push({ k: 'editor', v: book.editor, s: sWords });
-  if (book.translator) facts.push({ k: 'translator', v: book.translator, s: sWords });
+  if (book.editor) facts.push({ k: 'editor', v: book.editor, s: by('editor', sWords) });
+  if (book.translator) facts.push({ k: 'translator', v: book.translator, s: by('translator', sWords) });
   // The year as the material gives it: one exact year is a number, and a span or a doubt is said in words.
   const printed = yearsOf(book);
   const yearValue = yearFact(printed);
-  if (yearValue !== undefined) facts.push({ k: 'year', v: yearValue, s: sWords });
+  if (yearValue !== undefined) facts.push({ k: 'year', v: yearValue, s: sYear });
   if (book.series) facts.push({ k: 'series', v: book.series, s: sWords });
-  if (book.publisher) facts.push({ k: 'publisher', v: book.publisher, s: s0 });
+  if (book.place) facts.push({ k: 'place of print', v: book.place, s: by('place', s0) });
+  if (book.publisher) facts.push({ k: 'publisher', v: book.publisher, s: by('publisher', s0) });
   if (book.langs.length) facts.push({ k: 'language', v: book.langs.join(', '), s: sWords });
   // The files of one volume, or of a book that the list does not cut into volumes, are files and not volumes.
   facts.push(book.files ? { k: 'files', v: book.files, s: s0 } : { k: 'volumes', v: g.vols.length, s: s0 });
@@ -179,11 +195,11 @@ for (const g of ordered) {
   }
 
   const names: Name[] = book.names.map((n) => ({ ...n, s: s0 }));
-  const dates = printDates(printed);
+  const dates = printDates(printed, said.whole ? 'title page' : 'catalogue');
   const rec: Rec = {
     id, kind: book.kind, label: book.label, names, ...(book.desc ? { desc: book.desc } : {}),
-    ...(dates.start ? { start: { ...dates.start, ...(sWords ? { s: sWords } : {}) } } : {}),
-    ...(dates.end ? { end: { ...dates.end, ...(sWords ? { s: sWords } : {}) } } : {}),
+    ...(dates.start ? { start: { ...dates.start, ...(sYear ? { s: sYear } : {}) } } : {}),
+    ...(dates.end ? { end: { ...dates.end, ...(sYear ? { s: sYear } : {}) } } : {}),
     facts, ext: first.ia ? { ia: first.ia } : { aco: first.aco! },
     lic: lic.cls, page, x: x as Record<string, unknown>, src, prov: { by: BY, v: RULES_VERSION }, imp: 3,
   };

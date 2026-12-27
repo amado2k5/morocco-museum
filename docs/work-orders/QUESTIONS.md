@@ -86,3 +86,26 @@ Idris I a Hasanid. The Saadians and the 'Alawis state such a descent too, up to 
 3. The flag for every house that states the descent.
 
 **Pick:** 1, built. It hides nothing that the museum has: no picture of either is linked today.
+
+## 8. Order 08: volumes whose title page prints another number than their label
+
+**Found.** The labels come from catalogues and file names, and rule 3 keeps them. The pages print: Archives marocaines "31" is volume XXVIII and "34" is
+XXIV; Nafh al-tib (al-Miriyya) "1" and "2" are parts 2 and 3; The History of the Mohammedan Dynasties "1" and "2" are both volume II (a reprint of 1964 and
+the print of 1843), so volume I is missing; Ansab al-ashraf (Baghdad) "1" and "2" are part 4, section 2, and part 5; al-Mughrib and Azhar al-riyad have
+one scan each, of part 2. No account cites any of them.
+
+1. The labels stay, and the row of `seen` says what the page prints.
+2. The labels are corrected now, once, while nothing cites them, and never again.
+
+**Pick:** 2, in work order 23 with the second round of title pages. Until then 1 holds, as the rule says.
+
+## 9. Order 08: a book by an official body, and the word "author"
+
+**Found.** The list called the U.S. Army the author of the handbook of 1986. The title page names Foreign Area Studies of The American University, with Harold D.
+Nelson as editor; the Army is the publisher. Three accounts cite the book.
+Two call it a study for the United States Army, which the back of the title page bears out; none names an author.
+
+1. The record follows the title page.
+2. The record keeps the name of the list.
+
+**Pick:** 1, built.

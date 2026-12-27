@@ -26,6 +26,7 @@ test('a label starts with a capital, and the Arabic article keeps its small lett
   assert.equal(capital('object', 'ae coin'), 'AE coin');
   assert.equal(capital('topic', 'iPhone'), 'iPhone');
   assert.equal(capital('sign', 'a1'), 'a1');
+  assert.equal(capital('source', 'morocco.islam.museum'), 'morocco.islam.museum', 'an address of the web stays small');
 });
 
 test('the mark of a link gives its words, and the title of a book stays as it is printed', () => {

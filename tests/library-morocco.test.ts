@@ -6,9 +6,9 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import {
-  bookOf, byScript, citedReading, copyKey, fixMojibake, groupScans, idOf, labelParts, labelText, labelYears, licenceOf, marcAuthor, marcPublisher, marcYears,
+  archivePrint, bookOf, byScript, citedReading, copyKey, fixMojibake, groupScans, idOf, labelParts, labelText, labelYears, licenceOf, marcAuthor, marcPrint, marcYears,
   oneVolume, otherReadings, partLabels, remember, scanKey, sentence, slugOf, splitListLabel, standsApart, stricter, volKey, volumeMark, xVol,
-  type Before, type Group, type Rules, type Scan, type XVol, LAST_OPEN_YEAR, heldForSafety, withOwnCheck,
+  type Before, type Group, type Rules, type Scan, type XVol, LAST_OPEN_YEAR, heldForSafety, withOwnCheck, lastPrintYear, pageNote, readPages, yearsWith, type TitlePage
 } from '../tools/ingest/lib/library.ts';
 import { isSlug } from '../tools/ingest/lib/slug.ts';
 
@@ -470,11 +470,15 @@ test('the catalogue of Arabic Collections Online: year, publisher, copies of one
   assert.deepEqual(marcYears({ date: '1900', date_statement: '[19--]' }), {});
   assert.deepEqual(marcYears({ date: 'uuuu', date_statement: '[19??]' }), {});
   assert.deepEqual(marcYears({ date: '1936' }), { year: 1936 });
-  assert.equal(marcPublisher({ place: '[Morocco] :', publisher: '[publisher not identified],' }), '[Morocco]');
-  assert.equal(marcPublisher({ place: '[al-Qāhirah :', publisher: 'Maṭbaʿat Būlāq],' }), '[al-Qāhirah : Maṭbaʿat Būlāq]');
-  assert.equal(marcPublisher({ place: 'Tūnis :', publisher: 'Maṭbaʻat al-ʻArab,' }), 'Tūnis : Maṭbaʻat al-ʻArab');
+  assert.deepEqual(marcPrint({ place: '[Morocco] :', publisher: '[publisher not identified],' }), { place: '[Morocco]' });
+  assert.deepEqual(marcPrint({ place: '[al-Qāhirah :', publisher: 'Maṭbaʿat Būlāq],' }), { place: '[al-Qāhirah]', publisher: '[Maṭbaʿat Būlāq]' });
+  assert.deepEqual(marcPrint({ place: 'Tūnis :', publisher: 'Maṭbaʻat al-ʻArab,' }), { place: 'Tūnis', publisher: 'Maṭbaʻat al-ʻArab' });
+  assert.deepEqual(archivePrint('London : Methuen & Co.'), { place: 'London', publisher: 'Methuen & Co.' });
+  assert.deepEqual(archivePrint('Oxford, UK ; Cambridge, USA : Blackwell'), { place: 'Oxford, UK ; Cambridge, USA', publisher: 'Blackwell' });
+  assert.deepEqual(archivePrint('E. J. Brill'), { publisher: 'E. J. Brill' });
+  assert.deepEqual(archivePrint('[S.l.] : [s.n.]'), {});
   // A volume without a catalogue record: the list of the chosen volumes writes a field in two scripts, and one date.
-  assert.equal(marcPublisher({ place: '| Dimashq | دمشق :', publisher: '| al-Maṭbaʻah al-ʻumūmiyah |  |' }), 'Dimashq : al-Maṭbaʻah al-ʻumūmiyah');
+  assert.deepEqual(marcPrint({ place: '| Dimashq | دمشق :', publisher: '| al-Maṭbaʻah al-ʻumūmiyah |  |' }), { place: 'Dimashq', publisher: 'al-Maṭbaʻah al-ʻumūmiyah' });
   assert.deepEqual(marcYears({ date: '1952?' }), { year: 1952, circa: true });
   // An open date: the book was printed from 1953, and the catalogue does not say until when.
   assert.deepEqual(marcYears({ date: '[1953]-' }), { year: 1953, open: true });
@@ -504,7 +508,7 @@ test('the catalogue of Arabic Collections Online: year, publisher, copies of one
   assert.equal(book.label, "Balhawan, Tunis al-tha'irah");
   assert.deepEqual(book.names, [{ t: 'Tūnis al-thāʼirah', lang: 'ar-Latn' }, { t: 'تونس الثائرة', lang: 'ar' }]);
   assert.equal(book.desc, "Book in Arabic by 'Ali Balhawan, printed in 1954.");
-  assert.deepEqual([book.author, book.publisher, book.year], ['Balhawān, ʻAlī', 'al-Qāhirah : Lajnat Taḥrīr al-Maghrib al-ʻArabī', 1954]);
+  assert.deepEqual([book.author, book.publisher, book.year], ['Balhawān, ʻAlī', 'Lajnat Taḥrīr al-Maghrib al-ʻArabī', 1954]);
   // The slugs: the title; then the town, the year, both; then the printer, for a twin that states no town.
   assert.deepEqual(book.slugs, ['balhawan-tunis-al-thairah', 'balhawan-tunis-al-thairah-al-qahirah', 'balhawan-tunis-al-thairah-1954', 'balhawan-tunis-al-thairah-al-qahirah-1954',
     'balhawan-tunis-al-thairah-lajnat-tahrir-al-maghrib-al-arabi', 'balhawan-tunis-al-thairah-lajnat-tahrir-al-maghrib-al-arabi-1954']);
@@ -528,7 +532,7 @@ test('the title of the Internet Archive as a name of the book', () => {
   assert.equal(ms.desc, "Manuscript in Arabic by Abu Salim al-'Ayyashi.");
   // The catalogue's mark for "no publisher" is no publisher.
   assert.equal(bookOf(one('al-Nasiri al-Salawi, Kitab al-Istiqsa, vol. 1', { lang: 'ar', ia_meta: { publisher: 'د.ن' } })).publisher, undefined);
-  assert.equal(bookOf(one('A. J. Dawson, Things Seen in Morocco (1904)', { lang: 'en', ia_meta: { publisher: 'London : Methuen & Co.,' } })).publisher, 'London : Methuen & Co.');
+  assert.equal(bookOf(one('A. J. Dawson, Things Seen in Morocco (1904)', { lang: 'en', ia_meta: { publisher: 'London : Methuen & Co.,' } })).publisher, 'Methuen & Co.');
   // The date of the catalogue is not the year of print, and its title is not the label.
   const dawson = bookOf(one('A. J. Dawson, Things Seen in Morocco (IA date 1904)', { lang: 'en', ia_meta: { title: 'Things seen in Morocco', date: '1904' } }));
   assert.deepEqual([dawson.year, dawson.desc, dawson.names], [undefined, 'Book in English by A. J. Dawson.', [{ t: 'Things seen in Morocco', lang: 'en' }]]);
@@ -557,4 +561,38 @@ test('a record whose words match the content-safety list is not written', () => 
   const phrase = ['Islamic', 'State'].join(' ');
   assert.equal(heldForSafety({ id: 'source/a-book', label: `A Scholar, The Tribes and the ${phrase}: a Study` }), true);
   assert.equal(heldForSafety({ id: 'source/a-book', label: 'A Scholar, The Tribes and the Sultanate: a Study' }), false);
+});
+
+test('the title pages of a book settle its years, its author and its publisher', () => {
+  const row = (o: Partial<TitlePage>): TitlePage => ({ scan: 'x', leaf: 5, says: 'Title page.', ...o });
+  // One volume, one year. A Hijri year covers two years of the common era.
+  assert.deepEqual(yearsWith(readPages([row({ year: 1920 })], 1), { year: 1921 }), { year: 1920 });
+  assert.deepEqual(yearsWith(readPages([row({ year: 1909, or: 1910 })], 1), { year: 1909, circa: true }), { year: 1909, or: 1910 });
+  // Every volume was read: the span of the pages stands, not the open year of the catalogue.
+  assert.deepEqual(yearsWith(readPages([row({ year: 1928 }), row({ year: 1920 })], 2), { year: 1913, open: true }), { year: 1920, yearEnd: 1928 });
+  // One of two volumes was read: the catalogue still counts, and an open end stays open.
+  assert.deepEqual(yearsWith(readPages([row({ year: 1928 })], 2), { year: 1913, open: true }), { year: 1913, yearEnd: 1928, open: true });
+  // A facsimile without a year of its own: the year of the catalogue is that of the original, and no year of print is known.
+  assert.deepEqual(yearsWith(readPages([row({ closed: true })], 1), { year: 1908 }), { open: true });
+  // A row that only says what was seen changes nothing.
+  assert.deepEqual(yearsWith(readPages([row({})], 1), { year: 1908 }), { year: 1908 });
+  assert.equal(pageNote(readPages([row({ closed: true })], 1), 1, true), 'The museum looked at the cover. It shows a later print without a year.');
+  assert.throws(() => readPages([row({ author: 'A. One' }), row({ author: 'B. Two' })], 2), /"A\. One" and "B\. Two" as author/);
+  assert.equal(pageNote(readPages([row({ author: 'A. One', year: 1920 })], 1), 1), 'The museum looked at the title page. It names the author and the year.');
+});
+
+test('a book of the list takes the author and the year of its title page, and its licence follows the year', () => {
+  const scan = cite({ ia: 'riffi', indexed: false, list: { label: 'Vincent Sheean, An American Among the Riffi', lic: 'pd', lang: 'en', list: 'morocco-books.json' } });
+  const [g] = groupScans([scan], new Map(), RULES);
+  const book = bookOf(g, undefined, [{ scan: 'riffi', leaf: 11, year: 1926, publisher: 'The Century Co.', place: 'New York & London', says: 'Title page.' }]);
+  assert.equal(book.year, 1926);
+  assert.equal(book.publisher, 'The Century Co.');
+  assert.equal(book.place, 'New York & London');
+  assert.equal(book.desc, 'Book in English by Vincent Sheean, printed in 1926.');
+  assert.deepEqual(book.slugs, bookOf(g).slugs);
+  assert.deepEqual(lastPrintYear(g, book), { year: 1926, words: 'printed in 1926' });
+  // A facsimile of a book of 1908 without a year of its own: the old year no longer opens the book.
+  const [old] = groupScans([cite({ aco: 'made_aco000001', indexed: false, marc: { title: 'A list', date_statement: '1908' } } as Scan)], new Map(), RULES);
+  assert.equal(lastPrintYear(old, bookOf(old)).year, 1908);
+  assert.equal(lastPrintYear(old, bookOf(old, undefined, [{ scan: 'made_aco000001', leaf: 1, on: 'cover', closed: true, says: 'Cover.' }])).year, undefined);
 });

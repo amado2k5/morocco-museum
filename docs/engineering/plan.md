@@ -208,11 +208,11 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
     books by the year of death of the author. One handbook of the United States Army (1985) is `pd` by the harvest
     list and may be `us-gov`; four records have no sentence and five labels read badly (Set 6 reads them in
     `10-library-and-citations.md`). `tools/cite/variants.json` gets the
-    French forms of names (Mérinide, Youçof, Tanger, Merrakech) so that fewer citations need a hint (Set 6).
+    French forms of names (Mérinide, Youçof, Tanger, Merrakech) so that fewer citations need a hint (Set 6; done in work order 08: 59 lines).
   - One book is held back by the content-safety check; see the questions for the founder.
   - The page of a book, read as a visitor: the publisher of a volume of Arabic Collections Online is the string
     of the catalogue ("place : publisher"); a title in Latin letters has the language "Arabic" in the table of
-    names; the museum's own source is written "Morocco.islam.museum". Set 6 repairs the three.
+    names; the museum's own source is written "Morocco.islam.museum". Set 6 repairs the three (done in work order 08).
   - The proof of the path (`npm run prove`) showed what a deploy of today would meet: no text of the museum has
     the word "Atlas", which the smoke test looks up after it has published (the text of the land Atlas, Set 10);
     the list of the tile

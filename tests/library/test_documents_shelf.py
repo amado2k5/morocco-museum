@@ -367,6 +367,39 @@ class Shelf(unittest.TestCase):
         body = documents.ET.fromstring('<article><body><p>Loose words.</p><sec><title>Finds</title><p>A jar.</p><sec><title>Layer 2</title><p>A bowl.</p></sec></sec></body></article>')
         self.assertEqual(documents.xml_sections(body), (['Loose words.\n', 'Finds\nA jar.\nLayer 2\nA bowl.\n'], ['the text before the first section', 'Finds']))
 
+    def test_the_pages_of_an_older_law_page_are_its_parts(self):
+        foot = '<hr width="100%"><p>Pour obtenir\n davantage d&rsquo;informations</p><hr>'
+        def page(body: str) -> str:
+            return f'<h1>Land</h1><h3></h3><h3>Law of 3 May 1901.</h3><hr WIDTH="100%"><blockquote>Contents</blockquote><blockquote>The sultan gave it.</blockquote><hr WIDTH="100%">{body}{foot}'
+        law = page('<blockquote><h4>Préambule</h4><p>The land is one.</p></blockquote><h3>Titre premier. Of the land.</h3><h4>Article 1.</h4><p>It is wide.</p><hr>'
+                   '<h3>Titre II. Of the sea.</h3><p>It is deep.</p><h3>II.</h3><p>And salt.</p>')
+        texts, names = documents.mjp_heads(law)
+        self.assertEqual(names, ['Préambule', 'Titre premier: Of the land', 'Titre II: Of the sea', 'the introduction of the transcriber'])
+        flat = [' '.join(t.split()) for t in texts]
+        self.assertEqual(flat[0], 'Préambule The land is one.')
+        self.assertEqual(flat[2], 'Titre II. Of the sea. It is deep. II. And salt.', 'a number alone is no part of its own')
+        self.assertEqual(flat[3], 'Law of 3 May 1901. Contents The sultan gave it.')
+        self.assertNotIn('Pour obtenir', ' '.join(flat))
+        self.assertEqual(documents.mjp_heads(page('<p>One treaty.</p>'))[1], ['the text', 'the introduction of the transcriber'])
+        self.assertEqual(documents.mjp_heads(page('<h4>Article 1.</h4><p>A.</p><h3>Of the council</h3><p>B.</p>'))[1][0], 'the articles before the first heading')
+        for broken in (law.replace('Pour obtenir', 'Pour avoir'), law.replace('<hr WIDTH="100%">', '')):
+            with self.assertRaisesRegex(documents.Fault, 'not where they are expected'):
+                documents.mjp_heads(broken)
+
+    def test_the_licence_of_an_article_is_its_statement_for_machines(self):
+        def xml(licence: str) -> Path:
+            path = self.tmp / 'a.xml'
+            path.write_text('<article><front><journal-meta><journal-title>J</journal-title></journal-meta><article-meta><article-id pub-id-type="doi">10.1/x</article-id>'
+                            '<title-group><article-title>T</article-title></title-group><contrib-group><contrib contrib-type="author"><name><surname>B</surname>'
+                            '<given-names>A</given-names></name></contrib></contrib-group><pub-date pub-type="epub"><day>1</day><month>2</month><year>2020</year></pub-date>'
+                            f'<permissions><license>{licence}</license></permissions></article-meta></front></article>', encoding='utf-8')
+            return path
+        words = '<p>http://creativecommons.org/licenses/by/4.0/</p><p>For the data: http://creativecommons.org/publicdomain/zero/1.0/</p>'
+        stated = '<ref xmlns="http://www.niso.org/schemas/ali/1.0/">https://creativecommons.org/licenses/by/4.0/</ref>'.replace('ref', 'license_ref')
+        self.assertEqual(documents.article_of(xml(stated + words))['lic'], 'cc-by')
+        with self.assertRaisesRegex(documents.Fault, 'names 2 licences'):
+            documents.article_of(xml(words))
+
 
 if __name__ == '__main__':
     unittest.main()

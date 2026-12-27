@@ -30,6 +30,7 @@ export function recordKeys(): RecordKeys {
   // Two entities of one subject, and an entity that a record of another source stands for.
   for (const r of typesFile().same ?? []) keys.joined.set(r[0]!, r[2]!);
   for (const r of fixesFile().wikidataOf) keys.joined.set(r[2]!, r[0]!);
+  keys.shelf = new Set(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8').match(/PMC\d+/g) ?? []);
   return keys;
 }
 

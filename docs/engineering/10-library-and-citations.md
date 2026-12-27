@@ -138,7 +138,18 @@ What neither source states is left out. The editor and the translator are not au
 - **Hand list** (`schema/library-books.json`). `volumes`: the label of a file whose name does not state it (5 rows,
   each says where it was read). `readings`: the reading to cite where it is not the one the rule gives (empty).
   `ids`: a word for the id of a scan that the material does not tell apart from another book (1 row: the second
-  scan of the Tashawwuf of Ibn al-Zayyat, until its title page is read).
+  scan of the Tashawwuf of Ibn al-Zayyat. Its title page names the second edition, 1997; the id stays, because ids do not change).
+- **Title pages.** `seen` in the same file has a row for each scan whose first leaves were looked at: the record, the volume, the day and what
+  the leaves show, also where they show no title page. `title_pages` has a row where the page settles what the catalogue leaves
+  open or has wrong: author, editor, translator, label, year of print, place, publisher. The record then names the scan itself as the source
+  of that fact, with the leaf ("title page, leaf 10 of the scan"). A row stands only where page and record are surely the same
+  work: the first page of a volume that binds several texts says nothing about the others. A reprint has the year of the reprint, and a facsimile
+  that prints no year of its own leaves the year open (`closed`); such a book is `stated-pd`, however old the original is. A copyright year on the back
+  of the title page counts as the year where the page prints no other. A Hijri year alone stands as the two years
+  that it covers (`year` and `or`), or as one where the page names the month. When two volumes of a record name two authors or two publishers, the run stops.
+  A page never changes an id or the label of a volume.
+- **Place and publisher.** The catalogue writes both in one string ("Alger : Jules Carbonel"). The record has two facts, `place of print` and
+  `publisher` (`marcPrint`, `archivePrint`).
 
 ## What a record holds
 
@@ -297,6 +308,9 @@ checker reads the cited page of the document itself.
 - **The check `sources`** holds the list and the records together: each entry has a record of its kind, each record of
   the shelf has an entry, the address is https, the class is known, the sha256 is 64 hex digits.
 
+- **How a file becomes pages.** `cut` of an entry names the rule: a PDF gives its own pages; a transcription of the site MJP is cut at its
+  titles (`mjp-titles`) or, where it has only headings, at each heading (`mjp-heads`, with the site's own title and introduction as the last page).
+
 ### What `p.<n>` means
 
 | The file | Page `n` | Why |
@@ -366,7 +380,8 @@ S/2025/612 and S/2026/781.
 
 ## Open for Set 6
 
-- **"In the library" matcher.** No record of a person or a work points to its book yet.
+- **"In the library" matcher.** Done in work order 08: `tools/ingest/library-matches.py` writes `derived/library/`, and `05-ingest.md`, section 2,
+  row 11, has its rules.
   The file `index/*-books-morocco-relevant.json` is no input for it: it lists 154 books of the sister museum's index
   that name Moroccan places, none of them a scan of this harvest. It is a reading list.
 - **Modern documents.** `tools/library/modern-documents.json` is empty. The path through `lib/documents.ts` works
@@ -386,7 +401,7 @@ S/2025/612 and S/2026/781.
   M.]") are `stated-pd`, because the year is not known for sure. The same statement often gives the Hijri year.
   A rule that takes the Hijri year as a second witness would make most of them `pd` again. That is a decision for
   the founder (D54); the tool does not convert a Hijri year today.
-- **The second scan of the Tashawwuf.** `schema/library-books.json` (`ids`) gives it the word "second scan". The
-  list names no edition for it. When a person has read its title page, the word of the edition replaces it.
+- **Labels of volumes that the title page contradicts.** Ids and labels of volumes do not change (work order 08, rule 3), so the label stays and
+  `seen` says what the page prints. The list stands in `docs/work-orders/QUESTIONS.md`.
 - **Names cut by a file name.** Three names of Bibliotheca Alexandrina scans end in the middle of a phrase: the
   title in the Internet Archive is a file name of limited length. They are kept as the catalogue gives them.

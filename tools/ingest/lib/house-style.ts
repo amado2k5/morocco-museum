@@ -28,6 +28,8 @@ export function eras(text: string): string {
  */
 export function capital(cls: string, label: string): string {
   if (!/^\p{Ll}/u.test(label) || cls === 'sign') return label;
+  // An address of the web is written small: "morocco.islam.museum".
+  if (/^[a-z\d-]+(?:\.[a-z\d-]+)+$/.test(label)) return label;
   if (/^(?:a[ltnsrzd]|ash|adh|ath|el)-/.test(label) || /^\p{Ll}\p{Lu}/u.test(label)) return label;
   const up = (w: string) => w.charAt(0).toUpperCase() + w.slice(1);
   if (cls === 'person' && !/\p{Lu}/u.test(label)) return label.split(' ').map((w) => (/^(?:al|el|de|von|van|bint|ibn|bin)(?:-|$)/.test(w) && w !== label.split(' ')[0] ? w : up(w))).join(' ');

@@ -22,6 +22,8 @@ export type Gaps = {
   chapters?: unknown[];
   /** The holders of the harvest that give the museum no object. `tools/ingest/objects/holder-gap.ts` writes `has`. */
   holders?: HolderGap[];
+  /** The number of an article at its archive, its title, and the reason why it is not on the documents shelf. No link: the row says what is left out. */
+  articles?: string[][];
 };
 const oneLine = (v: unknown): string => {
   if (Array.isArray(v)) return `[${v.map(oneLine).join(', ')}]`;
@@ -55,7 +57,7 @@ export function gapReader(gaps: Pick<Gaps, 'left'>, home: { has(q: string): bool
 }
 
 /** What a record of today is to a Wikidata id: the id that it carries, or the ids that a table joins to it. */
-export type RecordKeys = { ids: Set<string>; byWikidata: Map<string, string>; joined: Map<string, string>; /** `met:141587` → the object with this number of its holder. */ byNumber?: Map<string, string> };
+export type RecordKeys = { ids: Set<string>; byWikidata: Map<string, string>; joined: Map<string, string>; /** `met:141587` → the object with this number of its holder. */ byNumber?: Map<string, string>; /** The numbers of the articles on the documents shelf (`PMC3016289`). */ shelf?: Set<string> };
 
 /** The problems of the list. Pure, for the test. */
 export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
@@ -75,6 +77,15 @@ export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
     if ((why ?? '').trim().length < 12) out.push(`${q} ${name}: no reason`);
     const id = recs.byWikidata.get(q!) ?? recs.joined.get(q!) ?? recs.byNumber?.get(q!);
     if (id) out.push(`${q} ${name}: the list says that it is left out, and ${id} is its record`);
+  }
+  const articles = new Set<string>();
+  for (const [id, title, why] of gaps.articles ?? []) {
+    if (!/^PMC\d+$/.test(id ?? '') || !title?.trim()) out.push(`${id} | ${title}: a row of an article has its number and its title`);
+    if (articles.has(id!)) out.push(`${id}: two rows`);
+    articles.add(id!);
+    if ((why ?? '').trim().length < 12) out.push(`${id} ${title}: no reason`);
+    if (/https?:|www\./.test(`${title} ${why}`)) out.push(`${id}: a row of an article that is left out carries no link`);
+    if (recs.shelf?.has(id!)) out.push(`${id}: the list says that the article is left out, and it is on the documents shelf`);
   }
   const holders = new Set<string>();
   for (const h of gaps.holders ?? []) {
