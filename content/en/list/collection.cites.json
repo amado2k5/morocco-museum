@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/berlin-muenzkabinett","loc":"18237893","hash":"d111b18bcb1a8290","status":"unverifiable-by-index"},
+{"s":"source/epigraphic-database-heidelberg","loc":"","hash":"5a586b695d0fe5b3","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"","hash":"4ea7df32517571be","status":"unverifiable-by-index"},
+{"s":"source/museums-morocco-list","loc":"","hash":"89382a3c5cdb60f1","status":"unverifiable-by-index"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.8 p.217","hash":"6714953378ffdf39","status":"verified","by":"hint","terms":["Banasa"],"hint":["6 000","Banasa","Ksar el Kebir"],"offset":0,"leaf":"https://archive.org/details/histoireancienn08gsel/page/n215"}
+]}
