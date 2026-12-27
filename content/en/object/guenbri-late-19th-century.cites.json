@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-vol-8","loc":"p.137","hash":"4a6b153d69194c63","status":"verified","by":"hint","missing":["Nearly","Black","French"],"hint":["castagnettes","esclaves"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai05marogoog/page/n135"},
+{"s":"source/gerhard-rohlfs-adventures-in-morocco-and-journeys-through","loc":"p.127","hash":"9e4d61ff988a58a0","status":"verified","by":"hint","hint":["fingers","tapped"],"offset":0,"leaf":"https://archive.org/details/adventuresinmor01rohlgoog/page/n126"},
+{"s":"source/hesperis-vol-5","loc":"p.253","hash":"d2742011118b82d4","status":"verified","by":"hint","terms":["Chleuh","Justinard"],"missing":["Nearly"],"hint":["guenbri","Chleuh"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1925_5/page/n251"},
+{"s":"source/met-open-access","loc":"501888","hash":"ed5db10b51f070a8","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"501890","hash":"e8d4580e3a92552f","status":"unverifiable-by-index"},
+{"s":"source/r-b-cunninghame-graham-mogreb-el-acksa","loc":"p.205","hash":"32fe86f3c73fdee5","status":"verified","by":"hint","hint":["less unpleasant","pretentious"],"offset":0,"leaf":"https://archive.org/details/mogrebelacksa00cunniala/page/n201"},
+{"s":"source/robert-montagne-les-berberes-et-le-makhzen-dans-le-sud","loc":"p.86","hash":"2b72fa6cea14afd7","status":"verified","by":"hint","hint":["gembri","poètes"],"offset":0,"leaf":"https://archive.org/details/les-berberes-et-le-makhzen-dans-le-sud-du-maroc-essai-sur-la-transformation-poli/page/n85"}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-1905","loc":"p.98","hash":"b4ea42fc35614460","status":"verified","by":"hint","missing":["Fine"],"hint":["éperons","argentés"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00unkngoog/page/n97"},
+{"s":"source/dr-mauran-le-maroc-daujourdhui-et-de-demain","loc":"p.160","hash":"9db50430c4c36eac","status":"verified","by":"hint","hint":["éperon","chevaux"],"offset":0,"leaf":"https://archive.org/details/lemarocdaujourdh00maur/page/n158"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.20","hash":"c033d5917c5390bc","status":"verified","by":"hint","terms":["1939"],"missing":["Gold","Buttin"],"hint":["éperons","damasquinage"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n19"},
+{"s":"source/james-grey-jackson-an-account-of-the-empire-of-marocco","loc":"p.69","hash":"ccdfc2de26f1f1f3","status":"verified","by":"hint","missing":["Chaouia"],"hint":["spike","barbarous"],"offset":0,"leaf":"https://archive.org/details/accountofempireo00jack/page/n67"},
+{"s":"source/met-open-access","loc":"29259","hash":"f1a0be15f374ebf9","status":"unverifiable-by-index"}
+]}

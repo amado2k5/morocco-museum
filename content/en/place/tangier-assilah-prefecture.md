@@ -16,6 +16,6 @@ Tangier too fell to Portugal in 1471. In 1662 it passed to [England](/state/engl
 
 It became the town of the foreign envoys. The German emperor landed on 31 March 1905, in open hostility to France's plans for Morocco, and an international conference on the country followed at Algeciras. {cite:le-maroc-monmarche p.361 "31 mars 1905|Guillaume II"} In December 1923 France, Britain and Spain agreed on a statute for an [international zone](/state/tangier-international-zone/); {cite:statute-of-tangier-1923-fr p.1 "18 décembre 1923|zone de Tanger"} a conference ended it in October 1956, after independence. {cite:statute-of-tangier-1923-fr p.2 "29 octobre 1956|abolition"}
 
-The two cities and the smaller towns have a combined population of {{fact:urban-population}}. In the country: {{fact:rural-population}}.
+The two cities and the smaller towns have {{fact:urban-population}} inhabitants. The countryside has {{fact:rural-population}}.
 
 A visitor meets this prefecture at nearly every turn of the story, because armies, merchants, exiles and tourists all came ashore on it.

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1932","loc":"p.279","hash":"90cf04d6311beb1d","status":"verified","by":"hint","hint":["marchands","Tétouan"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n278"},
+{"s":"source/hesperis-annual-volume-1932","loc":"p.280","hash":"0a81a515ca645e5a","status":"verified","by":"hint","hint":["bande","alcôve"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n279"},
+{"s":"source/hesperis-annual-volume-1932","loc":"p.281","hash":"2c8542e90b54c195","status":"verified","by":"hint","hint":["dessus","modèle"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n280"},
+{"s":"source/hesperis-annual-volume-1932","loc":"p.284","hash":"e35c53b1f2aa2bd9","status":"verified","by":"hint","missing":["Jewish"],"hint":["velours","israélites"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n283"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.261","hash":"ff56d725c725c012","status":"verified","by":"hint","missing":["Shapes"],"hint":["étoile","Barcelone"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n260"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.269","hash":"9c3700d73b9949a4","status":"verified","by":"hint","missing":["Muslims","Jews","Spain"],"hint":["andalous","Juifs"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n268"},
+{"s":"source/met-open-access","loc":"445944","hash":"75ad48643a6d6b4c","status":"unverifiable-by-index"}
+]}

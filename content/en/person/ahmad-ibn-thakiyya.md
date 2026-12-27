@@ -1,0 +1,12 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+[Sijilmasa](/place/sijilmasa/) had thrown off its Fatimid governor when Ahmad, a son of the emir Maymun, came to rule it. He took the place of his brother [Wasul ibn Thakiyya al-Fath](/person/wasul-ibn-thakiyya-al-fath/), who died in Rajab 300 (February–March 913) {cite:al-bakri-description-de-lafrique-septentrionale p.287 "redjeb|Ahmed"}. Their father had been called Ibn Thaqiya, "the son of Thaqiya", to tell him apart from a brother who had the same name and another mother {cite:al-bakri-description-de-lafrique-septentrionale p.286 "Thakia|Rostemiya"}. The family, the Banu Midrar, belonged to the Miknasa.
+
+The man who ended Ahmad's rule came from the Miknasa too. Masala ibn Habus was a chief of that people in the country round [Taza](/place/taza/) {cite:ibn-khaldun-histoire-des-berberes v.1 p.392 "Messala|Tèza"}, and he served the Fatimid caliph as a general {cite:ibn-khaldun-histoire-des-berberes v.1 p.390 "Habbous|commandant"}. In 921, Ernest Mercier writes, Masala entered [Fez](/place/fez/), removed its Idrisid ruler Yahya, sent him to [Asilah](/place/asilah/) and seized his treasure. From there he turned south to Sijilmasa {cite:ernest-mercier-histoire-de-lafrique-septentrionale v.1 p.368 "Yahïa|trésors"}.
+
+The town stood a siege for some time. Masala took it by assault in Muharram 309 (May–June 921) {cite:al-bakri-description-de-lafrique-septentrionale p.287 "Messala|assiégée"} and plundered it {cite:ibn-idhari-al-bayan-al-mughrib-fagnan v.1 p.273 "pilla|Sidjilmàssa"}. Al-Bakri says that Masala killed Ahmad, and so does [Ibn Idhari](/person/ibn-idhari/) {cite:ibn-idhari-al-bayan-al-mughrib-fagnan v.1 p.308 "vainqueur|assiégé"}. Ibn Khaldun writes only that Masala took him prisoner {cite:ibn-khaldun-histoire-des-berberes v.1 p.390 "prisonnier|Meimoun"}. Mercier joins the two reports: Ahmad was captured and then put to death {cite:ernest-mercier-histoire-de-lafrique-septentrionale v.1 p.368 "essaya|mis à mort"}.
+
+Masala did not send a stranger to govern the town. He gave it to al-Mu'tazz, another man of the Banu Midrar {cite:ibn-idhari-al-bayan-al-mughrib-fagnan v.1 p.308 "institua|Midràr"}. Ibn Khaldun says that this new governor soon declared himself independent {cite:ibn-khaldun-histoire-des-berberes v.1 p.390 "indépendant|nomination"}. So the [Emirate of Sijilmassa](/state/emirate-of-sijilmassa/) lost Ahmad, but the oasis town in the Moroccan south stayed with his family.

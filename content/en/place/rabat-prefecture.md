@@ -14,6 +14,6 @@ Rabat filled again in the seventeenth century, with thousands of Andalusis drive
 
 In 1912, under the protectorate, the French resident general took his seat here. {cite:le-maroc-monmarche p.203 "1912|Résidence générale"} The Europeans of the town were 300 at the start of 1913, and 10,000 four years later. New quarters went up outside the old walls. {cite:le-maroc-monmarche p.201 "1913|10,000 en 1917|Touarga"}
 
-All of the prefecture is city. The population is {{fact:population}}. Households: {{fact:households}}.
+All of the prefecture is city. It has {{fact:population}} people in {{fact:households}} households.
 
 Rabat is Morocco's capital, and so a visitor meets this unit wherever the museum speaks of the state: a treaty, a parliament, a royal tomb.

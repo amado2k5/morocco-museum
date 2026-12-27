@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery, epidemic
+---
+
+Between 1760 and 1770 Sultan [Sidi Mohammed ben Abdallah](/person/mohammed-ben-abdallah/) founded a new port on the Atlantic coast, and lower customs drew people to it. {cite:leon-godard-description-et-histoire-du-maroc p.571 "Fondation de Mogador|privilèges"} Europeans called it Mogador; its Arabic name is Essaouira. A Frenchman named Cornut drew its straight streets, and Christian captives did much of the building. The sultan closed the port of Agadir to ruin the people of the Sous, who had defied him, and built this town in its place. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.25 "Cornut|captifs chrétiens"}
+
+The shore had a longer past. Romans left a cistern, tombs and jars on the island, and purple dye was made there from sea snails under King Juba II. {cite:hesperis-annual-volume-1955 p.219 "Romains|Mogador"} In 1506 the Portuguese built a castle there; the next year thirteen Christians who had been enslaved in Safi escaped to it. {cite:budgett-meakin-the-land-of-the-moors p.228 "castle of Mogador|thirteen Christian slaves"}
+
+Each year caravans of five or six hundred camels brought ivory, ostrich feathers and gold dust from Timbuktu, until France conquered the Sudan. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.26 "chèvre|Tombouctou"} People were sold here too. Léon Godard, writing in 1860, names Mogador as one of the three chief slave markets of Morocco; a boy of eight or ten, he says, brought about thirty francs, and a girl twice that. {cite:leon-godard-description-et-histoire-du-maroc p.237 "principaux marchés|Mogador"} The town's Jewish merchants imported English cottons and sent them south. {cite:hesperis-annual-volume-1952 p.501 "négociants israélites|Lancashire"} In 1799 plague struck the town, and the merchant James Grey Jackson described it. {cite:hesperis-annual-volume-1939 p.301 "peste de Mogador|1799"}
+
+In August 1844, during France's war with Morocco, a French fleet shelled Mogador for four hours. The soldiers on the island held out in the mosque until the next morning. Six hundred French troops then destroyed the batteries, and men of the Haha and the Chiadma plundered and burned the town, whose people had fled. This account counts no dead. {cite:hesperis-annual-volume-1931 p.151 "Chiadma et Haha|Mogador"} It gives 15 August; Budgett Meakin gives the 13th. {cite:budgett-meakin-the-land-of-the-moors p.255 "August 13th, 1844|bombarded Mogador"} The island was once a state prison. In August 1906 Anflus, a leader from the south, entered the town, took over its government and forced the Jews back into the old mellah, their quarter; he fled when a French warship came in September. {cite:prosper-ricard-morocco p.122 "Jews into the old|Galilee"}
+
+The last census found {{fact:population}}. A visitor meets Essaouira here because a sultan planned this port to bring the trade of the desert and of Europe under Morocco's own hand. {cite:leon-godard-description-et-histoire-du-maroc p.571 "Fondation de Mogador|privilèges"}

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-vol-20","loc":"p.223","hash":"b4826dbcc1a9698e","status":"verified","by":"hint","terms":["Ahmed","Meknes"],"hint":["Mékinès","Ahmed","Guerre"],"offset":0,"leaf":"https://archive.org/details/ArchivesMarocaines.VolXX.1913LEGHARB./page/n222"},
+{"s":"source/h-m-p-de-la-martiniere-morocco","loc":"p.308","hash":"6ffa0d460c2271ea","status":"verified","by":"hint","missing":["Henri"],"hint":["sixty bandits","Ismail","torture"],"offset":0,"leaf":"https://archive.org/details/moroccojourneys00martgoog/page/n306"},
+{"s":"source/hesperis-annual-volume-1938","loc":"p.197","hash":"87d07a6ba6f6a7f2","status":"verified","by":"hint","terms":["Fez","Moulay","Yacoub"],"hint":["Ride","Yacoub","Meknès"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1938/page/n196"},
+{"s":"source/jules-erckmann-le-maroc-moderne","loc":"p.277","hash":"c8cd46f4b4717c02","status":"verified","by":"hint","terms":["Oulad","Jamaa"],"hint":["oudaïa","cheraga","djama"],"offset":0,"leaf":"https://archive.org/details/lemarocmoderne00erckuoft/page/n275"},
+{"s":"source/le-maroc-monmarche","loc":"p.298","hash":"35980dd3f203662b","status":"verified","by":"hint","terms":["Almohad","Yaqub","Mansur"],"hint":["Yakoub El Mansour","pavillon","moussem"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n296"},
+{"s":"source/le-maroc-monmarche","loc":"p.298","hash":"7203087645afcd80","status":"verified","by":"hint","missing":["Fez"],"hint":["Yakoub","descente","source"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n296"},
+{"s":"source/residence-generale-la-renaissance-du-maroc","loc":"p.479","hash":"2e864fb6a1bbd37e","status":"verified","by":"hint","terms":["Sebou"],"missing":["Around","1920"],"hint":["Sebou","naouras","jardins"],"offset":0,"leaf":"https://archive.org/details/larenaissancedum00raba/page/n473"},
+{"s":"source/residence-generale-la-renaissance-du-maroc","loc":"p.480","hash":"0069cbbe5865863d","status":"verified","by":"hint","terms":["Mikkes","Oudaya"],"hint":["Oudaya","Mikkès"],"offset":0,"leaf":"https://archive.org/details/larenaissancedum00raba/page/n474"}
+]}

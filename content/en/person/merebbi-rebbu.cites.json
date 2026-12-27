@@ -1,0 +1,13 @@
+{"v":1,"cites":[
+{"s":"source/fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah","loc":"p.133","hash":"bb13e23307a9524d","status":"verified","by":"hint","terms":["1933"],"missing":["Fassi","French","Kerdous"],"hint":["كردوس","١٩٣٣"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/6hdr839p"},
+{"s":"source/hesperis-annual-volume-1950","loc":"p.360","hash":"14dba67d9f3ac9ab","status":"verified","by":"hint","terms":["Merebbi","Rebbu","Kerdous"],"missing":["French"],"hint":["Kerdous","défaites"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1950/page/n359"},
+{"s":"source/hesperis-annual-volume-1950","loc":"p.360","hash":"81c1202219ff8a4d","status":"verified","by":"hint","terms":["Makhzen","Kerdous","Merebbi","Rebbu"],"missing":["Anti","Atlas"],"hint":["Kerdous","achour"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1950/page/n359"},
+{"s":"source/hesperis-annual-volume-1952","loc":"p.504","hash":"31ae31f530f1c9bb","status":"verified","by":"hint","terms":["Atlas"],"missing":["Merebbi","Rebbu","Anti","France"],"hint":["Kerdous","suzeraineté"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1952/page/n503"},
+{"s":"source/hesperis-annual-volume-1952","loc":"p.504","hash":"94b1e0c58aa953e0","status":"verified","by":"hint","terms":["Seguiet","Hamra","Adam"],"hint":["dames","trace"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1952/page/n503"},
+{"s":"source/hesperis-annual-volume-1952","loc":"p.504","hash":"dfd0ca08fbbfb0e3","status":"verified","by":"hint","terms":["André","Adam","Hiba","Sidi","Bou","Othman","1912"],"hint":["Hiba","Othman","1912"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1952/page/n503"},
+{"s":"source/hesperis-vol-1","loc":"p.160","hash":"cefda82521d2e920","status":"verified","by":"hint","terms":["Tiznit"],"hint":["Merebbi","Tiznit"],"offset":0,"leaf":"https://archive.org/details/hesprisarchive01raba/page/n158"},
+{"s":"source/islam-museum","loc":"person/merebbi-rebbu","hash":"4f7e4e08fdb43cbb","status":"unverifiable-by-index"},
+{"s":"source/p-f-rabbe-au-maroc","loc":"p.50","hash":"c0af61945cbe8bb8","status":"verified","by":"hint","terms":["Hiba","Merebbi","Rebbu"],"hint":["Merebbi","frère"],"offset":0,"leaf":"https://archive.org/details/aumarocsurlesriv00rabb/page/n48"},
+{"s":"source/robert-montagne-les-berberes-et-le-makhzen-dans-le-sud","loc":"p.157","hash":"5dbe8c697337d027","status":"verified","by":"hint","terms":["Merebbi","Rebbu"],"hint":["fantôme","légalité"],"offset":0,"leaf":"https://archive.org/details/les-berberes-et-le-makhzen-dans-le-sud-du-maroc-essai-sur-la-transformation-poli/page/n156"},
+{"s":"source/wikidata","loc":"Q3306434","hash":"de98cc1889f0fc42","status":"unverifiable-by-index"}
+]}

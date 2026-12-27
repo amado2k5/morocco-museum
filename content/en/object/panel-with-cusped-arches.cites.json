@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-vol-4","loc":"p.267","hash":"e0a7e2e178c4e112","status":"verified","by":"hint","missing":["Craftsmen"],"hint":["Le cèdre des forêts","peu corruptible"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n265"},
+{"s":"source/hesperis-vol-4","loc":"p.268","hash":"3a98644a584211a8","status":"verified","by":"hint","hint":["deux madriers","couche protec"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n266"},
+{"s":"source/le-maroc-monmarche","loc":"p.273","hash":"c06d9bef611df4eb","status":"verified","by":"hint","terms":["Bou","Fez"],"missing":["Inania","Madrasa"],"hint":["bois de cèdre sculpté","une frise majestueuse"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n271"},
+{"s":"source/maurice-de-perigny-au-maroc-casablanca","loc":"p.220","hash":"2b11968c249efa1b","status":"verified","by":"hint","terms":["Bou","Meknes"],"missing":["Inania","Madrasa"],"hint":["plafond peint","Medersa Bou Anania"],"offset":0,"leaf":"https://archive.org/details/aumaroccasablanc00pruoft/page/n218"},
+{"s":"source/met-open-access","loc":"453262","hash":"49f4b32b47d30fd2","status":"unverifiable-by-index"}
+]}

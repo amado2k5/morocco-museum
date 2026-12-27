@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1932","loc":"p.295","hash":"d2e280a97293b461","status":"verified","by":"hint","terms":["Meknes"],"hint":["pastillage des champs","pluie nourrie"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n294"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.268","hash":"a8b5a3548eec4b03","status":"verified","by":"hint","missing":["Officials"],"hint":["un compromis entre","rang de ville impériale"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n267"},
+{"s":"source/met-open-access","loc":"446660","hash":"3c525e6a7ccc4480","status":"unverifiable-by-index"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.109","hash":"f9851b83cec44d72","status":"verified","by":"hint","terms":["Paris"],"hint":["rubis, saphirs","environs de Paris"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n107"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.110","hash":"12997ef5bc0df8a8","status":"verified","by":"hint","hint":["ne comptent pas les fils","par l œil et le goût"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n108"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.113","hash":"3693e4a2a0ea1175","status":"verified","by":"hint","hint":["rouge grenat","jaune citron"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n111"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.114","hash":"9d5a8532902c7aee","status":"verified","by":"hint","terms":["Meknes","Fez"],"missing":["1918"],"hint":["apprennent surtout le point","crise réelle"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n112"}
+]}

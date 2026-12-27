@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-1904","loc":"p.144","hash":"83cc2aa124b6c200","status":"verified","by":"hint","hint":["luth","violon"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00marogoog/page/n142"},
+{"s":"source/archives-marocaines-vol-8","loc":"p.201","hash":"5726514fad59a289","status":"verified","by":"hint","terms":["Rabat"],"hint":["corne","huit"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai05marogoog/page/n199"},
+{"s":"source/eugene-aubin-l-e-descos-le-maroc-daujourdhui","loc":"p.176","hash":"04942ec4f6463f30","status":"verified","by":"hint","terms":["Abdelaziz"],"hint":["luths","violons"],"offset":0,"leaf":"https://archive.org/details/lemarocdaujourdh00desc/page/n174"},
+{"s":"source/gerhard-rohlfs-adventures-in-morocco-and-journeys-through","loc":"p.126","hash":"33b8229623aa2e5d","status":"verified","by":"hint","terms":["Liszt","Europe"],"hint":["lute","Liszt"],"offset":0,"leaf":"https://archive.org/details/adventuresinmor01rohlgoog/page/n125"},
+{"s":"source/gerhard-rohlfs-adventures-in-morocco-and-journeys-through","loc":"p.127","hash":"0eb7d4888aaa4c82","status":"verified","by":"hint","hint":["violoncello","lute"],"offset":0,"leaf":"https://archive.org/details/adventuresinmor01rohlgoog/page/n126"},
+{"s":"source/marquis-de-segonzac-voyages-au-maroc-1899-1901","loc":"p.170","hash":"ba509831b4e0cf4a","status":"verified","by":"terms","terms":["Algerian"],"hint":["mandoline algérienne"],"offset":0,"leaf":"https://archive.org/details/voyagesaumaroc1800sego/page/n168"},
+{"s":"source/met-open-access","loc":"501019","hash":"875f326a6245916a","status":"unverifiable-by-index"}
+]}

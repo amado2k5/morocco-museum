@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+Figuig is not one town in the old books but a cluster of walled villages among palm trees, on the eastern border of Morocco. In the fourteenth century Ibn Khaldun wrote that these villages together made a large city of the desert, governed by a family of its own and wholly independent. {cite:ibn-khaldun-histoire-des-berberes v.1 p.366 "Figuig|Matghara"} The German traveller Gerhard Rohlfs counted eight in the 1860s, all fortified and always at odds. {cite:gerhard-rohlfs-adventures-in-morocco-and-journeys-through p.385 "Figig|fortified"} He put the people of the oasis at 10,000. Herders from Algeria brought sheep, wool and corn to its market, and took away dates, arms and slaves. {cite:gerhard-rohlfs-adventures-in-morocco-and-journeys-through p.386 "10,000|slaves"}
+
+Water ran to the gardens through underground channels, the *feggaguir*. {cite:prosper-ricard-morocco p.264 "seven ksur|feggaguir"} In the largest village, [Zenaga](/place/ksar-of-zenaga/), Jews were not allowed to wear shoes in the street or to ride an animal, the traveller Nahum Slouschz reported. {cite:nahum-slouschz-travels-in-north-africa p.364 "wear shoes|beast of burden"}
+
+The treaty that France and Morocco made in 1845 gave the villages of Figuig to Morocco. {cite:treaty-of-lalla-marnia-1845-fr p.1 "Yiche|Figuigue"} Charles de Foucauld wrote after his journey of 1883 that the sultan was not the master there. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.193 "Figig|Moulei El Hasen"} The French complained of attacks on their posts and convoys, of caravans robbed and of sentries and officers murdered. {cite:augustin-bernard-le-maroc p.339 "sentinelles|convois"} In 1903 men of Figuig shot at the French governor-general of Algeria and killed several of his escort. On 8 June French guns shelled the oasis until it gave in. {cite:prosper-ricard-morocco p.265 "Jonnart|bombardment"} That guidebook dates the attack 31 May; Augustin Bernard prints 31 March. Neither book says how many people the shells killed. {cite:augustin-bernard-le-maroc p.339 "Zenaga|bombardement"} People of the oasis tried to make its Jews fight; the Jews refused, and many left. {cite:nahum-slouschz-travels-in-north-africa p.364 "take up arms|leave the country"}
+
+In the twentieth century many families lived on money sent home. In 1951 two settled people in five were away at work, most of them in Algeria. {cite:hesperis-annual-volume-1954 p.308 "Figuig|Constantine"} The region was caught up in the events of March 1973, and Morocco's truth commission, which studied them, held a public hearing here. {cite:ier-final-report-vol-3-fr p.96 "mars 1973|Figuig"}
+
+Its census count is {{fact:population}}. A visitor meets Figuig here because an oasis that long ruled itself came to Morocco in a treaty that drew no border through the desert to its south. {cite:treaty-of-lalla-marnia-1845-fr p.1 "Figuigue|délimitation en serait superflue"}

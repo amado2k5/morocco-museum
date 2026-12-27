@@ -100,8 +100,8 @@ export const careRowsOf = (classes: readonly string[], rows: string[][] = fixesF
 /** The same for the records of the schema files: the chapters and the lands by their id, and a door that has a Wikidata id by that id. */
 export function withCareOfSchema(recs: Rec[], rows: string[][] = fixesFile().care ?? []): Rec[] {
   const byEntity = new Map(rows.filter((r) => !isRecordRow(r)).map((r) => [r[0]!, r]));
-  // The groups are written by tools/ingest/wikidata.ts, which reads their rows.
-  return withCareById(recs, rows.filter((r) => !r[0]!.startsWith('group/'))).map((r) => withCare(r, r.ext?.wikidata ? byEntity.get(r.ext.wikidata) : undefined));
+  // The Wikidata and object tools check the rows of the records they write.
+  return withCareById(recs, rows.filter((r) => !r[0]!.startsWith('group/') && !r[0]!.startsWith('object/'))).map((r) => withCare(r, r.ext?.wikidata ? byEntity.get(r.ext.wikidata) : undefined));
 }
 
 let file: FixFile | undefined;

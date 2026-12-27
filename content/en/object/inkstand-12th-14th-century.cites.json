@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1955","loc":"p.145","hash":"65d6c64bf25510e0","status":"verified","by":"hint","hint":["hors des remparts","obligé les céramistes"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1955/page/n144"},
+{"s":"source/hesperis-annual-volume-1955","loc":"p.161","hash":"88e14140317d292b","status":"verified","by":"hint","hint":["De forme polygonale","obtenu par estampage"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1955/page/n160"},
+{"s":"source/hesperis-vol-4","loc":"p.267","hash":"8b2998a9b6ceae13","status":"verified","by":"hint","terms":["Fez"],"missing":["1920"],"hint":["une seconde cuisson","vitrification de l’émail"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n265"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.81","hash":"1e4646e33bb0f934","status":"verified","by":"hint","terms":["638"],"missing":["618","Hijra"],"hint":["fabriques de papier","époque de la famine"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n79"},
+{"s":"source/jaznai-kitab-zahrat-al-as-fi-bina-madinat-fas","loc":"p.205","hash":"026553a4866362c5","status":"verified","by":"hint","terms":["400"],"hint":["machines en pierre","ateliers de céramique"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/44j0zxc4"},
+{"s":"source/met-open-access","loc":"447255","hash":"e37f55b077e7415f","status":"unverifiable-by-index"}
+]}

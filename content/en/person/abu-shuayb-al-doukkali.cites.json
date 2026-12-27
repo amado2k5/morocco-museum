@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah","loc":"p.155","hash":"2b6a1a08aeeb16d6","status":"verified","by":"hint","terms":["1913"],"missing":["Muhammad","Attabi","Hijaz"],"hint":["وزير","الدكالي","١٩١٣"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/6hdr839p"},
+{"s":"source/fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah","loc":"p.155","hash":"a86d50b17e6c2f6f","status":"verified","by":"hint","missing":["Doukkali","French","Fassi"],"hint":["وزير","الدكالي","١٩١٣"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/6hdr839p"},
+{"s":"source/fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah","loc":"p.159","hash":"9bae78d2869a9fd4","status":"verified","by":"hint","hint":["شعيب","بمصر","الاشجار"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/6hdr839p"},
+{"s":"source/fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah","loc":"p.160","hash":"cee0e77feada2862","status":"verified","by":"hint","missing":["Algeria","Tunisia"],"hint":["الرباط","شعيب","تونس"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/6hdr839p"},
+{"s":"source/nasiri-kitab-darb-nitaq-al-hisar-ala-ashab-nihayat-al-inkisar","loc":"p.127","hash":"f9a1b3f53a26f6e3","status":"verified","by":"hint","missing":["Doukkali","Prophet"],"hint":["الدكالي","الحديث"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/70rxwnzd"},
+{"s":"source/nasiri-kitab-darb-nitaq-al-hisar-ala-ashab-nihayat-al-inkisar","loc":"p.77","hash":"3670076ef49d5539","status":"verified","by":"hint","hint":["شعيب","التفسير"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/70rxwnzd"},
+{"s":"source/us-army-area-handbook-series","loc":"p.169","hash":"0f5a661ca474089d","status":"verified","by":"hint","terms":["Alawi"],"hint":["Doukkala","Salafiya"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n168"},
+{"s":"source/wikidata","loc":"Q2821727","hash":"6b7fddc8e82e4751","status":"unverifiable-by-index"}
+]}

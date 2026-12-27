@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+Salé faces Rabat across the mouth of the Bou Regreg. In the eleventh century it was the capital of a small state of the Banu Ifran, which under Tamim reached as far as Fez. {cite:hesperis-vol-2 p.16 "ifranide|Almoravides"} The Almohads gained it in 1132 and built an arsenal. In the Middle Ages it was the main trading port of the coast: it sold hides, wool, carpets, ivory and wax. {cite:le-maroc-monmarche p.217 "1132|arsenal"}
+
+In September 1260 the fleet of Alfonso X of Castile took the town by surprise. The Marinid ruler Abu Yusuf Yaqub came with his army, and the Castilians left by night, their ships full of captives. They ran out of water on the way, and gave 53 captives, most of them women and children, in exchange for some. {cite:hesperis-annual-volume-1952 p.77 "cautivos|Larache"} At Cádiz 380 captives were put ashore, and Muslims of Andalusia, above all of Jerez, paid to free them. A rumour spoke of 3,000. The sultan and others ransomed more; for some nobody paid, and their trace was lost. Yaqub walled the river side of the town and carried stones himself. {cite:hesperis-annual-volume-1952 p.79 "rescataron|Jerez"}
+
+In the seventeenth century Salé and Rabat formed a [republic](/state/republic-of-sale/) that lived by taking ships. Captives were put in deep pits and did heavy labour until monks could ransom them; notables, ship owners and merchants bought them. {cite:maurice-de-perigny-au-maroc-casablanca p.131 "silos|labeurs"} French captives wrote in August 1629 of chains and dungeons. {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.91 "cheynes|Razilly"} In November 1635 a French envoy took home 304 whom he had ransomed and left 333 behind, because the money was not enough. {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.102 "Chalard|faute de fonds"} In 1637 an English fleet shelled the town and freed 339 English people. {cite:maurice-de-perigny-au-maroc-casablanca p.130 "339|bombarde"}
+
+The republic ended in 1668, when both towns had to submit to Sultan [al-Rashid](/person/al-rashid-of-morocco/). {cite:revue-africaine-vol-63 p.106 "1668|existence indépendante"} Another writer lets it last until 1754: Salé went on governing itself for a yearly payment, until a sultan's son took both towns and laid heavy taxes on them. {cite:maurice-de-perigny-au-maroc-casablanca p.133 "1754|redevance annuelle"} French ships shelled Salé for two days in 1765, and again in [1851](/event/bombardment-of-sale/), after two French ships with grain had been plundered in the port. {cite:le-maroc-monmarche p.218 "1765|bombardent|pillage"}
+
+The town grew from 155,557 people in 1971 to 289,391 in 1982. {cite:us-army-area-handbook-series p.409 "155,557|289,391"} The last census counted {{fact:population}}. A visitor meets Salé here because its people were both captives and captors, and the sources let us count some of those who were taken. {cite:hesperis-annual-volume-1952 p.79 "cautiverio|Jerez"}

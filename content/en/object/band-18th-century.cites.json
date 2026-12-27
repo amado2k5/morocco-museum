@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1932","loc":"p.279","hash":"1f6499fb4b19c739","status":"verified","by":"hint","terms":["1912","Jouin","Fez","Tétouan","Rabat","Salé","Azemmour"],"hint":["brodaient encore en 1912","Meknés et Azemmour"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n278"},
+{"s":"source/hesperis-annual-volume-1932","loc":"p.281","hash":"985e4748307d4d98","status":"verified","by":"hint","missing":["People"],"hint":["devant de matelas","broderies d’Azemmour"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n280"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.260","hash":"5f76a1069a8bd9cc","status":"verified","by":"hint","terms":["1492"],"missing":["Jouin","Spain","Jews","Moriscos","Muslim"],"hint":["la frise aux chimères","expul"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n259"},
+{"s":"source/met-open-access","loc":"445709","hash":"1dc7a2450726b030","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"445709","hash":"98e43130176a7a18","status":"unverifiable-by-index"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.116","hash":"7fa5b34d44010157","status":"verified","by":"hint","missing":["French","Jewish"],"hint":["provenance nous est certifiée","des femmes juives"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n114"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.121","hash":"df17406f05e6ffd2","status":"verified","by":"hint","missing":["Dark"],"hint":["rinceaux à chimères","La soie grenat"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n119"}
+]}

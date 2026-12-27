@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+
+Nador lies on the shore of a lagoon, the Mar Chica, ten kilometres south of Melilla. A guidebook of about 1920 found 2,740 people here, Spaniards and Muslims, and mines of iron and lead near by. {cite:le-maroc-monmarche p.392 "Nador|Mar Chica"} Spain had pushed inland from Melilla in 1909. In the years that followed, after attacks on soldiers at Zeluán and Nador, a Spanish court tried three Moroccans in summary form and had them shot near the kasbah of Zeluán, in front of three battalions. {cite:gonzalo-calvo-espana-en-marruecos-1910-1913 p.25 "Nador|fusilados"}
+
+In July 1921 the men of the Rif broke the Spanish army at [Annual](/event/battle-of-annual/). The garrisons of Nador, Zeluán and Monte Arruit held out for a time and then surrendered; the tribesmen massacred them. {cite:walter-b-harris-france-spain-and-the-rif p.85 "Nador|massacred"} Nador is six miles from Melilla, yet no help came. Airmen reported roads strewn with the bodies of soldiers, some of them tortured and mutilated. Spain later acknowledged at least 16,000 dead soldiers in the whole disaster. {cite:walter-b-harris-france-spain-and-the-rif p.86 "Nador|16,000"} When a new Spanish army came back that autumn, it found the country in ruins and strewn with unburied bodies. The English journalist Walter Harris, who tells all this, gives no number for the Moroccan dead on these pages. {cite:walter-b-harris-france-spain-and-the-rif p.88 "unburied corpses|Zeluan"}
+
+In January 1984 protests that had begun among students in the centre and south spread to the poorer towns of the north and turned into riots, above all in Nador. The government spoke of 24 dead in the country; most outside observers gave far higher numbers. Some 1,500 to 2,000 people were arrested. {cite:us-army-area-handbook-series p.391 "24 people were killed|far higher estimates"} King Hassan II reminded the north on television of the force he had used in the Rif in [1958](/event/rif-uprising-1958/). {cite:us-army-area-handbook-series p.391 "Nador|114"}
+
+Twenty years later the truth commission established that 16 people had died in Nador and the places around it. {cite:ier-final-report-vol-1-fr p.68 "Nador|avoisinantes"} It found that in Nador, among other places, agents of the state had at times fired on their own initiative, at people who had taken no part in the protest. {cite:ier-final-report-vol-2-fr p.86 "Nador|armes à feu"} The bodies were brought to the Hassani hospital. Soldiers surrounded it, and families were not allowed to see their dead. In the hospital's register of deaths, 24 days are missing. The commission could not find out where the dead of Nador were buried. {cite:ier-final-report-vol-2-fr p.84 "Hassani|Zghenghen"}
+
+The last census counted {{fact:population}}. A visitor meets Nador here because two of the hardest chapters in the history of the Rif, 1921 and 1984, passed through this town. {cite:walter-b-harris-france-spain-and-the-rif p.85 "Nador|Zeluan"}

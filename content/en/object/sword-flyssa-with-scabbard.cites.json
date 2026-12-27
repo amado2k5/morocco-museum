@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-vol-4","loc":"p.160","hash":"16aaaeb4cb5fbda4","status":"verified","by":"hint","hint":["importées","koumias"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n158"},
+{"s":"source/hesperis-vol-4","loc":"p.161","hash":"56ec9b284c23e45c","status":"verified","by":"hint","terms":["Algeria"],"hint":["flissa","droit"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n159"},
+{"s":"source/hesperis-vol-4","loc":"p.163","hash":"bcbbb528a2abf1af","status":"verified","by":"hint","missing":["European","English","Spanish"],"hint":["européennes","espagnole"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n161"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.4 p.582","hash":"3d137f5db03f462a","status":"verified","by":"hint","missing":["William","Slane","Algiers"],"hint":["Flissa","Alger"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-4/page/n581"},
+{"s":"source/met-open-access","loc":"31188","hash":"bf81d9fcc0ee9cce","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"31765","hash":"51b3f185f0433426","status":"unverifiable-by-index"}
+]}
