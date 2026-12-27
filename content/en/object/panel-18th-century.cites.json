@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1932","loc":"p.283","hash":"b2686d1c658f6882","status":"verified","by":"hint","terms":["Fez"],"hint":["broderie de Fez se caractérise","double face"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n282"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.262","hash":"f53c9ee6622a72da","status":"verified","by":"hint","terms":["Fez"],"missing":["Syria"],"hint":["étoile à","monuments de l’art syrien"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n261"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.264","hash":"a35361bb1bfea5c9","status":"verified","by":"hint","terms":["Balkans","Asia"],"missing":["Minor"],"hint":["femmes turques ou circas","nulle part ailleurs au Maroc"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n263"},
+{"s":"source/met-open-access","loc":"450568","hash":"24a3a5a22e4d72c1","status":"unverifiable-by-index"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.71","hash":"419ff7b2b9694d94","status":"verified","by":"hint","hint":["sans tracé préalable","points comptés"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n69"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.94","hash":"3fd68844f9237634","status":"verified","by":"hint","hint":["surface couverte par un","décors muraux"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n92"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.95","hash":"e0edc2de927cb1b1","status":"verified","by":"hint","hint":["broderies de Fès sont monochromes","des mauves tendres"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n93"}
+]}

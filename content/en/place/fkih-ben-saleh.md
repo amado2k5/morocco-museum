@@ -1,0 +1,12 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+
+Fkih Ben Saleh stands in French books of the years after the First World War as a market in the plain of the Tadla. One guidebook calls it Souk El Arba du Fkih Ben Salah, the Wednesday market of Fkih Ben Salah, and describes a large settlement some fifty kilometres from Boujad. {cite:le-maroc-monmarche p.194 "Fkih Ben Salah|Marché important"} A second road, from Kasba Tadla, crossed the fertile land of the Beni Amir and met the first one there. {cite:le-maroc-monmarche p.196 "région fertile|Boujad"}
+
+The Beni Amir were one of nine tribes of the Tadla. In 1883 the French explorer Charles de Foucauld was told that each could put about three thousand horsemen in the field. They lived in tents, kept great herds of camels and sheep, and farmed the banks of the Oum er-Rbia. Eight of the nine did not obey the sultan; the one authority they recognised was the religious leader of Boujad. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.78 "insoumises|nomades"} The river itself ran through the lands of the Beni Amir and the Beni Moussa. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.298 "Ichqern|Tadla"} The guidebook puts all the people of the Tadla at 375,000 and counts 411,000 sheep. {cite:le-maroc-monmarche p.189 "Beni Amir|marabout"}
+
+Water changed this life. Under French colonial rule, which began in 1912 and went by the name of protectorate, the administration set out to irrigate the plain. {cite:hesperis-annual-volume-1951 p.103 "Beni Moussa avant|irrigation"} A review printed in 1948 admits that most of the Beni Amir at first opposed the works that were meant to help them. Its author defends the scheme, but grants that the officials made errors, and speaks of an "incident" at Dkissa without saying what happened there. The page gives no word from the farmers themselves. {cite:hesperis-annual-volume-1948 p.443 "Dkissa|multiples résistances"} By 1945 an office for the Beni Amir was at work; a trainee official listed it among examples of farm development. {cite:hesperis-annual-volume-1951 p.103 "Beni Moussa avant|Kasserine"}
+
+The library of this museum holds no page on the first houses of the town or on the holy man whose name it seems to bear. The last census counted {{fact:population}} in it. A visitor meets Fkih Ben Saleh here because the change from tents and herds to canals and fields, which remade the plains of Morocco, happened around this market. {cite:le-maroc-monmarche p.194 "Fkih Ben Salah|Marché important"}

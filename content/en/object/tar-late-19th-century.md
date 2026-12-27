@@ -1,0 +1,9 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+Pairs of brass discs sit in the painted frame of this tambourine, 21.6 centimetres across. A green skin is stretched over the wood. The [Metropolitan Museum of Art](/holder/the-metropolitan-museum-of-art/) in New York lists it as Moroccan, from the late 19th century. It was part of the Crosby Brown Collection, which reached the museum in 1889 {cite:met-open-access 501885}. A second [Tar, late 19th century](/object/tar-late-19th-century-2/) is wider, one foot across {cite:met-open-access 501925}.
+
+The discs are the voice of the tar. A French study of [Rabat](/place/rabat/) explains that they strike each other at every blow on the skin {cite:archives-marocaines-vol-8 p.201 "disques|cuivre"}. Townspeople loved soft music, a study of the songs of [Fez](/place/fez/) says, and the tar was the last drum left in their bands. Some players even took off its skin, so that only the quiet ring of the discs was heard {cite:hesperis-vol-4 p.279 "cymbalettes|peau"}. In [Marrakech](/place/marrakech/) Eugène Aubin was invited to dinner and a concert. Three men sang to a violin, a lute and a tar, and seven women played, sang and danced {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.67 "basque|guitare"}.
+
+Edmond Doutté writes that dancers in the [Doukkala](/group/doukkala/) did not know it {cite:edmond-doutte-merrakech p.274 "connaissent|chanteurs"}. Among the Rehamna, near Marrakesh, he did find a small one, the *triya* {cite:edmond-doutte-merrakech p.326 "triya|bendaïr"}. The Marquis de Segonzac calls it the Spanish tambourine, and keeps it apart from the bendir, the round drum of Amazigh villages {cite:marquis-de-segonzac-voyages-au-maroc-1899-1901 p.170 "bendir|espagnol"}. A visitor meets this tar here because it is Moroccan, and its light ring kept time in the music of Moroccan towns.

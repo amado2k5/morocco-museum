@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-1904","loc":"p.145","hash":"0b7aee407f39c6bc","status":"verified","by":"hint","missing":["Fez","Georges","Salmon"],"hint":["grand nombre","Tanger"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00marogoog/page/n143"},
+{"s":"source/archives-marocaines-1904","loc":"p.145","hash":"640733bf4e7f2766","status":"verified","by":"hint","hint":["daraboukas","sucre"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00marogoog/page/n143"},
+{"s":"source/archives-marocaines-1904","loc":"p.147","hash":"9f18e841e7252e68","status":"verified","by":"hint","hint":["raccourci","frappant"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00marogoog/page/n145"},
+{"s":"source/hesperis-annual-volume-1949","loc":"p.365","hash":"b1829ef0e1841358","status":"verified","by":"hint","missing":["Brunot","Amazigh","Arabic"],"hint":["agwal","berbères"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1949/page/n364"},
+{"s":"source/marquis-de-segonzac-voyages-au-maroc-1899-1901","loc":"p.170","hash":"b0d57d83835e3447","status":"verified","by":"hint","terms":["Tétouan","Tangier"],"hint":["goual","Tetouan"],"offset":0,"leaf":"https://archive.org/details/voyagesaumaroc1800sego/page/n168"},
+{"s":"source/met-open-access","loc":"501042","hash":"9f1fb2d250d074cc","status":"unverifiable-by-index"}
+]}

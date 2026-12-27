@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1932","loc":"p.286","hash":"d518c8f1dee82661","status":"verified","by":"hint","hint":["étaient inconnus au Maroc","échantillonnés sur toile"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n285"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.266","hash":"3999569afc942dbd","status":"verified","by":"hint","missing":["Christian"],"hint":["lampadaires qui ornent","autels chrétiens"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n265"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.267","hash":"682528e64374fbbf","status":"verified","by":"hint","terms":["1609","1610","Bou","Regreg"],"missing":["Philip"],"hint":["derniers Morisques","embouchure du Bou"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n266"},
+{"s":"source/met-open-access","loc":"445949","hash":"d06ff8a5e9825501","status":"unverifiable-by-index"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.46","hash":"936c57de026e438b","status":"verified","by":"hint","terms":["Salé"],"hint":["deux marquettes","pendant l apprentissage"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n44"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.47","hash":"58c47a6587d95bf1","status":"verified","by":"hint","hint":["ancienne de Salé","encouragement de la"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n45"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.48","hash":"29af52d6dbcab3ff","status":"verified","by":"hint","hint":["une plus nerveuse","parallélisme des deux marquettes"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n46"}
+]}

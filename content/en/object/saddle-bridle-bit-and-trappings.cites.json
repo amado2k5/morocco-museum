@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-1905","loc":"p.95","hash":"e1623b810bf862f5","status":"verified","by":"hint","missing":["Loukkos"],"hint":["au nombre de douze","la sueur du cheval"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00unkngoog/page/n94"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.229","hash":"66c81d1a0cc28f52","status":"verified","by":"hint","hint":["tribus du Tadla","refondre"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n228"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.232","hash":"8ad26100ef93fbf0","status":"verified","by":"hint","terms":["Goichon"],"missing":["Fez","1930"],"hint":["bois de peuplier","cuir de chameau"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n231"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.232","hash":"d3a402431dd4554b","status":"verified","by":"hint","missing":["Jewish","Muslim"],"hint":["fabriquée par les juifs","des musulmanes"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n231"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.236","hash":"b59ccf327a0d3f9a","status":"verified","by":"hint","hint":["douze ou quatorze","travail très dur"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n235"},
+{"s":"source/marquis-de-segonzac-voyages-au-maroc-1899-1901","loc":"p.134","hash":"4e9f519deafc8222","status":"verified","by":"hint","hint":["ruptures fréquentes","chute du cavalier"],"offset":0,"leaf":"https://archive.org/details/voyagesaumaroc1800sego/page/n132"},
+{"s":"source/met-open-access","loc":"31910","hash":"9d8d9ad117ffd7a8","status":"unverifiable-by-index"}
+]}

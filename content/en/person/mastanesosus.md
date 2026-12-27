@@ -1,0 +1,11 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+Sardinia, Africa, the kingdom of Hiempsal, the kingdom of Mastanesosus, Mauretania and then the strait: this was the road of the Roman Vatinius to Spain in 62 BCE. Cicero lists the stages in a speech against him {cite:stephane-gsell-histoire-ancienne-de-lafrique-du-nord v.7 p.272 "Vatinius|Hiempsal"}. The list shows where this king ruled. On one side of him lay the Numidia of Hiempsal, and on the other lay Mauretania {cite:stephane-gsell-histoire-ancienne-de-lafrique-du-nord v.5 p.169 "Hiempsal|Cicéron"}.
+
+The historian Stéphane Gsell therefore counts Mastanesosus among the kings of Numidia, and not of Mauretania. He writes that this king held one part of the Numidia that Masinissa, Micipsa and Jugurtha had once ruled whole {cite:stephane-gsell-histoire-ancienne-de-lafrique-du-nord v.5 p.173 "Micipsa|Jugurtha"}. The kingdom lay in the west of Numidia, and Gsell thinks that it was fairly large, or Cicero would not have named it. No text gives its border with Mauretania. Gsell would draw that border further west than other scholars do, but he adds that nothing is certain {cite:stephane-gsell-histoire-ancienne-de-lafrique-du-nord v.7 p.272 "frontière|affirmer"}.
+
+Some bronze coins may belong to Mastanesosus. They carry letters of the late Punic script, which leaves out the vowels, and Gsell reads them as "Mastaneçan(?), royal person" {cite:stephane-gsell-histoire-ancienne-de-lafrique-du-nord v.5 p.169 "bronzes|royale"}. The same script stands on coins of Juba I in Numidia and of Bocchus in Mauretania {cite:stephane-gsell-histoire-ancienne-de-lafrique-du-nord v.6 p.139 "néopunique|Bocchus"}.
+
+Later writers name a "Masinissa" and a "Masanasses" in the same region. These may be three kings one after another. Gsell does not rule out that they are one man, whose reign began before 81 BCE and ended in 46 BCE. The Masanasses of 46 BCE was an ally of Juba I. When Julius Caesar won, he gave the land of Masanasses to [Bocchus II](/person/bocchus-ii/) and to the Italian Sittius {cite:stephane-gsell-histoire-ancienne-de-lafrique-du-nord v.7 p.298 "Masanassès|Sittius"}. Mastanesosus thus stands beside the history of ancient Morocco: his land was the eastern neighbour of the [Kingdom of Mauretania](/state/kingdom-of-mauretania/), and part of it may have passed to a Mauretanian king.

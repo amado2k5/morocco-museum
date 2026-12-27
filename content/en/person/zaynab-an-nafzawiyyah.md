@@ -1,0 +1,12 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+People called Zaynab "the Magician", because she judged so well and knew so much of affairs, says the [Rawd al-Qirtas](/work/rawd-al-qirtas/), a chronicle of the fourteenth century {cite:ibn-abi-zar-roudh-el-kartas p.209 "Zyneb|Magi"}. In that book her father, Ishaq, is a merchant from Kairouan {cite:ibn-abi-zar-roudh-el-kartas p.209 "Ishac|Kairouan"}.
+
+She lived in [Aghmat](/monument/aghmat/), south of the place where Marrakesh was to rise. Ibn Khaldun counts the men in her life. She was first the concubine of Yusuf ibn Ali, a shaykh of the Urika, and then the wife of Laqqut, the emir of the town {cite:ibn-khaldun-histoire-des-berberes v.2 p.81 "concubine|Laghout"}. In 1059 the Almoravids took Tadla and killed Laqqut there. Their emir, [Abu Bakr ibn Umar](/person/abu-bakr-ibn-umar-al-lamtuni/), married her {cite:ibn-khaldun-histoire-des-berberes v.3 p.282 "Zeineb|épousa"}. The Bayan of [Ibn Idhari](/person/ibn-idhari/) tells it another way: she had turned down shaykhs and emirs, and said that she would marry only the man who ruled the whole Maghrib {cite:hesperis-annual-volume-1959 p.170 "Zaynab|rechazó"}. The same book passes on what was said of her, that spirits spoke to her or that she was a sorceress {cite:hesperis-annual-volume-1959 p.171 "hechicera|genios"}.
+
+When Abu Bakr left for the Sahara he divorced her, and told her to marry his cousin, [Yusuf ibn Tashfin](/person/youssef-ibn-tashfin/) {cite:ibn-abi-zar-roudh-el-kartas p.210 "Zyneb|Tachefyn"}. She did. Later Abu Bakr came back to take up his power again, and Yusuf asked Zaynab what to do. In the Rawd al-Qirtas she answers that his cousin did not like to shed blood: Yusuf should meet him without the old courtesies, as an equal, and give him rich presents {cite:ibn-abi-zar-roudh-el-kartas p.211 "Zyneb|cadeaux"}. Yusuf kept the Maghrib. The chronicle says that her skill in politics won him most of it {cite:ibn-abi-zar-roudh-el-kartas p.210 "conquête|habile"}.
+
+The books do not agree on her death. The Rawd al-Qirtas puts it in 464 of the Hijra {cite:hesperis-annual-volume-1959 p.170 "Zaynab|464"}. In the Bayan she bore Yusuf a first son that same year and another five years later {cite:hesperis-annual-volume-1959 p.170 "primogenito|469"}. A visitor meets Zaynab here because the chroniclers of Morocco name her as a counsellor of the man who founded [Marrakesh](/place/marrakech/) {cite:augustin-bernard-le-maroc p.114 "Zineb|conseillère|Merrakech"}.

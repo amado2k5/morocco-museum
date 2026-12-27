@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1932","loc":"p.283","hash":"88ad3d76e78bb4d0","status":"verified","by":"hint","hint":["le salaire est proportionné","pesé avant et après"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n282"},
+{"s":"source/hesperis-annual-volume-1932","loc":"p.286","hash":"618e6ff9e86934cf","status":"verified","by":"hint","missing":["Others"],"hint":["la principale distraction","sur les esclaves ou les domestiques"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n285"},
+{"s":"source/hesperis-annual-volume-1932","loc":"p.287","hash":"6c4f5323086036ac","status":"verified","by":"hint","hint":["gratuit à Fez","reste acquis"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n286"},
+{"s":"source/met-open-access","loc":"447681","hash":"b7ae803b64c4672f","status":"unverifiable-by-index"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.70","hash":"3ee445ba1277a31a","status":"verified","by":"hint","missing":["Black"],"hint":["des métiers à broder","des leçons chez leur"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n68"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.99","hash":"5df6a97bc96a7a9b","status":"verified","by":"hint","hint":["nombre des élèves","un peu de miel"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n97"}
+]}

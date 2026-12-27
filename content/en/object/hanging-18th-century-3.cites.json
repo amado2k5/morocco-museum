@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1932","loc":"p.280","hash":"b22611e605debfbc","status":"verified","by":"hint","hint":["garniture de glace","quarante jours"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n279"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.262","hash":"10ff4a1442766382","status":"verified","by":"hint","terms":["Tétouan","1492"],"missing":["Andalusian","Muslims","Jews"],"hint":["repeuplée","chute de Grenade"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n261"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.269","hash":"34a506a40dc29aa8","status":"verified","by":"hint","terms":["Jouin","Tétouan"],"hint":["nombre d’Algériens se réfugièrent","témoins des faits"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n268"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.269","hash":"a2b6af4cd838cab3","status":"verified","by":"hint","terms":["Jouin","Tétouan"],"missing":["Spain","Chefchaouen"],"hint":["Maures andalous","Tétouan"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n268"},
+{"s":"source/met-open-access","loc":"451811","hash":"fbaee8a5b40c1d22","status":"unverifiable-by-index"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.124","hash":"5c5c3434fdfdde1d","status":"verified","by":"hint","missing":["Skilled"],"hint":["un millier de femmes","collection"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n122"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.125","hash":"caecc41150149e94","status":"verified","by":"hint","hint":["posent sur leurs genoux","identifier les broderies"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n123"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.130","hash":"94d1fa88eb00ed51","status":"verified","by":"hint","hint":["un fond jaune de taffetas","violettes, oranges, rouges"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n128"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.19","hash":"1a13a59669f509aa","status":"verified","by":"hint","hint":["viennent en droite ligne","Les femmes apportèrent leurs ouvrages"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n17"}
+]}

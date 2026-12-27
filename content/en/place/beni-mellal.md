@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+Springs break from the foot of a cliff a kilometre from Beni Mellal, and in 1883 six canals carried their water into the town and its gardens. The French explorer Charles de Foucauld, who saw them that year, put the people of the town at about three thousand, three hundred of them Jews. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.92 "3000 habitants|300 Israélites"} The town lies where the Middle Atlas meets the plain of the Tadla. It had an older neighbour: by one account the medieval town of Day stood about two kilometres away. {cite:hesperis-annual-volume-1947 p.58 "Sidi Ahmed|Beni Mellal"} Almohad troops took the fortress of Day in the twelfth century and led people away as captives. The caliph Abd al-Mu'min took one of them, a Sanhaja woman, as his concubine; their son Abu Said became a governor. {cite:hesperis-annual-volume-1947 p.58 "captifs|concubine"}
+
+Grapes, figs, pomegranates, peaches, lemons and olives from these gardens fed the markets of the Tadla. Politics was harder. A third of the townspeople, tired of war between tribes and of unsafe roads, wished for the sultan's rule; the others held to their independence. Then, in 1883, Sultan [Moulay Hassan](/person/hassan-i-of-morocco/) came with an army. His opponents went up into the mountains. Those who had wanted him stayed, and he made them pay 50,000 francs for everyone. After that, Foucauld wrote, the sultan had no party left in the town. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.93 "raisins|citrons"}
+
+[A fortress](/monument/kasbah-of-beni-mellal/) stood over the houses. A French guidebook says that Sultan [Moulay Slimane](/person/moulay-slimane/) restored it, that it lay in ruins all the same, and that French troops had held the town since 1916. {cite:le-maroc-monmarche p.195 "Moulay Slimane|1916"} The French army, which had served the colonial government since the treaty of 1912, made it part of a line of posts facing the tribes that were not yet conquered. {cite:p-f-rabbe-au-maroc p.43 "Béni Mellal|Azilal"}
+
+After independence the region was again under pressure. In 1960 the state forced people of Beni Mellal, Azilal and Marrakesh to serve its troops, and Morocco's truth commission later took up their requests. {cite:ier-final-report-vol-4-fr p.93 "réquisition|1168 requêtes"} People who took part in the commission's debates named Beni Mellal among the regions that grave violations had hurt first and neglect second. {cite:ier-final-report-vol-4-fr p.65 "Khenifra|marginalisation"} The protests of January 1984 reached the town as well; there, the commission found, nobody was killed. {cite:ier-final-report-vol-2-fr p.86 "fait de victimes|Marrakech"}
+
+The last census counted {{fact:population}}. A visitor meets Beni Mellal here because its springs show why people settled along this edge of the Atlas, and its quarrels show what Moroccans expected, and feared, from a sultan. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.93 "raisins|citrons"}

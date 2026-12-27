@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-1904","loc":"p.145","hash":"4375e2a3b3c31f6f","status":"verified","by":"hint","terms":["Tangier"],"missing":["Salmon","1904"],"hint":["nombre","Tanger"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00marogoog/page/n143"},
+{"s":"source/archives-marocaines-vol-20","loc":"p.274","hash":"6c9c9980ff8dde2d","status":"verified","by":"hint","terms":["Heddawa"],"hint":["taridja","doigts"],"offset":0,"leaf":"https://archive.org/details/ArchivesMarocaines.VolXX.1913LEGHARB./page/n273"},
+{"s":"source/edmond-doutte-merrakech","loc":"p.274","hash":"c2ea57b54f2f0355","status":"verified","by":"hint","hint":["amphores","chaussures"],"offset":0,"leaf":"https://archive.org/details/merrkech00doutgoog/page/n273"},
+{"s":"source/edmond-doutte-merrakech","loc":"p.326","hash":"4b5a32ab19af8e72","status":"verified","by":"hint","hint":["arîja","agouâl"],"offset":0,"leaf":"https://archive.org/details/merrkech00doutgoog/page/n325"},
+{"s":"source/edmond-doutte-merrakech","loc":"p.380","hash":"d2741d0502eeb8fe","status":"verified","by":"hint","missing":["People"],"hint":["feux","sauter"],"offset":0,"leaf":"https://archive.org/details/merrkech00doutgoog/page/n379"},
+{"s":"source/eugene-aubin-l-e-descos-le-maroc-daujourdhui","loc":"p.310","hash":"56f38a6b54360f91","status":"verified","by":"hint","missing":["Fez"],"hint":["tambourins","musettes"],"offset":0,"leaf":"https://archive.org/details/lemarocdaujourdh00desc/page/n308"},
+{"s":"source/met-open-access","loc":"500974","hash":"b923d1dd47862b7b","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"500976","hash":"27beb23485e5ae29","status":"unverifiable-by-index"},
+{"s":"source/villes-et-tribus-du-maroc-vol-2","loc":"p.207","hash":"ec6beb6d138bbbdc","status":"verified","by":"hint","terms":["Chaouia"],"missing":["Women"],"hint":["chanteuses","concerts"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu02missuoft/page/n205"}
+]}

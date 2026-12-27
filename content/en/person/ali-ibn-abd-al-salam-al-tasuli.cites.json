@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-vol-15","loc":"p.123","hash":"b0227cb8ecd497ac","status":"verified","by":"hint","missing":["French","Tasuli","Archives"],"hint":["Tsouli","Bellaire"],"offset":0,"leaf":"https://archive.org/details/ArchivesMarocaines.VolXV.1909./page/n122"},
+{"s":"source/dawud-mukhtasar-tarikh-titwan","loc":"p.277","hash":"264f2b33c34764ad","status":"verified","by":"hint","missing":["Ash","Tasuli"],"hint":["التسولي","اشعاش"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/q2bvqdfk"},
+{"s":"source/hesperis-annual-volume-1931","loc":"p.90","hash":"0712a3a7a48434ea","status":"verified","by":"hint","terms":["Islam"],"hint":["Mdidech","légitimant"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1931/page/n89"},
+{"s":"source/jazairi-kitab-tuhfat-al-zair-fi-maathir-al-amir-abd-al-qadir","loc":"v.1 p.210","hash":"b8b9479b12b8173f","status":"verified","by":"hint","missing":["Muslims"],"hint":["سقاط","الزكاة"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/rfj6q9ww"},
+{"s":"source/jazairi-kitab-tuhfat-al-zair-fi-maathir-al-amir-abd-al-qadir","loc":"v.1 p.211","hash":"3fc8ab7b65a0b586","status":"verified","by":"hint","missing":["Abd","Rahman","Tasuli"],"hint":["التسولي","السلطان"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/rfj6q9ww"},
+{"s":"source/jazairi-kitab-tuhfat-al-zair-fi-maathir-al-amir-abd-al-qadir","loc":"v.1 p.212","hash":"a7af7a97b08bbd30","status":"verified","by":"hint","hint":["الاسهاب","اختصاره"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/rfj6q9ww"},
+{"s":"source/jazairi-kitab-tuhfat-al-zair-fi-maathir-al-amir-abd-al-qadir","loc":"v.1 p.213","hash":"14ff7d315f03e62f","status":"verified","by":"hint","missing":["Tasuli"],"hint":["لقاصر","عسير"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/rfj6q9ww"},
+{"s":"source/murir-kitab-al-abhath-al-samiyah-fi-al-mahakim-al-islamiyah","loc":"v.1 p.111","hash":"5dd4a49b032a252f","status":"verified","by":"hint","hint":["بهجة","التسولي"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/8pk0pcgh"}
+]}

@@ -1,7 +1,7 @@
 ---
 by: Claude Opus 5.6
 written: 2026-12-27
-care: violence, famine
+care: violence, famine, slavery, epidemic
 ---
 
 "The salt place" is what *mellah* means in the Arabic of the Jews of [Fez](/place/fez/). Two scholars who wrote down that speech in 1932 explain that the Jews of the town were settled on ground with that name, that the name passed to their quarter, and that it then came to be used for every Jewish quarter in Morocco. {cite:hesperis-annual-volume-1932 p.10 "la saline|quartier assigné|melláh"} Nahum Slouschz, a Jewish scholar who travelled in Morocco, also took it for an old name of the place, and he did not think that it came from the salting of heads. Some sultans, he adds, did force Jews to salt the heads of executed people. {cite:nahum-slouschz-travels-in-north-africa p.388 "ancient local name|executed criminals|etymology"}

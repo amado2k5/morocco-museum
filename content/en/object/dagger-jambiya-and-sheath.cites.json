@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1939","loc":"p.12","hash":"b8ce00a4c07db513","status":"verified","by":"hint","hint":["rhinocéros","argent"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n11"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.13","hash":"6394fda30b8c4737","status":"verified","by":"hint","hint":["makhzen","garde"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n12"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.15","hash":"a227bf129d223d6d","status":"verified","by":"hint","terms":["Buttin"],"hint":["corne","solidité"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n14"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.16","hash":"a4dd657c7aa99cba","status":"verified","by":"hint","terms":["Sahara"],"missing":["Central","Africa"],"hint":["caravanes","Sahara"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n15"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.20","hash":"d3e96ff9c0386f9c","status":"verified","by":"hint","missing":["Buttin"],"hint":["parure","insigne"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n19"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.9","hash":"4c593e0457ac3c87","status":"verified","by":"hint","hint":["burnous","cordelière"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n8"},
+{"s":"source/met-open-access","loc":"31758","hash":"87c4bbb9fa7295e4","status":"unverifiable-by-index"}
+]}

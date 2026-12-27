@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-vol-4","loc":"p.268","hash":"de0f5dafbb9a30df","status":"verified","by":"hint","hint":["manœuvre un archet","en claire-voies"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n266"},
+{"s":"source/maurice-de-perigny-au-maroc-casablanca","loc":"p.220","hash":"1478c5505e0079c4","status":"verified","by":"hint","hint":["balustrade de moucharabieh","réservée à la mosquée"],"offset":0,"leaf":"https://archive.org/details/aumaroccasablanc00pruoft/page/n218"},
+{"s":"source/met-open-access","loc":"456945","hash":"64333e06f8d75834","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"456946","hash":"64333e06f8d75834","status":"unverifiable-by-index"},
+{"s":"source/residence-generale-la-renaissance-du-maroc","loc":"p.439","hash":"b3e1ad9e285cce4d","status":"verified","by":"hint","terms":["Bou","Meknes"],"missing":["Inania","Madrasa"],"hint":["balustrade en moucharabiehs","tourne autour de la cour"],"offset":0,"leaf":"https://archive.org/details/larenaissancedum00raba/page/n433"}
+]}

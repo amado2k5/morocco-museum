@@ -1,0 +1,11 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: epidemic
+---
+
+A quarter of [Sijilmasa](/place/sijilmasa/) called Lamata seems to have given him his name, says the historian Évariste Lévi-Provençal, who corrects the common form al-Lamti to al-Lamati. {cite:e-levi-provencal-les-historiens-des-chorfa p.330 "Lamata|Sijilmâsa"} He was born there around 1090 AH, and a cousin, Ahmad al-Habib, taught him. {cite:e-levi-provencal-les-historiens-des-chorfa p.330 "1090|el-Habîb"} In 1110 AH he went to [Fez](/place/fez/). His teachers there included the judge Burdula, al-Masnawi and Muhammad ibn Abd al-Qadir al-Fasi. {cite:e-levi-provencal-les-historiens-des-chorfa p.330 "1110|Bordola|Mohammed"}
+
+He became the disciple of [Abd al-Aziz al-Dabbagh](/person/abd-al-aziz-ibn-masud-ad-dabbag/). {cite:e-levi-provencal-les-historiens-des-chorfa p.330 "ed-Dabbâgh|disciple"} The book in which he set down what he heard from him, al-Ibriz, was printed twice in Cairo, in 1278 and 1304 AH. {cite:e-levi-provencal-les-historiens-des-chorfa p.331 "1278|1304|Caire"} Libraries in [Rabat](/place/rabat/) keep other works of his in manuscript. One is on theology. {cite:e-levi-provencal-les-manuscrits-arabes-de-rabat-vol-1 p.59 "Mobârak|Lamti"} One is on grammar, finished in 1147 AH. {cite:e-levi-provencal-les-manuscrits-arabes-de-rabat-vol-1 p.122 "1147|Mobârak"} He taught in his turn. Hamdun al-Juti, who wrote the first book on the sharifs of [Ouezzane](/place/ouazzane/), was his pupil in Fez. {cite:e-levi-provencal-les-historiens-des-chorfa p.347 "Wâzzân|Hamdoûn"}
+
+Lévi-Provençal dates his death to 4 July 1743, and notes that al-Kattani leaves open the year, 1155 or 1156 AH. {cite:e-levi-provencal-les-historiens-des-chorfa p.331 "1743|1156"} He died of the plague, says a note in the edition of the history of [Akansus](/person/ahmad-akansus/). {cite:muhammad-b-ahmad-al-kansusi-al-jaysh-al-aramram-al-khumasi v.1 p.250 "السجلماسي|بالطاعون"} He was buried in the mausoleum of his master, in the cemetery that faces Bab al-Futuh. {cite:e-levi-provencal-les-historiens-des-chorfa p.331 "Bâb|mausolée"} So a visitor finds the two names at one tomb in Fez: the man who spoke, and the man who wrote it down.

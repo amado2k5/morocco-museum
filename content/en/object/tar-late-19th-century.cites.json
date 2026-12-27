@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-vol-8","loc":"p.201","hash":"688680b0289c1930","status":"verified","by":"hint","terms":["Rabat"],"missing":["French"],"hint":["disques","cuivre"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai05marogoog/page/n199"},
+{"s":"source/edmond-doutte-merrakech","loc":"p.274","hash":"46954e30652afc45","status":"verified","by":"hint","terms":["Doukkala"],"hint":["connaissent","chanteurs"],"offset":0,"leaf":"https://archive.org/details/merrkech00doutgoog/page/n273"},
+{"s":"source/edmond-doutte-merrakech","loc":"p.326","hash":"09f582fc6a41496d","status":"verified","by":"hint","terms":["Rehamna"],"missing":["Marrakesh"],"hint":["triya","bendaïr"],"offset":0,"leaf":"https://archive.org/details/merrkech00doutgoog/page/n325"},
+{"s":"source/eugene-aubin-l-e-descos-le-maroc-daujourdhui","loc":"p.67","hash":"660d407e1b0c76fb","status":"verified","by":"hint","hint":["basque","guitare"],"offset":0,"leaf":"https://archive.org/details/lemarocdaujourdh00desc/page/n65"},
+{"s":"source/hesperis-vol-4","loc":"p.279","hash":"ff39edf82c446014","status":"verified","by":"hint","hint":["cymbalettes","peau"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n277"},
+{"s":"source/marquis-de-segonzac-voyages-au-maroc-1899-1901","loc":"p.170","hash":"1a11b6783f17f9dd","status":"verified","by":"hint","missing":["Spanish","Amazigh"],"hint":["bendir","espagnol"],"offset":0,"leaf":"https://archive.org/details/voyagesaumaroc1800sego/page/n168"},
+{"s":"source/met-open-access","loc":"501885","hash":"0aadb7d9a290f3ad","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"501925","hash":"e1f24974634b265f","status":"unverifiable-by-index"}
+]}

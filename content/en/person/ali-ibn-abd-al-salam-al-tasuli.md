@@ -1,0 +1,11 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+---
+[Tetouan](/place/tetouan/) kept papers that its judge Ali ibn Abd al-Salam al-Tasuli signed in 1250 of the Hijra. The town's historian, Muhammad Dawud, found the judge's signature almost impossible to read. Al-Tasuli judged there in 1250 and 1251, after he had been a judge in [Fez](/place/fez/). The governor Ash'ash worked a plot against al-Tasuli, and the sultan took him out of office {cite:dawud-mukhtasar-tarikh-titwan p.277 "التسولي|اشعاش"}.
+
+At the end of 1252 an envoy of the emir Abd al-Qadir, who was fighting the French in Algeria, set out for Fez. The envoy brought gifts and questions. The emir wanted to know how he might treat Muslims who dealt with the enemy, and those who refused to pay for the war {cite:jazairi-kitab-tuhfat-al-zair-fi-maathir-al-amir-abd-al-qadir v.1 p.210 "سقاط|الزكاة"}. The sultan, [Abd al-Rahman of Morocco](/person/abd-al-rahman-of-morocco/), passed the questions to al-Tasuli and ordered him to answer them clearly and in full {cite:jazairi-kitab-tuhfat-al-zair-fi-maathir-al-amir-abd-al-qadir v.1 p.211 "التسولي|السلطان"}. Al-Tasuli opened with a modest word: such a task was hard for a man of small knowledge {cite:jazairi-kitab-tuhfat-al-zair-fi-maathir-al-amir-abd-al-qadir v.1 p.213 "لقاصر|عسير"}. His answer was so long that the emir's biographer shortened it {cite:jazairi-kitab-tuhfat-al-zair-fi-maathir-al-amir-abd-al-qadir v.1 p.212 "الاسهاب|اختصاره"}.
+
+A French study of 1931 sums it up. The answer allowed war on Muslims who refused to obey an established prince, and this helped the emir. It also forbade treaties with an unbeliever who held a land of Islam {cite:hesperis-annual-volume-1931 p.90 "Mdidech|légitimant"}. A French translation of a legal opinion by al-Tasuli came out later in the *Archives marocaines* {cite:archives-marocaines-vol-15 p.123 "Tsouli|Bellaire"}.
+
+Al-Tasuli's commentary on the *Tuhfa*, a law book in verse, stayed in use. A later Moroccan jurist, who wanted one law code for the country, put it on his list of the works to build it from {cite:murir-kitab-al-abhath-al-samiyah-fi-al-mahakim-al-islamiyah v.1 p.111 "بهجة|التسولي"}. The questions had come from a war in Algeria, and a scholar of Fez answered them: that is why a visitor meets al-Tasuli in the history of Morocco under Abd al-Rahman.

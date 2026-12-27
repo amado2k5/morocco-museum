@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+
+In September 1925 a fleet of about a hundred vessels brought a Spanish army to the beaches west of the bay of Al Hoceima. The landing opened the last part of the [Rif War](/event/rif-war/), in which Spain and France fought [Abd el-Krim](/person/abd-el-krim/) and the people of the Rif. {cite:walter-b-harris-france-spain-and-the-rif p.177 "Cebadilla|Alhucemas"} Before the soldiers went ashore, the warships shelled the whole coast of the bay. {cite:walter-b-harris-france-spain-and-the-rif p.177 "heavy bombardment|Alhucemas"}
+
+The name of the town is older than the town. It goes back to al-Mazimma, a port on the shore of the bay. {cite:archives-marocaines-vol-26 p.176 "Mazimma|1673"} In 1665 Louis XIV of France gave letters to a trader, Roland Fréjus, whose company was to deal here. The sharif agreed to trade and wanted powder and arms, but nothing lasting came of it. {cite:leon-godard-description-et-histoire-du-maroc p.509 "Roland Fréjus|corail"} When Fréjus landed in 1666, the sultan al-Rashid had just had the port torn down. Spain took the rock opposite it in 1673, and the scholar Georges Colin thought that this drove the last people of al-Mazimma away. {cite:archives-marocaines-vol-26 p.176 "Mazimma|1673"} The people of the shore called the bay the Gulf of the Martyrs, Mouliéras was told, because the Spaniards had killed thousands of Muslim fighters there. {cite:auguste-moulieras-le-maroc-inconnu v.1 p.111 "cent hommes de garde|garnison espagnole"}
+
+After independence an army came again. In the autumn and winter of 1958 to 1959 some 20,000 soldiers under Crown Prince Hassan put down [a rising](/event/rif-uprising-1958/) in the country between Al Hoceima and Taza. {cite:us-army-area-handbook-series p.358 "Al Hoceima and Taza|20,000 army troops"}
+
+In January 1984 the forces of order used firearms in several towns of the north, sometimes against peaceful gatherings, and killed children among others. {cite:ier-final-report-vol-2-fr p.86 "rassemblements pacifiques|Ksar El Kebir"} For Al Hoceima the government spoke of four dead. Morocco's truth commission later found the graves of eleven people in the Sabadiya cemetery, and counted twelve dead with the surrounding area. The authorities had moved most of the bodies from the hospital by night and buried them without their families. Somebody had destroyed on purpose the four pages of the hospital's register that covered those days. {cite:ier-final-report-vol-2-fr p.83 "11 personnes|cimetière Sabadiya"} In 2019 the National Human Rights Council reported on its visits to people held in connection with later protests in Al Hoceima; it had received complaints of mistreatment and followed hunger strikes. {cite:cndh-annual-report-2019-en p.63 "Al Hoceima Protests|hunger strikes"}
+
+The last census counted {{fact:population}}. A visitor meets Al Hoceima here because foreign fleets, the rulers of Morocco and the people of the Rif have met on this bay, often in arms, since the seventeenth century. {cite:archives-marocaines-vol-26 p.176 "Mazimma|1673"}

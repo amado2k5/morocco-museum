@@ -11,6 +11,7 @@ import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { join } from 'node:path';
 import { CHAPTERS, chapterForYear, chapterNear, periodChapters } from '../lib/chronology.ts';
 import { exampleEdges } from '../lib/example-of.ts';
+import { careRowsOf, withCareById } from '../lib/fixes.ts';
 import { flagsFor, isHumanRemainsCaption, isProphetDepiction, saysNotHumanMummy } from '../lib/flags.ts';
 import { inventoryKey } from '../lib/holders.ts';
 import { allRecords, tidy, writeShards } from '../lib/jsonl.ts';
@@ -906,9 +907,12 @@ export class ObjectRun {
     if (twice.length) console.log(`${def.key}: ${twice.length} objects share a Wikidata id with another object of the holder, and none of them keeps it: ${twice.map((r) => r.id).join(', ')}`);
     const lost = this.chosen.unused(def.key);
     if (lost.length) throw new Error(`${IMPORTANCE_FILE} names ${lost.length} objects that the ${def.key} run did not write: ${lost.join(', ')}`);
+    // Match notices to the holder's objects after the final identifiers are known.
+    const notices = careRowsOf(['object']).filter((row) => this.shardOf.has(row[0]!));
+    const objects = withCareById(this.objects, notices);
     for (const key of new Set([def.key, ...this.shardOf.values()])) {
       const mine = (r: Rec) => this.shardOf.get(r.id) === key;
-      writeShards('object', key, this.objects.filter(mine));
+      writeShards('object', key, objects.filter(mine));
       const media = this.media.filter(mine);
       if (media.length) { writeShards('media', key, media); continue; }
       // No pictures: no empty shard is left behind.

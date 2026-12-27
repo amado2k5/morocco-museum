@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-vol-8","loc":"p.201","hash":"9a0097dcbe4e85e8","status":"verified","by":"hint","terms":["Rabat"],"hint":["archet","cordes"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai05marogoog/page/n199"},
+{"s":"source/edmond-doutte-merrakech","loc":"p.326","hash":"81bb3db77e6745ec","status":"verified","by":"hint","terms":["Rehamna"],"missing":["Marrakech"],"hint":["boyau","violon"],"offset":0,"leaf":"https://archive.org/details/merrkech00doutgoog/page/n325"},
+{"s":"source/eugene-aubin-l-e-descos-le-maroc-daujourdhui","loc":"p.176","hash":"d2e08503e7f5455b","status":"verified","by":"hint","terms":["Abdelaziz"],"hint":["rebecs","musiciens"],"offset":0,"leaf":"https://archive.org/details/lemarocdaujourdh00desc/page/n174"},
+{"s":"source/eugene-aubin-l-e-descos-le-maroc-daujourdhui","loc":"p.363","hash":"cdfd3994b7e54ec2","status":"verified","by":"hint","terms":["Andalus","Fez"],"hint":["rebec","Andalousie"],"offset":0,"leaf":"https://archive.org/details/lemarocdaujourdh00desc/page/n361"},
+{"s":"source/hesperis-vol-4","loc":"p.277","hash":"9430dde6cb9b5f82","status":"verified","by":"hint","terms":["Fez"],"hint":["rebec","violoniste"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n275"},
+{"s":"source/james-grey-jackson-an-account-of-the-empire-of-marocco","loc":"p.184","hash":"88f72d2b69aa953d","status":"verified","by":"hint","hint":["triangle","lyre"],"offset":0,"leaf":"https://archive.org/details/accountofempireo00jack/page/n182"},
+{"s":"source/met-open-access","loc":"501021","hash":"86bc455198742f41","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"501893","hash":"0724bd63595d1769","status":"unverifiable-by-index"},
+{"s":"source/prosper-ricard-morocco","loc":"p.38","hash":"7a46fb048c4d9a33","status":"verified","by":"hint","hint":["rebeck","Andalusian"],"offset":0,"leaf":"https://archive.org/details/ldpd_6352554_000/page/n37"}
+]}

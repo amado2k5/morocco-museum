@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1932","loc":"p.280","hash":"2abc5cfdc15a0010","status":"verified","by":"hint","hint":["les habitants de Rabat","grands rideaux"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n279"},
+{"s":"source/hesperis-annual-volume-1932","loc":"p.286","hash":"8ed1e392a39447c3","status":"verified","by":"hint","hint":["dessinent à main levée","ni retouches"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n285"},
+{"s":"source/hesperis-annual-volume-1932","loc":"p.294","hash":"ceaae0aecb408087","status":"verified","by":"hint","hint":["lourds minarets","trois lés réunis"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n293"},
+{"s":"source/hesperis-annual-volume-1932","loc":"p.295","hash":"5fe04e2289baeedd","status":"verified","by":"hint","missing":["Women"],"hint":["dans le cas où un seul","largeur du rideau"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1932/page/n294"},
+{"s":"source/hesperis-annual-volume-1935","loc":"p.268","hash":"5c09500b13a62697","status":"verified","by":"hint","missing":["Jouin","European"],"hint":["tissus européens","taches compactes"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1935/page/n267"},
+{"s":"source/met-open-access","loc":"447689","hash":"fd6d6b89258e8829","status":"unverifiable-by-index"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.19","hash":"b52e1a8584095a0d","status":"verified","by":"hint","missing":["Hassan","Tower"],"hint":["tours massives","la Tour Hassane"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n17"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.36","hash":"ebc007ba615e4e87","status":"verified","by":"hint","hint":["usage personnel","important commerce"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n34"},
+{"s":"source/prosper-ricard-broderies-marocaines","loc":"p.37","hash":"ebc007ba615e4e87","status":"verified","by":"hint","hint":["à court d argent","bas prix"],"offset":0,"leaf":"https://archive.org/details/Broderies/page/n35"}
+]}

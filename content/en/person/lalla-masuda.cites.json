@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.161","hash":"094b5c019f853671","status":"verified","by":"terms","terms":["24","1590"],"missing":["French"],"hint":["24 décembre 1590"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n159"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.161","hash":"31afcd351d80698f","status":"verified","by":"hint","terms":["Ahmad","Abdallah"],"missing":["Wazgiti","Warzazati"],"hint":["Mesaouda","1549","Fez"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n159"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.161","hash":"e0b62e40707db191","status":"verified","by":"hint","missing":["Rabi"],"hint":["965","pont","mosquée"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n159"},
+{"s":"source/al-nasiri-al-salawi-kitab-al-istiqsa","loc":"p.253","hash":"9994002781770a6b","status":"verified","by":"hint","hint":["وتسعين","رخامة","قبرها"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-070421/page/n252"},
+{"s":"source/al-nasiri-al-salawi-kitab-al-istiqsa","loc":"p.253","hash":"cfc6fd2afb789fab","status":"verified","by":"hint","missing":["Awda"],"hint":["العامة","رمضان","عودة"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-070421/page/n252"},
+{"s":"source/al-nasiri-al-salawi-kitab-al-istiqsa","loc":"p.257","hash":"f8c7c0b6902aaba0","status":"verified","by":"hint","missing":["1000"],"hint":["المحرم","ألف"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-070421/page/n256"},
+{"s":"source/hesperis-annual-volume-1953","loc":"p.583","hash":"9ffdb7df9d1113a1","status":"verified","by":"hint","terms":["Saadian"],"missing":["Tombs"],"hint":["1591","enterrée","niche"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1953/page/n582"},
+{"s":"source/hesperis-annual-volume-1953","loc":"p.583","hash":"a96a74892c6ed3ea","status":"verified","by":"hint","missing":["Muhammad","Shaykh"],"hint":["Lalla","qoubba"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1953/page/n582"}
+]}

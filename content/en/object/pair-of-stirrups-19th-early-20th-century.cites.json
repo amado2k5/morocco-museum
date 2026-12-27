@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-1905","loc":"p.96","hash":"d524d0429973c5c7","status":"verified","by":"hint","missing":["Common"],"hint":["dorés","argentés"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00unkngoog/page/n95"},
+{"s":"source/h-m-p-de-la-martiniere-morocco","loc":"p.311","hash":"ba072c19f3d2d243","status":"verified","by":"hint","hint":["stirrup","spurs"],"offset":0,"leaf":"https://archive.org/details/moroccojourneys00martgoog/page/n309"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.227","hash":"fdf1af1c468ff444","status":"verified","by":"hint","missing":["Smiths"],"hint":["forgerons","nielleurs"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n226"},
+{"s":"source/hesperis-annual-volume-1939","loc":"p.237","hash":"2f1e62eb4f7d8109","status":"verified","by":"hint","hint":["niellé","soie"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1939/page/n236"},
+{"s":"source/james-grey-jackson-an-account-of-the-empire-of-marocco","loc":"p.69","hash":"ff4603dd266996d9","status":"verified","by":"hint","hint":["stirrup","knees"],"offset":0,"leaf":"https://archive.org/details/accountofempireo00jack/page/n67"},
+{"s":"source/leo-africanus-the-history-and-description-of-africa","loc":"v.2 p.101","hash":"406b74a72af5880a","status":"verified","by":"hint","hint":["stirrups","ducates"],"offset":0,"leaf":"https://archive.org/details/historydescripti93leoa/page/n95"},
+{"s":"source/met-open-access","loc":"29321","hash":"aae2b6a8ae9958f6","status":"unverifiable-by-index"},
+{"s":"source/met-open-access","loc":"31886","hash":"074d069ba2716325","status":"unverifiable-by-index"}
+]}
