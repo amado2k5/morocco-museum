@@ -254,7 +254,7 @@ type When = { y?: number; p?: string; note?: string };
 export function latestPrintYear(rec: { start?: When; end?: When }): number | undefined {
   const w = rec.end ?? rec.start;
   if (typeof w?.y !== 'number') return undefined;
-  const two = (x: When): number[] => (/^the catalogue gives (\d{4}) or (\d{4})$/.exec(x.note ?? '')?.slice(1) ?? []).map(Number);
+  const two = (x: When): number[] => (/^the (?:catalogue|title page) gives (\d{4}) or (\d{4})$/.exec(x.note ?? '')?.slice(1) ?? []).map(Number);
   const known = two(w).length ? w.p === 'circa' || w.p === 'year' : w.p === 'year' && (w.note === undefined || w.note === 'or earlier');
   // The later year of a range decides, in whatever order the two stand.
   return known ? Math.max(w.y, ...two(w), ...(typeof rec.start?.y === 'number' ? [rec.start.y, ...two(rec.start)] : [])) : undefined;

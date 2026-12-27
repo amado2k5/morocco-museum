@@ -11,6 +11,7 @@ import {
   volKey, withOwnCheck, xAlt, xVol, yearFact, yearWords, LAST_OPEN_YEAR, type Before, type Group, type Rules, type Scan, type XVol,
 } from '../tools/ingest/lib/library.ts';
 import { scanAddress, type ScanVolume } from '../site/lib/scan.ts';
+import { placeOfHit } from '../site/templates/library.ts';
 import { waitForSource } from './lib/records.ts';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -496,7 +497,7 @@ test('the site and the citation tools make the same address of a page, and both 
 type Stored = {
   id: string; kind: string; label: string; desc?: string; lic?: string; names?: { t: string; lang: string }[];
   start?: { y: number; p?: string; note?: string }; end?: { y: number; p?: string; note?: string };
-  facts?: { k: string; v: unknown }[]; prov: { by: string; v: number };
+  facts?: { k: string; v: unknown; s?: number | number[] }[]; src?: { id: string; loc?: string }[]; prov: { by: string; v: number };
   x?: { aco?: string[]; ia?: string[]; vols?: { v: string; said?: string; aco?: string; ia?: string }[]; alt?: { ia?: string; aco?: string; lic?: string }[]; basis?: string };
 };
 function stored(): Stored[] {
@@ -551,7 +552,7 @@ test('the records: a book of Arabic Collections Online is public domain only whe
     // No end and "or later" is an open date; "about" without the two years of the catalogue is a question mark.
     assert.ok(r.end !== undefined || r.start!.note !== 'or later', `${r.id}: the last year of print is open`);
     if (last!.p === 'circa') {
-      const two = /^the catalogue gives (\d{4}) or (\d{4})$/.exec(last!.note ?? '');
+      const two = /^the (?:catalogue|title page) gives (\d{4}) or (\d{4})$/.exec(last!.note ?? '');
       assert.ok(two && Number(two[2]) <= LAST_OPEN_YEAR, `${r.id}: the year of print is in doubt`);
     }
   }
@@ -606,17 +607,31 @@ test('the records: labels, names and sentences hold no working note, no praise o
     // A probable volume is not stated as a fact.
     if (/probably vol/.test(r.label)) assert.doesNotMatch(`${r.id} ${r.desc ?? ''}`, /vol(?:ume)?[- ]\d/, r.id);
     // A name is "Arabic in Latin letters" only beside the same name in Arabic script, or without a catalogue record.
+    // An author that the title page names says nothing about a catalogue record.
+    const ownPage = (x: typeof r, i?: number | number[]): boolean => x.src?.[Array.isArray(i) ? i[0]! : i ?? 0]?.id === x.id && /title page|cover/.test(x.src?.[Array.isArray(i) ? i[0]! : i ?? 0]?.loc ?? '');
     const latin = (r.names ?? []).some((n) => n.lang === 'ar-Latn');
     const arabic = (r.names ?? []).some((n) => n.lang === 'ar');
-    if (latin && r.x?.aco?.length && r.facts?.some((f) => f.k === 'author' || f.k === 'language')) assert.ok(arabic, `${r.id}: ar-Latn without the Arabic title`);
+    if (latin && r.x?.aco?.length && r.facts?.some((f) => (f.k === 'author' || f.k === 'language') && !ownPage(r, f.s))) assert.ok(arabic, `${r.id}: ar-Latn without the Arabic title`);
     // The sentence names a language only when the record states one.
     const stated = r.facts?.find((f) => f.k === 'language');
     if (!stated && r.x?.aco?.length) assert.doesNotMatch(r.desc ?? '', /^Book in /, r.id);
   }
   const by = new Map(stored().map((r) => [r.id, r]));
   const atlas = by.get('source/basset-atlas-linguistiques-des-parlers-berberes-vol-1-pt1')!;
-  assert.equal(atlas.desc, 'Book by Andre Basset, volume 1, part 1, printed from 1936.');
+  // The catalogue leaves the end open ("1936-"), and the title page of the scan prints 1936.
+  assert.equal(atlas.desc, 'Book by Andre Basset, volume 1, part 1, printed in 1936.');
   assert.deepEqual(atlas.names, [{ t: 'Atlas linguistiques des parlers berbères', lang: 'und', s: 0 }]);
   assert.match(by.get('source/al-idrisi-nuzhat-al-mushtaq')!.desc!, /^Book by al-Idrisi, edited and translated by /);
   assert.deepEqual(by.get('source/us-army-area-handbook-series')!.names!.map((n) => n.t), ['Area Handbook Series: Morocco: A Country Study']);
+});
+
+test('a line of In the library opens the page that a citation of it opens', () => {
+  const book = (vols: ScanVolume[]) => ({ id: 'source/a', page: 'https://example.org/book', x: { vols } }) as unknown as Parameters<typeof placeOfHit>[0];
+  const hidden = book([{ v: '1', ia: 'item', skip: [1, 2, 9] }]);
+  assert.equal(placeOfHit(hidden, { s: 'source/a', v: 1, p: 8, n: 1 }), 'https://archive.org/details/item/page/n5', 'two hidden leaves stand before the page');
+  assert.throws(() => placeOfHit(hidden, { s: 'source/a', v: 1, p: 9, n: 1 }), /does not show/);
+  const files = book([{ v: '1', ia: 'item', file: 'One' }, { v: '2', ia: 'item', file: 'Two parts' }]);
+  assert.equal(placeOfHit(files, { s: 'source/a', v: 2, p: 1, n: 1 }), 'https://archive.org/details/item/Two%20parts/page/n0');
+  assert.equal(placeOfHit(book([{ v: '1' }]), { s: 'source/a', v: 1, p: 3, n: 1 }), 'https://example.org/book', 'a book elsewhere opens at its own page');
+  assert.equal(placeOfHit(hidden, { s: 'source/a', n: 1 }), 'https://example.org/book');
 });

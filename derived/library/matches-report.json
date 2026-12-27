@@ -1,0 +1,103 @@
+{
+  "by": "ingest/library-matches",
+  "rules": {
+    "v": 1,
+    "min_letters_one_word": 5,
+    "max_pages": 3000,
+    "max_hits": 8,
+    "licences": [
+      "pd",
+      "cc0",
+      "cc-by",
+      "cc-by-sa",
+      "ogl",
+      "us-gov",
+      "open-attribution",
+      "copernicus-dem",
+      "official"
+    ],
+    "age_named": 15,
+    "same_place_km": 4,
+    "near_words": 40,
+    "first_name_of": 2,
+    "list_page": 0.12,
+    "min_page_words": 60,
+    "head_words": 14,
+    "pd_until": 1930
+  },
+  "index": {
+    "file": "books-2026-12-26.sqlite",
+    "books": 590,
+    "volumes": 624,
+    "pages": 230841
+  },
+  "open_books_in_index": 309,
+  "classes": {
+    "event": {
+      "records": 152,
+      "with_hits": 16,
+      "hits": 47,
+      "no_usable_name": 0,
+      "name_not_its_own": 33
+    },
+    "group": {
+      "records": 19,
+      "with_hits": 10,
+      "hits": 47,
+      "no_usable_name": 1,
+      "name_not_its_own": 0
+    },
+    "monument": {
+      "records": 23,
+      "with_hits": 5,
+      "hits": 13,
+      "no_usable_name": 0,
+      "name_not_its_own": 0
+    },
+    "person": {
+      "records": 91,
+      "with_hits": 22,
+      "hits": 69,
+      "no_usable_name": 0,
+      "name_not_its_own": 4
+    },
+    "place": {
+      "records": 142,
+      "with_hits": 47,
+      "hits": 262,
+      "no_usable_name": 3,
+      "name_not_its_own": 2
+    },
+    "state": {
+      "records": 4,
+      "with_hits": 3,
+      "hits": 18,
+      "no_usable_name": 0,
+      "name_not_its_own": 0
+    },
+    "topic": {
+      "records": 5,
+      "with_hits": 4,
+      "hits": 26,
+      "no_usable_name": 0,
+      "name_not_its_own": 0
+    },
+    "work": {
+      "records": 5,
+      "with_hits": 2,
+      "hits": 11,
+      "no_usable_name": 0,
+      "name_not_its_own": 0
+    }
+  },
+  "files": [
+    "event-00.jsonl",
+    "group-00.jsonl",
+    "monument-00.jsonl",
+    "person-00.jsonl",
+    "place-00.jsonl",
+    "state-00.jsonl",
+    "topic-00.jsonl",
+    "work-00.jsonl"
+  ]
+}

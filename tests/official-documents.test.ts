@@ -8,6 +8,7 @@ import { join, resolve } from 'node:path';
 import { test } from 'node:test';
 import { NO_ADDRESS, listProblems, officialRecord, pairProblems, sentenceOf, type OfficialDocument } from '../tools/ingest/lib/official-documents.ts';
 import { load } from '../site/lib/store.ts';
+import { esc } from '../site/lib/html.ts';
 import { Notes, prose } from '../site/lib/prose.ts';
 import { recordPage } from '../site/templates/record.ts';
 
@@ -106,7 +107,7 @@ test('the page of a document shows the rule of its class, its own note and the l
     const html = recordPage(store, store.byId.get(`source/${d.slug}`)!).html;
     // A class with a rule of its own shows it; for the others the museum says whether it copies.
     const says = rule.note ?? (rule.copy ? 'The museum may copy from it, and names it as the source.' : 'The museum reads it and cites it, and copies nothing from it.');
-    assert.ok(html.includes(`<dt>Rights</dt><dd>${rule.label}. ${says}</dd>`), d.slug);
+    assert.ok(html.includes(`<dt>Rights</dt><dd>${esc(`${rule.label}. ${says}`)}</dd>`), d.slug);
     assert.ok(html.includes(`<a href="${d.url}" rel="external">See it at the source</a>`), d.slug);
     assert.ok(html.includes(`(read on ${days(d.read)})`), d.slug);
     assert.equal((html.match(/<dt>Date(?:d)?<\/dt>/g) ?? []).length, d.date && !d.date_is ? 1 : 0, `${d.slug}: the day stands once`);

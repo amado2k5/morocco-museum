@@ -32,3 +32,8 @@ test('the documents shelf passes its unit tests', () => {
 test('the export of the library passes its unit tests', () => {
   python('tests/library/test_library_export.py');
 });
+
+// The section In the library: which name points to which record, and which page of which open book is offered. The tests build a small index.
+test('the library matcher passes its unit tests', () => {
+  python('tests/library/test_matches.py');
+});

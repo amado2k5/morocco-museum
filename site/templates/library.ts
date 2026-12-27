@@ -3,20 +3,18 @@
 import { counts } from '../lib/claims.ts';
 import { h, num, type Raw } from '../lib/html.ts';
 import type { LibraryHit, R, Store } from '../lib/store.ts';
+import { scanAddress, type ScanVolume } from '../lib/scan.ts';
 import { partAt } from '../lib/source-parts.ts';
 import { t } from '../lib/strings.ts';
 
-type Volume = { v?: string; ia?: string; pg?: string };
-
 /**
- * Where a page of a book opens. A scan of the Internet Archive opens at the page: page N of the index is the leaf
- * n<N-1> of its reader (lesson index-page-is-the-scan-leaf). Any other book opens at its own page on the web.
+ * Where a page of a book opens. A scan of the Internet Archive opens at the page, at the address that a citation of that page
+ * has (`scanAddress`: the reader does not count the leaves that it hides). Any other book opens at its own page on the web.
  */
 export function placeOfHit(book: R, hit: LibraryHit): string | undefined {
-  const vols = (Array.isArray(book.x?.vols) ? book.x.vols : []) as Volume[];
-  const vol = hit.v === undefined ? vols[0] : vols.find((x) => String(x.v) === String(hit.v));
-  if (vol?.ia && hit.p) return `https://archive.org/details/${vol.ia}/page/n${hit.p - 1}`;
-  return book.page;
+  const vols = (Array.isArray(book.x?.vols) ? book.x.vols : []) as ScanVolume[];
+  const v = hit.v ?? vols[0]?.v;
+  return (hit.p ? scanAddress(vols, `v.${v} p.${hit.p}`) : undefined) ?? book.page;
 }
 
 /** The section of a record page, or nothing when no open book names the record. */

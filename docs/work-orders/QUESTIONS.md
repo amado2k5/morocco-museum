@@ -86,3 +86,47 @@ Idris I a Hasanid. The Saadians and the 'Alawis state such a descent too, up to 
 3. The flag for every house that states the descent.
 
 **Pick:** 1, built. It hides nothing that the museum has: no picture of either is linked today.
+
+## 8. Order 08: volumes whose title page prints another number than their label
+
+**Found.** The labels come from catalogues and file names, and rule 3 keeps them. The pages print: Archives marocaines "31" is volume XXVIII and "34" is
+XXIV; Nafh al-tib (al-Miriyya) "1" and "2" are parts 2 and 3; The History of the Mohammedan Dynasties "1" and "2" are both volume II (a reprint of 1964 and
+the print of 1843), so volume I is missing; Ansab al-ashraf (Baghdad) "1" and "2" are part 4, section 2, and part 5; al-Mughrib and Azhar al-riyad have
+one scan each, of part 2; Archives berberes "3-fasc3" is fascicule 4; the second scan of Dozy's al-Bayan al-Mughrib prints "Premier volume"; both volumes
+of the book of bin Abd Allah are part 2; volume "0" of a printing of al-Istiqsa is one leaf of part 1. No account cites any of them.
+
+1. The labels stay, and the row of `seen` says what the page prints.
+2. The labels are corrected now, once, while nothing cites them, and never again.
+
+**Pick:** 2, in work order 23 with the second round of title pages. Until then 1 holds, as the rule says.
+
+## 9. Order 08: a book by an official body, and the word "author"
+
+**Found.** The list called the U.S. Army the author of the handbook of 1986. The title page names Foreign Area Studies of The American University, with Harold D.
+Nelson as editor; the Army is the publisher. Three accounts cite the book.
+Two call it a study for the United States Army, which the back of the title page bears out; none names an author.
+
+1. The record follows the title page.
+2. The record keeps the name of the list.
+
+**Pick:** 1, built.
+
+## 10. Order 08: the class of the official texts that the Digithèque MJP transcribed
+
+**Found.** Rule 14 of the order gives every official text the class `official-cite`, whatever its manifest line says. The lines of 15 papers of the shelf, and of the Arabic text from Constitute, say `read-only`: the text
+is official, but the terms of the site that transcribed it are not stated. `10-library-and-citations.md` follows the line. `official-cite` lets the museum quote one short phrase; `read-only` lets it quote nothing.
+
+1. The papers stay `read-only`, which is the stricter class. The official printings of the constitution of 2011 on the shelf are `official-cite` and can be quoted.
+2. They become `official-cite`, as the rule says.
+
+**Pick:** 1, built. No account loses a quotation by it.
+
+## 11. Order 08: two title pages that name another text than their catalogue
+
+**Found.** The scan that the catalogue calls Kitab al-Hikam by Ibn Ata Allah opens with the title page of a closing lesson on the Mukhtasar of Khalil, by Muhammad ibn Qasim al-Qadiri. The volume may
+bind several texts. The commentary called al-Nur al-munir names the poet Abu Hafs Umar on its title page, and Abu Ja'far Umar in the catalogue. Neither book has text in the index, and no account cites one.
+
+1. The records stay as the catalogue has them until somebody has read the whole volume.
+2. The first record takes the title of its first leaf.
+
+**Pick:** 1. Order 23 opens both volumes to the end.

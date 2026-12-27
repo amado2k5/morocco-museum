@@ -440,8 +440,10 @@ export const byStatementOnly = (g: Group): boolean => g.vols.every((v) => !v.sca
  * record. One volume whose last year the material leaves open (no year, a question mark, "1930-") leaves the
  * whole book open. `words` says what the deciding volume states.
  */
-export function lastPrintYear(g: Group, book: Years): { year?: number; words: string } {
-  const all = g.vols.some((v) => v.scan.aco) ? g.vols.map((v) => marcYears(v.scan.marc ?? {})) : [yearsOf(book)];
+export function lastPrintYear(g: Group, book: Years & { pagesRead?: boolean; reprint?: string }): { year?: number; words: string } {
+  if (book.reprint) return { words: 'the scan shows a later reprint' };
+  // The title pages of all its volumes were read: they date the book, and the words of the catalogue do not.
+  const all = g.vols.some((v) => v.scan.aco) && !book.pagesRead ? g.vols.map((v) => marcYears(v.scan.marc ?? {})) : [yearsOf(book)];
   const say = (y: Years): string => {
     const words = yearWords(y);
     if (!words) return 'no year of print is known';
@@ -462,7 +464,7 @@ export function lastPrintYear(g: Group, book: Years): { year?: number; words: st
  * The licence class of a book as its record states it: the strictest class of its volumes, and then the museum's
  * own check of a "public domain" that rests on the holder's word alone (`withOwnCheck`).
  */
-export function licenceOfBook(g: Group, book: Years, classes: Record<string, unknown>): { cls: string; basis: string } {
+export function licenceOfBook(g: Group, book: Years & { pagesRead?: boolean; reprint?: string }, classes: Record<string, unknown>): { cls: string; basis: string } {
   const last = lastPrintYear(g, book);
   return withOwnCheck(licenceOfGroup(g, classes), byStatementOnly(g), last.year, last.words);
 }
@@ -1311,14 +1313,14 @@ type PrintDate = { y: number; p: 'year' | 'circa'; note?: string };
  * `circa`, and a note says what the catalogue gives. A bound has the note "or later" or "or earlier": the pages
  * then say "1930 or later". The start is the first possible year and the end the last possible year.
  */
-export function printDates(y: Years): { start?: PrintDate; end?: PrintDate } {
+export function printDates(y: Years, from: 'catalogue' | 'title page' = 'catalogue'): { start?: PrintDate; end?: PrintDate } {
   const out: { start?: PrintDate; end?: PrintDate } = {};
   if (y.year !== undefined) {
-    const note = y.between || (y.open && y.yearEnd === undefined) ? 'or later' : y.or !== undefined ? `the catalogue gives ${y.year} or ${y.or}` : undefined;
+    const note = y.between || (y.open && y.yearEnd === undefined) ? 'or later' : y.or !== undefined ? `the ${from} gives ${y.year} or ${y.or}` : undefined;
     out.start = { y: y.year, p: y.circa || y.or !== undefined ? 'circa' : 'year', ...(note ? { note } : {}) };
   }
   if (y.yearEnd !== undefined) {
-    const note = y.between ? 'or earlier' : y.endOr !== undefined ? `the catalogue gives ${y.yearEnd} or ${y.endOr}` : undefined;
+    const note = y.between ? 'or earlier' : y.endOr !== undefined ? `the ${from} gives ${y.yearEnd} or ${y.endOr}` : undefined;
     out.end = { y: y.endOr ?? y.yearEnd, p: y.endCirca || y.endOr !== undefined ? 'circa' : 'year', ...(note ? { note } : {}) };
   }
   return out;
@@ -1349,18 +1351,66 @@ export function marcYears(m: Marc): Years {
 }
 
 /** What a catalogue writes where it found no publisher or no place: "s.n.", "[s.l.]", the Arabic "د.ن". */
-const NO_PUBLISHER = /not identified|(?<![\p{L}.])s\.\s?[ln]\.|^\[?\s*\u062f\.\s?[\u0646\u0645\u062a]\.?\s*\]?$/iu;
+const NO_PUBLISHER = /not identified|éditeur inconnu|(?<![\p{L}.])s\.\s?[ln]\.|^\[?\s*\u062f\.\s?[\u0646\u0645\u062a]\.?\s*\]?$/iu;
 
 // A field can hold the same words in two scripts, with "|" between them: the first form with letters is read.
-const marcPart = (v: string | undefined): string => ((v ?? '').split('|').map((p) => p.replace(/\s+/g, ' ').replace(/[\s:;,]+$/, '').trim())
+const marcPart = (v: string | undefined): string => ((v ?? '').split('|').map((p) => p.replace(/\s+/g, ' ').replace(/^[\s:;,]+|[\s:;,]+$/g, '').trim())
   .find((p) => /\p{L}/u.test(p)) ?? '');
 
-/** The place and the printer or publisher as the catalogue writes them. A part that the cataloguer did not find ("[publisher not identified]") is left out. */
-export function marcPublisher(m: Marc): string | undefined {
-  const parts = [marcPart(m.place), marcPart(m.publisher)].filter((v) => v && !NO_PUBLISHER.test(v));
-  let out = parts.join(' : ');
-  if ((out.match(/\[/g) ?? []).length !== (out.match(/\]/g) ?? []).length) out = out.replace(/[[\]]/g, '');
-  return out || undefined;
+/** The place and the publisher that a title page names, for the record. */
+const printRead = (r: Print & { reprint?: string }): Print & { reprint?: string } => ({ ...(r.place ? { place: r.place } : {}), ...(r.publisher ? { publisher: r.publisher } : {}), ...(r.reprint ? { reprint: r.reprint } : {}) });
+
+/** Where a book was printed and who printed or published it: two facts of its record. */
+export type Print = { place?: string; publisher?: string };
+
+/**
+ * The place and the publisher, each without the marks that close it. Words in square brackets are the cataloguer's own; a pair of
+ * brackets around both ("[Tunis : the press]") goes around each. A part that the catalogue did not find is left out.
+ */
+function printOf(place: string, publisher: string): Print {
+  const open = (v: string) => (v.match(/\[/g) ?? []).length - (v.match(/\]/g) ?? []).length;
+  const both = open(place) === 1 && open(publisher) === -1;
+  const clean = (v: string, more: string) => {
+    const whole = v.replace(/\s*[,:;]+$/, '').trim();
+    const out = both ? more : open(whole) ? whole.replace(/[[\]]/g, '') : whole;
+    return out && !NO_PUBLISHER.test(out) ? out.replace(/ : /g, ' ; ') : undefined;
+  };
+  const at = clean(place, `${place}]`), by = clean(publisher, `[${publisher}`);
+  return { ...(at ? { place: at } : {}), ...(by ? { publisher: by } : {}) };
+}
+
+/**
+ * The place and the printer or publisher as the catalogue writes them. A part that the cataloguer did not find ("[publisher not identified]") is left out.
+ * Two cards write both in the field of the place ("[Cairo] : Jamʻyat al-thaqāfah"); where the field of the publisher is empty, they part at the " : ".
+ */
+export const marcPrint = (m: Marc): Print => {
+  const place = marcPart(m.place), publisher = marcPart(m.publisher), parts = place.split(' : ').map((p) => p.trim()).filter((p) => /\p{L}/u.test(p));
+  return !publisher && parts.length === 2 ? printOf(parts[0], parts[1]) : printOf(place, publisher);
+};
+
+// The towns that the field "publisher" of the Internet Archive writes before or after the publisher, without the " : " of a catalogue. A town
+// that is part of a name ("Cambridge University Press") is not cut off: "University" may not follow it.
+const TOWN = String.raw`(?:Alger|Angers|Barcelona|Bremen|Cambridge \[Eng\.\]|Constantine|Edinburgh|F[eè]s|Fās|فاس|La Haye|Leipzig|Leyden|Leyde|Lisboa|London|Lyon|Madrid|Marseille|Mejico|New York|Norman|Paris|Philadelphia|Rabat|Tánger|Toronto|Tūnis|Upsaliae|Upsala|Westminster)`;
+const TOWN_FIRST = new RegExp(String.raw`^(\[?${TOWN}\]?(?:, ${TOWN})*)(?:\s*[,:]\s*|\s+(?!University\b|\())(.+)$`, 'u');
+const TOWN_ONLY = new RegExp(`^${TOWN}$`, 'u');
+const TOWN_LAST = new RegExp(String.raw`^(.+?)\s*(?:\((\[?${TOWN}\]?)\)|(?:,|(?<=Ltd\.)) (${TOWN}))$`, 'u');
+
+/**
+ * The field "publisher" of the Internet Archive: "place : publisher" in the way of a catalogue, or both without the colon ("Paris E. Leroux",
+ * "London, Macmillan and co.", "Jules Carbonel (Alger)"), or the publisher alone. The last " : " parts the two; without it a town of the
+ * list does. Two forms in two scripts, with "; " between them, are one: the first is read.
+ */
+export function archivePrint(v: string | undefined): Print {
+  const whole = (v ?? '').replace(/\s+/g, ' ').replace(/\s*[,:;]+$/, '').trim();
+  const at = whole.lastIndexOf(' : ');
+  if (at >= 0) return printOf(whole.slice(0, at), whole.slice(at + 3));
+  const forms = whole.split('; ');
+  const text = forms.length === 2 && forms.every((f) => /\)$/.test(f)) ? forms[0] : whole;
+  if (TOWN_ONLY.test(text)) return printOf(text, '');
+  const last = TOWN_LAST.exec(text);
+  if (last) return printOf(last[2] ?? last[3], last[1]);
+  const first = TOWN_FIRST.exec(text);
+  return first ? printOf(first[1], first[2]) : printOf('', text);
 }
 
 /** The town of print in plain letters, for the key of an edition and for an id: "al-Qāhirah" gives "al-qahirah". */
@@ -1428,6 +1478,8 @@ export function yearsOf(w: Years): Years {
 
 export type Words = {
   kind: Group['kind'];
+  /** The later print that the scan shows (`Book`). */
+  reprint?: string;
   langs: string[];
   author?: string;
   editor?: string;
@@ -1511,6 +1563,7 @@ export function sentence(w: Words): string | undefined {
     const open = w.open === true || (w.yearEnd === undefined && w.vols.length > 1 && w.allYears === false);
     const printed = yearWords({ ...yearsOf(w), ...(open ? { open } : {}) });
     if (printed) s += `, printed ${printed}`;
+    if (w.reprint) s += '; the scan shows a later reprint';
   }
   return `${s}.`;
 }
@@ -1573,12 +1626,18 @@ export type Book = {
   between?: boolean;
   open?: boolean;
   langs: string[];
+  /** Where the book was printed, as the catalogue writes it. */
+  place?: string;
   publisher?: string;
   series?: string;
   /** Where the label and its parts come from: the harvest list of the museum, a catalogue record, or the list of the chosen volumes of a collection (a volume without a catalogue record). */
   from: 'list' | 'catalogue' | 'selection';
   /** The number of files of an item whose files the list does not name as volumes. */
   files?: number;
+  /** The later print that the scan shows, in words: its publisher, and its year where one is printed. The years of the book stay those of the first print. */
+  reprint?: string;
+  /** True when the title page of every volume was read for its year of print, also where it leaves the year open. */
+  pagesRead?: boolean;
   /** Slugs for the id, the plainest first. A slug that another book offers too is left to neither while a longer one is free. */
   slugs: string[];
 };
@@ -1605,12 +1664,6 @@ export function byScript(title: string): string[] {
   return parts.every((p) => p.length > 2 && hasArabic(p) !== hasLatin(p)) ? parts : [title];
 }
 
-/** The publisher as a catalogue writes it, without the marks that close it; nothing where the catalogue found none. */
-const publisherOf = (v: string | undefined): string | undefined => {
-  const out = (v ?? '').replace(/\s*[,:;]+$/, '').trim();
-  return out && !NO_PUBLISHER.test(out) ? out : undefined;
-};
-
 // Words of an uploader about the copy, in an Arabic title of the Internet Archive: "copy", "printing", "rare",
 // "complete", "clear", "coloured", "photographed", "arranged", "translated", "in French". Each is a whole word. A
 // title with one of them describes a file ("a complete and clear copy of the book …"): it is not a name of the book.
@@ -1629,6 +1682,66 @@ function catalogueTitle(s: Scan): string {
 }
 
 /**
+ * What the title page of a scan says and the catalogue does not, or says otherwise: a row of `title_pages` in
+ * schema/library-books.json, written by a person who looked at the page.
+ *  - `leaf`: the leaf of the scan. `on`: the scan has no title page, and its printed cover was read.
+ *  - `year`: the year of print; a reprint has the year of the reprint. `or`: the second year of a Hijri year. `closed`: the page
+ *    does not settle the last year of print (a later print without a year, the first of several volumes in one scan): it stays open.
+ *  - `reprint`: the scan shows a later print that names the first one with its year: who reprinted it, and when, in words. The `year`
+ *    is then that of the first print, which is what a citation needs, and the page says that the scan is a reprint.
+ *  - `notVolume`: the number that the catalogue calls a volume is the number of a series.
+ */
+export type TitlePage = { scan: string; file?: string; leaf: number; on?: 'cover'; notVolume?: true; author?: string; editor?: string; translator?: string; label?: string;
+  year?: number; or?: number; closed?: true; place?: string; publisher?: string; reprint?: string; says: string };
+
+/** The parts of a record that a title page can settle. A row without one of them (only `says`, or `closed`) changes no fact. */
+export type PagePart = 'author' | 'editor' | 'translator' | 'label' | 'place' | 'publisher' | 'reprint';
+export const PAGE_PARTS: readonly (PagePart | 'year')[] = ['author', 'editor', 'translator', 'label', 'year', 'place', 'publisher', 'reprint'];
+
+/** What the source line of a title page says: the parts that were read on it. */
+export function pageNote(read: ReturnType<typeof readPages>, pages: number, cover = false): string {
+  const parts = PAGE_PARTS.filter((k) => (k === 'year' ? read.years?.year : read[k]) !== undefined)
+    .map((k) => ({ author: 'the author', editor: 'the editor', translator: 'the translator', label: 'the title', year: 'the year', place: 'the place', publisher: 'the publisher', reprint: 'the reprint' })[k]);
+  const words = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
+  const seen = `The museum looked at the ${cover ? 'cover' : 'title page'}${pages > 1 ? 's' : ''}.`;
+  if (!words) return `${seen} ${pages > 1 ? 'They show' : 'It shows'} a later print without a year.`;
+  return `${seen} ${pages > 1 ? 'They name' : 'It names'} ${words}.`;
+}
+
+/**
+ * The parts of a book that its title pages settle. One value for the book: two volumes that name two authors or two publishers
+ * settle nothing, and the tool stops. The years are those of the volumes that were read; a volume without a year of its own
+ * leaves the years of the catalogue in place beside them.
+ */
+export function readPages(rows: TitlePage[], volumes: number): Partial<TitlePage> & { years?: Years; whole?: boolean } {
+  const out: Partial<TitlePage> & { years?: Years; whole?: boolean } = {};
+  for (const k of ['author', 'editor', 'translator', 'label', 'place', 'publisher', 'reprint'] as const) {
+    const said = [...new Set(rows.map((r) => r[k]).filter((v): v is string => Boolean(v)))];
+    if (said.length > 1) throw new Error(`schema/library-books.json, title_pages: the volumes of one book name ${said.map((v) => `"${v}"`).join(' and ')} as ${k}`);
+    if (said[0]) out[k] = said[0];
+  }
+  const dated = rows.filter((r) => r.year !== undefined).sort((a, b) => a.year! - b.year!);
+  const settled = rows.filter((r) => r.year !== undefined || r.closed).length;
+  if (settled) {
+    const [first, last] = [dated[0], dated.at(-1)];
+    const open = settled < volumes || rows.some((r) => r.closed);
+    out.years = { ...(first ? { year: first.year, ...(first.or !== undefined ? { or: first.or } : {}) } : {}),
+      ...(last && last.year !== first.year ? { yearEnd: last.year, ...(last.or !== undefined ? { endOr: last.or } : {}) } : {}), ...(open ? { open: true } : {}) };
+    out.whole = settled === volumes;
+  }
+  return out;
+}
+
+/** The years of a book from its title pages and its catalogue: the pages alone when they were read for every volume, else both together. */
+export function yearsWith({ years: read, whole }: ReturnType<typeof readPages>, listed: Years): Years {
+  if (!read) return listed;
+  if (whole || listed.year === undefined || read.year === undefined) return read;
+  const all = [read.year, read.yearEnd ?? read.year, listed.year, listed.or ?? listed.year, listed.yearEnd ?? listed.year, listed.endOr ?? listed.yearEnd ?? listed.year];
+  const year = Math.min(...all), yearEnd = Math.max(...all);
+  return { year, ...(yearEnd !== year ? { yearEnd } : {}), ...(listed.open || listed.circa || latestYear(listed) === undefined ? { open: true } : {}) };
+}
+
+/**
  * The words of a book of this library, from its volumes.
  *  - An item of a harvest list: the label of the list gives the label, the author, the editor, the translator,
  *    the volume and the year. One scan keeps its label with its volume; joined volumes take the fullest label
@@ -1638,7 +1751,8 @@ function catalogueTitle(s: Scan): string {
  *    and the title in plain letters (`plain` turns the scholar's letters into plain ones); the title as the
  *    catalogue writes it and the title in Arabic script are names.
  */
-export function bookOf(g: Group, plain: (t: string) => string = (t) => t): Book {
+export function bookOf(g: Group, plain: (t: string) => string = (t) => t, pages: TitlePage[] = []): Book {
+  const read = readPages(pages, g.vols.length);
   const scans = g.vols.map((v) => v.scan);
   const first = scans[0];
   if (first.aco) {
@@ -1651,6 +1765,7 @@ export function bookOf(g: Group, plain: (t: string) => string = (t) => t): Book 
     const shown = plain(title);
     const family = a.family ? plain(a.family) : undefined;
     const volume = g.vols.length === 1 ? parseVolume(m.volume) : undefined;
+    const said = pages.some((p) => p.notVolume) ? undefined : volume;
     // "1-pt1" is "vol. 1, pt. 1" in a label.
     const inVolume = /^(\d+)-(pt|qism|fasc|no)(\d+(?:-\d+)?)$/.exec(volume ?? '');
     const label = `${family ? `${family}, ` : ''}${shown}${inVolume ? `, vol. ${inVolume[1]}, ${inVolume[2]}. ${inVolume[3]}` : volume ? `, vol. ${volume}` : ''}`;
@@ -1659,7 +1774,8 @@ export function bookOf(g: Group, plain: (t: string) => string = (t) => t): Book 
     const names = [...(shown !== title ? [{ t: title, lang: latin }] : []), ...(titleAr ? [{ t: titleAr, lang: 'ar' }] : [])];
     const who = a.name ? plain(a.name) : undefined;
     const langs = lang ? [lang] : [];
-    const words: Words = { kind: g.kind, langs, author: who, vols: g.files ? [] : g.vols.map((v) => v.v), volume, ...years, allYears: true,
+    const printed = yearsWith(read, yearsOf(years));
+    const words: Words = { kind: g.kind, langs, author: read.author ?? who, editor: read.editor, translator: read.translator, vols: g.files ? [] : g.vols.map((v) => v.v), volume: said, ...printed, allYears: true,
       ...(g.files ? { files: g.vols.length } : {}) };
     // The slug: the family name and the title, with the volume of a single volume. The longer slugs add what the
     // catalogue states and another copy may not: the town of print, the year, both; the volumes that the record
@@ -1675,8 +1791,8 @@ export function bookOf(g: Group, plain: (t: string) => string = (t) => t): Book 
     const slugs = [slug([], 64), town ? slug([town]) : '', year !== undefined ? slug([year]) : '', town && year !== undefined ? slug([town, year]) : '',
       held ? slug([held]) : '', noPlace ? slug([noPlace]) : '', printer ? slug([printer]) : '', printer && year !== undefined ? slug([printer, year]) : ''];
     return {
-      kind: g.kind, label, names, desc: sentence(words), author: a.heading && !a.body ? a.heading : undefined, body: a.body, ...years,
-      langs, publisher: marcPublisher(m), from: m.record ? 'catalogue' : 'selection', ...(g.files ? { files: g.vols.length } : {}),
+      kind: g.kind, label: read.label ?? label, names, desc: sentence({ ...words, reprint: read.reprint }), author: read.author ?? (a.heading && !a.body ? a.heading : undefined), body: a.body,
+      editor: read.editor, translator: read.translator, ...printed, langs, ...marcPrint(m), ...printRead(read), from: m.record ? 'catalogue' : 'selection', ...(read.whole ? { pagesRead: true } : {}), ...(g.files ? { files: g.vols.length } : {}),
       slugs: slugs.filter((s, i, all) => s && all.indexOf(s) === i),
     };
   }
@@ -1696,7 +1812,7 @@ export function bookOf(g: Group, plain: (t: string) => string = (t) => t): Book 
   const circa = stated.some((y) => y.circa === true);
   // Some volume of a set states no year: the last year of the set is open.
   const open = g.vols.length > 1 && yearEnd === undefined && year !== undefined && stated.some((y) => y.year === undefined);
-  const printed = yearsOf({ year, yearEnd, circa, open });
+  const printed = yearsWith(read, yearsOf({ year, yearEnd, circa, open }));
   // The languages that the list states, and the language of the text that the label names.
   const textCode = Object.keys(LANGUAGE).find((c) => LANGUAGE[c] === text);
   const langs = [...new Set([...scans.map((s) => s.list?.lang ?? ''), textCode ?? ''].filter(Boolean))];
@@ -1705,8 +1821,8 @@ export function bookOf(g: Group, plain: (t: string) => string = (t) => t): Book 
   const named = several && parts[0].word === 'vols' && g.vols.every((v) => /^\d+$/.test(v.v));
   const volume = !one ? undefined : several ? oneVolume(labels[0]) : parts[0].volume;
   const files = g.files === true || (several && !named);
-  const words: Words = { kind, langs, author, editor: role('editor'), translator: role('translator'), into, text, vols: !g.files && (!one || named) ? g.vols.map((v) => v.v) : [],
-    volume, ...printed, allYears: stated.every((y) => y.year !== undefined), ...(files ? { files: g.vols.length } : {}) };
+  const words: Words = { kind, langs, author: read.author ?? author, editor: read.editor ?? role('editor'), translator: read.translator ?? role('translator'), into, text, vols: !g.files && (!one || named) ? g.vols.map((v) => v.v) : [],
+    volume, ...printed, allYears: read.years ? !read.years.open : stated.every((y) => y.year !== undefined), ...(files ? { files: g.vols.length } : {}) };
   // The catalogue's title is a name of the book where every volume has the same one.
   const title = agreed(scans.map(catalogueTitle));
   const names: { t: string; lang: string }[] = [];
@@ -1745,9 +1861,9 @@ export function bookOf(g: Group, plain: (t: string) => string = (t) => t): Book 
     one && base.after[0] && y ? slug([], [base.after[0], ...y]) : '',
   ];
   return {
-    kind, label, names, desc: sentence(kind === 'journal' ? { ...words, editor: undefined, translator: undefined } : words), author, editor: role('editor'),
-    translator: role('translator'), ...printed, langs,
-    publisher: publisherOf(agreed(scans.map((s) => s.ia_meta?.publisher))), series: one ? parts[0].series : undefined, from: 'list',
+    kind, label: read.label ?? label, names, desc: sentence({ ...words, reprint: read.reprint, ...(kind === 'journal' ? { editor: undefined, translator: undefined } : {}) }), author: words.author, editor: words.editor,
+    translator: words.translator, ...printed, langs,
+    ...archivePrint(agreed(scans.map((s) => s.ia_meta?.publisher))), ...printRead(read), series: one ? parts[0].series : undefined, from: 'list', ...(read.whole ? { pagesRead: true } : {}),
     ...(words.files ? { files: words.files } : {}),
     slugs: slugs.filter((s, i, all) => s && all.indexOf(s) === i),
   };

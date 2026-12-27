@@ -63,8 +63,9 @@ Dropped, with no equal here: the assertion on a numbered dynasty; the land-surve
 | `schema/caution.json`, `schema/names-guard.json` (`reviewed`, `wrong`) | empty: they named records of the sister museum; the guards are stricter for it | 5 |
 | `schema/rulers.json` | every list empty; the mark of an approximate date is kept | 9 |
 | `schema/start-objects.json` | no group | 7 |
-| `schema/source-parts.json`, `schema/library-books.json`, `tools/library/modern-documents.json` | empty | 6 |
-| `tools/cite/variants.json` | 7 rows that both libraries share; each older form is on 5 pages or more of this index | 6 adds Morocco's spellings by the same rule |
+| `schema/source-parts.json`, `tools/library/modern-documents.json` | empty | 6 |
+| `schema/library-books.json` | filled by work order 08: what the title pages say, the volumes looked at, the books that the matcher judges by hand | done |
+| `tools/cite/variants.json` | 7 rows that both libraries share, and 59 of Morocco (work order 08); each older form is on 5 pages or more of this index | done |
 | `tools/cite/find.py`, `CATEGORIES` | empty: the search looks in the whole index | 6 |
 
 ## 4. Identifiers

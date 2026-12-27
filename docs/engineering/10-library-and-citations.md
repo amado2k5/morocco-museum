@@ -138,7 +138,22 @@ What neither source states is left out. The editor and the translator are not au
 - **Hand list** (`schema/library-books.json`). `volumes`: the label of a file whose name does not state it (5 rows,
   each says where it was read). `readings`: the reading to cite where it is not the one the rule gives (empty).
   `ids`: a word for the id of a scan that the material does not tell apart from another book (1 row: the second
-  scan of the Tashawwuf of Ibn al-Zayyat, until its title page is read).
+  scan of the Tashawwuf of Ibn al-Zayyat. Its title page names the second edition, 1997; the id stays, because ids do not change).
+- **One work.** `one_work` names the editions, the translations and the scans of one work whose labels do not show it. "In the library" names the work once.
+- **Print lines.** The field of the Internet Archive often has the town before or after the publisher without a colon ("Paris E. Leroux"). `archivePrint` parts them by a list of towns.
+- **Title pages.** `seen` in the same file has a row for each scan whose first leaves were looked at: the record, the volume, the day and what
+  the leaves show, also where they show no title page. `title_pages` has a row where the page settles what the catalogue leaves
+  open or has wrong: author, editor, translator, label, year of print, place, publisher. The record then names the scan itself as the source
+  of that fact, with the leaf ("title page, leaf 10 of the scan"). A row stands only where page and record are surely the same
+  work: the first page of a volume that binds several texts says nothing about the others. A reprint has the year of the reprint, and a facsimile
+  that prints no year at all leaves the year open (`closed`); such a book is `stated-pd`, however old the original is. A copyright year on the back
+  of the title page counts as the year where the page prints no other and names no later edition. A Hijri year alone stands as the two years
+  that it covers (`year` and `or`), or as one where the page names the month. When two volumes of a record name two authors or two publishers, the run stops.
+  A volume of a journal that names its first print with the year, and a later printer beside it, keeps the year of the first print; the fact `reprint`
+  says who printed the scan's copy, and the description says that it is a reprint (`reprint`; 43 records, 40 of them volumes of the Revue africaine).
+  A page never changes an id or the label of a volume.
+- **Place and publisher.** The catalogue writes both in one string ("Alger : Jules Carbonel"). The record has two facts, `place of print` and
+  `publisher` (`marcPrint`, `archivePrint`).
 
 ## What a record holds
 
@@ -177,12 +192,12 @@ schema, so a new class cannot stay without a place.
 holder alone is not enough to copy text. The statement of the holder is a signed row with the class `stated-pd`, and a latest
 possible year of print of 1930 or earlier makes the book `pd`. So a book whose year nobody reads stays closed. The year that decides is the latest year in which a volume can have been printed (`lastPrintYear`,
 `latestYear`). Every cited volume is read. For "1930 to 1933 or 1934" the year is 1934; for "between 1917 and
-1930" it is 1930. An open date ("1930-"), a year with a question mark, a Hijri year alone and no date give no known
-year. Of the 447 records of Arabic Collections Online, 138 are `pd`. 309 are `stated-pd`: 211 printed after 1930,
-39 with no year, 35 with a question mark at the year, 24 with an open date. The museum reads and cites them, shows
+1930" it is 1930. An open date ("1930-"), a year with a question mark, a Hijri year alone in a catalogue and no date give no known
+year. A Hijri year that a person read on the title page stands as the two years that it covers, and the later one decides. Of the 447 records of Arabic Collections Online, 148 are `pd`. 299 are `stated-pd`: 223 printed after 1930,
+39 with no year, 26 with a question mark at the year, 11 with an open date. The museum reads and cites them, shows
 the holder's statement and the reason in `x.basis`, and copies nothing. A book that a harvest list names was
 judged by a person and keeps its status.
-The records by class: `pd` 417, `stated-pd` 309, `read-only` 91, `morocco-pd` 11, `nc` 2 (830 records).
+The records by class: `pd` 427, `stated-pd` 299, `read-only` 91, `morocco-pd` 11, `nc` 2 (830 records).
 
 A record whose words match the content-safety list is not written (`heldForSafety`). The report of the run names
 the scan (`held_for_content_safety`). One book is held today: its title uses, in the sense of a medieval state,
@@ -286,7 +301,7 @@ checker reads the cited page of the document itself.
   `document`, `article`, `official-text` (a law) or `dataset`. The word `documents` sends `find.py`, `page.py`, `verify.py`
   and `hard-facts.py` to the documents index; every other source is read in the library index. `find.py` searches both
   shelves and names the shelf of each hit. When one of the two indexes is not there, it stops.
-- **The class** is the one of the manifest line, unless the words of the holder in that line forbid copying: then it is
+- **The class** is the one of the manifest line (stricter than rule 14 of work order 08 for the texts of the Digithèque MJP; `QUESTIONS.md`, entry 10), unless the words of the holder in that line forbid copying: then it is
   `read-only`, whatever else they open. The census authority opens its figures under CC BY 4.0 and closes its documents, so
   its note is read and cited, and never copied. A line of the class `official` (a law, by article 8 of Law 2-00) gives `official-cite`. `basis` holds the licence statement of the line, word for word, and
   `licence_url` its address. The tool compares both with the line. Where the line gives no address, the record says so. `official-cite`: the museum cites the document and may quote one short
@@ -296,6 +311,9 @@ checker reads the cited page of the document itself.
   own, because its pages are cited, and is `part_of` the record of the census.
 - **The check `sources`** holds the list and the records together: each entry has a record of its kind, each record of
   the shelf has an entry, the address is https, the class is known, the sha256 is 64 hex digits.
+
+- **How a file becomes pages.** `cut` of an entry names the rule: a PDF gives its own pages; a transcription of the site MJP is cut at its
+  titles (`mjp-titles`) or, where it has only headings, at each heading (`mjp-heads`, with the site's own title and introduction as the last page).
 
 ### What `p.<n>` means
 
@@ -346,34 +364,38 @@ World Bank for one country; another form of table needs a reader in `figures_of`
 An article with an XML gives every field; its slug is the surname of the first author, the year, and four words of the
 title. No tool here makes a network request. A document that is not on the drive is asked from the ground work.
 
-### What the shelf holds (26 December 2026)
+### What the shelf holds (27 December 2026)
 
-30 documents, 306 pages and one table:
+162 documents and articles, 8,227 pages, and one table:
 
-- the 14 documents on Western Sahara of the decision D70, 106 pages;
-- four more of the same subject (`official-cite`): resolution 1514 (XV) of the General Assembly, seven pages of a
-  transcription, of which 6 and 7 hold the resolution; resolutions 380 (1975) and 1754 (2007) of the Security Council;
-  and the list of resolutions of the mission MINURSO, cited for numbers and dates only;
-- eight articles on the first people: five from PubMed Central and one from Zenodo (CC BY), and two that are read-only,
-  the accepted manuscript of the fossils of Jebel Irhoud and the archived page of their dating;
-- the constitution of 2011 in French (`read-only`, because the terms of the transcription are not stated), 16 pages;
-- the note of the census authority on the results of 2024 (`read-only`: its terms open the figures, not the document), 24 pages;
-- the record of the earthquake of 8 September 2023 at the USGS (public domain), one page;
-- the World Development Indicators for Morocco (CC BY), a table.
+- 68 papers of the United Nations on Western Sahara: reports of the Secretary-General, resolutions and lists of the Security Council,
+  resolution 1514 (XV) of the General Assembly in a transcription, and pages of the mission MINURSO, which are cited for numbers and
+  dates only. Newer ones, S/2025/612 and S/2026/781, could not be fetched;
+- the overview of the case of 1975 by the International Court of Justice, and a decision of the African Union;
+- constitutions: the draft of 1908 and the texts of 1962 to 1996 in French, and the constitution of 2011 in Arabic, French and English;
+- treaties and declarations from 1845 to 1975 in French, and the volume of the State Department with the treaties of many states to
+  1917 in English (public domain), 916 pages. The transcriptions of the Digithèque MJP are cut at each heading, and the last page holds
+  the editor's introduction, which is not the words of the treaty;
+- 12 texts of the official gazette and of the General Secretariat of the Government, three speeches of the king (one in three languages), and the reports of the state's own councils and commissions since 1999;
+- 13 publications of the census authority on 2014 and 2024 (`read-only`: its terms open the figures, not the document);
+- 23 articles on the first people and on old DNA, 21 of them CC BY;
+- the record of the earthquake of 8 September 2023 at the USGS (public domain);
+- the World Development Indicators for Morocco (CC BY), the table.
 
-Some of the documents on Western Sahara were followed by newer ones that the museum could not fetch: the reports
-S/2025/612 and S/2026/781.
+By class: 109 `read-only`, 30 `official-cite`, 22 `cc-by`, one `us-gov`, one `pd`. Two scans have no text yet and wait for the ground
+work: the convention of Madrid of 1880 and the treaty of Fez of 1912 in the treaty series of France.
 
 ## Open for Set 6
 
-- **"In the library" matcher.** No record of a person or a work points to its book yet.
+- **"In the library" matcher.** Done in work order 08: `tools/ingest/library-matches.py` writes `derived/library/`, and `05-ingest.md`, section 2,
+  row 11, has its rules.
   The file `index/*-books-morocco-relevant.json` is no input for it: it lists 154 books of the sister museum's index
   that name Moroccan places, none of them a scan of this harvest. It is a reading list.
 - **Modern documents.** `tools/library/modern-documents.json` is empty. The path through `lib/documents.ts` works
   with an empty list and writes no record. The reader of those documents is not built. The documents shelf (above) is
   the way for an official document. A row of this list would be a record of the kind `document` outside
   `schema/documents.json`, which the check `sources` refuses: decide which list such a document belongs to first.
-- **OCR still running.** 30 of the 567 volumes of Arabic Collections Online have text. After new text is indexed,
+- **OCR still running.** 170 of the 536 cited volumes of Arabic Collections Online have text. After new text is indexed,
   run both steps again: `x.indexed` and `f` change, ids and labels stay.
 - **Texts without a file.** For 5 items with several files the Internet Archive's text belongs to a file that the
   harvest does not hold. It is kept in `x.other` and no volume cites it. 19 lending items have no PDF at all.
@@ -386,7 +408,7 @@ S/2025/612 and S/2026/781.
   M.]") are `stated-pd`, because the year is not known for sure. The same statement often gives the Hijri year.
   A rule that takes the Hijri year as a second witness would make most of them `pd` again. That is a decision for
   the founder (D54); the tool does not convert a Hijri year today.
-- **The second scan of the Tashawwuf.** `schema/library-books.json` (`ids`) gives it the word "second scan". The
-  list names no edition for it. When a person has read its title page, the word of the edition replaces it.
+- **Labels of volumes that the title page contradicts.** Ids and labels of volumes do not change (work order 08, rule 3), so the label stays and
+  `seen` says what the page prints. The list stands in `docs/work-orders/QUESTIONS.md`.
 - **Names cut by a file name.** Three names of Bibliotheca Alexandrina scans end in the middle of a phrase: the
   title in the Internet Archive is a file name of limited length. They are kept as the catalogue gives them.
