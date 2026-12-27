@@ -1,7 +1,7 @@
 ---
 title: The long view of law
 kind: long-view
-line: Bronze plates, teachers in the desert, royal decrees and constitutions: for two thousand years people in Morocco have asked what a ruler may do, and who is allowed to judge.
+line: Bronze plates, teachers in the desert, royal decrees and constitutions: across the centuries people in Morocco have asked what a ruler may do, and who is allowed to judge.
 care: violence, slavery
 by: Claude Opus 5.6
 written: 2026-12-27
