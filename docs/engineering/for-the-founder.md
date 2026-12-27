@@ -122,15 +122,6 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
     done one of the two.
 29. The live preview is older than `main`: it was built from `4416d80`, and `main` was at `6ca4eaa` on the evening of 26 December. A second
     preview deploy needs your word.
-30. **The old commits that GitHub still shows.** The history is rewritten (D79), but GitHub keeps the commits of the first 31
-    pull requests, from before it, readable by their address. Git cannot delete them. Two ways: ask GitHub Support to
-    remove the old commits of the pull requests (the repository, its releases and its secrets stay); or make the
-    repository private and start a fresh one of the same name (every secret is set again, and the pull requests are
-    lost). The builder's advice is the first. The repository had no fork on 26 December 2026.
-    This holds the five ids of the second rewrite too, so one request to GitHub covers both.
-31. **The two backups from before the rewrites**, in `/Volumes/morocco-build/backup/`: `morocco-museum-before-rewrite-20261226.bundle` and
-    `morocco-museum-before-second-rewrite-20261226.bundle`. The first holds the old rows, the second the five ids. They are on the build disk
-    only. Say when they may be deleted.
 
 ## E. For your information (no answer needed)
 
