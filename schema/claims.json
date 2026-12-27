@@ -4,6 +4,7 @@
     {"where": "site/strings/en.json cal.century.rule", "text": "100 years", "reason": "The length of a century, which is the unit of this page of the calendar (docs/engineering/02-concept-and-journeys.md)."},
     {"where": "site/strings/en.json turns.deep.note", "text": "hundreds of thousands of years", "reason": "The length of deep time, which decision D6 sets apart, as the dates of its chapters in schema/periods.json show."},
     {"where": "site/strings/en.json land.tile", "text": "fourteen lands", "reason": "The lands are fixed by design in schema/lands.json; an attribute takes no mark, and the code computes the word.", "claim": "n:lands"},
-    {"where": "site/strings/en.json turns.lands", "text": "fourteen lands", "reason": "The lands are fixed by design in schema/lands.json; an attribute takes no mark, and the code computes the word.", "claim": "n:lands"}
+    {"where": "site/strings/en.json turns.lands", "text": "fourteen lands", "reason": "The lands are fixed by design in schema/lands.json; an attribute takes no mark, and the code computes the word.", "claim": "n:lands"},
+    {"where": "/person/juba-ii/", "text": "52 BCE the source", "reason": "A year of birth and the note on its second value (source/wikidata): 52 is a year before the common era and counts no sources."}
   ]
 }

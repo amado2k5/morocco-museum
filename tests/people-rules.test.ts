@@ -1,7 +1,7 @@
 // The rules by which a person of Wikidata has a record (work order 04).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ageOf, branchesOf, heldBack, isMinor, lineOfPerson, namesTheState, officeOfTheState, yearOnly, type PersonTies } from '../tools/ingest/lib/people-rules.ts';
+import { ageOf, branchesOf, cautionIn, heldBack, isMinor, lineOfItsOwn, lineOfOffices, lineOfPerson, namesTheState, officeOfTheState, yearOnly, type PersonTies } from '../tools/ingest/lib/people-rules.ts';
 import type { DateV } from '../tools/ingest/lib/types.ts';
 
 const none: PersonTies = { office: false, author: false, born: false, died: false, buried: false, active: false, member: false, citizen: false, listed: false, named: false };
@@ -44,7 +44,8 @@ test('a modern person needs a second text, and one who may be alive needs a publ
 
 test('a person under 18 is a minor, a dead one is not', () => {
   assert.equal(isMinor(y(2009), undefined, 2026), true);
-  assert.equal(isMinor(y(2008), undefined, 2026), false);
+  assert.equal(isMinor(y(2008), undefined, 2026), true, 'the birthday may be still to come');
+  assert.equal(isMinor(y(2007), undefined, 2026), false);
   assert.equal(isMinor(y(2009), y(2020), 2026), false);
   assert.equal(isMinor(undefined, undefined, 2026), false);
 });
@@ -71,4 +72,22 @@ test('an office of the state is not the office of another state in it, and a lin
 test('the day of birth of a living person is not kept', () => {
   assert.deepEqual(yearOnly({ y: 1970, m: 3, d: 4, p: 'day' }), { y: 1970, p: 'year' });
   assert.deepEqual(yearOnly(y(1970, 'decade')), y(1970, 'decade'));
+});
+
+test('a line that the source has word for word says the tie too', () => {
+  assert.equal(lineOfItsOwn('Football player.', 'football player', 'Born in Fez.'), 'Football player, born in Fez.');
+  assert.equal(lineOfItsOwn('Football player.', 'Moroccan football player', 'Born in Fez.'), 'Football player.');
+  assert.equal(lineOfItsOwn('Football player.', undefined, 'Born in Fez.'), 'Football player.');
+});
+
+test('a word of caution counts in the first sentence, and not in the name', () => {
+  const p = [/\b(?:jihad|convicted)\b/i];
+  assert.equal(cautionIn('Jihad Example (born 1992) is a basketball player.', 'Jihad Example', p), undefined);
+  assert.equal(cautionIn('An Example is a singer and convicted thief. More.', 'An Example', p), 'convicted');
+  assert.equal(cautionIn('An Example is a judge. The court convicted others.', 'An Example', p), undefined);
+});
+
+test('the tie takes the first office of the line, with all its years', () => {
+  const seats = [{ office: 'Member of the House of Representatives of Morocco', from: 1993, to: 2012 }, { office: 'Minister of the Interior of Morocco', from: 2012, to: 2013 }];
+  assert.equal(lineOfOffices(seats, 1), 'Minister of the Interior of Morocco from 2012 to 2013.');
 });

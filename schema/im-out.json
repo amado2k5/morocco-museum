@@ -4,6 +4,7 @@
     {"id": "person/abd-al-wahid-ii-almohad", "why": "The same caliph as person/abd-al-wahid-al-makhlu-almohad: a son of Yusuf ibn Abd al-Mu'min who ruled nine months and was strangled in 621 AH. One person has one page, and the other record has the fuller text and the name that he is known by."},
     {"id": "work/allamani-al-tarikh-program", "why": "A television programme on the falls and risings of the whole Muslim world. The Marinids are one of its twenty-two subjects, and nothing else ties it to the country."},
     {"id": "person/hassan-el-kettani", "why": "A living person. The museum tells of a living person only an office, a published work, sport or the arts (docs/editorial/frames.md, frame 7). The text goes beyond that, and the museum does not shorten a text of islam.museum."},
-    {"id": "person/abd-al-wahid-ibn-idris-almohad", "why": "islam.museum has this caliph twice: person/al-rashid-almohad is the same son of Idris al-Ma'mun, with the same rule (AH 630 to 640) and the same end, and it names his entity in Wikidata. The address leads to that record (docs/work-orders/QUESTIONS.md, order 03)."}
+    {"id": "person/abd-al-wahid-ibn-idris-almohad", "why": "islam.museum has this caliph twice: person/al-rashid-almohad is the same son of Idris al-Ma'mun, with the same rule (AH 630 to 640) and the same end, and it names his entity in Wikidata. The address leads to that record (docs/work-orders/QUESTIONS.md, order 03)."},
+    {"id": "person/ibn-zuhr", "why": "islam.museum sets out several positions on this physician's faith and descent, and a contested matter needs a card of perspectives on its page (docs/editorial/frames.md, frame 2). The cards are work order 18; until then the record from Wikidata stands at this address."}
   ]
 }

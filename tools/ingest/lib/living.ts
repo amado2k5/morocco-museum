@@ -19,7 +19,7 @@ import { ROOT } from './paths.ts';
 import type { DateV } from './types.ts';
 
 type Fact = { k: string; v: unknown };
-type Person = { id: string; desc?: string; start?: { y?: number }; end?: unknown; facts?: Fact[]; rel?: [string, string, ...unknown[]][]; prov?: { by?: string } };
+type Person = { id: string; desc?: string; tie?: string; start?: { y?: number }; end?: unknown; facts?: Fact[]; rel?: [string, string, ...unknown[]][]; prov?: { by?: string } };
 /** The table of schema/living.json. */
 export type Living = { born_from: number; words: string[]; occupations: string[]; public: string[]; genres: string[]; movements: string[]; movement_names: string[]; lines: Record<string, string> };
 /** The table in the form that the guard reads. */
@@ -65,6 +65,17 @@ export function livingForPictures(r: { id: string; start?: DateV; end?: unknown 
 /** True when a reader has read every word of the line and found it plain. */
 export const plainLine = (line: string, t: Guard = REAL): boolean => line.length <= 100 && wordsOf(line).every((w) => t.words.has(w));
 
+/**
+ * True for a line that says only what the record itself states: its occupations, its offices and its tie. Every one of these values was read
+ * by a reader (schema/values.json; an occupation must stand in `occupations` too), or is the label of a place of the museum. What is left of the line
+ * without them must be plain, as in rule 1.
+ */
+export function ownLine(line: string, r: Pick<Person, 'facts' | 'tie'>, t: Guard = REAL): boolean {
+  const own = [...(r.facts ?? []).filter((f) => f.k === 'office' || (f.k === 'occupation' && t.occupations.has(String(f.v)))).map((f) => String(f.v)), r.tie ?? ''];
+  const known = new Set([...own.flatMap(wordsOf), 'from', 'to', 'in', 'and', 'the', 'until', 'of']);
+  return wordsOf(line).every((w) => known.has(w) || t.words.has(w));
+}
+
 /** "Actor, singer and poet": at most three occupations, in the order of the record. */
 export function lineOfWork(occupations: string[]): string | undefined {
   const seen = [...new Set(occupations)].slice(0, 3);
@@ -87,9 +98,9 @@ export function guardLiving(rec: Record<string, unknown>, t: Guard = REAL): void
   if (r.facts) r.facts = r.facts.filter((f) => (f.k !== 'occupation' || t.occupations.has(String(f.v))) && (f.k !== 'genre' || t.genres.has(String(f.v))) && !t.movement_names.has(String(f.v)));
   if (r.rel) r.rel = r.rel.filter((x) => !t.movements.has(x[1]));
   if (t.lines[r.id]) { r.desc = t.lines[r.id]; return; }
-  if (r.desc !== undefined && !plainLine(r.desc, t)) {
+  if (r.desc !== undefined && !plainLine(r.desc, t) && !ownLine(r.desc, r, t)) {
     const line = lineOfWork((r.facts ?? []).filter((f) => f.k === 'occupation').map((f) => String(f.v)));
-    if (line) r.desc = line; else delete r.desc;
+    if (line) r.desc = `${line}.`; else delete r.desc;
   }
   if (r.facts && !r.facts.length) delete r.facts;
   if (r.rel && !r.rel.length) delete r.rel;

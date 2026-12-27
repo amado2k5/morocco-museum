@@ -42,7 +42,7 @@ export function ageOf(start: DateV | undefined, end: DateV | undefined, thisYear
 }
 
 /** True for a person who may be alive and is under 18, or can be. */
-export const isMinor = (start: DateV | undefined, end: DateV | undefined, thisYear: number): boolean => !end && start !== undefined && start.y > thisYear - 18;
+export const isMinor = (start: DateV | undefined, end: DateV | undefined, thisYear: number): boolean => !end && start !== undefined && start.y >= thisYear - 18;
 
 /** The one reason for which a tied person has no record, or nothing. `does`: an office or a work is stated. `read` is the opening of the article: read and clean, read with a hit, or none. */
 export function heldBack(p: { label?: string; age: Age; read: 'clean' | 'hit' | 'none'; publicLife: boolean; does: boolean; minor: boolean }): string | undefined {
@@ -81,8 +81,8 @@ const yearsHeld = (h: Held): string => (h.from !== undefined && h.to !== undefin
 export const namesTheState = (office: string, state: string): boolean =>
   (state.toLowerCase().match(/\p{L}{5,}/gu) ?? []).some((w) => !/^(?:kingdom|dynasty|emirate|sultanate|caliphate|confederation|republic|state|empire)$/.test(w) && office.toLowerCase().includes(w.slice(0, 6)));
 
-/** At most two offices, each with all its years. A seat in a parliament comes after an office of one person. */
-function lineOfOffices(list: Held[]): string {
+/** At most two offices, or `most`, each with all its years. A seat in a parliament comes after an office of one person. */
+export function lineOfOffices(list: Held[], most = 2): string {
   const by = new Map<string, Held[]>();
   for (const h of list) by.set(h.office, [...(by.get(h.office) ?? []), h]);
   const seat = (o: string): number => (/^(?:member|deputy|senator)\b/i.test(o) ? 1 : 0);
@@ -92,7 +92,7 @@ function lineOfOffices(list: Held[]): string {
     if (last?.to !== undefined && last.to === h.from) { l[l.length - 1] = { office: o, ...(last.from !== undefined ? { from: last.from } : {}), ...(h.to !== undefined ? { to: h.to } : {}) }; return l; }
     return [...l, h];
   }, []));
-  return sentence([...by].sort((a, b) => seat(a[0]) - seat(b[0])).slice(0, 2).map(([office, held]) => {
+  return sentence([...by].sort((a, b) => seat(a[0]) - seat(b[0])).slice(0, most).map(([office, held]) => {
     const years = [...new Set(held.filter((h) => h.from !== undefined || h.to !== undefined).sort((a, b) => (a.from ?? a.to!) - (b.from ?? b.to!)).map(yearsHeld))];
     return `${office}${listed(years.map((y) => y.trim())).replace(/^(?=.)/, ' ')}`;
   }).join('; '));
@@ -111,6 +111,25 @@ export function lineOfPerson(t: Told): string | undefined {
   const life = !work && t.born && t.died ? `born in ${t.born}${inYear(t.start)}, ${where}` : where;
   const line = [work, life].filter(Boolean).join(', ');
   return line ? sentence(line) : undefined;
+}
+
+/**
+ * The line where the source happens to have the same words as its description: "Association football player." The museum copies no description of
+ * Wikidata (target T7), so the line says the tie too.
+ */
+export const lineOfItsOwn = (line: string, theirs: string | undefined, tie: string): string => {
+  const bare = (s: string): string => s.normalize('NFKC').toLowerCase().replace(/[.?!\s]+$/u, '').replace(/\s+/g, ' ').trim();
+  if (theirs === undefined || bare(theirs) !== bare(line)) return line;
+  return `${line.replace(/\.$/, '')}, ${tie.charAt(0).toLowerCase()}${tie.slice(1)}`;
+};
+
+/** The word of caution in the first sentence of an article, or nothing. The person's own name does not count: Jihad is a first name. */
+export function cautionIn(text: string, label: string, patterns: RegExp[]): string | undefined {
+  const first = (text.split(/(?<=[\p{L}\p{N})]{2}\.)\s/u)[0] ?? '').slice(0, 400);
+  const names = new Set(label.toLowerCase().match(/\p{L}+/gu) ?? []);
+  const said = first.replace(/\p{L}+/gu, (w) => (names.has(w.toLowerCase()) ? '' : w));
+  for (const p of patterns) { const m = p.exec(said); if (m) return m[0]; }
+  return undefined;
 }
 
 /** What the page of a person who may be living leaves out: the day and the month of the birth. */
