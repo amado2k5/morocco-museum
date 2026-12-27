@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/revue-africaine-vol-68","loc":"p.148","hash":"9805c9c3c044f4f3","status":"verified","by":"hint","hint":["Chatelain","Capitole","Macrin"],"offset":0,"leaf":"https://archive.org/details/fr301afrique68/page/n147"},
+{"s":"source/revue-africaine-vol-93","loc":"p.180","hash":"75653a1fd36f4ce6","status":"verified","by":"hint","hint":["Volubilis","illusion"],"offset":0,"leaf":"https://archive.org/details/fr301afrique93/page/n179"},
+{"s":"source/revue-africaine-vol-93","loc":"p.181","hash":"40e476421fb47dc5","status":"verified","by":"hint","terms":["Djemila"],"missing":["Capitol"],"hint":["triangulaire","Basilique","Curie"],"offset":0,"leaf":"https://archive.org/details/fr301afrique93/page/n180"},
+{"s":"source/revue-africaine-vol-93","loc":"p.181","hash":"f78ed1fcd532a3d5","status":"verified","by":"hint","terms":["Volubilis"],"hint":["Capitole","place dallée","portiques"],"offset":0,"leaf":"https://archive.org/details/fr301afrique93/page/n180"}
+]}
