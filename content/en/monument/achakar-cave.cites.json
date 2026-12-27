@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1936","loc":"p.378","hash":"f8768226d4efe957","status":"verified","by":"hint","terms":["Koehler","Portugal","1930"],"hint":["Koehler","Achakar","Portugal"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1936/page/n377"},
+{"s":"source/hesperis-annual-volume-1956","loc":"p.521","hash":"ac4bdfe080997600","status":"verified","by":"hint","missing":["André","Jodin","1957"],"hint":["Achakar","Tanger"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1956/page/n520"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.385","hash":"ac4bdfe080997600","status":"verified","by":"hint","terms":["1957"],"missing":["André","Jodin"],"hint":["Kohler","Achakar","Cap Spartel"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n384"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.388","hash":"89af79c8250d2c27","status":"verified","by":"hint","hint":["Achakar","cannelé","cardial"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n387"},
+{"s":"source/hesperis-annual-volume-1957","loc":"p.392","hash":"96bbde1e7dbe9698","status":"verified","by":"hint","terms":["Caf","Taht","Gar","Montserrat"],"missing":["Spain"],"hint":["Montserrat","poterie cardiale","Caf Taht El Gar"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1957/page/n391"},
+{"s":"source/hesperis-annual-volume-1958","loc":"p.190","hash":"c0dcdeb4ef0a020c","status":"verified","by":"hint","terms":["Achakar","Dar","Soltan"],"missing":["1958","African","Neolithic"],"hint":["Néolithique","Achakar","Dar es Soltan"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1958/page/n189"}
+]}
