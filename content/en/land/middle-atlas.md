@@ -20,7 +20,7 @@ This way of life lasted, but it became smaller. A study of 1952 describes the Ai
 
 ## Kings and holy houses
 
-The mountains were close to Fez, and rulers wanted them. Ibn Khaldun, who wrote three centuries later, tells how Yusuf ibn Tashfin laid siege to a fortress in the Fazaz, a part of these mountains. {cite:ibn-khaldun-histoire-des-berberes v.2 p.84 "Fazaz|siége"} In the seventeenth century power came from the mountain itself. The masters of the religious house of Dila were respected here as holy men. In the third generation they became heads of a real state and tried to rule the plains of the north. The Alawi sultans ended their power. {cite:robert-montagne-les-berberes-et-le-makhzen-dans-le-sud p.130 "Dila|Moyen-Atlas|plaines du Nord"}
+The mountains were close to Fez, and rulers wanted them. Ibn Khaldun, who wrote three centuries later, tells how Yusuf ibn Tashfin laid siege to [Qalat al-Mahdi](/monument/qalat-al-mahdi/), a fortress in the Fazaz, a part of these mountains. {cite:ibn-khaldun-histoire-des-berberes v.2 p.84 "Fazaz|siége"} In the seventeenth century power came from the mountain itself. The masters of the [Zawiya of Dila](/monument/dila-zawiya/) were respected here as holy men. In the third generation they became heads of a real state and tried to rule the plains of the north. The Alawi sultans ended their power. {cite:robert-montagne-les-berberes-et-le-makhzen-dans-le-sud p.130 "Dila|Moyen-Atlas|plaines du Nord"}
 
 ## A word that protects
 

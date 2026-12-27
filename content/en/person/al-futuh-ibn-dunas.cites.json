@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.178","hash":"ac2322101c856ca4","status":"verified","by":"hint","terms":["Dunas"],"missing":["Adjiça","Kairouan"],"hint":["Andalous","Kairaouyn","Donnas"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n174"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.178","hash":"da971610420fe8e4","status":"verified","by":"hint","missing":["Prices"],"hint":["Keddân","famine","Bab el-Fetouh"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n174"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.179","hash":"0ef1880755d32681","status":"verified","by":"hint","terms":["Fez"],"missing":["Mansur"],"hint":["El-Fetouh","ruse","Lemtouna"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n175"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.3 p.262","hash":"fd507862e97f92d1","status":"verified","by":"hint","hint":["Cairouanides","victoire","quartiers"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-3/page/n261"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.3 p.263","hash":"743f4e0766355f60","status":"verified","by":"hint","terms":["Hammad"],"missing":["Muannasir"],"hint":["El-Fotouh","almoravides","Fez"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-3/page/n262"}
+]}

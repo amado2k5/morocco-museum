@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/bulletin-de-linstitut-des-hautes-etudes-marocaines-no-1","loc":"p.163","hash":"232fe24b3fb82806","status":"verified","by":"hint","terms":["Bostar"],"missing":["Carthaginian"],"hint":["Aedemon","Severus","Bostar"],"offset":0,"leaf":"https://archive.org/details/BulletinIHEM11920/page/n162"},
+{"s":"source/hesperis-annual-volume-1933","loc":"p.198","hash":"64c4b696ae937fee","status":"verified","by":"hint","missing":["Claudius","Roman"],"hint":["Aedemon","Claude","municipe"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1933/page/n197"},
+{"s":"source/hesperis-annual-volume-1934","loc":"p.344","hash":"4ba8cd17691de97d","status":"verified","by":"hint","missing":["Romans"],"hint":["Aedemon","Caligula","Volubilis"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1934/page/n343"},
+{"s":"source/hesperis-annual-volume-1934","loc":"p.344","hash":"c4f0e1ee8c8d3f5d","status":"verified","by":"hint","terms":["Atlas"],"missing":["Pliny"],"hint":["Espagne","Atlas","Gemina"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1934/page/n343"}
+]}

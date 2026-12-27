@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.3 p.212","hash":"381085f150b09d58","status":"verified","by":"hint","terms":["Syphax"],"hint":["Masinissa","Syphax","Gadès"],"offset":0,"leaf":"https://archive.org/details/histoireancienne03gsel/page/n196"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.3 p.212","hash":"63bcaf54284af14b","status":"verified","by":"hint","hint":["Baga","escorte","promesse"],"offset":0,"leaf":"https://archive.org/details/histoireancienne03gsel/page/n196"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.5 p.100","hash":"2816103ec896ad4f","status":"verified","by":"hint","missing":["Carthaginians"],"hint":["Baga","Maroc","Océan"],"offset":0,"leaf":"https://archive.org/details/histoireancienn05gsel/page/n98"},
+{"s":"source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord","loc":"v.7 p.274","hash":"65479a4ade7aeb51","status":"verified","by":"hint","missing":["Livy","Polybius"],"hint":["Baga","Tite-Live","Polybe"],"offset":0,"leaf":"https://archive.org/details/histoireancienn07gsel/page/n272"}
+]}

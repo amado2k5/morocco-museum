@@ -1,7 +1,8 @@
 {"v":1,"cites":[
 {"s":"source/archives-marocaines-1904","loc":"p.358","hash":"8c637bf016dd050d","status":"verified","by":"hint","terms":["Lixus"],"missing":["Phoenician","Roman"],"hint":["Lixus","colonie romaine","Claude"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00marogoog/page/n356"},
 {"s":"source/auguste-moulieras-le-maroc-inconnu","loc":"v.2 p.687","hash":"79c9905487b3df61","status":"verified","by":"hint","terms":["Marcellus","Maximian"],"hint":["Marcellus","tête tranchée","Maximien"],"offset":0,"leaf":"https://archive.org/details/le-maroc-inconnu-exploration-des-djebalas/page/n686"},
-{"s":"source/epigraphic-database-heidelberg","loc":"HD012013","hash":"572879919ae97ed6","status":"unverifiable-by-index"},
+{"s":"source/epigraphic-database-heidelberg","loc":"HD012013","hash":"44517e0e29ad732b","status":"unverifiable-by-index"},
+{"s":"source/epigraphic-database-heidelberg","loc":"HD024327","hash":"60917d266a8fcfb7","status":"unverifiable-by-index"},
 {"s":"source/epigraphic-database-heidelberg","loc":"HD025413","hash":"9ee775c6e084fa6f","status":"unverifiable-by-index"},
 {"s":"source/hesperis-annual-volume-1933","loc":"p.198","hash":"8433f7d1d62e8440","status":"verified","by":"hint","missing":["Claudius","Roman"],"hint":["sufétes","municipe","Claude"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1933/page/n197"},
 {"s":"source/hesperis-annual-volume-1934","loc":"p.344","hash":"82e3f5d3b7d55f47","status":"verified","by":"hint","terms":["Atlas"],"missing":["Rome","Spain","Roman","Pliny"],"hint":["Aedemon","Espagne","Atlas"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1934/page/n343"},
