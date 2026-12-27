@@ -705,8 +705,8 @@ from them. So the protection is a layer of its own beside the CC0 data, with its
 **What the lists get wrong.** Some numbers and dates stand reversed or one row too low, and one row can hold several acts. The tool repairs what the row itself proves, and a test holds each case. The Souira Qedima stands in two
 lists, under Safi and under Essaouira: it is one record.
 
-**What the fresh reader found.** Buildings outside Morocco or never built, a kind that the source has too wide, doubles under two spellings, sites in the wrong province because the nearest town lies across
-a border, and labels with the code of an apostrophe in them. Each has a row with its reason in the files of the schema, or a rule with a test.
+**What the fresh reader found.** Fourteen buildings that stood twice under two names or two spellings, three private homes, a kind that the source has too wide, sites in the wrong province because the
+nearest town lies across a border, and labels with the code of an apostrophe in them. Each has a row with its reason in the files of the schema, or a rule with a test.
 
 **What is not done.** Five museums stand in historic buildings, and the pages do not tie the two yet: Dar Batha, Dar Si Said, Dar Jamai, Dar el Bacha and Bab el-Okla. The burial place of al-Suhayli waits for a source. Entries 23 to 26 of
 `QUESTIONS.md` have the open choices.
