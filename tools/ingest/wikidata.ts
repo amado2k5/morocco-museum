@@ -40,11 +40,12 @@ import { isPast, lastLook, stopsByWords } from './lib/blocked-ties.ts';
 import { IM_SOURCE, imAddress, imFile, tieOf } from './lib/im.ts';
 import { allRecords, ownedByIm, readJsonl, writeShards } from './lib/jsonl.ts';
 import { listedMonuments, type ListedMonument } from './lib/listed-monuments.ts';
+import { withQuake } from './lib/usgs.ts';
 import { allOrNone, careOfEvent, datesOfEvent, elsewhere, inherited, insideWhole, partiesAmong, type Sort } from './lib/event-rules.ts';
 import { doubtOf, isAdoption, parentMark } from './lib/kinship.ts';
 import { typesFile } from './lib/leftout.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
-import { ROOT, WORK } from './lib/paths.ts';
+import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { wasPublished } from './lib/published.ts';
 import { pleiadesOf } from './lib/pleiades.ts';
 import { Registry } from './lib/registry.ts';
@@ -73,7 +74,7 @@ const SOURCE = 'wikidata';
 needQualifiers(['P1001', 'P580', 'P582', 'P1480', 'P1365', 'P1366']);
 
 const json = <T>(file: string): T => JSON.parse(readFileSync(join(ROOT, 'schema', file), 'utf8')) as T;
-type LandRow = { id: string; territory_note?: boolean; provinces: { wikidata: string; label: string }[] };
+type LandRow = { id: string; label: string; territory_note?: boolean; provinces: { wikidata: string; label: string }[] };
 const LANDS = json<{ lands: LandRow[] }>('lands.json').lands;
 const KINDS = json<{ kinds: Record<string, Record<string, [string, string]>> }>('kinds.json').kinds;
 const STATES = stateFile();
@@ -467,7 +468,8 @@ const groups: Group[] = [];
 for (const { e, kind } of wanted.group) {
   if (LEFT_BY_NAME.has(e.q)) { bump('left out by name (schema/wikidata-types.json, `out`)'); continue; }
   const said = GROUP_PLACES.map(([p, words]) => ({ words, places: placesIn(e, p) })).find((x) => x.places.length);
-  const got = keepGroup(e, kind, said?.places.length ?? 0, { founded: dateOf(e, ABOUT, 'P571'), here: ids(e, 'P17').includes(country().wikidata) || TIED.has(e.q) });
+  // An army of history comes in by a row alone: its kind by name, and its tie (docs/editorial/frames.md, section 5).
+  const got = kind === 'army' && NAMED_TYPES.has(e.q) && TIED.has(e.q) && !stopsByWords(e) ? { keep: true as const } : keepGroup(e, kind, said?.places.length ?? 0, { founded: dateOf(e, ABOUT, 'P571'), here: ids(e, 'P17').includes(country().wikidata) || TIED.has(e.q) });
   if (!got.keep) { bump(got.why); continue; }
   if (!isLatin(e.en)) { bump('group with a tie and no English name'); console.log(`  no English name: ${e.q} (group)`); continue; }
   groups.push({ e, kind, words: said?.words ?? '', places: said?.places ?? [] });
@@ -1028,7 +1030,7 @@ for (const v of events) {
   if (chapter) rel.push(['in_period', chapter, { s: 0, by: 'date' }]); else bump('event with no date: no chapter');
   // An event with no place of the museum says where it took place. A war is told by its sides, and not by one place.
   let where: ReturnType<typeof elsewhere>, placed = 0;
-  if (!places.length && kind !== 'war') {
+  if (!places.length && kind !== 'war' && !land) {
     where = elsewhere(e, (q) => (isLatin(nameOf(q)) ? nameOf(q) : imName.get(q)?.label), statesOf, new Set(SPANISH.keys()));
     if (where) {
       const q = best(e, 'P276').map((x) => val<string>(x)).find((x) => (isLatin(nameOf(x)) ? nameOf(x) : imName.get(x)?.label) === where!.name)!;
@@ -1045,10 +1047,22 @@ for (const v of events) {
   const tie = places.length ? undefined : TIED.get(e.q)?.[2] ?? ofWar ?? tieOfEvent(parties.filter((p) => !p?.id || ofThisGround(p.id))) ?? (sides?.flat().some((p) => p.label === country().name) ? `${country().name} was one of the parties.` : undefined);
   push('event', {
     id, kind, label, names: namesWith(e, label),
-    desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : []), parties, sides ?? (opposed ? 'opposed' : allied ? 'allied' : undefined), kind === 'war' && !e.c.P585 && !end),
+    desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : land && !places.length && kind !== 'war' ? [{ label: LANDS.find((l) => l.id === land[4])!.label.replace(/^The /, 'the '), wide: true }] : []), parties, sides ?? (opposed ? 'opposed' : allied ? 'allied' : undefined), kind === 'war' && !e.c.P585 && !end),
     ...(tie ? { tie } : {}), ...datesOfEntity(src, e.q, start, end), rel, facts, ext: { wikidata: e.q }, src, prov: PROV,
     imp: e.nsl >= 20 ? 2 : 3, ...(flags.length ? { flags } : {}), ...(care.length ? { x: { care } } : {}),
   }, e);
+}
+
+// The two earthquakes have their point, depth, strength and time from the catalogue of the USGS (schema/earthquakes.json).
+{
+  const files = new Map((json<{ documents: { slug: string; file: string }[] }>('documents.json')).documents.map((d) => [d.slug, d.file]));
+  for (const [q, name, slug] of json<{ rows: [string, string, string][] }>('earthquakes.json').rows) {
+    const i = recs.event.findIndex((r) => r.ext?.wikidata === q);
+    if (i < 0) throw new Error(`schema/earthquakes.json: no event of this run is ${q} "${name}"`);
+    const file = files.get(slug);
+    if (!file) throw new Error(`schema/earthquakes.json: schema/documents.json has no document ${slug}`);
+    recs.event[i] = withQuake(recs.event[i]!, JSON.parse(readFileSync(join(RAW, file), 'utf8')), `source/${slug}`);
+  }
 }
 
 for (const r of PARTY_OF) if (!labelAt.has(r.target)) throw new Error(`schema/record-fixes.json (partyOf): no record ${r.target}`);
@@ -1058,7 +1072,7 @@ for (const g of groups) {
   const id = idOf.get(e.q)!, src = [srcOf(e.q)];
   const start = dateOf(e, ABOUT, 'P571');
   const kindWord = kindWordOf('group', g.kind, `${e.q} (${e.en})`), where = inLine(g.places).map((p) => p.label);
-  const line = g.kind === 'political-party' ? lineOfParty(kindWord, country().name, start!, where) : lineOfGroup(kindWord, g.words, where);
+  const line = g.kind === 'political-party' ? lineOfParty(kindWord, country().name, start!, where) : !where.length && TIED.has(e.q) ? TIED.get(e.q)![2]! : lineOfGroup(kindWord, g.words, where);
   const rel: Rel[] = [];
   for (const [props, pred] of [[['P740'], 'founded_in'], [['P159'], 'seat_at'], [['P276', 'P131'], 'located_in']] as const) for (const p of placesIn(e, ...props)) rel.push([pred, p.id, { s: 0 }]);
   const located = rel.some((r) => r[0] === 'located_in');

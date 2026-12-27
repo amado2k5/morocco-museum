@@ -312,6 +312,43 @@ granaries by a village.
 
 **Pick:** 1, built.
 
+## 27. Order 06: the earthquakes have no tool of their own
+
+**Found.** The order asks for `tools/ingest/usgs.ts`, which would write the same two records that `tools/ingest/wikidata.ts` writes. Two tools that write one record undo each other's work.
+
+1. `wikidata.ts` puts the point, the strength, the depth and the time on the record, from the file of the USGS that `schema/earthquakes.json` names. The code is in `tools/ingest/lib/usgs.ts`.
+2. A tool runs after it and changes its lines.
+
+**Pick:** 1, built.
+
+## 28. Order 06: votes of the whole country that no page of the shelf tells
+
+**Found.** The table has 16 votes, each from a page that was read. Not in it: the referendums of 1980 and of 1995, the elections to parliament of 1993, 1997 and 2002, and the local elections after 1976 that were held apart from those to
+parliament. The report of the human rights council for 2003 puts local elections on 12 September 2002. That day needs a second witness, so it has no row.
+
+1. The table says what it has, and the ground work looks for the pages.
+2. The rows come from Wikidata, with the entity as their page.
+
+**Pick:** 1, built. The order calls Wikidata a lead for this table, and no page.
+
+## 29. Order 06: tribes for which the source gives the country alone
+
+**Found.** 43 tribes on the list of the states and dynasties have no home in the stored Wikidata but "Morocco". A group needs a home or an origin in a place of the museum.
+
+1. They wait. The colonial surveys on the shelf name the land of most tribes, and order 23 can read them out, tribe by tribe.
+2. The country counts as the home of a tribe, as it does for a party.
+
+**Pick:** 1, built.
+
+## 30. Order 06: the day of the battle of Tondibi
+
+**Found.** Wikidata has 12 March 1591. A study in Hesperis of 1953 has 13 March (p. 194), and the French translation of al-Ifrani has 16 Jumada I 999 and turns it into 13 February (vol. 2, p. 165).
+
+1. Each record keeps the day of its own source: the battle that of Wikidata, the expedition that of Hesperis.
+2. The battle takes the day of the study.
+
+**Pick:** 1, built, until the account of the expedition is written in order 16.
+
 ## 31. Order 07: two sites have the name Sidi Said
 
 **Found.** Wikidata has a Sidi Said beside Volubilis and gives it the id 275721 of Pleiades. Pleiades puts that id 20 km further south, at Meknes. The two are two sites of one name.

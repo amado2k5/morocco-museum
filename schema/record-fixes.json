@@ -69,6 +69,7 @@
     ["Q43093062", "Lighthouse of Sidi Mesbah", "Q7110407", "Q599606", "El Jadida Province", "The point lies 21 km from the commune that the source names, and nearer to El Jadida: the record names the province."]
   ],
   "labels": [
+    ["Q760008", "1958 Rif riots", "Rif uprising (1958)", "\"Riots\" is the word of one side. The register of the museum has the event as an uprising (docs/editorial/frames.md, section 5)."],
     ["Q25448", "Berber", "Tamazight", "The museum does not use the word Berber in its own voice (docs/editorial/frames.md, section 6). Tamazight is one of the English names of the entity in the source."],
     ["Q48221", "Malikism", "Maliki law", "The record is the school of law. The source has \"Maliki\" among its names, and the title of its English article is \"Maliki school\"."],
     ["Q932968", "Berber Dahir", "Dahir of 16 May 1930", "The museum names the dahir by its day and does not use the word Berber in its own voice (docs/editorial/frames.md, section 6). The day is in the statements and in the description of the source. The common name stays among the names."],
@@ -169,6 +170,7 @@
     ["period/morocco-today", "Morocco today", "earthquake", "The account tells of the earthquake of 8 September 2023 and counts its dead (docs/editorial/frames.md, frame 4)."]
   ],
   "eventIn": [
+    ["Q760008", "1958 Rif riots", "Q275491", "Rif", "land/rif", "The source gives the region of the Rif as the place. The museum has the Rif as a land."],
     ["Q766437", "Rif War", "Q275491", "Rif", "land/rif", "The source gives the region of the Rif as the place of the war. The museum has the Rif as a land."],
     ["Q1093550", "Western Sahara War", "Q6250", "Western Sahara", "land/sahara-oued-noun-to-oued-eddahab", "The source gives Western Sahara as the place of the war. The museum's land from the Oued Noun to the Oued Eddahab holds the territory and carries the standing note."],
     ["Q117621513", "Battle of Angad", "Q2849245", "Angad", "land/moulouya-east-figuig", "The description of the source in Arabic puts the plain south of the Beni Snassen, near the border of Algeria and Morocco."],

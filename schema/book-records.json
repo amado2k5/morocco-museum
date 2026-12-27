@@ -1,4 +1,96 @@
 {
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
-  "records": []
+  "records": [
+    {
+      "id": "event/moroccan-expedition-to-songhay",
+      "kind": "expedition",
+      "label": "Moroccan expedition to Songhay",
+      "desc": "Expedition of 1591 across the Sahara; an army of the sultan Ahmad al-Mansur defeated that of the Songhay Empire at Tondibi.",
+      "tie": "The army of the Saadian sultan Ahmad al-Mansur.",
+      "start": {
+        "y": 1591,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "had_participant",
+          "state/saadi-dynasty",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "had_participant",
+          "person/ahmad-al-mansur",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "had_participant",
+          "person/judar-pasha",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "related_to",
+          "event/battle-of-tondibi",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/saadians",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "participant",
+          "v": "Songhay Empire",
+          "s": 0
+        },
+        {
+          "k": "the battle at Tondibi",
+          "v": "13 March 1591",
+          "s": 2
+        },
+        {
+          "k": "taken after the battle",
+          "v": "Timbuktu",
+          "s": 1
+        }
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "src": [
+        {
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p. 29"
+        },
+        {
+          "id": "source/al-ifrani-nuzhat-al-hadi",
+          "loc": "vol. 2, p. 165",
+          "note": "The page dates the battle to 16 Jumada I 999."
+        },
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p. 194"
+        }
+      ],
+      "imp": 2,
+      "flags": [
+        "care"
+      ]
+    }
+  ]
 }

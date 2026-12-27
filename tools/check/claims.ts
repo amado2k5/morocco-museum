@@ -27,6 +27,7 @@ import { peopleWords } from '../../site/templates/place-parts.ts';
 import { load } from '../../site/lib/store.ts';
 import { coverageOf, NO_CHAPTER } from '../../site/lib/coverage.ts';
 import { allRecords } from '../ingest/lib/jsonl.ts';
+import type { Rec } from '../ingest/lib/types.ts';
 import { countFinder, literalsOf, typedArguments, wordsOf } from './counts.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
@@ -221,6 +222,10 @@ export function pageCounts(file: string, html: string, fixed: Fixed[], printed: 
   return [...out.values()];
 }
 
+/** The names of events that begin with the year of the event: "1960 Agadir earthquake" is a name, and its year counts no earthquakes. */
+export const yearNames = (events: Pick<Rec, 'label' | 'start'>[]): string[] =>
+  events.map((r) => ({ name: r.label, year: r.start?.y })).filter(({ name, year }) => year !== undefined && name.startsWith(`${year} `)).map(({ name }) => name);
+
 /** The words of the prose and of the records, one text. The pages about the museum are its own words and are not in it. */
 function printedWords(): (words: string) => boolean {
   const parts: string[] = [];
@@ -231,6 +236,8 @@ function printedWords(): (words: string) => boolean {
   for (const f of readdirSync(join(ROOT, 'content', 'en'), { recursive: true, encoding: 'utf8' })) {
     if (/\.(?:md|json)$/.test(f) && !f.startsWith('pages/')) parts.push(readFileSync(join(ROOT, 'content', 'en', f), 'utf8').replace(/[*_`]|\[\^?[^\]]*\](?!\()|\]\([^)]*\)|\[/g, ''));
   }
+  // The table of votes is data too: each row has its source and the words of its page.
+  add((JSON.parse(readFileSync(join(ROOT, 'derived', 'elections.json'), 'utf8')) as { rows: unknown[] }).rows);
   const all = parts.join('\n').replace(/[^\S\n]+/g, ' ').replace(/([^\n])\n(?!\n)/g, '$1 ');
   const seen = new Map<string, boolean>();
   // Words with a count are looked for only where their count stands. The pages of the communes ask for tens of thousands of names with a
@@ -303,7 +310,7 @@ export const claimsCheck: Check = {
     const asked = [...Object.keys(measured.classes).filter((c) => measured.classes[c]!.records), ...store.chapters.map((c) => c.id), NO_CHAPTER];
     const said = existsSync(method) ? readFileSync(method, 'utf8') : '';
     for (const row of asked) for (const field of ['records', 'pages', 'below', 'accounts', 'im', 'pictures']) if (!said.includes(`data-claim="coverage:${row}:${field}"`)) out.push({ file: 'dist/about/method/index.html', message: `the page does not print the figure coverage:${row}:${field}` });
-    const chapters = store.chapters.map((c) => `${c.n} ${c.label}`);
+    const chapters = [...store.chapters.map((c) => `${c.n} ${c.label}`), ...yearNames([...allRecords(['event'])])];
     let marked = 0;
     const met = new Set<Fixed>();
     const printed = printedWords();

@@ -8,7 +8,7 @@ import { claim, claims, claimsFile, claimValue, counts, here, recordCounts } fro
 import { num } from '../site/lib/html.ts';
 import { Out } from '../site/lib/out.ts';
 import { load } from '../site/lib/store.ts';
-import { argumentProblems, countsIn, markProblems, pageCounts, typedProblems, type Fixed } from '../tools/check/claims.ts';
+import { argumentProblems, countsIn, markProblems, pageCounts, typedProblems, yearNames, type Fixed } from '../tools/check/claims.ts';
 import { literalsOf, typedArguments, wordsOf } from '../tools/check/counts.ts';
 
 test('a figure is found by its key, is marked with it, and is written to the file of the build', () => {
@@ -139,4 +139,12 @@ test('every page is asked for its counts; prose and records say what their sourc
   // An attribute takes no mark: it may repeat what the page prints with one.
   assert.deepEqual(said('<meta content="14 lands."><p><span data-claim="n:lands">14</span> lands.</p>'), []);
   assert.equal(said('<meta content="15 lands."><p><span data-claim="n:lands">14</span> lands.</p>').length, 1);
+});
+
+test('the year in the name of an event is no count, and a number that is not the year of the event stays one', () => {
+  const names = yearNames([{ label: '1960 Agadir earthquake', start: { y: 1960, p: 'year' } }, { label: '24 provinces united', start: { y: 1912, p: 'year' } }, { label: 'Battle of 1912', start: { y: 1912, p: 'year' } }]);
+  assert.deepEqual(names, ['1960 Agadir earthquake']);
+  const page = (words: string) => pageCounts('dist/event/a/index.html', `<p>${words}</p>`, [], () => false, new Set(), {}, names);
+  assert.deepEqual(page('Later 1960 Agadir earthquake'), []);
+  assert.equal(page('The land had 1960 small earthquakes').length, 1);
 });

@@ -1175,6 +1175,7 @@
 /people/groups/g/
 /people/groups/i/
 /people/groups/k/
+/people/groups/kind/army/
 /people/groups/kind/family/
 /people/groups/kind/movement/
 /people/groups/kind/order/
@@ -1475,6 +1476,7 @@
 /time/events/kind/battle/
 /time/events/kind/earthquake/
 /time/events/kind/event/
+/time/events/kind/expedition/
 /time/events/kind/law/
 /time/events/kind/migration/
 /time/events/kind/revolt/

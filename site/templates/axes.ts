@@ -180,11 +180,13 @@ export function axisPages(store: Store, out: Out): number {
     const story = text ? accountSection(text, `content/en/period/${slug}.md`, notes, cites, (html) => store.texts.push({ url: `/${c.id}/`, title: c.label, kind: `Chapter ${c.n}`, parts: partsOf(html, 'h-account') }), rec) : '';
     const turn = turnSection(store, c, notes);
     // Each boundary year has the source that the record names for it.
-    const bounds = rec.src.filter((x) => x.loc);
+    const bounds = rec.src.filter((x, k) => x.loc && (k === rec.start?.s || k === rec.end?.s));
     const facts: Raw[] = [h`<div><dt>${t('chapter.years')}</dt><dd>${cap(chapterYears(c))}${bounds.map((x) => notes.mark(x))}</dd></div>`];
     // One line says why the chapter has these years: a sentence for each source, with its number.
     const why = bounds.filter((x) => x.note);
     if (why.length) facts.push(h`<div><dt>${t('chapter.bound')}</dt><dd>${why.map((x, k) => h`${k ? ' ' : ''}${x.note}${/[.!?]$/.test(x.note!) ? '' : '.'}${notes.mark(x)}`)}</dd></div>`);
+    // The figures of the World Bank stand on the chapter of today: each with its two years, and its series as the source.
+    const figures = (rec.facts ?? []).filter((f) => f.k !== 'years').map((f) => h`<div><dt>${cap(f.k)}</dt><dd>${f.v}${notes.mark(rec.src[f.s ?? 0]!)}</dd></div>`);
     const through = lands.map((l) => crossingLine(`/at/${slugOf(l.id)}/${slug}/`, landName(l), store.inCrossing.get(`${l.id}|${c.id}`)?.length ?? 0));
     const secs = classSections(store, out, `/${c.id}/`, c.label, list,
       { crumbs: [['/time/', t('nav.time')], [`/${c.id}/`, c.label]], chapter: c.id, hall: 'time' });
@@ -200,7 +202,7 @@ export function axisPages(store: Store, out: Out): number {
 ${jumpNav(jump)}</header>
 ${turn}
 <div class="rec-cols">${story ? h`<div class="rec-story">${careNotice(rec)}${story}</div>` : ''}
-<div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl></section>
+<div class="rec-side"><section class="glance" aria-labelledby="h-glance"><h2 id="h-glance">${t('chapter.glance')}</h2><dl class="facts">${facts}</dl>${figures.length ? h`<h3>${t('chapter.bank')}</h3><dl class="facts">${figures}</dl>` : ''}</section>
 <section class="along" aria-labelledby="h-along"><h2 id="h-along">${t('chapter.lands')}</h2><p class="tally-note">${t('along.note')}</p><ul class="tally">${through}</ul></section></div></div>
 ${secs.html}
 ${electionsSection(store, c, notes)}

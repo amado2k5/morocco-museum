@@ -729,3 +729,16 @@ the list proved to hang on the order of the rows. It comes from the name and the
 **What two readers found.** Two fresh readers compared every inscription and every place with its row in the source. Most faults were in the tool, and it was repaired there:
 the marks of a name that was chiselled out in antiquity were lost, the literature lost pages and additions, a full date lost its day, and a place near a town read "Found near" without the town. Lemnis went out: by the borders of
 Natural Earth its point lies in Algeria. The point of Sidi Hassine lies about 100 km south of the square of the atlas that its own source names, and its page says so.
+
+## 27 December 2026: the events, the votes and the figures of today (work order 06)
+
+Most events, groups, works and subjects stood on `main` since decision D72. This order adds what was missing: four records of the register, two earthquakes with the data of their catalogue, a table of 16 votes, and five figures of the World Bank.
+
+**The register.** The rising in the Rif of 1958, the army of the Abid al-Bukhari, the battle of Tondibi and the expedition to Songhay are records now. The expedition is written by hand from three books of the shelf, because the stored Wikidata has the battle alone.
+Two sources give two days for that battle, and each record keeps the day of its own.
+
+**The earthquakes.** Agadir and Al Haouz have their point, strength, depth and time from the catalogue of the USGS. The time is universal time, as the catalogue gives it. In local time the first shock of 1960 may fall on another day, and no source on the shelf settles it.
+
+**The votes.** Each of the 16 rows was written by hand from a page that was read, with its words. A vote that no page of the shelf tells has no row: the referendums of 1980 and 1995 and the elections of 1993, 1997 and 2002 wait.
+
+**The figures.** Each of the five series gives its first and its newest year with a value. Adult literacy ends in 2014, and the page says so.
