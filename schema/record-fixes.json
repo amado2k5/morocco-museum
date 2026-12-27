@@ -44,7 +44,8 @@
     ["Q2404500", "Bni Karrich", "Bni Karrich", "The census says Dar Bni Karrich. The label is the name without the word Dar (house). A defensible other name (fresh review of Set 4)."],
     ["Q14218995", "Imouzzer Ida Ou Tanane", "Imouzzer Ida Ou Tanane", "The census says Imouzzer. The longer name says which Imouzzer it is, and the source has it in English, French and Arabic. A defensible other name (fresh review of Set 4)."],
     ["Q3491585", "Khemis Dades", "Khemis Dades", "The census says Souk Lakhmis Dades. The label is the name without the word Souk (market). A defensible other name (fresh review of Set 4)."],
-    ["Q3332175", "Mechouar", "Mechouar", "The census says Méchouar de Casablanca. The label is the first word of that name, and the page names the prefecture. A defensible other name (fresh review of Set 4)."]
+    ["Q3332175", "Mechouar", "Mechouar", "The census says Méchouar de Casablanca. The label is the first word of that name, and the page names the prefecture. A defensible other name (fresh review of Set 4)."],
+    ["Q48816034", "Sirou t9awdou", "Kasbah Mahdiyya", "The label of the stored file is an insult that somebody wrote there. \"Kasbah Mahdiyya\" is the title of its article in English and one of its English names, and the Arabic name says the same."]
   ],
   "words": [
     ["Q45315", "Berbers", "Amazigh people", "The museum does not use the word Berber in its own voice (docs/editorial/frames.md, section 6)."],

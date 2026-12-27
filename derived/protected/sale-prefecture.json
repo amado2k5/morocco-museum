@@ -1,0 +1,18 @@
+{"v": 1, "province": "place/sale-prefecture", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-des-batiments-historiques-de-la-region-rabat-sale-kenitra.doc","url":"https://data.gov.ma/data/fr/dataset/b9c95cc1-d5b6-4c79-b870-39bab2cf1334/resource/36145495-904c-43f0-b820-c06a4925a228/download/-__.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"اسوار مدينة سلا","kind":"classified","act":"Dahir","date":"1914-10-10"},
+  {"ar":"قناة سلا","kind":"classified","act":"Dahir","date":"1914-10-10"},
+  {"ar":"باب جامع سيدي بلعباس بسلا","kind":"classified","act":"Dahir","date":"1915-02-13"},
+  {"ar":"شبكة طرق الخاصة بمنطقة الامتداد لمدينة سلا","kind":"classified","act":"Vizirial order","date":"1922-02-22"},
+  {"ar":"شبكة طرق وممرات مدينة سلا العتيقة","kind":"classified","act":"Vizirial order","date":"1922-02-27"},
+  {"ar":"منطقة حماية داخل أسوار مدينة سلا","kind":"classified","act":"Dahir","date":"1922-09-27"},
+  {"ar":"فندق أسكور بسلا","kind":"classified","act":"Dahir","date":"1925-06-12"},
+  {"ar":"بقايا صومعة بورمادة بسلا","kind":"classified","act":"Dahir","date":"1925-08-29"},
+  {"ar":"البقعة المحيطة ببقايا زاوية سيدي بلعباس","kind":"classified","act":"Dahir","date":"1925-08-29"},
+  {"ar":"تشييد بنايات على أراضي منطقة الامتداد لمدينة سلا","kind":"classified","act":"Vizirial order","date":"1933-07-04"},
+  {"ar":"مقلع الكرنة القديم","kind":"classified","act":"Dahir","date":"1941-12-01"},
+  {"ar":"الموقع الساحلي بشمال سلا","kind":"classified","act":"Vizirial order","date":"1948-10-16"},
+  {"ar":"حدائق بوقنادل العجيبة","kind":"classified","act":"Decree","date":"2003-06-30"},
+  {"ar":"المدينة العتيقة لسلا","kind":"listed","act":"Order no. 3390.16","date":"2016-11-29"}
+]}

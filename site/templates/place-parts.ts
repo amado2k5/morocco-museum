@@ -7,6 +7,7 @@ import { protectedOf, thurayya, villagesOf, type Protected, type Thurayya, type 
 import { rowAnchor } from '../lib/floor.ts';
 import { villageAnchor } from '../lib/villages.ts';
 import { h, num, type Raw } from '../lib/html.ts';
+import { listDay } from '../lib/protection.ts';
 import { neighboursOf } from '../lib/neighbours.ts';
 import type { Notes } from '../lib/prose.ts';
 import { byImportance, byName, type R, type Store } from '../lib/store.ts';
@@ -61,11 +62,6 @@ export function villagesSection(store: Store, r: R, notes: Notes, file: Villages
     h`<li${x.id ? h` id="${rowAnchor(x.id)}" data-record="${x.id}"` : h` id="${x.row}"`}><b class="t">${x.page ? link(x.page) : isArabic(x.name) ? foreign(x.name, 'ar') : x.name}</b>${x.ar ? h` ${foreign(x.ar, 'ar')}` : ''}${x.in ? h` <span class="meta">${t('villages.fraction')} ${foreign(x.in, 'ar')}</span>` : ''}${x.people !== undefined ? h` <span class="meta">${peopleWords(x.people, x.at)}</span>` : ''}${x.mark}</li>`)}</ul></section>`;
 }
 
-/** "1962-12-07" of a list as a date of the museum; "1962" is a year. */
-export function listDay(s: string): DateV {
-  const [y, m, d] = s.split('-').map(Number);
-  return { y: y!, ...(m ? { m } : {}), ...(d ? { d } : {}), p: d ? 'day' : m ? 'month' : 'year' } as DateV;
-}
 export const listDate = (s: string): string => date(listDay(s));
 
 /** The Arabic word of the list for each kind of protection. The English word is the museum's translation. */

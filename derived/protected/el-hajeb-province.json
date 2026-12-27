@@ -1,0 +1,7 @@
+{"v": 1, "province": "place/el-hajeb-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-fes-meknes.doc","url":"https://data.gov.ma/data/fr/dataset/4527049a-9483-4959-b789-1479366f0537/resource/6b3657d5-b7d0-4c5e-a4cd-ef3e99cdc960/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"أسوار وأبواب وحصون قصبة الحاجب","kind":"classified","act":"Dahir","date":"1933-08-08"},
+  {"ar":"موقع وأسوار قصبة أكوراي","kind":"classified","act":"Order","date":"1948-02-10"},
+  {"ar":"ضريح كور","kind":"classified","act":"Decree","date":"1980-02-05"}
+]}

@@ -21,6 +21,7 @@ import { holdingsLine } from './holdings.ts';
 import { dataFiles } from './licence.ts';
 import type { Store } from './store.ts';
 import { t } from './strings.ts';
+import { layerLines } from './protection.ts';
 import { turnTiles } from './turns.ts';
 import { writings } from './writings.ts';
 
@@ -28,6 +29,7 @@ const COUNTS: Record<string, (store: Store) => number> = {
   // The records of the data files: the exhibits are texts and are counted with the texts.
   records: (s) => s.byId.size - (s.byClass.get('story')?.length ?? 0),
   texts: (s) => writings(s).length,
+  protected: () => layerLines().length,
   chapters: (s) => s.chapters.length,
   'deep-chapters': (s) => s.chapters.filter((c) => c.deep).length,
   lands: (s) => s.lands.length,

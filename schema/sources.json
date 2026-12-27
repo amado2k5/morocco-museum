@@ -52,6 +52,31 @@
       "desc": "The free map of the world, made by its contributors."
     },
     {
+      "id": "source/protected-sites-morocco",
+      "kind": "dataset",
+      "label": "Lists of protected sites, Ministry of Culture of Morocco",
+      "publisher": "Ministry of Culture of Morocco, on data.gov.ma",
+      "url": "https://data.gov.ma/data/fr/",
+      "lic": "odbl",
+      "terms": "data.gov.ma open licence, adapted from the ODbL",
+      "terms_url": "https://data.gov.ma/fr/node/14",
+      "facts": [
+        ["lists", "Ten lists of archaeological sites and historic buildings, dated December 2021"]
+      ],
+      "desc": "The official lists of the sites and buildings of Morocco that an act of the state protects."
+    },
+    {
+      "id": "source/museums-morocco-list",
+      "kind": "dataset",
+      "label": "Map of the museums of Morocco, a list of the ministry of culture",
+      "publisher": "Ministry of Culture of Morocco, on data.gov.ma",
+      "url": "https://data.gov.ma/data/fr/",
+      "lic": "odbl",
+      "terms": "data.gov.ma open licence, adapted from the ODbL",
+      "terms_url": "https://data.gov.ma/fr/node/14",
+      "desc": "An official list of the museums of Morocco with their addresses."
+    },
+    {
       "id": "source/natural-earth",
       "kind": "dataset",
       "label": "Natural Earth",

@@ -9,7 +9,7 @@
     "wikidata": {"run": ["node tools/ingest/wikidata.ts"]},
     "islam-museum": {"run": ["python3 tools/ingest/im_export.py", "node tools/ingest/islam-museum.ts"]},
     "ancient": {"run": [], "waits": "work order 07"},
-    "lists": {"run": [], "waits": "work order 05"},
+    "lists": {"run": ["python3 -I tools/ingest/lists_export.py", "node tools/ingest/lists.ts"]},
     "objects": {"run": ["node tools/ingest/objects/met.ts"]},
     "commons": {"run": ["node tools/ingest/commons-media.ts"]},
     "pictures": {"run": ["node tools/ingest/pictures.ts --most 3 --total 3000"]},
@@ -24,7 +24,7 @@
     "build_rivers": "atlas",
     "met": "objects",
     "commons-media": "commons",
-    "library_export": "library",
+    "lists": "lists", "library_export": "library",
     "documents": "documents"
   },
   "rows": [
@@ -77,8 +77,8 @@
     {"path": "datasets/zenodo/medafricarbon/", "waits": "work order 16: a link in the sources of the chapter of deep time"},
     {"path": "datasets/mendeley/western-high-atlas-paleomaps/", "waits": "work order 16: a link in the sources of the chapter of deep time"},
     {"path": "datasets/mendeley/hassani-folktale-asmaimee-enda/", "waits": "work order 16: a link in the sources of the page about Hassani letters, if that page is written"},
-    {"path": "modern/data/data-gov-ma/", "waits": "work order 05: the official lists of protected sites and of museums"},
-    {"path": "modern/data/monument-names-fr.jsonl", "waits": "work order 05: French names of protected monuments"},
+    {"path": "modern/data/data-gov-ma/", "tool": "lists"},
+    {"path": "modern/data/monument-names-fr.jsonl", "tool": "lists"},
     {"path": "modern/usgs/", "waits": "work order 06: the earthquakes of 1960 and 2023"},
     {"path": "texts/sefaria/", "waits": "work order 06"},
     {"path": "places/pleiades/", "waits": "work order 07"},

@@ -42,7 +42,7 @@ const DOUAR = 'Q23925393', FRACTION = 'Q28912853';
 const REGION = 'Q845643', PROVINCE = 'Q15629582', PREFECTURE = 'Q15623950';
 const COMMUNE = new Set(['Q2989400', 'Q3327862', 'Q17318027']);
 /** The kinds that this rule set keeps below a province. */
-const KEPT = new Set(['commune', 'city', 'town', 'ancient-city', 'archaeological-site', 'quarter', 'settlement', 'former-settlement', 'oasis', 'medina', 'mellah', 'kasbah', 'arrondissement']);
+const KEPT = new Set(['commune', 'city', 'town', 'ancient-city', 'archaeological-site', 'quarter', 'settlement', 'former-settlement', 'oasis', 'medina', 'mellah', 'kasbah', 'ksar', 'arrondissement']);
 /** A place whose name says what it is. The types of the source say only "settlement" or "neighborhood" of such a place. */
 const NAMED_KIND: [RegExp, string][] = [[/^Medina of /, 'medina'], [/^Mellah of /, 'mellah'], [/^Kasbah of /, 'kasbah']];
 

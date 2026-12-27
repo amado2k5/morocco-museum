@@ -1,0 +1,25 @@
+{"v": 1, "province": "place/oujda-angad-prefecture", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-de-l-oriental.doc","url":"https://data.gov.ma/data/fr/dataset/db99c843-44bf-43bf-8756-cc20a3566ae8/resource/a300f502-a50e-4de7-879e-63293fdbf686/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"أسوار المدينة العتيقة بوجدة","kind":"classified","act":"Vizirial order","date":"1949-09-03"},
+  {"ar":"كهف الحمام - تافوغالت-","kind":"classified","act":"Vizirial order","date":"1952-10-28"},
+  {"ar":"عيون سيدي يحيى","kind":"classified","act":"Vizirial order","date":"1953-07-01"},
+  {"ar":"موقع زكزل","kind":"classified","act":"Vizirial order","date":"1953-11-18"},
+  {"ar":"موقع دبدو","kind":"classified","act":"Vizirial order","date":"1954-05-12"},
+  {"ar":"بناية بنك المغرب","kind":"listed","act":"Order no. 3260.17","date":"2017-11-27"},
+  {"ar":"بناية قصر العدالة (محكمة السداد)","kind":"listed","act":"Order no. 3261.17","date":"2017-11-27"},
+  {"ar":"بناية خزانة الشريف الادريسي","kind":"listed","act":"Order no. 3262.17","date":"2017-11-27"},
+  {"ar":"بناية الكنيسة الكاثوليكية","kind":"listed","act":"Order no. 3263.17","date":"2017-11-27"},
+  {"ar":"بناية سينما فوكس","kind":"listed","act":"Order no. 3264.17","date":"2017-11-27"},
+  {"ar":"بناية مقر البلدية","kind":"listed","act":"Order no. 612.18","date":"2018-02-28"},
+  {"ar":"بناية مقر البريد","kind":"listed","act":"Order no. 613.18","date":"2018-02-28"},
+  {"ar":"بناية محطة القطار","kind":"listed","act":"Order no. 614.18","date":"2018-02-28"},
+  {"ar":"بناية مستشفى الفرابي","kind":"listed","act":"Order no. 615.18","date":"2018-02-28"},
+  {"ar":"بناية مقر القيادة العسكرية العليا","kind":"listed","act":"Order no. 616.18","date":"2018-02-28"},
+  {"ar":"حمام الجردة","kind":"listed","act":"Order no. 865.18","date":"2018-03-28"},
+  {"ar":"مدرسة سيدي زيان","kind":"listed","act":"Order no. 866.18","date":"2018-03-28"},
+  {"ar":"فندق سيمون","kind":"listed","act":"Order no. 863.18","date":"2018-03-28"},
+  {"ar":"الحمام البالي","kind":"listed","act":"Order no. 864.18","date":"2018-03-28"},
+  {"ar":"مسجد الباشا","kind":"listed","act":"Order no. 862.18","date":"2018-03-28"},
+  {"ar":"محطة القطار القديمة ميديتيرانيي نيجر","kind":"listed","act":"Order no. 861.18","date":"2018-03-28"}
+]}

@@ -1,0 +1,9 @@
+{"v": 1, "province": "place/ifrane-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-fes-meknes.doc","url":"https://data.gov.ma/data/fr/dataset/4527049a-9483-4959-b789-1479366f0537/resource/6b3657d5-b7d0-4c5e-a4cd-ef3e99cdc960/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"شلالات عين اللوح","kind":"classified","act":"Dahir","date":"1943-12-09"},
+  {"ar":"موقع زاوية إيفران","kind":"classified","act":"Vizirial order","date":"1947-09-06"},
+  {"ar":"موقع بحيرة الديوان","kind":"classified","act":"Vizirial order","date":"1948-07-11"},
+  {"ar":"موقع منابع أم الربيع","kind":"classified","act":"Vizirial order","date":"1948-10-04"},
+  {"ar":"موقع الكدية","kind":"classified","act":"Vizirial order","date":"1953-07-01"}
+]}

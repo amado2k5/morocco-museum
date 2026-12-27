@@ -66,3 +66,6 @@ export function plainLabel(rec: Record<string, unknown>): void {
   names.push({ t: label, lang: 'ar-Latn', type: 'variant', s: 0 });
   rec.names = names;
 }
+
+/** A label without its slips of the keyboard: "Aoulouz  dam". The words stay as they are. */
+export const tidyLabel = (label: string): string => label.replace(/\s+/g, ' ').replace(/\(\s+/g, '(').replace(/\s+(?=[),])/g, '').trim();

@@ -1,0 +1,5 @@
+{"v": 1, "province": "place/figuig-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-de-l-oriental.doc","url":"https://data.gov.ma/data/fr/dataset/db99c843-44bf-43bf-8756-cc20a3566ae8/resource/a300f502-a50e-4de7-879e-63293fdbf686/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"موقع واحة و قصور فكيك","kind":"classified","act":"Decree no. 46-12-2","date":"2012-05-29"}
+]}

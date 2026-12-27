@@ -1,0 +1,6 @@
+{"v": 1, "province": "place/taza-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-fes-meknes.doc","url":"https://data.gov.ma/data/fr/dataset/4527049a-9483-4959-b789-1479366f0537/resource/6b3657d5-b7d0-4c5e-a4cd-ef3e99cdc960/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"منطقة الحماية حول اسوار تازة","kind":"classified","act":"Dahir","date":"1922-02-03"},
+  {"ar":"موقع راس الواد","kind":"classified","act":"Vizirial order","date":"1951-12-12"}
+]}

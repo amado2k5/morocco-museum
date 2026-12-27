@@ -324,6 +324,13 @@ export function inTheYears(d: DateV | undefined, span: Years): 'inside' | 'outsi
   return b < span[0] || a > span[1] ? 'outside' : 'reaches outside';
 }
 
+/** The rules that bring a monument, in the order in which the first one counts. */
+export const MONUMENT_RULES = ['state', 'list', 'dated', 'founder', 'article', 'place alone'] as const;
+export type MonumentRule = (typeof MONUMENT_RULES)[number];
+/** The rule of a monument that belongs to no listed state and stands in a place of the museum. */
+export const monumentRule = (m: { dated: boolean; founder: boolean; articles: number }): MonumentRule =>
+  m.dated ? 'dated' : m.founder ? 'founder' : m.articles > 0 ? 'article' : 'place alone';
+
 /** What ties a monument to a ruler who is a record. */
 export type RulerTies = {
   /** A ruler commissioned, founded, designed or made it. */

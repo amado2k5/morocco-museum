@@ -1,0 +1,18 @@
+{"v": 1, "province": "place/es-semara-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-batiments-historiques-laayoune-sakia-el-hamra-et-guelmim-oued-noun.doc","url":"https://data.gov.ma/data/fr/dataset/564b61f5-99a9-4087-8347-5b3e5c44f33f/resource/70215836-1ae0-475c-a960-2fc8ac3e6f70/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"عصلي بو كرش","kind":"listed","act":"Order no. 352.17","date":"2017-02-17"},
+  {"ar":"الكايز الكبير","kind":"listed","act":"Order no. 352.17","date":"2017-02-17"},
+  {"ar":"وديات الدراريع","kind":"listed","act":"Order no. 352.17","date":"2017-02-17"},
+  {"ar":"ربيب المغادر","kind":"listed","act":"Order no. 352.17","date":"2017-02-17"},
+  {"ar":"الغشيوات","kind":"listed","act":"Order no. 352.17","date":"2017-02-17"},
+  {"ar":"ميران","kind":"listed","act":"Order no. 352.17","date":"2017-02-17"},
+  {"ar":"تازوة","kind":"listed","act":"Order no. 352.17","date":"2017-02-17"},
+  {"ar":"عصلي الريش","kind":"listed","act":"Order no. 594.17","date":"2017-05"},
+  {"ar":"موقع الفرسية","kind":"listed","act":"Order no. 2380.18","date":"2018-07-23"},
+  {"ar":"موقع سيدي الحارثي","kind":"listed","act":"Order no. 2380.18","date":"2018-07-23"},
+  {"ar":"موقع جريفية الظميري الغردك","kind":"listed","act":"Order no. 2380.18","date":"2018-07-23"},
+  {"ar":"موقع عصلي الداي","kind":"listed","act":"Order no. 2380.18","date":"2018-07-23"},
+  {"ar":"موقع ربيب الحواش","kind":"listed","act":"Order no. 2380.18","date":"2018-07-23"},
+  {"ar":"موقع لامة العصلي","kind":"listed","act":"Order no. 2380.18","date":"2018-07-23"}
+]}

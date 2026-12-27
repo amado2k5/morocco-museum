@@ -1,0 +1,8 @@
+{"v": 1, "province": "place/khenifra-province", "src": [
+  {"id":"source/protected-sites-morocco","loc":"sites-archeologiques-et-batiments-historiques-de-la-region-beni-mellal-khenifra.doc","url":"https://data.gov.ma/data/fr/dataset/a53030da-1573-4dff-b87e-7e776d49e529/resource/332f7f26-af87-4e1b-87d3-235c00425458/download/-.doc","at":"2026-12"}
+], "rows": [
+  {"ar":"اسوار قصبة موحى وحمو","kind":"classified","act":"Dahir","date":"1933-12-26"},
+  {"ar":"موقع أكلمان أزيكزا","kind":"classified","act":"Vizirial order","date":"1942-04-09"},
+  {"ar":"موقع اجدير","kind":"classified","act":"Vizirial order","date":"1942-04-09"},
+  {"ar":"موقع تكلممن","kind":"classified","act":"Vizirial order","date":"1949-07-29"}
+]}
