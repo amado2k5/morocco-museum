@@ -81,6 +81,7 @@
 /at/fez-meknes-sais/protectorates/
 /at/fez-meknes-sais/protectorates/person/
 /at/fez-meknes-sais/roman-tingitana/
+/at/fez-meknes-sais/roman-tingitana/object/
 /at/fez-meknes-sais/saadians/
 /at/fez-meknes-sais/sidi-mohammed-to-isly/
 /at/fez-meknes-sais/sidi-mohammed-to-isly/person/
@@ -400,6 +401,7 @@
 /collection/all/chapter/marinids/
 /collection/all/chapter/moulay-ismail-successors/
 /collection/all/chapter/nineteenth-century-crises/
+/collection/all/chapter/roman-tingitana/
 /collection/all/chapter/saadians/
 /collection/all/chapter/sidi-mohammed-to-isly/
 /collection/all/chapter/wattasids-portuguese-coast/
@@ -418,6 +420,7 @@
 /collection/all/kind/ceramic/
 /collection/all/kind/clothing/
 /collection/all/kind/drawing/
+/collection/all/kind/inscription/
 /collection/all/kind/jewellery/
 /collection/all/kind/manuscript/
 /collection/all/kind/musical-instrument/
@@ -965,9 +968,11 @@
 /land/draa/place/
 /land/fez-meknes-sais/event/
 /land/fez-meknes-sais/monument/
+/land/fez-meknes-sais/object/
 /land/fez-meknes-sais/person/
 /land/fez-meknes-sais/place/
 /land/gharb-and-sebou/monument/
+/land/gharb-and-sebou/object/
 /land/gharb-and-sebou/person/
 /land/gharb-and-sebou/place/
 /land/high-atlas/person/
@@ -990,6 +995,7 @@
 /land/places/j/
 /land/places/k/
 /land/places/kind/ancient-city/
+/land/places/kind/ancient-place/
 /land/places/kind/archaeological-site/
 /land/places/kind/arrondissement/
 /land/places/kind/city/
@@ -1016,6 +1022,7 @@
 /land/places/r/
 /land/places/s/
 /land/places/t/
+/land/places/u/
 /land/places/v/
 /land/places/y/
 /land/places/z/
@@ -1032,6 +1039,7 @@
 /land/souss-and-anti-atlas/place/
 /land/strait-and-jbala/event/
 /land/strait-and-jbala/monument/
+/land/strait-and-jbala/object/
 /land/strait-and-jbala/person/
 /land/strait-and-jbala/place/
 /land/tadla-and-haouz/monument/
@@ -1041,6 +1049,7 @@
 /land/tafilalt-and-ziz/person/
 /land/tafilalt-and-ziz/place/
 /land/tamesna-and-chaouia/monument/
+/land/tamesna-and-chaouia/object/
 /land/tamesna-and-chaouia/person/
 /land/tamesna-and-chaouia/place/
 /library/
@@ -1129,6 +1138,7 @@
 /library/works/w/
 /library/works/y/
 /library/works/z/
+/monument/chellah/i-found-at/
 /people/
 /people/all/
 /people/all/0-9/
@@ -1361,6 +1371,7 @@
 /period/protectorates/event/
 /period/protectorates/monument/
 /period/protectorates/person/
+/period/roman-tingitana/object/
 /period/saadians/person/
 /period/sidi-mohammed-to-isly/monument/
 /period/sidi-mohammed-to-isly/object/
@@ -1387,6 +1398,7 @@
 /place/fez/i-died-in-person/
 /place/fez/i-located-in-monument/
 /place/fez/i-worked-in-person/
+/place/iulia-valentia-banasa/i-found-at-object/
 /place/kenitra/i-born-in-person/
 /place/khemisset/i-born-in-person/
 /place/khenifra/i-born-in-person/
@@ -1421,6 +1433,9 @@
 /place/taza/i-born-in-person/
 /place/tetouan/i-born-in-person/
 /place/tetouan/i-died-in-person/
+/place/thamusida/i-found-at-object/
+/place/tingi/i-found-at-object/
+/place/volubilis/i-found-at-object/
 /place/zagora-province/i-wide-places/
 /search/
 /search/subjects/
@@ -1513,6 +1528,7 @@
 /year/1029/
 /year/1037/
 /year/1039/
+/year/104/
 /year/1040/
 /year/1041/
 /year/1048/
@@ -1531,6 +1547,7 @@
 /year/1086/
 /year/1087/
 /year/1088/
+/year/109/
 /year/1090/
 /year/1091/
 /year/1094/
@@ -1690,6 +1707,7 @@
 /year/1344/
 /year/1348/
 /year/1349/
+/year/135/
 /year/1350/
 /year/1351/
 /year/1352/
@@ -1723,6 +1741,7 @@
 /year/1419/
 /year/1420/
 /year/1437/
+/year/144/
 /year/1440/
 /year/1442/
 /year/1443/
@@ -1949,6 +1968,7 @@
 /year/1796/
 /year/1797/
 /year/1799/
+/year/180/
 /year/1800/
 /year/1802/
 /year/1803/
@@ -2061,6 +2081,7 @@
 /year/1917/
 /year/1918/
 /year/1919/
+/year/192/
 /year/1920/
 /year/1921/
 /year/1922/
@@ -2103,6 +2124,7 @@
 /year/1948/people/
 /year/1949/
 /year/1949/people/
+/year/195/
 /year/1950/
 /year/1950/people/
 /year/1951/
@@ -2198,6 +2220,7 @@
 /year/1998/people/
 /year/1999/
 /year/1999/people/
+/year/200/
 /year/2000/
 /year/2001/
 /year/2001/people/
@@ -2231,14 +2254,20 @@
 /year/2024/people/
 /year/2025/
 /year/2026/
+/year/204/
+/year/210/
 /year/217/
+/year/226/
 /year/23/
+/year/241/
 /year/258/
+/year/291/
 /year/298/
 /year/33-bce/
 /year/395/
 /year/40/
 /year/45-bce/
+/year/51/
 /year/52-bce/
 /year/710/
 /year/72-bce/

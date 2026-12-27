@@ -52,7 +52,8 @@ test('on a phone each name of a plate has a line of its own, and a long name kee
   for (const url of longestPlates(store)) {
     const r = [...store.byId.values()].find((x) => x.url === url)!;
     const { ar, tf } = plateNames(r);
-    const plate = /<p class="plate">.*?<\/p>/s.exec(recordPage(store, r).html)![0];
+    // A place of the ancient world can have a long name and none in Arabic or Tifinagh: it has no plate.
+    const plate = /<p class="plate">.*?<\/p>/s.exec(recordPage(store, r).html)?.[0] ?? '';
     const names = [...plate.matchAll(/<span class="plate-name plate-(ar|tf)( long| title lines-\d)?">/g)].map((m) => [m[1], Boolean(m[2])]);
     assert.deepEqual(names, [...(ar ? [['ar', signs(ar.t) > LONGEST_LINE.ar]] : []), ...(tf ? [['tf', signs(tf.t) > LONGEST_LINE.tf]] : [])], 'Arabic first, then Tifinagh, each with its class');
     long += names.filter(([, l]) => l).length;

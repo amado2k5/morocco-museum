@@ -30,7 +30,8 @@ export type End = { t: string; id?: string };
 export type Stretch = { from: End; to: End; km?: number[]; cert?: string; s?: number; line?: [number, number][][] };
 
 /** A literal fact that is not an edge. */
-export type Fact = { k: string; v: string | number; u?: string; at?: string; s?: number };
+/** `lang`: the language of a value that is text of its own, such as the words of an inscription. */
+export type Fact = { k: string; v: string | number; u?: string; at?: string; s?: number; lang?: string };
 
 /** A source of the record. `id` is a `source/…` record; `loc` says where in it (page, identifier). */
 export type Src = { id: string; loc?: string; url?: string; at?: string; note?: string };
