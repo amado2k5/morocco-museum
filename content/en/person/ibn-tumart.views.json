@@ -1,0 +1,34 @@
+{
+  "by": "Claude Opus 5.6",
+  "written": "2026-12-27",
+  "cards": [
+    {
+      "id": "mahdi",
+      "matter": "Was Ibn Tumart the Mahdi, and how does the creed of the Almohads stand to Sunni teaching?",
+      "order": "faith",
+      "views": [
+        {
+          "label": "The Sunni writers",
+          "holder": "Abd al-Wahid al-Marrakushi (1224) and Ibn Khaldun (fourteenth century)",
+          "kind": "tradition",
+          "stated": "1224",
+          "says": "These writers judge Ibn Tumart in different ways. Ibn Khaldun writes that he studied in the East under Sunni doctors of the Ash'ari school and took over their method. {cite:ibn-khaldun-histoire-des-berberes v.2 p.172 \"sonnites|raison\"} The one opinion outside the common doctrine that he reports of him is that the imam cannot err, a view shared with the Imami Shia. {cite:ibn-khaldun-histoire-des-berberes v.2 p.181 \"hétérodoxe|imamiens\"} Jurists of the Maghreb accused him of trickery; Ibn Khaldun rejects this, says that envy moved them, {cite:ibn-khaldun-kitab-al-ibar-bulaq-edition v.1 p.25 \"الشعوذة والتلبيس|حسده\"} and points to his poor and patient life as evidence that he acted for God. {cite:ibn-khaldun-kitab-al-ibar-bulaq-edition v.1 p.26 \"والصبر على المكاره|وجه اللّه\"} Al-Marrakushi writes that Ibn Tumart kept his ambition to rule hidden and at first forbade bloodshed. He later claimed descent from the Prophet and took the title of Mahdi for himself. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.181 \"revendiqua ce titre|Mahdi impeccable\"} Al-Marrakushi also reports that the Almohad caliph Abu Yusuf did not affirm that he was without error. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.278 \"n'affirme pas|témoigneras\"} The Almohad caliph al-Ma'mun later had the Mahdi's name taken off the coins and out of the Friday prayer; a note to the translation has him say that there is no Mahdi but Jesus. {cite:ibn-khaldun-histoire-des-berberes v.2 p.244 \"suppression|que Jésus\"}"
+        },
+        {
+          "label": "Academic study",
+          "holder": "Ignaz Goldziher (1903) and Abdallah Laroui (1977)",
+          "kind": "scholars",
+          "stated": "1903",
+          "says": "Goldziher holds that here Ibn Tumart stood against the whole of Sunni orthodoxy: in place of the authority of the learned interpreters of the law he set an imam who cannot err, and kept that rank for himself. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.38 \"orthodoxie sunnite|contradiction\"} He reads the claim as the crown of a mission to order what is right and forbid what is wrong. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.122 \"la couronne|corriger les choses\"} Whether Ibn Tumart came home with this plan, or the support of his hearers led him to it, Goldziher leaves open. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.122 \"la question de savoir|adhésion des gens\"} Laroui calls the theology Ash'ari in essence, with a debt to the Mu'tazili tradition. {cite:abdallah-laroui-the-history-of-the-maghrib p.183 \"syllogistic reasoning|halfway between\"} He holds that Shia teaching had made the idea of a Mahdi familiar in that country, and that Ibn Tumart took it into his system. {cite:abdallah-laroui-the-history-of-the-maghrib p.184 \"had no scruples|Mahdism\"} It was the only part of the teaching that was not accepted later, he writes, but the founder of an empire probably needed it. {cite:abdallah-laroui-the-history-of-the-maghrib p.184 \"was his Mahdism|founder of an\"}"
+        },
+        {
+          "label": "The Almohad teaching",
+          "holder": "Ibn Tumart's teachings in a manuscript of 1178",
+          "kind": "tradition",
+          "stated": "1178",
+          "says": "The book gathers what Ibn Tumart taught; a note in it calls him the imam without error and the known Mahdi, and says that Abd al-Mu'min dictated the collected teachings. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.557 \"المعصوم المهدى المعلوم|عبد المومن\"} It teaches that belief in the imamate is a duty for all and a pillar of religion, and that no age is without an imam. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.303 \"ركن من اركان الدين|من ادم الى نوح\"} The imam must be free from falsehood, error and injustice, because the unjust cannot destroy injustice, nor the liar lies. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.303 \"الكذاب لا يهدم الكذب|الجائر لا يهدم الجور\"} After the first thirty years of the caliphs, it says, division came, {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.299 \"ثلاثين|خلابة النبوة\"} truth went and wrong ruled, {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.298 \"وذهب الحف|اهل الباطل\"} until the Mahdi came, to whom God had promised that he would fill the world with justice. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.297 \"المهدى|ملئت\"} Belief in him is a duty, and whoever doubts him refuses to admit the truth; {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.291 \"الايمان بالمهدي واجب|كابر\"} only he can lift falsehood, and in what he calls to he makes no error. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.291 \"لا يربعه الا المهدي|معصوم\"} Whoever opposes him is to be killed. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.294 \"وامر المهدي حتم|لزائغ\"} The editor dates the manuscript to 579 of the Hijra, or 1178. {cite:ibn-tumart-kitab-aazz-ma-yutlab-luciani-goldziher p.15 \"579|1178\"}"
+        }
+      ]
+    }
+  ]
+}

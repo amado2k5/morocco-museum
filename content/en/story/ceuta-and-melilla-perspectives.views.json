@@ -1,0 +1,27 @@
+{
+  "by": "OpenAI Codex",
+  "written": "2026-12-27",
+  "cards": [
+    {
+      "id": "status",
+      "matter": "What do Morocco and Spain say about the status of the five places?",
+      "order": "parties",
+      "views": [
+        {
+          "label": "Morocco's position",
+          "holder": "The Kingdom of Morocco",
+          "kind": "state",
+          "stated": "2007-05-31",
+          "says": "Morocco names Sebta, Melilia, the islet of Al-Hoceima, the rock of Badis and the Chafarinas Islands as Moroccan territory. It says that Spain occupies them and that it seeks their return to restore its territorial unity. It declares that ratifying the Convention on the Law of the Sea cannot be taken as recognition of Spanish occupation there. It says its maritime laws apply subject to the Convention. {cite:un-treaty-collection-xxi-6-unclos-declarations \"Sebta|Melilia|ratification\"}"
+        },
+        {
+          "label": "Spain's position",
+          "holder": "The Kingdom of Spain",
+          "kind": "state",
+          "stated": "2008-09-10",
+          "says": "Spain names Ceuta, Melilla, the Peñón de Alhucemas, the Peñón Vélez de la Gomera and the Chafarinas Islands as parts of Spain. It says that its sovereignty extends to the maritime areas defined under the Convention and other applicable international rules. It says Morocco can invoke its maritime laws against Spain only where they agree with the Convention. Spain also claims jurisdiction and rights it may exercise there. {cite:un-treaty-collection-xxi-6-unclos-declarations \"Ceuta and Melilla|marine areas|sovereign rights\"}"
+        }
+      ]
+    }
+  ]
+}
