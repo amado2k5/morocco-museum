@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-vol-2","loc":"p.411","hash":"a365e765328461ed","status":"verified","by":"hint","terms":["Jerusalem","Hebron"],"missing":["Egypt"],"hint":["Maimonide","1165","Égypte"],"offset":0,"leaf":"https://archive.org/details/ARCHIVESMAROCAINESVOL21905/page/n410"},
+{"s":"source/manuel-l-ortega-los-hebreos-en-marruecos","loc":"p.53","hash":"1b29942dddf5c825","status":"verified","by":"hint","terms":["Maimonides"],"hint":["Maimónides","rabino","Talmud"],"offset":0,"leaf":"https://archive.org/details/loshebreosenmarr00orte/page/n51"},
+{"s":"source/nahum-slouschz-histoire-des-juifs-au-maroc","loc":"p.200","hash":"1a3f858dcabe91fc","status":"verified","by":"hint","terms":["Fez"],"missing":["Judaism","Muslim"],"hint":["Maimonide","Cordoue","Fès"],"offset":0,"leaf":"https://archive.org/details/HistoireDesJuifsAuMaroc.12Slousch./page/n199"},
+{"s":"source/nahum-slouschz-travels-in-north-africa","loc":"p.387","hash":"7bc1f5f96173d74f","status":"verified","by":"hint","terms":["Maimonides","Islam"],"hint":["Maimonides","1150","Fez"],"offset":0,"leaf":"https://archive.org/details/travelsinnorthaf027930mbp/page/n385"}
+]}

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.239","hash":"dce485866e8730bc","status":"verified","by":"hint","terms":["Idris"],"hint":["Ishac","Abou Leila","Aouréba"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n238"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.37","hash":"67fc87e572d9fd22","status":"verified","by":"hint","hint":["Abd el-Medjid","Ouaraba"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n35"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.38","hash":"7362f328f6b5fba5","status":"verified","by":"hint","terms":["Maghrib"],"missing":["Awraba"],"hint":["Ouaraba","culte","guerre"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n36"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.2 p.567","hash":"e5ce07b88cae4319","status":"verified","by":"hint","terms":["Mohammed","Humayd"],"missing":["Ishaq"],"hint":["Oulili","grand émir","Auréba"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n566"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.2 p.569","hash":"b8bf9a598df94f8b","status":"verified","by":"hint","terms":["Idris","Ibrahim","Aghlab"],"hint":["Ishac","Auréba","Aghleb"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n568"}
+]}

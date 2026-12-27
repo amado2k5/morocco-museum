@@ -3850,6 +3850,305 @@
           "violence"
         ]
       }
+    },
+    {
+      "id": "person/kanza-of-the-awraba",
+      "kind": "person",
+      "label": "Kanza of the Awraba",
+      "desc": "Mother of Idris II and adviser to his son Muhammad.",
+      "tie": "The succession at Walila and the division of the Idrisid realm.",
+      "rel": [
+        [
+          "in_period",
+          "period/idrisids-first-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.569"
+        },
+        {
+          "id": "source/ibn-idhari-al-bayan-al-mughrib-fagnan",
+          "loc": "v.1 p.314"
+        },
+        {
+          "id": "source/yahya-ibn-khaldun-bughyat-al-ruwwad-vol-1",
+          "loc": "p.138"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.571"
+        }
+      ],
+      "facts": [
+        {
+          "k": "son",
+          "v": "Idris II",
+          "s": 1
+        },
+        {
+          "k": "grandson",
+          "v": "Muhammad ibn Idris",
+          "s": 3
+        },
+        {
+          "k": "advice",
+          "v": "The division of the realm among the brothers",
+          "s": 3
+        }
+      ]
+    },
+    {
+      "id": "person/ishaq-of-the-awraba",
+      "kind": "person",
+      "label": "Ishaq of the Awraba",
+      "desc": "Chief who sheltered Idris at Walila.",
+      "tie": "The arrival of Idris at Walila and the rule of his son.",
+      "rel": [
+        [
+          "in_period",
+          "period/idrisids-first-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.567"
+        },
+        {
+          "id": "source/al-bakri-description-de-lafrique-septentrionale",
+          "loc": "p.239"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.569"
+        }
+      ],
+      "facts": [
+        {
+          "k": "people",
+          "v": "Awraba",
+          "s": 0
+        },
+        {
+          "k": "name in al-Bakri",
+          "v": "Abu Layla Ishaq ibn Mohammed",
+          "s": 1
+        },
+        {
+          "k": "death in Ibn Khaldun",
+          "v": "Killed on the orders of Idris II in 807 or 808",
+          "s": 2
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      }
+    },
+    {
+      "id": "person/maimonides",
+      "kind": "person",
+      "label": "Maimonides",
+      "desc": "Jewish scholar who studied in Fez after leaving Cordoba with his family.",
+      "tie": "His studies in Fez under the Almohads.",
+      "rel": [
+        [
+          "in_period",
+          "period/almohads",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/nahum-slouschz-histoire-des-juifs-au-maroc",
+          "loc": "p.200"
+        },
+        {
+          "id": "source/manuel-l-ortega-los-hebreos-en-marruecos",
+          "loc": "p.53"
+        },
+        {
+          "id": "source/archives-marocaines-vol-2",
+          "loc": "p.411"
+        }
+      ],
+      "facts": [
+        {
+          "k": "earlier home",
+          "v": "Cordoba",
+          "s": 0
+        },
+        {
+          "k": "studies",
+          "v": "Jewish learning and the sciences",
+          "s": 0
+        },
+        {
+          "k": "arrival in 1165",
+          "v": "Acre",
+          "s": 2
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      }
+    },
+    {
+      "id": "person/ibn-khaldun",
+      "kind": "person",
+      "label": "Ibn Khaldun",
+      "desc": "Historian and secretary at the Marinid court.",
+      "tie": "His work at the court in Fez.",
+      "rel": [
+        [
+          "in_period",
+          "period/marinids",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.1 p.50"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.1 p.51"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.1 p.52"
+        },
+        {
+          "id": "source/ernest-mercier-histoire-de-lafrique-septentrionale",
+          "loc": "v.2 p.334"
+        }
+      ],
+      "facts": [
+        {
+          "k": "service",
+          "v": "At the court of Abu Inan",
+          "s": 0
+        },
+        {
+          "k": "work",
+          "v": "Secretary of the ruler’s commands",
+          "s": 0
+        },
+        {
+          "k": "imprisonment",
+          "v": "Two years by his own account",
+          "s": 1
+        },
+        {
+          "k": "later office",
+          "v": "Private secretary",
+          "s": 2
+        }
+      ]
+    },
+    {
+      "id": "person/muhammad-ibn-juzayy",
+      "kind": "person",
+      "label": "Muhammad ibn Juzayy",
+      "desc": "Secretary who put the travels of Ibn Battuta into writing.",
+      "tie": "The account of the voyage completed at the Marinid court in Fez.",
+      "rel": [
+        [
+          "in_period",
+          "period/marinids",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-battuta-travels-in-asia-and-africa-1325-1354",
+          "loc": "p.22"
+        },
+        {
+          "id": "source/ibn-battuta-travels-in-asia-and-africa-1325-1354",
+          "loc": "p.52"
+        },
+        {
+          "id": "source/ibn-battuta-travels-in-asia-and-africa-1325-1354",
+          "loc": "p.358"
+        }
+      ],
+      "facts": [
+        {
+          "k": "traveller",
+          "v": "Ibn Battuta of Tangier",
+          "s": 1
+        },
+        {
+          "k": "work",
+          "v": "An account of his journeys, written from dictation",
+          "s": 1
+        },
+        {
+          "k": "end of dictation",
+          "v": "9 December 1355",
+          "s": 2
+        }
+      ]
     }
   ]
 }
