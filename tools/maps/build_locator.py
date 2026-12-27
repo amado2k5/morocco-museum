@@ -41,9 +41,7 @@ numbers here.
 from __future__ import annotations
 
 import argparse
-import io
 import sys
-import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -56,7 +54,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools" / "ingest" / "lib"))
 import manifest  # noqa: E402
 
-NATURAL_EARTH = "places/natural-earth"
+NATURAL_EARTH = "places/natural-earth-git"
 HEIGHTS = "datasets/elevation/copernicus-dem-glo30"
 # The tiles of the heights: whole degrees, the south-west corner of each in its name.
 TILE_SOUTH, TILE_NORTH, TILE_WEST, TILE_EAST = 20, 36, -18, 0
@@ -71,10 +69,11 @@ LIMIT = 40_000  # bytes
 
 
 def read_shapes(raw: Path, name: str):
-    """The records and the shapes of one Natural Earth archive, read from the archive itself."""
-    with zipfile.ZipFile(manifest.raw_file(f"{NATURAL_EARTH}/{name}.zip", raw)) as z:
-        part = {ext: io.BytesIO(z.read(f"{name}.{ext}")) for ext in ("shp", "shx", "dbf")}
-    with shapefile.Reader(shp=part["shp"], shx=part["shx"], dbf=part["dbf"], encoding="utf-8") as reader:
+    """Read the Natural Earth shapefile and its attributes from the Git copy of the harvest."""
+    layer = "10m_cultural" if name == "ne_10m_admin_0_countries" else "10m_physical"
+    stem = f"{NATURAL_EARTH}/{layer}/{name}"
+    part = {ext: manifest.raw_file(f"{stem}.{ext}", raw) for ext in ("shp", "shx", "dbf")}
+    with shapefile.Reader(**part, encoding="utf-8") as reader:
         for item in reader.iterShapeRecords():
             if item.shape.shapeType:
                 yield item.record.as_dict(), shape(item.shape.__geo_interface__)
