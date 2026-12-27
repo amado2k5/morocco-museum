@@ -2476,6 +2476,463 @@
           "slavery"
         ]
       }
+    },
+    {
+      "id": "person/ziri-ibn-atiya",
+      "kind": "person",
+      "label": "Ziri ibn Atiya",
+      "desc": "Maghrawa emir who governed Fez for the caliph Hisham.",
+      "tie": "The government of Fez and the battle near Tangier.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "worked_in",
+          "place/fez",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.266"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.255"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.256"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.258"
+        }
+      ],
+      "facts": [
+        {
+          "k": "appointed by",
+          "v": "Hisham",
+          "s": 0
+        },
+        {
+          "k": "battle",
+          "v": "Near Tangier in 998",
+          "s": 1
+        },
+        {
+          "k": "successor",
+          "v": "His son al-Muizz",
+          "s": 3
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence",
+          "slavery"
+        ]
+      }
+    },
+    {
+      "id": "person/yeddou-ibn-yala",
+      "kind": "person",
+      "label": "Yeddou ibn Yala",
+      "desc": "Banu Ifran leader who fought Ziri ibn Atiya over Fez.",
+      "tie": "The fighting for Fez.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "worked_in",
+          "place/fez",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.252"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.251"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.261"
+        }
+      ],
+      "facts": [
+        {
+          "k": "opponent",
+          "v": "Ziri ibn Atiya",
+          "s": 0
+        },
+        {
+          "k": "family",
+          "v": "Banu Ifran",
+          "s": 2
+        },
+        {
+          "k": "refuge",
+          "v": "The desert",
+          "s": 1
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      }
+    },
+    {
+      "id": "person/al-muizz-ibn-ziri",
+      "kind": "person",
+      "label": "Al-Muizz ibn Ziri",
+      "desc": "Son of Ziri ibn Atiya who governed Fez after him.",
+      "tie": "The government of Fez and the campaign against Sijilmasa.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "worked_in",
+          "place/fez",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.174"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.267"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.260"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.261"
+        }
+      ],
+      "facts": [
+        {
+          "k": "father",
+          "v": "Ziri ibn Atiya",
+          "s": 0
+        },
+        {
+          "k": "appointment",
+          "v": "By al-Muzaffar",
+          "s": 1
+        },
+        {
+          "k": "campaign",
+          "v": "Against Sijilmasa",
+          "s": 3
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      }
+    },
+    {
+      "id": "person/hammama-ibn-al-muizz",
+      "kind": "person",
+      "label": "Hammama ibn al-Muizz",
+      "desc": "Maghrawa emir who recovered Fez after the rule of Temim.",
+      "tie": "The government of Fez.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "worked_in",
+          "place/fez",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.175"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.261"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.262"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.177"
+        }
+      ],
+      "facts": [
+        {
+          "k": "predecessor",
+          "v": "His cousin al-Muizz ibn Ziri",
+          "s": 0
+        },
+        {
+          "k": "opponent",
+          "v": "Temim of the Banu Ifran",
+          "s": 1
+        },
+        {
+          "k": "successor",
+          "v": "His son Dunas",
+          "s": 2
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      }
+    },
+    {
+      "id": "person/dunas-ibn-hammama",
+      "kind": "person",
+      "label": "Dunas ibn Hammama",
+      "desc": "Emir of Fez who built walls around its suburbs.",
+      "tie": "The building of the suburbs of Fez.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "worked_in",
+          "place/fez",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.177"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.262"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.178"
+        }
+      ],
+      "facts": [
+        {
+          "k": "father",
+          "v": "Hammama",
+          "s": 0
+        },
+        {
+          "k": "buildings",
+          "v": "Mosques, baths and inns",
+          "s": 0
+        },
+        {
+          "k": "sons",
+          "v": "Al-Futuh and Adjiça",
+          "s": 2
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      }
+    },
+    {
+      "id": "person/al-futuh-ibn-dunas",
+      "kind": "person",
+      "label": "Al-Futuh ibn Dunas",
+      "desc": "Emir of the Andalusian quarter of Fez.",
+      "tie": "The southern gate of Fez.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "worked_in",
+          "place/fez",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.178"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.262"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.263"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.179"
+        }
+      ],
+      "facts": [
+        {
+          "k": "father",
+          "v": "Dunas ibn Hammama",
+          "s": 0
+        },
+        {
+          "k": "quarter",
+          "v": "The Andalusians",
+          "s": 1
+        },
+        {
+          "k": "gate",
+          "v": "Bab Ftouh",
+          "s": 2
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence",
+          "famine"
+        ]
+      }
+    },
+    {
+      "id": "person/adjica-ibn-dunas",
+      "kind": "person",
+      "label": "Adjiça ibn Dunas",
+      "desc": "Emir of the Kairouan quarter of Fez.",
+      "tie": "The northern gate of Fez.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "worked_in",
+          "place/fez",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.178"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.262"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.263"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.179"
+        }
+      ],
+      "facts": [
+        {
+          "k": "father",
+          "v": "Dunas ibn Hammama",
+          "s": 0
+        },
+        {
+          "k": "quarter",
+          "v": "The people of Kairouan",
+          "s": 1
+        },
+        {
+          "k": "gate",
+          "v": "The northern gate",
+          "s": 0
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence",
+          "famine"
+        ]
+      }
     }
   ]
 }
