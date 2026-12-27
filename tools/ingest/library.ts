@@ -77,6 +77,9 @@ for (const s of scans) {
   s.text_pages = s.cited?.text_pages;
 }
 
+// A title page can correct a volume label from an earlier run. Keep the old
+// labels for every other scan, including scans with no title-page correction.
+for (const [key, volume] of byHand) before.label.set(key, volume);
 const groups = groupScans(scans, before.label, { apart: standsApart, sets: true, files: true, byHand, same: true });
 const registry = Registry.load((rec) => rec.prov.by === BY);
 // A source record for the place that a scan comes from, where the museum has one. Else the record names itself.
