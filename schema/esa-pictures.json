@@ -1,0 +1,7 @@
+{
+ "about": "The satellite pictures of the European Space Agency that the museum shows (work order 11, rule 14): only those whose title names exactly one place or land of the museum. `id`: the number of the page of the agency; `title`: its title there, as the harvest keeps it; `place`: the record. Ten more pictures of the harvest name a strait, a mountain chain, a desert or islands, and are not shown. The reader's words on each stand in schema/media-review/esa.json. Read by tools/ingest/maps.ts.",
+ "pictures": [
+  {"id": "192076", "title": "Marrakesh, Morocco", "place": "place/marrakech", "label": "Marrakesh from space"},
+  {"id": "295958", "title": "Earth from Space: Ouarzazate, Morocco", "place": "place/ouarzazate", "label": "Ouarzazate from space, in false colours"}
+ ]
+}

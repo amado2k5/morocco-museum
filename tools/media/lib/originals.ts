@@ -38,15 +38,28 @@ export const ngaBase = (objectid: string, uuid: string): string => `nga/${object
 /** The base of a side of a coin of Berlin: `vs` is the front, `rs` the back, as in the names of its files. */
 export const berlinBase = (id: string | number, side: 'vs' | 'rs'): string => `berlin/${id}-${side}`;
 
+/** The base of the scan of an old map: `maps/icgc-africa-472`, `maps/pcl-morocco-1830`. A map in several sheets shows its first; of the Army Map Service, the index. */
+const PCL_MAPS = 'maps/pcl/';
+export function mapBase(path: string): string | undefined {
+  const icgc = /^maps\/icgc\/(africa-\d+)\/01-[^/]+\.jpg$/.exec(path);
+  if (icgc) return `maps/icgc-${icgc[1]}`;
+  if (path === `${PCL_MAPS}ams/morocco_200k/index_map.jpg`) return 'maps/pcl-ams';
+  const pcl = /^maps\/pcl\/historical\/([a-z0-9_]+)\.jpg$/.exec(path);
+  return pcl ? `maps/pcl-${pcl[1]!.replaceAll('_', '-')}` : undefined;
+}
+/** The base of a picture of the European Space Agency: the number of its page, `esa/192076`. */
+export const esaBase = (path: string): string | undefined => { const m = /^images\/esa\/(\d+)-[^/]+\.(?:jpg|tiff?)$/.exec(path); return m ? `esa/${m[1]}` : undefined; };
+
 // Not on the list, because the host of their pictures says no in its robots.txt (schema/closed-sites.json; decision
 // D63): the American Numismatic Society (numismatics.org), the Smithsonian (ids.si.edu) and the Wellcome Collection
 // (wellcomecollection.org). The harvest still holds such files; a line that names a closed host is never live.
-export const SOURCES = ['met', 'cleveland', 'walters', 'nga', 'berlin', 'commons', 'later'] as const;
+export const SOURCES = ['met', 'cleveland', 'walters', 'nga', 'berlin', 'commons', 'later', 'maps', 'esa'] as const;
 export type SourceName = (typeof SOURCES)[number];
 
 /** Every harvested picture of the named sources (all when none is named) that has a live line, in a stable order. */
 export function* originals(sources: readonly string[] = SOURCES, live: Iterable<string> = liveLines().keys()): Generator<Original> {
-  const list = lister(live);
+  const paths = [...live];
+  const list = lister(paths);
   const simple: [string, string][] = [
     ['met', 'met-open-access/images'], ['cleveland', 'cleveland-open-access/images'],
     ['walters', 'museums/walters/images'],
@@ -77,6 +90,9 @@ export function* originals(sources: readonly string[] = SOURCES, live: Iterable<
     for (const [museum, dir] of LATER) {
       for (const f of list(dir)) if (/^\d+\.jpg$/.test(f)) yield { base: laterBase(museum, f.slice(0, -4)), path: `${dir}/${f}`, source: 'later' };
     }
+  }
+  for (const [source, baseOf] of [['maps', mapBase], ['esa', esaBase]] as const) {
+    if (sources.includes(source)) for (const path of [...paths].sort()) { const base = baseOf(path); if (base) yield { base, path, source }; }
   }
   if (sources.includes('commons')) {
     const root = 'images/commons';

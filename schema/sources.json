@@ -87,6 +87,36 @@
       "desc": "A map of the world at small scales, made for map makers. The museum takes the rivers of the atlas from it, and the land and the rivers of the small map of a place."
     },
     {
+      "id": "source/icgc-cartoteca-digital",
+      "kind": "archive",
+      "label": "Cartoteca Digital of the Institut Cartogràfic i Geològic de Catalunya",
+      "publisher": "Institut Cartogràfic i Geològic de Catalunya",
+      "url": "https://cartotecadigital.icgc.cat/",
+      "lic": "pd",
+      "terms": "The records of the maps that the museum took name the Public Domain Mark 1.0",
+      "desc": "The digital map library of Catalonia. The museum took 32 maps of Morocco from its collection of maps of Africa in December 2026, each with its catalogue record."
+    },
+    {
+      "id": "source/perry-castaneda-map-collection",
+      "kind": "archive",
+      "label": "Perry-Castañeda Library Map Collection",
+      "publisher": "University of Texas Libraries",
+      "url": "https://maps.lib.utexas.edu/maps/",
+      "lic": "link-only",
+      "terms": "The library says that most of its scanned maps are in the public domain",
+      "desc": "The map collection of the University of Texas at Austin. The museum took its maps of Morocco in December 2026, most of them sheets of the United States Army Map Service."
+    },
+    {
+      "id": "source/european-space-agency",
+      "kind": "archive",
+      "label": "European Space Agency: images",
+      "publisher": "European Space Agency",
+      "url": "https://www.esa.int/ESA_Multimedia/Images",
+      "lic": "cc-by-sa",
+      "terms": "CC BY-SA 3.0 IGO, by the page of each picture that the museum took",
+      "desc": "The satellite pictures of the European Space Agency. The museum shows those whose title names one place of Morocco."
+    },
+    {
       "id": "source/copernicus-dem",
       "kind": "dataset",
       "label": "Copernicus DEM GLO-30",

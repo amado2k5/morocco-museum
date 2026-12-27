@@ -19,10 +19,13 @@ function copy() {
   const repo = join(dir, 'repo'), work = join(dir, 'work'), raw = join(dir, 'raw');
   for (const part of ['package.json', 'schema', 'site', 'content', 'tools', 'data', 'derived']) cpSync(join(ROOT, part), join(repo, part), { recursive: true, mode: constants.COPYFILE_FICLONE });
   symlinkSync(realpathSync(join(ROOT, 'node_modules')), join(repo, 'node_modules'));
+  rmSync(join(repo, 'derived', 'pictures'), { recursive: true, force: true });
   const put = (at: string, v: unknown): void => { mkdirSync(dirname(at), { recursive: true }); writeFileSync(at, typeof v === 'string' ? v : JSON.stringify(v)); };
   const lines = (at: string, list: unknown[]): void => put(at, list.map((x) => JSON.stringify(x) + '\n').join(''));
   const edit = (at: string, change: (v: Json) => void): void => { const v = JSON.parse(readFileSync(join(repo, at), 'utf8')) as Json; change(v); put(join(repo, at), v); };
   lines(join(work, 'wd', 'compact.jsonl'), []);
+  // The links that a person gave are of the museum, not of the test.
+  edit('schema/picture-links.json', (v) => { v.add = []; });
   const run = (tool: string, ...args: string[]) => {
     const r = spawnSync(process.execPath, [join(repo, 'tools', 'ingest', tool), ...args], { encoding: 'utf8', env: { ...process.env, MUSEUM_RAW: raw, MUSEUM_WORK: work } });
     return { ok: r.status === 0, err: r.stderr, out: r.stdout };

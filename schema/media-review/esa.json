@@ -1,0 +1,28 @@
+{
+  "about": "The satellite pictures of the European Space Agency that the museum shows, each looked at.",
+  "looked": [
+    {
+      "set": "esa",
+      "pictures": 2,
+      "how": "each alone",
+      "at": "2026-12-27"
+    }
+  ],
+  "flag": [],
+  "clear": [],
+  "drop": [],
+  "pictures": [
+    {
+      "id": "media/esa-192076",
+      "shows": "A town of pale streets seen from space, among green fields and brown land, with a dry river bed above it.",
+      "say": "ok",
+      "sha256": "caa7c3d6b8fbb0b7cb54ca780481a02fe965b41b257496399e1f4ad3f05149d2"
+    },
+    {
+      "id": "media/esa-295958",
+      "shows": "Dry land seen from space in false colours: red plants along a river, a dark lake and the round field of a solar plant.",
+      "say": "ok",
+      "sha256": "36d36f1570ebf7e2ea09979d07d55ad93bd4c4bb97d772437997aa02e8afb275"
+    }
+  ]
+}

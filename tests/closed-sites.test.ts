@@ -112,7 +112,7 @@ test('the two hosts of 26 December are on the list, and no tool lists their pict
   assert.ok(closedSite('https://ids.si.edu/ids/deliveryService?id=NMAH-1', real));
   // The open data of the Smithsonian comes from another host, and stays.
   assert.equal(closedSite('https://smithsonian-open-access.s3-us-west-2.amazonaws.com/metadata/edan/nmah/00.txt', real), undefined);
-  assert.deepEqual([...SOURCES], ['met', 'cleveland', 'walters', 'nga', 'berlin', 'commons', 'later']);
+  assert.deepEqual([...SOURCES], ['met', 'cleveland', 'walters', 'nga', 'berlin', 'commons', 'later', 'maps', 'esa']);
 });
 
 test('a text names a closed holder by a host or by its name, in any letters, in French and over two lines', () => {

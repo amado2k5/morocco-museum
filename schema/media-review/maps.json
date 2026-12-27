@@ -1,0 +1,191 @@
+{
+  "about": "The scans of old maps (schema/old-maps.json), each looked at. Kept by hand; read by tools/ingest/lib/media-review.ts and checked by tools/check/media-review.ts.",
+  "looked": [
+    {
+      "set": "maps",
+      "pictures": 29,
+      "how": "every scan that has a line, on sheets of six",
+      "at": "2026-12-27"
+    }
+  ],
+  "flag": [],
+  "clear": [],
+  "drop": [],
+  "pictures": [
+    {
+      "id": "media/maps-icgc-africa-819",
+      "shows": "A black and white woodcut map of north-west Africa with rows of mountains, Latin names and a sailing ship.",
+      "say": "ok",
+      "sha256": "4330fc1bffad4cc48d15286722da3c81663690179c9071a2436cdcc90e083489"
+    },
+    {
+      "id": "media/maps-icgc-africa-485",
+      "shows": "An engraved view of a walled harbour town with ships at sea, rows of soldiers on the shore and a coat of arms.",
+      "say": "ok",
+      "sha256": "110924f9eb91225248442d8b88326dfd9a3f6b6b95fe6c9219dc9b3b8cbe4b08"
+    },
+    {
+      "id": "media/maps-icgc-africa-484",
+      "shows": "An engraved map of Morocco with the Atlantic coast at the top, three groups of ships and an ornamented title.",
+      "say": "ok",
+      "sha256": "5ffbcc5dc1f8c51f922fadac2a066474cc5fa48044093004a1062014cf8c07be"
+    },
+    {
+      "id": "media/maps-icgc-africa-625",
+      "shows": "A coloured engraved map of Morocco and its coast with ships, islands and an inset view of a rock in the sea.",
+      "say": "ok",
+      "sha256": "550c72349c3f822a2c5932ea950a12d1e11b012bdcec012d2e6d8af3c68d1179"
+    },
+    {
+      "id": "media/maps-icgc-africa-472",
+      "shows": "A coloured sea chart of the Atlantic coast with compass lines, two islands and an ornamented title with sea creatures.",
+      "say": "ok",
+      "sha256": "e39e5a2c8c6eb72152cc311d0f31ec45376c32af46298badf8b857b9b9c2f965"
+    },
+    {
+      "id": "media/maps-icgc-africa-656",
+      "shows": "A small coloured map of the south of Morocco divided into provinces, with mountains and an ornamented title.",
+      "say": "ok",
+      "sha256": "9712851cb532bfc1dfcb45b2d352d57ed6338caa59727f156f0b9692f0066a70"
+    },
+    {
+      "id": "media/maps-icgc-africa-754",
+      "shows": "A black and white sea chart of a bay with a town, an island and many numbers of depth.",
+      "say": "ok",
+      "sha256": "4df14cd494f7c5cc7621201be8950c50fc42c39bda5a55b2939f4784d2d53b8d"
+    },
+    {
+      "id": "media/maps-icgc-africa-772",
+      "shows": "A map of Morocco with coloured outlines and four small inset maps on the left.",
+      "say": "ok",
+      "sha256": "9fd967c383d40cb460258e2cdae6950091efdfeecfba3f3cd98a79ca0ca8168d"
+    },
+    {
+      "id": "media/maps-icgc-africa-544",
+      "shows": "A printed plan of hills and ravines with small blocks for troops and a star-shaped fort below.",
+      "say": "ok",
+      "sha256": "2ccff8c456586d19354df7eec0e131f0a7f8ed1305cb438f71ae3fe2ca0122d3"
+    },
+    {
+      "id": "media/maps-icgc-africa-545",
+      "shows": "A printed plan with rows of small blocks for troops, a river and a town at the top.",
+      "say": "ok",
+      "sha256": "1807260f23f96e17348dadc3bbc634cd45968aa1bb69650125109685118a12e1"
+    },
+    {
+      "id": "media/maps-icgc-africa-531",
+      "shows": "A printed plan of a coast and a river mouth with a small town and numbered ships in lines.",
+      "say": "ok",
+      "sha256": "fc674eef60b56c2da80cf584ff186d4520ed873590e1344a5578e9d73b5fdd99"
+    },
+    {
+      "id": "media/maps-icgc-africa-532",
+      "shows": "A printed plan of a river plain with camps, blocks for troops and a town at the top left.",
+      "say": "ok",
+      "sha256": "fad16248783d5bb3493693519ede2a90e9aff32d0e086ecd7639682e4a101c19"
+    },
+    {
+      "id": "media/maps-icgc-africa-498",
+      "shows": "A printed map of north-west Africa from the Atlantic to Tunis with coloured outlines.",
+      "say": "ok",
+      "sha256": "7110916039f6d930768c26fbab2ad250385e8fdc1a170bee00d027bad5a46631"
+    },
+    {
+      "id": "media/maps-icgc-africa-507",
+      "shows": "Two coloured maps on one sheet, Tunis and Tripoli above and Morocco below.",
+      "say": "ok",
+      "sha256": "df07099dfc77183dcbee99ec945bab717936353f6e12e8711ed6215c45b51dfa"
+    },
+    {
+      "id": "media/maps-icgc-africa-768",
+      "shows": "A printed map of Morocco with columns of text on three sides and a title in French and Arabic writing.",
+      "say": "ok",
+      "sha256": "4176d6a5140eff6cb11b9782066f070f742e68f6795d45a8233932731abefbbd"
+    },
+    {
+      "id": "media/maps-icgc-africa-753",
+      "shows": "A coloured map of the north and the middle of Morocco with brown land and green sea.",
+      "say": "ok",
+      "sha256": "1a805aa302ed337321c3692ea3c3aecfde3ad464a8394cccf3ec530d1e905524"
+    },
+    {
+      "id": "media/maps-icgc-africa-780",
+      "shows": "A large coloured map of the north of Morocco with mountains and tables of words.",
+      "say": "ok",
+      "sha256": "58ab97131d896a038a7fd7e1752d30f649c39cc616df163f423472a8fda4c297"
+    },
+    {
+      "id": "media/maps-icgc-africa-749",
+      "shows": "A wide printed map of the north coast of Morocco with four inset maps and lists of names.",
+      "say": "ok",
+      "sha256": "bb0c26fa06c434ea0dca772aa211436755b454d31de90b7be595a87cc91f134d"
+    },
+    {
+      "id": "media/maps-icgc-africa-775",
+      "shows": "A coloured map of Morocco in orange and brown with green sea and a list of signs.",
+      "say": "ok",
+      "sha256": "a755a76e46f0d1c64e90ff29b4ffcde4b109c57b99d470265ef465da31f0086e"
+    },
+    {
+      "id": "media/maps-icgc-africa-747",
+      "shows": "A printed map of the north of Morocco with names in Spanish and in Arabic writing, tables and a dedication by hand.",
+      "say": "ok",
+      "sha256": "3b381ccda68a105c2fe0df8e78dfcc7cfd938c70d069b701771750182378fa6d"
+    },
+    {
+      "id": "media/maps-icgc-africa-483",
+      "shows": "A coloured map of the north of Morocco with the Spanish zone in pink, between lines of advertising.",
+      "say": "ok",
+      "sha256": "1635a13cd3e660c104aa644e3c9cd25350ef011689cbcc0a643d38c8367ee991"
+    },
+    {
+      "id": "media/maps-icgc-africa-529",
+      "shows": "A coloured map of the north of Morocco with the Spanish zone in pink and the French zone in yellow.",
+      "say": "ok",
+      "sha256": "102cf566a59c158eae5b1e3dd762a3d22cb561579db44016a4acf8f6811f01a0"
+    },
+    {
+      "id": "media/maps-icgc-africa-601",
+      "shows": "Two joined sheets of a coloured map with brown mountains, a grid and red roads around a peninsula.",
+      "say": "ok",
+      "sha256": "715ac285ed937c4b58f1369e2e79dfea81e3490923562de5528c6c8024ee8a2f"
+    },
+    {
+      "id": "media/maps-icgc-africa-828",
+      "shows": "A sheet of a coloured map with a peninsula, red roads and shaded hills.",
+      "say": "ok",
+      "sha256": "73c6e3155c7f30ffcfa849e20a82cbbd4daf9fda45aa0df525df3220f3724b2d"
+    },
+    {
+      "id": "media/maps-icgc-africa-759",
+      "shows": "A grey printed map of Morocco with a long mountain chain and a small inset map of Africa.",
+      "say": "ok",
+      "sha256": "7b3421e321e6902a59a011aa6689259ae57e2e9f7c22b8614901261e0b40ec87"
+    },
+    {
+      "id": "media/maps-icgc-africa-773",
+      "shows": "A coloured map of the north of Morocco with the Spanish zone in yellow green and a list of tribes.",
+      "say": "ok",
+      "sha256": "b3f851cfdd6ce59b45bf4e69c8cc6e14a39d729df2f13c4671ec8ab3a509d8fc"
+    },
+    {
+      "id": "media/maps-icgc-africa-861",
+      "shows": "A map of the Spanish zone in pink and grey with a green sea and a small map for comparison.",
+      "say": "ok",
+      "sha256": "74b659ee046b4d460354c834679ee2eda0ead7dda4bb5a6f4c129d226d297158"
+    },
+    {
+      "id": "media/maps-icgc-africa-869",
+      "shows": "A map of a coast framed by red ornament and advertisements, with small portraits of three officers above.",
+      "say": "ok",
+      "sha256": "611348c866a5f79701fdbdb9561b39637d8f44908e47b695680dc96c87e5713d"
+    },
+    {
+      "id": "media/maps-icgc-africa-873",
+      "shows": "A coloured school map of Morocco with four painted scenes in its corners.",
+      "say": "hide",
+      "why": "one of its inset drawings shows two people as a \"type\"",
+      "sha256": "03b78327d45dd3164bb65e1cc3412dea7d6078531c6315bb53e0e2d1f73be261"
+    }
+  ]
+}
