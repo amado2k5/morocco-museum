@@ -568,9 +568,17 @@ status of the list is the one of the commit. It needs PyYAML, because the record
 
 **Which records.** The list does not say why a record touches Morocco: it has labels, a status and marks for text. So a
 record is imported only when one of its own links names a place, a state or a person of this museum. Person, place,
-object, event, work, group and source keep their class; building is `monument`, polity `state`, concept `topic`. Phase A
-writes what lies, took place, was born, died or was buried in Fez or Meknes, or ruled the Marinid state. A source comes
-with the record that cites it.
+object, event, work, group and source keep their class; building is `monument`, polity `state`, concept `topic`. A source comes
+with the record that cites it. Since work order 02 the rule stands for the whole list (`reasonsOf`):
+
+- The person of this museum is one that another tool made. A record of islam.museum brings no further one, or the family of one
+  scholar would bring the world.
+- A record that another tool made of the same thing is a reason too.
+- A link that islam.museum itself marks "low confidence" ties nothing: most of those were read out of a name like al-Fasi, which can be
+  the name of the teacher. 39 people wait for that reason.
+- A published record whose own text calls it a draft waits (`saysDraft`): one, the Battle of the Nobles.
+- A record that a reader leaves out has a row with the reason in `schema/im-out.json`: two. The tool stops when a row is not needed.
+- A concept comes only with a row in `schema/topics.json`; the others are leads in the report. No published one is linked today.
 
 **The source of a date.** A date that names sources at islam.museum has as its `s` the first of them that this museum has;
 a date that names none has the record of islam.museum itself, because that is where the museum has the value from.
@@ -583,37 +591,31 @@ and 5 run twice on a first build. When the id of the joined record was another, 
 **The line under the name** is the first sentence of the text, when it is whole and has at most 300 letters. Else there
 is no line, and the text stands alone. A locator in the text ("p. 285") is shown as islam.museum wrote it.
 
-**The counts (26 December 2026, with the 1,726 places of Set 4), whole list:**
+**The counts (27 December 2026, the first run of work order 02), whole list.** The first five rows and "Written" without its
+sources add up to the list.
 
 | | Records | By class |
 |---|---|---|
 | In the list | 4,059 | published 1,516, draft 2,543 |
 | Of a class that is not imported | 1,032 | passage 794, exhibit 40, question 37, invention 32, job 29, course 23, media 20, quote 16, screen 14, journey 8, practice 8, listing 7, figure 4 |
-| Sources | 450 | |
-| Names a place, a state or a person of this museum | 292 | person 201, event 42, place 29, building 18, polity 1, work 1 |
-| Names none of them | 2,285 | person 789, event 520, concept 423, work 225, place 127, building 82, group 66, polity 41, object 12 |
-| In the set of phase A | 95 | person 67, building 14, event 14 |
-| of these, a draft at islam.museum | 68 | person 43, building 13, event 12 |
-| of these, with no English label | 1 | `person/ibn-al-khatib` |
-| Written | 87 | person 23, event 2, building 1, and 61 sources |
+| Sources | 450 | imported when an imported record cites them |
+| Names no place, state or person of this museum | 2,296 | person 821, event 504, concept 423, work 225, place 127, building 80, group 64, polity 40, object 12 |
+| Names one, and a draft at islam.museum | 206 | person 99, event 55, place 29, building 19, group 2, polity 2 |
+| Names one, and left out | 8 | no English label: person 5; a row of `schema/im-out.json`: person 1, work 1; its text calls it a draft: event 1 |
+| Written | 255 | person 64, event 2, building 1, and 188 sources |
 
-By reason (a record can have more than one): located in Fez 12, in Meknes 2; took place in Fez 13, in Meknes 1; born in Fez 26,
-in Meknes 1; died in Fez 38, in Meknes 3; buried in Fez 6, in Meknes 1; ruled the Marinid state 19.
+Phase A had written 87: person 23, event 2, building 1, and 61 sources. Seven people are one record with a record of Wikidata. One pair looks alike and
+is two people: Ibn Qatral and Abu Yahya ibn Abd al-Haqq. No record has words of the Qur'an as typed text, and none is of a person who is
+never shown.
 
-With the 204 places of the thin slice, 150 records named a place, a state or a person of this museum, and 2,427 none. The set of
-phase A is the same with both. In eight of its people a fact became a link, because Marrakech, Rabat, Chefchaouen and
-Sijilmasa have a record now.
-
-**Read after the first run.** All 26 records were read. Four rulers are one record with the ruler of Wikidata. No pair
-looked like one person and was not. No record of the set has words of the Qur'an, and none is of a person who is never
-shown. Put right after the read: a first sentence that was cut in the middle stood as the line under the name; a
-page number of islam.museum was called "of the scan"; "Born in Fez; died in Fez; buried in Fez" is one phrase now.
+**Read after the run.** All 67 records that are no source were read.
 
 **Open for phase B.**
 
-- 2,285 records name nothing of this museum. Nobody has read yet which of them name a state, a person or a place that a
-  later set brings, and which only mention Morocco. The work order runs twice: after Set 4,
-  and again after the states, the people and the monuments.
+- 2,296 records name nothing of this museum. Nobody has read yet which of them name a state, a person or a place that a
+  later set brings, and which only mention Morocco. The work order runs again after the states, the people and the monuments.
+- To tell islam.museum, and not to change here: Hassan I dies in both Marrakesh and Tadla; al-Khushani dies in both Fez and Béjaïa; two
+  records are one caliph Abd al-Wahid; the Battle of the Nobles is published with the text of a draft; five people have no English label.
 - islam.museum gives Idris I a death in Meknes. This museum does not change it; islam.museum should look at it.
 - The chapter of a person with no other record is the one ten years before the death. Idris I, who died in 791, falls into the
   chapter before his dynasty's for that reason.

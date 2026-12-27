@@ -26,7 +26,8 @@ const copy = [
   im('person/a-pair', { ...inReed, external_ids: { wikidata: 'Q900000301' }, roles: ['poet'], born: { edtf: '1300' }, died: { edtf: '1350' }, summary: { en: 'A poet of the town.' } }),
   im('person/zz-hidden', { ...inReed, label: { en: 'Zz Hidden' }, external_ids: { wikidata: HIDDEN }, aliases: ['person/zz-of-old'] }),
   im('person/zz-friend', { ...inReed, summary: { en: 'A friend of [[person/zz-of-old|Zz Hidden]].' } }),
-  im('person/zz-pupil', { relations: [{ type: 'born_in', target: 'place/reedtown' }, { type: 'student_of', target: 'person/zz-hidden' }] }),
+  // A link to such a person goes, and the record stays; a text that names one takes its record with it (readCopy).
+  im('person/a-pupil', { relations: [{ type: 'born_in', target: 'place/reedtown' }, { type: 'student_of', target: 'person/zz-hidden' }] }),
   im('concept/a-subject', { relations: [{ type: 'related_to', target: 'place/reedtown' }] }),
   im('passage/a-passage'),
   im('source/good-book', { kind: 'book', _listed: false }),
@@ -45,7 +46,7 @@ test('the import run whole: one link is enough, a draft waits, two people stay t
   put(join(museum, 'schema', 'im-out.json'), '{"records": []}');
   put(join(museum, 'data', 'place', 'a-00.jsonl'), lines([{ id: 'place/reed', kind: 'city', label: 'Reed Town', ext: { wikidata: 'Q900000200' }, src: [{ id: 'source/wikidata' }], prov: { by: 'ingest/places', v: 1 } }]));
   put(join(museum, 'data', 'source', 'base-00.jsonl'), lines(['wikidata', 'islam-museum', 'morocco-museum'].map((x) => ({ id: `source/${x}`, kind: 'dataset', label: x, src: [], prov: { by: 'ingest/base', v: 1 } }))));
-  put(join(museum, 'data', 'person', 'wikidata-00.jsonl'), lines([{ id: 'person/pair-of-the-sea', kind: 'person', label: 'A pair', desc: 'Admiral of the fleet.', start: { y: 1300, p: 'year' }, end: { y: 1350, p: 'year' }, facts: [{ k: 'occupation', v: 'admiral', s: 0 }], ext: { wikidata: 'Q900000301' }, src: [{ id: 'source/wikidata' }], prov: { by: 'ingest/wikidata', v: 1 } }]));
+  put(join(museum, 'data', 'person', 'wikidata-00.jsonl'), lines([{ id: 'person/pair-of-the-sea', kind: 'person', label: 'A pair', desc: 'Sultan of a land by the sea.', start: { y: 1300, p: 'year' }, end: { y: 1350, p: 'year' }, facts: [{ k: 'occupation', v: 'sultan', s: 0 }], ext: { wikidata: 'Q900000301' }, src: [{ id: 'source/wikidata' }], prov: { by: 'ingest/wikidata', v: 1 } }]));
   put(join(work, 'im', 'records.jsonl'), lines(copy));
   put(join(work, 'im', 'targets.jsonl'), lines(targets));
   put(join(work, 'im', 'meta.json'), JSON.stringify({ commit: 'd61cb85f13d', listed: copy.length }));
@@ -59,14 +60,14 @@ test('the import run whole: one link is enough, a draft waits, two people stay t
   const done = run([HIDDEN]);
   assert.equal(done.status, 0, done.stderr);
   const written = readdirSync(join(museum, 'data')).flatMap((c) => { const f = join(museum, 'data', c, 'im-00.jsonl'); return existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').map((l) => JSON.parse(l) as { id: string; x?: { apart?: string[] } }) : []; });
-  assert.deepEqual(written.map((r) => r.id).sort(), ['person/a-pair', 'person/one-link', 'source/good-book']);
+  assert.deepEqual(written.map((r) => r.id).sort(), ['person/a-pair', 'person/a-pupil', 'person/one-link', 'source/good-book']);
   assert.deepEqual(written.find((r) => r.id === 'person/a-pair')!.x!.apart, ['person/pair-of-the-sea']);
   const report = readFileSync(join(work, 'im', 'report.json'), 'utf8');
   const everything = JSON.stringify(written) + done.stdout + done.stderr + report;
   assert.ok(!/zz[ -]/i.test(everything) && !everything.includes(HIDDEN), 'the records, the log and the report name no such person');
   // Every record of the list is counted once.
   const by = JSON.parse(report).counts as Record<string, Record<string, number>>;
-  assert.equal(by['left out: the hard block, by id']!.person, 3);
+  assert.deepEqual(by['left out: the hard block, by id'], { person: 2 });
   // The test can see the fault: without the list the same run names them.
   const open = run([]);
   assert.equal(open.status, 0, open.stderr);

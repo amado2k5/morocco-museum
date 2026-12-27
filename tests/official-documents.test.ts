@@ -63,6 +63,9 @@ test('an entry without a record and a record without an entry are both faults', 
   assert.match(pairProblems([{ slug: 'a' }], []).join(), /source\/a is in the list and has no record/);
   assert.match(pairProblems([{ slug: 'a' }], [{ id: 'source/a', kind: 'book' }]).join(), /source\/a is in the list and has no record/);
   assert.match(pairProblems([], [rec]).join(), /not in schema\/documents\.json/);
+  // A document that islam.museum owns is none of this shelf, unless the shelf's own tool marked it.
+  assert.deepEqual(pairProblems([], [{ ...rec, own: 'im' }]), []);
+  assert.match(pairProblems([], [{ ...rec, own: 'im', x: { shelf: 'documents' } }]).join(), /not in schema\/documents\.json/);
 });
 
 test('two runs of the ingest tool write the same bytes, and they are the bytes in git', () => {

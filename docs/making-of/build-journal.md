@@ -568,3 +568,17 @@ version lead on to the new page or to the commune.
 **What the repairs broke.** They were merged before a build or a test had run, and `main` was red: the check `places-complete` refused 15 villages
 that the tool had let in. The tool read the reader's judgments and the check did not (lesson `two-places-that-decide-one-thing-drift-apart`).
 The check reads the same rows now, each for one label and one name only; a pair that the reader called two names fails.
+
+## 27 December 2026: the records of islam.museum (work order 02, first run)
+
+Every published record of islam.museum that names a place, a state or a person of this museum stands here now, unchanged, with a link to its
+page there: 255 in place of 87. They are 64 people, two events, one building and the 188 sources that they cite. Among the people are al-Qadi Iyad, Leo Africanus,
+Ma al-'Aynayn and Moulay Ismail. Seven are one record with a record of Wikidata, so nobody has two pages.
+
+**What stays out, and why.** 206 records that fit are drafts at islam.museum. 39 people are tied to a place here only by a link that islam.museum itself
+doubts: many were read out of a name, because a man whose teacher was called al-Fasi need not have seen Fez. One published record calls itself a
+draft. Two were read and left out by hand; one of them is a second record of one caliph.
+
+**What went wrong.** The new test of the whole import expected that a person drops out when the record is only linked to somebody who is left out. The rule, with a test of its
+own, says that the link goes and the record stays; the test holds that now. The check of the documents shelf took a paper that
+islam.museum owns for one of the shelf's own; it reads the owner now.
