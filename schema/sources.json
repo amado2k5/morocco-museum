@@ -152,6 +152,16 @@
       "url": "https://www.metmuseum.org/about-the-met/policies-and-documents/open-access",
       "lic": "cc0",
       "desc": "Records and pictures of works in the public domain, released under CC0. The museum harvested the records that a search for Morocco and its places gave in December 2026."
+    },
+    {
+      "id": "source/arab-andalusian-metadata",
+      "kind": "dataset",
+      "label": "Arab-Andalusian metadata set",
+      "publisher": "Amin Chaachoo, Mohamed Sordo, Niccolò Pretto, Rafael Caro Repetto, Baris Bozkurt and Xavier Serra, on Zenodo",
+      "url": "https://zenodo.org/records/1299215",
+      "lic": "cc-by",
+      "terms": "CC BY 4.0",
+      "desc": "Lists for 164 recordings of the Arab-Andalusian music of Morocco, published on 27 June 2018: the suites (nawba), the modes, the rhythms and the forms, each name in Arabic and in Latin letters. The museum holds no recording."
     }
   ]
 }
