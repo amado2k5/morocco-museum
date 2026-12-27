@@ -505,7 +505,8 @@ second records, and `territory` the flag, the note and the line of a place in We
 
 **Every line of the list is a row.** The census lists 33,189 douars in 1,279 communes. `places.ts` writes them to
 `derived/villages/<commune>.json`, one file for each commune, and the page of the commune prints them. The name is that of the
-census, in Arabic: the museum makes no Latin form of it. A bracket without its partner is taken out (one line). Rows of one name
+census, in Arabic: the museum makes no Latin form of it. A line whose douar has a record is a row too: it has `id`, the label of the
+record as `name` and the name of the census as `ar`. Where two lines of one commune share a name, each says its fraction (`in`). A bracket without its partner is taken out (one line). Rows of one name
 are not put together and not added up: the list gives some douars in parts.
 
 **Every row is found by the search.** `site/lib/villages.ts` gives each row an anchor and an entry in the names index. The result
@@ -516,22 +517,28 @@ leads to the line itself and says the commune and the province, because many dou
 1. One entity of the type "douar in Morocco" is joined to its line. The witnesses are the commune and the Arabic name. The source puts
    most douars into a *fraction*, and the fraction into the commune, so the commune is looked for in two steps.
 2. Where two lines of one commune share the name, the fraction decides, else the count of people. When neither does, nothing is
-   joined. A line that two entities claim is joined to neither.
+   joined. A line that two entities claim is joined to neither. An entity that gives another count for the year of the census is joined to
+   nothing.
 3. The entity has a position inside the frame, at most 25 km from the seat of the commune (`HOLDER_NEAR_KM`).
-4. The entity has an English label, and the label is the name of the census, whole or some words of it (`douarLabelAgrees`). "Aït
-   Aazimène" for بني عزيمان is another name: the douar stays a row.
+4. The entity has an English label, and the label is the name of the census, whole or some words of it (`douarLabelAgrees`). The
+   consonants must be the same: most names of villages have two or three, so one that differs is another name. Two first words such as
+   "Sidi" and أيت are two names. "Aït Aazimène" for بني عزيمان is another name: the douar stays a row.
+5. Where that rule judges a pair wrongly, a reader's judgment stands in `schema/douar-names.json` (the entity, the label, the name of
+   the census, one name or not). The tool stops when a row no longer fits, and the check `places-complete` reads the same rows: it
+   accepts a row for just that label and that name.
 
 The result of 27 December 2026, as the tool printed it:
 
 | What became of the entities and the lines | Count |
 |---|---|
-| Records | 1,241 |
+| Records | 1,181 |
 | Entities that reach no commune of the census | 24,905 |
 | Entities whose commune has no line of their name | 13,233 |
 | Entities whose name stands on several lines: joined to none | 88 |
-| Joined, and no position: a row | 16,287 |
-| Joined, with a position and no English label: a row | 246 |
-| Joined, and the label is another name than that of the census: a row | 34 |
+| Entities that give another count for 2024: joined to none | 83 |
+| Joined, and no position: a row | 16,219 |
+| Joined, with a position and no English label: a row | 242 |
+| Joined, and the label is another name than that of the census: a row | 84 |
 | Joined, and the point lies more than 25 km from the seat: a row (71 and 196 km) | 2 |
 
 **Open after this rule set.** Meski, Sidi R'bat and Tifoultoute are settlements with a page, which their source puts into a province
