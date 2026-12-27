@@ -316,7 +316,7 @@ class Carriers:
 
     def not_it(self, cls: str, rec: dict, key: str) -> bool:
         """A second name of a building, an event or a person that says something else on a page of a book."""
-        if cls == 'monument' and (bare(key) in self.common or key in self.common):
+        if cls in ('monument', 'work', 'topic') and (bare(key) in self.common or key in self.common):
             return True
         if key == ' '.join(tokens(rec.get('label', ''))) and not (cls == 'person' and two_given_names(key)):
             return False

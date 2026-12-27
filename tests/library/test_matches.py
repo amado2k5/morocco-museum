@@ -76,11 +76,13 @@ class WhoCarriesAName(unittest.TestCase):
         ('monument', {'id': 'monument/airport', 'kind': 'airport', 'label': 'Sefrou Airport', 'imp': 2, 'names': [{'t': 'Sefrou', 'lang': 'fr'}, {'t': 'Aérodrome de Fès', 'lang': 'fr'}]}),
         ('monument', {'id': 'monument/great-1', 'label': 'Mosque of the Andalusians', 'imp': 1, 'names': [{'t': 'مسجد حي الأندلس', 'lang': 'ar'}]}),
         ('monument', {'id': 'monument/great-2', 'label': 'Mosque of the Andalusians in Chefchaouen', 'imp': 3, 'names': [{'t': 'جامع حي الأندلس', 'lang': 'ar'}]}),
+        ('work', {'id': 'work/africa', 'label': 'Description of Africa', 'imp': 1, 'names': [{'t': "Description de l'Afrique", 'lang': 'fr'}]}),
+        ('topic', {'id': 'topic/language', 'label': 'Tamazight', 'imp': 1, 'names': [{'t': 'Berber', 'lang': 'en', 'type': 'variant'}]}),
         ('event', {'id': 'event/siege', 'label': 'Siege of Taroudant', 'imp': 2, 'names': [{'t': 'Taroudant', 'lang': 'en', 'type': 'variant'}]}),
     ]
 
     def setUp(self):
-        self.carriers = lm.Carriers(self.RECORDS, {'qasr', 'قصر'})
+        self.carriers = lm.Carriers(self.RECORDS, {'qasr', 'قصر', 'berber', 'description de l afrique'})
 
     def keys(self, rid):
         return self.carriers.keys(*next((c, r) for c, r in self.RECORDS if r['id'] == rid))
@@ -105,6 +107,10 @@ class WhoCarriesAName(unittest.TestCase):
     def test_a_common_word_a_person_or_a_date_is_no_place(self):
         for rid in ('place/al-qasr', 'place/may', 'place/driss'):
             self.assertEqual(self.keys(rid)[:2], ([], {}), rid)
+
+    def test_a_title_or_a_subject_is_not_looked_for_by_a_common_word(self):
+        self.assertEqual(self.keys('work/africa'), (['description of africa'], {}, ['description de l afrique']))
+        self.assertEqual(self.keys('topic/language'), (['tamazight'], {}, ['berber']))
 
     def test_a_second_name_that_says_something_else(self):
         self.assertEqual(self.keys('monument/airport'), (['sefrou airport'], {}, ['sefrou', 'aerodrome de fes']))

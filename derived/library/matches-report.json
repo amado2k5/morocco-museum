@@ -31,12 +31,12 @@
     "volumes": 624,
     "pages": 230841
   },
-  "open_books_in_index": 306,
+  "open_books_in_index": 309,
   "classes": {
     "event": {
       "records": 152,
       "with_hits": 16,
-      "hits": 53,
+      "hits": 52,
       "no_usable_name": 0,
       "name_not_its_own": 33
     },
@@ -56,15 +56,15 @@
     },
     "person": {
       "records": 91,
-      "with_hits": 23,
-      "hits": 74,
+      "with_hits": 22,
+      "hits": 72,
       "no_usable_name": 0,
       "name_not_its_own": 4
     },
     "place": {
-      "records": 144,
-      "with_hits": 49,
-      "hits": 268,
+      "records": 142,
+      "with_hits": 47,
+      "hits": 264,
       "no_usable_name": 3,
       "name_not_its_own": 2
     },
