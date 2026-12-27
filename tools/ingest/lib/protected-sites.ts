@@ -8,7 +8,7 @@ export type OfficialList = { file: string; sha256: string; rows: ListRow[] };
 export type NameLine = { qid: string; label_ar?: string | null; label_fr?: string | null; label_en?: string | null; lat?: number | null; lon?: number | null; lists: { list: string; revision: number }[] };
 /** A hand-read join. `to`: the Wikidata id, or the id of a record without one. `cls` and `kind`: for a record that this tool makes from the names file. */
 export type Join = { province: string; site: string; to: string; label: string; ar: string; cls?: 'monument' | 'place'; kind?: string; /** The place that holds it, where the list has an older province. */ in?: string; /** Where the record has no Arabic name: the reason for the join. */ none?: string };
-export type ListedSites = { about: string; provinces: Record<string, string>; joins: Join[] };
+export type ListedSites = { about: string; provinces: Record<string, string>; joins: Join[]; housed?: [string, string, string][] };
 
 /** An Arabic name without its vowel signs, its lengthening strokes and the forms of one letter that writers exchange. */
 export const foldArabic = (s: string): string => s.normalize('NFC').replace(/[\u064b-\u0652\u0670\u0640]/g, '').replace(/[إأآٱ]/g, 'ا')

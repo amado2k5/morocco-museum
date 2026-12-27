@@ -132,7 +132,7 @@
     ["HD057156", "ar-Rabāṭ", "pleiades:275696", "The ancient name is Sala Colonia and the find spot is Chellah."]
   ],
   "holders": {
-    "Tétouan, Mus. Arch.": ["holder/musee-archeologique", "the list of museums of the ministry"],
-    "Rabat, Mus. Arch.": ["holder/musee-de-lhistoire-et-des-civilisations", "Wikidata Q12238602 gives \"Rabat Archaeological Museum\" as another name of this museum"]
+    "Tétouan, Mus. Arch.": ["holder/musee-archeologique-tetouan", "the list of museums of the ministry"],
+    "Rabat, Mus. Arch.": ["holder/musee-de-lhistoire-et-des-civilisations-rabat", "Wikidata Q12238602 gives \"Rabat Archaeological Museum\" as another name of this museum"]
   }
 }

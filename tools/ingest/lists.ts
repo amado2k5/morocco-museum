@@ -171,6 +171,9 @@ const { rows: museumRows } = json<{ rows: Record<string, string>[] }>(join(WORK,
 const MUSEUM_FILE = 'cartographie-des-musees-au-maroc.xlsx';
 const museumUrl = lineOf.get(FOLDER + MUSEUM_FILE)?.source_url;
 if (!museumUrl) throw new Error(`${MUSEUM_FILE} has no line in the manifests`);
+// A museum whose own name on the list is the name of a historic building stands in it (schema/listed-sites.json, `housed`).
+const housed = new Map((hand.housed ?? []).map((r) => [r[0], r]));
+for (const [, id, label] of housed.values()) if (byId.get(id)?.label !== label) throw new Error(`schema/listed-sites.json (housed): ${id} is not "${label}"`);
 const holders: Rec[] = museumRows.slice(1).filter((r) => r.B).map((r) => {
   // The list writes "photographic" once for "photographie".
   const label = r.B!.replace(/\s+/g, ' ').replace('photographic', 'photographie').trim(), city = r.A!.trim();
@@ -179,9 +182,12 @@ const holders: Rec[] = museumRows.slice(1).filter((r) => r.B).map((r) => {
   return {
     id: registry.mint('holder', [label, `${label} ${town.label}`].map((x) => slugify(x)), [`museums-ma:${label} ${city}`]), kind: 'museum', label, names: [{ t: label, lang: 'fr', s: 0 }], desc: `Museum in ${town.label}.`,
     facts: [{ k: 'city', v: town.label, s: 0 }, ...(r.C ? [{ k: 'address', v: r.C.replace(/\s+/g, ' ').trim(), s: 0 }] : [])],
+    ...(housed.has(label) ? { rel: [['housed_in', housed.get(label)![1], { s: 0 }]] } : {}),
     src: [{ id: MUSEUMS, loc: label, url: museumUrl, at: HARVESTED }], prov: PROV, imp: 3,
   } as Rec;
 });
+
+for (const name of housed.keys()) if (!holders.some((h) => h.label === name)) throw new Error(`schema/listed-sites.json (housed): the list has no museum "${name}"`);
 
 // 4. Write.
 const out = [...made.values()];

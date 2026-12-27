@@ -90,9 +90,12 @@ for (const p of places) {
   bump('near a commune: a record');
   kept.push({ p, ...kind, near, km });
 }
+// Several unnamed places can lie near one site: the number in Pleiades tells them apart.
+const times = new Map<string, number>();
+for (const { p, word: w } of kept) { const l = labelOf(p, w).label; times.set(l, (times.get(l) ?? 0) + 1); }
 for (const { p, word: w, fact, near, km } of kept) {
   const { label: bare, doubt } = labelOf(p, w), city = isRomanCity(p);
-  const label = labels.has(bare) ? `${bare} (ancient ${city ? 'city' : w})` : bare;
+  const label = times.get(bare)! > 1 ? `${bare} (Pleiades ${p.id})` : labels.has(bare) ? `${bare} (ancient ${city ? 'city' : w})` : bare;
   const e = entities.get(p.id), src: Src[] = [{ id: PLEIADES, loc: p.id, url: `https://pleiades.stoa.org/places/${p.id}`, at: HARVESTED }];
   if (e) src.push(wdSrc(e));
   const whole = p.at.map((x) => recordOf.get(x)).find((x) => x);
@@ -149,7 +152,7 @@ for (const r of rows) {
   if (holder && !byId.has(holder)) stop(`schema/ancient.json (holders): no record ${holder}`);
   const { start, end } = datesOf(r);
   const rel: Rel[] = [];
-  if (to) rel.push(['found_at', to, { s: 0, ...(unsure ? { cert: 'uncertain' } : near ? { cert: 'near' } : {}) }]);
+  if (to) rel.push(['found_at', to, { s: 0, ...(unsure ? { cert: 'uncertain' } : near ? { cert: 'near this place' } : {}) }]);
   if (holder) rel.push(['held_by', holder, { s: 0 }]);
   const chapter = start ? chapterForYear(Math.round((start.y + end!.y) / 2)) : undefined;
   if (chapter) rel.push(['in_period', chapter.id, { s: 0, by: 'date' }]);
