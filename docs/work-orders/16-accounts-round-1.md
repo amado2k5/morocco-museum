@@ -31,6 +31,7 @@ Each sentence stands on a page that the writer opened. Where the library is shor
 | The full text of the library, by `tools/cite/find.py` and `page.py` | 397 of 914 source records have their pages in the index, 175,432 pages | the class `lic` of each source record: 280 `pd`, 73 `read-only`, 20 `stated-pd`, 14 `official-cite`, 9 `morocco-pd`, 1 `nc` |
 | Books with a record and no page in the index | the other source records; a page of them cannot be cited | they are leads for a request |
 | The documents shelf (`schema/documents.json`) | 14 documents; order 08 adds more | `official-cite` |
+| Research data that waits for this order (order 09) | 5 sets: `source/arab-andalusian-metadata` for the account of Arab-Andalusian music; a link to the 3D model of the jaw Irhoud 11 in the sources of Jebel Irhoud, not shown; links to MedAfriCarbon and to the maps of the western High Atlas in the sources of the chapter of deep time; a link to the Hassani folktale if a page about Hassani letters is written | `schema/imports.json`, the rows that say `work order 16` |
 | The records that the text links to | `data/` | by record |
 
 No order reads the web for an account. A missing source is one line in

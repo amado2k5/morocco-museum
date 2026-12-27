@@ -130,3 +130,24 @@ bind several texts. The commentary called al-Nur al-munir names the poet Abu Haf
 2. The first record takes the title of its first leaf.
 
 **Pick:** 1. Order 23 opens both volumes to the end.
+
+## 12. Order 09: an article whose file prints another licence than its deposit
+
+**Found.** The Spanish article on the medieval sites of the eastern Rif (Hernández Casas 2020) lies on Zenodo under CC BY 4.0. Its first page prints CC BY 3.0 ES.
+Both open the text to every use with the name of the author.
+
+1. The class is `cc-by`; the record names the licence of the deposit, and its note names the one on the page.
+2. The article is cited and nothing of it is copied, until the journal says which one holds.
+
+**Pick:** 1, built. The museum copies nothing of the article today, so no use rests on the difference.
+
+## 13. Order 09: resolution 380 (1975) in two wordings
+
+**Found.** The transcription of resolution 380 on Wikisource calls in paragraph 3 upon "Morocco and all other parties concerned and interested". The comments of
+the Government of Morocco in a report of 2002 (S/2002/41, page 16) quote the resolution with the words "all parties concerned and interested". The transcription also has slips. The museum
+holds no copy from the United Nations.
+
+1. The transcription stays on the shelf, its record names the difference, and no page quotes paragraph 3 until a copy from the United Nations is there.
+2. The transcription leaves the shelf, and resolution 380 is told from the papers that speak of it.
+
+**Pick:** 1, built. A copy from the United Nations is a line for the ground work's list of requests.
