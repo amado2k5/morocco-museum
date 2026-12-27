@@ -459,6 +459,22 @@ def folder_of(entry: dict) -> str:
     return folder if name.startswith('original.') else entry['file']
 
 
+def official_web_text(page: str, cut: str) -> str:
+    """Read the official text of a BOE law or the published declarations of a UN treaty."""
+    if cut == 'boe':
+        parts = re.findall(r'<div class="bloque" id="[^"]+">(.*?)</div>', page, re.S)
+    else:
+        parts = re.findall(r'<div id="[^"]+_(?:dgDec_ctl[0-9]+_divText|dgNotesAll_ctl[0-9]+_divNotesAll)"[^>]*>(.*?)</div>', page, re.S)
+    if not parts:
+        raise Fault(f'{cut}: no document text found')
+    if cut == 'boe':
+        title = re.search(r'<title>(.*?)</title>', page, re.S)
+        if title is None:
+            raise Fault('boe: the law has no title')
+        parts.insert(0, title[1])
+    return plain('\n'.join(parts))
+
+
 def texts_of(entry: dict, original: Path, raw: Path) -> tuple[list[str], list[str] | None]:
     """The page texts made from the file, and the names of the pages where they have names."""
     kind, cut = entry['kind'], entry.get('cut')
@@ -481,6 +497,8 @@ def texts_of(entry: dict, original: Path, raw: Path) -> tuple[list[str], list[st
     page = original.read_text(encoding='utf-8')
     if cut == 'nature-sections':
         return nature_pages(page)
+    if cut in ('boe', 'un-treaty'):
+        return [official_web_text(page, cut)], None
     return (wikisource_pages(page) if cut == 'wikisource' else [up_to(web_text(page), entry.get('ends'))]), None
 
 
@@ -754,6 +772,10 @@ def entry_of(path: str, raw: Path) -> dict:
         elif kind == 'web-page' and '<meta name="citation_title"' in page:
             said = nature_article(page)
             e.update(said, cut='nature-sections', record='article', type='article', slug=slug_of({**said, 'surname': said['authors'][0].split()[-1]}))
+        elif path.startswith('documents/official/ceuta-melilla/boe-') and kind == 'web-page':
+            e['cut'] = 'boe'
+        elif path.endswith('unclos-declarations.html'):
+            e['cut'] = 'un-treaty'
         elif path.endswith('-mjp.htm'):
             e['cut'] = 'mjp-titles'
             try:
