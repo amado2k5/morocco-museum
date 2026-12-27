@@ -4,6 +4,7 @@
 // The eight coins are denarii of Juba II, struck at Caesarea in the Algeria of today. The catalogue gives a place of the
 // find in Morocco, so rule a ties them; the issuer (rule c) stands beside it. The place of the find is doubted: the
 // catalogue has Banasa in its field, and says in its text that an older study (Regling, 1910) has Ksar el-Kebir.
+import { berlinBase } from '../../media/lib/originals.ts';
 import { liveLines, type ManifestLine } from '../lib/manifest.ts';
 import { loadJsonFiles } from '../lib/rawcache.ts';
 import { dayOf, runTied, sentence, year, type Item } from './tied.ts';
@@ -53,7 +54,7 @@ export function itemOf(c: Berlin, sides: { vs?: ManifestLine; rs?: ManifestLine 
           ...(c.avers.text ? [{ k: 'words on the front', v: c.avers.text }] : []), ...(c.revers.text ? [{ k: 'words on the back', v: c.revers.text }] : []),
         ],
         images: ([['vs', 'front', c.avers], ['rs', 'back', c.revers]] as const).filter(([k]) => sides[k]).map(([k, side, s]) => ({
-          base: `berlin/${c.id}-${k}`, url: sides[k]!.source_url, licence: sides[k]!.license, sha256: sides[k]!.sha256, at: dayOf(sides[k]), label: `Denarius of Juba II, the ${side}`,
+          base: berlinBase(c.id, k), url: sides[k]!.source_url, licence: sides[k]!.license, sha256: sides[k]!.sha256, at: dayOf(sides[k]), label: `Denarius of Juba II, the ${side}`,
           credit: `Berlin, Münzkabinett der Staatlichen Museen, ${c.id}. Photograph by ${s.photographer}`,
         })),
       };

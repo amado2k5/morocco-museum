@@ -1,6 +1,7 @@
-// The objects of six holders (tools/ingest/objects/, work order 10): the tie, the maker, the kind and the date, on real rows cut to the
+// The objects of seven holders (tools/ingest/objects/, work order 10): the tie, the maker, the kind and the date, on real rows cut to the
 // fields that the rules read; then the records themselves.
 import assert from 'node:assert/strict';
+import { originals } from '../tools/media/lib/originals.ts';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -124,6 +125,11 @@ test('a withdrawn line and a file of a closed host give no object', () => {
   const line = (n: number, more: object) => JSON.stringify({ source: 'mia', source_id: String(n), local_path: `museums/mia/metadata/${n}.json`, source_url: `https://search.artsmia.org/id/${n}`, license: 'CC0', license_class: 'cc0', sha256: 'a'.repeat(64), file_size_bytes: 10, timestamp_utc: '2026-12-01T00:00:00Z', ...more });
   writeFileSync(join(raw, 'manifests', 'harvest_manifest.jsonl'), [line(1, {}), line(2, { status: 'withdrawn' }), line(3, { source_url: 'https://numismatics.org/collection/3' })].join('\n') + '\n');
   assert.deepEqual([...liveLines(['museums/mia/metadata/'], raw).keys()], ['museums/mia/metadata/1.json']);
+});
+
+test('the pictures of Washington and Berlin have one base in the tool and in the probe', () => {
+  const live = ['images/nga/722/f0fa330c-32d2-4c6f-bafc-90f1f0371ac9.jpg', 'images/berlin-muenzkabinett/18237794/18237794_vs.jpg', 'images/berlin-muenzkabinett/18237794/18237794.json'];
+  assert.deepEqual([...originals(['nga', 'berlin'], live)].map((o) => o.base), ['nga/722-f0fa330c', 'berlin/18237794-vs']);
 });
 
 test('every object of the seven holders has its tie, its number, its holder and no picture yet', () => {

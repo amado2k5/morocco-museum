@@ -1,8 +1,10 @@
 // Works of the National Gallery of Art, Washington, from its open data and its open pictures (CC0).
 //   node tools/ingest/objects/nga.ts [--list]
 import { readFileSync } from 'node:fs';
+import { basename } from 'node:path';
 import { liveLines, rawFile, type ManifestLine } from '../lib/manifest.ts';
 import { parseCsv } from '../lib/rawcache.ts';
+import { ngaBase } from '../../media/lib/originals.ts';
 import type { PersonIn } from './lib.ts';
 import { dayOf, runTied, sentence, year, type Item } from './tied.ts';
 
@@ -42,7 +44,7 @@ export function itemOf(o: Nga, people: PersonIn[], images: ManifestLine[], line?
       // Where the gallery prints no date, its two years are those of the life of the artist.
       dateText: o.displaydate, ...(o.displaydate ? { begin: year(o.beginyear), end: year(o.endyear) } : {}), dimensions: o.dimensions, accession: o.accessionnum, creditLine: o.creditline, people,
       captions: [o.title], moreFacts: o.inscription ? [{ k: 'inscription', v: o.inscription }] : [],
-      images: images.map((l, i) => ({ base: `nga/${o.objectid}${i ? `-${i + 1}` : ''}`, url: l.source_url, licence: l.license, sha256: l.sha256, at: dayOf(l) })),
+      images: images.map((l) => ({ base: ngaBase(o.objectid, basename(l.local_path)), url: l.source_url, licence: l.license, sha256: l.sha256, at: dayOf(l) })),
     }),
   };
 }
