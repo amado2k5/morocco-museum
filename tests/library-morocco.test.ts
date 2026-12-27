@@ -577,6 +577,12 @@ test('the title pages of a book settle its years, its author and its publisher',
   // A row that only says what was seen changes nothing.
   assert.deepEqual(yearsWith(readPages([row({})], 1), { year: 1908 }), { year: 1908 });
   assert.equal(pageNote(readPages([row({ closed: true })], 1), 1, true), 'The museum looked at the cover. It shows a later print without a year.');
+  // A reprint that names its first print keeps that year, and says whose copy the scan shows.
+  const again = readPages([row({ year: 1902, reprint: 'A Press, without a year' })], 1);
+  assert.deepEqual(yearsWith(again, { year: 1902 }), { year: 1902 });
+  assert.equal(again.reprint, 'A Press, without a year');
+  assert.equal(pageNote(again, 1), 'The museum looked at the title page. It names the year and the reprint.');
+  assert.equal(lastPrintYear({ kind: 'book', vols: [] } as unknown as Group, { year: 1902, pagesRead: true, reprint: 'A Press' }).year, undefined);
   assert.throws(() => readPages([row({ author: 'A. One' }), row({ author: 'B. Two' })], 2), /"A\. One" and "B\. Two" as author/);
   assert.equal(pageNote(readPages([row({ author: 'A. One', year: 1920 })], 1), 1), 'The museum looked at the title page. It names the author and the year.');
 });

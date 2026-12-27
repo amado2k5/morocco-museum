@@ -144,9 +144,11 @@ What neither source states is left out. The editor and the translator are not au
   open or has wrong: author, editor, translator, label, year of print, place, publisher. The record then names the scan itself as the source
   of that fact, with the leaf ("title page, leaf 10 of the scan"). A row stands only where page and record are surely the same
   work: the first page of a volume that binds several texts says nothing about the others. A reprint has the year of the reprint, and a facsimile
-  that prints no year of its own leaves the year open (`closed`); such a book is `stated-pd`, however old the original is. A copyright year on the back
+  that prints no year at all leaves the year open (`closed`); such a book is `stated-pd`, however old the original is. A copyright year on the back
   of the title page counts as the year where the page prints no other. A Hijri year alone stands as the two years
   that it covers (`year` and `or`), or as one where the page names the month. When two volumes of a record name two authors or two publishers, the run stops.
+  A volume of a journal that names its first print with the year, and a later printer beside it, keeps the year of the first print; the fact `reprint`
+  says who printed the scan's copy, and the description says that it is a reprint (`reprint`; 40 volumes of the Revue africaine and one of the Archives marocaines).
   A page never changes an id or the label of a volume.
 - **Place and publisher.** The catalogue writes both in one string ("Alger : Jules Carbonel"). The record has two facts, `place of print` and
   `publisher` (`marcPrint`, `archivePrint`).

@@ -186,6 +186,7 @@ for (const g of ordered) {
   if (book.series) facts.push({ k: 'series', v: book.series, s: sWords });
   if (book.place) facts.push({ k: 'place of print', v: book.place, s: by('place', s0) });
   if (book.publisher) facts.push({ k: 'publisher', v: book.publisher, s: by('publisher', s0) });
+  if (book.reprint) facts.push({ k: 'reprint', v: book.reprint, s: by('reprint', s0) });
   if (book.langs.length) facts.push({ k: 'language', v: book.langs.join(', '), s: sWords });
   // The files of one volume, or of a book that the list does not cut into volumes, are files and not volumes.
   facts.push(book.files ? { k: 'files', v: book.files, s: s0 } : { k: 'volumes', v: g.vols.length, s: s0 });
