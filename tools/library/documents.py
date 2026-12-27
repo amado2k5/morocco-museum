@@ -536,6 +536,12 @@ def checked_file(path: str, raw: Path) -> tuple[Path, dict]:
 FORBIDS_COPY = r'forbids? (?:any |all )?(?:other )?(?:reproduction|copying)|without (?:the )?prior (?:written )?permission|not the documents?\b'
 
 
+def names_licence(said: str, address: str) -> bool:
+    """True when the licence statement holds the address of the licence, or its code with the same kind and version ("cc-by-4.0")."""
+    code = re.fullmatch(r'https?://creativecommons\.org/licenses/([a-z-]+)/(\d\.\d)/', address)
+    return address in said or bool(code and re.search(rf'(?<![\w-])cc-{code[1]}-{re.escape(code[2])}(?![\w-])', said.lower()))
+
+
 def class_of(line: dict) -> str | None:
     """
     The licence class of a file by its manifest line: a sentence that forbids copying stands against an open class of the
@@ -563,7 +569,7 @@ def pages_of(entry: dict, raw: Path, work: Path, taken: list[dict]) -> list[str]
         raise Fault(f'{slug}: the class is {entry["lic"]} in the list and {given} in the manifest')
     if entry.get('basis', line.get('license')) != line.get('license'):
         raise Fault(f'{slug}: "basis" is not the licence statement of the manifest line: {line.get("license")}')
-    if entry.get('licence_url') and not entry.get('xml') and entry['licence_url'] not in (line.get('license') or ''):
+    if entry.get('licence_url') and not entry.get('xml') and not names_licence(line.get('license') or '', entry['licence_url']):
         raise Fault(f'{slug}: the manifest line does not name the address {entry["licence_url"]}')
     if (line.get('timestamp_utc') or '')[:10] != entry['read']:
         raise Fault(f'{slug}: the list says that the file was fetched on {entry["read"]}, the manifest {line.get("timestamp_utc")}')
@@ -671,8 +677,17 @@ def build(entries: list[dict], raw: Path, target: Path, work: Path) -> tuple[int
     slugs = [e['slug'] for e in entries]
     if len(set(slugs)) != len(slugs):
         raise Fault('two documents of the list have one slug')
-    taken: list[dict] = []
-    texts = {e['slug']: pages_of(e, raw, work, taken) for e in entries}
+    # The drive answers slowly and the texts are thousands of small files: four documents are read at a time. The lines keep the
+    # order of the list, and the first fault in that order stops the step, as if one document were read after another.
+    def read(e: dict) -> tuple[list[str], list[dict]]:
+        lines: list[dict] = []
+        return pages_of(e, raw, work, lines), lines
+
+    done = [read(e) for e in entries[:1]]             # the first one reads the manifests, which are then kept
+    with ThreadPoolExecutor(4) as pool:
+        done += pool.map(read, entries[1:])
+    texts = {e['slug']: pages for e, (pages, _) in zip(entries, done)}
+    taken = [line for _, lines in done for line in lines]
     target.parent.mkdir(parents=True, exist_ok=True)
     new = target.with_name(target.name + '.new')
     new.unlink(missing_ok=True)

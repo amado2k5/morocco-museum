@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gapProblems, gapsFile, type RecordKeys } from '../ingest/lib/gaps.ts';
 import { fixesFile } from '../ingest/lib/fixes.ts';
+import { importsFile } from '../ingest/lib/imports.ts';
 import { classFolders } from '../ingest/lib/jsonl.ts';
 import { typesFile } from '../ingest/lib/leftout.ts';
 import { ROOT, type Check } from './lib.ts';
@@ -31,6 +32,10 @@ export function recordKeys(): RecordKeys {
   for (const r of typesFile().same ?? []) keys.joined.set(r[0]!, r[2]!);
   for (const r of fixesFile().wikidataOf) keys.joined.set(r[2]!, r[0]!);
   keys.shelf = new Set(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8').match(/PMC\d+/g) ?? []);
+  // A set of research data that a tool reads, that a page waits for or that a source record describes is used.
+  const imports = importsFile();
+  const paths = [...imports.rows.filter((r) => !r.settled).map((r) => r.path), ...Object.values(imports.records ?? {}).map((r) => r.path ?? '')];
+  keys.data = new Set(paths.flatMap((p) => /^datasets\/([a-z]+\/[a-z0-9-]+)\/$/.exec(p)?.[1] ?? []));
   return keys;
 }
 

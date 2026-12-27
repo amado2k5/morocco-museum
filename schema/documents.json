@@ -1345,6 +1345,30 @@
       "note": "The terms of use of hcp.ma, as the manifest line of the file quotes them, allow the reuse of its indicators \"conformément aux dispositions de la licence CC BY 4.0\" and forbid other reproduction without prior written permission \"ou conformément aux principes Open Access\". The line gives no address of these terms. So the museum reads and cites this document and copies nothing from it."
     },
     {
+      "slug": "hernandez-casas-2020-arqueologia-medieval-noreste-marruecos",
+      "label": "Arqueología medieval en el noreste de Marruecos: principales resultados del estudio arqueológico y documental en el Rif oriental",
+      "record": "article",
+      "type": "article",
+      "body": "Arqueología Iberoamericana",
+      "authors": [
+        "Yaiza Hernández Casas"
+      ],
+      "volume": "45, 55-63",
+      "doi": "10.5281/zenodo.3757894",
+      "symbol": null,
+      "date": "2020-04-21",
+      "read": "2026-12-25",
+      "kind": "pdf",
+      "url": "https://zenodo.org/api/records/3757894/files/AI4507.pdf/content",
+      "file": "datasets/zenodo/eastern-rif-medieval-archaeology/AI4507.pdf",
+      "sha256": "f5c8257685891e3a13622ca92ed92ca63b236d2237735cb7f150a78d70543e67",
+      "pages": 9,
+      "lic": "cc-by",
+      "basis": "cc-by-4.0 (Zenodo record 3757894, DOI 10.5281/zenodo.3757894)",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "note": "In Spanish. Page 1 of the file is the printed page 55. The deposit on Zenodo gives the licence as CC BY 4.0, and the first page of the article prints CC BY 3.0 ES. In the text of the file the marked letters of Arabic and Amazigh names are broken, so the museum takes no spelling of a name from it."
+    },
+    {
       "slug": "hublin-2017-new-fossils-jebel-irhoud",
       "label": "New fossils from Jebel Irhoud (Morocco) and the Pan-African origin of Homo sapiens",
       "record": "article",
@@ -1666,6 +1690,21 @@
       "note": "The text of the page describes the mission as it was on the day of its last update. A notice above the text says that the mission ceased its operations on 1 November 2026."
     },
     {
+      "slug": "minurso-secretary-general-reports",
+      "label": "MINURSO: Secretary-General reports",
+      "body": "United Nations Mission for the Referendum in Western Sahara (MINURSO)",
+      "symbol": null,
+      "date": null,
+      "read": "2026-12-26",
+      "kind": "web-page",
+      "url": "https://minurso.unmissions.org/en/secretary-general-reports",
+      "file": "documents/official/minurso-lists/secretary-general-reports.html",
+      "sha256": "ad1a13c101291cc2e32a6f01d8218c76dbb6a1522caba1511ce69d3a03c16b00",
+      "pages": 1,
+      "lic": "official-cite",
+      "note": "The museum cites this list for the numbers of the reports only; the day beside a number can differ from the day that the report prints. The list runs from April 2016 to October 2024 and has two resolutions among the reports. A notice above it says that the mission ceased its operations on 1 November 2026."
+    },
+    {
       "slug": "minurso-security-council-resolutions",
       "label": "MINURSO: Security Council resolutions and statements",
       "body": "United Nations Mission for the Referendum in Western Sahara (MINURSO)",
@@ -1679,7 +1718,7 @@
       "sha256": "fb7c10097019618d291b34c9b36544a7c556da4cde828a98873e5b5390073571",
       "pages": 1,
       "lic": "official-cite",
-      "note": "The museum cites this list for the numbers of the resolutions and the dates of the mandate only. It describes the state of the day of its last update."
+      "note": "The museum cites this list for the numbers of the resolutions and the dates of the mandate only. The entries are of the day of the last update; a notice above them, which is younger, says that the mandate was not renewed and that the mission ceased its operations on 1 November 2026. The entry for 28 April 2017 prints the number 2531; the resolution of that day on the shelf is 2351."
     },
     {
       "slug": "moubtahij-2024-isotopic-evidence-high-reliance",
@@ -3140,7 +3179,7 @@
       "sha256": "9b82c1636fc937dafb63b16d8b167a2a839cbbbd696a2d141ecd2d59f215a4aa",
       "pages": 1,
       "lic": "official-cite",
-      "note": "The text is a transcription on Wikisource, read at the fixed version of the page that the address gives. It is not a copy from the United Nations."
+      "note": "The text is a transcription on Wikisource, read at the fixed version of the page that the address gives. It is not a copy from the United Nations. The transcription leaves out the day of resolution 379 (1975), and its last paragraph prints the number 337 where the second paragraph names resolution 377 (1975)."
     },
     {
       "slug": "un-sg-spokesperson-2026-10-31",

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { country } from '../tools/ingest/lib/country.ts';
 import { csvRows } from '../tools/ingest/lib/csv.ts';
 import { gapProblems, gapReader, gapsFile, isWellKnown, WELL_KNOWN, type Gaps, type RecordKeys } from '../tools/ingest/lib/gaps.ts';
+import { recordKeys } from '../tools/check/gaps.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
 
 // The subjects of these tests are made up: the ids name nothing.
@@ -49,6 +50,24 @@ test('an article that is left out has its number, its title and a reason, no lin
   assert.match(gapProblems(with_(['1', 'An article', row[2]!]), keys()).join(), /its number and its title/);
   assert.match(gapProblems(with_(['PMC1', 'An article', 'See https://example.org/PMC1 for it']), keys()).join(), /no link/);
   assert.match(gapProblems(with_(row), { ...keys(), shelf: new Set(['PMC1']) }).join(), /on the documents shelf/);
+});
+
+test('research data that is not used has its folder, its title and a reason, no link, and no use in the list of imports', () => {
+  const with_ = (...datasets: string[][]): Gaps => ({ ...list([]), datasets });
+  const row = ['zenodo/a-model', 'A model', 'A reason that is long enough'];
+  assert.deepEqual(gapProblems(with_(row), keys()), []);
+  assert.match(gapProblems(with_(row, row), keys()).join(), /zenodo\/a-model: two rows/);
+  assert.match(gapProblems(with_(['zenodo/a-model', 'A model', '']), keys()).join(), /no reason/);
+  assert.match(gapProblems(with_(['a-model', 'A model', row[2]!]), keys()).join(), /its folder and its title/);
+  assert.match(gapProblems(with_(['zenodo/a-model', 'A model', 'See https://example.org for it']), keys()).join(), /no link/);
+  assert.match(gapProblems(with_(row), { ...keys(), data: new Set(['zenodo/a-model']) }).join(), /names a use of them/);
+});
+
+test('each of the 24 sets of research data of work order 09 has one answer: a use, a page that waits for it, or a reason', () => {
+  const used = [...recordKeys().data!].filter((p) => /^(zenodo|mendeley|huggingface)\//.test(p)).sort();
+  assert.deepEqual(used, ['mendeley/hassani-folktale-asmaimee-enda', 'mendeley/western-high-atlas-paleomaps', 'zenodo/arab-andalusian-metadata',
+    'zenodo/eastern-rif-medieval-archaeology', 'zenodo/irhoud-11-mandible-3d', 'zenodo/medafricarbon']);
+  assert.equal(new Set([...used, ...gapsFile().datasets!.map(([path]) => path)]).size, 24);
 });
 
 test('the ingest names a well-known subject of the country that has no class and no reason', () => {

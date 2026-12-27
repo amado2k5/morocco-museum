@@ -354,6 +354,25 @@ class Shelf(unittest.TestCase):
         with self.assertRaisesRegex(documents.Fault, '0 times'):
             documents.texts_of({'kind': 'web-page', 'ends': 'Farewell.'}, page, self.raw)
 
+    def test_the_code_of_a_licence_stands_for_its_address(self):
+        said, by4 = 'cc-by-4.0 (Zenodo record 1)', 'https://creativecommons.org/licenses/by/4.0/'
+        self.assertTrue(documents.names_licence(said, by4))
+        self.assertTrue(documents.names_licence(f'CC BY 4.0, {by4}', by4))
+        for other in ('https://creativecommons.org/licenses/by/3.0/', 'https://creativecommons.org/licenses/by-sa/4.0/', 'https://example.org/'):
+            self.assertFalse(documents.names_licence(said, other))
+        self.assertFalse(documents.names_licence('cc-by-sa-4.0', by4))
+        self.assertFalse(documents.names_licence('cc-by-4.0-igo', by4))
+
+    def test_the_resolutions_of_wikisource_have_their_pages_and_no_marks(self):
+        rows = {e['slug']: e for e in json.loads((ROOT / 'schema' / 'documents.json').read_text(encoding='utf-8'))['documents']}
+        self.assertEqual([rows[s]['pages'] for s in ('un-ga-res-1514-1960', 'un-s-res-380-1975', 'un-s-res-1754-2007')], [7, 1, 1])
+        self.assertEqual(rows['un-s-res-1754-2007']['ends'], 'to remain seized of the matter.')
+        page = self.tmp / 'resolution.wikitext'
+        page.write_text("{{header|title=Resolution}}\n1. Reaffirms the [[Charter|words of the Charter]];\n\n2. Decides \'\'to remain seized of the matter\'\'.\n\n==Report==\nA note of the site.\n", encoding='utf-8')
+        [text] = documents.texts_of({'kind': 'wikitext', 'ends': 'to remain seized of the matter.'}, page, self.raw)[0]
+        self.assertIn('words of the Charter', text)
+        self.assertNotRegex(text, r"\{\{|\}\}|\[\[|\]\]|\'\'|A note of the site")
+
     def test_the_pages_of_an_article_are_its_sections(self):
         def section(head: str, words: str) -> str:
             return f'<section><div class="section{head}<nav>Menu</nav><div class="content"><p>{words}</p></div></div></section>'

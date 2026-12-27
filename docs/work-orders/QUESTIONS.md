@@ -110,3 +110,13 @@ Two call it a study for the United States Army, which the back of the title page
 2. The record keeps the name of the list.
 
 **Pick:** 1, built.
+
+## 12. Order 09: an article whose file prints another licence than its deposit
+
+**Found.** The Spanish article on the medieval sites of the eastern Rif (Hernández Casas 2020) lies on Zenodo under CC BY 4.0. Its first page prints CC BY 3.0 ES.
+Both open the text to every use with the name of the author.
+
+1. The class is `cc-by`; the record names the licence of the deposit, and its note names the one on the page.
+2. The article is cited and nothing of it is copied, until the journal says which one holds.
+
+**Pick:** 1, built. The museum copies nothing of the article today, so no use rests on the difference.
