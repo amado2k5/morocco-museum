@@ -119,6 +119,9 @@ test('an event of the matter that names one side alone fails', () => {
   assert.deepEqual(partyProblems([{ id: 'event/y', facts: [{ k: 'participant', v: 'An Army' }, { k: 'participant', v: unnamedParties(1) }] }]), []);
   assert.deepEqual(allOrNone(true, ['Morocco'], 1), []);
   assert.deepEqual(allOrNone(false, ['Morocco'], 1), ['Morocco']);
+  // Nobody of one side of the war: no party is named.
+  assert.deepEqual(allOrNone(true, ['Algeria', 'Morocco'], 0, true), []);
+  assert.deepEqual(allOrNone(true, ['Morocco', 'Polisario Front'], 0, false), ['Morocco', 'Polisario Front']);
 });
 
 test('a part of the war without the flag fails: its page would carry no standing note', () => {

@@ -784,9 +784,20 @@ for (const v of events) {
     facts.push({ k: 'participant', v: name, s: 0 });
     return { label: name };
   });
+  /** The side of a party in the war that the event is a part of, or -1. */
+  const sideOf = (q: string): number => {
+    for (const w of partOf.get(e.q)!) {
+      const target = PARTY_OF.find((r) => r.wikidata === q && (!r.in || r.in === w))?.target;
+      const at = PARTIES.get(w)?.sides.findIndex((side) => side.some(([who]) => who === q || who === target)) ?? -1;
+      if (at >= 0) return at;
+    }
+    return -1;
+  };
+  const sidesOfWar = Math.max(0, ...partOf.get(e.q)!.map((w) => PARTIES.get(w)?.sides.length ?? 0));
+  const absent = parties.length > 0 && Array.from({ length: sidesOfWar }, (_, i) => i).some((i) => !told.parties.some((q) => sideOf(q) === i));
   // On contested ground a page names both sides or none (docs/editorial/frames.md, frame 2). The war names them.
-  if (allOrNone(matter, parties, unnamed).length !== parties.length) {
-    bump('event on contested ground with a party that has no name in the stored copy: the page names no party');
+  if (allOrNone(matter, parties, unnamed, absent).length !== parties.length) {
+    bump('event on contested ground with a party that has no name in the stored copy, or with one side only: the page names no party');
     console.log(`  no party named: ${e.q} "${e.en}"`);
     parties = []; facts.length = 0; tied.length = 0; unnamed = 0;
     for (let i = rel.length - 1; i >= 0; i--) if (rel[i]![0] === 'had_participant') rel.splice(i, 1);
@@ -813,14 +824,6 @@ for (const v of events) {
   }
   if (unshown) facts.push({ k: 'note', v: 'The source names more participants than the museum shows.', s: 0 });
   // "Between" needs two sides. The source gives them for a war whose sides a page names; elsewhere it lists who took part.
-  const sideOf = (q: string): number => {
-    for (const w of partOf.get(e.q)!) {
-      const target = PARTY_OF.find((r) => r.wikidata === q && (!r.in || r.in === w))?.target;
-      const at = PARTIES.get(w)?.sides.findIndex((side) => side.some(([who]) => who === q || who === target)) ?? -1;
-      if (at >= 0) return at;
-    }
-    return -1;
-  };
   const stood = new Set(told.parties.map(sideOf));
   const opposed = stood.size === 2 && !stood.has(-1);
   const allied = ONE_SIDE.some(([a, , b]) => told.parties.length === 2 && told.parties.includes(a!) && told.parties.includes(b!));
@@ -843,7 +846,10 @@ for (const v of events) {
   const spanish = FRAMES.spanish_city.length === 3 && ids(e, 'P276').some((q) => SPANISH.has(q));
   const care = careOfEvent(e, kind, CARE.get(e.q));
   const flags = [...(matter ? ['western-sahara'] : []), ...(spanish ? ['spanish-city'] : []), ...(care.length ? ['care'] : [])];
-  const tie = places.length ? undefined : TIED.get(e.q)?.[2] ?? tieOfEvent(parties) ?? (sides?.flat().some((p) => p.label === country().name) ? `${country().name} was one of the parties.` : undefined);
+  // An event of a war whose sides a page names: the line of the tie names the war, and not one party of it.
+  const whole = partOf.get(e.q)!.find((w) => PARTIES.has(w));
+  const ofWar = whole && `Part of the ${PARTIES.get(whole)!.label}.`;
+  const tie = places.length ? undefined : TIED.get(e.q)?.[2] ?? ofWar ?? tieOfEvent(parties) ?? (sides?.flat().some((p) => p.label === country().name) ? `${country().name} was one of the parties.` : undefined);
   push('event', {
     id, kind, label, names: namesWith(e, label),
     desc: lineOfEvent(kind, kindWordOf('event', kind, `${e.q} (${e.en})`), start, end, inLine(places).map((p) => ({ label: p.label, wide: WIDE.has(p.kind) })).concat(where ? [{ label: `${where.name}${where.country && !land && where.country !== country().name ? `, ${where.country}` : ''}`, wide: /\bStrait\b/.test(where.name), ...(where.near ? { near: true } : {}) }] : []), parties, sides ?? (opposed ? 'opposed' : allied ? 'allied' : undefined)),

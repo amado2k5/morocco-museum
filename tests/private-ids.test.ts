@@ -103,10 +103,14 @@ test('the tools that name entities stop without the list', () => {
 test('the tool of a reader counts such an entity and shows nothing of it', () => {
   const work = join(dir, 'reader');
   // The corrections of single statements ask for their entities: each stands in the small file with the statement it names.
-  const corrected = new Map<string, { q: string; en: string; sl: object; nsl: number; c: Record<string, string[]> }>();
+  const corrected = new Map<string, { q: string; en: string; sl: object; nsl: number; c: Record<string, unknown[]> }>();
   for (const [q, en, prop, value] of (JSON.parse(readFileSync(join(ROOT, 'schema', 'record-fixes.json'), 'utf8')) as { leftOut: [string, string, string, string][] }).leftOut) {
     const e = corrected.get(q) ?? { q, en, sl: {}, nsl: 0, c: {} };
-    (e.c[prop] ??= []).push(value);
+    // "Q1 P580=+1358-00-00" is a statement with a qualifier; "P39/P1366" is the qualifier of a statement.
+    const [alone, only] = value.split(' '), [of, qualifier] = prop.split('/');
+    const [p, at] = only?.split('=') ?? [];
+    if (qualifier) (e.c[of!] ??= []).push({ v: 'Q900000900', q: { [qualifier]: value } });
+    else (e.c[prop] ??= []).push(p && at ? { v: alone, q: { [p]: { t: at, p: 9 } } } : value);
     corrected.set(q, e);
   }
   mkdirSync(join(work, 'wd'), { recursive: true });
