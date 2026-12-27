@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/augustin-bernard-le-maroc","loc":"p.99","hash":"3d5368eda283ca58","status":"verified","by":"hint","terms":["Lixus","Sebou","Banasa","Thamusida"],"missing":["Roman"],"hint":["Banasa","Sebou","Thamusida"],"offset":0,"leaf":"https://archive.org/details/lemaro00bern/page/n95"},
+{"s":"source/epigraphic-database-heidelberg","loc":"HD024327","hash":"036bd3c74324a3e1","status":"unverifiable-by-index"},
+{"s":"source/epigraphic-database-heidelberg","loc":"HD024327","hash":"56796af921d83e17","status":"unverifiable-by-index"},
+{"s":"source/epigraphic-database-heidelberg","loc":"HD024327","hash":"6bcf17d3b960958d","status":"unverifiable-by-index"},
+{"s":"source/le-maroc-monmarche","loc":"p.231","hash":"3dab1325e60e10fd","status":"verified","by":"hint","terms":["Sidi","Ali","Djenoun","Banasa"],"hint":["Banasa","Djenoun","ruines"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n229"}
+]}

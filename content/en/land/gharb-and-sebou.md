@@ -12,7 +12,7 @@ South of the river stands the forest of Maamora. The same geographer counted 125
 
 A Roman road from the north reached the Sebou at Banasa. It followed the right bank down to [Thamusida](/place/thamusida/) and went on to Sala, by the sea. {cite:augustin-bernard-le-maroc p.99 "Banasa|Sebou|Thamusida"} [Iulia Valentia Banasa](/place/iulia-valentia-banasa/) was a colony founded under Augustus. The French scholar Tissot described its ruins in 1871. {cite:le-maroc-monmarche p.231 "Banasa|Auguste|Tissot"}
 
-A bronze plate found in the town carries an order of the emperor Caracalla from the year 216. He let the people off the taxes that they owed, both in money and in wheat. {cite:hesperis-annual-volume-1946 p.429 "Caracalla|Banasa|bronze"} 
+A [military diploma](/object/inscription-from-iulia-valentia-banasa-iam-2-235/) from Banasa names a cavalryman and his family. {cite:epigraphic-database-heidelberg HD024327} A bronze plate found in the town carries an order of the emperor Caracalla from the year 216. He let the people off the taxes that they owed, both in money and in wheat. {cite:hesperis-annual-volume-1946 p.429 "Caracalla|Banasa|bronze"}
 
 ## Basra of the flax
 

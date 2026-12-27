@@ -54,4 +54,4 @@ Late in the Roman centuries the riding camel came to Mauretania. The study of 19
 - [Chellah](/monument/chellah/), over the Roman Sala.
 - The [Roman roads of Tingitana](/route/roman-roads-of-tingitana/), on the map of the museum.
 
-The reports of excavations that the museum has read for this chapter end in the 1950s. An [inscription from Banasa](/object/inscription-from-iulia-valentia-banasa-iam-2-94/), kept as a record of this museum, tells how Rome gave citizenship to Julianus of the Zegrenses, his wife Ziddina and their children. {cite:epigraphic-database-heidelberg HD012013}
+The reports of excavations that the museum has read for this chapter end in the 1950s. A [military diploma from Banasa](/object/inscription-from-iulia-valentia-banasa-iam-2-235/) names a cavalryman, his wife and their two children. {cite:epigraphic-database-heidelberg HD024327} An [inscription from Banasa](/object/inscription-from-iulia-valentia-banasa-iam-2-94/), kept as a record of this museum, tells how Rome gave citizenship to Julianus of the Zegrenses, his wife Ziddina and their children. {cite:epigraphic-database-heidelberg HD012013}
