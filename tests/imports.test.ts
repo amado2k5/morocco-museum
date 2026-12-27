@@ -390,12 +390,23 @@ test('a picture whose manifest line is closed, or stricter than the picture says
   const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
   const says = (lic: string, l: string, c = '') => pictureLineProblems([{ id: 'media/commons-1', lic, x: { sha256: '1'.padEnd(64, '0') } }], new Map([['commons-media', [taken('images/commons/a/1.jpg', h16('1'), { l, c })]]]), classes).join();
   assert.equal(says('cc-by', 'CC BY 4.0', 'cc-by'), '');
-  assert.equal(says('cc-by-sa', 'CC BY 4.0', 'cc-by'), '');
+  assert.match(says('cc-by-sa', 'CC BY 4.0', 'cc-by'), /has the class cc-by-sa, and the manifest line of .* is cc-by 4\.0/, 'the same class, not only one that asks for less');
   assert.match(says('cc-by', 'All rights reserved'), /^media\/commons-1 has the class cc-by, and the manifest line of images\/commons\/a\/1\.jpg is read-only: "All rights reserved"$/);
   assert.match(says('cc-by', 'CC BY 4.0', 'read-only'), /is read-only/);
   assert.match(says('cc-by', 'No restrictions', 'unknown'), /is no-known-restrictions/);
   assert.match(says('cc-by', 'CC BY-SA 4.0', 'cc-by-sa'), /is cc-by-sa/);
   assert.match(readFileSync(join(ROOT, 'tools/check/imports.ts'), 'utf8'), /\.\.\.pictureLineProblems\(allRecords\(\['media'\]\)/);
+});
+
+test('a picture that gives its licence another version than the manifest line or the address is a problem', () => {
+  const classes = JSON.parse(readFileSync(join(ROOT, 'schema', 'licences.json'), 'utf8')).classes as Record<string, { copy: boolean }>;
+  const rec = (v: string, licence_url?: string) => ({ id: 'media/commons-1', lic: 'cc-by-sa', facts: [{ k: 'licence', v }], x: { sha256: '1'.padEnd(64, '0'), licence_url } });
+  const line = (v: string, l: string) => pictureLineProblems([rec(v)], new Map([['commons-media', [taken('images/commons/a/1.jpg', h16('1'), { l, c: 'cc-by-sa' })]]]), classes).join();
+  assert.equal(line('CC BY-SA 3.0', 'CC BY-SA 3.0'), '');
+  assert.match(line('CC BY-SA 4.0', 'CC BY-SA 3.0'), /has the class cc-by-sa 4\.0, and the manifest line of .* is cc-by-sa 3\.0/);
+  const address = (v: string, url: string) => pictureAddressProblems([rec(v, url)]).join();
+  assert.equal(address('CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0/'), '');
+  assert.match(address('CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/3.0/'), /has the class cc-by-sa 2\.0, and the address of its licence is cc-by-sa 3\.0/);
 });
 
 test('a picture whose licence address is not open, not known, or of another class than the picture says, is a problem', () => {
