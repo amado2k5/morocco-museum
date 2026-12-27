@@ -14,6 +14,6 @@ At the end of the nineteenth century the sultan's government chose a governor fo
 
 On 8 September 2023 an [earthquake](/event/2023-marrakesh-safi-earthquake/) struck the High Atlas to the north. It killed at least 2,946 people in all the provinces that it reached. {cite:usgs-al-haouz-earthquake-2023 p.1 "8 September 2023|2,946 people|5,674"}
 
-The census counted {{fact:rural-population}} of its {{fact:population}} people live in them.
+Of the province’s {{fact:population}} people, {{fact:rural-population}} live outside the towns.
 
 A visitor can walk along the [ramparts](/monument/rempart-around-taroudant/), about five to six metres high. The guide ascribes them to the time of Moulay Ismail, whose army had emptied the town. {cite:le-maroc-monmarche p.187 "remparts|hauteur|Moulay Ismail"}

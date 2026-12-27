@@ -12,6 +12,6 @@ The Almohads [took the city](/event/almohad-conquest-of-marrakesh/) by storm in 
 
 On 18 August 1912 [Ahmed al-Hiba](/person/ahmed-al-hiba/), who had been proclaimed sultan in Tiznit, entered Marrakesh. Looters had gone in before him and plundered the city, and seven Frenchmen were held prisoner. A French column defeated his men on the 29th; in the fight at Sidi Bou Othman it killed many of them, and on 7 September it entered the city. {cite:augustin-bernard-le-maroc p.378 "18 août|hordes de pillards|très meurtrier|7 septembre"} By 1919 one family of the mountains, the [Glaoui](/person/thami-el-glaoui/), was lodged in the city as an ally of the French. {cite:le-maroc-monmarche p.146 "Glaoua|Marrakech|notre influence"}
 
-Inhabitants of the prefecture by the census: {{fact:population}}. Outside the towns the census counted {{fact:rural-population}}.
+Inhabitants of the prefecture by the census: {{fact:population}}. Outside its towns live {{fact:rural-population}} people.
 
 For the visitor this is one of the places where the museum is most crowded, and one can learn here to tell the gates, gardens and tombs of its dynasties apart.

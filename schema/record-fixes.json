@@ -233,6 +233,8 @@
     {"wikidata": "Q5217674", "label": "Mohammed al-Hajj ibn Abu Bakr Ad-Dila'i", "end": {"y": 1671, "p": "year"}, "src": {"id": "source/archives-marocaines-vol-27", "loc": "p.82", "url": "https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n81"}, "says": "Mohammed El-Hadj envoyé par Moulay Rechid avec sa famille à Tlemcen, où il mourut en 1671"}
   ],
   "care": [
+    ["Q11904040", "Abu l-Muntasir Muhammad ibn Muhammad", "violence", "The account tells of the killing of Ibrahim (Ibn Khaldun, vol. 1, p.389)."],
+    ["Q14655239", "al-Mu'tasim ibn Salih", "violence, slavery", "The account tells of captives and ransom (al-Bakri, p.183)."],
     ["Q766437", "Rif War", "violence, famine", "The account tells of killings, of gas bombs, and of the famine of the last year of the war (docs/editorial/frames.md, frame 4)."],
     ["Q1138460", "Battle of Annual", "violence", "The museum's account of the Rif War tells the dead of this battle from cited pages (docs/editorial/frames.md, frame 4)."],
     ["Q431575", "Idrisid dynasty", "violence", "The account tells of the battle at Fakhkh, of the poisoning that the reports give as the death of Idris I, and of a chief who was put to death (docs/editorial/frames.md, frame 4)."],

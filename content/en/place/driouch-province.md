@@ -14,6 +14,6 @@ In July 1921 the war in the Rif broke over this ground. At [Annual](/event/battl
 
 By 1925 Midar was a post of the Rif army. An American reporter, Vincent Sheean, found four hundred men there. Their commander had been in the fight near by in 1924 in which Abd el-Malek, who fought for Spain, was killed. {cite:vincent-sheean-an-american-among-the-riffi p.160 "Midar|Abd el-Malek"} A field telephone, with French equipment, joined the post to Ajdir. {cite:vincent-sheean-an-american-among-the-riffi p.166 "telephone|Midar"}
 
-The province has a population of {{fact:population}}, with {{fact:rural-population}} in the country, {{fact:urban-population}} in towns.
+The province counts {{fact:population}} people. Of these, {{fact:rural-population}} live in the country and {{fact:urban-population}} live in towns.
 
 A visitor who takes the road from Al Hoceima to Nador crosses the ground on which that army broke.

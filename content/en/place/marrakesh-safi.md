@@ -16,6 +16,6 @@ The Portuguese took Safi in 1508 and left it in 1541. {cite:le-maroc-monmarche p
 
 On 8 September 2023 an [earthquake](/event/2023-marrakesh-safi-earthquake/) struck the mountains of Al Haouz. The count of the American survey that November was at least 2,946 dead, and more than 59,000 homes damaged or destroyed in seven provinces. {cite:usgs-al-haouz-earthquake-2023 p.1 "Al Haouz|2,946|59,674"}
 
-More people live in the country here than in the towns, {{fact:rural-population}} against {{fact:urban-population}}.
+The countryside has {{fact:rural-population}} inhabitants and the towns have {{fact:urban-population}}.
 
 The visitor meets the region as the country around one city, and can learn from it where that city had its sugar, its ports and its rulers from.

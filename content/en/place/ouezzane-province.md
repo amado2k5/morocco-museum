@@ -16,6 +16,6 @@ The [Rif war](/event/rif-war/) reached these hills in 1925. The fighters of [Abd
 
 The guide of 1919 gives the town 16,000 people, 1,300 of them Jews. {cite:le-maroc-monmarche p.230 "Ouezzane|israélites|Djebala"}
 
-The province has {{fact:population}} people. Most live in the hills outside the towns, with {{fact:rural-population}}.
+The province has {{fact:population}} people. Of these, {{fact:rural-population}} live outside the towns.
 
 A visitor finds two places of pilgrimage within a few kilometres, the tombs of the sharifs in the town and the rabbi's at Asjen. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.513 "Asjen|Ouazzan|tombeau"}

@@ -14,6 +14,6 @@ In 1913 the French army came up the river. Colonel Mangin beat Moha ou Said, who
 
 The Equity and Reconciliation Commission received requests from people who said that they had been made to work by force at Beni Mellal during the events of 1960. {cite:ier-final-report-vol-4-fr p.93 "Béni Mellal|1960|corvée"}
 
-The province has a population of {{fact:population}}, with {{fact:urban-population}} in towns and {{fact:rural-population}} outside them.
+The province counts {{fact:population}} people. Of these, {{fact:urban-population}} live in towns and {{fact:rural-population}} live outside them.
 
 A visitor can follow the water: the springs above the town are the reason that it stands here.

@@ -16,6 +16,6 @@ The ksour of Figuig ruled themselves by councils, and went on doing so after Fra
 
 Below the Beni Snassen the plain of the Trifa has good soil for farming, and the stream of [Berkane](/place/berkane/) comes to it past orange groves. {cite:j-goulven-le-maroc p.168 "Trifa|Berkane|orangeries"} [Nador](/place/nador/), on the lagoon, was in the Spanish zone of influence. {cite:fortunato-fernandez-y-romeral-los-franciscanos-en-marruecos p.413 "zona de influencia española|Segangan"} A Franciscan mission opened there in 1915, and a Spanish mining company paid it to say Mass on Sundays for the miners in their own settlement. {cite:fortunato-fernandez-y-romeral-los-franciscanos-en-marruecos p.412 "Nador|Minas del Rif|1915"}
 
-The people of the region: {{fact:population}}. The urban population is {{fact:urban-population}}.
+The people of the region: {{fact:population}}. The towns have {{fact:urban-population}} inhabitants.
 
 The visitor meets it as Morocco's other door. [This land](/land/moulouya-east-figuig/) looks east: travellers from there who were bound for Sijilmasa passed through Oujda, al-Bakri writes, and went home the same way. {cite:al-bakri-description-de-lafrique-septentrionale p.176 "traversent la ville d'Oudjda|leur retour"}

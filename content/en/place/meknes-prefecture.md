@@ -6,7 +6,7 @@ care: violence, slavery
 
 Three seats of power stand close to each other in this prefecture: a Roman town, a saint's town and a sultan's. They are [Volubilis](/place/volubilis/), [Moulay Idriss Zerhoun](/place/moulay-idriss-zerhoun/) and [Meknes](/place/meknes/), between the plain of the Saïs and the olive slopes of Mount Zerhoun.
 
-At Volubilis the governors of the Roman province met the chiefs of the peoples around; an inscription tells of it. {cite:augustin-bernard-le-maroc p.99 "Volubilis|principes gentium|procurateur"} There too, in 788, the chief of the Awraba took in Idris, a descendant of Ali who had fled from the Abbasids. His tomb, on the mountain above, draws pilgrims each year at the end of May, says a guide of 1919. {cite:le-maroc-monmarche p.255 "Moulay Idris|Aouaraba|788"}
+An inscription at Volubilis tells of a meeting between the governor of the Roman province and the chiefs of the peoples around it. {cite:augustin-bernard-le-maroc p.99 "Volubilis|principes gentium|procurateur"} There too Idris, a descendant of Ali in flight from the Abbasids, found shelter with the Awraba, and the town on the mountain above houses [his shrine](/place/moulay-idriss-zerhoun/). {cite:le-maroc-monmarche p.255 "Moulay Idris|Aouaraba"}
 
 Meknes itself takes its name from the Miknasa, a Zenata people. {cite:le-maroc-monmarche p.241 "Meknassa|zénète"} Leo gave it six thousand families {cite:leo-africanus-the-history-and-description-of-africa v.2 p.217 "Mecnase|six thousand"} and remembered its quinces, its olives and the Monday market outside the walls. {cite:leo-africanus-the-history-and-description-of-africa v.2 p.218 "Quinces|Euery monday"}
 
@@ -14,6 +14,6 @@ Meknes itself takes its name from the Miknasa, a Zenata people. {cite:le-maroc-m
 
 On 8 June 1911, at the sultan's request, the French general Moinier occupied the city and took the pretender Moulay Zin prisoner. {cite:augustin-bernard-le-maroc p.366 "8 juin|occupait Meknès|Moulay-Zin"}
 
-The census found {{fact:urban-population}} in the towns and {{fact:rural-population}} in the villages.
+The census found {{fact:urban-population}} in the towns and {{fact:rural-population}} outside the towns.
 
 The visitor meets this prefecture because one can go from Roman streets to the walls of Moulay Ismail in it within a day, and because each of its three towns has used the stones or the name of an earlier one.
