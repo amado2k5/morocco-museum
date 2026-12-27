@@ -385,10 +385,10 @@ test('listName takes the notes of the administrative list out of a name, in both
   assert.deepEqual(listName('Kafr El-Sheikh', 'كفر الشيخ'), { en: 'Kafr El-Sheikh', ar: 'كفر الشيخ' });
 });
 
-test('namesAUnit: a name that calls the place a markaz, a qism or a governorate', () => {
-  for (const name of ['مركز بيلا', 'قسم المنشية', 'محافظة الفيوم', 'Markaz Dikirnis', 'Qism al Laban']) assert.equal(namesAUnit(name), true, name);
+test('namesAUnit: a name that identifies a Moroccan census unit', () => {
+  for (const name of ['جهة الرباط', 'إقليم تازة', 'عمالة فاس', 'دائرة أزرو', 'جماعة أيت ملول', 'مقاطعة أكدال', 'Région de Rabat', 'Province de Taza', 'Préfecture de Fès', 'Cercle d’Azrou', 'Commune de Tiflet', 'Arrondissement de l’Agdal']) assert.equal(namesAUnit(name), true, name);
   // The word inside a name, a longer word, and the word alone are not such a name.
-  for (const name of ['منشأة المركز', 'المركز', 'مركز', 'قسمة', 'Marka', 'Tanta']) assert.equal(namesAUnit(name), false, name);
+  for (const name of ['مركز بيلا', 'قسم المنشية', 'محافظة الفيوم', 'جهة', 'أيت ملول', 'Rabat', 'Communes', 'Province']) assert.equal(namesAUnit(name), false, name);
 });
 
 test('translatesNew: the English name "New X" and the name of the list', () => {

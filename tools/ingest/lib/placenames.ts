@@ -389,13 +389,10 @@ export function listName(en: string, ar: string): { en: string; ar: string } {
   return { en: e, ar: a };
 }
 
-/**
- * True for an Arabic name, or a name in Latin letters, that calls the place a district or a larger unit itself:
- * "مركز بيلا", "قسم المنشية", "محافظة الفيوم", "Markaz Dikirnis". On the record of a village, a city or a quarter
- * such a name is the name of another place: the unit that it lies in, or that bears its name.
- */
+/** The unit prefixes of the national census (tools/ingest/census_export.py, KINDS). */
 export function namesAUnit(name: string): boolean {
-  return /^(?:مركز|قسم|محافظه)\s/.test(fold(name)) || /^(?:Markaz|Qism|Kism)\s/i.test(name.trim());
+  return /^(?:جهه|عماله|اقليم|دايره|جماعه|مقاطعه)\s/.test(fold(name))
+    || /^(?:r[eé]gion|pr[eé]fecture|province|cercle|commune|arrondissement)\s/i.test(name.trim());
 }
 
 /**
