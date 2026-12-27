@@ -23,6 +23,7 @@ import { join } from 'node:path';
 import { CENSUS_SOURCE, CENSUS_URL, CENSUS_YEAR, censusDouars, censusUnits, douarLabelAgrees, foldArabic, joinUnit, km, nameAgrees, namesOf, nameWithin, osmUnits, populations, readsAs, SEAT_NEAR_KM, seatNames, sumProblems, type OsmUnit, type Unit } from './lib/census.ts';
 import { joinDouars, villageRowsOf } from './lib/douars.ts';
 import { fixesFile, withCare } from './lib/fixes.ts';
+import { tiesFile } from './lib/ties.ts';
 import { flagHolders, framed, TERRITORY_FLAG, TERRITORY_NORTH } from './lib/frame.ts';
 import { writeShards } from './lib/jsonl.ts';
 import { ROOT } from './lib/paths.ts';
@@ -699,6 +700,15 @@ const isTifinagh = (n: Name): boolean => /[\u2d30-\u2d7f]/u.test(n.t);
 
 // A unit whose point lies north of the parallel of the standing note, with a place south of it: the unit takes the flag.
 for (const id of flagHolders([...unitRecs, ...otherRecs, ...douarRecs])) { bump('a unit that holds a place with the flag of the standing note took the flag'); console.log(`  the standing note: ${id} holds a place south of the parallel`); }
+
+// An old spelling that the title of a holder brings ("Tangiers"), with that title as its source (schema/ties.json, `spelled`).
+for (const w of tiesFile().objects.spelled ?? []) {
+  const r = [...unitRecs, ...otherRecs].find((x) => x.id === w.place);
+  if (!r) throw new Error(`schema/ties.json (spelled): there is no place ${w.place} for "${w.word}"`);
+  if (r.names?.some((n) => n.t === w.word) || r.label === w.word) throw new Error(`schema/ties.json (spelled): ${w.place} has the name "${w.word}" already`);
+  r.names = [...(r.names ?? []), { t: w.word, lang: 'en', type: 'variant', s: r.src.length }];
+  r.src.push({ ...w.src, at: '2026-12' });
+}
 
 // The care notice of a place whose account tells of painful history (schema/record-fixes.json, `care`).
 {

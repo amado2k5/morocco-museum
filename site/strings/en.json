@@ -77,6 +77,7 @@
   "foot.line": "Text: CC BY-SA 4.0. {0} Pictures keep the licence named beside each one. This museum was built by AI agents; every fact names its source.",
   "rec.title.holder": "Title as {0} gives it.",
   "rec.title.dated": "Title as {0} gives it, with the date added.",
+  "rec.title.numbered": "Title as {0} gives it, with the accession number added.",
   "rec.title.named": "No title from {0}: this is its name for the kind of object.",
   "rec.atAGlance": "At a glance",
   "rec.account": "The account",

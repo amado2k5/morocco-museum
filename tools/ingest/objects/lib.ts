@@ -84,6 +84,13 @@ export type ObjIn = {
    * subject headings. The caption rule for human remains reads each.
    */
   captions?: string[];
+  /**
+   * What stands behind the title where two things of one holder have the same: the date, then the accession number
+   * (work order 10, rule 10). `runTied` fills it.
+   */
+  apart?: { date?: string; number?: string };
+  /** The title that the tool built holds the date already. */
+  dated?: boolean;
   dateText?: string;
   begin?: unknown;
   end?: unknown;
@@ -299,7 +306,7 @@ const MAKER = new Set(['', 'artist', 'maker']);
 /** What the others did, in words. A role that is not here keeps the word of the holder: "A Friend (Dedicatee)". */
 const ROLE: Record<string, string> = {
   publisher: 'published by', printer: 'printed by', engraver: 'engraved by', etcher: 'etched by', lithographer: 'lithographed by',
-  designer: 'designed by', author: 'written by', editor: 'edited by', translator: 'translated by', illustrator: 'illustrated by',
+  photographer: 'by', workshop: 'from the workshop', designer: 'designed by', author: 'written by', editor: 'edited by', translator: 'translated by', illustrator: 'illustrated by',
   binder: 'bound by', decorator: 'decorated by', manufacturer: 'manufactured by', manufactory: 'manufactured by',
 };
 const isMaker = (role: string | undefined) => MAKER.has(plain(role).toLowerCase());
@@ -328,9 +335,9 @@ export function makersClause(people: PersonIn[] | undefined): string {
   const parts: { how: string; names: string[] }[] = [];
   for (const { name, role } of partsOf(people)) {
     const said = /^((?:Plates used from original issue|Issued|Probably|Possibly|Model and cast|Published|Printed|Designed|Probably designed|Design) by|After(?: a model by)?|Attributed to|Manner of|Possibly after a model by|Chez)\s+(.+)$/i.exec(name);
-    const shop = /^Workshop of (.+)$/i.exec(name);
+    const shop = /^(workshop|shop) of (.+)$/i.exec(name);
     const how = said ? `${/^plates/i.test(name) ? 'from ' : ''}${said[1]!.toLowerCase()}` : isMaker(role) ? 'by' : ROLE[role.toLowerCase()] ?? '';
-    const who = said ? said[2]! : shop ? `the workshop of ${shop[1]}` : how ? name : `${name} (${role})`;
+    const who = said ? said[2]! : shop ? `the ${shop[1]!.toLowerCase()} of ${shop[2]}` : how ? name : `${name} (${role})`;
     const last = parts.at(-1);
     if (last && last.how === how) last.names.push(who); else parts.push({ how, names: [who] });
   }
@@ -414,6 +421,19 @@ export function datesOf(o: ObjIn): { span: Span; refused?: Refused; words: strin
   // source, and the label and the sentence state no date.
   const broken = refused === 'order' || refused === 'future' || (refused === 'unread' && /(?<![\d,])\d{5,}(?![\d,])/.test(o.dateText ?? ''));
   return { ...base, ...(refused ? { refused } : {}), shown: broken ? undefined : o.dateText };
+}
+
+/**
+ * The middle of the part of a century that the words name: "last half of 20th century" is about 1975 and not 1950. The dates of the record
+ * stay the century; this year chooses the chapter alone.
+ */
+export function partYear(dateText: string | undefined, span: Span): number | undefined {
+  if (span.start?.p !== 'century' || span.start.y < 0) return undefined;
+  const m = /^(?:the )?(early|late|(?:first|second|last) half of(?: the)?|(?:first|second|third|last) quarter of(?: the)?) (\d{1,2})(?:st|nd|rd|th)[ -]century$/i.exec(tidy(dateText ?? ''));
+  if (!m) return undefined;
+  const w = m[1]!.toLowerCase(), from = (Number(m[2]) - 1) * 100;
+  const quarter = /quarter/.test(w) ? ['first', 'second', 'third', 'last'].indexOf(w.split(' ')[0]!) * 25 + 13 : undefined;
+  return from + (quarter ?? (w === 'early' ? 17 : w === 'late' ? 84 : w.startsWith('first') ? 25 : 75));
 }
 
 /**
@@ -583,7 +603,7 @@ export class ObjectRun {
     const when = datesOf(o);
     // The label and the sentence speak for the museum, so they state no date that was refused.
     const told: ObjIn = { ...o, dateText: when.shown };
-    const bare = labelFor(told, kindLabel, (when.span.end ?? when.span.start)?.y !== undefined && (when.span.end ?? when.span.start)!.y < 0);
+    const bare = labelFor(told, kindLabel, (when.span.end ?? when.span.start)?.y !== undefined && (when.span.end ?? when.span.start)!.y < 0) + (o.apart?.date ? `, ${o.apart.date}` : '') + (o.apart?.number ? ` (${o.apart.number})` : '');
     if (!bare || !/[A-Za-z]/.test(bare)) return this.skip('no English label');
     // The address is made from the bare words; everything that is printed takes `label`.
     const label = voicedLabel(bare, tidyTitle(o.title));
@@ -716,7 +736,7 @@ export class ObjectRun {
       stats.period.byText++;
       for (const c of named) rel.push(['in_period', c, { s: 0, by: 'text', ...(o.periodCert ? { cert: o.periodCert } : {}) }]);
     } else {
-      const y = years ? midYear(span) : undefined;
+      const y = years ? partYear(o.dateText, span) ?? midYear(span) : undefined;
       let byYear = y !== undefined ? chapterForYear(y) : undefined;
       // "Roman or modern": the holder itself doubts the old date, so no old chapter is given.
       if (doubted && byYear && y !== undefined && y < 1500) { byYear = undefined; stats.period.doubted++; }
@@ -856,7 +876,7 @@ export class ObjectRun {
     if (kind === 'artefact') stats.noKind++;
     // The words of the source are kept.
     // Who gave the title, and why the page has no picture, for the lines on the page.
-    const titled = !tidyTitle(o.title) ? 'named' : tidyTitle(o.title) === bare ? 'holder' : 'dated';
+    const titled = !tidyTitle(o.title) ? 'named' : tidyTitle(o.title) === bare ? 'holder' : o.apart?.number ? 'numbered' : 'dated';
     const x = { ...(o.x ?? {}), titled, ...(heldBack && !img.length ? { held_back: heldBack } : {}), ...(o.spot && spotWords ? { findspot: { ...o.spot, text: spotWords } } : {}) };
     const desc = descFor(told, kindLabel);
     this.shardOf.set(id, o.shard ?? def.key);

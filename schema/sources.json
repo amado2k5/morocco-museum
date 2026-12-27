@@ -187,6 +187,62 @@
       "lic": "cc-by",
       "terms": "CC BY 4.0",
       "desc": "Lists for 164 recordings of the Arab-Andalusian music of Morocco, published on 27 June 2018: the suites (nawba), the modes, the rhythms and the forms, each name in Arabic and in Latin letters. The museum holds no recording."
+    },
+    {
+      "id": "source/art-institute-of-chicago-data",
+      "kind": "museum-collection",
+      "label": "The Art Institute of Chicago: open data",
+      "publisher": "The Art Institute of Chicago",
+      "url": "https://www.artic.edu/open-access",
+      "lic": "cc0",
+      "desc": "Records of the works of the Art Institute of Chicago, released under CC0. The museum harvested the records that a search for Morocco gave in December 2026, without the pictures."
+    },
+    {
+      "id": "source/cleveland-open-access",
+      "kind": "museum-collection",
+      "label": "The Cleveland Museum of Art: Open Access",
+      "publisher": "The Cleveland Museum of Art",
+      "url": "https://www.clevelandart.org/open-access",
+      "lic": "cc0",
+      "desc": "Records and pictures of works, released under CC0. The museum harvested the records that a search for Morocco and its places gave in December 2026."
+    },
+    {
+      "id": "source/minneapolis-institute-of-art-data",
+      "kind": "museum-collection",
+      "label": "The Minneapolis Institute of Art: collection records",
+      "publisher": "Minneapolis Institute of Art",
+      "url": "https://collections.artsmia.org/",
+      "lic": "cc0",
+      "desc": "Records of the collection, released under CC0. The museum harvested the records that a search for Morocco and its places gave in December 2026, without the pictures."
+    },
+    {
+      "id": "source/princeton-art-museum-data",
+      "kind": "museum-collection",
+      "label": "The Princeton University Art Museum: collection records",
+      "publisher": "Princeton University Art Museum",
+      "url": "https://artmuseum.princeton.edu/",
+      "lic": "read-only",
+      "desc": "The open interface of the collection. The museum takes facts from its records and links to them; it copies no text and no picture."
+    },
+    {
+      "id": "source/national-gallery-of-art-open-data",
+      "kind": "museum-collection",
+      "label": "National Gallery of Art, Washington: open data",
+      "publisher": "National Gallery of Art, Washington",
+      "url": "https://www.nga.gov/open-access-images.html",
+      "lic": "cc0",
+      "desc": "The tables of the collection and the open pictures of the National Gallery of Art, released under CC0. The museum took the rows that a search for Morocco and its places gave in December 2026."
+    },
+    {
+      "id": "source/berlin-muenzkabinett",
+      "kind": "museum-collection",
+      "label": "Münzkabinett, Berlin: interactive catalogue",
+      "publisher": "Münzkabinett, Staatliche Museen zu Berlin",
+      "url": "https://ikmk.smb.museum/",
+      "lic": "cc-by-sa",
+      "terms": "CC BY-SA 4.0",
+      "credit": "Münzkabinett der Staatlichen Museen zu Berlin",
+      "desc": "The catalogue of the coin cabinet. Its texts and data are under CC BY-SA 4.0, and its pictures under the Public Domain Mark 1.0. The museum took eight coins of Juba II, from a hoard that was found in Morocco in 1907."
     }
   ]
 }
