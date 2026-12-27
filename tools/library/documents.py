@@ -14,8 +14,11 @@ The museum writes nothing on the drive. The text of a document, one file for eac
 
 How a file becomes pages (`kind`, and `cut` where one kind has two ways):
     pdf          each page of the PDF, with pdftotext: with its layout, or in the order of reading for an article,
-                 whose columns would else be mixed
-    web-page     one page: the text of the main part (`web_text`)
+                 whose columns would else be mixed. A scan, which is a PDF without a text of its own, has the pages that the
+                 ground work read by machine: $MUSEUM_RAW/ocr/<folder>__<file>/pages.json, page by page as in the PDF. The
+                 museum reads none itself, and a file with a text of its own never takes them
+    web-page     one page: the text of the main part (`web_text`), up to the words that `ends` gives where the site puts
+                 other matter after the document
       wikisource   one page for each page of the scan that the transcription marks
       mjp-titles   a constitution on the site of the Digithèque MJP: the preamble, one page for each title, and at the
                    end the introduction of the transcriber
@@ -50,6 +53,7 @@ import subprocess
 import sys
 import unicodedata
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from html import unescape
@@ -68,6 +72,10 @@ OPEN_CLASSES = {c for c, row in json.loads((ROOT / 'schema' / 'licences.json').r
 READ_BY = {'pdf': 'pdftotext', 'web-page': 'web_text', 'wikitext': 'wiki_text', 'xml': 'xml_sections', 'geojson': 'event_text', 'table': 'figures_of'}
 MONTHS = ('January February March April May June July August September October November December').split()
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
+# The names of the months as Moroccan papers in Arabic print them; some months have two.
+SHUHUR = ['يناير', 'فبراير', 'مارس', 'أبريل', 'ماي مايو', 'يونيو', 'يوليوز يوليو', 'غشت أغسطس', 'شتنبر سبتمبر', 'أكتوبر', 'نونبر نوفمبر', 'دجنبر ديسمبر']
+# A PDF with fewer letters than this on a page, taken over all its pages, is a scan: what is there are stamps and page heads.
+SCAN = 20
 
 # The tables and columns of the library index (scripts/build_index.py), without the triggers for a change: this
 # index is always built anew.
@@ -97,14 +105,26 @@ def day_words(iso: str) -> str:
     return f'{d} {MONTHS[m - 1]} {y}'
 
 
-def day_forms(iso: str) -> list[str]:
-    """The forms in which a document may print its day: English and French. A month without a day: "Décembre 2024"; a year alone."""
+def bare(text: str) -> str:
+    """Letters and digits alone, small, in their plain form: a text layer puts spaces, brackets and points where the page has none."""
+    return ''.join(c for c in unicodedata.normalize('NFKC', text).casefold() if c.isalnum())
+
+
+def prints_day(text: str, iso: str) -> bool:
+    """
+    Whether a text prints a day in one of the forms of the documents: English, French, Arabic, 06/11/2015. A month
+    without a day: "Décembre 2024"; a year alone. An Arabic date has the year of the Hijra beside it, and the two
+    directions of the writing put that year between the day and the month: "14( 1443مارس )2022" is 14 March 2022.
+    """
     if len(iso) == 4:
-        return [iso]
+        return iso in bare(text)
     y, m, *d = (int(n) for n in iso.split('-'))
+    names = [MONTHS[m - 1], MOIS[m - 1], *SHUHUR[m - 1].split()]
     if not d:
-        return [f'{MONTHS[m - 1]} {y}', f'{MOIS[m - 1]} {y}']
-    return [day_words(iso), f'{d[0]}{"er" if d[0] == 1 else ""} {MOIS[m - 1]} {y}']
+        return bool(re.search(f'(?:{"|".join(map(bare, names))}){y}', bare(text)))
+    english, french, *arabic = map(bare, names)
+    in_words = f'{d[0]}{english}{y}|{d[0]}{"er" if d[0] == 1 else ""}{french}{y}|{d[0]}(?:1[34]\\d\\d)?(?:{"|".join(arabic)}){y}'
+    return bool(re.search(in_words, bare(text)) or re.search(rf'(?<!\d)0?{d[0]}\s?([-/.])\s?0?{m}\s?\1\s?{y}(?!\d)', text))
 
 
 class MainText(HTMLParser):
@@ -278,12 +298,16 @@ def wiki_text(text: str, ends: str | None) -> str:
         text = new
     text = re.sub(r'\[\[Category:[^\]]*\]\]', '', text)
     text = re.sub(r'\[\[(?:[^\]|]*\|)?([^\]]*)\]\]', r'\1', text)
-    text = tidy(unescape(re.sub(r'<[^>]+>', ' ', re.sub(r"'{2,}", '', text))))
-    if ends:
-        if text.count(ends) != 1:
-            raise Fault(f'the text shows "{ends}" {text.count(ends)} times: it must end there')
-        text = text[:text.index(ends) + len(ends)] + '\n'
-    return text
+    return up_to(tidy(unescape(re.sub(r'<[^>]+>', ' ', re.sub(r"'{2,}", '', text)))), ends)
+
+
+def up_to(text: str, ends: str | None) -> str:
+    """The text up to and with the words where the document ends. They must stand in it once."""
+    if not ends:
+        return text
+    if text.count(ends) != 1:
+        raise Fault(f'the text shows "{ends}" {text.count(ends)} times: it must end there')
+    return text[:text.index(ends) + len(ends)] + '\n'
 
 
 def words_of(element) -> str:
@@ -363,12 +387,35 @@ def figures_of(path: Path) -> list[tuple[str, str, int, str]]:
 def pdf_pages(path: Path, layout: bool = True) -> list[str]:
     info = subprocess.run([poppler('pdfinfo'), str(path)], capture_output=True, check=True).stdout.decode('utf-8', 'replace')
     count = int(re.search(r'^Pages:\s+(\d+)', info, re.M).group(1))
-    out = []
-    for n in range(1, count + 1):
+
+    def one(n: int) -> str:
         run = subprocess.run([poppler('pdftotext'), '-f', str(n), '-l', str(n), *(['-layout'] if layout else []), '-enc', 'UTF-8', str(path), '-'],
                              capture_output=True, check=True)
-        out.append(run.stdout.decode('utf-8').replace('\f', ''))
-    return out
+        return run.stdout.decode('utf-8').replace('\f', '')
+
+    # Page by page, so that a page keeps its number; three at a time, because a report has hundreds.
+    with ThreadPoolExecutor(3) as pool:
+        return list(pool.map(one, range(1, count + 1)))
+
+
+def letters_on_a_page(texts: list[str]) -> float:
+    return sum(c.isalpha() for t in texts for c in t) / max(1, len(texts))
+
+
+def reading_of(original: Path, raw: Path) -> Path:
+    """Where the ground work puts the pages of a scan that it read by machine."""
+    return raw / 'ocr' / f'{original.parent.name}__{original.stem}' / 'pages.json'
+
+
+def scan_pages(original: Path, raw: Path, count: int) -> list[str]:
+    """The pages of a scan, as the ground work read them. Page n is page n of the PDF."""
+    path = reading_of(original, raw)
+    if not path.is_file():
+        raise Fault(f'{original.name} is a scan without a text of its own, and the ground work has not read it: ask for the reading')
+    pages = json.loads(path.read_text(encoding='utf-8'))
+    if [p['page'] for p in pages] != list(range(1, count + 1)):
+        raise Fault(f'the reading of {original.name} does not have the {count} pages of the PDF')
+    return [p['text'].rstrip() + '\n' for p in pages]
 
 
 def read_list(path: Path) -> list[dict]:
@@ -381,12 +428,15 @@ def folder_of(entry: dict) -> str:
     return folder if name.startswith('original.') else entry['file']
 
 
-def texts_of(entry: dict, original: Path) -> tuple[list[str], list[str] | None]:
+def texts_of(entry: dict, original: Path, raw: Path) -> tuple[list[str], list[str] | None]:
     """The page texts made from the file, and the names of the pages where they have names."""
     kind, cut = entry['kind'], entry.get('cut')
     if kind == 'pdf':
         # Soft hyphens and signs without a width, which a journal sets inside words, would hide the words from the checker.
-        return [re.sub('[\u00ad\u200b]', '', t) for t in pdf_pages(original, entry.get('record') != 'article')], None
+        # An old Arabic font gives the shapes of the letters (U+FE70 to U+FEFC) and not the letters, which no search would find.
+        texts = [re.sub('[\ufe70-\ufefc]+', lambda m: unicodedata.normalize('NFKC', m.group(0)), re.sub('[\u00ad\u200b]', '', t))
+                 for t in pdf_pages(original, entry.get('record') != 'article')]
+        return (scan_pages(original, raw, len(texts)) if letters_on_a_page(texts) < SCAN else texts), None
     if kind == 'xml':
         return xml_sections(ET.parse(original).getroot())
     if kind == 'geojson':
@@ -398,7 +448,7 @@ def texts_of(entry: dict, original: Path) -> tuple[list[str], list[str] | None]:
     page = original.read_text(encoding='utf-8')
     if cut == 'nature-sections':
         return nature_pages(page)
-    return (wikisource_pages(page) if cut == 'wikisource' else [web_text(page)]), None
+    return (wikisource_pages(page) if cut == 'wikisource' else [up_to(web_text(page), entry.get('ends'))]), None
 
 
 def article_of(xml: Path) -> dict:
@@ -452,10 +502,15 @@ FORBIDS_COPY = r'forbids? (?:any |all )?(?:other )?(?:reproduction|copying)|with
 
 
 def class_of(line: dict) -> str | None:
-    """The licence class of a file by its manifest line: a sentence that forbids copying stands against an open class of the line."""
+    """
+    The licence class of a file by its manifest line: a sentence that forbids copying stands against an open class of the
+    line. An official text is read and cited on the shelf, and never copied, though the law would allow it.
+    """
     said = line.get('license') or ''
     own = line.get('license_class') or ('cc-by' if re.match(r'CC BY \d', said) else None)
-    return 'read-only' if own in OPEN_CLASSES and re.search(FORBIDS_COPY, said.lower()) else own
+    if own in OPEN_CLASSES and re.search(FORBIDS_COPY, said.lower()):
+        return 'read-only'
+    return 'official-cite' if own == 'official' else own
 
 
 def pages_of(entry: dict, raw: Path, work: Path, taken: list[dict]) -> list[str]:
@@ -493,15 +548,16 @@ def pages_of(entry: dict, raw: Path, work: Path, taken: list[dict]) -> list[str]
             taken.append(checked_file(path, raw)[1])
         texts, parts = [(folder / name).read_text(encoding='utf-8') for name in names], None
     else:
-        texts, parts = made_texts(entry, original, work)
+        texts, parts = made_texts(entry, original, raw, work)
         if len(texts) != entry['pages']:
             raise Fault(f'{slug}: the list says {entry["pages"]} pages, and the file gives {len(texts)}')
     if parts != entry.get('parts'):
         raise Fault(f'{slug}: the names of the pages (`parts`) are {json.dumps(parts, ensure_ascii=False)}')
 
-    # The list was read from the document: its first page prints the symbol and the day. The text layer of a PDF can
-    # put a space inside a word, so spaces do not count. A document that is no PDF may print them on any page.
-    first = re.sub(r'\s+', '', texts[0] if entry['kind'] == 'pdf' else ''.join(texts)).casefold()
+    # The list was read from the document: its first page, or the page that `printed_on` names, prints the symbol and the
+    # day. A document that is no PDF may print them on any page.
+    at = entry.get('printed_on', 1)
+    first = texts[at - 1] if entry['kind'] == 'pdf' else ' '.join(texts)
     if entry.get('record') == 'article':
         if entry.get('cut') == 'nature-sections':
             for key, value in nature_article(original.read_text(encoding='utf-8')).items():
@@ -512,9 +568,11 @@ def pages_of(entry: dict, raw: Path, work: Path, taken: list[dict]) -> list[str]
         else:
             taken += check_article(entry, raw) if entry.get('xml') else check_printed(entry, texts, line)
     else:
-        for forms in ([entry['symbol']] if entry['symbol'] else [], day_forms(entry['date']) if entry['date'] else []):
-            if forms and not any(re.sub(r'\s+', '', f).casefold() in first for f in forms):
-                raise Fault(f'{slug}: {"page 1" if entry["kind"] == "pdf" else "the document"} does not print "{forms[0]}"')
+        where = f'page {at}' if entry['kind'] == 'pdf' else 'the document'
+        if entry['symbol'] and bare(entry['symbol']) not in bare(first):
+            raise Fault(f'{slug}: {where} does not print "{entry["symbol"]}"')
+        if entry['date'] and not prints_day(first, entry['date']):
+            raise Fault(f'{slug}: {where} does not print "{day_words(entry["date"]) if len(entry["date"]) == 10 else entry["date"]}"')
     return texts
 
 
@@ -551,16 +609,20 @@ def check_printed(entry: dict, texts: list[str], line: dict) -> list[dict]:
     return []
 
 
-def made_texts(entry: dict, original: Path, work: Path) -> tuple[list[str], list[str] | None]:
+def made_texts(entry: dict, original: Path, raw: Path, work: Path) -> tuple[list[str], list[str] | None]:
     """The page texts that the museum makes, kept in the work folder until the file or the way of reading changes."""
     folder = work / 'documents-pages' / entry['slug']
-    stamp = {'sha256': entry['sha256'], 'read_by': READ_BY[entry['kind']], 'cut': entry.get('cut'), 'ends': entry.get('ends'), 'record': entry.get('record'), 'v': 2}
+    stamp = {'sha256': entry['sha256'], 'read_by': READ_BY[entry['kind']], 'cut': entry.get('cut'), 'ends': entry.get('ends'), 'record': entry.get('record'), 'v': 3}
+    # A reading that the ground work made anew is read anew: the citations are then checked against it.
+    reading = reading_of(original, raw)
+    if entry['kind'] == 'pdf' and reading.is_file():
+        stamp['reading'] = sha256(reading)
     note = folder / 'made.json'
     old = json.loads(note.read_text(encoding='utf-8')) if note.exists() else {}
     names = [f'{n:04d}.txt' for n in range(1, old.get('pages', 0) + 1)]
     if old.get('from') == stamp and names and all((folder / 'pages' / name).is_file() for name in names):
         return [(folder / 'pages' / name).read_text(encoding='utf-8') for name in names], old['parts']
-    texts, parts = texts_of(entry, original)
+    texts, parts = texts_of(entry, original, raw)
     shutil.rmtree(folder / 'pages', ignore_errors=True)
     (folder / 'pages').mkdir(parents=True)
     for n, text in enumerate(texts, start=1):
@@ -632,7 +694,7 @@ def entry_of(path: str, raw: Path) -> dict:
             e.update(said, cut='nature-sections', record='article', type='article', slug=slug_of({**said, 'surname': said['authors'][0].split()[-1]}))
         elif path.endswith('-mjp.htm'):
             e['cut'] = 'mjp-titles'
-    texts, parts = ([], None) if e['kind'] == 'table' else texts_of(e, original)
+    texts, parts = ([], None) if e['kind'] == 'table' else texts_of(e, original, raw)
     if e['lic'] != 'official-cite':
         address = re.search(r'https?://[^\s)\'",;]+', line.get('license') or '')
         e = {**e, 'basis': line.get('license'), **({'licence_url': address.group(0)} if address and 'licence_url' not in e else {})}

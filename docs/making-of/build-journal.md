@@ -522,3 +522,21 @@ be said. It is gone, and a test fails when such a row returns.
 
 **A second rewrite.** The founder read of the five ids and had them taken out of the history too. The tools of the first rewrite were there, so
 it took one pass: 483 commits, two files, 15 branches, one push. Every branch was compared with the old one commit by commit before it.
+
+## 27 December 2026: phase B begins, and "Morocco today" gets its papers (work order 00)
+
+The first import of phase B compared every line of the harvest manifests with what the records stand on. One tool had something new: the
+documents shelf. Of the 107 files that the ground work had fetched for "Morocco today", 91 are now sources with pages: 51 papers of the
+United Nations, the Constitution and the Family Code in the official gazette, the laws on the regions, the final report of the
+Equity and Reconciliation Commission, reports of the human rights council and of the Court of Accounts, two of the census of 2004, one decision of the
+African Union, and five pages with royal speeches. The shelf went from 30 documents to 121, and no earlier record changed.
+
+**Seventeen of them are scans.** The museum reads no scan itself. The shelf now takes the pages that the ground work read by machine, says so on
+the page of the source, and stops when there is no reading.
+
+**A date has to be printed.** The tool looks for the date of each document on the page that prints it. The new papers print theirs in Arabic,
+in figures, or on the last page of a book as the year of its legal deposit, so the tool learnt those forms and the list can name the page. Two
+speeches and two reports print no date, and their records have none.
+
+**Fourteen files wait.** Some Arabic PDFs hold a text that is not what the page shows: one turns "2014" into "4102". They are not on the shelf, and the
+ground work has been asked for a machine reading. The first questions of phase B are in `docs/work-orders/QUESTIONS.md`.

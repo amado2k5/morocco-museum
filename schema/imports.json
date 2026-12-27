@@ -35,6 +35,8 @@
     {"path": "books-public-domain/archive-org/", "tool": "library_export"},
     {"path": "books-public-domain/aco/", "tool": "library_export"},
     {"path": "documents/official/", "tool": "documents"},
+    {"path": "documents/official/morocco-since-1999/family-code-2004/moudawana-unofficial-translation-en.pdf", "settled": "an unofficial translation, never cited as the law; the shelf has the two issues of the Bulletin officiel (work order 16, rule 15)"},
+    {"path": "documents/official/morocco-since-1999/western-sahara-un/s-res-1754.pdf", "settled": "a second copy of a resolution that the shelf has (source/un-s-res-1754-2007)"},
     {"path": "articles/pmc/", "tool": "documents"},
     {"path": "modern/articles-jebel-irhoud/", "tool": "documents"},
     {"path": "modern/articles-jebel-irhoud/richter-2017-nature22335-archived.txt", "settled": "the words of the archived page beside it in one line; the shelf reads the page itself"},
@@ -120,7 +122,7 @@
   },
   "noManifest": [
     ["index/", ["library_export.py", "citelib.py", "must.ts"], "the book index, which the ground work builds from the books (`bookIndex` names the file), and its lists of what the museum must not miss"],
-    ["ocr/", ["library_export.py", "citelib.py"], "folders inside the book index with the texts that were read by OCR; no folder of the drive"],
+    ["ocr/", ["library_export.py", "citelib.py", "documents.py"], "the texts that the ground work read by OCR: folders inside the book index, and for a scan on the documents shelf the pages in the folder of the drive; the line of the scan stands for its reading"],
     ["scripts/countries/", ["library_export.py"], "the harvest lists: what the ground work was asked to fetch, written by hand"],
     ["books-public-domain/aco/_selection.jsonl", ["library_export.py"], "the list by which the volumes of Arabic Collections Online were chosen, made by the ground work"],
     ["existing-museum/morocco-records.jsonl", ["im_export.py"], "the ground work's list of the records of islam.museum, which is read from its Git repository at a fixed commit"],
