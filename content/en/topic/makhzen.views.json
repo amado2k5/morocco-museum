@@ -1,0 +1,34 @@
+{
+  "by": "Claude Opus 5.6",
+  "written": "2026-12-27",
+  "cards": [
+    {
+      "id": "reach",
+      "matter": "How far did the rule of the sultans reach before 1912?",
+      "order": "parties",
+      "views": [
+        {
+          "label": "A Moroccan historian",
+          "holder": "Abdallah Laroui",
+          "kind": "scholars",
+          "stated": "1977",
+          "says": "Laroui describes the government that Muhammad III reorganised in the eighteenth century. It did not have direct authority over the whole country, and it accepted that much was decided locally. {cite:abdallah-laroui-the-history-of-the-maghrib p.287 \"direct authority|varied from region\"} The choice of a governor was most often a compromise between the will of the sultan and that of the people. Once chosen, the governor held absolute power in his district. {cite:abdallah-laroui-the-history-of-the-maghrib p.287 \"resulted|absolute power\"} Some regions had mere officials, whom the sultan could recall; others had princes who only recognised him as their overlord. The line between the two was fluid. {cite:abdallah-laroui-the-history-of-the-maghrib p.288 \"fluiJ|suzerain\"} The sultan could afford little more than a police force. With it he could hope for a measure of obedience, and long negotiations were often needed to avoid open revolt. {cite:abdallah-laroui-the-history-of-the-maghrib p.288 \"armed polite force|open revolts\"} In Laroui's reading this government did not command but negotiated, with foreigners and with local powers alike, and used its army only to hasten the talks. He sees an uneasy balance between the sultan's military and religious authority, threatened by dependence on foreign trade. {cite:abdallah-laroui-the-history-of-the-maghrib p.289 \"did not command|it negotiated\"}"
+        },
+        {
+          "label": "The scholars of the colonial years",
+          "holder": "Augustin Bernard (1916), Robert Montagne (1930) and Alfred Le Chatelier (1904)",
+          "kind": "scholars",
+          "stated": "1916",
+          "says": "Bernard divides the tribes into two: those that submit form the land of the government, the others the land of dissidence. {cite:augustin-bernard-le-maroc p.254 \"Blad-es-siba|indépendantes\"} The mark of the first is that it pays the tax and sends soldiers; the second keeps its men and its money, {cite:augustin-bernard-le-maroc p.256 \"garde ses hommes|contin- gent\"} and accepts the sultan only as a religious head. Bernard also describes an intermediate degree of authority, where governors and judges served the sultan but no financial officers did. {cite:augustin-bernard-le-maroc p.256 \"chef religieux|investiture\"} He calls Morocco an unfinished conquest, but warns that the division is not to be taken to the letter: there are no two regions with fixed borders, and the land of the government grows under a strong ruler and shrinks under a weak one. {cite:augustin-bernard-le-maroc p.255 \"conquête inachevée|gouvernement faible\"} Montagne ties the division to the ground: the sultans ruled the plains without trouble, while the arc of mountains was the land of revolts and anarchy, where the Amazigh kept their institutions almost whole. {cite:robert-montagne-les-berberes-et-le-makhzen-dans-le-sud p.34 \"plaines atlantiques|institutions\"} Le Chatelier, writing in 1904 on French policy, also held that the question had been made too simple: the two lands pass into each other, and their limits change. {cite:revue-du-monde-musulman-vol-13 p.504 \"trop simplifié|limites changeantes\"} For him the makhzen was the symbol of a unity that did not exist, yet the only collective institution through which France could act without conquest. {cite:revue-du-monde-musulman-vol-13 p.505 \"Symbole|inexistante\"}"
+        },
+        {
+          "label": "The Moroccan national movement",
+          "holder": "The Istiqlal Party (1951)",
+          "kind": "movement",
+          "stated": "1951",
+          "says": "The Istiqlal Party, in a book of its documentation office, holds that the division into a land of the government and a land of dissidence, which foreign writers often draw, is an error, and names a French author who said so. {cite:al-maghrib-al-aqsa-marrakush p.9 \"شوفل|الكتاب الأجانب\"} There was only one country, all of it Moroccan, with clear borders since old times. {cite:al-maghrib-al-aqsa-marrakush p.9 \"قطر واحد|حدود واضحة\"} What they call the land of dissidence never separated from the sultan's kingdom and never left his obedience, in law or in practice. Neither part treated the other as an enemy or a foreign country. {cite:al-maghrib-al-aqsa-marrakush p.9 \"مملكة السلطان|مملكة واحدة\"} The party acknowledges periods of disorder, crises of government and military defeats in Moroccan history. It holds that the disorder just before 1912 was a result of European intervention, one might even say a cause of it. {cite:al-maghrib-al-aqsa-marrakush p.15 \"نتيجة ان لم نقل|الاوربى\"} It quotes Marshal Lyautey, the first French resident general, who found in Morocco an empire standing in its own right, kept up by lasting power and institutions. {cite:al-maghrib-al-aqsa-marrakush p.15 \"ليوطى|امبراطورية قائمة الذات\"}"
+        }
+      ]
+    }
+  ]
+}
