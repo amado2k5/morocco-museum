@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.231","hash":"70abda4904daae84","status":"verified","by":"hint","hint":["Rached","domestique","caravane"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n230"},
+{"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.47","hash":"f3b17ebb87b6ca8a","status":"verified","by":"hint","terms":["Rashid","Idris"],"missing":["Walila"],"hint":["Rachid","grammaire","javelot"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n45"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.2 p.567","hash":"2eece2e670046528","status":"verified","by":"hint","terms":["Idris"],"hint":["Rached","affranchi","Oulili"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n566"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.2 p.569","hash":"4c46c826b6291eaa","status":"verified","by":"hint","terms":["Moulouya"],"hint":["Rached","Molouïa","sabre"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n568"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.2 p.569","hash":"c9e371d9f9a8a4a6","status":"verified","by":"hint","terms":["804"],"missing":["Rashid"],"hint":["Rached","assassiner","804"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n568"},
+{"s":"source/wikidata","loc":"Q43060723","hash":"12fe86ea1233c061","status":"unverifiable-by-index"},
+{"s":"source/yahya-ibn-khaldun-bughyat-al-ruwwad-vol-1","loc":"p.138","hash":"6cb076958034ede2","status":"verified","by":"hint","terms":["Rashid","Kanza"],"hint":["Kanza","Râchîd","garçon"],"offset":0,"leaf":"https://archive.org/details/histoiredesbeni00goog/page/n137"}
+]}

@@ -3850,6 +3850,126 @@
           "violence"
         ]
       }
+    },
+    {
+      "id": "person/kanza-of-the-awraba",
+      "kind": "person",
+      "label": "Kanza of the Awraba",
+      "desc": "Mother of Idris II and adviser to his son Muhammad.",
+      "tie": "The succession at Walila and the division of the Idrisid realm.",
+      "rel": [
+        [
+          "in_period",
+          "period/idrisids-first-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.569"
+        },
+        {
+          "id": "source/ibn-idhari-al-bayan-al-mughrib-fagnan",
+          "loc": "v.1 p.314"
+        },
+        {
+          "id": "source/yahya-ibn-khaldun-bughyat-al-ruwwad-vol-1",
+          "loc": "p.138"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.571"
+        }
+      ],
+      "facts": [
+        {
+          "k": "son",
+          "v": "Idris II",
+          "s": 1
+        },
+        {
+          "k": "grandson",
+          "v": "Muhammad ibn Idris",
+          "s": 3
+        },
+        {
+          "k": "advice",
+          "v": "The division of the realm among the brothers",
+          "s": 3
+        }
+      ]
+    },
+    {
+      "id": "person/ishaq-of-the-awraba",
+      "kind": "person",
+      "label": "Ishaq of the Awraba",
+      "desc": "Chief who sheltered Idris at Walila.",
+      "tie": "The arrival of Idris at Walila and the rule of his son.",
+      "rel": [
+        [
+          "in_period",
+          "period/idrisids-first-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.567"
+        },
+        {
+          "id": "source/al-bakri-description-de-lafrique-septentrionale",
+          "loc": "p.239"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.569"
+        }
+      ],
+      "facts": [
+        {
+          "k": "people",
+          "v": "Awraba",
+          "s": 0
+        },
+        {
+          "k": "name in al-Bakri",
+          "v": "Abu Layla Ishaq ibn Mohammed",
+          "s": 1
+        },
+        {
+          "k": "death in Ibn Khaldun",
+          "v": "Killed on the orders of Idris II in 807 or 808",
+          "s": 2
+        }
+      ],
+      "flags": [
+        "care"
+      ],
+      "x": {
+        "care": [
+          "violence"
+        ]
+      }
     }
   ]
 }
