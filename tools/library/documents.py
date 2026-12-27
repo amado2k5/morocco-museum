@@ -73,6 +73,7 @@ import manifest  # noqa: E402
 LIST = ROOT / 'schema' / 'documents.json'
 OPEN_CLASSES = {c for c, row in json.loads((ROOT / 'schema' / 'licences.json').read_text(encoding='utf-8'))['classes'].items() if row['copy']}
 READ_BY = {'pdf': 'pdftotext', 'web-page': 'web_text', 'wikitext': 'wiki_text', 'xml': 'xml_sections', 'geojson': 'event_text', 'table': 'figures_of'}
+MESES = 'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split()
 MONTHS = ('January February March April May June July August September October November December').split()
 MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
 # The names of the months as Moroccan papers in Arabic print them; some months have two.
@@ -115,18 +116,18 @@ def bare(text: str) -> str:
 
 def prints_day(text: str, iso: str) -> bool:
     """
-    Whether a text prints a day in one of the forms of the documents: English, French, Arabic, 06/11/2015. A month
+    Whether a text prints a day in one of the forms of the documents: English, French, Spanish, Arabic, 06/11/2015. A month
     without a day: "Décembre 2024"; a year alone. An Arabic date has the year of the Hijra beside it, and the two
     directions of the writing put that year between the day and the month: "14( 1443مارس )2022" is 14 March 2022.
     """
     if len(iso) == 4:
         return iso in bare(text)
     y, m, *d = (int(n) for n in iso.split('-'))
-    names = [MONTHS[m - 1], MOIS[m - 1], *SHUHUR[m - 1].split()]
+    names = [MONTHS[m - 1], MOIS[m - 1], MESES[m - 1], *SHUHUR[m - 1].split()]
     if not d:
         return bool(re.search(f'(?:{"|".join(map(bare, names))}){y}', bare(text)))
-    english, french, *arabic = map(bare, names)
-    in_words = f'{d[0]}{english}{y}|{d[0]}{"er" if d[0] == 1 else ""}{french}{y}|{d[0]}(?:1[34]\\d\\d)?(?:{"|".join(arabic)}){y}'
+    english, french, spanish, *arabic = map(bare, names)
+    in_words = f'{d[0]}de{spanish}de{y}|{d[0]}{english}{y}|{d[0]}{"er" if d[0] == 1 else ""}{french}{y}|{d[0]}(?:1[34]\\d\\d)?(?:{"|".join(arabic)}){y}'
     return bool(re.search(in_words, bare(text)) or re.search(rf'(?<!\d)0?{d[0]}\s?([-/.])\s?0?{m}\s?\1\s?{y}(?!\d)', text))
 
 
