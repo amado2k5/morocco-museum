@@ -37,6 +37,12 @@ Counts of 26 December 2026, on `main` at `986e84a`, before the orders 01 to 17.
 The first names of the big lists are not Moroccan (the list of people begins with Aristotle, the list of places with Paris). A
 name of a list enters only by its tie.
 
+**From work order 04.** 34 of the 126 people of the checked list have no record after it. Each is looked up again with a page of a book; nobody is added from memory. The chronicles of the
+library were not searched for more names. Cleopatra Selene II, Baga, Hanno, Aedemon, Julianus of the Zegrenses, Uqba ibn Nafi, Tariq ibn Ziyad, Musa ibn Nusayr, Khalid ibn Hamid
+al-Zanati, Dihya, Kusaila, Salih ibn Tarif, Ishaq of the Awraba, Umar II, Abu Qurra al-Ifrani, Ismail ibn Ubayd Allah, Yazid ibn Abi Muslim, Kenza al-Awrabiya, Maryam al-Fihriya, Ziri ibn
+Atiyya, Judah ibn Quraysh, al-Mu'tamid ibn Abbad, Maimonides, Abu Madyan, al-Idrisi, Ibn Khaldun, Ibn Juzayy, Ahmad Baba al-Timbukti, Lalla Masuda, Sidi Rahhal, Khunata bint
+Bakkar, al-Hasan al-Yusi, Muhammad ibn Idris al-Amrawi, Hubert Lyautey (the source gives no office of a Resident-General).
+
 ## 4. Output
 
 - `derived/coverage.json`, written by the build; `schema/gaps.json`, edited as text; `schema/library-books.json`, the

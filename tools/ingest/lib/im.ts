@@ -206,6 +206,9 @@ export function baseRecord(im: Im, id: string, c: Context): Rec {
   const date = im.date ?? {};
   const start = dated(im.born ?? date.start ?? (typeof date.edtf === 'string' ? date : undefined) ?? im.built ?? im.start ?? im.founded ?? im.composed);
   const end = dated(im.died ?? date.end ?? im.end);
+  // A link to al-Andalus for somebody born after 1492 was read out of the words "of Andalusian origin": it is no place of a birth.
+  const late = start !== undefined && start.y > 1492 ? facts.findIndex((f) => f.k === 'born in' && /^al-Andalus\b/.test(String(f.v))) : -1;
+  if (late >= 0) facts.splice(late, 1);
   const summary = string(im.summary?.en);
   const geo = Array.isArray(im.coordinates) && im.coordinates.length === 2 && im.coordinates.every((n: unknown) => typeof n === 'number') ? im.coordinates as [number, number] : undefined;
   const ext: Record<string, string> = { im: im.id };
@@ -267,7 +270,7 @@ export function yearsOfTwo(a: Known, b: Known): 'agree' | 'contradict' | 'nothin
 const OFFICES = /\b(?:sultan|amir|emir|king|caliph|ruler|vizier|jurist|judge|qadi|scholar|historian|poet|mystic|sufi|physician|geographer|traveller|saint)\b/gi;
 /** The descriptions contradict when both name what the person was, and they have no such word in common. */
 export function descriptionsAgree(a: string, b: string): boolean {
-  const said = (s: string) => new Set((s.match(OFFICES) ?? []).map((w) => { const l = w.toLowerCase(); return /^(?:sultan|amir|emir|king|caliph|ruler)$/.test(l) ? 'ruler' : l === 'qadi' ? 'judge' : l; }));
+  const said = (s: string) => new Set((s.match(OFFICES) ?? []).map((w) => { const l = w.toLowerCase(); return /^(?:sultan|amir|emir|king|caliph|ruler)$/.test(l) ? 'ruler' : l === 'qadi' ? 'judge' : l === 'mystic' ? 'sufi' : l; }));
   const [x, y] = [said(a), said(b)];
   return !x.size || !y.size || [...x].some((w) => y.has(w));
 }

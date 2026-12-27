@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { CHAPTERS } from '../tools/ingest/lib/chronology.ts';
 import { allRecords, recordLine } from '../tools/ingest/lib/jsonl.ts';
-import { forbiddenTies, guardLiving, guardOf, lineOfWork, livingFile, livingForPictures, mayBeLiving, plainLine } from '../tools/ingest/lib/living.ts';
+import { forbiddenTies, guardLiving, guardOf, lineOfWork, livingFile, livingForPictures, mayBeLiving, ownLine, plainLine } from '../tools/ingest/lib/living.ts';
 import { waitFor } from './lib/records.ts';
 
 const wd = { prov: { by: 'ingest/wikidata' } };
@@ -38,8 +38,8 @@ test('who may be living: no death, and born in the first year of the table or la
 test('a line with a word that nobody has read is not printed; the work of the person takes its place', () => {
   const fact = (v: string) => ({ k: 'occupation', v, s: 0 });
   assert.equal(guarded({ id: 'person/a', start: { y: 1984 }, desc: 'Moroccan actress' }).desc, 'Moroccan actress');
-  assert.equal(guarded({ id: 'person/a', start: { y: 1984 }, desc: 'Assassin', facts: [fact('association football player')] }).desc, 'Association football player');
-  assert.equal(guarded({ id: 'person/a', start: { y: 1984 }, desc: 'Moroccan qwertyist', facts: [fact('actor'), fact('singer'), fact('poet'), fact('writer')] }).desc, 'Actor, singer and poet');
+  assert.equal(guarded({ id: 'person/a', start: { y: 1984 }, desc: 'Assassin', facts: [fact('association football player')] }).desc, 'Association football player.');
+  assert.equal(guarded({ id: 'person/a', start: { y: 1984 }, desc: 'Moroccan qwertyist', facts: [fact('actor'), fact('singer'), fact('poet'), fact('writer')] }).desc, 'Actor, singer and poet.');
   assert.equal('desc' in guarded({ id: 'person/a', start: { y: 1984 }, desc: 'Terror suspect' }), false);
   // A line that a person wrote by hand takes the place of the line of the source.
   assert.equal(guarded({ id: 'person/with-a-line-by-hand', start: { y: 1984 }, desc: 'Assassin' }).desc, 'Scholar of law and diplomat');
@@ -100,4 +100,11 @@ test('a person without a death date who was born after 1900, or nobody knows whe
   for (const r of [{}, { start: { y: 1901, p: 'year' } }, { start: { y: 1990, p: 'day' } }, { start: { y: 1900, p: 'decade' } }, { start: { y: 1910 } }]) assert.equal(of(r), true, JSON.stringify(r));
   for (const r of [{ end: { y: 1990, p: 'year' } }, { start: { y: 1900, p: 'year' } }, { start: { y: 1850, p: 'circa' } }, { start: { y: 1890, p: 'decade' } }]) assert.equal(of(r), false, JSON.stringify(r));
   assert.equal(of({}, 'place/a'), false);
+});
+
+test('a line of the record\'s own offices, occupations and tie is printed; a word from elsewhere is not', () => {
+  const r = { facts: [{ k: 'office', v: 'Minister of Fisheries' }, { k: 'nickname', v: 'Butcher' }], tie: 'Born in Zagora.' };
+  assert.equal(ownLine('Minister of Fisheries from 2021 to 2024.', r, TABLE), true);
+  assert.equal(ownLine('Born in Zagora.', r, TABLE), true);
+  assert.equal(ownLine('Minister of Fisheries, called Butcher.', r, TABLE), false);
 });

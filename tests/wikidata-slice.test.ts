@@ -160,6 +160,7 @@ test('the line of a ruler and the line of the tie are built from the statements 
   assert.equal(tieOfRuler([worded({ from: 1557, to: 1574 }, 'Sultan of Morocco')]), 'Marinid sultan of Morocco, ruled 1557 to 1574.');
   assert.equal(tieOfRuler([{ ...worded({ from: 1659, to: 1665 }, 'Sultan of Morocco'), stateLabel: "Zawiya Dila'iya", kindWord: 'state' }]), "Sultan of Morocco, of the Zawiya Dila'iya, ruled 1659 to 1665.");
   assert.equal(tieOfRuler([{ ...worded({}, 'King'), stateLabel: 'Barghawata', kindWord: 'confederation' }]), 'King of Barghawata.');
+  assert.equal(tieOfRuler([{ ...worded({}, 'King'), stateLabel: 'Kingdom of Mauretania', kindWord: 'kingdom' }]), 'King of Mauretania.');
   assert.equal(lineOfState('kingdom', y(1956), undefined, []), 'Kingdom, from 1956.');
   // A seat with no years in the source is "a seat": the line does not say that it was the seat from the first year.
   assert.equal(lineOfState('sultanate', y(1215), y(1465), ['Fez']), 'Sultanate, 1215 to 1465; a seat of the state was Fez.');

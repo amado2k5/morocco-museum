@@ -17,6 +17,8 @@ text the museum may quote one short phrase under the name of its author; from a 
 
 **Pick:** 1 until it is answered, because it is the stricter; then 2.
 
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose: cite and paraphrase, and quote nothing (it was not sure of the terms of each series).
+
 ## 2. Order 00: two files that no row of `schema/imports.json` names
 
 **Found.** The plan prints "no tool" for `/Volumes/LaCie/country-museums/osm/extracts/morocco.osm.pbf` (an extract of OpenStreetMap) and
@@ -100,6 +102,8 @@ of the book of bin Abd Allah are part 2; volume "0" of a printing of al-Istiqsa 
 
 **Pick:** 2, in work order 23 with the second round of title pages. Until then 1 holds, as the rule says.
 
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose: keep the label and note the printed number, so that a reference still leads to the file. This differs from the pick.
+
 ## 9. Order 08: a book by an official body, and the word "author"
 
 **Found.** The list called the U.S. Army the author of the handbook of 1986. The title page names Foreign Area Studies of The American University, with Harold D.
@@ -163,6 +167,8 @@ Two of them carry the word "sultanate", with two different last years.
 3. Q86613415 gives a state to 1956, and its first year comes from the dynasty.
 
 **Pick:** 1, built, as the order says until the answer. Then 3: the sultans ruled on under the protectorates.
+
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose: way 2, a state that ends in 1912, because a state should not borrow its first year from a dynasty. It said that it had not seen the entities. This differs from the pick.
 
 ## 15. Order 03: where islam.museum and the stored Wikidata do not agree about a ruler
 
@@ -229,3 +235,41 @@ gave the years and the part for Carthage, the Vandal kingdom, the Byzantine empi
 2. A line of the museum's own says it: "ruled in the south" for the two Saadis, and "the Polisario Front" in every line of the war.
 
 **Pick:** 1, built. Then 2, with a page of a book for the Saadis in order 16. The label and the two statements of islam.museum are for its builders.
+
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose: for the two Saadis, a line of the museum with a book cited: they ruled in the south.
+
+## 20. Order 04: politicians of the Polisario Front and of the territory, tied by a birthplace
+
+**Found.** 52 people carry the flag `western-sahara`. For some of them the only tie that the source states is a birth in a place that Morocco holds or claims. The page says "Born in …" and the standing
+note on Western Sahara stands with it. A reader can take the tie as a claim that the person is Moroccan.
+
+1. They stay, with the birthplace as the source has it, and with the note. No page calls them Moroccan.
+2. People whose own office is one of the Polisario Front or of the Sahrawi Arab Democratic Republic have no page, only a row.
+3. They stand on one page about the question, and have none of their own.
+
+**Pick:** 1, built. The museum tells the three positions, and leaving out one party would take a side.
+
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose: way 1, with a neutral note.
+
+## 21. Order 04: people whom the source text sets beside a crime or a trial
+
+**Found.** The caution reads the line of the source for everybody, and the whole opening of the articles for a person who may be living. The two held back 110 people. Others were read by hand and stay, each with its reason in
+`schema/caution.json`: 7 rows of `keep` and 19 of `living_keep`. They are known for an office, a book, a sport or their journalism.
+
+1. The people of the rows stay, and the 110 have no page.
+2. All of them wait for a person who reads them.
+
+**Pick:** 1, built. The founder may strike any of the rows; the page then goes with the next run.
+
+## 22. Order 04: people who may be living and have no official text or academic study
+
+**Found.** Decision D77, item 6, asks for one of the two for each person who may be living. The launch check counts 3,413 people without a date of death, and none has such a text yet. Their only source is Wikidata,
+and the second text that was read is an article of Wikipedia.
+
+1. The pages stay in the preview, and the launch check keeps naming them until work order 23 finds the texts.
+2. The pages of those people are held back now, and each comes with its text.
+3. The rule is changed: a public office, a work or a sport record in Wikidata is enough.
+
+**Pick:** 1, built. Which of the three holds at the launch is the founder's.
+
+**Asked of Gemini, 27 December 2026 (advice, no source).** It chose: short pages with the office, the work, the sport or the art and the year of birth alone, and nothing of family, belief or health. It is near to way 3.

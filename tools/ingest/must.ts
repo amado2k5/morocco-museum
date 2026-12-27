@@ -66,6 +66,14 @@ for (const x of items.values()) {
   if (blocked.has(x.id)) { bump('left out: the hard block (tied to a listed organisation, or left out by a reader)'); continue; }
   open.push(x);
 }
+// The people to whom the rules of work order 04 give no record, as tools/ingest/wikidata.ts wrote them into the work folder. They can be private persons,
+// people known for a trial, or victims: they are counted, and named nowhere (docs/editorial/frames.md, frame 7).
+const heldFile = join(WORK, 'trial', 'people-held.jsonl');
+if (!existsSync(heldFile)) throw new Error(`${heldFile} is missing: run tools/ingest/wikidata.ts first`);
+const heldPeople = new Set(readFileSync(heldFile, 'utf8').split('\n').filter(Boolean).map((l) => (JSON.parse(l) as { q: string }).q));
+for (const x of open.splice(0)) {
+  if (x.list === 'people-top-1500' && heldPeople.has(x.id) && !has(x.id)) { hidden.add(x.id); bump('left out: the rules for people (work order 04)'); } else open.push(x);
+}
 /** A power abroad has a record, and it ties nothing: "country: France" is no reason to be missed here. */
 const abroad = abroadIn(stateFile()).entities;
 const tieTo = (q: string): string | undefined => (abroad.has(q) ? undefined : has(q));

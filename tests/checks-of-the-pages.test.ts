@@ -97,6 +97,8 @@ test('must: an item is due when a statement ties it; the country alone ties no e
   const v = (c: Record<string, string[]>, list: string, cls: { cls: string } | 'skip' | null = null) => verdictOf({ q: 'Q9', c }, list, has, cls, home);
   assert.deepEqual(v({ P19: ['Q2'] }, 'people-top-1500'), { due: 'P19' });
   assert.deepEqual(v({ P27: ['Q1'] }, 'people-top-1500'), { due: 'P27' });
+  assert.match((v({ P27: ['Q1'] }, 'people-top-1500', { cls: 'person' }) as { why: string }).why, /by links/, 'citizenship alone ties no person');
+  assert.deepEqual(v({ P27: ['Q1'] }, 'rulers-by-state', { cls: 'person' }), { due: 'P27' });
   assert.deepEqual(v({ P276: ['Q2'], P17: ['Q1'] }, 'events-top-800'), { due: 'P276' });
   assert.match((v({ P17: ['Q1'] }, 'events-top-800') as { why: string }).why, /the country alone/);
   // A power abroad has a record, and it ties nothing (tools/ingest/must.ts gives no record for it).

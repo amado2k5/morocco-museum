@@ -1,6 +1,7 @@
 # Work order 04 · People: the lists that must not be missed, and the floor of a page
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+State: built on 27 December 2026; what was found stands in `docs/making-of/build-journal.md`, and the open points are entries 20 to 22 of
+`QUESTIONS.md`. Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
 not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal

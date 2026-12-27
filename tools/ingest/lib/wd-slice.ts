@@ -237,13 +237,13 @@ export function houseWord(state: string, kindWord: string): string | undefined {
 /** A statement of rule with the words that a line needs: the label of the state, the word of its kind, the label of the office. */
 export type WordedRule = Rule & { /** The label of the state, or of the record of the office. */ stateLabel: string; kindWord: string; officeWord: string; /** The years of the state, for the line of a ruler whose own years nobody gives. */ stateYears?: Years };
 
-/** "Sultan of Morocco" for an office with a record of its own; "Marinid sultan", or "Sultan of the Kingdom of Fez" for a state whose label does not end in the word of its kind. */
+/** "Sultan of Morocco" for an office with a record of its own; "Marinid sultan", or "Sultan of the Kingdom of Fez" (a king is "King of Mauretania") for a state whose label does not end in the word of its kind. */
 function who(w: WordedRule): string {
   if (isOffice(w.over)) return w.stateLabel;
   const house = houseWord(w.stateLabel, w.kindWord);
   // "Sultan of Morocco" keeps the capital of the country: only the first letter of the office is made small.
   const office = w.officeWord[0]!.toLowerCase() + w.officeWord.slice(1);
-  return house ? `${house} ${office}` : `${capital(office)}${office.includes(' of ') ? ', of' : ' of'} ${stateInSentence(w.stateLabel)}`;
+  return house ? `${house} ${office}` : `${capital(office)}${office.includes(' of ') ? ', of' : ' of'} ${office === 'king' && w.stateLabel.startsWith('Kingdom of ') ? w.stateLabel.slice('Kingdom of '.length) : stateInSentence(w.stateLabel)}`;
 }
 
 /** The statements of one office over one state, in the order of time. */

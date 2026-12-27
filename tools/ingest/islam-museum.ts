@@ -115,7 +115,9 @@ for (const im of all) {
   if (texts.some((t) => quranIn(t, true).length)) { count('in the set, and left out: words of the Qur\'an as typed text', im); quoted.push(im.id); continue; }
   const cited = [...String(im.summary?.en ?? '').matchAll(/\{cite:([a-z0-9-]+)/g)].map((m) => `source/${m[1]}`).filter((s) => s !== 'source/quran' && !first.hasSource(s));
   if (cited.length) { count('in the set, and left out: the text cites a source that cannot stand here', im); console.log(`  ${im.id} cites ${cited.join(', ')}`); continue; }
-  chosen.push({ im, ...(one ? { other: one } : {}), apart: found.filter((x) => x.o !== one).map((x) => ({ id: former.get(x.o.id) ?? x.o.id, why: x.v!.one ? 'a second record that fits' : x.v!.why })), reasons });
+  // A record that has its partner is in no doubt because others have a like name and near years. A second one that fits, or that has the same entity, is a doubt.
+  const doubts = found.filter((x) => x.o !== one && (!one || x.v!.one || (base.ext?.wikidata !== undefined && x.o.ext?.wikidata === base.ext.wikidata)));
+  chosen.push({ im, ...(one ? { other: one } : {}), apart: doubts.map((x) => ({ id: former.get(x.o.id) ?? x.o.id, why: x.v!.one ? 'a second record that fits' : x.v!.why })), reasons });
 }
 
 pairs.done();
@@ -216,9 +218,9 @@ for (const s of [...used].sort()) {
   count('written', im);
 }
 
-// 6. Write. An id of the last run must still have its record.
+// 6. Write. An id of the last run must still have its record, here or in another tool (the record from Wikidata takes the place of one that schema/im-out.json sends away).
 const written = new Set([...out.values()].flat().map((r) => r.id));
-const lost = registry.lost(written).filter((id) => !id.startsWith('source/'));
+const lost = registry.lost(written).filter((id) => !id.startsWith('source/') && !registry.has(id));
 if (lost.length) throw new Error(`These ids of the run before are gone, and no record has them as an alias: ${lost.join(', ')}`);
 const n: Record<string, number> = {};
 for (const cls of classFolders()) {

@@ -46,6 +46,8 @@ export function verdictOf(e: Pick<WdEntity, 'c' | 'q'> | undefined, list: string
   if (!at && !land) return { why: WHY.none };
   if (cls === 'skip') return { why: WHY.kind };
   if (at) return { due: at };
+  // Citizenship is no tie of a person (work order 04, rule 2). Whom a second text ties to the country has a record, and never comes here.
+  if (list === 'people-top-1500' && cls?.cls === 'person') return { why: WHY.none };
   const thing = NEEDS_MORE.has(list) || (cls !== null && (cls.cls === 'event' || cls.cls === 'work'));
   return thing ? { why: WHY.country } : { due: land! };
 }
