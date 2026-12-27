@@ -6,7 +6,7 @@ care: violence
 
 East of the river Moulouya the land dries out, from the green hills of the Beni Snassen near the Mediterranean to the palms of [Figuig](/place/figuig/) on the edge of the Sahara. The region runs along the whole of that line, beside Algeria.
 
-People lived in the cave of Taforalt, in those hills, some 15,000 to 13,000 years ago. Their teeth and bones show that they ate a great deal of plant food, thousands of years before anyone farmed here. {cite:moubtahij-2024-isotopic-evidence-high-reliance p.1 "Taforalt|15,000|plant food"}
+People lived in [Taforalt Cave](/place/taforalt-cave/), in those hills, some 15,000 to 13,000 years ago. Their teeth and bones show that they ate a great deal of plant food, thousands of years before anyone farmed here. {cite:moubtahij-2024-isotopic-evidence-high-reliance p.1 "Taforalt|15,000|plant food"}
 
 [Taourirt](/place/taourirt/) had three thousand families in former times, writes Leo, and a wall of marble; it was a town which the kings of Fez and of Tlemcen both claimed. {cite:leo-africanus-the-history-and-description-of-africa v.2 p.351 "Teurerto|three thousand|Telensin"}
 

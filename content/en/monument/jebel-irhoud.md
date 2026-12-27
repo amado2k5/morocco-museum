@@ -23,4 +23,4 @@ The stone tools suggest how the place was used. Flakes struck by the Levallois m
 
 ## Older people near Casablanca
 
-A paper published online on 7 January 2026 describes older human remains from Thomas Quarry I in [Casablanca](/place/casablanca/), dated to about 773 thousand years ago. Its authors place those people before the people of Jebel Irhoud, on an African line that leads to our species. {cite:hublin-2026-early-hominins-morocco-basal p.1 "Published online: 7 January 2026|Thomas Quarry I|773 ka|predating the earliest H. sapiens individuals discovered at Jebel Irhoud"}
+A paper published online on 7 January 2026 describes older human remains from [Thomas Quarry I](/monument/thomas-quarry/) in [Casablanca](/place/casablanca/), dated to about 773 thousand years ago. Its authors place those people before the people of Jebel Irhoud, on an African line that leads to our species. {cite:hublin-2026-early-hominins-morocco-basal p.1 "Published online: 7 January 2026|Thomas Quarry I|773 ka|predating the earliest H. sapiens individuals discovered at Jebel Irhoud"}
