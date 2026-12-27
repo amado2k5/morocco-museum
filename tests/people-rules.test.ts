@@ -1,7 +1,7 @@
 // The rules by which a person of Wikidata has a record (work order 04).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ageOf, branchesOf, cautionIn, heldBack, isMinor, lineOfItsOwn, lineOfOffices, lineOfPerson, namesTheState, officeOfTheState, yearOnly, type PersonTies } from '../tools/ingest/lib/people-rules.ts';
+import { ageOf, branchesOf, cautionIn, chargeIn, heldBack, isMinor, lineOfItsOwn, lineOfOffices, lineOfPerson, namesTheState, officeOfTheState, saysWhere, yearOnly, type PersonTies } from '../tools/ingest/lib/people-rules.ts';
 import type { DateV } from '../tools/ingest/lib/types.ts';
 
 const none: PersonTies = { office: false, author: false, born: false, died: false, buried: false, active: false, member: false, citizen: false, listed: false, named: false };
@@ -90,4 +90,27 @@ test('a word of caution counts in the first sentence, and not in the name', () =
 test('the tie takes the first office of the line, with all its years', () => {
   const seats = [{ office: 'Member of the House of Representatives of Morocco', from: 1993, to: 2012 }, { office: 'Minister of the Interior of Morocco', from: 2012, to: 2013 }];
   assert.equal(lineOfOffices(seats, 1), 'Minister of the Interior of Morocco from 2012 to 2013.');
+});
+
+test('the head of a government stands before an ambassador, and a seat without an end does not say that the person sits there today', () => {
+  assert.equal(lineOfOffices([{ office: 'Ambassador of Morocco to France', from: 1990, to: 1994 }, { office: 'Prime Minister of Morocco', from: 2007, to: 2011 }]),
+    'Prime Minister of Morocco from 2007 to 2011; Ambassador of Morocco to France from 1990 to 1994.');
+  assert.equal(lineOfOffices([{ office: 'President of the Socialist Union of Popular Forces in Morocco', from: 2008, to: 2012 }, { office: 'Minister of Justice in Morocco', from: 2007, to: 2010 }], 1), 'Minister of Justice in Morocco from 2007 to 2010.');
+  assert.equal(lineOfOffices([{ office: 'Member of the House of Representatives of Morocco', from: 2016 }]), 'Member of the House of Representatives of Morocco, a seat taken in 2016.');
+});
+
+test('an office that names its country stands in the line of a person whom a birth or a death ties here', () => {
+  assert.equal(saysWhere('King of Portugal'), true);
+  assert.equal(saysWhere('member of the French National Assembly'), true);
+  assert.equal(saysWhere('Knesset member'), true);
+  assert.equal(saysWhere('president'), false);
+  assert.equal(saysWhere('President of the Sahrawi Arab Democratic Republic'), false);
+  assert.equal(saysWhere('Member of the Reial Acadèmia de Bones Lletres de Barcelona'), false);
+  assert.equal(lineOfPerson({ offices: [], abroad: [{ office: 'King of Portugal', from: 1557, to: 1578 }], work: ['politician'], died: 'Ksar el-Kebir', end: { y: 1578, p: 'day' }, living: false }),
+    'King of Portugal from 1557 to 1578, died in Ksar el-Kebir in 1578.');
+});
+
+test('the text of a living person is read whole for a charge', () => {
+  assert.equal(chargeIn(['An Example is a journalist. In 2019 the police arrested others, and the writer was sentenced.'], /\bsentenced\b/), 'sentenced');
+  assert.equal(chargeIn(['An Example is a journalist.'], /\bsentenced\b/), undefined);
 });

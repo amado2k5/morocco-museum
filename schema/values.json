@@ -81,7 +81,7 @@
       "media scholar", "medic", "medical author", "medical historian", "medical researcher", "medieval historian", "medievalist",
       "member of parliament", "memoirist", "mentor", "merchant", "Meshulach", "metallurgist", "metaphysician", "meteorologist", "metropolitan",
       "microbiologist", "military", "military chaplain", "military commander", "military engineer", "military flight engineer", "military historian",
-      "military leader", "military musician", "military officer", "military personnel", "military physician", "military writer", "mime artist",
+      "military leader", "military musician", "military officer", "member of the armed forces", "military physician", "military writer", "mime artist",
       "mineralogist", "minister", "Minister of Information", "minister of labor", "Minister of Social Affairs", "minister plenipotentiary",
       "missionary", "mixed martial arts fighter", "mixed-media artist", "mixing engineer", "model", "modern pentathlete", "molecular biologist",
       "monarch", "monk", "monologist", "motivational speaker", "motorcycle racer", "mountaineer", "muezzin", "mufassir", "mufti", "muhaddith",
@@ -133,7 +133,7 @@
       "tennis coach", "tennis player", "test pilot", "textile artist", "textile engineer", "Thai boxer", "theatre critic", "theatre designer",
       "theatre director", "theatre manager", "theatrical producer", "theatrologist", "theologian", "theorist", "thinker", "titular bishop",
       "topographer", "tour guide", "trade unionist", "trader", "trader of naturalia", "tragedy writer", "trainer", "trampoline gymnast",
-      "translator", "transport minister", "travel writer", "traveler", "treasurer", "triathlete", "Twitch streamer", "ulema", "undersecretary",
+      "translator", "transport minister", "travel writer", "traveler", "treasurer", "triathlete", "Twitch streamer", "Islamic scholar", "undersecretary",
       "United Nations Special Rapporteur", "university president", "university professor", "university teacher", "urban planner", "urologist",
       "vaudeville performer", "venereologist", "venture capitalist", "veterinarian", "vicar general", "vice director", "vice-chancellor", "viceroy",
       "video artist", "video installation artist", "violinist", "violist", "virologist", "visual artist", "visual effects supervisor", "Vizier",
@@ -316,6 +316,9 @@
       "animal rights": "a cause, no occupation"
     },
     "as": {
+      "ulema": "Islamic scholar",
+      "military personnel": "member of the armed forces",
+      "Hofmeister": "court steward",
       "Church Fathers": "Church Father",
       "activism": "activist",
       "Anwalt": "lawyer",

@@ -68,6 +68,7 @@ export type Held = { office: string; from?: number; to?: number };
 export type Told = {
   /** The offices of a state of the museum, and the work: the values that a reader has read (schema/values.json). */
   offices: Held[]; work: string[];
+  /** Offices of another country that a line can say by themselves (`saysWhere`): they stand before the work. */ abroad?: Held[];
   /** The labels of the places of the life. */
   born?: string; died?: string; buried?: string; active?: string;
   start?: DateV; end?: DateV;
@@ -81,11 +82,16 @@ const yearsHeld = (h: Held): string => (h.from !== undefined && h.to !== undefin
 export const namesTheState = (office: string, state: string): boolean =>
   (state.toLowerCase().match(/\p{L}{5,}/gu) ?? []).some((w) => !/^(?:kingdom|dynasty|emirate|sultanate|caliphate|confederation|republic|state|empire)$/.test(w) && office.toLowerCase().includes(w.slice(0, 6)));
 
+/** An office of a party, an academy or a society, and not of a state. */
+const OF_A_BODY = /\b(?:Union|International|Federation|Confederation|Academy|Acad[eè]mi[ae]|Association|Society|Club|Party|Forces|League|Foundation|Institute|University)\b/;
+const SEAT = /^(?:member|deputy|senator|substitute member)\b|^Knesset member$/i;
+
 /** At most two offices, or `most`, each with all its years. A seat in a parliament comes after an office of one person. */
 export function lineOfOffices(list: Held[], most = 2): string {
   const by = new Map<string, Held[]>();
   for (const h of list) by.set(h.office, [...(by.get(h.office) ?? []), h]);
-  const seat = (o: string): number => (/^(?:member|deputy|senator)\b/i.test(o) ? 1 : 0);
+  // The head of a state or a government first, then a minister, any other office of one person, an ambassador, a seat.
+  const seat = (o: string): number => (SEAT.test(o) ? 4 : /\bambassador\b/i.test(o) ? 3 : !OF_A_BODY.test(o) && /^(?:sultan|king|queen|emir|amir|caliph|emperor|regent|prime minister|head of government|president of (?!the (?:house|senate|chamber)))\b/i.test(o) ? 0 : /\bminister\b/i.test(o) ? 1 : 2);
   // Three terms that follow each other are one span: "from 2007 to 2021".
   for (const [o, held] of by) by.set(o, held.sort((a, b) => (a.from ?? a.to ?? 0) - (b.from ?? b.to ?? 0)).reduce<Held[]>((l, h) => {
     const last = l.at(-1);
@@ -94,6 +100,8 @@ export function lineOfOffices(list: Held[], most = 2): string {
   }, []));
   return sentence([...by].sort((a, b) => seat(a[0]) - seat(b[0])).slice(0, most).map(([office, held]) => {
     const years = [...new Set(held.filter((h) => h.from !== undefined || h.to !== undefined).sort((a, b) => (a.from ?? a.to!) - (b.from ?? b.to!)).map(yearsHeld))];
+    // The source gives many a seat no end: "from 2016" would say that the person sits there today.
+    if (SEAT.test(office) && held.at(-1)!.from !== undefined && held.at(-1)!.to === undefined) return `${office}, a seat taken in ${listed([...new Set(held.map((h) => h.from ?? h.to!))].map(String))}`;
     return `${office}${listed(years.map((y) => y.trim())).replace(/^(?=.)/, ' ')}`;
   }).join('; '));
 }
@@ -104,7 +112,7 @@ export function lineOfOffices(list: Held[], most = 2): string {
  */
 export function lineOfPerson(t: Told): string | undefined {
   if (t.offices.length) return lineOfOffices(t.offices);
-  const work = listed([...new Set(t.work)].slice(0, 3));
+  const work = t.abroad?.length ? lineOfOffices(t.abroad, 1).slice(0, -1) : listed([...new Set(t.work)].slice(0, 3));
   if (t.living) return work ? sentence(work) : undefined;
   // The place of the death or of the grave says more of a grown life than the place of the birth.
   const where = t.died ? `died in ${t.died}${inYear(t.end)}` : t.buried ? `buried in ${t.buried}` : t.active ? `worked in ${t.active}` : t.born ? `born in ${t.born}${inYear(t.start)}` : '';
@@ -131,6 +139,21 @@ export function cautionIn(text: string, label: string, patterns: RegExp[]): stri
   for (const p of patterns) { const m = p.exec(said); if (m) return m[0]; }
   return undefined;
 }
+
+/**
+ * The word of a charge, an arrest or a trial anywhere in the opening of an article. A person who may be living and is known for that has no page (frame 7), and
+ * the first sentence often says "journalist" where the second tells of the prison. The one who judges it reads the text and writes a row in `keep`.
+ */
+export function chargeIn(texts: string[], pattern: RegExp): string | undefined {
+  for (const t of texts) { const m = pattern.exec(t); if (m) return m[0]; }
+  return undefined;
+}
+
+/**
+ * True for an office that names its country or its house: "King of Portugal", "member of the French National Assembly", "Knesset member". "president" alone says
+ * nothing. An office of the Sahrawi Republic stays a fact with its source and does not head a line: the matter is contested (frames.md, frame 2).
+ */
+export const saysWhere = (office: string): boolean => /\p{L}[\p{L}-]* .*\p{Lu}|^Knesset member$/u.test(office) && !/Sahrawi|High Commissioner/.test(office) && !OF_A_BODY.test(office);
 
 /** What the page of a person who may be living leaves out: the day and the month of the birth. */
 export const yearOnly = (d: DateV | undefined): DateV | undefined => (d && (d.p === 'day' || d.p === 'month') ? { y: d.y, p: 'year', ...(d.cal ? { cal: d.cal } : {}), ...(d.s !== undefined ? { s: d.s } : {}) } : d);

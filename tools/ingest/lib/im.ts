@@ -206,6 +206,9 @@ export function baseRecord(im: Im, id: string, c: Context): Rec {
   const date = im.date ?? {};
   const start = dated(im.born ?? date.start ?? (typeof date.edtf === 'string' ? date : undefined) ?? im.built ?? im.start ?? im.founded ?? im.composed);
   const end = dated(im.died ?? date.end ?? im.end);
+  // A link to al-Andalus for somebody born after 1492 was read out of the words "of Andalusian origin": it is no place of a birth.
+  const late = start !== undefined && start.y > 1492 ? facts.findIndex((f) => f.k === 'born in' && /^al-Andalus\b/.test(String(f.v))) : -1;
+  if (late >= 0) facts.splice(late, 1);
   const summary = string(im.summary?.en);
   const geo = Array.isArray(im.coordinates) && im.coordinates.length === 2 && im.coordinates.every((n: unknown) => typeof n === 'number') ? im.coordinates as [number, number] : undefined;
   const ext: Record<string, string> = { im: im.id };
