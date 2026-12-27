@@ -51,6 +51,16 @@ class Names(unittest.TestCase):
         self.assertNotEqual(a, lm.work_key('Reconnaissance au Maroc', 'Segonzac, marquis de'))
         self.assertNotEqual(lm.work_key('Histoire du Maroc'), lm.work_key('Histoire du Maroc, tome second'))
 
+    def test_the_named_editions_of_a_work_have_one_key(self):
+        books, works = json.loads(lm.BOOKS.read_text(encoding='utf-8')), lm.load_works()
+        named = [sid for _, sids in books['one_work'] for sid in sids]
+        self.assertEqual(len(named), len(set(named)))
+        for name, sids in books['one_work']:
+            self.assertEqual({works.get(sid) for sid in sids}, {f'={name}'})
+        self.assertLessEqual(set(named), {rec['id'] for rec in lm.source_records()})
+        # A volume of a journal that is one book, and that book.
+        self.assertEqual(works['source/archives-marocaines-vol-14'], works['source/nahum-slouschz-hebraeo-pheniciens-et-judeo-berberes'])
+
 
 def place(slug: str, kind: str, label: str, holder: str | None = None, geo=None, imp: int = 2, *names) -> tuple[str, dict]:
     return 'place', {'id': f'place/{slug}', 'kind': kind, 'label': label, 'imp': imp, **({'geo': geo} if geo else {}),

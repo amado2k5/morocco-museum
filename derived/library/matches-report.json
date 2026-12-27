@@ -36,7 +36,7 @@
     "event": {
       "records": 152,
       "with_hits": 16,
-      "hits": 52,
+      "hits": 47,
       "no_usable_name": 0,
       "name_not_its_own": 33
     },
@@ -57,21 +57,21 @@
     "person": {
       "records": 91,
       "with_hits": 22,
-      "hits": 72,
+      "hits": 69,
       "no_usable_name": 0,
       "name_not_its_own": 4
     },
     "place": {
       "records": 142,
       "with_hits": 47,
-      "hits": 264,
+      "hits": 262,
       "no_usable_name": 3,
       "name_not_its_own": 2
     },
     "state": {
       "records": 4,
       "with_hits": 3,
-      "hits": 20,
+      "hits": 18,
       "no_usable_name": 0,
       "name_not_its_own": 0
     },

@@ -525,6 +525,8 @@ def load_works() -> dict[str, str]:
         author = next((str(f.get('v', '')) for f in rec.get('facts', []) if f.get('k') == 'author'), '')
         # The label of a list book begins with its author: "Budgett Meakin, The Moorish Empire".
         out[rec['id']] = work_key(rec.get('label', '').removeprefix(f'{author}, '), author)
+    # The editions, translations and scans of one work whose labels do not show it, named by a person.
+    out.update({sid: f'={name}' for name, sids in json.loads(BOOKS.read_text(encoding='utf-8'))['one_work'] for sid in sids})
     return out
 
 

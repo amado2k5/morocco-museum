@@ -110,3 +110,23 @@ Two call it a study for the United States Army, which the back of the title page
 2. The record keeps the name of the list.
 
 **Pick:** 1, built.
+
+## 10. Order 08: the class of the official texts that the Digithèque MJP transcribed
+
+**Found.** Rule 14 of the order gives every official text the class `official-cite`, whatever its manifest line says. The lines of 15 papers of the shelf, and of the Arabic text from Constitute, say `read-only`: the text
+is official, but the terms of the site that transcribed it are not stated. `10-library-and-citations.md` follows the line. `official-cite` lets the museum quote one short phrase; `read-only` lets it quote nothing.
+
+1. The papers stay `read-only`, which is the stricter class. The official printings of the constitution of 2011 on the shelf are `official-cite` and can be quoted.
+2. They become `official-cite`, as the rule says.
+
+**Pick:** 1, built. No account loses a quotation by it.
+
+## 11. Order 08: two title pages that name another text than their catalogue
+
+**Found.** The scan that the catalogue calls Kitab al-Hikam by Ibn Ata Allah opens with the title page of a closing lesson on the Mukhtasar of Khalil, by Muhammad ibn Qasim al-Qadiri. The volume may
+bind several texts. The commentary called al-Nur al-munir names the poet Abu Hafs Umar on its title page, and Abu Ja'far Umar in the catalogue. Neither book has text in the index, and no account cites one.
+
+1. The records stay as the catalogue has them until somebody has read the whole volume.
+2. The first record takes the title of its first leaf.
+
+**Pick:** 1. Order 23 opens both volumes to the end.

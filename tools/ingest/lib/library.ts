@@ -1351,10 +1351,10 @@ export function marcYears(m: Marc): Years {
 }
 
 /** What a catalogue writes where it found no publisher or no place: "s.n.", "[s.l.]", the Arabic "د.ن". */
-const NO_PUBLISHER = /not identified|(?<![\p{L}.])s\.\s?[ln]\.|^\[?\s*\u062f\.\s?[\u0646\u0645\u062a]\.?\s*\]?$/iu;
+const NO_PUBLISHER = /not identified|éditeur inconnu|(?<![\p{L}.])s\.\s?[ln]\.|^\[?\s*\u062f\.\s?[\u0646\u0645\u062a]\.?\s*\]?$/iu;
 
 // A field can hold the same words in two scripts, with "|" between them: the first form with letters is read.
-const marcPart = (v: string | undefined): string => ((v ?? '').split('|').map((p) => p.replace(/\s+/g, ' ').replace(/[\s:;,]+$/, '').trim())
+const marcPart = (v: string | undefined): string => ((v ?? '').split('|').map((p) => p.replace(/\s+/g, ' ').replace(/^[\s:;,]+|[\s:;,]+$/g, '').trim())
   .find((p) => /\p{L}/u.test(p)) ?? '');
 
 /** The place and the publisher that a title page names, for the record. */
@@ -1388,11 +1388,29 @@ export const marcPrint = (m: Marc): Print => {
   return !publisher && parts.length === 2 ? printOf(parts[0], parts[1]) : printOf(place, publisher);
 };
 
-/** The field "publisher" of the Internet Archive: "place : publisher" in the way of a catalogue, or the publisher alone. The last " : " parts the two. */
+// The towns that the field "publisher" of the Internet Archive writes before or after the publisher, without the " : " of a catalogue. A town
+// that is part of a name ("Cambridge University Press") is not cut off: "University" may not follow it.
+const TOWN = String.raw`(?:Alger|Angers|Barcelona|Bremen|Cambridge \[Eng\.\]|Constantine|Edinburgh|F[eè]s|Fās|فاس|La Haye|Leipzig|Leyden|Leyde|Lisboa|London|Lyon|Madrid|Marseille|Mejico|New York|Norman|Paris|Philadelphia|Rabat|Tánger|Toronto|Tūnis|Upsaliae|Upsala|Westminster)`;
+const TOWN_FIRST = new RegExp(String.raw`^(\[?${TOWN}\]?(?:, ${TOWN})*)(?:\s*[,:]\s*|\s+(?!University\b|\())(.+)$`, 'u');
+const TOWN_ONLY = new RegExp(`^${TOWN}$`, 'u');
+const TOWN_LAST = new RegExp(String.raw`^(.+?)\s*(?:\((\[?${TOWN}\]?)\)|(?:,|(?<=Ltd\.)) (${TOWN}))$`, 'u');
+
+/**
+ * The field "publisher" of the Internet Archive: "place : publisher" in the way of a catalogue, or both without the colon ("Paris E. Leroux",
+ * "London, Macmillan and co.", "Jules Carbonel (Alger)"), or the publisher alone. The last " : " parts the two; without it a town of the
+ * list does. Two forms in two scripts, with "; " between them, are one: the first is read.
+ */
 export function archivePrint(v: string | undefined): Print {
-  const text = (v ?? '').replace(/\s+/g, ' ').replace(/\s*[,:;]+$/, '').trim();
-  const at = text.lastIndexOf(' : ');
-  return at < 0 ? printOf('', text) : printOf(text.slice(0, at), text.slice(at + 3));
+  const whole = (v ?? '').replace(/\s+/g, ' ').replace(/\s*[,:;]+$/, '').trim();
+  const at = whole.lastIndexOf(' : ');
+  if (at >= 0) return printOf(whole.slice(0, at), whole.slice(at + 3));
+  const forms = whole.split('; ');
+  const text = forms.length === 2 && forms.every((f) => /\)$/.test(f)) ? forms[0] : whole;
+  if (TOWN_ONLY.test(text)) return printOf(text, '');
+  const last = TOWN_LAST.exec(text);
+  if (last) return printOf(last[2] ?? last[3], last[1]);
+  const first = TOWN_FIRST.exec(text);
+  return first ? printOf(first[1], first[2]) : printOf('', text);
 }
 
 /** The town of print in plain letters, for the key of an edition and for an id: "al-Qāhirah" gives "al-qahirah". */
