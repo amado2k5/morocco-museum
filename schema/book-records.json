@@ -4381,6 +4381,229 @@
       "flags": [
         "care"
       ]
+    },
+    {
+      "id": "work/constitution-of-morocco-1962",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1962",
+      "desc": "The constitution that placed two chambers in the Moroccan parliament.",
+      "start": {
+        "y": 1962,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Chambers",
+          "v": "Representatives and counsellors",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1962-fr",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/constitution-of-morocco-1962-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1962-fr",
+          "loc": "p.5"
+        },
+        {
+          "id": "source/constitution-of-morocco-1962-fr",
+          "loc": "p.6"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "work/constitution-of-morocco-1970",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1970",
+      "desc": "The constitution that set a six-year term for the representatives.",
+      "start": {
+        "y": 1970,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Term of representatives",
+          "v": "Six years",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1970-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1970-fr",
+          "loc": "p.5"
+        },
+        {
+          "id": "source/constitution-of-morocco-1970-fr",
+          "loc": "p.6"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "work/constitution-of-morocco-1972",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1972",
+      "desc": "The constitution that set a four-year term for representatives and described the judicial council.",
+      "start": {
+        "y": 1972,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Term of representatives",
+          "v": "Four years",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1972-fr",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/constitution-of-morocco-1972-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1972-fr",
+          "loc": "p.5"
+        },
+        {
+          "id": "source/constitution-of-morocco-1972-fr",
+          "loc": "p.7"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "work/constitution-of-morocco-1992",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1992",
+      "desc": "The constitution that established a Constitutional Council to examine laws and elections.",
+      "start": {
+        "y": 1992,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Constitutional Council",
+          "v": "Six-year appointments",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1992-fr",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/constitution-of-morocco-1992-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1992-fr",
+          "loc": "p.7"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "work/constitution-of-morocco-1996",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1996",
+      "desc": "The constitution that gave Morocco a parliament of two chambers.",
+      "start": {
+        "y": 1996,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Term of representatives",
+          "v": "Five years",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1996-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1996-fr",
+          "loc": "p.5"
+        },
+        {
+          "id": "source/constitution-of-morocco-1996-fr",
+          "loc": "p.7"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
     }
   ]
 }
