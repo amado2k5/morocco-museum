@@ -175,8 +175,8 @@ if (!museumUrl) throw new Error(`${MUSEUM_FILE} has no line in the manifests`);
 const housed = new Map((hand.housed ?? []).map((r) => [r[0], r]));
 for (const [, id, label] of housed.values()) if (byId.get(id)?.label !== label) throw new Error(`schema/listed-sites.json (housed): ${id} is not "${label}"`);
 const holders: Rec[] = museumRows.slice(1).filter((r) => r.B).map((r) => {
-  // The list writes "photographic" once for "photographie".
-  const label = r.B!.replace(/\s+/g, ' ').replace('photographic', 'photographie').trim(), city = r.A!.trim();
+  // The list writes "photographic" once for "photographie", and "Bathā" with a long vowel inside a French name, which would make the whole name a transliteration.
+  const label = r.B!.replace(/\s+/g, ' ').replace('photographic', 'photographie').replace('Bathā', 'Batha').trim(), city = r.A!.trim();
   const town = towns.get(city) ?? towns.get(TOWN[city] ?? '');
   if (!town) throw new Error(`the museum ${label}: no town "${city}"`);
   return {
