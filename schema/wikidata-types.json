@@ -330,6 +330,8 @@
     ["Q121614922", "Moroccan public institution", "A public body of today: a university, an agency, an office or a company of the state"]
   ],
   "named": [
+    ["Q760008", "1958 Rif riots", "event", "revolt", "The source types it as a riot, and the handbook of the United States Army calls it a rebellion (p. 328). It is one of the events of the register (docs/editorial/frames.md, section 5)."],
+    ["Q2748649", "Abid al-Bukhari", "group", "army", "An army of the sultans from 1699. It is one of the groups of the register (docs/editorial/frames.md, section 5); no other army is a record."],
     ["Q698056", "1960 Agadir earthquake", "event", "earthquake", "The type of the entity (Q7944) is no entity of the stored copy, so its label cannot be read back. The label and the description of this entity say that it is an earthquake."],
     ["Q115809087", "1755 Meknes earthquake", "event", "earthquake", "As the row above."],
     ["Q4115048", "2004 Morocco earthquake", "event", "earthquake", "As the row above."],
