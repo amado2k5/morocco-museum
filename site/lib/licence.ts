@@ -8,7 +8,9 @@ import type { R, Store } from './store.ts';
 /** Sources that give data (a dataset, the open data of a museum). A book or an article that a record cites is not one. */
 const DATA_KINDS = new Set(['dataset', 'museum-collection']);
 
-export type Terms = 'cc0' | 'by' | 'odbl';
+export type Terms = 'cc0' | 'by' | 'by-sa' | 'odbl';
+/** The class of a source under the other share-alike licence that the data files have a rule for. */
+const BY_SA = 'cc-by-sa';
 
 /** The data sources of a record. */
 export function dataSources(store: Store, r: R, own = false): R[] {
@@ -50,10 +52,13 @@ export function licenceName(store: Store, source: R): string {
 export function termsOf(store: Store, r: R): Terms {
   const sources = dataSources(store, r, true);
   const lics = sources.map((s) => (s.lic ? store.schema.licences[s.lic] : undefined));
-  if (sources.some((s) => s.lic === 'odbl')) return 'odbl';
-  // The data files have a rule for one share-alike licence, the ODbL. Another one must not pass as credit only.
-  const other = sources.find((s) => s.lic && s.lic !== 'odbl' && store.schema.licences[s.lic]?.share_alike);
+  // The data files have a rule for two share-alike licences. Another one must not pass as credit only, and a record cannot keep both.
+  const other = sources.find((s) => s.lic && s.lic !== 'odbl' && s.lic !== BY_SA && store.schema.licences[s.lic]?.share_alike);
   if (other) throw new Error(`${r.id}: the data source ${other.id} is under a share-alike licence (${other.lic}) that the data files have no rule for`);
+  const odbl = sources.find((s) => s.lic === 'odbl'), bySa = sources.find((s) => s.lic === BY_SA);
+  if (odbl && bySa) throw new Error(`${r.id}: made from ${odbl.id} (ODbL) and from ${bySa.id} (CC BY-SA): one record cannot keep both licences`);
+  if (odbl) return 'odbl';
+  if (bySa) return 'by-sa';
   if (lics.some((l) => l?.attribution)) return 'by';
   return 'cc0';
 }
@@ -74,7 +79,8 @@ const filesOf = new WeakMap<Store, DataFile[]>();
 const lineOf = new WeakMap<Store, string>();
 
 /**
- * The data files of the museum: for each class one file, and a second one for its records under the ODbL. A file
+ * The data files of the museum: for each class one file, a second one for its records under the ODbL, and a third one for those
+ * from a source under CC BY-SA. A file
  * with a record that asks for credit has the licences of those sources; the credit list names each source.
  */
 export function dataFiles(store: Store): DataFile[] {
@@ -88,12 +94,13 @@ export function dataFiles(store: Store): DataFile[] {
     if (cls === 'story') continue;
     const main: DataFile = { cls, name: `${cls}.jsonl.gz`, terms: 'cc0', licence: 'CC0 1.0', ids: new Set(), credit: [] };
     const odbl: DataFile = { cls, name: `${cls}-odbl.jsonl.gz`, terms: 'odbl', licence: 'ODbL 1.0', ids: new Set(), credit: [] };
-    const count = new Map<DataFile, Map<R, number>>([[main, new Map()], [odbl, new Map()]]);
+    const bySa: DataFile = { cls, name: `${cls}-by-sa.jsonl.gz`, terms: 'by-sa', licence: '', ids: new Set(), credit: [] };
+    const count = new Map<DataFile, Map<R, number>>([[main, new Map()], [odbl, new Map()], [bySa, new Map()]]);
     for (const r of store.byClass.get(cls)!) {
       // A picture that no page shows is no line of the open data: the line would give its id, the name of its files and its address.
       if (hidden.has(r.id)) continue;
       const terms = termsOf(store, r);
-      const f = terms === 'odbl' ? odbl : main;
+      const f = terms === 'odbl' ? odbl : terms === 'by-sa' ? bySa : main;
       f.ids.add(r.id);
       if (terms === 'by') main.terms = 'by';
       for (const s of dataSources(store, r, true)) {
@@ -101,9 +108,11 @@ export function dataFiles(store: Store): DataFile[] {
         if (l?.attribution) count.get(f)!.set(s, (count.get(f)!.get(s) ?? 0) + 1);
       }
     }
-    for (const f of [main, odbl]) {
+    for (const f of [main, odbl, bySa]) {
       f.credit = [...count.get(f)!].map(([source, records]) => ({ source, records })).sort((a, b) => b.records - a.records || (a.source.id < b.source.id ? -1 : 1));
       if (f.terms === 'by') f.licence = [...new Set(f.credit.map((c) => licenceName(store, c.source)))].sort().join(' and ');
+      // The records of this file keep the share-alike licence of their source. What asks for credit only is in the credit list.
+      if (f.terms === 'by-sa') f.licence = [...new Set(f.credit.filter((c) => c.source.lic === BY_SA).map((c) => licenceName(store, c.source)))].sort().join(' and ');
       if (f.ids.size) files.push(f);
     }
   }
@@ -123,11 +132,14 @@ export function dataTermsLine(store: Store): string {
  * The sources under the ODbL that the records of these files are made from, the one with the most records first.
  * The museum names them: a sentence that names one database by hand is false on the day a second one arrives.
  */
-export function odblSources(store: Store, files: DataFile[] = dataFiles(store)): R[] {
+export const odblSources = (store: Store, files: DataFile[] = dataFiles(store)): R[] => shareAlikeSources('odbl', files);
+/** The same for the sources under CC BY-SA. */
+export const bySaSources = (store: Store, files: DataFile[] = dataFiles(store)): R[] => shareAlikeSources('by-sa', files);
+function shareAlikeSources(terms: 'odbl' | 'by-sa', files: DataFile[]): R[] {
   const records = new Map<R, number>();
   for (const f of files) {
-    if (f.terms !== 'odbl') continue;
-    for (const c of f.credit) if (c.source.lic === 'odbl') records.set(c.source, (records.get(c.source) ?? 0) + c.records);
+    if (f.terms !== terms) continue;
+    for (const c of f.credit) if (c.source.lic === (terms === 'odbl' ? 'odbl' : BY_SA)) records.set(c.source, (records.get(c.source) ?? 0) + c.records);
   }
   return [...records].sort((a, b) => b[1] - a[1] || (a[0].id < b[0].id ? -1 : 1)).map(([source]) => source);
 }
@@ -141,6 +153,6 @@ export function sourceNames(sources: R[]): string {
 function termsLine(store: Store): string {
   const files = dataFiles(store);
   const has = (t: Terms) => files.some((f) => f.terms === t);
-  if (!has('by') && !has('odbl')) return 'Data: CC0.';
-  return `Data: CC0${has('by') ? '; records from sources that ask for credit are CC BY' : ''}${has('odbl') ? `; records from ${sourceNames(odblSources(store, files))} are ODbL` : ''}.`;
+  if (!has('by') && !has('odbl') && !has('by-sa')) return 'Data: CC0.';
+  return `Data: CC0${has('by') ? '; records from sources that ask for credit are CC BY' : ''}${has('odbl') ? `; records from ${sourceNames(odblSources(store, files))} are ODbL` : ''}${has('by-sa') ? `; records from ${sourceNames(bySaSources(store, files))} are CC BY-SA` : ''}.`;
 }

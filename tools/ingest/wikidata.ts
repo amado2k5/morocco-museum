@@ -46,6 +46,7 @@ import { typesFile } from './lib/leftout.ts';
 import { listedMark, loadMarks, NO_DEPICTION, wdMarks } from './lib/no-depiction.ts';
 import { ROOT, WORK } from './lib/paths.ts';
 import { wasPublished } from './lib/published.ts';
+import { pleiadesOf } from './lib/pleiades.ts';
 import { Registry } from './lib/registry.ts';
 import { datesOfEntity } from './lib/date-source.ts';
 import { livingFile } from './lib/living.ts';
@@ -891,7 +892,7 @@ for (const m of monuments) {
   push('monument', {
     id, kind: m.kind, label: e.en!, names, desc: m.row?.line ?? lineOfMonument(m.kind, kindWord, m.up?.label ?? country().name, start, { founded: by.founded_by, commissioned: by.commissioned_by }),
     // A monument that no place of the museum holds is there by the list, and the line of the list says what ties it to the country.
-    ...(m.up || !m.row ? {} : { tie: m.row.line }), ...datesOfEntity(src, e.q, start), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q }, ...(img.length ? { img } : {}), src, prov: PROV,
+    ...(m.up || !m.row ? {} : { tie: m.row.line }), ...datesOfEntity(src, e.q, start), ...('why' in at ? {} : at), rel, ext: { wikidata: e.q, ...pleiadesOf(e.q) }, ...(img.length ? { img } : {}), src, prov: PROV,
     imp: e.nsl >= 15 ? 2 : 3,
   }, e);
 }

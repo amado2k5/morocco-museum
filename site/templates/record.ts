@@ -212,7 +212,7 @@ function factRows(store: Store, r: R, notes: Notes): Raw[] {
       const links = [...new Set([r.start, one ? undefined : r.end].filter((d) => d !== undefined).map((d) => String(calendarLink(store, r, d))))];
       ways = h`${one ? hijri(r.start!) : ''}${raw(links.join(''))}`;
     }
-    row(sentence(k), h`${values.map((v, i) => h`${i ? '; ' : ''}${v}${last(i) ? mark(list[i]!.s) : ''}`)}${ways}`);
+    row(sentence(k), h`${values.map((v, i) => h`${i ? '; ' : ''}${list[i]!.lang ? foreign(v, list[i]!.lang!) : v}${last(i) ? mark(list[i]!.s) : ''}`)}${ways}`);
   }
   // A source: what the museum may do with it. The class is the museum's own judgement, so the row has no note.
   const rights = r.cls === 'source' && r.lic ? store.schema.licences[r.lic] : undefined;
@@ -447,9 +447,9 @@ function descCredit(store: Store, r: R, hidden: boolean): Raw | '' {
     if (lic) lines.push(h`<p class="credit">${raw(t('rec.desc.by', String(name), String(licence)))}</p>`);
   }
   if (r.src.some((x) => x.id === 'source/openstreetmap')) lines.push(h`<p class="credit">${t('rec.osm.credit')}</p>`);
-  // Every other database under the ODbL asks for a notice on what is made from it, in the words of its own licence.
+  // Every other database under a share-alike licence asks for a notice on what is made from it, in the words of its own licence.
   for (const s of dataSources(store, r)) {
-    if (s.lic !== 'odbl' || s.id === 'source/openstreetmap') continue;
+    if ((s.lic !== 'odbl' && s.lic !== 'cc-by-sa') || s.id === 'source/openstreetmap') continue;
     const lic = licenceOf(store, s);
     const licence = lic ? (lic.url ? h`<a href="${lic.url}" rel="license external">${lic.label}</a>` : h`${lic.label}`) : h``;
     lines.push(h`<p class="credit">${raw(t('rec.data.by', String(h`<a href="${s.url}">${s.label}</a>`), String(licence)))}</p>`);

@@ -8,7 +8,7 @@
     "atlas": {"run": ["node tools/maps/build_rivers.ts"]},
     "wikidata": {"run": ["node tools/ingest/wikidata.ts"]},
     "islam-museum": {"run": ["python3 tools/ingest/im_export.py", "node tools/ingest/islam-museum.ts"]},
-    "ancient": {"run": [], "waits": "work order 07"},
+    "ancient": {"run": ["python3 -I tools/ingest/ancient_export.py", "node tools/ingest/ancient.ts"]},
     "lists": {"run": ["python3 -I tools/ingest/lists_export.py", "node tools/ingest/lists.ts"]},
     "objects": {"run": ["node tools/ingest/objects/met.ts"]},
     "commons": {"run": ["node tools/ingest/commons-media.ts"]},
@@ -24,7 +24,7 @@
     "build_rivers": "atlas",
     "met": "objects",
     "commons-media": "commons",
-    "lists": "lists", "library_export": "library",
+    "ancient": "ancient", "lists": "lists", "library_export": "library",
     "documents": "documents"
   },
   "rows": [
@@ -81,8 +81,8 @@
     {"path": "modern/data/monument-names-fr.jsonl", "tool": "lists"},
     {"path": "modern/usgs/", "waits": "work order 06: the earthquakes of 1960 and 2023"},
     {"path": "texts/sefaria/", "waits": "work order 06"},
-    {"path": "places/pleiades/", "waits": "work order 07"},
-    {"path": "datasets/edh/", "waits": "work order 07: Latin inscriptions"},
+    {"path": "places/pleiades/", "tool": "ancient"},
+    {"path": "datasets/edh/", "tool": "ancient"},
     {"path": "met-open-access/", "waits": "work order 10"},
     {"path": "met-open-access/metadata/", "tool": "met"},
     {"path": "met-open-access/images/", "tool": "met"},

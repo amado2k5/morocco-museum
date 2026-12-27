@@ -825,5 +825,13 @@
       "Louis baronets": "baronet",
       "Maclean baronets": "baronet"
     }
+  },
+  "inscription": {
+    "about": "The German words of the Epigraphic Database Heidelberg for the kind, the carrier, the material, the find spot and the keeping place of an inscription, and the English words that the museum prints (tools/ingest/ancient.ts, work order 07). A word that is not here stops the tool. A question mark of the source stays: \"epitaph (?)\".",
+    "type": {"tithon": "honorific inscription", "titsep": "epitaph", "titsac": "votive inscription", "titpossfabr": "inscription of an owner or a maker", "diplmil": "military diploma", "titoppubpriv": "building inscription", "titaccl": "acclamation", "titiurpub": "public legal inscription"},
+    "support": {"Tafel": "slab", "instrdom": "object of daily use", "Statuenbasis": "statue base", "Stele": "stele", "Altar": "altar", "Block": "block", "Urne": "urn", "Schmuck": "piece of jewellery", "Ziegel": "tile"},
+    "material": {"Ton": "clay", "Bronze": "bronze", "Marmor, geädert / farbig": "veined or coloured marble", "Kalkstein": "limestone", "Gesteine": "stone", "Sandstein": "sandstone"},
+    "spot": {"Thermen": "baths", "Bab Zaer, Nekropole": "cemetery of Bab Zaer", "Nekropole Bab Zaer": "cemetery of Bab Zaer", "Frühchristliche Basilika, sekundär verwendet": "early Christian basilica, used a second time", "Forum, Curia Ulpia": "forum, Curia Ulpia", "Touarga": "Touarga", "Forum": "forum", "Socco, hinter, altes Kino Olympia": "Socco, behind, the old Olympia cinema", "Kanal am Stadtrand": "canal at the edge of the town", "Bathesath, bei": "near Bathesath", "Minarett, bei": "near the minaret", "Minarett, sekundär verwendet": "minaret, used a second time", "Cardo 5": "Cardo 5", "Gebäude G2": "building G2", "Chellah": "Chellah", "Caïdat d’Oualili, Volubilis, {sog. Palais de Gordien}": "Caïdat d’Oualili, Volubilis, the so-called Palace of Gordian"},
+    "kept": {"Volubilis": "Volubilis", "Rabat, Mus. Arch.": "archaeological museum, Rabat", "Volubilis, Forum": "Volubilis, forum", "Banasa": "Banasa", "Tétouan, Mus. Arch.": "archaeological museum, Tétouan", "Chellah, Depot": "Chellah, store", "Chellah, Forum, Curia Ulpia": "Chellah, forum, Curia Ulpia", "Forum": "forum", "Thamusida": "Thamusida", "Volubilis, Museum": "Volubilis, museum", "Moulay Idriss, Caïdat d’Oualili, Site arch. de Volubilis": "Moulay Idriss, Caïdat d’Oualili, archaeological site of Volubilis"}
   }
 }

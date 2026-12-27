@@ -119,6 +119,17 @@
       "desc": "A gazetteer of ancient places."
     },
     {
+      "id": "source/epigraphic-database-heidelberg",
+      "kind": "dataset",
+      "label": "Epigraphic Database Heidelberg",
+      "publisher": "Heidelberg Academy of Sciences and Humanities",
+      "url": "https://edh.ub.uni-heidelberg.de/",
+      "lic": "cc-by-sa",
+      "terms": "CC BY-SA 4.0",
+      "credit": "Epigraphic Database Heidelberg, CC BY-SA 4.0",
+      "desc": "A database of the Latin inscriptions of the Roman provinces. The museum has its 293 inscriptions of Mauretania Tingitana and Caesariensis that were found in today's Morocco and in Ceuta, with the text and the reading as the database gives them."
+    },
+    {
       "id": "source/hcp-census-2024",
       "kind": "dataset",
       "label": "Census of Morocco, 2024: the legal population",

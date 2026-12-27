@@ -12,7 +12,7 @@ import { anchorHeadings, Notes, prose } from '../lib/prose.ts';
 import { centuryName } from '../lib/dates.ts';
 import { editionDay, EDITION_FILE } from '../lib/edition.ts';
 import { partsOf } from '../lib/texts.ts';
-import { dataFiles, licenceName, licenceOf, odblSources, sourceNames } from '../lib/licence.ts';
+import { bySaSources, dataFiles, licenceName, licenceOf, odblSources, sourceNames } from '../lib/licence.ts';
 import { byName, type Store } from '../lib/store.ts';
 import { TEXTS_FILE, TEXTS_LICENCE } from '../lib/writings.ts';
 import { LAYER_FILE, layerLines } from '../lib/protection.ts';
@@ -115,7 +115,7 @@ function sourcesTable(store: Store): string {
 function dataTable(store: Store): string {
   const rows = dataFiles(store).map((f) => {
     const c = store.schema.classes[f.cls];
-    const what = `${esc(c?.plural ?? f.cls)}${f.terms === 'odbl' ? ` from ${markScripts(esc(sourceNames(odblSources(store, [f]))))}` : ''}`;
+    const what = `${esc(c?.plural ?? f.cls)}${f.terms === 'odbl' || f.terms === 'by-sa' ? ` from ${markScripts(esc(sourceNames((f.terms === 'odbl' ? odblSources : bySaSources)(store, [f]))))}` : ''}`;
     const credit = f.credit.map((x) => `<a href="${x.source.url}">${markScripts(esc(x.source.label))}</a> (${esc(licenceName(store, x.source))}, ${String(claim(store, `data:${f.name}:${x.source.id}`))})`).join('; ');
     return `<tr><th scope="row"><a href="/data/${f.name}">${f.name}</a></th><td>${what}</td><td class="num">${String(claim(store, `data:${f.name}`))}</td><td>${esc(f.licence)}</td><td>${credit}</td></tr>`;
   });
