@@ -8,7 +8,7 @@ Between the rivers Bou Regreg and Oum er-Rbia lies a plain that older writers ca
 
 ## The oldest people
 
-Remains of very early humans were found in a [quarry at Casablanca](/monument/thomas-quarry/). A study of 2026 dates them to about 773,000 years ago. {cite:hublin-2026-early-hominins-morocco-basal p.1 "Thomas Quarry|Casablanca|773"} Much later, people who used the cave of El Mnasra, near Rabat, collected small sea shells. Many shells are worn or carry colour, as beads do. {cite:campmas-2026-aterian-shell-beads-coastal p.1 "Mnasra|shell|beads"}
+Remains of very early humans were found in a [quarry at Casablanca](/monument/thomas-quarry/). A study of 2026 dates them to about 773,000 years ago. {cite:hublin-2026-early-hominins-morocco-basal p.1 "Thomas Quarry|Casablanca|773"} Much later, people who used [El Mnasra Cave](/place/el-mnasra-cave/), near Rabat, collected small sea shells. Many shells are worn or carry colour, as beads do. {cite:campmas-2026-aterian-shell-beads-coastal p.1 "Mnasra|shell|beads"}
 
 Rome's rule along this coast ended near Sala, at the mouth of the Bou Regreg. {cite:augustin-bernard-le-maroc p.33 "Sala Colonia|limite|monde romain"}
 

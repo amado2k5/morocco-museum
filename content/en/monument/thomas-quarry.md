@@ -1,0 +1,14 @@
+---
+by: OpenAI Codex
+written: 2026-12-27
+---
+
+In the south-west of [Casablanca](/place/casablanca/), Thomas Quarry I exposed layers of sediment that preserve stone tools from at least 1.3 million years ago. Researchers found the tools in the lower deposits in 1985. They belong to a tradition of stoneworking that archaeologists call Acheulean. {cite:gallotti-2021-first-high-resolution-chronostratigraphy p.1 "south-western suburbs|large cutting tools"} {cite:gallotti-2021-first-high-resolution-chronostratigraphy p.2 "early Acheulean industry|lower deposits|pushing the time"}
+
+Pointed handaxes are the most common of the large cutting tools. {cite:gallotti-2021-first-high-resolution-chronostratigraphy p.4 "pointed handaxes|Large Cutting Tools"} How old were the tools? Early estimates put them at about a million years. In 2021 Rosalia Gallotti and her colleagues used the magnetic record of the rock and the chemistry of the deposits to give the earlier date. {cite:gallotti-2021-first-high-resolution-chronostratigraphy p.2 "magnetostratigraphy and geochemistry|approximately 1 Ma"}
+
+The Grotte à Hominidés in the north-eastern wall of the quarry tells a later story. In 1969 an amateur collector found part of a lower jaw on the slope below it. Quarrying had disturbed the deposits. {cite:hublin-2026-early-hominins-morocco-basal p.2 "partially disturbed|partial hominin mandible"} The researchers could only suggest which layers the jaw came from. {cite:hublin-2026-early-hominins-morocco-basal p.3 "precise stratigraphic|probably derives"} Between 1994 and 2015 excavators found more human remains in layers they could identify. {cite:hublin-2026-early-hominins-morocco-basal p.2 "amateur collector|partial hominin mandible|1994 and 2015"}
+
+Among them were an adult’s jaw and part of the jaw of a child who died at the age of eighteen months at most. {cite:hublin-2026-early-hominins-morocco-basal p.3 "adult mandible|child who died"} Carnivores used the cave as a den. A large animal, probably a hyena, scavenged a human thigh bone. {cite:hublin-2026-early-hominins-morocco-basal p.3 "carnivores|large carnivore|scavenged"}
+
+How old were the remains? Tests on sand gave ages of 420 and 391 thousand years. In 2026 Jean-Jacques Hublin and his colleagues argued that those dates did not fit the layers. {cite:hublin-2026-early-hominins-morocco-basal p.4 "420 ± 34 ka|391 ± 32 ka|inconsistent"} A reversal of the earth’s magnetic field left a trace in the deposits. From this the team dated the remains to 773 thousand years ago, with a margin of four thousand years. {cite:hublin-2026-early-hominins-morocco-basal p.4 "773 ± 4 ka|magnetostratigraphic"} They suggest that the people belonged to a later form of *Homo erectus*. {cite:hublin-2026-early-hominins-morocco-basal p.5 "nominal age of 773|probably belong"}

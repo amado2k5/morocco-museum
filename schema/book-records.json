@@ -126,6 +126,959 @@
         }
       ],
       "imp": 3
+    },
+    {
+      "id": "place/taforalt-cave",
+      "kind": "cave",
+      "label": "Taforalt Cave",
+      "desc": "Cave in the Beni Snassen mountains with a Later Stone Age cemetery.",
+      "geo": [
+        34.813889,
+        -2.403889
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "in_land",
+          "land/moulouya-east-figuig",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Beni Snassen mountains",
+          "s": 0
+        },
+        {
+          "k": "use",
+          "v": "Iberomaurusian cemetery",
+          "s": 1
+        },
+        {
+          "k": "other name",
+          "v": "Grotte des Pigeons",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/worthey-2025-expansion-forest-cover-coeval",
+          "loc": "p.3"
+        },
+        {
+          "id": "source/moubtahij-2024-isotopic-evidence-high-reliance",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.90"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q167862",
+          "url": "https://www.wikidata.org/wiki/Q167862",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q167862"
+      }
+    },
+    {
+      "id": "place/rhafas-cave",
+      "kind": "cave",
+      "label": "Rhafas Cave",
+      "desc": "Cave in the Oujda mountains with layers of stone tools and later traces of Neolithic life.",
+      "geo": [
+        34.557778,
+        -1.873889
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "in_land",
+          "land/moulouya-east-figuig",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Oujda mountains",
+          "s": 0
+        },
+        {
+          "k": "finds",
+          "v": "Backed bladelets",
+          "s": 1
+        },
+        {
+          "k": "rock",
+          "v": "Dolomitic limestone",
+          "s": 2
+        },
+        {
+          "k": "latest use",
+          "v": "Neolithic",
+          "s": 3
+        }
+      ],
+      "src": [
+        {
+          "id": "source/worthey-2025-expansion-forest-cover-coeval",
+          "loc": "p.3"
+        },
+        {
+          "id": "source/doerschner-2016-new-chronology-rhafas-northeast",
+          "loc": "p.26"
+        },
+        {
+          "id": "source/doerschner-2016-new-chronology-rhafas-northeast",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/doerschner-2016-new-chronology-rhafas-northeast",
+          "loc": "p.1"
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "place/grotte-des-rhinoceros",
+      "kind": "cave",
+      "label": "Grotte des Rhinocéros",
+      "desc": "Cave exposed at the Oulad Hamida 1 quarry near the Atlantic shore of Casablanca.",
+      "rel": [
+        [
+          "located_in",
+          "place/casablanca",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "discovery",
+          "v": "1991",
+          "s": 1
+        },
+        {
+          "k": "finds",
+          "v": "Acheulean stone tools and animal bones",
+          "s": 0
+        },
+        {
+          "k": "setting",
+          "v": "Oulad Hamida 1 quarry",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/daujeard-2020-earliest-african-evidence-carcass",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/daujeard-2020-earliest-african-evidence-carcass",
+          "loc": "p.2"
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "place/el-mnasra-cave",
+      "kind": "cave",
+      "label": "El Mnasra Cave",
+      "desc": "Cave near Temara with Middle Stone Age shell beads, hearths and bone tools.",
+      "geo": [
+        33.928028,
+        -6.953694
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "in_land",
+          "land/tamesna-and-chaouia",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Atlantic coast south of Rabat",
+          "s": 0
+        },
+        {
+          "k": "finds",
+          "v": "Shell beads",
+          "s": 2
+        },
+        {
+          "k": "hearths in layer US 8",
+          "v": 8,
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/campmas-2026-aterian-shell-beads-coastal",
+          "loc": "p.3"
+        },
+        {
+          "id": "source/campmas-2026-aterian-shell-beads-coastal",
+          "loc": "p.6"
+        },
+        {
+          "id": "source/campmas-2026-aterian-shell-beads-coastal",
+          "loc": "p.1"
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "place/dar-es-soltan-1",
+      "kind": "cave",
+      "label": "Dar es-Soltan 1",
+      "desc": "Cave south-west of Rabat with a bone tool from an Aterian layer.",
+      "geo": [
+        33.978889,
+        -6.8975
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "in_land",
+          "land/tamesna-and-chaouia",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Atlantic coast south-west of Rabat",
+          "s": 0
+        },
+        {
+          "k": "finds",
+          "v": "Bone tool",
+          "s": 1
+        },
+        {
+          "k": "reconstructed length of tool",
+          "v": "122 mm",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/bouzouggar-2018-90-000-year-old",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/bouzouggar-2018-90-000-year-old",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/bouzouggar-2018-90-000-year-old",
+          "loc": "p.6"
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "place/mugharet-el-aliya",
+      "kind": "cave",
+      "label": "Mugharet el'Aliya",
+      "desc": "Cave near Tangier where excavators found part of a child’s upper jaw.",
+      "geo": [
+        35.75,
+        -5.933333
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Atlantic coast near Tangier",
+          "s": 0
+        },
+        {
+          "k": "finds",
+          "v": "Fragment of a jaw with three teeth",
+          "s": 0
+        },
+        {
+          "k": "first excavation of Aterian layers",
+          "v": "1939",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/roding-2025-dentition-mugharet-elaliya-fossil",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/roding-2025-dentition-mugharet-elaliya-fossil",
+          "loc": "p.1"
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "place/el-harhoura-2",
+      "kind": "cave",
+      "label": "El Harhoura 2",
+      "desc": "Cave near Temara with a deposit of limpet shells from the Middle Stone Age.",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tamesna-and-chaouia",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Atlantic coast near Temara",
+          "s": 1
+        },
+        {
+          "k": "finds",
+          "v": "Limpet shells in layer 8",
+          "s": 0
+        },
+        {
+          "k": "other finds",
+          "v": "Animal bones and stone tools",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/nouet-2015-limpet-shells-aterian-level",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/nouet-2015-limpet-shells-aterian-level",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/nouet-2015-limpet-shells-aterian-level",
+          "loc": "p.4"
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "place/larache-footprint-site",
+      "kind": "archaeological-site",
+      "label": "Larache footprint site",
+      "desc": "Rocky shore south of the mouth of the Loukkos with traces of people walking on sand.",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "near",
+          "place/larache",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Atlantic shore south of the Loukkos estuary",
+          "s": 1
+        },
+        {
+          "k": "human footprints recorded",
+          "v": 85,
+          "s": 0
+        },
+        {
+          "k": "footprints measured",
+          "v": 81,
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/sedrati-2024-late-pleistocene-hominin-footprint",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/sedrati-2024-late-pleistocene-hominin-footprint",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/sedrati-2024-late-pleistocene-hominin-footprint",
+          "loc": "p.5"
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "place/bizmoune-cave",
+      "kind": "cave",
+      "label": "Bizmoune Cave",
+      "desc": "Cave in Morocco with marine shells used as ornaments.",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "finds",
+          "v": "Perforated marine shells",
+          "s": 2
+        },
+        {
+          "k": "specimens in the 2026 comparison",
+          "v": 33,
+          "s": 1
+        },
+        {
+          "k": "age of the ornaments",
+          "v": "More than 147 thousand years",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/campmas-2026-aterian-shell-beads-coastal",
+          "loc": "p.3"
+        },
+        {
+          "id": "source/campmas-2026-aterian-shell-beads-coastal",
+          "loc": "p.27"
+        },
+        {
+          "id": "source/ben-arous-2022-improved-chronology-middle-stone",
+          "loc": "p.20"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q108744729",
+          "url": "https://www.wikidata.org/wiki/Q108744729",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q108744729"
+      }
+    },
+    {
+      "id": "monument/smugglers-cave",
+      "kind": "archaeological-site",
+      "label": "Smugglers’ Cave",
+      "desc": "Archaeological site near Temara with human remains and shell ornaments.",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "in_land",
+          "land/tamesna-and-chaouia",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Coast near Temara",
+          "s": 0
+        },
+        {
+          "k": "finds",
+          "v": "Part of a human lower jaw",
+          "s": 1
+        },
+        {
+          "k": "shell specimens in the 2026 comparison",
+          "v": 151,
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/campmas-2026-aterian-shell-beads-coastal",
+          "loc": "p.3"
+        },
+        {
+          "id": "source/bergmann-2022-relevance-late-msa-mandibles",
+          "loc": "p.3"
+        },
+        {
+          "id": "source/campmas-2026-aterian-shell-beads-coastal",
+          "loc": "p.27"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q108756217",
+          "url": "https://www.wikidata.org/wiki/Q108756217",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q108756217"
+      },
+      "tie": "A cave on the Atlantic coast in the Rabat and Temara region."
+    },
+    {
+      "id": "monument/ifri-n-ammar",
+      "kind": "archaeological-site",
+      "label": "Ifri N'Ammar",
+      "desc": "Archaeological site in northern Morocco with tanged stone tools and shell ornaments.",
+      "rel": [
+        [
+          "in_period",
+          "period/first-people",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Northern Morocco",
+          "s": 0
+        },
+        {
+          "k": "finds",
+          "v": "Tanged stone tools",
+          "s": 1
+        },
+        {
+          "k": "age of perforated shells",
+          "v": "About 88 to 78 thousand years",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/doerschner-2016-new-chronology-rhafas-northeast",
+          "loc": "p.24"
+        },
+        {
+          "id": "source/doerschner-2016-new-chronology-rhafas-northeast",
+          "loc": "p.25"
+        },
+        {
+          "id": "source/ben-arous-2022-improved-chronology-middle-stone",
+          "loc": "p.20"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q104903027",
+          "url": "https://www.wikidata.org/wiki/Q104903027",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q104903027"
+      },
+      "tie": "A site in northern Morocco."
+    },
+    {
+      "id": "monument/oukaimeden-rock-carvings",
+      "kind": "rock-art-site",
+      "label": "Oukaimeden rock carvings",
+      "desc": "Rock carvings near the summer pastures of the High Atlas.",
+      "tie": "The high pastures south of Marrakech.",
+      "rel": [
+        [
+          "in_land",
+          "land/high-atlas",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.259"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1951",
+          "loc": "p.520",
+          "note": "Malhomme compared the halberds with weapons of the Copper and early Bronze ages. The carvings as a whole have no secure date."
+        },
+        {
+          "id": "source/hesperis-annual-volume-1958",
+          "loc": "p.341"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1951",
+          "loc": "p.526"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Summer pastures",
+          "s": 0
+        },
+        {
+          "k": "engravings counted in 1953",
+          "v": 350,
+          "s": 0
+        },
+        {
+          "k": "rock",
+          "v": "Sandstone",
+          "s": 1
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/yagour-rock-carvings",
+      "kind": "rock-art-site",
+      "label": "Yagour rock carvings",
+      "desc": "Engravings on the sandstone of the Yagour plateau in the High Atlas.",
+      "tie": "The plateau above the Ourika valley.",
+      "rel": [
+        [
+          "in_land",
+          "land/high-atlas",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1951",
+          "loc": "p.520",
+          "note": "Malhomme compared the halberds with weapons of the Copper and early Bronze ages. The carvings as a whole have no secure date."
+        },
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.262"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.265"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "High Atlas",
+          "s": 0
+        },
+        {
+          "k": "subjects",
+          "v": "Weapons and animals",
+          "s": 0
+        },
+        {
+          "k": "overlapping carvings",
+          "v": "A halberd cut over animals",
+          "s": 2
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/caf-taht-el-gar",
+      "kind": "cave-site",
+      "label": "Caf Taht el Gar",
+      "desc": "Cave near Tétouan with layers of pottery of different kinds.",
+      "tie": "The vicinity of Tétouan in northern Morocco.",
+      "rel": [
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.388"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.392"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Near Tétouan",
+          "s": 0
+        },
+        {
+          "k": "lower pottery",
+          "v": "Cardial ware",
+          "s": 0
+        },
+        {
+          "k": "later pottery",
+          "v": "Bell beakers",
+          "s": 1
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/gar-cahal",
+      "kind": "cave-site",
+      "label": "Gar Cahal",
+      "desc": "Cave near Ceuta with fragments of bell beakers beneath later pottery.",
+      "tie": "The cave lies near Ceuta in the north.",
+      "rel": [
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_period",
+          "period/herders-farmers-rock-art",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.388"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1957",
+          "loc": "p.392",
+          "note": "Jodin places the bell beakers at the beginning of the age of metal in Spain. The cave also held later pottery."
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Near Ceuta",
+          "s": 0
+        },
+        {
+          "k": "lower layer",
+          "v": "Fragments of bell beakers",
+          "s": 0
+        },
+        {
+          "k": "upper layer",
+          "v": "Arabic pottery",
+          "s": 0
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/taouz-rock-carvings",
+      "kind": "rock-art-site",
+      "label": "Taouz rock carvings",
+      "desc": "Three groups of rock carvings on the right bank of the Ziz near Taouz.",
+      "tie": "The Ziz valley near Taouz.",
+      "rel": [
+        [
+          "in_land",
+          "land/tafilalt-and-ziz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1956",
+          "loc": "p.52"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1956",
+          "loc": "p.58"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1956",
+          "loc": "p.62"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Right bank of the Ziz",
+          "s": 0
+        },
+        {
+          "k": "sites",
+          "v": 3,
+          "s": 0
+        },
+        {
+          "k": "subjects",
+          "v": "Animals and chariots",
+          "s": 1
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/koudiat-el-mouissira",
+      "kind": "rock-art-site",
+      "label": "Koudiat el Mouissira",
+      "desc": "Rock carvings damaged by quarrying near Marrakech.",
+      "tie": "The Frouga district near Marrakech.",
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.265"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1953",
+          "loc": "p.267"
+        }
+      ],
+      "facts": [
+        {
+          "k": "setting",
+          "v": "Frouga",
+          "s": 0
+        },
+        {
+          "k": "height",
+          "v": "565 metres",
+          "s": 0
+        },
+        {
+          "k": "rock",
+          "v": "Calcareous sandstone",
+          "s": 1
+        }
+      ],
+      "imp": 3
     }
   ]
 }
