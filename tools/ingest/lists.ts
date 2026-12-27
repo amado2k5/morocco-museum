@@ -174,13 +174,21 @@ if (!museumUrl) throw new Error(`${MUSEUM_FILE} has no line in the manifests`);
 // A museum whose own name on the list is the name of a historic building stands in it (schema/listed-sites.json, `housed`).
 const housed = new Map((hand.housed ?? []).map((r) => [r[0], r]));
 for (const [, id, label] of housed.values()) if (byId.get(id)?.label !== label) throw new Error(`schema/listed-sites.json (housed): ${id} is not "${label}"`);
+// A row has no key of its own, so the address comes from the name and the town alone: it is the same on every run.
+const holderIds = new Set<string>();
+const holderId = (label: string, town: string): string => {
+  const id = `holder/${slugify(`${label} ${town}`)}`;
+  if (holderIds.has(id)) throw new Error(`the list has two museums ${id}`);
+  holderIds.add(id);
+  return id;
+};
 const holders: Rec[] = museumRows.slice(1).filter((r) => r.B).map((r) => {
   // The list writes "photographic" once for "photographie", and "Bathā" with a long vowel inside a French name, which would make the whole name a transliteration.
   const label = r.B!.replace(/\s+/g, ' ').replace('photographic', 'photographie').replace('Bathā', 'Batha').trim(), city = r.A!.trim();
   const town = towns.get(city) ?? towns.get(TOWN[city] ?? '');
   if (!town) throw new Error(`the museum ${label}: no town "${city}"`);
   return {
-    id: registry.mint('holder', [label, `${label} ${town.label}`].map((x) => slugify(x)), [`museums-ma:${label} ${city}`]), kind: 'museum', label, names: [{ t: label, lang: 'fr', s: 0 }], desc: `Museum in ${town.label}.`,
+    id: holderId(label, town.label), kind: 'museum', label, names: [{ t: label, lang: 'fr', s: 0 }], desc: `Museum in ${town.label}.`,
     facts: [{ k: 'city', v: town.label, s: 0 }, ...(r.C ? [{ k: 'address', v: r.C.replace(/\s+/g, ' ').trim(), s: 0 }] : [])],
     ...(housed.has(label) ? { rel: [['housed_in', housed.get(label)![1], { s: 0 }]] } : {}),
     src: [{ id: MUSEUMS, loc: label, url: museumUrl, at: HARVESTED }], prov: PROV, imp: 3,
