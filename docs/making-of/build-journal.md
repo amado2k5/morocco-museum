@@ -647,3 +647,12 @@ the Kingdom of England, because the states stood in one line by their first year
 began in one year, and about five rulers whose sources do not agree on the end of their lives. What rests on the words of a source is entry 19 of `QUESTIONS.md`.
 
 **What waits.** Four entities stand for the state of the 'Alawi sultans, and they do not agree about its years. Until the founder answers, the sultans stand under their office.
+
+## 27 December 2026: the land under the atlas (work order 13)
+
+The atlas had ground for a proof alone: the whole land to zoom 7, and a box around Fez and Meknes to zoom 10. It has the whole frame to zoom 11 now, in the light and in the dark theme: 14,241 tiles in each
+archive. The estimate was 6.7 hours; the run took two and a quarter.
+
+**What was looked at.** 80 views of the built atlas, in both themes, by the builder and then by a fresh helper who had no part in the work. Neither found a fault in the ground: no seam, no hole, no tile of the wrong theme.
+The helper named three things in the lines that lie on the ground, which the tiles do not draw. The river Sous makes a hook beside its mouth near Inezgane from zoom 9 on, the Sebou runs in
+straight pieces at zoom 11, and the coast of Spain is coarse. The lines come from Natural Earth, which is drawn for smaller scales.
