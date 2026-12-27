@@ -1,5 +1,5 @@
 {
-  "about": "What tools/ingest/ancient.ts may not guess (work order 07). `types`: each feature type of Pleiades in the frame, and what it becomes: `word` for a built place, the first line that fits giving the word (`fact` where the fact has another one); `lead` ('groups', 'roads') or `out` for one that is no record. A type that is not here stops the tool. `joined`: a place of Pleiades that the museum has already, through the entity of Wikidata that carries its id: the id, the entity, the record; the tools of Wikidata write the id into that record. `entities`: an entity of Wikidata with the id that no record of the museum stands for: the new record takes its number and its Arabic name. `modern`: an entity with the id that is the town or the commune of today: not joined. `apart`: a pair that is not joined because the points disagree. `east`: the places within 40 km of a commune and near the eastern border that are left out, each read one by one. `held`: a place that waits, with the reason. `notes`: a fact in the words of the museum that the tool cannot read out of the text of the source: the number, the fact, the value (none takes the fact away), and the words of the source that carry it; the tool stops when they are gone. `found`: the find place of an inscription whose id is missing or leads nowhere, read one by one: the number, the modern name in the source, the record or the id of Pleiades or null, and why. `holders`: the words of the database for a museum, its record, and what says that the two are one. The words of the inscriptions stand in schema/values.json (`inscription`); wrong ids of the inscriptions in schema/record-fixes.json (`pleiadesOf`).",
+  "about": "What tools/ingest/ancient.ts may not guess (work order 07). `types`: each feature type of Pleiades in the frame, and what it becomes: `word` for a built place, the first line that fits giving the word (`fact` where the fact has another one); `lead` ('groups', 'roads') or `out` for one that is no record. A type that is not here stops the tool. `joined`: a place of Pleiades that the museum has already, through the entity of Wikidata that carries its id: the id, the entity, the record; joinedPeriods gives the Pleiades id, the chapter and the periods read from that source for a joined site; the tools of Wikidata write the id into that record. `entities`: an entity of Wikidata with the id that no record of the museum stands for: the new record takes its number and its Arabic name. `modern`: an entity with the id that is the town or the commune of today: not joined. `apart`: a pair that is not joined because the points disagree. `east`: the places within 40 km of a commune and near the eastern border that are left out, each read one by one. `held`: a place that waits, with the reason. `notes`: a fact in the words of the museum that the tool cannot read out of the text of the source: the number, the fact, the value (none takes the fact away), and the words of the source that carry it; the tool stops when they are gone. `found`: the find place of an inscription whose id is missing or leads nowhere, read one by one: the number, the modern name in the source, the record or the id of Pleiades or null, and why. `holders`: the words of the database for a museum, its record, and what says that the two are one. The words of the inscriptions stand in schema/values.json (`inscription`); wrong ids of the inscriptions in schema/record-fixes.json (`pleiadesOf`).",
   "types": {
     "urban": {"word": "town"},
     "settlement": {"word": "settlement"},
@@ -58,7 +58,11 @@
     "coast": {"out": true},
     "peninsula": {"out": true}
   },
+  "joinedPeriods": [
+    ["594703044", "period/herders-farmers-rock-art", "4th millennium BCE, 3rd millennium BCE"]
+  ],
   "joined": [
+    ["594703044", "Q141636099", "monument/oued-beht-archaeological-site"],
     ["275740", "Q391215", "place/volubilis"],
     ["275599", "Q733798", "place/iulia-valentia-banasa"],
     ["275666", "Q923835", "place/lixus"],
@@ -113,7 +117,6 @@
     ["275653", "type", "settlement and manufacturing cluster", "Kouass, settlement and manufacturing cluster"],
     ["781554752", "date", "about 120 CE", "c.120 CE"],
     ["762613672", "about the building", "the largest building of the city, with 74 rooms, rebuilt in the reign of Gordian III; often read as an official residence", "This is the largest building of the city and is often interpreted as an official residence. The 74-room complex was rebuilt during the reign of Gordian III"],
-    ["594703044", "about the site", "a large prehistoric farming settlement on a ridge above the river; the excavations were published in 2024", "A large, prehistoric site"],
     ["275658", "place today", "Krimda; to the west of it Taitaiya and Iknoun", "W Krimda: Taitaiya, Iknoun"],
     ["276332", "place today", "", "E Volubilis"],
     ["275715", "on the point", "the point of the source lies about 100 km south of the other places of the square of the atlas that it names (28 C5); one of the two is wrong", "BAtlas 28 C5 Sidi Hassine"],

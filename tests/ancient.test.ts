@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { becomes, corpusNumber, csvRows, datesOf, EAST_READ, erased, isRomanCity, kmWords, labelOf, leftOut, literatureOf, modernPlace, NEAR_KM, NORTH_LIMIT, oldNames, peopleOf, roughKm, sizeOf, word, type TypeRow } from '../tools/ingest/lib/ancient.ts';
 import { readJsonl } from '../tools/ingest/lib/jsonl.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
-import { pleiadesOf } from '../tools/ingest/lib/pleiades.ts';
+import { joinedChapter, pleiadesOf } from '../tools/ingest/lib/pleiades.ts';
 import type { Rec } from '../tools/ingest/lib/types.ts';
 
 const TABLE = (JSON.parse(readFileSync(join(ROOT, 'schema', 'ancient.json'), 'utf8')) as { types: Record<string, TypeRow> }).types;
@@ -120,4 +120,10 @@ test('the text of an inscription keeps the marks of its editors and says its lan
   assert.ok(texts.every((f) => f.lang === 'la' || f.lang === 'grc'));
   for (const mark of ['/', '[', ']']) assert.ok(texts.some((f) => String(f.v).includes(mark)), mark);
   assert.ok(objects.every((r) => bare.includes(r) || fact(r, 'reading')?.v));
+});
+
+test('a joined site takes a chapter only when the ancient source supports it', () => {
+  const rows = [['594703044', 'period/herders-farmers-rock-art', '4th millennium BCE, 3rd millennium BCE']];
+  assert.equal(joinedChapter('594703044', rows), 'period/herders-farmers-rock-art');
+  assert.equal(joinedChapter('275740', rows), undefined);
 });

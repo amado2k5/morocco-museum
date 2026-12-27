@@ -13,6 +13,8 @@ For at least 7,500 years before the farmers came, the people of north-west Afric
 
 The animals and plants of the farmers were not all local. Domesticated species spread into the region from the Near East, about 7,600 years ago. {cite:moubtahij-2024-isotopic-evidence-high-reliance p.2 "Neolithic|domesticated species|Near East"} [Rhafas Cave](/place/rhafas-cave/) in the north-east, where Aterians and Iberomaurusians had camped, was used again about 7,800 years ago. {cite:doerschner-2016-new-chronology-rhafas-northeast p.1 "last occupation phase|Neolithic"} Between its last hunters and these people lies a gap in the ages, and the excavators ask for more dating work to understand it. {cite:doerschner-2016-new-chronology-rhafas-northeast p.26 "Neolithic|gap"}
 
+At [Oued Beht](/monument/oued-beht-archaeological-site/) in the fourth and third millennia BCE, a farming settlement stood on a ridge above the river. {cite:pleiades 594703044}
+
 South of the Atlas the land looked different then. From about 14,500 to 5,000 years ago rain made the Sahara green, with lakes, grass and herds. {cite:salem-2025-ancient-dna-green-sahara p.1 "African Humid Period|savannah|water bodies"} Herding spread through it. Two women who lived among herders in the Libyan Sahara have been studied. Most of their ancestry came from an old North African line, and the authors conclude that herding passed from group to group more than it travelled with new people. {cite:salem-2025-ancient-dna-green-sahara p.1 "pastoralism spread through cultural diffusion|Takarkori"}
 
 ## Pots from across the strait

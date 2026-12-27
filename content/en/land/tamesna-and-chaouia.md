@@ -12,6 +12,8 @@ Remains of very early humans were found in a [quarry at Casablanca](/monument/th
 
 Rome's rule along this coast ended near Sala, at the mouth of the Bou Regreg. {cite:augustin-bernard-le-maroc p.33 "Sala Colonia|limite|monde romain"}
 
+The ridge at [Oued Beht](/monument/oued-beht-archaeological-site/) in Khemisset Province held a farming settlement in the fourth and third millennia BCE. {cite:pleiades 594703044}
+
 ## The Barghawata
 
 The [Barghawata](/state/barghawata/) were an Amazigh people of the Masmuda. Ibn Khaldun wrote in the fourteenth century that they held the first rank among them when Islam came. {cite:ibn-khaldun-histoire-des-berberes v.2 p.134 "Berghouata|Berghousta|empire"} They had rulers of their own for a long time. Leo tells of a preacher who freed the people from tribute and ruled for 35 years. {cite:leo-africanus-the-history-and-description-of-africa v.2 p.193 "Chemim|prophet|heretike"} Sources and scholars hold different positions on what the Barghawata believed; the museum's page about them tells of it.

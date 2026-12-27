@@ -30,7 +30,7 @@ const FOLDER = 'places/pleiades/', TABLE = 'datasets/edh/edh_data_text.csv';
 const LIST = process.argv.includes('--list');
 const json = <T>(path: string): T => JSON.parse(readFileSync(path, 'utf8')) as T;
 type Hand = {
-  types: Record<string, TypeRow>; joined: string[][]; entities: string[][]; modern: string[][]; apart: string[][]; east: string[][]; held: string[][];
+  types: Record<string, TypeRow>; joined: string[][]; joinedPeriods: string[][]; entities: string[][]; modern: string[][]; apart: string[][]; east: string[][]; held: string[][];
   /** An own fact from the words of the source: the key, the fact, the value, the words that carry it. It stands in the place of a fact that the tool reads under the same name; an empty value takes that one away. */
   notes: [string, string, string, string][];
   found: [string, string, string | null, string][]; holders: Record<string, [string, string]>;
@@ -84,6 +84,15 @@ for (const [p, q, id] of hand.joined) {
   const place = byPleiades.get(p!) ?? stop(`schema/ancient.json (joined): Pleiades has no ${p} in the frame`), rec = byId.get(id!) ?? stop(`schema/ancient.json (joined): no record ${id}`);
   if (rec.ext?.wikidata !== q) stop(`schema/ancient.json (joined): ${id} is not ${q}`);
   if (!rec.geo || distanceKm(rec.geo as [number, number], place.geo) > 5) stop(`schema/ancient.json (joined): the point of ${id} and that of ${p} lie more than 5 km apart`);
+}
+for (const [p, chapter, periods] of hand.joinedPeriods) {
+  const place = byPleiades.get(p!);
+  const id = joined.get(p!);
+  if (!place || !id || periodsOf(place) !== periods) throw new Error(`schema/ancient.json (joinedPeriods): check the place and periods of ${p}`);
+  const record = byId.get(id);
+  if (!record?.rel?.some(([pred, target, meta]) => pred === 'in_period' && target === chapter && typeof meta?.s === 'number' && record.src[meta.s]?.id === PLEIADES && record.src[meta.s]?.loc === p)) {
+    stop(`schema/ancient.json (joinedPeriods): ${id} needs the sourced chapter ${chapter}; run wikidata.ts first`);
+  }
 }
 for (const [p, q] of hand.entities) if (!entities.has(p!)) stop(`schema/ancient.json (entities): the stored ${q} does not carry the id ${p}`);
 

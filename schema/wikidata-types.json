@@ -397,5 +397,7 @@
     ["Q131137318", "The Great Mosque of Taourirt", "The label names Taourirt and the place is Temara, two towns far from each other. No other statement says which one is right."],
     ["Q24273546", "Irhtem mine", "Its point lies 53 km from the town that the source leads to, and the source names a mining district only. The place cannot be settled."]
   ],
-  "same": []
+  "same": [
+    ["Q141814080", "Oued Beht", "monument/oued-beht-archaeological-site", "The two entries name the same archaeological site in Khemisset Province in Arabic. This point matches Pleiades 594703044 and lies within 150 metres of Q141636099."]
+  ]
 }
