@@ -5599,6 +5599,49 @@
       "tie": "The decrees concerned ownership in Morocco."
     },
     {
+      "id": "event/parliamentary-election-of-1977",
+      "kind": "election",
+      "label": "Morocco’s parliamentary election of 1977",
+      "desc": "The election of the Chamber of Representatives under the constitution of 1972.",
+      "start": {
+        "y": 1977,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Election",
+          "v": "3 June 1977",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ier-final-report-vol-1-fr",
+          "loc": "p.45"
+        },
+        {
+          "id": "source/constitution-of-morocco-1972-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p.113"
+        }
+      ],
+      "tie": "The election of the Moroccan parliament."
+    },
+    {
       "id": "event/siege-of-melilla-under-sidi-mohammed",
       "kind": "siege",
       "label": "The siege of Melilla under Sidi Mohammed",
