@@ -304,7 +304,8 @@ checker reads the cited page of the document itself.
 - **The class** is the one of the manifest line (stricter than rule 14 of work order 08 for the texts of the Digithèque MJP; `QUESTIONS.md`, entry 10), unless the words of the holder in that line forbid copying: then it is
   `read-only`, whatever else they open. The census authority opens its figures under CC BY 4.0 and closes its documents, so
   its note is read and cited, and never copied. A line of the class `official` (a law, by article 8 of Law 2-00) gives `official-cite`. `basis` holds the licence statement of the line, word for word, and
-  `licence_url` its address. The tool compares both with the line. Where the line gives no address, the record says so. `official-cite`: the museum cites the document and may quote one short
+  `licence_url` its address. The tool compares both with the line. A line can give the code of the licence without its address (`cc-by-4.0`): then the address must be the one of that
+  very licence and version. `official-cite`: the museum cites the document and may quote one short
   phrase under the name of its author. `read-only`: it cites the text, tells it in its own words, and quotes nothing.
   The museum copies neither a file nor its text, and the page of the source says the rule.
 - **A part of another source** says so with `of`: the note of the census authority on the main results is a record of its
@@ -366,11 +367,11 @@ title. No tool here makes a network request. A document that is not on the drive
 
 ### What the shelf holds (27 December 2026)
 
-162 documents and articles, 8,227 pages, and one table:
+164 documents and articles, 8,237 pages, and one table:
 
-- 68 papers of the United Nations on Western Sahara: reports of the Secretary-General, resolutions and lists of the Security Council,
-  resolution 1514 (XV) of the General Assembly in a transcription, and pages of the mission MINURSO, which are cited for numbers and
-  dates only. Newer ones, S/2025/612 and S/2026/781, could not be fetched;
+- 69 papers of the United Nations on Western Sahara: reports of the Secretary-General, resolutions and lists of the Security Council,
+  resolution 1514 (XV) of the General Assembly in a transcription, and pages of the mission MINURSO; its two lists are cited for
+  the numbers of the papers only. Newer ones, S/2025/612 and S/2026/781, could not be fetched;
 - the overview of the case of 1975 by the International Court of Justice, and a decision of the African Union;
 - constitutions: the draft of 1908 and the texts of 1962 to 1996 in French, and the constitution of 2011 in Arabic, French and English;
 - treaties and declarations from 1845 to 1975 in French, and the volume of the State Department with the treaties of many states to
@@ -378,11 +379,11 @@ title. No tool here makes a network request. A document that is not on the drive
   the editor's introduction, which is not the words of the treaty;
 - 12 texts of the official gazette and of the General Secretariat of the Government, three speeches of the king (one in three languages), and the reports of the state's own councils and commissions since 1999;
 - 13 publications of the census authority on 2014 and 2024 (`read-only`: its terms open the figures, not the document);
-- 23 articles on the first people and on old DNA, 21 of them CC BY;
+- 23 articles on the first people and on old DNA, 21 of them CC BY, and one in Spanish on the medieval sites of the eastern Rif (CC BY);
 - the record of the earthquake of 8 September 2023 at the USGS (public domain);
 - the World Development Indicators for Morocco (CC BY), the table.
 
-By class: 109 `read-only`, 30 `official-cite`, 22 `cc-by`, one `us-gov`, one `pd`. Two scans have no text yet and wait for the ground
+By class: 109 `read-only`, 31 `official-cite`, 23 `cc-by`, one `us-gov`, one `pd`. Two scans have no text yet and wait for the ground
 work: the convention of Madrid of 1880 and the treaty of Fez of 1912 in the treaty series of France.
 
 ## Open for Set 6

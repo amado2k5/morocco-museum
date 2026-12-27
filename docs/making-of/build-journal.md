@@ -610,3 +610,18 @@ year 1911 that the first repair had taken away. About a hundred records still ha
 
 **What waits.** 447 records have no look at their title page yet: that is round 2, order 23. 145 volumes that the ground work has read are not in its index yet.
 Two treaties of the shelf are scans without text.
+
+## 27 December 2026: requests and research data (work order 09)
+
+24 sets of open research data lay on the drive, and each has one written answer now. An article in Spanish on the medieval sites of the eastern Rif stands on
+the shelf of documents. The lists of a research project on Arab-Andalusian music are a source record, ready for the account that needs them. Four sets are links that wait for
+a page. 18 are not used: six speak of living people, their voices, their bodies or their households, and twelve fit no page of the museum.
+
+The three resolutions of the United Nations that came by request were read in full beside their files. The transcription of resolution 380 has two slips and probably a third, and a later paper on the shelf quotes one
+phrase of it in other words; its record says so. The
+mission's list of reports gives another day than the report prints for four of its ten reports, so the museum cites the list for the numbers only.
+
+A fresh reader found that the new article could not be built: its journal prints the year between the volume and the pages, and its day in figures. The
+first run had stopped there and its last command had still ended well, so the run looked green. The check reads both forms now.
+
+**What was slow.** The shelf step read 8,000 small files one after another from a slow drive and took twelve minutes. It reads four documents at a time now.
