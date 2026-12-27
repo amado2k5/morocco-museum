@@ -199,7 +199,7 @@
       "id": "place/rhafas-cave",
       "kind": "cave",
       "label": "Rhafas Cave",
-      "desc": "Cave in the Oujda mountains with layers of stone tools and later traces of Neolithic occupation.",
+      "desc": "Cave in the Oujda mountains with layers of stone tools and later traces of Neolithic life.",
       "geo": [
         34.557778,
         -1.873889
@@ -238,7 +238,7 @@
           "s": 2
         },
         {
-          "k": "latest occupation",
+          "k": "latest use",
           "v": "Neolithic",
           "s": 3
         }
