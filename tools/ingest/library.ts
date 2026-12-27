@@ -196,10 +196,11 @@ for (const g of ordered) {
 
   const names: Name[] = book.names.map((n) => ({ ...n, s: s0 }));
   const dates = printDates(printed, said.whole ? 'title page' : 'catalogue');
+  const from = sYear || src.length > 1 ? { s: sYear } : {};   // a record with two sources says which one gives the year, also when it is the first
   const rec: Rec = {
     id, kind: book.kind, label: book.label, names, ...(book.desc ? { desc: book.desc } : {}),
-    ...(dates.start ? { start: { ...dates.start, ...(sYear ? { s: sYear } : {}) } } : {}),
-    ...(dates.end ? { end: { ...dates.end, ...(sYear ? { s: sYear } : {}) } } : {}),
+    ...(dates.start ? { start: { ...dates.start, ...from } } : {}),
+    ...(dates.end ? { end: { ...dates.end, ...from } } : {}),
     facts, ext: first.ia ? { ia: first.ia } : { aco: first.aco! },
     lic: lic.cls, page, x: x as Record<string, unknown>, src, prov: { by: BY, v: RULES_VERSION }, imp: 3,
   };
