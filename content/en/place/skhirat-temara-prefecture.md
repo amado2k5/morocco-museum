@@ -6,7 +6,7 @@ care: violence
 
 Between Rabat and Casablanca the coast is rock, sand and the mouths of short rivers. This strip, with [Temara](/place/temara/), [Skhirat](/place/skhirat/) and the beach of [Harhoura](/place/harhoura/), is the prefecture.
 
-Some of the oldest ornaments of Africa come from it. In El Mnasra cave, people collected small sea shells and wore them; archaeologists have studied more than 270 from one layer. {cite:campmas-2026-aterian-shell-beads-coastal p.1 "El Mnasra|272|Témara"} They date from about 115,000 to 94,000 years ago. {cite:campmas-2026-aterian-shell-beads-coastal p.2 "115 and 94|El Mnasra"}
+Some of the oldest ornaments of Africa come from it. In [El Mnasra Cave](/place/el-mnasra-cave/), people collected small sea shells and wore them; archaeologists have studied more than 270 from one layer. {cite:campmas-2026-aterian-shell-beads-coastal p.1 "El Mnasra|272|Témara"} They date from about 115,000 to 94,000 years ago. {cite:campmas-2026-aterian-shell-beads-coastal p.2 "115 and 94|El Mnasra"}
 
 For long after, written sources tell mainly of the road. At Temara stood a kasbah with bastions and battlements around a mosque and its minaret. The protectorate put a stud of Syrian, Anglo-Barb and English horses in it from 1912. {cite:le-maroc-monmarche p.200 "Temara|1912|étalons syriens|anglo-barbes"} Skhirat was then a railway stop beside an old kasbah, among orchards of fig trees. {cite:le-maroc-monmarche p.199 "Skrirat|ancienne kasba|figuiers"}
 

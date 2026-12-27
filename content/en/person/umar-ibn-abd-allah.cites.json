@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ibn-al-athir-al-kamil","loc":"p.68","hash":"2874473f7ae1456e","status":"verified","by":"hint","terms":["Ismail"],"hint":["Ismâ","quint","Tanger"],"offset":0,"leaf":"https://archive.org/details/ibnelathirannale00ibna/page/n66"},
+{"s":"source/ibn-al-athir-al-kamil","loc":"p.68","hash":"90eb5b3724e42e66","status":"verified","by":"hint","terms":["Ismail","Allah","Umar"],"missing":["Ubayd"],"hint":["Ismâ","Tanger","Moradi"],"offset":0,"leaf":"https://archive.org/details/ibnelathirannale00ibna/page/n66"},
+{"s":"source/ibn-al-athir-al-kamil","loc":"p.69","hash":"55e4f5abaab42868","status":"verified","by":"hint","terms":["Maysara"],"missing":["Matghari"],"hint":["Tanger","Meysera","khalifat"],"offset":0,"leaf":"https://archive.org/details/ibnelathirannale00ibna/page/n67"},
+{"s":"source/ibn-idhari-al-bayan-al-mughrib-fagnan","loc":"v.1 p.60","hash":"430d75fbb57ac28a","status":"verified","by":"hint","missing":["Muslims"],"hint":["Moràdi","quint","convertis"],"offset":0,"leaf":"https://archive.org/details/bub_gb_MiyHAAAAMAAJ/page/n58"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.1 p.363","hash":"2d1fe1abd212073e","status":"verified","by":"hint","missing":["Amazigh"],"hint":["esclaves","brebis","laine"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-1/page/n362"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.1 p.363","hash":"b26c0af749edd4a1","status":"verified","by":"hint","terms":["Ubayd","Allah"],"missing":["Habhab"],"hint":["Omar","Meicera","gouverneur"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-1/page/n362"}
+]}
