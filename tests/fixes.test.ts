@@ -1,7 +1,7 @@
 // The repairs of single records (schema/record-fixes.json) and the rules of dates that go with them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { betterLine, fixesFile, formerTable, leftOutReader, textReader, withCare, withCareById, withFormer } from '../tools/ingest/lib/fixes.ts';
+import { addedReader, betterLine, fixesFile, formerTable, leftOutReader, textReader, withCare, withCareById, withFormer } from '../tools/ingest/lib/fixes.ts';
 import { activeText, CHAPTERS, chaptersOfSpan, signIsMissing, twoParents } from '../tools/ingest/lib/chronology.ts';
 import type { Rec, Rel } from '../tools/ingest/lib/types.ts';
 
@@ -126,4 +126,14 @@ test('a name of somebody else goes from the names of the entity, and a row that 
   const unused = leftOutReader([['Q1', 'Mary', 'name', 'another', 'why']]);
   unused.apply({ q: 'Q1', en: 'Mary', aar: ['مارية'], c: {} });
   assert.throws(() => unused.done(), /has no name with the value "another"/);
+});
+
+test('the tie, the chapter and the flag that a person decided reach one record, and a row without a record stops the run', () => {
+  const file = { ties: [['person/a', 'A', 'Sultan.', 'why']], chapters: [['person/a', 'A', 'period/x', 'why']], flags: [['person/b', 'B', 'western-sahara', 'why']] };
+  const r = addedReader(file);
+  assert.deepEqual(r.of('person/a', 'A'), { tie: 'Sultan.', chapter: 'period/x', flags: [] });
+  assert.throws(() => r.done(), /flags.*person\/b/);
+  assert.deepEqual(r.of('person/b', 'B'), { flags: ['western-sahara'] });
+  r.done();
+  assert.throws(() => addedReader(file).of('person/a', 'Another'), /calls person\/a "A"/);
 });

@@ -1,6 +1,6 @@
 # Work order 02 · The records of islam.museum that touch Morocco, read-only
 
-State: the first run was done on 27 December 2026: 255 records (`05-ingest.md`, section 8). The second run waits for orders 03, 04 and 05. Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+State: the first run was done on 27 December 2026: 249 records (`05-ingest.md`, section 8). The second run waits for orders 03, 04 and 05. Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
 not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal

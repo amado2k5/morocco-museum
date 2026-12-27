@@ -10,6 +10,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { otherYears } from '../ingest/lib/rule.ts';
 import type { DateV, Rec } from '../ingest/lib/types.ts';
+import { editionYear } from '../../site/lib/edition.ts';
 import { ROOT, type Check, type Problem } from './lib.ts';
 
 type Life = Pick<Rec, 'id' | 'start' | 'end'>;
@@ -69,9 +70,34 @@ export function ruleOutsideLife(r: Pick<Rec, 'start' | 'end' | 'rel'>): string |
   return undefined;
 }
 
+/** A thing that a person founded or ordered, and that began after the person had died. */
+const MADE_BY = new Set(['founded_by', 'commissioned_by']);
+export function madeAfterDeath(pred: string, thing: Pick<Rec, 'start'>, maker: Life): string | undefined {
+  const [began, died] = [year(thing.start), year(maker.end)];
+  return MADE_BY.has(pred) && began !== undefined && died !== undefined && began > died ? `begins in ${began}, and ${maker.id} died in ${died}` : undefined;
+}
+
+/** One man is not the brother of a father and of his child. `rels` gives the links of a person by the id. */
+export function siblingOfTwoAges(rec: Pick<Rec, 'id' | 'rel'>, rels: (id: string) => Rec['rel']): string | undefined {
+  const siblings = (rec.rel ?? []).filter((x) => x[0] === 'sibling_of').map((x) => x[1]);
+  for (const s of siblings) {
+    const parent = (rels(s) ?? []).find((x) => x[0] === 'child_of' && siblings.includes(x[1]));
+    if (parent) return `is a sibling of ${parent[1]} and of ${s}, the child of ${parent[1]}`;
+  }
+  return undefined;
+}
+
+/** Words of a trial or of an arrest: the page of a living person tells of an office, a work, sport or the arts (docs/editorial/frames.md, frame 7). */
+const TRIAL = /\b(?:arrest(?:ed)?|sentenced?|convicted|imprison(?:ed|ment)|jailed|detained|on trial|charged with|royal pardon)\b/i;
+/** The words in the text of a person of whom no death is known and who was born less than 100 years before `now`. */
+export function trialOfTheLiving(rec: Pick<Rec, 'start' | 'end' | 'desc' | 'x'>, now: number): string | undefined {
+  if (rec.end || !rec.start || rec.start.y < now - 100) return undefined;
+  return TRIAL.exec(`${rec.desc ?? ''} ${String(rec.x?.summary ?? '')}`)?.[0];
+}
+
 export const livesCheck: Check = {
   name: 'lives',
-  about: 'people who are tied to each other or to an event lived at one time, and no rule lies outside the life of the ruler',
+  about: 'people who are tied to each other or to an event lived at one time, no rule lies outside the life of the ruler, nobody founded a thing after death, and no text tells of the trial of a living person',
   run() {
     const problems: Problem[] = [];
     const life = new Map<string, Life>();
@@ -89,7 +115,26 @@ export const livesCheck: Check = {
         });
       }
     }
+    const relOf = new Map(people.map((p) => [p.rec.id, p.rec.rel]));
+    const now = editionYear();
+    for (const cls of ['monument', 'state', 'work', 'group']) {
+      const dir = join(ROOT, 'data', cls);
+      if (!existsSync(dir)) continue;
+      for (const f of readdirSync(dir).filter((x) => x.endsWith('.jsonl')).sort()) readFileSync(join(dir, f), 'utf8').split('\n').forEach((text, i) => {
+        if (!text) return;
+        const rec = JSON.parse(text) as Rec;
+        for (const [pred, to] of rec.rel ?? []) {
+          const maker = life.get(to);
+          const why = maker && madeAfterDeath(pred, rec, maker);
+          if (why) problems.push({ file: `data/${cls}/${f}`, line: i + 1, message: `${rec.id} ${pred} ${to}: ${rec.label} ${why}` });
+        }
+      });
+    }
     for (const { file, line, rec } of people) {
+      const two = siblingOfTwoAges(rec, (id) => relOf.get(id));
+      if (two) problems.push({ file, line, message: `${rec.id} ${two}` });
+      const trial = trialOfTheLiving(rec, now);
+      if (trial) problems.push({ file, line, message: `${rec.id}: the text of a living person has the words of a trial ("${trial}")` });
       for (const [pred, to] of rec.rel ?? []) {
         const other = life.get(to);
         const why = other && notAtOneTime(pred, rec, other);

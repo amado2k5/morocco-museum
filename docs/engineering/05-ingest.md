@@ -577,8 +577,15 @@ with the record that cites it. Since work order 02 the rule stands for the whole
 - A link that islam.museum itself marks "low confidence" ties nothing: most of those were read out of a name like al-Fasi, which can be
   the name of the teacher. 39 people wait for that reason.
 - A published record whose own text calls it a draft waits (`saysDraft`): one, the Battle of the Nobles.
-- A record that a reader leaves out has a row with the reason in `schema/im-out.json`: two. The tool stops when a row is not needed.
+- A record that a reader leaves out has a row with the reason in `schema/im-out.json`: three. The tool stops when a row is not needed.
 - A concept comes only with a row in `schema/topics.json`; the others are leads in the report. No published one is linked today.
+
+**Doubt.** islam.museum marks a link "medium" (most often "pending a second source") or "low". The page says both words beside the link. A link of
+medium confidence ties a record to the country; one of low confidence does not. A link that is said twice stands without the doubt when one of the two has none.
+
+**What a person decided.** The tie, the chapter and the flags are this museum's additions, and a rule makes them from the links. Where the rule reads them
+wrongly, a row of `schema/record-fixes.json` gives the right one with its reason: `ties` ("Died in Marrakech" for a man who was killed outside
+the town), `chapters`, and `flags` (the standing note for a text that names the territory; the check `territory` asks for that row).
 
 **The source of a date.** A date that names sources at islam.museum has as its `s` the first of them that this museum has;
 a date that names none has the record of islam.museum itself, because that is where the museum has the value from.
@@ -601,24 +608,24 @@ sources add up to the list.
 | Sources | 450 | imported when an imported record cites them |
 | Names no place, state or person of this museum | 2,296 | person 821, event 504, concept 423, work 225, place 127, building 80, group 64, polity 40, object 12 |
 | Names one, and a draft at islam.museum | 206 | person 99, event 55, place 29, building 19, group 2, polity 2 |
-| Names one, and left out | 8 | no English label: person 5; a row of `schema/im-out.json`: person 1, work 1; its text calls it a draft: event 1 |
-| Written | 255 | person 64, event 2, building 1, and 188 sources |
+| Names one, and left out | 9 | no English label: person 5; a row of `schema/im-out.json`: person 2, work 1; its text calls it a draft: event 1 |
+| Written | 249 | person 63, event 2, building 1, and 183 sources |
 
 Phase A had written 87: person 23, event 2, building 1, and 61 sources. Seven people are one record with a record of Wikidata. One pair looks alike and
-is two people: Ibn Qatral and Abu Yahya ibn Abd al-Haqq. No record has words of the Qur'an as typed text, and none is of a person who is
-never shown.
+is two people: Ibn Qatral and Abu Yahya ibn Abd al-Haqq. No record has words of the Qur'an as typed text. Two
+are people who are never shown: Idris I and Idris II, by hand and in doubt (`QUESTIONS.md`, entry 7).
 
-**Read after the run.** All 67 records that are no source were read.
+**Read after the run.** All 67 records that were no source were read, and a fresh reader read them again; one of them left (a living person whose text tells of a trial).
 
 **Open for phase B.**
 
-- 2,296 records name nothing of this museum. Nobody has read yet which of them name a state, a person or a place that a
+- 2,296 records name nothing of this museum, or only through a link that islam.museum doubts (39 people). Nobody has read yet which of them name a state, a person or a place that a
   later set brings, and which only mention Morocco. The work order runs again after the states, the people and the monuments.
 - To tell islam.museum, and not to change here: Hassan I dies in both Marrakesh and Tadla; al-Khushani dies in both Fez and Béjaïa; two
   records are one caliph Abd al-Wahid; the Battle of the Nobles is published with the text of a draft; five people have no English label.
 - islam.museum gives Idris I a death in Meknes. This museum does not change it; islam.museum should look at it.
-- The chapter of a person with no other record is the one ten years before the death. Idris I, who died in 791, falls into the
-  chapter before his dynasty's for that reason.
+- The chapter of a person without an office is the one ten years before the death, or thirty years after the birth. Where that is wrong for the
+  person that the text describes, a row of `schema/record-fixes.json` (`chapters`) gives it.
 
 ## The hosts of the harvest and their robots.txt (read on 26 December 2026)
 

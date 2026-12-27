@@ -75,3 +75,14 @@ doubt, such as al-Wansharisi, Ibn al-Banna al-Marrakushi and Ahmad al-Mansur.
 2. It stands here as a work about the Marinid Sultanate.
 
 **Pick:** 1.
+
+## 7. Order 02: how far down the line does the rule "never shown" go
+
+**Found.** The rule names the prophets, the Companions and the household of the Prophet, and decides a doubt for the flag. islam.museum calls
+Idris I a Hasanid. The Saadians and the 'Alawis state such a descent too, up to the kings of today, whose photographs are public.
+
+1. Idris I and Idris II have the flag, and nobody after them by descent alone.
+2. No flag by descent alone after the household itself.
+3. The flag for every house that states the descent.
+
+**Pick:** 1, built. It hides nothing that the museum has: no picture of either is linked today.

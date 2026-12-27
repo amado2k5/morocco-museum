@@ -117,7 +117,9 @@
       "wikidata": "Q12209838",
       "label": "Kharija bin Huzafa",
       "why": "A Companion. The sister museum named this person by hand. The id and the English label were read back from the Wikidata API on 26 December 2026; the entity is not in the stored copy, so no record is made from it today. Listed so that a later harvest cannot show the person."
-    }
+    },
+    {"wikidata": "Q438601", "label": "Idris Ibn Abdallah", "why": "Idris I. The text of islam.museum calls him \"the Hasanid refugee to the Maghreb\": the sources count him in the line of al-Hasan. The rule names the household of the Prophet and draws no line under it. In doubt, flagged; the question of the line is in docs/work-orders/QUESTIONS.md. The label was read back from the compact Wikidata file on 26 December 2026."},
+    {"wikidata": "Q922653", "label": "Idris II", "why": "The son of Idris I. In doubt, flagged, for the same reason. The label was read back from the compact Wikidata file on 26 December 2026."}
   ],
   "records": []
 }

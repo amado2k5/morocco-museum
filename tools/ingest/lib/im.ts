@@ -45,6 +45,8 @@ export const PRED: Record<string, string> = {
 };
 /** The words of a relation that stays a fact, where the predicate read as words would say something else. */
 const SAID: Record<string, string> = { author_of: 'author of', in_reign_of: 'in the reign of' };
+/** The mark of a link that ties nothing: a link of "medium" confidence is shown with its mark, and still ties. */
+const LOW = 'low confidence';
 const words = (type: string): string => SAID[PRED[type] ?? ''] ?? (PRED[type] ?? type).replace(/_/g, ' ');
 
 const KIND: Record<string, Record<string, string>> = {
@@ -176,15 +178,21 @@ export function baseRecord(im: Im, id: string, c: Context): Rec {
     const pred = PRED[type];
     const target = pred ? c.resolve(to) : undefined;
     const s = cite(sources);
-    const low = confidence === 'low';
+    // What islam.museum itself calls "medium" (most often "pending a second source") or "low" is said on the page.
+    const cert = confidence === 'low' ? LOW : confidence === 'medium' ? 'medium confidence' : undefined;
+    // Said twice, once with a doubt: the link that has no doubt stands.
     if (pred && target) {
-      if (target !== id && !rel.some((r) => r[0] === pred && r[1] === target)) rel.push([pred, target, { s, ...(low ? { cert: 'low confidence' } : {}) }]);
+      if (target === id) return;
+      const there = rel.find((r) => r[0] === pred && r[1] === target);
+      if (!there) rel.push([pred, target, { s, ...(cert ? { cert } : {}) }]);
+      else if (!cert && there[2]?.cert) there[2] = { s };
       return;
     }
     const label = string(c.targets.get(to)?.label.en) || string(c.targets.get(to)?.label.ar);
     if (!label) return;
-    const v = `${label}${low ? ' (low confidence)' : ''}`;
-    if (!facts.some((f) => f.k === words(type) && f.v === v)) facts.push({ k: words(type), v, s });
+    const same = facts.find((f) => f.k === words(type) && String(f.v).replace(/ \((?:low|medium) confidence\)$/, '') === label);
+    if (!same) facts.push({ k: words(type), v: `${label}${cert ? ` (${cert})` : ''}`, s });
+    else if (!cert && same.v !== label) { same.v = label; same.s = s; }
   };
   for (const r of (im.relations ?? []) as any[]) link(String(r?.type), r?.target, r?.sources, r?.confidence);
   link('commissioned_by', im.patron);
@@ -354,8 +362,11 @@ export class Joiner {
     const { start, end } = rec;
     const c = person ? (end ? chapterForDate(end, end.y - 10) : start ? chapterForDate(start, start.y + 30) : undefined)
       : start ? chapterForDate(start, start.y, end) : end ? chapterForDate(end, end.y - 1 || -1) : undefined;
-    if (c) this.chapter(c.id, { s: this.from({ id: OWN_SOURCE, note: 'The cut of the story into chapters is the museum\'s own.' }), by: 'date' });
+    if (c) this.chapter(c.id, { s: this.own(), by: 'date' });
   }
+
+  /** The museum itself as the source of a chapter. */
+  own(): number { return this.from({ id: OWN_SOURCE, note: 'The cut of the story into chapters is the museum\'s own.' }); }
 
   tie(text: string): void { if (!this.rec.tie) { this.rec.tie = text; this.said.push('tie'); } }
   flag(f: string): void { if (!this.rec.flags?.includes(f)) { (this.rec.flags ??= []).push(f); this.said.push(`flag: ${f}`); } }
@@ -431,7 +442,7 @@ const LINE: [string, string][] = [
 export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): string | undefined {
   const parts: string[] = [];
   const named = (pred: string, only = /^(?:place|state|person)\//): string => {
-    const labels = (rec.rel ?? []).filter((x) => x[0] === pred && !x[2]?.cert && only.test(x[1]) && labelOf(x[1]))
+    const labels = (rec.rel ?? []).filter((x) => x[0] === pred && x[2]?.cert !== LOW && only.test(x[1]) && labelOf(x[1]))
       .map((x) => `${x[1].startsWith('state/') ? 'the ' : ''}${labelOf(x[1])}`);
     return labels.length > 1 ? `${labels.slice(0, -1).join(', ')} and ${labels.at(-1)}` : labels[0] ?? '';
   };
@@ -455,7 +466,7 @@ export function tieOf(rec: Rec, labelOf: (id: string) => string | undefined): st
  * come. A link that islam.museum itself holds for doubtful ties nothing: most of those were read out of a name like
  * al-Fasi, which can be the name of the teacher.
  */
-export const reasonsOf = (rec: Rec): string[] => [...new Set((rec.rel ?? []).filter((x) => /^(?:place|state|person)\//.test(x[1]) && !x[2]?.cert).map((x) => `${x[0]} ${x[1]}`))];
+export const reasonsOf = (rec: Rec): string[] => [...new Set((rec.rel ?? []).filter((x) => /^(?:place|state|person)\//.test(x[1]) && x[2]?.cert !== LOW).map((x) => `${x[0]} ${x[1]}`))];
 
 /** Some published records of islam.museum say in their own text that they are drafts. The text decides, and the record waits. */
 export const saysDraft = (im: Im): boolean => /^\s*draft (?:card|record|entry)\b/i.test(String(im.summary?.en ?? ''));

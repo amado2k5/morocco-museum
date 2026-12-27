@@ -11,7 +11,7 @@ import { copyProblems, shapeProblems } from '../tools/check/im.ts';
 import { baseRecord, CLASS, dateOf, Joiner, kindOf, reasonsOf, resolver, sameThing, saysDraft, tieOf, type Context, type Im, type Target } from '../tools/ingest/lib/im.ts';
 import { ownedByIm, recordLine } from '../tools/ingest/lib/jsonl.ts';
 import { Registry } from '../tools/ingest/lib/registry.ts';
-import type { Rec } from '../tools/ingest/lib/types.ts';
+import type { Rec, Rel } from '../tools/ingest/lib/types.ts';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const KINDS = JSON.parse(readFileSync(join(ROOT, 'schema', 'kinds.json'), 'utf8')).kinds as Context['kinds'];
@@ -204,4 +204,20 @@ test('the chapter of a person who held an office is the chapter of the office; t
   // An office outside the life says nothing.
   const wrong = founder(); wrong.chapterOfDates([{ from: 1200, to: 1210 }], from);
   assert.equal(chapter(wrong)?.[1], 'period/arab-conquest-great-revolt');
+});
+
+test('a link of medium confidence is shown with its mark, and it still ties', () => {
+  const rec = { ...base(), rel: [['died_in', 'place/fez', { s: 0, cert: 'medium confidence' }]] as Rel[] };
+  assert.deepEqual(reasonsOf(rec), ['died_in place/fez']);
+  assert.equal(tieOf({ ...rec, id: 'person/x' }, () => 'Fez'), 'Died in Fez.');
+});
+
+test('a link that is said twice, once with a doubt, stands once and without the doubt', () => {
+  const links = (list: unknown[]) => baseRecord({ id: 'person/x', class: 'person', label: { en: 'X' }, relations: list } as unknown as Im, 'person/x', {
+    commit: 'c', kinds: {}, hasSource: () => false, resolve: (id) => (id === 'place/fez' ? id : undefined),
+    targets: new Map([['place/granada', { id: 'place/granada', label: { en: 'Granada' } }]]),
+  });
+  const twice = (target: string) => [{ type: 'born_in', target, confidence: 'medium' }, { type: 'born_in', target }];
+  for (const list of [twice('place/granada'), twice('place/granada').reverse()]) assert.deepEqual(links(list).facts, [{ k: 'born in', v: 'Granada', s: 0 }]);
+  for (const list of [twice('place/fez'), twice('place/fez').reverse()]) assert.deepEqual(links(list).rel, [['born_in', 'place/fez', { s: 0 }]]);
 });

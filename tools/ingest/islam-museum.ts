@@ -15,7 +15,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { quranIn } from '../check/quran.ts';
 import { findBlocked } from '../safety/blocked.ts';
-import { formerIdsOfFixes } from './lib/fixes.ts';
+import { addedReader, formerIdsOfFixes } from './lib/fixes.ts';
 import { baseRecord, CLASS, dateOf, hasCopy, imFile, isLocated, Joiner, NEEDS_TIE, readCopy, reasonsOf, resolver, sameThing, saysDraft, textLinks, tieOf,
   type Context, type Im } from './lib/im.ts';
 import { IM_VERSIONS } from './lib/im-version.ts';
@@ -151,10 +151,16 @@ const leadsTo = (r: Rec): Rec => ({ ...r, rel: (r.rel ?? []).map(([p, t, q]) => 
 const out = new Map<string, Rec[]>();
 const push = (r: Rec) => { const c = r.id.slice(0, r.id.indexOf('/')); out.set(c, [...(out.get(c) ?? []), r]); };
 const neverShown: string[] = [];
+/** What a person read and decided for one record: its tie, its chapter, its flag. Nothing of islam.museum's own words changes. */
+const byHand = addedReader();
 for (const c of chosen) {
   const id = idOf.get(c.im.id)!;
   const cls = CLASS[c.im.class]!;
   const j = new Joiner(baseRecord(c.im, id, second));
+  const hand = byHand.of(c.im.id, c.im.label.en);
+  if (hand.tie) j.tie(hand.tie);
+  if (hand.chapter) j.chapter(hand.chapter, { s: j.own(), by: 'hand' });
+  for (const f of hand.flags) j.flag(f);
   if (c.other) j.join(leadsTo(c.other));
   {
     const q = cls === 'person' ? String(c.im.external_ids?.wikidata ?? '') : '';
@@ -181,6 +187,7 @@ for (const c of chosen) {
   push(rec);
   count('written', c.im);
 }
+byHand.done();
 // A date that the reader of dates does not know is left out, and the run says so.
 const unread = chosen.flatMap((c) => ['born', 'died', 'start', 'end'].filter((k) => c.im[k]?.edtf && !dateOf(c.im[k])).map((k) => `${c.im.id} ${k} ${c.im[k].edtf}`));
 const known = new Set(valuesFile().occupation.known);

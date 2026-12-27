@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { flagHolders } from '../tools/ingest/lib/frame.ts';
-import { holderProblems, MARK, recordProblems, strayNotes, territoryProblems } from '../tools/check/territory.ts';
+import { holderProblems, MARK, recordProblems, strayNotes, territoryProblems, textProblems } from '../tools/check/territory.ts';
 import { territoryParts } from '../site/templates/territory.ts';
 
 const WITH = `<aside class="notice territory" aria-labelledby="h-territory"><h2 ${MARK}>Western Sahara</h2></aside>`;
@@ -105,4 +105,12 @@ test('the line of a flagged record names the owner of the division', () => {
 test('a page with the note whose record has no flag is a problem; the page of the marked land is not', () => {
   const [pages] = site({ 'place/fez/': WITH, 'place/meknes/': '<h1>Meknes</h1>', [`${LAND}/`]: WITH });
   assert.deepEqual(strayNotes(['place/fez', 'place/meknes', 'place/no-page', LAND], [LAND], pages).map((p) => p.file), ['dist/place/fez/index.html']);
+});
+
+test('a text of islam.museum that names the territory needs the flag', () => {
+  const rec = (summary: string, more = {}) => ({ id: 'person/x', own: 'im' as const, label: 'X', x: { summary }, ...more });
+  assert.match(textProblems([rec('He built the town of Smara.')])[0]!.message, /names "Smara"/);
+  assert.deepEqual(textProblems([rec('He built the town of Smara.', { flags: ['western-sahara'] })]), []);
+  assert.deepEqual(textProblems([rec('Khalifa over the southern provinces under Hassan I.')]), [], 'the south of the country in the nineteenth century: a reader decides');
+  assert.deepEqual(textProblems([rec('He built Smara.', { own: undefined })]), [], 'the other tools set the flag by the statements');
 });

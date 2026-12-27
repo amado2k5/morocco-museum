@@ -55,6 +55,12 @@ export type FixFile = {
   /** Wikidata id, label, a Tifinagh form of the source that is a true other name of the place, evidence. */
   tifinagh: string[][];
   arabic: string[][];
+  /** What this museum adds to a record of islam.museum where the rule reads the links wrongly: the id there, the label there, the line of the tie, the reason. */
+  ties: string[][];
+  /** The same for the chapter: the id there, the label there, the chapter, the reason. */
+  chapters: string[][];
+  /** The same for a flag of schema/flags.json: the id there, the label there, the flag, the reason. */
+  flags: string[][];
   /** Former id, id today. */
   former: string[][];
 };
@@ -176,6 +182,28 @@ export function textReader(rows: string[][] = fixesFile().texts) {
     done(): Map<string[], string[]> {
       for (const row of rows) if (!used.has(row)) throw new Error(`schema/record-fixes.json (texts): no text of ${row[0] === '*' ? 'islam.museum' : row[0]} has the words "${row[1]}"`);
       return used;
+    },
+  };
+}
+
+/**
+ * The tie, the chapter and the flags that a person decided for a record of islam.museum. `of` gives them for one record;
+ * `done` stops the run when a row found no record.
+ */
+export function addedReader(file: Pick<FixFile, 'ties' | 'chapters' | 'flags'> = fixesFile()) {
+  const used = new Set<string[]>();
+  const rowsOf = (list: 'ties' | 'chapters' | 'flags', id: string, label: string): string[] => file[list].filter((r) => r[0] === id).map((r) => {
+    if (r[1] !== label) throw new Error(`schema/record-fixes.json (${list}) calls ${id} "${r[1]}"; islam.museum has "${label}"`);
+    used.add(r);
+    return r[2]!;
+  });
+  return {
+    of(id: string, label: string): { tie?: string; chapter?: string; flags: string[] } {
+      const [tie, chapter] = [rowsOf('ties', id, label)[0], rowsOf('chapters', id, label)[0]];
+      return { ...(tie ? { tie } : {}), ...(chapter ? { chapter } : {}), flags: rowsOf('flags', id, label) };
+    },
+    done(): void {
+      for (const list of ['ties', 'chapters', 'flags'] as const) for (const r of file[list]) if (!used.has(r)) throw new Error(`schema/record-fixes.json (${list}): no record of islam.museum that stands here is ${r[0]} "${r[1]}"`);
     },
   };
 }

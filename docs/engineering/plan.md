@@ -276,7 +276,7 @@ To see the list with every reason: `npm test 2>&1 | grep '^﹣'`.
   - The Tifinagh form of Talmest ends in a stray letter in the source (that of El Hanchane is not shown any more). Aguinane, Al Oued and Ourika show a
     form that the loose comparison lets through and that reads like another word. Each needs a source of IRCAM.
 - From phase A, the records of islam.museum (26 December):
-  - Done in work order 02, first run (27 December): the rule stands for the whole list and wrote 255 records. 206 records that name something
+  - Done in work order 02, first run (27 December): the rule stands for the whole list and wrote 249 records. 206 records that name something
     here are drafts at islam.museum and are left out (D73). When they are published there, a new copy brings them.
     `$MUSEUM_WORK/im/report.json` lists them. The second run follows orders 03, 04 and 05.
   - Settled: a person who held an office stands in the chapter of the office; ten years before the death is the rule for
