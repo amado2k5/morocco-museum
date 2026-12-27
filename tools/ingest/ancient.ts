@@ -18,6 +18,7 @@ import { allRecords, writeShards } from './lib/jsonl.ts';
 import { liveLines } from './lib/manifest.ts';
 import { RAW, ROOT, WORK } from './lib/paths.ts';
 import { Registry } from './lib/registry.ts';
+import { findBlocked } from '../safety/blocked.ts';
 import { slugify } from './lib/slug.ts';
 import type { Fact, Rec, Rel, Src } from './lib/types.ts';
 import { best, HARVESTED, val, wdEntities, type WdEntity } from './lib/wd.ts';
@@ -157,7 +158,7 @@ for (const r of rows) {
   const chapter = start ? chapterForYear(Math.round((start.y + end!.y) / 2)) : undefined;
   if (chapter) rel.push(['in_period', chapter.id, { s: 0, by: 'date' }]);
   const lang = r.nl_text === 'G' ? 'grc' : 'la';
-  const facts: Fact[] = [{ k: 'text', v: r.btext!, s: 0, lang }, { k: 'reading', v: r.atext!, s: 0, lang }];
+  const facts: Fact[] = ([['text', r.btext!], ['reading', r.atext!]] as const).filter(([, v]) => !findBlocked(v).length).map(([k, v]) => ({ k, v, s: 0, lang }));
   const say = (k: string, v: string | undefined, l?: string) => { if (v) facts.push({ k, v, s: 0, ...(l ? { lang: l } : {}) }); };
   say('type', type && doubted(type)); say('carrier', support && doubted(support)); say('material', material && doubted(material)); say('size', sizeOf(r));
   say('ancient place', r.fo_antik!.replace(/^(.*), bei(\??)$/, 'near $1$2').replace(/^(.*) - (.*), inter$/, 'between $1 and $2'));
@@ -167,10 +168,10 @@ for (const r of rows) {
   say('literature', literature.join('; '));
   const label = `${what} from ${named} (${number})`;
   const id = registry.mint('object', [slugify(`inscription from ${named} ${number}`)], [`edh:${hd}`]);
-  const on = support && !support.doubt ? ` on ${article(support.word)}${material && !material.doubt ? ` of ${material.word}` : ''}` : material && !material.doubt ? ` on ${material.word}` : '';
+  const on = support && !support.doubt ? ` on ${article(support.word)}${material && !material.doubt ? ` of ${material.word}` : ''}` : material && !material.doubt ? ` in ${material.word}` : '';
   objects.push({
     id, kind: 'inscription', label, desc: `${lang === 'grc' ? 'Greek' : 'Latin'} ${what === 'Inscription' ? 'inscription' : what[0]!.toLowerCase() + what.slice(1)}${on}, ${tie[0]!.toLowerCase()}${tie.slice(1)}.`, tie,
-    ...(start ? { start, end } : {}), rel, facts, ext: { edh: hd },
+    ...(start ? { start, end } : {}), rel, facts, ext: { edh: hd }, x: { titled: 'museum' },
     src: [{ id: EDH, loc: hd, url: `https://edh.ub.uni-heidelberg.de/edh/inschrift/${hd}`, at: HARVESTED }], prov: PROV, imp: 3,
   });
 }

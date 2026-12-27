@@ -710,3 +710,18 @@ nearest town lies across a border, and labels with the code of an apostrophe in 
 
 **What is not done.** Five museums stand in historic buildings, and the pages do not tie the two yet: Dar Batha, Dar Si Said, Dar Jamai, Dar el Bacha and Bab el-Okla. The burial place of al-Suhayli waits for a source. Entries 23 to 26 of
 `QUESTIONS.md` have the open choices.
+
+## 27 December 2026: the ancient places and the inscriptions (work order 07)
+
+The museum has 120 more ancient places and its first 293 inscriptions. The places come from Pleiades, the inscriptions from the database of Heidelberg.
+
+**The places.** The frame around the museum holds 329 rows of Pleiades. Ten are places that the museum had, and they carry the id of Pleiades now. 120 are records, and each says which commune it lies near. 83 built places are left
+out, most of them because they lie in Spain or Algeria. Peoples and roads make no place: 17 and 22 rows wait as leads. Three places lie in Ceuta and Melilla and wait for the three sentences on the status of the two towns.
+
+**The inscriptions.** 274 stand at the place of their find, 156 of them at Volubilis. 19 name no place that the museum can hold with certainty, and the tool gives the reason for each. The text keeps the marks of its editors, and beside it
+stands the reading with the letters that they supply. Only 40 have a date in the source.
+
+**A licence for data.** Both sources ask for credit, and Heidelberg asks for the same terms for what is made from its rows. The records say so, and the page prints the credit.
+
+**Five museums and their buildings.** Order 05 left them open. Dar Batha, Dar Si Said, Dar Jamai, Dar el Bacha and Bab el-Okla each have the tie to the museum inside now. On the way the address of a museum of
+the list proved to hang on the order of the rows. It comes from the name and the town alone now, and a test holds it.

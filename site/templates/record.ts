@@ -430,6 +430,7 @@ function imCredit(store: Store, r: R): Raw | '' {
 
 /** Whose title stands at the head of an object: the words are the holder's, and the museum says so. */
 function titleLine(store: Store, r: R): Raw | '' {
+  if (r.x?.titled === 'museum') return h`<p class="rec-no">${t('rec.title.museum')}</p>`;
   const by = r.cls === 'object' && typeof r.x?.titled === 'string' ? store.byId.get(r.rel?.find((e) => e[0] === 'held_by')?.[1] ?? '') : undefined;
   if (!by) return '';
   return h`<p class="rec-no">${t(`rec.title.${r.x!.titled as string}`, by.label.replace(/^The /, 'the '))}</p>`;

@@ -88,8 +88,12 @@ test('the files of the museum: Sala of Morocco, Lixus the town, and near without
 });
 
 test('the text of an inscription keeps the marks of its editors and says its language', () => {
-  const texts = objects.map((r) => fact(r, 'text')!);
+  const texts = objects.flatMap((r) => fact(r, 'text') ?? []);
+  // The tool leaves the text and its reading out together, and on two inscriptions only.
+  const bare = objects.filter((r) => !fact(r, 'text'));
+  assert.equal(bare.length, 2);
+  assert.ok(bare.every((r) => !fact(r, 'reading')));
   assert.ok(texts.every((f) => f.lang === 'la' || f.lang === 'grc'));
   for (const mark of ['/', '[', ']']) assert.ok(texts.some((f) => String(f.v).includes(mark)), mark);
-  assert.ok(objects.every((r) => fact(r, 'reading')?.v));
+  assert.ok(objects.every((r) => bare.includes(r) || fact(r, 'reading')?.v));
 });

@@ -311,3 +311,32 @@ granaries by a village.
 2. A door with fewer than five examples is not shown until then.
 
 **Pick:** 1, built.
+
+## 31. Order 07: two sites have the name Sidi Said
+
+**Found.** Wikidata has a Sidi Said beside Volubilis and gives it the id 275721 of Pleiades. Pleiades puts that id 20 km further south, at Meknes. The two are two sites of one name.
+
+1. The museum has the site of Pleiades alone, and does not take the entity.
+2. Both sites are records, each with the commune that it lies near.
+
+**Pick:** 1, built. No other source on the shelf tells of the site beside Volubilis.
+
+## 32. Order 07: the signs in the reading of an inscription
+
+**Found.** Heidelberg writes signs of its own. `$` and `&` stand for a broken edge in the reading of about 50 stones, a bar stands before the word for a century of soldiers, and 11 readings have `#` or pointed
+brackets. The page shows them as they are.
+
+1. They stay, and nothing on the page explains them.
+2. The page says what each sign means, in one line under the text, from the guide of the database.
+3. The museum turns them into the usual signs of the editions.
+
+**Pick:** 1 is built, and 2 is the next step. 3 changes the words of the source, and a wrong turn would be hard to see.
+
+## 33. Order 07: the old name of the museum of Rabat
+
+**Found.** The source says that five of the stones are in the archaeological museum of Rabat. Wikidata gives that name as another name of the museum of history and civilisations.
+
+1. The five stones are held by that museum.
+2. The holder is a fact in the words of the source, without a tie.
+
+**Pick:** 1, built.
