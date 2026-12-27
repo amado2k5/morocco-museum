@@ -1,0 +1,27 @@
+{
+  "by": "Claude Opus 5.6",
+  "written": "2026-12-27",
+  "cards": [
+    {
+      "id": "creed",
+      "matter": "What did the Barghawata believe, and what was their scripture?",
+      "order": "faith",
+      "views": [
+        {
+          "label": "The Sunni writers",
+          "holder": "Al-Bakri and Ibn Khaldun, in the French translations of William de Slane",
+          "kind": "tradition",
+          "stated": "1068",
+          "says": "Both writers hold that the Barghawata had left Islam: Ibn Khaldun writes that Salih rejected the Qur'an and took the role of a prophet, {cite:ibn-khaldun-histoire-des-berberes v.2 p.135 \"Saleh|prophète\"} and al-Bakri speaks of their \"infidelity\". {cite:al-bakri-description-de-lafrique-septentrionale p.270 \"fausses doctrines|Temim\"} Al-Bakri, who wrote down what their envoy told in Cordoba, says that Salih ibn Tarif came forward as a prophet and claimed to have received a book from God, which his people still read. {cite:al-bakri-description-de-lafrique-septentrionale p.259 \"prophète|Saleh\"} He describes a scripture of eighty chapters, most of them named after prophets, {cite:al-bakri-description-de-lafrique-septentrionale p.268 \"quatre-vingts|Jonas\"} and rules of fasting and prayer that differ from those of the Muslims. {cite:al-bakri-description-de-lafrique-septentrionale p.265 \"redjeb|moharrem\"} Ibn Khaldun repeats the account and calls these teachings impious. Both report that Salih also said that he was the Mahdi. {cite:al-bakri-description-de-lafrique-septentrionale p.260 \"Mehdi|Saleh\"} {cite:ibn-khaldun-histoire-des-berberes v.2 p.137 \"Mehdi|impies\"}"
+        },
+        {
+          "label": "Academic study",
+          "holder": "The French Scientific Mission in Morocco, in its volume on the Chaouia, published under the French Residency",
+          "kind": "scholars",
+          "stated": "1915",
+          "says": "The study calls al-Bakri's statements one-sided, and holds that the Barghawata may have stayed closer to Islam than he says. {cite:villes-et-tribus-du-maroc-vol-1 p.180 \"on-dit|excessif\"} The study thinks it fairly likely that at least part of them were already Muslims when they fought beside the Kharijites. {cite:villes-et-tribus-du-maroc-vol-1 p.178 \"Kharidjites|assez probable\"} It notes that all is known from hearsay brought to Cordoba, and that Sunni writers readily ascribed strange teachings to other groups. It thinks it possible that Salih gave his people an Amazigh form of Islam, \"very heretical\" in its words, or that they simply remained more or less Kharijites. That they were as little Muslim as the Almoravids and Almohads claimed seems excessive to it. {cite:villes-et-tribus-du-maroc-vol-1 p.180 \"on-dit|excessif\"}"
+        }
+      ]
+    }
+  ]
+}
