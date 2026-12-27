@@ -29,6 +29,11 @@ test('the page of a door has one dot for each example with a position, and the w
     const placed = (store.inDoor.get(d.id) ?? []).filter((r) => r.geo && !r.flags?.includes('doubtful-position')).length;
     assert.equal(html.match(/<circle class="pm-tag"/g)?.length ?? 0, placed, d.id);
     assert.equal(html.includes('id="h-word"'), Boolean(at(d.id).names?.length), d.id);
+    if (d.ar_source) {
+      const rec = at(d.id);
+      assert.deepEqual(rec.src[rec.names![0]!.s!], d.ar_source);
+      assert.ok(html.includes(d.ar_source.loc), d.id);
+    }
     assert.equal(pages.has(`/${d.id}/show/`), html.includes('/show/"'));
   }
   assert.match(String(wordSection(at('door/mellah'), new Notes())), /<bdi lang="ar" dir="rtl">[^<]+<\/bdi> <span class="meta">Arabic, Arabic letters<\/span><sup class="cite">/);
