@@ -21,7 +21,7 @@ import type { DateV } from './types.ts';
 type Fact = { k: string; v: unknown };
 type Person = { id: string; desc?: string; start?: { y?: number }; end?: unknown; facts?: Fact[]; rel?: [string, string, ...unknown[]][]; prov?: { by?: string } };
 /** The table of schema/living.json. */
-export type Living = { born_from: number; words: string[]; occupations: string[]; genres: string[]; movements: string[]; movement_names: string[]; lines: Record<string, string> };
+export type Living = { born_from: number; words: string[]; occupations: string[]; public: string[]; genres: string[]; movements: string[]; movement_names: string[]; lines: Record<string, string> };
 /** The table in the form that the guard reads. */
 export type Guard = { born_from: number; words: Set<string>; occupations: Set<string>; genres: Set<string>; movements: Set<string>; movement_names: Set<string>; lines: Record<string, string> };
 
