@@ -74,7 +74,7 @@ Read this list after every compaction. A line is ticked only when a tool result 
   The last steps of phase A (the rewrite, pull request 30, the handoff's sections 2 and 8) were done by Claude Opus 5.6, after the
   founder switched the model; everything before them by Claude Fable 5.2 and its helpers.
 
-- **26 Dec, evening.** `main` is at `9b4b07b`. Merged since the entry below, each through its pull request: the documents shelf (9),
+- **26 Dec, evening.** `main` is at `6ca4eaa`. Merged since the entry below, each through its pull request: the documents shelf (9),
   the comparison with the sister museum (11), Set 4 (10), the records of islam.museum (12), the perspectives card (13), the
   objects and the media tools (14), the preview deploy (16), the atlas (15), the classes (19), the hard block for the old copies (20),
   the import by manifest (18), the example accounts (21), the checks (17), two accounts with a care row for a chapter (23), the engine

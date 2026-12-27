@@ -100,8 +100,12 @@ and of al-Thurayya are signed rows of `schema/licence-statements.json`.
     (`places/osm/morocco-rivers.geojson`) is withdrawn and is never used. `places/osm/morocco-rivers-overpass.geojson` (nine rivers,
     255 lines, through Overpass) is used only after a line in `docs/work-orders/QUESTIONS.md` or in the handoff says that the
     founder confirmed the rule on published APIs in this museum's chat. Even then the one short line of the Bou Regreg is not drawn
-    as the whole river. The world file of OpenStreetMap that the ground work is cutting is not read before a message of the ground
-    work names the cut and its sha256.
+    as the whole river. The ground work has cut Morocco from the
+    world file of OpenStreetMap of 21 December 2026 (its message of 26 December): `/Volumes/LaCie/country-museums/osm/extracts/morocco.osm.pbf`,
+    sha256 `f01d08562236257a131d9a32a30382e298e1f5d75bf84ac91cf1775decd3d4f8`, ODbL 1.0, with its line in
+    `manifests/harvest_manifest-osm.jsonl`. The rivers can come from it, without Overpass. Copy the file to the Mac's own disk before you read
+    it. What is made from it stands apart from CC0 data, with "© OpenStreetMap contributors". Its boundaries follow who controls the ground:
+    no line of Western Sahara is drawn from it except as that source's view, with its date.
 16. A road is no proof of trade, of an army or of a pilgrimage. The page says who used it only with a source.
 17. **The floor.** The Roman route has its page. Another road has a page when it has two stops with records and a stretch between
     them that a book names. The rest is a row on the page of the place.

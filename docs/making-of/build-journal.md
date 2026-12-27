@@ -519,3 +519,6 @@ ids as left out by the hard block, two of them people. It protected nothing that
 be said. It is gone, and a test fails when such a row returns.
 
 **Decision.** D79.
+
+**A second rewrite.** The founder read of the five ids and had them taken out of the history too. The tools of the first rewrite were there, so
+it took one pass: 483 commits, two files, 15 branches, one push. Every branch was compared with the old one commit by commit before it.

@@ -14,7 +14,7 @@ for the ground work or for the founder. No order waits as a whole. What phase A 
   - **Settled:** decision D68, item 9. The class, the credit and the notice are copied from the licence file, and the full build waits
     for nothing (order 13, rule 13).
 - **14 · The cut of the world file of OpenStreetMap.** It is not read before a message names the cut and its sha256.
-  - **Settled:** order 14, rule 15. The file is not used until a message names it.
+  - **Settled:** order 14, rule 15. The message came on 26 December 2026; the rule names the file and its sha256.
 
 ## The founder
 

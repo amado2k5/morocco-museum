@@ -1039,8 +1039,12 @@ Asked in the conversation, answered by the founder in the founder's own words, o
    read against the list, the six ids and the private list of ids: nothing is left but the list, its test and one test
    row with an id. The same scan of the old history found the rows, so it can see them. The plan, the orders and the
    state list now name the new hashes. The live preview keeps its name: it was built from the commit `4416d80`, which is
-   `a1dbb9f` in the new history. A clone or a branch from before the rewrite is never pushed again: it would bring the
-   old rows back.
+   `a1dbb9f` in the new history. A clone or a branch from before the
+   rewrite is never pushed again: it would bring the old rows back.
+   *A second, small rewrite the same night*, at the founder's word ("rewrite the five ids"): a table of the museum's own had marked five ids of
+   Wikidata as left out by the hard block, and one line of a test named one of them. The five rows and that line are out of every commit. 483
+   commits before and after; no author, date or title changed; the files of `main` the same byte for byte; 15 branches moved in one push, and
+   the release tag did not. The documents name the hashes after the second rewrite. A clone from before it is not pushed either.
 3. *One book is allowed* ("allow the book"). One scholarly title in the library's lists only looks like a match. It is an
    exact exception: the full string as the lists give it, with who decided and when. The same words in any other string
    are refused. No document, message or commit of this museum writes those words; it is "the look-alike title".
