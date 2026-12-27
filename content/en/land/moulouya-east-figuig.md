@@ -12,7 +12,7 @@ The plants of the steppe are few and tough. Esparto grass, which fears damp, hol
 
 ## The first people
 
-The cave of Rhafas, in the north-east, has layers that run from the Middle Stone Age to the first farmers. {cite:doerschner-2016-new-chronology-rhafas-northeast p.1 "Rhafas|Neolithic"} At the cave of Taforalt people lived between about 15,000 and 13,000 years ago. The chemistry of their teeth and bones shows that much of their food was plants. Until then, most scholars had thought that people before farming lived mainly on meat. {cite:moubtahij-2024-isotopic-evidence-high-reliance p.1 "15,000|plant-based|animal proteins"}
+[Rhafas Cave](/place/rhafas-cave/), in the north-east, has layers that run from the Middle Stone Age to the first farmers. {cite:doerschner-2016-new-chronology-rhafas-northeast p.1 "Rhafas|Neolithic"} At the cave of Taforalt people lived between about 15,000 and 13,000 years ago. The chemistry of their teeth and bones shows that much of their food was plants. Until then, most scholars had thought that people before farming lived mainly on meat. {cite:moubtahij-2024-isotopic-evidence-high-reliance p.1 "15,000|plant-based|animal proteins"}
 
 ## A town on the road
 
