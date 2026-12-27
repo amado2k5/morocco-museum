@@ -6,7 +6,7 @@ care: violence
 
 Between the hills of the Beni Snassen and the sea lies the plain of the Trifa, and the river Kiss closes it in the east, where Algeria begins. [Berkane](/place/berkane/) stands in the plain, [Saidia](/place/saidia/) on the beach, and [Ahfir](/place/ahfir/) at the border.
 
-The oldest story of the province lies under the hills. In the cave of Taforalt, called the cave of pigeons, {cite:hesperis-annual-volume-1953 p.90 "Snassen|Pigeons"} people of the Stone Age buried their dead. Diggers found one grave with the skulls of three wild sheep laid out like a star, and the body of a baby curled up against a stone. {cite:hesperis-annual-volume-1953 p.116 "mouflons|bébé"}
+The oldest story of the province lies under the hills. In [Taforalt Cave](/place/taforalt-cave/), called the cave of pigeons, {cite:hesperis-annual-volume-1953 p.90 "Snassen|Pigeons"} people of the Stone Age buried their dead. Diggers found one grave with the skulls of three wild sheep laid out like a star, and the body of a baby curled up against a stone. {cite:hesperis-annual-volume-1953 p.116 "mouflons|bébé"}
 
 The sharifs of [Zegzel](/place/zegzel/) had their zawiya in these gorges. Its founder, Moulay Ahmed, died there; the study that tells of him gives the year as 1155 of the Hijra and as 1842, and the two do not agree. His sons lived there together, but his grandsons fell into violent quarrels. Some of them left, and founded zawiyas of their own. {cite:revue-africaine-vol-53 p.137 "Zegzel|1842|disputes"}
 
