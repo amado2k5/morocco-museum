@@ -369,7 +369,9 @@ function derive(store: Store): void {
     return undefined;
   };
   for (const r of all) {
-    if (r.cls !== 'place' && r.cls !== 'monument' && r.cls !== 'land') continue;
+    // A person or event can also have a land stated directly by its source.
+    const hasLand = r.rel?.some((e) => e[0] === 'in_land');
+    if (r.cls !== 'place' && r.cls !== 'monument' && r.cls !== 'land' && !hasLand) continue;
     const found = landOf(r);
     if (found) { r.land = found[0]; r.landBy = found[1]; }
   }

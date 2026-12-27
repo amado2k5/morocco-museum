@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/ibn-al-athir-al-kamil","loc":"p.69","hash":"233054d0a0f0b32c","status":"verified","by":"hint","hint":["Khaled","embus","tués"],"offset":0,"leaf":"https://archive.org/details/ibnelathirannale00ibna/page/n67"},
+{"s":"source/ibn-idhari-al-bayan-al-mughrib-fagnan","loc":"v.1 p.62","hash":"96f80658d2d5fe7c","status":"verified","by":"hint","missing":["Ifriqiya"],"hint":["Khàlid","nobles","Meysera"],"offset":0,"leaf":"https://archive.org/details/bub_gb_MiyHAAAAMAAJ/page/n60"},
+{"s":"source/ibn-idhari-al-bayan-al-mughrib-fagnan","loc":"v.1 p.62","hash":"de53758a8791f531","status":"verified","by":"hint","missing":["Habib","Ubayda"],"hint":["Chélif","Meysera"],"offset":0,"leaf":"https://archive.org/details/bub_gb_MiyHAAAAMAAJ/page/n60"},
+{"s":"source/ibn-idhari-al-bayan-al-mughrib-fagnan","loc":"v.1 p.63","hash":"975ed6b6088bf874","status":"verified","by":"hint","terms":["Maysara"],"hint":["Tàhert","Tanger","Meysera"],"offset":0,"leaf":"https://archive.org/details/bub_gb_MiyHAAAAMAAJ/page/n61"},
+{"s":"source/ibn-idhari-al-bayan-al-mughrib-fagnan","loc":"v.1 p.63","hash":"c068018ee2e6b021","status":"verified","by":"hint","hint":["Meysera","administration","mort"],"offset":0,"leaf":"https://archive.org/details/bub_gb_MiyHAAAAMAAJ/page/n61"},
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.1 p.343","hash":"a901725f1d6a435c","status":"verified","by":"hint","terms":["Nobles"],"missing":["Battle"],"hint":["Combat des nobles","Habib"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-1/page/n342"}
+]}

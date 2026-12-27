@@ -4,7 +4,7 @@ written: 2026-12-27
 care: violence, slavery
 ---
 
-In 122 of the Hijra (740) the Amazigh leader Maysara and his men killed the governor of Tangier, Umar ibn Abd Allah, and set off a revolt that broke the rule of the caliphs in the far west. {cite:ibn-khaldun-histoire-des-berberes v.1 p.363 "Meicera|(740)|gouverneur"} The governors, Ibn Khaldun writes, had demanded beautiful Amazigh women as slaves; and whole flocks were killed for the skin of one or two unborn lambs. {cite:ibn-khaldun-histoire-des-berberes v.1 p.363 "belles esclaves berbères|brebis"} Tangier looks across a narrow sea to Europe, and many powers from across the water have held it. Its census count is {{fact:population}}.
+In 122 of the Hijra (740) the Amazigh leader [Maysara al-Matghari](/person/maysara-al-matghari/) and his men killed the governor of Tangier, [Umar ibn Abd Allah](/person/umar-ibn-abd-allah/), and set off a revolt that broke the rule of the caliphs in the far west. {cite:ibn-khaldun-histoire-des-berberes v.1 p.342 "122|Tanger|Meicera"} {cite:ibn-khaldun-histoire-des-berberes v.1 p.363 "Meicera|(740)|gouverneur"} The governors, Ibn Khaldun writes, had demanded beautiful Amazigh women as slaves; and whole flocks were killed for the wool of one or two unborn lambs. {cite:ibn-khaldun-histoire-des-berberes v.1 p.363 "belles esclaves berbères|brebis"} Tangier looks across a narrow sea to Europe, and many powers from across the water have held it. Its census count is {{fact:population}}.
 
 ## Older than its founders
 
