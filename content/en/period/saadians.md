@@ -1,0 +1,49 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery, famine, epidemic
+---
+
+A family of sharifs from the Draa, the Saadians, came to power by fighting the Portuguese on the coast of the Sous, and from 1549 they held Fez as well as Marrakesh. {cite:al-ifrani-nuzhat-al-hadi v.2 p.40 "Saadiens|Draâ"} {cite:al-ifrani-nuzhat-al-hadi v.2 p.44 "Sous|chrétiens|guerre sainte"} {cite:al-ifrani-nuzhat-al-hadi v.2 p.75 "Fez|1549"} Their best known sultan, Ahmad al-Mansur, paid for Italian marble with Moroccan sugar, and sent an army across the desert for gold. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "marbre|sucre"} {cite:al-ifrani-nuzhat-al-hadi v.2 p.183 "Soudan|riche"} In [Marrakesh](/place/marrakech/) a visitor can walk through the bare walls of his palace and among the tombs of his house.
+
+The main witness is al-Ifrani, a Moroccan historian who wrote after the dynasty had gone, and who copied al-Mansur's own secretary. He admires the sultan. The museum has not read the chronicles of Songhay, the state that al-Mansur destroyed, and knows the people who were carried off from it only through Moroccan writers, who report some words of the scholar Ahmad Baba.
+
+## Brothers, sons and a mother
+
+The first of the family to lead told everyone that his two sons would reign. {cite:al-ifrani-nuzhat-al-hadi v.2 p.40 "deux fils|régneraient"} They did, and then fought each other. In 1539 or 1540 [Muhammad al-Shaykh](/person/muhammad-al-shaykh/) beat his elder brother [Ahmad al-Araj](/person/ahmad-al-araj/) and shut him up in Marrakesh with his children. In 1557 Turkish soldiers killed Muhammad in the Sous. At the news the governor of Marrakesh had the prisoner put to death with all his children, boys and girls of every age, so that nobody could make him sultan again. {cite:al-ifrani-nuzhat-al-hadi v.2 p.63 "vainqueur|garçons et filles|1557"}
+
+Sons of Muhammad feared the same end. When their brother [Abdallah](/person/abdallah-al-ghalib/) became sultan two of them fled to Tlemcen and lived in Algiers. One, [Abd al-Malik](/person/abu-marwan-abd-al-malik-i-saadi/), went on to Constantinople with his mother, Sahaba al-Rahmaniyya. The Ottoman sultan refused them an army at first, and they stayed until he gave way. {cite:al-ifrani-nuzhat-al-hadi v.2 p.126 "Alger|Constantinople|sa mère"} The other was the future al-Mansur. His mother, [Lalla Mas'uda](/person/lalla-masuda/), loved to build. She had the great mosque of Bab Doukkala made in Marrakesh in 1557 or 1558, gave it an income, and had a bridge put over the Umm al-Rabi'. {cite:al-ifrani-nuzhat-al-hadi v.2 p.161 "Mesaouda|mosquée|pont"}
+
+## The battle of three kings
+
+Abd al-Malik came back with his Turkish army and drove out his nephew [Muhammad al-Mutawakkil](/person/abu-abdallah-mohammed-ii-saadi/). A letter that al-Ifrani copies throws it in the nephew's face that he had run from Marrakesh by night, leaving his daughters, wives, sisters and aunts without so much as a doorkeeper. {cite:al-ifrani-nuzhat-al-hadi v.2 p.143 "citadelle|filles|tantes"} It is the voice of his enemies.
+
+The nephew turned to [Sebastian](/person/sebastian-of-portugal/), the king of Portugal, and asked him for troops. Sebastian agreed on condition that he would keep the whole coast. For the size of the army al-Ifrani found numbers from about 60,000 to 125,000 men. It began by plundering the shore. {cite:al-ifrani-nuzhat-al-hadi v.2 p.153 "Sébastien|littoral|saccager"} Abd al-Malik drew it inland over the river Makhazin and had the bridge cut behind it. {cite:al-ifrani-nuzhat-al-hadi v.2 p.154 "Elmekhâzin|pont"} On 4 August 1578 they met, near [Ksar el-Kebir](/event/battle-of-alcacer-quibir/). Abd al-Malik was ill and died in his litter as the fighting began. His chamberlain told nobody, and went from tent to tent giving orders in his name. {cite:al-ifrani-nuzhat-al-hadi v.2 p.155 "litière|chambellan"} Sebastian and Muhammad al-Mutawakkil both drowned. Few of their army escaped death or capture. The nephew's body was shown in the streets of Marrakesh and other towns. {cite:al-ifrani-nuzhat-al-hadi v.2 p.156 "noyé|Lokkos"} Three rulers were dead, and [Ahmad al-Mansur](/person/ahmad-al-mansur/) became sultan. Portugal bought its prisoners back for a very large sum. {cite:al-ifrani-nuzhat-al-hadi v.2 p.157 "1578|trois princes|racheter"}
+
+## Sugar and marble
+
+Within months al-Mansur began the [Badi Palace](/monument/el-badi-palace/), and the work went on until 1593 or 1594. Craftsmen came from every land, Europe too, so many that a market grew up at the gate of the building site. The marble of Italy was paid for in sugar, weight for weight. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "1578|artisans|sucre poids"} Presses for sugar cane stood at Marrakesh, in Haha and in Chichaoua. {cite:al-ifrani-nuzhat-al-hadi v.2 p.282 "pressoirs|Haha|sucre"} The page praises the sultan's open hand to his workers. It also keeps a receipt for a small measure of lime that one man had brought from Timbuktu, as his part of the burden laid on the people. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "chaux|charges|reçu"} On the feast of the Prophet's birth the doors were opened, and townspeople walked in among silk hangings and pools of water. {cite:al-ifrani-nuzhat-al-hadi v.2 p.261 "soie|Nativité|pièces d'eau"}
+
+## The army to the Niger
+
+Al-Mansur sent envoys to Ishaq, the ruler of Songhay, to demand obedience. Ishaq answered that he was master of his own country and owed it to no one. {cite:al-ifrani-nuzhat-al-hadi v.2 p.180 "envoyés|maître absolu|personne"} The sultan told his council that he wished to unite the forces of Islam. {cite:al-ifrani-nuzhat-al-hadi v.2 p.180 "réunir|Islam"} He added that the Sudan, the lands south of the desert, was richer than Ifriqiya and easier to win than a war with the Turks, since its soldiers had only spears and swords. {cite:al-ifrani-nuzhat-al-hadi v.2 p.183 "lances|sabres|Turcs"}
+
+His general [Judar Pasha](/person/judar-pasha/) met them on 13 February 1591, in the battle called [Tondibi](/event/battle-of-tondibi/). {cite:al-ifrani-nuzhat-al-hadi v.2 p.186 "1591|Ishâq"} The date is al-Ifrani's; the museum's record of the battle gives 12 March. {cite:wikidata Q589285} Men with javelins faced men with guns, and broke. They were cut down as they ran, crying, "We are Muslims! We are your brothers in religion!" Judar took Timbuktu and sent home ten thousand mithqals of gold and two hundred enslaved people. {cite:al-ifrani-nuzhat-al-hadi v.2 p.186 "Nous sommes musulmans|200 esclaves|1591"} His successor Mahmud sent twelve hundred more, men and women, with forty loads of gold dust. {cite:al-ifrani-nuzhat-al-hadi v.2 p.190 "200 esclaves|poudre d'or|Mahmoud"}
+
+Mahmud also arrested the scholar Ahmad Baba of Timbuktu with his whole family, in 1593. They were taken over the desert to Marrakesh in chains, the women too, and his books were plundered. {cite:al-ifrani-nuzhat-al-hadi v.2 p.190 "Ahmed Baba|chaînes|femmes"} He was freed in 1596. Al-Mansur received him from behind a curtain. Ahmad Baba told the sultan to come out if he had something to say. Then he asked why the sultan had robbed him of his books and chained him, so that he fell from his camel and broke his leg. {cite:al-ifrani-nuzhat-al-hadi v.2 p.191 "rideau|chameau|jambe"}
+
+## Captives, exiles and envoys
+
+The slave markets had two shores. Spain and Portugal made slaves of Muslims as Moroccans did of Christians. {cite:leon-godard-description-et-histoire-du-maroc p.460 "Portugal|esclavage|chrétiens"} Under the first Saadians Diego de Torres, sent by Spain to buy captives free, brought out more than seven hundred at Fez. He also sent secret reports in invisible ink, and was once thrown into the slaves' pit at [Taroudant](/place/taroudant/). {cite:leon-godard-description-et-histoire-du-maroc p.456 "Diego|rachète|esclaves"}
+
+Al-Mansur's son [Zaydan](/person/abu-al-maali-poet/) sent Joseph Pallache, a Jew of his court, as envoy to the Netherlands in 1621. {cite:hesperis-annual-volume-1947 p.361 "Joseph Pallache|1621"} Joseph's sons had much influence with the sultan. {cite:hesperis-annual-volume-1947 p.362 "Pallache|Juifs|Pays-Bas"} At [Salé](/place/sale/) lived Andalusis, people who had come over from Spain. Zaydan sent four hundred of them to fight in the Draa. Most deserted, and the town threw off his rule. {cite:al-ifrani-nuzhat-al-hadi v.2 p.460 "Andalous|Salé|Zîdân"} Some had not given up the old country. In 1631 the people from Hornachos, in the kasbah of Rabat, offered to hand it to the king of Spain if he would let them go home. {cite:hesperis-annual-volume-1955 p.18 "Hornacheros|casba|Espagne"}
+
+## Plague, and a kingdom in pieces
+
+Plague came in 1598 or 1599 and stayed for years, on the plains and in the mountains. Al-Mansur died of it outside Fez in August 1603. {cite:al-ifrani-nuzhat-al-hadi v.2 p.326 "peste|1598|1603"} His sons fought over what he left. On 24 September 1610 Zaydan's troops sacked Fez, after he had had men and women who came to greet him stripped of their clothes. {cite:al-ifrani-nuzhat-al-hadi v.2 p.421 "Zîdân|vêtements|1610"} In 1658 or 1659 the last Saadian sultan, al-Abbas, went to make peace with the Shabana, his mother's kin, and they killed him. {cite:al-ifrani-nuzhat-al-hadi v.2 p.449 "Chebâna|oncles maternels"} Marrakesh swore loyalty to their chief, Abd al-Karim. In his time came a hunger so great that people ate the dead. {cite:al-ifrani-nuzhat-al-hadi v.2 p.498 "famine|1070|cadavres"} The [Saadian](/state/saadi-dynasty/) century was over.
+
+## What remains
+
+- [Badi Palace](/monument/el-badi-palace/) in Marrakesh: the walls and basins of the palace that sugar paid for.
+- [Saadian Tombs](/monument/saadian-tombs/): al-Mansur was brought here from Fez. {cite:al-ifrani-nuzhat-al-hadi v.2 p.327 "mausolée|Chérifs"}
+- [Bab Doukkala Mosque](/monument/bab-doukkala-grand-mosque/): the mosque of his mother, Mas'uda.
