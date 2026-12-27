@@ -61,6 +61,9 @@ test('research data that is not used has its folder, its title and a reason, no 
   assert.match(gapProblems(with_(['a-model', 'A model', row[2]!]), keys()).join(), /its folder and its title/);
   assert.match(gapProblems(with_(['zenodo/a-model', 'A model', 'See https://example.org for it']), keys()).join(), /no link/);
   assert.match(gapProblems(with_(row), { ...keys(), data: new Set(['zenodo/a-model']) }).join(), /names a use of them/);
+  assert.match(gapProblems(with_(), { ...keys(), settledData: new Set(['zenodo/a-model']) }).join(), /no row of `datasets` gives the reason/);
+  assert.match(gapProblems(with_(row), { ...keys(), settledData: new Set() }).join(), /no settled row/);
+  assert.deepEqual(gapProblems(with_(row), { ...keys(), settledData: new Set(['zenodo/a-model']) }), []);
 });
 
 test('each of the 24 sets of research data of work order 09 has one answer: a use, a page that waits for it, or a reason', () => {

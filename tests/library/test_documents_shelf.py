@@ -363,6 +363,18 @@ class Shelf(unittest.TestCase):
         self.assertFalse(documents.names_licence('cc-by-sa-4.0', by4))
         self.assertFalse(documents.names_licence('cc-by-4.0-igo', by4))
 
+    def test_an_article_without_xml_prints_its_volume_and_its_day(self):
+        entry = {'slug': 'a-dig', 'label': 'A dig', 'body': 'Journal of Digs', 'authors': ['Ana Ruiz'], 'volume': '45, 55-63', 'date': '2020-04-21', 'doi': '10.1/x'}
+        line = {'source_url': 'https://example.org/x.pdf', 'doi': '10.1/x'}
+        page = 'JOURNAL OF DIGS 45 (2020): 55-63. A dig. Ana Ruiz. Aceptado: 14-4-2020. Publicado: 21-4-2020.'
+        self.assertEqual(documents.check_printed(entry, [page], line), [])
+        self.assertEqual(documents.check_printed({**entry, 'date': '2020'}, [page.replace('45 (2020): 55', '45, 55')], line), [])
+        self.assertEqual(documents.doi_of({'license': 'cc-by-4.0 (Zenodo record 1, DOI 10.5281/zenodo.1)'}), '10.5281/zenodo.1')
+        self.assertIsNone(documents.doi_of({'license': 'CC BY 4.0'}))
+        for wrong in ({'volume': '46, 55-63'}, {'volume': '45, 55-64'}, {'date': '2020-04-22'}, {'date': '2021'}, {'doi': '10.1/y'}, {'authors': ['Ana Diaz']}):
+            with self.assertRaises(documents.Fault):
+                documents.check_printed({**entry, **wrong}, [page], line)
+
     def test_the_resolutions_of_wikisource_have_their_pages_and_no_marks(self):
         rows = {e['slug']: e for e in json.loads((ROOT / 'schema' / 'documents.json').read_text(encoding='utf-8'))['documents']}
         self.assertEqual([rows[s]['pages'] for s in ('un-ga-res-1514-1960', 'un-s-res-380-1975', 'un-s-res-1754-2007')], [7, 1, 1])

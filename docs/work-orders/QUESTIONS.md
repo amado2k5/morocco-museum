@@ -140,3 +140,14 @@ Both open the text to every use with the name of the author.
 2. The article is cited and nothing of it is copied, until the journal says which one holds.
 
 **Pick:** 1, built. The museum copies nothing of the article today, so no use rests on the difference.
+
+## 13. Order 09: resolution 380 (1975) in two wordings
+
+**Found.** The transcription of resolution 380 on Wikisource calls in paragraph 3 upon "Morocco and all other parties concerned and interested". The comments of
+the Government of Morocco in a report of 2002 (S/2002/41, page 16) quote the resolution with the words "all parties concerned and interested". The transcription also has slips. The museum
+holds no copy from the United Nations.
+
+1. The transcription stays on the shelf, its record names the difference, and no page quotes paragraph 3 until a copy from the United Nations is there.
+2. The transcription leaves the shelf, and resolution 380 is told from the papers that speak of it.
+
+**Pick:** 1, built. A copy from the United Nations is a line for the ground work's list of requests.

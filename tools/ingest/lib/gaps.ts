@@ -59,7 +59,7 @@ export function gapReader(gaps: Pick<Gaps, 'left'>, home: { has(q: string): bool
 }
 
 /** What a record of today is to a Wikidata id: the id that it carries, or the ids that a table joins to it. */
-export type RecordKeys = { ids: Set<string>; byWikidata: Map<string, string>; joined: Map<string, string>; /** `met:141587` → the object with this number of its holder. */ byNumber?: Map<string, string>; /** The numbers of the articles on the documents shelf (`PMC3016289`). */ shelf?: Set<string>; /** The folders of research data that schema/imports.json uses or keeps for a page (`zenodo/medafricarbon`). */ data?: Set<string> };
+export type RecordKeys = { ids: Set<string>; byWikidata: Map<string, string>; joined: Map<string, string>; /** `met:141587` → the object with this number of its holder. */ byNumber?: Map<string, string>; /** The numbers of the articles on the documents shelf (`PMC3016289`). */ shelf?: Set<string>; /** The folders of research data that schema/imports.json uses or keeps for a page (`zenodo/medafricarbon`). */ data?: Set<string>; /** The folders of research data that schema/imports.json calls settled. */ settledData?: Set<string> };
 
 /** The problems of the list. Pure, for the test. */
 export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
@@ -98,6 +98,9 @@ export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
     if (/https?:|www\./.test(`${title} ${why}`)) out.push(`${path}: a row of research data that is not used carries no link`);
     if (recs.data?.has(path!)) out.push(`${path}: the list says that the data are not used, and schema/imports.json names a use of them`);
   }
+  // Each set has its own row in both lists, so that a new folder is never settled without a reason.
+  for (const path of recs.settledData ?? []) if (!datasets.has(path)) out.push(`${path}: schema/imports.json calls the data settled, and no row of \`datasets\` gives the reason`);
+  if (recs.settledData) for (const path of datasets) if (!recs.settledData.has(path) && !recs.data?.has(path)) out.push(`${path}: a row of \`datasets\` whose folder has no settled row in schema/imports.json`);
   const holders = new Set<string>();
   for (const h of gaps.holders ?? []) {
     if (!/^[a-z][a-z0-9-]*$/.test(h.holder ?? '') || !h.name?.trim()) out.push(`${h.holder} | ${h.name}: a row of a holder has its key and its name`);

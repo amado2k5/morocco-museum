@@ -1366,7 +1366,7 @@
       "lic": "cc-by",
       "basis": "cc-by-4.0 (Zenodo record 3757894, DOI 10.5281/zenodo.3757894)",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
-      "note": "In Spanish. Page 1 of the file is the printed page 55. The deposit on Zenodo gives the licence as CC BY 4.0, and the first page of the article prints CC BY 3.0 ES. In the text of the file the marked letters of Arabic and Amazigh names are broken, so the museum takes no spelling of a name from it."
+      "note": "In Spanish. Page 1 of the file is the printed page 55. The deposit on Zenodo gives the licence as CC BY 4.0, and the first page of the article prints CC BY 3.0 ES. In the text of the file the marked letters of Arabic and Amazigh names are broken, so the museum takes no spelling of a name from it. The table of what the medieval authors say (printed page 57) is a picture: its words are not in the text."
     },
     {
       "slug": "hublin-2017-new-fossils-jebel-irhoud",
@@ -1702,7 +1702,7 @@
       "sha256": "ad1a13c101291cc2e32a6f01d8218c76dbb6a1522caba1511ce69d3a03c16b00",
       "pages": 1,
       "lic": "official-cite",
-      "note": "The museum cites this list for the numbers of the reports only; the day beside a number can differ from the day that the report prints. The list runs from April 2016 to October 2024 and has two resolutions among the reports. A notice above it says that the mission ceased its operations on 1 November 2026."
+      "note": "The museum cites this list for the numbers of the reports only. For four of its ten reports the day beside the number is not the day that the report on the shelf prints, and the two resolutions among them stand under later days than their own. The file is the first of six pages of the list, from April 2016 to October 2024, and it leaves out the report S/2018/277 of that time. A notice above it says that the mandate was not renewed and that the mission ceased its operations on 1 November 2026."
     },
     {
       "slug": "minurso-security-council-resolutions",
@@ -1718,7 +1718,7 @@
       "sha256": "fb7c10097019618d291b34c9b36544a7c556da4cde828a98873e5b5390073571",
       "pages": 1,
       "lic": "official-cite",
-      "note": "The museum cites this list for the numbers of the resolutions and the dates of the mandate only. The entries are of the day of the last update; a notice above them, which is younger, says that the mandate was not renewed and that the mission ceased its operations on 1 November 2026. The entry for 28 April 2017 prints the number 2531; the resolution of that day on the shelf is 2351."
+      "note": "The museum cites this list for the numbers of the resolutions only. It cites a date of the mandate from it only when a second document gives the same date, because the list has slips: its three entries of 2002 all give 31 January 2003 as the end of the mandate, and it has two entries for the resolution of the end of February 2001, with two different ends. The entry for 28 April 2017 prints the number 2531; the resolution of that day on the shelf is 2351. The entries are of the day of the last update; a notice above them, which is younger, says that the mandate was not renewed and that the mission ceased its operations on 1 November 2026."
     },
     {
       "slug": "moubtahij-2024-isotopic-evidence-high-reliance",
@@ -2235,7 +2235,7 @@
       "sha256": "0db55bc3cb5be4bfc00b3262ad624ecc4cbb59195b647b2b5334d14ca1c240a8",
       "pages": 7,
       "lic": "official-cite",
-      "note": "The text is a transcription on Wikisource, read at the fixed version of the page that the address gives. It is not a copy from the United Nations. It transcribes seven pages of a printed account of the debate: pages 1 to 5 tell how the text came about, and the resolution itself stands on pages 6 and 7."
+      "note": "The text is a transcription on Wikisource, read at the fixed version of the page that the address gives. It is not a copy from the United Nations. It transcribes seven pages of a printed account of the debate: pages 1 to 5 tell how the text came about, and the resolution itself stands on pages 6 and 7. Page 3 prints a draft whose words are not all those of the resolution, so the museum quotes the resolution from pages 6 and 7 only. The transcription does not name the printed book."
     },
     {
       "slug": "un-s-2001-398",
@@ -3179,7 +3179,7 @@
       "sha256": "9b82c1636fc937dafb63b16d8b167a2a839cbbbd696a2d141ecd2d59f215a4aa",
       "pages": 1,
       "lic": "official-cite",
-      "note": "The text is a transcription on Wikisource, read at the fixed version of the page that the address gives. It is not a copy from the United Nations. The transcription leaves out the day of resolution 379 (1975), and its last paragraph prints the number 337 where the second paragraph names resolution 377 (1975)."
+      "note": "The text is a transcription on Wikisource, read at the fixed version of the page that the address gives. It is not a copy from the United Nations. The transcription leaves out the day of resolution 379 (1975), and its last paragraph prints the number 337 where the second paragraph names resolution 377 (1975). In the same paragraph \"of any negotiations\" is probably a slip for \"or any negotiations\". The comments of the Government of Morocco in a report of 2002 (S/2002/41, page 16) quote from the resolution the words \"all parties concerned and interested\"; the transcription has \"Morocco and all other parties concerned and interested\". The museum has no copy from the United Nations to compare, so it does not quote paragraph 3."
     },
     {
       "slug": "un-sg-spokesperson-2026-10-31",

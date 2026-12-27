@@ -34,8 +34,10 @@ export function recordKeys(): RecordKeys {
   keys.shelf = new Set(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8').match(/PMC\d+/g) ?? []);
   // A set of research data that a tool reads, that a page waits for or that a source record describes is used.
   const imports = importsFile();
+  const folders = (paths: string[]) => new Set(paths.flatMap((p) => /^datasets\/((?:zenodo|mendeley|huggingface)\/[a-z0-9-]+)\/$/.exec(p)?.[1] ?? []));
   const paths = [...imports.rows.filter((r) => !r.settled).map((r) => r.path), ...Object.values(imports.records ?? {}).map((r) => r.path ?? '')];
-  keys.data = new Set(paths.flatMap((p) => /^datasets\/([a-z]+\/[a-z0-9-]+)\/$/.exec(p)?.[1] ?? []));
+  keys.data = folders(paths);
+  keys.settledData = folders(imports.rows.filter((r) => r.settled).map((r) => r.path));
   return keys;
 }
 

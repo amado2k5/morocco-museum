@@ -542,6 +542,12 @@ def names_licence(said: str, address: str) -> bool:
     return address in said or bool(code and re.search(rf'(?<![\w-])cc-{code[1]}-{re.escape(code[2])}(?![\w-])', said.lower()))
 
 
+def doi_of(line: dict) -> str | None:
+    """The DOI of a manifest line. A line of Zenodo gives it inside the licence statement: "(Zenodo record 1, DOI 10.5281/zenodo.1)"."""
+    said = re.search(r'\bDOI (10\.\d{4,}/[^\s,)]+)', line.get('license') or '')
+    return line.get('doi') or (said[1] if said else None)
+
+
 def class_of(line: dict) -> str | None:
     """
     The licence class of a file by its manifest line: a sentence that forbids copying stands against an open class of the
@@ -638,15 +644,21 @@ def check_article(entry: dict, raw: Path) -> list[dict]:
 def check_printed(entry: dict, texts: list[str], line: dict) -> list[dict]:
     """
     An article that came without an XML: its first three pages, or the address of the file, name the title, each author, the
-    place of publication and the year. Signs and spaces do not count. The identifier is the one of the manifest line.
+    place of publication, the volume and the date. Signs and spaces do not count. A journal can print the year between the
+    volume and the pages: "45 (2020): 55-63". A date with a day must be printed as a day. The identifier is the one of the manifest line.
     """
     letters = lambda t: ''.join(c for c in unicodedata.normalize('NFKD', t).casefold() if c.isalnum())
     text = letters(' '.join(texts[:3])) + ' ' + letters(unquote(line['source_url']))
-    for what in (entry['label'], entry['body'], entry.get('volume'), entry['date'], *entry['authors']):
+    for what in (entry['label'], entry['body'], *entry['authors']):
         if what and letters(what) not in text:
             raise Fault(f'{entry["slug"]}: the first pages do not print "{what}"')
-    if entry['doi'] != line.get('doi'):
-        raise Fault(f'{entry["slug"]}: the DOI is {entry["doi"]} in the list and {line.get("doi")} in the manifest')
+    volume, year = entry.get('volume'), entry['date'][:4]
+    if volume and letters(volume) not in text and letters(volume.replace(',', year, 1)) not in text:
+        raise Fault(f'{entry["slug"]}: the first pages do not print "{volume}"')
+    if not (prints_day(' '.join(texts[:3]), entry['date']) if len(entry['date']) > 4 else year in text):
+        raise Fault(f'{entry["slug"]}: the first pages do not print "{entry["date"]}"')
+    if entry['doi'] != doi_of(line):
+        raise Fault(f'{entry["slug"]}: the DOI is {entry["doi"]} in the list and {doi_of(line)} in the manifest')
     return []
 
 
