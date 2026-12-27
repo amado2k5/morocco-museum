@@ -1,6 +1,6 @@
 # Work order 08 · The library
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+State: done on 27 December 2026: the title pages of round 1, the hits of "In the library" and 42 papers of the shelf (`10-library-and-citations.md`). Round 2 of the title pages is order 23. Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
 not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal

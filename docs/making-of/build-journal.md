@@ -588,3 +588,22 @@ right; what this museum adds by rule was not always. A king was introduced as "B
 in Marrakech". The links that islam.museum calls "medium" stood without that word. Two texts name Western Sahara and had no standing note. One man
 was the brother of a father and of his son, and a mosque of 808 was founded by a man who died in 791. The text of a living person told of a trial; that record
 does not stand here. Each fault is repaired, and where a check can see one, the check now looks: `lives` for the founder, the brother and the trial, `territory` for the words.
+
+## 27 December 2026: the library (work order 08)
+
+The first leaves of 498 scans were looked at, for 383 of the 830 books and volumes. 201 of them say something that the catalogue does not say, or that it has wrong:
+an author, an editor, a year, a volume. "Volume 18" of the memoirs of the last Zirid ruler of Granada was the number of a series. The journal volume "of 1907" is
+a number of September 1904. The commentary on a poem stood under the poet's name.
+
+109 records of people, places, events and buildings show "In the library" now: the pages of the open books that name them, at most eight, one for each book.
+42 papers came to the shelf of documents, among them articles on the first people of Morocco and official texts; it holds 162 papers and one table.
+
+**What went wrong.** A name on a page is not yet the person or the place. The first run gave Nador a mountain in Algeria, a stream near Algiers and half of the Spanish
+word "governador"; the "Mohammed V" of a poem is the Ottoman sultan. 46 pairs of a record and a book are left out by hand after reading the page. "Description de l'Afrique" is
+also the title of al-Bakri's book, so that title is not searched; the rule said so, and the code had never applied it to works.
+
+**What a reprint does.** 41 volumes of two journals are later reprints that still print the first year. The first repair gave them no year or the wrong one. They keep the year of the first print
+now, and the page says that the scan shows a later reprint and whose.
+
+**What waits.** 447 records have no look at their title page yet: that is round 2, order 23. 145 volumes that the ground work has read are not in its index yet.
+Two treaties of the shelf are scans without text.
