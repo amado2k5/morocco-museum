@@ -742,3 +742,21 @@ Two sources give two days for that battle, and each record keeps the day of its 
 **The votes.** Each of the 16 rows was written by hand from a page that was read, with its words. A vote that no page of the shelf tells has no row: the referendums of 1980 and 1995 and the elections of 1993, 1997 and 2002 wait.
 
 **The figures.** Each of the five series gives its first and its newest year with a value. Adult literacy ends in 2014, and the page says so.
+
+## 27 December 2026: the objects of seven more museums (work order 10)
+
+The museum had objects of one holder. It has 372 more now, from seven: Minneapolis 204, Washington 68, Chicago 42, Cleveland 32, Princeton 17, Berlin 8 and Baltimore 1.
+
+**What ties an object.** A word that a search found is no tie. Each object is here because a field of its own record names a place, a maker or an issuer of Morocco, or because the title of a picture names a place there. The line on the page says which.
+Cleveland has no field for a place: its place stands in the culture, and the tool reads it there. The eight coins of Berlin are denarii of Juba II, tied by the ruler in whose name they were struck.
+
+**Old spellings.** The holders write "Tangiers", "Tetuan" and "Xauen". These old forms are names of the places now, marked as old. They tied more prints and paintings than the order had counted, and one painting of the Walters Art Museum in Baltimore, which had
+stood in the list of holders that give nothing. It has a tool of its own now.
+
+**What stays out.** Of the rows of the first six holders, 150 have no tie and 11 have a wrong one, each with its reason: "Rabat-joie" is a killjoy and not a city. Photographs whose captions name Tangier in passing and were taken in Paris, Venice or New York are out, and so are three that show or
+tell the private life of a named person.
+
+**What two readers found.** Two fresh readers compared every record of the first six holders with the stored files, and read 50 of the rows left out. The faults were repaired in the tools. Nine rows that no rule ties are leads, and entry 36 of
+`docs/work-orders/QUESTIONS.md` names them.
+
+**Pictures.** 53 pictures wait for the review of order 12: 32 of Cleveland, 16 of Berlin and 5 of Washington. Chicago, Minneapolis and Baltimore came without pictures, and nothing is copied from Princeton.
