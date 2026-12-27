@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4","loc":"p.32","hash":"4761ebea657a43cf","status":"verified","by":"hint","hint":["ضريح الشيخ المجذوب","الدار الكبرى"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-051995/page/n31"},
+{"s":"source/archives-marocaines-vol-27","loc":"p.91","hash":"241db5ef3badcd22","status":"verified","by":"hint","terms":["Moulay","Ismail","Abderrahman","Mejdoub"],"missing":["French"],"hint":["même qoubba","enterré à Meknès"],"offset":0,"leaf":"https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n90"},
+{"s":"source/e-alexander-powell-in-barbary","loc":"p.543","hash":"7306aee9c0d1f671","status":"verified","by":"hint","missing":["American","1920"],"hint":["adjoining","builder's tomb"],"offset":0,"leaf":"https://archive.org/details/inbarbarytunisia00powe/page/n541"},
+{"s":"source/e-alexander-powell-in-barbary","loc":"p.544","hash":"bf91c147fcb4d052","status":"verified","by":"hint","missing":["Black"],"hint":["internal enemies","household troops"],"offset":0,"leaf":"https://archive.org/details/inbarbarytunisia00powe/page/n542"},
+{"s":"source/hippolyte-bardon-a-travers-le-maroc","loc":"p.50","hash":"c01d190b725db902","status":"verified","by":"hint","hint":["boules dorées","esclaves chrétiens"],"offset":0,"leaf":"https://archive.org/details/traverslemarocde00bard/page/n48"},
+{"s":"source/le-maroc-monmarche","loc":"p.241","hash":"453be43b28ed0385","status":"verified","by":"hint","terms":["1672","1727"],"hint":["1672-1727","Moulay Ismaïl"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n239"},
+{"s":"source/prosper-ricard-morocco","loc":"p.190","hash":"525ee4b007c7a4ef","status":"verified","by":"hint","hint":["very plain","green tiles"],"offset":0,"leaf":"https://archive.org/details/ldpd_6352554_000/page/n189"},
+{"s":"source/prosper-ricard-morocco","loc":"p.190","hash":"d136bd0310d9120d","status":"verified","by":"hint","hint":["moralist","rhymed"],"offset":0,"leaf":"https://archive.org/details/ldpd_6352554_000/page/n189"}
+]}

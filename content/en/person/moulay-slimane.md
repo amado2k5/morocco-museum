@@ -1,0 +1,15 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, epidemic
+---
+
+Three kings stood up in Morocco after [Yazid](/person/yazid-of-morocco/) died, all of them his brothers. {cite:al-nasiri-kitab-el-istiqca v.1 p.412 "trois rois|division"} The scholars of [Fez](/place/fez/) chose Sulayman. They named his learning and his piety as their reason. {cite:al-nasiri-kitab-el-istiqca v.1 p.414 "Fès|1206"} Plague killed his brothers in the south. {cite:al-nasiri-kitab-el-istiqca v.2 p.29 "peste|ravagea|freres"} The merchant James Grey Jackson dates its outbreak to April 1799. {cite:james-grey-jackson-an-account-of-the-empire-of-marocco p.307 "plague|April|1799"}
+
+He gave up market taxes, writes the historian [al-Nasiri](/person/ahmad-ibn-khalid-al-nasiri/). {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.178 "اسقاط المكوس|والاسواق"} Officials had to give back what they had taken unjustly. {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.179 "العمال|الرعايا"} He dismissed governors at the first complaint. {cite:al-nasiri-kitab-el-istiqca v.2 p.43 "plainte|gouverneur"} Al-Nasiri also reports what his armies did in the [Rif](/land/rif/): they burned villages, killed fighters and carried off children. {cite:al-nasiri-kitab-el-istiqca v.2 p.41 "villages|captifs"} The sultan also wrote a letter against excesses in the visits to the tombs of saints. {cite:al-nasiri-kitab-el-istiqca v.2 p.54 "exagerations|lettre"}
+
+In 1234 AH he marched against the Amazigh of the [Middle Atlas](/land/middle-atlas/) while an epidemic was among his troops. {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.161 "الوباء|ظيان"} They sent women and children to plead for peace, and he refused. {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.161 "بنسائهم|فأبى"} His army broke. A man of the Bani Mgild found the sultan alone, and took him to his tent. The women of the camp beat drums and touched his cloak for a blessing, and after three days they brought him back with honour. {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.162 "نساء|مكناسة"} His son Ibrahim died of his wounds. {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.162 "ابراهيم|جريحا"}
+
+After that few obeyed. Fez chose another sultan. At first Sulayman would not bomb the city, since bombs would fall on the houses of widows and orphans. {cite:al-nasiri-kitab-el-istiqca v.2 p.93 "veuves|orphelins"} Then shots from the city killed four of his gunners. He had large mortars brought from [Tangier](/place/tangier/), and the two sides fired day and night for almost ten months. {cite:al-nasiri-kitab-el-istiqca v.2 p.93 "grands mortiers|dix mois"}
+
+Tired of ruling, he named his nephew [Abd al-Rahman](/person/abd-al-rahman-of-morocco/) and died at [Marrakesh](/place/marrakech/) in Rabi I 1238 AH {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.177 "مراكش|الاول"}, on 28 November 1822. {cite:wikidata Q1355038} The people of the burned villages are not quoted.

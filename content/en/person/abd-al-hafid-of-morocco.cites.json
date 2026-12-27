@@ -1,0 +1,19 @@
+{"v":1,"cites":[
+{"s":"source/augustin-bernard-le-maroc","loc":"p.357","hash":"3eb740f2e2adb585","status":"verified","by":"hint","terms":["Marrakesh","1907"],"hint":["octobre","Merrakech"],"offset":0,"leaf":"https://archive.org/details/lemaro00bern/page/n353"},
+{"s":"source/augustin-bernard-le-maroc","loc":"p.357","hash":"5e485b446312d20c","status":"verified","by":"hint","terms":["1908","Glaoui"],"hint":["19 août","Glaoui"],"offset":0,"leaf":"https://archive.org/details/lemaro00bern/page/n353"},
+{"s":"source/augustin-bernard-le-maroc","loc":"p.358","hash":"890e287ede731d32","status":"verified","by":"hint","hint":["xénophobe","Algésiras"],"offset":0,"leaf":"https://archive.org/details/lemaro00bern/page/n354"},
+{"s":"source/nahum-slouschz-travels-in-north-africa","loc":"p.389","hash":"13bd2d31b038bae3","status":"verified","by":"hint","terms":["Men"],"hint":["massacred","violated","ransacked"],"offset":0,"leaf":"https://archive.org/details/travelsinnorthaf027930mbp/page/n387"},
+{"s":"source/p-f-rabbe-au-maroc","loc":"p.31","hash":"0cebe549e7b4eb0a","status":"verified","by":"hint","terms":["12","1912"],"hint":["12 août 1912","Hafid"],"offset":0,"leaf":"https://archive.org/details/aumarocsurlesriv00rabb/page/n29"},
+{"s":"source/treaty-of-fez-1912-fr","loc":"p.2","hash":"06dea7c3eb8a67a5","status":"verified","by":"hint","terms":["Fez","1912","1911"],"missing":["Tribes","French","Harris"],"hint":["assiégé","1911"],"offset":0,"leaf":"https://mjp.univ-perp.fr/constit/ma1912.htm"},
+{"s":"source/treaty-of-fez-1912-fr","loc":"p.2","hash":"ce7b3d7d8c43242e","status":"verified","by":"hint","terms":["30","1912","Fez"],"missing":["Treaty","French"],"hint":["Hafid","30 mars"],"offset":0,"leaf":"https://mjp.univ-perp.fr/constit/ma1912.htm"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.142","hash":"8708860466074d07","status":"verified","by":"hint","terms":["Bou"],"missing":["Hmara"],"hint":["shot","lions"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n140"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.148","hash":"aebdfc458ddc7d26","status":"verified","by":"hint","terms":["Marrakesh"],"hint":["rebellion","southern capital"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n146"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.149","hash":"3cb3e72eac87c292","status":"verified","by":"hint","hint":["taxation","Fez"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n147"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.150","hash":"02c63219aa965844","status":"verified","by":"hint","terms":["Tribes","Fez","French","1912"],"hint":["1912","besieged"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n148"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.150","hash":"ba4c4ff488cb3c22","status":"verified","by":"hint","hint":["Gennaoua","army"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n148"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.152","hash":"2a59cf833d7821b0","status":"verified","by":"hint","hint":["parasol","palanquin"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n150"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.152","hash":"5670fe038e3bc1f1","status":"verified","by":"hint","terms":["Rabat"],"hint":["cheque","Rabat"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n150"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.153","hash":"cbd9b600afc13287","status":"verified","by":"hint","hint":["independence","cruel"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n151"},
+{"s":"source/wikidata","loc":"Q276936","hash":"e9139fd455ff682d","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q276936","hash":"ec06d5ab32cf7396","status":"unverifiable-by-index"}
+]}

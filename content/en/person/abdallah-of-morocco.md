@@ -1,0 +1,17 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery, famine
+---
+
+Six times, by the count of the French consul Louis de Chénier, Abdallah lost the throne. {cite:louis-de-chenier-the-present-state-of-the-empire-of-morocco v.2 p.251 "Abdallah|Negroes"} He was a son of [Ismail](/person/moulay-ismail/) and of Khnata bint Bakkar, a pious and learned woman. {cite:al-nasiri-kitab-el-istiqca v.1 p.219 "vertueuse|savante"} After the death of his brother [Ahmad](/person/abul-abbas-ahmad-of-morocco/), the [Abid al-Bukhari](/group/abid-al-bukhari/) and the other troops called him from [Sijilmasa](/place/sijilmasa/). {cite:al-nasiri-kitab-el-istiqca v.1 p.201 "Sijilmasa|Abdallah"} The Abid were an army of Black soldiers, most of them enslaved, that Ismail had raised. {cite:al-nasiri-kitab-el-istiqca v.1 p.103 "Abids|registre|noirs"}
+
+The historian [al-Nasiri](/person/ahmad-ibn-khalid-al-nasiri/) quotes the judgment that he was hard and violent and shed blood without visible reason. {cite:al-nasiri-kitab-el-istiqca v.1 p.285 "dur|violent"} He had two hundred men of the Hajawa executed over a theft. Onlookers hid from him in a cave, and he had it walled up until they smothered. {cite:al-nasiri-kitab-el-istiqca v.1 p.214 "caverne|étouf"}
+
+He besieged [Fez](/place/fez/) {cite:al-nasiri-kitab-el-istiqca v.1 p.208 "Siége de|destitution"}, and then sent a governor with the order to take the people's money and leave them nothing. {cite:al-nasiri-kitab-el-istiqca v.1 p.214 "Prends|argent|Fêés"} The governor demanded 500,000 mithqals. He beat and jailed those who were slow to pay, and jailed the sons, wives or brothers of those who fled. People left for the mountains, and some for Egypt and Syria. {cite:al-nasiri-kitab-el-istiqca v.1 p.215 "500.000|batonnés|exode"} Abdallah had the gate [Bab Mansour](/monument/bab-mansour/) built at [Meknes](/place/meknes/) {cite:al-nasiri-kitab-el-istiqca v.1 p.212 "construire|Manşotür"}, and tore down the whole quarter where his father's officers had lived. {cite:al-nasiri-kitab-el-istiqca v.1 p.212 "Erriyad|demeures"}
+
+To avenge his brother [Abd al-Malik](/person/abdalmalik-of-morocco/) he had more than ten thousand of the Abid killed, al-Nasiri writes. In 1147 AH the others decided to depose and kill him, and he fled. {cite:al-nasiri-kitab-el-istiqca v.1 p.217 "venger le meurtre|10.000"} When he returned to power, the notables of Fez came to greet him and he had them put to death; he did the same to those of Meknes. {cite:al-nasiri-kitab-el-istiqca v.1 p.224 "mort les notables|Méknès"} In 1156 AH he beat Ahmad al-Rifi, the governor of [Tangier](/place/tangier/), near al-Ksar {cite:al-nasiri-kitab-el-istiqca v.1 p.254 "1156|Loukkos"}, and Ahmad was killed. {cite:al-nasiri-kitab-el-istiqca v.1 p.255 "Errifi|tué"}
+
+He sent twenty-three copies of the Qur'an, covered with gold and rubies, to the holy cities. {cite:al-nasiri-kitab-el-istiqca v.1 p.247 "exemplaires|rubis"} When the Abid offered the throne to his son [Muhammad](/person/mohammed-ben-abdallah/), the son refused it out of loyalty. {cite:al-nasiri-kitab-el-istiqca v.1 p.278 "piété|filiale"}
+
+In his last twelve years at Dar Dbibagh outside Fez, says a chronicle that al-Nasiri copies, nobody came to him. {cite:al-nasiri-kitab-el-istiqca v.1 p.285 "Eddebibag|douze"} He died there in Safar 1171 AH {cite:al-nasiri-kitab-el-istiqca v.1 p.285 "safar|1171"}; the museum's record has November 1757. {cite:wikidata Q2746037} The dead of the Hajawa have no names in the chronicle.

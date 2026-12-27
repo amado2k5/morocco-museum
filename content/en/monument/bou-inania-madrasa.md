@@ -1,0 +1,17 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+
+King [Abu Inan Faris](/person/abu-inan-faris/) wished to know what his new college had cost. He read a leaf or two of the account book, saw forty thousand ducats, tore the book up and threw it into the stream that runs through the building. [Leo Africanus](/person/leo-africanus/) tells the story as hearsay. A treasurer, he adds, reckoned the whole at 480,000 ducats {cite:leo-africanus-the-history-and-description-of-africa v.2 p.231 "fortie thousand|certaine treasurer"}.
+
+Abu Inan built the madrasa in [Fez](/place/fez/) between 1350 and 1355. An inscription on marble in the prayer hall records it {cite:prosper-ricard-morocco p.210 "1350-1355|inscription on marble"}. The guidebook of 1924 describes doors covered with worked bronze, a court paved with onyx and marble, and carved cedar above it. The windows of the students' rooms open in the plaster of the walls. Two small bridges cross the water between the court and the prayer hall {cite:prosper-ricard-morocco p.211 "spanned by two culverts|cedar-wood arches"}. Men could enter with a permit {cite:prosper-ricard-morocco p.210 "men only|Sudbivision"}. The prayer hall was closed to visitors {cite:prosper-ricard-morocco p.211 "Hall of Prayer|no adm"}.
+
+Across the street hung thirteen bronze bells of an old clock, a French book of 1922 says {cite:residence-generale-la-renaissance-du-maroc p.442 "13 timbres|une horloge"}. The guidebook of 1924 dates the clock to 1367 and says that nothing certain is known of its mechanism {cite:prosper-ricard-morocco p.210 "dates from 1367|Nothing definite"}.
+
+Teachers and students gave the place its work. Leo saw the students of Fez poorer than before. Once they had received food and clothing for seven years. After a war had ruined the college lands, they had only their rooms {cite:leo-africanus-the-history-and-description-of-africa v.2 p.231 "apparell and victuals|warre of Sahid"}. The jurist Ibn Rahhal later taught here from sunrise until noon, and answered every question {cite:gannun-al-nubugh-al-maghribi-fi-al-adab-al-arabi v.1 p.231 "المدرسة المتوكلية|طلوع الشمس"}. The page calls the college al-Mutawakkiliyya, another name for the Bou Inania {cite:ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla p.298 "المدرسة المتوكلية|المعروفة بالمدرسة البوعنانية"}. Sultan [Moulay Slimane](/person/moulay-slimane/) renewed the building {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.180 "وجدد المدرسة العنانية|مسجد الشرابليين"}.
+
+The street outside saw violence too. In 1032 of the Hijra robbers killed the judge Abu al-Qasim ibn Abi al-Nu'aym at the door, on his way from the Friday prayer. They suspected him of siding with a Saadi prince {cite:al-ifrani-nuzhat-al-hadi v.1 p.247 "بباب المدرسة العنانية|صلاة الجمعة بفاس"}. In 1291 of the Hijra, under Sultan [Moulay Hassan](/person/hassan-i-of-morocco/), the tanners of Fez rose over a market tax. Some of them climbed the minaret, fired towards Fez Jdid and hit people at Bou Jeloud. The sultan's soldiers answered with cannon {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.248 "منار المدرسة العنانية|الدباغون دونه"}. Then soldiers broke through the city wall. They looted and killed until they gave in {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.249 "النهب والقتل|جهة الطالعة"}.
+
+A college, a mosque, a clock and a watercourse share this corner of Fez. The visitor can follow a Marinid king, his students and the quarrels of the city through one door.

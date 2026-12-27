@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/al-idrisi-nuzhat-al-mushtaq","loc":"p.115","hash":"5bab199413daceca","status":"verified","by":"hint","terms":["Châla"],"hint":["Châla","2 milles de la mer"],"offset":0,"leaf":"https://archive.org/details/bub_gb_XQqWkwi7hWAC/page/n114"},
+{"s":"source/augustin-bernard-le-maroc","loc":"p.33","hash":"1257eba8295418ff","status":"verified","by":"hint","terms":["Sebou","Marrakesh"],"missing":["Whoever"],"hint":["Rabat","Bou-Regreg","Houz"],"offset":0,"leaf":"https://archive.org/details/lemaro00bern/page/n31"},
+{"s":"source/le-maroc-monmarche","loc":"p.201","hash":"ffc13a46547d08ef","status":"verified","by":"hint","hint":["1913","10,000 en 1917","Touarga"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n199"},
+{"s":"source/le-maroc-monmarche","loc":"p.203","hash":"7276c089415b3079","status":"verified","by":"hint","terms":["1912"],"missing":["French"],"hint":["1912","Résidence générale"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n201"},
+{"s":"source/le-maroc-monmarche","loc":"p.203","hash":"f2b0df0e1a95ac0f","status":"verified","by":"hint","terms":["Alawi","1666"],"hint":["Andalous","corsaires","1627","1666"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n201"},
+{"s":"source/leo-africanus-the-history-and-description-of-africa","loc":"v.2 p.202","hash":"08e4a5b66feb9649","status":"verified","by":"hint","terms":["Mansur"],"missing":["Almohad","Yaqub","Spain"],"hint":["Mansor","Granada","summer time"],"offset":0,"leaf":"https://archive.org/details/historydescripti93leoa/page/n190"},
+{"s":"source/leo-africanus-the-history-and-description-of-africa","loc":"v.2 p.203","hash":"6695f3faf3a4ab7e","status":"verified","by":"hint","hint":["fower hundred houses","vineyards"],"offset":0,"leaf":"https://archive.org/details/historydescripti93leoa/page/n191"},
+{"s":"source/leo-africanus-the-history-and-description-of-africa","loc":"v.2 p.204","hash":"095bca2d5fe39c13","status":"verified","by":"hint","hint":["Romans","thirtie","Marin-familie"],"offset":0,"leaf":"https://archive.org/details/historydescripti93leoa/page/n192"}
+]}

@@ -1,0 +1,16 @@
+{"v":1,"cites":[
+{"s":"source/declarations-of-the-independence-of-morocco-1955-1956-fr","loc":"p.5","hash":"cb2423abc0db1678","status":"verified","by":"hint","terms":["13"],"hint":["13 août","Youssef"],"offset":0,"leaf":"https://mjp.univ-perp.fr/constit/ma1956.htm"},
+{"s":"source/edith-wharton-in-morocco","loc":"p.257","hash":"ab5ebbb63f6a56c8","status":"verified","by":"hint","hint":["Empress","adviser"],"offset":0,"leaf":"https://archive.org/details/inmorocco00wharuoft/page/n255"},
+{"s":"source/edith-wharton-in-morocco","loc":"p.258","hash":"c1233cec5e085353","status":"verified","by":"hint","hint":["Sultan","Lyautey"],"offset":0,"leaf":"https://archive.org/details/inmorocco00wharuoft/page/n256"},
+{"s":"source/edith-wharton-in-morocco","loc":"p.259","hash":"1642c655ccd4720f","status":"verified","by":"hint","hint":["Youssef","slippered"],"offset":0,"leaf":"https://archive.org/details/inmorocco00wharuoft/page/n257"},
+{"s":"source/edith-wharton-in-morocco","loc":"p.260","hash":"f75172f1e5e84d6f","status":"verified","by":"hint","hint":["Lyautey","telephone"],"offset":0,"leaf":"https://archive.org/details/inmorocco00wharuoft/page/n258"},
+{"s":"source/p-f-rabbe-au-maroc","loc":"p.31","hash":"ea42a90e464e17c7","status":"verified","by":"hint","terms":["Yusuf","Rabat"],"missing":["French"],"hint":["Rabat","Youssef"],"offset":0,"leaf":"https://archive.org/details/aumarocsurlesriv00rabb/page/n29"},
+{"s":"source/p-f-rabbe-au-maroc","loc":"p.32","hash":"98dcfe0619d00523","status":"verified","by":"hint","missing":["French"],"hint":["18 août 1912","Marrakech"],"offset":0,"leaf":"https://archive.org/details/aumarocsurlesriv00rabb/page/n30"},
+{"s":"source/us-army-area-handbook-series","loc":"p.78","hash":"3fd62fd7df9dab13","status":"verified","by":"hint","terms":["Rif"],"missing":["Fighting"],"hint":["Krim","400,000"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n77"},
+{"s":"source/us-army-area-handbook-series","loc":"p.78","hash":"445c966c53b36c84","status":"verified","by":"hint","terms":["Lyautey"],"hint":["Lyautey’s policy","preserve"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n77"},
+{"s":"source/us-army-area-handbook-series","loc":"p.79","hash":"1dc927469708aed5","status":"verified","by":"hint","terms":["Lyautey"],"hint":["relieved","figurehead"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n78"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.34","hash":"2c0d492232b8f6eb","status":"verified","by":"hint","terms":["Aziz"],"missing":["Abd","Turkey"],"hint":["Turkish","Youssef"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n32"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.34","hash":"3d2857c1bcef5a9a","status":"verified","by":"hint","hint":["dignified","tact"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n32"},
+{"s":"source/walter-b-harris-morocco-that-was","loc":"p.34","hash":"ff2c9e6d287dc523","status":"verified","by":"hint","terms":["Hafid","1912","Yusuf"],"missing":["Abd","French"],"hint":["Youssef","chosen"],"offset":0,"leaf":"https://archive.org/details/moroccothatwas00harrrich/page/n32"},
+{"s":"source/wikidata","loc":"Q276937","hash":"f7915e0f9cbc1411","status":"unverifiable-by-index"}
+]}

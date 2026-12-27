@@ -1,0 +1,17 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence, slavery
+---
+
+This prefecture is a city and little else: [Casablanca](/place/casablanca/) fills it to the edges, on a low shore open to the Atlantic. In the twelfth century al-Idrisi described the harbour here under its older name, Anfa. Merchant ships came for barley and wheat, and Amazigh peoples lived in the country around. {cite:al-idrisi-nuzhat-al-mushtaq p.116 "Anfà est un port|blé|Berbers"}
+
+Anfa did not last. By Leo's telling, its people sent armed boats against Cadiz and the Portuguese, and the king of Portugal answered with fifty ships. {cite:leo-africanus-the-history-and-description-of-africa v.2 p.196 "fiftie sailes|Cadiz"} The townspeople fled to Rabat and Salé before the fleet landed; its soldiers burned the houses and pulled the walls down. [Leo Africanus](/person/leo-africanus/) stood in the ruins later, and wrote that he could hardly keep from tears. {cite:leo-africanus-the-history-and-description-of-africa v.2 p.196 "burning the houses|Rebat|teares"}
+
+A new town grew on the spot. A French study puts its population before 1907 at about 25,000, with 5,000 Jews and a thousand Europeans. Officials, traders, Chleuh from the Atlas, well-diggers from the Draa and enslaved and freed Black people lived in it; most of its people came from the country around. {cite:villes-et-tribus-du-maroc-vol-1 p.101 "Casablanca avait environ|Juifs|esclaves ou affranchis"} In the summer of 1907 a crowd killed European workers of the port railway. {cite:villes-et-tribus-du-maroc-vol-1 p.83 "ouvrier européen|train descendait|mécanicien"} Men of the tribes broke into the mellah to plunder it. {cite:villes-et-tribus-du-maroc-vol-1 p.84 "Mellah pour le piller|Marrakech"} On 5 and 6 August French warships shelled the town, and looters went on plundering it while the shells fell. {cite:villes-et-tribus-du-maroc-vol-1 p.86 "Forbin|bom- bardement redoubla|pillards"} French soldiers then landed: two thousand by a French study of the town, {cite:villes-et-tribus-du-maroc-vol-1 p.86 "troupes de débarquement|2.000 hommes|Drude"} three thousand by a French guide. {cite:le-maroc-monmarche p.97 "3,000 hommes|Drude"} Robert Kerr, who was in the British consulate, writes that the Foreign Legion shot down everyone in its way and dragged people out of their houses to be killed after the town had surrendered, and that the warships fired on Muslims and Jews who had fled outside the walls. {cite:robert-kerr-morocco-after-twenty-five-years p.420 "shooting down every one|after the city had surrendered|melinite shells"} Jews rounded up by force had to clear the dead from the streets, for two days. {cite:robert-kerr-morocco-after-twenty-five-years p.422 "press-gang|dead bodies from the streets"}
+
+The town became the base of the French army, and then a city. In 1916 the geographer Augustin Bernard gave it nearly 80,000 people. {cite:augustin-bernard-le-maroc p.411 "80 000 habitants|12 000 israélites"} New quarters had been laid out outside the walls since 1911. {cite:villes-et-tribus-du-maroc-vol-1 p.101 "Roches-Noires|Bel-Air"}
+
+The whole population is urban: {{fact:urban-population}}. Its households: {{fact:households}}.
+
+A visitor meets this prefecture in the museum through its buildings: the [port](/monument/port-of-casablanca/), the [cathedral](/monument/casablanca-cathedral/), the cinemas and the [Hassan II Mosque](/monument/hassan-ii-mosque/) all have records of their own.

@@ -1,0 +1,39 @@
+---
+by: Claude Opus 5.6
+written: 2026-12-27
+care: violence
+---
+
+In 1991 the United Nations set up a mission for Western Sahara, MINURSO, and placed its headquarters in Laayoune, the main city of the territory; there the Special Representative of the Secretary-General had an office, beside a clinic and a stores base. {cite:minurso-about p.1 "established in 1991|headquarters has been located in Laayoune"} The same page says that the mission ceased its work on 1 November 2026. {cite:minurso-about p.1 "ceased its operations|1 November 2026"} The count of the census that Morocco held is {{fact:population}} for people and {{fact:households}} for households.
+
+The parties do not agree about the territory in which the city lies. Each position stands, with its sources, in the story [Western Sahara: the perspectives](/story/western-sahara-perspectives/).
+
+## The valley
+
+Laayoune lies near the valley of the Saguia el-Hamra. In the 1980s fruit and vegetables were grown there under irrigation, and boats fished off the coast of the territory. {cite:us-army-area-handbook-series p.144 "Hassaniya|El Aaiun|inhabitants of the Western Sahara"} The American handbook of 1985 describes the Sahrawi, the people of the territory, as descendants of Maquil Arabs and Sanhaja Amazigh, who were in conflict from the fourteenth to the seventeenth century and who intermarried; they speak Hassaniya Arabic. {cite:us-army-area-handbook-series p.144 "Hassaniya|El Aaiun|inhabitants of the Western Sahara"}
+
+The library's records of the city were written mostly by administrations, armies and the United Nations. They do not say when its first houses were built, and what its people said reaches this page only through the reports of others.
+
+## Changes of rule
+
+A page of the United Nations says that Spain administered Western Sahara until 1976. The Madrid Accords of 1975 divided the territory between Morocco and Mauritania and handed them Spain's duties, and war broke out between them and the Polisario Front. Mauritania gave up its claim in 1979. {cite:minurso-background p.1 "colony of Spain until 1976|partitioned the Territory|1979"} An American handbook of 1985 tells that Morocco took up the administration and formed three provinces, one of them Laayoune, whose Sahrawi governors King Hassan II appointed. It began large building works, schools, hospitals, housing and water among them; the handbook says that the aim was to win the people over. {cite:us-army-area-handbook-series p.427 "three provinces|appointed by King Hassan II|Large-scale development|allegiance"} The war did not stop. A large part of the Sahrawi were by then living in refugee camps in Algeria. {cite:us-army-area-handbook-series p.144 "Algerian refugee camps|Saharawi civilian population"} In the early 1980s Morocco built the sand wall (the berm), which came to enclose almost the whole of the Saguia el-Hamra. {cite:us-army-area-handbook-series p.353 "berm|almost the entire Saguia"}
+
+In Morocco's administrative division of 2015 Laayoune is the seat of a region of four provinces: Laayoune, Boujdour, Tarfaya and Es-Semara. {cite:bulletin-officiel-6340-2015-fr p.36 "Boujdour|Tarfaya|Es-Semara"} The museum has pages for the city's [province](/place/laayoune-province/) and its [region](/place/laayoune-sakia-el-hamra/).
+
+## Phosphate and the port
+
+From the mine of [Bou Craa](/place/bou-craa/) a conveyor belt more than a hundred kilometres long carried phosphate to the coast. The war damaged it badly, and for years trucks brought the rock to the port of Laayoune instead. In 1984 only a quarter as much was shipped as in 1975. {cite:us-army-area-handbook-series p.235 "104-kilometer|by truck|one-fourth"}
+
+## In the streets
+
+The dispute has been lived in the streets of the city. On 6 November 2005 a ceremony here marked thirty years since the Green March, Morocco's march into the territory. In the same months, the report of the Secretary-General says, people demonstrated here and in other towns for self-determination and respect for human rights. The demonstrations led to violent confrontations with Moroccan security forces, and people were arrested and detained. {cite:un-s-2006-249 p.1 "thirtieth anniversary|self- determination|arrests and detentions"} Clashes between demonstrators and Moroccan police led to the death of a Sahrawi man of twenty-four in Laayoune on 30 October 2005. In June 2007 two police officers were sentenced to ten years in prison for injuries that caused his death without intent. {cite:un-s-2007-619 p.12 "30 October 2005|two police officers were sentenced|unintentionally causing death"} In March 2008 an appeal court in the city reduced the sentences to two years, and the two were released. The Polisario Front protested. {cite:un-s-2008-251 p.11 "reduced their sentences to two years|were released|impunity"}
+
+On 24 October 2010 Moroccan security forces killed a Sahrawi boy of fourteen and wounded four other people on the way to a protest camp at Gdim Izik. The accounts of how it happened differ. {cite:un-s-2011-249 p.16 "14-year-old Saharan boy|four others were wounded|24 October"} On 8 November Moroccan forces took down the camp, and violence spread to Laayoune. The accounts of the dead cannot be brought together. Morocco announced that eleven of its security agents and two civilians had been killed. The Polisario Front claimed 36 Sahrawi dead, among them a child. The Secretary-General wrote that independent means to check either count were scarce. {cite:un-s-2011-249 p.16 "11 of its security agents|36 Saharans|8 November"} By the reports of human rights organisations that he passes on, Sahrawi in Laayoune set fire to property of Moroccans and of Sahrawi thought to side with Morocco; and Moroccans attacked Sahrawi homes and the people in them, in most cases with Moroccan security personnel present or taking an active part. More than 200 Sahrawi were detained, children among them, and many said that they had been tortured or ill-treated. {cite:un-s-2011-249 p.16 "active participation of Moroccan security personnel|more than 200 Saharans|torture or ill-treatment"} Two people who worked for the United Nations were injured in the city that day. {cite:un-s-2011-249 p.19 "two staff members were injured|Laayoune"}
+
+In July 2019 a celebration after a football match turned into riots, and security forces used water cannons and rubber bullets. Morocco's National Human Rights Council reported that a woman of twenty-four died in hospital after an accident caused by a car of the Auxiliary Forces that was on an emergency call. {cite:cndh-annual-report-2019-en p.46 "Auxiliary Forces|emergency intervention"} The authorities counted 169 injured among the public forces and four among the protesters, and thirteen people were detained, four of them minors. Some of the injured told the council that they had stayed away from hospital because they feared arrest. {cite:cndh-annual-report-2019-en p.46 "rubber bullets|169 elements|Thirteen persons were detained|feared arrest"}
+
+## Working days
+
+Not every record is of conflict. In 2021 the mission's staff in Laayoune worked from home because of the epidemic of COVID-19, and received vaccines from the Moroccan army and health ministry. {cite:un-s-2021-843 p.5 "telecommuting|vaccinations|Laayoune"} In 2014 the Secretary-General reported that his Special Representative was in regular contact with the regional human rights offices in Laayoune and Dakhla, but could meet civil society and human rights activists only when the Personal Envoy was present. {cite:un-s-2014-258 p.11 "regional human rights offices|only in the presence"} In 2012 and 2013 fishers and phosphate workers in Laayoune and Dakhla demanded better conditions of work. {cite:un-s-2013-220 p.1 "fisherfolk|improvements in labour conditions"}
+
+A visitor meets Laayoune here as a place where people live and work, as well as the main city of a disputed territory.

@@ -1,0 +1,10 @@
+{"v":1,"cites":[
+{"s":"source/edith-wharton-in-morocco","loc":"p.194","hash":"2ca4c61c5bf2cf32","status":"verified","by":"hint","terms":["Fez"],"hint":["artificers of Fez","built the Bahia"],"offset":0,"leaf":"https://archive.org/details/inmorocco00wharuoft/page/n192"},
+{"s":"source/edith-wharton-in-morocco","loc":"p.195","hash":"80bc7b29fd6e0c57","status":"verified","by":"hint","hint":["slaves' quarters","private apartments"],"offset":0,"leaf":"https://archive.org/details/inmorocco00wharuoft/page/n193"},
+{"s":"source/le-maroc-monmarche","loc":"p.129","hash":"65fc9746f44f21c0","status":"verified","by":"hint","terms":["Moulay"],"missing":["Hassan","Ahmed"],"hint":["tint secrète","successeur"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n127"},
+{"s":"source/prosper-ricard-morocco","loc":"p.136","hash":"b66b6c545078bb68","status":"verified","by":"hint","terms":["French","Erckmann","Haj","Mohammed","Mekki"],"hint":["Erckmann","slave of the Palace"],"offset":0,"leaf":"https://archive.org/details/ldpd_6352554_000/page/n135"},
+{"s":"source/prosper-ricard-morocco","loc":"p.136","hash":"c1c22868a614c262","status":"verified","by":"hint","terms":["Ahmed"],"hint":["slave of the Palace","Ahmed"],"offset":0,"leaf":"https://archive.org/details/ldpd_6352554_000/page/n135"},
+{"s":"source/prosper-ricard-morocco","loc":"p.138","hash":"5d73deaa88e0f5f8","status":"verified","by":"hint","hint":["1894","1900"],"offset":0,"leaf":"https://archive.org/details/ldpd_6352554_000/page/n137"},
+{"s":"source/residence-generale-la-renaissance-du-maroc","loc":"p.445","hash":"438d8b07d4cd647b","status":"verified","by":"hint","terms":["Lyautey","Marrakesh"],"missing":["French"],"hint":["Ba Ahmed","résidence du Protectorat"],"offset":0,"leaf":"https://archive.org/details/larenaissancedum00raba/page/n439"},
+{"s":"source/revue-africaine-vol-64","loc":"p.110","hash":"75e48bcd15970ee6","status":"verified","by":"hint","terms":["Musa","Moulay","Ismail"],"hint":["Si Moussa ben","des Boukhara"],"offset":0,"leaf":"https://archive.org/details/fr301afrique64/page/n109"}
+]}
