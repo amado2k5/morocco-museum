@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-vol-27","loc":"p.82","hash":"4e5e93417ac9385a","status":"verified","by":"hint","terms":["Mohammed","Hajj","Tlemcen"],"hint":["Dila","1668","Tlemcen"],"offset":0,"leaf":"https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n81"},
+{"s":"source/h-de-castries-sources-inedites-1re-serie-france","loc":"v.3 p.725","hash":"52aee0809b4887d8","status":"verified","by":"hint","missing":["Henri","1560","1580"],"hint":["Dila","caravanes","orge"],"offset":0,"leaf":"https://archive.org/details/pt03lessourcesindi01castuoft/page/n703"},
+{"s":"source/villes-et-tribus-du-maroc-vol-1","loc":"p.220","hash":"5ae8157b7cbdb1f0","status":"verified","by":"hint","terms":["Ait","Ishaq"],"missing":["Chaouia","Zayan","Tadla"],"hint":["Dila","Ishaq","emplacement"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu01missuoft/page/n210"},
+{"s":"source/villes-et-tribus-du-maroc-vol-1","loc":"p.220","hash":"9c95e0becb49a723","status":"verified","by":"hint","terms":["Fez","Tétouan"],"missing":["Chaouia"],"hint":["Mohammed","Tétouan","Moulouïa"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu01missuoft/page/n210"}
+]}
