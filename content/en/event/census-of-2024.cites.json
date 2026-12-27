@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/hcp-census-2024-douars-fr","loc":"p.3","hash":"ce9981737509dd53","status":"verified","by":"hint","hint":["33.189 douars","ménages","Douar groupé"],"offset":0,"leaf":"https://www.hcp.ma/file/245763/#page=3"},
+{"s":"source/hcp-census-2024-main-results-fr","loc":"p.7","hash":"b464a6d8e6b98a87","status":"verified","by":"hint","terms":["20,432,439","2014","23,110,108","2024"],"missing":["High","Commission"],"hint":["20.432.439","23.110.108","population urbaine"],"offset":0,"leaf":"https://www.hcp.ma/file/242663/#page=7"},
+{"s":"source/hcp-census-2024-national-report-fr","loc":"p.12","hash":"730cdc4cda07ed8f","status":"verified","by":"hint","hint":["septième","recensement","population légale"],"offset":0,"leaf":"https://www.hcp.ma/file/249781/#page=12"},
+{"s":"source/hcp-census-2024-national-report-fr","loc":"p.13","hash":"8c4b39ff8b962123","status":"verified","by":"hint","hint":["digitalisation","population","documents"],"offset":0,"leaf":"https://www.hcp.ma/file/249781/#page=13"}
+]}

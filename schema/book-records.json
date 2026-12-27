@@ -4149,6 +4149,613 @@
           "s": 2
         }
       ]
+    },
+    {
+      "id": "work/family-code-2004",
+      "kind": "law-text",
+      "label": "Family Code of 2004",
+      "desc": "Law no. 70-03 on marriage and family relations in Morocco.",
+      "start": {
+        "y": 2004,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "law",
+          "v": "70-03",
+          "s": 0
+        },
+        {
+          "k": "marriage",
+          "v": "Mutual consent",
+          "s": 1
+        },
+        {
+          "k": "ordinary age for marriage",
+          "v": "Eighteen",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/bulletin-officiel-5358-2005-fr",
+          "loc": "p.3"
+        },
+        {
+          "id": "source/bulletin-officiel-5358-2005-fr",
+          "loc": "p.7"
+        },
+        {
+          "id": "source/bulletin-officiel-5358-2005-fr",
+          "loc": "p.9"
+        },
+        {
+          "id": "source/bulletin-officiel-5358-2005-fr",
+          "loc": "p.10"
+        }
+      ],
+      "tie": "Promulgated at Rabat by the Moroccan king."
+    },
+    {
+      "id": "work/constitution-of-morocco-2011",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 2011",
+      "desc": "The constitution adopted by referendum in July 2011.",
+      "start": {
+        "y": 2011,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "referendum",
+          "v": "1 July 2011",
+          "s": 0
+        },
+        {
+          "k": "promulgation",
+          "v": "29 July 2011",
+          "s": 0
+        },
+        {
+          "k": "official languages",
+          "v": "Arabic and Amazigh",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-2011-sgg-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-2011-sgg-fr",
+          "loc": "p.7"
+        },
+        {
+          "id": "source/constitution-of-morocco-2011-sgg-fr",
+          "loc": "p.8"
+        },
+        {
+          "id": "source/constitution-of-morocco-2011-sgg-fr",
+          "loc": "p.65"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "event/census-of-2024",
+      "kind": "event",
+      "label": "Morocco’s census of 2024",
+      "desc": "The seventh count of the population and housing since independence.",
+      "start": {
+        "y": 2024,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "count since independence",
+          "v": "Seventh",
+          "s": 0
+        },
+        {
+          "k": "coverage",
+          "v": "Population and housing",
+          "s": 0
+        },
+        {
+          "k": "collection",
+          "v": "Digital forms",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/hcp-census-2024-national-report-fr",
+          "loc": "p.12"
+        },
+        {
+          "id": "source/hcp-census-2024-national-report-fr",
+          "loc": "p.13"
+        }
+      ],
+      "tie": "The national census of Morocco."
+    },
+    {
+      "id": "work/equity-and-reconciliation-commission-summary",
+      "kind": "written-work",
+      "label": "Summary of the Equity and Reconciliation Commission’s report",
+      "desc": "The report on grave violations of human rights in Morocco from 1956 to 1999.",
+      "start": {
+        "y": 2006,
+        "p": "year",
+        "s": 4
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 4,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "period examined",
+          "v": "1956 to 1999",
+          "s": 0
+        },
+        {
+          "k": "cases clarified",
+          "v": "742",
+          "s": 1
+        },
+        {
+          "k": "cases for further inquiry",
+          "v": "66",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.6"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.13"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.15"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.36"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.49"
+        }
+      ],
+      "tie": "The commission investigated the conduct of Moroccan public authorities.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "work/constitution-of-morocco-1962",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1962",
+      "desc": "The constitution that placed two chambers in the Moroccan parliament.",
+      "start": {
+        "y": 1962,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Chambers",
+          "v": "Representatives and counsellors",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1962-fr",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/constitution-of-morocco-1962-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1962-fr",
+          "loc": "p.5"
+        },
+        {
+          "id": "source/constitution-of-morocco-1962-fr",
+          "loc": "p.6"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "work/constitution-of-morocco-1970",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1970",
+      "desc": "The constitution that set a six-year term for the representatives.",
+      "start": {
+        "y": 1970,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Term of representatives",
+          "v": "Six years",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1970-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1970-fr",
+          "loc": "p.5"
+        },
+        {
+          "id": "source/constitution-of-morocco-1970-fr",
+          "loc": "p.6"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "work/constitution-of-morocco-1972",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1972",
+      "desc": "The constitution that set a four-year term for representatives and described the judicial council.",
+      "start": {
+        "y": 1972,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Term of representatives",
+          "v": "Four years",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1972-fr",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/constitution-of-morocco-1972-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1972-fr",
+          "loc": "p.5"
+        },
+        {
+          "id": "source/constitution-of-morocco-1972-fr",
+          "loc": "p.7"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "work/constitution-of-morocco-1992",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1992",
+      "desc": "The constitution that established a Constitutional Council to examine laws and elections.",
+      "start": {
+        "y": 1992,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Constitutional Council",
+          "v": "Six-year appointments",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1992-fr",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/constitution-of-morocco-1992-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1992-fr",
+          "loc": "p.7"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "work/constitution-of-morocco-1996",
+      "kind": "constitution",
+      "label": "Constitution of Morocco of 1996",
+      "desc": "The constitution that gave Morocco a parliament of two chambers.",
+      "start": {
+        "y": 1996,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Term of representatives",
+          "v": "Five years",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/constitution-of-morocco-1996-fr",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/constitution-of-morocco-1996-fr",
+          "loc": "p.5"
+        },
+        {
+          "id": "source/constitution-of-morocco-1996-fr",
+          "loc": "p.7"
+        }
+      ],
+      "tie": "The constitution of the Kingdom of Morocco."
+    },
+    {
+      "id": "work/organic-law-regions-2015",
+      "kind": "law-text",
+      "label": "Organic law on regions",
+      "desc": "The powers and meetings of Morocco’s regional councils.",
+      "start": {
+        "y": 2015,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Law",
+          "v": "111-14",
+          "s": 0
+        },
+        {
+          "k": "Ordinary sessions",
+          "v": "March, July and October",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/organic-law-111-14-regions-fr",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/organic-law-111-14-regions-fr",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/organic-law-111-14-regions-fr",
+          "loc": "p.6"
+        }
+      ],
+      "tie": "The law governing Morocco’s regions."
+    },
+    {
+      "id": "work/organic-law-prefectures-provinces-2015",
+      "kind": "law-text",
+      "label": "Organic law on prefectures and provinces",
+      "desc": "The work of prefectures and provinces and the election of their council presidents.",
+      "start": {
+        "y": 2015,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Law",
+          "v": "112-14",
+          "s": 0
+        },
+        {
+          "k": "Council president",
+          "v": "Elected by the council",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/organic-law-112-14-prefectures-provinces-fr",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/organic-law-112-14-prefectures-provinces-fr",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/organic-law-112-14-prefectures-provinces-fr",
+          "loc": "p.3"
+        },
+        {
+          "id": "source/organic-law-112-14-prefectures-provinces-fr",
+          "loc": "p.5"
+        }
+      ],
+      "tie": "The law governing Morocco’s prefectures and provinces."
+    },
+    {
+      "id": "work/organic-law-communes-2015",
+      "kind": "law-text",
+      "label": "Organic law on communes",
+      "desc": "The duties of communal councillors and the preparation of a local plan.",
+      "start": {
+        "y": 2015,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Law",
+          "v": "113-14",
+          "s": 0
+        },
+        {
+          "k": "Communal plan",
+          "v": "Six years",
+          "s": 3
+        }
+      ],
+      "src": [
+        {
+          "id": "source/organic-law-113-14-communes-fr",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/organic-law-113-14-communes-fr",
+          "loc": "p.2"
+        },
+        {
+          "id": "source/organic-law-113-14-communes-fr",
+          "loc": "p.10"
+        },
+        {
+          "id": "source/organic-law-113-14-communes-fr",
+          "loc": "p.12"
+        }
+      ],
+      "tie": "The law governing Morocco’s communes."
     }
   ]
 }
