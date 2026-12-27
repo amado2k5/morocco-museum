@@ -26,7 +26,7 @@ The Fatimids came back. In 309 (921) their general Masala took the town by storm
 
 ## A second dynasty
 
-One name covers two ruling houses. In 366 (976 to 977) Khazrun, of the Maghrawa, beat the last of the Banu Midrar, took the town and its treasure, and sent the dead ruler's head to Cordoba. {cite:ibn-khaldun-histoire-des-berberes v.1 p.391 "Khazroun|Cordoue|trésor"} Prayers were said there for the Umayyad caliph for the first time. {cite:ibn-khaldun-histoire-des-berberes v.3 p.265 "Oméïades|Beni-Midrar|dynastio"} Khazrun's family then ruled Sijilmasa until the [Almoravids](/state/almoravid-emirate/) came. {cite:ibn-khaldun-histoire-des-berberes v.3 p.268 "Sidji|Maghraoua"}
+One name covers two ruling houses. In 366 (976 to 977) Khazrun, of the Maghrawa, beat the last of the Banu Midrar, took the town and its treasure, and sent the dead ruler's head to Cordoba. {cite:ibn-khaldun-histoire-des-berberes v.1 p.391 "Khazroun|Cordoue|trésor"} Prayers were said there for the Umayyad caliph for the first time. {cite:ibn-khaldun-histoire-des-berberes v.3 p.265 "Oméïades|Beni-Midrar|dynastio"} Khazrun's family then ruled Sijilmasa until the [Almoravids](/period/almoravids/) came. {cite:ibn-khaldun-histoire-des-berberes v.3 p.268 "Sidji|Maghraoua"}
 
 ## The end
 

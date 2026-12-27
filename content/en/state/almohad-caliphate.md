@@ -4,7 +4,7 @@ written: 2026-12-27
 care: violence, slavery, epidemic
 ---
 
-Near Bejaia, in Algeria, a teacher on his way home to the Sus met a young man who was going on pilgrimage with his uncle, and who stayed as his student. The teacher was [Ibn Tumart](/person/ibn-tumart/), the student [Abd al-Mu'min](/person/abd-al-mumin/). {cite:ibn-khaldun-histoire-des-berberes v.2 p.174 "Mellala|pèlerinage|Abd-el-Moumen"} One began the movement that brought down the [Almoravids](/state/almoravid-emirate/), and the other made it an empire.
+Near Bejaia, in Algeria, a teacher on his way home to the Sus met a young man who was going on pilgrimage with his uncle, and who stayed as his student. The teacher was [Ibn Tumart](/person/ibn-tumart/), the student [Abd al-Mu'min](/person/abd-al-mumin/). {cite:ibn-khaldun-histoire-des-berberes v.2 p.174 "Mellala|pèlerinage|Abd-el-Moumen"} One began the movement that brought down the [Almoravids](/period/almoravids/), and the other made it an empire.
 
 Ibn Tumart gathered followers among the Masmuda of the High Atlas, at Tinmel. The leaders of the Masmuda swore loyalty to him, and he took the title of Mahdi. {cite:ibn-khaldun-histoire-des-berberes v.2 p.178 "Mehdi|serment"} On that claim the sources and the schools take different positions.
 

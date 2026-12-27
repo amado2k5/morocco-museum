@@ -376,6 +376,8 @@ export class Joiner {
     if (!r.geo && other.geo) { r.geo = other.geo; if (other.geop) r.geop = other.geop; r.x = { ...r.x, gs: source(0) }; this.said.push('geo'); }
     for (const [k, v] of Object.entries(other.ext ?? {})) if (r.ext![k] === undefined) { r.ext![k] = v; this.said.push(`ext: ${k}`); }
     for (const f of other.flags ?? []) this.flag(f);
+    // The flag of the care notice is nothing without its kinds: they come with it.
+    if (Array.isArray(other.x?.care)) this.care(other.x.care as string[]);
     if (other.tie) this.tie(other.tie);
   }
 
@@ -408,6 +410,13 @@ export class Joiner {
 
   tie(text: string): void { if (!this.rec.tie) { this.rec.tie = text; this.said.push('tie'); } }
   flag(f: string): void { if (!this.rec.flags?.includes(f)) { (this.rec.flags ??= []).push(f); this.said.push(`flag: ${f}`); } }
+  /** The care notice with its kinds (docs/editorial/frames.md, frame 4), beside those that the record has. */
+  care(kinds: string[]): void {
+    this.flag('care');
+    const had = Array.isArray(this.rec.x?.care) ? this.rec.x.care as string[] : [];
+    this.rec.x = { ...this.rec.x, care: [...new Set([...had, ...kinds])] };
+    if (!had.length) this.said.push('care');
+  }
   importance(n: 1 | 2 | 3): void { this.rec.imp = n; this.said.push('imp'); }
   /** The records of this museum that the links inside the text lead to. The text itself keeps the ids of islam.museum. */
   links(map: Record<string, string>): void {

@@ -174,7 +174,8 @@ for (const c of chosen) {
   const hand = byHand.of(c.im.id, c.im.label.en);
   if (hand.tie) j.tie(hand.tie);
   if (hand.chapter) j.chapter(hand.chapter, { s: j.own(), by: 'hand' });
-  for (const f of hand.flags) j.flag(f);
+  // "care: violence, famine" is the care notice of a record that has no entity in the stored Wikidata, where the list `care` cannot name it.
+  for (const f of hand.flags) if (f.startsWith('care: ')) j.care(f.slice(6).split(', ')); else j.flag(f);
   if (c.other) j.join(leadsTo(c.other));
   {
     const q = cls === 'person' ? wikidataId(c.im) : '';

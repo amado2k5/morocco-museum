@@ -127,6 +127,15 @@ test('a join adds what does not contradict, each with its own source, and lists 
   assert.deepEqual(shapeProblems(r), []);
 });
 
+test('the kinds of the care notice come with its flag, and stand once', () => {
+  const cared = wd({ flags: ['care'], x: { care: ['violence', 'famine'] } });
+  const j = new Joiner(base()); j.join(cared); j.join(cared);
+  const r = j.done();
+  assert.deepEqual([r.flags, r.x?.care], [['care'], ['violence', 'famine']]);
+  assert.deepEqual((r.x!.joined as string[]).filter((x) => /care/.test(x)).sort(), ['care', 'flag: care']);
+  assert.deepEqual(copyProblems(JSON.parse(recordLine(r)) as Rec, person(), context), []);
+});
+
 test('a rule without years at islam.museum gets the years of the joined record, and a page says the rule once', () => {
   const b = base(); b.rel = [...(b.rel ?? []), ['ruler_of', 'state/house', { s: 0 }]];
   const twice = wd(); twice.rel = [...(twice.rel ?? []).filter((x) => x[0] !== 'ruler_of'), ['ruler_of', 'state/house', { s: 0, from: 1320, to: 1330 }], ['ruler_of', 'state/house', { s: 0, from: 1340 }]];

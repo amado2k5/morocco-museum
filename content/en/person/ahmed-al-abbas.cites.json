@@ -1,0 +1,12 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.429","hash":"3a0994778c39e629","status":"verified","by":"hint","missing":["Marrakesh"],"hint":["Dilâites","province"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n427"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.429","hash":"45c7c894f6f5a8d0","status":"verified","by":"hint","missing":["Dila"],"hint":["Dilâites","influence"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n427"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.449","hash":"a7bba9df6f6d3b7e","status":"verified","by":"hint","missing":["Abd","Karim"],"hint":["Chebâna","oncles maternels"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n447"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.449","hash":"f626a0a2049a0020","status":"verified","by":"hint","missing":["Shabana"],"hint":["Chebâna","influence"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n447"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.449","hash":"f7916b18e22c3554","status":"verified","by":"hint","terms":["1069","1658","1659"],"hint":["1069","1659"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n447"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.449","hash":"fb78d4f707db1910","status":"verified","by":"hint","terms":["1064","1653","1654"],"hint":["1064","proclamé"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n447"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.450","hash":"2a35710a5470411e","status":"verified","by":"hint","missing":["Shabana"],"hint":["dynastie","Chebâna"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n448"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.498","hash":"011afbcf3d12a0dd","status":"verified","by":"hint","terms":["1079","1668","1669"],"missing":["Abd","Karim"],"hint":["1079","1668"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n496"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.498","hash":"eb7047a682be71e2","status":"verified","by":"hint","terms":["1070","1659","1660"],"missing":["Hunger"],"hint":["1070","cadavres"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n496"},
+{"s":"source/wikidata","loc":"Q9592784","hash":"6e78dc32feb298cc","status":"unverifiable-by-index"}
+]}

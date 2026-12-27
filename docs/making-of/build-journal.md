@@ -810,4 +810,8 @@ killed, and the text said that they were "seized". A sentence in the passive hid
 
 **Dates in a scan.** Two years in the chapter of the Idrisids came from the machine-read text, which had an 8 for a 3. The reader who had given them looked at the picture of the page in the second round and took them back.
 
-**Records that the pages correct.** Eight statements of the stored Wikidata went out of use on the evidence of cited pages: the mosque of Bab Doukkala is of 1557, not 1586; the Spanish protectorate begins with the convention of 27 November 1912; Muhammad al-Nasir died in Marrakesh and not in Rabat.
+**A house with too many sons.** The chronicles make four men of the Marinid house grandsons where the stored Wikidata makes them sons, and brothers of their own uncles. Those statements went out of use, each with its page.
+
+**A flag without its words.** The records of islam.museum that are joined with an entity of Wikidata took over the flag of the care notice and not its kinds, and the build stopped. The kinds come with the flag now, and a test holds it.
+
+**Records that the pages correct.** Statements of the stored Wikidata went out of use on the evidence of cited pages, eight of them outside that house: the mosque of Bab Doukkala is of 1557, not 1586; the Spanish protectorate begins with the convention of 27 November 1912; Muhammad al-Nasir died in Marrakesh and not in Rabat.

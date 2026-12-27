@@ -1,0 +1,11 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.427","hash":"23d105dff5444000","status":"verified","by":"hint","hint":["savants","généreux"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n425"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.427","hash":"56db6b2068dd3cae","status":"verified","by":"hint","terms":["10","1631"],"missing":["Abd","Malik","Walid","Zaydan"],"hint":["Eloualîd","1631"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n425"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.428","hash":"4c8f1a33ed85dbd0","status":"verified","by":"hint","missing":["Food"],"hint":["renchérissement","Eloualîd"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n426"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.428","hash":"4e34f3c704fcf07c","status":"verified","by":"hint","hint":["cousins","musique"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n426"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.428","hash":"77815ea3baa91d95","status":"verified","by":"hint","terms":["21","1636"],"hint":["1636","quatre"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n426"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.428","hash":"faea83ffeec1997d","status":"verified","by":"hint","terms":["Masarra"],"hint":["oranges","renégats"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n426"},
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.429","hash":"4be18977e0e3f8de","status":"verified","by":"hint","hint":["1636","sortir de"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n427"},
+{"s":"source/hesperis-annual-volume-1951","loc":"p.380","hash":"247390ee06e4d854","status":"verified","by":"hint","terms":["1634"],"missing":["French"],"hint":["1634","captifs"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1951/page/n379"},
+{"s":"source/hesperis-annual-volume-1951","loc":"p.380","hash":"aa9bd1be02de0253","status":"verified","by":"hint","terms":["1631","France"],"missing":["French"],"hint":["1631","captifs"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1951/page/n379"}
+]}
