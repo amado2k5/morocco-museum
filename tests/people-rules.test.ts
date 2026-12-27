@@ -114,3 +114,9 @@ test('the text of a living person is read whole for a charge', () => {
   assert.equal(chargeIn(['An Example is a journalist. In 2019 the police arrested others, and the writer was sentenced.'], /\bsentenced\b/), 'sentenced');
   assert.equal(chargeIn(['An Example is a journalist.'], /\bsentenced\b/), undefined);
 });
+
+test('one office in two spellings is one, a term inside a longer one says nothing more, and the tie is not said twice', () => {
+  assert.equal(lineOfOffices([{ office: 'Mayor of Thiais', from: 1983, to: 2020 }, { office: 'mayor of Thiais', from: 1989, to: 1995 }]), 'Mayor of Thiais from 1983 to 2020.');
+  const line = 'Prime Minister of Morocco from 2011 to 2017.';
+  assert.equal(lineOfItsOwn(line, 'Prime Minister of Morocco from 2011 to 2017', line, 'politician'), 'Politician, Prime Minister of Morocco from 2011 to 2017.');
+});

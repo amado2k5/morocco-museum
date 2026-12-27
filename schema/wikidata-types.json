@@ -325,7 +325,12 @@
     ["Q62083161", "Imane Fadil", "The article tells of a trial and of little else (docs/editorial/frames.md, frame 7)."],
     ["Q12219628", "Saleh Hachad", "The article tells of a trial and a prison (docs/editorial/frames.md, frame 7). The history of that time is told in the accounts, from official texts."],
     ["Q79791", "Reconquista", "The name of an idea about eight centuries, and no single war. The museum uses it only as a name in quotation marks (docs/editorial/frames.md)."],
-    ["Q192135", "Anti-Counterfeiting Trade Agreement", "A treaty of trade between many states, which was signed in Rabat among other places. It is not of the history of Morocco."]
+    ["Q192135", "Anti-Counterfeiting Trade Agreement", "A treaty of trade between many states, which was signed in Rabat among other places. It is not of the history of Morocco."],
+    ["Q16855344", "Ruby Rubacuori", "The source gives the work of a dancer, and no published work, no public office and no record in sport or the arts."],
+    ["Q2821300", "Abdessamad Ouhaki", "A second entity of Abdessamad Ouhakki (Q3603365): the same name, the same birth on 2 May 1988 in Casablanca and the same work. One person has one page."],
+    ["Q55600214", "Youssef Es-Saidy", "A second entity of Youssef Essaiydy (Q17042713): the same name, the same birth on 16 August 1994 in Casablanca and the same work. One person has one page."],
+    ["Q110042839", "Alaeddine Ajaray", "A second entity of Alaeddine Ajaraie (Q101856074): the same name, the same birth on 5 January 1993 and the same work. One person has one page."],
+    ["Q3319020", "Mohammed Bourkadi", "A second entity of Mohammed Amine El Bourkadi (Q2843415): the same name, a birth in Fez in the same month and the same work. One person has one page."]
   ],
   "same": []
 }

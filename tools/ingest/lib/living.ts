@@ -72,7 +72,7 @@ export const plainLine = (line: string, t: Guard = REAL): boolean => line.length
  */
 export function ownLine(line: string, r: Pick<Person, 'facts' | 'tie'>, t: Guard = REAL): boolean {
   const own = [...(r.facts ?? []).filter((f) => f.k === 'office' || (f.k === 'occupation' && t.occupations.has(String(f.v)))).map((f) => String(f.v)), r.tie ?? ''];
-  const known = new Set([...own.flatMap(wordsOf), 'from', 'to', 'in', 'and', 'the', 'until', 'of']);
+  const known = new Set([...own.flatMap(wordsOf), 'from', 'to', 'in', 'and', 'the', 'until', 'of', 'a', 'seat', 'taken']);
   return wordsOf(line).every((w) => known.has(w) || t.words.has(w));
 }
 

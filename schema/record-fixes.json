@@ -27,7 +27,11 @@
     ["Q932968", "Berber Dahir", "P577", "+1930-03-16", "The description of the same entity says 16 May 1930, and its first date does too."],
     ["Q953268", "Muhammad ben Yaqub", "P3373", "Q16146095", "The same source calls Abu Bakr ibn Faris a son of Abu Inan Faris, and Abu Inan a brother of this sultan. One man is not the brother of both. The father of each of the three is stated, and the fathers agree with the other tie."],
     ["Q16146095", "Abu Bakr ibn Faris", "P3373", "Q953268", "The other side of the same statement: Muhammad ben Yaqub is a brother of his father Abu Inan Faris in the same source."],
-    ["Q85740348", "Al Anwar Hanging Mosque", "P112", "Q438601", "The same entity dates the mosque to 808, and Idris I died in 791. The date and the founder cannot both be right, and the founder is the one that a second statement (the death) contradicts."]
+    ["Q85740348", "Al Anwar Hanging Mosque", "P112", "Q438601", "The same entity dates the mosque to 808, and Idris I died in 791. The date and the founder cannot both be right, and the founder is the one that a second statement (the death) contradicts."],
+    ["Q1942769", "Mohammed Moussaoui", "P106", "Q1423891", "The value is the work of a Christian minister. The line of the entity itself calls the person a leader of French Muslims, so the statement took the wrong word for the office."],
+    ["Q552458", "Ali ibn Yusuf", "P40", "Q4165292", "The stored file has Zaynab an-Nafzawiyyah as the mother of Ali ibn Yusuf and as a child too. The child was born in 1083 or 1084 and Zaynab in 1039."],
+    ["Q25454843", "Khadidja Hamdi", "P39", "Q135431695", "The statement begins the office on 30 August 1976, the day that the same file gives for the birth."],
+    ["Q22684080", "Abu Zayan Muhammad ibn Faris", "P106", "Q24049451", "A prince who died at about sixteen; no other statement of the entity tells of such a work."]
   ],
   "labels": [
     ["Q25448", "Berber", "Tamazight", "The museum does not use the word Berber in its own voice (docs/editorial/frames.md, section 6). Tamazight is one of the English names of the entity in the source."],
@@ -117,7 +121,8 @@
     ["person/ibn-munim-al-abdari", "Ibn Munim al-Abdari", "Q4695524", "Ahmad ibn Munim al-Abdari", "Both are the mathematician who taught and died in Marrakesh, and who died in 1228 (AH 626)."],
     ["person/ibn-qurqul", "Ibn Qurqul al-Hamawi", "Q3147451", "Ibn Qurqul", "Both are the scholar Ibrahim ibn Yusuf ibn Qurqul, who died in Fez in 1174 (AH 569)."],
     ["person/lalla-essaydi", "Lalla Essaydi", "Q19628669", "Lalla Essaydi", "Both are the photographer of this name who was born in Marrakesh in 1956."],
-    ["work/al-shifa-bi-tarif-huquq-al-mustafa", "al-Shifa bi-Ta'rif Huquq al-Mustafa", "Q4120006", "al-Shifa", "Both are the book of al-Qadi Iyad of Ceuta that is known as al-Shifa, and both name him as its author."]
+    ["work/al-shifa-bi-tarif-huquq-al-mustafa", "al-Shifa bi-Ta'rif Huquq al-Mustafa", "Q4120006", "al-Shifa", "Both are the book of al-Qadi Iyad of Ceuta that is known as al-Shifa, and both name him as its author."],
+    ["person/ahmad-akansus", "Ahmad Akansus (Moroccan historian, 1797–1877)", "Q6892887", "Mohammed Akensus", "Both are the historian of the family of Akansus in the Souss, born in 1797 (AH 1211), who died in Marrakesh in 1877 (AH 1294) after an office at the court of the sultan."]
   ],
   "imSame": [],
   "onePerson": [
