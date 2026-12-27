@@ -19,6 +19,8 @@ export function rulerRules(root: string, chapters: { id: string; start: number; 
     // A chapter holds its first year and not its last.
     o.years = [c.start, c.end === null ? editionYear() : c.end - 1];
   }
+  // The states in the order in which one took the place of the other: the steps lead along this line.
+  rules.line = (JSON.parse(readFileSync(join(root, 'schema', 'states.json'), 'utf8')) as { line: string[][] }).line.map((r) => r[0]!);
   return rules;
 }
 
@@ -27,6 +29,15 @@ const FAR = 100;
 
 /** What the order of the rulers needs of one rule: who, the years, and the number of the dynasty where there is one. */
 export type Place = { person: string; a: number; b: number; dynasty?: number };
+
+/**
+ * The state in whose line a rule stands. An office of many houses ("Sultan of Morocco") names no state: `lines` of
+ * schema/rulers.json says from which year on it belongs to which one. Without a line of states all rules are one line.
+ */
+export function stateOfRule(office: string, from: number, rules: Pick<RulerRules, 'line' | 'lines'>): string {
+  if (!rules.line?.length) return '';
+  return (rules.lines ?? []).filter((r) => r[0] === office && r[1] <= from).at(-1)?.[2] ?? office;
+}
 
 /** For each ruler, the people whom the source names as the one before in an office of rule. */
 export function namedBefore(people: Iterable<Person>, rules: RulerRules): Map<string, Set<string>> {
@@ -73,6 +84,10 @@ export function inOrder<T>(list: T[], at: (x: T) => Place, said: Map<string, Set
  * ruler between his two rules is the one "Later" of the ruler before, not somebody who came years after.
  * (Until Set 3 each person stood in the line once, at the first rule. Then the page of Tashfin ibn Ali said
  * "Succeeded by: Muhammad ben Yaqub" and "Later: Abu Faris Abdul Aziz I" side by side.)
+ * The rulers of one state stand together, and the states follow each other: two states can rule side by side, and then
+ * the years alone would send a visitor from an Almohad caliph to a Marinid emir and back. From the last ruler of a
+ * state the step leads to the first of the next state when that one began to rule later. A state beside the line (the emirate of
+ * Nekor, the Republic of the Rif) has a line of its own.
  * A governor under an emperor or a sultan is no neighbour of the emperor: such governors have a line of their own.
  * Where the country had no ruler above the governor for most of these years, as under the caliphs of Damascus and
  * Baghdad, the governors are the line.
@@ -80,11 +95,11 @@ export function inOrder<T>(list: T[], at: (x: T) => Place, said: Map<string, Set
 export function succession(people: Iterable<Person>, rules: RulerRules, isHouse: (id: string) => boolean, dynastyOf: (house: string) => number | undefined = () => undefined): Map<string, { e?: string; l?: string }> {
   const all = [...people];
   const under = new Set(rules.offices.filter((o) => o.under).map((o) => o.id));
-  const list: (Place & { under: boolean })[] = [];
+  const list: (Place & { under: boolean; state: string })[] = [];
   for (const p of all) {
     for (const x of reignsOf(p, rules, isHouse)) {
       const y = x.kind === 'office' ? ruleYears(x) : undefined;
-      if (y) list.push({ person: p.id, a: y[0], b: y[1], under: under.has(x.officeId ?? ''), dynasty: x.house ? dynastyOf(x.house) : undefined });
+      if (y) list.push({ person: p.id, a: y[0], b: y[1], under: under.has(x.officeId ?? ''), state: stateOfRule(x.officeId ?? '', y[0], rules), dynasty: x.house ? dynastyOf(x.house) : undefined });
     }
   }
   const held = new Set<number>();
@@ -99,12 +114,17 @@ export function succession(people: Iterable<Person>, rules: RulerRules, isHouse:
   const said = namedBefore(all, rules);
   const out = new Map<string, { e?: string; l?: string }>();
   for (const line of [0, 1] as const) {
-    const order = inOrder(list.filter((r) => lineOf.get(r.person) === line), (x) => x, said);
+    const here = list.filter((r) => lineOf.get(r.person) === line);
+    const main = rules.line ?? [];
+    const states = [...new Set(here.map((r) => r.state))].sort((p, q) => main.indexOf(p) - main.indexOf(q));
+    const order = states.flatMap((state) => inOrder(here.filter((r) => r.state === state), (x) => x, said));
+    // From one state to the next: both of the line, and the later one began to rule later.
+    const joins = (p: (typeof order)[number], q: (typeof order)[number]) => p.state === q.state || (main.includes(p.state) && main.includes(q.state) && p.a <= q.a);
     const [firstAt, lastAt] = [new Map<string, number>(), new Map<string, number>()];
     order.forEach((r, i) => { if (!firstAt.has(r.person)) firstAt.set(r.person, i); lastAt.set(r.person, i); });
     // The nearest rule of another person, before the first rule and after the last rule.
     const other = (from: number, step: 1 | -1, person: string): Place | undefined => {
-      for (let i = from + step; i >= 0 && i < order.length; i += step) if (order[i]!.person !== person) return order[i];
+      for (let i = from + step; i >= 0 && i < order.length; i += step) if (order[i]!.person !== person) return (step === 1 ? joins(order[from]!, order[i]!) : joins(order[i]!, order[from]!)) ? order[i] : undefined;
       return undefined;
     };
     for (const [person, i] of firstAt) {

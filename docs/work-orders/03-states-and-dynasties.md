@@ -1,6 +1,6 @@
 # Work order 03 · States and dynasties, with their rulers in order
 
-State: written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
+State: done on 27 December 2026: 27 states, the rulers of eleven of them, and a row in `schema/gaps.json` for each other item of the 123. The state of the 'Alawi sultans before 1956 waits for an answer (`QUESTIONS.md`, entry 14). Written on 26 December 2026; the builder's decisions of that day are in the rules. A question that this order does
 not answer is one line in `docs/work-orders/QUESTIONS.md` (the first line makes the file; section 10).
 
 ## 1. Goal

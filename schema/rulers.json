@@ -140,6 +140,11 @@
     "state/zawiya-dila-iya",
     "state/republic-of-the-rif"
   ],
+  "lines": [
+    ["topic/sultan-of-morocco", 1465, "state/marinid-sultanate", "The sultan of 1465 came after the last Marinid, before the Wattasids."],
+    ["topic/sultan-of-morocco", 1472, "state/saadi-dynasty", "The first Saadi rulers hold the office and name no state in the source."],
+    ["topic/sultan-of-morocco", 1666, "state/kingdom-of-morocco", "The 'Alawi sultans, and the kings after them."]
+  ],
   "words": [],
   "consort": [],
   "doubt": [],

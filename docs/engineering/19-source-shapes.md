@@ -72,10 +72,14 @@ The tool reads the compact file. Every rule below is a rule of `lib/wd-slice.ts`
   record; a power abroad is a row of `others` only when a source says that it ruled a part of this ground, with the years and
   the part. The entity typed as a state gives the record, and its dynasty a group. Western Sahara, the republic that the
   Polisario Front proclaimed and Morocco's administration there are no state records (`frames.md`, section 5).
+  A power abroad has a record and ties nothing: no event, no work, no object and no due item comes in because it names France
+  or Spain (`abroadIn` in `lib/states.ts`).
 - **Ruler**: a holder of an office over a state of the list (as in the slice). The list of each state is
   compared with one printed list before the page says that the list is complete. The printed list is S. Lane-Poole,
   *The Mohammadan Dynasties* (1894). A state that was compared says so with the pages; the others say "This list has not yet been
   compared with a printed list of rulers." A difference is a question, never a correction to the book (work order 03, rule 12).
+  The steps "Earlier" and "Later" keep to the line of one state. From the last ruler of a state they lead to the next state of `line` when its first ruler
+  began later; a state of `others` has a line of its own. An office of several houses stands in the line that `lines` of `schema/rulers.json` names for its years.
 - **Person** (not a ruler): born in, died in, buried in or active in a place of the museum ("active in" is
   the statement "work location", P937; residence is no tie); or a holder of an
   office of a state of the list; or the author of a work of the museum; or a member of a group of the museum.

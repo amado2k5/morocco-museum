@@ -264,6 +264,10 @@ export type RulerRules = {
   generic_offices: string[];
   /** Targets of a "ruler_of" relation that count. */
   ruler_of: string[];
+  /** The states that ruled the country one after the other (`line` of schema/states.json): the steps between rulers follow it. */
+  line?: string[];
+  /** An office of several houses: from which year on its rulers stand in the line of which state, and why. */
+  lines?: [office: string, from: number, state: string, why: string][];
   /** Values of an "occupation" or "title" fact that are words of rule. */
   words: string[];
   /** Values that name the wife or the husband of a ruler. A person with one of them is not listed by a word alone. */

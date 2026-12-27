@@ -8,6 +8,7 @@ import { DOOR_EXAMPLES, doorPictures, duePoints, isScan, unseenScans } from '../
 import { scriptProblems, subsets } from '../tools/check/scripts.ts';
 import { flagProblems } from '../tools/check/territory.ts';
 import { gapsFile, gapsText } from '../tools/ingest/lib/gaps.ts';
+import { abroadIn, stateFile } from '../tools/ingest/lib/states.ts';
 import { itemsOf, lostItems, mustFile, mustText, OWN_REASONS, sortItems, verdictOf } from '../tools/ingest/lib/must.ts';
 import { markScripts } from '../site/lib/html.ts';
 import { Notes } from '../site/lib/prose.ts';
@@ -98,6 +99,9 @@ test('must: an item is due when a statement ties it; the country alone ties no e
   assert.deepEqual(v({ P27: ['Q1'] }, 'people-top-1500'), { due: 'P27' });
   assert.deepEqual(v({ P276: ['Q2'], P17: ['Q1'] }, 'events-top-800'), { due: 'P276' });
   assert.match((v({ P17: ['Q1'] }, 'events-top-800') as { why: string }).why, /the country alone/);
+  // A power abroad has a record, and it ties nothing (tools/ingest/must.ts gives no record for it).
+  const abroad = abroadIn(stateFile());
+  assert.ok(abroad.entities.has('Q142') && abroad.ids.has('state/france') && !abroad.entities.has('Q582861') && !abroad.ids.has('state/emirate-of-nekor'));
   assert.match((v({ P19: ['Q3'] }, 'people-top-1500') as { why: string }).why, /^The list was made by links between pages, not by subject\.$/);
   assert.match((v({ P131: ['Q2'] }, 'buildings-and-sites-top-800', 'skip') as { why: string }).why, /leave this kind of thing out/);
   assert.match((verdictOf(undefined, 'works-top-500', has, null, home) as { why: string }).why, /has no entity of it/);

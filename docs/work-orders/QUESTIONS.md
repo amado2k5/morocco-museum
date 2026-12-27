@@ -151,3 +151,62 @@ holds no copy from the United Nations.
 2. The transcription leaves the shelf, and resolution 380 is told from the papers that speak of it.
 
 **Pick:** 1, built. A copy from the United Nations is a line for the ground work's list of requests.
+
+## 14. Order 03: which entity is the state of the 'Alawi sultans before 1956
+
+**Found.** Four entities of Wikidata stand for it, and rule 4 of the order does not sort them. Q1129036 is a dynasty, from 1666. Q131429368 ("Alawi Sultanate") is typed as a state, 1660s to 1912. Q12183875
+("Sharifian Empire") is typed as a state, 1510 to 1912: its first year is the one of the Saadis. Q86613415 ("Sultanate of Morocco") is typed as a state, has no first year and ends on 7 April 1956.
+Two of them carry the word "sultanate", with two different last years.
+
+1. No state before 1956. The sultans stand under their office, "Sultan of Morocco", and the dynasty is a group of the Kingdom of Morocco.
+2. Q131429368 gives a state that ends with the protectorate in 1912. The sultans of 1912 to 1956 then have no state.
+3. Q86613415 gives a state to 1956, and its first year comes from the dynasty.
+
+**Pick:** 1, built, as the order says until the answer. Then 3: the sultans ruled on under the protectorates.
+
+## 15. Order 03: where islam.museum and the stored Wikidata do not agree about a ruler
+
+**Found.** islam.museum has the Almohad caliph al-Rashid twice (`person/abd-al-wahid-ibn-idris-almohad` and `person/al-rashid-almohad`). It dates the deaths of al-Adil and of Yahya al-Mu'tadid "about 1224 (AH 621)", and
+their rules go to 1227 and 1229. It lets Abu Bakr ibn Faris be born in 1340, and its own text calls him five years old in AH 759 (1358).
+
+1. The museum shows one al-Rashid. The dates stay as each source gives them, with the source beside each.
+2. Rows of `schema/record-fixes.json` take the three dates out.
+
+**Pick:** 1, built. The three dates and the double record are faults for the builders of islam.museum to repair; this museum does not edit their records.
+
+## 16. Order 03: the lists of S. Lane-Poole (1894) and the lists of the museum
+
+**Found.** Six states were compared, each name and year against the page image. The museum's list is never corrected to the book. A difference of one year is not named here.
+
+- Idrisids, p. 35: the book ends with Hasan (922) and gives the dynasty until 985. The museum has three more rulers, to 974.
+- Almoravids, pp. 41-43: the book begins with Abu Bakr in 1056 and gives Yusuf from 1087. The museum has two emirs before, from 1042, and Yusuf from 1061, beside Abu Bakr.
+- Almohads, pp. 45-47: the book counts Abd al-Mu'min from 1130, the museum from 1147, the year of Marrakech. The thirteen caliphs are the same.
+- Marinids, pp. 57-59: the book has rulers whom the museum has not: Abd al-Halim (1361), Abd al-Rahman beside Ahmad (1374), al-Muntasir (1384), Faris (no year), Sa'id and Ya'kub (1416). It gives Abu Sa'id from 1408, the museum
+  from 1398; Abd Allah from 1424, where the museum has Abd al-Haqq II from 1420; and the sharif from 1470, the museum from 1465. The museum has Umar (1258 to 1259), whom the book has not.
+- Wattasids, p. 58: the first three begin in 1470, 1500 and 1530 in the book, and in 1472, 1504 and 1526 in the museum. The last, Muhammad, begins in 1550 in the book and in 1545 in the museum. Ali Abu Hassun is not in the book.
+- Saadis, p. 61: the book begins with Muhammad in 1544. The museum has his father and his brother before him, from the office "Sultan of Morocco".
+
+1. The lists stay, each page says with which pages it was compared, and this entry holds the differences.
+2. A second printed list is found, and the rulers whom only the book has are looked for there.
+
+**Pick:** 1, built; then 2. The library has no Bosworth.
+
+## 17. Order 03: a sultan between Abu Inan and Abu Bakr ibn Faris in 1358
+
+**Found.** The stored Wikidata gives the sultan of 1362 to 1366 (Q953268) a second rule in 1358, and names him among the children of Abu Inan and of Abu al-Hasan. It has another entity for a son of Abu Inan called Muhammad (Q22684080), without a rule.
+Lane-Poole (p. 57) and Meakin, *The Moorish Empire* (p. 104), let Abu Bakr al-Sa'id follow Abu Inan straight.
+
+1. The rule of 1358 is left out, with its evidence in `schema/record-fixes.json`.
+2. It goes to Q22684080.
+
+**Pick:** 1, built. No source on the shelf gives that son a rule.
+
+## 18. Order 03: a state at Fez without a name, and the powers that no source ties
+
+**Found.** Two entities of the list have a seat at Fez and no name in any language: Q11919181 (an emirate, 980 to 1069) and Q135417848 (no years). Of the candidates of rule 3, no statement on a record of the museum and no page that was read
+gave the years and the part for Carthage, the Vandal kingdom, the Byzantine empire, the Umayyad caliphate, the caliphate of Córdoba, the Fatimid caliphate and Castile.
+
+1. Both have a row in `schema/gaps.json`, and the seven powers have no record, until a page is cited.
+2. The names come from the shelf now, by a search for the rulers of Fez between 974 and 1069.
+
+**Pick:** 1, built. The search belongs to order 16, which reads the books for the chapter of these years.

@@ -2,6 +2,7 @@
 // order, the doubt of a source, and the names that are also common words. The records here are made up.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { country } from '../tools/ingest/lib/country.ts';
 import { objectOut, objectTie, tiesFile, TieNames, type ObjectTies } from '../tools/ingest/lib/ties.ts';
 
 const file: ObjectTies = {
@@ -23,6 +24,13 @@ const names = new TieNames([
   { id: 'state/a-sultanate', kind: 'sultanate', label: 'A Sultanate', ext: { wikidata: 'Q3' } },
 ], file);
 const tie = (o: Parameters<typeof objectTie>[0]) => objectTie(o, names);
+
+test('a power abroad ties no object: a book printed in Paris is no object of this museum because France has a record', () => {
+  const more = new TieNames([{ id: 'state/france', kind: 'state', label: 'France', ext: { wikidata: 'Q142' } }, { id: 'state/kingdom-of-morocco', kind: 'kingdom', label: 'Kingdom of Morocco', ext: { wikidata: country().wikidata } }], file);
+  assert.equal(objectTie({ placeType: 'Made in', city: 'Paris', country: 'France' }, more), undefined);
+  // The state of today adds no second name of the country.
+  assert.deepEqual(objectTie({ placeType: 'Made in', country: 'Morocco' }, more), { letter: 'a', tie: 'Made in Morocco', where: 'made in Morocco' });
+});
 
 test('a: a place field names the country, Western Sahara, a place or a land of the museum; the line is the statement of the holder', () => {
   assert.deepEqual(tie({ placeType: 'Made in', country: 'Morocco' }), { letter: 'a', tie: 'Made in Morocco', where: 'made in Morocco' });
