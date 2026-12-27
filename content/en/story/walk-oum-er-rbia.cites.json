@@ -1,0 +1,20 @@
+{"v":1,"cites":[
+{"s":"source/al-ifrani-nuzhat-al-hadi","loc":"v.2 p.493","hash":"30a87912e12f1dd7","status":"verified","by":"hint","terms":["1668","Dila"],"missing":["Rashid"],"hint":["Dilâ","Erroummân"],"offset":0,"leaf":"https://archive.org/details/nozhetelhadihist02ifra/page/n491"},
+{"s":"source/augustin-bernard-le-maroc","loc":"p.35","hash":"5696f32db20e6c54","status":"verified","by":"hint","missing":["Along"],"hint":["Mazagan","Safî","Mogador"],"offset":0,"leaf":"https://archive.org/details/lemaro00bern/page/n33"},
+{"s":"source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume","loc":"p.135","hash":"c27da2845719fa51","status":"verified","by":"hint","terms":["Atlas"],"missing":["Snow","Oum","Rbia"],"hint":["Sebou","Oumm er Rebia","Moyen Atlas"],"offset":0,"leaf":"https://archive.org/details/reconnaissanceaufouc/page/n129"},
+{"s":"source/h-de-castries-sources-inedites-1re-serie-france","loc":"v.3 p.725","hash":"6e8ed3d5050d290a","status":"verified","by":"hint","terms":["Dila"],"hint":["Dila","caravanes"],"offset":0,"leaf":"https://archive.org/details/pt03lessourcesindi01castuoft/page/n703"},
+{"s":"source/hcp-census-2024","loc":"52551101","hash":"a1fc83f22f901806","status":"unverifiable-by-index"},
+{"s":"source/hcp-census-2024","loc":"53010301","hash":"f7b7ad0bab1e99b7","status":"unverifiable-by-index"},
+{"s":"source/hcp-census-2024","loc":"61810703","hash":"15c5e18d4d5d8875","status":"unverifiable-by-index"},
+{"s":"source/hcp-census-2024","loc":"64611713","hash":"8ad981eec863e6c5","status":"unverifiable-by-index"},
+{"s":"source/hesperis-annual-volume-1944","loc":"p.56","hash":"f7b7ad0bab1e99b7","status":"verified","by":"hint","terms":["Ait","Ishaq","Maamar"],"missing":["17,847","2024"],"hint":["emplacement","Castries"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1944/page/n55"},
+{"s":"source/leo-africanus-the-history-and-description-of-africa","loc":"v.2 p.106","hash":"8b07df3bdabbf436","status":"verified","by":"hint","terms":["Atlas"],"hint":["Tedles","Guadelhabid","Ommirabih"],"offset":0,"leaf":"https://archive.org/details/historydescripti93leoa/page/n100"},
+{"s":"source/leo-africanus-the-history-and-description-of-africa","loc":"v.2 p.193","hash":"7c1cfef63d970980","status":"verified","by":"hint","missing":["Bou","Regreg","Oum","Rbia"],"hint":["Ommirabih","Buragrag","plaine"],"offset":0,"leaf":"https://archive.org/details/historydescripti93leoa/page/n183"},
+{"s":"source/natural-earth","loc":"ne_10m_rivers_lake_centerlines, Oum Er-Rbia","hash":"c72722107592f2e8","status":"unverifiable-by-index"},
+{"s":"source/natural-earth","loc":"ne_10m_rivers_lake_centerlines, Oum Er-Rbia","hash":"c9487bb453055043","status":"unverifiable-by-index"},
+{"s":"source/us-army-area-handbook-series","loc":"p.129","hash":"2922ecdee89d792c","status":"verified","by":"hint","terms":["Tadla"],"missing":["Out"],"hint":["Tadla Plain","Haouz","Khouribga"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n128"},
+{"s":"source/wikidata","loc":"Q12232935","hash":"6970c5578394a4c9","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q12232935","hash":"b92c74f9f484ec05","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q12232935","hash":"c2ca82645233bfd4","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q6723849","hash":"7a441bee7cf35484","status":"unverifiable-by-index"}
+]}
