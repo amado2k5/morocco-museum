@@ -38,6 +38,6 @@ In 2019 the first article of organic law 26.16 named Tifinagh as the script for 
 
 A chart from the 2024 census shows the share of people who read and write the script in the region of Tangier, Tetouan and Al Hoceima. Among people aged ten or more who could read and write, the share for Amazigh in Tifinagh was 0.8 per cent in the region, 1 per cent in towns and 0.3 per cent in the countryside. {cite:hcp-tangier-census-2024-ar p.23 "تيفناغ|المستوى الجهوي|القراءة والكتابة"}
 
-The museum still needs the institute’s record of the arguments made for each of the three scripts before it can give those views side by side.
+As of 28 December 2026, the museum needs the institute’s record of the arguments made for each of the three scripts before it can give those views side by side.
 
 <!-- verify-at-launch: the card "The script for Tamazight" needs the Royal Institute’s record of the arguments for each of the three scripts in 2003 -->
