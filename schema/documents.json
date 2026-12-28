@@ -45,6 +45,38 @@
       "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The original is listed by the General Secretariat of the Government. The dahir of 16 May is on printed page 652, leaf 4 of this copy."
     },
     {
+      "slug": "caf-chan-2022",
+      "label": "Morocco squad list for the 2022 African Nations Championship",
+      "body": "Confederation of African Football",
+      "symbol": null,
+      "date": "2023-01-06",
+      "type": "squad list",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.cafonline.com/media/phfjx2br/morocco-squad-list-chan-2022.pdf",
+      "file": "documents/official/phase-b/caf-chan-2022.pdf",
+      "sha256": "d6c7d18c956743e3f24a218ae4a609076c3738dfe2a76507652dec4bc50fb111",
+      "pages": 1,
+      "note": "The date is the print date of the roster. The CAF announcement identifies the competition as Algeria 2022."
+    },
+    {
+      "slug": "caf-futsal-2024",
+      "label": "Morocco squad list for the 2024 Futsal Africa Cup of Nations",
+      "body": "Confederation of African Football",
+      "symbol": null,
+      "date": "2024-04-10",
+      "type": "squad list",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.cafonline.com/media/ghcnsnt0/maroc.pdf",
+      "file": "documents/official/phase-b/caf-futsal-2024.pdf",
+      "sha256": "4029eab38f837c36b4b05e3e02b15d902f28681e9b6df3f2c29de9366eb1e911",
+      "pages": 1,
+      "note": "The date is the print date of the roster. The CAF announcement identifies the competition as Morocco 2024."
+    },
+    {
       "slug": "caf-morocco-2023",
       "label": "Morocco squad list for the 2023 Africa Cup of Nations",
       "body": "Confederation of African Football",
