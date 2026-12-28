@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/ier-final-report-vol-3-fr","loc":"p.85","hash":"aba75dc07c5e59ee","status":"verified","by":"hint","hint":["Azilal","Bouazza","transport"],"offset":0,"leaf":"https://cndh.ma/sites/default/files/2024-01/volume3-ier-fr.pdf#page=85"},
+{"s":"source/us-army-area-handbook-series","loc":"p.110","hash":"fdb8120a2da89502","status":"verified","by":"hint","terms":["Rabat","Forces"],"missing":["National","Union","Popular"],"hint":["Casablanca","absentia","Rabat"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n109"},
+{"s":"source/us-army-area-handbook-series","loc":"p.110","hash":"ffe1f5fa4429e0e6","status":"verified","by":"hint","terms":["Libya"],"hint":["Middle Atlas","Libya","outposts"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n109"},
+{"s":"source/us-army-area-handbook-series","loc":"p.342","hash":"088d3e156c132574","status":"verified","by":"hint","terms":["Plot"],"hint":["March","Plot","1973"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n341"}
+]}

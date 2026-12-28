@@ -4,7 +4,7 @@ written: 2026-12-27
 care: earthquake
 ---
 
-At 11.41 on the night of 29 February 1960 the ground under [Agadir](/place/agadir/) shook for less than fifteen seconds, and more than a third of its people were killed. King [Mohammed V](/person/mohammed-v-of-morocco/) reached the ruins the next day. {cite:usgs-agadir-earthquake-1960 p.1 "Then at 11:41|less than 15 seconds|King Mohammed V arrived"} It was the third night of Ramadan, and families were awake and eating. {cite:usgs-agadir-earthquake-1960 p.1 "third night of Ramadan|feasting by night"}
+On the night of 29 February 1960 the ground under [Agadir](/place/agadir/) shook for less than fifteen seconds, and more than a third of its people were killed. King [Mohammed V](/person/mohammed-v-of-morocco/) reached the ruins the next day. {cite:usgs-agadir-earthquake-1960 p.1 "Then at 11:41|less than 15 seconds|King Mohammed V arrived"} The survey’s catalogue gives the time as 23:40 UTC. The account from 1962 reproduced on the same page gives 11:41 p.m. {cite:usgs-agadir-earthquake-1960 p.1 "Time: 29 February|Then at 11:41|1962"} It was the third night of Ramadan, and families were awake and eating. {cite:usgs-agadir-earthquake-1960 p.1 "third night of Ramadan|feasting by night"}
 
 ## Why a moderate shock did so much
 
