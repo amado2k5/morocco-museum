@@ -142,7 +142,7 @@ if (import.meta.main) {
   if (createHash('sha256').update(body).digest('hex') !== line.sha256 || body.length !== line.file_size_bytes)
     throw new Error('The river file does not match its manifest');
   if (line.license_class !== 'odbl' || !line.osm_base) throw new Error('The river layer needs its licence and date');
-  const rivers = overpassRivers(JSON.parse(body));
+  const rivers = overpassRivers(JSON.parse(body.toString('utf8')));
   const features = rivers.map(({ name, kind, lines }) => ({ type: 'Feature', properties: { name, kind }, geometry: { type: 'MultiLineString', coordinates: lines } }));
   const from = { source: 'source/openstreetmap', date: line.osm_base, licence: 'ODbL 1.0', credit: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright', tolerance: TOLERANCE };
   const text = JSON.stringify({ type: 'FeatureCollection', from, features }) + '\n';
