@@ -63,6 +63,16 @@ export function gapReader(gaps: Pick<Gaps, 'left'>, home: { has(q: string): bool
 /** What a record of today is to a Wikidata id: the id that it carries, or the ids that a table joins to it. */
 export type RecordKeys = { ids: Set<string>; byWikidata: Map<string, string>; joined: Map<string, string>; /** `met:141587` → the object with this number of its holder. */ byNumber?: Map<string, string>; /** The numbers of the articles on the documents shelf (`PMC3016289`). */ shelf?: Set<string>; /** The folders of research data that schema/imports.json uses or keeps for a page (`zenodo/medafricarbon`). */ data?: Set<string>; /** The folders of research data that schema/imports.json calls settled. */ settledData?: Set<string> };
 
+// The must lists name subjects by Wikidata id. A record read from a book can
+// stand for the same subject through the reader's evidence in gaps.subjects.
+export function subjectReader(keys: RecordKeys, gaps: Pick<Gaps, 'subjects'>) {
+  const subjects = new Map<string, string>();
+  for (const [q, , id, why] of gaps.subjects) {
+    if (q && id && keys.ids.has(id) && why?.trim()) subjects.set(q, id);
+  }
+  return (q: string): string | undefined => keys.byWikidata.get(q) ?? keys.joined.get(q) ?? subjects.get(q);
+}
+
 /** The problems of the list. Pure, for the test. */
 export function gapProblems(gaps: Gaps, recs: RecordKeys): string[] {
   const out: string[] = [];

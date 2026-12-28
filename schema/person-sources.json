@@ -1,5 +1,8 @@
 {
-  "about": "Public records checked against the named source. Each player row gives the Wikidata id, the museum label and the squad number on that page. Each office row gives the id, label, office and term as recorded, followed by the source and its locator.",
+  "about": "Public records checked against the named source. A country witness gives the id, label, source, locator and statement naming the country for a person on the must list. When the same passage establishes membership in a listed group, the row ends with the group id. Each player row gives the Wikidata id, the museum label and the squad number on that page. Each office row gives the id, label, office and term as recorded, followed by the source and its locator.",
+  "countryWitnesses": [
+    ["Q285662", "El-Ouali Mustapha Sayed", "source/frus-1977-polisario", "p.1, printed p.537", "The US Bureau of Intelligence and Research reports that he studied in Morocco.", "group/polisario-front"]
+  ],
   "squads": [
     {
       "source": "source/caf-morocco-2023",

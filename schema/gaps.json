@@ -35,7 +35,6 @@
     ["Q2085755", "Ziri ibn Atiyya", "person/ziri-ibn-atiya", "Ibn Khaldun v.3 p.266 names the governor of Fez. The museum writes Atiya for Atiyya."]
   ],
   "left": [
-    ["Q285662", "El-Ouali Mustapha Sayed", "The places of birth and of death that the source gives lie outside the ground of the museum, and the work location is a state, which is no place (work order 04, rule 1)."],
     ["Q309272", "Mauretania", "The name of an ancient region. The Kingdom of Mauretania and the Roman province Mauretania Tingitana have their records."],
     ["Q5402282", "Moorish Gibraltar", "A time of the history of Gibraltar, and no state: the states that held it have their records."],
     ["Q2300246", "Kingdom of Fes", "A name for the north of Morocco through eleven centuries: the states that ruled from Fez in that time have their records."],
@@ -1066,7 +1065,7 @@
     { "chapter": "period/sidi-mohammed-to-isly", "reason": "The sources on Mazagan, Melilla and Larache repeatedly describe the same campaigns and include bibliographies that give no account of the fighting.", "searched": ["source/hesperis-annual-volume-1953", "source/ernest-mercier-histoire-de-lafrique-septentrionale", "source/budgett-meakin-the-land-of-the-moors"], "floor": 40, "has": 20 },
     { "chapter": "period/nineteenth-century-crises", "reason": "Many accounts of Isly and Tetouan repeat the same engagements, while references to Algeciras also concern earlier wars and treaties.", "searched": ["source/revue-africaine-vol-72", "source/hesperis-annual-volume-1948", "source/augustin-bernard-le-maroc"], "floor": 40, "has": 26 },
     { "chapter": "period/protectorates", "reason": "The searches for Tangier’s status include the 1923 convention, later discussions of the international zone and uses of the word for other subjects.", "searched": ["source/vincent-sheean-an-american-among-the-riffi", "source/edmondo-de-amicis-morocco", "source/hesperis-annual-volume-1951"], "floor": 40, "has": 24 },
-    { "chapter": "period/independence-hassan-ii", "reason": "The commission discusses the army’s interventions at Azilal in 1960 and 1973 together, and reports of the coups often revisit the same events in 1971 and 1972.", "searched": ["source/us-army-area-handbook-series", "source/hesperis-annual-volume-1936", "source/ier-final-report-vol-2-fr"], "floor": 40, "has": 24 },
+    { "chapter": "period/independence-hassan-ii", "reason": "The commission discusses the army’s interventions at Azilal in 1960 and 1973 together, and reports of the coups often revisit the same events in 1971 and 1972.", "searched": ["source/us-army-area-handbook-series", "source/hesperis-annual-volume-1936", "source/ier-final-report-vol-2-fr"], "floor": 40, "has": 25 },
     { "chapter": "period/morocco-today", "reason": "The national and local reports describe the same 2024 census, and several versions and translations of the 2011 constitution concern one text.", "searched": ["source/hcp-census-2024-national-report-fr", "source/hcp-census-2024-douars-fr", "source/hcp-census-2024-main-results-fr"], "floor": 40, "has": 20 }
   ],
   "holders": [],

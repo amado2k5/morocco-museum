@@ -25,6 +25,7 @@ import { rulersOf } from '../../site/templates/calendar.ts';
 import { mustFile, openItems, LISTS, type Must } from '../ingest/lib/must.ts';
 import { REFUSED_FILE, readLeads } from '../ingest/lib/pictures.ts';
 import { termsOf, wordFile } from '../../site/scripts/search-text.js';
+import { gapsFile, subjectReader } from '../ingest/lib/gaps.ts';
 import { recordKeys } from './gaps.ts';
 import { unhashed } from './ledes.ts';
 import { ROOT, trackedFiles, type Problem } from './lib.ts';
@@ -377,8 +378,8 @@ export function launchPoints(
   if (!existsSync(join(ROOT, 'derived', 'coverage.json'))) say('derived/coverage.json', 'the coverage of the classes and the chapters is not yet measured (targets T3 to T5)');
 
   // 6. What the museum must not miss (target T1): the due items of each list that have no record yet.
-  const keys = recordKeys();
-  for (const p of duePoints(mustFile(), (q) => keys.byWikidata.get(q) ?? keys.joined.get(q))) say('schema/must.json', p);
+  const subject = subjectReader(recordKeys(), gapsFile());
+  for (const p of duePoints(mustFile(), subject)) say('schema/must.json', p);
 
   // 7. The graph: the sync workflow refuses a projection under its floor (a guard against a build that lost its
   // records). The floor follows the measured graph (tools/graph/min-nodes.ts).
