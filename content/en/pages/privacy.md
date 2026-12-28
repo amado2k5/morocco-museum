@@ -5,8 +5,6 @@ desc: No accounts, no cookies, no tracking, no advertising. What happens when yo
 
 Last updated: 26 December 2026.
 
-<!-- verify-at-launch: set this date to the day of the last change to this page before launch -->
-
 ## In short
 
 The museum is a set of files that were built ahead of time. It asks you for no account, no email address and no name. It sets no cookies, loads no tracking code, and shows no advertising.
