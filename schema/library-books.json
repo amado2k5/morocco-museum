@@ -115,6 +115,7 @@
     {"scan": "ar117myst13", "word": "second scan", "says": "The harvest list (morocco-r2-books.json) names this item with the short title of the work and the note 'another modern copy'. The library holds one more scan of the work (Attachawof_866), which the list calls a modern edition. The list names no editor, no publisher and no year for either. The title page of this scan was read on 27 December 2026: second edition, 1997. The id is on the published site, so the word stays."}
   ],
   "title_pages": [
+    {"scan": "dli.ernet.16353", "leaf": 7, "year": 1963, "says": "Verso of the title page: first published in this series in 1929. Fifth impression, 1963."},
     {"scan": "voyagestextearab01ibnb", "leaf": 9, "year": 1874, "says": "Title page: Voyages d’Ibn Batoutah, texte arabe accompagné d’une traduction par C. Defrémery et le Dr B. R. Sanguinetti, tome premier, deuxième tirage, 1874, Imprimerie nationale, PDF leaf 9"},
     {"scan": "voyagestextearab02ibnb", "leaf": 9, "year": 1877, "says": "Title page: Voyages d’Ibn Batoutah, texte arabe accompagné d’une traduction par C. Defrémery et le Dr B. R. Sanguinetti, tome deuxième, deuxième tirage, 1877, Imprimerie nationale, PDF leaf 9"},
     {"scan": "voyagestextearab03ibnb", "leaf": 9, "year": 1877, "says": "Title page: Voyages d’Ibn Batoutah, texte arabe accompagné d’une traduction par C. Defrémery et le Dr B. R. Sanguinetti, tome troisième, deuxième tirage, 1877, Imprimerie nationale, PDF leaf 9"},
