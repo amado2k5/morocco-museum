@@ -127,7 +127,7 @@ def prints_day(text: str, iso: str) -> bool:
     if not d:
         return bool(re.search(f'(?:{"|".join(map(bare, names))}){y}', bare(text)))
     english, french, spanish, *arabic = map(bare, names)
-    in_words = f'{d[0]}de{spanish}de{y}|{d[0]}{english}{y}|{d[0]}{"er" if d[0] == 1 else ""}{french}{y}|{d[0]}(?:1[34]\\d\\d)?(?:{"|".join(arabic)}){y}'
+    in_words = f'{d[0]}de{spanish}de{y}|{d[0]}{english}{y}|{english}{d[0]}{y}|{d[0]}{"er" if d[0] == 1 else ""}{french}{y}|{d[0]}(?:1[34]\\d\\d)?(?:{"|".join(arabic)}){y}'
     return bool(re.search(in_words, bare(text)) or re.search(rf'(?<!\d)0?{d[0]}\s?([-/.])\s?0?{m}\s?\1\s?{y}(?!\d)', text))
 
 
