@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
 South of the High Atlas, along the Ziz, the Gheris, the Dades and the Draa, villages stand behind walls of earth. One such village is a ksar; several are *ksour*. The scholar Émile Laoust, in a study printed in 1934, wrote that they could be counted by the hundred. {cite:hesperis-annual-volume-1934 p.172 "comptent par centaines|vallées|ksour"} They follow the great rivers, and beyond them the places where people reach water under the ground by digging wells and long tunnels. {cite:hesperis-annual-volume-1934 p.171 "Tafilalt|palmeraie|khottara"}
@@ -18,7 +19,7 @@ The word can be larger or smaller than a village. The French officer Jules Erckm
 
 ## Trade and war
 
-The ksour of the Tafilalt lived by the road across the desert as well as by the palm. In the tenth century [Sijilmasa](/place/sijilmasa/) was a great port of the Sahara and the capital of a kingdom. Caravans came to the ksour on the Ziz with gold dust and with enslaved people. {cite:hesperis-annual-volume-1934 p.164 "Targa|esclaves|poudre d'or"} Who founded the town is told in two ways. Laoust gives the Kharijites, a Muslim movement that he calls strict. {cite:hesperis-annual-volume-1934 p.164 "fondation|Kharedjites|Sijilmassa"} The British traveller Walter Harris wrote of "the ancient Amazighs". {cite:walter-b-harris-tafilet p.304 "ancient Amazighs|Sijilmassa|Wad Ziz"} The museum gives both. Harris saw only ruins and one mosque; the town, he says, was destroyed in local wars at the end of the eighteenth century. {cite:walter-b-harris-tafilet p.296 "Sijilmassa was destroyed|local wars|shapeless ruins|mosque"}
+The ksour of the Tafilalt lived by the road across the desert as well as by the palm. In the tenth century [Sijilmasa](/place/sijilmasa/) was a great port of the Sahara and the capital of a kingdom. Caravans came to the ksour on the Ziz with gold dust and with enslaved people. {cite:hesperis-annual-volume-1934 p.164 "Targa|esclaves|poudre d'or"} Al-Bakri gives two accounts of the [founding of Sijilmasa](/state/emirate-of-sijilmassa/). In the first, men of the Sufri tradition, a branch of the Kharijites, chose a leader and began building the town. {cite:al-bakri-description-de-lafrique-septentrionale p.283 "troupeaux|quarante|104"} Laoust gives the Kharijites, a Muslim movement that he calls strict. {cite:hesperis-annual-volume-1934 p.164 "fondation|Kharedjites|Sijilmassa"} The British traveller Walter Harris wrote of "the ancient Amazighs". {cite:walter-b-harris-tafilet p.304 "ancient Amazighs|Sijilmassa|Wad Ziz"} Harris saw only ruins and one mosque; the town, he says, was destroyed in local wars at the end of the eighteenth century. {cite:walter-b-harris-tafilet p.296 "Sijilmassa was destroyed|local wars|shapeless ruins|mosque"}
 
 Under [Moulay Ismail](/person/moulay-ismail/) the road from the south to [Meknes](/place/meknes/) was guarded from posts held by the [Abid al-Bukhari](/group/abid-al-bukhari/), his army raised from enslaved and freed men. {cite:hesperis-annual-volume-1934 p.164 "abids|Bou-Fekran|Ksar es-Souq"} {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.200 "esclaves ou affranchis|racheter les esclaves"}
 
@@ -34,4 +35,4 @@ Jewish families lived in many ksour, in closed quarters with high walls. Laoust 
 
 - [Aït Benhaddou](/place/ait-benhaddou/): Laoust's example of the mountain kind of ksar, where houses with high towers stand inside the village. {cite:hesperis-annual-volume-1934 p.183 "Ait-ben-Haddou|Ouarzazat|hautes tours"} {cite:hesperis-annual-volume-1934 p.184 "Tizi n-Tichka|bons exemples de ksour|tighremt"}
 - [Ksar of El Maadid](/place/ksar-of-el-maadid/): near [Erfoud](/place/erfoud/), one of the large ksour whose gate has two high towers. {cite:hesperis-annual-volume-1934 p.175 "Maadid|Erfoud|deux hautes tours"}
-- [Amezrou](/place/amezrou/): a ksar for which the museum has a record and no page yet.
+- [Amezrou](/place/amezrou/): a ksar in Zagora Province, in the Draa. {cite:wikidata Q63196745}

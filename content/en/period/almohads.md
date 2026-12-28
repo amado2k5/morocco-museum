@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery, epidemic
+revised: OpenAI Codex, 2026-12-28
 ---
 
 A preacher began to make himself known in the Sous in 515 of the Hijra (1121 or 1122), and within thirty years the movement that he began, the Almohads, had taken Fez, Marrakesh and Seville. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.173 "515|Toûmert|Soûs"} {cite:ibn-abi-zar-roudh-el-kartas p.294 "Maroc|Séville|Mesmouda"} At its height the state was obeyed from Tripoli to the far Sous and in al-Andalus. {cite:ibn-abi-zar-roudh-el-kartas p.340 "Tripoli|Sous el-Aksa|Andalousie"} One of its caliphs ordered a mosque and its tower in the kasbah of [Marrakesh](/place/marrakech/), {cite:ibn-abi-zar-roudh-el-kartas p.338 "sacrée|minaret"} and the tower of Hassan in [Rabat](/place/rabat/). {cite:ibn-abi-zar-roudh-el-kartas p.339 "Hassan|minaret"}
@@ -48,5 +49,5 @@ The next caliph was hardly grown, and his uncles and the Almohad elders ruled fo
 
 - [Koutoubia Mosque](/monument/koutoubia-mosque/) and [Bab Agnaou](/monument/bab-agnaou/) in Marrakesh.
 - [Hassan Tower](/monument/hassan-tower/) in Rabat, the town that cost a treasury. {cite:ibn-abi-zar-roudh-el-kartas p.341 "trésor|public"}
-- [Great Mosque of Tinmel](/monument/great-mosque-of-tinmal/): in the mountains where the movement had its first seat.
+- [Great Mosque of Tinmal](/monument/great-mosque-of-tinmal/): in the mountains where the movement had its first seat.
 - [Mosque of the Kasbah](/monument/al-mansour-mosque/) in Marrakesh, with the tower that Ibn Abi Zar calls beautiful. {cite:ibn-abi-zar-roudh-el-kartas p.338 "sacrée|minaret"}

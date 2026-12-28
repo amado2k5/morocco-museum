@@ -5,6 +5,7 @@ line: From blocks laid without mortar to the tanneries of Fez, this is what hand
 care: violence, slavery, famine
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 Behind every old wall is somebody who chose the stones. Books seldom say who. They name the ruler who ordered a palace, and pass over the mason, the tanner and the weaver. This story looks for the hands. At times it finds one person, such as a tanner called Wasnar. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.315 "tanneur|Aghmât|gardien"} More often it finds a wall, a coin or a dyed cloth. It also finds people who worked because they were forced to.
@@ -95,7 +96,7 @@ House prices rose in Fez early in the fourteenth century. People wanted houses o
 
 :: period period/saadians
 
-Work on the [Badi palace](/monument/el-badi-palace/) began in 1578 and lasted until 1593 or 1594. Craftsmen came from many countries, including Europe. A market opened by the gate. The sultan paid for Italian marble in sugar, weight for weight. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "1578|artisans|sucre poids"} An earlier sultan, Abdallah al-Ghalib, had given the Mouassine quarter a mosque with a cistern, and the city a hospital. {cite:al-ifrani-nuzhat-al-hadi v.2 p.114 "Elmouâsîn|hôpital"} A man brought lime from Timbuktu. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "chaux|charges|reçu"} In 1573 or 1574, before the palace, Christian prisoners dug under the mosque of the Almohad al-Mansur to blow it up. The dome came down, and the minaret was split. {cite:al-ifrani-nuzhat-al-hadi v.2 p.114 "poudres|minaret"} Al-Ifrani says al-Mansur taxed heavily and shed blood. He admits he leaves the worst untold. {cite:al-ifrani-nuzhat-al-hadi v.2 p.278 "voiler les turpitudes|répandre"}
+Work on the [El Badi Palace](/monument/el-badi-palace/) began in 1578 and lasted until 1593 or 1594. Craftsmen came from many countries, including Europe. A market opened by the gate. The sultan paid for Italian marble in sugar, weight for weight. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "1578|artisans|sucre poids"} An earlier sultan, Abdallah al-Ghalib, had given the Mouassine quarter a mosque with a cistern, and the city a hospital. {cite:al-ifrani-nuzhat-al-hadi v.2 p.114 "Elmouâsîn|hôpital"} A man brought lime from Timbuktu. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "chaux|charges|reçu"} In 1573 or 1574, before the palace, Christian prisoners dug under the mosque of the Almohad al-Mansur to blow it up. The dome came down, and the minaret was split. {cite:al-ifrani-nuzhat-al-hadi v.2 p.114 "poudres|minaret"} Al-Ifrani says al-Mansur taxed heavily and shed blood. He admits he leaves the worst untold. {cite:al-ifrani-nuzhat-al-hadi v.2 p.278 "voiler les turpitudes|répandre"}
 
 ## Stones carried by a captive
 
