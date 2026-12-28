@@ -5850,6 +5850,314 @@
       "flags": [
         "care"
       ]
+    },
+    {
+      "id": "person/khazrun-ibn-fulful",
+      "kind": "person",
+      "label": "Khazrun ibn Fulful",
+      "desc": "The Maghrawa chief who took Sijilmasa from the Banu Midrar.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tafilalt-and-ziz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Conquest",
+          "v": "366 of the Hijra",
+          "s": 0
+        },
+        {
+          "k": "Successor",
+          "v": "Ouanoudin",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.265"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.266"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.267"
+        }
+      ],
+      "tie": "The conquest and government of Sijilmasa.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/ouanoudin-ibn-khazrun",
+      "kind": "person",
+      "label": "Ouanoudin ibn Khazrun",
+      "desc": "The son of Khazrun who ruled Sijilmasa and extended his power into the Draa.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tafilalt-and-ziz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Father",
+          "v": "Khazrun ibn Fulful",
+          "s": 0
+        },
+        {
+          "k": "Successor",
+          "v": "Masud",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.266"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.267"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.268"
+        }
+      ],
+      "tie": "The government of Sijilmasa and the Draa.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/abu-al-bahar-ibn-ziri",
+      "kind": "person",
+      "label": "Abu al-Bahar ibn Ziri",
+      "desc": "The Sanhaja chief who shared the government of Fez with Ziri ibn Atiya.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Ally",
+          "v": "Ziri ibn Atiya",
+          "s": 0
+        },
+        {
+          "k": "Seat",
+          "v": "One quarter of Fez",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.250"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.251"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.252"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.253"
+        }
+      ],
+      "tie": "The division of Fez between two allies of Cordoba.",
+      "x": {
+        "care": [
+          "violence",
+          "slavery"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/wadih-al-fata",
+      "kind": "person",
+      "label": "Wadih al-Fata",
+      "desc": "The commander sent from Cordoba against Ziri ibn Atiya.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Landing",
+          "v": "Tangier",
+          "s": 0
+        },
+        {
+          "k": "Opponent",
+          "v": "Ziri ibn Atiya",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.170"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.171"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.172"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.173"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.267"
+        }
+      ],
+      "tie": "The campaign from Tangier and the government of Fez.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/battle-near-tangier-998",
+      "kind": "battle",
+      "label": "The battle near Tangier in 998",
+      "desc": "The defeat of Ziri ibn Atiya by the army sent from Cordoba.",
+      "start": {
+        "y": 998,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ],
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Date in Ibn Khaldun",
+          "v": "October 998",
+          "s": 0
+        },
+        {
+          "k": "Commanders",
+          "v": "Ziri ibn Atiya and Abd al-Malik",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.255"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.256"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.171"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.172"
+        }
+      ],
+      "tie": "The battle near Tangier and the retreat to Fez.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
     }
   ]
 }
