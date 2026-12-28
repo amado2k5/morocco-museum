@@ -6649,6 +6649,61 @@
       ]
     },
     {
+      "id": "event/byzantine-fleet-at-ceuta",
+      "kind": "military-operation",
+      "label": "The Byzantine fleet at Ceuta",
+      "desc": "A Byzantine squadron anchored off Ceuta in 534.",
+      "start": {
+        "y": 534,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/after-rome",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Garrison",
+          "v": "At Ceuta",
+          "s": 1
+        },
+        {
+          "k": "Reported coastal voyage",
+          "v": "The squadron may have visited Tangier and Lixus.",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca-tome-1",
+          "loc": "p.52"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-7",
+          "loc": "p.67"
+        },
+        {
+          "id": "source/auguste-moulieras-le-maroc-inconnu",
+          "loc": "v.2 p.727"
+        }
+      ],
+      "tie": "A garrison at the strait and a reported voyage along the Moroccan coast.",
+      "imp": 3
+    },
+    {
       "id": "event/voyage-of-hanno",
       "kind": "expedition",
       "label": "The voyage of Hanno",
