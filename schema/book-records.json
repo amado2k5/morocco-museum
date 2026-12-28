@@ -6824,6 +6824,65 @@
       ],
       "tie": "The account describes a voyage along the Moroccan coast.",
       "imp": 3
+    },
+    {
+      "id": "event/madrid-declaration-1975",
+      "kind": "declaration",
+      "label": "Madrid declaration on Western Sahara",
+      "desc": "A declaration by Spain, Morocco and Mauritania on 14 November 1975.",
+      "start": {
+        "y": 1975,
+        "m": 11,
+        "d": 14,
+        "p": "day",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ],
+        [
+          "had_participant",
+          "state/kingdom-of-morocco",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "had_participant",
+          "state/mauritania",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Signatory",
+          "v": "Ahmed Osman",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/declaration-of-principles-on-western-sahara-1975-fr",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/un-s-2002-161",
+          "loc": "p.2"
+        }
+      ],
+      "tie": "Morocco was one of the three parties to the declaration.",
+      "flags": [
+        "western-sahara"
+      ],
+      "imp": 3
     }
   ]
 }
