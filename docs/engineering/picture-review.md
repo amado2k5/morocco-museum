@@ -116,6 +116,20 @@ On 28 December 2026 the museum checked the file pages, credits and licences of n
 | `/monument/zawiya-of-muhammad-ben-sliman-al-jazuli/` | media/commons-90398581 | A band of Arabic writing runs above a horseshoe arch beside a tiled recess under a wooden roof. |
 | `/place/mellah-of-fez/` | media/commons-3774720 | A house beside a tree has a metal-railed balcony and a tall arched window with wooden shutters. |
 
+### Seven more views of the doors
+
+The museum checked these seven photographs on 28 December 2026. The file pages name the places, and each view has a separate review.
+
+| Page | Picture | What it shows |
+|---|---|---|
+| `/place/mellah/` | media/commons-57529734 | A succession of arches spans a narrow street between tall walls. |
+| `/monument/ibn-danan-synagogue/` | media/commons-94799345 | An iron grille frames the synagogue ark, with French and Hebrew writing on the velvet in front. |
+| `/monument/saadian-tombs/` | media/commons-973104 | A bird perches on the tiled roof above a recessed arch in a red wall. |
+| `/monument/mausoleum-of-mohammed-v/` | media/commons-153933390 | Three arches stand below the green roof of a white building at the top of a flight of steps. |
+| `/place/ksar-of-taourirt/` | media/commons-130161247 | Rows of small windows run across the decorated earthen walls. |
+| `/place/ksar-abbar/` | media/commons-106449612 | Two square towers flank an arched entrance in a long earthen wall. |
+| `/monument/funduq-al-najjariyyin/` | media/commons-24416907 | A wooden gallery with rows of arches and carved panels overlooks the courtyard. |
+
 ## 6. Files to delete before the first upload
 
 The 50 files that this section named (the cards of the coins that were taken out, and the files of the first 14 hidden
