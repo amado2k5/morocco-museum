@@ -2,6 +2,32 @@
   "about": "The documents shelf (decisions D70 and D75): official documents and open articles that the museum cites as sources with pages. Each becomes the record source/<slug> (tools/ingest/documents.ts), and tools/library/documents.py builds the index that the citation checker reads and holds every value against the file and its manifest line; `--entry <file>` prints what the harvest and the file say of a new one. `label` is the title of the document in English, or the title of an article as printed, with its number or its publisher where the title alone does not tell it apart. `record` is the kind of the record: article, official-text or dataset; without it the record is a document. `type` says what the document is (report, resolution, constitution, official gazette, speech, article, dataset); a web page that is nothing else has none. `body` is who issued it, for an article the journal or the archive that gives it. `authors`, `volume` and `doi` are of an article, as its XML (`xml`) or its first pages give them. `symbol` is its official number, or null. `date` is the day, the month or the year printed on the document, or null when it prints none; `date_is` is \"last updated\" where a web page prints the day of its last change and not a date of its own. `printed_on` is the page of a PDF that prints the symbol and the date, where the first page does not. `read` is the day the file was fetched. `kind` is the form of the file: pdf, web-page, wikitext, xml, geojson, or table for a data file whose figures are cited by series and year, without pages. `cut` says how a web page of more than one page is cut, `ends` gives the last words of the document in wikitext or on a web page where other matter follows, and `parts` names the pages of a text that is cut by its titles. `url` is the address as fetched, or one that the file names. `file` is the path on the harvest drive, below MUSEUM_RAW; it must have a live line in a manifest. `sha256` and `pages` are those of that file; the file is never in git. `lic` is a class of schema/licences.json and the class of the manifest line (a line of the class official gives official-cite: the shelf cites an official text and copies none), `basis` is the licence statement of the manifest line, word for word, and `licence_url` the address of the statement or of the licence that the line or the XML of an article names; without one the record says that there is none. `of` is the record that a document belongs to. `note` is what a reader must know.",
   "documents": [
     {
+      "slug": "baihaqi-2026-fatima-al-fihri",
+      "label": "The Civilizational and Intellectual Legacy of Fatimah al-Fihri in the History of Islamic Education in Fez since 859 CE",
+      "record": "article",
+      "type": "article",
+      "body": "Batuthah: Jurnal Sejarah Peradaban Islam",
+      "authors": [
+        "Ahmad Baihaqi",
+        "Fikrul 'Ilmi Nafi'uddin",
+        "Onagun Rasheed"
+      ],
+      "volume": "Vol. 05 No. 02 (2026): 177-192",
+      "doi": "10.38073/batuthah.v5i2.6066",
+      "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "symbol": null,
+      "date": "2026",
+      "kind": "pdf",
+      "lic": "cc-by-sa",
+      "basis": "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/",
+      "read": "2026-12-28",
+      "url": "https://ejournal.uiidalwa.ac.id/index.php/batuthah/article/download/6066/1631?download=1",
+      "file": "documents/official/phase-b/baihaqi-2026.pdf",
+      "sha256": "5633675f519cb147b26e7dfdcf15e704b35ae8f31a19b37f70a15df59805eb13",
+      "pages": 16,
+      "note": "The PDF gives September 2026 and the journal page gives 10 October 2026. The year is common to both."
+    },
+    {
       "slug": "caf-chan-2022",
       "label": "Morocco squad list for the 2022 African Nations Championship",
       "body": "Confederation of African Football",
@@ -48,6 +74,48 @@
       "sha256": "c9ac09e24777eee4344f1eea629413f6b976763393c7a576e57601395c0062c8",
       "pages": 1,
       "note": "The roster is headed Maroc and carries the print date 5 January 2024. CAF published the team lists on 6 January 2024 for the tournament named Côte d’Ivoire 2023."
+    },
+    {
+      "slug": "diamond-2021-old-pedagogies-wise-education",
+      "label": "Old Pedagogies for Wise Education: A Janussian Reflection on Universities",
+      "record": "article",
+      "type": "article",
+      "body": "Philosophies",
+      "authors": [
+        "Zane M. Diamond"
+      ],
+      "volume": "6 (3), 64",
+      "doi": "10.3390/philosophies6030064",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "symbol": null,
+      "date": "2021-08-03",
+      "kind": "pdf",
+      "xml": "documents/official/phase-b/diamond-2021.xml",
+      "lic": "cc-by",
+      "basis": "CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "read": "2026-12-28",
+      "url": "https://mdpi-res.com/d_attachment/philosophies/philosophies-06-00064/article_deploy/philosophies-06-00064.pdf",
+      "file": "documents/official/phase-b/diamond-2021.pdf",
+      "sha256": "19073ed429c2c550f7f389ad884a2c688c75dd23d9bd8fa7cede18e614aeae10",
+      "pages": 28
+    },
+    {
+      "slug": "guinness-higher-learning",
+      "label": "Oldest higher-learning institution",
+      "body": "Guinness World Records",
+      "symbol": null,
+      "date": null,
+      "kind": "web-page",
+      "lic": "read-only",
+      "basis": "Guinness World Records website terms: in copyright, read and cite only. https://www.guinnessworldrecords.com/using-this-website/terms-and-conditions/index.html",
+      "licence_url": "https://www.guinnessworldrecords.com/using-this-website/terms-and-conditions/index.html",
+      "read": "2026-12-28",
+      "url": "https://www.guinnessworldrecords.com/world-records/oldest-university",
+      "file": "documents/official/phase-b/guinness-higher-learning.html",
+      "sha256": "b3abff8714b9747fce40b67b1ee44749f95b8e253e9f3bcd7e03a67acd2a46a5",
+      "pages": 1,
+      "ends": "oldest one in Europe.",
+      "note": "The record gives 859 as the year of foundation. Its metadata gives 2 February 1999 as the publication date. The visible text carries no publication date."
     },
     {
       "slug": "maroc-unaoc-2022",
@@ -2236,6 +2304,24 @@
       "lic": "cc-by",
       "licence_url": "https://creativecommons.org/licenses/by/4.0/",
       "basis": "CC BY (PMC Open Access dataset, PMC11845900.1; Am J Biol Anthropol. 2025 Feb 22;186(2):e70015. doi: 10.1002/ajpa.70015)"
+    },
+    {
+      "slug": "royal-message-2022-11-22-fr",
+      "label": "Message of King Mohammed VI to the ninth Global Forum of the United Nations Alliance of Civilizations, 22 November 2022 (in French)",
+      "type": "message",
+      "body": "King of Morocco",
+      "symbol": null,
+      "date": "2022-11-22",
+      "read": "2026-12-28",
+      "kind": "web-page",
+      "ends": "MAP: 22/11/2022",
+      "url": "https://maroc.ma/fr/discours-messages-royaux/message-royaux/sm-le-roi-adresse-un-message-aux-participants-au-9eme-forum-mondial-de-lalliance-des-civilisations",
+      "file": "documents/official/phase-b/royal-message-2022-11-22-fr.html",
+      "sha256": "907c6339ef924ed06cb7c34f6a1d651212a1009ebe3f7a53e07668e61d18ac39",
+      "pages": 1,
+      "lic": "read-only",
+      "basis": "maroc.ma terms: 'Toute utilisation à des fins commerciales, reproduction ou modification ... faite sans notre consentement écrit est illicite et strictement interdite': read and cite only",
+      "note": "The date is the one printed by MAP after the text of the message."
     },
     {
       "slug": "royal-speech-2011-03-09-fr",
