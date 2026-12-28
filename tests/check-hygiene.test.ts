@@ -37,7 +37,10 @@ test('the repository is clean', async () => {
 test('a link that leads nowhere is named by its path, and stops neither hygiene nor the safety check', () => {
   const dir = mkdtempSync(join(tmpdir(), 'museum-links-'));
   try {
-    cpSync(join(import.meta.dirname, '..', 'tools'), join(dir, 'tools'), { recursive: true });
+    cpSync(join(import.meta.dirname, '..', 'tools'), join(dir, 'tools'), {
+      recursive: true,
+      filter: (path) => !path.endsWith('/__pycache__'),
+    });
     cpSync(join(import.meta.dirname, '..', 'package.json'), join(dir, 'package.json'));
     execFileSync('git', ['init', '-q'], { cwd: dir });
     symlinkSync('nowhere.md', join(dir, 'lost.md'));
