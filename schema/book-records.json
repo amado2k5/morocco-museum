@@ -7068,6 +7068,173 @@
       "imp": 3
     },
     {
+      "id": "group/ait-oulichek",
+      "kind": "tribe",
+      "label": "Ait Oulichek",
+      "names": [
+        {
+          "t": "آيت أوليشك",
+          "lang": "ar",
+          "s": 4
+        }
+      ],
+      "desc": "A tribe of the Mediterranean coast of the Rif.",
+      "rel": [
+        [
+          "in_land",
+          "land/rif",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.190"
+        },
+        {
+          "id": "source/marquis-de-segonzac-voyages-au-maroc-1899-1901",
+          "loc": "p.334"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1931",
+          "loc": "p.228"
+        },
+        {
+          "id": "source/walter-b-harris-france-spain-and-the-rif",
+          "loc": "p.81"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q85740268",
+          "url": "https://www.wikidata.org/wiki/Q85740268",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Michaux-Bellaire places the Beni Oulichek between the Nekor and the Kert in the Rif of Morocco.",
+      "imp": 3
+    },
+    {
+      "id": "group/ait-bouyahyi",
+      "kind": "tribe",
+      "label": "Ait Bouyahyi",
+      "desc": "A tribe of the eastern Rif between the Kert and the Moulouya.",
+      "rel": [
+        [
+          "in_land",
+          "land/rif",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.190"
+        },
+        {
+          "id": "source/archives-marocaines-vol-6",
+          "loc": "p.403"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1931",
+          "loc": "p.228"
+        },
+        {
+          "id": "source/gonzalo-calvo-espana-en-marruecos-1910-1913",
+          "loc": "p.318"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q114839597",
+          "url": "https://www.wikidata.org/wiki/Q114839597",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Michaux-Bellaire places the Oulad Bou Yahi in the eastern Rif in Morocco.",
+      "imp": 3
+    },
+    {
+      "id": "group/ait-ammart",
+      "kind": "tribe",
+      "label": "Ait Ammart",
+      "desc": "A tribe of the Rif with the Maghnissa as neighbours in the Ouergha basin.",
+      "rel": [
+        [
+          "in_land",
+          "land/rif",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.190"
+        },
+        {
+          "id": "source/a-le-chatelier-notes-sur-les-villes-et-tribus-du-maroc",
+          "loc": "p.118"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-7",
+          "loc": "p.478"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q124745213",
+          "url": "https://www.wikidata.org/wiki/Q124745213",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Michaux-Bellaire names the Beni Amart among the tribes of the Rif of Morocco.",
+      "imp": 3
+    },
+    {
+      "id": "group/ait-seddat",
+      "kind": "tribe",
+      "label": "Ait Seddat",
+      "desc": "A tribe of the central Rif.",
+      "rel": [
+        [
+          "in_land",
+          "land/rif",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.190"
+        },
+        {
+          "id": "source/marquis-de-segonzac-voyages-au-maroc-1899-1901",
+          "loc": "p.334"
+        },
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.242"
+        },
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.243"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q140620263",
+          "url": "https://www.wikidata.org/wiki/Q140620263",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Michaux-Bellaire names the Beni Seddat among the tribes of the Rif of Morocco.",
+      "imp": 3
+    },
+    {
       "id": "group/guelaya",
       "kind": "tribe",
       "label": "Guelaya",
