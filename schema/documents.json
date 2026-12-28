@@ -28,6 +28,23 @@
       "note": "The PDF gives September 2026 and the journal page gives 10 October 2026. The year is common to both."
     },
     {
+      "slug": "bulletin-officiel-918-1930",
+      "type": "issue of the official bulletin",
+      "label": "Bulletin officiel of the French Protectorate in Morocco, 30 May 1930",
+      "body": "French Protectorate in Morocco",
+      "symbol": "918",
+      "printed_on": 4,
+      "date": "1930-05-30",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://bomaroc.com/bo/fr/918/pdf",
+      "file": "documents/official/phase-b/bo918-fr.pdf",
+      "sha256": "207f2717580ed056e671920ffe7c6379850481288bfc3b9855366ac15030d8cb",
+      "pages": 28,
+      "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The original is listed by the General Secretariat of the Government. The dahir of 16 May is on printed page 652, leaf 4 of this copy."
+    },
+    {
       "slug": "caf-chan-2022",
       "label": "Morocco squad list for the 2022 African Nations Championship",
       "body": "Confederation of African Football",
