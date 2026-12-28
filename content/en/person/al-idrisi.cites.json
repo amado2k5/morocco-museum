@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/al-idrisi-nuzhat-al-mushtaq","loc":"p.111","hash":"1c53eb64577c991a","status":"verified","by":"hint","terms":["Masmuda","Ali","Yusuf"],"hint":["puits","source","réservoirs"],"offset":0,"leaf":"https://archive.org/details/bub_gb_XQqWkwi7hWAC/page/n110"},
+{"s":"source/al-idrisi-nuzhat-al-mushtaq","loc":"p.112","hash":"5b6ab035865b6754","status":"verified","by":"hint","missing":["Jews"],"hint":["juifs","coucher du soleil","biens"],"offset":0,"leaf":"https://archive.org/details/bub_gb_XQqWkwi7hWAC/page/n111"},
+{"s":"source/al-idrisi-nuzhat-al-mushtaq","loc":"p.12","hash":"4ef1a1ad2ab353ab","status":"verified","by":"hint","terms":["Roger"],"hint":["sphère","disque","argent"],"offset":0,"leaf":"https://archive.org/details/bub_gb_XQqWkwi7hWAC/page/n11"},
+{"s":"source/leo-africanus-the-history-and-description-of-africa","loc":"v.1 p.95","hash":"3c604bce951cd40c","status":"verified","by":"hint","missing":["Idrisi"],"hint":["Ceuta","Roger","informants"],"offset":0,"leaf":"https://archive.org/details/historyanddescr03porygoog/page/n94"},
+{"s":"source/leon-godard-description-et-histoire-du-maroc","loc":"p.469","hash":"d30d98e378e9a434","status":"verified","by":"hint","terms":["Ceuta"],"missing":["Marrakesh"],"hint":["Ceuta","Edrisi","Roger"],"offset":0,"leaf":"https://archive.org/details/descriptionethis00goda/page/n467"}
+]}

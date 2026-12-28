@@ -5653,6 +5653,703 @@
       "flags": [
         "care"
       ]
+    },
+    {
+      "id": "event/siege-of-melilla-under-sidi-mohammed",
+      "kind": "siege",
+      "label": "The siege of Melilla under Sidi Mohammed",
+      "desc": "The siege of the Spanish-held town during the reign of Sidi Mohammed ben Abdallah.",
+      "start": {
+        "y": 1774,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/sidi-mohammed-to-isly",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Date in Chenier",
+          "v": "Late 1774",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/louis-de-chenier-the-present-state-of-the-empire-of-morocco",
+          "loc": "v.2 p.374"
+        },
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.1 p.348"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1941",
+          "loc": "p.103"
+        }
+      ],
+      "tie": "The army of the sultan of Morocco besieged Melilla.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/siege-of-ceuta-under-yazid",
+      "kind": "siege",
+      "label": "Yazid’s siege of Ceuta",
+      "desc": "The attack on the Spanish-held town of Ceuta during the reign of Moulay Yazid.",
+      "start": {
+        "y": 1791,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/sidi-mohammed-to-isly",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Negotiations",
+          "v": "January 1791",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/leon-godard-description-et-histoire-du-maroc",
+          "loc": "p.587"
+        },
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.1 p.407"
+        }
+      ],
+      "tie": "The sultan of Morocco and his forces besieged Ceuta.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/famine-of-1776",
+      "kind": "famine",
+      "label": "The famine that began in 1776",
+      "desc": "Drought and hunger during the reign of Sidi Mohammed ben Abdallah.",
+      "start": {
+        "y": 1776,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/sidi-mohammed-to-isly",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Beginning",
+          "v": "1190 of the Hijra",
+          "s": 0
+        },
+        {
+          "k": "Return of the rain",
+          "v": "1197 of the Hijra",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.1 p.411"
+        },
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.1 p.362"
+        }
+      ],
+      "tie": "The famine affected the towns and countryside of Morocco.",
+      "x": {
+        "care": [
+          "famine"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/plague-of-1799",
+      "kind": "epidemic",
+      "label": "The plague of 1799",
+      "desc": "The outbreak in Fez and the spread of plague through Morocco.",
+      "start": {
+        "y": 1799,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/sidi-mohammed-to-isly",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Outbreak",
+          "v": "April 1799",
+          "s": 0
+        },
+        {
+          "k": "First town named",
+          "v": "Old Fez",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/james-grey-jackson-an-account-of-the-empire-of-marocco",
+          "loc": "p.307"
+        },
+        {
+          "id": "source/james-grey-jackson-an-account-of-the-empire-of-marocco",
+          "loc": "p.308"
+        },
+        {
+          "id": "source/james-grey-jackson-an-account-of-the-empire-of-marocco",
+          "loc": "p.310"
+        },
+        {
+          "id": "source/al-nasiri-kitab-el-istiqca",
+          "loc": "v.2 p.29"
+        }
+      ],
+      "tie": "The outbreak in Fez and the deaths in the household of Moulay Slimane.",
+      "x": {
+        "care": [
+          "epidemic"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/khazrun-ibn-fulful",
+      "kind": "person",
+      "label": "Khazrun ibn Fulful",
+      "desc": "The Maghrawa chief who took Sijilmasa from the Banu Midrar.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tafilalt-and-ziz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Conquest",
+          "v": "366 of the Hijra",
+          "s": 0
+        },
+        {
+          "k": "Successor",
+          "v": "Ouanoudin",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.265"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.266"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.267"
+        }
+      ],
+      "tie": "The conquest and government of Sijilmasa.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/ouanoudin-ibn-khazrun",
+      "kind": "person",
+      "label": "Ouanoudin ibn Khazrun",
+      "desc": "The son of Khazrun who ruled Sijilmasa and extended his power into the Draa.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tafilalt-and-ziz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Father",
+          "v": "Khazrun ibn Fulful",
+          "s": 0
+        },
+        {
+          "k": "Successor",
+          "v": "Masud",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.266"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.267"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.268"
+        }
+      ],
+      "tie": "The government of Sijilmasa and the Draa.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/abu-al-bahar-ibn-ziri",
+      "kind": "person",
+      "label": "Abu al-Bahar ibn Ziri",
+      "desc": "The Sanhaja chief who shared the government of Fez with Ziri ibn Atiya.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Ally",
+          "v": "Ziri ibn Atiya",
+          "s": 0
+        },
+        {
+          "k": "Seat",
+          "v": "One quarter of Fez",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.250"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.251"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.252"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.253"
+        }
+      ],
+      "tie": "The division of Fez between two allies of Cordoba.",
+      "x": {
+        "care": [
+          "violence",
+          "slavery"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/wadih-al-fata",
+      "kind": "person",
+      "label": "Wadih al-Fata",
+      "desc": "The commander sent from Cordoba against Ziri ibn Atiya.",
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Landing",
+          "v": "Tangier",
+          "s": 0
+        },
+        {
+          "k": "Opponent",
+          "v": "Ziri ibn Atiya",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.170"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.171"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.172"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.173"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.267"
+        }
+      ],
+      "tie": "The campaign from Tangier and the government of Fez.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/battle-near-tangier-998",
+      "kind": "battle",
+      "label": "The battle near Tangier in 998",
+      "desc": "The defeat of Ziri ibn Atiya by the army sent from Cordoba.",
+      "start": {
+        "y": 998,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/zenata-emirates",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ],
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Date in Ibn Khaldun",
+          "v": "October 998",
+          "s": 0
+        },
+        {
+          "k": "Commanders",
+          "v": "Ziri ibn Atiya and Abd al-Malik",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.255"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.3 p.256"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.171"
+        },
+        {
+          "id": "source/ibn-abi-zar-roudh-el-kartas",
+          "loc": "p.172"
+        }
+      ],
+      "tie": "The battle near Tangier and the retreat to Fez.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/al-idrisi",
+      "kind": "person",
+      "label": "Al-Idrisi",
+      "desc": "The geographer who described Marrakesh and the towns of Aghmat for Roger II of Sicily.",
+      "rel": [
+        [
+          "in_period",
+          "period/almohads",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tadla-and-haouz",
+          {
+            "s": 3
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Patron",
+          "v": "Roger II of Sicily",
+          "s": 1
+        },
+        {
+          "k": "Birthplace in Godard’s account",
+          "v": "Ceuta",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/leon-godard-description-et-histoire-du-maroc",
+          "loc": "p.469"
+        },
+        {
+          "id": "source/leo-africanus-the-history-and-description-of-africa",
+          "loc": "v.1 p.95"
+        },
+        {
+          "id": "source/al-idrisi-nuzhat-al-mushtaq",
+          "loc": "p.12"
+        },
+        {
+          "id": "source/al-idrisi-nuzhat-al-mushtaq",
+          "loc": "p.111"
+        },
+        {
+          "id": "source/al-idrisi-nuzhat-al-mushtaq",
+          "loc": "p.112"
+        }
+      ],
+      "tie": "His account of the water supply and the people of Marrakesh.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/ahmad-baba-al-timbukti",
+      "kind": "person",
+      "label": "Ahmad Baba al-Timbukti",
+      "desc": "The jurist of Timbuktu who taught in Marrakesh during his exile.",
+      "rel": [
+        [
+          "in_period",
+          "period/saadians",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tadla-and-haouz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Teaching",
+          "v": "Maliki law and traditions",
+          "s": 2
+        },
+        {
+          "k": "Return permitted by",
+          "v": "Moulay Zaydan",
+          "s": 3
+        }
+      ],
+      "src": [
+        {
+          "id": "source/al-ifrani-nuzhat-al-hadi",
+          "loc": "v.2 p.190"
+        },
+        {
+          "id": "source/al-ifrani-nuzhat-al-hadi",
+          "loc": "v.2 p.191"
+        },
+        {
+          "id": "source/e-levi-provencal-les-historiens-des-chorfa",
+          "loc": "p.273"
+        },
+        {
+          "id": "source/e-levi-provencal-les-historiens-des-chorfa",
+          "loc": "p.274"
+        }
+      ],
+      "tie": "The years of forced residence and teaching in Marrakesh.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/judah-ibn-quraysh",
+      "kind": "person",
+      "label": "Judah ibn Quraysh",
+      "desc": "The scholar of Tahert who wrote to the Jewish community of Fez about language.",
+      "rel": [
+        [
+          "in_period",
+          "period/idrisids-first-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Addressees",
+          "v": "The Jewish community of Fez",
+          "s": 0
+        },
+        {
+          "k": "Languages compared",
+          "v": "Hebrew, Aramaic and Arabic",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-6",
+          "loc": "p.89"
+        },
+        {
+          "id": "source/archives-marocaines-vol-6",
+          "loc": "p.90"
+        },
+        {
+          "id": "source/archives-marocaines-vol-6",
+          "loc": "p.91"
+        },
+        {
+          "id": "source/nahum-slouschz-travels-in-north-africa",
+          "loc": "p.380"
+        }
+      ],
+      "tie": "The letter on the reading of the Targum at Fez."
     }
   ]
 }

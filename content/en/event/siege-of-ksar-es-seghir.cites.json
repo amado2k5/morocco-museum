@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-kitab-el-istiqca-tome-4","loc":"p.493","hash":"2cfe7ab7f7271139","status":"verified","by":"hint","terms":["862","Tangier"],"missing":["Hijra","Portuguese"],"hint":["Medjaz","Tanger","1458"],"offset":0,"leaf":"https://archive.org/details/ARCHIVESMAROCAINES1934/page/n492"},
+{"s":"source/leon-godard-description-et-histoire-du-maroc","loc":"p.418","hash":"594b6edb3dff82e5","status":"verified","by":"hint","hint":["décembre","cinquante-trois","Fez"],"offset":0,"leaf":"https://archive.org/details/descriptionethis00goda/page/n416"},
+{"s":"source/leon-godard-description-et-histoire-du-maroc","loc":"p.418","hash":"6b9acfe6861b6005","status":"verified","by":"hint","missing":["Portuguese"],"hint":["remparts","brèche","mosquée"],"offset":0,"leaf":"https://archive.org/details/descriptionethis00goda/page/n416"},
+{"s":"source/leon-godard-description-et-histoire-du-maroc","loc":"p.418","hash":"c7a6f50ebd8c8701","status":"verified","by":"hint","terms":["Turks"],"hint":["Ksar","croisade","octobre"],"offset":0,"leaf":"https://archive.org/details/descriptionethis00goda/page/n416"},
+{"s":"source/wikidata","loc":"Q109312783","hash":"7099a5e77869a16e","status":"unverifiable-by-index"}
+]}

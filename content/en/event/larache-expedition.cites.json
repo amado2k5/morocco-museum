@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.325","hash":"85e79ebc0a8c3568","status":"verified","by":"hint","hint":["Français","canots","rivière"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n324"},
+{"s":"source/al-nasiri-kitab-el-istiqca","loc":"v.1 p.326","hash":"d2b500be54f3b955","status":"verified","by":"hint","missing":["Larache"],"hint":["canots","captivité","Salé"],"offset":0,"leaf":"https://archive.org/details/kitabelistiqali01salgoog/page/n325"},
+{"s":"source/le-maroc-monmarche","loc":"p.378","hash":"6f9980ff84c9985d","status":"verified","by":"hint","terms":["Larache"],"missing":["Marcel","Monmarché","French"],"hint":["1765","Français","pillage"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n376"},
+{"s":"source/wikidata","loc":"Q2909607","hash":"04cf32329206e5e3","status":"unverifiable-by-index"}
+]}
