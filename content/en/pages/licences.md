@@ -17,7 +17,7 @@ A record names every source that it is made from. Where a source is a dataset th
 - A record that is made from OpenStreetMap data stands in a data file of its own, under the Open Database License (ODbL 1.0). © OpenStreetMap contributors. The page of such a record says so.
 - The descriptions and the summaries of records kept by islam.museum (the fields `desc` and `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
 
-<!-- verify-at-launch: name here the datasets that the place records and the other records are made from, each with its licence, as the sister museum's page does; say whether any record takes a name or a position from OpenStreetMap -->
+Some places take their position from the seat of an administrative unit in OpenStreetMap. Their names come from other sources. The table below gives the sources and the terms recorded for them.
 
 ## Maps
 
