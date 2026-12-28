@@ -1,0 +1,30 @@
+{
+  "about": "Public sporting records checked against the named source. Each player row gives the Wikidata id, the museum label and the squad number on that page.",
+  "squads": [
+    {
+      "source": "source/caf-morocco-2023",
+      "page": 1,
+      "team": "Morocco, Africa Cup of Nations 2023",
+      "players": [
+        ["Q3571952", "Yassine Bounou", 1],
+        ["Q26932598", "Achraf Hakimi", 2],
+        ["Q26266244", "Noussair Mazraoui", 3],
+        ["Q18428483", "Sofyan Amrabat", 4],
+        ["Q28872567", "Nayef Aguerd", 5],
+        ["Q17747415", "Tarik Tissoudali", 9],
+        ["Q26034345", "Amine Harit", 10],
+        ["Q98784065", "Ismael Saibari", 11],
+        ["Q3573237", "Yunis Abdelhamid", 13],
+        ["Q108024285", "Oussama El Azzouzi", 14],
+        ["Q22003119", "Selim Amallah", 15],
+        ["Q18637185", "Sofiane Boufal", 17],
+        ["Q26262219", "Youssef En-Nesyri", 19],
+        ["Q42948040", "Ayoub El Kaabi", 20],
+        ["Q66586702", "Amine Adli", 21],
+        ["Q105955374", "Bilal El Khannouss", 23],
+        ["Q104784108", "Chadi Riad", 26],
+        ["Q99085185", "Mohamed Chibi", 27]
+      ]
+    }
+  ]
+}

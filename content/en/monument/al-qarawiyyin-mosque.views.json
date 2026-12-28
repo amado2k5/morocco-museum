@@ -1,0 +1,41 @@
+{
+  "by": "OpenAI Codex",
+  "written": "2026-12-28",
+  "cards": [
+    {
+      "id": "foundation",
+      "matter": "What began at the Qarawiyyin in the ninth century, and how does it compare with other places of learning?",
+      "order": "parties",
+      "views": [
+        {
+          "label": "Academic studies",
+          "holder": "Ahmad Baihaqi, Fikrul 'Ilmi Nafi'uddin and Onagun Rasheed, and Zane M. Diamond",
+          "kind": "scholars",
+          "stated": "2026",
+          "says": "Baihaqi, Nafi'uddin and Rasheed date the mosque to 859. They distinguish the early place of learning from a university in the modern sense. {cite:baihaqi-2026-fatima-al-fihri p.5 \"Mosque|859\"} {cite:baihaqi-2026-fatima-al-fihri p.3 \"distinction|modern sense\"} In 2021 Diamond counted the Qarawiyyin among the predecessors of the modern university, alongside Nalanda in India and al-Azhar in Cairo. {cite:diamond-2021-old-pedagogies-wise-education p.4 \"precursors|Nalanda|Qarawiyyin\"}"
+        },
+        {
+          "label": "Guinness World Records",
+          "holder": "Guinness World Records",
+          "kind": "organisation",
+          "stated": "1999",
+          "says": "Guinness World Records dates the foundation in Fez to 859. It holds that the Qarawiyyin is the oldest educational institution still in continuous operation anywhere in the world. It calls Bologna, founded in 1088, the oldest university in Europe. {cite:guinness-higher-learning p.1 \"Karueein|859|Bologna\"}"
+        },
+        {
+          "label": "The tradition of Fez",
+          "holder": "Ibn Abi Zar of Fez, in A. Beaumier’s French translation",
+          "kind": "tradition",
+          "stated": "1860",
+          "says": "Ibn Abi Zar tells how Fatima used her inheritance for a pious work. She bought the ground for the mosque and took the building stone from the site. {cite:ibn-abi-zar-roudh-el-kartas p.89 \"propriétaire|mosquée|carrière\"} In a second account, the sisters inherited from their father and brother. Maryam built the mosque of the Andalusis. {cite:ibn-abi-zar-roudh-el-kartas p.90 \"Meriem|El-Andalous|sœurs\"}"
+        },
+        {
+          "label": "The royal message",
+          "holder": "King Mohammed VI of Morocco",
+          "kind": "state",
+          "stated": "2022-11-22",
+          "says": "In his message to the Alliance of Civilizations, the king presents the Qarawiyyin as the world’s oldest university. He points to the Muslim and Jewish scholars who came to Fez to complete their studies there and includes a pope among those who came. {cite:royal-message-2022-11-22-fr p.1 \"Quaraouiyine|plus ancien|pontife\"}"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/a-le-chatelier-notes-sur-les-villes-et-tribus-du-maroc","loc":"p.75","hash":"c9ecb8f6d31e060b","status":"verified","by":"hint","terms":["Sebou"],"missing":["Ouazzane"],"hint":["Djebala","Rif et Tanger","haut Sébou"],"offset":0,"leaf":"https://archive.org/details/notessurlesvill00chatgoog/page/n74"},
+{"s":"source/edmond-doutte-les-djebala-du-maroc-dapres-les-travaux","loc":"p.11","hash":"faa7096cb142e17f","status":"verified","by":"hint","terms":["Tangier","Asilah","Larache"],"missing":["Atlantic"],"hint":["plaines","Atlantique","Larache"],"offset":0,"leaf":"https://archive.org/details/lesdjebaladumar00doutgoog/page/n10"},
+{"s":"source/edmond-doutte-les-djebala-du-maroc-dapres-les-travaux","loc":"p.12","hash":"b64578cc2b88e18d","status":"verified","by":"hint","terms":["Mouliéras","Chefchaouen","Algeria"],"hint":["verger","Chefchaouen","Algérie"],"offset":0,"leaf":"https://archive.org/details/lesdjebaladumar00doutgoog/page/n11"},
+{"s":"source/marquis-de-segonzac-voyages-au-maroc-1899-1901","loc":"p.337","hash":"9a78c9b81a2587f7","status":"verified","by":"hint","missing":["Mediterranean"],"hint":["commodité","Littoral méditerranéen","Ouest"],"offset":0,"leaf":"https://archive.org/details/voyagesaumaroc1800sego/page/n335"},
+{"s":"source/marquis-de-segonzac-voyages-au-maroc-1899-1901","loc":"p.338","hash":"8b5e7eafa96ac5cf","status":"verified","by":"hint","terms":["Tsoul","Fez","Oujda"],"hint":["Fès-Oujda","Tsoul"],"offset":0,"leaf":"https://archive.org/details/voyagesaumaroc1800sego/page/n336"}
+]}
