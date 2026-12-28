@@ -13,9 +13,7 @@ Is your village here, but almost empty? If you know a book, a census or an artic
 
 ## Give a photograph to everyone
 
-Many places and monuments still have no picture. If you took one, you can publish it under a free licence at [Wikimedia Commons](https://commons.wikimedia.org/). This museum looks for pictures there, and so do many others.
-
-<!-- verify-at-launch: the launch build takes pictures from Wikimedia Commons -->
+Many places and monuments still have no picture. If you took one, you can publish it under a free licence at [Wikimedia Commons](https://commons.wikimedia.org/). This museum uses pictures from Wikimedia Commons.
 
 ## Use it
 
