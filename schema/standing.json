@@ -5,9 +5,9 @@
     "list": "https://minurso.unmissions.org/en/security-council-resolutions-and-statements",
     "list_updated": "2025-11-27",
     "listed": [
-      {"number": 2797, "year": 2025, "date": null, "url": "https://docs.un.org/en/S/RES/2797(2025)", "on_shelf": false},
-      {"number": 2756, "year": 2024, "date": null, "url": "https://documents.un.org/doc/undoc/gen/n24/326/62/pdf/n2432662.pdf", "on_shelf": false},
-      {"number": 2703, "year": 2023, "date": null, "url": "https://documents-dds-ny.un.org/doc/UNDOC/GEN/N23/326/63/PDF/N2332663.pdf?OpenElement", "on_shelf": false},
+      {"number": 2797, "year": 2025, "date": "2025-10-31", "url": "https://docs.un.org/en/S/RES/2797(2025)", "on_shelf": true},
+      {"number": 2756, "year": 2024, "date": "2024-10-31", "url": "https://documents.un.org/doc/undoc/gen/n24/326/62/pdf/n2432662.pdf", "on_shelf": true},
+      {"number": 2703, "year": 2023, "date": "2023-10-30", "url": "https://documents-dds-ny.un.org/doc/UNDOC/GEN/N23/326/63/PDF/N2332663.pdf?OpenElement", "on_shelf": true},
       {"number": 2654, "year": 2022, "date": "2022-10-27", "url": "https://documents-dds-ny.un.org/doc/UNDOC/GEN/N22/660/37/PDF/N2266037.pdf?OpenElement", "on_shelf": true},
       {"number": 2602, "year": 2021, "date": "2021-10-29", "url": "https://undocs.org/en/S/RES/2602(2021)", "on_shelf": true},
       {"number": 2548, "year": 2020, "date": "2020-10-30", "url": "https://www.usc.gal/export9/sites/webinstitucional/gl/institutos/ceso/descargas/S_RES_2548_2020_EN.pdf", "on_shelf": true},

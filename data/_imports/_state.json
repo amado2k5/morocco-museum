@@ -12,6 +12,7 @@
   "harvest_manifest-requests-lists.jsonl": "3b24cd5721353d22",
   "harvest_manifest-requests-monuments.jsonl": "b177f235955d2f7c",
   "harvest_manifest-requests-morocco-today.jsonl": "eef2596e33357bd6",
+  "harvest_manifest-requests-phase-b.jsonl": "4cecc38227d3c4bd",
   "harvest_manifest-requests-wikisource.jsonl": "68df1390a06394c3",
   "harvest_manifest-requests.jsonl": "a320a6394ae7a8dc",
   "harvest_manifest-rivers.jsonl": "70abedb1fa2cc31f",
@@ -41,13 +42,13 @@
   },
   "ancient": {
    "list": "bfad7d27429625ac",
-   "new": 300,
+   "new": 0,
    "changed": 0,
    "gone": 0
   },
   "lists": {
    "list": "1406970d8261f381",
-   "new": 1,
+   "new": 0,
    "changed": 0,
    "gone": 0
   },
@@ -118,8 +119,8 @@
    "gone": 0
   },
   "documents": {
-   "list": "505394618d38e46c",
-   "new": 17,
+   "list": "5f4b63af5fc6b53f",
+   "new": 0,
    "changed": 0,
    "gone": 0
   }
