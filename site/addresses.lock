@@ -1547,6 +1547,7 @@
 /time/events/i/
 /time/events/kind/battle/
 /time/events/kind/earthquake/
+/time/events/kind/epidemic/
 /time/events/kind/event/
 /time/events/kind/expedition/
 /time/events/kind/law/
@@ -1558,6 +1559,7 @@
 /time/events/l/
 /time/events/m/
 /time/events/n/
+/time/events/p/
 /time/events/r/
 /time/events/s/
 /time/events/t/

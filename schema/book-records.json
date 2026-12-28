@@ -4756,6 +4756,582 @@
         }
       ],
       "tie": "The law governing Morocco’s communes."
+    },
+    {
+      "id": "event/census-of-2004",
+      "kind": "event",
+      "label": "Morocco’s census of 2004",
+      "desc": "The census that recorded 29,891,708 inhabitants on 1 September 2004.",
+      "start": {
+        "y": 2004,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Legal population",
+          "v": "29,891,708",
+          "s": 0
+        },
+        {
+          "k": "Urban share",
+          "v": "55.1 per cent",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/hcp-census-2004-national-report-fr",
+          "loc": "p.13"
+        },
+        {
+          "id": "source/hcp-census-2004-national-report-fr",
+          "loc": "p.14"
+        },
+        {
+          "id": "source/hcp-census-2004-national-report-fr",
+          "loc": "p.23"
+        }
+      ],
+      "tie": "The national census of Morocco."
+    },
+    {
+      "id": "event/census-of-2014",
+      "kind": "event",
+      "label": "Morocco’s census of 2014",
+      "desc": "The census that recorded 33,848,242 inhabitants on 1 September 2014.",
+      "start": {
+        "y": 2014,
+        "p": "year",
+        "s": 3
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 3,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Fieldwork",
+          "v": "1 to 20 September 2014",
+          "s": 0
+        },
+        {
+          "k": "Questionnaires",
+          "v": "Paper forms",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/hcp-census-2014-quality-report-en",
+          "loc": "p.10"
+        },
+        {
+          "id": "source/hcp-census-2014-quality-report-en",
+          "loc": "p.11"
+        },
+        {
+          "id": "source/hcp-census-2014-quality-report-en",
+          "loc": "p.12"
+        },
+        {
+          "id": "source/hcp-census-2014-national-report-fr",
+          "loc": "p.15"
+        }
+      ],
+      "tie": "The national census of Morocco."
+    },
+    {
+      "id": "event/health-emergency-of-2020",
+      "kind": "epidemic",
+      "label": "Morocco’s health emergency in 2020",
+      "desc": "The restrictions on movement and assembly during the Covid-19 epidemic.",
+      "start": {
+        "y": 2020,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Beginning",
+          "v": "20 March 2020",
+          "s": 0
+        },
+        {
+          "k": "Easing of restrictions",
+          "v": "11 June 2020",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cndh-annual-report-2020-ar",
+          "loc": "p.31"
+        },
+        {
+          "id": "source/cndh-annual-report-2020-ar",
+          "loc": "p.32"
+        },
+        {
+          "id": "source/cndh-annual-report-2020-ar",
+          "loc": "p.87"
+        }
+      ],
+      "tie": "The state of health emergency across Morocco.",
+      "x": {
+        "care": [
+          "epidemic"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "work/decree-on-regions-of-2015",
+      "kind": "law-text",
+      "label": "Decree on Morocco’s regions of 2015",
+      "desc": "Decree no. 2-15-40 on the names, seats and composition of the regions.",
+      "start": {
+        "y": 2015,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Decree",
+          "v": "2-15-40",
+          "s": 0
+        },
+        {
+          "k": "Regions",
+          "v": "Twelve",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/bulletin-officiel-6340-2015-fr",
+          "loc": "p.34"
+        },
+        {
+          "id": "source/bulletin-officiel-6340-2015-fr",
+          "loc": "p.35"
+        },
+        {
+          "id": "source/bulletin-officiel-6340-2015-fr",
+          "loc": "p.36"
+        }
+      ],
+      "tie": "Morocco’s administrative division of 2015."
+    },
+    {
+      "id": "event/public-hearings-in-rabat-2004",
+      "kind": "event",
+      "label": "Public hearings in Rabat in December 2004",
+      "desc": "The first two public hearings of the Equity and Reconciliation Commission.",
+      "start": {
+        "y": 2004,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "First sittings",
+          "v": "21 and 22 December 2004",
+          "s": 0
+        },
+        {
+          "k": "Series",
+          "v": "Seven hearings in six regions",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.32"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.31"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.11"
+        },
+        {
+          "id": "source/ier-final-report-summary-fr",
+          "loc": "p.6"
+        }
+      ],
+      "tie": "Hearings in Rabat about grave violations of human rights in Morocco.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/contract-teachers-in-rabat-2019",
+      "kind": "event",
+      "label": "The contract teachers’ sit-in in Rabat",
+      "desc": "A night protest by teachers in April 2019 and the police intervention.",
+      "start": {
+        "y": 2019,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Night sit-in",
+          "v": "23 April 2019",
+          "s": 0
+        },
+        {
+          "k": "Investigation announced",
+          "v": "28 May 2019",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.45"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.44"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.46"
+        }
+      ],
+      "tie": "The protest took place in Rabat.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "work/regionalisation-report-2023",
+      "kind": "written-work",
+      "label": "The Court of Accounts report on regionalisation",
+      "desc": "The 2023 review of the new regional administration and its finances.",
+      "start": {
+        "y": 2023,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Report",
+          "v": "October 2023",
+          "s": 0
+        },
+        {
+          "k": "Scope",
+          "v": "The regional administration and its finances",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cour-des-comptes-regionalisation-2023-summary-ar",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/cour-des-comptes-regionalisation-2023-summary-ar",
+          "loc": "p.4"
+        },
+        {
+          "id": "source/cour-des-comptes-regionalisation-2023-summary-ar",
+          "loc": "p.7"
+        },
+        {
+          "id": "source/cour-des-comptes-regionalisation-2023-summary-ar",
+          "loc": "p.11"
+        }
+      ],
+      "tie": "The Moroccan Court of Accounts examined the twelve regions."
+    },
+    {
+      "id": "event/founding-of-ircam-2001",
+      "kind": "event",
+      "label": "Founding of the Royal Institute of Amazigh Culture",
+      "desc": "The royal decree establishing the institute for Amazigh culture and language.",
+      "start": {
+        "y": 2001,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Decree",
+          "v": "17 October 2001",
+          "s": 0
+        },
+        {
+          "k": "Work",
+          "v": "Teaching and research on Amazigh",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ier-final-report-vol-4-fr",
+          "loc": "p.22"
+        },
+        {
+          "id": "source/ier-final-report-vol-4-fr",
+          "loc": "p.23"
+        },
+        {
+          "id": "source/royal-speech-ircam-dahir-fr",
+          "loc": "p.1"
+        }
+      ],
+      "tie": "The king sealed the decree in Khenifra."
+    },
+    {
+      "id": "work/speech-on-constitutional-reform-2011",
+      "kind": "written-work",
+      "label": "The speech on constitutional reform of 9 March 2011",
+      "desc": "The king’s address to the nation on the proposed constitutional changes.",
+      "start": {
+        "y": 2011,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Date",
+          "v": "9 March 2011",
+          "s": 0
+        },
+        {
+          "k": "Proposal",
+          "v": "A commission to revise the constitution",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/royal-speech-2011-03-09-fr",
+          "loc": "p.1"
+        }
+      ],
+      "tie": "The proposals concerned Morocco’s government, parliament and regions."
+    },
+    {
+      "id": "work/human-rights-report-2019",
+      "kind": "written-work",
+      "label": "The human rights report on Morocco in 2019",
+      "desc": "The National Human Rights Council’s account of the year’s public meetings and protests.",
+      "start": {
+        "y": 2020,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Year examined",
+          "v": "2019",
+          "s": 0
+        },
+        {
+          "k": "Report date",
+          "v": "March 2020",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.43"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.44"
+        },
+        {
+          "id": "source/cndh-annual-report-2019-en",
+          "loc": "p.95"
+        }
+      ],
+      "tie": "The report records events in Morocco."
+    },
+    {
+      "id": "work/human-rights-summary-2022",
+      "kind": "written-work",
+      "label": "The human rights report summary for 2022",
+      "desc": "The National Human Rights Council’s summary of its findings for Morocco in 2022.",
+      "start": {
+        "y": 2022,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/morocco-today",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Year examined",
+          "v": "2022",
+          "s": 0
+        },
+        {
+          "k": "Complaints and requests",
+          "v": "3,245",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.9"
+        },
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.10"
+        },
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.20"
+        },
+        {
+          "id": "source/cndh-annual-report-2022-summary-fr",
+          "loc": "p.24"
+        }
+      ],
+      "tie": "The report concerns rights in Morocco.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
     }
   ]
 }
