@@ -471,7 +471,7 @@
   "cal.rulers.undated": "Named in the records with no years of rule",
   "cal.rulers.noyears": "The records give no years of rule for this chapter.",
   "cal.rulers.nohouse": "No ruling house named",
-  "cal.rulers.none": "The museum has no record of the rulers of this chapter yet.",
+  "cal.rulers.none": "No ruler is listed here for this chapter.",
   "cal.rulers.elsewhere": "Rulers of these years who stand under the chapter",
   "cal.rulers.elsewhere.says": "Rulers of other states in these years stand under “{0}”.",
   "cal.rulers.deep": "This chapter is before the first states. It has no rulers.",
