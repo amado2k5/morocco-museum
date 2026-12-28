@@ -496,7 +496,7 @@ test('import:new runs must.ts and coverage.ts at its end; with nothing new the l
   const fixes = join(copy, 'schema', 'record-fixes.json');
   writeFileSync(fixes, JSON.stringify({ ...JSON.parse(readFileSync(fixes, 'utf8')), leftOut: [], within: [] }));
   const file = join(copy, 'schema', 'must.json');
-  // Four rivers without a record, each with a row by hand, and Fez, which has its record.
+  // Four river records and Fez all remain due on repeated imports.
   const keep = mustFile().due.filter((r) => ['Q486636', 'Q2371903', 'Q207053', 'Q52598', 'Q80985'].includes(r[0]!));
   assert.equal(keep.length, 5);
   const text = mustText({ about: mustText.about, due: keep });
@@ -515,7 +515,7 @@ test('import:new runs must.ts and coverage.ts at its end; with nothing new the l
     const ran = run('--from', 'measures');
     assert.equal(ran.status, 0, ran.stderr);
     assert.match(ran.stdout, /== measures: node tools\/ingest\/must\.ts\n[\s\S]*== measures: node tools\/check\/coverage\.ts\n[\s\S]*== the plan after the run/);
-    assert.match(ran.stdout, /due: no record yet, and a line by hand in schema\/gaps\.json: 4\n/);
+    assert.match(ran.stdout, /due: has its record: 5\n/);
     assert.equal(readFileSync(file, 'utf8'), text);
     assert.ok(existsSync(join(copy, 'derived', 'coverage.json')));
   }
