@@ -81,6 +81,18 @@ const STATES = stateFile();
 const RULES: SliceRules = { ...(ruleFile() as unknown as SliceRules), country: country().wikidata };
 const MARKS = loadMarks();
 const FIXED_LABELS = new Map(fixesFile().labels.map((row) => [row[0]!, row]));
+// A named roster supports the public sporting record, independently of Wikidata.
+type Squad = { source: string; page: number; team: string; players: [string, string, number][] };
+const sport = json<{ squads: Squad[] }>('person-sources.json');
+const squads = new Map<string, { label: string; team: string; source: Src }[]>();
+for (const squad of sport.squads) {
+  for (const [q, label, number] of squad.players) {
+    const rows = squads.get(q) ?? [];
+    if (rows.some((row) => row.source.id === squad.source)) throw new Error(`Repeated roster entry for ${q}`);
+    rows.push({ label, team: squad.team, source: { id: squad.source, loc: `p.${squad.page}, no. ${number}` } });
+    squads.set(q, rows);
+  }
+}
 const ABOUT = new Set(RULES.about_dates.values.map((v) => v.wikidata));
 const OFFICES = new Map(RULES.generic_office_ids.map((o) => [o.wikidata, o.label]));
 /** The type "sovereign state" of Wikidata. */
@@ -850,6 +862,13 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
     const facts: Fact[] = [...mine.work.map((v): Fact => ({ k: 'occupation', v, s: 0 })),
       ...mine.allOffices.map((h): Fact => ({ k: 'office', v: h.office, ...(h.from !== undefined || h.to !== undefined ? { at: `${h.from ?? ''}/${h.to ?? ''}` } : {}), s: 0 }))]
       .filter((f, i, all) => all.findIndex((g) => g.k === f.k && g.v === f.v && g.at === f.at) === i);
+    for (const row of squads.get(e.q) ?? []) {
+      if (row.label !== e.en || !mine.work.includes('association football player')) {
+        throw new Error(`Roster entry for ${e.q} does not match the player's record`);
+      }
+      facts.push({ k: 'squad', v: row.team, s: src.push(row.source) - 1 });
+    }
+    squads.delete(e.q);
     const flags = territory(placesIn(e, 'P19', 'P20', 'P119', 'P937')) ? ['western-sahara'] : [];
     push('person', {
       id, kind: 'person', label: e.en!, names: otherNumber ? [] : namesOf(e, e.en!, ['ar']).names, ...(desc ? { desc } : {}), tie, ...datesOfEntity(src, e.q, start, end), rel,
@@ -869,6 +888,7 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
 }
 
 RELS.done();
+if (squads.size) throw new Error(`Roster entries without a person record: ${[...squads.keys()].join(', ')}`);
 
 for (const m of monuments) {
   const { e } = m;

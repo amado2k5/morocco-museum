@@ -45,6 +45,22 @@
       "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The original is listed by the General Secretariat of the Government. The dahir of 16 May is on printed page 652, leaf 4 of this copy."
     },
     {
+      "slug": "caf-morocco-2023",
+      "label": "Morocco squad list for the 2023 Africa Cup of Nations",
+      "body": "Confederation of African Football",
+      "symbol": null,
+      "date": "2024-01-05",
+      "type": "squad list",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.cafonline.com/media/12bbys2g/maroc.pdf",
+      "file": "documents/official/phase-b/caf-morocco-2023.pdf",
+      "sha256": "c9ac09e24777eee4344f1eea629413f6b976763393c7a576e57601395c0062c8",
+      "pages": 1,
+      "note": "The roster is headed Maroc and carries the print date 5 January 2024. CAF published the team lists on 6 January 2024 for the tournament named Côte d’Ivoire 2023."
+    },
+    {
       "slug": "diamond-2021-old-pedagogies-wise-education",
       "label": "Old Pedagogies for Wise Education: A Janussian Reflection on Universities",
       "record": "article",
