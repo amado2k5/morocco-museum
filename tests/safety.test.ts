@@ -361,7 +361,7 @@ test('every file that is not read is named by its path', () => {
   const got = readSafety([...Object.keys(bytes), 'gone.md', 'lost.md'], { link: (f) => f === 'lost.md', size: (f) => (f === 'big.jsonl' ? LIMIT + 1 : 1), bytes: (f) => { if (!bytes[f]) throw Object.assign(new Error('x'), { code: 'ENOENT' }); return bytes[f]!; } });
   // A file that calls itself a text is read although it holds a zero byte.
   assert.deepEqual(got.problems.map((p) => p.file), ['e.md']);
-  assert.equal(got.note, '2 texts read; not read: 4 binary files (a.png, b.png, c.woff2, d), 1 files over 32 MB (big.jsonl), 1 links that lead nowhere (lost.md), 1 deleted files (gone.md), 0 exempt by their path');
+  assert.equal(got.note, `2 texts read; not read: 4 binary files (a.png, b.png, c.woff2, d), 1 files over ${LIMIT / 1024 / 1024} MB (big.jsonl), 1 links that lead nowhere (lost.md), 1 deleted files (gone.md), 0 exempt by their path`);
   assert.throws(() => readSafety(['a'], { size: () => 1, bytes: () => { throw new Error('no right to read'); } }), /no right/);
 });
 
@@ -428,7 +428,7 @@ test('no tracked file of the museum names an entry of the list', () => {
   assert.deepEqual([...read, ...skipped, ...SAFETY_EXEMPT].sort(), git.sort());
   for (const f of ['.github/workflows/', 'data/', 'derived/', 'docs/', 'index/', 'manifests/', 'schema/', 'scripts/', 'site/', 'tests/', 'tools/', 'workers/']) assert.ok(read.some((r) => r.startsWith(f)), f);
   for (const f of skipped) assert.ok(note.includes(f), f);
-  assert.match(note, /, 0 files over 32 MB,(?:.*,)? 2 exempt by their path$/, 'every text of today is within the limit');
+  assert.match(note, new RegExp(`, 0 files over ${LIMIT / 1024 / 1024} MB,(?:.*,)? 2 exempt by their path$`), 'every text of today is within the limit');
 });
 
 test('the last look at a finished record stops the tool for history, and drops only a record of the present', () => {

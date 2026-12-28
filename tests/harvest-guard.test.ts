@@ -11,7 +11,7 @@ import { ROOT } from '../tools/ingest/lib/paths.ts';
 /** Files that may call the network without asking, each with its reason. None today. */
 const EXCEPT: Record<string, string> = {};
 
-const CALL = /urlopen\(|urlretrieve\(|build_opener\(|OpenerDirector|\brequests\.|http\.client|\bsocket\.|\bcurl |\bwget |["'](?:curl|wget)["']|\bgit clone |["']git["'], *["']clone["']/;
+const CALL = /urlopen\(|urlretrieve\(|build_opener\(|OpenerDirector|\brequests\.(?:get|post|put|patch|delete|head|options|request|session|Session)\b|http\.client|\bsocket\.|\bcurl |\bwget |["'](?:curl|wget)["']|\bgit clone |["']git["'], *["']clone["']/;
 /** The lines before a shell call in which the question must stand. */
 const NEAR = 15;
 
@@ -57,6 +57,7 @@ test('the reader of the sources finds a call that does not ask', () => {
   assert.deepEqual(py('from common import allowed\ndef f(u):\n    if allowed(u): return\n    urlopen(u)\n'), []);
   assert.deepEqual(py('def f(u):\n    if common.allowed(u): return\n    urlopen(u)\n'), []);
   assert.deepEqual(py('def f(u):\n    if guard.allowed(u): return\n    urlopen(u)\n'), []);
+  assert.deepEqual(py('M = "harvest_manifest-wikidata-requests.jsonl"\n'), [], 'a file name is not a call of the requests library');
   assert.deepEqual(py('"""fetched with curl straight to disk"""\n# wget would do\nopen_url(r)\n'), []);
   const sh = (body: string): number[] => unguarded('x.sh', body);
   assert.deepEqual(sh('curl -sfL "$url"\n'), [1]);
