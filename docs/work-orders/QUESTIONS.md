@@ -626,3 +626,12 @@ A language model (Gemini) was asked for its view on the general question. It adv
 ## 51. Work order 14 · The published API rule in this session
 
 The founder authorised use of public sites in the Morocco session and asked the museum to carry out its own source work. This includes the published API rule in D64. The atlas uses the stored Overpass answer of 26 December 2026 under ODbL 1.0. It contains 255 ways. The single way assigned to the Bou Regreg is labelled Oued Grou, so the museum draws the other 254 ways in eight groups. The withdrawn extract stays out.
+
+## 52. Orders 11 and 20: portraits for the hall of people
+
+The trial on the catalogue at 2715cdd has 40 people with accounts and Arabic names. The wall test counted one portrait, Juba II. Hassan II has a picture, but the parent museum gives him the second rank. The rule on copies keeps that rank here. The wall test asks for twenty pictures. Several image statements point to coins or modern depictions whose identification or rights need further evidence.
+
+1. Keep the trial separate and add portraits as the museum can verify the likeness, the rights and the relation to the record.
+2. Ask the builder to design a wall that can open with fewer portraits, using the Arabic names already present.
+
+I favour the first choice. The existing test and the rules on depiction remain in force.

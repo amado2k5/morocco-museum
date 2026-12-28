@@ -4,16 +4,35 @@
   "harvest_manifest-commons-sidecars.jsonl": "9238de6376847db5",
   "harvest_manifest-official.jsonl": "ef363d7004ef49ac",
   "harvest_manifest-osm.jsonl": "d1a9eebf8e179c3f",
+  "harvest_manifest-requests-ahl.jsonl": "a9cab49fa42cfc82",
+  "harvest_manifest-requests-aziza.jsonl": "002014a4c693ff2d",
+  "harvest_manifest-requests-bamako.jsonl": "5c1b9b2b33b06de9",
   "harvest_manifest-requests-books.jsonl": "ef0c08c3f93e046f",
+  "harvest_manifest-requests-cabinet.jsonl": "41cff33ac44b62e3",
+  "harvest_manifest-requests-caf.jsonl": "8f8e79edaf4aec8e",
   "harvest_manifest-requests-ceuta-melilla.jsonl": "d28cd61d192ffc41",
+  "harvest_manifest-requests-dahir.jsonl": "5075fd7c03b526b1",
   "harvest_manifest-requests-dem-licence.jsonl": "38f439e7066b3319",
+  "harvest_manifest-requests-doors.jsonl": "f9ec86a4ca00eb65",
+  "harvest_manifest-requests-fez.jsonl": "8e6068c3f94e28c8",
   "harvest_manifest-requests-git.jsonl": "67126060369d2472",
+  "harvest_manifest-requests-ircam-docs.jsonl": "ea18732551ff4a9d",
   "harvest_manifest-requests-irhoud.jsonl": "fbc565d7c76ba97d",
   "harvest_manifest-requests-lists.jsonl": "3b24cd5721353d22",
+  "harvest_manifest-requests-madrid.jsonl": "0ef05e280447a2d5",
   "harvest_manifest-requests-monuments.jsonl": "b177f235955d2f7c",
   "harvest_manifest-requests-morocco-today.jsonl": "eef2596e33357bd6",
+  "harvest_manifest-requests-notice.jsonl": "da1b717b4af22091",
   "harvest_manifest-requests-phase-b.jsonl": "2bc5c08b85e5d1d1",
+  "harvest_manifest-requests-portraits.jsonl": "2652aca9242d92b0",
+  "harvest_manifest-requests-qarawiyyin-foundation.jsonl": "e1f0b47d0f0a674d",
+  "harvest_manifest-requests-qarawiyyin-study.jsonl": "ea9c6b41c005e3ac",
+  "harvest_manifest-requests-qarawiyyin.jsonl": "d2c2a912d583e8ff",
+  "harvest_manifest-requests-statutes.jsonl": "f97adc50803d9751",
+  "harvest_manifest-requests-team.jsonl": "554687ad4e03d951",
+  "harvest_manifest-requests-wagenhofer.jsonl": "837e3f4e28c3dbd6",
   "harvest_manifest-requests-wikisource.jsonl": "68df1390a06394c3",
+  "harvest_manifest-requests-women.jsonl": "550d0da0702b5e21",
   "harvest_manifest-requests.jsonl": "a320a6394ae7a8dc",
   "harvest_manifest-rivers.jsonl": "70abedb1fa2cc31f",
   "harvest_manifest-wikidata-requests.jsonl": "69ffd05ba64ab24b",
@@ -35,7 +54,7 @@
    "gone": 0
   },
   "build_rivers": {
-   "list": "491799bc4795bd83",
+   "list": "addeca87be812b75",
    "new": 0,
    "changed": 0,
    "gone": 0
@@ -101,7 +120,7 @@
    "gone": 0
   },
   "commons-media": {
-   "list": "a2ccc66e284e70c1",
+   "list": "3dfcc15eef8d830b",
    "new": 0,
    "changed": 0,
    "gone": 0
@@ -119,7 +138,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "00dbbb3279a0f890",
+   "list": "aac7e32610f48403",
    "new": 0,
    "changed": 0,
    "gone": 0

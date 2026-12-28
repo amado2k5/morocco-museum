@@ -625,7 +625,7 @@ files. A deploy to the test host is the only step that this proof cannot stand f
 
 ## 10. The runbook: who starts what, and what to do when a deploy fails
 
-This section holds what the code requires today. Set 15 tests the workflows and completes it.
+The steps below apply when the launch check is clear. The rehearsal figures are estimates for the named build. Recalculate them for the final import.
 
 ### The standing rule
 
@@ -641,11 +641,55 @@ prepare the run, say which workflow and which inputs, and ask (decision D20). Th
    repository. The release must be public, not a draft: the tools get a 404 for every file of a draft.
 3. **Media first.** Start "Media" for the environment. It uploads the tiles, then the media. The deploy workflow
    stops when a file of the index is not in the bucket.
-4. **A plan-only run first.** "Deploy production" (or, before the launch, "Deploy production preview") with `plan_only` prints what a deploy would write and delete and
-   whether a guard would refuse it. The first deploy writes every file, so read the number of Class A operations in
-   the plan and give `max_writes` at least that number.
+4. **Plan each step first.** Start with the Media plan for UAT at step 4. The first site plan is Deploy UAT at step 8. Read the Class A operation count and any guard warnings before setting the limit for the corresponding write.
 5. **The graph database can wait.** A deploy passes while the database is empty; the smoke test prints a warning.
    The first sync is in [09-graph-service.md](09-graph-service.md), section 6. It needs no new deploy.
+
+### First publication
+
+The founder runs every workflow in this table, including the plans. Use GitHub Actions, select the named workflow, choose Run workflow and select the `main` branch. In the table, N is the preceding plan’s Class A operation count rounded up to the next thousand. Media uses the larger of the media and tile plans because both steps use the same limit. The secrets are `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `MOROCCO_INDEXNOW_KEY`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`.
+
+| Step | Workflow | Fields, exact values | Green looks like |
+|---|---|---|---|
+| 1 | Cloudflare secrets check | none | the token is active; both buckets are listed |
+| 2 | Neo4j connection check | none | connected; "Last sync: none" |
+| 3 | (no workflow) make the release `media-packs` public | `gh release edit media-packs --repo amado2k5/morocco-museum --draft=false` | `gh release view media-packs --repo amado2k5/morocco-museum --json isDraft --jq .isDraft` prints `false` |
+| 4 | Media | `environment` uat; `plan_only` ticked; `max_writes` 20000 | the plan with its number |
+| 5 | Media | `environment` uat; `plan_only` cleared; `max_writes` N | the uploads agree with the two plans. Repeat step 4 and check that no writes remain |
+| 6 | Neo4j sync | `dry_run` ticked; `allow_large_delete` cleared | the plan agrees with the current commit’s offline projection |
+| 7 | Neo4j sync | `dry_run` cleared; `allow_large_delete` cleared | repeat step 2 and check the node and relationship counts against the plan |
+| 8 | Deploy UAT | `plan_only` ticked; `max_writes` 20000; `allow_deletes` cleared | the plan; the launch points printed are 0 |
+| 9 | Deploy UAT | `plan_only` cleared; `max_writes` N; `allow_deletes` cleared | every check of the smoke test passed |
+| 10 | (no workflow) look at `https://uat-morocco.islam.museum` | the list "What to look at" | the pages, search, tiles, notices and links pass, including the graph fallback |
+| 11, 12 | Media | `environment` production, `plan_only` ticked then cleared, `max_writes` 20000 then N | as 4 and 5. Repeat step 11 with the plan box ticked and the limit at 20000 |
+| 13, 14 | Deploy production | `plan_only` ticked then cleared, `max_writes` 20000 then N, `allow_deletes` cleared, `announce_all` cleared for step 13 and ticked for step 14 | as 9, at `https://morocco.islam.museum`; check the number of addresses IndexNow received and any warnings |
+| 15 | Deploy production, a second time, on the same day, after the founder merges the separate one-line changelog pull request | `plan_only` ticked then cleared; `max_writes` 20000 then N; `allow_deletes` cleared; `announce_all` cleared | the plan shows only the expected changes and the smoke test checks every stylesheet and script |
+| 16 | Neo4j connection check, two days later | none | "Last heartbeat" is less than a day old |
+
+If a preview already exists, compare its manifest with the planned build. If the graph already has a sync, check its revision and read the planned changes and deletions before authorising a new sync. The local smoke test used stand-ins for the media and omitted the atlas. Verify the actual tiles on UAT.
+
+### The shared allowance
+
+The local rehearsal on 28 December 2026 used the catalogue at `1133d20`. The manifest listed 18,478 files. The publisher adds the redirect table and four writes for progress, the manifest and the deployment record. The estimate for an empty host is 18,483 site operations. The 419 media files and 12 pack saves counted 431 operations. The two tile archives and their manifest counted 3. The total was **18,917 for one host** and **37,834 for both**, or **3.7834%** of the monthly million. The two sites share one graph. The offline projection counted 9,451 nodes and 17,197 relationships.
+
+Before step 5, read the remaining allowance in the Cloudflare R2 dashboard. On the same day, read the protected prefixes in `scripts/r2-cleanup.mjs` on the main branch of islam.museum. Record the result in the founder’s list and stop before step 5 if `morocco/` is missing. On 28 December 2026, the R2 Standard rate was $4.50 per million Class A operations above the free allowance, rounded up to a whole million. If this rehearsal's writes cross the free limit by any amount up to a million, the additional billed unit costs $4.50. Waiting for the next month's allowance covers these writes at no charge if enough remains then. [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/).
+
+A change to the head, header or footer rewrites all affected pages. Group these changes into one deploy.
+
+The founder checks the remaining monthly allowance before the plan. Count one operation per file through 64 MiB. For a larger file, divide its size by 32 MiB, round up and add two. Use the plan for the chosen host and round up to the next thousand for the write limit.
+
+### Delete a hidden picture
+
+Read “Files to delete” in [the picture review](picture-review.md). In both `islam-museum-uat` and `islam-museum-search`, remove only the listed objects below `morocco/media/`. For each listed base, check `<base>-400.avif`, `<base>-960.avif`, `<base>-1920.avif`, `<base>-veil.avif` and `share/<base>.jpg`. In the `islam.museum` zone, purge each individual URL under `https://morocco.islam.museum/media/` and `https://uat-morocco.islam.museum/media/`. Open each address and verify a 404. A browser may retain an earlier copy for a year.
+
+### What to look at
+
+On UAT, check the home page, the atlas, the story shows, the Arabic lists and the connections explorer. Try a search in Arabic and in Latin letters. Open a source link and a picture with a notice. Test the site with the graph unavailable.
+
+After step 9, check the two statements on the [privacy page](../../content/en/pages/privacy.md).
+
+- **Line 37, edge counts.** In the Cloudflare dashboard for the `islam.museum` zone, filter the analytics to the UAT host. Record what it counts. Check Network response headers and Storage cookies in the browser developer tools to verify whether counting uses a cookie.
+- **Line 41, the bridge script.** Reload UAT with Network open in a browser with a built-in assistant and again in one without it. Inspect the requests for `/.webmcp/bridge.js` and any requests it initiates. Record the destination, payload and response in each browser. Compare the observations with the description of the script.
 
 ### When a run fails
 
