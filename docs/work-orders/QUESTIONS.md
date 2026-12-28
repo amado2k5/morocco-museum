@@ -622,3 +622,12 @@ A language model (Gemini) was asked for its view on the general question. It adv
 2. Recheck the list against the fifth impression. If the evidence does not support copying, record a read-and-cite class and check the six accounts for quotations.
 
 **Pick** 2. The year on which the harvest based its decision is the year of the first publication in the series. The evidence for this copy needs a separate reading.
+
+## 52. Orders 11 and 20: portraits for the hall of people
+
+The trial on the catalogue at 2715cdd has 40 people with accounts and Arabic names. The wall test counted one portrait, Juba II. Hassan II has a picture, but the parent museum gives him the second rank. The rule on copies keeps that rank here. The wall test asks for twenty pictures. Several image statements point to coins or modern depictions whose identification or rights need further evidence.
+
+1. Keep the trial separate and add portraits as the museum can verify the likeness, the rights and the relation to the record.
+2. Ask the builder to design a wall that can open with fewer portraits, using the Arabic names already present.
+
+I favour the first choice. The existing test and the rules on depiction remain in force.

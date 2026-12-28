@@ -69,7 +69,7 @@ The founder authorised public source research in the Morocco session. The museum
 12. The workflows need the nine secrets named in the runbook and the museum’s AuraDB instance. I recommend a GitHub environment with the founder as required reviewer for the write jobs.
 13. The founder controls publication of the media release and the starts of the media, graph and site workflows. Use the UAT sequence and its checks before production.
 14. Choose how to keep AuraDB awake and when to sync. AuraDB Free pauses after 72 hours without activity and deletes an instance after 30 days paused. Until the first load, use the connection check to track the instance. I recommend leaving sync manual through the first production verification.
-15. The Morocco banner, menu link and footer link are in islam.museum PR #12014. The parent site’s full checks are running. Review the result and the cost of publishing the changed header and footer before merging. The parent cleanup script includes the protected morocco/ prefix.
+15. The Morocco banner, menu link and footer link are in islam.museum PR #12014. The parent site’s local build and static scan passed. The shared navigation changes carry an estimate of about 164,000 R2 writes. Review the checks and the cost before merging. The parent cleanup script includes the protected morocco/ prefix.
 
 19. May the museum launch before the harvest is FINAL, with what is there on that day? Until you say so, the launch waits
     for FINAL, and no agent asks for a deploy (work order 25).
@@ -84,12 +84,15 @@ The founder authorised public source research in the Morocco session. The museum
 
 The [numbered questions](../work-orders/QUESTIONS.md) preserve the original sources and the proposed answers. Question 38 needs a decision on the crossings before new routes are added. Question 43 concerns corrections for the builders of islam.museum. The picture questions include how to treat the photographs, the fragments and the holder’s captions. The picture review needs a decision before the first upload.
 
+30. The search trial has 51 guides, 40 starting people, eight starting records for Connections, seven pairs and 15 typed queries. The wall test found one picture among the 40, for Juba II. The other approved portrait is Hassan II, whose rank comes from islam.museum. The wall needs 20 portraits. I recommend keeping the trial separate while the museum obtains evidence for more portraits. Question 52 records the choices.
+
+31. Seventeen scans still need a reading of the title page. The library needs access to the pages of these editions. The shelf catalogue alone cannot supply the readings. I recommend obtaining the relevant leaves from the holding libraries. The missing readings remain in the launch check.
+
 ## F. For your information (no answer needed)
 
 - The Egypt museum's check after a deploy compares only `assets/`; this museum's compares every stylesheet and script.
 - `morocco/` is on the protected list of `scripts/r2-cleanup.mjs` on islam.museum's main (read on 26 December 2026).
-- The rivers file from OpenStreetMap was cut from an extract whose host closes it to robots; the atlas uses Natural
-  Earth until the ground work delivers the lines through Overpass.
+- The atlas uses eight rivers from the stored OpenStreetMap Overpass answer. The locator and still map use Natural Earth.
 - The author correction of 2018 to Hublin and others 2017 is unread: no table or figure of that paper is quoted until it
   is read.
 - The harvest manifest labels the height tiles of the Copernicus DEM `cc-by`; the licence PDF says otherwise. The museum
