@@ -6297,6 +6297,59 @@
       "flags": [
         "care"
       ]
+    },
+    {
+      "id": "person/judah-ibn-quraysh",
+      "kind": "person",
+      "label": "Judah ibn Quraysh",
+      "desc": "The scholar of Tahert who wrote to the Jewish community of Fez about language.",
+      "rel": [
+        [
+          "in_period",
+          "period/idrisids-first-emirates",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Addressees",
+          "v": "The Jewish community of Fez",
+          "s": 0
+        },
+        {
+          "k": "Languages compared",
+          "v": "Hebrew, Aramaic and Arabic",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-6",
+          "loc": "p.89"
+        },
+        {
+          "id": "source/archives-marocaines-vol-6",
+          "loc": "p.90"
+        },
+        {
+          "id": "source/archives-marocaines-vol-6",
+          "loc": "p.91"
+        },
+        {
+          "id": "source/nahum-slouschz-travels-in-north-africa",
+          "loc": "p.380"
+        }
+      ],
+      "tie": "The letter on the reading of the Targum at Fez."
     }
   ]
 }
