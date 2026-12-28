@@ -120,7 +120,7 @@ test('must: a row by hand takes no tied item off the list and brings none in; an
   assert.deepEqual(of(got.settled), ['Q4 P131']);
   const before = [['Q2', 'A river'], ['Q8', 'Gone'], ['Q9', 'Has a row'], ['Q10', 'Has a record']];
   assert.deepEqual(lostItems(before, [['Q2']], [['Q9']], (q) => (q === 'Q10' ? 'place/x' : undefined)), [['Q8', 'Gone']]);
-  // The rivers of the atlas: each is on the list, has no record, and a row says that its line is missing.
+  // The rivers on the list still need separate records. The reasons describe the atlas lines.
   const due = new Set(mustFile().due.map((r) => r[0])), rows = new Set(gapsFile().left.map((r) => r[0]));
   for (const q of ['Q486636', 'Q2371903', 'Q207053', 'Q52598']) assert.ok(due.has(q) && rows.has(q), q);
   assert.ok(!due.has('Q894940') && rows.has('Q894940'), 'the Bou Regreg is on none of the seven lists, and has its row');

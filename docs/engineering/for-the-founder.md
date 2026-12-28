@@ -4,24 +4,11 @@ Kept by the builder; asked once, with the runbook, at the checkpoint of phase A 
 here blocks phase B from starting, except where a line says so. Each line says what is asked, why, and what happens
 until it is answered.
 
-## 0. One rule to decide, for all four sessions
+## 0. The published API rule
 
-**Does a robots.txt that closes a path also close a published API on that path?** The robots.txt of overpass-api.de says
-`Disallow: /api/` for all robots, and its operator publishes a usage policy that invites small queries by programs. The
-robots.txt of wikidata.org and commons.wikimedia.org closes `/w/`, where the Action API lives that every museum has used.
-This museum sent one Overpass query on 26 December 2026 and reads a published API with a policy for programs as an
-invitation (decision D64); the ground work reads the letter as a no and withdrew its own Overpass answer. Until you
-decide: no further request to such a path from this session; the one answer stays, and 1,631 place records carry a
-position or a seat from it. If you say that the letter binds, that witness is taken out again (D64, point 5), and the
-same rule then applies to what came through the Wikimedia APIs, in every museum. **This gates the launch.**
-
-*Later on 26 December:* the ground work writes that you answered this in its chat ("Yes, allow them": an API whose owner
-publishes rules for programs may be used, within its limits and under our name, unless the site bars Claude or AI by
-name; closed files stay closed), and the rule stands in `/Volumes/LaCie/country-museums/SOURCE-RULES.md`. That is what D64
-already does, so nothing changes here. By the mailbox rule a colleague's message is notice, not your word: one "yes" in
-this chat closes the point, and the nine rivers that the ground work then fetched through Overpass replace Natural
-Earth's four in the atlas (a step of work order 14). Until your own yes in this chat, nothing is fetched from a published API
-behind a closed path.
+The founder authorised public source work in this session. The museum uses the stored Overpass answer under D64.
+The interactive atlas shows eight rivers. The single stretch labelled Oued Grou cannot stand for the Bou Regreg.
+The locator and the still map use Natural Earth.
 
 ## A. Files that only a person with a browser can save
 
@@ -127,8 +114,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 
 - The Egypt museum's check after a deploy compares only `assets/`; this museum's compares every stylesheet and script.
 - `morocco/` is on the protected list of `scripts/r2-cleanup.mjs` on islam.museum's main (read on 26 December 2026).
-- The rivers file from OpenStreetMap was cut from an extract whose host closes it to robots; the atlas uses Natural
-  Earth until the ground work delivers the lines through Overpass.
+- The interactive atlas uses the stored Overpass answer. The withdrawn extract is excluded.
 - The author correction of 2018 to Hublin and others 2017 is unread: no table or figure of that paper is quoted until it
   is read.
 - The harvest manifest labels the height tiles of the Copernicus DEM `cc-by`; the licence PDF says otherwise. The museum

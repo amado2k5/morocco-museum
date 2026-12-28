@@ -1,12 +1,5 @@
-// The rivers of the atlas: the river lines of Natural Earth 1:10m that have a name, cut to the frame of the map
-// (docs/engineering/07-maps.md, section 3).
-//
-//   node tools/maps/build_rivers.ts
-//
-// It reads two files of the harvest (the shapes and their table), each through its live line in the manifests (decision
-// D75), runs on the build machine only, and writes data/_atlas/rivers.json and the list of the two lines, which are in
-// git. A file whose hash is not the one of its line stops it. It adds
-// no river and no name: what the source does not have is not drawn (schema/gaps.json names the missing ones).
+// The atlas river layer. Read the stored Overpass answer through its live manifest entry.
+// Keep the Natural Earth readers for the original layer and its checks.
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -16,7 +9,7 @@ import { liveLine, rawFile, type ManifestLine } from '../ingest/lib/manifest.ts'
 import { ROOT } from '../ingest/lib/paths.ts';
 
 export const RIVERS_FILE = 'data/_atlas/rivers.json';
-const LAYER = 'places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines';
+const LAYER = 'places/osm/morocco-rivers-overpass.geojson';
 
 type Place = [number, number]; // longitude, latitude
 export type River = { name: string; fr?: string; ar?: string; wikidata?: string; kind: string; lines: Place[][] };
@@ -79,24 +72,84 @@ export function riversOf(shapes: Place[][][], rows: Record<string, string>[]): R
   return [...out.values()].sort((a, b) => (a.name < b.name ? -1 : 1));
 }
 
+type Way = { properties: { river: string }; geometry: { type: string; coordinates: Place[] } };
+type Answer = { type: string; features: Way[] };
+
+// Only join ways whose endpoints agree exactly. A gap in the source remains a gap on the map.
+function joined(ways: Place[][]): Place[][] {
+  const pending = [...ways];
+  const lines: Place[][] = [];
+  const same = (a: Place, b: Place) => a[0] === b[0] && a[1] === b[1];
+  while (pending.length) {
+    let line = pending.pop()!;
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const [i, way] of pending.entries()) {
+        const start = line[0]!, end = line.at(-1)!;
+        const head = way[0]!, tail = way.at(-1)!;
+        if (same(end, head)) line = [...line, ...way.slice(1)];
+        else if (same(end, tail)) line = [...line, ...way.slice(0, -1).reverse()];
+        else if (same(start, tail)) line = [...way.slice(0, -1), ...line];
+        else if (same(start, head)) line = [...way.slice(1).reverse(), ...line];
+        else continue;
+        pending.splice(i, 1);
+        changed = true;
+        break;
+      }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+
+// Douglas–Peucker in degrees. Keep both endpoints and the bends needed at the overview scale.
+const TOLERANCE = 0.014;
+function simplify(line: Place[]): Place[] {
+  const [x, y] = line[0]!, [u, v] = line.at(-1)!;
+  const dx = u - x, dy = v - y, length = dx * dx + dy * dy;
+  let farthest = 0, index = 0;
+  for (let i = 1; i < line.length - 1; i++) {
+    const [lon, lat] = line[i]!;
+    const along = length ? Math.max(0, Math.min(1, ((lon - x) * dx + (lat - y) * dy) / length)) : 0;
+    const distance = Math.hypot(lon - x - along * dx, lat - y - along * dy);
+    if (distance > farthest) { farthest = distance; index = i; }
+  }
+  if (farthest <= TOLERANCE) return [line[0]!, line.at(-1)!];
+  return [...simplify(line.slice(0, index + 1)).slice(0, -1), ...simplify(line.slice(index))];
+}
+
+export function overpassRivers(answer: Answer): River[] {
+  if (answer.type !== 'FeatureCollection') throw new Error('The source is not a collection of ways');
+  const byName = new Map<string, Place[][]>();
+  for (const { properties: { river }, geometry } of answer.features) {
+    if (!river || geometry.type !== 'LineString' || geometry.coordinates.length < 2 ||
+        geometry.coordinates.some(([lon, lat]) => !inFrame(lat, lon))) throw new Error('Invalid river way');
+    // The only way under this name is a short stretch labelled Oued Grou.
+    if (river === 'Bou Regreg') continue;
+    const group = byName.get(river) ?? [];
+    group.push(geometry.coordinates);
+    byName.set(river, group);
+  }
+  return [...byName].sort(([a], [b]) => a.localeCompare(b, 'en')).map(([name, ways]) => ({
+    name, kind: 'River', lines: joined(ways).flatMap((line) => cut(simplify(line))),
+  }));
+}
+
 if (import.meta.main) {
-  const taken: ManifestLine[] = [];
-  let commit = '';
-  const read = (path: string): Buffer => {
-    const line = liveLine(path) as ManifestLine & { commit?: string };
-    const body = readFileSync(rawFile(path));
-    if (createHash('sha256').update(body).digest('hex') !== line.sha256) throw new Error(`${path} is not the file of the manifest`);
-    commit = line.commit ?? '';
-    taken.push(line);
-    return body;
-  };
-  const rivers = riversOf(readShp(read(`${LAYER}.shp`)), readDbf(read(`${LAYER}.dbf`)));
-  const features = rivers.map((r) => ({ type: 'Feature', properties: { name: r.name, fr: r.fr, ar: r.ar, wikidata: r.wikidata, kind: r.kind }, geometry: { type: 'MultiLineString', coordinates: r.lines } }));
-  const from = { source: 'source/natural-earth', layer: 'ne_10m_rivers_lake_centerlines', repository: 'https://github.com/nvkelso/natural-earth-vector', commit };
-  const text = `{"type":"FeatureCollection","from":${JSON.stringify(from)},"features":[\n${features.map((f) => JSON.stringify(f)).join(',\n')}\n]}\n`;
+  const line = liveLine(LAYER) as ManifestLine & { osm_base: string };
+  const body = readFileSync(rawFile(LAYER));
+  if (createHash('sha256').update(body).digest('hex') !== line.sha256 || body.length !== line.file_size_bytes)
+    throw new Error('The river file does not match its manifest');
+  if (line.license_class !== 'odbl' || !line.osm_base) throw new Error('The river layer needs its licence and date');
+  const rivers = overpassRivers(JSON.parse(body.toString('utf8')));
+  const features = rivers.map(({ name, kind, lines }) => ({ type: 'Feature', properties: { name, kind }, geometry: { type: 'MultiLineString', coordinates: lines } }));
+  const from = { source: 'source/openstreetmap', date: line.osm_base, licence: 'ODbL 1.0', credit: '© OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright', tolerance: TOLERANCE };
+  const text = JSON.stringify({ type: 'FeatureCollection', from, features }) + '\n';
+  if (Buffer.byteLength(text) > 12_000) throw new Error('The river layer exceeds its file budget');
   mkdirSync(dirname(join(ROOT, RIVERS_FILE)), { recursive: true });
   writeFileSync(join(ROOT, RIVERS_FILE), text);
-  writeImports('build_rivers', taken);
-  for (const r of rivers) console.log(`${r.name} (${r.kind}, ${r.wikidata ?? 'no Wikidata id'}): ${r.lines.length} lines, ${r.lines.flat().length} points`);
-  console.log(`${RIVERS_FILE}: ${rivers.length} rivers, ${Buffer.byteLength(text)} bytes`);
+  writeImports('build_rivers', [line]);
+  for (const r of rivers) console.log(r.name, r.lines.length, 'lines', r.lines.flat().length, 'points');
+  console.log(RIVERS_FILE, Buffer.byteLength(text), 'bytes');
 }
