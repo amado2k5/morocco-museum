@@ -16,7 +16,7 @@ No AI runs when you visit. The museum is a set of pages that were built ahead of
 1. **Harvest.** Before the build, material was gathered from open collections, datasets, libraries and archives. Each file that was kept is recorded with its source, its address, its licence and a checksum.
 2. **Records.** Tools read that material and write the records of the museum: people, places, monuments, objects, events, works. A tool copies facts; it does not invent them. Each record names its source, and each record carries a note of which tool made it. The day of every change is in the public history of the [repository]({{repo}}/commits/main).
 3. **Text.** Where a page has a longer account, an AI agent wrote it from the sources listed on that page, in the museum's own words. The line under the account names the model that wrote it, the day, and any model that changed it later. The page lists those sources under "Sources". Where there is no account yet, the page shows only the facts of the record.
-4. **Records kept by islam.museum.** Records about the Islamic era that islam.museum already holds are copied from it. Each copy is marked "Kept by islam.museum" and links back to its page there. The museum does not change these records. Where its sources differ, its page says so.
+4. **Records kept by islam.museum.** Records about the Islamic era that islam.museum already holds are copied from it. Each record with a page of its own is marked "Kept by islam.museum" and links back to its page there. The museum does not change these records. Where its sources differ, its page says so.
 
 ## How sources are used
 
