@@ -98,16 +98,22 @@ function centuryTable(store: Store): string {
 
 /** A page or an article that a text cites. It is no collection, so it stands in the library and not in the table. */
 const SINGLE = new Set(['web-page', 'article']);
+// Some collections arrive with a document or a record from the parent museum.
+const COLLECTIONS = new Set(['dataset', 'database', 'archive', 'museum-collection', 'media-collection']);
 
 /** The collections and datasets that records come from, the most used first, with the licence of each and the number of records. */
 function sourcesTable(store: Store): string {
   const used = (s: { id: string }): number => citesOfSource(store, s.id);
-  const rows = (store.byClass.get('source') ?? []).filter((s) => s.prov.by === 'ingest/base' && !SINGLE.has(s.kind ?? '')).sort((a, b) => used(b) - used(a) || byName(a, b)).map((s) => {
+  const rows = (store.byClass.get('source') ?? [])
+    .filter((s) => used(s) && (COLLECTIONS.has(s.kind ?? '') || (s.prov.by === 'ingest/base' && !SINGLE.has(s.kind ?? ''))))
+    .sort((a, b) => used(b) - used(a) || byName(a, b)).map((s) => {
     const lic = licenceOf(store, s);
     // Some sources, and some licences, give the words of the credit; they stand here as they are given.
     const credit = (s.x as { credit?: string } | undefined)?.credit ?? (s.lic ? store.schema.licences[s.lic]?.credit : undefined);
-    const pub = s.facts?.find((f) => f.k === 'publisher')?.v ?? '';
-    return `<tr><th scope="row"><a href="${s.url}">${markScripts(esc(s.label))}</a></th><td>${markScripts(esc(String(pub)))}</td><td>${lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label)) : ''}${credit ? `. Credit: ${markScripts(esc(credit))}` : ''}</td><td class="num">${String(claim(store, `cites:${s.id}`))}</td></tr>`;
+    const pub = s.facts?.find((f) => f.k === 'publisher' || f.k === 'issued by')?.v ?? '';
+    const terms = lic ? (lic.url ? `<a href="${lic.url}" rel="license external">${esc(lic.label)}</a>` : esc(lic.label))
+      : `<a href="${s.url}">See the source record</a>`;
+    return `<tr><th scope="row"><a href="${s.url}">${markScripts(esc(s.label))}</a></th><td>${markScripts(esc(String(pub)))}</td><td>${terms}${credit ? `. Credit: ${markScripts(esc(credit))}` : ''}</td><td class="num">${String(claim(store, `cites:${s.id}`))}</td></tr>`;
   });
   return `\n\n<div class="table-wrap"><table><caption>Collections and datasets that the records come from</caption><thead><tr><th scope="col">Source</th><th scope="col">Publisher</th><th scope="col">Licence</th><th scope="col">Records that cite it</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>\n\n`;
 }
