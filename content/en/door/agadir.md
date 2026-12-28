@@ -34,4 +34,10 @@ Montagne held that the agadir of the Ikounka did well when the tribes ruled them
 - [Ajarif](/monument/agadir-of-ajarif/), in the mountains of the Ilalen. Its book of rules served as a model for the Ikounka. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.10 "code d’Ajarif|haute montagne|copie"}
 - [Tiyslan](/monument/agadir-of-tiyslan/), among the Tasedmit. An inventory of its rooms gives one to the writer of the opening of the book of rules. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.179 "Tiyslan|Tasedmit|inventaire des chambres"}
 
+## Three photographs in the book of Robert Montagne
+
+- [Tasgent](/monument/agadir-of-tasgent/), on a hill in the country of the Ilalen. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.54 "Tasgent|Ilalen"}
+- [Tamalout](/monument/agadir-of-tamalout/), the storehouse of the Id Nouh in the Sirwa. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.70 "Tamalout|Id Nouh"}
+- [Imlil](/monument/agadir-of-imlil/), surrounded by the houses of the village in Aghbar. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.86 "village|Aghbar"}
+
 What is written here comes from two French scholars of the years between the 1920s and the 1940s. The museum has found no account by a family that kept its grain in an agadir, and nothing on the igoudar after 1950.

@@ -6704,6 +6704,48 @@
       "imp": 3
     },
     {
+      "id": "monument/agadir-of-tasgent",
+      "kind": "agadir",
+      "label": "Agadir of Tasgent",
+      "desc": "Collective granary of the Ilalen on a hill.",
+      "tie": "The granary stands on a hill in the country of the Ilalen.",
+      "src": [
+        {
+          "id": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+          "loc": "p.54"
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/agadir-of-tamalout",
+      "kind": "agadir",
+      "label": "Agadir of Tamalout",
+      "desc": "Collective granary of the Id Nouh in the Sirwa.",
+      "tie": "The granary of the Id Nouh stands in the Sirwa.",
+      "src": [
+        {
+          "id": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+          "loc": "p.70"
+        }
+      ],
+      "imp": 3
+    },
+    {
+      "id": "monument/agadir-of-imlil",
+      "kind": "agadir",
+      "label": "Agadir of Imlil",
+      "desc": "Collective granary in the village of Imlil in Aghbar.",
+      "tie": "The village houses surround the granary in Aghbar.",
+      "src": [
+        {
+          "id": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+          "loc": "p.86"
+        }
+      ],
+      "imp": 3
+    },
+    {
       "id": "monument/agadir-of-ajarif",
       "kind": "agadir",
       "label": "Agadir of Ajarif",
