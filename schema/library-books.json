@@ -330,7 +330,11 @@
     {"scan": "fr301afrique92", "leaf": 2, "year": 1948, "reprint": "Office des Publications Universitaires, Algiers, without a year", "says": "Title page: Revue africaine, Vol. 92, Alger, Au siège de la Société historique algérienne, Faculté des Lettres (Institut de Géographie), 1948, with the added imprint of Office des Publications universitaires, Alger, at the foot, so this is a reprint; no year of the reprint stands on the page; the cover (leaf 1) prints Revue africaine, numéro 92, année 1948, Office des Publications universitaires."}
   ],
   "seen": [
+    ["source/aan-1963-maghrib-documents", "1", "2026-12-28", "Leaf 1 opens section V, Documents communs à plusieurs pays du Maghreb. The headings on leaves 63 and 64 identify the protocol and the joint communiqué."],
     ["source/baihaqi-2026-fatima-al-fihri", "1", "2026-12-28", "PDF leaf 1 names Ahmad Baihaqi, Fikrul 'Ilmi Nafi'uddin and Onagun Rasheed, The Civilizational and Intellectual Legacy of Fatimah al-Fihri in the History of Islamic Education in Fez since 859 CE, Batuthah, volume 5, number 2, 2026, pages 177–192."],
+    ["source/bulletin-officiel-100-1914", "1", "2026-12-28", "Bulletin Officiel, Empire Chérifien, Protectorat de la République Française au Maroc, no. 100, 21 September 1914. The contents name the order on El Borouj and the decree on customary law."],
+    ["source/bulletin-officiel-1463-1940", "1", "2026-12-28", "The cover gives Bulletin Officiel, Empire Chérifien, Protectorat de la République Française au Maroc, no. 1463, 8 November 1940. The decree of 31 October is listed on printed page 1054."],
+    ["source/bulletin-officiel-1502-1941", "1", "2026-12-28", "The cover gives Bulletin Officiel, Empire Chérifien, Protectorat de la France au Maroc, no. 1502, 8 August 1941. It lists the decrees of 5 August on printed pages 794, 797 and 798."],
     ["source/bulletin-officiel-918-1930", "1", "2026-12-28", "The cover gives Bulletin Officiel, Empire Chérifien, Protectorat de la République Française au Maroc, no. 918, 30 May 1930. It lists the dahir of 16 May on printed page 652."],
     ["source/caf-chan-2022", "1", "2026-12-28", "The CAF sheet for Morocco, headed Maroc, gives the print date 6 January 2023. CAF lists the file for the African Nations Championship in Algeria, 2022."],
     ["source/caf-futsal-2024", "1", "2026-12-28", "Maroc heads the CAF squad sheet. The print date is 10 April 2024. The CAF announcement names the 2024 Futsal Africa Cup of Nations in Morocco."],
@@ -393,6 +397,7 @@
     ["source/un-s-res-1754-2007", "1", "2026-12-28", "Wikisource header: United Nations Security Council Resolution 1754. The opening gives 30 April 2007."],
     ["source/un-s-res-380-1975", "1", "2026-12-28", "Wikisource header: United Nations Security Council Resolution 380. The opening gives 6 November 1975."],
     ["source/un-sg-spokesperson-2026-10-31", "1", "2026-12-28", "The heading identifies a statement from the Secretary-General’s spokesperson on the end of the mission in Western Sahara."],
+    ["source/un-treaty-38587-morocco-algeria", "147", "2026-12-28", "Volume 2189, leaf 147, No. 38587, Algeria and Morocco. The title names the frontier convention and gives Rabat, 15 June 1972."],
     ["source/un-treaty-collection-xxi-6-unclos-declarations", "1", "2026-12-28", "UN Treaty Collection, Declaration under article 298. The document opens with Algeria’s statement on signature."],
     ["source/un-webtv-sc-10030", "1", "2026-12-28", "Web page heading: Western Sahara - Security Council, 10030th meeting."],
     ["source/un-webtv-sc-10260", "1", "2026-12-28", "Web page heading: Western Sahara - Security Council, 10260th meeting."],
