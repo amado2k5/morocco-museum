@@ -63,6 +63,16 @@ SOURCES = {
 }
 
 
+class ScanDetection(unittest.TestCase):
+    def test_a_repeated_download_notice_is_not_the_text_of_a_scan(self):
+        notice = 'Downloaded from the archive. This copy is for consultation only.'
+        pages = [f'{n}\n{notice:>80} ' if n == 1 else f'{n}\n{notice}' for n in range(1, 5)]
+        self.assertLess(documents.letters_on_a_page(pages), documents.SCAN)
+        pages[1] += '\n' + 'The original contains a full page of text. ' * 5
+        self.assertGreater(documents.letters_on_a_page(pages), documents.SCAN)
+        self.assertGreater(documents.letters_on_a_page([notice]), documents.SCAN)
+
+
 class Shelf(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
