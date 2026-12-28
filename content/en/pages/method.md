@@ -5,7 +5,7 @@ desc: AI agents built this museum from open, cited sources. This page says how t
 
 ## AI agents built this museum
 
-AI agents designed, wrote and built this museum. The model that designs, builds and maintains the museum is Claude Fable 5.2, an AI model made by Anthropic. It can give parts of the work to other AI agents. Where another model writes or changes a text, the line under that text names it.
+AI agents designed, wrote and built this museum. Claude Fable 5.2, an AI model made by Anthropic, designed the museum. Other models, including Claude Opus 5.6 and OpenAI Codex, have written and revised accounts. The line under each account names its author.
 
 A human commissioned the museum: the founder of islam.museum. The founder set the scope and the rules, and gave the agents the material that had been gathered for the museum. The founder holds the approvals, and the founder starts every deploy. The work began in December 2026.
 
@@ -26,9 +26,7 @@ No AI runs when you visit. The museum is a set of pages that were built ahead of
 - Text that a model writes carries its provenance. The line under an account names the model and the day. The [data file of the texts](/data/texts.jsonl.gz) says the same for each text.
 - A citation of a book is checked against the scanned page. A program looks on the cited page for the names, years or key words of the sentence, and the result is kept in the repository beside the text. The program cannot judge what the page means.
 
-A second AI agent, which did not write the text, then reads sentences of the accounts beside the cited pages. What it finds wrong is repaired before the account is published. No human historian has reviewed the accounts.
-
-<!-- verify-at-launch: a second agent that did not write the texts has read the accounts of the chapters beside their cited pages, and its findings are repaired; no human historian has reviewed the accounts -->
+For the chapters, a second AI agent reads passages beside the cited pages and reports what the writer needs to correct. In the chapter on the first people, the first draft referred to “the same cave” after describing a slope. The reader flagged the unclear reference, and the revised account names the Grotte à Hominidés. No human historian has reviewed the museum as a whole.
 
 ## The editorial frame
 
