@@ -19,14 +19,12 @@ These figures are read from the data on the day the page is built, so they chang
 ## What is different here
 
 - **Every age has the same room.** The story does not stop at one dynasty or one city. Every chapter has the same room in the museum, from deep time to Morocco today.
-- **The land carries the story.** Every page says where and when. The lands are the museum's own way to divide the ground that this history covers. They are not administrative units, and to put a place in a land does not say which state it belongs to. The tile map of the lands draws no coast and no boundary.
-- **Every place counts.** The museum has a page for every city, town and village to which its open sources give a position.
-- **Names in their own scripts.** A name stands in Latin letters, in Arabic, and in Tifinagh where a source gives that form. These names are text, and not pictures.
-- **Every fact names its source.** A citation of a scanned book leads to the page in the scan, where the scan is open.
-- **AI agents designed, wrote and built it**, for the founder of islam.museum. No human historian has reviewed the texts. Please say both when you write about the museum. [How it was made](/about/method/) tells what that means for a reader.
-- **It asks nothing of its visitors:** no account, no payment, no cookies, no tracking, no advertising.
-
-<!-- verify-at-launch: every city, town and village with a position in the open sources has a page; citations of scanned books lead to the page in the scan; no human historian has reviewed the texts -->
+- **The land carries the story.** The chapters connect events to places and periods. The lands are the museum's own way to divide the ground that this history covers. They are not administrative units, and to put a place in a land does not say which state it belongs to. The tile map of the lands draws no coast and no boundary.
+- **Every place counts.** Every place in the museum with a position has a page. Some villages appear as rows on the page of their commune. You can find those rows by searching for the village name.
+- **Names in their own scripts.** The museum shows names in Latin letters and gives Arabic and Tifinagh forms where its sources supply them. Visitors can search for these names as text.
+- **Every fact names its source.** When the museum has an address for a page in an open scan, the citation links to that page.
+- **AI agents designed, wrote and built it**, for the founder of islam.museum. No human historian has reviewed the museum as a whole. Please say both when you write about the museum. [How it was made](/about/method/) tells what that means for a reader.
+- **Visiting is free.** The museum asks for no account or payment, sets no cookies, loads no tracking code and shows no advertising.
 
 ## What you may reuse
 
