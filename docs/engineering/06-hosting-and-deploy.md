@@ -668,6 +668,8 @@ Use GitHub Actions, select the named workflow, choose Run workflow and select th
 | 15 | Deploy production, a second time, on the same day, after one merged line of the changelog | `plan_only` cleared; `max_writes` 20000; `allow_deletes` cleared; `announce_all` cleared | few operations; every stylesheet and script is the new one |
 | 16 | Neo4j connection check, two days later | none | "Last heartbeat" is less than a day old |
 
+If a preview already exists, compare its manifest with the planned build. If the graph already has a sync, check its revision and read the planned changes and deletions before authorising a new sync. The local smoke test used stand-ins for the media and omitted the atlas. Verify the actual tiles on UAT.
+
 ### The shared allowance
 
 The local rehearsal on 28 December 2026 used the catalogue at `ad1d169`. The manifest listed 18,409 files. The site plan counted 18,413 operations. The 388 media files and eight pack saves counted 396 operations. The two tile archives and their manifest counted three. The total was **18,812 for one host** and **37,624 for both**, or **3.7624%** of the monthly million. The two sites share one graph. The offline projection counted 9,407 nodes and 17,149 relationships.
@@ -686,7 +688,7 @@ Use the list of files to delete in the picture review. In both islam-museum-uat 
 
 On UAT, check the home page, the atlas, the story shows, the Arabic lists and the connections explorer. Try a search in Arabic and in Latin letters. Open a source link and a picture with a notice. Test the site with the graph unavailable.
 
-In the zone settings, compare the counters and cookies for this host with the privacy page’s statement about aggregate visits. Inspect the live UAT page with and without a built-in assistant. Record whether the bridge script appears, which address it requests and what it sends. Compare those observations with the privacy page’s description of the script.
+Compare the edge counters and cookies with the [privacy page](../../content/en/pages/privacy.md), lines 37 and 41. Inspect the live UAT page with and without a built-in assistant. Record whether the bridge script appears, which address it requests and what it sends. Compare those observations with the privacy page’s description of the script.
 
 ### When a run fails
 

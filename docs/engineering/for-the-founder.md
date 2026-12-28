@@ -39,8 +39,7 @@ The founder authorised public source research in the Morocco session. The museum
 7. The content-safety list: the name of the group that is missing from this museum's copy, and any movement whose
    legal status has changed since islam.museum's list was written.
 8. Choose a monitored address for corrections and takedowns. The report and privacy pages need this address before publication.
-9. Idris I: islam.museum's record says that he died in Meknes; this museum's sources will be read on it in work
-   order 16. Whether islam.museum's record is to be corrected is yours.
+9. The account of Idris I now gives both dates and the sources for the dispute over his death. The parent record gives Meknes. Send the evidence to the parent builders for their decision.
 10. Whether the repository's old copies of the ground work's folders (`scripts/`, `manifests/`, `catalogue/`,
     `sources-raw/`) stay in the repository. They are not edited and never imported from.
 11. One book of the Internet Archive that is only lent (`berbersislamicst0000scha`): not read, not cited.
@@ -50,8 +49,7 @@ The founder authorised public source research in the Morocco session. The museum
 17. `LICENSE.md` was extended on 26 December 2026 to the museum's own folders, following the data page: the code (`tools/`, `site/`,
     `workers/`, `tests/`) is under the MIT licence, the museum's own work on the records is CC0 1.0, and the texts are CC BY-SA 4.0. Do
     you want other terms? Until you say so, these hold.
-18. Launch with waiting cards, or wait? Nine of the sixteen cards on main await at least one source. The Qarawiyyin card is under review in PR #122.
-    Work order 18 lists the matters. Until your word each launch note of a waiting card is a point of the launch check.
+18. Launch with waiting cards, or wait? Nine of the sixteen cards on main await at least one source. The Qarawiyyin card is under review in PR #122. The other matters are the border war of 1963, the dahir of 16 May 1930, poison gas in the Rif War, the anti-Jewish laws of 1940–42, the departure of Moroccan Jews, the Rif uprising of 1958–59, the years of lead and the choice of script for Tamazight. Until your word each launch note of a waiting card is a point of the launch check.
 22. The texts of islam.museum, read by this museum's check of voice. `npm run voice:im` prints what the check would have said about the texts
     that this museum copies from there. The latest audit covers 330 records. You read the report and decide what islam.museum changes. This museum
     changes none of those texts, and nothing waits for the answer (work order 02).
@@ -70,8 +68,8 @@ The founder authorised public source research in the Morocco session. The museum
 
 12. The workflows need the nine secrets named in the runbook and the museum’s AuraDB instance. I recommend a GitHub environment with the founder as required reviewer for the write jobs.
 13. The founder controls publication of the media release and the starts of the media, graph and site workflows. Use the UAT sequence and its checks before production.
-14. Choose how to keep AuraDB awake and when to sync. Until the first load, use the connection check to track the instance. I recommend leaving sync manual through the first production verification.
-15. The Morocco banner, menu link and footer link are in islam.museum PR #12014. The parent site’s full checks are running. Review the result and the cost of publishing the changed header and footer before merging.
+14. Choose how to keep AuraDB awake and when to sync. AuraDB Free pauses after 72 hours without activity and deletes an instance after 30 days paused. Until the first load, use the connection check to track the instance. I recommend leaving sync manual through the first production verification.
+15. The Morocco banner, menu link and footer link are in islam.museum PR #12014. The parent site’s full checks are running. Review the result and the cost of publishing the changed header and footer before merging. The parent cleanup script includes the protected morocco/ prefix.
 
 19. May the museum launch before the harvest is FINAL, with what is there on that day? Until you say so, the launch waits
     for FINAL, and no agent asks for a deploy (work order 25).
@@ -84,7 +82,7 @@ The founder authorised public source research in the Morocco session. The museum
 
 ## E. Remaining questions from the work orders
 
-The [numbered questions](../work-orders/QUESTIONS.md) preserve the original sources and the proposed answers. The questions about the parent museum’s crossings and corrections are 38 and 43. Review those with the builders of islam.museum. The picture questions include how to treat the photographs, the fragments and the holder’s captions. The picture review needs a decision before the first upload.
+The [numbered questions](../work-orders/QUESTIONS.md) preserve the original sources and the proposed answers. Question 38 needs a decision on the crossings before new routes are added. Question 43 concerns corrections for the builders of islam.museum. The picture questions include how to treat the photographs, the fragments and the holder’s captions. The picture review needs a decision before the first upload.
 
 ## F. For your information (no answer needed)
 
