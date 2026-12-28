@@ -4,7 +4,7 @@ written: 2026-12-27
 care: violence
 ---
 
-In the autumn and winter of 1958 and 1959, the Royal Armed Forces put down a rising in the [Rif](/land/rif/). The country study edited by Harold Nelson says that the rebels were concentrated between [Al Hoceima](/place/al-hoceima/) and [Taza](/place/taza/). It says that the crown prince [Hassan](/person/hassan-ii-of-morocco/) took command of the operation and led twenty thousand soldiers. {cite:us-army-area-handbook-series p.358 "Rif|20,000|Taza"}
+In the autumn and winter of 1958 and 1959, the Royal Armed Forces put down a rising in the [Rif](/land/rif/). The country study edited by Harold Nelson says that the people who took up arms gathered between [Al Hoceima](/place/al-hoceima/) and [Taza](/place/taza/). It says that the crown prince [Hassan](/person/hassan-ii-of-morocco/) took command of the operation and led twenty thousand soldiers. {cite:us-army-area-handbook-series p.358 "Rif|20,000|Taza"}
 
 The study describes unrest elsewhere in the country too. In the [Middle Atlas](/land/middle-atlas/) and the [Tafilalt](/land/tafilalt-and-ziz/) as well as the Rif, people rose against local officials. It names economic grievances in the countryside and fears among local leaders that they would lose their authority. {cite:us-army-area-handbook-series p.94 "Tafilalt|economic|uprisings"}
 
