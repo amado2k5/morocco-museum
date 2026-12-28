@@ -6647,6 +6647,46 @@
       "flags": [
         "care"
       ]
+    },
+    {
+      "id": "event/voyage-of-hanno",
+      "kind": "expedition",
+      "label": "The voyage of Hanno",
+      "desc": "A Greek account of a Carthaginian voyage along the Atlantic coast of Morocco.",
+      "start": {
+        "y": -500,
+        "p": "century",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/phoenician-punic-shores",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "note",
+          "v": "G. Marcy placed the voyage near the beginning of the fifth century BCE.",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1935",
+          "loc": "p.22"
+        },
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.1 p.492"
+        }
+      ],
+      "tie": "The account describes a voyage along the Moroccan coast.",
+      "imp": 3
     }
   ]
 }
