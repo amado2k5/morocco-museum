@@ -9,6 +9,6 @@ Ibn Abi Zar names her [Fatima al-Fihriya](/person/fatima-al-fihriya/). In his ac
 
 How did the mosque come to hold the Friday prayer? Ibn Abi Zar says that as the population grew, the mosque of al-Ghurfa became too small. The Qarawiyyin had more room. He gives two accounts of the transfer of the preachers. {cite:ibn-abi-zar-roudh-el-kartas p.91 "vendredi|Kairaouyn|version"} He also describes the square tower that the imam Ahmad ibn Abi Bakr built for the minaret. {cite:ibn-abi-zar-roudh-el-kartas p.92 "minaret|carrée|Ahmed"}
 
-The library still lacks an academic study of the foundation and the use of the word university, and statements from the institutions that make the claim.
+As of 28 December 2026, the library has no academic study of the foundation and the use of the word university, and no statements from the institutions that make the claim.
 
-<!-- verify-at-launch: the library holds a study of the foundation of the Qarawiyyin and the use of the word university and statements by the institutions that call it a university. The royal message to the Alliance of Civilizations of 22 November 2022 is on the shelf. The statements of the institutions are still needed. -->
+<!-- verify-at-launch: the library holds a study of the foundation of the Qarawiyyin and the use of the word university and statements by the institutions that call it a university. The royal message to the Alliance of Civilizations of 22 November 2022 is on the shelf. The statements of the institutions are needed. -->
