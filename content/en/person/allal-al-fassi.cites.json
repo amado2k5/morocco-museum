@@ -1,6 +1,7 @@
 {"v":1,"cites":[
 {"s":"source/al-maghrib-al-aqsa-marrakush","loc":"p.180","hash":"15758661838d0e33","status":"verified","by":"hint","missing":["Soldiers","Istiqlal"],"hint":["مكناس","بوفكران","خمسة عشر"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/tb2rbzmm"},
 {"s":"source/al-maghrib-al-aqsa-marrakush","loc":"p.184","hash":"04591f0adc14e7b2","status":"verified","by":"hint","terms":["1946"],"missing":["Back","Istiqlal"],"hint":["١٩٤٦","الفاسى"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/tb2rbzmm"},
+{"s":"source/bulletin-officiel-918-1930","loc":"p.4","hash":"8b07cdd766370a21","status":"verified","by":"hint","terms":["16"],"missing":["Islamic"],"hint":["coutume locale","successoral"],"offset":0,"leaf":"https://bomaroc.com/bo/fr/918/pdf#page=4"},
 {"s":"source/fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah","loc":"p.15","hash":"2b41bca7406b03cb","status":"verified","by":"hint","terms":["1948"],"missing":["Maghrib"],"hint":["١٩٤٨","القاهرة"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/6hdr839p"},
 {"s":"source/fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah","loc":"p.171","hash":"07d425da89e146ca","status":"verified","by":"hint","missing":["Fassi"],"hint":["١٩٣٠","بالسياط","السجن"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/6hdr839p"},
 {"s":"source/fasi-al-harakat-al-istiqlaliyah-fi-al-maghrib-al-arabi-tanjah","loc":"p.173","hash":"74123f5254f9a658","status":"verified","by":"hint","missing":["Taza"],"hint":["تازة","وسبعة"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/6hdr839p"},
@@ -20,5 +21,5 @@
 {"s":"source/us-army-area-handbook-series","loc":"p.103","hash":"455bddeca4bc7821","status":"verified","by":"hint","terms":["1970","Istiqlal"],"hint":["Istiqlal","boycott"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n102"},
 {"s":"source/us-army-area-handbook-series","loc":"p.112","hash":"fc65764f78108ae5","status":"verified","by":"hint","terms":["Fassi","1974","Mohamed","Boucetta","Istiqlal"],"hint":["Fassi","1974"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n111"},
 {"s":"source/us-army-area-handbook-series","loc":"p.169","hash":"d0e608203cb09042","status":"verified","by":"hint","terms":["Muhammad","Arabi","Alawi","Salafiyya"],"hint":["Alawi","Fassi"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n168"},
-{"s":"source/us-army-area-handbook-series","loc":"p.83","hash":"7dc9504b4deaaba6","status":"verified","by":"hint","missing":["Amazigh"],"hint":["1930","councils"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n82"}
+{"s":"source/us-army-area-handbook-series","loc":"p.83","hash":"d0be9d167880c47c","status":"verified","by":"hint","missing":["Harold","Nelson"],"hint":["1930","councils"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n82"}
 ]}

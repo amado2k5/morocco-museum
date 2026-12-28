@@ -5,6 +5,7 @@ line: The peoples of the Middle Atlas moved with their flocks between forest and
 care: violence, famine, slavery
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 In summer the flocks grazed high in the forests. In autumn they came down, and the neighbours moved closer together to make room. {cite:augustin-bernard-le-maroc p.160 "Beni-Mguild|automne|Zaïan"} The Sebou and the Oum er-Rbia go down the same way, for both rise in [the Middle Atlas](/land/middle-atlas/). {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.135 "Sebou|Oumm er Rebia|Moyen Atlas"} A people that moves is hard to rule. This walk follows those who tried, and those who went on climbing.
@@ -39,7 +40,7 @@ Travellers who climbed to the religious house of [Dila](/state/zawiya-dila-iya/)
 
 :: period period/zawiyas-corsairs-first-alawis
 
-The map shows Khenifra. The grandson, [Muhammad al-Hajj](/person/mohammed-al-hajj-ibn-abu-bakr-ad-dilai/), led men with weapons. In 1637 they laid waste the country south of Salé and burned its wheat. A year later they beat the Saadian sultan. {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.727 "Zaïan|Tadla|Mekinès"} Dila had helped al-Ayyashi against the Andalusis of Salé. {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.727 "Andalous de Salé|Mekinès"} Later Dila spoke for them when al-Ayyashi had them killed. {cite:al-ifrani-nuzhat-al-hadi v.2 p.470 "Andalous|Elayyàchi"} He refused. Dila and its allies beat him. The men who sheltered him murdered him. {cite:al-ifrani-nuzhat-al-hadi v.2 p.471 "Dilâ|Kholth|assassiné"} In 1651 the townspeople of Fez shut their gates against the lord of Dila. His men cut off the water, and the town gave in. Many of its leading men died. {cite:al-nasiri-kitab-el-istiqca v.1 p.55 "eau|notables|1061"}
+The map shows Khenifra. The grandson, [Mohammed al-Hajj](/person/mohammed-al-hajj-ibn-abu-bakr-ad-dilai/), led men with weapons. In 1637 they laid waste the country south of Salé and burned its wheat. A year later they beat the Saadian sultan. {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.727 "Zaïan|Tadla|Mekinès"} Dila had helped al-Ayyashi against the Andalusis of Salé. {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.727 "Andalous de Salé|Mekinès"} Later Dila spoke for them when al-Ayyashi had them killed. {cite:al-ifrani-nuzhat-al-hadi v.2 p.470 "Andalous|Elayyàchi"} He refused. Dila and its allies beat him. The men who sheltered him murdered him. {cite:al-ifrani-nuzhat-al-hadi v.2 p.471 "Dilâ|Kholth|assassiné"} In 1651 the townspeople of Fez shut their gates against the lord of Dila. His men cut off the water, and the town gave in. Many of its leading men died. {cite:al-nasiri-kitab-el-istiqca v.1 p.55 "eau|notables|1061"}
 
 ## A mown field
 

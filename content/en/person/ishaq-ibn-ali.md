@@ -2,9 +2,10 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery, famine
+revised: OpenAI Codex, 2026-12-28
 ---
 
-Seven months of siege are most of what the sources tell of Ishaq. The Almoravids of Marrakesh had made him emir in place of his nephew [Ibrahim](/person/ibrahim-ibn-tashfin/), whom Ibn Khaldun calls weak. {cite:ibn-khaldun-histoire-des-berberes v.2 p.96 "Ibrahim|déposition"} Ishaq was a son of [Ali ibn Yusuf](/person/ali-ibn-yusuf/), and very young. {cite:ibn-khaldun-histoire-des-berberes v.2 p.188 "Ishac|neveu"}
+Seven months of siege are most of what the sources tell of Ishaq. The Almoravids of Marrakesh had made him emir in place of his nephew [Ibrahim](/person/ibrahim-ibn-tashfin/), whom Ibn Khaldun calls weak. {cite:ibn-khaldun-histoire-des-berberes v.2 p.96 "Ibrahim|déposition"} Ishaq was a son of [Ali ibn Yusuf](/person/ali-ibn-yusuf/), and Ibn Khaldun describes him as very young. {cite:ibn-khaldun-histoire-des-berberes v.2 p.188 "Ishac|neveu|jeune"} The museum’s record places his birth in the 1110s. {cite:wikidata Q971532}
 
 The Almohads under [Abd al-Mu'min](/person/abd-al-mumin/) came to the walls. People of the Lamta had fled there for safety. The Almohads killed many of them and took their women and their herds. {cite:ibn-khaldun-histoire-des-berberes v.2 p.188 "bagages|troupeaux"} Then they closed the town in. When food had run out, the defenders tried one attack with all their men. They were driven back, and the Almohads came in at their heels. {cite:ibn-khaldun-histoire-des-berberes v.2 p.189 "sept mois|vivres"}
 

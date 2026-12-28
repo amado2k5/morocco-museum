@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence
+revised: OpenAI Codex, 2026-12-28
 ---
 
 The protectorate was colonial rule by [France](/state/france/) (and by [Spain](/state/spain/) in the north and the far south), set up by a treaty signed in [Fez](/place/fez/) on 30 March 1912. {cite:treaty-of-fez-1912-fr p.2 "Hafid|30 mars"} The treaty kept the sultan's title and his religious rank. The French government would decide which reforms were needed, and a French resident general would speak for the country to the world. {cite:treaty-of-fez-1912-fr p.1 "protectorat|réformes"} The seat of this rule was [Rabat](/place/rabat/), and it lasted for almost forty-four years.
@@ -30,7 +31,7 @@ Under Lyautey [Casablanca](/place/casablanca/), a small fishing town, became a l
 
 ## Resistance in the towns
 
-On 16 May 1930 a [decree](/event/dahir-of-16-may-1930/) took justice in Amazigh regions away from the governors whom the sultan's government appointed, and gave it to local councils. {cite:us-army-area-handbook-series p.83 "zahir|qaids"} Its opponents called it the "Berber Dahir". People protested in all the cities, and leaders were arrested. {cite:us-army-area-handbook-series p.83 "zahir|1930"} About 300,000 Moroccans served in the French army in the Second World War. {cite:us-army-area-handbook-series p.85 "300,000|French army"}
+The [decree of 16 May 1930](/event/dahir-of-16-may-1930/) applied to communities governed by local custom without a court applying Islamic law. {cite:bulletin-officiel-918-1930 p.4 "coutume locale|personnel|successoral"} The country study edited by Harold Nelson describes a transfer of judicial power from the qaids to local councils. {cite:us-army-area-handbook-series p.83 "zahir|qaids"} Its opponents called it the "Berber Dahir". People protested in all the cities, and leaders were arrested. {cite:us-army-area-handbook-series p.83 "zahir|1930"} About 300,000 Moroccans served in the French army in the Second World War. {cite:us-army-area-handbook-series p.85 "300,000|French army"}
 
 On 11 January 1944 the new [Istiqlal](/group/istiqlal-party/) party asked for independence. In place of the promised reforms, its Manifesto says, had come direct rule, and the settlers had taken power and the country's resources. {cite:manifesto-of-independence-1944-fr p.1 "protectorat|indépendance"}
 

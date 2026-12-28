@@ -3,7 +3,7 @@
 // not, are written when the rulers of the museum are gathered (schema/rulers.json).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { namedChapter, ruleYears, rulersByChapter, type Reign, type RulerRules } from '../site/lib/calendar.ts';
+import { namedChapter, reignsOf, ruleYears, rulersByChapter, type Reign, type RulerRules } from '../site/lib/calendar.ts';
 import { load } from '../site/lib/store.ts';
 import { rulerRules, stateOfRule, succession, type Person } from '../site/lib/succession.ts';
 import { rulersOf, rulersPage, saysMore } from '../site/templates/calendar.ts';
@@ -249,6 +249,14 @@ test('the rulers of the museum: no ruler of a named state stands under another c
       if (named) assert.equal(c.id, named, `${row.reign.person} stands under ${c.id}`);
     }
   }
+});
+
+test('an open ruler_of term for a living ruler reaches the edition year', waitFor('person'), () => {
+  const ruler = store.byId.get('person/mohammed-vi-of-morocco')!;
+  const rows = reignsOf(ruler, rulerRules(ROOT, store.chapters), () => false, 2026);
+  const kingdom = rows.find((row) => row.via === 'ruler_of' && row.officeId === 'state/kingdom-of-morocco');
+  assert.ok(kingdom);
+  assert.deepEqual(ruleYears(kingdom), [1999, 2026]);
 });
 
 test('a living ruler who still rules leaves no gap; an open rule of long ago does', () => {

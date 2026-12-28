@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence
+revised: OpenAI Codex, 2026-12-28
 ---
 
 "Noble tongue" is how [Leo Africanus](/person/leo-africanus/), writing in the sixteenth century, explained the name that the Amazigh peoples gave their language: *amarig* in the old French translation of his book {cite:leo-africanus-description-de-lafrique v.1 p.89 "amarig|noble langue"}. Four centuries later the linguist Émile Laoust told an audience in Rabat that the word "Berber", used so often around him, was unknown to the people it was used for. In the Rif and the Middle Atlas, he said, they called themselves Imazighen, and their language Tamazight {cite:bulletin-de-linstitut-des-hautes-etudes-marocaines-no-1 p.119 "se disent Imazighen|la tamazight"} Among the Chleuh of the Sous and the High Atlas, he added, these words had fallen out of use, though not quite out of memory {cite:bulletin-de-linstitut-des-hautes-etudes-marocaines-no-1 p.119 "tombés en désuétude|tout souvenir"}..
@@ -24,7 +25,7 @@ In the Sous, scholars wrote Amazigh in Arabic letters. At the beginning of the e
 
 ## In the law
 
-In 1930, under the protectorate, the colonial rule set up by treaty in 1912, a decree moved the power to judge the Amazigh tribes from the sultan's governors to the tribes' own councils. Protests spread through the towns. The French said that they were modernising the courts; nationalists saw an attempt to divide the country {cite:us-army-area-handbook-series p.83 "representative Berber community|Public demonstrations against"}. The museum tells it at the [decree of 16 May 1930](/event/dahir-of-16-may-1930/).
+In 1930, under the protectorate, the colonial rule set up by treaty in 1912, a decree changed who judged cases in communities governed by local custom without a court applying Islamic law. {cite:bulletin-officiel-918-1930 p.4 "coutume locale|successoral"} The country study edited by Harold Nelson describes a transfer of power from the qaids to local councils. Protests spread through the towns. The French said that they were modernising the courts; nationalists saw an attempt to divide the country {cite:us-army-area-handbook-series p.83 "representative Berber community|Public demonstrations against"}. The museum tells it at the [decree of 16 May 1930](/event/dahir-of-16-may-1930/).
 
 A final report on the abuses of the years after independence says that the language rights of the Imazighen were long a taboo subject. King Mohammed VI founded a Royal Institute of Amazigh Culture by decree on 17 October 2001 {cite:ier-final-report-vol-4-fr p.22 "sujet tabou|17 octobre 2001"}. The constitution of 2011 makes Amazigh an official language of the state beside Arabic {cite:constitution-of-morocco-2011-fr p.2 "l'amazighe constitue|langue officielle de l'État"}. A law of 2019 sets out how. In its report for that year the National Human Rights Council noted that teaching had stalled, that some schools had given their Amazigh teachers other subjects, and that courts made too little use of the language {cite:cndh-annual-report-2019-en p.88 "Organic Law 26.16|remained stalled"}.
 

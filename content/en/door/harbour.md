@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
 At [Asilah](/place/asilah/), in the eleventh century, a wall of cut stone curved out into the sea and kept the waves off the ships behind it. The geographer al-Bakri describes it. {cite:al-bakri-description-de-lafrique-septentrionale p.218 "jetée|pierres de taille|segment de cercle"} Other harbours in the old books were an island, a bay or the mouth of a river.
@@ -14,11 +15,11 @@ A river harbour was harder. In the twelfth century al-Idrisi wrote that ships di
 
 ## War on the water
 
-In 1260 Christians took Salé by surprise, on the feast that ends the fast. They killed many of the men, enslaved women and children, and held the town for fourteen days. A Spanish historian has argued that they were sent by the king of Castile, Alfonso the Wise. {cite:hesperis-annual-volume-1944 p.97 "quatorze jours|femmes et les enfants|expédition castillane"} The Marinid sultan [Abu Yusuf Yaqub](/person/abu-yusuf-yaqub-ibn-abd-al-haqq/) drove them out. Then he built an arsenal there, a walled dock where warships were made of wood from the forest of Mamora and brought out to the river by a canal. {cite:hesperis-vol-2 p.442 "arsenal|Mamora|canal"} Its ships fought on the coast of Spain. Later sand filled the dock. {cite:hesperis-vol-2 p.443 "ensablement|Espagne|vaisseaux"}
+In 1260 Christians took Salé by surprise, on the feast that ends the fast. They killed many of the men, enslaved women and children, and held the town for fourteen days. A Spanish historian has argued that they were sent by the king of Castile, Alfonso the Wise. {cite:hesperis-annual-volume-1944 p.97 "quatorze jours|femmes et les enfants|expédition castillane"} The Marinid sultan [Abu Yusuf Yaqub](/person/abu-yusuf-yaqub-ibn-abd-al-haqq/) drove them out. Ibn Khaldun writes that the sultan’s troops killed every Christian they could reach. {cite:ibn-khaldun-histoire-des-berberes v.4 p.55 "quatorze jours|infidèles"} A study in Hespéris credits the sultan with building an arsenal there, a walled dock where warships were made of wood from the forest of Mamora and brought out to the river by a canal. {cite:hesperis-vol-2 p.442 "arsenal|Mamora|canal"} Its ships fought on the coast of Spain. Later sand filled the dock. {cite:hesperis-vol-2 p.443 "ensablement|Espagne|vaisseaux"}
 
 From 1609 Muslims driven out of Spain settled at [Rabat](/place/rabat/) and Salé, and many turned to raiding ships at sea. {cite:hesperis-annual-volume-1931 p.39 "1609|course|Bou Regreg"} Crews and passengers were sold as slaves or held for ransom. It went both ways: Dutch captains shot corsairs who carried no commission or threw them into the sea. Others were sold as slaves in Cadiz or imprisoned in the Netherlands. {cite:revue-africaine-vol-63 p.107 "jetés par dessus bords|esclaves à Cadix|incarcérés aux Pays-Bas"} Treaties tried to end it. In 1631, after bombarding Salé, the French commander Razilly imposed a treaty on the sultan: all captives taken at sea were to be given back, neither side would take ships, and trade would be free. Many of the promises were not kept. {cite:hesperis-annual-volume-1931 p.39 "1631|Razilly|reddition de tous les captifs"}
 
-Other powers wanted the harbours for themselves. The Portuguese held [Agadir](/place/agadir/) until [1541](/event/fall-of-agadir/), when it was taken from them after a long siege and an assault in which many died. {cite:le-maroc-monmarche p.185 "1541|assaut meurtrier|Portugais"} In 1610 Moulay al-Shaykh, a son of the Saadi house, handed [Larache](/place/larache/) to Spain. {cite:h-de-castries-sources-inedites-1re-serie-pays-bas v.1 p.699 "1610|Loukkos|Espagnols"}
+Other powers wanted the harbours for themselves. The Portuguese held [Agadir](/place/agadir/) until [1541](/event/fall-of-agadir/), when it was taken from them after a long siege and an assault in which many died. {cite:le-maroc-monmarche p.185 "1541|assaut meurtrier|Portugais"} In 1610 [Muhammad al-Shaykh al-Mamun](/person/mohammed-esh-sheikh-el-mamun/), a son of the Saadi house, handed [Larache](/place/larache/) to Spain. {cite:h-de-castries-sources-inedites-1re-serie-pays-bas v.1 p.699 "1610|Loukkos|Espagnols"}
 
 ## Harbours opened and closed
 
@@ -26,7 +27,7 @@ A sultan could close one harbour and open another. [Mohammed ben Abdallah](/pers
 
 In 1865 ten states and the sultan signed a convention on the running and upkeep of the lighthouse at Cape Spartel, near [Tangier](/place/tangier/), to make the passage safer for ships. {cite:bevans-treaties-of-the-united-states-vol-1 p.24 "CAPE SPARTEL|1865|safety of navigation"} The museum has a record of the [Cape Spartel Lighthouse](/monument/cape-spartel-lighthouse/).
 
-Under the protectorate, colonial rule by France set up by treaty in 1912, [Casablanca](/place/casablanca/) got a harbour made by engineers. By the government's own figures it handled more than 400,000 tonnes in 1921, and it had a quay of 275 metres. {cite:residence-generale-la-renaissance-du-maroc p.266 "Casablanca|400.000 tonnes|275 mètres"} For the north the government chose the Sebou, a river that ships can use in every season. {cite:residence-generale-la-renaissance-du-maroc p.266 "Sebou|navigable|Mehedya"}
+Work on the [port of Casablanca](/monument/port-of-casablanca/) was already under way in 1907. Workers used a small railway to carry stone. {cite:villes-et-tribus-du-maroc-vol-1 p.81 "entreprise française|petit chemin de fer"} Under the French protectorate, which began in 1912, the port grew. By the government's own figures it handled more than 400,000 tonnes in 1921, and it had a quay of 275 metres. {cite:residence-generale-la-renaissance-du-maroc p.266 "Casablanca|400.000 tonnes|275 mètres"} For the north the government chose the Sebou, a river that ships can use in every season. {cite:residence-generale-la-renaissance-du-maroc p.266 "Sebou|navigable|Mehedya"}
 
 ## Three to visit in the museum
 
