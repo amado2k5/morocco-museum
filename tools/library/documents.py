@@ -666,19 +666,26 @@ def check_article(entry: dict, raw: Path) -> list[dict]:
 
 def check_printed(entry: dict, texts: list[str], line: dict) -> list[dict]:
     """
-    An article that came without an XML: its first three pages, or the address of the file, name the title, each author, the
+    An article without XML: its first three pages, the citation page named by printed_on, or the file address name the title, each author, the
     place of publication, the volume and the date. Signs and spaces do not count. A journal can print the year between the
     volume and the pages: "45 (2020): 55-63". A date with a day must be printed as a day. The identifier is the one of the manifest line.
     """
     letters = lambda t: ''.join(c for c in unicodedata.normalize('NFKD', t).casefold() if c.isalnum())
-    text = letters(' '.join(texts[:3])) + ' ' + letters(unquote(line['source_url']))
+    pages = texts[:3]
+    if 'printed_on' in entry:
+        # A journal can put its citation details on the last page. Require the date on that specific page.
+        date_text = texts[entry['printed_on'] - 1]
+        pages = [*pages, date_text]
+    else:
+        date_text = ' '.join(pages)
+    text = letters(' '.join(pages)) + ' ' + letters(unquote(line['source_url']))
     for what in (entry['label'], entry['body'], *entry['authors']):
         if what and letters(what) not in text:
             raise Fault(f'{entry["slug"]}: the first pages do not print "{what}"')
     volume, year = entry.get('volume'), entry['date'][:4]
     if volume and letters(volume) not in text and letters(volume.replace(',', year, 1)) not in text:
         raise Fault(f'{entry["slug"]}: the first pages do not print "{volume}"')
-    if not (prints_day(' '.join(texts[:3]), entry['date']) if len(entry['date']) > 4 else year in text):
+    if not (prints_day(date_text, entry['date']) if 'printed_on' in entry or len(entry['date']) > 4 else year in text):
         raise Fault(f'{entry["slug"]}: the first pages do not print "{entry["date"]}"')
     if entry['doi'] != doi_of(line):
         raise Fault(f'{entry["slug"]}: the DOI is {entry["doi"]} in the list and {doi_of(line)} in the manifest')

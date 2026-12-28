@@ -6,6 +6,11 @@
     {"where": "site/strings/en.json land.tile", "text": "fourteen lands", "reason": "The lands are fixed by design in schema/lands.json; an attribute takes no mark, and the code computes the word.", "claim": "n:lands"},
     {"where": "/person/juba-ii/", "text": "52 BCE the source", "reason": "A year of birth and the note on its second value (source/wikidata): 52 is a year before the common era and counts no sources."},
     {"where": "/monument/cape-spartel-lighthouse/", "text": "5 Picture", "reason": "The number 5 ends the title of the photograph from source/wikimedia-commons. The next word begins its credit."},
+    {"where": "/door/harbour/show/", "text": "5 Picture", "reason": "The number 5 ends the source/wikimedia-commons file title for cape spartel lighthouse. The next word begins the credit."},
+    {"where": "/door/harbour/show/", "text": "118 Picture", "reason": "The number 118 ends the source/wikimedia-commons file title for port of essaouira. The next word begins the credit."},
+    {"where": "/monument/port-of-essaouira/", "text": "118 Picture", "reason": "The number 118 ends the source/wikimedia-commons file title for port of essaouira. The next word begins the credit."},
+    {"where": "/door/harbour/show/", "text": "072 Picture", "reason": "The number 072 ends the source/wikimedia-commons file title for port of tangier ville. The next word begins the credit."},
+    {"where": "/monument/port-of-tangier-ville/", "text": "072 Picture", "reason": "The number 072 ends the source/wikimedia-commons file title for port of tangier ville. The next word begins the credit."},
     {"where": "/state/barghawata/", "text": "eighty chapters", "reason": "The size of the scripture of the Barghawata as al-Bakri reports it (source/al-bakri-description-de-lafrique-septentrionale); it counts no chapters of the museum."}
   ]
 }

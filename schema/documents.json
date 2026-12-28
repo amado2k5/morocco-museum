@@ -236,6 +236,27 @@
       "pages": 28
     },
     {
+      "slug": "geraads-2006-ahl-al-oughlam",
+      "label": "The late Pliocene locality of Ahl al Oughlam, Morocco: vertebrate fauna and interpretation",
+      "body": "Transactions of the Royal Society of South Africa",
+      "symbol": null,
+      "date": "2006",
+      "kind": "pdf",
+      "lic": "read-only",
+      "basis": "Read only",
+      "read": "2026-12-28",
+      "url": "https://www.lacerta.de/AF/Bibliografie/BIB_14908.pdf",
+      "file": "documents/official/phase-b/geraads-2006-ahl-al-oughlam.pdf",
+      "sha256": "48ac9f9c4c0de68f3a9f9eb929a5140c925fa9742405614eaf577afb22a5ee66",
+      "pages": 5,
+      "type": "article",
+      "record": "article",
+      "authors": [
+        "Denis Geraads"
+      ],
+      "doi": "10.1080/00359190609519958"
+    },
+    {
       "slug": "guinness-higher-learning",
       "label": "Oldest higher-learning institution",
       "body": "Guinness World Records",
@@ -3959,6 +3980,28 @@
       "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
       "basis": "Public domain (U.S. Geological Survey: 'USGS-authored or produced data and information are considered to be in the U.S. Public Domain', https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)",
       "note": "The page holds the title, the time, the place, the strength and the depth of the earthquake and the text on its effects, each copied from the data file of the event as it was fetched. The catalogue may change later."
+    },
+    {
+      "slug": "wagenhofer-2012-mohammed-v",
+      "printed_on": 20,
+      "doi": "10.48248/issn.2037-741X/800",
+      "label": "Contested Narratives: Contemporary Debates on Mohammed V and the Moroccan Jews under the Vichy Regime",
+      "body": "Quest. Issues in Contemporary Jewish History",
+      "symbol": null,
+      "date": "2012-11",
+      "kind": "pdf",
+      "lic": "read-only",
+      "basis": "Read only",
+      "read": "2026-12-28",
+      "url": "https://www.quest-cdecjournal.it/wp-content/uploads/file/Q04/8_WAGENHOFER_REV.pdf",
+      "file": "documents/official/phase-b/wagenhofer-2012-mohammed-v.pdf",
+      "sha256": "925bfbc9fa742c64214b327dac650c1b51dd7600e5a2fe78c323d4368a7a4767",
+      "pages": 20,
+      "type": "article",
+      "record": "article",
+      "authors": [
+        "Sophie Wagenhofer"
+      ]
     },
     {
       "slug": "world-bank-wdi-morocco",

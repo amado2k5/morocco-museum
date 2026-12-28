@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/james-richardson-travels-in-morocco","loc":"v.1 p.193","hash":"7672f67be5b14582","status":"verified","by":"hint","terms":["Merchants","Fez","Gibraltar"],"hint":["Tangier","Gibraltar","Fez merchants"],"offset":0,"leaf":"https://archive.org/details/travelsinmorocco01rich/page/n189"},
+{"s":"source/revue-du-monde-musulman-vol-13","loc":"p.563","hash":"258be945ee841d67","status":"verified","by":"hint","missing":["English"],"hint":["occupation anglaise","1661","1684","John Davis"],"offset":0,"leaf":"https://archive.org/details/revuedumondemusu13miss/page/n553"},
+{"s":"source/revue-du-monde-musulman-vol-13","loc":"p.563","hash":"5afcbc6ccfe48e2f","status":"verified","by":"hint","hint":["Peterborough","nord de la baie","rochers","Atlantique"],"offset":0,"leaf":"https://archive.org/details/revuedumondemusu13miss/page/n553"},
+{"s":"source/revue-du-monde-musulman-vol-13","loc":"p.564","hash":"ccf6b325de7ea424","status":"verified","by":"hint","missing":["English"],"hint":["ingénieurs","Cholmley","abandonnés"],"offset":0,"leaf":"https://archive.org/details/revuedumondemusu13miss/page/n554"}
+]}
