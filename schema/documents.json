@@ -2542,6 +2542,21 @@
       "basis": "UN document, no open licence stated: read and cite only"
     },
     {
+      "slug": "un-s-2002-161",
+      "label": "Letter of the United Nations Legal Counsel on Western Sahara, 29 January 2002 (S/2002/161)",
+      "type": "letter",
+      "body": "Under-Secretary-General for Legal Affairs, United Nations",
+      "symbol": "S/2002/161",
+      "date": "2002-01-29",
+      "read": "2026-12-28",
+      "kind": "pdf",
+      "url": "https://documents.un.org/api/symbol/access?l=en&s=S%2F2002%2F161&t=pdf",
+      "file": "documents/official/phase-b/un-s-2002-161.pdf",
+      "sha256": "1ca8e32ef48a3968f71902f116809b32dae25d319fb9f835a38cc3c881f14131",
+      "pages": 6,
+      "lic": "official-cite"
+    },
+    {
       "slug": "un-s-2002-41",
       "label": "Interim report of the Secretary-General on the situation concerning Western Sahara (S/2002/41)",
       "type": "report",
