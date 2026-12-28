@@ -19,6 +19,6 @@ The French government instructed the resident general to refrain from enforcing 
 
 Katherine E. Hoffman describes how the decree gave legal standing to councils that already heard disputes. She traces the protests and pamphlets to Rabat, Salé and Fez, and beyond Morocco to Paris, Cairo and Beirut. {cite:hoffman-2010-berber-law p.5 "judiciary councils|protests and tracts|Rabat|Beirut"}
 
-As of 28 December 2026, the library still needs the French Residency’s own explanation and a statement from the Amazigh movement.
+As of 28 December 2026, the library needs the French Residency’s own explanation and a statement from the Amazigh movement.
 
 <!-- verify-at-launch: the library holds the Residency’s reasons for the dahir of 16 May 1930, and the Amazigh movement’s statement -->
