@@ -1545,6 +1545,7 @@
 /time/events/g/
 /time/events/h/
 /time/events/i/
+/time/events/k/
 /time/events/kind/battle/
 /time/events/kind/earthquake/
 /time/events/kind/epidemic/
@@ -1553,6 +1554,7 @@
 /time/events/kind/famine/
 /time/events/kind/law/
 /time/events/kind/migration/
+/time/events/kind/military-operation/
 /time/events/kind/revolt/
 /time/events/kind/siege/
 /time/events/kind/treaty/
@@ -1560,6 +1562,7 @@
 /time/events/l/
 /time/events/m/
 /time/events/n/
+/time/events/o/
 /time/events/p/
 /time/events/r/
 /time/events/s/
