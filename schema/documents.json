@@ -236,6 +236,27 @@
       "pages": 28
     },
     {
+      "slug": "geraads-2006-ahl-al-oughlam",
+      "label": "The late Pliocene locality of Ahl al Oughlam, Morocco: vertebrate fauna and interpretation",
+      "body": "Transactions of the Royal Society of South Africa",
+      "symbol": null,
+      "date": "2006",
+      "kind": "pdf",
+      "lic": "read-only",
+      "basis": "Read only",
+      "read": "2026-12-28",
+      "url": "https://www.lacerta.de/AF/Bibliografie/BIB_14908.pdf",
+      "file": "documents/official/phase-b/geraads-2006-ahl-al-oughlam.pdf",
+      "sha256": "48ac9f9c4c0de68f3a9f9eb929a5140c925fa9742405614eaf577afb22a5ee66",
+      "pages": 5,
+      "type": "article",
+      "record": "article",
+      "authors": [
+        "Denis Geraads"
+      ],
+      "doi": "10.1080/00359190609519958"
+    },
+    {
       "slug": "guinness-higher-learning",
       "label": "Oldest higher-learning institution",
       "body": "Guinness World Records",
