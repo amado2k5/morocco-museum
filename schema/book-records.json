@@ -7068,6 +7068,139 @@
       "imp": 3
     },
     {
+      "id": "group/ait-said",
+      "kind": "tribe",
+      "label": "Ait Said",
+      "names": [
+        {
+          "t": "آيت سعيد",
+          "lang": "ar",
+          "s": 3
+        }
+      ],
+      "desc": "A tribe of the Rif between the Nekor and Kert rivers.",
+      "rel": [
+        [
+          "in_land",
+          "land/rif",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.190"
+        },
+        {
+          "id": "source/gonzalo-calvo-espana-en-marruecos-1910-1913",
+          "loc": "p.318"
+        },
+        {
+          "id": "source/gonzalo-calvo-espana-en-marruecos-1910-1913",
+          "loc": "p.464"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q2683149",
+          "url": "https://www.wikidata.org/wiki/Q2683149",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Michaux-Bellaire names the Beni Said between the Nekor and the Kert in the Rif of Morocco.",
+      "imp": 3
+    },
+    {
+      "id": "group/temsamane",
+      "kind": "tribe",
+      "label": "Temsamane",
+      "names": [
+        {
+          "t": "قبيلة تمسمان",
+          "lang": "ar",
+          "s": 4
+        }
+      ],
+      "desc": "A tribe of the Rif between the Nekor and Kert rivers.",
+      "rel": [
+        [
+          "in_land",
+          "land/rif",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.190"
+        },
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.203"
+        },
+        {
+          "id": "source/archives-marocaines-vol-6",
+          "loc": "p.403"
+        },
+        {
+          "id": "source/gonzalo-calvo-espana-en-marruecos-1910-1913",
+          "loc": "p.303"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q16511501",
+          "url": "https://www.wikidata.org/wiki/Q16511501",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Michaux-Bellaire places the Temsaman between the Nekor and the Kert in the Rif of Morocco.",
+      "imp": 3
+    },
+    {
+      "id": "group/ibaqouyen",
+      "kind": "tribe",
+      "label": "Ibaqouyen",
+      "desc": "A tribe of the Rif west of the Temsamane.",
+      "rel": [
+        [
+          "in_land",
+          "land/rif",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/archives-marocaines-vol-27",
+          "loc": "p.190"
+        },
+        {
+          "id": "source/leo-africanus-the-history-and-description-of-africa",
+          "loc": "v.2 p.454"
+        },
+        {
+          "id": "source/gonzalo-calvo-espana-en-marruecos-1910-1913",
+          "loc": "p.511"
+        },
+        {
+          "id": "source/gonzalo-calvo-espana-en-marruecos-1910-1913",
+          "loc": "p.512"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q4556995",
+          "url": "https://www.wikidata.org/wiki/Q4556995",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Michaux-Bellaire names the Baqqouïa among the tribes of the Rif of Morocco.",
+      "imp": 3
+    },
+    {
       "id": "group/guelaya",
       "kind": "tribe",
       "label": "Guelaya",
