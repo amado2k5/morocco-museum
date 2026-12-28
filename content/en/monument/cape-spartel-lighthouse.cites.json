@@ -1,0 +1,8 @@
+{"v":1,"cites":[
+{"s":"source/archives-marocaines-1904","loc":"p.26","hash":"29877301bed59a06","status":"verified","by":"hint","hint":["Djebel el-Kebir","ligne télégraphique","Tanger"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00marogoog/page/n24"},
+{"s":"source/archives-marocaines-1904","loc":"p.26","hash":"809597e9db2c5423","status":"verified","by":"hint","missing":["French"],"hint":["tour carrée","1864","ingénieur français","frais du Sultan"],"offset":0,"leaf":"https://archive.org/details/archivesmarocai00marogoog/page/n24"},
+{"s":"source/bevans-treaties-of-the-united-states-vol-1","loc":"p.24","hash":"e9ae102579cbd332","status":"verified","by":"hint","terms":["Tangier","1865"],"hint":["Tangier May 31, 1865","safety of navigation","coasts of Morocco"],"offset":0,"leaf":"https://upload.wikimedia.org/wikipedia/commons/3/34/Lltreaties-ustbv001.pdf#page=24"},
+{"s":"source/bevans-treaties-of-the-united-states-vol-1","loc":"p.26","hash":"2d490c3e2df01345","status":"verified","by":"hint","hint":["annual contribution","repairs","four soldiers"],"offset":0,"leaf":"https://upload.wikimedia.org/wikipedia/commons/3/34/Lltreaties-ustbv001.pdf#page=26"},
+{"s":"source/bevans-treaties-of-the-united-states-vol-1","loc":"p.26","hash":"ab15062f6ec133fe","status":"verified","by":"hint","hint":["sovereignty","whose flag alone","tower of the Pharos"],"offset":0,"leaf":"https://upload.wikimedia.org/wikipedia/commons/3/34/Lltreaties-ustbv001.pdf#page=26"},
+{"s":"source/villes-et-tribus-du-maroc-vol-7","loc":"p.299","hash":"cca2bc18849f8f2a","status":"verified","by":"hint","terms":["Lloyd","Tangier"],"hint":["1892","sémaphore","bureau du Lloyd"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu07missuoft/page/n297"}
+]}
