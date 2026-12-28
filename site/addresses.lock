@@ -1550,6 +1550,7 @@
 /time/events/kind/epidemic/
 /time/events/kind/event/
 /time/events/kind/expedition/
+/time/events/kind/famine/
 /time/events/kind/law/
 /time/events/kind/migration/
 /time/events/kind/revolt/
@@ -1564,6 +1565,7 @@
 /time/events/s/
 /time/events/t/
 /time/events/w/
+/time/events/y/
 /time/events/z/
 /time/rulers/
 /time/states/
@@ -2032,6 +2034,7 @@
 /year/1773/
 /year/1774/
 /year/1775/
+/year/1776/
 /year/1777/
 /year/1779/
 /year/1780/
@@ -2392,3 +2395,4 @@
 /year/984/
 /year/985/
 /year/990/
+/year/998/

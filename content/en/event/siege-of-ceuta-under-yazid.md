@@ -4,7 +4,7 @@ written: 2026-12-27
 care: violence
 ---
 
-In 1791 Sultan [Yazid](/person/yazid-of-morocco/) renewed his attack on [Ceuta](/place/ceuta/), a Spanish-held town on the Strait of Gibraltar. Léon Godard describes an earlier exchange of fire, a pause in November and negotiations at Madrid in January 1791. {cite:leon-godard-description-et-histoire-du-maroc p.587 "Ceuta|Madrid|1791"}
+In 1791 Sultan [Yazid](/person/yazid-of-morocco/) renewed his attack on Ceuta, a Spanish-held town on the Strait of Gibraltar. Léon Godard describes an earlier exchange of fire, a pause in November and negotiations at Madrid in January 1791. {cite:leon-godard-description-et-histoire-du-maroc p.587 "Ceuta|Madrid|1791"}
 
 Al-Nasiri tells how the Spanish king sent an ambassador to Tangier when Yazid came to power. He says the sultan rejected the offers of friendship and took measures against Spanish merchants and religious men in his lands. He had them taken in chains to Tangier and imprisoned there. {cite:al-nasiri-kitab-el-istiqca v.1 p.406 "Yazid|ambassadeur|Tanger"}
 

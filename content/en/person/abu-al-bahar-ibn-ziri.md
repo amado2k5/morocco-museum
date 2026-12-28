@@ -1,7 +1,7 @@
 ---
 by: OpenAI Codex
 written: 2026-12-27
-care: violence
+care: violence, slavery
 ---
 
 In the late tenth century Abu al-Bahar ibn Ziri held one of the two quarters of [Fez](/place/fez/) for Cordoba. Ibn Khaldun introduces him as an ally of Ziri ibn Atiya in the struggle against Yeddou ibn Yala. Fez had changed hands repeatedly and the armies had laid waste to the countryside. Abu al-Bahar had broken with his nephew al-Mansur ibn Buluggin of Kairouan and gone over to the Umayyads. {cite:ibn-khaldun-histoire-des-berberes v.3 p.250 "Yeddou|Beni-Ifren|Fez"}
