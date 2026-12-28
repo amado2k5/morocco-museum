@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/augustin-bernard-le-maroc","loc":"p.385","hash":"026df82fbbfcb5fb","status":"verified","by":"hint","terms":["13","1914","33","600"],"hint":["Laverdure","Khenifra","Hammou"],"offset":0,"leaf":"https://archive.org/details/lemaro00bern/page/n381"},
+{"s":"source/hesperis-vol-4","loc":"p.358","hash":"72851ba5f6b6f63d","status":"verified","by":"hint","terms":["1921"],"hint":["treize fils","Hassan","1921"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n356"},
+{"s":"source/hesperis-vol-4","loc":"p.358","hash":"8d88fa506799481f","status":"verified","by":"hint","terms":["12"],"missing":["Hespéris"],"hint":["novembre 1914","canons","Herri"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda_1924_4/page/n356"},
+{"s":"source/p-f-rabbe-au-maroc","loc":"p.52","hash":"290a4c414849ebf7","status":"verified","by":"hint","terms":["Aidi","1919"],"hint":["Aïdi","soumission","décembre"],"offset":0,"leaf":"https://archive.org/details/aumarocsurlesriv00rabb/page/n50"},
+{"s":"source/p-f-rabbe-au-maroc","loc":"p.52","hash":"df75dafe5c9bdb87","status":"verified","by":"hint","terms":["Zayan"],"missing":["French"],"hint":["Zaïan","Khénifra","1914"],"offset":0,"leaf":"https://archive.org/details/aumarocsurlesriv00rabb/page/n50"}
+]}

@@ -1,0 +1,9 @@
+{"v":1,"cites":[
+{"s":"source/us-army-area-handbook-series","loc":"p.342","hash":"c30c355bbbf8bc63","status":"verified","by":"hint","missing":["Harold","Nelson","Army","National","Liberation"],"hint":["1957","irregular","forces"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n341"},
+{"s":"source/us-army-area-handbook-series","loc":"p.343","hash":"827334ccdc514ecd","status":"verified","by":"hint","terms":["Spain"],"hint":["treaty","Tarfaya","1958"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n342"},
+{"s":"source/us-army-area-handbook-series","loc":"p.343","hash":"c30c355bbbf8bc63","status":"verified","by":"hint","terms":["Army","National","Liberation"],"missing":["Harold","Nelson"],"hint":["Liberation","Ifni","Franco-Spanish"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n342"},
+{"s":"source/us-army-area-handbook-series","loc":"p.358","hash":"4276251da2b81780","status":"verified","by":"hint","terms":["France"],"missing":["Spain"],"hint":["secondment","irregular","Ifni"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n357"},
+{"s":"source/us-army-area-handbook-series","loc":"p.358","hash":"6906ac48c4a3e441","status":"verified","by":"hint","terms":["Spanish","Sahara"],"hint":["raided","Ifni","Sahara"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n357"},
+{"s":"source/us-army-area-handbook-series","loc":"p.91","hash":"9856131213188d52","status":"verified","by":"hint","terms":["Spain","Ifni","1969","Tarfaya"],"hint":["April","1958","1969"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n90"},
+{"s":"source/us-army-area-handbook-series","loc":"p.91","hash":"a11bb0c3cb13c8ba","status":"verified","by":"hint","terms":["Spain","Draa","Tarfaya"],"hint":["Ifni","Tarfaya","1957"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n90"}
+]}
