@@ -90,7 +90,11 @@ const OFFICE_RECORDS = new Map((RULES.offices ?? []).map((o) => [o.id, o.label])
 const JURISDICTIONS = new Set(RULES.jurisdictions.map((j) => j.wikidata));
 const STATE_OFFICES = (json<{ state_offices?: StateOffice[] }>('rulers.json').state_offices ?? []);
 for (const o of STATE_OFFICES) OFFICES.set(o.wikidata, o.word);
-const TOPICS = new Map(json<{ topics: string[][] }>('topics.json').topics.map(([slug, q, label, kind, line, examples]) => [q!, { slug: slug!, label: label!, kind: kind!, line: line!, examples }]));
+const topicFile = json<{
+  topics: string[][];
+  places: { topic: string; place: string; source: string; loc: string; note: string }[];
+}>('topics.json');
+const TOPICS = new Map(topicFile.topics.map(([slug, q, label, kind, line, examples]) => [q!, { slug: slug!, label: label!, kind: kind!, line: line!, examples }]));
 type Listed = { slug: string; label: string; kind: string; names: [string, string][]; line: string; tie: string; flags?: string[]; src: Src };
 const GROUPS = json<{ houses: string[][]; listed: Listed[] }>('groups.json');
 type ListedWork = { wikidata: string; label: string; author: string; authorLabel: string; spellings?: string[] };
@@ -1143,11 +1147,19 @@ for (const w of works) {
   }, e);
 }
 
+for (const link of topicFile.places) {
+  if (![...TOPICS.values()].some((t) => t.slug === link.topic)) throw new Error(`schema/topics.json: unknown topic ${link.topic}`);
+  if (![...placeOf.values()].some((p) => p.id === link.place)) throw new Error(`schema/topics.json: unknown place ${link.place}`);
+}
 for (const [q, t] of TOPICS) {
   const e = topicEntities.get(q)!;
   const src: Src[] = [srcOf(q), OWN];
   const rel: Rel[] = [];
   kindWordOf('topic', t.kind, `schema/topics.json: ${t.slug}`);
+  for (const link of topicFile.places.filter((p) => p.topic === t.slug)) {
+    const s = src.push({ id: link.source, loc: link.loc, note: link.note }) - 1;
+    rel.push(['related_to', link.place, { s }]);
+  }
   // The places of the kind that the row names are the examples of the subject: the museum gave them the kind.
   if (t.examples) for (const p of placeOf.values()) if (p.kind === t.examples) rel.push(['related_to', p.id, { s: 1 }]);
   // A script of a language that is a part of another subject of the list belongs to that subject.
