@@ -1,5 +1,5 @@
 {
-  "about": "The hand-read side of the official lists of protected sites (work order 05). `provinces`: the word of the lists in the column of the province, and its record; some lists have a town there, and the record is the province or the prefecture that holds the town. `joins`: a row of a list, by its province and its Arabic name as the list has them, that a person joined with an entity or a record: the list says \"the site of X\", \"the remains of X\" or writes the name in another way. `label` and `ar` are the names of what it joins; the tool reads both back from the source and stops when they differ. `cls` and `kind`: for a monument that is no record yet and that the tool makes from the file of French names. `in`: its place, where the list has it under an older province. A wall, a zone or a ground around a monument is not the monument, so such a row has no join.",
+  "about": "The hand-read side of the official lists of protected sites (work order 05). `provinces`: the word of the lists in the column of the province, and its record; some lists have a town there, and the record is the province or the prefecture that holds the town. `joins`: a row of a list, by its province and its Arabic name as the list has them, that a person joined with an entity or a record: the list says \"the site of X\", \"the remains of X\" or writes the name in another way. `label` and `ar` are the names of what it joins; the tool reads both back from the source and stops when they differ. `cls` and `kind`: for a monument that is no record yet and that the tool makes from the file of French names. `from`: the earlier id still in the names file when Wikidata redirects it to the entity under `to`. `in`: its place, where the list has it under an older province. A wall, a zone or a ground around a monument is not the monument, so such a row has no join.",
   "housed_about": "The museums of the ministry whose own name on the list is the name of a historic building of the museum in the same town: the name on the list, the record of the building, and its label.",
   "housed": [
     ["Dar jamai, Musée National de la Musique", "monument/el-jamai-palace", "El-Jamai Palace"],
@@ -89,7 +89,7 @@
     {"province": "مكناس", "site": "سقاية التوتة", "to": "Q58976656", "label": "Seqqaia Touta", "ar": "سقاية توتا", "cls": "monument", "kind": "fountain"},
     {"province": "مكناس", "site": "مسيد شيرش", "to": "Q58977725", "label": "Msid Sidi Chirch", "ar": "مسجد سيدي شيرش", "cls": "monument", "kind": "school"},
     {"province": "مكناس", "site": "مسيد فيلالة", "to": "Q58977705", "label": "Msid Filala (Meknes)", "ar": "مسجد فيلالة (مكناس)", "cls": "monument", "kind": "school"},
-    {"province": "مكناس", "site": "مسيد المحتسب", "to": "Q67204725", "label": "Msid El Mohtasseb", "ar": "مسجد المحتسب", "cls": "monument", "kind": "school"},
+    {"province": "مكناس", "site": "مسيد المحتسب", "to": "Q58977701", "from": "Q67204725", "label": "Msid El Mohtasseb", "ar": "مسجد المحتسب", "cls": "monument", "kind": "school"},
     {"province": "مكناس", "site": "مسيد سي قدور", "to": "Q58977720", "label": "Msid Sidi Kaddour Al Alami", "ar": "مسجد سيدي قدور العلمي", "cls": "monument", "kind": "school"},
     {"province": "مكناس", "site": "موقع أكدال بمكناس", "to": "Q58687590", "label": "Agdal (Meknes)", "ar": "أكدال مكناس", "cls": "monument", "kind": "garden"},
     {"province": "تازة", "site": "المسجد الكبير بتازة", "to": "Q1548305", "label": "The Great Mosque of Taza", "ar": "المسجد الأعظم بتازة"},
@@ -106,7 +106,7 @@
     {"province": "اسفي", "site": "قصر البحر البرتغالي", "to": "Q55322116", "label": "Sea Castle", "ar": "قصر البحر"},
     {"province": "اسفي", "site": "البقايا الأثرية للكنيسة البرتغالية بدرب سيدي عبد الكريم بآسفي", "to": "Q58974059", "label": "Portuguese church, Safi", "ar": "الكنيسة البرتغالية بٱسفي"},
     {"province": "اسفي", "site": "قصبة الصويرة القديمة", "to": "Q58975672", "label": "Souira Qedima Kasbah", "ar": "قصبة الصويرة القديمة", "cls": "monument", "kind": "kasbah"},
-    {"province": "اسفي", "site": "قصبة أيير", "to": "Q58975719", "label": "Kasbah of Ayyir", "ar": "قصبة أيير", "cls": "monument", "kind": "kasbah"},
+    {"province": "اسفي", "site": "قصبة أيير", "to": "Q58975713", "from": "Q58975719", "label": "Kasbah of Ayyir", "ar": "قصبة أيير", "cls": "monument", "kind": "kasbah"},
     {"province": "تزنيت", "site": "لمدينة العتيقة بتزنيت ومناطق الحماية", "to": "Q58976291", "label": "Medina of Tiznit", "ar": "المدينة القديمة في تزنيت", "cls": "place", "kind": "medina"},
     {"province": "طنجة", "site": "الجامع الاعظم", "to": "Q7682971", "label": "The Great Mosque of Tangier", "ar": "المسجد الأعظم بطنجة"},
     {"province": "طنجة", "site": "موقع مغارات هرقل", "to": "Q12244393", "label": "Caves of Hercules", "ar": "مغارة هرقل", "cls": "monument", "kind": "cave-site"},
