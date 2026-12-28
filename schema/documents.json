@@ -430,6 +430,21 @@
       "note": "The Constitutional Court provides this extract of the official gazette of 26 September 2019, pp. 9315–9318."
     },
     {
+      "slug": "frus-1969-76-north-africa-persons",
+      "label": "Persons in the North Africa volume, 1969–1976",
+      "body": "United States Department of State, Office of the Historian",
+      "symbol": null,
+      "date": null,
+      "kind": "web-page",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://history.state.gov/historicaldocuments/frus1969-76ve09p1/persons",
+      "file": "documents/official/phase-b/frus-1969-76-north-africa-persons.html",
+      "sha256": "1fbabe01f8be3fd9455e7f04d06a7c431fb84e9823a99dd119d950d331579cb4",
+      "pages": 1,
+      "note": "The list of persons in Foreign Relations of the United States, 1969–1976, volume E–9, part 1. The entry for Houari Boumediene gives his term as president of Algeria."
+    },
+    {
       "slug": "frus-1977-polisario",
       "label": "The Polisario Front: The Fourth Element in the Sahara Equation",
       "body": "United States Department of State, Bureau of Intelligence and Research",
