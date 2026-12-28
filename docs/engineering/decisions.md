@@ -989,6 +989,18 @@ search engines. Asked which host, the founder chose a production preview. So:
    page gives the coverage, and every text carries its sources. The door on islam.museum is added only at the launch.
 6. After the launch the preview workflow and its configuration file are removed (work order 25).
 
+Amendment, 28 December 2026: the founder directed the museum fully open before the launch check passes — first
+"no i want crawlers open for morocco", then, verbatim: "allow morocco musuem to be open for public and for
+crawlers and for ai agents / make sitemaps make everything / do not worry about verification of sources". So:
+the preview configuration carries `ROBOTS = "allow"` as in production, `/robots.txt` is the build's own (every
+crawler welcome, AI crawlers included, sitemap advertised), answers carry `X-Robots-Tag: all`, and the sitemap
+index, its children and `llms.txt` are published with the site. The launch check still counts and prints every
+open point on every run — source verification among them — but the points no longer stop a deploy
+(`tools/check/launch.ts` records the direction as `FOUNDER_OPENING`); no unverified claim is marked verified,
+and the verify notes stay in the texts until the work is done. The preview still sets no IndexNow key and
+announces no page; `deploy.yml` with `announce_all` remains the announced opening. The guard tests hold the two
+configuration files identical in every non-comment line.
+
 Set aside: an input `preview` on `deploy.yml` (one file, but the open and the closed deploy would differ by a
 condition that no test can read as a whole); `wrangler deploy --var` (the value would stand nowhere); a banner on
 every page (it changes every page, and every page would be uploaded again to take it away).
