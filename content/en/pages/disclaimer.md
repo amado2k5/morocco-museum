@@ -5,8 +5,6 @@ desc: What this museum is, how far you can rely on it, and the terms on which it
 
 Last updated: 26 December 2026.
 
-<!-- verify-at-launch: set this date to the day of the last change to this page before launch -->
-
 ## Part of islam.museum
 
 morocco.islam.museum is part of islam.museum. The [disclaimer of islam.museum](https://islam.museum/en/disclaimer/) says who runs the project and applies to this museum too. The institutions and people named in this museum are named as subjects or as sources, and not as sponsors or partners.
