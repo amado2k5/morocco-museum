@@ -248,7 +248,7 @@ ${guideList.length ? h`<div class="guides">${guideList.map((g) => h`<section ari
 <p id="find-status" class="vh" role="status"></p>
 <noscript><p class="find-off">${t('hall.search.noscript')}</p></noscript>
 <div id="results" class="results" data-strings="${JSON.stringify(searchStrings())}" data-classes="${JSON.stringify(searchClasses(store))}"></div>
-${guideList.length ? h`<section aria-labelledby="h-begin"><h2 id="h-begin">${t('guide.title')}</h2>${ways([['/search/subjects/', t('guide.title'), t('guide.door', num(guideList.length))]])}</section>` : ''}
+${guideList.length ? h`<section aria-labelledby="h-begin"><h2 id="h-begin">${t('guide.title')}</h2>${ways([['/search/subjects/', t('guide.title'), counts('guide.door', guideList.length)]])}</section>` : ''}
 <section class="nojs-search" aria-labelledby="h-az"><h2 id="h-az">${t('hall.search.az')}</h2><p>${t('hall.search.az.lede')}</p>${ways(
       ['place', 'person', 'group', 'monument', 'object', 'event', 'work', 'state', 'topic', 'route', 'source'].map((cls) => classWay(store, cls, '')))}</section>`, { scripts: ['/assets/search.js'] });
   return pages;
