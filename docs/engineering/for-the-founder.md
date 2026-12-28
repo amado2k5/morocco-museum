@@ -8,7 +8,7 @@ until it is answered.
 
 The founder authorised public source research in the Morocco session. The museum records the source, date, conditions of use and checksum of each document. Access to the remaining restricted collections depends on the holdings and permissions of each institution.
 
-1. The shelf now holds Security Council resolutions 2654, 2703, 2756 and 2797 and the reports S/2025/612 and S/2026/781. Check the latest resolution against the Council’s list before publication. The standing note uses 2797, and the 2026 meeting record identifies the two draft texts.
+1. The shelf now holds Security Council resolutions 2654, 2703, 2756 and 2797 and the reports S/2025/612 and S/2026/781. Check the latest resolution against the Council’s list before publication. The standing note uses 2797, and the 10260th meeting on 30 October 2026 identifies the two draft texts. Both the meeting record and the video trigger the standing check. Confirm the outcome against the Council’s record and update the list only if a resolution was adopted.
 2. The legal opinion S/2002/161 and the letters S/2007/206 and S/2007/210 are on the shelf. The remaining requests include the original texts of the General Assembly resolutions 2072 (XX), 2229 (XXI), 3458 A and B (XXX) and 34/37, Security Council resolution 690 (1991), and the full advisory opinion of 16 October 1975. Use the original documents for any further claims.
 16. The requests on Ceuta and Melilla include a Moroccan gazette issue and a letter of 2022. The account needs the parties’ own documents for the card.
 
@@ -87,6 +87,8 @@ The [numbered questions](../work-orders/QUESTIONS.md) preserve the original sour
 30. The search trial has 51 guides, 40 starting people, eight starting records for Connections, seven pairs and 15 typed queries. The wall test found one picture among the 40, for Juba II. The other approved portrait is Hassan II, whose rank comes from islam.museum. The wall needs 20 portraits. I recommend keeping the trial separate while the museum obtains evidence for more portraits. Question 52 records the choices.
 
 31. Seventeen scans still need a reading of the title page. The library needs access to the pages of these editions. The shelf catalogue alone cannot supply the readings. I recommend obtaining the relevant leaves from the holding libraries. The missing readings remain in the launch check.
+
+32. Of 3,460 people with no death date, 3,320 still lack an official text or academic study. Question 22 gives the choices. I recommend retaining the pages in the preview and keeping the launch check open until each has a source.
 
 ## F. For your information (no answer needed)
 
