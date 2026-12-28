@@ -5599,12 +5599,12 @@
       "tie": "The decrees concerned ownership in Morocco."
     },
     {
-      "id": "event/parliamentary-election-of-1977",
-      "kind": "election",
-      "label": "Morocco’s parliamentary election of 1977",
-      "desc": "The election of the Chamber of Representatives under the constitution of 1972.",
+      "id": "event/march-attacks-1973",
+      "kind": "event",
+      "label": "The attacks of March 1973",
+      "desc": "The attacks in the Middle Atlas and the trial in Casablanca.",
       "start": {
-        "y": 1977,
+        "y": 1973,
         "p": "year",
         "s": 0
       },
@@ -5620,26 +5620,39 @@
       ],
       "facts": [
         {
-          "k": "Election",
-          "v": "3 June 1977",
+          "k": "Trial",
+          "v": "Casablanca",
+          "s": 0
+        },
+        {
+          "k": "Death sentences",
+          "v": "84",
           "s": 0
         }
       ],
       "src": [
         {
-          "id": "source/ier-final-report-vol-1-fr",
-          "loc": "p.45"
-        },
-        {
-          "id": "source/constitution-of-morocco-1972-fr",
-          "loc": "p.4"
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p.110"
         },
         {
           "id": "source/us-army-area-handbook-series",
-          "loc": "p.113"
+          "loc": "p.342"
+        },
+        {
+          "id": "source/ier-final-report-vol-3-fr",
+          "loc": "p.85"
         }
       ],
-      "tie": "The election of the Moroccan parliament."
+      "tie": "The attacks and arrests in Morocco.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
     },
     {
       "id": "event/siege-of-melilla-under-sidi-mohammed",
