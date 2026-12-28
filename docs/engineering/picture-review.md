@@ -129,6 +129,7 @@ The museum checked these seven photographs on 28 December 2026. The file pages n
 | `/place/ksar-of-taourirt/` | media/commons-130161247 | Rows of small windows run across the decorated earthen walls. |
 | `/place/ksar-abbar/` | media/commons-106449612 | Two square towers flank an arched entrance in a long earthen wall. |
 | `/monument/funduq-al-najjariyyin/` | media/commons-24416907 | A wooden gallery with rows of arches and carved panels overlooks the courtyard. |
+| `/monument/souqs-of-marrakech/` | media/commons-137630469 | A dark wooden door stands beneath a scalloped arch with a band of Arabic writing and patterned tiles. |
 
 ## 6. Files to delete before the first upload
 
