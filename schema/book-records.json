@@ -7097,6 +7097,44 @@
       ],
       "tie": "Michaux-Bellaire places the Guelaya in the Rif of Morocco.",
       "imp": 3
+    },
+    {
+      "id": "group/beni-meskine",
+      "kind": "tribe",
+      "label": "Beni Meskine",
+      "desc": "A tribe south of the Chaouia, around El Borouj.",
+      "rel": [
+        [
+          "related_to",
+          "place/el-borouj",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "place/settat",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/le-maroc-monmarche",
+          "loc": "p.119"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-2",
+          "loc": "p.28"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-2",
+          "loc": "p.184"
+        }
+      ],
+      "tie": "The guide to Morocco edited by Marcel Monmarché names El Borouj as the seat of the civil administration of the Beni Meskine.",
+      "imp": 3
     }
   ]
 }
