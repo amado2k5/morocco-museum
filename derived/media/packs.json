@@ -32,6 +32,12 @@
    "files": 8
   },
   {
+   "name": "pack-0006.tar",
+   "sha256": "5ec5de41a07706caf443afeecfec441a8c0898680a3f421c7589fc963d994e94",
+   "bytes": 1907200,
+   "files": 15
+  },
+  {
    "name": "share-0001.tar",
    "sha256": "e866a1d69d2a4e8e6645eddf8d5dbcf78c9e64a9692c92fbdea8deb4317ecf3d",
    "bytes": 4671488,
@@ -60,6 +66,12 @@
    "sha256": "68914a2147b65151e69af6304bff9e80b733ba426ac9c27c974d8bceac94a14b",
    "bytes": 138752,
    "files": 3
+  },
+  {
+   "name": "share-0006.tar",
+   "sha256": "efdaac832f7117fd1da4385aa1ce57491908dcb3b6d0f690f0f883289dfc433d",
+   "bytes": 401920,
+   "files": 5
   }
  ]
 }

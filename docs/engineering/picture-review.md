@@ -77,7 +77,7 @@ describes the ornament, and neither page holds a word of the text.
 
 ## 5. Wikimedia Commons · 28 December 2026
 
-The two sets contain 18 candidates. The review accepted 3 as lead pictures and set aside 15. Every image has a separate review. The permanent index gives each accepted picture a card.
+The two sets contain 18 candidates. The review accepted 8 as lead pictures and set aside 10. Every image has a separate review. The permanent index gives each accepted picture a card.
 
 | Page | Picture | What it shows |
 |---|---|---|
@@ -87,23 +87,18 @@ The two sets contain 18 candidates. The review accepted 3 as lead pictures and s
 
 | Picture | Why it is held back |
 |---|---|
-| media/commons-125381539 | The record for port of el jadida needs a page of its own before the photograph can appear there. |
 | media/commons-142890596 | The record for foundouk lbbata needs a page of its own before the photograph can appear there. |
 | media/commons-142890607 | The photograph reproduces the Fondouk Tazi information panel, including its text and three photographs. The file page credits the photographer alone. |
 | media/commons-153166254 | The title and description use a spelling the record does not give. The picture shows a figure in a modern museum display. |
-| media/commons-155115927 | The record for tannery of tetouan needs a page of its own before the photograph can appear there. |
 | media/commons-15705117 | The modern drawing uses a name absent from the record. The file provides no source for the likeness. |
-| media/commons-22769148 | The record for cap malabata lighthouse needs a page of its own before the photograph can appear there. |
-| media/commons-28105637 | The record for port of essaouira needs a page of its own before the photograph can appear there. |
 | media/commons-49774718 | The record for al hoceima port needs a page of its own before the photograph can appear there. |
 | media/commons-59669270 | The photograph of the tomb grille carries CC BY-SA 4.0. The architecture has separate Public domain and PDM notices omitted from the sidecar. |
 | media/commons-69860764 | The record for ettedgui synagogue needs a page of its own before the photograph can appear there. |
-| media/commons-88863776 | The record for port of tangier ville needs a page of its own before the photograph can appear there. |
 | media/commons-88902883 | The record for id aissa needs a page of its own before the photograph can appear there. |
 | media/commons-90417198 | The name on the print differs from the record. Its category would give the portrait to the dynasty rather than the person. |
 | media/commons-91122636 | The record for foundouk kettanine needs a page of its own before the photograph can appear there. |
 
-The two new packs hold eight image files and three cards. None of the rejected pictures has a file in the index.
+The first pair of packs holds eight image files and three cards. The next pair covers the five buildings and harbours that now have accounts of their own. None of the rejected pictures has a file in the index.
 
 ## 6. Files to delete before the first upload
 
