@@ -34,6 +34,6 @@ desc: The rules that decide what the museum states, what it shows, and where eac
 
 {{sources-table}}
 
-<!-- verify-at-launch: the table names every collection and dataset that the records of the launch build come from, each with its publisher and its licence -->
+The table gives each collection’s publisher and recorded licence. When the museum has no separate licence entry, the table links to the source record for details of use.
 
 The books, articles and web pages that single pages cite stand in [the Library](/library/). The museum links to {{n:web-pages}} web pages as sources, and copies nothing from them.
