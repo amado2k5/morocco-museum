@@ -108,8 +108,8 @@ export function safetyProblems(files: readonly string[], textOf: (file: string) 
   return problems;
 }
 
-/** The largest file that is read: twice the harvest manifest of today, the largest text of the repository. A larger one is named in the note. */
-export const LIMIT = 32 * 1024 * 1024;
+/** The largest file that is read: the harvest manifest of today is about half this size, the largest text of the repository. A larger one is named in the note. */
+export const LIMIT = 70 * 1024 * 1024;
 
 export type Read = { problems: Problem[]; note: string; read: string[]; skipped: string[] };
 type Files = { size: (file: string) => number; bytes: (file: string) => Uint8Array; link?: (file: string) => boolean };

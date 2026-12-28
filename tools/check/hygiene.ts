@@ -18,6 +18,8 @@ const SIZE_EXEMPT: Record<string, number> = {
   'manifests/harvest_manifest.jsonl': 90 * 1024 * 1024,
   // The same manifest with the licence class of each file, as the groundwork froze it.
   'manifests/harvest_manifest.classified.jsonl': 90 * 1024 * 1024,
+  // The manifest of the Wikimedia sidecar files, one line per harvested file.
+  'manifests/harvest_manifest-commons-sidecars.jsonl': 90 * 1024 * 1024,
 };
 // Text in the form of a source (a web page, a transcription, the words of a page) is in git only by name, with its reason.
 // The words of a source stay on the harvest drive and in the work folder (decisions D70 and D75).
@@ -31,6 +33,7 @@ export const TEXT_OK: Record<string, string> = {
   'scripts/countries/morocco-huggingface.txt': 'a harvest list of the ground work: names of datasets, written by hand',
   'scripts/countries/morocco-mendeley.txt': 'a harvest list of the ground work: names of datasets, written by hand',
   'scripts/countries/morocco-zenodo.txt': 'a harvest list of the ground work: names of datasets, written by hand',
+  'scripts/countries/morocco-wikisource.txt': 'a harvest list of the ground work: names of Wikisource pages, written by hand',
   'site/fonts/text/OFL-NotoNaskhArabic.txt': 'the licence of a typeface, which must go with it',
   'site/fonts/text/OFL-NotoSansTifinagh.txt': 'the licence of a typeface, which must go with it',
   'site/fonts/text/OFL-NotoSerifHebrew.txt': 'the licence of a typeface, which must go with it',
