@@ -207,7 +207,7 @@ export function crumbs(items: [string, string][]): Raw {
  * day in the HTML would change every page with every build (site/lib/edition.ts).
  */
 export function citeLine(store: Store, name: string, url: string): Raw {
-  return h`<p class="cite-line">“${name}${/[.!?]$/.test(name) ? '' : '.'}” <cite>${t('site.title')}</cite>.<br>${store.site.origin}${url}</p>
+  return h`<p class="cite-line">“${name}${/[.!?]$/.test(name) ? '' : '.'}” <span class="cite-edition"><cite>${t('site.title')}</cite>.</span>${store.site.origin}${url}</p>
 <p class="cite-how"><a href="/about/cite/">${t('rec.cite.how')}</a></p>`;
 }
 
