@@ -66,7 +66,8 @@ export function territoryNote(store: Store, notes: Notes, r?: R): Raw {
     const { front, body } = splitFront(readFileSync(file, 'utf8'), FILE);
     const cites = file.replace(/\.md$/, '.cites.json');
     const leaves = leavesOf(existsSync(cites) ? readFileSync(cites, 'utf8') : null);
-    sourced = h`${prose(body, notes, 2, leaves)}<p class="written">${t('rec.written', front.by, date(front.written))} ${t('rec.written.check')}</p>`;
+    const who = [t('rec.written', front.by, date(front.written)), ...(front.revised ?? []).map((r) => t('rec.revised', r.by, date(r.on)))].join(' ');
+    sourced = h`${prose(body, notes, 2, leaves)}<p class="written">${who} ${t('rec.written.check')}</p>`;
   }
   const story = store.byId.get(PERSPECTIVES);
   // A unit that lies on both sides: the note says by which rule it stands here, and which part of the unit it is about.
