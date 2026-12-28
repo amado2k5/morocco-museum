@@ -5,7 +5,9 @@ written: 2026-12-28
 
 On 16 May 1930, during the French protectorate, a royal decree changed who heard disputes in Amazigh communities in Morocco. The country study edited by Harold Nelson gives the date and describes the change in jurisdiction. {cite:us-army-area-handbook-series p.139 "May 16|1930|jurisdiction"}
 
-The text appeared in the official bulletin of 30 May. It concerned communities governed by local custom that had no court applying Islamic law. Article 2 gave customary courts authority over personal status and inheritance. Article 6 gave French courts authority over crimes committed in the areas concerned. {cite:bulletin-officiel-918-1930 p.4 "coutume locale|successoral|répression des crimes"}
+The decree recalled an earlier one of 11 September 1914. {cite:bulletin-officiel-918-1930 p.4 "11 septembre|statut coutumier"} In 1914 the first article had provided that the tribes in question would continue to be governed by their own laws and customs under the supervision of the authorities. {cite:bulletin-officiel-100-1914 p.3 "coutumes propres|contrôle des autorités|11 Septembre 1914"}
+
+The text of the 1930 decree appeared in the official bulletin of 30 May. It concerned communities governed by local custom that had no court applying Islamic law. Article 2 gave customary courts authority over personal status and inheritance. Article 6 gave French courts authority over crimes committed in the areas concerned. {cite:bulletin-officiel-918-1930 p.4 "coutume locale|successoral|répression des crimes"}
 
 Who had exercised that power? The study says that the central government, the makhzen, appointed the qaids who judged cases among the tribes. It describes a transfer of judicial powers to councils that represented the communities. The measure drew protests in the towns and beyond Morocco. The study describes the arrests of nationalist leaders and the publicity that Moroccans in Paris gave to the decree. {cite:us-army-area-handbook-series p.83 "qaids|councils|Paris"}
 
