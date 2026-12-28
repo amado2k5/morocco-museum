@@ -5,7 +5,7 @@ care: slavery, violence
 revised: OpenAI Codex, 2026-12-28
 ---
 
-[Ahmad u Musa](/person/ahmed-ou-moussa/), a saint of the Anti-Atlas, is the patron of the acrobats of the Sous. {cite:hesperis-vol-5 p.263 "patron des acrobates|Sous"} A legend that a French traveller heard about 1905 makes him a brigand, known for his skill as an acrobat. One day his companions mocked an old woman bent under her load. He took it and carried it for her to the end of her way, and from then on he lived alone, a man touched by grace. {cite:marquis-de-segonzac-au-coeur-de-latlas p.771 "vieille|brigand"} The place where he lived, Tazeroualt, drew pilgrims, and his descendants made it a state. It lay behind [Tiznit](/place/tiznit/), and its seat was a town called Iligh.
+[Ahmed Ou Moussa](/person/ahmed-ou-moussa/), a saint of the Anti-Atlas, is the patron of the acrobats of the Sous. {cite:hesperis-vol-5 p.263 "patron des acrobates|Sous"} A legend that a French traveller heard about 1905 makes him a brigand, known for his skill as an acrobat. One day his companions mocked an old woman bent under her load. He took it and carried it for her to the end of her way, and from then on he lived alone, a man touched by grace. {cite:marquis-de-segonzac-au-coeur-de-latlas p.771 "vieille|brigand"} The place where he lived, Tazeroualt, drew pilgrims, and his descendants made it a state. It lay behind [Tiznit](/place/tiznit/), and its seat was a town called Iligh.
 
 A paper kept by the family, published in 1950, gives one side of the story. The rest comes from Moroccan chroniclers and from European travellers and captives. No source here was written by the enslaved people who guarded and served the house.
 

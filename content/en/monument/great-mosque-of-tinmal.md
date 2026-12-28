@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
 In 548 of the Hijra (1153–1154) the caliph [Abd al-Mu'min](/person/abd-al-mumin/) came back to Tinmal, a town in the High Atlas. He had just put to death two relatives of his teacher, [Ibn Tumart](/person/ibn-tumart/), who had tried to overthrow him. During this stay he had a new mosque built in the place of his teacher's {cite:hesperis-vol-4 p.44 "548 (1153-54)|à la place de la mosquée du Mahdi"}. The museum's record names the same builder and gives the year 1153.
@@ -18,8 +19,8 @@ The historian Ibn al-Athir tells of killings in an earlier mosque. Ibn Tumart bu
 
 ## The graves of the caliphs
 
-Abd al-Mu'min was buried at Tinmal, and after him his son [Abu Ya'qub Yusuf](/person/abu-yaqub-yusuf-i/) and his grandson [Ya'qub al-Mansur](/person/abu-yusuf-yaqub-al-mansur/) {cite:hesperis-vol-4 p.45 "nécropole de la dynastie|trois premiers souverains"}. Pilgrims came from far away, and readers recited the Qur'an at the tombs morning and evening {cite:hesperis-vol-4 p.46 "malin et soir|pèlerins"}.
+Abd al-Mu'min was buried at Tinmal, and after him his son [Abu Yaqub Yusuf I](/person/abu-yaqub-yusuf-i/) and his grandson [Ya'qub al-Mansur](/person/abu-yusuf-yaqub-al-mansur/) {cite:hesperis-vol-4 p.45 "nécropole de la dynastie|trois premiers souverains"}. Pilgrims came from far away, and readers recited the Qur'an at the tombs morning and evening {cite:hesperis-vol-4 p.46 "malin et soir|pèlerins"}.
 
-In 674 (1275–1276) the last Almohads made a stand here. The governor of Marrakesh, who served the [Marinids](/state/marinid-sultanate/), took the town after a long siege. The vizier Ibn Attush died in the fighting. The victors took the caliph and his last followers to Marrakesh and executed them there. They plundered Tinmal {cite:hesperis-vol-4 p.49 "674 (1275-76)|on les exécuta|Tinmel pillée"}. With them was Abu Ali of Miliana. He opened the tombs of Abu Ya'qub Yusuf and Ya'qub al-Mansur, took out the bodies and cut off their heads. Ibn Khaldun says that this shocked the Marinid ruler, who nevertheless let it pass {cite:hesperis-vol-4 p.49 "les décapita|scandalisa le souverain"}.
+In 674 (1275–1276) the last Almohads made a stand here. The governor of Marrakesh, who served the [Marinids](/state/marinid-sultanate/), took the town after a long siege. The vizier Ibn Attush died in the fighting. The victors took the caliph and his last followers to Marrakesh and executed them there. They plundered Tinmal {cite:hesperis-vol-4 p.49 "674 (1275-76)|on les exécuta|Tinmel pillée"}. With them was Abu Ali of Miliana. He opened the tombs of Abu Yaqub Yusuf I and Ya'qub al-Mansur, took out the bodies and cut off their heads. Ibn Khaldun says that this shocked the Marinid ruler, who nevertheless let it pass {cite:hesperis-vol-4 p.49 "les décapita|scandalisa le souverain"}.
 
 In 1924 Basset and Terrasse described the mosque as a ruin. The villagers prayed in a low building against its wall {cite:hesperis-vol-4 p.52 "mosquée ruinée|une masure basse"}. A visitor meets Tinmal here because the Almohads set out from this mountain town and brought their dead back to it.

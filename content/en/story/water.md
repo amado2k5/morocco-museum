@@ -104,7 +104,7 @@ In 1578 Sebastian of Portugal landed with an army, to put a deposed sultan back 
 
 :: period period/saadians
 
-[Ahmad al-Mansur](/person/ahmad-al-mansur/), the next sultan, had pools laid out in his palace, the [Badi](/monument/el-badi-palace/). On the feast of the Prophet's birth people of Marrakesh came in and walked past them, between hangings of silk. {cite:al-ifrani-nuzhat-al-hadi v.2 p.261 "soie|Nativité|pièces d'eau"} Sugar helped to pay for such things. Mills pressed it in Marrakesh, in Haha and at Chichaoua. {cite:al-ifrani-nuzhat-al-hadi v.2 p.282 "pressoirs|Laraclie"} One woman of Doukkala found no justice at this court. An officer had wronged her, and the sultan did nothing. To her children she spoke of water: it was muddy at the very source, she said. {cite:al-ifrani-nuzhat-al-hadi v.2 p.281 "source|Doukkâla"}
+[Ahmad al-Mansur](/person/ahmad-al-mansur/), the next sultan, had pools laid out in his [El Badi Palace](/monument/el-badi-palace/). On the feast of the Prophet's birth people of Marrakesh came in and walked past them, between hangings of silk. {cite:al-ifrani-nuzhat-al-hadi v.2 p.261 "soie|Nativité|pièces d'eau"} Sugar helped to pay for such things. Mills pressed it in Marrakesh, in Haha and at Chichaoua. {cite:al-ifrani-nuzhat-al-hadi v.2 p.282 "pressoirs|Laraclie"} One woman of Doukkala found no justice at this court. An officer had wronged her, and the sultan did nothing. To her children she spoke of water: it was muddy at the very source, she said. {cite:al-ifrani-nuzhat-al-hadi v.2 p.281 "source|Doukkâla"}
 
 ## Shallow water, closed gates
 

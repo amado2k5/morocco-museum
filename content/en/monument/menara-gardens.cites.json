@@ -1,7 +1,7 @@
 {"v":1,"cites":[
 {"s":"source/al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4","loc":"p.186","hash":"6f55fee77a72feda","status":"verified","by":"hint","missing":["Menara","Alaouite"],"hint":["جنة المنارة","منتزهات مراكش"],"offset":0,"leaf":"https://archive.org/details/AAlexandrina-051995/page/n185"},
 {"s":"source/gannun-al-nubugh-al-maghribi-fi-al-adab-al-arabi","loc":"v.1 p.79","hash":"227b80b6003784ed","status":"verified","by":"hint","missing":["Guennoun","Menara","Agdal","Marrakesh"],"hint":["بالمنارة الكائن","اكدال مراكش"],"offset":0,"leaf":"https://hdl.handle.net/2333.1/v6wwq829"},
-{"s":"source/hesperis-annual-volume-1947","loc":"p.94","hash":"a504efb8ae8fe266","status":"verified","by":"hint","terms":["1183","Yusuf"],"hint":["camp almohade","la Ménara","septembre 1183"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1947/page/n93"},
+{"s":"source/hesperis-annual-volume-1947","loc":"p.94","hash":"3c172050554be5df","status":"verified","by":"hint","terms":["1183","Yaqub","Yusuf"],"hint":["camp almohade","la Ménara","septembre 1183"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1947/page/n93"},
 {"s":"source/le-maroc-monmarche","loc":"p.142","hash":"340747ae685c0341","status":"verified","by":"hint","hint":["propriété des sultans","plantée d'oliviers"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n140"},
 {"s":"source/residence-generale-la-renaissance-du-maroc","loc":"p.443","hash":"7f994d5af1b5c5fd","status":"verified","by":"hint","terms":["Abd"],"missing":["Rahman"],"hint":["Celui de la Ménara","joli pavillon construit"],"offset":0,"leaf":"https://archive.org/details/larenaissancedum00raba/page/n437"}
 ]}
