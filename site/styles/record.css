@@ -95,6 +95,11 @@
 .src-list { padding-left: 1.6em; }
 .src-list li { margin-bottom: var(--s-2); padding-left: .2em; }
 .src-list li:target { outline: 2px solid var(--focus); outline-offset: .25rem; }
+/* Keep the edition date on the same line as the museum title when it arrives. */
+.cite-line .cite-edition { display: block; font-size: .9em; line-height: 1.6; }
+@media (max-width: 359px) {
+  .cite-line .cite-edition { min-block-size: 3.2em; }
+}
 .cite-line + .cite-how { margin-top: calc(-1 * var(--s-2)); }
 .cite-line { padding: var(--s-3) var(--s-4); background: var(--bg-sunken); border: 1px solid var(--line); user-select: all; overflow-wrap: anywhere; }
 .ids ul { list-style: none; margin: 0; padding: 0; font: 400 var(--t--1)/1.5 var(--sans); }
