@@ -3,8 +3,8 @@
   "looked": [
     {
       "set": "hand-picked",
-      "pictures": 17,
-      "how": "the Jebel Irhoud picture and sixteen individual choices checked against the Commons file pages at up to 1,500 pixels",
+      "pictures": 18,
+      "how": "the Jebel Irhoud picture and seventeen individual choices checked against the Commons file pages at up to 1,500 pixels",
       "at": "2026-12-28"
     },
     {
@@ -65,6 +65,12 @@
     }
   ],
   "pictures": [
+    {
+      "id": "media/commons-137630469",
+      "shows": "A dark wooden door stands beneath a scalloped arch with a band of Arabic writing and patterned tiles.",
+      "say": "ok",
+      "sha256": "b1ac03ff799f26cbd181743c0c13aa790b3aa0e71e88c2e5b6f9e28f62f4ac8f"
+    },
     {
       "id": "media/commons-57529734",
       "shows": "A succession of arches spans a narrow street between tall walls.",
