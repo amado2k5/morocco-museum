@@ -1,0 +1,68 @@
+{
+  "about": "Public sporting records checked against the named source. Each player row gives the Wikidata id, the museum label and the squad number on that page.",
+  "squads": [
+    {
+      "source": "source/caf-morocco-2023",
+      "page": 1,
+      "team": "Morocco, Africa Cup of Nations 2023",
+      "players": [
+        ["Q3571952", "Yassine Bounou", 1],
+        ["Q26932598", "Achraf Hakimi", 2],
+        ["Q26266244", "Noussair Mazraoui", 3],
+        ["Q18428483", "Sofyan Amrabat", 4],
+        ["Q28872567", "Nayef Aguerd", 5],
+        ["Q17747415", "Tarik Tissoudali", 9],
+        ["Q26034345", "Amine Harit", 10],
+        ["Q98784065", "Ismael Saibari", 11],
+        ["Q3573237", "Yunis Abdelhamid", 13],
+        ["Q108024285", "Oussama El Azzouzi", 14],
+        ["Q22003119", "Selim Amallah", 15],
+        ["Q18637185", "Sofiane Boufal", 17],
+        ["Q26262219", "Youssef En-Nesyri", 19],
+        ["Q42948040", "Ayoub El Kaabi", 20],
+        ["Q66586702", "Amine Adli", 21],
+        ["Q105955374", "Bilal El Khannouss", 23],
+        ["Q104784108", "Chadi Riad", 26],
+        ["Q99085185", "Mohamed Chibi", 27]
+      ]
+    },
+    {
+      "source": "source/caf-chan-2022",
+      "page": 1,
+      "team": "Morocco, African Nations Championship 2022",
+      "players": [
+        ["Q116913660", "Taha Mourid", 1],
+        ["Q111927077", "Mohamed Moufid", 2],
+        ["Q126788252", "Oussama Zemraoui", 7],
+        ["Q127266504", "Khalid Ait Ouarkhane", 8],
+        ["Q111051084", "Soufiane Benjdida", 9],
+        ["Q110604474", "Abdellah Haimoud", 13],
+        ["Q135985569", "Ayoub Khairi", 14],
+        ["Q116820075", "Adil Tahif", 15],
+        ["Q112072482", "Abdellah Farah", 17],
+        ["Q120402902", "Akram Nakach", 18],
+        ["Q116003974", "Imad Riahi", 19],
+        ["Q104415943", "Abdelilah Madkour", 20],
+        ["Q120645895", "Rachid Ghanimi", 22],
+        ["Q106632736", "Jamal Ech-Chamakh", 23]
+      ]
+    },
+    {
+      "source": "source/caf-futsal-2024",
+      "page": 1,
+      "team": "Morocco, Futsal Africa Cup of Nations 2024",
+      "players": [
+        ["Q117025967", "Abdelkrim Anbia", 1],
+        ["Q116728071", "Youssef Jouad", 4],
+        ["Q116867842", "Othmane El Idrissi", 5],
+        ["Q116780316", "Soufiane Borite", 6],
+        ["Q116969412", "Ismail Amazal", 7],
+        ["Q116742502", "Otmane Boumezou", 9],
+        ["Q102046640", "Soufiane El Mesrar", 10],
+        ["Q102008416", "Bilal Bakkali", 11],
+        ["Q116968904", "Mohammed Cheridou", 12],
+        ["Q116741746", "Idriss Raiss El-Fenni", 14]
+      ]
+    }
+  ]
+}
