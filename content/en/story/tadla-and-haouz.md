@@ -5,6 +5,7 @@ line: The Atlas sends its streams into two dry plains, and whoever ruled Marrake
 care: slavery, violence, epidemic, famine
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 Two plains lie at the foot of the Atlas: the Tadla on the Oum er-Rbia, and the Haouz around Marrakesh. {cite:us-army-area-handbook-series p.129 "Tadla Plain|Haouz|Khouribga"} Streams come down to them from the mountains. In the Haouz people also dug long channels under the ground, with holes for air, and grew palms, olives, vines and oranges. {cite:augustin-bernard-le-maroc p.39 "appelées khottara|palmiers"} This story through [the Tadla and the Haouz](/land/tadla-and-haouz/) follows the water to the people who used it. Who dug, who drank, and who had to leave before dark?
@@ -71,7 +72,7 @@ The sharifs won, and Marrakesh was a capital once more. One of its builders was 
 
 :: period period/saadians
 
-[Ahmad al-Mansur](/person/ahmad-al-mansur/) began the palace [al-Badi](/monument/el-badi-palace/) in December 1578. For marble from Italy he gave its own weight in sugar. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "1578|en sucre poids pour poids"} Presses for the cane stood at Marrakesh and at Chichaoua. {cite:al-ifrani-nuzhat-al-hadi v.2 p.282 "pressoirs|Haha|sucre"} The accounts differ on the purpose of the [expedition to Songhay](/event/moroccan-expedition-to-songhay/). His army crossed the desert to Timbuktu. The scholar Ahmad Baba was brought from there to Marrakesh in chains, with his whole family, and his books were plundered. {cite:al-ifrani-nuzhat-al-hadi v.2 p.190 "Ahmed Baba|chaînes|femmes"} What would become of the palace? A jester told the sultan that it would make a big heap of earth. [Moulay Ismail](/person/moulay-ismail/) had it pulled down. {cite:al-ifrani-nuzhat-al-hadi v.2 p.214 "un gros tas de terre|en l'année 1119"}
+[Ahmad al-Mansur](/person/ahmad-al-mansur/) began the [El Badi Palace](/monument/el-badi-palace/) in December 1578. For marble from Italy he gave its own weight in sugar. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "1578|en sucre poids pour poids"} Presses for the cane stood at Marrakesh and at Chichaoua. {cite:al-ifrani-nuzhat-al-hadi v.2 p.282 "pressoirs|Haha|sucre"} The accounts differ on the purpose of the [expedition to Songhay](/event/moroccan-expedition-to-songhay/). His army crossed the desert to Timbuktu. The scholar Ahmad Baba was brought from there to Marrakesh in chains, with his whole family, and his books were plundered. {cite:al-ifrani-nuzhat-al-hadi v.2 p.190 "Ahmed Baba|chaînes|femmes"} What would become of the palace? A jester told the sultan that it would make a big heap of earth. [Moulay Ismail](/person/moulay-ismail/) had it pulled down. {cite:al-ifrani-nuzhat-al-hadi v.2 p.214 "un gros tas de terre|en l'année 1119"}
 
 ## Three thousand soldiers
 

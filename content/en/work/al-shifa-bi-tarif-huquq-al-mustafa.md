@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence
+revised: OpenAI Codex, 2026-12-28
 ---
 
 Without Iyad nobody would speak of the Maghreb, and without the *Shifa* nobody would know Iyad. Henry de Castries, a French historian, printed this Arabic saying in 1924 {cite:hesperis-vol-4 p.319 "on ne parlerait pas du Maghreb|sans la Chifa"}. The *Shifa*, "The Healing", is a book about the Prophet Muhammad. [Al-Qadi Iyyad](/person/al-qadi-iyyad/), a judge of Ceuta, wrote it in Arabic in the twelfth century.
@@ -18,7 +19,7 @@ Iyyad was born in Ceuta in 476 of the Hijra, says Castries. In 503 he signed the
 
 ## How it was read
 
-Copies went east and west, says the Moroccan scholar [Abdallah Gannun](/person/abdallah-guennoun/) {cite:gannun-al-nubugh-al-maghribi-fi-al-adab-al-arabi v.1 p.90 "كتاب الشفا|شرقا وغربا"}. In Fez students took it as a course, beside the large collections of traditions. Ahmad al-Fasi, who died in 1612, read it with his teacher al-Qassar, among other books, and got a diploma for all that he had learned {cite:archives-marocaines-vol-21 p.245 "le Chifâ|diplôme sur toutes les sciences"}. Abd al-Rahman al-Jami'i was born in Fez {cite:husayn-khujah-al-dhayl-li-kitab-bashair-ahl-al-iman-fi-futuhat p.169 "بالجامعي|بمدينة فاس"}. He studied it from beginning to end, except for a few sessions, with a teacher who also explained it. He later taught in Tunis {cite:husayn-khujah-al-dhayl-li-kitab-bashair-ahl-al-iman-fi-futuhat p.170 "القاضي عياض رواية|جامع الزيتونة"}. In the eighteenth century the future historian al-Zayani heard al-Tawudi teach it in Fez {cite:archives-marocaines-vol-2 p.508 "Taoudy|Chifâ"}.
+Copies went east and west, says the Moroccan scholar [Abdallah Guennoun](/person/abdallah-guennoun/) {cite:gannun-al-nubugh-al-maghribi-fi-al-adab-al-arabi v.1 p.90 "كتاب الشفا|شرقا وغربا"}. In Fez students took it as a course, beside the large collections of traditions. Ahmad al-Fasi, who died in 1612, read it with his teacher al-Qassar, among other books, and got a diploma for all that he had learned {cite:archives-marocaines-vol-21 p.245 "le Chifâ|diplôme sur toutes les sciences"}. Abd al-Rahman al-Jami'i was born in Fez {cite:husayn-khujah-al-dhayl-li-kitab-bashair-ahl-al-iman-fi-futuhat p.169 "بالجامعي|بمدينة فاس"}. He studied it from beginning to end, except for a few sessions, with a teacher who also explained it. He later taught in Tunis {cite:husayn-khujah-al-dhayl-li-kitab-bashair-ahl-al-iman-fi-futuhat p.170 "القاضي عياض رواية|جامع الزيتونة"}. In the eighteenth century the future historian al-Zayani heard al-Tawudi teach it in Fez {cite:archives-marocaines-vol-2 p.508 "Taoudy|Chifâ"}.
 
 Commentaries grew around it. Ibn Marzuq, who served the sultans in Fez, left one unfinished {cite:ibn-al-qadi-al-miknasi-jadhwat-al-iqtibas-fi-dhikr-man-halla p.227 "وشرح كتاب الشفا|ولم يكمل"}. One account credits Ibn al-Sakkak, a chief judge of Fez, with another; he died in 818 of the Hijra {cite:ahmad-baba-al-tinbukti-nayl-al-ibtihaj p.483 "بفاس شرح الشفا|توفي سنة نان عشرة"}. The museum's list of sources has a Beirut print in two volumes, with the notes of al-Shumunni at the foot of the page {cite:al-shifa-ilmiyya-shumunni}.
 

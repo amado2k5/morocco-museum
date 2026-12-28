@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: slavery, violence
+revised: OpenAI Codex, 2026-12-28
 ---
 
 South of the Anti-Atlas the last ridge of rock runs down to the ocean, and beyond it the plain has no visible end. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.173 "Ouad Noun|plaine"} For many centuries this was a country of herds and of roads: towns on its northern edge sent cloth to Timbuktu, and peoples of the desert moved with their camels between the wells and the sea. {cite:leo-africanus-the-history-and-description-of-africa v.2 p.48 "Tagauost|Tombuto"} {cite:augustin-bernard-le-maroc p.76 "nomades|chameaux"} A visitor can see rock engravings, fortified villages and granaries in the north, and lighthouses and small ports along a very long shore.
@@ -38,7 +39,7 @@ Inland, on the dry river Saguia el-Hamra, lay the zawiya of [Smara](/place/smara
 
 ## After 1975
 
-Spain administered Western Sahara until 1976. The Madrid Accords of 1975, says the United Nations mission for the territory, divided it between Morocco and Mauritania and handed over Spain's administrative responsibilities. War broke out between the Polisario Front on one side and Morocco and Mauritania on the other; Mauritania gave up its claims in 1979. {cite:minurso-background p.1 "colony of Spain|armed conflict|1979"} A Moroccan state commission traced 211 people reported missing in the conflict; 144 had died in or after armed clashes. {cite:ier-final-report-vol-1-fr p.68 "211|144"} What each side holds about the territory stands on [the page of the positions](/story/western-sahara-perspectives/).
+Spain administered Western Sahara until 1976. The [Madrid declaration](/event/madrid-declaration-1975/) of 14 November 1975 provided for a temporary administration. {cite:declaration-of-principles-on-western-sahara-1975-fr p.1 "14 novembre 1975|administration temporaire"} The United Nations legal opinion says that the agreement transferred administrative responsibilities without transferring sovereignty. {cite:un-s-2002-161 p.2 "did not transfer sovereignty|administrative"} Moroccan troops and the Polisario Front had already clashed on 31 October. {cite:us-army-area-handbook-series p.347 "first clashed on October 31, 1975|Haousa"} The front fought Morocco and Mauritania. Mauritania gave up its claims in 1979. {cite:minurso-background p.1 "colony of Spain|armed conflict|1979"} A Moroccan state commission traced 211 people reported missing in the conflict; 144 had died in or after armed clashes. {cite:ier-final-report-vol-1-fr p.68 "211|144"} What each side holds about the territory stands on [the page of the positions](/story/western-sahara-perspectives/).
 
 ## What remains
 

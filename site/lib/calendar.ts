@@ -397,7 +397,9 @@ export function reignsOf(r: Item, rules: RulerRules, isHouse: (id: string) => bo
       // A statement with a date is sure. So is one with no date, unless the source gives the office loosely.
       if (!office.loose || hasYear(row) || row.fromd || row.tod) sure = true;
     } else if (e[0] === 'ruler_of' && rules.ruler_of.includes(e[1]) && !left(e[1])) {
-      out.push({ person: r.id, kind: 'office', via: 'ruler_of', office: '', officeId: e[1], from: wholeYear(q.from), to: wholeYear(q.to), house });
+      const row: Reign = { person: r.id, kind: 'office', via: 'ruler_of', office: '', officeId: e[1], from: wholeYear(q.from), to: wholeYear(q.to), house };
+      if (goesOn(r, row, thisYear)) row.now = thisYear;
+      out.push(row);
       sure = true;
     }
   }

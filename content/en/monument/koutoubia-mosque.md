@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
 In 541 of the Hijra (1147) the [Almohads](/group/almohads/) [took the city](/event/almohad-conquest-of-marrakesh/) of [Marrakesh](/place/marrakech/) from the Almoravids {cite:hesperis-annual-volume-1934 p.25 "541 — 1147|substitués définitivement"}. They did not want to live there, above all because the mosques of the town faced the wrong way for prayer {cite:al-baydhaq-akhbar-al-mahdi-ibn-tumart p.268 "les Almohades refusèrent|les mosquées de votre"}. The jurists of the town proposed to pull the mosques down and build others. So the conquerors pulled down part of the great mosque of [Ali ibn Yusuf](/person/ali-ibn-yusuf/). They sold the women of the town, and a second chronicle adds the children {cite:al-baydhaq-akhbar-al-mahdi-ibn-tumart p.267 "en partie seulement|les femmes furent vendues|les enfants"}.
@@ -14,7 +15,7 @@ He built twice. Two French scholars, Henri Basset and Henri Terrasse, worked thi
 
 The historian [al-Nasiri](/person/ahmad-ibn-khalid-al-nasiri/) dates a building of the mosque to 553. Work began early in the month of Rabi II and ended in the middle of Sha'ban {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-1 p.156 "العشر الاول|منتصف شعبان"}. The museum's record has one founding date only, 1147.
 
-Who raised the minaret? Basset and Terrasse gave it to Abd al-Mu'min and his son [Abu Ya'qub Yusuf](/person/abu-yaqub-yusuf-i/) {cite:hesperis-vol-4 p.256 "construit sous|antérieur"}. They measured it at 67.50 metres, up to the top of the balls {cite:hesperis-vol-5 p.337 "mesure 67 m. 50 de haut|troisième quart"}. In the French translation of [Ibn Abi Zar](/person/ibn-abi-zar/), a historian of the Marinid period, [Ya'qub al-Mansur](/person/abu-yusuf-yaqub-al-mansur/) orders the whole mosque {cite:ibn-abi-zar-roudh-el-kartas p.338 "El-Koutoubyn|El-Mansour"}. The two scholars found a slip of the translator there: the Arabic speaks only of the minaret, and they doubted even that {cite:hesperis-vol-4 p.252 "erreur de Beaumier|pour le moins discutable"}. On their dating the tower, except perhaps its upper part, is older than the [Hassan Tower](/monument/hassan-tower/) in Rabat and the Giralda in Seville {cite:hesperis-vol-4 p.256 "Giralda|antérieur"}.
+Who raised the minaret? Basset and Terrasse gave it to Abd al-Mu'min and his son [Abu Yaqub Yusuf I](/person/abu-yaqub-yusuf-i/) {cite:hesperis-vol-4 p.256 "construit sous|antérieur"}. They measured it at 67.50 metres, up to the top of the balls {cite:hesperis-vol-5 p.337 "mesure 67 m. 50 de haut|troisième quart"}. In the French translation of [Ibn Abi Zar](/person/ibn-abi-zar/), a historian of the Marinid period, [Ya'qub al-Mansur](/person/abu-yusuf-yaqub-al-mansur/) orders the whole mosque {cite:ibn-abi-zar-roudh-el-kartas p.338 "El-Koutoubyn|El-Mansour"}. The two scholars found a slip of the translator there: the Arabic speaks only of the minaret, and they doubted even that {cite:hesperis-vol-4 p.252 "erreur de Beaumier|pour le moins discutable"}. On their dating the tower, except perhaps its upper part, is older than the [Hassan Tower](/monument/hassan-tower/) in Rabat and the Giralda in Seville {cite:hesperis-vol-4 p.256 "Giralda|antérieur"}.
 
 ## The mosque of the booksellers
 

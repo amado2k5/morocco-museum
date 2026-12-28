@@ -1,4 +1,5 @@
 {"v":1,"cites":[
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.283","hash":"1b2522e694f981f9","status":"verified","by":"hint","missing":["Sufri","Kharijites"],"hint":["troupeaux","quarante","104"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n282"},
 {"s":"source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume","loc":"p.334","hash":"8345d787cc6dc9ff","status":"verified","by":"hint","hint":["Deux mellahs","six mosquées","deux portes"],"offset":0,"leaf":"https://archive.org/details/reconnaissanceaufouc/page/n326"},
 {"s":"source/eugene-aubin-l-e-descos-le-maroc-daujourdhui","loc":"p.200","hash":"9dd3a327632a6b09","status":"verified","by":"hint","terms":["Moulay","Ismail","Meknes","Abid"],"missing":["Bukhari"],"hint":["esclaves ou affranchis","racheter les esclaves"],"offset":0,"leaf":"https://archive.org/details/lemarocdaujourdh00desc/page/n198"},
 {"s":"source/hesperis-annual-volume-1934","loc":"p.164","hash":"9435aa307cba5c12","status":"verified","by":"hint","terms":["Ziz"],"missing":["Caravans"],"hint":["Targa","esclaves","poudre d'or"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1934/page/n163"},
@@ -25,5 +26,6 @@
 {"s":"source/j-goulven-le-maroc","loc":"p.193","hash":"9d2a25a15963f3d6","status":"verified","by":"hint","terms":["Guir"],"missing":["French"],"hint":["jardins soigneu","barrages appropriés","arbres fruitiers"],"offset":0,"leaf":"https://archive.org/details/lemaroclesressou00gouluoft/page/n191"},
 {"s":"source/jules-erckmann-le-maroc-moderne","loc":"p.15","hash":"a65e97fc8670cb83","status":"verified","by":"hint","missing":["French"],"hint":["oasis fortifiées","Iche","ksour"],"offset":0,"leaf":"https://archive.org/details/lemarocmoderne00erckuoft/page/n13"},
 {"s":"source/walter-b-harris-tafilet","loc":"p.296","hash":"cb0855c964db0166","status":"verified","by":"hint","hint":["Sijilmassa was destroyed","local wars","shapeless ruins","mosque"],"offset":0,"leaf":"https://archive.org/details/tafiletnarrative00harr/page/n294"},
-{"s":"source/walter-b-harris-tafilet","loc":"p.304","hash":"2e0a18947d4bf986","status":"verified","by":"hint","terms":["Amazighs"],"missing":["British"],"hint":["ancient Amazighs","Sijilmassa","Wad Ziz"],"offset":0,"leaf":"https://archive.org/details/tafiletnarrative00harr/page/n302"}
+{"s":"source/walter-b-harris-tafilet","loc":"p.304","hash":"2e0a18947d4bf986","status":"verified","by":"hint","terms":["Amazighs"],"missing":["British"],"hint":["ancient Amazighs","Sijilmassa","Wad Ziz"],"offset":0,"leaf":"https://archive.org/details/tafiletnarrative00harr/page/n302"},
+{"s":"source/wikidata","loc":"Q63196745","hash":"d879d8e00b384b5f","status":"unverifiable-by-index"}
 ]}

@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, famine, epidemic, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
 Year after year Hassan led his court and army through the country, writes the journalist Walter Harris. {cite:walter-b-harris-morocco-that-was p.15 "rabble|capitals"} On these marches taxes were collected, the soldiers pillaged, and those who could fled. {cite:walter-b-harris-morocco-that-was p.16 "taxation|pillaged|fled"} He was in the land of the [Haha](/land/doukkala-abda-haha/) when his father [Muhammad](/person/muhammad-iv-of-morocco/) died, and the great men of [Marrakesh](/place/marrakech/) swore to him before he arrived. {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.244 "حاحة|مراكش"}
@@ -12,4 +13,4 @@ In 1295 AH came drought, hunger and epidemic, and great numbers died. {cite:al-n
 
 Foreign envoys pressed him to free the export of grain. He asked his people for advice in a public letter. {cite:al-nasiri-kitab-el-istiqca v.2 p.355 "grains|puissances"} Al-Nasiri answered that the Muslims had neither the strength nor the means for a war, and that war was a greater danger than trade. {cite:al-nasiri-kitab-el-istiqca v.2 p.364 "guerre|treve"} After fighting between the people of the [Rif](/land/rif/) and [Spain](/state/spain/) at Melilla, the sultan had to promise Spain four million riyals. {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.287 "أربعة|ملايين"}
 
-In 1893 he crossed the Atlas to the [Tafilalt](/land/tafilalt-and-ziz/) and came home a dying man. {cite:walter-b-harris-morocco-that-was p.24 "Tafilet|1893"} He died on the march through the [Tadla](/land/tadla-and-haouz/) in 1894. {cite:walter-b-harris-morocco-that-was p.27 "Tadla|1894"} His chamberlain [Ahmad ibn Musa](/person/ba-ahmed/) hid the death, and the body was carried on in its litter as if the sultan lived. {cite:walter-b-harris-morocco-that-was p.28 "palanquin|Chamberlain"} The tribes whose fields were burned are heard here only through a foreigner.
+In 1893 he crossed the Atlas to the [Tafilalt](/land/tafilalt-and-ziz/) and came home a dying man. {cite:walter-b-harris-morocco-that-was p.24 "Tafilet|1893"} He died on the march through the [Tadla](/land/tadla-and-haouz/) in 1894. {cite:walter-b-harris-morocco-that-was p.27 "Tadla|1894"} His chamberlain [Ba Ahmed](/person/ba-ahmed/) hid the death, and the body was carried on in its litter as if the sultan lived. {cite:walter-b-harris-morocco-that-was p.28 "palanquin|Chamberlain"} The tribes whose fields were burned are heard here only through a foreigner.
