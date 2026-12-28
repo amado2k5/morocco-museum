@@ -175,10 +175,10 @@
     "source/internet-archive": "books-public-domain/archive-org/{loc}/",
     "source/arabic-collections-online": "books-public-domain/aco/{loc}/",
     "source/hcp-census-2024": "modern/census/hcp/rgph-2024-population-legale.xlsx",
-    "source/wikidata": "wikidata/entities/",
-    "source/natural-earth": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.shp"
+    "source/wikidata": "wikidata/entities/"
   },
   "records": {
+    "source/natural-earth": {"path": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.shp"},
     "source/openstreetmap": {"path": "$MUSEUM_WORK/osm/overpass-admin.json", "says": [["tools/ingest/osm_admin_fetch.py", "ODbL 1.0, © OpenStreetMap contributors"]]},
     "source/islam-museum": {"path": "existing-museum/morocco-records.jsonl", "says": [["content/en/pages/licences.md", "The descriptions and the summaries of records kept by islam.museum (the fields `desc` and `x.summary`) are text of islam.museum, under CC BY-SA 4.0."]]},
     "source/periodo": {"path": "periods/periodo/"},
