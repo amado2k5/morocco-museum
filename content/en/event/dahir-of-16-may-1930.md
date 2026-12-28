@@ -13,6 +13,6 @@ Article 1 of the decree assigned tribal chiefs the offences that qaids heard els
 
 The French government instructed the resident general to refrain from enforcing the decree. The protests subsided, but the experience encouraged nationalists to organise on a wider scale. {cite:us-army-area-handbook-series p.83 "enforce|protest|nationalists"} The historian Abdallah Laroui places the decree among the events that preceded the appearance of political parties in Morocco. {cite:abdallah-laroui-the-history-of-the-maghrib p.378 "May|political|parties"}
 
-The library still needs the French Residency’s own explanation, a statement from the Amazigh movement and a study of the decree and the protests.
+As of 28 December 2026, the library needs the French Residency’s own explanation, a statement from the Amazigh movement and a study of the decree and the protests.
 
 <!-- verify-at-launch: the library holds the Residency’s reasons for the dahir of 16 May 1930, the Amazigh movement’s statement and scholarship on the dahir -->
