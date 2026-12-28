@@ -1,12 +1,14 @@
 ---
-by: Claude Opus 5.6
-written: 2026-12-27
+by: Claude Opus 5.6 and OpenAI Codex
+written: 2026-12-28
 care: violence
 ---
 
 In 1927 Mohammed ben Youssef, born in 1909, became sultan when his father [Yusuf](/person/yusef-of-morocco/) died. {cite:wikidata Q193874} In 1930 a [decree on Amazigh customary law](/event/dahir-of-16-may-1930/), which the [French](/state/french-protectorate-in-morocco/) administration wanted, turned a small national movement into a popular one. {cite:us-army-area-handbook-series p.83 "Berber|zahir|1930"} The French administration said that it would modernize the law; the nationalists saw an attempt to divide Moroccans. {cite:us-army-area-handbook-series p.83 "modernize|divide"}
 
-In the war years the Vichy French authorities brought in laws against Jews. {cite:us-army-area-handbook-series p.146 "Vichy|laws"} On what the sultan did about them, the memory of Moroccan Jews, the documents of the time and historians hold different positions.
+In the war years the Vichy French authorities brought in laws against Jews. {cite:us-army-area-handbook-series p.146 "Vichy|laws"} The decree of 31 October 1940 applied the French law of 3 October in the French zone of Morocco. It barred Jews from specified public offices. {cite:bulletin-officiel-1463-1940 p.2 "3 octobre 1940|fonctions|interdit"} A decree of 5 August 1941 applied the French law of 2 June 1941 in the same zone. {cite:bulletin-officiel-1502-1941 p.2 "5 AOUT 1941|2 Juin 1941|statut des Juifs"} A separate decree of 5 August required Moroccan Jews to register. {cite:bulletin-officiel-1502-1941 p.6 "recensement des juifs marocains|déclaration"}
+
+On what the sultan did about them, the memory of Moroccan Jews, the documents of the time and historians hold different positions.
 
 In January 1943 he met President Roosevelt during the conference at [Casablanca](/place/casablanca/). {cite:us-army-area-handbook-series p.85 "Roosevelt|Casablanca"} In January 1944 nationalists put before him a manifesto that asked for independence under his rule. {cite:manifesto-of-independence-1944-fr p.1 "Majesté|réformes"}
 
@@ -16,6 +18,6 @@ He was back on his throne in November 1955. {cite:us-army-area-handbook-series p
 
 In the autumn and winter of 1958 to 1959 the army, 20,000 men led by his son [Hassan](/person/hassan-ii-of-morocco/), was sent against a [rising in the Rif](/event/rif-uprising-1958/). {cite:us-army-area-handbook-series p.358 "Rif|20,000"} Morocco's truth commission later wrote that order was restored, at times at the price of grave violations {cite:ier-final-report-vol-2-fr p.42 "Rif|violations graves|Forces"}, and that it had not been able to finish the research. {cite:ier-final-report-vol-3-fr p.105 "Hoceima|recherche"} The state, the people of the Rif and historians tell these months differently. In 1960 the king took over the government himself, with Hassan as deputy {cite:us-army-area-handbook-series p.95 "1960|Hassan"}, and promised a constitution. He died suddenly in February 1961 after an operation. {cite:us-army-area-handbook-series p.96 "February 1961|surgery"}
 
-The library holds no account by Moroccan Jews of the sultan’s part in the anti-Jewish laws, no text of the dahirs or letters of the time on that matter and no academic study of it.
+As of 28 December 2026, the library lacks an account by Moroccan Jews of the sultan’s part in these laws, the letters of the time and an academic study of the matter.
 
-<!-- verify-at-launch: the library holds accounts by Moroccan Jews, the government’s dahirs and letters and an academic study of the sultan and the anti-Jewish laws -->
+<!-- verify-at-launch: the library holds accounts by Moroccan Jews, the government’s letters and an academic study of the sultan and the anti-Jewish laws -->
