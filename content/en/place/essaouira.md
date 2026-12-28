@@ -2,9 +2,10 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery, epidemic
+revised: OpenAI Codex, 2026-12-28
 ---
 
-Between 1760 and 1770 Sultan [Sidi Mohammed ben Abdallah](/person/mohammed-ben-abdallah/) founded a new port on the Atlantic coast, and lower customs drew people to it. {cite:leon-godard-description-et-histoire-du-maroc p.571 "Fondation de Mogador|privilèges"} Europeans called it Mogador; its Arabic name is Essaouira. A Frenchman named Cornut drew its straight streets, and Christian captives did much of the building. The sultan closed the port of Agadir to ruin the people of the Sous, who had defied him, and built this town in its place. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.25 "Cornut|captifs chrétiens"}
+In the 1760s Sultan [Sidi Mohammed ben Abdallah](/person/mohammed-ben-abdallah/) founded a new port on the Atlantic coast, and lower customs drew people to it. {cite:leon-godard-description-et-histoire-du-maroc p.571 "Fondation de Mogador|privilèges"} Eugène Aubin gives 1760 for the foundation. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.25 "Mogador|1760|Cornut"} A guidebook dates it to 1765. {cite:le-maroc-monmarche p.179 "1765|Mohammed Ben Abd Allah"} Europeans called it Mogador; its Arabic name is Essaouira. A Frenchman named Cornut drew its straight streets, and Christian captives did much of the building. The sultan closed the port of Agadir to ruin the people of the Sous, who had defied him, and built this town in its place. {cite:eugene-aubin-l-e-descos-le-maroc-daujourdhui p.25 "Cornut|captifs chrétiens"}
 
 The shore had a longer past. At the [Mogador Island site](/monument/mogador-island-site/) the excavators found Punic pottery and fragments of lamps. {cite:hesperis-annual-volume-1954 p.484 "Mogador|punique|lampes"} Romans left a cistern, tombs and jars on the island, and purple dye was made there from sea snails under King Juba II. {cite:hesperis-annual-volume-1955 p.219 "Romains|Mogador"} In 1506 the Portuguese built a castle there; the next year thirteen Christians who had been enslaved in Safi escaped to it. {cite:budgett-meakin-the-land-of-the-moors p.228 "castle of Mogador|thirteen Christian slaves"}
 
