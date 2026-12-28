@@ -41,7 +41,7 @@ export const berlinBase = (id: string | number, side: 'vs' | 'rs'): string => `b
 // Not on the list, because the host of their pictures says no in its robots.txt (schema/closed-sites.json; decision
 // D63): the American Numismatic Society (numismatics.org), the Smithsonian (ids.si.edu) and the Wellcome Collection
 // (wellcomecollection.org). The harvest still holds such files; a line that names a closed host is never live.
-export const SOURCES = ['met', 'cleveland', 'walters', 'nga', 'berlin', 'commons', 'later'] as const;
+export const SOURCES = ['met', 'cleveland', 'walters', 'nga', 'berlin', 'commons', 'book-plates', 'later'] as const;
 export type SourceName = (typeof SOURCES)[number];
 
 /** Every harvested picture of the named sources (all when none is named) that has a live line, in a stable order. */
@@ -76,6 +76,14 @@ export function* originals(sources: readonly string[] = SOURCES, live: Iterable<
   if (sources.includes('later')) {
     for (const [museum, dir] of LATER) {
       for (const f of list(dir)) if (/^\d+\.jpg$/.test(f)) yield { base: laterBase(museum, f.slice(0, -4)), path: `${dir}/${f}`, source: 'later' };
+    }
+  }
+  if (sources.includes('book-plates')) {
+    const root = 'images/book-plates';
+    for (const file of list(root)) {
+      if (/^[a-z0-9-]+\.png$/.test(file)) {
+        yield { base: `book-plates/${file.slice(0, -4)}`, path: `${root}/${file}`, source: 'book-plates' };
+      }
     }
   }
   if (sources.includes('commons')) {

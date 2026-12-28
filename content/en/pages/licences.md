@@ -59,7 +59,7 @@ The museum is not part of the Copernicus programme. Neither the programme nor th
 
 Each picture keeps the licence and the credit of its source. Both are named in the caption of the picture, with a link to the original at its holder or to the picture file at its source. The museum copies a picture only when its licence allows reuse.
 
-The pictures come from the Metropolitan Museum of Art and Wikimedia Commons. The collections table below gives their terms.
+The collections table gives the terms for pictures from the Metropolitan Museum of Art and Wikimedia Commons. The granary photographs come from Robert Montagne’s [Un magasin collectif de l’Anti-Atlas](/source/robert-montagne-un-magasin-collectif-de-lanti-atlas/), published in 1930. The library lists this edition as public domain.
 
 ## Collections and datasets
 

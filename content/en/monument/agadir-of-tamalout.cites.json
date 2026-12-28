@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/robert-montagne-un-magasin-collectif-de-lanti-atlas","loc":"p.70","hash":"9f5089ffc6927906","status":"verified","by":"hint","hint":["Tamalout","Id Nouh","Sirwa"],"offset":0,"leaf":"https://archive.org/details/IA41539901_0034/page/n68"},
+{"s":"source/robert-montagne-un-magasin-collectif-de-lanti-atlas","loc":"p.74","hash":"84d24a90d007351d","status":"verified","by":"hint","terms":["Nouh"],"hint":["Intérieur","Id Nouh"],"offset":0,"leaf":"https://archive.org/details/IA41539901_0034/page/n72"},
+{"s":"source/robert-montagne-un-magasin-collectif-de-lanti-atlas","loc":"p.88","hash":"324b221805de4a98","status":"verified","by":"hint","missing":["Grain"],"hint":["Id Nouh","centre économique","citerne","siège"],"offset":0,"leaf":"https://archive.org/details/IA41539901_0034/page/n86"},
+{"s":"source/robert-montagne-un-magasin-collectif-de-lanti-atlas","loc":"p.88","hash":"84d24a90d007351d","status":"verified","by":"hint","terms":["Nouh"],"hint":["modèles","Tinider"],"offset":0,"leaf":"https://archive.org/details/IA41539901_0034/page/n86"}
+]}

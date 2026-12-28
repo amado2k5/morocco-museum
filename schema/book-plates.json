@@ -1,0 +1,28 @@
+{
+  "plates": [
+    {
+      "name": "tasgent",
+      "book": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+      "label": "The agadir of Tasgent",
+      "figure": 11,
+      "leaf": 53,
+      "credit": "From Robert Montagne, Un magasin collectif de l’Anti-Atlas (1930), figure 11"
+    },
+    {
+      "name": "tamalout",
+      "book": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+      "label": "The agadir of Tamalout",
+      "figure": 15,
+      "leaf": 69,
+      "credit": "From Robert Montagne, Un magasin collectif de l’Anti-Atlas (1930), figure 15"
+    },
+    {
+      "name": "imlil",
+      "book": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+      "label": "The agadir of Imlil",
+      "figure": 19,
+      "leaf": 85,
+      "credit": "From Robert Montagne, Un magasin collectif de l’Anti-Atlas (1930), figure 19"
+    }
+  ]
+}

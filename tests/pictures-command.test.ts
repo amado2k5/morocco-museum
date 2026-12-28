@@ -248,6 +248,8 @@ test('a file of the drive that has no live line gives no record', () => {
 
 test('a person who may be living is marked, and gets a picture only when a line of the review says that a reader judged it', () => {
   const c = copy();
+  // This fixture tests the people in its own set, without hand links from the catalogue.
+  c.edit('schema/picture-links.json', (v) => { v.add = []; });
   c.lines(join(c.repo, 'data', 'place', 'zz-test-00.jsonl'), [place('zz-a', 'Zz A')]);
   const person = (id: string, p18: string, dates: Json): Json => ({ id: `person/${id}`, kind: 'person', label: 'Hassan Zzname', desc: 'A person of the test.', tie: 'Born in Morocco.', ...dates, rel: [['born_in', 'place/zz-a', { s: 0 }], ['lives_in', 'place/zz-a', { s: 0 }], ['buried_in', 'place/zz-a', { s: 0 }]], x: { p18, commonscat: `Zz ${id}` }, src: SRC, prov: { by: 'test', v: 1 } });
   c.lines(join(c.repo, 'data', 'person', 'zz-test-00.jsonl'), [person('zz-born', 'View 9001.jpg', { start: { y: 1950, p: 'year' } }), person('zz-dead', 'View 9003.jpg', { start: { y: 1950, p: 'year' }, end: { y: 1990, p: 'year' } }), person('zz-unknown', 'View 9002.jpg', {})]);

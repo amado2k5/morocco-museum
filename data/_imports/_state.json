@@ -26,6 +26,7 @@
   "harvest_manifest-requests-morocco-today.jsonl": "eef2596e33357bd6",
   "harvest_manifest-requests-notice.jsonl": "da1b717b4af22091",
   "harvest_manifest-requests-phase-b.jsonl": "2bc5c08b85e5d1d1",
+  "harvest_manifest-requests-plates.jsonl": "e5dd819199c9b2fc",
   "harvest_manifest-requests-portraits.jsonl": "2652aca9242d92b0",
   "harvest_manifest-requests-qarawiyyin-foundation.jsonl": "e1f0b47d0f0a674d",
   "harvest_manifest-requests-qarawiyyin-study.jsonl": "ea9c6b41c005e3ac",
@@ -117,6 +118,12 @@
   },
   "walters": {
    "list": "b373810e2d55d9e2",
+   "new": 0,
+   "changed": 0,
+   "gone": 0
+  },
+  "book-plates": {
+   "list": "5ca714be265930bb",
    "new": 0,
    "changed": 0,
    "gone": 0
