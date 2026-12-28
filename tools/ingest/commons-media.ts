@@ -51,6 +51,7 @@ export const SETS: string[] = [HAND, 'phase-b-doors', 'phase-b-portraits'];
 export const WAITING: string[] = [
   'stone-age-in-morocco',
   'ait-benhaddou', 'kasbah-of-the-udayas', 'kasbahs-in-morocco', 'medina-of-essaouira', 'medina-of-fes', 'medina-of-marrakech', 'mellahs', 'zawiyas-in-morocco',
+  'kasbah-taourirt', 'mausoleum-of-mohammed-v', 'saadian-tombs', 'tafilalt-sijilmasa',
 ];
 
 /** A JSON file of the repository whose problems stop the tool. */

@@ -3,8 +3,8 @@
   "looked": [
     {
       "set": "hand-picked",
-      "pictures": 10,
-      "how": "the Jebel Irhoud picture and nine individual choices checked against the Commons file pages at up to 1,500 pixels",
+      "pictures": 17,
+      "how": "the Jebel Irhoud picture and sixteen individual choices checked against the Commons file pages at up to 1,500 pixels",
       "at": "2026-12-28"
     },
     {
@@ -65,6 +65,48 @@
     }
   ],
   "pictures": [
+    {
+      "id": "media/commons-57529734",
+      "shows": "A succession of arches spans a narrow street between tall walls.",
+      "say": "ok",
+      "sha256": "cd7080d1e2714e7c6009f08ed4759bbbebb0ba7a56bd13e515c5c3197b688553"
+    },
+    {
+      "id": "media/commons-94799345",
+      "shows": "An iron grille frames the synagogue ark, with French and Hebrew writing on the velvet in front.",
+      "say": "ok",
+      "sha256": "169aa2a2ab6533a72e3b81d5b1b99b63a172e2b2de46b4032141695dd179c1e3"
+    },
+    {
+      "id": "media/commons-973104",
+      "shows": "A bird perches on the tiled roof above a recessed arch in a red wall.",
+      "say": "ok",
+      "sha256": "525e9d7c8eeb10cfd57f05f9af0ecaa3009ceb800f62afa2164d46272f4795be"
+    },
+    {
+      "id": "media/commons-153933390",
+      "shows": "Three arches stand below the green roof of a white building at the top of a flight of steps.",
+      "say": "ok",
+      "sha256": "4845696765f4726c6bf3af3f0ff7650b07204c40a56ee4fea71a2d28257ba603"
+    },
+    {
+      "id": "media/commons-130161247",
+      "shows": "Rows of small windows run along the earthen walls of a courtyard.",
+      "say": "ok",
+      "sha256": "7f7e7b24aa502929d6b0943958a2388458081b00cb3f6aa2baf425cb16d614c6"
+    },
+    {
+      "id": "media/commons-106449612",
+      "shows": "Two square towers flank an arched entrance in a long earthen wall.",
+      "say": "ok",
+      "sha256": "c3ed43d7cdbfc0d1f2db7857b0c6dc1eb692f04cd725eaa35052db3e3319f078"
+    },
+    {
+      "id": "media/commons-24416907",
+      "shows": "A wooden gallery with rows of arches and carved panels overlooks the courtyard.",
+      "say": "ok",
+      "sha256": "da7ae18eb44a8423561716dcac6b4d16aa7ad2bee8c5384e5fbd40bb3f996bba"
+    },
     {
       "id": "media/commons-53952153",
       "shows": "A painted canopy projects over a narrow passage, with blue and white tiles beside a door on the right.",
