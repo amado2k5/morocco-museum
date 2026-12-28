@@ -128,6 +128,575 @@
       "imp": 3
     },
     {
+      "id": "place/massa-river",
+      "kind": "river",
+      "label": "Massa River",
+      "desc": "Erckmann describes a landing place just south of the mouth of the Massa.",
+      "names": [
+        {
+          "t": "وادي ماسة",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Oued Massa",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "rel": [
+        [
+          "in_land",
+          "land/souss-and-anti-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/jules-erckmann-le-maroc-moderne",
+          "loc": "p.81"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q39755",
+          "url": "https://www.wikidata.org/wiki/Q39755",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The river reaches the sea on the coast of the Sous.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q39755"
+      }
+    },
+    {
+      "id": "place/loukkos-river",
+      "kind": "river",
+      "label": "Loukkos River",
+      "desc": "The ancient town of Lixus stood on the right bank of the Loukkos.",
+      "names": [
+        {
+          "t": "واد لوكوس",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Loukkos",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "geo": [
+        35.20417,
+        -6.14278
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Point shown",
+          "v": "Mouth",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/stephane-gsell-histoire-ancienne-de-lafrique-du-nord",
+          "loc": "v.2 p.192"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q52598",
+          "url": "https://www.wikidata.org/wiki/Q52598",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The river reaches the Atlantic near Larache.",
+      "x": {
+        "gs": 1
+      },
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q52598"
+      }
+    },
+    {
+      "id": "place/ziz-river",
+      "kind": "river",
+      "label": "Ziz River",
+      "desc": "The Ziz runs south from the High Atlas towards the Tafilalt.",
+      "names": [
+        {
+          "t": "نهر زيز",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Ziz",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "geo": [
+        32.2532497,
+        -4.8535631
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_land",
+          "land/tafilalt-and-ziz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Point shown",
+          "v": "A point on the upper Ziz",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/augustin-bernard-le-maroc",
+          "loc": "p.45"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q207053",
+          "url": "https://www.wikidata.org/wiki/Q207053",
+          "at": "2026-12"
+        },
+        {
+          "id": "source/openstreetmap",
+          "loc": "way/152326069",
+          "url": "https://www.openstreetmap.org/way/152326069",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The river waters the Tafilalt.",
+      "x": {
+        "gs": 2
+      },
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q207053"
+      }
+    },
+    {
+      "id": "place/draa-river",
+      "kind": "river",
+      "label": "Draa River",
+      "desc": "The Dades and the Idermi meet to form the Draa.",
+      "names": [
+        {
+          "t": "وادي درعة",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Drâa",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "geo": [
+        30.91222,
+        -6.75972
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_land",
+          "land/draa",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Point shown",
+          "v": "Headwaters",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume",
+          "loc": "p.324"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q486636",
+          "url": "https://www.wikidata.org/wiki/Q486636",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The river waters the oases of the Draa valley.",
+      "x": {
+        "gs": 1
+      },
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q486636"
+      }
+    },
+    {
+      "id": "place/sebou-river",
+      "kind": "river",
+      "label": "Sebou River",
+      "desc": "The Sebou comes down from the Middle Atlas.",
+      "names": [
+        {
+          "t": "سبو",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Sebou",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "geo": [
+        34.26389,
+        -6.68167
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_land",
+          "land/gharb-and-sebou",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Point shown",
+          "v": "Near the mouth",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume",
+          "loc": "p.135"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q1129810",
+          "url": "https://www.wikidata.org/wiki/Q1129810",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The river crosses the plain of the Gharb.",
+      "x": {
+        "gs": 1
+      },
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q1129810"
+      },
+      "flags": [
+        "rough-position"
+      ]
+    },
+    {
+      "id": "place/moulouya-river",
+      "kind": "river",
+      "label": "Moulouya River",
+      "desc": "The Moulouya begins near the peak of the Ayachi.",
+      "names": [
+        {
+          "t": "وادي ملوية",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Moulouya",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "geo": [
+        35.12278,
+        -2.34444
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_land",
+          "land/moulouya-east-figuig",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Point shown",
+          "v": "Mouth",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/augustin-bernard-le-maroc",
+          "loc": "p.45"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q1146608",
+          "url": "https://www.wikidata.org/wiki/Q1146608",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The river runs through eastern Morocco to the Mediterranean.",
+      "x": {
+        "gs": 1
+      },
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q1146608"
+      }
+    },
+    {
+      "id": "place/dades-river",
+      "kind": "river",
+      "label": "Dadès River",
+      "desc": "The Dades joins the Idermi in the country below the High Atlas.",
+      "names": [
+        {
+          "t": "وادي دادس",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Dadès",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "rel": [
+        [
+          "in_land",
+          "land/draa",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume",
+          "loc": "p.324"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q1156988",
+          "url": "https://www.wikidata.org/wiki/Q1156988",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The two rivers meet to form the Draa.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q1156988"
+      }
+    },
+    {
+      "id": "place/oum-er-rbia-river",
+      "kind": "river",
+      "label": "Oum Er-Rbia River",
+      "desc": "The Oum er-Rbia takes its water from the Middle Atlas.",
+      "names": [
+        {
+          "t": "نهر أم الربيع",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Oum Errabiaa",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "geo": [
+        33.32,
+        -8.33806
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_land",
+          "land/tadla-and-haouz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Point shown",
+          "v": "Mouth",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume",
+          "loc": "p.135"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q1778840",
+          "url": "https://www.wikidata.org/wiki/Q1778840",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The river waters the Tadla plain.",
+      "x": {
+        "gs": 1
+      },
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q1778840"
+      }
+    },
+    {
+      "id": "place/sous-river",
+      "kind": "river",
+      "label": "Sous River",
+      "desc": "Foucauld names the Sous among the rivers that rise in the High Atlas.",
+      "names": [
+        {
+          "t": "وادي سوس",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Oued Souss",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "geo": [
+        30.36389,
+        -9.60389
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_land",
+          "land/souss-and-anti-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Point shown",
+          "v": "Mouth",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume",
+          "loc": "p.135"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q2883844",
+          "url": "https://www.wikidata.org/wiki/Q2883844",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The river runs west through the Sous valley.",
+      "x": {
+        "gs": 1
+      },
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q2883844"
+      }
+    },
+    {
+      "id": "place/tensift-river",
+      "kind": "river",
+      "label": "Tensift River",
+      "desc": "Al-Idrisi describes a bridge over the Tensift near Marrakesh.",
+      "names": [
+        {
+          "t": "تانسيفت",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Tensift",
+          "lang": "fr",
+          "s": 1
+        }
+      ],
+      "geo": [
+        32.03278,
+        -9.34417
+      ],
+      "geop": "approx",
+      "rel": [
+        [
+          "in_land",
+          "land/tadla-and-haouz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Point shown",
+          "v": "Mouth",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/al-idrisi-nuzhat-al-mushtaq",
+          "loc": "p.111"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q2371903",
+          "url": "https://www.wikidata.org/wiki/Q2371903",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The river runs through the Haouz.",
+      "x": {
+        "gs": 1
+      },
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q2371903"
+      }
+    },
+    {
       "id": "place/taforalt-cave",
       "kind": "cave",
       "label": "Taforalt Cave",

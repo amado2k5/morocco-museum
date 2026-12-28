@@ -17,6 +17,7 @@
   "harvest_manifest-requests-doors.jsonl": "f9ec86a4ca00eb65",
   "harvest_manifest-requests-fez.jsonl": "8e6068c3f94e28c8",
   "harvest_manifest-requests-git.jsonl": "67126060369d2472",
+  "harvest_manifest-requests-green.jsonl": "465e46d921c1fee2",
   "harvest_manifest-requests-hoffman.jsonl": "d069ffb2de63f02f",
   "harvest_manifest-requests-ircam-docs.jsonl": "ea18732551ff4a9d",
   "harvest_manifest-requests-irhoud.jsonl": "fbc565d7c76ba97d",
@@ -25,6 +26,7 @@
   "harvest_manifest-requests-monuments.jsonl": "b177f235955d2f7c",
   "harvest_manifest-requests-morocco-today.jsonl": "eef2596e33357bd6",
   "harvest_manifest-requests-notice.jsonl": "da1b717b4af22091",
+  "harvest_manifest-requests-ouali.jsonl": "b061552e8ba42402",
   "harvest_manifest-requests-phase-b.jsonl": "2bc5c08b85e5d1d1",
   "harvest_manifest-requests-plates.jsonl": "e5dd819199c9b2fc",
   "harvest_manifest-requests-portraits.jsonl": "2652aca9242d92b0",
@@ -147,7 +149,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "c7deadc8b10afc52",
+   "list": "68c2c1dd725d4e48",
    "new": 0,
    "changed": 0,
    "gone": 0

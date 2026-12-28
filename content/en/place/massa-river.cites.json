@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/al-bakri-description-de-lafrique-septentrionale","loc":"p.305","hash":"6381e7eb120a000c","status":"verified","by":"hint","missing":["Long","Massa"],"hint":["ribat très fréquenté","foire"],"offset":0,"leaf":"https://archive.org/details/fr103andalus05/page/n304"},
+{"s":"source/hesperis-vol-3","loc":"p.251","hash":"7c335fb8f62ce2f3","status":"verified","by":"hint","terms":["Montagne"],"hint":["rive droite","rive gauche","Sidi Ouassei","pirogues"],"offset":0,"leaf":"https://archive.org/details/hesprisarchive03raba/page/n249"},
+{"s":"source/jules-erckmann-le-maroc-moderne","loc":"p.81","hash":"4f7d302b42e4c163","status":"verified","by":"hint","hint":["neuf villages","haies épaisses","pierre sèche"],"offset":0,"leaf":"https://archive.org/details/lemarocmoderne00erckuoft/page/n79"},
+{"s":"source/jules-erckmann-le-maroc-moderne","loc":"p.81","hash":"cb6c93b81ffbacdb","status":"verified","by":"hint","terms":["Sidi","Ouasi"],"hint":["Oued Massa","débarquer","embouchure"],"offset":0,"leaf":"https://archive.org/details/lemarocmoderne00erckuoft/page/n79"}
+]}
