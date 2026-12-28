@@ -210,6 +210,22 @@
       "note": "The roster is headed Maroc and carries the print date 5 January 2024. CAF published the team lists on 6 January 2024 for the tournament named Côte d’Ivoire 2023."
     },
     {
+      "slug": "caf-morocco-2025",
+      "label": "Morocco squad list for the 2025 Africa Cup of Nations",
+      "body": "Confederation of African Football",
+      "symbol": null,
+      "date": null,
+      "type": "squad list",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.cafonline.com/media/ea4b2wq3/maroc.pdf",
+      "file": "documents/official/phase-b/caf-morocco-2025.pdf",
+      "sha256": "7791c02c3bfdc7d6b21b0bd271e64dff43c30546d14d41ed48d2f28e31b3e114",
+      "pages": 1,
+      "note": "The one-page list is headed Maroc. The CAF announcement for the 2025 Africa Cup of Nations identifies the team. The sheet itself has no printed date."
+    },
+    {
       "slug": "caf-u20-2025",
       "label": "Morocco squad list for the 2025 Under-20 Africa Cup of Nations",
       "body": "Confederation of African Football",
