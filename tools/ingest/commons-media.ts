@@ -104,6 +104,9 @@ function main(): void {
   for (const set of sets) {
     const own = [...manifest].filter(([p]) => p.startsWith(`images/commons/${set}/`) && /\/\d+\.[^./]+$/.test(p));
     if (!own.length && set !== HAND) throw new Error(`There is no Commons set "${set}" in the harvest`);
+    // The sidecars of all these files are read, even when the review refuses a picture or
+    // another set holds the same file. Record those inputs so a changed file is checked again.
+    for (const [, line] of own) took.push(line);
     candidates[set] = 0;
     // The sidecars are read once and kept in a work file: the harvest drive is slow with many small files.
     const loaded = loadJsonFiles<Sidecar>(`commons-${set}`, new Map(own.map(([p, l]) => [sidecarOf(p), l.sha256!])), (raw) => raw as Sidecar);
