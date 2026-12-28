@@ -28,6 +28,38 @@
       "note": "The PDF gives September 2026 and the journal page gives 10 October 2026. The year is common to both."
     },
     {
+      "slug": "bulletin-officiel-1463-1940",
+      "label": "Bulletin officiel of the French Protectorate in Morocco, 8 November 1940",
+      "type": "issue of the official bulletin",
+      "body": "French Protectorate in Morocco",
+      "symbol": "N° 1463",
+      "date": "1940-11-08",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://bomaroc.com/bo/fr/1463/pdf",
+      "file": "documents/official/phase-b/bo1463-fr.pdf",
+      "sha256": "cbae459f6000b9b1fb449754b9143745368bcd98208929fa5824d1d37f770a99",
+      "pages": 16,
+      "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The decree of 31 October 1940 opens on printed page 1054."
+    },
+    {
+      "slug": "bulletin-officiel-1502-1941",
+      "label": "Bulletin officiel of the French Protectorate in Morocco, 8 August 1941",
+      "type": "issue of the official bulletin",
+      "body": "French Protectorate in Morocco",
+      "symbol": "N° 1502",
+      "date": "1941-08-08",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://bomaroc.com/bo/fr/1502/pdf",
+      "file": "documents/official/phase-b/bo1502-fr.pdf",
+      "sha256": "298eaabbc302860b4886d93c22478a8287ca0a5c7147a7d038441986ccc09ead",
+      "pages": 35,
+      "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The decrees of 5 August 1941 open on printed pages 794, 797 and 798."
+    },
+    {
       "slug": "bulletin-officiel-918-1930",
       "type": "issue of the official bulletin",
       "label": "Bulletin officiel of the French Protectorate in Morocco, 30 May 1930",
