@@ -19,6 +19,28 @@
       "note": "The 1961 protocol appears on printed page 1013, leaf 63. The joint communiqué from Bamako follows on page 1014, leaf 64."
     },
     {
+      "slug": "aziza-2023-rif-uprising",
+      "label": "La révolte des Rifains contre le Makhzen marocain (1958-1959)",
+      "body": "Revista de Estudios Internacionales Mediterráneos",
+      "symbol": null,
+      "date": "2023",
+      "kind": "pdf",
+      "lic": "read-only",
+      "basis": "CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "read": "2026-12-28",
+      "url": "https://revistas.uam.es/reim/article/download/reim2023_34_04/reim2023_34_04",
+      "file": "documents/official/phase-b/aziza-2023-rif-uprising.pdf",
+      "sha256": "f6c2bcc3a2e28b23c539f8a41b8ef5d5d02a1fb896e39d7463820a28628c2e23",
+      "pages": 21,
+      "type": "article",
+      "record": "article",
+      "authors": [
+        "Mimoun Aziza"
+      ],
+      "doi": "10.15366/reim2023.34.002"
+    },
+    {
       "slug": "baihaqi-2026-fatima-al-fihri",
       "label": "The Civilizational and Intellectual Legacy of Fatimah al-Fihri in the History of Islamic Education in Fez since 859 CE",
       "record": "article",
@@ -156,6 +178,38 @@
       "sha256": "c9ac09e24777eee4344f1eea629413f6b976763393c7a576e57601395c0062c8",
       "pages": 1,
       "note": "The roster is headed Maroc and carries the print date 5 January 2024. CAF published the team lists on 6 January 2024 for the tournament named Côte d’Ivoire 2023."
+    },
+    {
+      "slug": "caf-u20-2025",
+      "label": "Morocco squad list for the 2025 Under-20 Africa Cup of Nations",
+      "body": "Confederation of African Football",
+      "symbol": null,
+      "date": "2025-04-29",
+      "type": "squad list",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.cafonline.com/media/qjlbd0io/morocco-squad-list-u20.pdf",
+      "file": "documents/official/phase-b/caf-u20-2025.pdf",
+      "sha256": "0c7e9a4fdd4d531a473bb7c53a6cd93a032dec83f3d876ddb100a9e96884a047",
+      "pages": 1,
+      "note": "The date is the print date of the roster. The CAF announcement identifies the competition as the 2025 Under-20 Africa Cup of Nations."
+    },
+    {
+      "slug": "caf-women-2024",
+      "label": "Morocco squad list for the Women’s Africa Cup of Nations, Morocco 2024",
+      "body": "Confederation of African Football",
+      "symbol": null,
+      "date": "2025-07-04",
+      "type": "squad list",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.cafonline.com/media/dygleukk/maroc.pdf",
+      "file": "documents/official/phase-b/caf-women-2024.pdf",
+      "sha256": "9bf57d9dd4b300f2c668d0b034ff9062d3e4d629ad559530aeb3a17b7ecdc9e6",
+      "pages": 2,
+      "note": "The date is the print date of the roster. The CAF announcement identifies the competition as the Women’s Africa Cup of Nations, Morocco 2024."
     },
     {
       "slug": "diamond-2021-old-pedagogies-wise-education",
