@@ -431,7 +431,11 @@ def pdf_pages(path: Path, layout: bool = True) -> list[str]:
 
 
 def letters_on_a_page(texts: list[str]) -> float:
-    return sum(c.isalpha() for t in texts for c in t) / max(1, len(texts))
+    """Repeated watermarks and download notices can be the only text in a scanned PDF."""
+    lines = [[line.strip() for line in text.splitlines()] for text in texts]
+    repeated = set(lines[0]).intersection(*lines[1:]) if len(lines) > 1 else set()
+    visible = (line for page in lines for line in page if line not in repeated)
+    return sum(c.isalpha() for line in visible for c in line) / max(1, len(texts))
 
 
 def reading_of(original: Path, raw: Path) -> Path:
@@ -688,6 +692,7 @@ def made_texts(entry: dict, original: Path, raw: Path, work: Path) -> tuple[list
     # A reading that the ground work made anew is read anew: the citations are then checked against it.
     reading = reading_of(original, raw)
     if entry['kind'] == 'pdf' and reading.is_file():
+        stamp['v'] = 4
         stamp['reading'] = sha256(reading)
     note = folder / 'made.json'
     old = json.loads(note.read_text(encoding='utf-8')) if note.exists() else {}
