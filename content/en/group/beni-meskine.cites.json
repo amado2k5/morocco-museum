@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/le-maroc-monmarche","loc":"p.119","hash":"618163af2c5a7877","status":"verified","by":"hint","missing":["Sundays"],"hint":["Meskine","27 octobre 1912","marché le dimanche"],"offset":0,"leaf":"https://archive.org/details/lemarocpublisous00monm/page/n117"},
+{"s":"source/villes-et-tribus-du-maroc-vol-2","loc":"p.184","hash":"70d1a7bf9c9467ee","status":"verified","by":"hint","terms":["Mzab","Chaouia","Beni"],"missing":["Achach","Meskine"],"hint":["Châouïa","Béni Meskîn","territoire"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu02missuoft/page/n182"},
+{"s":"source/villes-et-tribus-du-maroc-vol-2","loc":"p.28","hash":"492f0197fdd05ff1","status":"verified","by":"hint","terms":["Borouj","Settat","Beni"],"missing":["Meskine"],"hint":["21 septembre 1914","intérêts économiques","Settat"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu02missuoft/page/n26"},
+{"s":"source/villes-et-tribus-du-maroc-vol-2","loc":"p.28","hash":"70d1a7bf9c9467ee","status":"verified","by":"hint","terms":["Chaouia","Beni"],"missing":["Mzab","Achach","Meskine"],"hint":["étrangère aux Chaouïa","Meskîn"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu02missuoft/page/n26"}
+]}
