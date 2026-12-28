@@ -613,3 +613,12 @@ A language model (Gemini) was asked for its view on the general question. It adv
 2. Leave the date and place open in the record and give the two readings in the account. Check the passages on both towns against it.
 
 **Pick:** 2. The identification is disputed. The town accounts and the record need to agree with the account of the ruler.
+
+## 50. Orders 23 and 24: the print date of Gibb’s translation
+
+**Found.** The harvest list calls the book public domain on the strength of its 1929 publication. Leaf 7 of scan dli.ernet.16353 gives 1929 for the first publication in this series and 1963 for the fifth impression. The catalogue now gives the date of the copy. The source has 47 citations on six pages. D54 keeps the class named by a harvest list, even when the year in the catalogue changes.
+
+1. Keep the list’s class pending an examination of the edition.
+2. Recheck the list against the fifth impression. If the evidence does not support copying, record a read-and-cite class and check the six accounts for quotations.
+
+**Pick** 2. The year on which the harvest based its decision is the year of the first publication in the series. The evidence for this copy needs a separate reading.

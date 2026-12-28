@@ -2,9 +2,10 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
-At [Meknes](/place/meknes/) the news reached Ismail that his brother [al-Rashid](/person/al-rashid-of-morocco/) was dead. He was his brother's deputy in the [Gharb](/land/gharb-and-sebou/). {cite:al-nasiri-kitab-el-istiqca v.1 p.88 "khalifa|Garb"} He was proclaimed on 14 April 1672, at the age of twenty-six. {cite:al-ifrani-nuzhat-al-hadi v.2 p.525 "Ismaïl|1082|Fez-la-Neuve"} [Fez](/place/fez/) soon chose his nephew [Ahmad ibn Mahraz](/person/ahmed-ben-mehrez/), and held out against Ismail for fourteen months. {cite:al-nasiri-kitab-el-istiqca v.1 p.91 "quatorze mois|pardonna"} When he took [Marrakesh](/place/marrakech/) from the same nephew, he gave it to plunder, had seven chiefs killed and thirty blinded with fire. {cite:al-nasiri-kitab-el-istiqca v.1 p.95 "pillage|brûlés"}
+At [Meknes](/place/meknes/) the news reached Ismail that his brother [al-Rashid](/person/al-rashid-of-morocco/) was dead. He was his brother's deputy in the [Gharb](/land/gharb-and-sebou/). {cite:al-nasiri-kitab-el-istiqca v.1 p.88 "khalifa|Garb"} He was proclaimed on 14 April 1672, at the age of twenty-six. {cite:al-ifrani-nuzhat-al-hadi v.2 p.525 "Ismaïl|1082|Fez-la-Neuve"} [Fez](/place/fez/) soon chose his nephew [Ahmed Ben Mehrez](/person/ahmed-ben-mehrez/), and held out against Ismail for fourteen months. {cite:al-nasiri-kitab-el-istiqca v.1 p.91 "quatorze mois|pardonna"} When he took [Marrakesh](/place/marrakech/) from the same nephew, he gave it to plunder, had seven chiefs killed and thirty blinded with fire. {cite:al-nasiri-kitab-el-istiqca v.1 p.95 "pillage|brûlés"}
 
 His army rested on the [Abid al-Bukhari](/group/abid-al-bukhari/), Black soldiers whom his officials bought in the towns or gathered from the tribes. {cite:al-nasiri-al-salawi-kitab-al-istiqsa-li-akhbar-duwal-vol-4 p.36 "ابن العياشى|والاماء من فاس"} A secretary, Alilich, brought him a register of the enslaved Black men who had served in the army of [Ahmad al-Mansur](/person/ahmad-al-mansur/). Ismail sent him to collect them and their children, and ordered the governors of the tribes to help. {cite:al-nasiri-kitab-el-istiqca v.1 p.103 "Abids|registre|noirs"}
 

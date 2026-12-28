@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery, famine, epidemic, earthquake
+revised: OpenAI Codex, 2026-12-28
 ---
 
 [Moulay Ismail](/person/moulay-ismail/) became sultan in April 1672 {cite:al-ifrani-nuzhat-al-hadi v.2 p.525 "Ismaïl|1082|Fez-la-Neuve"} and held the country for more than fifty years with a new army of enslaved men and heavy taxes. {cite:abdallah-laroui-the-history-of-the-maghrib p.282 "taxation|army|Marabou"} {cite:abdallah-laroui-the-history-of-the-maghrib p.283 "slaves|Sudan|Mekn"} Power sat at Meknes; after his death that army made and unmade his sons as sultans. {cite:al-nasiri-kitab-el-istiqca v.1 p.229 "dépositions|intrigues"} A visitor can walk there among the walls of his palaces, whose size, says al-Nasiri, ambassadors could not believe to be the work of human hands. {cite:al-nasiri-kitab-el-istiqca v.1 p.103 "ambassadeurs|ruines|grandeur"}
@@ -10,7 +11,7 @@ The fullest account is by al-Nasiri of Salé, who wrote in the nineteenth centur
 
 ## Fourteen months outside Fez
 
-Ismail was at New Fez when his brother al-Rashid died, and was proclaimed there. His nephew Ahmad ibn Mahraz rose against him at Marrakech. {cite:al-ifrani-nuzhat-al-hadi v.2 p.525 "Ismaïl|neveu|Mahrez"} Fez called the nephew in, and another rival, al-Khadir Ghaylan, landed at Tetouan. Ismail drove off the first and killed the second in 1084 (1673). Fez gave in after fourteen months and eight days, and he pardoned it. {cite:al-nasiri-kitab-el-istiqca v.1 p.91 "Fès|Mahrèz|Géilan"}
+Ismail was at New Fez when his brother al-Rashid died, and was proclaimed there. His nephew Ahmed Ben Mehrez rose against him at Marrakech. {cite:al-ifrani-nuzhat-al-hadi v.2 p.525 "Ismaïl|neveu|Mahrez"} Fez called the nephew in, and another rival, al-Khadir Ghaylan, landed at Tetouan. Ismail drove off the first and killed the second in 1084 (1673). Fez gave in after fourteen months and eight days, and he pardoned it. {cite:al-nasiri-kitab-el-istiqca v.1 p.91 "Fès|Mahrèz|Géilan"}
 
 ## An army of enslaved men
 

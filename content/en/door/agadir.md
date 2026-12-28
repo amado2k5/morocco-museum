@@ -1,6 +1,7 @@
 ---
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 In the Anti-Atlas a tribe kept its grain together, in one strong building with a lock on every room. The building is an *agadir*; several are *igoudar*. Farther east, in the Siroua, it is called *igherm*. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.88 "igherm|Sirwa|agadirs"} French scholars called it a "collective granary". Djinn Jacques-Meunié, who studied them between 1941 and 1946, found that name inexact and thought "house of the tribe" might be better, for each room was built by one family and stayed its own. {cite:hesperis-annual-volume-1949 p.102 "grenier collectif|maison de tribu|1941-1942"}
@@ -27,7 +28,7 @@ Igoudar belong to land where barley and wheat grow on rain alone. In the watered
 
 Montagne held that the agadir of the Ikounka did well when the tribes ruled themselves, and slept when strong governors ruled in the sultan's name. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.92 "périodes d’anarchie|gouverneurs énergiques|retombé en sommeil"} Some igoudar were destroyed. In the Siroua the igherm of Tinider, one of those whose law had served others as a model, was pulled down on the order of the Glaoui family. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.88 "Tinider|ordre des Glawa|modèles"} Where the rains are more even, people simply let them fall. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.113 "laisser crouler|pluies|Magasins collectifs"}
 
-## One to visit in the museum
+## Three to visit in the museum
 
 - [Id Aissa](/monument/id-aissa/), at Amtoudi. The library holds no page about this building.
 - [Ajarif](/monument/agadir-of-ajarif/), in the mountains of the Ilalen. Its book of rules served as a model for the Ikounka. {cite:robert-montagne-un-magasin-collectif-de-lanti-atlas p.10 "code d’Ajarif|haute montagne|copie"}

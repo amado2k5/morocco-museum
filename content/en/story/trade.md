@@ -5,6 +5,7 @@ line: Purple, gold, sugar and cloth crossed Morocco over many centuries, and alo
 care: violence, slavery, famine
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 The Greek historian Herodotus tells of a trade without a word. Sailors from Carthage lay their goods on a beach and send up smoke. The people of the land lay gold beside them. Nobody touches anything until both sides are content. {cite:stephane-gsell-histoire-ancienne-de-lafrique-du-nord v.1 p.524 "fumée|Hérodote|Maroc"} Where that beach lay is not known. Gsell suggested the coast near the Senegal or perhaps southern Morocco. This story follows goods and people from the coast to the phosphate mines. Some of those who travelled these roads were not traders. They were for sale.
@@ -95,7 +96,7 @@ A builder and poet from al-Andalus crossed the desert to Mali and raised a domed
 
 :: period period/saadians
 
-For his [Badi](/monument/el-badi-palace/) in Marrakesh [Ahmad al-Mansur](/person/ahmad-al-mansur/) bought Italian marble and gave its weight in sugar. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "1578|artisans|sucre poids"} The cane was pressed at Marrakesh, in Haha and in Chichaoua. {cite:al-ifrani-nuzhat-al-hadi v.2 p.282 "pressoirs|Haha|sucre"} Merchants of London had been bringing cloth since 1551. {cite:h-de-castries-sources-inedites-1re-serie-archives-et-bibliotheques-dangleterre-t-1 v.1 p.504 "BARBARY|i55i|Chérir"} They sailed home with sugar, dates, almonds and gold coins. {cite:h-de-castries-sources-inedites-1re-serie-archives-et-bibliotheques-dangleterre-t-1 v.1 p.504 "sucre|dattes|amandes"} Lord mayors of London took part in this trade. Portugal wanted it stopped. Elizabeth’s government refused. {cite:h-de-castries-sources-inedites-1re-serie-archives-et-bibliotheques-dangleterre-t-1 v.1 p.504 "Garrard|Gresham|Portugal"} The accounts differ on the purpose and results of the [expedition to Songhay](/event/moroccan-expedition-to-songhay/), which left Marrakesh in 1590.
+For his [El Badi Palace](/monument/el-badi-palace/) in Marrakesh [Ahmad al-Mansur](/person/ahmad-al-mansur/) bought Italian marble and gave its weight in sugar. {cite:al-ifrani-nuzhat-al-hadi v.2 p.201 "1578|artisans|sucre poids"} The cane was pressed at Marrakesh, in Haha and in Chichaoua. {cite:al-ifrani-nuzhat-al-hadi v.2 p.282 "pressoirs|Haha|sucre"} Merchants of London had been bringing cloth since 1551. {cite:h-de-castries-sources-inedites-1re-serie-archives-et-bibliotheques-dangleterre-t-1 v.1 p.504 "BARBARY|i55i|Chérir"} They sailed home with sugar, dates, almonds and gold coins. {cite:h-de-castries-sources-inedites-1re-serie-archives-et-bibliotheques-dangleterre-t-1 v.1 p.504 "sucre|dattes|amandes"} Lord mayors of London took part in this trade. Portugal wanted it stopped. Elizabeth’s government refused. {cite:h-de-castries-sources-inedites-1re-serie-archives-et-bibliotheques-dangleterre-t-1 v.1 p.504 "Garrard|Gresham|Portugal"} The accounts differ on the purpose and results of the [expedition to Songhay](/event/moroccan-expedition-to-songhay/), which left Marrakesh in 1590.
 
 ## The harbour of the corsairs
 

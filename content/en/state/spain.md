@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery, famine
+revised: OpenAI Codex, 2026-12-28
 ---
 
 From 1497 a Spanish garrison stood at Melilla, on the coast of the Rif. {cite:hesperis-annual-volume-1939 p.269 "Melilla|1497|Mahmora"} It was one of many Spanish posts, wars and treaties in this land, and this page tells only of those. Spain and Morocco hold different positions on Ceuta and Melilla; this page takes no side.
@@ -32,4 +33,4 @@ In 1884 Spain took possession of the Atlantic coast between Cape Bojador and Cap
 
 ## Leaving, step by step
 
-On 7 April 1956 Spain recognised the independence of Morocco, and its rule in the north ended. {cite:declarations-of-the-independence-of-morocco-1955-1956-fr p.3 "avril|hispano-marocaine|1956"} The rest took longer. There was fighting around Ifni late in 1957. In April 1958 Spain handed over [Tarfaya](/place/tarfaya/), and in 1969 Ifni. {cite:us-army-area-handbook-series p.91 "Tarfaya|1958|Ifni"} It withdrew from [Western Sahara](/story/western-sahara-perspectives/) on 28 February 1976. {cite:declaration-of-principles-on-western-sahara-1975-fr p.2 "Ifni le 4 janvier 1969|28 février 1976"}
+On 7 April 1956 Spain recognised the independence of Morocco, and its rule in the north ended. {cite:declarations-of-the-independence-of-morocco-1955-1956-fr p.3 "avril|hispano-marocaine|1956"} The rest took longer. There was fighting around Ifni late in 1957. In April 1958 Spain handed over [Tarfaya](/place/tarfaya/), and in 1969 Ifni. {cite:us-army-area-handbook-series p.91 "Tarfaya|1958|Ifni"} The Madrid declaration called for Spain to leave [Western Sahara](/story/western-sahara-perspectives/) before 28 February 1976. {cite:declaration-of-principles-on-western-sahara-1975-fr p.1 "présence espagnole|avant le 28 février 1976"} On 26 February Spain informed the United Nations that its presence had ended that day. {cite:un-s-2002-161 p.2 "26 February 1976|terminated its presence"}

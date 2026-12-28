@@ -2,9 +2,10 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
-Sultan [Abu Yusuf Ya'qub](/person/abu-yusuf-yaqub-ibn-abd-al-haqq/) died near Algeciras on 20 March 1286, and his men carried the body over the sea to Chellah. His wife Umm al-Izz already lay there, in a mosque that he had built among the ruins of an ancient town {cite:hesperis-vol-2 p.24 "Parmi les ruines de l'antique|près d'Algésiras"}. She was, as far as is known, the first of the [Marinids](/state/marinid-sultanate/) in this ground {cite:hesperis-vol-2 p.22 "première personne|enterrée à Chella"}. Two more sultans followed: his son [Abu Ya'qub Yusuf](/person/abu-yaqub-yusuf-an-nasr/), murdered outside Tlemcen, and [Abu Thabit Amir](/person/abu-thabit-amir/), poisoned at Tangier {cite:hesperis-vol-2 p.24 "nécropole royale|assassiné"}.
+Sultan [Abu Yusuf Ya'qub](/person/abu-yusuf-yaqub-ibn-abd-al-haqq/) died near Algeciras on 20 March 1286, and his men carried the body over the sea to Chellah. His wife Umm al-Izz already lay there, in a mosque that he had built among the ruins of an ancient town {cite:hesperis-vol-2 p.24 "Parmi les ruines de l'antique|près d'Algésiras"}. She was, as far as is known, the first of the [Marinids](/state/marinid-sultanate/) in this ground {cite:hesperis-vol-2 p.22 "première personne|enterrée à Chella"}. Two more sultans followed: his son [Abu Yaqub Yusuf an-Nasr](/person/abu-yaqub-yusuf-an-nasr/), murdered outside Tlemcen, and [Abu Thabit Amir](/person/abu-thabit-amir/), who died at Tangier {cite:hesperis-vol-2 p.24 "nécropole royale|assassiné"}. Al-Nasiri says that Abu Thabit fell ill and died on 28 July 1308. {cite:al-nasiri-kitab-el-istiqca-tome-4 p.156 "maladie|Tanger|28 juillet"} The study in Hespéris attributes his death to poisoning. {cite:hesperis-vol-2 p.24 "Thàbit|mpoisonné|Tanger"}
 
 The ruins were older by far. A spring that never dries drew people here from prehistoric times, and Phoenician traders probably came too {cite:hesperis-vol-2 p.14 "Phéniciens|silex taillés"}. Then came a Roman town, most likely named Sala Colonia. Excavators opened its cemetery in 1917 and 1918 {cite:hesperis-vol-2 p.15 "mobilier funéraire|Pline"}. Its people later moved towards the sea and the other bank, to what became [Salé](/place/sale/) {cite:hesperis-vol-2 p.16 "ancienne cité romaine|Larache"}.
 

@@ -1,6 +1,7 @@
 ---
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 Malik ibn Anas taught law in Medina, and he died there in 179 of the Hijra (795) {cite:leon-godard-description-et-histoire-du-maroc p.96 "Malek|179"}. The school that took his name became the law of Muslim Morocco, from marriages and inheritance to the sale of a field. This page tells how it came, who fought over it, and where a visitor meets it in the museum. It takes no side between the schools.
@@ -11,7 +12,7 @@ Before it, the Muslims of *al-Andalus* and Morocco followed another teacher, al-
 
 Al-Nasiri also quotes an explanation by Ibn Hazm, a jurist of al-Andalus. Two schools, says Ibn Hazm, won through the support of those in power. In Spain no judge was named without Yahya's advice, Yahya put forward only men of his own school, and others joined it to get posts {cite:al-nasiri-kitab-el-istiqca-tome-1 p.272 "Ibn Hazm|nul cadi en Espagne"}.
 
-The school also travelled by way of Kairouan. Abu Imran, a scholar of [Fez](/place/fez/), taught it there. In about 428 (1037) a chief of the Sanhaja of the desert, Yahya ibn Ibrahim, came to him on the way home from Mecca and asked for a teacher for his people. Abu Imran sent him on with a letter to a former pupil, Waggag {cite:archives-marocaines-vol-27 p.31 "Abou Imran|Yahia ben Ibrahim"}.
+The school also travelled by way of Kairouan. Abu Imran, a scholar of [Fez](/place/fez/), taught it there. Ibn Khaldun dates the pilgrimage of [Yahya ibn Ibrahim](/person/yahya-ibn-ibrahim/), a chief of the Sanhaja, to 440 of the Hijra (1048–49). {cite:ibn-khaldun-histoire-des-berberes v.2 p.77 "l'an 440|1048|un de ses élèves"} On the way home from Mecca, Yahya asked Abu Imran for a teacher for his people. Abu Imran sent him on with a letter to a former pupil, Waggag {cite:archives-marocaines-vol-27 p.31 "Abou Imran|Yahia ben Ibrahim"}.
 
 ## The books and the fire
 
@@ -21,7 +22,7 @@ Under the Almoravid ruler [Ali ibn Yusuf](/person/ali-ibn-yusuf/), says the hist
 
 Later the fire turned on the school itself. The Almohad caliph [Ya'qub al-Mansur](/person/abu-yusuf-yaqub-al-mansur/) ordered its books to be burned, the *Mudawwana* among them. Al-Marrakushi was in Fez and saw them brought in by the load {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.266 "livrer aux flammes|étant à Fez"}. Passages on religion were taken out first. The books were then piled up and set alight, and the caliph forbade the study of the school's opinions under threat of severe punishment. The caliph had a collection of the Prophet's sayings on prayer made instead, dictated it himself, and rewarded those who learned it by heart. Al-Marrakushi thought that he wanted to drive Malik's school out of the Maghreb {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.267 "ruiner la doctrine|par de précieux cadeaux"}.
 
-The school came back within a short time. Abdallah Gannun, who wrote a history of Moroccan letters, asks how the books could return in such numbers. His answer is that scholars had them in their memory {cite:gannun-al-nubugh-al-maghribi-fi-al-adab-al-arabi v.1 p.69 "المدونة وكتب المذهب|الحفظ والاستظهار"}.
+The school came back within a short time. Abdallah Guennoun, who wrote a history of Moroccan letters, asks how the books could return in such numbers. His answer is that scholars had them in their memory {cite:gannun-al-nubugh-al-maghribi-fi-al-adab-al-arabi v.1 p.69 "المدونة وكتب المذهب|الحفظ والاستظهار"}.
 
 ## The practice of Fez
 

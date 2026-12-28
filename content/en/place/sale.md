@@ -2,9 +2,10 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
-Salé faces Rabat across the mouth of the Bou Regreg. In the eleventh century it was the capital of a small state of the Banu Ifran, which under Tamim reached as far as Fez. {cite:hesperis-vol-2 p.16 "ifranide|Almoravides"} The Almohads gained it in 1132 and built an arsenal. In the Middle Ages it was the main trading port of the coast: it sold hides, wool, carpets, ivory and wax. {cite:le-maroc-monmarche p.217 "1132|arsenal"}
+Salé faces Rabat across the mouth of the Bou Regreg. In the eleventh century it was the capital of a small state of the Banu Ifran, which under Tamim reached as far as Fez. {cite:hesperis-vol-2 p.16 "ifranide|Almoravides"} The 1919 guide Le Maroc dates the Almohads’ capture of Salé to 1132 and places the construction of an arsenal in their time. In the Middle Ages it was the main trading port of the coast: it sold hides, wool, carpets, ivory and wax. {cite:le-maroc-monmarche p.217 "1132|arsenal"} A study in Hespéris credits Abu Yusuf Yaqub with building a naval arsenal after the Castilian attack of 1260. {cite:hesperis-vol-2 p.442 "arsenal|Mamora|canal"}
 
 In September 1260 the fleet of Alfonso X of Castile took the town by surprise. The Marinid ruler Abu Yusuf Yaqub came with his army, and the Castilians left by night, their ships full of captives. They ran out of water on the way, and gave 53 captives, most of them women and children, in exchange for some. {cite:hesperis-annual-volume-1952 p.77 "cautivos|Larache"} At Cádiz 380 captives were put ashore, and Muslims of Andalusia, above all of Jerez, paid to free them. A rumour spoke of 3,000. The sultan and others ransomed more; for some nobody paid, and their trace was lost. Yaqub walled the river side of the town and carried stones himself. {cite:hesperis-annual-volume-1952 p.79 "rescataron|Jerez"}
 

@@ -5,6 +5,7 @@ line: The plain of the Sebou gave wheat, milk, flax and soldiers, and from Rome 
 care: violence, slavery
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 A French geographer wrote that this plain was once a gulf of the sea, then a lake, until the Sebou filled it with silt. In Tamazight it was called Azghar, a plain. {cite:augustin-bernard-le-maroc p.31 "Sebou|Azrar|4 000"} Flat, wet ground feeds herds and grain, and it is hard to defend. Who took the harvest of [the Gharb and the Sebou](/land/gharb-and-sebou/), and who crossed the water to get it? The walk goes down the river and down the centuries.
@@ -23,7 +24,7 @@ In 1907 a hoard came out of the ground, perhaps 6,000 silver coins of King [Juba
 
 :: period period/roman-tingitana
 
-A Roman road reached the river at Banasa and followed the right bank to [Thamusida](/place/thamusida/), on the way to Sala. {cite:augustin-bernard-le-maroc p.99 "Banasa|Sebou|Thamusida"} Another road, from Sala to the east, ran through the forest of Mamora and had watchtowers. {cite:hesperis-annual-volume-1957 p.77 "route romaine|tour|Mamora"} People of the country could become Romans. One inscription names Julianus of the Zegrenses, his wife Ziddina and their children, who received citizenship. {cite:epigraphic-database-heidelberg HD012013} And people paid. A bronze plate from Banasa carries an order of the emperor Caracalla, of the year 216. He gave up the taxes that were owed to him, in money and in wheat. {cite:hesperis-annual-volume-1946 p.429 "Caracalla|Banasa|bronze"}
+In Augustin Bernard’s account, a Roman road reached the river at Banasa and followed the right bank to [Thamusida](/place/thamusida/), on the way to Sala. {cite:augustin-bernard-le-maroc p.99 "Banasa|Sebou|Thamusida"} Another road, from Sala to the east, ran through the forest of Mamora and had watchtowers. {cite:hesperis-annual-volume-1957 p.77 "route romaine|tour|Mamora"} People of the country could become Romans. One inscription names Julianus of the Zegrenses, his wife Ziddina and their children, who received citizenship. {cite:epigraphic-database-heidelberg HD012013} And people paid. A bronze plate from Banasa carries an order of the emperor Caracalla, of the year 216. He gave up the taxes that were owed to him, in money and in wheat. {cite:hesperis-annual-volume-1946 p.429 "Caracalla|Banasa|bronze"}
 
 ## Pebbles in a skin
 
