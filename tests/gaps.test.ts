@@ -5,7 +5,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { country } from '../tools/ingest/lib/country.ts';
 import { csvRows } from '../tools/ingest/lib/csv.ts';
-import { gapProblems, gapReader, gapsFile, isWellKnown, WELL_KNOWN, type Gaps, type RecordKeys } from '../tools/ingest/lib/gaps.ts';
+import { gapProblems, subjectReader, gapReader, gapsFile, isWellKnown, WELL_KNOWN, type Gaps, type RecordKeys } from '../tools/ingest/lib/gaps.ts';
 import { recordKeys } from '../tools/check/gaps.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
 import type { WdEntity } from '../tools/ingest/lib/wd.ts';
@@ -17,6 +17,20 @@ const keys = (): RecordKeys => ({
   joined: new Map([['Q3', 'object/stela']]),
 });
 const list = (subjects: string[][], left: string[][] = []): Gaps => ({ about: '', subjects, left });
+
+test('a due subject can be identified by a book, with a record and a reason', () => {
+  const subject = subjectReader(keys(), list([
+    ['Q4', 'A figure of tales', 'topic/a-figure-of-tales', 'A book identifies the figure.'],
+    ['Q5', 'A lost figure', 'topic/lost', 'A book identifies the figure.'],
+    ['Q6', 'A coin', 'topic/a-coin-of-the-country'],
+  ], [['Q7', 'A missing subject', 'No record of the subject.']]));
+  assert.equal(subject('Q1'), 'topic/a-coin-of-the-country');
+  assert.equal(subject('Q3'), 'object/stela');
+  assert.equal(subject('Q4'), 'topic/a-figure-of-tales');
+  assert.equal(subject('Q5'), undefined);
+  assert.equal(subject('Q6'), undefined);
+  assert.equal(subject('Q7'), undefined);
+});
 
 test('a subject has its record, by its own Wikidata id or by a join', () => {
   assert.deepEqual(gapProblems(list([['Q1', 'A coin of the country', 'topic/a-coin-of-the-country'], ['Q3', 'Stela', 'object/stela']], [['Q9', 'Foie gras', 'A French dish by its description']]), keys()), []);

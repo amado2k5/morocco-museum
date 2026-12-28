@@ -18,7 +18,7 @@ import { recordKeys } from '../check/gaps.ts';
 import { residueOf } from '../check/residue.ts';
 import { findBlocked } from '../safety/blocked.ts';
 import { stopsByWords } from './lib/blocked-ties.ts';
-import { gapsFile } from './lib/gaps.ts';
+import { gapsFile, subjectReader } from './lib/gaps.ts';
 import { gapsText, itemsOf, lostItems, LISTS, mustFile, mustText, openItems, OWN_REASONS, sortItems, verdictOf, type Item, type Must } from './lib/must.ts';
 import { rawFile } from './lib/manifest.ts';
 import { abroadIn, stateFile } from './lib/states.ts';
@@ -42,7 +42,6 @@ for (const l of LISTS) {
 }
 
 const keys = recordKeys();
-const recordOf = (q: string): string | undefined => keys.byWikidata.get(q) ?? keys.joined.get(q);
 const entities = new Map<string, WdEntity>();
 for (const e of wdEntities()) if (items.has(e.q)) entities.set(e.q, e);
 
@@ -56,8 +55,7 @@ const taken = [...old, ...gaps.left].filter((r) => blocked.has(r[0]!)).length;
 if (taken) console.log(`rows that the hard block takes out of schema/must.json and schema/gaps.json: ${taken}`);
 const byHand = gaps.left.filter((r) => !OWN_REASONS.includes(r[2]!) && !blocked.has(r[0]!));
 const handled = new Set(byHand.map((r) => r[0]!));
-const subjects = new Map(gaps.subjects.map((r) => [r[0]!, r[2]!]));
-const has = (q: string): string | undefined => recordOf(q) ?? subjects.get(q);
+const has = subjectReader(keys, gaps);
 const open: (Item & { list: string })[] = [], hidden = new Set<string>(blocked);
 for (const x of items.values()) {
   const e = entities.get(x.id);
