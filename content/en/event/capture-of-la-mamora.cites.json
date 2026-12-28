@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/budgett-meakin-the-land-of-the-moors","loc":"p.264","hash":"3131be320d49156b","status":"verified","by":"hint","terms":["1604","1644","Orozco","1614"],"hint":["1604","1644","Orozco"],"offset":0,"leaf":"https://archive.org/details/landofmoorscompr00meakuoft/page/n262"},
+{"s":"source/hesperis-annual-volume-1937","loc":"p.144","hash":"1da9b790588e8e5c","status":"verified","by":"hint","terms":["Hespéris","1614","1681"],"missing":["Spanish"],"hint":["Mamora","1614","1681"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1937/page/n143"},
+{"s":"source/james-richardson-travels-in-morocco","loc":"v.2 p.131","hash":"ba92f7acdce110ca","status":"verified","by":"hint","hint":["Sebon","Corsairs","salmon"],"offset":0,"leaf":"https://archive.org/details/travelsinmorocco02rich/page/n129"},
+{"s":"source/revue-africaine-vol-17","loc":"p.75","hash":"37d9a4d0ab4cbea8","status":"verified","by":"hint","terms":["Fajardo"],"missing":["Cádiz"],"hint":["Fajardo","garnison","Cadix"],"offset":0,"leaf":"https://archive.org/details/fr301afrique17/page/n74"}
+]}

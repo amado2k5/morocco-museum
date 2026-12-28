@@ -233,6 +233,12 @@
     {"wikidata": "Q5217674", "label": "Mohammed al-Hajj ibn Abu Bakr Ad-Dila'i", "end": {"y": 1671, "p": "year"}, "src": {"id": "source/archives-marocaines-vol-27", "loc": "p.82", "url": "https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n81"}, "says": "Mohammed El-Hadj envoyé par Moulay Rechid avec sa famille à Tlemcen, où il mourut en 1671"}
   ],
   "care": [
+    ["Q109312791", "Capture of Oujda (1647)", "violence", "The account describes the armed attack and its consequences (docs/editorial/frames.md, frame 4)."],
+    ["Q6148258", "Capture of La Mámora", "violence", "The account describes the armed attack and its consequences (docs/editorial/frames.md, frame 4)."],
+    ["Q124466029", "Battle of Tangier (1662)", "violence", "The account describes the armed attack and its consequences (docs/editorial/frames.md, frame 4)."],
+    ["Q21029691", "Battle of Tangier (1664)", "violence", "The account describes the armed attack and its consequences (docs/editorial/frames.md, frame 4)."],
+    ["Q21083888", "Siege of Salé", "violence", "The account describes the armed attack and its consequences (docs/editorial/frames.md, frame 4)."],
+    ["Q28499995", "Siege of Fez (1665–1666)", "violence", "The account describes the armed attack and its consequences (docs/editorial/frames.md, frame 4)."],
     ["Q2909607", "Larache expedition", "violence", "The account tells of violence and deaths during the attack (docs/editorial/frames.md, frame 4)."],
     ["Q116769248", "Siege of Mazagan (1769)", "violence", "The account tells of violence and deaths during the attack (docs/editorial/frames.md, frame 4)."],
     ["Q3411960", "1465 Fez revolt", "violence", "The account tells of the killing of the Jews of New Fez and the execution of the sultan (docs/editorial/frames.md, frame 4)."],

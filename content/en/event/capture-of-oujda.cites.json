@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/ernest-mercier-histoire-de-lafrique-septentrionale","loc":"v.3 p.252","hash":"0cf20b874d5751b3","status":"verified","by":"hint","terms":["Tlemcen"],"hint":["Ahlaf","Oudjda","prisonniers"],"offset":0,"leaf":"https://archive.org/details/histoiredelafriq03merc_0/page/n250"},
+{"s":"source/ernest-mercier-histoire-de-lafrique-septentrionale","loc":"v.3 p.253","hash":"b0339e01979d901d","status":"verified","by":"hint","terms":["Tafna"],"missing":["Mohammed"],"hint":["ambassadeurs","Sidjilmassa","Tafna"],"offset":0,"leaf":"https://archive.org/details/histoiredelafriq03merc_0/page/n251"},
+{"s":"source/l-pechot-histoire-de-lafrique-du-nord-avant-1830","loc":"v.3 p.238","hash":"b16e2d314839e953","status":"verified","by":"hint","terms":["Mohammed"],"missing":["Dila"],"hint":["1647","Oudjda","Tlemcen"],"offset":0,"leaf":"https://archive.org/details/histoiredelafriq03pcuoft/page/n236"}
+]}
