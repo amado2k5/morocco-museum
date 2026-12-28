@@ -859,7 +859,7 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
       ...mine.allOffices.map((h): Fact => ({ k: 'office', v: h.office, ...(h.from !== undefined || h.to !== undefined ? { at: `${h.from ?? ''}/${h.to ?? ''}` } : {}), s: 0 }))]
       .filter((f, i, all) => all.findIndex((g) => g.k === f.k && g.v === f.v && g.at === f.at) === i);
     for (const row of squads.get(e.q) ?? []) {
-      if (row.label !== e.en || !mine.work.includes('association football player')) {
+      if (row.label !== e.en || !mine.work.some((work) => work === 'association football player' || work === 'futsal player')) {
         throw new Error(`Roster entry for ${e.q} does not match the player's record`);
       }
       facts.push({ k: 'squad', v: row.team, s: src.push(row.source) - 1 });
