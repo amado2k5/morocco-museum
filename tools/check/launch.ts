@@ -251,8 +251,15 @@ export function resolutionPoints(standing: Standing | undefined, shelf: Shelf, t
 
 /** A row of `seen` in schema/library-books.json: the record, the volume, the day, and what the title page says. */
 export type Seen = [record: string, volume: string | number, day: string, says: string];
-/** A scan of the library: a record that the tool of the library made, and any other source that lists the volumes of a scan. */
-export const isScan = (r: Pick<R, 'prov' | 'x'>): boolean => r.prov.by === 'ingest/library' || Array.isArray(r.x?.vols);
+/** The documents shelf also uses volumes for web pages, which have no scanned title page. */
+export function isScan(r: Pick<R, 'prov' | 'x'>): boolean {
+  if (r.prov.by === 'ingest/library') return true;
+  const volumes = r.x?.vols;
+  if (!Array.isArray(volumes)) return false;
+  const webPage = r.prov.by === 'ingest/documents' && r.x?.shelf === 'documents' && volumes.length > 0
+    && volumes.every((v) => typeof v?.f === 'string' && /\.html?$/i.test(v.f));
+  return !webPage;
+}
 /** The volumes of the scans that no row of `seen` covers, as "source/x, volume 2". A row without a day or without words covers nothing. */
 export function unseenScans(scans: Pick<R, 'id' | 'x'>[], rows: unknown[][]): { all: number; unseen: string[] } {
   const looked = new Set(rows.filter((r) => /^\d{4}-\d\d-\d\d$/.test(String(r[2] ?? '')) && typeof r[3] === 'string' && /\p{L}/u.test(r[3])).map((r) => `${r[0]}|${r[1]}`));
