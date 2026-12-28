@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { inFrame } from '../tools/ingest/lib/frame.ts';
 import { ROOT } from '../tools/ingest/lib/paths.ts';
-import { cut, readDbf, readShp, RIVERS_FILE, riversOf } from '../tools/maps/build_rivers.ts';
+import { cut, readDbf, readShp, RIVERS_FILE, riversOf, overpassRivers } from '../tools/maps/build_rivers.ts';
 
 /** A small .shp: each shape is a list of lines, or null for an empty shape. */
 function shp(shapes: ([number, number][][] | null)[]): Buffer {
@@ -49,14 +49,31 @@ test('only a named river inside the frame is taken, and a line that leaves the f
   assert.throws(() => riversOf([inside], []), /1 shapes and 0 rows/);
 });
 
-test('the file in git is small, names its source, and holds the four rivers of the source; the missing ones have a reason', () => {
+test('the atlas joins only touching ways of the same river and leaves out the short Bou Regreg line', () => {
+  const way = (river: string, coordinates: [number, number][]) => ({ properties: { river }, geometry: { type: 'LineString', coordinates } });
+  const features = [
+    way('Ziz', [[-4, 32], [-4, 31.5]]),
+    way('Ziz', [[-4, 31], [-4, 31.5]]),
+    way('Ziz', [[-4, 30.9], [-4, 30.8]]),
+    way('Bou Regreg', [[-6, 34], [-6.1, 34]]),
+  ];
+  const rivers = overpassRivers({ type: 'FeatureCollection', features });
+  assert.deepEqual(rivers.map((r) => r.name), ['Ziz']);
+  assert.equal(rivers[0]!.lines.length, 2);
+  assert.deepEqual(rivers[0]!.lines.flat().map((p) => p[1]).sort(), [30.8, 30.9, 31, 32]);
+  assert.throws(() => overpassRivers({ type: 'FeatureCollection', features: [way('Ziz', [[32, -4], [31, -4]])] }), /Invalid river way/);
+});
+
+test('the river layer names its source, licence and date, and fits the first view', () => {
   const text = readFileSync(join(ROOT, RIVERS_FILE), 'utf8');
   assert.ok(Buffer.byteLength(text) <= 12_000, `${Buffer.byteLength(text)} bytes`);
-  const file = JSON.parse(text) as { from: { source: string; commit: string }; features: { properties: { name: string; kind: string }; geometry: { type: string; coordinates: [number, number][][] } }[] };
-  assert.equal(file.from.source, 'source/natural-earth');
-  assert.match(file.from.commit, /^[0-9a-f]{40}$/);
-  assert.deepEqual(file.features.map((f) => f.properties.name), ['Moulouya', 'Oum Er-Rbia', 'Sebou', 'Sous']);
+  const file = JSON.parse(text) as { from: { source: string; date: string; licence: string; credit: string }; features: { properties: { name: string; kind: string }; geometry: { type: string; coordinates: [number, number][][] } }[] };
+  assert.equal(file.from.source, 'source/openstreetmap');
+  assert.equal(file.from.licence, 'ODbL 1.0');
+  assert.equal(file.from.credit, '© OpenStreetMap contributors');
+  assert.ok(Number.isFinite(Date.parse(file.from.date)));
+  assert.deepEqual(file.features.map((f) => f.properties.name), ['Draa', 'Loukkos', 'Moulouya', 'Oum Er-Rbia', 'Sebou', 'Sous', 'Tensift', 'Ziz']);
   for (const f of file.features) for (const [lon, lat] of f.geometry.coordinates.flat()) assert.ok(inFrame(lat, lon));
   const left = (JSON.parse(readFileSync(join(ROOT, 'schema', 'gaps.json'), 'utf8')) as { left: string[][] }).left;
-  for (const name of ['Draa River', 'Tensift River', 'Ziz River', 'Bou Regreg', 'Loukkos River']) assert.match(left.find((r) => r[1] === name)?.[2] ?? '', /not in Natural Earth 10m; an open source is being sought/, name);
+  assert.match(left.find((r) => r[1] === 'Bou Regreg')?.[2] ?? '', /Oued Grou/);
 });

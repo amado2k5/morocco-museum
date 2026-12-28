@@ -1,0 +1,5 @@
+{"v":1,"cites":[
+{"s":"source/a-le-chatelier-notes-sur-les-villes-et-tribus-du-maroc","loc":"p.118","hash":"9aad74e6f5fe88f5","status":"verified","by":"hint","terms":["Beni","Ammart","Guezennaya","Rif","Sanhaja","Reddou","Targuist"],"missing":["Ouergha"],"hint":["Maghnissa","Ammart","Guezennaya","Targuist"],"offset":0,"leaf":"https://archive.org/details/notessurlesvill00chatgoog/page/n117"},
+{"s":"source/archives-marocaines-vol-27","loc":"p.190","hash":"36ab6144dc7fb23f","status":"verified","by":"hint","terms":["Ghomara","Nekor","Beni","Ouriaghel"],"hint":["Ghomara","Nekour","Béni Amart"],"offset":0,"leaf":"https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n189"},
+{"s":"source/villes-et-tribus-du-maroc-vol-7","loc":"p.478","hash":"93171659ebbc858f","status":"verified","by":"hint","hint":["Moqra","Origines","Béni Amart","Andjera"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu07missuoft/page/n476"}
+]}

@@ -385,6 +385,16 @@ class Shelf(unittest.TestCase):
             with self.assertRaises(documents.Fault):
                 documents.check_printed({**entry, **wrong}, [page], line)
 
+    def test_article_with_a_citation_on_the_last_page(self):
+        entry = {'slug': 'a-dig', 'label': 'A dig', 'body': 'Journal of Digs', 'authors': ['Ana Ruiz'],
+                 'date': '2020-04', 'doi': '10.1/x', 'printed_on': 4}
+        line = {'source_url': 'https://example.org/x.pdf', 'doi': '10.1/x'}
+        pages = ['A dig. Ana Ruiz.', '', '', 'Journal of Digs, April 2020']
+        self.assertEqual(documents.check_printed(entry, pages, line), [])
+        for wrong in ({'printed_on': 3}, {'date': '2020-05'}, {'authors': ['Ana Diaz']}):
+            with self.assertRaises(documents.Fault):
+                documents.check_printed({**entry, **wrong}, pages, line)
+
     def test_the_resolutions_of_wikisource_have_their_pages_and_no_marks(self):
         rows = {e['slug']: e for e in json.loads((ROOT / 'schema' / 'documents.json').read_text(encoding='utf-8'))['documents']}
         self.assertEqual([rows[s]['pages'] for s in ('un-ga-res-1514-1960', 'un-s-res-380-1975', 'un-s-res-1754-2007')], [7, 1, 1])

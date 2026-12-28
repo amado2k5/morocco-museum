@@ -134,6 +134,16 @@
   }
  },
  "links": {
+  "source/natural-earth": {
+   "path": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.shp",
+   "lines": 1,
+   "says": [
+    {
+     "l": "Public domain (Natural Earth)",
+     "c": "public-domain"
+    }
+   ]
+  },
   "source/periodo": {
    "path": "periods/periodo/",
    "lines": 1,

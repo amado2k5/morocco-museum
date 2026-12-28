@@ -133,9 +133,10 @@
     {"path": "datasets/elevation/", "waits": "work order 13: the terrain"},
     {"path": "datasets/landcover/", "waits": "work order 13: the land cover"},
     {"path": "datasets/licences/", "waits": "work order 13: the terms of the terrain and of the land cover"},
-    {"path": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.shp", "tool": "build_rivers"},
-    {"path": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.dbf", "tool": "build_rivers"},
+    {"path": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.shp", "settled": "Natural Earth supplies the rivers of the locator and the still map."},
+    {"path": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.dbf", "settled": "The names for the rivers of the locator and the still map."},
     {"path": "places/natural-earth-git/", "waits": "work order 13"},
+    {"path": "places/osm/morocco-rivers-overpass.geojson", "tool": "build_rivers"},
     {"path": "places/osm/", "waits": "work order 13: the river lines, a layer of their own"},
     {"path": "datasets/itiner-e/route-segments-morocco.geojson", "tool": "roads"},
     {"path": "datasets/itiner-e/", "settled": "the same segments in another form, and the filter that cut them from the world file; the tool reads the GeoJSON"},
@@ -174,10 +175,10 @@
     "source/internet-archive": "books-public-domain/archive-org/{loc}/",
     "source/arabic-collections-online": "books-public-domain/aco/{loc}/",
     "source/hcp-census-2024": "modern/census/hcp/rgph-2024-population-legale.xlsx",
-    "source/wikidata": "wikidata/entities/",
-    "source/natural-earth": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.shp"
+    "source/wikidata": "wikidata/entities/"
   },
   "records": {
+    "source/natural-earth": {"path": "places/natural-earth-git/10m_physical/ne_10m_rivers_lake_centerlines.shp"},
     "source/openstreetmap": {"path": "$MUSEUM_WORK/osm/overpass-admin.json", "says": [["tools/ingest/osm_admin_fetch.py", "ODbL 1.0, © OpenStreetMap contributors"]]},
     "source/islam-museum": {"path": "existing-museum/morocco-records.jsonl", "says": [["content/en/pages/licences.md", "The descriptions and the summaries of records kept by islam.museum (the fields `desc` and `x.summary`) are text of islam.museum, under CC BY-SA 4.0."]]},
     "source/periodo": {"path": "periods/periodo/"},

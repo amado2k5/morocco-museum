@@ -132,6 +132,36 @@
       "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The original is listed by the General Secretariat of the Government. The dahir of 16 May is on printed page 652, leaf 4 of this copy."
     },
     {
+      "slug": "bulletin-officiel-7029-bis-2021",
+      "label": "Bulletin officiel du Royaume du Maroc, no. 7029 bis",
+      "body": "Royaume du Maroc",
+      "symbol": "7029 bis",
+      "date": "2021-10-12",
+      "type": "official gazette",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7029-bis_Fr.pdf",
+      "file": "documents/official/phase-b/bulletin-officiel-7029-bis-2021.pdf",
+      "sha256": "7d969bc73ae6a6784837d9b81d05afb6a36335b2ab6205e86d3d6b902f5747b9",
+      "pages": 4
+    },
+    {
+      "slug": "bulletin-officiel-7348-bis-2024",
+      "label": "Bulletin officiel du Royaume du Maroc, no. 7348 bis",
+      "body": "Royaume du Maroc",
+      "symbol": "7348 bis",
+      "date": "2024-10-31",
+      "type": "official gazette",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7348-bis_Fr.pdf",
+      "file": "documents/official/phase-b/bulletin-officiel-7348-bis-2024.pdf",
+      "sha256": "80871b5ccecfbafa2bc5e77ddc7c7b042d4875ceb4b50492754e14573b4701d5",
+      "pages": 13
+    },
+    {
       "slug": "caf-chan-2022",
       "label": "Morocco squad list for the 2022 African Nations Championship",
       "body": "Confederation of African Football",
@@ -3980,6 +4010,28 @@
       "licence_url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
       "basis": "Public domain (U.S. Geological Survey: 'USGS-authored or produced data and information are considered to be in the U.S. Public Domain', https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)",
       "note": "The page holds the title, the time, the place, the strength and the depth of the earthquake and the text on its effects, each copied from the data file of the event as it was fetched. The catalogue may change later."
+    },
+    {
+      "slug": "wagenhofer-2012-mohammed-v",
+      "printed_on": 20,
+      "doi": "10.48248/issn.2037-741X/800",
+      "label": "Contested Narratives: Contemporary Debates on Mohammed V and the Moroccan Jews under the Vichy Regime",
+      "body": "Quest. Issues in Contemporary Jewish History",
+      "symbol": null,
+      "date": "2012-11",
+      "kind": "pdf",
+      "lic": "read-only",
+      "basis": "Read only",
+      "read": "2026-12-28",
+      "url": "https://www.quest-cdecjournal.it/wp-content/uploads/file/Q04/8_WAGENHOFER_REV.pdf",
+      "file": "documents/official/phase-b/wagenhofer-2012-mohammed-v.pdf",
+      "sha256": "925bfbc9fa742c64214b327dac650c1b51dd7600e5a2fe78c323d4368a7a4767",
+      "pages": 20,
+      "type": "article",
+      "record": "article",
+      "authors": [
+        "Sophie Wagenhofer"
+      ]
     },
     {
       "slug": "world-bank-wdi-morocco",

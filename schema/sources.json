@@ -84,7 +84,7 @@
       "url": "https://www.naturalearthdata.com/",
       "lic": "pd",
       "terms": "Public domain",
-      "desc": "A map of the world at small scales, made for map makers. The museum takes the rivers of the atlas from it, and the land and the rivers of the small map of a place."
+      "desc": "A map of the world at small scales, made for map makers. The museum takes the land and the rivers of the small map of a place and of the still map of the atlas from it."
     },
     {
       "id": "source/copernicus-dem",

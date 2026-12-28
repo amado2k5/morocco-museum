@@ -26,7 +26,7 @@ script.
   GLO-30 (221 tiles on the drive, 20 to 36 north). The tool reads each tile at one cell for a minute of arc, the
   mean of the heights in it, and keeps the grid in `$MUSEUM_WORK/maps/heights-1min.npy`. The highest cell is
   3,808 metres. The south of Iberia has no tile, so it has no high ground in the drawing.
-- **The rivers** are the four that Natural Earth has in the frame: Moulouya, Sebou, Oum Er-Rbia, Sous.
+- **The rivers** on the locator and the still map are the four of Natural Earth. The interactive atlas has its own river layer.
 - **The mark** is a dot for a place at a point and a ring for a wide place (a region, a province, a range, a
   river). A record whose position the museum doubts has no map.
 - **The words** under the map say the same as the picture: "In Fez Prefecture." On a page that carries the
@@ -99,8 +99,11 @@ archive has no tile, the layer draws the part of a wider tile that covers the sa
   out from it (3:1), and that the tool opens the two sources and nothing else.
 
 **The rivers** are lines over the land and under the points, with their own colour in each theme.
-`node tools/maps/build_rivers.ts` reads the river lines of Natural Earth 1:10m from the harvest drive, checks them against
-their live lines (step `atlas` of the import, D75), cuts them to the frame, keeps those with a name, and writes `data/_atlas/rivers.json` (8,182 bytes, four rivers).
+`node tools/maps/build_rivers.ts` checks the live manifest entry, size and SHA-256 of the stored answer from Overpass
+(step `atlas`, D75) and writes `data/_atlas/rivers.json`. The data are from 26 December 2026, © OpenStreetMap contributors,
+ODbL 1.0. The tool groups 254 ways into eight rivers by the names on the file. It joins only endpoints that coincide,
+keeps gaps between the ways and simplifies the curves for the first view with a tolerance of 0.014 degrees. The points
+are rounded to four decimal places. The single way assigned to the Bou Regreg is labelled Oued Grou and is left out.
 The folder `data/_atlas/` holds no records. The build copies the file to `/atlas/rivers.json`. The names are those of the
 source, in italics, from the first view on; a name that would cover a place of importance 1 or 2 waits for a nearer view.
 When the file does not come, the map says so and draws the rest.
@@ -170,9 +173,7 @@ release `media-packs`.
 
 ## 6. Open
 
-- **Rivers.** The Draa, the Tensift, the Ziz, the Bou Regreg and the Loukkos are not in Natural Earth 1:10m. They are
-  rows of `schema/gaps.json`; an open source is being sought. The file of OpenStreetMap rivers on the drive was cut from
-  the Geofabrik extract, which D64 closes. It is withdrawn and not used.
+- **Rivers.** The Bou Regreg still needs a fuller source. The interactive river layer uses the stored Overpass answer.
 - **The locator** still has its land and rivers from the first copy of Natural Earth. The copy from the project's own
   repository (`places/natural-earth-git/`) can replace it.
 - **The full build of the land**, zoom 5 to 11 for the whole frame (`tools/maps/README.md`), and the two archives in

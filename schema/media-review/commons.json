@@ -24,10 +24,6 @@
   "clear": [],
   "drop": [
     {
-      "id": "media/commons-125381539",
-      "why": "The record for port of el jadida needs a page of its own before the photograph can appear there."
-    },
-    {
       "id": "media/commons-142890596",
       "why": "The record for foundouk lbbata needs a page of its own before the photograph can appear there."
     },
@@ -40,20 +36,8 @@
       "why": "The title and description use a spelling the record does not give. The picture shows a figure in a modern museum display."
     },
     {
-      "id": "media/commons-155115927",
-      "why": "The record for tannery of tetouan needs a page of its own before the photograph can appear there."
-    },
-    {
       "id": "media/commons-15705117",
       "why": "The modern drawing uses a name absent from the record. The file provides no source for the likeness."
-    },
-    {
-      "id": "media/commons-22769148",
-      "why": "The record for cap malabata lighthouse needs a page of its own before the photograph can appear there."
-    },
-    {
-      "id": "media/commons-28105637",
-      "why": "The record for port of essaouira needs a page of its own before the photograph can appear there."
     },
     {
       "id": "media/commons-49774718",
@@ -66,10 +50,6 @@
     {
       "id": "media/commons-69860764",
       "why": "The record for ettedgui synagogue needs a page of its own before the photograph can appear there."
-    },
-    {
-      "id": "media/commons-88863776",
-      "why": "The record for port of tangier ville needs a page of its own before the photograph can appear there."
     },
     {
       "id": "media/commons-88902883",
@@ -92,10 +72,28 @@
       "sha256": "e9b1c5a0529603beef9f2a300ae05c71a6d07f59f3f712a8032a6c2e897f27ce"
     },
     {
+      "id": "media/commons-125381539",
+      "shows": "Fishing boats line the quays inside the breakwater at El Jadida harbour.",
+      "say": "ok",
+      "sha256": "8a7684ff806395f32e0bd0455a1583c29e7236104aac2b5e9bc63673cc66c42d"
+    },
+    {
+      "id": "media/commons-155115927",
+      "shows": "Rows of open vats with brick rims fill the tannery courtyard in Tétouan.",
+      "say": "ok",
+      "sha256": "ae5bc15f484e7994d6314d6d20f679a6561ad42ff4eacb4bfb865cdced24a051"
+    },
+    {
       "id": "media/commons-155425079",
       "shows": "Two palm trees frame the lighthouse tower at Cape Spartel.",
       "say": "ok",
       "sha256": "7aa5ddcb84ea1b098241922cfc113975032dee48dda96def4d2d95c612472f88"
+    },
+    {
+      "id": "media/commons-22769148",
+      "shows": "A green five-pointed star marks the square tower of Cape Malabata lighthouse.",
+      "say": "ok",
+      "sha256": "bec2e40da0a53a5c88292f5b07d3cb524f6af50d7218bd03d92036ad4ba9e74a"
     },
     {
       "id": "media/commons-2381088",
@@ -104,11 +102,23 @@
       "sha256": "6bd4ed226ba21cd321d06dc43ad52e9cc6ee82dca9701dc5adb40253272da847"
     },
     {
+      "id": "media/commons-28105637",
+      "shows": "A person sits with their back to the camera beside red nets with white floats. Blue boats line the quay at Essaouira.",
+      "say": "ok",
+      "sha256": "d3e3462c2b9fbcc049cec0987c3eea8ec59b3e9951413cde7a9bfb1d6d95b3b2"
+    },
+    {
       "id": "media/commons-59703169",
       "shows": "A computer reconstruction of a human skull, seen on a white ground, put together from fossils of Jebel Irhoud.",
       "say": "veil",
       "why": "the skull is made from scans of the remains of people, so it stands behind the notice as the remains do",
       "sha256": "e0670e69f9b9aa49741e21960d8b266fe659d6ed91bbfd1d335a47c21dc7402f"
+    },
+    {
+      "id": "media/commons-88863776",
+      "shows": "An aerial view of the marina and curving breakwater at Tangier Ville port.",
+      "say": "ok",
+      "sha256": "d1d7b9496e9ec3dffb8cfb1edaa684cd476c5c280004ab7a3990c834955b7b56"
     }
   ]
 }
