@@ -19,6 +19,28 @@
       "note": "The 1961 protocol appears on printed page 1013, leaf 63. The joint communiqué from Bamako follows on page 1014, leaf 64."
     },
     {
+      "slug": "aziza-2023-rif-uprising",
+      "label": "La révolte des Rifains contre le Makhzen marocain (1958-1959)",
+      "body": "Revista de Estudios Internacionales Mediterráneos",
+      "symbol": null,
+      "date": "2023",
+      "kind": "pdf",
+      "lic": "read-only",
+      "basis": "CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/",
+      "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "read": "2026-12-28",
+      "url": "https://revistas.uam.es/reim/article/download/reim2023_34_04/reim2023_34_04",
+      "file": "documents/official/phase-b/aziza-2023-rif-uprising.pdf",
+      "sha256": "f6c2bcc3a2e28b23c539f8a41b8ef5d5d02a1fb896e39d7463820a28628c2e23",
+      "pages": 21,
+      "type": "article",
+      "record": "article",
+      "authors": [
+        "Mimoun Aziza"
+      ],
+      "doi": "10.15366/reim2023.34.002"
+    },
+    {
       "slug": "baihaqi-2026-fatima-al-fihri",
       "label": "The Civilizational and Intellectual Legacy of Fatimah al-Fihri in the History of Islamic Education in Fez since 859 CE",
       "record": "article",
