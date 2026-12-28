@@ -55,13 +55,11 @@ The hills of the atlas and the high ground of the small map are worked out from 
 
 The museum is not part of the Copernicus programme. Neither the programme nor the provider of the model has endorsed the museum.
 
-<!-- verify-at-launch: compare the credits on the launch atlas and locator with the layers and licences listed here -->
-
 ## Pictures
 
-Each picture keeps the licence and the credit of its source. Both are named in the caption of the picture, with a link to the original at its holder or to the picture file at its source. The museum copies a picture only when its licence allows reuse. A drawing that an AI model made for the museum says so in its caption.
+Each picture keeps the licence and the credit of its source. Both are named in the caption of the picture, with a link to the original at its holder or to the picture file at its source. The museum copies a picture only when its licence allows reuse.
 
-<!-- verify-at-launch: every picture of the launch build has its licence, its credit and its source link in the caption; name the collections that the pictures come from if the table below does not -->
+The pictures come from the Metropolitan Museum of Art and Wikimedia Commons. The collections table below gives their terms.
 
 ## Collections and datasets
 
