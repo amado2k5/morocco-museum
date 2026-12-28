@@ -153,8 +153,8 @@ test('launch: due items without a record, doors without pictures and scans that 
 
 test('the title-page audit keeps scans and distinguishes web pages on the documents shelf', () => {
   const source = (by: string, ...files: string[]) => ({
-    prov: { by }, x: { shelf: 'documents', vols: files.map((f, i) => ({ v: String(i + 1), f })) },
-  } as Parameters<typeof isScan>[0]);
+    prov: { by, v: 1 }, x: { shelf: 'documents', vols: files.map((f, i) => ({ v: String(i + 1), f })) },
+  });
   assert.equal(isScan(source('ingest/documents', 'report.html')), false);
   assert.equal(isScan(source('ingest/documents', 'report.pdf')), true);
   assert.equal(isScan(source('ingest/documents', 'index.htm', 'report.pdf')), true);
