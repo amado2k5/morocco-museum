@@ -672,7 +672,7 @@ If a preview already exists, compare its manifest with the planned build. If the
 
 ### The shared allowance
 
-The local rehearsal on 28 December 2026 used the catalogue at `ad1d169`. The manifest listed 18,409 files. The site plan counted 18,413 operations. The 388 media files and eight pack saves counted 396 operations. The two tile archives and their manifest counted three. The total was **18,812 for one host** and **37,624 for both**, or **3.7624%** of the monthly million. The two sites share one graph. The offline projection counted 9,407 nodes and 17,149 relationships.
+The local rehearsal on 28 December 2026 used the catalogue at `6d3a231`. The manifest listed 18,437 files. The site plan counted 18,441 operations. The 388 media files and eight pack saves counted 396 operations. The two tile archives and their manifest counted three. The total was **18,840 for one host** and **37,680 for both**, or **3.768%** of the monthly million. The two sites share one graph. The offline projection counted 9,426 nodes and 17,173 relationships.
 
 Before step 5, check the remaining allowance. On 28 December 2026, the R2 Standard rate was $4.50 per million Class A operations above the free allowance, rounded up to a whole million. If this rehearsal's writes cross the free limit by any amount up to a million, the additional billed unit costs $4.50. Waiting for the next month's allowance covers these writes at no charge if enough remains then. [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/).
 

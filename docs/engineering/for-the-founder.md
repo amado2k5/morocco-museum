@@ -49,7 +49,7 @@ The founder authorised public source research in the Morocco session. The museum
 17. `LICENSE.md` was extended on 26 December 2026 to the museum's own folders, following the data page: the code (`tools/`, `site/`,
     `workers/`, `tests/`) is under the MIT licence, the museum's own work on the records is CC0 1.0, and the texts are CC BY-SA 4.0. Do
     you want other terms? Until you say so, these hold.
-18. Launch with waiting cards, or wait? Nine of the sixteen cards on main await at least one source. The Qarawiyyin card is under review in PR #122. The other matters are the border war of 1963, the dahir of 16 May 1930, poison gas in the Rif War, the anti-Jewish laws of 1940–42, the departure of Moroccan Jews, the Rif uprising of 1958–59, the years of lead and the choice of script for Tamazight. Until your word each launch note of a waiting card is a point of the launch check.
+18. Launch with waiting cards, or wait? Eight of the sixteen cards on main await at least one source. The Qarawiyyin card was merged in PR #122. The waiting matters are the border war of 1963, the dahir of 16 May 1930, poison gas in the Rif War, the anti-Jewish laws of 1940–42, the departure of Moroccan Jews, the Rif uprising of 1958–59, the years of lead and the choice of script for Tamazight. Until your word each launch note of a waiting card is a point of the launch check.
 22. The texts of islam.museum, read by this museum's check of voice. `npm run voice:im` prints what the check would have said about the texts
     that this museum copies from there. The latest audit covers 330 records. You read the report and decide what islam.museum changes. This museum
     changes none of those texts, and nothing waits for the answer (work order 02).
