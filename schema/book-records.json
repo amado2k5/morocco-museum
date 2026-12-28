@@ -6506,6 +6506,136 @@
       "flags": [
         "care"
       ]
+    },
+    {
+      "id": "event/zaian-war",
+      "kind": "war",
+      "label": "The Zaian War",
+      "desc": "Fighting between French forces and the Zayan confederation in the Middle Atlas.",
+      "start": {
+        "y": 1914,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/protectorates",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ],
+        [
+          "in_land",
+          "land/middle-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Capture of Khenifra",
+          "v": "1914",
+          "s": 0
+        },
+        {
+          "k": "Submission of the sons of Mouha ou Hammou",
+          "v": "June 1920",
+          "s": 2
+        },
+        {
+          "k": "Death of Mouha ou Hammou",
+          "v": "Spring 1921",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/p-f-rabbe-au-maroc",
+          "loc": "p.52"
+        },
+        {
+          "id": "source/augustin-bernard-le-maroc",
+          "loc": "p.385"
+        },
+        {
+          "id": "source/hesperis-vol-4",
+          "loc": "p.358"
+        },
+        {
+          "id": "source/p-f-rabbe-au-maroc",
+          "loc": "p.53"
+        }
+      ],
+      "tie": "The campaigns at Khenifra and in the Middle Atlas.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "event/operation-torch",
+      "kind": "military-operation",
+      "label": "Operation Torch in Morocco",
+      "desc": "The American landings in Morocco in November 1942.",
+      "start": {
+        "y": 1942,
+        "m": 11,
+        "d": 8,
+        "p": "day",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/protectorates",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Landings",
+          "v": "8 November 1942",
+          "s": 0
+        },
+        {
+          "k": "Order to surrender",
+          "v": "10 November 1942",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p.84"
+        },
+        {
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p.85"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1951",
+          "loc": "p.226"
+        }
+      ],
+      "tie": "The landings at Fedala, Port Lyautey and Safi.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
     }
   ]
 }
