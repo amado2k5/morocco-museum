@@ -6171,6 +6171,132 @@
       "flags": [
         "care"
       ]
+    },
+    {
+      "id": "person/al-idrisi",
+      "kind": "person",
+      "label": "Al-Idrisi",
+      "desc": "The geographer who described Marrakesh and the towns of Aghmat for Roger II of Sicily.",
+      "rel": [
+        [
+          "in_period",
+          "period/almohads",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tadla-and-haouz",
+          {
+            "s": 3
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Patron",
+          "v": "Roger II of Sicily",
+          "s": 1
+        },
+        {
+          "k": "Birthplace in Godard’s account",
+          "v": "Ceuta",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/leon-godard-description-et-histoire-du-maroc",
+          "loc": "p.469"
+        },
+        {
+          "id": "source/leo-africanus-the-history-and-description-of-africa",
+          "loc": "v.1 p.95"
+        },
+        {
+          "id": "source/al-idrisi-nuzhat-al-mushtaq",
+          "loc": "p.12"
+        },
+        {
+          "id": "source/al-idrisi-nuzhat-al-mushtaq",
+          "loc": "p.111"
+        },
+        {
+          "id": "source/al-idrisi-nuzhat-al-mushtaq",
+          "loc": "p.112"
+        }
+      ],
+      "tie": "His account of the water supply and the people of Marrakesh.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
+    },
+    {
+      "id": "person/ahmad-baba-al-timbukti",
+      "kind": "person",
+      "label": "Ahmad Baba al-Timbukti",
+      "desc": "The jurist of Timbuktu who taught in Marrakesh during his exile.",
+      "rel": [
+        [
+          "in_period",
+          "period/saadians",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tadla-and-haouz",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Teaching",
+          "v": "Maliki law and traditions",
+          "s": 2
+        },
+        {
+          "k": "Return permitted by",
+          "v": "Moulay Zaydan",
+          "s": 3
+        }
+      ],
+      "src": [
+        {
+          "id": "source/al-ifrani-nuzhat-al-hadi",
+          "loc": "v.2 p.190"
+        },
+        {
+          "id": "source/al-ifrani-nuzhat-al-hadi",
+          "loc": "v.2 p.191"
+        },
+        {
+          "id": "source/e-levi-provencal-les-historiens-des-chorfa",
+          "loc": "p.273"
+        },
+        {
+          "id": "source/e-levi-provencal-les-historiens-des-chorfa",
+          "loc": "p.274"
+        }
+      ],
+      "tie": "The years of forced residence and teaching in Marrakesh.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
     }
   ]
 }

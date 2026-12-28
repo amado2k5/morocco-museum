@@ -1,6 +1,8 @@
 {
   "about": "The well-known subjects of Morocco. 'subjects': the Wikidata id, the name and the record of the museum. 'left': the Wikidata id, or for an object without one the key of its holder and its number there (`met:141587`), the name and the reason why the museum has no record of it. The check `gaps` fails when a subject has lost its record, and when a row of the must-not-miss lists (index/must-not-miss/) stands in neither list (target T1 of docs/engineering/plan.md). When a subject must go, move its row to 'left' and write the reason. 'texts': a text of content/en/ that stays under the floor of its kind (docs/editorial/writing.md, section 3): 'id', 'has' (the words, the citations and the sources, written by `npm run coverage` and never by hand), 'reason' (a sentence of twelve words or more, its own and not that of another row) and 'searched' (three or more different places where more was looked for: the id of a source record, the name of a harvest in the manifests, or an address). 'chapters': a chapter with fewer records with an account than its floor: 'chapter', 'floor' and 'has' (written by the tool), 'reason' and 'searched'; the page of such a chapter says that the open sources carry fewer records for its time. 'holders': a holder of the harvest that gives the museum no object: 'holder' (the key of the harvest), 'name', 'has' (the rows of its catalogue, the rows that a rule ties, the pictures on the drive; written by `node tools/ingest/objects/holder-gap.ts --write`) and 'reason'. 'articles': an open article that is not on the documents shelf: its number at PubMed Central, its title and the reason; no link. 'sites': a row of the official lists of protected sites that is no record: its province, its Arabic name and the reason (written by tools/ingest/lists.ts). 'datasets': a set of research data on the harvest drive that the museum does not use: its folder below datasets/, its title and the reason; no link.",
   "subjects": [
+    ["Q2827500", "Ahmad Baba al-Timbukti", "person/ahmad-baba-al-timbukti", "Levi-Provençal, Les historiens des Chorfa p.273, describes the teaching of Ahmad Baba in Marrakesh."],
+    ["Q173441", "Abu Abdullah Muhammad al-Idrisi al-Qurtubi al-Hasani as-Sabti", "person/al-idrisi", "Godard, Description et histoire du Maroc p.469, names Ceuta and the country around Marrakesh. The geographer describes the water supply of Marrakesh on p.111."],
     ["Q127398", "Moshe ben Maimon", "person/maimonides", "Slouschz, Histoire des Juifs au Maroc p.200, describes the studies of Maimonides in Fez after the family left Cordoba."],
     ["Q9294", "Ibn Khaldun", "person/ibn-khaldun", "The introduction to the History of the Berbers, v.1 pp.50–52, gives the historian’s account of his service at Fez."],
     ["Q14555028", "Kenza al-Awrabiyyah", "person/kanza-of-the-awraba", "Ibn Idhari v.1 p.314 names the mother of Idris II, and Ibn Khaldun v.2 p.571 names her as the grandmother of Muhammad ibn Idris. The museum writes Kanza for Kenza."],
@@ -255,7 +257,6 @@
     ["Q172083", "Omar Bongo", "The list was made by links between pages, not by subject."],
     ["Q172455", "Boulogne-Billancourt", "The list was made by links between pages, not by subject."],
     ["Q173065", "Kingdom of Naples", "The list was made by links between pages, not by subject."],
-    ["Q173441", "Abu Abdullah Muhammad al-Idrisi al-Qurtubi al-Hasani as-Sabti", "The list was made by links between pages, not by subject."],
     ["Q174002", "Colombes", "The list was made by links between pages, not by subject."],
     ["Q174019", "Béziers", "The list was made by links between pages, not by subject."],
     ["Q178810", "Syrian Civil War", "The list was made by links between pages, not by subject."],
@@ -500,7 +501,6 @@
     ["Q2798242", "Malik Azmani", "The list was made by links between pages, not by subject."],
     ["Q2822164", "Abu-Muhàmmad Abd-al-Wàhid ibn Abi-Hafs", "The list was made by links between pages, not by subject."],
     ["Q2826691", "Agency for the development of the Bouregreg valley", "The rules leave this kind of thing out (schema/wikidata-types.json)."],
-    ["Q2827500", "Ahmad Baba al-Timbukti", "The list was made by links between pages, not by subject."],
     ["Q2837555", "Abu Bakr Muhammad al-Turtushi", "The list was made by links between pages, not by subject."],
     ["Q2871595", "Augustin Guillaume", "The list was made by links between pages, not by subject."],
     ["Q2889608", "Kfar Maimon", "The list was made by links between pages, not by subject."],
