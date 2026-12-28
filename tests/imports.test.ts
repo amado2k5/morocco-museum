@@ -479,7 +479,11 @@ test('the lists in git and the records agree', async () => {
 test('import:new runs must.ts and coverage.ts at its end; with nothing new the list of what must not be missed stays as it is', () => {
   // The tools write into schema/ and derived/, so they run in a copy of the repository, on a small harvest and a small work folder.
   const copy = mkdtempSync(join(tmpdir(), 'import-new-'));
-  for (const d of ['tools', 'schema', 'data', 'site', 'content', 'docs/engineering']) cpSync(join(ROOT, d), join(copy, d), { recursive: true });
+  for (const d of ['tools', 'schema', 'data', 'site', 'content', 'docs/engineering']) cpSync(join(ROOT, d), join(copy, d), {
+    recursive: true,
+    // Python tests can create and remove bytecode caches during the copy.
+    filter: (path) => !path.endsWith('/__pycache__'),
+  });
   cpSync(join(ROOT, 'package.json'), join(copy, 'package.json'));
   symlinkSync(realpathSync(join(ROOT, 'node_modules')), join(copy, 'node_modules'));
   mkdirSync(join(copy, 'derived'), { recursive: true });
