@@ -83,9 +83,16 @@ const MARKS = loadMarks();
 const FIXED_LABELS = new Map(fixesFile().labels.map((row) => [row[0]!, row]));
 // A named roster supports the public sporting record, independently of Wikidata.
 type Squad = { source: string; page: number; team: string; players: [string, string, number][] };
-const sport = json<{ squads: Squad[] }>('person-sources.json');
+type OfficeSource = [string, string, string, string, string, string];
+const evidence = json<{ squads: Squad[]; offices: OfficeSource[] }>('person-sources.json');
+const officeSources = new Map<string, OfficeSource>();
+for (const row of evidence.offices) {
+  const [q] = row;
+  if (officeSources.has(q)) throw new Error(`Repeated office source for ${q}`);
+  officeSources.set(q, row);
+}
 const squads = new Map<string, { label: string; team: string; source: Src }[]>();
-for (const squad of sport.squads) {
+for (const squad of evidence.squads) {
   for (const [q, label, number] of squad.players) {
     const rows = squads.get(q) ?? [];
     if (rows.some((row) => row.source.id === squad.source)) throw new Error(`Repeated roster entry for ${q}`);
@@ -862,6 +869,15 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
     const facts: Fact[] = [...mine.work.map((v): Fact => ({ k: 'occupation', v, s: 0 })),
       ...mine.allOffices.map((h): Fact => ({ k: 'office', v: h.office, ...(h.from !== undefined || h.to !== undefined ? { at: `${h.from ?? ''}/${h.to ?? ''}` } : {}), s: 0 }))]
       .filter((f, i, all) => all.findIndex((g) => g.k === f.k && g.v === f.v && g.at === f.at) === i);
+    const appointment = officeSources.get(e.q);
+    if (appointment) {
+      const [, label, office, term, source, loc] = appointment;
+      const fact = facts.find((f) => f.k === 'office' && f.v === office && (f.at ?? '') === term);
+      if (!fact || label !== e.en) throw new Error(`Office source for ${e.q} does not match the record`);
+      // The bulletin establishes the office at publication. The dates of the term remain sourced to Wikidata.
+      facts.push({ k: 'office in the official gazette', v: office, s: src.push({ id: source, loc }) - 1 });
+      officeSources.delete(e.q);
+    }
     for (const row of squads.get(e.q) ?? []) {
       if (row.label !== e.en || !mine.work.some((work) => work === 'association football player' || work === 'futsal player')) {
         throw new Error(`Roster entry for ${e.q} does not match the player's record`);
@@ -888,6 +904,7 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
 }
 
 RELS.done();
+if (officeSources.size) throw new Error(`Office sources without a person record: ${[...officeSources.keys()].join(', ')}`);
 if (squads.size) throw new Error(`Roster entries without a person record: ${[...squads.keys()].join(', ')}`);
 
 for (const m of monuments) {

@@ -1,5 +1,5 @@
 {
-  "about": "Public sporting records checked against the named source. Each player row gives the Wikidata id, the museum label and the squad number on that page.",
+  "about": "Public records checked against the named source. Each player row gives the Wikidata id, the museum label and the squad number on that page. Each office row gives the id, label, office and term as recorded, followed by the source and its locator.",
   "squads": [
     {
       "source": "source/caf-morocco-2023",
@@ -64,5 +64,32 @@
         ["Q116741746", "Idriss Raiss El-Fenni", 14]
       ]
     }
+  ],
+  "offices": [
+    ["Q1638114", "Aziz Akhannouch", "Prime Minister of Morocco", "2021/2026", "source/bulletin-officiel-7029-bis-2021", "p.2, preamble"],
+    ["Q30308949", "Abdelouafi Laftit", "Minister of the Interior of Morocco", "2017/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q26036628", "Nasser Bourita", "Minister of Foreign Affairs", "2017/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q96758677", "Abdellatif Ouahbi", "Minister of Justice", "2021/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q2827677", "Ahmed Toufiq", "Minister of Endowment and Islamic Affairs", "2002/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q60647407", "Mohamed Hajoui", "Secretary General of the Government", "2017/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q79351303", "Nadia Fettah Alaoui", "Finance Minister of Morocco", "2021/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q360273", "Chakib Benmoussaa", "Minister of Education", "2021/2024", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q108699304", "Nabila Rmili", "Minister of Health and Social Protection", "2021/2021", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q108839550", "Mohamed Sadiki", "Minister of Agriculture, Fisheries, Rural Development and Water and Forests", "2021/2024", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q108839644", "Younes Sekkouri", "Minister of Economic Inclusion, Small Business, Employment and Skills", "2021/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q108841948", "Riad Mezzour", "Minister of Industry", "2021/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q108842763", "Fatim-Zahra Ammor", "Minister of Tourism, Handicrafts and Social Economy of Morocco", "2021/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q19629182", "Abdellatif Miraoui", "Minister of Higher Education, Scientific Research and Innovation", "2021/2024", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q108846334", "Leïla Benali", "Minister of Energy of Morocco", "2021/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q108847159", "Mohamed Abdeljalil", "Minister of Transport and Logistics", "2021/2024", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q65499406", "Mohammed Mehdi Bensaid", "Minister of Youth, Culture and Communication", "2021/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q108544123", "Aawatif Hayar", "Minister of Solidarity, Social Inclusion and Family", "2021/2024", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
+    ["Q100326685", "Mohcine Jazouli", "Minister Delegate to the Head of Government in charge of Investment, Convergence and the Evaluation of Public Policies", "2021/2024", "source/bulletin-officiel-7029-bis-2021", "p.3, art. 1"],
+    ["Q19365724", "Fouzi Lekjaa", "Minister Delegate to the Minister of Economy and Finance, in charge of the Budget", "2021/", "source/bulletin-officiel-7029-bis-2021", "p.3, art. 1"],
+    ["Q96758942", "Mustapha Baitas", "Spokesperson of the Government of Morocco", "2021/", "source/bulletin-officiel-7029-bis-2021", "p.3, art. 1"],
+    ["Q108829155", "Ghita Mezzour", "Minister Delegate to the Head of Government in charge of Digital Transition and Administration Reform", "2021/2024", "source/bulletin-officiel-7029-bis-2021", "p.3, art. 1"],
+    ["Q131677643", "Mohamed Saad Berrada", "Minister of Education", "2024/", "source/bulletin-officiel-7348-bis-2024", "p.3, art. 2"],
+    ["Q136310427", "Amine Tehraoui", "Minister of Health and Social Protection", "2024/", "source/bulletin-officiel-7348-bis-2024", "p.3, art. 2"],
+    ["Q137855934", "Ahmed El Bouari", "Minister of Agriculture, Fisheries, Rural Development and Water and Forests", "", "source/bulletin-officiel-7348-bis-2024", "p.3, art. 2"]
   ]
 }

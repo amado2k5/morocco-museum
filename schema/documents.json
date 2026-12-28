@@ -45,6 +45,36 @@
       "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The original is listed by the General Secretariat of the Government. The dahir of 16 May is on printed page 652, leaf 4 of this copy."
     },
     {
+      "slug": "bulletin-officiel-7029-bis-2021",
+      "label": "Bulletin officiel du Royaume du Maroc, no. 7029 bis",
+      "body": "Royaume du Maroc",
+      "symbol": "7029 bis",
+      "date": "2021-10-12",
+      "type": "official gazette",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.sgg.gov.ma/BO/bo_fr/2021/BO_7029-bis_Fr.pdf",
+      "file": "documents/official/phase-b/bulletin-officiel-7029-bis-2021.pdf",
+      "sha256": "7d969bc73ae6a6784837d9b81d05afb6a36335b2ab6205e86d3d6b902f5747b9",
+      "pages": 4
+    },
+    {
+      "slug": "bulletin-officiel-7348-bis-2024",
+      "label": "Bulletin officiel du Royaume du Maroc, no. 7348 bis",
+      "body": "Royaume du Maroc",
+      "symbol": "7348 bis",
+      "date": "2024-10-31",
+      "type": "official gazette",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://www.sgg.gov.ma/BO/FR/2873/2024/BO_7348-bis_Fr.pdf",
+      "file": "documents/official/phase-b/bulletin-officiel-7348-bis-2024.pdf",
+      "sha256": "80871b5ccecfbafa2bc5e77ddc7c7b042d4875ceb4b50492754e14573b4701d5",
+      "pages": 13
+    },
+    {
       "slug": "caf-chan-2022",
       "label": "Morocco squad list for the 2022 African Nations Championship",
       "body": "Confederation of African Football",
