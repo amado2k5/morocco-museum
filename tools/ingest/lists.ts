@@ -86,8 +86,8 @@ const nearest = (geo: [number, number], list: Rec[]): Near | undefined => list.r
 const communes = recs.filter((r) => r.kind === 'commune' && r.geo), townsWithPoint = recs.filter((r) => (r.kind === 'city' || r.kind === 'town') && r.geo);
 
 /** The record of a monument that no other tool has: its names and its point are Wikidata's, by the file of French names. */
-function make(q: string, cls: 'monument' | 'place', kind: string, province: string, inside?: string): Rec {
-  const n = nameOf.get(q);
+function make(q: string, cls: 'monument' | 'place', kind: string, province: string, inside?: string, from?: string): Rec {
+  const n = nameOf.get(q) ?? (from ? nameOf.get(from) : undefined);
   if (!n?.label_en) throw new Error(`${q}: no record has it, and the file of French names has no English label`);
   const known = made.get(q);
   if (known) return known;
@@ -104,7 +104,9 @@ function make(q: string, cls: 'monument' | 'place', kind: string, province: stri
   if (!up) throw new Error(`schema/listed-sites.json: there is no record ${inside}`);
   const word = KINDS[cls]?.[kind]?.[0];
   if (!word) throw new Error(`${q}: "${kind}" is no kind of the class ${cls}`);
-  const id = registry.mint(cls, [n.label_en, `${n.label_en} ${up.label}`].map((x) => slugify(x)), [`wikidata:${q}`]);
+  const keys = [`wikidata:${q}`];
+  if (from) keys.push(`wikidata:${from}`);
+  const id = registry.mint(cls, [n.label_en, `${n.label_en} ${up.label}`].map((x) => slugify(x)), keys);
   const rec: Rec = {
     id, kind, label: n.label_en,
     names: [...(n.label_ar ? [{ t: n.label_ar, lang: 'ar', s: 0 }] : []), ...(n.label_fr && n.label_fr !== n.label_en ? [{ t: n.label_fr, lang: 'fr', s: 0 }] : [])],
@@ -134,7 +136,7 @@ lists.forEach((list, s) => {
       used.add(rowKey(row.province, row.site));
       const have = /^Q/.test(j.to) ? byQ.get(j.to) : byId.get(j.to);
       if (!have && !(j.cls && j.kind)) throw new Error(`schema/listed-sites.json: ${j.to} (${j.label}) is no record`);
-      to = have ?? make(j.to, j.cls!, j.kind!, province, j.in);
+      to = have ?? make(j.to, j.cls!, j.kind!, province, j.in, j.from);
       if (to.label !== j.label && !(to.names ?? []).some((n) => n.t === j.label)) throw new Error(`schema/listed-sites.json calls ${j.to} "${j.label}"; the record is "${to.label}"`);
       if (j.none && !j.ar) { if (arabic(to).length) throw new Error(`schema/listed-sites.json: ${j.to} (${j.label}) has the Arabic name ${arabic(to).join(', ')} now: name it in the row`); }
       else if (!arabic(to).some((n) => foldArabic(n) === foldArabic(j.ar))) throw new Error(`schema/listed-sites.json: ${j.to} (${j.label}) has no Arabic name "${j.ar}", but ${arabic(to).join(', ') || 'none'}`);

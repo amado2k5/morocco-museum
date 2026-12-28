@@ -7,7 +7,7 @@ export type ListRow = { site: string; province: string; province_from_above?: bo
 export type OfficialList = { file: string; sha256: string; rows: ListRow[] };
 export type NameLine = { qid: string; label_ar?: string | null; label_fr?: string | null; label_en?: string | null; lat?: number | null; lon?: number | null; lists: { list: string; revision: number }[] };
 /** A hand-read join. `to`: the Wikidata id, or the id of a record without one. `cls` and `kind`: for a record that this tool makes from the names file. */
-export type Join = { province: string; site: string; to: string; label: string; ar: string; cls?: 'monument' | 'place'; kind?: string; /** The place that holds it, where the list has an older province. */ in?: string; /** Where the record has no Arabic name: the reason for the join. */ none?: string };
+export type Join = { province: string; site: string; to: string; from?: string; label: string; ar: string; cls?: 'monument' | 'place'; kind?: string; /** The place that holds it, where the list has an older province. */ in?: string; /** Where the record has no Arabic name: the reason for the join. */ none?: string };
 export type ListedSites = { about: string; provinces: Record<string, string>; joins: Join[]; housed?: [string, string, string][] };
 
 /** An Arabic name without its vowel signs, its lengthening strokes and the forms of one letter that writers exchange. */
@@ -104,6 +104,9 @@ export function listedSitesProblems(v: ListedSites): string[] {
     seen.add(key);
     if (!/^(?:Q\d+|(?:place|monument)\/[a-z0-9-]+)$/.test(j.to)) out.push(`${key}: "${j.to}" is no Wikidata id and no record`);
     if (!j.label?.trim() || (!j.ar?.trim() && !j.none?.trim())) out.push(`${key}: a join needs the label and the Arabic name of what it joins, or says why there is none`);
+    if (j.from !== undefined && (!/^Q\d+$/.test(j.from) || !/^Q\d+$/.test(j.to) || j.from === j.to || !j.cls)) {
+      out.push(`${key}: an earlier id needs two distinct Wikidata ids and a record to make`);
+    }
     if ((j.kind === undefined) !== (j.cls === undefined)) out.push(`${key}: a record to make needs its class and its kind`);
   }
   return out;
