@@ -5597,6 +5597,62 @@
         }
       ],
       "tie": "The decrees concerned ownership in Morocco."
+    },
+    {
+      "id": "event/march-attacks-1973",
+      "kind": "event",
+      "label": "The attacks of March 1973",
+      "desc": "The attacks in the Middle Atlas and the trial in Casablanca.",
+      "start": {
+        "y": 1973,
+        "p": "year",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Trial",
+          "v": "Casablanca",
+          "s": 0
+        },
+        {
+          "k": "Death sentences",
+          "v": "84",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p.110"
+        },
+        {
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p.342"
+        },
+        {
+          "id": "source/ier-final-report-vol-3-fr",
+          "loc": "p.85"
+        }
+      ],
+      "tie": "The attacks and arrests in Morocco.",
+      "x": {
+        "care": [
+          "violence"
+        ]
+      },
+      "flags": [
+        "care"
+      ]
     }
   ]
 }
