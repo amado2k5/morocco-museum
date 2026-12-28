@@ -1580,6 +1580,10 @@
         {
           "id": "source/ibn-idhari-al-bayan-al-mughrib-fagnan",
           "loc": "v.1 p.65"
+        },
+        {
+          "id": "source/ibn-idhari-al-bayan-al-mughrib-fi-akhbar-al-maghrib",
+          "loc": "v.1 p.64"
         }
       ],
       "facts": [
@@ -1611,7 +1615,14 @@
         "care": [
           "violence"
         ]
-      }
+      },
+      "names": [
+        {
+          "t": "كلثوم بن عياض",
+          "lang": "ar",
+          "s": 3
+        }
+      ]
     },
     {
       "id": "person/tarif-abu-salih",
