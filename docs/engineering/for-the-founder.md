@@ -93,6 +93,7 @@ The [numbered questions](../work-orders/QUESTIONS.md) preserve the original sour
 - The Egypt museum's check after a deploy compares only `assets/`; this museum's compares every stylesheet and script.
 - `morocco/` is on the protected list of `scripts/r2-cleanup.mjs` on islam.museum's main (read on 26 December 2026).
 - The atlas uses eight rivers from the stored OpenStreetMap Overpass answer. The locator and still map use Natural Earth.
+- The local browser checks required downloads of Firefox 162.0.1, WebKit 27.2 and FFmpeg through Playwright. The iPhone 17 Pro simulator ran Safari on iOS 26.0. The launch accessibility statement needs the results for the final build.
 - The author correction of 2018 to Hublin and others 2017 is unread: no table or figure of that paper is quoted until it
   is read.
 - The harvest manifest labels the height tiles of the Copernicus DEM `cc-by`; the licence PDF says otherwise. The museum
