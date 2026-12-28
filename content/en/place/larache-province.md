@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
 The river Loukkos winds to the Atlantic between hills and salt marsh. On a height above it lie the ruins of [Lixus](/place/lixus/), where Carthaginians traded and Rome had a colony. {cite:le-maroc-monmarche p.377 "Lixus|Carthaginois|Romains"}
@@ -10,7 +11,7 @@ The river Loukkos winds to the Atlantic between hills and salt marsh. On a heigh
 
 Three rulers died in the [battle](/event/battle-of-alcacer-quibir/) of 4 August 1578 near [Ksar el-Kebir](/place/ksar-el-kebir/). [Ahmad al-Mansur](/person/ahmad-al-mansur/) was proclaimed sultan on the field. {cite:hesperis-annual-volume-1953 p.529 "1578|Loukkos|Mutawakkil"}
 
-Al-Mansur's son [Moulay ech-Cheikh](/person/mohammed-esh-sheikh-el-mamun/) had lost a war with his brother, and gave Larache to Spain. Spain had promised him 200,000 ducats and 6,000 guns. {cite:h-de-castries-moulay-ismail-et-jacques-ii p.87 "ducats|Larache"}
+Al-Mansur's son [Muhammad al-Shaykh al-Mamun](/person/mohammed-esh-sheikh-el-mamun/) had lost a war with his brother, and gave Larache to Spain. Spain had promised him 200,000 ducats and 6,000 guns. {cite:h-de-castries-moulay-ismail-et-jacques-ii p.87 "ducats|Larache"}
 
 [Moulay Ismail](/person/moulay-ismail/) won it back in the [siege of 1689](/event/siege-of-larache/). His men broke in through a breach and killed many of the Spaniards; the last of them gave up in the bastion after a day and a night. Officers and friars were spared; the soldiers were enslaved. {cite:h-de-castries-moulay-ismail-et-jacques-ii p.87 "1689|Franciscains|officiers"}
 

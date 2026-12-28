@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, famine, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
 The protectorates were colonial rule by France (and by Spain in the north and the far south), set up by treaty in 1912. {cite:treaty-of-fez-1912-fr p.2 "Hafid|intervention|30 mars"} The sultan kept his throne and his religious rank, but the power to make laws passed to a French resident general and his staff. {cite:treaty-of-fez-1912-fr p.1 "protectorat|Sultan|réformes"} {cite:us-army-area-handbook-series p.79 "Lyautey|figurehead|colony"} A visitor can see the time in the new towns built on European lines in the 1920s and 1930s. {cite:us-army-area-handbook-series p.82 "200,000|bidonvilles|schools"}
@@ -34,7 +35,7 @@ Moroccans fought in both world wars. By 1945 about 300,000 had served in the Fre
 
 ## The decree of 1930 and the parties
 
-On 16 May 1930 a [decree](/event/dahir-of-16-may-1930/) took the Amazigh regions out of the reach of the sultan's judges and gave the cases to local councils. Its opponents called it the "Berber Dahir". People protested in every large town, and saw in it a plan to divide them and to weaken Islamic law. The French administration said that it was modernising the law, and nationalist leaders were arrested. France told its officials not to enforce it. {cite:us-army-area-handbook-series p.83 "Berber|zahir|1930"} Laroui counts such measures among those that brought political parties to life. {cite:abdallah-laroui-the-history-of-the-maghrib p.378 "Ber|May|political"}
+The [decree of 16 May 1930](/event/dahir-of-16-may-1930/) concerned communities governed by local custom that had no court applying Islamic law. Tribal chiefs heard the offences that qaids heard elsewhere. Customary courts dealt with personal status and inheritance, and French courts heard criminal cases. {cite:bulletin-officiel-918-1930 p.4 "chefs de tribu|successoral|répression des crimes"} The country study edited by Harold Nelson describes the transfer of judicial powers to local councils. {cite:us-army-area-handbook-series p.83 "qaids|councils"} Its opponents called it the "Berber Dahir". People protested in every large town, and saw in it a plan to divide them and to weaken Islamic law. The French administration said that it was modernising the law, and nationalist leaders were arrested. France told its officials not to enforce it. {cite:us-army-area-handbook-series p.83 "Berber|zahir|1930"} Laroui counts such measures among those that brought political parties to life. {cite:abdallah-laroui-the-history-of-the-maghrib p.378 "Ber|May|political"}
 
 In 1934 young nationalists sent a plan of reforms to the sultan and to the French. It failed. In 1937 the party was banned, and its leader [Allal al-Fassi](/person/allal-al-fassi/) was sent to Gabon until 1946. {cite:us-army-area-handbook-series p.84 "Fassi|Gabon|1937"} During the war the Vichy government wanted measures against the Jews. The American study says that the sultan, [Mohammed V](/person/mohammed-v-of-morocco/), declined to issue one such decree; accounts of what he signed and what he refused differ. {cite:us-army-area-handbook-series p.85 "Vichy|Jews|1940"}
 

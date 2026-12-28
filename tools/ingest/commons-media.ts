@@ -46,7 +46,7 @@ export const HAND = 'hand-picked';
 // with the `looked` entry of the set, move the name from WAITING to SETS, run this tool, then
 // `node tools/media/derive.ts --sets <name>` and `node tools/media/pack.ts`, and commit the records and the pack
 // index together (the check `licences` asks for every file of every record).
-export const SETS: string[] = [HAND];
+export const SETS: string[] = [HAND, 'phase-b-doors', 'phase-b-portraits'];
 /** Sets that hold a picture that was chosen by hand, and whose other pictures nobody has looked at yet. */
 export const WAITING: string[] = ['stone-age-in-morocco'];
 

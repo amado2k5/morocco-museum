@@ -5,6 +5,7 @@ line: Guests, exiles, soldiers and captives made the towns between Volubilis and
 care: violence, slavery, famine, epidemic, earthquake
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 Fez lies in the gap between the Rif and the Atlas, where two old roads of the country meet. {cite:augustin-bernard-le-maroc p.32 "Fez occupe|Tlemcen|position géographique"} A place like that is always receiving people. Some came to [Fez, Meknes and the Saïs](/land/fez-meknes-sais/) by choice and some in chains. This walk stops at one gate after another and asks two things: who came in, and who protected them?
@@ -111,7 +112,7 @@ His brother [Moulay Ismail](/person/moulay-ismail/) moved the centre of power to
 
 :: period period/sidi-mohammed-to-isly
 
-In 1790 a new sultan, [Yazid](/person/yazid-of-morocco/), ordered that all the Jews of his kingdom be killed. A Muslim judge persuaded him to take their goods instead. {cite:hesperis-annual-volume-1949 p.183 "Tétouan|Sabbat|pillèrent"} In Meknes the plundering lasted two weeks. {cite:hesperis-annual-volume-1949 p.184 "pillèrent les Juifs|quinzaine de jours"} Families sat in the streets, hungry, and there was famine in their quarter. {cite:hesperis-annual-volume-1949 p.183 "affamés|rues de la ville|sévissait la famine"} In Fez the sultan drove them out of the mellah, and a mosque was built there. His successor let them return and had the mosque taken down. The new mellah was a fourth of the old one. {cite:hesperis-annual-volume-1934 p.326 "chassés du mellah|Casbah"} The rabbi who recorded this counted his neighbours in 1879: 5,844 people in 235 houses. {cite:hesperis-annual-volume-1934 p.320 "5.844 personnes|dix rues"}
+A Hebrew chronicle reports that in 1790 the new sultan, [Yazid](/person/yazid-of-morocco/), ordered that all the Jews of his kingdom be killed. A Muslim judge persuaded him to take their goods instead. {cite:hesperis-annual-volume-1949 p.183 "Tétouan|Sabbat|pillèrent"} In Meknes the plundering lasted two weeks. {cite:hesperis-annual-volume-1949 p.184 "pillèrent les Juifs|quinzaine de jours"} Families sat in the streets, hungry, and there was famine in their quarter. {cite:hesperis-annual-volume-1949 p.183 "affamés|rues de la ville|sévissait la famine"} In Fez the sultan drove them out of the mellah, and a mosque was built there. His successor let them return and had the mosque taken down. The new mellah was a fourth of the old one. {cite:hesperis-annual-volume-1934 p.326 "chassés du mellah|Casbah"} The rabbi who recorded this counted his neighbours in 1879: 5,844 people in 235 houses. {cite:hesperis-annual-volume-1934 p.320 "5.844 personnes|dix rues"}
 
 ## April 1912
 

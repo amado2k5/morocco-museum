@@ -5,6 +5,7 @@ line: The High Atlas gave shelter to some and power to others, and whoever held 
 care: violence, slavery, earthquake
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 Between the plains of Marrakesh and the desert stands a true wall, wrote a French geographer. {cite:augustin-bernard-le-maroc p.46 "muraille|désert|1 000 kilomètres"} Roads cross it at a few points only. {cite:augustin-bernard-le-maroc p.44 "Tizi-n-Telouet|porte de Derah|passage"} People have gone up into [the High Atlas](/land/high-atlas/) to hide, to pray, to graze their sheep and to rule. Did the wall protect them? This walk looks for the answer in one valley after another.
@@ -39,7 +40,7 @@ Trade brought the plain and the mountain together. At [Aghmat](/monument/aghmat/
 
 :: period period/almoravids
 
-The [Almoravids](/period/almoravids/) took Aghmat and killed its emir. His wife, [Zaynab al-Nafzawiyya](/person/zaynab-an-nafzawiyyah/), married their leader, and later his cousin Yusuf. {cite:ibn-khaldun-histoire-des-berberes v.3 p.282 "Zeineb|habileté politique"} By one chronicle her advice won Yusuf the greater part of the Maghrib. {cite:ibn-abi-zar-roudh-el-kartas p.210 "conseillère|Maghreb"} He sent beaten kings to the town below the mountain. The king of Granada came as a prisoner in 1090. {cite:ibn-khaldun-histoire-des-berberes v.2 p.73 "1090|Grenade|prisonnier"} Another was [al-Mutamid](/person/al-mutamid-ibn-abbad/) of Seville, who died there. {cite:ibn-abi-zar-roudh-el-kartas p.247 "Séville|Aghmât"} His wives and daughters spun thread for other people. One daughter worked for a man who had once cleared the street before her father. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.150 "filles|filer|garde"}
+Ibn Khaldun writes that when the [Almoravids](/period/almoravids/) took Aghmat, its emir Laqqut fled to Tadla. They took Tadla in 1059 and killed him there. His wife, [Zaynab an-Nafzawiyyah](/person/zaynab-an-nafzawiyyah/), married their leader, and later his cousin Yusuf. {cite:ibn-khaldun-histoire-des-berberes v.3 p.282 "Zeineb|Tedla|1059"} By one chronicle her advice won Yusuf the greater part of the Maghrib. {cite:ibn-abi-zar-roudh-el-kartas p.210 "conseillère|Maghreb"} He sent beaten kings to the town below the mountain. The king of Granada came as a prisoner in 1090. {cite:ibn-khaldun-histoire-des-berberes v.2 p.73 "1090|Grenade|prisonnier"} Another was [al-Mutamid](/person/al-mutamid-ibn-abbad/) of Seville, who died there. {cite:ibn-abi-zar-roudh-el-kartas p.247 "Séville|Aghmât"} His wives and daughters spun thread for other people. One daughter worked for a man who had once cleared the street before her father. {cite:abd-al-wahid-al-marrakushi-al-mujib-fagnan p.150 "filles|filer|garde"}
 
 ## A town for Jews only
 

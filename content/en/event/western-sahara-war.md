@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence
+revised: OpenAI Codex, 2026-12-28
 ---
 
 On 31 October 1975, while [Hassan II](/person/hassan-ii-of-morocco/) was gathering civilians for the Green March, Moroccan soldiers and fighters of the [Polisario Front](/group/polisario-front/) clashed for the first time. It happened when the Moroccan army moved into Farsia, Haousa and Echdeiria, places that the front held in the north-east of what was then [Spanish Sahara](/state/spanish-sahara/). {cite:us-army-area-handbook-series p.347 "first clashed on October 31, 1975|Farsia, Haousa, and Echdeiria"} The museum's record has the war begin a day earlier, on 30 October. {cite:wikidata Q1093550} It lasted until a ceasefire of 6 September 1991. {cite:un-s-2006-817 p.13 "ceasefire went into effect|6 September 1991"}
@@ -14,7 +15,7 @@ Spain administered Western Sahara until 1976. Morocco and [Mauritania](/state/ma
 
 On 6 November more than 40,000 unarmed Moroccans crossed the border in the Green March, out of some 350,000 who had assembled near it. {cite:us-army-area-handbook-series p.115 "350,000 Moroccan civilians|more than 40,000 marchers"} The same day the Security Council deplored the march and called on Morocco to withdraw those who took part. {cite:un-s-res-380-1975 p.1 "Deplores the holding of the March|withdraw from the Territory"} The king ended it on 9 November. {cite:us-army-area-handbook-series p.115 "on November 9|called off the march"}
 
-In a declaration signed at Madrid on 14 November, one of the texts known as the Madrid Accords, Spain, Morocco and Mauritania agreed on a temporary administration of the three, with Spain to leave by 28 February 1976. {cite:declaration-of-principles-on-western-sahara-1975-fr p.1 "14 novembre 1975|administration temporaire|28 février 1976"} War between the front on one side and Morocco and Mauritania on the other followed. {cite:minurso-background p.1 "1975 Madrid Accords|an armed conflict broke out"} The territory was divided between Morocco and Mauritania. {cite:minurso-background p.1 "partitioned|the Territory"}
+In a declaration signed at Madrid on 14 November, one of the texts known as the Madrid Accords, Spain, Morocco and Mauritania agreed on a temporary administration of the three, with Spain to leave before 28 February 1976. {cite:declaration-of-principles-on-western-sahara-1975-fr p.1 "14 novembre 1975|administration temporaire|28 février 1976"} The fighting had already begun. The Polisario Front fought Morocco and Mauritania. {cite:minurso-background p.1 "1975 Madrid Accords|an armed conflict broke out"} The territory was divided between Morocco and Mauritania. {cite:minurso-background p.1 "partitioned|the Territory"}
 
 ## The course of the war
 

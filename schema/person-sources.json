@@ -25,6 +25,44 @@
         ["Q104784108", "Chadi Riad", 26],
         ["Q99085185", "Mohamed Chibi", 27]
       ]
+    },
+    {
+      "source": "source/caf-chan-2022",
+      "page": 1,
+      "team": "Morocco, African Nations Championship 2022",
+      "players": [
+        ["Q116913660", "Taha Mourid", 1],
+        ["Q111927077", "Mohamed Moufid", 2],
+        ["Q126788252", "Oussama Zemraoui", 7],
+        ["Q127266504", "Khalid Ait Ouarkhane", 8],
+        ["Q111051084", "Soufiane Benjdida", 9],
+        ["Q110604474", "Abdellah Haimoud", 13],
+        ["Q135985569", "Ayoub Khairi", 14],
+        ["Q116820075", "Adil Tahif", 15],
+        ["Q112072482", "Abdellah Farah", 17],
+        ["Q120402902", "Akram Nakach", 18],
+        ["Q116003974", "Imad Riahi", 19],
+        ["Q104415943", "Abdelilah Madkour", 20],
+        ["Q120645895", "Rachid Ghanimi", 22],
+        ["Q106632736", "Jamal Ech-Chamakh", 23]
+      ]
+    },
+    {
+      "source": "source/caf-futsal-2024",
+      "page": 1,
+      "team": "Morocco, Futsal Africa Cup of Nations 2024",
+      "players": [
+        ["Q117025967", "Abdelkrim Anbia", 1],
+        ["Q116728071", "Youssef Jouad", 4],
+        ["Q116867842", "Othmane El Idrissi", 5],
+        ["Q116780316", "Soufiane Borite", 6],
+        ["Q116969412", "Ismail Amazal", 7],
+        ["Q116742502", "Otmane Boumezou", 9],
+        ["Q102046640", "Soufiane El Mesrar", 10],
+        ["Q102008416", "Bilal Bakkali", 11],
+        ["Q116968904", "Mohammed Cheridou", 12],
+        ["Q116741746", "Idriss Raiss El-Fenni", 14]
+      ]
     }
   ]
 }

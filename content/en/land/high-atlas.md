@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, earthquake
+revised: OpenAI Codex, 2026-12-28
 ---
 
 Between the plains of Marrakech and the desert stands the High Atlas. A French geographer called it a true wall, a thousand kilometres long. {cite:augustin-bernard-le-maroc p.46 "muraille|désert|1 000 kilomètres"} An American handbook gives it 720 kilometres, and peaks above 3,900 metres. {cite:us-army-area-handbook-series p.129 "High Atlas|720 kilometers"} The two sources differ. Villages stand in the valleys, with watered terraces on both sides and walnut trees higher up. {cite:augustin-bernard-le-maroc p.46 "terrasses|noyers|villages"} The Amazigh people of these valleys lived from small fields, goats and sheep, and from the roads over the passes. A visitor can see their villages, the site of an old mosque of the Almohads and rock pictures near the summer pastures.
@@ -36,4 +37,4 @@ On 8 September 2023 an earthquake struck the province of Al Haouz. {cite:usgs-al
 
 ## What remains
 
-The site of the [Great Mosque of Tinmel](/monument/great-mosque-of-tinmal/) lies above the Nfis. At Aghmat is the [tomb of al-Mutamid](/monument/mausoleum-of-al-mutamid/), a king from al-Andalus. Near the old pass is the [Kasbah of Telouet](/monument/telouet-kasbah/). [Amizmiz](/place/amizmiz/) and [Azilal](/place/azilal/) are towns on the mountain's northern side.
+The site of the [Great Mosque of Tinmal](/monument/great-mosque-of-tinmal/) lies above the Nfis. At Aghmat is the [tomb of al-Mutamid](/monument/mausoleum-of-al-mutamid/), a king from al-Andalus. Near the old pass is the [Kasbah of Telouet](/monument/telouet-kasbah/). [Amizmiz](/place/amizmiz/) and [Azilal](/place/azilal/) are towns on the mountain's northern side.
