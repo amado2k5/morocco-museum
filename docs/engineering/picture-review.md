@@ -126,7 +126,7 @@ The museum checked these seven photographs on 28 December 2026. The file pages n
 | `/monument/ibn-danan-synagogue/` | media/commons-94799345 | An iron grille frames the synagogue ark, with French and Hebrew writing on the velvet in front. |
 | `/monument/saadian-tombs/` | media/commons-973104 | A bird perches on the tiled roof above a recessed arch in a red wall. |
 | `/monument/mausoleum-of-mohammed-v/` | media/commons-153933390 | Three arches stand below the green roof of a white building at the top of a flight of steps. |
-| `/place/ksar-of-taourirt/` | media/commons-130161247 | Rows of small windows run along the earthen walls of a courtyard. |
+| `/place/ksar-of-taourirt/` | media/commons-130161247 | Rows of small windows run across the decorated earthen walls. |
 | `/place/ksar-abbar/` | media/commons-106449612 | Two square towers flank an arched entrance in a long earthen wall. |
 | `/monument/funduq-al-najjariyyin/` | media/commons-24416907 | A wooden gallery with rows of arches and carved panels overlooks the courtyard. |
 
