@@ -7,7 +7,8 @@ import { differences, volatileLines } from '../tools/check/deterministic.ts';
 import { DOOR_EXAMPLES, doorPictures, duePoints, isScan, unseenScans } from '../tools/check/launch.ts';
 import { scriptProblems, subsets } from '../tools/check/scripts.ts';
 import { flagProblems } from '../tools/check/territory.ts';
-import { gapsFile, gapsText } from '../tools/ingest/lib/gaps.ts';
+import { recordKeys } from '../tools/check/gaps.ts';
+import { gapsFile, gapsText, subjectReader } from '../tools/ingest/lib/gaps.ts';
 import { abroadIn, stateFile } from '../tools/ingest/lib/states.ts';
 import { itemsOf, lostItems, mustFile, mustText, OWN_REASONS, sortItems, verdictOf } from '../tools/ingest/lib/must.ts';
 import { markScripts } from '../site/lib/html.ts';
@@ -120,9 +121,13 @@ test('must: a row by hand takes no tied item off the list and brings none in; an
   assert.deepEqual(of(got.settled), ['Q4 P131']);
   const before = [['Q2', 'A river'], ['Q8', 'Gone'], ['Q9', 'Has a row'], ['Q10', 'Has a record']];
   assert.deepEqual(lostItems(before, [['Q2']], [['Q9']], (q) => (q === 'Q10' ? 'place/x' : undefined)), [['Q8', 'Gone']]);
-  // The rivers on the list still need separate records. The reasons describe the atlas lines.
-  const due = new Set(mustFile().due.map((r) => r[0])), rows = new Set(gapsFile().left.map((r) => r[0]));
-  for (const q of ['Q486636', 'Q2371903', 'Q207053', 'Q52598']) assert.ok(due.has(q) && rows.has(q), q);
+  const gaps = gapsFile();
+  const due = new Set(mustFile().due.map((r) => r[0])), rows = new Set(gaps.left.map((r) => r[0]));
+  const has = subjectReader(recordKeys(), gaps);
+  for (const [q, id] of [['Q486636', 'place/draa-river'], ['Q2371903', 'place/tensift-river'], ['Q207053', 'place/ziz-river'], ['Q52598', 'place/loukkos-river']] as const) {
+    assert.ok(due.has(q) && !rows.has(q), q);
+    assert.equal(has(q), id);
+  }
   assert.ok(!due.has('Q894940') && rows.has('Q894940'), 'the Bou Regreg is on none of the seven lists, and has its row');
 });
 
@@ -144,6 +149,17 @@ test('launch: due items without a record, doors without pictures and scans that 
   assert.deepEqual([{ prov: { by: 'ingest/library' } }, { prov: { by: 'ingest/documents' }, x: { vols: [] } }, { prov: { by: 'ingest/documents' } }].map((r) => isScan(r as never)), [true, true, false]);
   const scan = (id: string) => ({ id, x: { vols: [{ v: '1' }] } });
   assert.deepEqual(unseenScans([scan('source/a'), scan('source/b')], [['source/a', '1', '2026-12-26', 'x']]).unseen, ['source/b']);
+});
+
+test('the title-page audit keeps scans and distinguishes web pages on the documents shelf', () => {
+  const source = (by: string, ...files: string[]) => ({
+    prov: { by }, x: { shelf: 'documents', vols: files.map((f, i) => ({ v: String(i + 1), f })) },
+  } as Parameters<typeof isScan>[0]);
+  assert.equal(isScan(source('ingest/documents', 'report.html')), false);
+  assert.equal(isScan(source('ingest/documents', 'report.pdf')), true);
+  assert.equal(isScan(source('ingest/documents', 'index.htm', 'report.pdf')), true);
+  assert.equal(isScan(source('ingest/library', 'report.html')), true);
+  assert.equal(isScan(source('ingest/documents', 'unknown')), true);
 });
 
 test('the rulers of a state: the list says whether it was compared with a printed one', () => {
