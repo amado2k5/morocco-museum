@@ -3952,6 +3952,22 @@
       "basis": "UN document, no open licence stated: read and cite only"
     },
     {
+      "slug": "un-sc-march-1975",
+      "label": "Security Council resolutions 379 and 380 and the appeal of 6 November 1975",
+      "body": "Security Council of the United Nations",
+      "type": "resolutions and decision",
+      "symbol": "Resolution 380 (1975)",
+      "date": "1975",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://digitallibrary.un.org/record/93734/files/S_RES_380%281975%29-EN.pdf",
+      "file": "documents/official/phase-b/un-sc-march-1975.pdf",
+      "sha256": "dcdc6797e37b3b11c5dd940213d6044af5401eff38e75157b083794b39b7c713",
+      "pages": 2,
+      "note": "The first leaf, printed page 9, gives resolution 379 of 2 November, the appeal to Hassan II at the 1853rd meeting and resolution 380 at the 1854th meeting, both on 6 November. The printed dates are clear. The text layer misreads the month and several other words. The two leaves also cover Timor."
+    },
+    {
       "slug": "un-s-res-380-1975",
       "label": "Resolution 380 (1975) of the Security Council",
       "type": "resolution",
@@ -3965,7 +3981,7 @@
       "sha256": "9b82c1636fc937dafb63b16d8b167a2a839cbbbd696a2d141ecd2d59f215a4aa",
       "pages": 1,
       "lic": "official-cite",
-      "note": "The text is a transcription on Wikisource, read at the fixed version of the page that the address gives. It is not a copy from the United Nations. The transcription leaves out the day of resolution 379 (1975), and its last paragraph prints the number 337 where the second paragraph names resolution 377 (1975). In the same paragraph \"of any negotiations\" is probably a slip for \"or any negotiations\". The comments of the Government of Morocco in a report of 2002 (S/2002/41, page 16) quote from the resolution the words \"all parties concerned and interested\"; the transcription has \"Morocco and all other parties concerned and interested\". The museum has no copy from the United Nations to compare, so it does not quote paragraph 3."
+      "note": "The fixed Wikisource version is a transcription. The United Nations scan of printed page 9, on the shelf as Security Council resolutions 379 and 380 and the appeal of 6 November 1975, gives 2 November for resolution 379. In paragraph 3 of resolution 380 the scan reads “or any negotiations” and “resolutions 377 (1975) and 379 (1975)”. The transcription prints “of any negotiations” and gives the number 337. The museum cites the scan for the decision."
     },
     {
       "slug": "un-sg-spokesperson-2026-10-31",
