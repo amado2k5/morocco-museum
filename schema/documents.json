@@ -3857,6 +3857,28 @@
       "note": "The page holds the title, the time, the place, the strength and the depth of the earthquake and the text on its effects, each copied from the data file of the event as it was fetched. The catalogue may change later."
     },
     {
+      "slug": "wagenhofer-2012-mohammed-v",
+      "printed_on": 20,
+      "doi": "10.48248/issn.2037-741X/800",
+      "label": "Contested Narratives: Contemporary Debates on Mohammed V and the Moroccan Jews under the Vichy Regime",
+      "body": "Quest. Issues in Contemporary Jewish History",
+      "symbol": null,
+      "date": "2012-11",
+      "kind": "pdf",
+      "lic": "read-only",
+      "basis": "Read only",
+      "read": "2026-12-28",
+      "url": "https://www.quest-cdecjournal.it/wp-content/uploads/file/Q04/8_WAGENHOFER_REV.pdf",
+      "file": "documents/official/phase-b/wagenhofer-2012-mohammed-v.pdf",
+      "sha256": "925bfbc9fa742c64214b327dac650c1b51dd7600e5a2fe78c323d4368a7a4767",
+      "pages": 20,
+      "type": "article",
+      "record": "article",
+      "authors": [
+        "Sophie Wagenhofer"
+      ]
+    },
+    {
       "slug": "world-bank-wdi-morocco",
       "label": "World Development Indicators: Morocco",
       "record": "dataset",
