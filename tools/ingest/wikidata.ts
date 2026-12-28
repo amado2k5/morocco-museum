@@ -84,7 +84,14 @@ const FIXED_LABELS = new Map(fixesFile().labels.map((row) => [row[0]!, row]));
 // A named roster supports the public sporting record, independently of Wikidata.
 type Squad = { source: string; page: number; team: string; players: [string, string, number][] };
 type OfficeSource = [string, string, string, string, string, string];
-const evidence = json<{ squads: Squad[]; offices: OfficeSource[] }>('person-sources.json');
+type CountryWitness = [string, string, string, string, string, string?];
+const evidence = json<{ countryWitnesses: CountryWitness[]; squads: Squad[]; offices: OfficeSource[] }>('person-sources.json');
+const countryWitnesses = new Map<string, CountryWitness>();
+for (const row of evidence.countryWitnesses) {
+  const [q, , , , statement] = row;
+  if (countryWitnesses.has(q) || !statement.includes(country().name)) throw new Error(`Invalid country witness for ${q}`);
+  countryWitnesses.set(q, row);
+}
 const officeSources = new Map<string, OfficeSource>();
 for (const row of evidence.offices) {
   const [q] = row;
@@ -591,7 +598,7 @@ const keptOf = new Map<string, Kept>();
       member: [...ids(e, 'P463'), ...(age === 'old' ? ids(e, 'P53') : [])].some((q) => houseOf.has(q) || recordOf(q, 'group') !== undefined),
       citizen: subjectOf !== undefined, listed: onList.has(e.q),
       // The second text guards against a citizenship of our time that nothing else bears out; the articles on people of the past were not harvested.
-      named: subjectOf !== undefined && (age === 'old' || NAMES.test(words) || (!ofCountry(subjectOf) && namesTheState(words, labelAt.get(subjectOf)!))),
+      named: subjectOf !== undefined && (age === 'old' || countryWitnesses.has(e.q) || NAMES.test(words) || (!ofCountry(subjectOf) && namesTheState(words, labelAt.get(subjectOf)!))),
     });
     if (!by.length) { bump(ids(e, 'P27').includes(country().wikidata) ? 'person: a citizen with no other tie' : 'person with no tie'); continue; }
     if (LEFT_BY_NAME.has(e.q)) { bump('left out by name (schema/wikidata-types.json, `out`)'); continue; }
@@ -862,13 +869,26 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
     const line = lineOfPerson({ offices: mine.offices, abroad: mine.allOffices.filter((h) => saysWhere(h.office)), work: alone ? mine.work.filter((w) => PLAIN_WORK.has(w)) : mine.work, living: alone, ...(start ? { start } : {}), ...(end ? { end } : {}), ...Object.fromEntries(Object.entries(told).filter((x) => x[1])) });
     const group = rel.find((x) => x[0] === 'of_people')?.[1];
     const written = works.find((w) => ids(w.e, 'P50').includes(e.q));
+    const witness = countryWitnesses.get(e.q);
     const tie = (mine.offices.length ? lineOfOffices(mine.offices, 1) : undefined) ?? tieOf({ id, rel } as Rec, (x) => labelAt.get(x))
-      ?? (written ? `Author of ${labelAt.get(idOf.get(written.e.q)!)}.` : group ? `Belonged to the ${labelAt.get(group)!.replace(/^the /i, '')}.` : mine.by.includes('listed citizen') ? subjectWords(mine) : undefined);
+      ?? (written ? `Author of ${labelAt.get(idOf.get(written.e.q)!)}.` : group ? `Belonged to the ${labelAt.get(group)!.replace(/^the /i, '')}.` : mine.by.includes('listed citizen') ? witness?.[4] ?? subjectWords(mine) : undefined);
     if (!tie) throw new Error(`${e.q} (${e.en}): kept by the rule "${mine.by.join(', ')}", and no words say the tie`);
     const desc = line && lineOfItsOwn(line, e.den, tie, mine.work[0]);
     const facts: Fact[] = [...mine.work.map((v): Fact => ({ k: 'occupation', v, s: 0 })),
       ...mine.allOffices.map((h): Fact => ({ k: 'office', v: h.office, ...(h.from !== undefined || h.to !== undefined ? { at: `${h.from ?? ''}/${h.to ?? ''}` } : {}), s: 0 }))]
       .filter((f, i, all) => all.findIndex((g) => g.k === f.k && g.v === f.v && g.at === f.at) === i);
+    if (witness) {
+      const [, label, source, loc, statement, memberOf] = witness;
+      if (label !== e.en || !mine.by.includes('listed citizen')) throw new Error(`Country witness for ${e.q} does not match the record`);
+      const s = src.push({ id: source, loc }) - 1;
+      facts.push({ k: 'connection', v: statement, s });
+      if (memberOf) {
+        const movement = GROUPS.listed.find((g) => `group/${g.slug}` === memberOf);
+        if (!movement) throw new Error(`Unknown group for ${e.q}: ${memberOf}`);
+        rel.push(['member_of', memberOf, { s }]);
+      }
+      countryWitnesses.delete(e.q);
+    }
     const appointment = officeSources.get(e.q);
     if (appointment) {
       const [, label, office, term, source, loc] = appointment;
@@ -885,7 +905,8 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
       facts.push({ k: 'squad', v: row.team, s: src.push(row.source) - 1 });
     }
     squads.delete(e.q);
-    const flags = territory(placesIn(e, 'P19', 'P20', 'P119', 'P937')) ? ['western-sahara'] : [];
+    const groupInTerritory = GROUPS.listed.some((g) => witness?.[5] === `group/${g.slug}` && g.flags?.includes('western-sahara'));
+    const flags = groupInTerritory || territory(placesIn(e, 'P19', 'P20', 'P119', 'P937')) ? ['western-sahara'] : [];
     push('person', {
       id, kind: 'person', label: e.en!, names: otherNumber ? [] : namesOf(e, e.en!, ['ar']).names, ...(desc ? { desc } : {}), tie, ...datesOfEntity(src, e.q, start, end), rel,
       ...(facts.length ? { facts } : {}), ext: { wikidata: e.q }, src, prov: PROV, imp: 3, ...(flags.length ? { flags } : {}),
@@ -904,6 +925,7 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
 }
 
 RELS.done();
+if (countryWitnesses.size) throw new Error(`Country witnesses without a person record: ${[...countryWitnesses.keys()].join(', ')}`);
 if (officeSources.size) throw new Error(`Office sources without a person record: ${[...officeSources.keys()].join(', ')}`);
 if (squads.size) throw new Error(`Roster entries without a person record: ${[...squads.keys()].join(', ')}`);
 
