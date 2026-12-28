@@ -1,0 +1,7 @@
+{"v":1,"cites":[
+{"s":"source/al-nasiri-kitab-el-istiqca-tome-1","loc":"p.52","hash":"803d019e64ad5c3e","status":"verified","by":"hint","terms":["Justinian"],"missing":["Virgin"],"hint":["Procope","murailles","Vierge"],"offset":0,"leaf":"https://archive.org/details/ARCHIVESMAROCAINES1923/page/n51"},
+{"s":"source/al-nasiri-kitab-el-istiqca-tome-1","loc":"p.52","hash":"cd14bfaf0c8140c0","status":"verified","by":"hint","terms":["Ceuta","Ghomara"],"hint":["Ceuta en 534","Baléares","Ghomara"],"offset":0,"leaf":"https://archive.org/details/ARCHIVESMAROCAINES1923/page/n51"},
+{"s":"source/al-nasiri-kitab-el-istiqca-tome-1","loc":"p.52","hash":"e26984393091c19c","status":"verified","by":"hint","terms":["Tingitana"],"missing":["Spain","Byzantines"],"hint":["croisières","Tingis","Lixus","momentanée"],"offset":0,"leaf":"https://archive.org/details/ARCHIVESMAROCAINES1923/page/n51"},
+{"s":"source/auguste-moulieras-le-maroc-inconnu","loc":"v.2 p.727","hash":"2dfa43dc2dfa3d4a","status":"verified","by":"hint","terms":["Septem","Ceuta"],"hint":["Bélisaire","garnison grecque","Cherchel","Septem"],"offset":0,"leaf":"https://archive.org/details/le-maroc-inconnu-exploration-des-djebalas/page/n726"},
+{"s":"source/villes-et-tribus-du-maroc-vol-7","loc":"p.67","hash":"41e4b325a9aa57e0","status":"verified","by":"hint","terms":["Tangier","Ceuta"],"missing":["Byzantines"],"hint":["Ceuta","garnison","escadre"],"offset":0,"leaf":"https://archive.org/details/villesettribusdu07missuoft/page/n65"}
+]}
