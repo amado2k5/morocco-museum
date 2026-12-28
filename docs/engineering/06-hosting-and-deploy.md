@@ -649,7 +649,7 @@ prepare the run, say which workflow and which inputs, and ask (decision D20). Th
 
 ### First publication
 
-Use GitHub Actions, select the named workflow, choose Run workflow and select the `main` branch. In the table, N is the preceding plan’s Class A operation count rounded up to the next thousand. Media uses the larger of the media and tile plans because both steps use the same limit. The secrets are `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `MOROCCO_INDEXNOW_KEY`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`.
+The founder runs every workflow in this table, including the plans. Use GitHub Actions, select the named workflow, choose Run workflow and select the `main` branch. In the table, N is the preceding plan’s Class A operation count rounded up to the next thousand. Media uses the larger of the media and tile plans because both steps use the same limit. The secrets are `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `MOROCCO_INDEXNOW_KEY`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`.
 
 | Step | Workflow | Fields, exact values | Green looks like |
 |---|---|---|---|
@@ -657,22 +657,22 @@ Use GitHub Actions, select the named workflow, choose Run workflow and select th
 | 2 | Neo4j connection check | none | connected; "Last sync: none" |
 | 3 | (no workflow) make the release `media-packs` public | `gh release edit media-packs --repo amado2k5/morocco-museum --draft=false` | `gh release view media-packs --repo amado2k5/morocco-museum --json isDraft --jq .isDraft` prints `false` |
 | 4 | Media | `environment` uat; `plan_only` ticked; `max_writes` 20000 | the plan with its number |
-| 5 | Media | `environment` uat; `plan_only` cleared; `max_writes` N | 0 files missing |
-| 6 | Neo4j sync | `dry_run` ticked; `allow_large_delete` cleared | the plan has the numbers of work order 21 |
-| 7 | Neo4j sync | `dry_run` cleared; `allow_large_delete` cleared | the database holds those numbers |
+| 5 | Media | `environment` uat; `plan_only` cleared; `max_writes` N | the uploads agree with the two plans and a repeat plan has no remaining writes |
+| 6 | Neo4j sync | `dry_run` ticked; `allow_large_delete` cleared | the plan agrees with the current commit’s offline projection |
+| 7 | Neo4j sync | `dry_run` cleared; `allow_large_delete` cleared | the database holds the planned node and relationship counts |
 | 8 | Deploy UAT | `plan_only` ticked; `max_writes` 20000; `allow_deletes` cleared | the plan; the launch points printed are 0 |
 | 9 | Deploy UAT | `plan_only` cleared; `max_writes` N; `allow_deletes` cleared | every check of the smoke test passed |
-| 10 | (no workflow) look at `https://uat-morocco.islam.museum` | the list "What to look at" | |
+| 10 | (no workflow) look at `https://uat-morocco.islam.museum` | the list "What to look at" | the pages, search, tiles, notices and links pass, including the graph fallback |
 | 11, 12 | Media | `environment` production, `plan_only` ticked then cleared, `max_writes` 20000 then N | as 4 and 5 |
-| 13, 14 | Deploy production | `plan_only` ticked then cleared, `max_writes` 20000 then N, `allow_deletes` and `announce_all` cleared | as 9, at `https://morocco.islam.museum`; IndexNow was told |
-| 15 | Deploy production, a second time, on the same day, after one merged line of the changelog | `plan_only` cleared; `max_writes` 20000; `allow_deletes` cleared; `announce_all` cleared | few operations; every stylesheet and script is the new one |
+| 13, 14 | Deploy production | `plan_only` ticked then cleared, `max_writes` 20000 then N, `allow_deletes` cleared, `announce_all` ticked for the first public run after the preview | as 9, at `https://morocco.islam.museum`; check the number of addresses IndexNow received and any warnings |
+| 15 | Deploy production, a second time, on the same day, after one merged line of the changelog | `plan_only` ticked then cleared; `max_writes` 20000 then N; `allow_deletes` cleared; `announce_all` cleared | the plan shows only the expected changes and the smoke test checks every stylesheet and script |
 | 16 | Neo4j connection check, two days later | none | "Last heartbeat" is less than a day old |
 
 If a preview already exists, compare its manifest with the planned build. If the graph already has a sync, check its revision and read the planned changes and deletions before authorising a new sync. The local smoke test used stand-ins for the media and omitted the atlas. Verify the actual tiles on UAT.
 
 ### The shared allowance
 
-The local rehearsal on 28 December 2026 used the catalogue at `6d3a231`. The manifest listed 18,437 files. The site plan counted 18,441 operations. The 388 media files and eight pack saves counted 396 operations. The two tile archives and their manifest counted three. The total was **18,840 for one host** and **37,680 for both**, or **3.768%** of the monthly million. The two sites share one graph. The offline projection counted 9,426 nodes and 17,173 relationships.
+The local rehearsal on 28 December 2026 used the catalogue at `6d3a231`. The manifest listed 18,437 files. The publisher adds the redirect table and four writes for progress, the manifest and the deployment record. The estimate for an empty host is 18,442 site operations. The 388 media files and eight pack saves counted 396 operations. The two tile archives and their manifest counted three. The total was **18,841 for one host** and **37,682 for both**, or **3.7682%** of the monthly million. The two sites share one graph. The offline projection counted 9,426 nodes and 17,173 relationships.
 
 Before step 5, check the remaining allowance. On 28 December 2026, the R2 Standard rate was $4.50 per million Class A operations above the free allowance, rounded up to a whole million. If this rehearsal's writes cross the free limit by any amount up to a million, the additional billed unit costs $4.50. Waiting for the next month's allowance covers these writes at no charge if enough remains then. [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/).
 
