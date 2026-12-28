@@ -6868,6 +6868,85 @@
       "imp": 3
     },
     {
+      "id": "event/green-march",
+      "kind": "event",
+      "label": "Green March",
+      "names": [
+        {
+          "t": "المسيرة الخضراء",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "desc": "The march of Moroccan civilians into Western Sahara in November 1975.",
+      "start": {
+        "y": 1975,
+        "m": 11,
+        "d": 6,
+        "p": "day",
+        "s": 0
+      },
+      "end": {
+        "y": 1975,
+        "m": 11,
+        "d": 9,
+        "p": "day",
+        "s": 0
+      },
+      "rel": [
+        [
+          "in_period",
+          "period/independence-hassan-ii",
+          {
+            "s": 0,
+            "by": "date"
+          }
+        ],
+        [
+          "in_reign_of",
+          "person/hassan-ii-of-morocco",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "event/madrid-declaration-1975",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Security Council",
+          "v": "Resolution 380 of 6 November 1975",
+          "s": 1
+        }
+      ],
+      "src": [
+        {
+          "id": "source/us-army-area-handbook-series",
+          "loc": "p.115"
+        },
+        {
+          "id": "source/un-sc-march-1975",
+          "loc": "p.1"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q870684",
+          "url": "https://www.wikidata.org/wiki/Q870684",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Hassan II called on Moroccan civilians to march into Western Sahara.",
+      "flags": [
+        "western-sahara"
+      ],
+      "imp": 3
+    },
+    {
       "id": "event/madrid-declaration-1975",
       "kind": "declaration",
       "label": "Madrid declaration on Western Sahara",
