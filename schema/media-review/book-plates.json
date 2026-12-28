@@ -13,19 +13,19 @@
   "drop": [],
   "pictures": [
     {
-      "id": "media/book-plate-tasgent",
+      "id": "media/book-plates-tasgent",
       "shows": "The granary stands on a rocky slope above scattered trees.",
       "say": "ok",
       "sha256": "51c5a49a30128d75fda065cdb0865ed47ad7c53c6ee8d596e96d8986511b9be8"
     },
     {
-      "id": "media/book-plate-tamalout",
+      "id": "media/book-plates-tamalout",
       "shows": "People stand below the stone wall of the granary.",
       "say": "ok",
       "sha256": "04886b6e91fa933a890365c561623196a2221d9fedde805aa7ccb8644fbc2946"
     },
     {
-      "id": "media/book-plate-imlil",
+      "id": "media/book-plates-imlil",
       "shows": "Flat-roofed houses cluster around the granary below a hillside.",
       "say": "ok",
       "sha256": "186d90e545e55beab7f46e9e98e4b7b64f033f6d326d2c980bffc24f72416a5b"

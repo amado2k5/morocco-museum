@@ -31,7 +31,7 @@ const taken: ManifestLine[] = [];
 const records: Rec[] = [];
 
 for (const plate of plates) {
-  const id = `media/book-plate-${plate.name}`;
+  const id = `media/book-plates-${plate.name}`;
   const base = `book-plates/${plate.name}`;
   const path = `images/${base}.png`;
   const line = files.get(path);
