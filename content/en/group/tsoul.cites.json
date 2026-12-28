@@ -1,0 +1,6 @@
+{"v":1,"cites":[
+{"s":"source/hesperis-annual-volume-1945","loc":"p.108","hash":"00da36e4e874c034","status":"verified","by":"hint","hint":["éperon montagneux","territoire des Tsoul","gorges","praticables"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1945/page/n107"},
+{"s":"source/hesperis-annual-volume-1945","loc":"p.108","hash":"1c53abab606a6e8d","status":"verified","by":"hint","terms":["Taza","Hadar"],"missing":["Oued"],"hint":["Haut Moyen","pays des Tsoul","Taza"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1945/page/n107"},
+{"s":"source/j-goulven-traite-deconomie-et-de-legislation-marocaines","loc":"v.1 p.167","hash":"489d59cd36269c44","status":"verified","by":"hint","terms":["Tsoul","Branes","Bab","Moroudj","Oued","Amelil"],"missing":["1921"],"hint":["Tsoul-Branes","Bab Moroudj","Amelil"],"offset":0,"leaf":"https://archive.org/details/traitdconomi01goul/page/n165"},
+{"s":"source/marquis-de-segonzac-voyages-au-maroc-1899-1901","loc":"p.338","hash":"94f0c4f15032480d","status":"verified","by":"hint","terms":["Hiaïna","Tsoul","Oulad","Bekkar"],"hint":["Fès-Oujda","Hiaïna","Tsoul"],"offset":0,"leaf":"https://archive.org/details/voyagesaumaroc1800sego/page/n336"}
+]}
