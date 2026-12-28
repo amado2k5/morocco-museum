@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, earthquake
+revised: OpenAI Codex, 2026-12-28
 ---
 
 On 2 March 1956 Sultan [Mohammed V](/person/mohammed-v-of-morocco/) and the French government declared together that the treaty of 1912 had had its time, and [France](/state/france/) recognised the independence of Morocco. {cite:declarations-of-the-independence-of-morocco-1955-1956-fr p.2 "mars 1956|indépendance"} [Spain](/state/spain/) followed on 7 April. {cite:declarations-of-the-independence-of-morocco-1955-1956-fr p.3 "avril|indépendance"} In October the [international zone](/state/tangier-international-zone/) of [Tangier](/place/tangier/) ended. {cite:statute-of-tangier-1923-fr p.2 "Tanger|1956|abrogation"} An old country began a new state, with its seat at [Rabat](/place/rabat/).
@@ -28,7 +29,7 @@ In 1973 the state took over all farmland that foreigners owned, more than 2,000 
 
 ## Western Sahara
 
-Spain administered Western Sahara until 1976. {cite:minurso-background p.1 "1975 Madrid Accords|1976"} In November 1975 Hassan II sent some 350,000 civilians to its border, in the Green March. {cite:us-army-area-handbook-series p.115 "Green March|350,000"} War followed between the [Polisario Front](/group/polisario-front/) on one side and Morocco and [Mauritania](/state/mauritania/) on the other. {cite:minurso-background p.1 "armed conflict|Mauritania"} The status of the territory is disputed between Morocco and the Polisario Front. The museum takes no side: the [positions stand side by side](/story/western-sahara-perspectives/) on their own page. The United Nations mission there ended its work on 1 November 2026. {cite:un-sg-spokesperson-2026-10-31 p.1 "1 November 2026|MINURSO"}
+Spain administered Western Sahara until 1976. {cite:minurso-background p.1 "1975 Madrid Accords|1976"} In November 1975 Hassan II sent some 350,000 civilians to its border, in the Green March. {cite:us-army-area-handbook-series p.115 "Green March|350,000"} Moroccan troops and the [Polisario Front](/group/polisario-front/) first clashed on 31 October 1975, before the march. {cite:us-army-area-handbook-series p.347 "first clashed on October 31, 1975|Haousa"} The front fought Morocco and [Mauritania](/state/mauritania/). {cite:minurso-background p.1 "armed conflict|Mauritania"} The status of the territory is disputed between Morocco and the Polisario Front. The museum takes no side: the [positions stand side by side](/story/western-sahara-perspectives/) on their own page. The United Nations mission there ended its work on 1 November 2026. {cite:un-sg-spokesperson-2026-10-31 p.1 "1 November 2026|MINURSO"}
 
 ## The state in its own words
 
