@@ -3,9 +3,7 @@ title: Download the data
 desc: Every record of the museum as open data, one file for each class of record, and the texts written for the museum in a file of their own.
 ---
 
-All {{n:records}} records of the museum are open data, and so are the {{n:texts}} accounts, chapters and stories that were written for it. The museum's own work on them is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). A record that is made from a source which asks for credit keeps that duty: the table names the terms of each file and the sources to credit. A record that is made from OpenStreetMap data is in a file of its own, under the ODbL. The texts are under CC BY-SA 4.0. The museum holds {{n:im}} records that are kept by islam.museum. Their descriptions and their summaries (the fields `desc` and `x.summary`) are text of islam.museum, under CC BY-SA 4.0.
-
-<!-- verify-at-launch: the records kept by islam.museum are copied in, and their fields desc and x.summary hold the text of islam.museum -->
+All {{n:records}} records of the museum are open data, and so are the {{n:texts}} accounts, chapters and stories that were written for it. The museum's own work on them is in the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). A record that is made from a source which asks for credit keeps that duty: the table names the terms of each file and the sources to credit. A record that is made from OpenStreetMap data is in a file of its own, under the ODbL. The texts are under CC BY-SA 4.0. The museum holds {{n:im}} records that are kept by islam.museum. For records kept by islam.museum, where present, `x.summary` holds the English summary from islam.museum. The one-line description (`desc`), where present, comes from the first sentence of that summary. Both are under CC BY-SA 4.0.
 
 ## The files
 
