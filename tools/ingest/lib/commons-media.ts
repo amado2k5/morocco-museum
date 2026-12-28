@@ -106,6 +106,11 @@ export function creditLine(s: Sidecar): string {
   const lic = plain(s.license);
   const name = /^public domain$/i.test(lic) ? 'public domain' : NO_KNOWN.test(lic) ? 'no known copyright restrictions' : lic;
   const author = authorOf(s.artist);
+  // Keep a complete attribution supplied by the rights holder, including the photographer and licence.
+  const origin = originOf(s.credit);
+  if (ATTRIBUTION.test(lic) && origin.startsWith('©') && author && origin.includes(author) && origin.endsWith(name)) {
+    return origin.includes('Wikimedia Commons') ? origin : origin + ', via Wikimedia Commons';
+  }
   const credited = authorUnknown(author) && ATTRIBUTION.test(lic) ? creditOf(s.credit) : '';
   return [credited ? `${author}; credit: ${credited}` : author, name, 'via Wikimedia Commons'].filter(Boolean).join(', ');
 }

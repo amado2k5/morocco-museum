@@ -16,6 +16,14 @@ const side = {
   categories: 'PD-old-100-expired|Karnak|Images from the Library of Congress|1867 in Egypt', set: 'bonfils',
 };
 
+test('a complete copyright credit retains the holder, photographer and licence once', () => {
+  const side = { artist: 'A. Example', credit: '© Example Archive / Photo: A. Example / CC BY 4.0', license: 'CC BY 4.0' };
+  assert.equal(creditLine(side), side.credit + ', via Wikimedia Commons');
+  const shared = { ...side, credit: '© A. Example / Wikimedia Commons / CC BY 4.0' };
+  assert.equal(creditLine(shared), shared.credit);
+  assert.equal(creditLine({ ...side, license: 'CC BY 2.5' }), 'A. Example, CC BY 2.5, via Wikimedia Commons');
+});
+
 test('the title of a Commons file loses "File:" and the ending', () => {
   assert.equal(fileTitle('File:Karnak (Bonfils).jpg'), 'Karnak (Bonfils)');
   assert.equal(fileTitle('File:Zoologie. Ophiures (NYPL b14212718).tiff'), 'Zoologie. Ophiures (NYPL b14212718)');

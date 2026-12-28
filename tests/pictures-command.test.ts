@@ -18,6 +18,8 @@ function copy() {
   made.push(dir);
   const repo = join(dir, 'repo'), work = join(dir, 'work'), raw = join(dir, 'raw');
   for (const part of ['package.json', 'schema', 'site', 'content', 'tools', 'data', 'derived']) cpSync(join(ROOT, part), join(repo, part), { recursive: true, mode: constants.COPYFILE_FICLONE });
+  // Each fixture starts before the first linking run.
+  rmSync(join(repo, 'derived', 'pictures'), { recursive: true, force: true });
   symlinkSync(realpathSync(join(ROOT, 'node_modules')), join(repo, 'node_modules'));
   const put = (at: string, v: unknown): void => { mkdirSync(dirname(at), { recursive: true }); writeFileSync(at, typeof v === 'string' ? v : JSON.stringify(v)); };
   const lines = (at: string, list: unknown[]): void => put(at, list.map((x) => JSON.stringify(x) + '\n').join(''));
@@ -148,9 +150,10 @@ function harvest(c: Copy, set: string, files: { n: number; side?: Json | string;
 function enter(c: Copy, set: string, pictures: number, review: Json[]): void {
   const at = join(c.repo, 'tools', 'ingest', 'commons-media.ts');
   const text = readFileSync(at, 'utf8');
-  assert.ok(text.includes('SETS: string[] = [HAND];'));
-  c.put(at, text.replace('SETS: string[] = [HAND];', `SETS: string[] = ['${set}'];`));
-  c.edit('schema/media-review/commons.json', (v) => { v.looked = [{ set, pictures, how: 'x', at: '2026-12-26' }]; v.pictures = review; });
+  const sets = /^export const SETS: string\[\] = \[[^\]]*\];/m;
+  assert.match(text, sets);
+  c.put(at, text.replace(sets, `export const SETS: string[] = ['${set}'];`));
+  c.edit('schema/media-review/commons.json', (v) => { v.looked = [{ set, pictures, how: 'x', at: '2026-12-26' }]; v.pictures = review; v.drop = []; });
   c.edit('schema/imports.json', (v) => { v.rows.push({ path: `images/commons/${set}/`, tool: 'commons-media' }); });
 }
 const WORD = 'zzblocked';
