@@ -1,7 +1,7 @@
 ---
 by: Claude Fable 5.2
 written: 2026-12-26
-revised: Claude Opus 5.6, 2026-12-26
+revised: OpenAI Codex, 2026-12-28
 ---
 
 On rocks, gravestones and bracelets across North Africa people wrote in letters made of straight lines, circles and dots. Among the Tuareg of the Sahara the script lived on by itself for close to two thousand years. {cite:henri-basset-essai-sur-la-litterature-des-berberes p.15 "deux mille ans|Touaregs"} This page keeps two kinds of letters apart: the old letters that scholars call Libyan (their name for the old script of North Africa, not for the state of Libya), and the letters that the Tuareg kept and call tifinagh.
@@ -28,6 +28,16 @@ In 1822 a traveller, Dr Oudney, noticed that the Tuareg of the Sahara wrote in l
 
 In the Maghreb, Gsell wrote, the old alphabet had long been forgotten, and the rare works composed in Amazigh were written in Arabic letters. {cite:stephane-gsell-histoire-ancienne-de-lafrique-du-nord v.6 p.123 "depuis longtemps oublié|rares ouvrages"} Émile Laoust, in a course of the Amazigh speech of Morocco printed from 1921, wrote that the scholars of the Sous used Arabic letters with a few added signs, that he would not follow them, and that the Tuareg letters were fit at most for stone, weapons and jewels; he chose Latin letters. {cite:emile-laoust-cours-de-berbere-marocain p.9 "géométriques|armes ou les bijoux"} That one page names all three: the Arabic letters, the Latin letters and those of the Tuareg.
 
-The museum's library does not yet hold the documents on the modern alphabet called Tifinagh, so the museum does not tell that part here.
+## The choice of Tifinagh
 
-<!-- verify-at-launch: the modern alphabet has its sources on a shelf (the Royal Institute's own text on the choice of the script in 2003; the dahir that founded the Institute; the organic law on the Amazigh language; the census of 2024 on who reads and writes in Tifinagh) and this page tells it; the card "The script for Tamazight" of the register has a source for each of its three views -->
+In Morocco a dahir of 17 October 2001 established the Royal Institute of Amazigh Culture, known as IRCAM. Its title gives the name of the institute and its last page gives the date and the place, [Khenifra](/place/khenifra/). {cite:ircam-dahir-title-2001 p.1 "2001|1422"} {cite:ircam-dahir-title-2001 p.5 "2001|1422"}
+
+The institute’s first bulletin describes the council’s discussion of the script for teaching Amazigh. Members examined a dossier from the language centre, gave their views and voted three times. The last vote gave Tifinagh the majority it needed. {cite:ircam-bulletin-1 p.9 "séances de vote|majorité requise|graphie tifinaghe"} The bulletin gives two dates for the meeting. Its account of the vote says 30 and 31 January 2003. {cite:ircam-bulletin-1 p.9 "Rabat|janvier 2003|graphie"} Its account of the king’s approval says 31 January and 1 February 2003. {cite:ircam-bulletin-1 p.17 "31 janvier|février 2003|approbation"}
+
+In 2019 the first article of organic law 26.16 named Tifinagh as the script for writing and reading Amazigh. {cite:organic-law-26-16-ar p.1 "تنظيمي|تيفيناغ|اللغة الأمازيغية"}
+
+A chart from the 2024 census shows the share of people who read and write the script in the region of Tangier, Tetouan and Al Hoceima. Among people aged ten or more who could read and write, the share for Amazigh in Tifinagh was 0.8 per cent in the region, 1 per cent in towns and 0.3 per cent in the countryside. {cite:hcp-tangier-census-2024-ar p.23 "تيفناغ|المستوى الجهوي|القراءة والكتابة"}
+
+The museum still needs the institute’s record of the arguments made for each of the three scripts before it can give those views side by side.
+
+<!-- verify-at-launch: the card "The script for Tamazight" needs the Royal Institute’s record of the arguments for each of the three scripts in 2003 -->
