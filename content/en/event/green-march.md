@@ -3,7 +3,7 @@ by: OpenAI Codex
 written: 2026-12-28
 ---
 
-In November 1975 [Hassan II](/person/hassan-ii-of-morocco/) called on Moroccan civilians to march into Western Sahara. Spain still administered the territory. {cite:us-army-area-handbook-series p.115 "Green March|Moroccan civilians"} {cite:minurso-background p.1 "Spain|1976"}
+In November 1975 [Hassan II](/person/hassan-ii-of-morocco/) called on Moroccan civilians to march into Western Sahara. At that time Spain administered the territory. {cite:us-army-area-handbook-series p.115 "Green March|Moroccan civilians"} {cite:minurso-background p.1 "Spain|1976"}
 
 The US Army’s handbook estimates that 350,000 civilians assembled near the border. On 6 November more than 40,000 marchers led by Prime Minister Osman crossed and stopped within sight of the Spanish lines. Others joined them over the next two days. {cite:us-army-area-handbook-series p.115 "350,000 Moroccan civilians|more than 40,000 marchers|Osman|two days"}
 
