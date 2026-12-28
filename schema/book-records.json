@@ -6636,6 +6636,88 @@
       "flags": [
         "care"
       ]
+    },
+    {
+      "id": "monument/agadir-of-ajarif",
+      "kind": "agadir",
+      "label": "Agadir of Ajarif",
+      "desc": "Collective granary in the mountains of the Ilalen.",
+      "rel": [
+        [
+          "in_land",
+          "land/souss-and-anti-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "community",
+          "v": "Idouska Oufella",
+          "s": 1
+        },
+        {
+          "k": "charter",
+          "v": "Copied for the Ikounka",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+          "loc": "p.10"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1949",
+          "loc": "p.113"
+        },
+        {
+          "id": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+          "loc": "p.171"
+        }
+      ],
+      "tie": "The mountain granary of the Ilalen and the rules it gave to neighbours.",
+      "imp": 3
+    },
+    {
+      "id": "monument/agadir-of-tiyslan",
+      "kind": "agadir",
+      "label": "Agadir of Tiyslan",
+      "desc": "Collective granary of the Tasedmit among the Ilalen.",
+      "rel": [
+        [
+          "in_land",
+          "land/souss-and-anti-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "model",
+          "v": "Granaries of the Chtouka",
+          "s": 0
+        },
+        {
+          "k": "inventory",
+          "v": "A room for the writer of the preamble",
+          "s": 0
+        }
+      ],
+      "src": [
+        {
+          "id": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+          "loc": "p.179"
+        },
+        {
+          "id": "source/robert-montagne-un-magasin-collectif-de-lanti-atlas",
+          "loc": "p.45"
+        }
+      ],
+      "tie": "A granary in the mountains of the Ilalen.",
+      "imp": 3
     }
   ]
 }
