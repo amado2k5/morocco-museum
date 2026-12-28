@@ -151,6 +151,17 @@ test('launch: due items without a record, doors without pictures and scans that 
   assert.deepEqual(unseenScans([scan('source/a'), scan('source/b')], [['source/a', '1', '2026-12-26', 'x']]).unseen, ['source/b']);
 });
 
+test('the title-page audit keeps scans and distinguishes web pages on the documents shelf', () => {
+  const source = (by: string, ...files: string[]) => ({
+    prov: { by }, x: { shelf: 'documents', vols: files.map((f, i) => ({ v: String(i + 1), f })) },
+  } as Parameters<typeof isScan>[0]);
+  assert.equal(isScan(source('ingest/documents', 'report.html')), false);
+  assert.equal(isScan(source('ingest/documents', 'report.pdf')), true);
+  assert.equal(isScan(source('ingest/documents', 'index.htm', 'report.pdf')), true);
+  assert.equal(isScan(source('ingest/library', 'report.html')), true);
+  assert.equal(isScan(source('ingest/documents', 'unknown')), true);
+});
+
 test('the rulers of a state: the list says whether it was compared with a printed one', () => {
   const src = [{ id: 'source/wikidata' }, { id: 'source/book', loc: 'p. 57' }];
   const line = (x: object | undefined, to: number) => String(comparedLine({ byId: new Map() }, { id: 'state/s', cls: 'state', src, x, inb: [['ruler_of', 'person/a', { to }]] } as never, new Notes())).replace(/<sup.*?<\/sup>/g, '*').replace(/<[^>]+>/g, '');
