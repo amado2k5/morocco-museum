@@ -622,3 +622,7 @@ A language model (Gemini) was asked for its view on the general question. It adv
 2. Recheck the list against the fifth impression. If the evidence does not support copying, record a read-and-cite class and check the six accounts for quotations.
 
 **Pick** 2. The year on which the harvest based its decision is the year of the first publication in the series. The evidence for this copy needs a separate reading.
+
+## 51. Work order 14 · The published API rule in this session
+
+The founder authorised use of public sites in the Morocco session and asked the museum to carry out its own source work. This includes the published API rule in D64. The atlas uses the stored Overpass answer of 26 December 2026 under ODbL 1.0. It contains 255 ways. The single way assigned to the Bou Regreg is labelled Oued Grou, so the museum draws the other 254 ways in eight groups. The withdrawn extract stays out.

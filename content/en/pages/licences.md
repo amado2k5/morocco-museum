@@ -38,7 +38,7 @@ The atlas of the museum, in the hall [Land](/land/), shows the places and the mo
 - The shading of the hills is worked out from the Copernicus DEM GLO-30, under the licence that stands below, under "The heights".
 - The kinds of ground and the water, with the coast, are from ESA WorldCover 2021, a map of the land cover at 10 metres, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The museum joined its classes into six and coloured them. The credit of the source: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
 
-The rivers of the atlas are a layer of their own, from [Natural Earth](https://www.naturalearthdata.com/) at the scale of 1:10 million. Its licence says: "All versions of Natural Earth raster + vector map data found on this website are in the public domain." It asks for no credit and offers this one: Made with Natural Earth. The atlas shows some of the great rivers, not all: the source has the Moulouya, the Oum Er-Rbia, the Sebou and the Sous. It does not have the Draa, the Tensift, the Ziz, the Bou Regreg and the Loukkos. Seen from near, a line can lie some way beside the water.
+The atlas draws eight rivers from [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, under the [Open Database License 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The [river layer](/atlas/rivers.json) uses the data of 26 December 2026. It shows the Draa, Loukkos, Moulouya, Oum Er-Rbia, Sebou, Sous, Tensift and Ziz. The museum joins only stretches that meet and simplifies their curves for the overview. The lines can lie some way from the water at a closer view. The selection contains only a short stretch labelled Oued Grou for the Bou Regreg, so the map leaves it out. The still map uses the four rivers of Natural Earth.
 
 The atlas is shown with two open programs, which the museum serves itself, each with the text of its licence:
 
@@ -55,7 +55,7 @@ The hills of the atlas and the high ground of the small map are worked out from 
 
 The museum is not part of the Copernicus programme. Neither the programme nor the provider of the model has endorsed the museum.
 
-<!-- verify-at-launch: map credits; if the launch build shows any other map layer (more rivers, a boundary), name the source, the licence and the credit of each layer here -->
+<!-- verify-at-launch: compare the credits on the launch atlas and locator with the layers and licences listed here -->
 
 ## Pictures
 
