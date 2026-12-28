@@ -4,53 +4,18 @@ Kept by the builder; asked once, with the runbook, at the checkpoint of phase A 
 here blocks phase B from starting, except where a line says so. Each line says what is asked, why, and what happens
 until it is answered.
 
-## 0. One rule to decide, for all four sessions
+## A. Source decisions
 
-**Does a robots.txt that closes a path also close a published API on that path?** The robots.txt of overpass-api.de says
-`Disallow: /api/` for all robots, and its operator publishes a usage policy that invites small queries by programs. The
-robots.txt of wikidata.org and commons.wikimedia.org closes `/w/`, where the Action API lives that every museum has used.
-This museum sent one Overpass query on 26 December 2026 and reads a published API with a policy for programs as an
-invitation (decision D64); the ground work reads the letter as a no and withdrew its own Overpass answer. Until you
-decide: no further request to such a path from this session; the one answer stays, and 1,631 place records carry a
-position or a seat from it. If you say that the letter binds, that witness is taken out again (D64, point 5), and the
-same rule then applies to what came through the Wikimedia APIs, in every museum. **This gates the launch.**
+The founder authorised public source research in the Morocco session. The museum records the source, date, conditions of use and checksum of each document. Access to the remaining restricted collections depends on the holdings and permissions of each institution.
 
-*Later on 26 December:* the ground work writes that you answered this in its chat ("Yes, allow them": an API whose owner
-publishes rules for programs may be used, within its limits and under our name, unless the site bars Claude or AI by
-name; closed files stay closed), and the rule stands in `/Volumes/LaCie/country-museums/SOURCE-RULES.md`. That is what D64
-already does, so nothing changes here. By the mailbox rule a colleague's message is notice, not your word: one "yes" in
-this chat closes the point, and the nine rivers that the ground work then fetched through Overpass replace Natural
-Earth's four in the atlas (a step of work order 14). Until your own yes in this chat, nothing is fetched from a published API
-behind a closed path.
+1. The shelf now holds Security Council resolutions 2654, 2703, 2756 and 2797 and the reports S/2025/612 and S/2026/781. Check the latest resolution against the Council’s list before publication. The standing note uses 2797, and the 2026 meeting record identifies the two draft texts.
+2. The legal opinion S/2002/161 and the letters S/2007/206 and S/2007/210 are on the shelf. The remaining requests include the original texts of the General Assembly resolutions 2072 (XX), 2229 (XXI), 3458 A and B (XXX) and 34/37, Security Council resolution 690 (1991), and the full advisory opinion of 16 October 1975. Use the original documents for any further claims.
+16. The requests on Ceuta and Melilla include a Moroccan gazette issue and a letter of 2022. The account needs the parties’ own documents for the card.
 
-## A. Files that only a person with a browser can save
-
-The hosts refuse robots, so neither this session nor the ground work fetches them. The ground work holds the same
-list and checks each file when it lies in `documents/official/by-hand/` on the drive.
-
-1. The Security Council's resolutions on Western Sahara after 2602 (2021). The mission's own list names 2654 (2022),
-   2703 (2023), 2756 (2024) and 2797 (2025). A copy of 2654 came to the drive on 26 December; the other three are missing. **This gates the launch**: the page on Western Sahara says in words that
-   they are not on the shelf, and the launch check stays open until the newest one is cited.
-2. The two draft resolutions of 30 October 2026 (S/2026/868 and S/2026/870) and the reports S/2025/612 and S/2026/781.
-3. The advisory opinion of the International Court of Justice of 16 October 1975 and its summary; the proposals of
-   Morocco and of the Polisario Front of April 2007; the General Assembly's resolutions 2072 (XX), 2229 (XXI), 3458 A
-   and B (XXX) and 34/37; Security Council resolution 690 (1991); S/2002/161; the United Nations' list of
-   Non-Self-Governing Territories; the outcome of the appeal against the European Union's General Court judgment of
-   29 September 2021. The list of Non-Self-Governing Territories is at
-   https://www.un.org/dppa/decolonization/en/nsgt.
-
-<!-- new list: keeps the number -->
-
-16. The issue of Morocco's official gazette and the letter of 2022 that the ground work names in its answer on Ceuta and
-    Melilla. Only a browser can save them.
 24. Accounts and keys at collections that refused the ground work. Paris Musées, NYPL, Te Papa, Albert-Kahn, ETH e-pics, the
     National Library of Israel and DVIDS need an account or an API key. The Library of Congress, Yale, Museums Victoria, Finna
     and Open Siddur sit behind bot checks, which are not bypassed. Do you open accounts, or ask the institutions? None is
     needed to start; until you decide, nothing is fetched from them.
-26. The harvest owner sends you a list of pages of the United Nations to save by hand: 27 resolutions of the Security Council and some
-    reports of the Secretary-General. Until they arrive, the chapter "Morocco today" states nothing about 2023 to 2026 at the United Nations
-    beyond the two dated pages that it cites.
-
 ## B. Pictures
 
 4. **A reader of Arabic for the pictures.** The museum never transcribes writing from a picture itself. Writing on a
@@ -73,7 +38,7 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 
 7. The content-safety list: the name of the group that is missing from this museum's copy, and any movement whose
    legal status has changed since islam.museum's list was written.
-8. A contact address for corrections and takedowns, for the legal page.
+8. Choose a monitored address for corrections and takedowns. The report and privacy pages need this address before publication.
 9. Idris I: islam.museum's record says that he died in Meknes; this museum's sources will be read on it in work
    order 16. Whether islam.museum's record is to be corrected is yours.
 10. Whether the repository's old copies of the ground work's folders (`scripts/`, `manifests/`, `catalogue/`,
@@ -85,10 +50,10 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 17. `LICENSE.md` was extended on 26 December 2026 to the museum's own folders, following the data page: the code (`tools/`, `site/`,
     `workers/`, `tests/`) is under the MIT licence, the museum's own work on the records is CC0 1.0, and the texts are CC BY-SA 4.0. Do
     you want other terms? Until you say so, these hold.
-18. Launch with waiting cards, or wait? Eleven of the sixteen remaining cards of the register wait for a source of one view;
-    the list by name is in work order 18. Until your word each launch note of a waiting card is a point of the launch check.
+18. Launch with waiting cards, or wait? Nine of the sixteen cards on main await at least one source. The Qarawiyyin card is under review in PR #122.
+    Work order 18 lists the matters. Until your word each launch note of a waiting card is a point of the launch check.
 22. The texts of islam.museum, read by this museum's check of voice. `npm run voice:im` prints what the check would have said about the texts
-    that this museum copies from there. On 27 December it named four sentences in the 249 records of the first run of work order 02. The second run may bring more. You read the report and decide what islam.museum changes. This museum
+    that this museum copies from there. The latest audit covers 330 records. You read the report and decide what islam.museum changes. This museum
     changes none of those texts, and nothing waits for the answer (work order 02).
 25. The films of the making of this museum. Three questions (`docs/making-of/recording-plan.md`, section 5): On what day are they
     recorded? Where are they published: the film channels of islam.museum, the About page of this museum, or both? May OBS
@@ -103,27 +68,25 @@ list and checks each file when it lies in `documents/official/by-hand/` on the d
 
 ## D. Hosting (the runbook has the exact fields; nothing here is started by an agent)
 
-12. The secrets and the AuraDB instance; a GitHub environment with you as the required reviewer.
-13. The starts, in this order: media, graph sync, site (UAT first). Making the media release public.
-14. Timers for "Neo4j keep awake" and the sync.
-15. Whether the door pull request on islam.museum gets that repository's full checks before you merge it. It is asked on
-    the day of the door, with question 20: without your word, all checks of that repository run first (work order 26).
-
-<!-- new list: keeps the number -->
+12. The workflows need the nine secrets named in the runbook and the museum’s AuraDB instance. I recommend a GitHub environment with the founder as required reviewer for the write jobs.
+13. The founder controls publication of the media release and the starts of the media, graph and site workflows. Use the UAT sequence and its checks before production.
+14. Choose how to keep AuraDB awake and when to sync. Until the first load, use the connection check to track the instance. I recommend leaving sync manual through the first production verification.
+15. The Morocco banner, menu link and footer link are in islam.museum PR #12014. The parent site’s full checks are running. Review the result and the cost of publishing the changed header and footer before merging.
 
 19. May the museum launch before the harvest is FINAL, with what is there on that day? Until you say so, the launch waits
     for FINAL, and no agent asks for a deploy (work order 25).
-20. On the day of the door: do you say yes to opening the pull request on islam.museum? Nothing public is opened there
-    before that yes (work order 26).
 21. Settled: which host first? The test host (work order 25, rule 6). Production refuses an unfinished museum by its launch
     check. The unfinished museum is on its own host already, as a preview closed to search engines (decision D78).
 23. The script `/.webmcp/bridge.js`, which the zone of islam.museum adds to pages at the edge. Those pages lose their ETag. Turn it off
     for this host, or say that it may stay. **This gates the launch** (work order 25, rule 5): the launch waits until you have
     done one of the two.
-29. The live preview is older than `main`: it was built from `4416d80`, and `main` was at `6ca4eaa` on the evening of 26 December. A second
-    preview deploy needs your word.
+29. Compare the live preview with the latest merged build before deciding whether to refresh it. A preview deploy requires your approval.
 
-## E. For your information (no answer needed)
+## E. Remaining questions from the work orders
+
+The [numbered questions](../work-orders/QUESTIONS.md) preserve the original sources and the proposed answers. The questions about the parent museum’s crossings and corrections are 38 and 43. Review those with the builders of islam.museum. The picture questions include how to treat the photographs, the fragments and the holder’s captions. The picture review needs a decision before the first upload.
+
+## F. For your information (no answer needed)
 
 - The Egypt museum's check after a deploy compares only `assets/`; this museum's compares every stylesheet and script.
 - `morocco/` is on the protected list of `scripts/r2-cleanup.mjs` on islam.museum's main (read on 26 December 2026).
