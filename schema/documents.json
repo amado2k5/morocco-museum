@@ -28,6 +28,22 @@
       "note": "The PDF gives September 2026 and the journal page gives 10 October 2026. The year is common to both."
     },
     {
+      "slug": "bulletin-officiel-100-1914",
+      "label": "Bulletin officiel of the French Protectorate in Morocco, 21 September 1914",
+      "type": "issue of the official bulletin",
+      "body": "French Protectorate in Morocco",
+      "symbol": "N° 100",
+      "date": "1914-09-21",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2026-12-28",
+      "url": "https://bomaroc.com/bo/fr/100/pdf",
+      "file": "documents/official/phase-b/bo100-fr.pdf",
+      "sha256": "0871821ac74d46b7e7d23498ff5fb5f273fbb39be88d061e4f28edf887cdd8ad",
+      "pages": 10,
+      "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The decree of 11 September opens on printed page 742, leaf 2, and continues on page 743, leaf 3. The order for El Borouj of 12 September is on page 743."
+    },
+    {
       "slug": "bulletin-officiel-1463-1940",
       "label": "Bulletin officiel of the French Protectorate in Morocco, 8 November 1940",
       "type": "issue of the official bulletin",
