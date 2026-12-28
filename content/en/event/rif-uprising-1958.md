@@ -12,6 +12,6 @@ In his 2023 study of the uprising, Mimoun Aziza describes the negotiations. On 1
 
 What could the Equity and Reconciliation Commission establish? It names the Rif and Oulmès as places where the authorities used excessive force and detained people arbitrarily. It says the restoration of order sometimes came at the cost of grave violations. {cite:ier-final-report-vol-2-fr p.42 "Rif|privation arbitraire|violations graves"} At a public hearing in Al Hoceima people discussed the violations and redress for the community. The commission said that a fuller inquiry needed testimony from victims and participants and access to archives abroad. It said its inquiry had yielded limited results. {cite:ier-final-report-vol-3-fr p.105 "Hoceima|témoignages|archives"}
 
-The library still lacks the government’s original statement on the uprising and an account by people of the Rif in their own words.
+As of 28 December 2026, the library lacks the government’s original statement on the uprising and an account by people of the Rif in their own words.
 
 <!-- verify-at-launch: the library holds a statement by the government of the time and accounts by people of the Rif on the uprising of 1958 and 1959 -->
