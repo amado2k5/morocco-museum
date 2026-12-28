@@ -6,12 +6,103 @@
       "pictures": 1,
       "how": "the picture that schema/listed-monuments.json names for Jebel Irhoud, whole and at its full size",
       "at": "2026-12-26"
+    },
+    {
+      "set": "phase-b-doors",
+      "pictures": 13,
+      "how": "each picture inspected at 1,500 pixels against the Commons file page and the image statement of its subject",
+      "at": "2026-12-28"
+    },
+    {
+      "set": "phase-b-portraits",
+      "pictures": 5,
+      "how": "each picture inspected separately at up to 1,500 pixels and checked against the file page and the person’s picture statement",
+      "at": "2026-12-28"
     }
   ],
   "flag": [],
   "clear": [],
-  "drop": [],
+  "drop": [
+    {
+      "id": "media/commons-125381539",
+      "why": "The record for port of el jadida needs a page of its own before the photograph can appear there."
+    },
+    {
+      "id": "media/commons-142890596",
+      "why": "The record for foundouk lbbata needs a page of its own before the photograph can appear there."
+    },
+    {
+      "id": "media/commons-142890607",
+      "why": "The photograph reproduces the Fondouk Tazi information panel, including its text and three photographs. The file page credits the photographer alone."
+    },
+    {
+      "id": "media/commons-153166254",
+      "why": "The title and description use a spelling the record does not give. The picture shows a figure in a modern museum display."
+    },
+    {
+      "id": "media/commons-155115927",
+      "why": "The record for tannery of tetouan needs a page of its own before the photograph can appear there."
+    },
+    {
+      "id": "media/commons-15705117",
+      "why": "The modern drawing uses a name absent from the record. The file provides no source for the likeness."
+    },
+    {
+      "id": "media/commons-22769148",
+      "why": "The record for cap malabata lighthouse needs a page of its own before the photograph can appear there."
+    },
+    {
+      "id": "media/commons-28105637",
+      "why": "The record for port of essaouira needs a page of its own before the photograph can appear there."
+    },
+    {
+      "id": "media/commons-49774718",
+      "why": "The record for al hoceima port needs a page of its own before the photograph can appear there."
+    },
+    {
+      "id": "media/commons-59669270",
+      "why": "The photograph of the tomb grille carries CC BY-SA 4.0. The architecture has separate Public domain and PDM notices omitted from the sidecar."
+    },
+    {
+      "id": "media/commons-69860764",
+      "why": "The record for ettedgui synagogue needs a page of its own before the photograph can appear there."
+    },
+    {
+      "id": "media/commons-88863776",
+      "why": "The record for port of tangier ville needs a page of its own before the photograph can appear there."
+    },
+    {
+      "id": "media/commons-88902883",
+      "why": "The record for id aissa needs a page of its own before the photograph can appear there."
+    },
+    {
+      "id": "media/commons-90417198",
+      "why": "The name on the print differs from the record. Its category would give the portrait to the dynasty rather than the person."
+    },
+    {
+      "id": "media/commons-91122636",
+      "why": "The record for foundouk kettanine needs a page of its own before the photograph can appear there."
+    }
+  ],
   "pictures": [
+    {
+      "id": "media/commons-115160241",
+      "shows": "A black-and-white photograph of Hassan II in a suit and dark tie, smiling in front of shelves of books.",
+      "say": "ok",
+      "sha256": "e9b1c5a0529603beef9f2a300ae05c71a6d07f59f3f712a8032a6c2e897f27ce"
+    },
+    {
+      "id": "media/commons-155425079",
+      "shows": "Two palm trees frame the lighthouse tower at Cape Spartel.",
+      "say": "ok",
+      "sha256": "7aa5ddcb84ea1b098241922cfc113975032dee48dda96def4d2d95c612472f88"
+    },
+    {
+      "id": "media/commons-2381088",
+      "shows": "A marble portrait head of Juba II with short curls and a damaged nose against a reddish ground.",
+      "say": "ok",
+      "sha256": "6bd4ed226ba21cd321d06dc43ad52e9cc6ee82dca9701dc5adb40253272da847"
+    },
     {
       "id": "media/commons-59703169",
       "shows": "A computer reconstruction of a human skull, seen on a white ground, put together from fossils of Jebel Irhoud.",

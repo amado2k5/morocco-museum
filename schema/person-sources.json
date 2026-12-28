@@ -63,6 +63,57 @@
         ["Q116968904", "Mohammed Cheridou", 12],
         ["Q116741746", "Idriss Raiss El-Fenni", 14]
       ]
+    },
+    {
+      "source": "source/caf-women-2024",
+      "page": 1,
+      "team": "Morocco, Women’s Africa Cup of Nations 2024",
+      "players": [
+        ["Q98545481", "Khadija Er-Rmichi", 1],
+        ["Q108574242", "Zineb Redouani", 2],
+        ["Q107282700", "Nouhaila Benzina", 3],
+        ["Q98089759", "Sarah Kassi", 5],
+        ["Q90921711", "Élodie Nakkach", 6],
+        ["Q107269417", "Ghizlane Chebbak", 7],
+        ["Q98546014", "Ibtissam Jraïdi", 9],
+        ["Q98545486", "Najat Badri", 10],
+        ["Q107269784", "Fatima Tagnaout", 11],
+        ["Q107268874", "Sabah Seghir", 13],
+        ["Q19842431", "Anissa Lahmari", 16],
+        ["Q96779930", "Hanane Ait El Haj", 17],
+        ["Q102046632", "Sanaâ Mssoudy", 18],
+        ["Q66164297", "Sakina Ouzraoui Diki", 19],
+        ["Q96336833", "Imane Saoud", 20],
+        ["Q97750366", "Yasmin Mrabet", 21],
+        ["Q97742285", "Inès Arouaissa", 22],
+        ["Q113273779", "Hind Hasnaoui", 23]
+      ]
+    },
+    {
+      "source": "source/caf-women-2024",
+      "page": 2,
+      "team": "Morocco, Women’s Africa Cup of Nations 2024",
+      "players": [
+        ["Q113375785", "Salma Bouguerch", 25]
+      ]
+    },
+    {
+      "source": "source/caf-u20-2025",
+      "page": 1,
+      "team": "Morocco, Under-20 Africa Cup of Nations 2025",
+      "players": [
+        ["Q118608206", "Hamza Koutoune", 2],
+        ["Q117838864", "Ismaël Baouf", 3],
+        ["Q118582849", "Abdelhamid Ait Boudlal", 4],
+        ["Q131274165", "Reda Laalaoui", 5],
+        ["Q134493925", "Hossam Essadak", 8],
+        ["Q134301265", "Mouad Dahak", 10],
+        ["Q134451649", "Ahmed Khatir", 13],
+        ["Q119303432", "Fouad Zahouani", 15],
+        ["Q113574233", "Jones El-Abdellaoui", 17],
+        ["Q131717489", "Naoufel El Hannach", 18],
+        ["Q130301496", "Yassir Zabiri", 21]
+      ]
     }
   ]
 }
