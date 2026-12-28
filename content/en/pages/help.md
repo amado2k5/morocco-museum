@@ -28,5 +28,3 @@ The code and the data are [public on GitHub]({{repo}}). A correction can be sent
 ## And money?
 
 This museum takes none. It sells nothing, shows no advertising and has no account for gifts. islam.museum, its parent, explains its costs and the ways to give on [its own page](https://islam.museum/en/support/). It says there that a gift buys no say over the content.
-
-<!-- verify-at-launch: the support page of islam.museum is at this address and says that a gift buys no say over the content -->
