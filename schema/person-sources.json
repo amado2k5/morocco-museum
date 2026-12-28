@@ -98,6 +98,35 @@
       ]
     },
     {
+      "source": "source/caf-morocco-2025",
+      "page": 1,
+      "team": "Morocco, Africa Cup of Nations 2025",
+      "players": [
+        ["Q3571952", "Yassine Bounou", 1],
+        ["Q26932598", "Achraf Hakimi", 2],
+        ["Q26266244", "Noussair Mazraoui", 3],
+        ["Q18428483", "Sofyan Amrabat", 4],
+        ["Q28872567", "Nayef Aguerd", 5],
+        ["Q119960944", "Hamza Igamane", 7],
+        ["Q56247602", "Soufiane Rahimi", 9],
+        ["Q98784065", "Ismael Saibari", 11],
+        ["Q113506942", "Eliesse Ben Seghir", 13],
+        ["Q110316852", "Oussama Targhalline", 14],
+        ["Q99085185", "Mohamed Chibi", 15],
+        ["Q100300095", "Ilias Akhomach", 16],
+        ["Q28856040", "Jawad El Yamiq", 18],
+        ["Q26262219", "Youssef En-Nesyri", 19],
+        ["Q42948040", "Ayoub El Kaabi", 20],
+        ["Q113510254", "Chemsdine Talbi", 21],
+        ["Q130508822", "El Mehdi Al Harrar", 22],
+        ["Q105955374", "Bilal El Khannouss", 23],
+        ["Q20718823", "Adam Masina", 25],
+        ["Q65131685", "Anass Salah-Eddine", 26],
+        ["Q118582849", "Abdelhamid Ait Boudlal", 27],
+        ["Q110964329", "Youssef Belammari", 28]
+      ]
+    },
+    {
       "source": "source/caf-u20-2025",
       "page": 1,
       "team": "Morocco, Under-20 Africa Cup of Nations 2025",
