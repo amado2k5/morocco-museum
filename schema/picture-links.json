@@ -1,6 +1,16 @@
 {
   "about": "What a person decided about picture links after a look. Under \"add\" the pictures that a person gave to a record, from any source of the museum: they stand before the others, in the order of this list. Under \"lead\" the picture that leads the page of a record, chosen among the pictures that the rules give it; under \"not\" the links that are refused; under \"none\" the people, events and monuments of the first rank (schema/first-rank.json) for which no free picture was found, with the reason. The linker (tools/ingest/pictures.ts) gives a record the pictures of its category on Wikimedia Commons; a category also holds pictures that do not show the thing itself. An entry with \"img\" keeps one picture away from one record, an entry with \"cat\" the whole category (except the pictures under \"but\"); the pictures stay in the museum and may belong to other records. One picture leads one page only. The check `licences` holds derived/pictures/ to all this.",
-  "add": [],
+  "add": [
+    {"id": "place/medina-of-fez", "img": "media/commons-53952153", "why": "The file page places this view in the Commons category Medina of Fes. The photograph shows the named place."},
+    {"id": "place/medina-of-marrakech", "img": "media/commons-92360436", "why": "The file page places this view in the Commons category Medina of Marrakech. The photograph shows the named place."},
+    {"id": "place/medina-of-essaouira", "img": "media/commons-40607996", "why": "The file page places this view in the Commons category Medina of Essaouira. The photograph shows the named place."},
+    {"id": "place/kasbah-of-the-udayas", "img": "media/commons-8452951", "why": "The file page places this view in the Commons category Kasbah of the Udayas. The photograph shows the named place."},
+    {"id": "monument/kasbah-of-chefchaouen", "img": "media/commons-24519410", "why": "The file page places this view in the Commons category Kasbah of Chefchaouen. The photograph shows the named place."},
+    {"id": "monument/kasbah-of-agadir", "img": "media/commons-4194291", "why": "The file page places this view in the Commons category Kasbah of Agadir Oufella. The photograph shows the named place."},
+    {"id": "place/ait-benhaddou", "img": "media/commons-6737338", "why": "The file page places this view in the Commons category Aït Benhaddou. The photograph shows the named place."},
+    {"id": "monument/zawiya-of-muhammad-ben-sliman-al-jazuli", "img": "media/commons-90398581", "why": "The file page places this view in the Commons category Zawiya of Sidi Muhammad Ben Slimane al-Jazuli. The photograph shows the named place."},
+    {"id": "place/mellah-of-fez", "img": "media/commons-3774720", "why": "The file page places this view in the Commons category Fez Mellah. The photograph shows the named place."}
+  ],
   "lead": [
     {"id": "monument/cap-malabata-lighthouse", "img": "media/commons-22769148", "why": "The image statement and the Commons file page identify the cap malabata lighthouse."},
     {"id": "monument/cape-spartel-lighthouse", "img": "media/commons-155425079", "why": "The image statement and the file page identify the lighthouse at Cape Spartel near Tangier."},

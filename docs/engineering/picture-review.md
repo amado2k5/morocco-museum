@@ -100,6 +100,22 @@ The two sets contain 18 candidates. The review accepted 8 as lead pictures and s
 
 The first pair of packs holds eight image files and three cards. The next pair covers the five buildings and harbours that now have accounts of their own. None of the rejected pictures has a file in the index.
 
+### Nine views chosen from the existing collections
+
+On 28 December 2026 the museum checked the file pages, credits and licences of nine photographs against the harvest. It inspected each picture at up to 1,500 pixels. These are individual choices from collections that await their own review. Each picture belongs to one record. The three medinas and three kasbahs now have a picture each.
+
+| Page | Picture | What it shows |
+|---|---|---|
+| `/place/medina-of-fez/` | media/commons-53952153 | A painted canopy projects over a narrow passage, with blue and white tiles beside a door on the right. |
+| `/place/medina-of-marrakech/` | media/commons-92360436 | Palm trees rise above flat rooftops and a small domed building. |
+| `/place/medina-of-essaouira/` | media/commons-40607996 | A blue double door with a carved surround stands beside an open arch. |
+| `/place/kasbah-of-the-udayas/` | media/commons-8452951 | The walls of the kasbah overlook a cemetery beside the ocean. |
+| `/monument/kasbah-of-chefchaouen/` | media/commons-24519410 | Sunlight falls across the upper part of a square tower surrounded by trees. |
+| `/monument/kasbah-of-agadir/` | media/commons-4194291 | A line of battlements follows a bare slope to a second wall on the right. |
+| `/place/ait-benhaddou/` | media/commons-6737338 | Earthen buildings rise on a hill above fields and trees. |
+| `/monument/zawiya-of-muhammad-ben-sliman-al-jazuli/` | media/commons-90398581 | A band of Arabic writing runs above a horseshoe arch beside a tiled recess under a wooden roof. |
+| `/place/mellah-of-fez/` | media/commons-3774720 | A house beside a tree has a metal-railed balcony and a tall arched window with wooden shutters. |
+
 ## 6. Files to delete before the first upload
 
 The 50 files that this section named (the cards of the coins that were taken out, and the files of the first 14 hidden

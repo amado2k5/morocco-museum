@@ -48,7 +48,10 @@ export const HAND = 'hand-picked';
 // index together (the check `licences` asks for every file of every record).
 export const SETS: string[] = [HAND, 'phase-b-doors', 'phase-b-portraits'];
 /** Sets that hold a picture that was chosen by hand, and whose other pictures nobody has looked at yet. */
-export const WAITING: string[] = ['stone-age-in-morocco'];
+export const WAITING: string[] = [
+  'stone-age-in-morocco',
+  'ait-benhaddou', 'kasbah-of-the-udayas', 'kasbahs-in-morocco', 'medina-of-essaouira', 'medina-of-fes', 'medina-of-marrakech', 'mellahs', 'zawiyas-in-morocco',
+];
 
 /** A JSON file of the repository whose problems stop the tool. */
 function readChecked<T>(path: string[], problems: (v: unknown) => string[]): T {
