@@ -649,7 +649,7 @@ prepare the run, say which workflow and which inputs, and ask (decision D20). Th
 
 ### First publication
 
-Use GitHub Actions, select the named workflow, choose Run workflow and select the `main` branch. In the table, N is the preceding plan’s Class A operation count rounded up to the next thousand. The secrets are `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `MOROCCO_INDEXNOW_KEY`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`.
+Use GitHub Actions, select the named workflow, choose Run workflow and select the `main` branch. In the table, N is the preceding plan’s Class A operation count rounded up to the next thousand. Media uses the larger of the media and tile plans because both steps use the same limit. The secrets are `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `MOROCCO_INDEXNOW_KEY`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD` and `NEO4J_DATABASE`.
 
 | Step | Workflow | Fields, exact values | Green looks like |
 |---|---|---|---|
@@ -669,6 +669,12 @@ Use GitHub Actions, select the named workflow, choose Run workflow and select th
 | 16 | Neo4j connection check, two days later | none | "Last heartbeat" is less than a day old |
 
 ### The shared allowance
+
+The local rehearsal on 28 December 2026 used the catalogue at `ad1d169`. The manifest listed 18,409 files. The site plan counted 18,413 operations. The 388 media files and eight pack saves counted 396 operations. The two tile archives and their manifest counted three. The total was **18,812 for one host** and **37,624 for both**, or **3.7624%** of the monthly million. The two sites share one graph. The offline projection counted 9,407 nodes and 17,149 relationships.
+
+Before step 5, check the remaining allowance. On 28 December 2026, the R2 Standard rate was $4.50 per million Class A operations above the free allowance, rounded up to a whole million. If this rehearsal's writes cross the free limit by any amount up to a million, the additional billed unit costs $4.50. Waiting for the next month's allowance covers these writes at no charge if enough remains then. [Cloudflare R2 pricing](https://developers.cloudflare.com/r2/pricing/).
+
+A change to the head, header or footer rewrites all affected pages. Group these changes into one deploy.
 
 The founder checks the remaining monthly allowance before the plan. Count one operation per file through 64 MiB. For a larger file, divide its size by 32 MiB, round up and add two. Use the plan for the chosen host and round up to the next thousand for the write limit.
 
