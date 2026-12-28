@@ -5,6 +5,7 @@ line: From the river mouths of the Phoenicians to the dams on the Sebou, water f
 care: violence, slavery, famine, epidemic, earthquake
 by: Claude Opus 5.6
 written: 2026-12-27
+revised: OpenAI Codex, 2026-12-28
 ---
 
 High in the Atlas, near the peak of the Ayachi, rivers set out in every direction, among them the Moulouya and the Ziz. {cite:augustin-bernard-le-maroc p.45 "château d'eau|Moulouya|Ziz"} This story follows water down from such heights and through the ages. Water marks a border here, turns a mill there, and in some years does not come at all. People have shared it, sold it, fought with it and drowned in it.
@@ -31,7 +32,7 @@ When kings of the Mauri ruled the north, a river called Mulucha closed their lan
 
 :: period period/roman-tingitana
 
-The road from the north met the Sebou at [Banasa](/place/iulia-valentia-banasa/). From there it kept to the right bank on its way to the sea. {cite:augustin-bernard-le-maroc p.99 "Banasa|Sebou|Thamusida"} Towns of the province, even small ones, had public baths beside the forum, the temples and the market. {cite:us-army-area-handbook-series p.35 "forum, baths, temples|inhabitants|citizens"} Much further down the coast people of Roman times stored water on a small island. On Mogador diggers found their cistern, with jars, lamps and fish-hooks. Why did merchants come so far? Purple dye may have drawn them. The authors of the study also name ivory, ostriches and enslaved people. {cite:hesperis-annual-volume-1955 p.219 "citerne|amphores|pourpre"}
+Augustin Bernard traces the [Roman road](/route/roman-roads-of-tingitana/) from the north to the Sebou at [Banasa](/place/iulia-valentia-banasa/). In his account it then followed the right bank towards the sea. {cite:augustin-bernard-le-maroc p.99 "Banasa|Sebou|Thamusida"} Towns of the province, even small ones, had public baths beside the forum, the temples and the market. {cite:us-army-area-handbook-series p.35 "forum, baths, temples|inhabitants|citizens"} Much further down the coast people of Roman times stored water on a small island. On Mogador diggers found their cistern, with jars, lamps and fish-hooks. Why did merchants come so far? Purple dye may have drawn them. The authors of the study also name ivory, ostriches and enslaved people. {cite:hesperis-annual-volume-1955 p.219 "citerne|amphores|pourpre"}
 
 ## The water carrier
 
@@ -79,7 +80,7 @@ Fez would not open to the Almohads. Their leader [Abd al-Mu'min](/person/abd-al-
 
 :: period period/marinids
 
-Ships entered the river at [Salé](/place/sale/) with the high tide and left with the ebb. No captain tried it without a pilot, for rocks lay at the mouth. {cite:al-idrisi-nuzhat-al-mushtaq p.115 "sans pilote|marée|écueils"} In 1260 Christians, sent by the king of Castile according to one historian, surprised the town on the feast that ends the fast. For fourteen days they held it. They killed many men and enslaved women and children. {cite:hesperis-annual-volume-1944 p.97 "quatorze jours|femmes et les enfants|expédition castillane"} The Marinid sultan [Abu Yusuf Yaqub](/person/abu-yusuf-yaqub-ibn-abd-al-haqq/) drove them out and then built an arsenal. Its warships, made of wood from the Mamora, reached the river by a canal. {cite:hesperis-vol-2 p.442 "arsenal|Mamora|canal"} They fought on the coast of Spain. Later, sand choked the dock. {cite:hesperis-vol-2 p.443 "ensablement|Espagne|vaisseaux"}
+Rocks at [Salé](/place/sale/) made a pilot essential. Ships entered on the flood tide and left on the ebb. {cite:al-idrisi-nuzhat-al-mushtaq p.115 "sans pilote|marée|écueils"} In 1260 Christians, sent by the king of Castile according to one historian, surprised the town on the feast that ends the fast. For fourteen days they held it. They killed many men and enslaved women and children. {cite:hesperis-annual-volume-1944 p.97 "quatorze jours|femmes et les enfants|expédition castillane"} The Marinid sultan [Abu Yusuf Yaqub](/person/abu-yusuf-yaqub-ibn-abd-al-haqq/) drove them out. Ibn Khaldun says that the sultan’s soldiers killed every Christian they could reach. {cite:ibn-khaldun-histoire-des-berberes v.4 p.55 "quatorze jours|infidèles"} A study in Hespéris credits the sultan with building an arsenal. Its warships, made of wood from the Mamora, reached the river by a canal. {cite:hesperis-vol-2 p.442 "arsenal|Mamora|canal"} They fought on the coast of Spain. Later, sand choked the dock. {cite:hesperis-vol-2 p.443 "ensablement|Espagne|vaisseaux"}
 
 ## The rain fails
 

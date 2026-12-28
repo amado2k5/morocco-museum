@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence, slavery
+revised: OpenAI Codex, 2026-12-28
 ---
 
 In 460 of the Hijra the geographer al-Bakri, writing in al-Andalus, set down that the Almoravids had [Abu Bakr ibn Umar](/person/abu-bakr-ibn-umar-al-lamtuni/) for their emir, that their power was divided, and that they kept to the desert. {cite:al-bakri-description-de-lafrique-septentrionale p.319 "l’an 460|Abou Bekr ibn Omar|dans le désert"} As his translator notes, nobody at that date expected them to conquer Morocco and Muslim Spain. {cite:al-bakri-description-de-lafrique-septentrionale p.319 "faire la conquête|soumettre ensuite"}
@@ -16,7 +17,7 @@ By Ibn Khaldun they had become Muslims in the third century of the Hijra. They t
 
 ## A teacher is sent for
 
-In 440 a chief of the Gudala, Yahya ibn Ibrahim, came home from Mecca by way of Kairouan. There he asked [Abu Imran al-Fasi](/person/abu-imran-al-fasi/), a jurist from [Fez](/place/fez/), for a pupil who could teach his people. {cite:ibn-khaldun-histoire-des-berberes v.2 p.77 "l'an 440|un de ses élèves|natif de Fez"} None was willing to go. The search led to [Abd Allah ibn Yasin](/person/abd-allah-ibn-yasin/), whose mother, Tin Izamaren, came from a Gazula family at the edge of the desert. Some seventy people gathered to study with him, and before long they attacked the Lamtuna {cite:al-bakri-description-de-lafrique-septentrionale p.311 "Tin Izamaren|soixante et dix personnes|contre la tribu"} and kept their herds as lawful booty. {cite:al-bakri-description-de-lafrique-septentrionale p.312 "butin légal|tous les troupeaux"}
+Ibn Khaldun dates the pilgrimage of [Yahya ibn Ibrahim](/person/yahya-ibn-ibrahim/), a chief of the Guddala, to 440 of the Hijra (1048–49). On the way home from Mecca he passed through Kairouan. There he asked [Abu Imran al-Fasi](/person/abu-imran-al-fasi/), a jurist from [Fez](/place/fez/), for a pupil who could teach his people. {cite:ibn-khaldun-histoire-des-berberes v.2 p.77 "l'an 440|un de ses élèves|natif de Fez"} None was willing to go. The search led to [Abd Allah ibn Yasin](/person/abd-allah-ibn-yasin/), whose mother, Tin Izamaren, came from a Gazula family at the edge of the desert. Some seventy people gathered to study with him, and before long they attacked the Lamtuna {cite:al-bakri-description-de-lafrique-septentrionale p.311 "Tin Izamaren|soixante et dix personnes|contre la tribu"} and kept their herds as lawful booty. {cite:al-bakri-description-de-lafrique-septentrionale p.312 "butin légal|tous les troupeaux"}
 
 He had them build a town, Aretnenna, in which no house might stand higher than another. {cite:al-bakri-description-de-lafrique-septentrionale p.312 "Aretnenna|en hauteur"} Later they fell out with him, pulled down his house and drove him away. His own teacher threatened to declare them outside the community and sent him back. {cite:al-bakri-description-de-lafrique-septentrionale p.312 "démolirent sa maison|mise hors la loi"} He returned and massacred those who had turned against him, and killed many others whom he held to deserve death. {cite:al-bakri-description-de-lafrique-septentrionale p.313 "déclarés contre lui|une foule de gens"}
 

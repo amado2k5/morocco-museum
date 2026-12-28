@@ -7,5 +7,7 @@
 {"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.263","hash":"338cdb488f70f541","status":"verified","by":"hint","terms":["Tinmel"],"missing":["Almohads"],"hint":["coupèrent","Tynmal"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n259"},
 {"s":"source/ibn-abi-zar-roudh-el-kartas","loc":"p.263","hash":"40bab48e80b6e203","status":"verified","by":"hint","hint":["deux ans","guerre"],"offset":0,"leaf":"https://archive.org/details/roudhelkartashis00ibnauoft/page/n259"},
 {"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.2 p.186","hash":"76915e3f34f559d9","status":"verified","by":"hint","hint":["Oran","amiral"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n185"},
-{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.2 p.186","hash":"a9a5d763138f5d4c","status":"verified","by":"hint","missing":["Almohads"],"hint":["édifice","cheval"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n185"}
+{"s":"source/ibn-khaldun-histoire-des-berberes","loc":"v.2 p.186","hash":"a9a5d763138f5d4c","status":"verified","by":"hint","missing":["Almohads"],"hint":["édifice","cheval"],"offset":0,"leaf":"https://archive.org/details/ibn-khaldun-histoire-des-berberes-et-des-dynasties-musulmanes-de-l-afrique-septentrionale-v-2/page/n185"},
+{"s":"source/wikidata","loc":"Q180992","hash":"35abd3dfca85fa8f","status":"unverifiable-by-index"},
+{"s":"source/wikidata","loc":"Q955417","hash":"4838294be21cc26f","status":"unverifiable-by-index"}
 ]}

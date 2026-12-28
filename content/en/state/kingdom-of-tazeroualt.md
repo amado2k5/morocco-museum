@@ -2,6 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: slavery, violence
+revised: OpenAI Codex, 2026-12-28
 ---
 
 [Ahmad u Musa](/person/ahmed-ou-moussa/), a saint of the Anti-Atlas, is the patron of the acrobats of the Sous. {cite:hesperis-vol-5 p.263 "patron des acrobates|Sous"} A legend that a French traveller heard about 1905 makes him a brigand, known for his skill as an acrobat. One day his companions mocked an old woman bent under her load. He took it and carried it for her to the end of her way, and from then on he lived alone, a man touched by grace. {cite:marquis-de-segonzac-au-coeur-de-latlas p.771 "vieille|brigand"} The place where he lived, Tazeroualt, drew pilgrims, and his descendants made it a state. It lay behind [Tiznit](/place/tiznit/), and its seat was a town called Iligh.
@@ -12,7 +13,7 @@ A paper kept by the family, published in 1950, gives one side of the story. The 
 
 The first of the family to rule was Sidi Brahim, in 1611, while the [Saadian](/state/saadi-dynasty/) sultan [Zaydan](/person/abu-al-maali-poet/) reigned in [Marrakesh](/place/marrakech/). After him came his brother Sidi Ali, {cite:hesperis-annual-volume-1950 p.144 "Sidi Brahim ben Mohammed|1611"} a grandson of the saint, {cite:h-de-castries-sources-inedites-1re-serie-france v.3 p.318 "es-Semlali|ben Moussa"} also called Abu Hassun. The French officer Justinard, who published the family's paper, writes that Sidi Ali's power reached over the whole Sous, as far as the Tafilalt and the Sudan, the lands south of the desert. {cite:hesperis-annual-volume-1950 p.145 "Abou Hassoun|Soudan"}
 
-Sidi Ali held a prince of the Tafilalt prisoner at Iligh, [Moulay al-Sharif](/person/moulay-ali-cherif/) of the [Alawi](/group/alawi-dynasty/) family. He gave the prisoner enslaved women, and one of them became the mother of the later sultan [Ismail](/person/moulay-ismail/). {cite:hesperis-annual-volume-1950 p.144 "belles esclaves|Moulay Chérif"} The page does not give her name.
+Sidi Ali held a prince of the Tafilalt prisoner at Iligh, [Moulay al-Sharif](/person/moulay-ali-cherif/) of the [Alawi](/group/alawi-dynasty/) family. The family account says that the mother of the future sultan [Ismail](/person/moulay-ismail/) was enslaved. {cite:hesperis-annual-volume-1950 p.145 "Iligh|esclave|Cherif"} Al-Nasiri thought it more likely that she was free and that the two married. {cite:al-nasiri-kitab-el-istiqca v.1 p.48 "esclave|mariage|butin"}
 
 In January 1646 Dutch traders rode to Iligh to sell their goods, guns among them. It had rained for 28 days, and they crossed a flooded river on a raft of reeds. {cite:h-de-castries-sources-inedites-1re-serie-pays-bas v.5 p.706 "santon|roseaux"} At Iligh the Dutchmen who were held there as slaves came to them, a sad sight, says the journal of the journey. The traders bought six of them free. {cite:h-de-castries-sources-inedites-1re-serie-pays-bas v.5 p.707 "esclaves hollandais|rachetés"}
 
@@ -36,4 +37,4 @@ The museum's record ends the kingdom in 1882. {cite:wikidata Q3574793} The books
 
 ## What remains
 
-Segonzac counted about a hundred hearths at Iligh and as many in its mellah, and found the town much reduced. The zawiya of the saint had two hundred. {cite:marquis-de-segonzac-au-coeur-de-latlas p.772 "Qaçba|Iligh"} Foucauld heard of the ruins of the old palace of Sidi Ali. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.382 "1882|soumission"} The museum has no record of a building of the kingdom. The walls of [Tiznit](/place/tiznit/), raised to watch over this country, are the nearest thing a visitor can see.
+Segonzac counted about a hundred hearths at Iligh and as many in its mellah, and found the town much reduced. The zawiya of the saint had two hundred. {cite:marquis-de-segonzac-au-coeur-de-latlas p.772 "Qaçba|Iligh"} Foucauld heard of the ruins of the old palace of Sidi Ali. {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.382 "1882|soumission"} A study of the brotherhoods locates the [religious house of Iligh](/monument/iligh-zawiya/) near [Tiznit](/place/tiznit/). {cite:hesperis-vol-1 p.159 "Iligh|Tiznit|Tazeroualt"}
