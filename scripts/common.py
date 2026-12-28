@@ -311,7 +311,11 @@ LICENSE_CLASSES = [   # one vocabulary for every licence string (the Egypt manif
 def license_class(text):
     import re
     for k, pat in LICENSE_CLASSES:
-        if re.search(pat, text or "", re.I): return k
+        m = re.search(pat, text or "", re.I)
+        if not m: continue
+        # "CC BY-SA 4.0 for the transcription; underlying text public domain": a CC BY licence named first governs (27 Dec 2026).
+        by = re.search(r"CC[ -]BY([ -]SA)?", text, re.I) if k in ("cc0", "pdm", "us-gov", "official", "pd") else None
+        return ("cc-by-sa" if by.group(1) else "cc-by") if by and by.start() < m.start() else k
     return "unknown"
 
 
