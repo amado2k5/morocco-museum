@@ -1,6 +1,6 @@
 {"v":1,"cites":[
 {"s":"source/charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume","loc":"p.324","hash":"667d1856361b7a42","status":"verified","by":"hint","terms":["Draa"],"hint":["Idermi","Tarea","fleuve"],"offset":0,"leaf":"https://archive.org/details/reconnaissanceaufouc/page/n316"},
-{"s":"source/hesperis-annual-volume-1934","loc":"p.172","hash":"7620b32d6878b763","status":"verified","by":"hint","terms":["Ziz"],"missing":["Dadès","Gheris","Draa"],"hint":["comptent par centaines","vallées","ksour"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1934/page/n171"},
+{"s":"source/hesperis-annual-volume-1934","loc":"p.172","hash":"408b396efd2e8704","status":"verified","by":"hint","hint":["comptent par centaines","vallées","ksour"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1934/page/n171"},
 {"s":"source/hesperis-annual-volume-1934","loc":"p.184","hash":"fe0158de6d141d58","status":"verified","by":"hint","hint":["Haut-Dades","nom de qasba","citadelles"],"offset":0,"leaf":"https://archive.org/details/hesperis-tamuda-1934/page/n183"},
 {"s":"source/robert-montagne-un-magasin-collectif-de-lanti-atlas","loc":"p.88","hash":"5bd602c01863580d","status":"verified","by":"hint","hint":["vallées du Dra","trois récoltes","bour"],"offset":0,"leaf":"https://archive.org/details/IA41539901_0034/page/n86"}
 ]}

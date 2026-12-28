@@ -9,4 +9,4 @@ The water of the valley mattered to the harvest. Robert Montagne writes that peo
 
 Where does the river end? Charles de Foucauld names Kheneg Tarea as the meeting place of the Dadès and the Idermi. From there the river takes the name [Draa](/place/draa-river/). {cite:charles-de-foucauld-reconnaissance-au-maroc-1883-1884-text-volume p.324 "Idermi|Tarea|fleuve"}
 
-Along the river the houses also stand together behind a wall. In his study of the south of the High Atlas, Laoust counted the fortified villages of the river valleys by the hundred. A single village is a [ksar](/door/ksar/). The valleys he names include the Dadès, the Ziz, the Gheris and the Draa. {cite:hesperis-annual-volume-1934 p.172 "comptent par centaines|vallées|ksour"}
+What did a traveller see in the neighbouring valleys? Laoust describes the fortified villages of the river valleys, called ksour, and counts them by the hundred. Along the [Ziz](/place/ziz-river/), he writes, the morning mist lifted to reveal the pink earthen walls. A single village is a [ksar](/door/ksar/). {cite:hesperis-annual-volume-1934 p.172 "comptent par centaines|vallées|ksour"}
