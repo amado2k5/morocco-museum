@@ -414,6 +414,28 @@
       "note": "The Constitutional Court provides this extract of the official gazette of 26 September 2019, pp. 9315–9318."
     },
     {
+      "slug": "hoffman-2010-berber-law",
+      "label": "Berber Law by French Means: Customary Courts in the Moroccan Hinterlands, 1930–1956",
+      "body": "Comparative Studies in Society and History",
+      "symbol": null,
+      "date": "2010",
+      "kind": "pdf",
+      "lic": "read-only",
+      "basis": "Read and cite only",
+      "read": "2026-12-28",
+      "url": "https://anthropology.northwestern.edu/documents/people/Hoffman2010CSSH.pdf",
+      "file": "documents/official/phase-b/hoffman-2010-berber-law.pdf",
+      "sha256": "94b020e38cdc1772740392ef8b63f3fe89d0ff3bd37642636cf517f3f33ccf3f",
+      "pages": 30,
+      "type": "article",
+      "record": "article",
+      "authors": [
+        "Katherine E. Hoffman"
+      ],
+      "volume": "52(4)",
+      "doi": "10.1017/S0010417510000484"
+    },
+    {
       "slug": "hcp-tangier-census-2024-ar",
       "symbol": null,
       "label": "The 2024 census, main results and conclusions for the Tangier region",
