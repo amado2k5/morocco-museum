@@ -5,7 +5,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { linksIn, MAIL, importsFile, noManifestFor, readImports, rowOf, TAKEN_KEYS, type Imports, type Link, type Taken } from '../ingest/lib/imports.ts';
 import { allRecords, classFolders } from '../ingest/lib/jsonl.ts';
-import { addressLicence, latestPrintYear, lineLicence } from '../ingest/lib/licence.ts';
+import { addressLicence, latestPrintYear, lineLicence, normaliseLicence } from '../ingest/lib/licence.ts';
+import type { Rec } from '../ingest/lib/types.ts';
 import { DATA } from '../ingest/lib/paths.ts';
 import type { Problem } from './lib.ts';
 import { ROOT, type Check } from './lib.ts';
@@ -131,29 +132,43 @@ export function licenceProblems(recs: Iterable<{ id: string; lic?: string; x?: u
   return out;
 }
 
+type Picture = Pick<Rec, 'id' | 'lic' | 'x' | 'facts'>;
+
+function matchesPicture(r: Picture, source: { cls: string; copy: boolean; version?: string }): boolean {
+  if (!source.copy || source.cls !== r.lic) return false;
+  if ((source.cls === 'cc-by' || source.cls === 'cc-by-sa') && !source.version) return false;
+  const name = r.facts?.find((f) => f.k === 'licence')?.v;
+  if (name) {
+    const stated = normaliseLicence(String(name));
+    return stated.cls === r.lic && stated.version === source.version;
+  }
+  // The Met records use the fixed CC0 class without a separate licence fact.
+  return source.version === (r.lic === 'cc0' ? '1.0' : undefined);
+}
+
 /**
- * The pictures whose manifest line does not allow copying, or asks for more than the class of the record says. The line is found by
+ * The pictures whose manifest line does not allow copying or gives a different class or version. The line is found by
  * the sha256 of the file. A link of derived/pictures/ and an `img` of a record lead to such a record, so none of them passes either.
  */
-export function pictureLineProblems(recs: Iterable<{ id: string; lic?: string; x?: unknown }>, lists: Map<string, Taken[]>, classes: Record<string, { copy: boolean; attribution?: boolean; share_alike?: boolean }>): string[] {
+export function pictureLineProblems(recs: Iterable<Picture>, lists: Map<string, Taken[]>, classes: Record<string, { copy: boolean; attribution?: boolean; share_alike?: boolean }>): string[] {
   const byHash = new Map<string, Taken[]>();
   for (const t of [...lists.values()].flat()) byHash.set(t.h, [...(byHash.get(t.h) ?? []), t]);
-  const asks = (cls = ''): number => (classes[cls]?.share_alike ? 2 : classes[cls]?.attribution ? 1 : 0);
   return [...recs].flatMap((r) => {
     const sha = (r.x as { sha256?: unknown } | undefined)?.sha256;
     const lines = typeof sha === 'string' ? byHash.get(sha.slice(0, 16)) ?? [] : [];
-    return lines.map((t) => ({ t, cls: lineLicence({ license: t.l, license_class: t.c }, classes) })).filter(({ cls }) => !cls.copy || asks(cls.cls) > asks(r.lic))
-      .map(({ t, cls }) => `${r.id} has the class ${r.lic}, and the manifest line of ${t.p} is ${cls.cls}: "${t.l.slice(0, 160)}"`);
+    return lines.map((t) => ({ t, cls: lineLicence({ license: t.l, license_class: t.c }, classes) })).filter(({ cls }) => !matchesPicture(r, cls))
+      .map(({ t, cls }) => `${r.id} has the class ${r.lic}, and the manifest line of ${t.p} is ${cls.cls}${cls.cls === r.lic ? ' (different version or licence text)' : ''}: "${t.l.slice(0, 160)}"`);
   });
 }
 
-/** The pictures of Commons that carry the address of a licence which is not open, not known, or of another class than the record says. */
-export function pictureAddressProblems(recs: Iterable<{ id: string; lic?: string; x?: unknown }>): string[] {
+/** The pictures whose licence address is closed, unknown or gives another class or version. */
+export function pictureAddressProblems(recs: Iterable<Picture>): string[] {
   return [...recs].flatMap((r) => {
     const url = (r.x as { licence_url?: unknown } | undefined)?.licence_url;
-    if (!r.id.startsWith('media/commons-') || url === undefined || url === '') return [];
-    const { cls, copy } = addressLicence(url);
-    return copy && cls === r.lic ? [] : [`${r.id} has the class ${r.lic}, and the address of its licence is ${cls}: "${String(url).slice(0, 160)}"`];
+    if (url === undefined || url === '') return [];
+    const address = addressLicence(url);
+    const { cls } = address;
+    return matchesPicture(r, address) ? [] : [`${r.id} has the class ${r.lic}, and the address of its licence is ${cls}${cls === r.lic ? ' (different version or licence text)' : ''}: "${String(url).slice(0, 160)}"`];
   });
 }
 
