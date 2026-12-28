@@ -100,6 +100,22 @@ The two sets contain 18 candidates. The review accepted 8 as lead pictures and s
 
 The first pair of packs holds eight image files and three cards. The next pair covers the five buildings and harbours that now have accounts of their own. None of the rejected pictures has a file in the index.
 
+### Nine views chosen from the existing collections
+
+On 28 December 2026 the museum checked the file pages, credits and licences of nine photographs against the harvest. It inspected each picture at up to 1,500 pixels. These are individual choices from collections that await their own review. Each picture belongs to one record. The three medinas and three kasbahs now have a picture each.
+
+| Page | Picture | What it shows |
+|---|---|---|
+| `/place/medina-of-fez/` | media/commons-53952153 | A narrow stone passage runs beneath a covered arch. Blue and white tiles frame the doorway at the right. |
+| `/place/medina-of-marrakech/` | media/commons-92360436 | Flat rooftops and a small domed building fill the foreground. Palm trees rise above the skyline. |
+| `/place/medina-of-essaouira/` | media/commons-40607996 | A blue double door stands below an arched grille in a carved surround. An open arch leads off to the right. |
+| `/place/kasbah-of-the-udayas/` | media/commons-8452951 | The walls of the kasbah stand above the coastal cemetery. The ocean is visible on the left. |
+| `/monument/kasbah-of-chefchaouen/` | media/commons-24519410 | Sunlight falls across the upper part of a square tower. Trees surround its base. |
+| `/monument/kasbah-of-agadir/` | media/commons-4194291 | A line of battlements follows the slope above the city. A second wall meets it on the right. |
+| `/place/ait-benhaddou/` | media/commons-6737338 | Earthen buildings rise on a hill across the valley. Trees and fields fill the low ground. |
+| `/monument/zawiya-of-muhammad-ben-sliman-al-jazuli/` | media/commons-90398581 | A horseshoe arch and a second doorway stand together under a projecting wooden roof. |
+| `/place/mellah-of-fez/` | media/commons-3774720 | A house with a projecting wooden balcony stands beside a tree. Its lower windows are shuttered. |
+
 ## 6. Files to delete before the first upload
 
 The 50 files that this section named (the cards of the coins that were taken out, and the files of the first 14 hidden
