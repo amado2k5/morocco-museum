@@ -1,12 +1,13 @@
 name: Deploy production preview
 
 # Shows the museum at https://morocco.islam.museum while it is still being built, for the founder's review.
-# It is the workflow "Deploy production" (deploy.yml) with three differences, and tests/deploy/workflows.test.js
-# fails when there is a fourth:
+# It is the workflow "Deploy production" (deploy.yml) with two differences, and tests/deploy/workflows.test.js
+# fails when there is a third:
 #   1. The launch check does not stop the run. Its open points are listed in the run summary.
-#   2. The site Worker is deployed with workers/site/wrangler.preview.toml: the same Worker, host and bucket, with
-#      ROBOTS = "noindex". Every answer says "noindex, nofollow" and /robots.txt closes the whole site.
-#   3. Search engines are not told: no IndexNow key is set and no page is announced.
+#   2. Search engines are not told: no IndexNow key is set and no page is announced.
+# Crawlers are open: on 28 December 2026 the founder directed "no i want crawlers open for morocco", so the site
+# Worker is deployed with workers/site/wrangler.preview.toml carrying ROBOTS = "allow" as in production. That
+# opens /robots.txt and indexing; it does not launch the museum, whose launch check still has open points.
 # Started by hand only, by the repository owner or an admin, and only from main (decision D78).
 # The museum opens with one run of "Deploy production", which the launch check must pass; give that run
 # announce_all, because no page has been announced before it.
@@ -213,8 +214,8 @@ jobs:
         run: npx wrangler deploy --config workers/graph/wrangler.production.toml
 
       # The Custom Domain is in the configuration, so the first deploy creates the DNS record and
-      # the certificate of morocco.islam.museum. The preview configuration is the production one with
-      # ROBOTS = "noindex" (tests/deploy/guard.test.js holds the two files together).
+      # the certificate of morocco.islam.museum. The preview configuration matches the production one,
+      # ROBOTS = "allow" included (tests/deploy/guard.test.js holds the two files together).
       - name: Deploy the site Worker
         if: ${{ !inputs.plan_only }}
         env:
@@ -229,7 +230,7 @@ jobs:
         if: ${{ !inputs.plan_only }}
         run: |
           set -euo pipefail
-          args=(--origin https://morocco.islam.museum --robots noindex --dist dist --wait-seconds 600)
+          args=(--origin https://morocco.islam.museum --robots allow --dist dist --wait-seconds 600)
           args+=(--changed "$RUNNER_TEMP/changed-pages.txt")
           args+=(--media-index derived/media --parts "atlas,media,texts,graph")
           node tools/deploy/smoke.mjs "${args[@]}"
@@ -245,7 +246,7 @@ jobs:
           {
             echo "### Deploy record"
             echo
-            echo "- Environment: production preview (https://morocco.islam.museum, closed to search engines)"
+            echo "- Environment: production preview (https://morocco.islam.museum, open to crawlers, not yet launched)"
             echo "- Deploy: \`$DEPLOY_ID\` (in the bucket: \`morocco/_meta/deploys/$DEPLOY_ID.json\`)"
             echo "- Commit: \`$GITHUB_SHA\`"
             echo "- Files written: $WRITES. Files deleted: $DELETES. Page addresses changed: $CHANGED_PAGES."
