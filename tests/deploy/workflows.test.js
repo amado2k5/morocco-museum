@@ -443,7 +443,8 @@ test('media.yml: the inputs, the guard for production, and the two tools', () =>
 
 // ---------------------------------------------------------------------------------------------------------------
 // The production preview (decision D78): the founder's way to see the museum on its own host while it is being built.
-// It must never open the museum to search engines, and it must stay the production deploy in everything else, so
+// Since 28 December 2026 it is open to crawlers by the founder's direction, before the launch check passes; it
+// still announces nothing. It must stay the production deploy in everything else, so
 // the test holds the whole difference between the two files, line by line. A new line in either file that the other
 // lacks makes this test fail until it is written down here with its reason.
 
@@ -461,12 +462,12 @@ function missing(a, b) {
   return out;
 }
 
-test('deploy-preview.yml is deploy.yml with three differences, and no fourth', () => {
+test('deploy-preview.yml is deploy.yml with two differences, and no third', () => {
   const production = linesOf(WORKFLOWS['deploy.yml']);
   const preview = linesOf(WORKFLOWS['deploy-preview.yml']);
   assert.deepEqual(missing(production, preview).sort(), [
     'name: Deploy production',
-    // A closed museum announces nothing.
+    // An unlaunched museum announces nothing.
     'announce_all:',
     'description: "Tell IndexNow of every page. For the deploy after one whose smoke test failed"',
     'type: boolean',
@@ -478,7 +479,7 @@ test('deploy-preview.yml is deploy.yml with three differences, and no fourth', (
     'run: npm run check:launch',
     'ANNOUNCE_ALL: ${{ inputs.announce_all }}',
     'if [ "$ANNOUNCE_ALL" = "true" ]; then args+=(--announce-all); fi',
-    // 3. No IndexNow key is set.
+    // 2. No IndexNow key is set.
     "- name: Set the site Worker's secret (the IndexNow key)",
     'if: ${{ !inputs.plan_only }}',
     'env:',
@@ -493,13 +494,11 @@ test('deploy-preview.yml is deploy.yml with three differences, and no fourth', (
     "node -e 'process.stdout.write(JSON.stringify({ INDEXNOW_KEY: process.env.INDEXNOW_KEY }))' \\",
     '| npx wrangler secret bulk --config workers/site/wrangler.production.toml',
     'npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle-site" --config workers/site/wrangler.production.toml',
-    // 2. The Worker that is deployed is closed, and the smoke test expects it closed.
     'run: npx wrangler deploy --config workers/site/wrangler.production.toml',
     'env:',
     'INDEXNOW_KEY: ${{ secrets.MOROCCO_INDEXNOW_KEY }}',
-    'args=(--origin https://morocco.islam.museum --robots allow --dist dist --wait-seconds 600)',
     'echo "- Environment: production (https://morocco.islam.museum)"',
-    // 3. No page is announced.
+    // 2. No page is announced.
     '- name: Tell IndexNow which pages changed',
     'if: ${{ !inputs.plan_only }}',
     'env:',
@@ -511,9 +510,9 @@ test('deploy-preview.yml is deploy.yml with three differences, and no fourth', (
   assert.deepEqual(names('deploy-preview.yml'), names('deploy.yml')
     .filter((name) => !["Set the site Worker's secret (the IndexNow key)", 'Tell IndexNow which pages changed'].includes(name))
     .map((name) => (name === 'Run the launch check' ? 'List what stands between the museum and its launch' : name)));
-  // And each step that both have is the same text, but for the three lines that differ by design.
-  const same = (text) => text.replace('wrangler.preview.toml', 'wrangler.production.toml').replace('--robots noindex', '--robots allow')
-    .replace('production preview (https://morocco.islam.museum, closed to search engines)', 'production (https://morocco.islam.museum)');
+  // And each step that both have is the same text, but for the two lines that differ by design.
+  const same = (text) => text.replace('wrangler.preview.toml', 'wrangler.production.toml')
+    .replace('production preview (https://morocco.islam.museum, open to crawlers, not yet launched)', 'production (https://morocco.islam.museum)');
   const strip = (text) => text.split('\n').filter((line) => !line.trim().startsWith('#') && !/INDEXNOW_KEY|ANNOUNCE_ALL|^\s*env:\s*$/.test(line)).join('\n').trim();
   for (const step of stepsOf(WORKFLOWS['deploy-preview.yml'])) {
     const twin = stepsOf(WORKFLOWS['deploy.yml']).find((s) => s.name === step.name);
@@ -531,16 +530,17 @@ test('deploy-preview.yml is deploy.yml with three differences, and no fourth', (
     '} >> "$GITHUB_STEP_SUMMARY"',
     `npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/bundle-site" --config ${ENVIRONMENTS.production.previewConfig}`,
     `run: npx wrangler deploy --config ${ENVIRONMENTS.production.previewConfig}`,
-    'args=(--origin https://morocco.islam.museum --robots noindex --dist dist --wait-seconds 600)',
-    'echo "- Environment: production preview (https://morocco.islam.museum, closed to search engines)"',
+    'echo "- Environment: production preview (https://morocco.islam.museum, open to crawlers, not yet launched)"',
   ].sort());
 });
 
-test('deploy-preview.yml: the museum stays closed to search engines, and nothing is announced', () => {
+test('deploy-preview.yml: crawlers are open by founder direction, and nothing is announced', () => {
   const text = WORKFLOWS['deploy-preview.yml'];
   const code = linesOf(text).join('\n');
-  assert.doesNotMatch(code, /indexnow|INDEXNOW|announce|--robots allow|check:launch/i);
-  // The only site configuration it deploys is the closed one; the open one is deployed by deploy.yml alone.
+  assert.doesNotMatch(code, /indexnow|INDEXNOW|announce|check:launch/i);
+  // Founder direction, 28 December 2026: the smoke test expects the host open to crawlers.
+  assert.match(code, /--robots allow/);
+  // The only site configuration it deploys is the preview one; the production file is deployed by deploy.yml alone.
   assert.doesNotMatch(code, /workers\/site\/wrangler\.production\.toml|wrangler\.uat\.toml|--environment uat|uat-morocco/);
   assert.deepEqual(deploysIn(text), [`npx wrangler deploy --config ${ENVIRONMENTS.production.graphConfig}`, `npx wrangler deploy --config ${ENVIRONMENTS.production.previewConfig}`]);
   assert.doesNotMatch(code, /wrangler deploy .*--var|--var\b/, 'a value given on the command line cannot be read in a file');

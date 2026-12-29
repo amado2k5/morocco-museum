@@ -74,7 +74,7 @@ The founder authorised public source research in the Morocco session. The museum
 19. May the museum launch before the harvest is FINAL, with what is there on that day? Until you say so, the launch waits
     for FINAL, and no agent asks for a deploy (work order 25).
 21. Settled: which host first? The test host (work order 25, rule 6). Production refuses an unfinished museum by its launch
-    check. The unfinished museum is on its own host already, as a preview closed to search engines (decision D78).
+    check. The unfinished museum is on its own host already, as a preview; since 28 December 2026 it is open to crawlers by your direction, before the launch check passes (decision D78).
 23. The script `/.webmcp/bridge.js`, which the zone of islam.museum adds to pages at the edge. Those pages lose their ETag. Turn it off
     for this host, or say that it may stay. **This gates the launch** (work order 25, rule 5): the launch waits until you have
     done one of the two.

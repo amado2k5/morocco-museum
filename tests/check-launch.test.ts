@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { DEPLOY_FAMILIES, DEPLOY_MEDIA, DOOR_EXAMPLES, filledPoints, filledToday, storyKinds, launchNotes, resolutionPoints, shelfNumbers, unseenScans, barePeople, doorPictures, LIST_DAYS, STANDING, type Standing, type Filled, MEDIA_ENDINGS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold } from '../tools/check/launch.ts';
+import { DEPLOY_FAMILIES, DEPLOY_MEDIA, DOOR_EXAMPLES, filledPoints, filledToday, storyKinds, launchNotes, resolutionPoints, shelfNumbers, unseenScans, barePeople, doorPictures, LIST_DAYS, STANDING, type Standing, type Filled, MEDIA_ENDINGS, MEDIA_PACKS, mediaKinds, pictureFamilies, PEOPLE_FLOORS, SMOKE_WORD, STATE_OF_TODAY, TERRITORY_NOTE, TERRITORY_STORY, TILES_LIST, count, fullness, hasRecord, launchPoints, textsHold, FOUNDER_OPENING, blockingPoints } from '../tools/check/launch.ts';
 import { minNodesFor, WORKFLOW } from '../tools/graph/min-nodes.ts';
 import type { R } from '../site/lib/store.ts';
 import { GROUP_FROM } from '../site/templates/arabic.ts';
@@ -306,4 +306,12 @@ test('the museum itself: each count of point 10 is a count of its records', () =
   assert.ok(f.unseen.length <= f.scans && f.bare.length <= f.open);
   assert.ok(f.words.some((w) => w.slug === 'oulad' && w.places > 0));
   assert.ok(launchPoints(null).length >= filledPoints(f).length);
+});
+
+test('the founder opening of 28 December 2026: points are listed, none blocks a deploy', () => {
+  assert.equal(FOUNDER_OPENING.date, '2026-12-28');
+  assert.match(FOUNDER_OPENING.direction, /open for public and for crawlers and for ai agents/);
+  // Even with points open, nothing blocks; the points themselves are still counted above.
+  assert.deepEqual(blockingPoints([{ file: 'content/en/x.md', message: 'a claim is not yet verified' }]), []);
+  assert.deepEqual(blockingPoints([]), []);
 });

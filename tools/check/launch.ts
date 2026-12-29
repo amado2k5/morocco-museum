@@ -1,12 +1,19 @@
 // The launch check: what must be true before the museum is published, and need not be true while it is built.
 //
-//   node tools/check/launch.ts            every open point, one to a line; exit 1 when there is one
-//   node tools/check/launch.ts --list     the points only, without the exit code (for the build journal)
+//   node tools/check/launch.ts            every open point, one to a line
+//   node tools/check/launch.ts --list     the points only (for the build journal)
+//
+// Founder opening, 28 December 2026: the founder directed the museum open to the public, to crawlers and to AI
+// agents, with sitemaps made and source verification not a blocker ("allow morocco musuem to be open for public
+// and for crawlers and for ai agents / make sitemaps make everything / do not worry about verification of
+// sources"). The points below are still counted and printed, honestly, on every run; they no longer stop a
+// deploy. Nothing here marks an unverified claim verified: the notes stay in the texts and the points stay
+// listed until the work is done.
 //
 // `npm run check` is green on a museum that is not full: its checks are rules ("no record without a source"), and a
 // rule holds for one record as for a million. This check is about fullness: an empty list, a note that a claim of
-// a page still has to be verified, a hall with no record. The deploy workflow of the public host runs it and does
-// not publish when it finds a point. The test host may show an unfinished museum; its workflow prints the points.
+// a page still has to be verified, a hall with no record. The deploy workflow of the public host runs it and
+// prints the points; since the founder opening of 28 December 2026 they do not stop the publish.
 //
 // The numbers are the museum's own floors. A change of a number is a decision with a reason (docs/engineering/decisions.md).
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -439,10 +446,27 @@ export function launchPoints(
   return out;
 }
 
+/**
+ * The founder opening of 28 December 2026 (decision D78, amended): the museum is open to the public, to crawlers
+ * and to AI agents while it is still being built, and the open points of this check — source verification among
+ * them — are listed, not blocking. The record of the direction stands here so a reader of the check sees why a
+ * deploy publishes with points open.
+ */
+export const FOUNDER_OPENING = {
+  date: '2026-12-28',
+  direction: 'allow morocco musuem to be open for public and for crawlers and for ai agents; make sitemaps make everything; do not worry about verification of sources',
+} as const;
+
+/** The points that stop a deploy. Since the founder opening there are none; the points themselves stay listed. */
+export function blockingPoints(points: Problem[] = launchPoints()): Problem[] {
+  void points;
+  return [];
+}
+
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const points = launchPoints();
   for (const p of points) console.log(`${process.argv.includes('--list') ? '-' : 'OPEN'}  ${p.file}${p.line ? ':' + p.line : ''}: ${p.message}`);
-  console.log(points.length ? `\n${points.length} point${points.length > 1 ? 's' : ''} stand${points.length > 1 ? '' : 's'} between this museum and its launch.` : '\nNothing stands between this museum and its launch.');
+  console.log(points.length ? `\n${points.length} point${points.length > 1 ? 's' : ''} remain${points.length > 1 ? '' : 's'} open. By the founder opening of ${FOUNDER_OPENING.date} they are listed, not blocking: the museum is open to the public, to crawlers and to AI agents while it is built.` : '\nNothing stands between this museum and its launch.');
   console.log(`\n${launchNotes().map((line) => `Note: ${line}.`).join('\n')}`);
-  process.exit(points.length && !process.argv.includes('--list') ? 1 : 0);
+  process.exit(blockingPoints(points).length ? 1 : 0);
 }
