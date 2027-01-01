@@ -180,6 +180,38 @@
       "note": "The official French translation of dahir 1-13-105 starts on printed page 2704, leaf 2."
     },
     {
+      "slug": "bulletin-officiel-6562-2017",
+      "label": "Bulletin officiel du Royaume du Maroc, no. 6562",
+      "body": "Royaume du Maroc",
+      "symbol": "6562",
+      "date": "2017-04-20",
+      "type": "official gazette",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2027-01-01",
+      "url": "https://www.sgg.gov.ma/BO/bo_fr/2017/BO_6562_fr.pdf",
+      "file": "documents/official/phase-b/bulletin-officiel-6562-2017.pdf",
+      "sha256": "9cb4f134a4775df01509c8b27a9e4390521030cca0e9d2e9aba181d4a98d88d9",
+      "pages": 145,
+      "note": "The official French translation of dahir 1-17-07 starts on printed page 389, leaf 5."
+    },
+    {
+      "slug": "bulletin-officiel-6822-bis-2019",
+      "label": "Bulletin officiel du Royaume du Maroc, no. 6822 bis",
+      "body": "Royaume du Maroc",
+      "symbol": "6822 bis",
+      "date": "2019-10-18",
+      "type": "official gazette",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2027-01-01",
+      "url": "https://www.sgg.gov.ma/BO/bo_fr/2019/BO_6822-bis_fr.pdf",
+      "file": "documents/official/phase-b/bulletin-officiel-6822-bis-2019.pdf",
+      "sha256": "0fd3465dcbfe62e80d821148f2159f24f97057b4e1cdf3bb6ea3e7afd577d55a",
+      "pages": 8,
+      "note": "The official French translation of dahir 1-19-122 starts on printed page 2108, leaf 2. Article 2 is on printed page 2109, leaf 3."
+    },
+    {
       "slug": "bulletin-officiel-7029-bis-2021",
       "label": "Bulletin officiel du Royaume du Maroc, no. 7029 bis",
       "body": "Royaume du Maroc",
