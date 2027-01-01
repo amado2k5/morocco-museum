@@ -115,6 +115,22 @@
       "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The decrees of 5 August 1941 open on printed pages 794, 797 and 798."
     },
     {
+      "slug": "bulletin-officiel-2405-1958",
+      "type": "issue of the official bulletin",
+      "label": "Official Gazette of Morocco, 28 November 1958",
+      "body": "Kingdom of Morocco",
+      "symbol": "2405",
+      "date": "1958-11-28",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2027-01-01",
+      "url": "https://www.sgg.gov.ma/BO/bo_ar/1958/BO_2405_ar.PDF",
+      "file": "documents/official/phase-b/bo2405-ar.pdf",
+      "sha256": "7fe56d2164176949651318859852d88d602d5d9fab388005d7736b3593f40e5f",
+      "pages": 51,
+      "note": "Dahir 1.58.381 is on printed page 2866, leaf 2. The text gives 24 November 1958 as the date of the decree and the date it took effect."
+    },
+    {
       "slug": "bulletin-officiel-918-1930",
       "type": "issue of the official bulletin",
       "label": "Bulletin officiel of the French Protectorate in Morocco, 30 May 1930",

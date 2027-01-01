@@ -1,6 +1,7 @@
 {"v":1,"cites":[
 {"s":"source/aziza-2023-rif-uprising","loc":"p.12","hash":"3440bd5c9e525eb1","status":"verified","by":"hint","missing":["Abd","Krim"],"hint":["11 novembre 1958","18 points","impôts"],"offset":0,"leaf":"https://revistas.uam.es/reim/article/download/reim2023_34_04/reim2023_34_04#page=12"},
 {"s":"source/aziza-2023-rif-uprising","loc":"p.13","hash":"1fa2f6df951d7ada","status":"verified","by":"hint","hint":["1er décembre 1958","enquête","rapport"],"offset":0,"leaf":"https://revistas.uam.es/reim/article/download/reim2023_34_04/reim2023_34_04#page=13"},
+{"s":"source/bulletin-officiel-2405-1958","loc":"p.2","hash":"9edfc80db558091d","status":"verified","by":"hint","hint":["اقليم الحسيمة","منطقة عسكرية","24 نونبر 1958"],"offset":0,"leaf":"https://www.sgg.gov.ma/BO/bo_ar/1958/BO_2405_ar.PDF#page=2"},
 {"s":"source/ier-final-report-vol-2-fr","loc":"p.42","hash":"6129fe454594bc6d","status":"verified","by":"hint","hint":["Rif","privation arbitraire","violations graves"],"offset":0,"leaf":"https://cndh.ma/sites/default/files/2024-01/ier_volume_2-fr.pdf#page=42"},
 {"s":"source/ier-final-report-vol-3-fr","loc":"p.105","hash":"d3bf05e59c046bdb","status":"verified","by":"hint","hint":["Hoceima","témoignages","archives"],"offset":0,"leaf":"https://cndh.ma/sites/default/files/2024-01/volume3-ier-fr.pdf#page=105"},
 {"s":"source/us-army-area-handbook-series","loc":"p.358","hash":"d9a8688495b2d3e8","status":"verified","by":"hint","terms":["Hassan"],"hint":["Rif","20,000","Taza"],"offset":0,"leaf":"https://archive.org/details/DTIC_ADA169723/page/n357"},
