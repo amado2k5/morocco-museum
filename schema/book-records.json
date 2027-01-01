@@ -2,6 +2,74 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
     {
+      "id": "event/banu-ghaniya-invasion-of-north-africa",
+      "kind": "war",
+      "label": "Banu Ghaniya invasion of North Africa",
+      "desc": "The campaigns of the Banu Ghaniya against the Almohads, beginning with a crossing from Majorca to Bougie.",
+      "rel": [
+        [
+          "in_period",
+          "period/almohads",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "had_participant",
+          "group/banu-ghaniya",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "had_participant",
+          "state/almohad-caliphate",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "related_to",
+          "person/muhammad-al-nasir",
+          {
+            "s": 2
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.216"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.217"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.229"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q112299940",
+          "url": "https://www.wikidata.org/wiki/Q112299940",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Ibn Khaldun describes the departure of the Almohad ruler Muhammad al-Nasir from Marrakesh to pursue Ibn Ghaniya in Ifriqiya.",
+      "facts": [
+        {
+          "k": "Towns taken by Ali ibn Ghaniya",
+          "v": "Bougie and Algiers",
+          "s": 0
+        }
+      ],
+      "ext": {
+        "wikidata": "Q112299940"
+      },
+      "imp": 3
+    },
+    {
       "id": "event/moroccan-expedition-to-songhay",
       "kind": "expedition",
       "label": "Moroccan expedition to Songhay",
@@ -201,6 +269,71 @@
         }
       ],
       "imp": 3
+    },
+    {
+      "id": "place/tagmadert",
+      "kind": "ancient-place",
+      "label": "Tagmadert",
+      "desc": "The town in the Draa valley that gave the Saadian dynasty its first home.",
+      "rel": [
+        [
+          "in_land",
+          "land/draa",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "state/saadi-dynasty",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "place/zagora",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1956",
+          "loc": "p.334"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q7675292",
+          "url": "https://www.wikidata.org/wiki/Q7675292",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The name survives in that of an irrigation channel. The study in Hespéris places the town south of Zagora, between Sert and Amzrou.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q7675292"
+      },
+      "names": [
+        {
+          "t": "تاكمادرت",
+          "lang": "ar",
+          "s": 1
+        }
+      ],
+      "facts": [
+        {
+          "k": "Irrigation channel",
+          "v": "Targa Tagmadert",
+          "s": 0
+        },
+        {
+          "k": "Proposed site",
+          "v": "Between Sert and Amzrou",
+          "s": 0
+        }
+      ]
     },
     {
       "id": "place/jbel-bou-iblane",
@@ -8601,6 +8734,655 @@
         "western-sahara"
       ],
       "imp": 3
+    },
+    {
+      "id": "group/banu-jusham",
+      "kind": "tribe",
+      "label": "Banu Jusham",
+      "names": [
+        {
+          "t": "بني جُشم",
+          "lang": "ar",
+          "s": 3
+        },
+        {
+          "t": "Djochem",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "desc": "An Arab tribe that the Almohad ruler Yaqub al-Mansur settled in the Tamesna.",
+      "rel": [
+        [
+          "in_land",
+          "land/tamesna-and-chaouia",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "person/abu-yusuf-yaqub-al-mansur",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "related_to",
+          "person/said-al-mutadid-almohad",
+          {
+            "s": 2
+          }
+        ],
+        [
+          "in_period",
+          "period/almohads",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.1 p.175"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-1",
+          "loc": "p.199"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.252"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q4857302",
+          "url": "https://www.wikidata.org/wiki/Q4857302",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Ibn Khaldun says that al-Sa’id sought the support of the Jusham and gave one of their chiefs the head seat in his council.",
+      "facts": [
+        {
+          "k": "Groups named in the Tamesna",
+          "v": "Sufyan, Beni Jaber and Khlot",
+          "s": 1
+        }
+      ],
+      "ext": {
+        "wikidata": "Q4857302"
+      },
+      "imp": 3
+    },
+    {
+      "id": "group/toledano-family",
+      "kind": "family",
+      "label": "Toledano family",
+      "desc": "A Jewish family of Tangier whose members trace their ancestry to Toledo.",
+      "rel": [
+        [
+          "related_to",
+          "place/tangier",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "place/meknes",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-7",
+          "loc": "p.283"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q137368783",
+          "url": "https://www.wikidata.org/wiki/Q137368783",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The survey of Tangier in Villes et tribus du Maroc reports that the family had lived in Meknes before settling in Tangier.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q137368783"
+      },
+      "facts": [
+        {
+          "k": "Rabbi named in the family account",
+          "v": "Abraham Toledano",
+          "s": 0
+        },
+        {
+          "k": "Family tradition",
+          "v": "Descent from Rabbi Daniel Toledano of Toledo",
+          "s": 0
+        }
+      ]
+    },
+    {
+      "id": "group/pallache-family",
+      "kind": "family",
+      "label": "Pallache family",
+      "desc": "A Jewish family in the service of the Saadian sultan Zaydan.",
+      "rel": [
+        [
+          "related_to",
+          "person/joseph-pallache",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "person/abu-al-maali-poet",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "in_period",
+          "period/saadians",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1947",
+          "loc": "p.361"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1947",
+          "loc": "p.362"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q27958063",
+          "url": "https://www.wikidata.org/wiki/Q27958063",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Joseph Pallache travelled to the Netherlands as the sultan’s envoy in 1621.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q27958063"
+      },
+      "facts": [
+        {
+          "k": "Members named at court",
+          "v": "Moses and Abraham Pallache",
+          "s": 1
+        }
+      ]
+    },
+    {
+      "id": "group/ouled-zyan",
+      "kind": "tribe",
+      "label": "Ouled Zyan",
+      "desc": "A tribe of the Chaouia between the lands of the Mediouna and the Ouled Hariz.",
+      "rel": [
+        [
+          "in_land",
+          "land/tamesna-and-chaouia",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "related_to",
+          "place/berrechid",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/le-maroc-monmarche",
+          "loc": "p.117"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-2",
+          "loc": "p.23"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q27513625",
+          "url": "https://www.wikidata.org/wiki/Q27513625",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The guide edited by Marcel Monmarché marks both boundaries along the road to Berrechid.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q27513625"
+      },
+      "names": [
+        {
+          "t": "أولاد زيان",
+          "lang": "ar",
+          "s": 2
+        },
+        {
+          "t": "Ouled Ziane",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "facts": [
+        {
+          "k": "Grouping in the account of the Chaouia",
+          "v": "Chehaouana",
+          "s": 1
+        },
+        {
+          "k": "Neighbouring tribes",
+          "v": "Mediouna and Ouled Hariz",
+          "s": 0
+        }
+      ]
+    },
+    {
+      "id": "group/ouled-hariz",
+      "kind": "tribe",
+      "label": "Ouled Hariz",
+      "desc": "A tribe of the Chaouia in the country around Berrechid.",
+      "rel": [
+        [
+          "related_to",
+          "place/berrechid",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "group/ouled-zyan",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "in_land",
+          "land/tamesna-and-chaouia",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/le-maroc-monmarche",
+          "loc": "p.117"
+        },
+        {
+          "id": "source/villes-et-tribus-du-maroc-vol-2",
+          "loc": "p.23"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q12181171",
+          "url": "https://www.wikidata.org/wiki/Q12181171",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "The guide edited by Marcel Monmarché describes the road from the territory of the Ouled Zyan into that of the Ouled Hariz.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q12181171"
+      },
+      "names": [
+        {
+          "t": "أولاد حريز",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "facts": [
+        {
+          "k": "Town",
+          "v": "Berrechid",
+          "s": 0
+        },
+        {
+          "k": "Grouping in the account of the Chaouia",
+          "v": "Oulad Bou Atiya",
+          "s": 1
+        }
+      ]
+    },
+    {
+      "id": "group/oudaya",
+      "kind": "tribe",
+      "label": "Oudaya",
+      "desc": "A tribe of the Mikkes valley west of Fez.",
+      "rel": [
+        [
+          "in_land",
+          "land/fez-meknes-sais",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "person/abd-al-rahman-of-morocco",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/residence-generale-la-renaissance-du-maroc",
+          "loc": "p.480"
+        },
+        {
+          "id": "source/jules-erckmann-le-maroc-moderne",
+          "loc": "p.277"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q25395065",
+          "url": "https://www.wikidata.org/wiki/Q25395065",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Jules Erckmann describes the mounted escort of the sultans from which the Oudaya grew.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q25395065"
+      },
+      "names": [
+        {
+          "t": "الوداية",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "facts": [
+        {
+          "k": "River",
+          "v": "Mikkes",
+          "s": 0
+        },
+        {
+          "k": "Origin in Erckmann’s account",
+          "v": "Three hundred horsemen chosen to escort the sultans",
+          "s": 1
+        }
+      ]
+    },
+    {
+      "id": "group/massufa",
+      "kind": "tribe",
+      "label": "Massufa",
+      "desc": "One of the Sanhaja tribes that Ibn Khaldun names in the desert.",
+      "rel": [
+        [
+          "in_period",
+          "period/almoravids",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "related_to",
+          "person/ali-ibn-yusuf",
+          {
+            "s": 1
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.74"
+        },
+        {
+          "id": "source/abd-al-wahid-al-marrakushi-al-mujib-fagnan",
+          "loc": "p.173"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q116371033",
+          "url": "https://www.wikidata.org/wiki/Q116371033",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Al-Marrakushi writes of the influence of women of the Massufa and Lamtuna families under Ali ibn Yusuf.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q116371033"
+      },
+      "names": [
+        {
+          "t": "Messoufa",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "facts": [
+        {
+          "k": "People",
+          "v": "Sanhaja",
+          "s": 0
+        }
+      ]
+    },
+    {
+      "id": "group/branes",
+      "kind": "tribe",
+      "label": "Branes",
+      "desc": "A tribe whose country the river Meknasa crosses.",
+      "rel": [
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/auguste-moulieras-le-maroc-inconnu",
+          "loc": "v.2 p.371"
+        },
+        {
+          "id": "source/auguste-moulieras-le-maroc-inconnu",
+          "loc": "v.2 p.372"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q100261118",
+          "url": "https://www.wikidata.org/wiki/Q100261118",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Moulieras names the springs and streams that water the country of the Branes.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q100261118"
+      },
+      "names": [
+        {
+          "t": "قبيلة البرانس",
+          "lang": "ar",
+          "s": 2
+        },
+        {
+          "t": "El-Branès",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "facts": [
+        {
+          "k": "River",
+          "v": "Meknasa",
+          "s": 0
+        },
+        {
+          "k": "Section of the tribe",
+          "v": "Ez-Zrarka",
+          "s": 0
+        },
+        {
+          "k": "Alliance in 1595",
+          "v": "Support for al-Nasir against his uncle Ahmad al-Mansur",
+          "s": 1
+        }
+      ]
+    },
+    {
+      "id": "group/beni-arous",
+      "kind": "tribe",
+      "label": "Beni Arous",
+      "desc": "A tribe of the Jbala in northern Morocco.",
+      "rel": [
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "group/jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/auguste-moulieras-le-maroc-inconnu",
+          "loc": "v.2 p.211"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q130342762",
+          "url": "https://www.wikidata.org/wiki/Q130342762",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Auguste Moulieras describes the place of the tomb of Abd al-Salam ibn Mashish in the history of the Beni Arous.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q130342762"
+      },
+      "names": [
+        {
+          "t": "بني عروس",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Beni-Arous",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "facts": [
+        {
+          "k": "Tomb",
+          "v": "Abd al-Salam ibn Mashish",
+          "s": 0
+        },
+        {
+          "k": "Local tradition",
+          "v": "Descent from Abd al-Salam ibn Mashish",
+          "s": 0
+        }
+      ]
+    },
+    {
+      "id": "group/banu-ghaniya",
+      "kind": "family",
+      "label": "Banu Ghaniya",
+      "desc": "A branch of the Almoravid ruling family that governed the Balearic Islands.",
+      "rel": [
+        [
+          "related_to",
+          "group/almoravids",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "person/youssef-ibn-tashfin",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "related_to",
+          "person/muhammad-al-nasir",
+          {
+            "s": 2
+          }
+        ]
+      ],
+      "src": [
+        {
+          "id": "source/leon-godard-description-et-histoire-du-maroc",
+          "loc": "p.348"
+        },
+        {
+          "id": "source/leon-godard-description-et-histoire-du-maroc",
+          "loc": "p.349"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.2 p.226"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q2895891",
+          "url": "https://www.wikidata.org/wiki/Q2895891",
+          "at": "2026-12"
+        }
+      ],
+      "tie": "Ibn Khaldun describes the fleet that the Almohad ruler Muhammad al-Nasir sent against Majorca.",
+      "imp": 3,
+      "ext": {
+        "wikidata": "Q2895891"
+      },
+      "names": [
+        {
+          "t": "بنو غانية",
+          "lang": "ar",
+          "s": 3
+        },
+        {
+          "t": "Béni Ghania",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "facts": [
+        {
+          "k": "Seat of government",
+          "v": "The Balearic Islands",
+          "s": 0
+        },
+        {
+          "k": "Family connection",
+          "v": "Ghaniya, a relative of Yusuf ibn Tashfin",
+          "s": 1
+        }
+      ]
     },
     {
       "id": "group/jbala",
