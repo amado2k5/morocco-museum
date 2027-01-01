@@ -1,9 +1,20 @@
 {
-  "about": "The resolutions of the Security Council on Western Sahara that the museum knows of (decision D77). Read from one page, the mission's own list of resolutions and statements (`list`), as saved on the day `as_of`; `list_updated` is the day of its last change that the page prints. `year` is the heading under which the list gives the resolution. `date` is the day that the list prints for it, or the day on the document where the shelf has it; null where the list prints none, or one that is not in the year of its own heading. `url` is the address of the list; null where its link leads to another document. `on_shelf` says whether schema/documents.json has the resolution. The launch check asks that none is newer than the newest one on the shelf, and that the list was read in the last 90 days before the launch, and that the shelf has no document of the Security Council dated after `list_updated`, because the list can be behind; an older one that the shelf lacks is no fault: read the list again, add what is new, and set `as_of`. Nothing is added from memory.",
+  "about": "The resolutions of the Security Council on Western Sahara that the museum knows of (decision D77). Read from one page, the mission's own list of resolutions and statements (`list`), as saved on the day `as_of`; `list_updated` is the day of its last change that the page prints. `year` is the heading under which the list gives the resolution. `date` is the day that the list prints for it, or the day on the document where the shelf has it; null where the list prints none, or one that is not in the year of its own heading. `url` is the address of the list; null where its link leads to another document. `on_shelf` says whether schema/documents.json has the resolution. The launch check asks that none is newer than the newest one on the shelf, and that the list was read in the last 90 days before the launch, and that each Council document after `list_updated` is checked for a new resolution. The minutes and video of a meeting share one review in `meetings`. The recorded votes give the draft, page of the minutes, votes for and against, abstentions and whether a permanent member prevented adoption; an older one that the shelf lacks is no fault: read the list again, add what is new, and set `as_of`. Nothing is added from memory.",
   "resolutions": {
-    "as_of": "2026-12-26",
+    "as_of": "2027-01-01",
     "list": "https://minurso.unmissions.org/en/security-council-resolutions-and-statements",
     "list_updated": "2025-11-27",
+    "meetings": [
+      {
+        "date": "2026-10-30",
+        "record": "un-s-pv-10260-2026",
+        "video": "un-webtv-sc-10260",
+        "votes": [
+          {"draft": "S/2026/868", "page": 2, "for": 11, "against": 1, "abstained": 3, "veto": true},
+          {"draft": "S/2026/870", "page": 12, "for": 3, "against": 1, "abstained": 11, "veto": false}
+        ]
+      }
+    ],
     "listed": [
       {"number": 2797, "year": 2025, "date": "2025-10-31", "url": "https://docs.un.org/en/S/RES/2797(2025)", "on_shelf": true},
       {"number": 2756, "year": 2024, "date": "2024-10-31", "url": "https://documents.un.org/doc/undoc/gen/n24/326/62/pdf/n2432662.pdf", "on_shelf": true},

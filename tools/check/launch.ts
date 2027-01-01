@@ -219,8 +219,14 @@ export interface Filled {
 
 /** The rows of schema/standing.json: the resolutions of the Security Council on Western Sahara that the museum knows of. */
 export type Resolution = { number: number; year: number; date: string | null; url: string | null; on_shelf: boolean };
-export type Standing = { as_of?: string; list?: string; list_updated?: string; listed?: Resolution[] };
-type Shelf = { type?: string | null; symbol?: string | null; label?: string; body?: string; date?: string | null }[];
+type MeetingReview = {
+  date: string;
+  record: string;
+  video: string;
+  votes: { draft: string; page: number; for: number; against: number; abstained: number; veto: boolean }[];
+};
+export type Standing = { as_of?: string; list?: string; list_updated?: string; listed?: Resolution[]; meetings?: MeetingReview[] };
+type Shelf = { slug?: string; type?: string | null; symbol?: string | null; label?: string; body?: string; date?: string | null; pages?: number }[];
 /** How old the reading of the list may be on the day of the launch. */
 export const LIST_DAYS = 90;
 
@@ -231,12 +237,36 @@ export const shelfNumbers = (shelf: Shelf): Set<number> =>
 /** A document of the shelf that comes from the Security Council: the Council made it, or it is the record of one of its meetings. */
 const ofCouncil = (d: Shelf[number]): boolean => /^Security Council\b/.test(d.body ?? '') || /\bSecurity Council, \d+\w* meeting\b/.test(d.label ?? '');
 
+/** A meeting can have both minutes and a video. Only the recorded votes in the minutes settle the outcome. */
+function reviewedMeetings(standing: Standing, shelf: Shelf): Set<string> {
+  const checked = new Set<string>();
+  for (const review of standing.meetings ?? []) {
+    const minutes = shelf.find((d) => d.slug === review.record && d.type === 'meeting record' && d.date === review.date);
+    const number = /^S\/PV\.(\d+)$/.exec(minutes?.symbol ?? '')?.[1];
+    if (!minutes || !number || !ofCouncil(minutes) || review.date > (standing.as_of ?? '')) continue;
+    const video = shelf.find((d) => d.slug === review.video && d.date === review.date && d.body === 'UN Web TV');
+    if (!video?.label?.includes(`Security Council, ${number}th meeting`)) continue;
+    const drafts = new Set(review.votes.map((v) => v.draft));
+    if (!drafts.size || drafts.size !== review.votes.length) continue;
+    const rejected = review.votes.every((v) =>
+      /^S\/\d{4}\/\d+$/.test(v.draft) && Number.isInteger(v.page) && v.page > 0 && v.page <= (minutes.pages ?? 0)
+      && [v.for, v.against, v.abstained].every((n) => Number.isInteger(n) && n >= 0)
+      && v.for + v.against + v.abstained === 15
+      && (v.for < 9 || (v.veto === true && v.against > 0)));
+    if (rejected) {
+      checked.add(review.record);
+      checked.add(review.video);
+    }
+  }
+  return checked;
+}
+
 /**
  * What the list of the resolutions lacks for a launch, in sentences: the list itself, a reading of the last 90 days, and
  * each resolution that is newer than the newest one of the shelf of documents, because a page must not give an old text for the
  * present one. An older one that the shelf lacks is no point: a page cites what it uses. The list itself can be behind: a
- * document of the Council on the shelf that is dated after the list's own last change is a point too, because its meeting may have
- * adopted a resolution that the list does not have. No list, or an empty one, is a point
+ * document of the Council on the shelf that is dated after the list's own last change needs a review. The minutes
+ * of a meeting and its recording share one review when every draft failed. No list, or an empty one, is a point
  * and never "nothing is missing".
  */
 export function resolutionPoints(standing: Standing | undefined, shelf: Shelf, today: string): string[] {
@@ -250,8 +280,9 @@ export function resolutionPoints(standing: Standing | undefined, shelf: Shelf, t
   if (newer.length) out.push(`the list names ${newer.length} resolution(s) of the Security Council on Western Sahara newer than the newest one of the shelf of documents (${newest || 'none'}): ${newer.join(', ')}`);
   // Without its day of the last change the list is as old as its reading.
   const changed = standing.list_updated ?? standing.as_of ?? '';
+  const checked = reviewedMeetings(standing, shelf);
   for (const d of shelf) {
-    if (d.date && ofCouncil(d) && d.date > changed) out.push(`the list was last changed on ${changed}, and the shelf of documents has "${d.label ?? d.symbol}" of ${d.date}: look for a resolution of that meeting, and add it to the list and to the shelf`);
+    if (d.date && ofCouncil(d) && d.date > changed && !checked.has(d.slug ?? '')) out.push(`the list was last changed on ${changed}, and the shelf of documents has "${d.label ?? d.symbol}" of ${d.date}: look for a resolution of that meeting, and add it to the list and to the shelf`);
   }
   return out;
 }
