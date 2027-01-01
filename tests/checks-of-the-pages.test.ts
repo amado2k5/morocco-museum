@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { statedNumbers, typedFigures } from '../tools/check/claims.ts';
 import { differences, volatileLines } from '../tools/check/deterministic.ts';
+import { LOCATOR } from '../tools/ingest/lib/documents.ts';
 import { DOOR_EXAMPLES, doorPictures, duePoints, isScan, unseenScans } from '../tools/check/launch.ts';
 import { scriptProblems, subsets } from '../tools/check/scripts.ts';
 import { flagProblems } from '../tools/check/territory.ts';
@@ -156,6 +157,8 @@ test('the title-page audit keeps scans and distinguishes web pages on the docume
     prov: { by, v: 1 }, x: { shelf: 'documents', vols: files.map((f, i) => ({ v: String(i + 1), f })) },
   });
   assert.equal(isScan(source('ingest/documents', 'report.html')), false);
+  const page = source('ingest/documents', 'documents/official/chronology');
+  assert.equal(isScan({ ...page, x: { ...page.x, locator: LOCATOR.html } }), false);
   assert.equal(isScan(source('ingest/documents', 'report.pdf')), true);
   assert.equal(isScan(source('ingest/documents', 'index.htm', 'report.pdf')), true);
   assert.equal(isScan(source('ingest/library', 'report.html')), true);
