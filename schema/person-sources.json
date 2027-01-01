@@ -5,6 +5,38 @@
   ],
   "squads": [
     {
+      "source": "source/fifa-qatar-2022",
+      "page": 19,
+      "team": "Morocco, FIFA World Cup 2022",
+      "players": [
+        ["Q3571952", "Yassine Bounou", 1],
+        ["Q26932598", "Achraf Hakimi", 2],
+        ["Q26266244", "Noussair Mazraoui", 3],
+        ["Q18428483", "Sofyan Amrabat", 4],
+        ["Q28872567", "Nayef Aguerd", 5],
+        ["Q3440768", "Romain Saïss", 6],
+        ["Q327456", "Hakim Ziyech", 7],
+        ["Q108109586", "Azzedine Ounahi", 8],
+        ["Q105203860", "Anass Zaroury", 10],
+        ["Q28549795", "Abdelhamid Sabiri", 11],
+        ["Q18062338", "Munir Mohand Mohamedi", 12],
+        ["Q21514646", "Ilias Chair", 13],
+        ["Q56257819", "Zakaria Aboukhlal", 14],
+        ["Q22003119", "Selim Amallah", 15],
+        ["Q109327842", "Abde Ezzalzouli", 16],
+        ["Q18637185", "Sofiane Boufal", 17],
+        ["Q28856040", "Jawad El Yamiq", 18],
+        ["Q26262219", "Youssef En-Nesyri", 19],
+        ["Q60616722", "Achraf Dari", 20],
+        ["Q69580745", "Walid Cheddira", 21],
+        ["Q28529932", "Ahmed Reda Tagnaouti", 22],
+        ["Q105955374", "Bilal El Khannouss", 23],
+        ["Q41559810", "Badr Banoun", 24],
+        ["Q80020069", "Yahia Attiyat Allah", 25],
+        ["Q47500608", "Yahya Jabrane", 26]
+      ]
+    },
+    {
       "source": "source/caf-morocco-2023",
       "page": 1,
       "team": "Morocco, Africa Cup of Nations 2023",

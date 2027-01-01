@@ -16,6 +16,7 @@
   "harvest_manifest-requests-dem-licence.jsonl": "38f439e7066b3319",
   "harvest_manifest-requests-doors.jsonl": "f9ec86a4ca00eb65",
   "harvest_manifest-requests-fez.jsonl": "8e6068c3f94e28c8",
+  "harvest_manifest-requests-fifa.jsonl": "4e9eced33f403eff",
   "harvest_manifest-requests-git.jsonl": "67126060369d2472",
   "harvest_manifest-requests-green.jsonl": "465e46d921c1fee2",
   "harvest_manifest-requests-hoffman.jsonl": "d069ffb2de63f02f",
@@ -150,7 +151,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "865555a54dbff5a6",
+   "list": "77ecef5afa84efb6",
    "new": 0,
    "changed": 0,
    "gone": 0
