@@ -41,6 +41,8 @@ In 2005 the Esquerra Republicana group in the Spanish Congress put forward a non
 
 In a report published in 2020, the Mémoire du Rif Association said it had asked the Organisation for the Prohibition of Chemical Weapons to send experts to the Rif. It wanted them to test the soil and groundwater for traces of mustard gas. {cite:memoire-du-rif-report p.1 "جمعيتنا|إرسال خبرائها|التربة والفرشة المائية"} The association’s president said that the request had received no reply. {cite:memoire-du-rif-report p.1 "طلب رسمي|الأمين العام|بأي جواب"}
 
+In September 2021, Badiha Nahhass and Zakaria Rhani interviewed two officers of the association for cancer patients in Al Hoceima. Its vice-president called for research into a possible link between the gas and cancer. The association’s president, the haematologist A. Abid, mentioned a possible link through contaminated soil and said that studies would be needed to establish it. {cite:nahhass-rhani-rif-2023 p.8 "AMCA|septembre 2021|Abid|sol contaminé|faut faire une étude"}
+
 In 2024, a joint statement prepared by Abdelmajid Azzouzi of the association urged Spain to provide maps of the areas where chemical weapons had been used or abandoned. {cite:opcw-rif-memory-2024 p.1 "Rif Memory Association|Spain|provide maps"}
 
 As of 1 January 2027, the library holds no statement from the Spanish government and no study measuring the effects on health.
