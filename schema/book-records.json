@@ -2,6 +2,300 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "event/north-african-campaign",
+    "kind": "military-operation",
+    "label": "North African campaign",
+    "desc": "The fighting in North Africa during the Second World War included the November 1942 landings in Morocco.",
+    "start": {
+      "y": 1940,
+      "m": 6,
+      "d": 10,
+      "p": "day",
+      "s": 3
+    },
+    "rel": [
+      [
+        "in_period",
+        "period/protectorates",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ],
+      [
+        "related_to",
+        "state/french-protectorate-in-morocco",
+        {
+          "s": 3
+        }
+      ],
+      [
+        "related_to",
+        "event/operation-torch",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Landing places in Morocco",
+        "v": "Safi, Mehdia and Fedala",
+        "s": 1
+      },
+      {
+        "k": "Objective of the advance from Fedala",
+        "v": "Casablanca",
+        "s": 1
+      }
+    ],
+    "x": {
+      "care": [
+        "violence"
+      ]
+    },
+    "src": [
+      {
+        "id": "source/army-cmh-72-11",
+        "loc": "p.3"
+      },
+      {
+        "id": "source/army-cmh-72-11",
+        "loc": "p.7"
+      },
+      {
+        "id": "source/army-cmh-72-11",
+        "loc": "p.8"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q218678",
+        "url": "https://www.wikidata.org/wiki/Q218678",
+        "at": "2026-12"
+      }
+    ],
+    "flags": [
+      "care"
+    ],
+    "tie": "The Western Task Force approached the Moroccan coast with landings planned north and south of Casablanca. The dates cover the wider campaign.",
+    "ext": {
+      "wikidata": "Q218678"
+    },
+    "names": [
+      {
+        "t": "حملة شمال إفريقيا",
+        "lang": "ar",
+        "s": 3
+      }
+    ],
+    "imp": 3,
+    "end": {
+      "y": 1943,
+      "m": 5,
+      "d": 16,
+      "p": "day",
+      "s": 3
+    }
+  },
+  {
+    "id": "event/operation-brushwood",
+    "kind": "military-operation",
+    "label": "Operation Brushwood",
+    "desc": "The American landing at Fedala, now Mohammedia, north of Casablanca.",
+    "start": {
+      "y": 1942,
+      "m": 11,
+      "d": 8,
+      "p": "day",
+      "s": 2
+    },
+    "rel": [
+      [
+        "in_period",
+        "period/protectorates",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ],
+      [
+        "part_of",
+        "event/operation-torch",
+        {
+          "s": 3
+        }
+      ],
+      [
+        "located_in",
+        "place/mohammedia",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/casablanca",
+        {
+          "s": 1
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Commander",
+        "v": "Major General Jonathan W. Anderson",
+        "s": 0
+      },
+      {
+        "k": "Landing groups",
+        "v": "Three regimental groups",
+        "s": 1
+      },
+      {
+        "k": "First wave losses in the army account",
+        "v": "57 of 119 landing craft",
+        "s": 2
+      }
+    ],
+    "x": {
+      "care": [
+        "violence"
+      ]
+    },
+    "src": [
+      {
+        "id": "source/army-cmh-72-11",
+        "loc": "p.13"
+      },
+      {
+        "id": "source/army-cmh-72-11",
+        "loc": "p.14"
+      },
+      {
+        "id": "source/army-cmh-72-11",
+        "loc": "p.15"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q2025996",
+        "url": "https://www.wikidata.org/wiki/Q2025996",
+        "at": "2026-12"
+      }
+    ],
+    "flags": [
+      "care"
+    ],
+    "tie": "The force was to take Fedala and its port, then approach Casablanca from inland. The army account reports that a current carried the transports off course before the landing.",
+    "ext": {
+      "wikidata": "Q2025996"
+    },
+    "names": [
+      {
+        "t": "عملية بروشوود",
+        "lang": "ar",
+        "s": 3
+      }
+    ],
+    "imp": 3
+  },
+  {
+    "id": "event/operation-blackstone",
+    "kind": "military-operation",
+    "label": "Operation Blackstone",
+    "desc": "The American landing at Safi during Operation Torch.",
+    "start": {
+      "y": 1942,
+      "m": 11,
+      "d": 8,
+      "p": "day",
+      "s": 2
+    },
+    "rel": [
+      [
+        "in_period",
+        "period/protectorates",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ],
+      [
+        "part_of",
+        "event/operation-torch",
+        {
+          "s": 2
+        }
+      ],
+      [
+        "located_in",
+        "place/safi",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Commander",
+        "v": "Major General Ernest N. Harmon",
+        "s": 0
+      },
+      {
+        "k": "Strength in the army account",
+        "v": "6,428 officers and men",
+        "s": 1
+      },
+      {
+        "k": "Convoy halt",
+        "v": "Eight miles offshore on the night of 7 November",
+        "s": 1
+      }
+    ],
+    "x": {
+      "care": [
+        "violence"
+      ]
+    },
+    "src": [
+      {
+        "id": "source/army-cmh-72-11",
+        "loc": "p.8"
+      },
+      {
+        "id": "source/army-cmh-72-11",
+        "loc": "p.9"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q2160260",
+        "url": "https://www.wikidata.org/wiki/Q2160260",
+        "at": "2026-12"
+      }
+    ],
+    "flags": [
+      "care"
+    ],
+    "tie": "The convoy reached Safi before midnight. The army account says the troops had to secure the town before the transport carrying tanks could come alongside the dock.",
+    "ext": {
+      "wikidata": "Q2160260"
+    },
+    "names": [
+      {
+        "t": "عملية بلاكستون",
+        "lang": "ar",
+        "s": 2
+      }
+    ],
+    "imp": 3,
+    "end": {
+      "y": 1942,
+      "m": 11,
+      "d": 10,
+      "p": "day",
+      "s": 2
+    }
+  },
+  {
     "id": "group/zaer",
     "kind": "confederation",
     "label": "Zaër",
