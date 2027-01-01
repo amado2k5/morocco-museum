@@ -1,0 +1,34 @@
+{
+  "by": "OpenAI Codex",
+  "written": "2027-01-01",
+  "cards": [
+    {
+      "id": "eastern-border",
+      "matter": "How did the two governments describe the border dispute, and what did the African council ask the commission to do?",
+      "order": "parties",
+      "views": [
+        {
+          "label": "The Algerian minister",
+          "holder": "Algeria",
+          "kind": "state",
+          "stated": "1965-01-26",
+          "says": "Bouteflika says that African countries had agreed to respect the borders they inherited from colonial rule. He says that the principle serves good relations between neighbours and allows the countries of the Maghrib to work together. {cite:un-a-pv-1322-1965 p.4 \"frontiers inherited|Maghreb\"}"
+        },
+        {
+          "label": "The Moroccan minister",
+          "holder": "Morocco",
+          "kind": "state",
+          "stated": "1965-01-27",
+          "says": "Benhima says that Morocco accepts the principle of territorial integrity where the borders are firmly established. He says that the commission appointed to examine the dispute between Algeria and Morocco was still at work. {cite:un-a-pv-1325-1965 p.3 \"BENHIMA|Morocco\"} {cite:un-a-pv-1325-1965 p.4 \"frontiers have been definitely established|Ad Hoc Commission\"}"
+        },
+        {
+          "label": "The council’s decision",
+          "holder": "Organisation of African Unity",
+          "kind": "organisation",
+          "stated": "1963-11-18",
+          "says": "The Council of Ministers sets up a commission of seven countries. It asks them to examine responsibility for the outbreak of fighting and to propose a settlement of the border dispute. {cite:au-border-1963 p.3 \"Ad-Hoc Commission|Tanganyika|18 November 1963\"}"
+        }
+      ]
+    }
+  ]
+}

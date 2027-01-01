@@ -2,7 +2,7 @@
 by: Claude Opus 5.6
 written: 2026-12-27
 care: violence
-revised: OpenAI Codex, 2026-12-28
+revised: OpenAI Codex, 2027-01-01
 ---
 
 In October 1963 the armies of Morocco and Algeria fought over a stretch of desert whose border France had never fully drawn. Both states had claims in this desert, and troops. {cite:us-army-area-handbook-series p.97 "Both countries had claims|maintained military forces"} King [Hassan II](/person/hassan-ii-of-morocco/) sent regular soldiers into it in July 1962. {cite:us-army-area-handbook-series p.339 "July 1962|sharp fighting in October 1963"} The war is known as the war of the sands. {cite:us-army-area-handbook-series p.339 "war of the|sands"}
@@ -21,10 +21,12 @@ Skirmishes between Moroccan soldiers, Algerian soldiers and local fighters grew 
 
 Morocco claimed land that, in its view, France had cut away from it. {cite:us-army-area-handbook-series p.339 "Moroccan claims on Algerian territory|drawing the border"} In a protocol signed in Rabat on 6 July 1961, the provisional government of the Algerian Republic acknowledged that the boundary France had imposed posed a problem. It agreed with Morocco to set up a joint commission. The two governments were to negotiate once Algeria was independent. Morocco pledged to oppose any attempt to partition Algeria or take away part of its land. The provisional government said that any agreement with France on the border could not bind Morocco. {cite:aan-1963-maghrib-documents p.63 "commission|6 juillet 1961|opposables"}
 
+In January 1965 the foreign ministers of Algeria and Morocco spoke separately at the United Nations. Abdelaziz Bouteflika said that African countries had agreed to respect the borders they inherited from colonial rule. {cite:un-a-pv-1322-1965 p.4 "frontiers inherited|inviolable principle"} Ahmed Taibi Benhima said that Morocco accepted the duty to respect a country’s borders where the line had been firmly established. He said that the commission had yet to finish its inquiry into the dispute between the two countries. {cite:un-a-pv-1325-1965 p.3 "BENHIMA|Morocco"} {cite:un-a-pv-1325-1965 p.4 "frontiers have been definitely established|Ad Hoc Commission"}
+
 ## What it left
 
 In the summer of 1963 Morocco had accused Algeria of helping a plot against the throne. {cite:us-army-area-handbook-series p.97 "During the summer|of 1963"} {cite:us-army-area-handbook-series p.98 "conspiracy|overthrow the monarchy"} The government also accused the opposition party UNFP of involvement. Among those arrested were 23 of its 28 members of parliament. Ten party leaders received death sentences, including Mehdi Ben Barka, who was tried in his absence. The war quieted the critics for a time. {cite:us-army-area-handbook-series p.98 "According to the government|parliamentary representatives|in absentia|were sentenced to death|muted potential criticism"} Abroad it opened a long rivalry between the neighbours that lasted into the middle of the 1980s, by the study's count. {cite:us-army-area-handbook-series p.339 "long period of fluctuating hostility|mid-1980s"} The two states signed a convention on their common frontier at Rabat on 15 June 1972. It came into force on 14 May 1989, when they exchanged instruments of ratification. {cite:un-treaty-38587-morocco-algeria p.147 "38587|June 1972|14 May 1989"} In the [war in Western Sahara](/event/western-sahara-war/), Algeria supported the Polisario Front against Morocco. {cite:us-army-area-handbook-series p.339 "Western Sahara|Polisario"}
 
-The library holds the joint statements and the African council’s resolution. As of 28 December 2026, it lacks each government’s separate account of how the fighting began.
+The ministers spoke about the border and the work of the commission. As of 1 January 2027, the library lacks each government’s separate account of how the fighting began.
 
-<!-- verify-at-launch: the library holds the separate statements of Algeria and Morocco on the border and the war of 1963 -->
+<!-- verify-at-launch: the library holds the separate statements of Algeria and Morocco on the border and the war of 1963, including each government’s account of the outbreak of fighting -->
