@@ -220,6 +220,14 @@
     }
   ],
   "offices": [
+    ["Q307921", "Abdelilah Benkirane", "Prime Minister of Morocco", "2011/2017", "source/bulletin-officiel-6010-2012", "p.6, preamble"],
+    ["Q954245", "Mohamed Hassad", "Minister of the Interior of Morocco", "2013/2017", "source/bulletin-officiel-6210-2013", "p.2, art. 2"],
+    ["Q555376", "Mohamed Ouzzine", "Minister of Youth and Sports", "2012/2015", "source/bulletin-officiel-6010-2012", "p.6, art. 1"],
+    ["Q537610", "Mohand Laenser", "Minister of the Interior of Morocco", "2012/2013", "source/bulletin-officiel-6010-2012", "p.6, art. 1"],
+    ["Q3050104", "Mustafa Ramid", "Minister of Justice of Morocco", "2012/2017", "source/bulletin-officiel-6010-2012", "p.6, art. 1"],
+    ["Q20995383", "Rachid Belmokhtar", "Minister of Education", "2013/2017", "source/bulletin-officiel-6210-2013", "p.2, art. 2"],
+    ["Q2033385", "Saadeddine Othmani", "Minister of Foreign Affairs", "2012/2013", "source/bulletin-officiel-6010-2012", "p.6, art. 1"],
+    ["Q206209", "Salaheddine Mezouar", "Minister of Foreign Affairs", "2013/2017", "source/bulletin-officiel-6210-2013", "p.2, art. 2"],
     ["Q1638114", "Aziz Akhannouch", "Prime Minister of Morocco", "2021/2026", "source/bulletin-officiel-7029-bis-2021", "p.2, preamble"],
     ["Q30308949", "Abdelouafi Laftit", "Minister of the Interior of Morocco", "2017/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],
     ["Q26036628", "Nasser Bourita", "Minister of Foreign Affairs", "2017/", "source/bulletin-officiel-7029-bis-2021", "p.2, art. 1"],

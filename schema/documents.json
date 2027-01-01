@@ -148,6 +148,38 @@
       "note": "The scan is the copy issued by BO Maroc, which marks it as a mirror. The original is listed by the General Secretariat of the Government. The dahir of 16 May is on printed page 652, leaf 4 of this copy."
     },
     {
+      "slug": "bulletin-officiel-6010-2012",
+      "label": "Bulletin officiel du Royaume du Maroc, no. 6010",
+      "body": "Royaume du Maroc",
+      "symbol": "6010",
+      "date": "2012-01-05",
+      "type": "official gazette",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2027-01-01",
+      "url": "https://www.sgg.gov.ma/BO/bo_fr/2012/bo_6010_fr.pdf",
+      "file": "documents/official/phase-b/bulletin-officiel-6010-2012.pdf",
+      "sha256": "8add6164bfe9273dbb959548d51a64dd1b3136675747c2c71a3496e35d0d1116",
+      "pages": 104,
+      "note": "The official French translation of dahir 1-12-01 starts on printed page 34, leaf 6."
+    },
+    {
+      "slug": "bulletin-officiel-6210-2013",
+      "label": "Bulletin officiel du Royaume du Maroc, no. 6210",
+      "body": "Royaume du Maroc",
+      "symbol": "6210",
+      "date": "2013-12-05",
+      "type": "official gazette",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2027-01-01",
+      "url": "https://www.sgg.gov.ma/BO/bo_fr/2013/BO_6210_Fr.pdf",
+      "file": "documents/official/phase-b/bulletin-officiel-6210-2013.pdf",
+      "sha256": "7c3ad380be287c1201a09d402c9a971c6e4345e7eac7edb0d6c676bc4171da95",
+      "pages": 6,
+      "note": "The official French translation of dahir 1-13-105 starts on printed page 2704, leaf 2."
+    },
+    {
       "slug": "bulletin-officiel-7029-bis-2021",
       "label": "Bulletin officiel du Royaume du Maroc, no. 7029 bis",
       "body": "Royaume du Maroc",
