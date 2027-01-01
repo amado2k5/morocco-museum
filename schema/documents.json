@@ -337,6 +337,22 @@
       "note": "The association signed the report published in Le Monde Amazigh. It includes the text of the address by its president at the fourth meeting the association attended."
     },
     {
+      "slug": "opcw-rif-memory-2024",
+      "type": "statement",
+      "label": "NGO Joint Statement on old and abandoned, buried and sea-dumped chemical munitions",
+      "body": "Rif Memory Association",
+      "symbol": null,
+      "date": "2024",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2027-01-01",
+      "url": "https://www.opcw.org/sites/default/files/documents/2024/11/CSP29%20CWCC%20NGO%20Statement%20on%20OABSD%20CW.pdf",
+      "file": "documents/official/phase-b/opcw-rif-memory-2024.pdf",
+      "sha256": "03646089730ea139a9d9f730df70e3dfd6a4c9243596edc2bd313083c2105043",
+      "pages": 2,
+      "note": "Abdelmajid Azzouzi prepared the statement for the 29th Conference of States Parties to the Chemical Weapons Convention, held from 25 to 29 November 2024. The conference archive hosts the text of the NGO statement."
+    },
+    {
       "slug": "guinness-higher-learning",
       "label": "Oldest higher-learning institution",
       "body": "Guinness World Records",
