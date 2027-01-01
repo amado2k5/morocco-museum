@@ -4085,6 +4085,38 @@
       "lic": "official-cite"
     },
     {
+      "slug": "un-a-pv-1322-1965",
+      "label": "United Nations General Assembly, 1322nd plenary meeting",
+      "type": "meeting record",
+      "body": "United Nations General Assembly",
+      "symbol": "A/PV.1322",
+      "date": "1965-01-26",
+      "read": "2027-01-01",
+      "kind": "pdf",
+      "url": "https://digitallibrary.un.org/record/749219/files/A_PV-1322-EN.pdf",
+      "file": "documents/official/phase-b/un-a-pv-1322-1965.pdf",
+      "sha256": "7e46386b2d01f4c04bfed09a10c37280c83cdbcd1253943f2f577df0745d389a",
+      "pages": 15,
+      "lic": "official-cite",
+      "note": "The statement of Abdelaziz Bouteflika begins on the first page. His remarks about the borders inherited from the colonial period appear on page 4."
+    },
+    {
+      "slug": "un-a-pv-1325-1965",
+      "label": "United Nations General Assembly, 1325th plenary meeting",
+      "type": "meeting record",
+      "body": "United Nations General Assembly",
+      "symbol": "A/PV.1325",
+      "date": "1965-01-27",
+      "read": "2027-01-01",
+      "kind": "pdf",
+      "url": "https://digitallibrary.un.org/record/749222/files/A_PV-1325-EN.pdf",
+      "file": "documents/official/phase-b/un-a-pv-1325-1965.pdf",
+      "sha256": "a1b01638528e6f71784937133499787467575c05a0427953dbb949afe5b38d48",
+      "pages": 8,
+      "lic": "official-cite",
+      "note": "The statement of Abdelaziz Bouteflika begins on page 2. Ahmed Taibi Benhima replies on pages 3 to 5."
+    },
+    {
       "slug": "un-s-pv-10260-2026",
       "label": "Security Council, 10260th meeting on Western Sahara",
       "type": "meeting record",
