@@ -2,6 +2,136 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "work/outlines",
+    "kind": "literary-work",
+    "label": "Outlines",
+    "desc": "A collection of poems by Jean Venturini, published in Casablanca in 1939.",
+    "start": {
+      "y": 1939,
+      "p": "year",
+      "s": 0
+    },
+    "rel": [
+      [
+        "related_to",
+        "place/casablanca",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "in_period",
+        "period/protectorates",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Author",
+        "v": "Jean Venturini",
+        "s": 0
+      },
+      {
+        "k": "Publisher in Casablanca",
+        "v": "Éditions du Mogreb",
+        "s": 0
+      },
+      {
+        "k": "Reissue",
+        "v": "Éditions Vaillant, 2009",
+        "s": 0
+      }
+    ],
+    "tie": "The biographical notice of the national memorial for French sailors names the Casablanca publisher and describes the reissue seventy years later.",
+    "src": [
+      {
+        "id": "source/venturini-memorial",
+        "loc": "p.4"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3358641",
+        "url": "https://www.wikidata.org/wiki/Q3358641",
+        "at": "2026-12"
+      }
+    ],
+    "ext": {
+      "wikidata": "Q3358641"
+    },
+    "imp": 3
+  },
+  {
+    "id": "work/bulghat-al-umniya",
+    "kind": "book",
+    "label": "Bulghat al-umniya",
+    "desc": "A book on teachers, scholars and physicians in Ceuta under the Marinids.",
+    "names": [
+      {
+        "t": "بلغة الأمنية ومقصد اللبيب فيمن كان بسبتة في الدولة المرينية من مدرس وأستاذ وطبيب",
+        "lang": "ar",
+        "s": 0
+      }
+    ],
+    "rel": [
+      [
+        "about",
+        "state/marinid-sultanate",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/rabat",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Edition in the catalogue",
+        "v": "Royal Press, Rabat, 1984",
+        "s": 0
+      },
+      {
+        "k": "Length of this edition",
+        "v": "56 pages",
+        "s": 0
+      },
+      {
+        "k": "Language",
+        "v": "Arabic",
+        "s": 0
+      },
+      {
+        "k": "Annotator named in the catalogue",
+        "v": "Abdelwahab Benmansour",
+        "s": 0
+      }
+    ],
+    "tie": "The library of the Royal Institute of Amazigh Culture lists a Rabat edition. The title names Ceuta and the Marinid period. The date of the edition belongs to the printed book.",
+    "src": [
+      {
+        "id": "source/ircam-notice-2179",
+        "loc": "p.1"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q106602409",
+        "url": "https://www.wikidata.org/wiki/Q106602409",
+        "at": "2026-12"
+      }
+    ],
+    "ext": {
+      "wikidata": "Q106602409"
+    },
+    "imp": 3
+  },
+  {
     "id": "place/jbel-el-alam",
     "kind": "mountain",
     "label": "Jbel el Alam",
