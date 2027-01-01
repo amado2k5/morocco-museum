@@ -41,7 +41,7 @@ In 2005 the Esquerra Republicana group in the Spanish Congress put forward a non
 
 In a report published in 2020, the Mémoire du Rif Association said it had asked the Organisation for the Prohibition of Chemical Weapons to send experts to the Rif. It wanted them to test the soil and groundwater for traces of mustard gas. {cite:memoire-du-rif-report p.1 "جمعيتنا|إرسال خبرائها|التربة والفرشة المائية"} The association’s president said that the request had received no reply. {cite:memoire-du-rif-report p.1 "طلب رسمي|الأمين العام|بأي جواب"}
 
-The library still lacks a statement from the Spanish government and a study measuring the effects on health.
+As of 1 January 2027, the library holds no statement from the Spanish government and no study measuring the effects on health.
 
 <!-- verify-at-launch: the card "Poison gas in the Rif War" of the register has its three views, each with a source on the shelf (the Spanish state; associations of the Rif; academic study); the two parliamentary records give the motion and the vote, and the Mémoire du Rif Association gives its own account of its request for testing, and a statement of the Spanish government and an academic study measuring the effects on health are awaited -->
 
