@@ -928,7 +928,10 @@ yet full is a point of `npm run check:launch`, by name.
 10. **The launch.** `schema/standing.json` lists the resolutions of the Security Council on Western Sahara, read from the
     mission's own list. One that is newer than the newest on the shelf of documents is a point, and so are a reading older than
     90 days, an empty list, and a document of the Council on the shelf that is dated after the last change of the list
-    (`list_updated`): the list may be behind, and somebody looks for a resolution of that meeting. An older one that the shelf lacks is none. A scan is seen when a row names its record, its volume, a day and what the title page says. A record made
+    (`list_updated`): the list may be behind, and somebody looks for a resolution of that meeting. When the minutes record
+    the defeat of every draft, the review in `meetings` names the minutes, the video of the same meeting and the votes.
+    That review answers the question for those two documents. A later document needs its own check. An older resolution
+    that the shelf lacks is no point. A scan is seen when a row names its record, its volume, a day and what the title page says. A record made
     from Wikidata carries the hash of the stored description (`x.dh`), so the check `ledes` finds a copied line in CI too; it
     computes the hash again where the descriptions are stored, and elsewhere refuses one that is no hash of a description: one repeated
     character, or one that more than 20 records share, unless `schema/shared-descriptions.json` has its text. A record without the hash is a point.

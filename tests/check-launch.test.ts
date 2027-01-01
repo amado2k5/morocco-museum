@@ -257,6 +257,24 @@ test('the list of the resolutions can be behind the shelf: a later document of t
   assert.equal(points([own, meeting('2026-12-02')], { as_of: '2026-12-01', listed }).length, 1, 'a list without its day is as old as its reading');
 });
 
+test('a review covers only the matching minutes and video when all drafts failed', () => {
+  const { resolutions } = JSON.parse(readFileSync(join(ROOT, STANDING), 'utf8')) as { resolutions: Required<Standing> };
+  const { documents } = JSON.parse(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8')) as { documents: Parameters<typeof resolutionPoints>[1] };
+  const review = resolutions.meetings[0]!;
+  const points = (s: Standing, shelf = documents) => resolutionPoints(s, shelf, resolutions.as_of);
+  assert.deepEqual(points(resolutions), []);
+  assert.equal(points({ ...resolutions, meetings: [] }).length, 2);
+  assert.equal(points({ ...resolutions, meetings: [{ ...review, votes: [] }] }).length, 2);
+  assert.equal(points({ ...resolutions, meetings: [{ ...review, votes: review.votes.map((v) => ({ ...v, veto: false })) }] }).length, 2);
+  assert.equal(points(resolutions, documents.filter((d) => d.slug !== review.record)).length, 1);
+  assert.equal(points(resolutions, [...documents, { body: 'Security Council of the United Nations', date: review.date, symbol: 'S/2026/999' }]).length, 1);
+  const citations = JSON.parse(readFileSync(join(ROOT, 'content/en/note/western-sahara.cites.json'), 'utf8')).cites;
+  for (const vote of review.votes) {
+    assert.ok(citations.some((c: { s: string; loc: string; status: string }) =>
+      c.s === `source/${review.record}` && c.loc === `p.${vote.page}` && c.status === 'verified'), vote.draft);
+  }
+});
+
 test('the list of the resolutions agrees with the shelf, and each resolution stands once with an address or none', () => {
   const { resolutions } = JSON.parse(readFileSync(join(ROOT, STANDING), 'utf8')) as { resolutions: Required<Standing> };
   const { documents } = JSON.parse(readFileSync(join(ROOT, 'schema', 'documents.json'), 'utf8'));
