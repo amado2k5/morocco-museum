@@ -37,6 +37,38 @@
       ]
     },
     {
+      "source": "source/fifa-world-cup-2026",
+      "page": 29,
+      "team": "Morocco, FIFA World Cup 2026",
+      "players": [
+        ["Q3571952", "Yassine Bounou", 1],
+        ["Q26932598", "Achraf Hakimi", 2],
+        ["Q26266244", "Noussair Mazraoui", 3],
+        ["Q18428483", "Sofyan Amrabat", 4],
+        ["Q21622757", "Marwane Saâdane", 5],
+        ["Q122971833", "Ayyoub Bouaddi", 6],
+        ["Q113510254", "Chemsdine Talbi", 7],
+        ["Q108109586", "Azzedine Ounahi", 8],
+        ["Q56247602", "Soufiane Rahimi", 9],
+        ["Q26973015", "Brahim Díaz", 10],
+        ["Q98784065", "Ismael Saibari", 11],
+        ["Q18062338", "Munir Mohand Mohamedi", 12],
+        ["Q108156269", "Zakaria El Ouahdi", 13],
+        ["Q21621180", "Issa Dioo", 14],
+        ["Q135616172", "Samir El Mourabet", 15],
+        ["Q114841915", "Amine Sbaï", 17],
+        ["Q104784108", "Chadi Riad", 18],
+        ["Q110964329", "Youssef Belammari", 19],
+        ["Q42948040", "Ayoub El Kaabi", 20],
+        ["Q137705019", "Ayoube Amaimouni", 21],
+        ["Q28529932", "Ahmed Reda Tagnaouti", 22],
+        ["Q105955374", "Bilal El Khannouss", 23],
+        ["Q107745867", "Neil El Aynaoui", 24],
+        ["Q120389429", "Redouane Halhal", 25],
+        ["Q65131685", "Anass Salah-Eddine", 26]
+      ]
+    },
+    {
       "source": "source/caf-morocco-2023",
       "page": 1,
       "team": "Morocco, Africa Cup of Nations 2023",

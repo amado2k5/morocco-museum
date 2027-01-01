@@ -80,6 +80,7 @@ const KINDS = json<{ kinds: Record<string, Record<string, [string, string]>> }>(
 const STATES = stateFile();
 const RULES: SliceRules = { ...(ruleFile() as unknown as SliceRules), country: country().wikidata };
 const MARKS = loadMarks();
+const correctedPlayers = new Set<string>();
 const FIXED_LABELS = new Map(fixesFile().labels.map((row) => [row[0]!, row]));
 // A named roster supports the public sporting record, independently of Wikidata.
 type Squad = { source: string; page: number; team: string; players: [string, string, number][] };
@@ -904,11 +905,18 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
       }
       facts.push({ k: 'squad', v: row.team, s: src.push(row.source) - 1 });
     }
+    const fix = FIXED_LABELS.get(e.q);
+    // A roster can correct a spelling when the source also gives that spelling in another language.
+    // Keep the address minted from the original label.
+    if (fix && (fix[1] !== e.en || fix[2] !== e.l?.fr || !squads.has(e.q) || otherNumber)) {
+      throw new Error(`The name correction for ${e.q} needs a matching roster and French label`);
+    }
+    if (fix) correctedPlayers.add(e.q);
     squads.delete(e.q);
     const groupInTerritory = GROUPS.listed.some((g) => witness?.[5] === `group/${g.slug}` && g.flags?.includes('western-sahara'));
     const flags = groupInTerritory || territory(placesIn(e, 'P19', 'P20', 'P119', 'P937')) ? ['western-sahara'] : [];
     push('person', {
-      id, kind: 'person', label: e.en!, names: otherNumber ? [] : namesOf(e, e.en!, ['ar']).names, ...(desc ? { desc } : {}), tie, ...datesOfEntity(src, e.q, start, end), rel,
+      id, kind: 'person', label: handLabel(e)!, names: otherNumber ? [] : namesOf(e, e.en!, ['ar']).names, ...(desc ? { desc } : {}), tie, ...datesOfEntity(src, e.q, start, end), rel,
       ...(facts.length ? { facts } : {}), ext: { wikidata: e.q }, src, prov: PROV, imp: 3, ...(flags.length ? { flags } : {}),
     }, e);
     trialRows.push({ id, label: e.en!, kind: mine.age, tie, rule: mine.by[0]!, rules: mine.by, desc, q: e.q, start: start?.y, end: end?.y });
@@ -988,8 +996,9 @@ for (const m of monuments) {
   }, e);
 }
 
-// A label by hand is read for a state, a subject and an event. A row for a ruler or a monument would change nothing.
+// A person’s correction requires a roster and the matching French label in the stored entity.
 for (const [q, row] of FIXED_LABELS) {
+  if (correctedPlayers.has(q)) continue;
   if (idOf.has(q) && !/^(?:state|topic|event|monument)\//.test(idOf.get(q)!)) throw new Error(`schema/record-fixes.json (labels) names ${q} (${row[1]}); this rule set gives a label by hand to a state, a subject, an event or a monument only`);
 }
 
