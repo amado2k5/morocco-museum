@@ -32,6 +32,7 @@ import { rulersOf } from '../../site/templates/calendar.ts';
 import { mustFile, openItems, LISTS, type Must } from '../ingest/lib/must.ts';
 import { REFUSED_FILE, readLeads } from '../ingest/lib/pictures.ts';
 import { termsOf, wordFile } from '../../site/scripts/search-text.js';
+import { LOCATOR } from '../ingest/lib/documents.ts';
 import { gapsFile, subjectReader } from '../ingest/lib/gaps.ts';
 import { recordKeys } from './gaps.ts';
 import { unhashed } from './ledes.ts';
@@ -295,7 +296,8 @@ export function isScan(r: Pick<R, 'prov' | 'x'>): boolean {
   const volumes = r.x?.vols;
   if (!Array.isArray(volumes)) return false;
   const webPage = r.prov.by === 'ingest/documents' && r.x?.shelf === 'documents' && volumes.length > 0
-    && volumes.every((v) => typeof v?.f === 'string' && /\.html?$/i.test(v.f));
+    && volumes.every((v) => typeof v?.f === 'string' && !v.pdf && !/\.pdf$/i.test(v.f)
+      && (r.x?.locator === LOCATOR.html || /\.html?$/i.test(v.f)));
   return !webPage;
 }
 /** The volumes of the scans that no row of `seen` covers, as "source/x, volume 2". A row without a day or without words covers nothing. */

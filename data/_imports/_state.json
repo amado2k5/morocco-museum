@@ -6,6 +6,7 @@
   "harvest_manifest-osm.jsonl": "d1a9eebf8e179c3f",
   "harvest_manifest-requests-afcon.jsonl": "c70140a11934c6d0",
   "harvest_manifest-requests-ahl.jsonl": "a9cab49fa42cfc82",
+  "harvest_manifest-requests-armada-abarran-2012.jsonl": "953e30f8ee368910",
   "harvest_manifest-requests-athletics.jsonl": "15171c10e3df625e",
   "harvest_manifest-requests-aziza.jsonl": "002014a4c693ff2d",
   "harvest_manifest-requests-bamako.jsonl": "5c1b9b2b33b06de9",
@@ -26,8 +27,10 @@
   "harvest_manifest-requests-hoffman.jsonl": "d069ffb2de63f02f",
   "harvest_manifest-requests-ircam-docs.jsonl": "ea18732551ff4a9d",
   "harvest_manifest-requests-irhoud.jsonl": "fbc565d7c76ba97d",
+  "harvest_manifest-requests-lane.jsonl": "ef0c08c3f93e046f",
   "harvest_manifest-requests-lists.jsonl": "3b24cd5721353d22",
   "harvest_manifest-requests-madrid.jsonl": "0ef05e280447a2d5",
+  "harvest_manifest-requests-maroc-ma-key-dates-10.jsonl": "8ad6394a4ce97ce5",
   "harvest_manifest-requests-memoire-du-rif.jsonl": "69b433e9e2b83bf4",
   "harvest_manifest-requests-monuments.jsonl": "b177f235955d2f7c",
   "harvest_manifest-requests-morocco-today.jsonl": "eef2596e33357bd6",
@@ -44,6 +47,7 @@
   "harvest_manifest-requests-rif1958.jsonl": "1dcec2343901e14f",
   "harvest_manifest-requests-statutes.jsonl": "f97adc50803d9751",
   "harvest_manifest-requests-team.jsonl": "554687ad4e03d951",
+  "harvest_manifest-requests-torch.jsonl": "02bf92909714af17",
   "harvest_manifest-requests-un-1965.jsonl": "1ca1233e83e844e2",
   "harvest_manifest-requests-wagenhofer.jsonl": "837e3f4e28c3dbd6",
   "harvest_manifest-requests-wikisource.jsonl": "68df1390a06394c3",
@@ -159,7 +163,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "3205156862a4f9d7",
+   "list": "6e452472fe400f70",
    "new": 0,
    "changed": 0,
    "gone": 0

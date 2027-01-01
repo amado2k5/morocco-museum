@@ -235,6 +235,7 @@
     {"wikidata": "Q5217674", "label": "Mohammed al-Hajj ibn Abu Bakr Ad-Dila'i", "end": {"y": 1671, "p": "year"}, "src": {"id": "source/archives-marocaines-vol-27", "loc": "p.82", "url": "https://archive.org/details/ArchivesMarocaines.VolXXVII.1927.confreriesReligieuseAuMaroc/page/n81"}, "says": "Mohammed El-Hadj envoyé par Moulay Rechid avec sa famille à Tlemcen, où il mourut en 1671"}
   ],
   "care": [
+    ["Q171740", "Caliphate of Córdoba", "violence, slavery", "Ibn Abi Zar, p.154, describes the killing of al-Hasan. Ibn Khaldun, v.3 p.251, names enslaved people among the gifts of al-Mansur."],
     ["Q3491595", "Souqs of Marrakech", "slavery", "The account describes the sale of enslaved people in the adjoining market, in Aubin, leaf 64."],
     ["Q760008", "1958 Rif riots", "violence", "The account tells of the use of force and grave violations (docs/editorial/frames.md, frame 4)."],
     ["Q109312791", "Capture of Oujda", "violence", "The account describes the armed attack and its consequences (docs/editorial/frames.md, frame 4)."],
