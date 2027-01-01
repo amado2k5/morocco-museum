@@ -1,9 +1,45 @@
 {
-  "about": "Public records checked against the named source. A country witness gives the id, label, source, locator and statement naming the country for a person on the must list. When the same passage establishes membership in a listed group, the row ends with the group id. Each player row gives the Wikidata id, the museum label and the squad number on that page. Each office row gives the id, label, office and term as recorded, followed by the source and its locator.",
+  "about": "Public records checked against the named source. A country witness gives the id, label, source, locator and statement naming the country for a person on the must list. When the same passage establishes membership in a listed group, the row ends with the group id. Each roster row gives the Wikidata id, the museum label and the number on that page. Athletics entries use the number printed beside the name. Each office row gives the id, label, office and term as recorded, followed by the source and its locator.",
   "countryWitnesses": [
     ["Q285662", "El-Ouali Mustapha Sayed", "source/frus-1977-polisario", "p.1, printed p.537", "The US Bureau of Intelligence and Research reports that he studied in Morocco.", "group/polisario-front"]
   ],
   "squads": [
+    {
+      "source": "source/world-athletics-tokyo-2025",
+      "page": 26,
+      "sport": "athletics",
+      "team": "Morocco, World Athletics Championships, Tokyo 2025",
+      "players": [
+        ["Q20926442", "Abdelati El Guesse", 2693],
+        ["Q69146191", "Mouad Zahafi", 2699],
+        ["Q107610608", "Anass Essayi", 2695],
+        ["Q136375367", "Fouad Messaoudi", 2696],
+        ["Q26393298", "Soufiane El Bakkali", 2691],
+        ["Q7564100", "Soufiyan Bouqantar", 2688],
+        ["Q55340209", "Mohamed Reda El Aaraby", 2689],
+        ["Q16209237", "Othmane El Goumri", 2692]
+      ]
+    },
+    {
+      "source": "source/world-athletics-tokyo-2025",
+      "page": 27,
+      "sport": "athletics",
+      "team": "Morocco, World Athletics Championships, Tokyo 2025",
+      "players": [
+        ["Q36683927", "Mohamed Tindouft", 2698]
+      ]
+    },
+    {
+      "source": "source/world-athletics-tokyo-2025",
+      "page": 67,
+      "sport": "athletics",
+      "team": "Morocco, World Athletics Championships, Tokyo 2025",
+      "players": [
+        ["Q59785777", "Kaoutar Farkoussi", 1118],
+        ["Q120416157", "Fatima Ezzahra Gardadi", 1119],
+        ["Q113231997", "Rahma Tahiri", 1122]
+      ]
+    },
     {
       "source": "source/fifa-qatar-2022",
       "page": 19,

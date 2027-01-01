@@ -4117,6 +4117,22 @@
       "note": "The statement of Abdelaziz Bouteflika begins on page 2. Ahmed Taibi Benhima replies on pages 3 to 5."
     },
     {
+      "slug": "world-athletics-tokyo-2025",
+      "label": "World Athletics Championships, Tokyo 2025, athletes by federation and event",
+      "body": "World Athletics",
+      "symbol": null,
+      "date": "2025-09-05",
+      "type": "entry list",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2027-01-01",
+      "url": "https://assets.aws.worldathletics.org/document/68baa3e6145009983c0bd020.pdf",
+      "file": "documents/official/phase-b/world-athletics-tokyo-2025.pdf",
+      "sha256": "dbf0ce178ede3551062bcbaf73ea916704db9a90c9a7057088c2b5ed579fcc1c",
+      "pages": 83,
+      "note": "The list is dated 5 September 2025. The Moroccan entries are on pages 26, 27 and 67. The list records entries ahead of the championships."
+    },
+    {
       "slug": "un-s-pv-10260-2026",
       "label": "Security Council, 10260th meeting on Western Sahara",
       "type": "meeting record",
