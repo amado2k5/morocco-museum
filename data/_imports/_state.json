@@ -39,6 +39,7 @@
   "harvest_manifest-requests-qarawiyyin-foundation.jsonl": "e1f0b47d0f0a674d",
   "harvest_manifest-requests-qarawiyyin-study.jsonl": "ea9c6b41c005e3ac",
   "harvest_manifest-requests-qarawiyyin.jsonl": "d2c2a912d583e8ff",
+  "harvest_manifest-requests-rif-memory.jsonl": "7723178aba18e42e",
   "harvest_manifest-requests-rif1958.jsonl": "1dcec2343901e14f",
   "harvest_manifest-requests-statutes.jsonl": "f97adc50803d9751",
   "harvest_manifest-requests-team.jsonl": "554687ad4e03d951",
@@ -156,7 +157,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "dfd5653c3ab3527e",
+   "list": "1d3c66e5d60c1238",
    "new": 0,
    "changed": 0,
    "gone": 0

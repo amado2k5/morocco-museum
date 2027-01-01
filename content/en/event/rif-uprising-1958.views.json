@@ -1,0 +1,41 @@
+{
+  "by": "OpenAI Codex",
+  "written": "2027-01-01",
+  "cards": [
+    {
+      "id": "rif-1958",
+      "matter": "How do the sources describe the events in the Rif in 1958 and 1959?",
+      "order": "parties",
+      "views": [
+        {
+          "label": "The commission",
+          "holder": "Equity and Reconciliation Commission",
+          "kind": "organisation",
+          "stated": "2010",
+          "says": "The commission says that people at the public hearing in Al Hoceima discussed the violations and how to make amends to the community. It says that its inquiry had limited results and that a fuller inquiry needed testimony from victims and participants and access to archives abroad. {cite:ier-final-report-vol-3-fr p.105 \"Hoceima|témoignages|archives\"}"
+        },
+        {
+          "label": "The decree",
+          "holder": "The Kingdom of Morocco",
+          "kind": "state",
+          "stated": "1958-11-24",
+          "says": "The decree of Mohammed V defines the area in which the military order applied. Its first article makes the province of Al Hoceima a military zone. Its second article gives the day the order took effect, 24 November 1958, the day the decree was signed in Rabat. {cite:bulletin-officiel-2405-1958 p.2 \"اقليم الحسيمة|منطقة عسكرية|24 نونبر 1958\"}"
+        },
+        {
+          "label": "The study",
+          "holder": "Mimoun Aziza",
+          "kind": "scholars",
+          "stated": "2023",
+          "says": "Aziza says that the leaders who met the king on 11 November 1958 put forward eighteen demands. They included work, lower taxes and the return of Abd el-Krim. He says that a royal delegation went to Al Hoceima in December to investigate. {cite:aziza-2023-rif-uprising p.12 \"11 novembre 1958|18 points|impôts\"} {cite:aziza-2023-rif-uprising p.13 \"1er décembre 1958|enquête\"}"
+        },
+        {
+          "label": "A childhood memory",
+          "holder": "Muhammad Aqdad (محمد أقضاض)",
+          "kind": "community",
+          "stated": "2018",
+          "says": "Aqdad recalls that he was in his second year at school when the rising began. He says that he missed several days of classes. He remembers climbing the nearby mountain with the adults and seeing fires on the neighbouring peaks at night. {cite:al-rabie-rif-memory-2018 p.290 \"وأنا طفل|لم نلتحق بالدراسة|القمم المجاورة\"}"
+        }
+      ]
+    }
+  ]
+}
