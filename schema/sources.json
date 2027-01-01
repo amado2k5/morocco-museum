@@ -2,6 +2,15 @@
   "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory; `credit` is the line of credit in the words that the source asks for. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
+      "id": "source/ramsar-morocco-wetlands",
+      "kind": "official-text",
+      "label": "Wetlands of international importance in Morocco",
+      "publisher": "Ramsar Sites Information Service",
+      "url": "https://rsis.ramsar.org/sites/default/files/rsiswp_search/exports/Ramsar-Sites-annotated-summary-Morocco.pdf",
+      "lic": "read-only",
+      "desc": "The annotated list of Moroccan sites under the Convention on Wetlands gives the boundaries, designation dates and ecology of the sites. The information sheets describe the individual wetlands."
+    },
+    {
       "id": "source/morocco-by-its-trails",
       "kind": "official-text",
       "label": "Morocco by its trails",

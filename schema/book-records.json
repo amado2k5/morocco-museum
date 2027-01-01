@@ -2,6 +2,404 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "place/lake-afennourir",
+    "kind": "lake",
+    "label": "Lake Afennourir",
+    "names": [
+      {
+        "t": "بحيرة أفنورير",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "lac Afennourir",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A shallow lake in Ifrane National Park in the Middle Atlas.",
+    "geo": [
+      33.2833,
+      -5.26667
+    ],
+    "geop": "approx",
+    "x": {
+      "gs": 1
+    },
+    "rel": [
+      [
+        "in_land",
+        "land/middle-atlas",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/ifrane",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Area of the wetland",
+        "v": "280 hectares",
+        "s": 0
+      },
+      {
+        "k": "Ramsar designation",
+        "v": "20 June 1980",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q3214690"
+    },
+    "src": [
+      {
+        "id": "source/ramsar-morocco-wetlands",
+        "loc": "Lac d’Afennourir (site 208), p.8",
+        "url": "https://rsis.ramsar.org/sites/default/files/rsiswp_search/exports/Ramsar-Sites-annotated-summary-Morocco.pdf#page=8",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3214690",
+        "url": "https://www.wikidata.org/wiki/Q3214690",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The lake and the wet grassland around it form a single wetland. When the lake fills, water spills into a stream that feeds the Tigrigra."
+  },
+  {
+    "id": "place/lake-tislit",
+    "kind": "lake",
+    "label": "Lake Tislit",
+    "names": [
+      {
+        "t": "بحيرة تسليت",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "lac Tislit",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A high mountain lake north of Imilchil in the High Atlas.",
+    "geo": [
+      32.195,
+      -5.636
+    ],
+    "geop": "approx",
+    "x": {
+      "gs": 1
+    },
+    "rel": [
+      [
+        "in_land",
+        "land/high-atlas",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/imilchil",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Elevation of the two lakes",
+        "v": "Above 2,200 metres",
+        "s": 0
+      },
+      {
+        "k": "Ramsar designation of the pair",
+        "v": "15 January 2005",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q3215233"
+    },
+    "src": [
+      {
+        "id": "source/ramsar-morocco-wetlands",
+        "loc": "Lacs Isly-Tislite (site 1480), p.9",
+        "url": "https://rsis.ramsar.org/sites/default/files/rsiswp_search/exports/Ramsar-Sites-annotated-summary-Morocco.pdf#page=9",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3215233",
+        "url": "https://www.wikidata.org/wiki/Q3215233",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "Meltwater feeds Tislit and its neighbour Isly. The two lakes help replenish groundwater in the surrounding country."
+  },
+  {
+    "id": "place/dayet-aoua",
+    "kind": "lake",
+    "label": "Dayet Aoua",
+    "names": [
+      {
+        "t": "ضاية عوا",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "Daït Aoua",
+        "lang": "fr",
+        "s": 1
+      },
+      {
+        "t": "Dayet ‘Awwa",
+        "lang": "fr",
+        "s": 2
+      }
+    ],
+    "desc": "A lake near Imouzzer Kandar in the Middle Atlas.",
+    "geo": [
+      33.6528,
+      -5.04167
+    ],
+    "geop": "approx",
+    "x": {
+      "gs": 1
+    },
+    "rel": [
+      [
+        "in_land",
+        "land/middle-atlas",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/imouzzer-kandar",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Ramsar designation of the three lakes",
+        "v": "16 April 2019",
+        "s": 0
+      },
+      {
+        "k": "Area of the whole site",
+        "v": "512 hectares",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q3214831"
+    },
+    "src": [
+      {
+        "id": "source/ramsar-morocco-wetlands",
+        "loc": "Lacs d’Imouzzer du Kandar (site 2374), p.8",
+        "url": "https://rsis.ramsar.org/sites/default/files/rsiswp_search/exports/Ramsar-Sites-annotated-summary-Morocco.pdf#page=8",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3214831",
+        "url": "https://www.wikidata.org/wiki/Q3214831",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/ramsar-morocco-wetlands",
+        "loc": "Site 2374, Lake ‘Awwa, section 4.4.4, hydrology",
+        "url": "https://rsis.ramsar.org/RISapp/files/RISrep/MA2374RIS_1907_fr.pdf",
+        "at": "2027-01"
+      }
+    ],
+    "imp": 3,
+    "tie": "The Ramsar list calls this lake Dayet ‘Awwa. It forms a wetland with Ifrah and Hachlaf. The three lakes give waterbirds a winter refuge."
+  },
+  {
+    "id": "place/dayet-ifrah",
+    "kind": "lake",
+    "label": "Dayet Ifrah",
+    "names": [
+      {
+        "t": "ضاية إفراح",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "Daït Ifrah",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A lake on the limestone plateau of the Middle Atlas near Imouzzer Kandar.",
+    "geo": [
+      33.5589,
+      -4.92833
+    ],
+    "geop": "approx",
+    "x": {
+      "gs": 1
+    },
+    "rel": [
+      [
+        "in_land",
+        "land/middle-atlas",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/imouzzer-kandar",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Ramsar designation of the three lakes",
+        "v": "16 April 2019",
+        "s": 0
+      },
+      {
+        "k": "Area of the whole site",
+        "v": "512 hectares",
+        "s": 0
+      },
+      {
+        "k": "Drainage",
+        "v": "Closed basin",
+        "s": 2
+      }
+    ],
+    "ext": {
+      "wikidata": "Q3214833"
+    },
+    "src": [
+      {
+        "id": "source/ramsar-morocco-wetlands",
+        "loc": "Lacs d’Imouzzer du Kandar (site 2374), p.8",
+        "url": "https://rsis.ramsar.org/sites/default/files/rsiswp_search/exports/Ramsar-Sites-annotated-summary-Morocco.pdf#page=8",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3214833",
+        "url": "https://www.wikidata.org/wiki/Q3214833",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/ramsar-morocco-wetlands",
+        "loc": "Site 2374, Lake Ifrah, section 4.4.4, hydrology",
+        "url": "https://rsis.ramsar.org/RISapp/files/RISrep/MA2374RIS_1907_fr.pdf",
+        "at": "2027-01"
+      }
+    ],
+    "imp": 3,
+    "tie": "Ifrah is one of the three lakes in the Ramsar site. The information sheet describes a basin with no surface outlet, separate from the network of streams that feed Aoua and Hachlaf."
+  },
+  {
+    "id": "place/dayet-hachlaf",
+    "kind": "lake",
+    "label": "Dayet Hachlaf",
+    "names": [
+      {
+        "t": "ضاية حشلاف",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "Daït Hachlaf",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "One of the lakes of Imouzzer Kandar in the Middle Atlas.",
+    "geo": [
+      33.5494,
+      -5.00111
+    ],
+    "geop": "approx",
+    "x": {
+      "gs": 1
+    },
+    "rel": [
+      [
+        "in_land",
+        "land/middle-atlas",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/imouzzer-kandar",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Ramsar designation of the three lakes",
+        "v": "16 April 2019",
+        "s": 0
+      },
+      {
+        "k": "Area of the whole site",
+        "v": "512 hectares",
+        "s": 0
+      },
+      {
+        "k": "Drainage",
+        "v": "Temporary streams",
+        "s": 2
+      }
+    ],
+    "ext": {
+      "wikidata": "Q3020000"
+    },
+    "src": [
+      {
+        "id": "source/ramsar-morocco-wetlands",
+        "loc": "Lacs d’Imouzzer du Kandar (site 2374), p.8",
+        "url": "https://rsis.ramsar.org/sites/default/files/rsiswp_search/exports/Ramsar-Sites-annotated-summary-Morocco.pdf#page=8",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3020000",
+        "url": "https://www.wikidata.org/wiki/Q3020000",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/ramsar-morocco-wetlands",
+        "loc": "Site 2374, Lake Hachlaf, section 4.4.4, hydrology",
+        "url": "https://rsis.ramsar.org/RISapp/files/RISrep/MA2374RIS_1907_fr.pdf",
+        "at": "2027-01"
+      }
+    ],
+    "imp": 3,
+    "tie": "The wetland includes the neighbouring lakes of Aoua and Ifrah. The information sheet describes temporary streams in the valleys around Hachlaf and Aoua."
+  },
+  {
     "id": "group/beni-smir",
     "kind": "tribe",
     "label": "Beni Smir",
