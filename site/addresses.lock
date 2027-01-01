@@ -1098,6 +1098,7 @@
 /land/tafilalt-and-ziz/monument/
 /land/tafilalt-and-ziz/person/
 /land/tafilalt-and-ziz/place/
+/land/tamesna-and-chaouia/event/
 /land/tamesna-and-chaouia/monument/
 /land/tamesna-and-chaouia/object/
 /land/tamesna-and-chaouia/person/
@@ -1420,6 +1421,7 @@
 /period/marinids/monument/
 /period/marinids/object/
 /period/marinids/person/
+/period/morocco-today/event/
 /period/morocco-today/monument/
 /period/morocco-today/person/
 /period/morocco-today/work/
@@ -1573,6 +1575,7 @@
 /time/events/kind/event/
 /time/events/kind/expedition/
 /time/events/kind/famine/
+/time/events/kind/festival/
 /time/events/kind/law/
 /time/events/kind/migration/
 /time/events/kind/military-operation/
