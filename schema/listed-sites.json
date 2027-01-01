@@ -1,7 +1,10 @@
 {
   "about": "The hand-read side of the official lists of protected sites (work order 05). `provinces`: the word of the lists in the column of the province, and its record; some lists have a town there, and the record is the province or the prefecture that holds the town. `joins`: a row of a list, by its province and its Arabic name as the list has them, that a person joined with an entity or a record: the list says \"the site of X\", \"the remains of X\" or writes the name in another way. `label` and `ar` are the names of what it joins; the tool reads both back from the source and stops when they differ. `cls` and `kind`: for a monument that is no record yet and that the tool makes from the file of French names. `from`: the earlier id still in the names file when Wikidata redirects it to the entity under `to`. `in`: its place, where the list has it under an older province. A wall, a zone or a ground around a monument is not the monument, so such a row has no join.",
-  "housed_about": "The museums of the ministry whose own name on the list is the name of a historic building of the museum in the same town: the name on the list, the record of the building, and its label.",
+  "housed_about": "The museums of the ministry whose name or address on the list identifies a building in the same town: the name on the list, the record of the building, and its label.",
   "housed": [
+    ["Musée archéologique", "monument/archaeological-museum-of-tetouan", "Archaeological Museum of Tétouan"],
+    ["Musée la Kasbah des cultures méditerranéennes", "monument/kasbah-museum-tangier", "Kasbah Museum of Tangier"],
+    ["Musée de l'Histoire et des Civilisations", "monument/museum-of-history-and-civilizations-rabat", "Museum of History and Civilizations in Rabat"],
     ["Dar jamai, Musée National de la Musique", "monument/el-jamai-palace", "El-Jamai Palace"],
     ["Musée Al Batha des Arts de l'islam", "monument/dar-batha", "Dar Batha"],
     ["Musée Bab El Oqla", "monument/bab-el-okla", "Bab El Okla"],

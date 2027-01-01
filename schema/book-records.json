@@ -2065,6 +2065,196 @@
       }
     },
     {
+      "id": "monument/archaeological-museum-of-tetouan",
+      "kind": "museum-building",
+      "label": "Archaeological Museum of Tétouan",
+      "names": [
+        {
+          "t": "متحف تطوان الأثري",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Musée archéologique de Tétouan",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "desc": "A museum of finds from excavations in northern Morocco, a few streets from the medina.",
+      "geo": [
+        35.57056,
+        -5.37028
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 1
+      },
+      "rel": [
+        [
+          "located_in",
+          "place/tetouan",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Address",
+          "v": "2 Avenue Ben Hssain, Tétouan",
+          "s": 0
+        }
+      ],
+      "ext": {
+        "wikidata": "Q16335733"
+      },
+      "src": [
+        {
+          "id": "source/fondation-nationale-des-musees",
+          "loc": "Musée archéologique de Tétouan",
+          "url": "https://www.fnm.ma/museums/35",
+          "at": "2027-01"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q16335733",
+          "url": "https://www.wikidata.org/wiki/Q16335733",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "The museum opened on 19 July 1940. Most of the objects on display come from excavations that began in the 1930s."
+    },
+    {
+      "id": "monument/kasbah-museum-tangier",
+      "kind": "museum-building",
+      "label": "Kasbah Museum of Tangier",
+      "names": [
+        {
+          "t": "متحف القصبة",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Musée la Kasbah des cultures méditerranéennes",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "desc": "A museum of Mediterranean cultures in the former sultan’s palace in Tangier.",
+      "geo": [
+        35.7882,
+        -5.81234
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 1
+      },
+      "rel": [
+        [
+          "located_in",
+          "place/tangier",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "monument/dar-el-makhzen-tangier",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Address",
+          "v": "Place de la Kasbah, Tangier",
+          "s": 0
+        }
+      ],
+      "ext": {
+        "wikidata": "Q3330628"
+      },
+      "src": [
+        {
+          "id": "source/fondation-nationale-des-musees",
+          "loc": "Musée la Kasbah des cultures méditerranéennes",
+          "url": "https://www.fnm.ma/museums/28",
+          "at": "2027-01"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q3330628",
+          "url": "https://www.wikidata.org/wiki/Q3330628",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "The museum occupies the eastern part of the kasbah. The palace is also known as Dar el Makhzen."
+    },
+    {
+      "id": "monument/museum-of-history-and-civilizations-rabat",
+      "kind": "museum-building",
+      "label": "Museum of History and Civilizations in Rabat",
+      "names": [
+        {
+          "t": "متحف التاريخ والحضارات بالرباط",
+          "lang": "ar",
+          "s": 1
+        },
+        {
+          "t": "Musée de l’Histoire et des Civilisations",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "desc": "The archaeological museum in the Hassan district of Rabat.",
+      "geo": [
+        34.01361,
+        -6.83139
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 1
+      },
+      "rel": [
+        [
+          "located_in",
+          "place/rabat",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Address",
+          "v": "23 Rue El Brihi, Hassan, Rabat",
+          "s": 0
+        }
+      ],
+      "ext": {
+        "wikidata": "Q12238602"
+      },
+      "src": [
+        {
+          "id": "source/fondation-nationale-des-musees",
+          "loc": "Musée de l’Histoire et des Civilisations",
+          "url": "https://www.fnm.ma/museums/27",
+          "at": "2027-01"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q12238602",
+          "url": "https://www.wikidata.org/wiki/Q12238602",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "The first part of the building housed the antiquities service in the 1920s. The museum reopened under its present name in April 2017."
+    },
+    {
       "id": "monument/smugglers-cave",
       "kind": "archaeological-site",
       "label": "Smugglers’ Cave",

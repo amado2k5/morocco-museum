@@ -66,6 +66,15 @@
       "desc": "The official lists of the sites and buildings of Morocco that an act of the state protects."
     },
     {
+      "id": "source/fondation-nationale-des-musees",
+      "kind": "official-text",
+      "label": "The museums of the Fondation Nationale des Musées",
+      "publisher": "Fondation Nationale des Musées",
+      "url": "https://www.fnm.ma/museums/",
+      "lic": "read-only",
+      "desc": "The foundation describes the buildings and collections of its museums in Morocco. Each entry gives the address of the museum."
+    },
+    {
       "id": "source/museums-morocco-list",
       "kind": "dataset",
       "label": "Map of the museums of Morocco, a list of the ministry of culture",
