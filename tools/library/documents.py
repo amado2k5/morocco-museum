@@ -511,6 +511,12 @@ def texts_of(entry: dict, original: Path, raw: Path) -> tuple[list[str], list[st
         return [up_to(plain(posts[0]), entry['ends'])], None
     if cut == 'nature-sections':
         return nature_pages(page)
+    if cut == 'pmb-notice':
+        # The catalogue puts the bibliographic description before the holdings table.
+        notice = re.search(r'<div id="noticeNot" data-record-id="[0-9]+"[^>]*>(.*?)<div id="zone_exemplaires">', page, re.S)
+        if notice is None or 'id="exempl_titleNot"' not in notice[1]:
+            raise Fault('pmb-notice: no catalogue description found')
+        return [plain(notice[1])], None
     if cut in ('boe', 'un-treaty'):
         return [official_web_text(page, cut)], None
     return (wikisource_pages(page) if cut == 'wikisource' else [up_to(web_text(page), entry.get('ends'))]), None
