@@ -2,6 +2,16 @@
   "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory; `credit` is the line of credit in the words that the source asks for. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
+      "id": "source/rah-annual-1921",
+      "kind": "article",
+      "label": "Annual 1921",
+      "publisher": "Real Academia de la Historia",
+      "url": "https://www.rah.es/annual-1921/",
+      "lic": "read-only",
+      "desc": "The Spanish academy’s centenary chronology of the campaign in the Rif, with dated entries on Abarrán, Igueriben and Annual.",
+      "terms_url": "https://www.rah.es/aviso-legal/"
+    },
+    {
       "id": "source/flam-marrakech",
       "kind": "official-text",
       "label": "Festival du livre africain de Marrakech",

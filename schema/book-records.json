@@ -2,6 +2,119 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "event/siege-of-ighriben",
+    "kind": "siege",
+    "label": "Siege of Ighriben",
+    "desc": "Rif fighters surrounded a Spanish post south of Annual in July 1921.",
+    "start": {
+      "y": 1921,
+      "m": 7,
+      "d": 17,
+      "p": "day",
+      "s": 0
+    },
+    "end": {
+      "y": 1921,
+      "m": 7,
+      "d": 21,
+      "p": "day",
+      "s": 2
+    },
+    "rel": [
+      [
+        "in_period",
+        "period/protectorates",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ],
+      [
+        "part_of",
+        "event/rif-war",
+        {
+          "s": 1
+        }
+      ],
+      [
+        "in_land",
+        "land/rif",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "First attack",
+        "v": "14 July 1921",
+        "s": 3
+      },
+      {
+        "k": "Commander of the post",
+        "v": "Julio Benítez Benítez",
+        "s": 3
+      },
+      {
+        "k": "Distance from Annual",
+        "v": "About 7 kilometres south",
+        "s": 4
+      }
+    ],
+    "x": {
+      "care": [
+        "violence"
+      ]
+    },
+    "src": [
+      {
+        "id": "source/rah-annual-1921",
+        "loc": "17 de julio de 1921",
+        "url": "https://www.rah.es/annual-1921/",
+        "at": "2027-01-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q107331319",
+        "url": "https://www.wikidata.org/wiki/Q107331319",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/rah-annual-1921",
+        "loc": "21 de julio de 1921, Derrota de Igueriben",
+        "url": "https://www.rah.es/annual-1921/",
+        "at": "2027-01-01"
+      },
+      {
+        "id": "source/rah-annual-1921",
+        "loc": "14 de julio de 1921",
+        "url": "https://www.rah.es/annual-1921/",
+        "at": "2027-01-01"
+      },
+      {
+        "id": "source/rah-annual-1921",
+        "loc": "7 de junio de 1921, Se establece la posición de Igueriben",
+        "url": "https://www.rah.es/annual-1921/",
+        "at": "2027-01-01"
+      }
+    ],
+    "flags": [
+      "care"
+    ],
+    "tie": "The academy’s chronology records the encirclement on 17 July and the loss of the water supply. On 21 July the garrison began to withdraw towards Annual. The academy reports that 33 of nearly 300 men survived.",
+    "ext": {
+      "wikidata": "Q107331319"
+    },
+    "names": [
+      {
+        "t": "Igueriben",
+        "lang": "es",
+        "s": 0
+      }
+    ],
+    "imp": 3
+  },
+  {
     "id": "event/african-book-festival-marrakech",
     "kind": "festival",
     "label": "African Book Festival in Marrakech",
@@ -1791,18 +1904,18 @@
     ],
     "facts": [
       {
-        "k": "Spanish commander named in the account",
-        "v": "Manuel Fernández Silvestre",
-        "s": 2
-      },
-      {
         "k": "Officer commanding the position",
-        "v": "Captain Juan Salafranca Barrios",
+        "v": "Captain Salafranca",
         "s": 0
       },
       {
-        "k": "Direction of the advance",
-        "v": "Al Hoceima",
+        "k": "Distance from Annual",
+        "v": "9 kilometres in a straight line",
+        "s": 0
+      },
+      {
+        "k": "Artillery lost",
+        "v": "Four guns",
         "s": 0
       }
     ],
@@ -1813,24 +1926,22 @@
     },
     "src": [
       {
-        "id": "source/armada-abarran-2012",
-        "loc": "p.2"
+        "id": "source/rah-annual-1921",
+        "loc": "1 de junio de 1921, El Combate de Abarrán",
+        "url": "https://www.rah.es/annual-1921/",
+        "at": "2027-01-01"
       },
       {
         "id": "source/wikidata",
         "loc": "Q5778556",
         "url": "https://www.wikidata.org/wiki/Q5778556",
         "at": "2026-12"
-      },
-      {
-        "id": "source/armada-abarran-2012",
-        "loc": "p.1"
       }
     ],
     "flags": [
       "care"
     ],
-    "tie": "Ayuela Azcárate describes the Spanish occupation of Abarrán early that morning. Rif fighters took the position later the same day. The account reports the loss of the guns and the deaths of most of the defenders.",
+    "tie": "The Real Academia de la Historia places Abarrán in the Rif. After the column that set up the post withdrew, Rif fighters attacked the detachment there. The academy records 24 Spanish deaths and 59 wounded.",
     "ext": {
       "wikidata": "Q5778556"
     },

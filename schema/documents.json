@@ -166,7 +166,7 @@
   },
   {
     "slug": "armada-abarran-2012",
-    "type": "historical account",
+    "type": "alternate history",
     "label": "Una historia diferente, Francisco Javier Ayuela Azcárate",
     "body": "Revista General de Marina",
     "symbol": null,
@@ -178,7 +178,8 @@
     "url": "https://armada.defensa.gob.es/archivo/rgm/2012/04/cap1_es.pdf",
     "file": "documents/official/armada-abarran-2012/original.pdf",
     "sha256": "b16981670839426616e26237ca98f250d8dcb1792febd1e49e48168bfba71ac7",
-    "pages": 15
+    "pages": 15,
+    "note": "The author imagines a different outcome at Annual. The final page makes the alternative course of events explicit."
   },
   {
     "slug": "army-cmh-72-11",
