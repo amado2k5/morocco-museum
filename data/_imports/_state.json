@@ -11,6 +11,7 @@
   "harvest_manifest-requests-athletics.jsonl": "15171c10e3df625e",
   "harvest_manifest-requests-aziza.jsonl": "002014a4c693ff2d",
   "harvest_manifest-requests-bamako.jsonl": "5c1b9b2b33b06de9",
+  "harvest_manifest-requests-berdugo-ap-2005.jsonl": "6acb6687dc98c40a",
   "harvest_manifest-requests-books.jsonl": "ef0c08c3f93e046f",
   "harvest_manifest-requests-cabinet.jsonl": "41cff33ac44b62e3",
   "harvest_manifest-requests-caf.jsonl": "8f8e79edaf4aec8e",
@@ -170,7 +171,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "3c9911488058d570",
+   "list": "1dde66b7e5284421",
    "new": 0,
    "changed": 0,
    "gone": 0

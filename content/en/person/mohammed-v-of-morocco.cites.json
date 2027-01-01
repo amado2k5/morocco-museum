@@ -1,4 +1,5 @@
 {"v":1,"cites":[
+{"s":"source/berdugo-ap-2005","loc":"p.1","hash":"b9676ac90df5e599","status":"verified","by":"hint","terms":["Mohammed","1941"],"hint":["Associated Press","Berdugo","rabbins","fête du trône"],"offset":0,"leaf":"https://www.bladi.net/l-eternelle-reconnaissance-des-juifs-du-maroc-envers-mohammed.html"},
 {"s":"source/bulletin-officiel-1463-1940","loc":"p.2","hash":"09a8d86ceb582255","status":"verified","by":"hint","missing":["Jews"],"hint":["3 octobre 1940","fonctions","interdit"],"offset":0,"leaf":"https://bomaroc.com/bo/fr/1463/pdf#page=2"},
 {"s":"source/bulletin-officiel-1502-1941","loc":"p.2","hash":"55c37f3dc13cbd18","status":"verified","by":"hint","terms":["1941"],"missing":["French","Jews"],"hint":["2 Juin 1941","autres que les","dahir spécial"],"offset":0,"leaf":"https://bomaroc.com/bo/fr/1502/pdf#page=2"},
 {"s":"source/bulletin-officiel-1502-1941","loc":"p.5","hash":"3a300b6472644202","status":"verified","by":"hint","missing":["Jews"],"hint":["juifs marocains","Banquier","prêts de capitaux"],"offset":0,"leaf":"https://bomaroc.com/bo/fr/1502/pdf#page=5"},
