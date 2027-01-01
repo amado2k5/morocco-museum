@@ -1,9 +1,9 @@
 ---
 title: Privacy
-desc: No accounts, no cookies, no tracking, no advertising. What happens when you visit, and what does not.
+desc: How the museum and Cloudflare handle requests, and what your browser stores.
 ---
 
-Last updated: 26 December 2026.
+Last updated: 1 January 2027.
 
 ## In short
 
@@ -11,7 +11,7 @@ The museum is a set of files that were built ahead of time. It asks you for no a
 
 ## What the museum does not collect
 
-The museum collects no personal data about its visitors: no names, no email addresses, no profiles. It has no form for your data. Its only forms are the search forms and the form of the explorer of connections, and the sections below say what they do. Typefaces, styles, pictures and the museum's own scripts are served from the museum itself, and not from other services. With each page, the museum tells your browser to load nothing from another site.
+The museum asks for no names or email addresses and builds no visitor profiles. It has no form for your data. Its only forms are the search forms and the form of the explorer of connections, and the sections below say what they do. Typefaces, styles, pictures and the museum's own scripts are served from the museum itself, and not from other services. With each page, the museum tells your browser to load nothing from another site.
 
 ## What stays on your own device
 
@@ -32,13 +32,11 @@ The pages are delivered through the network of Cloudflare, like the pages of isl
 
 The museum's own program on that network answers each request for a page or a file. It looks only at the address that you ask for and at a few technical headers about the copy or the part of a file that your browser wants. It does not look at your IP address, at the name of your browser or at the page that you came from. It sets and reads no cookie, and it writes no log.
 
-Cloudflare can count visits at the edge of its network, without cookies; such counts are totals only.
+Cloudflare counts requests to this host. Its reports show how many requests it handled, the response codes and whether it served a file from its cache. They also show the most frequent paths, countries, client IP addresses and browsers. In our tests of the home page and this page on 1 January 2027, the responses set no cookies and the browser stored none.
 
-<!-- verify-at-launch: what Cloudflare counts for this host at the edge of the zone, and that the count uses no cookie; the code of the museum cannot show this -->
+Cloudflare adds a script at `/.webmcp/bridge.js` to pages on this host. In a browser that supports WebMCP, a way for an assistant to ask a site what tools it offers, the script can send a request to `/v1/graph/mcp` on this host. The request identifies the script and asks for a list of tools.
 
-Cloudflare also adds one small script to every page of islam.museum and its sister sites, at the address `/.webmcp/bridge.js`. It is meant for browsers with a built-in AI assistant, so that the assistant can ask a site questions. In every other browser it stops at once. In a browser of that kind it looks for a service that this museum does not have, and finds nothing. The museum's own pages do not use it, and the museum's own program does not serve it.
-
-<!-- verify-at-launch: on the live pages, the zone adds the script tag /.webmcp/bridge.js; read what the script does in a browser with and without a built-in assistant, and which address it asks for -->
+On 1 January 2027 we tested the home page and this page in Chromium. With WebMCP off, the browser fetched the script and made no request for tools. With WebMCP on, the script asked for the list. The server rejected the request with HTTP 405 and returned no tools.
 
 ## The graph service
 
