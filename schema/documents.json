@@ -462,6 +462,22 @@
       "note": "The footer gives 18 December 2022, version 1. The Morocco squad is on page 19."
     },
     {
+      "slug": "fifa-world-cup-2026",
+      "label": "FIFA World Cup 2026 squad lists",
+      "body": "FIFA",
+      "symbol": null,
+      "date": "2026-07-19",
+      "type": "squad list",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2027-01-01",
+      "url": "https://fdp.fifa.org/assetspublic/ce281/pdf/SquadLists-English.pdf",
+      "file": "documents/official/phase-b/fifa-world-cup-2026.pdf",
+      "sha256": "02a0a9beb5d219e7cc0aedde19273e9a3bfe4818ecd600d37804b8801dd96d94",
+      "pages": 48,
+      "note": "The footer gives 19 July 2026, version 1. The Morocco squad is on page 29."
+    },
+    {
       "slug": "frus-1969-76-north-africa-persons",
       "label": "Persons in the North Africa volume, 1969–1976",
       "body": "United States Department of State, Office of the Historian",
