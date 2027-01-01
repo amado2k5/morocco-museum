@@ -1,6 +1,254 @@
 {
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
+  {
+    "id": "group/ouled-said",
+    "kind": "tribe",
+    "label": "Ouled Saïd",
+    "desc": "A tribe of the Chaouia in the Oulad Bou Rezq grouping.",
+    "rel": [
+      [
+        "in_land",
+        "land/tamesna-and-chaouia",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/settat",
+        {
+          "s": 1
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.23"
+      },
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.24"
+      },
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.22"
+      }
+    ],
+    "tie": "The account describes an alliance sealed by becoming brothers of the powder. In August 1914 the tribe came under the civil administration at Settat.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q126684927"
+    },
+    "names": [
+      {
+        "t": "Oulâd Saïd",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "facts": [
+      {
+        "k": "Grouping in the account of the Chaouia",
+        "v": "Oulad Bou Rezq",
+        "s": 0
+      },
+      {
+        "k": "Allies in the account of the fighting",
+        "v": "Mzab and Ouled Hariz",
+        "s": 2
+      }
+    ]
+  },
+  {
+    "id": "group/ouled-sidi-ben-daoud",
+    "kind": "tribe",
+    "label": "Ouled Sidi Ben Daoud",
+    "desc": "A tribe of the Chaouia grouped with the Ouled Saïd under the name Oulad Bou Rezq.",
+    "rel": [
+      [
+        "in_land",
+        "land/tamesna-and-chaouia",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/settat",
+        {
+          "s": 1
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.23"
+      },
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.24"
+      }
+    ],
+    "tie": "The account places the tribe in the faction that welcomed Sidi Mohammed Ben Tayeb and his successor Si El Ghazi Ben El Madani.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q133690876"
+    },
+    "names": [
+      {
+        "t": "Oulâd Si ben Dâoud",
+        "lang": "fr",
+        "s": 0
+      }
+    ],
+    "facts": [
+      {
+        "k": "Grouping in the account of the Chaouia",
+        "v": "Oulad Bou Rezq",
+        "s": 0
+      },
+      {
+        "k": "Civil district from August 1914",
+        "v": "Settat",
+        "s": 1
+      }
+    ]
+  },
+  {
+    "id": "group/achaches",
+    "kind": "tribe",
+    "label": "Achaches",
+    "desc": "A tribe of the Chaouia in the Mzab grouping with the Ouled Merah and the Mlal.",
+    "rel": [
+      [
+        "in_land",
+        "land/tamesna-and-chaouia",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/ben-ahmed",
+        {
+          "s": 1
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.23"
+      },
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.24"
+      }
+    ],
+    "tie": "The account dates the emergence of the Mzab grouping to about 1860. It names Ben Ahmed as the post of the regional detachment for the Achaches.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q131750941"
+    },
+    "names": [
+      {
+        "t": "A’châch",
+        "lang": "fr",
+        "s": 0
+      }
+    ],
+    "facts": [
+      {
+        "k": "Grouping in the account of the Chaouia",
+        "v": "Mzab",
+        "s": 0
+      },
+      {
+        "k": "Civil district from August 1914",
+        "v": "Settat",
+        "s": 1
+      }
+    ]
+  },
+  {
+    "id": "place/badis",
+    "kind": "former-settlement",
+    "label": "Badis",
+    "desc": "A former port on the Rif coast, opposite the rock known as the Peñón de Vélez.",
+    "rel": [
+      [
+        "in_land",
+        "land/rif",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/bades",
+        {
+          "s": 1
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/geronimo-campo-angulo-geografia-de-marruecos",
+        "loc": "p.117"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q799042",
+        "url": "https://www.wikidata.org/wiki/Q799042",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/archives-marocaines-vol-6",
+        "loc": "p.456"
+      },
+      {
+        "id": "source/geronimo-campo-angulo-geografia-de-marruecos",
+        "loc": "p.118"
+      }
+    ],
+    "tie": "Campo Angulo describes ruins among the cactus on the plain. A narrow channel separated the town from the fortified rock. The modern douar of Badès has its own census record.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q799042"
+    },
+    "names": [
+      {
+        "t": "بادس",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "Bades",
+        "lang": "es",
+        "s": 0
+      }
+    ],
+    "facts": [
+      {
+        "k": "Site",
+        "v": "A coastal plain between the lands of the Beni Bou Frah and the Beni Itteft",
+        "s": 0
+      },
+      {
+        "k": "Founder in the account of the towns",
+        "v": "Badès, an emir of the Laouala",
+        "s": 2
+      },
+      {
+        "k": "Settlement named in the account of the flight inland",
+        "v": "Senada",
+        "s": 3
+      }
+    ]
+  },
     {
       "id": "event/banu-ghaniya-invasion-of-north-africa",
       "kind": "war",
