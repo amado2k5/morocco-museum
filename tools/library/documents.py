@@ -500,6 +500,15 @@ def texts_of(entry: dict, original: Path, raw: Path) -> tuple[list[str], list[st
     if cut == 'mjp-heads':
         return mjp_heads(original.read_text(encoding='latin-1').replace('\r\n', '\n'))
     page = original.read_text(encoding='utf-8')
+    if cut == 'signed-post':
+        # This publisher puts the signed text in a single article, without a main element.
+        posts = re.findall(r'<article id="the-post"[^>]*>(.*?)</article>', page, re.S)
+        if len(posts) != 1 or '<article' in posts[0]:
+            raise Fault('expected one signed article without embedded articles')
+        dates = re.findall(r'<meta property="article:published_time" content="(\d{4}-\d{2}-\d{2})T', page)
+        if dates != [entry['date']]:
+            raise Fault('the publication date of the article does not match the shelf')
+        return [up_to(plain(posts[0]), entry['ends'])], None
     if cut == 'nature-sections':
         return nature_pages(page)
     if cut in ('boe', 'un-treaty'):
@@ -641,7 +650,8 @@ def pages_of(entry: dict, raw: Path, work: Path, taken: list[dict]) -> list[str]
         where = f'page {at}' if entry['kind'] == 'pdf' else 'the document'
         if entry['symbol'] and bare(entry['symbol']) not in bare(first):
             raise Fault(f'{slug}: {where} does not print "{entry["symbol"]}"')
-        if entry['date'] and not prints_day(first, entry['date']):
+        # A signed post has its publication date checked against the original metadata in texts_of.
+        if entry['date'] and entry.get('cut') != 'signed-post' and not prints_day(first, entry['date']):
             raise Fault(f'{slug}: {where} does not print "{day_words(entry["date"]) if len(entry["date"]) == 10 else entry["date"]}"')
     return texts
 

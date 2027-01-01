@@ -319,6 +319,24 @@
       "doi": "10.1080/00359190609519958"
     },
     {
+      "slug": "memoire-du-rif-report",
+      "label": "تقرير عن مشاركة جمعية ذاكرة الريف في مؤتمرات منظمة حظر الأسلحة الكيماوية",
+      "body": "Mémoire du Rif Association",
+      "symbol": null,
+      "date": "2020-06-09",
+      "kind": "web-page",
+      "cut": "signed-post",
+      "lic": "read-only",
+      "basis": "Le Monde Amazigh, all rights reserved. Read and cite only.",
+      "read": "2027-01-01",
+      "url": "https://amadalamazigh.press.ma/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%B9%D9%86-%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D8%AC%D9%85%D8%B9%D9%8A%D8%A9-%D8%B0%D8%A7%D9%83%D8%B1%D8%A9-%D8%A7%D9%84%D8%B1%D9%8A%D9%81-%D9%81%D9%8A-%D9%85%D8%A4/",
+      "file": "documents/official/phase-b/memoire-du-rif-report.html",
+      "sha256": "813ea8bd1a5755faddf0e9cec17b508457dad0c4264250883a7f28c3930f6ef1",
+      "pages": 1,
+      "ends": "\nجمعية ذاكرة الريف\n",
+      "note": "The association signed the report published in Le Monde Amazigh. It includes the text of the address by its president at the fourth meeting the association attended."
+    },
+    {
       "slug": "guinness-higher-learning",
       "label": "Oldest higher-learning institution",
       "body": "Guinness World Records",

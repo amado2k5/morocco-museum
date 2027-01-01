@@ -25,6 +25,7 @@
   "harvest_manifest-requests-irhoud.jsonl": "fbc565d7c76ba97d",
   "harvest_manifest-requests-lists.jsonl": "3b24cd5721353d22",
   "harvest_manifest-requests-madrid.jsonl": "0ef05e280447a2d5",
+  "harvest_manifest-requests-memoire-du-rif.jsonl": "69b433e9e2b83bf4",
   "harvest_manifest-requests-monuments.jsonl": "b177f235955d2f7c",
   "harvest_manifest-requests-morocco-today.jsonl": "eef2596e33357bd6",
   "harvest_manifest-requests-notice.jsonl": "da1b717b4af22091",
@@ -152,7 +153,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "d122f8b220f8621c",
+   "list": "ec4b69359e37335b",
    "new": 0,
    "changed": 0,
    "gone": 0
