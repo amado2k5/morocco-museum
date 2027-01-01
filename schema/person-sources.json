@@ -60,6 +60,35 @@
       ]
     },
     {
+      "source": "source/fifa-russia-2018",
+      "page": 18,
+      "team": "Morocco, FIFA World Cup 2018",
+      "players": [
+        ["Q3571952", "Yassine Bounou", 1],
+        ["Q26932598", "Achraf Hakimi", 2],
+        ["Q27174724", "Hamza Mendyl", 3],
+        ["Q540961", "Manuel da Costa", 4],
+        ["Q462779", "Medhi Benatia", 5],
+        ["Q3440768", "Romain Saïss", 6],
+        ["Q327456", "Hakim Ziyech", 7],
+        ["Q113246", "Karim El Ahmadi", 8],
+        ["Q42948040", "Ayoub El Kaabi", 9],
+        ["Q348266", "Younès Belhanda", 10],
+        ["Q3067712", "Fayçal Fajr", 11],
+        ["Q18062338", "Munir Mohand Mohamedi", 12],
+        ["Q10544544", "Khalid Boutaïb", 13],
+        ["Q21620694", "Youssef Aït Bennasser", 15],
+        ["Q374523", "Nordin Amrabat", 16],
+        ["Q727417", "Nabil Dirar", 17],
+        ["Q26034345", "Amine Harit", 18],
+        ["Q26262219", "Youssef En-Nesyri", 19],
+        ["Q793852", "Aziz Bouhaddouz", 20],
+        ["Q18428483", "Sofyan Amrabat", 21],
+        ["Q28529932", "Ahmed Reda Tagnaouti", 22],
+        ["Q552347", "Mehdi Carcela-González", 23]
+      ]
+    },
+    {
       "source": "source/fifa-qatar-2022",
       "page": 19,
       "team": "Morocco, FIFA World Cup 2022",
