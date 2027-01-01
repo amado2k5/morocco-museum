@@ -2,6 +2,187 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "event/battle-of-bougafer",
+    "kind": "battle",
+    "label": "Battle of Bougafer",
+    "desc": "Fighting between the Ait Atta and French colonial troops on the Saghro massif.",
+    "start": {
+      "y": 1933,
+      "m": 2,
+      "p": "month",
+      "s": 0
+    },
+    "rel": [
+      [
+        "in_period",
+        "period/protectorates",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ],
+      [
+        "occurred_at",
+        "place/jbel-saghro",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "state/french-protectorate-in-morocco",
+        {
+          "s": 1
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Mountain",
+        "v": "Saghro",
+        "s": 0
+      },
+      {
+        "k": "Forces named in the account",
+        "v": "Ait Atta and French colonial troops",
+        "s": 0
+      },
+      {
+        "k": "Duration of resistance",
+        "v": "Several weeks",
+        "s": 0
+      }
+    ],
+    "x": {
+      "care": [
+        "violence"
+      ]
+    },
+    "src": [
+      {
+        "id": "source/maroc-ma-key-dates-10",
+        "loc": "p.1"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q16531628",
+        "url": "https://www.wikidata.org/wiki/Q16531628",
+        "at": "2026-12"
+      }
+    ],
+    "flags": [
+      "care"
+    ],
+    "tie": "The chronology on Maroc.ma describes a blockade supported by aircraft. The Ait Atta held out for several weeks before surrendering.",
+    "ext": {
+      "wikidata": "Q16531628"
+    },
+    "names": [
+      {
+        "t": "معركة بوغافر",
+        "lang": "ar",
+        "s": 1
+      }
+    ],
+    "imp": 3,
+    "end": {
+      "y": 1933,
+      "m": 3,
+      "p": "month",
+      "s": 0
+    }
+  },
+  {
+    "id": "event/battle-of-abarran",
+    "kind": "battle",
+    "label": "Battle of Abarrán",
+    "desc": "The capture of a hill position in the Rif on 1 June 1921.",
+    "start": {
+      "y": 1921,
+      "m": 6,
+      "d": 1,
+      "p": "day",
+      "s": 0
+    },
+    "rel": [
+      [
+        "in_period",
+        "period/protectorates",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ],
+      [
+        "part_of",
+        "event/rif-war",
+        {
+          "s": 1
+        }
+      ],
+      [
+        "in_land",
+        "land/rif",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Spanish commander named in the account",
+        "v": "Manuel Fernández Silvestre",
+        "s": 2
+      },
+      {
+        "k": "Officer commanding the position",
+        "v": "Captain Juan Salafranca Barrios",
+        "s": 0
+      },
+      {
+        "k": "Direction of the advance",
+        "v": "Al Hoceima",
+        "s": 0
+      }
+    ],
+    "x": {
+      "care": [
+        "violence"
+      ]
+    },
+    "src": [
+      {
+        "id": "source/armada-abarran-2012",
+        "loc": "p.2"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q5778556",
+        "url": "https://www.wikidata.org/wiki/Q5778556",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/armada-abarran-2012",
+        "loc": "p.1"
+      }
+    ],
+    "flags": [
+      "care"
+    ],
+    "tie": "Ayuela Azcárate describes the Spanish occupation of Abarrán early that morning. Rif fighters took the position later the same day. The account reports the loss of the guns and the deaths of most of the defenders.",
+    "ext": {
+      "wikidata": "Q5778556"
+    },
+    "names": [
+      {
+        "t": "معركة أدهار أبران",
+        "lang": "ar",
+        "s": 1
+      }
+    ],
+    "imp": 3
+  },
+  {
     "id": "event/north-african-campaign",
     "kind": "military-operation",
     "label": "North African campaign",
