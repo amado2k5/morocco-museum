@@ -6,6 +6,7 @@
   "harvest_manifest-osm.jsonl": "d1a9eebf8e179c3f",
   "harvest_manifest-requests-afcon.jsonl": "c70140a11934c6d0",
   "harvest_manifest-requests-ahl.jsonl": "a9cab49fa42cfc82",
+  "harvest_manifest-requests-athletics.jsonl": "15171c10e3df625e",
   "harvest_manifest-requests-aziza.jsonl": "002014a4c693ff2d",
   "harvest_manifest-requests-bamako.jsonl": "5c1b9b2b33b06de9",
   "harvest_manifest-requests-books.jsonl": "ef0c08c3f93e046f",
@@ -158,7 +159,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "9e14b171b53d956c",
+   "list": "3205156862a4f9d7",
    "new": 0,
    "changed": 0,
    "gone": 0

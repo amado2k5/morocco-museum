@@ -83,7 +83,7 @@ const MARKS = loadMarks();
 const correctedPlayers = new Set<string>();
 const FIXED_LABELS = new Map(fixesFile().labels.map((row) => [row[0]!, row]));
 // A named roster supports the public sporting record, independently of Wikidata.
-type Squad = { source: string; page: number; team: string; players: [string, string, number][] };
+type Squad = { source: string; page: number; team: string; sport?: 'athletics'; players: [string, string, number][] };
 type OfficeSource = [string, string, string, string, string, string];
 type CountryWitness = [string, string, string, string, string, string?];
 const evidence = json<{ countryWitnesses: CountryWitness[]; squads: Squad[]; offices: OfficeSource[] }>('person-sources.json');
@@ -99,12 +99,14 @@ for (const row of evidence.offices) {
   if (officeSources.has(q)) throw new Error(`Repeated office source for ${q}`);
   officeSources.set(q, row);
 }
-const squads = new Map<string, { label: string; team: string; source: Src }[]>();
+const football = new Set(['association football player', 'futsal player']);
+const athletics = new Set(['athletics competitor', 'marathon runner']);
+const squads = new Map<string, { label: string; team: string; source: Src; occupations: Set<string> }[]>();
 for (const squad of evidence.squads) {
   for (const [q, label, number] of squad.players) {
     const rows = squads.get(q) ?? [];
     if (rows.some((row) => row.source.id === squad.source)) throw new Error(`Repeated roster entry for ${q}`);
-    rows.push({ label, team: squad.team, source: { id: squad.source, loc: `p.${squad.page}, no. ${number}` } });
+    rows.push({ label, team: squad.team, occupations: squad.sport === 'athletics' ? athletics : football, source: { id: squad.source, loc: `p.${squad.page}, no. ${number}` } });
     squads.set(q, rows);
   }
 }
@@ -900,7 +902,7 @@ for (const r of [...rulers, ...kept.map((k): Ruler => ({ e: k.e, rules: [], ...(
       officeSources.delete(e.q);
     }
     for (const row of squads.get(e.q) ?? []) {
-      if (row.label !== e.en || !mine.work.some((work) => work === 'association football player' || work === 'futsal player')) {
+      if (row.label !== e.en || !mine.work.some((work) => row.occupations.has(work))) {
         throw new Error(`Roster entry for ${e.q} does not match the player's record`);
       }
       facts.push({ k: 'squad', v: row.team, s: src.push(row.source) - 1 });
