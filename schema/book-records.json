@@ -2,6 +2,212 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "monument/yves-saint-laurent-museum-marrakech",
+    "kind": "museum-building",
+    "label": "Yves Saint Laurent Museum in Marrakech",
+    "names": [
+      {
+        "t": "متحف إيف سان لوران في مراكش",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "musée Yves-Saint-Laurent de Marrakech",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A museum of the designer’s work near the Jardin Majorelle in Marrakech.",
+    "rel": [
+      [
+        "located_in",
+        "place/marrakech",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "ext": {
+      "wikidata": "Q30727522"
+    },
+    "src": [
+      {
+        "id": "source/ysl-marrakech-project",
+        "loc": "The project",
+        "url": "https://www.museeyslmarrakech.com/en/le-musee/le-projet/",
+        "at": "2027-01-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q30727522",
+        "url": "https://www.wikidata.org/wiki/Q30727522",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The Marrakech museum describes a permanent gallery designed by Christophe Martin, a hall for temporary exhibitions and a research library.",
+    "facts": [
+      {
+        "k": "Building area",
+        "v": "4,000 square metres",
+        "s": 0
+      },
+      {
+        "k": "Permanent gallery",
+        "v": "400 square metres",
+        "s": 0
+      },
+      {
+        "k": "Auditorium",
+        "v": "140 seats",
+        "s": 0
+      }
+    ],
+    "start": {
+      "y": 2017,
+      "p": "year",
+      "s": 1
+    }
+  },
+  {
+    "id": "monument/pierre-berge-museum-of-berber-arts",
+    "kind": "museum-building",
+    "label": "Musée Pierre Bergé des Arts Berbères",
+    "names": [
+      {
+        "t": "متحف الأمازيغ",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "musée Berbère",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A museum of Amazigh arts in the Jardin Majorelle in Marrakech.",
+    "rel": [
+      [
+        "located_in",
+        "place/marrakech",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "part_of",
+        "monument/majorelle-garden",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "ext": {
+      "wikidata": "Q30081497"
+    },
+    "src": [
+      {
+        "id": "source/cahiers-musee-berbere-2012",
+        "loc": "Foreword, printed p. 3, PDF p. 2",
+        "url": "https://www.jardinmajorelle.com/wp-content/uploads/2022/04/mpbab_cahiers_berberes_vol_1_2012.pdf#page=2",
+        "at": "2027-01-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q30081497",
+        "url": "https://www.wikidata.org/wiki/Q30081497",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/pierre-berge-berber-arts",
+        "loc": "The Pierre Bergé Museum of Berber Arts",
+        "url": "https://www.jardinmajorelle.com/en/the-musee-pierre-berge-des-arts-berberes/",
+        "at": "2027-01-01"
+      }
+    ],
+    "imp": 3,
+    "tie": "The museum opened in the former studio of Jacques Majorelle. The foundation describes four galleries displaying objects that Pierre Bergé and Yves Saint Laurent collected from the Rif to the Sahara.",
+    "facts": [
+      {
+        "k": "Collection",
+        "v": "More than 600 objects",
+        "s": 2
+      },
+      {
+        "k": "Galleries",
+        "v": "Four spaces",
+        "s": 2
+      }
+    ],
+    "start": {
+      "y": 2011,
+      "m": 12,
+      "d": 3,
+      "p": "day",
+      "s": 0
+    }
+  },
+  {
+    "id": "monument/museum-of-islamic-art-marrakech",
+    "kind": "museum-building",
+    "label": "Museum of Islamic Art of Marrakech",
+    "names": [
+      {
+        "t": "متحف الفن الإسلامي بمراكش",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "musée d'Art islamique de Marrakech",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A former museum in the studio of Jacques Majorelle in Marrakech.",
+    "rel": [
+      [
+        "located_in",
+        "place/marrakech",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "part_of",
+        "monument/majorelle-garden",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "ext": {
+      "wikidata": "Q3329633"
+    },
+    "src": [
+      {
+        "id": "source/cahiers-musee-berbere-2012",
+        "loc": "Foreword, printed p. 3, PDF p. 2",
+        "url": "https://www.jardinmajorelle.com/wp-content/uploads/2022/04/mpbab_cahiers_berberes_vol_1_2012.pdf#page=2",
+        "at": "2027-01-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3329633",
+        "url": "https://www.wikidata.org/wiki/Q3329633",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The first issue of the Berber Museum’s journal identifies the earlier museum in the Jardin Majorelle. The same studio housed the Berber Museum from 2011.",
+    "facts": [
+      {
+        "k": "Former premises",
+        "v": "Jacques Majorelle’s studio",
+        "s": 0
+      }
+    ]
+  },
+  {
     "id": "event/siege-of-ighriben",
     "kind": "siege",
     "label": "Siege of Ighriben",

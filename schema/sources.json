@@ -2,6 +2,35 @@
   "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory; `credit` is the line of credit in the words that the source asks for. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
+      "id": "source/ysl-marrakech-project",
+      "kind": "official-text",
+      "label": "The project",
+      "publisher": "Musée Yves Saint Laurent Marrakech",
+      "url": "https://www.museeyslmarrakech.com/en/le-musee/le-projet/",
+      "lic": "read-only",
+      "desc": "The museum describes the building near the Jardin Majorelle, its permanent exhibition space and the research library.",
+      "terms": "© 2017 Musée Yves Saint Laurent"
+    },
+    {
+      "id": "source/pierre-berge-berber-arts",
+      "kind": "official-text",
+      "label": "The Pierre Bergé Museum of Berber Arts",
+      "publisher": "Fondation Jardin Majorelle",
+      "url": "https://www.jardinmajorelle.com/en/the-musee-pierre-berge-des-arts-berberes/",
+      "lic": "read-only",
+      "desc": "The foundation describes the collection and the arrangement of the galleries in the former studio.",
+      "terms": "Copyright © Jardin Majorelle 2024. All rights reserved"
+    },
+    {
+      "id": "source/cahiers-musee-berbere-2012",
+      "kind": "official-text",
+      "label": "Les Cahiers du Musée Berbère, no. 1, 2012",
+      "publisher": "Fondation Jardin Majorelle",
+      "url": "https://www.jardinmajorelle.com/wp-content/uploads/2022/04/mpbab_cahiers_berberes_vol_1_2012.pdf",
+      "lic": "read-only",
+      "desc": "Björn Dahlström’s foreword explains how the museum in Jacques Majorelle’s former studio changed in 2011."
+    },
+    {
       "id": "source/rah-annual-1921",
       "kind": "article",
       "label": "Annual 1921",
