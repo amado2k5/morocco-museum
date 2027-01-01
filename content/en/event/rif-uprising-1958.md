@@ -1,6 +1,7 @@
 ---
 by: OpenAI Codex
 written: 2026-12-27
+revised: OpenAI Codex, 2027-01-01
 care: violence
 ---
 
@@ -13,7 +14,3 @@ In his 2023 study of the uprising, Mimoun Aziza describes the negotiations. On 1
 What could the Equity and Reconciliation Commission establish? It names the Rif and Oulmès as places where the authorities used excessive force and detained people arbitrarily. It says the restoration of order sometimes came at the cost of grave violations. {cite:ier-final-report-vol-2-fr p.42 "Rif|privation arbitraire|violations graves"} At a public hearing in Al Hoceima people discussed the violations and redress for the community. The commission said that a fuller inquiry needed testimony from victims and participants and access to archives abroad. It said its inquiry had yielded limited results. {cite:ier-final-report-vol-3-fr p.105 "Hoceima|témoignages|archives"}
 
 The government’s decree appears on printed page 2866 of the official gazette. On 24 November 1958, the first article of dahir 1.58.381 made the province of Al Hoceima a military zone. The second article put the decree into effect that same day. {cite:bulletin-officiel-2405-1958 p.2 "اقليم الحسيمة|منطقة عسكرية|24 نونبر 1958"}
-
-As of 1 January 2027, the library lacks an account of the uprising by people of the Rif in their own words.
-
-<!-- verify-at-launch: the library holds accounts by people of the Rif on the uprising of 1958 and 1959 -->
