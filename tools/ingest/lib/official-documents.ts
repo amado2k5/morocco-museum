@@ -31,8 +31,8 @@ export interface OfficialDocument {
   printed_on?: number;
   read: string;
   kind: 'pdf' | 'web-page' | 'wikitext' | 'xml' | 'geojson' | 'table';
-  /** How a web page of more than one page is cut (tools/library/documents.py). */
-  cut?: 'wikisource' | 'mjp-titles' | 'mjp-heads' | 'nature-sections' | 'boe' | 'un-treaty';
+  /** How a web page is read (tools/library/documents.py). */
+  cut?: 'wikisource' | 'mjp-titles' | 'mjp-heads' | 'nature-sections' | 'boe' | 'un-treaty' | 'signed-post';
   /** Wikitext and web pages: the last words of the document in the file, where other matter follows. */
   ends?: string;
   /** The names of the pages, where the document has titles in the place of numbered pages. */
@@ -160,7 +160,8 @@ export function listProblems(list: OfficialDocument[], licences: Record<string, 
     if (!/^[^/]+\/.*[^/]$/.test(d.file) || d.file.split('/').includes('..') || !ENDINGS[d.kind].test(d.file)) bad(`the file is a path of the harvest that ends as a ${d.kind} does, not ${d.file}`);
     else if (folderOf(d.file) !== d.file && !folderOf(d.file).endsWith(`/${d.slug}`)) bad(`the file is in a folder with the slug ${d.slug}, not ${d.file}`);
     if (d.of !== undefined && !/^source\/[a-z0-9-]+$/.test(d.of)) bad(`"of" is the id of a source, not ${d.of}`);
-    if ((d.cut !== undefined && d.kind !== 'web-page') || (d.ends !== undefined && ((d.kind !== 'wikitext' && d.kind !== 'web-page') || d.cut !== undefined))) bad('`cut` is for a web page, and `ends` for wikitext or a web page that is not cut');
+    if ((d.cut !== undefined && d.kind !== 'web-page') || (d.ends !== undefined && ((d.kind !== 'wikitext' && d.kind !== 'web-page') || (d.cut !== undefined && d.cut !== 'signed-post')))) bad('`cut` is for a web page, and `ends` for wikitext, a signed post or an uncut web page');
+    if (d.cut === 'signed-post' && (!d.ends || !d.date || d.pages !== 1)) bad('a signed post needs its signature, publication date and one page');
     if (d.parts && d.parts.length !== d.pages) bad(`there are ${d.parts.length} names of pages for ${d.pages} pages`);
     if (!/^[0-9a-f]{64}$/.test(d.sha256 ?? '')) bad('sha256 is not 64 hex digits');
     if (!Number.isInteger(d.pages) || (d.kind === 'table' ? d.pages !== 0 : d.pages < 1) || (d.kind !== 'pdf' && d.kind !== 'xml' && d.kind !== 'table' && !d.cut && d.pages !== 1)) bad(`"pages" is not right: ${d.pages}`);

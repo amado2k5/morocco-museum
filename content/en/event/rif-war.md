@@ -1,7 +1,7 @@
 ---
 by: Claude Fable 5.2
 written: 2026-12-26
-revised: OpenAI Codex, 2026-12-28
+revised: OpenAI Codex, 2027-01-01
 care: violence, famine
 ---
 
@@ -39,9 +39,13 @@ In 2014 the scholar Nizar Messari described Spain’s use of chemical weapons ag
 
 In 2005 the Esquerra Republicana group in the Spanish Congress put forward a non-legislative motion proposing that Spain acknowledge responsibility for the use of chemical weapons in the Rif and make amends for the harm done. {cite:bocg-congreso-d-255-2005-09-07 p.5 "Esquerra Republicana|armamento químico|Rif"} On 14 February 2007 the Constitutional Committee rejected the motion by 33 votes to three. {cite:ds-congreso-comisiones-747-2007-02-14 p.29 "armamento químico|votos a favor|tres"}
 
-The library holds no statement from the Spanish government or an association of the Rif and no study measuring the effects on health.
+In a report published in 2020, the Mémoire du Rif Association said it had asked the Organisation for the Prohibition of Chemical Weapons to send experts to the Rif. It wanted them to test the soil and groundwater for traces of mustard gas. {cite:memoire-du-rif-report p.1 "جمعيتنا|إرسال خبرائها|التربة والفرشة المائية"} The association’s president said that the request had received no reply. {cite:memoire-du-rif-report p.1 "طلب رسمي|الأمين العام|بأي جواب"}
 
-<!-- verify-at-launch: the card "Poison gas in the Rif War" of the register has its three views, each with a source on the shelf (the Spanish state; associations of the Rif; academic study); the two parliamentary records give the motion and the vote, and a statement of the Spanish government, a statement of an association of the Rif and an academic study measuring the effects on health are awaited -->
+In 2024, a joint statement prepared by Abdelmajid Azzouzi of the association urged Spain to provide maps of the areas where chemical weapons had been used or abandoned. {cite:opcw-rif-memory-2024 p.1 "Rif Memory Association|Spain|provide maps"}
+
+As of 1 January 2027, the library holds no statement from the Spanish government and no study measuring the effects on health.
+
+<!-- verify-at-launch: the card "Poison gas in the Rif War" of the register has its three views, each with a source on the shelf (the Spanish state; associations of the Rif; academic study); the two parliamentary records give the motion and the vote, and the Mémoire du Rif Association gives its own account of its request for testing, and a statement of the Spanish government and an academic study measuring the effects on health are awaited -->
 
 ## The dead and the prisoners
 
@@ -55,4 +59,4 @@ At sunrise on 27 May 1926 the leader of the Rif gave himself up to the French at
 
 ## Who speaks here
 
-Almost every sentence above rests on two foreign reporters of the time, one British and one American, and on one later American study. The two records of the Spanish Congress concern the later debate over the gas. The library holds no book by a Rifi author. The voice of the Rif is heard only in the letters and talks that Harris and Sheean printed. A visitor should read the page with that in mind.
+Almost every sentence above rests on two foreign reporters of the time, one British and one American, and on one later American study. The two records of the Spanish Congress concern the later debate over the gas. The library holds no book by a Rifi author. For the events of the war, the letters and talks that Harris and Sheean printed give some of the words of people of the Rif. The association speaks in its own report about the later call for testing. A visitor should read the page with that in mind.

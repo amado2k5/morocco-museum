@@ -214,6 +214,21 @@ class Shelf(unittest.TestCase):
             self.build([REPORT, REPORT])
         self.assertEqual(self.docs.read_bytes(), first, 'a build that stops leaves the old index')
 
+    def test_a_signed_post_ends_at_the_signature_and_checks_the_publication_date(self):
+        page = self.work / 'post.html'
+        page.write_text(
+            '<meta property="article:published_time" content="2020-06-09T17:53:15+00:00">'
+            '<article id="the-post"><p>Report</p><p>Association</p><p>Related news</p></article>',
+            encoding='utf-8',
+        )
+        entry = {'kind': 'web-page', 'cut': 'signed-post', 'date': '2020-06-09', 'ends': '\nAssociation\n'}
+        texts, _ = documents.texts_of(entry, page, self.raw)
+        self.assertEqual(texts[0].strip().splitlines(), ['Report', 'Association'])
+        with self.assertRaises(documents.Fault):
+            documents.texts_of({**entry, 'date': '2020-06-10'}, page, self.raw)
+        with self.assertRaises(documents.Fault):
+            documents.texts_of({**entry, 'ends': '\nOther\n'}, page, self.raw)
+
     def test_the_text_of_a_web_page_is_its_main_part(self):
         text = documents.web_text(HTML)
         self.assertEqual(text, 'Closure notice: the office ceased its work.\nOverview\nThe court gave an opinion on the granary.\n')
