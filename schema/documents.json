@@ -446,6 +446,22 @@
       "note": "The Constitutional Court provides this extract of the official gazette of 26 September 2019, pp. 9315–9318."
     },
     {
+      "slug": "fifa-qatar-2022",
+      "label": "FIFA World Cup Qatar 2022 squad lists",
+      "body": "FIFA",
+      "symbol": null,
+      "date": "2022-12-18",
+      "type": "squad list",
+      "kind": "pdf",
+      "lic": "official-cite",
+      "read": "2027-01-01",
+      "url": "https://fdp.fifa.org/assetspublic/ce44/pdf/SquadLists-English.pdf",
+      "file": "documents/official/phase-b/fifa-qatar-2022.pdf",
+      "sha256": "2a75fb43fb871564ef040c1e81f9260c85b6a9ea7fc3b7c68cd5723d6de7e874",
+      "pages": 32,
+      "note": "The footer gives 18 December 2022, version 1. The Morocco squad is on page 19."
+    },
+    {
       "slug": "frus-1969-76-north-africa-persons",
       "label": "Persons in the North Africa volume, 1969–1976",
       "body": "United States Department of State, Office of the Historian",
