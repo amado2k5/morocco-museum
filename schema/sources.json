@@ -2,6 +2,55 @@
   "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory; `credit` is the line of credit in the words that the source asks for. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
+      "id": "source/al-mada-villa-des-arts",
+      "kind": "official-text",
+      "label": "The Villa des Arts in Casablanca",
+      "publisher": "Fondation Al Mada",
+      "url": "https://www.fondationalmada.ma/en/newsroom/casablanca-villa-des-arts-priceless-cultural-treasure",
+      "lic": "read-only",
+      "desc": "The foundation describes the villa and its garden, its architecture and its role in the arts in Casablanca.",
+      "terms": "All rights reserved"
+    },
+    {
+      "id": "source/visit-casablanca-judaism",
+      "kind": "official-text",
+      "label": "Museum of Moroccan Judaism",
+      "publisher": "Casablanca Regional Tourism Council",
+      "url": "https://visitcasablanca.ma/en/pois/musee-du-judai%CC%88sme-marocain/",
+      "lic": "read-only",
+      "desc": "The regional tourism council describes the museum in the Oasis neighbourhood and the collections of the foundation that created it.",
+      "terms": "All rights reserved"
+    },
+    {
+      "id": "source/visit-casablanca-villa-des-arts",
+      "kind": "official-text",
+      "label": "Villa des Arts in Casablanca",
+      "publisher": "Casablanca Regional Tourism Council",
+      "url": "https://visitcasablanca.ma/en/pois/villa-des-arts-2/",
+      "lic": "read-only",
+      "desc": "The regional tourism council describes the two Villas des Arts and gives the address of the one in Casablanca.",
+      "terms": "All rights reserved"
+    },
+    {
+      "id": "source/house-of-photography-marrakech",
+      "kind": "official-text",
+      "label": "The House of Photography of Marrakech",
+      "publisher": "Maison de la Photographie de Marrakech",
+      "url": "https://maisondelaphotographie.ma/about/?lang=en",
+      "lic": "read-only",
+      "desc": "The founders describe their archive of photographs and other documents about Morocco and their exhibitions in the medina."
+    },
+    {
+      "id": "source/visit-casablanca-slaoui",
+      "kind": "official-text",
+      "label": "Abderrahman Slaoui Foundation Museum",
+      "publisher": "Casablanca Regional Tourism Council",
+      "url": "https://visitcasablanca.ma/en/pois/musee-fondation-abderrahman-slaoui/",
+      "lic": "read-only",
+      "desc": "The regional tourism council describes the house, the collection and the route through the museum.",
+      "terms": "All rights reserved"
+    },
+    {
       "id": "source/morocco-museum",
       "kind": "museum",
       "label": "morocco.islam.museum",
