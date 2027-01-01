@@ -472,6 +472,171 @@
       "tie": "Montagne describes narrow valleys and villages among the walnut trees near the summit."
     },
     {
+      "id": "place/merja-zerga",
+      "kind": "lagoon",
+      "label": "Merja Zerga",
+      "names": [
+        {
+          "t": "المرجة الزرقاء",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "desc": "The lagoon at Moulay Bousselham, where a narrow channel opens onto the Atlantic.",
+      "geo": [
+        34.84776,
+        -6.27568
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/gharb-and-sebou",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q403013"
+      },
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1956",
+          "loc": "p.130"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1949",
+          "loc": "p.57"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q403013",
+          "url": "https://www.wikidata.org/wiki/Q403013",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "The survey published in 1956 describes fishing boats using the channel to pass between the lagoon and the sea."
+    },
+    {
+      "id": "place/lake-aguelmam-azegza",
+      "kind": "lake",
+      "label": "Lake Aguelmam Azegza",
+      "names": [
+        {
+          "t": "بحيرة أكلمام أزكزا",
+          "lang": "ar",
+          "s": 2
+        },
+        {
+          "t": "Aguelmam Aziza",
+          "lang": "en",
+          "type": "variant",
+          "s": 2
+        }
+      ],
+      "desc": "A mountain lake on the limestone plateaux at the edge of the Middle Atlas.",
+      "geo": [
+        32.97361,
+        -5.44444
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/middle-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q2031586"
+      },
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1955",
+          "loc": "p.759"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1955",
+          "loc": "p.372"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q2031586",
+          "url": "https://www.wikidata.org/wiki/Q2031586",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "A study of Moroccan waters compared its clear water with that of Lake Sidi Ali."
+    },
+    {
+      "id": "place/lake-sidi-ali",
+      "kind": "lake",
+      "label": "Lake Sidi Ali",
+      "names": [
+        {
+          "t": "بحيرة أكلمام سيدي علي",
+          "lang": "ar",
+          "s": 2
+        },
+        {
+          "t": "Aguelmame Sidi Ali lake",
+          "lang": "en",
+          "type": "variant",
+          "s": 2
+        }
+      ],
+      "desc": "A lake in the heart of the Middle Atlas, where researchers studied the algae in its clear water.",
+      "geo": [
+        33.07167,
+        -4.99778
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/middle-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q2474405"
+      },
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1955",
+          "loc": "p.759"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1943",
+          "loc": "p.185"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q2474405",
+          "url": "https://www.wikidata.org/wiki/Q2474405",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "An archaeological study describes a site at the lake and compares its stoneworking techniques with those at Ghabt el-Bhar."
+    },
+    {
       "id": "place/massa-river",
       "kind": "river",
       "label": "Massa River",

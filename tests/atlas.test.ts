@@ -63,7 +63,7 @@ const store = load();
 
 test('no place of today falls among the natural places because its kind is new', () => {
   const natural = new Set((store.byClass.get('place') ?? []).filter((r) => groupOf(r) === 'n').map((r) => r.kind));
-  for (const kind of natural) assert.ok(['oasis', 'mountain', 'island', 'cape', 'pass', 'lake', 'cave', 'valley', 'beach'].includes(kind!), `the kind ${kind} has no group in site/lib/atlas.ts`);
+  for (const kind of natural) assert.ok(['oasis', 'mountain', 'island', 'cape', 'pass', 'lake', 'lagoon', 'cave', 'valley', 'beach'].includes(kind!), `the kind ${kind} has no group in site/lib/atlas.ts`);
 });
 
 test('a phone loads little: the first view, and the file of any one land, stay inside their budgets', () => {
