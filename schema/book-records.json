@@ -96,6 +96,81 @@
       ]
     },
     {
+      "id": "work/kitab-al-ibar",
+      "kind": "written-work",
+      "label": "Kitab al-Ibar",
+      "names": [
+        {
+          "t": "كتاب العبر وديوان المبتدأ والخبر",
+          "lang": "ar",
+          "s": 0
+        }
+      ],
+      "desc": "Ibn Khaldun’s history of the Arabs, other peoples and the Berbers.",
+      "tie": "Ibn Khaldun served at the court of Abu Inan in Fez. His history tells of the Muslim dynasties of the Maghrib.",
+      "rel": [
+        [
+          "written_by",
+          "person/ibn-khaldun",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "edition",
+          "source/ibn-khaldun-kitab-al-ibar-wa-diwan-al-mubtada-wa-al-khabar",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "edition",
+          "source/ibn-khaldun-kitab-tarikh-al-duwal-al-islamiyah-bi-al-maghrib",
+          {
+            "s": 1
+          }
+        ],
+        [
+          "edition",
+          "source/ibn-khaldun-histoire-des-berberes",
+          {
+            "s": 2
+          }
+        ]
+      ],
+      "facts": [
+        {
+          "k": "Last section",
+          "v": "The history of the Muslim dynasties of the Maghrib",
+          "s": 1
+        },
+        {
+          "k": "French translation of the history of the Berbers",
+          "v": "Baron de Slane",
+          "s": 2
+        }
+      ],
+      "src": [
+        {
+          "id": "source/ibn-khaldun-kitab-al-ibar-wa-diwan-al-mubtada-wa-al-khabar",
+          "loc": "v.1 p.19"
+        },
+        {
+          "id": "source/ibn-khaldun-kitab-tarikh-al-duwal-al-islamiyah-bi-al-maghrib",
+          "loc": "v.1 title page"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.1 title page"
+        },
+        {
+          "id": "source/ibn-khaldun-histoire-des-berberes",
+          "loc": "v.1 p.50"
+        }
+      ],
+      "imp": 3
+    },
+    {
       "id": "work/or-hachaim",
       "kind": "written-work",
       "label": "Or HaChaim",
