@@ -21,6 +21,7 @@
   "harvest_manifest-requests-doors.jsonl": "f9ec86a4ca00eb65",
   "harvest_manifest-requests-fez.jsonl": "8e6068c3f94e28c8",
   "harvest_manifest-requests-fifa-2026.jsonl": "1e2657397d7b3004",
+  "harvest_manifest-requests-fifa-russia-2018.jsonl": "8482661bf975a63e",
   "harvest_manifest-requests-fifa.jsonl": "4e9eced33f403eff",
   "harvest_manifest-requests-frus-1963.jsonl": "509fb944caf0fe00",
   "harvest_manifest-requests-gazettes-2017.jsonl": "71bb04c887d96f51",
@@ -169,7 +170,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "62f3f417263bbeb6",
+   "list": "3c9911488058d570",
    "new": 0,
    "changed": 0,
    "gone": 0

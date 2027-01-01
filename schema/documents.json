@@ -2,6 +2,22 @@
   "about": "The documents shelf (decisions D70 and D75): official documents and open articles that the museum cites as sources with pages. Each becomes the record source/<slug> (tools/ingest/documents.ts), and tools/library/documents.py builds the index that the citation checker reads and holds every value against the file and its manifest line; `--entry <file>` prints what the harvest and the file say of a new one. `label` is the title of the document in English, or the title of an article as printed, with its number or its publisher where the title alone does not tell it apart. `record` is the kind of the record: article, official-text or dataset; without it the record is a document. `type` says what the document is (report, resolution, constitution, official gazette, speech, article, dataset); a web page that is nothing else has none. `body` is who issued it, for an article the journal or the archive that gives it. `authors`, `volume` and `doi` are of an article, as its XML (`xml`) or its first pages give them. `symbol` is its official number, or null. `date` is the day, the month or the year printed on the document, or null when it prints none; `date_is` is \"last updated\" where a web page prints the day of its last change and not a date of its own. `printed_on` is the page of a PDF that prints the symbol and the date, where the first page does not. `read` is the day the file was fetched. `kind` is the form of the file: pdf, web-page, wikitext, xml, geojson, or table for a data file whose figures are cited by series and year, without pages. `cut` says how a web page of more than one page is cut, `ends` gives the last words of the document in wikitext or on a web page where other matter follows, and `parts` names the pages of a text that is cut by its titles. `url` is the address as fetched, or one that the file names. `file` is the path on the harvest drive, below MUSEUM_RAW; it must have a live line in a manifest. `sha256` and `pages` are those of that file; the file is never in git. `lic` is a class of schema/licences.json and the class of the manifest line (a line of the class official gives official-cite: the shelf cites an official text and copies none), `basis` is the licence statement of the manifest line, word for word, and `licence_url` the address of the statement or of the licence that the line or the XML of an article names; without one the record says that there is none. `of` is the record that a document belongs to. `note` is what a reader must know.",
   "documents": [
   {
+    "slug": "fifa-russia-2018",
+    "label": "FIFA World Cup Russia 2018, List of Players",
+    "body": "FIFA",
+    "symbol": null,
+    "date": "2018-06-13",
+    "type": "squad list",
+    "kind": "pdf",
+    "lic": "official-cite",
+    "read": "2027-01-01",
+    "url": "https://www.tff.org/Resources/TFF/Auto/c09d754a33074fd5ac627282b1f062b3.PDF",
+    "file": "documents/official/phase-b/fifa-russia-2018.pdf",
+    "sha256": "be562e67f2da2309d526def505aef938635745c415e906aa5aac4d7cf3a294b3",
+    "pages": 32,
+    "note": "The Turkish Football Federation hosts this list. The footer gives 13 June 2018. The Morocco squad is on page 18."
+  },
+  {
     "slug": "luccioni-dahir-1984-77",
     "label": "Joseph Luccioni, L’élaboration du dahir berbère du 16 mai 1930, p. 77",
     "body": "Revue de l’Occident musulman et de la Méditerranée, no. 38",
