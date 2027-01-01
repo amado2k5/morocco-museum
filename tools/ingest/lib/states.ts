@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './paths.ts';
+import type { Src } from './types.ts';
 import type { WdEntity } from './wd.ts';
 
 export type StateFile = {
@@ -11,8 +12,8 @@ export type StateFile = {
   line: string[][];
   dynasties: string[][];
   eras: string[][];
-  /** Record id, Wikidata id, label, what ties it to the country, the kind of the record, a flag where one is needed (else empty), and for a power abroad the years of its rule here ("1471/1769"): its chapters come from them. */
-  others: string[][];
+  /** Record id, Wikidata id, label, what ties it to the country, the kind of the record, a flag where one is needed (else empty), and for a power abroad the years of its rule here ("1471/1769"): its chapters come from them. An optional eighth field cites the source for the tie. */
+  others: [string, string, string, string, string?, string?, string?, Src?][];
   /** Wikidata id, label, reason. */
   out: string[][];
 };
@@ -62,9 +63,9 @@ export const STATE_WORD = /\b(?:caliphate|sultanate|empire|kingdom|republic|dyna
 /** The name of a state inside a sentence. */
 export const stateInSentence = (label: string): string => (STATE_WORD.test(label) && !/^the /i.test(label) ? `the ${label}` : label);
 
-export type StateRow = { id: string; wikidata: string; label: string; kind: string; line: boolean; tie?: string; flag?: string; here?: [number, number] };
+export type StateRow = { id: string; wikidata: string; label: string; kind: string; line: boolean; tie?: string; tieSource?: Src; flag?: string; here?: [number, number] };
 /** Every state that has a record: the states of the line, and the others with their tie. */
 export const stateRowsOf = (f: Pick<StateFile, 'line' | 'others'>): StateRow[] => [
   ...f.line.map(([id, q, label, kind]) => ({ id: id!, wikidata: q!, label: label!, kind: kind!, line: true })),
-  ...f.others.map(([id, q, label, tie, kind, flag, here]) => ({ id: id!, wikidata: q!, label: label!, kind: kind!, line: false, tie: tie!, ...(flag ? { flag } : {}), ...(here ? { here: here.split('/').map(Number) as [number, number] } : {}) })),
+  ...f.others.map(([id, q, label, tie, kind, flag, here, tieSource]) => ({ id: id!, wikidata: q!, label: label!, kind: kind!, line: false, tie: tie!, ...(tieSource ? { tieSource } : {}), ...(flag ? { flag } : {}), ...(here ? { here: here.split('/').map(Number) as [number, number] } : {}) })),
 ];

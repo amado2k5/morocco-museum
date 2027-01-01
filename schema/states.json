@@ -12,6 +12,7 @@
   "dynasties": [],
   "eras": [],
   "others": [
+    ["state/caliphate-of-cordoba", "Q171740", "Caliphate of Córdoba", "In 974 the caliphate governed Fez. Its general Ghalib appointed a governor for each bank of the city before leaving for Córdoba.", "caliphate", "", "974/974", {"id": "source/ibn-abi-zar-roudh-el-kartas", "loc": "p.151"}],
     ["state/kingdom-of-mauretania", "Q31723", "Kingdom of Mauretania", "An ancient kingdom of the region Mauretania.", "kingdom"],
     ["state/roman-empire", "Q2277", "Roman Empire", "Ruled Volubilis from 44 to 285, and the province Mauretania Tingitana.", "empire", "", "44/285"],
     ["state/mauretania-tingitana", "Q1244742", "Mauretania Tingitana", "A province of Rome with its capital at Tangier.", "province"],

@@ -32,7 +32,7 @@ import { year as yearInWords } from '../../site/lib/dates.ts';
 import { join } from 'node:path';
 import { findBlocked } from '../safety/blocked.ts';
 import { begunOutsideLife } from './lib/odd-facts.ts';
-import { CHAPTERS, chapterForDate, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
+import { CHAPTERS, chapterForDate, chapterForYear, chapterOfState, chaptersOfSpan, dateFromWikidata, isExactDate, yearFor } from './lib/chronology.ts';
 import { country } from './lib/country.ts';
 import { editionYear } from '../../site/lib/edition.ts';
 import { careRowsOf, fixesFile, isRecordRow, relReader, withCare, withCareById, type PartyOfRow } from './lib/fixes.ts';
@@ -680,6 +680,10 @@ for (const s of states.values()) {
   if (e.en && e.en !== s.label) names.push({ t: e.en, lang: 'en', type: 'variant', s: 0 });
   const rel: Rel[] = [];
   if (s.chapter) rel.push(['in_period', s.chapter, { s: 0, by: 'name' }]);
+  else if (s.row.here && s.row.here[0] === s.row.here[1]) {
+    const chapter = chapterForYear(s.row.here[0]);
+    if (chapter) rel.push(['in_period', chapter.id, { s: s.row.tieSource ? s.src.length : 0, by: 'date' }]);
+  }
   else for (const c of s.row.here ? chaptersOfSpan({ y: s.row.here[0], p: 'year' }, { y: s.row.here[1], p: 'year' })
     // A sovereign state of today has no last year in the source: it lives on.
     : chaptersOfSpan(s.start, s.end ?? (ids(s.e, 'P31').includes(SOVEREIGN) ? { y: editionYear(), p: 'year' } : undefined))) rel.push(['in_period', c, { s: 0, by: 'date' }]);
@@ -700,7 +704,7 @@ for (const s of states.values()) {
     seats.push(during(place.label));
   }
   // A seat that the entity lacks, from a page of a book (schema/record-fixes.json, `rels`).
-  const paged: Src[] = [];
+  const paged: Src[] = s.row.tieSource ? [s.row.tieSource] : [];
   for (const row of RELS.of(e)) {
     const place = [...placeOf.values()].find((p) => p.id === row.target);
     if (row.pred !== 'seat_at' || !place) throw new Error(`schema/record-fixes.json (rels): ${e.q} "${row.label}": only a seat that is a place of the museum can be given to a state`);
