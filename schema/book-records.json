@@ -2,6 +2,431 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "monument/museum-of-moroccan-judaism",
+    "kind": "museum-building",
+    "label": "Museum of Moroccan Judaism",
+    "names": [
+      {
+        "t": "المتحف اليهودي المغربي",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "Musée du Judaïsme marocain",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A museum of Jewish life in Morocco in the Oasis neighbourhood of Casablanca.",
+    "rel": [
+      [
+        "located_in",
+        "place/casablanca",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Address",
+        "v": "81 Rue du Chasseur Jules Gros, Casablanca",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q593909"
+    },
+    "src": [
+      {
+        "id": "source/visit-casablanca-judaism",
+        "loc": "Musée du Judaïsme Marocain",
+        "url": "https://visitcasablanca.ma/en/pois/musee-du-judai%CC%88sme-marocain/",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q593909",
+        "url": "https://www.wikidata.org/wiki/Q593909",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/fondation-nationale-des-musees",
+        "loc": "Nuit des musées et des espaces culturels 2025, p. 13",
+        "url": "https://fnm.ma/wp-content/uploads/2025/06/E-Brochure-NMEC-2025_.pdf#page=13",
+        "at": "2027-01"
+      }
+    ],
+    "imp": 3,
+    "tie": "The Fondation du Patrimoine Culturel Judéo-Marocain opened the museum in 1997 in the former Murdock Bengio orphanage. Objects used in worship, clothing and jewellery stand alongside photographs and historical documents.",
+    "start": {
+      "y": 1997,
+      "p": "year",
+      "s": 2
+    }
+  },
+  {
+    "id": "monument/villa-des-arts-casablanca",
+    "kind": "museum-building",
+    "label": "Villa des Arts de Casablanca",
+    "names": [
+      {
+        "t": "Villa des Arts de Casablanca",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A restored Art Deco villa in a garden on Boulevard Brahim Roudani in Casablanca.",
+    "rel": [
+      [
+        "located_in",
+        "place/casablanca",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Address",
+        "v": "30 Boulevard Brahim Roudani, Rue Abou El Kacem Chabi, Casablanca",
+        "s": 0
+      },
+      {
+        "k": "Architecture",
+        "v": "Art Deco",
+        "s": 2
+      }
+    ],
+    "ext": {
+      "wikidata": "Q123419592"
+    },
+    "src": [
+      {
+        "id": "source/visit-casablanca-villa-des-arts",
+        "loc": "Villa des arts",
+        "url": "https://visitcasablanca.ma/en/pois/villa-des-arts-2/",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q123419592",
+        "url": "https://www.wikidata.org/wiki/Q123419592",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/al-mada-villa-des-arts",
+        "loc": "The Villa des Arts in Casablanca",
+        "url": "https://www.fondationalmada.ma/en/newsroom/casablanca-villa-des-arts-priceless-cultural-treasure",
+        "at": "2027-01"
+      }
+    ],
+    "imp": 3,
+    "tie": "The Villa des Arts hosts exhibitions of paintings, sculpture and installations as well as performances and meetings with artists. A second Villa des Arts is in Rabat."
+  },
+  {
+    "id": "monument/oudayas-national-jewellery-museum",
+    "kind": "museum-building",
+    "label": "Oudayas National Jewellery Museum",
+    "names": [
+      {
+        "t": "متحف الوداية",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "musée des Oudayas",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "The museum of personal adornment occupies a building at the western end of the Kasbah of the Oudayas in Rabat.",
+    "rel": [
+      [
+        "located_in",
+        "place/rabat",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "holder/oudayas-musee-national-de-la-parure-rabat",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Address",
+        "v": "Kasbah des Oudayas, Rabat",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q3330137"
+    },
+    "src": [
+      {
+        "id": "source/fondation-nationale-des-musees",
+        "loc": "Oudayas, musée national de la parure",
+        "url": "https://www.fnm.ma/museums/39",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3330137",
+        "url": "https://www.wikidata.org/wiki/Q3330137",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The building was completed under Moulay Ismail between 1672 and 1694. The museum reopened on 9 January 2023 after restoration. Its five sections include Amazigh jewellery from the collection of Mohammed VI."
+  },
+  {
+    "id": "monument/mohammed-vi-museum-of-modern-and-contemporary-art",
+    "kind": "museum-building",
+    "label": "Mohammed VI Museum of Modern and Contemporary Art",
+    "names": [
+      {
+        "t": "متحف محمد السادس للفن الحديث والمعاصر",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "musée Mohammed VI d’art moderne et contemporain",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A museum of modern and contemporary art on Avenue Moulay Hassan in Rabat.",
+    "rel": [
+      [
+        "located_in",
+        "place/rabat",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "holder/musee-mohammed-vi-dart-moderne-contemporain-rabat",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Address",
+        "v": "2 Avenue Moulay Hassan, Rabat",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q20726223"
+    },
+    "src": [
+      {
+        "id": "source/fondation-nationale-des-musees",
+        "loc": "Musée Mohammed VI d’art moderne et contemporain",
+        "url": "https://www.fnm.ma/museums/31",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q20726223",
+        "url": "https://www.wikidata.org/wiki/Q20726223",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The collection includes paintings by Mohamed Melehi, Malika Agueznay and Mohamed Kacimi. The foundation acquires works for the museum and also accepts gifts and long-term loans."
+  },
+  {
+    "id": "monument/national-museum-of-ceramics-safi",
+    "kind": "museum-building",
+    "label": "National Museum of Ceramics (Safi)",
+    "names": [
+      {
+        "t": "المتحف الوطني للخزف بأسفي",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "muséenational de la Céramique",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A museum of Moroccan pottery in the Cité des arts in Safi.",
+    "rel": [
+      [
+        "located_in",
+        "place/safi",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "holder/musee-national-de-la-ceramique-safi",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Address",
+        "v": "Avenue Al Medina El Mounawara, Cité des arts, Safi",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q83544178"
+    },
+    "src": [
+      {
+        "id": "source/fondation-nationale-des-musees",
+        "loc": "Musée national de la céramique",
+        "url": "https://www.fnm.ma/museums/29",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q83544178",
+        "url": "https://www.wikidata.org/wiki/Q83544178",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The museum began in 1990. Its collection brings together archaeological finds and objects from daily life, including gifts from the municipality of Safi and local potters."
+  },
+  {
+    "id": "monument/house-of-photography-marrakech",
+    "kind": "museum-building",
+    "label": "House of Photography of Marrakech",
+    "names": [
+      {
+        "t": "بيت التصوير مراكش",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "maison de la photographie de Marrakech",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "An archive and exhibition space in the medina of Marrakech devoted to images of Morocco.",
+    "start": {
+      "y": 2009,
+      "p": "year",
+      "s": 0
+    },
+    "rel": [
+      [
+        "located_in",
+        "place/marrakech",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "ext": {
+      "wikidata": "Q3279792"
+    },
+    "src": [
+      {
+        "id": "source/house-of-photography-marrakech",
+        "loc": "The House of Photography of Marrakech",
+        "url": "https://maisondelaphotographie.ma/about/?lang=en",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3279792",
+        "url": "https://www.wikidata.org/wiki/Q3279792",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/house-of-photography-marrakech",
+        "loc": "Dossier de presse 2025, p. 18",
+        "url": "https://maisondelaphotographie.ma/wp-content/uploads/2025/04/Dossier-de-Presse-MPM-2025-1.pdf#page=18",
+        "at": "2027-01"
+      }
+    ],
+    "imp": 3,
+    "tie": "Hamid Mergani and Patrick Manac’h opened the house in 2009. The collection includes glass plates, postcards and maps. Its photographs show Morocco through the eyes of visitors up to 1960.",
+    "facts": [
+      {
+        "k": "Address",
+        "v": "46 Rue Ahl Fes, Bin Lafnadek, Marrakech",
+        "s": 2
+      }
+    ]
+  },
+  {
+    "id": "monument/abderrahman-slaoui-museum",
+    "kind": "museum-building",
+    "label": "Abderrahman Slaoui Museum",
+    "names": [
+      {
+        "t": "متحف عبد الرحمن السلاوي",
+        "lang": "ar",
+        "s": 1
+      },
+      {
+        "t": "musée Abderrahman Slaoui",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "desc": "A house museum in Casablanca that opened in 2012 in a building from the 1940s.",
+    "start": {
+      "y": 2012,
+      "p": "year",
+      "s": 0
+    },
+    "rel": [
+      [
+        "located_in",
+        "place/casablanca",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Address",
+        "v": "12 Rue du Parc, Casablanca",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q3329029"
+    },
+    "src": [
+      {
+        "id": "source/visit-casablanca-slaoui",
+        "loc": "Abderrahman Slaoui Foundation Museum",
+        "url": "https://visitcasablanca.ma/en/pois/musee-fondation-abderrahman-slaoui/",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3329029",
+        "url": "https://www.wikidata.org/wiki/Q3329029",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "Abderrahman Slaoui’s family opened his collection to the public after his death. Paintings by Mohammed Ben Ali R’bati and Jacques Majorelle hang alongside posters and Moroccan jewellery."
+  },
+  {
     "id": "work/outlines",
     "kind": "literary-work",
     "label": "Outlines",
