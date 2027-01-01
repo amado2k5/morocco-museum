@@ -2,6 +2,194 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "place/jbel-el-alam",
+    "kind": "mountain",
+    "label": "Jbel el Alam",
+    "desc": "A mountain in the Jbala country, a day’s walk from Tétouan in the account of the Ahl Harfad.",
+    "rel": [
+      [
+        "in_land",
+        "land/strait-and-jbala",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "group/beni-arous",
+        {
+          "s": 1
+        }
+      ],
+      [
+        "related_to",
+        "person/abd-as-salam-ibn-mashish-al-alami",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/revue-africaine-vol-46",
+        "loc": "p.93"
+      },
+      {
+        "id": "source/auguste-moulieras-le-maroc-inconnu",
+        "loc": "v.2 p.178"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q1304310",
+        "url": "https://www.wikidata.org/wiki/Q1304310",
+        "at": "2026-12"
+      }
+    ],
+    "names": [
+      {
+        "t": "Djebel el Alam",
+        "lang": "fr",
+        "s": 0
+      }
+    ],
+    "facts": [
+      {
+        "k": "Inhabitants named in the account",
+        "v": "Ahl Harfad",
+        "s": 0
+      },
+      {
+        "k": "Distance from Tétouan in the account",
+        "v": "One day on foot",
+        "s": 0
+      },
+      {
+        "k": "Tomb named on the mountain",
+        "v": "Abd as-Salam ibn Mashish",
+        "s": 0
+      }
+    ],
+    "tie": "The account of the Beni Arous describes pilgrims climbing to the hermitage of Moulay Abd es-Salam. The place index gives two different positions for the mountain.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q1304310"
+    }
+  },
+  {
+    "id": "place/tinmel",
+    "kind": "settlement",
+    "label": "Tinmel",
+    "desc": "A settlement in the High Atlas in the valley of the Nfis, with the mosque built by Abd al-Mumin.",
+    "rel": [
+      [
+        "in_land",
+        "land/high-atlas",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "person/ibn-tumart",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "monument/great-mosque-of-tinmal",
+        {
+          "s": 2
+        }
+      ],
+      [
+        "related_to",
+        "state/almohad-caliphate",
+        {
+          "s": 1
+        }
+      ],
+      [
+        "related_to",
+        "place/talat-nyaaqoub",
+        {
+          "s": 3
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/al-zarkashi-tarikh-al-dawlatayn",
+        "loc": "p.20"
+      },
+      {
+        "id": "source/ibn-khaldun-histoire-des-berberes",
+        "loc": "v.2 p.181"
+      },
+      {
+        "id": "source/hesperis-vol-4",
+        "loc": "p.52"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q1948981",
+        "url": "https://www.wikidata.org/wiki/Q1948981",
+        "at": "2026-12"
+      },
+      {
+        "id": "source/hesperis-vol-4",
+        "loc": "p.49"
+      }
+    ],
+    "names": [
+      {
+        "t": "تينمل",
+        "lang": "ar",
+        "s": 3
+      },
+      {
+        "t": "Tînmelel",
+        "lang": "fr",
+        "s": 0
+      }
+    ],
+    "facts": [
+      {
+        "k": "River valley",
+        "v": "Nfis",
+        "s": 2
+      },
+      {
+        "k": "Burial of Ibn Tumart",
+        "v": "In the mosque beside his house",
+        "s": 1
+      },
+      {
+        "k": "Remains described in 1924",
+        "v": "The old walls and the ruined mosque",
+        "s": 2
+      },
+      {
+        "k": "Siege in the account of the last Almohads",
+        "v": "674 of the Hijra",
+        "s": 4
+      }
+    ],
+    "tie": "Al-Zarkashi places the house and mosque of Ibn Tumart near the source of the Nfis. The later account describes houses clustered within the ruined walls. The account of the siege in 674 of the Hijra describes the plunder of Tinmel and the execution of the captives at Marrakesh.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q1948981"
+    },
+    "flags": [
+      "care"
+    ],
+    "x": {
+      "care": [
+        "violence"
+      ]
+    }
+  },
+  {
     "id": "event/battle-of-bougafer",
     "kind": "battle",
     "label": "Battle of Bougafer",
