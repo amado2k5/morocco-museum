@@ -5,6 +5,25 @@
   ],
   "squads": [
     {
+      "source": "source/world-athletics-budapest-2023",
+      "page": 67,
+      "sport": "athletics",
+      "team": "Morocco, World Athletics Championships, Budapest 2023",
+      "players": [
+        ["Q1559918", "Rkia Moukim", 1118],
+        ["Q87284340", "Noura Ennadi", 1119]
+      ]
+    },
+    {
+      "source": "source/world-athletics-riga-2023",
+      "page": 10,
+      "sport": "athletics",
+      "team": "Morocco, World Athletics Road Running Championships, Riga 2023",
+      "players": [
+        ["Q1559918", "Rkia Moukim", 198]
+      ]
+    },
+    {
       "source": "source/world-athletics-tokyo-2025",
       "page": 26,
       "sport": "athletics",

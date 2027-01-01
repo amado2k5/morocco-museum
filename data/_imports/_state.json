@@ -7,6 +7,7 @@
   "harvest_manifest-requests-afcon.jsonl": "c70140a11934c6d0",
   "harvest_manifest-requests-ahl.jsonl": "a9cab49fa42cfc82",
   "harvest_manifest-requests-armada-abarran-2012.jsonl": "953e30f8ee368910",
+  "harvest_manifest-requests-athletics-2023.jsonl": "9e737687d9fbcf4f",
   "harvest_manifest-requests-athletics.jsonl": "15171c10e3df625e",
   "harvest_manifest-requests-aziza.jsonl": "002014a4c693ff2d",
   "harvest_manifest-requests-bamako.jsonl": "5c1b9b2b33b06de9",
@@ -166,7 +167,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "e106401139629cf2",
+   "list": "062e9d8a60a22032",
    "new": 0,
    "changed": 0,
    "gone": 0
