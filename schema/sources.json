@@ -2,6 +2,45 @@
   "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory; `credit` is the line of credit in the words that the source asks for. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
+      "id": "source/flam-marrakech",
+      "kind": "official-text",
+      "label": "Festival du livre africain de Marrakech",
+      "publisher": "Festival du livre africain de Marrakech",
+      "url": "https://flam.ma/",
+      "lic": "read-only",
+      "desc": "The festival lists its events, guests and venues in Marrakech and keeps programmes of past editions."
+    },
+    {
+      "id": "source/maroc-ma-flam-2026",
+      "kind": "official-text",
+      "label": "The fourth African Book Festival in Marrakech",
+      "publisher": "Maroc.ma",
+      "url": "https://maroc.ma/fr/actualites/coup-denvoi-de-la-4e-edition-du-festival-du-livre-africain-de-marrakech",
+      "lic": "read-only",
+      "desc": "The national portal reports on the opening, the programme and the invited writers of the 2026 festival.",
+      "terms": "Ministère de la Jeunesse, de la Culture et de la Communication © 2026 -Tous droits réservés"
+    },
+    {
+      "id": "source/le-matin-flam-2025",
+      "kind": "article",
+      "label": "The third African Book Festival in Marrakech",
+      "publisher": "Le Matin",
+      "url": "https://lematin.ma/culture/festival-du-livre-africain-2025-un-rdv-litteraire-pleinement-accompli/262640",
+      "lic": "read-only",
+      "desc": "The newspaper reports on the closing of the festival and the activities for younger readers in 2025.",
+      "terms": "Copyright Groupe le Matin © 2026"
+    },
+    {
+      "id": "source/maroc-ma-silej-2026",
+      "kind": "official-text",
+      "label": "The fourth international children’s and young adult book fair in Casablanca",
+      "publisher": "Maroc.ma",
+      "url": "https://maroc.ma/fr/actualites/casablanca-ouverture-de-la-4eme-edition-du-salon-international-du-livre-enfant-et-jeunesse-silej",
+      "lic": "read-only",
+      "desc": "The national portal reports on the opening of the book fair, its environmental theme and its programme for children.",
+      "terms": "Ministère de la Jeunesse, de la Culture et de la Communication © 2026 -Tous droits réservés"
+    },
+    {
       "id": "source/ramsar-morocco-wetlands",
       "kind": "official-text",
       "label": "Wetlands of international importance in Morocco",

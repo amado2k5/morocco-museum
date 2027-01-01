@@ -2,6 +2,200 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "event/african-book-festival-marrakech",
+    "kind": "festival",
+    "label": "African Book Festival in Marrakech",
+    "desc": "A meeting of writers and readers of African literature in Marrakech.",
+    "start": {
+      "y": 2023,
+      "p": "year",
+      "s": 1
+    },
+    "rel": [
+      [
+        "occurred_at",
+        "place/marrakech",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "in_period",
+        "period/morocco-today",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "French name",
+        "v": "Festival du livre africain de Marrakech",
+        "s": 0
+      },
+      {
+        "k": "Venue in 2026",
+        "v": "Les Étoiles de Jamaa El Fna",
+        "s": 1
+      }
+    ],
+    "ext": {
+      "wikidata": "Q141600553"
+    },
+    "src": [
+      {
+        "id": "source/maroc-ma-flam-2026",
+        "loc": "Opening of the fourth festival, 23 April 2026",
+        "url": "https://maroc.ma/fr/actualites/coup-denvoi-de-la-4e-edition-du-festival-du-livre-africain-de-marrakech",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/flam-marrakech",
+        "loc": "Programme for 23–25 April 2026",
+        "url": "https://flam.ma/",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q141600553",
+        "url": "https://www.wikidata.org/wiki/Q141600553",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The fourth edition opened on 23 April 2026. Its guests included the novelists Yanick Lahens from Haiti and Patrick Chamoiseau from Martinique. The programme included readings and workshops for younger readers."
+  },
+  {
+    "id": "event/african-book-festival-marrakech-2025",
+    "kind": "festival",
+    "label": "Third African Book Festival in Marrakech",
+    "desc": "The third edition of the African Book Festival, held from 30 January to 2 February 2025.",
+    "start": {
+      "y": 2025,
+      "m": 1,
+      "d": 30,
+      "p": "day",
+      "s": 0
+    },
+    "end": {
+      "y": 2025,
+      "m": 2,
+      "d": 2,
+      "p": "day",
+      "s": 0
+    },
+    "rel": [
+      [
+        "occurred_at",
+        "place/marrakech",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "in_period",
+        "period/morocco-today",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ],
+      [
+        "related_to",
+        "event/african-book-festival-marrakech",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Venue",
+        "v": "Les Étoiles de Jamaa El Fna",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q141600445"
+    },
+    "src": [
+      {
+        "id": "source/le-matin-flam-2025",
+        "loc": "Closing report, 3 February 2025",
+        "url": "https://lematin.ma/culture/festival-du-livre-africain-2025-un-rdv-litteraire-pleinement-accompli/262640",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q141600445",
+        "url": "https://www.wikidata.org/wiki/Q141600445",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The festival brought readers and writers together at Les Étoiles de Jamaa El Fna. The programme for young people included writing workshops and meetings with authors."
+  },
+  {
+    "id": "event/silej-casablanca",
+    "kind": "festival",
+    "label": "International Children’s and Young Adult Book Fair in Casablanca",
+    "desc": "A book fair for young readers that began in Casablanca in 2023.",
+    "start": {
+      "y": 2023,
+      "p": "year",
+      "s": 0
+    },
+    "rel": [
+      [
+        "occurred_at",
+        "place/casablanca",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "in_period",
+        "period/morocco-today",
+        {
+          "s": 0,
+          "by": "date"
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "French name",
+        "v": "Salon International du Livre Enfant et Jeunesse",
+        "s": 0
+      },
+      {
+        "k": "Guest of honour in 2026",
+        "v": "UNESCO",
+        "s": 0
+      }
+    ],
+    "ext": {
+      "wikidata": "Q141604359"
+    },
+    "src": [
+      {
+        "id": "source/maroc-ma-silej-2026",
+        "loc": "Opening of the fourth edition, 23 November 2026",
+        "url": "https://maroc.ma/fr/actualites/casablanca-ouverture-de-la-4eme-edition-du-salon-international-du-livre-enfant-et-jeunesse-silej",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q141604359",
+        "url": "https://www.wikidata.org/wiki/Q141604359",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The fourth edition in November 2026 explored the natural world. A space inspired by Kalila and Dimna invited children to explore the stories of its animal characters."
+  },
+  {
     "id": "place/lake-afennourir",
     "kind": "lake",
     "label": "Lake Afennourir",
