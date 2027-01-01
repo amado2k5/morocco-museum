@@ -511,6 +511,15 @@ def texts_of(entry: dict, original: Path, raw: Path) -> tuple[list[str], list[st
         return [up_to(plain(posts[0]), entry['ends'])], None
     if cut == 'nature-sections':
         return nature_pages(page)
+    if cut == 'persee-page':
+        # Persée includes empty containers for the other pages of the article.
+        selected = re.search(r'[?&]pageId=T1_([0-9]+)(?:&|$)', entry['url'])
+        pages = re.split(r'<div class="page" id="[^"]+_T1_([0-9]+)_0000"[^>]*>', page)
+        bodies = [(number, body) for number, section in zip(pages[1::2], pages[2::2])
+                  for body in re.findall(r'<div class="text" itemprop="articleBody">(.*?)</div>', section, re.S)]
+        if selected is None or len(bodies) != 1 or int(bodies[0][0]) != int(selected[1]):
+            raise Fault('persee-page: expected the text of the requested page only')
+        return [plain(bodies[0][1])], None
     if cut == 'pmb-notice':
         # The catalogue puts the bibliographic description before the holdings table.
         notice = re.search(r'<div id="noticeNot" data-record-id="[0-9]+"[^>]*>(.*?)<div id="zone_exemplaires">', page, re.S)
