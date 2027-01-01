@@ -2,6 +2,24 @@
   "about": "The datasets and collections that records are made from. Each becomes a `source/…` record. `lic` is a class of schema/licences.json; `terms` is the exact licence as the source states it, where the museum has read it; `terms_url` is the address that the source itself gives for that licence, where it gives one, read from a stored record and never typed from memory; `credit` is the line of credit in the words that the source asks for. Books and articles are added to the source class by the library ingest. A source is added here only after its licence statement was read.",
   "sources": [
     {
+      "id": "source/morocco-by-its-trails",
+      "kind": "official-text",
+      "label": "Morocco by its trails",
+      "publisher": "Moroccan National Tourist Office",
+      "url": "https://www.visitmorocco.com/sites/default/files/atoms/files/maroc_trek_0810_pbi251101-en.pdf",
+      "lic": "read-only",
+      "desc": "An illustrated guide to walks in Morocco. It includes a conversation with a mountain guide about the gorges and summit of M’Goun."
+    },
+    {
+      "id": "source/ictj-morocco-2016",
+      "kind": "article",
+      "label": "Morocco Still a Model for Justice in MENA, but Questions Remain",
+      "publisher": "International Center for Transitional Justice",
+      "url": "https://www.ictj.org/latest-news/morocco-still-model-justice-mena-questions-remain",
+      "lic": "read-only",
+      "desc": "The centre looks back at the inquiry into the years of lead and the work of the Equity and Reconciliation Commission in Morocco."
+    },
+    {
       "id": "source/al-mada-villa-des-arts",
       "kind": "official-text",
       "label": "The Villa des Arts in Casablanca",

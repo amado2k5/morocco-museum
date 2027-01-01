@@ -2,6 +2,225 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "place/beni-snassen",
+    "kind": "mountain-range",
+    "label": "Beni Snassen",
+    "names": [
+      {
+        "t": "Béni-Snassen",
+        "lang": "fr",
+        "s": 2
+      },
+      {
+        "t": "أيت يزناسن",
+        "lang": "ar",
+        "s": 2
+      }
+    ],
+    "desc": "A range in north-eastern Morocco, south of the plain of the Trifa.",
+    "geo": [
+      34.8,
+      -2.21667
+    ],
+    "geop": "approx",
+    "x": {
+      "gs": 2
+    },
+    "rel": [
+      [
+        "in_land",
+        "land/moulouya-east-figuig",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/taforalt-cave",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/berkane-province",
+        {
+          "s": 1
+        }
+      ]
+    ],
+    "ext": {
+      "wikidata": "Q2929839"
+    },
+    "src": [
+      {
+        "id": "source/worthey-2025-expansion-forest-cover-coeval",
+        "loc": "p.3"
+      },
+      {
+        "id": "source/hesperis-annual-volume-1953",
+        "loc": "p.90"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q2929839",
+        "url": "https://www.wikidata.org/wiki/Q2929839",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "Taforalt Cave, also called the Grotte des Pigeons, lies in these hills. Excavations there uncovered a cemetery from the Later Stone Age."
+  },
+  {
+    "id": "place/mgoun",
+    "kind": "mountain",
+    "label": "M’Goun",
+    "names": [
+      {
+        "t": "Ighil M'Goun",
+        "lang": "fr",
+        "s": 2
+      },
+      {
+        "t": "مكون",
+        "lang": "ar",
+        "s": 2
+      }
+    ],
+    "desc": "A mountain in the High Atlas above the gorges of the M’Goun river.",
+    "geo": [
+      31.51,
+      -6.44
+    ],
+    "geop": "approx",
+    "x": {
+      "gs": 2
+    },
+    "rel": [
+      [
+        "in_land",
+        "land/high-atlas",
+        {
+          "s": 2
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Elevation in the tourist office guide",
+        "v": "4,071 metres",
+        "s": 1
+      }
+    ],
+    "ext": {
+      "wikidata": "Q3050555"
+    },
+    "src": [
+      {
+        "id": "source/morocco-by-its-trails",
+        "loc": "p.7",
+        "url": "https://www.visitmorocco.com/sites/default/files/atoms/files/maroc_trek_0810_pbi251101-en.pdf#page=7",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/morocco-by-its-trails",
+        "loc": "p.12",
+        "url": "https://www.visitmorocco.com/sites/default/files/atoms/files/maroc_trek_0810_pbi251101-en.pdf#page=12",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q3050555",
+        "url": "https://www.wikidata.org/wiki/Q3050555",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "A walking route leads from the Valley of the Roses to the gorges. The river runs between the mountains and the villages along its banks."
+  },
+  {
+    "id": "event/years-of-lead",
+    "kind": "event",
+    "label": "The years of lead in Morocco",
+    "names": [
+      {
+        "t": "سنوات الرصاص",
+        "lang": "ar",
+        "s": 3
+      },
+      {
+        "t": "Années de plomb au Maroc",
+        "lang": "fr",
+        "s": 3
+      }
+    ],
+    "desc": "A name for the years of political repression in Morocco, especially under Hassan II.",
+    "rel": [
+      [
+        "in_period",
+        "period/independence-hassan-ii",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "event/public-hearings-in-rabat-2004",
+        {
+          "s": 1
+        }
+      ],
+      [
+        "related_to",
+        "work/equity-and-reconciliation-commission-summary",
+        {
+          "s": 2
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Period examined by the commission",
+        "v": "1956 to 1999",
+        "s": 2
+      }
+    ],
+    "flags": [
+      "care"
+    ],
+    "x": {
+      "care": [
+        "violence"
+      ]
+    },
+    "ext": {
+      "wikidata": "Q4851214"
+    },
+    "src": [
+      {
+        "id": "source/ictj-morocco-2016",
+        "loc": "The years of lead under Hassan II",
+        "at": "2027-01"
+      },
+      {
+        "id": "source/ier-final-report-summary-fr",
+        "loc": "pp. 31–32"
+      },
+      {
+        "id": "source/ier-final-report-summary-fr",
+        "loc": "p.6"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q4851214",
+        "url": "https://www.wikidata.org/wiki/Q4851214",
+        "at": "2026-12"
+      }
+    ],
+    "imp": 3,
+    "tie": "The Equity and Reconciliation Commission investigated forced disappearances and arbitrary detention. Its inquiry covered the years from 1956 to 1999. In December 2004 it held its first public hearings in Rabat."
+  },
+  {
     "id": "monument/museum-of-moroccan-judaism",
     "kind": "museum-building",
     "label": "Museum of Moroccan Judaism",
