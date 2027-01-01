@@ -312,6 +312,166 @@
       "tie": "The Gharb plateau curves around the northern side of Zerhoun."
     },
     {
+      "id": "place/jebel-moussa",
+      "kind": "mountain",
+      "label": "Jebel Moussa",
+      "names": [
+        {
+          "t": "جبل موسى",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "desc": "The mountain that Robert Spence Watson describes rising above the hills of Anjra.",
+      "geo": [
+        35.89883,
+        -5.41311
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/strait-and-jbala",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q1026739"
+      },
+      "src": [
+        {
+          "id": "source/robert-spence-watson-a-visit-to-wazan",
+          "loc": "p.94"
+        },
+        {
+          "id": "source/le-maroc-monmarche",
+          "loc": "p.380"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q1026739",
+          "url": "https://www.wikidata.org/wiki/Q1026739",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "The view from Ceuta takes in Jebel Moussa on one side of the strait and Tarifa on the other."
+    },
+    {
+      "id": "place/ouanoukrim",
+      "kind": "mountain",
+      "label": "Ouanoukrim",
+      "names": [
+        {
+          "t": "وانوكريم",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "desc": "A summit on the main ridge of the High Atlas that surveyors used to plot their map.",
+      "geo": [
+        31.03639,
+        -7.94722
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/high-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q2479152"
+      },
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1938",
+          "loc": "p.168"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1938",
+          "loc": "p.166"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q2479152",
+          "url": "https://www.wikidata.org/wiki/Q2479152",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "The survey covered both Ouanoukrim and the neighbouring Toubkal massif.",
+      "facts": [
+        {
+          "k": "Height in the 1938 survey",
+          "v": "4,089 metres",
+          "s": 0
+        }
+      ]
+    },
+    {
+      "id": "place/tidighin",
+      "kind": "mountain",
+      "label": "Tidighin",
+      "names": [
+        {
+          "t": "جبل تيدغين",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "desc": "The Rif summit around which Robert Montagne describes the settlements of the Senhaja of Srair.",
+      "geo": [
+        34.84317,
+        -4.50806
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/rif",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q2383371"
+      },
+      "src": [
+        {
+          "id": "source/robert-montagne-les-berberes-et-le-makhzen-dans-le-sud",
+          "loc": "p.255"
+        },
+        {
+          "id": "source/robert-montagne-les-berberes-et-le-makhzen-dans-le-sud",
+          "loc": "p.214"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q2383371",
+          "url": "https://www.wikidata.org/wiki/Q2383371",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "Montagne describes narrow valleys and villages among the walnut trees near the summit."
+    },
+    {
       "id": "place/massa-river",
       "kind": "river",
       "label": "Massa River",
