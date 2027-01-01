@@ -203,6 +203,335 @@
       "imp": 3
     },
     {
+      "id": "place/jbel-bou-iblane",
+      "kind": "mountain",
+      "label": "Jbel Bou Iblane",
+      "names": [
+        {
+          "t": "جبل بويبلان",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "desc": "A mountain range in the north-east of the Middle Atlas.",
+      "geo": [
+        33.66504,
+        -4.09138
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/middle-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q12200267"
+      },
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1954",
+          "loc": "p.520"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1958",
+          "loc": "p.40"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q12200267",
+          "url": "https://www.wikidata.org/wiki/Q12200267",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "The peak of Moussa ou Salah rises above the Bou Iblane range."
+    },
+    {
+      "id": "place/jbel-bou-naceur",
+      "kind": "mountain",
+      "label": "Jbel Bou Naceur",
+      "names": [
+        {
+          "t": "بوناصر",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "desc": "A summit of the Middle Atlas beside the Reggou range.",
+      "geo": [
+        33.5665,
+        -3.8896
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/middle-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q3163381"
+      },
+      "src": [
+        {
+          "id": "source/hesperis-annual-volume-1946",
+          "loc": "p.70"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1954",
+          "loc": "p.520"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q3163381",
+          "url": "https://www.wikidata.org/wiki/Q3163381",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "A study in Hespéris describes glacial hollows in the mountains of Bou Naceur and Bou Iblane."
+    },
+    {
+      "id": "place/jbel-hebri",
+      "kind": "mountain",
+      "label": "Jbel Hebri",
+      "names": [
+        {
+          "t": "جبل هبري",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "desc": "An extinct volcano on the plateau of the Beni Mguild in the Middle Atlas.",
+      "geo": [
+        33.3599,
+        -5.1427
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/middle-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q19286542"
+      },
+      "src": [
+        {
+          "id": "source/jean-gattefosse-voyage-detudes-au-maroc",
+          "loc": "p.37"
+        },
+        {
+          "id": "source/jean-gattefosse-voyage-detudes-au-maroc",
+          "loc": "p.78"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q19286542",
+          "url": "https://www.wikidata.org/wiki/Q19286542",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "Jean Gattefossé describes a cedar forest on the volcano."
+    },
+    {
+      "id": "place/jbel-saghro",
+      "kind": "mountain",
+      "label": "Jbel Saghro",
+      "names": [
+        {
+          "t": "جبل صغرو",
+          "lang": "ar",
+          "s": 3
+        },
+        {
+          "t": "Djebel Saghro",
+          "lang": "fr",
+          "s": 0
+        }
+      ],
+      "desc": "A rocky massif in the eastern Anti-Atlas, south of the Dades valley.",
+      "geo": [
+        31.14318,
+        -5.64412
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 3
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/souss-and-anti-atlas",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "land/draa",
+          {
+            "s": 2
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q1232107"
+      },
+      "src": [
+        {
+          "id": "source/revue-africaine-vol-47",
+          "loc": "p.75"
+        },
+        {
+          "id": "source/emile-laoust-mots-et-choses-berberes",
+          "loc": "p.10"
+        },
+        {
+          "id": "source/hesperis-annual-volume-1934",
+          "loc": "p.180"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q1232107",
+          "url": "https://www.wikidata.org/wiki/Q1232107",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "The Draa flows through a gorge in the Tifernin–Saghro massif."
+    },
+    {
+      "id": "place/jbel-siroua",
+      "kind": "mountain",
+      "label": "Jbel Siroua",
+      "names": [
+        {
+          "t": "جبل سروة",
+          "lang": "ar",
+          "s": 2
+        }
+      ],
+      "desc": "A volcanic massif at the junction of the High Atlas and the Anti-Atlas.",
+      "geo": [
+        30.70389,
+        -7.62139
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/souss-and-anti-atlas",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "land/high-atlas",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q3163385"
+      },
+      "src": [
+        {
+          "id": "source/marquis-de-segonzac-au-coeur-de-latlas",
+          "loc": "p.933"
+        },
+        {
+          "id": "source/augustin-bernard-le-maroc",
+          "loc": "p.48"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q3163385",
+          "url": "https://www.wikidata.org/wiki/Q3163385",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "Siroua rises above the plains of the Draa and the Souss."
+    },
+    {
+      "id": "place/jbel-tazekka",
+      "kind": "mountain",
+      "label": "Jbel Tazekka",
+      "desc": "A mountain in the Middle Atlas south-west of Taza.",
+      "geo": [
+        34.09806,
+        -4.19444
+      ],
+      "geop": "approx",
+      "x": {
+        "gs": 2
+      },
+      "rel": [
+        [
+          "in_land",
+          "land/middle-atlas",
+          {
+            "s": 0
+          }
+        ],
+        [
+          "related_to",
+          "place/taza",
+          {
+            "s": 0
+          }
+        ]
+      ],
+      "ext": {
+        "wikidata": "Q19286547"
+      },
+      "src": [
+        {
+          "id": "source/marquis-de-segonzac-voyages-au-maroc-1899-1901",
+          "loc": "p.443"
+        },
+        {
+          "id": "source/marquis-de-segonzac-voyages-au-maroc-1899-1901",
+          "loc": "p.270"
+        },
+        {
+          "id": "source/wikidata",
+          "loc": "Q19286547",
+          "url": "https://www.wikidata.org/wiki/Q19286547",
+          "at": "2026-12"
+        }
+      ],
+      "imp": 3,
+      "tie": "From the valley of the Inaouen, Segonzac describes a wooded ridge rising to Tazekka."
+    },
+    {
       "id": "place/jbel-toubkal",
       "kind": "mountain",
       "label": "Jbel Toubkal",
