@@ -2,6 +2,113 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "group/beni-smir",
+    "kind": "tribe",
+    "label": "Beni Smir",
+    "desc": "A tribe in the country around Oued Zem.",
+    "rel": [
+      [
+        "related_to",
+        "place/oued-zem",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Archive reference",
+        "v": "1MA/285, Oued Zem, file 46",
+        "s": 0
+      },
+      {
+        "k": "Village on the road to Kasba Tadla",
+        "v": "Near the shrine of Abd el Aziz",
+        "s": 1
+      }
+    ],
+    "src": [
+      {
+        "id": "source/nantes-fiches-tribus-2016",
+        "loc": "p.14"
+      },
+      {
+        "id": "source/prosper-ricard-morocco",
+        "loc": "p.101"
+      },
+      {
+        "id": "source/le-maroc-monmarche",
+        "loc": "p.191"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q27519134",
+        "url": "https://www.wikidata.org/wiki/Q27519134",
+        "at": "2026-12"
+      }
+    ],
+    "ext": {
+      "wikidata": "Q27519134"
+    },
+    "imp": 3,
+    "tie": "The guide to the road from Casablanca to Kasba Tadla places a village of the Beni Smir four kilometres before Oued Zem."
+  },
+  {
+    "id": "group/dkhissa",
+    "kind": "tribe",
+    "label": "Dkhissa",
+    "desc": "A tribe of the country around Meknes.",
+    "rel": [
+      [
+        "related_to",
+        "place/meknes",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "in_land",
+        "land/fez-meknes-sais",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "facts": [
+      {
+        "k": "Archive reference",
+        "v": "1MA/285/26, files 332 and 394",
+        "s": 0
+      },
+      {
+        "k": "Note in the Meknes files",
+        "v": "Oulad n’Ceir and Dkhissa, 1914",
+        "s": 1
+      }
+    ],
+    "src": [
+      {
+        "id": "source/nantes-fiches-tribus-2016",
+        "loc": "p.33"
+      },
+      {
+        "id": "source/nantes-fiches-tribus-2016",
+        "loc": "p.46"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q140967778",
+        "url": "https://www.wikidata.org/wiki/Q140967778",
+        "at": "2026-12"
+      }
+    ],
+    "ext": {
+      "wikidata": "Q140967778"
+    },
+    "imp": 3,
+    "tie": "The inventory of the Meknes district names the Dkhissa alongside the tribes of the southern Zerhoun. A separate note from 1914 concerns the Dkhissa and the Oulad n’Ceir."
+  },
+  {
     "id": "place/beni-snassen",
     "kind": "mountain-range",
     "label": "Beni Snassen",
