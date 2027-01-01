@@ -2,6 +2,265 @@
   "about": "Records whose source is a book of the library, because the stored copy of Wikidata has no entity for them or gives no more than a label. tools/ingest/base.ts writes them. Every record names the book and the page.",
   "records": [
   {
+    "id": "group/zaer",
+    "kind": "confederation",
+    "label": "Zaër",
+    "desc": "A confederation south of Rabat, with the Oued Grou on its eastern side.",
+    "rel": [
+      [
+        "in_land",
+        "land/tamesna-and-chaouia",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/rabat",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/revue-du-monde-musulman-vol-11-no6",
+        "loc": "p.61"
+      },
+      {
+        "id": "source/jules-erckmann-le-maroc-moderne",
+        "loc": "p.248"
+      },
+      {
+        "id": "source/wikidata",
+        "loc": "Q27509164",
+        "url": "https://www.wikidata.org/wiki/Q27509164",
+        "at": "2026-12"
+      }
+    ],
+    "tie": "The account divides the tax burden equally between the two groups. Erckmann describes a month of pursuit of the Zaër by the sultan’s troops in 1883.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q27509164"
+    },
+    "names": [
+      {
+        "t": "زعير",
+        "lang": "ar",
+        "s": 2
+      },
+      {
+        "t": "Zaïr",
+        "lang": "fr",
+        "s": 0
+      }
+    ],
+    "facts": [
+      {
+        "k": "Two groups in the account of the Zaër",
+        "v": "Guefiane and Mezarâa",
+        "s": 0
+      },
+      {
+        "k": "Western neighbours",
+        "v": "Ziaïda and Medakra",
+        "s": 0
+      },
+      {
+        "k": "Estimated number of tents in the account",
+        "v": "About 6,100",
+        "s": 0
+      }
+    ]
+  },
+  {
+    "id": "group/ketama",
+    "kind": "tribe",
+    "label": "Ketama",
+    "desc": "A tribe recorded in the Loukkos valley around Ksar el-Kebir.",
+    "rel": [
+      [
+        "in_land",
+        "land/strait-and-jbala",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/ksar-el-kebir",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/archives-marocaines-1905",
+        "loc": "p.67"
+      },
+      {
+        "id": "source/archives-marocaines-vol-2",
+        "loc": "p.189"
+      }
+    ],
+    "tie": "The study of Ksar el-Kebir suggests that the Ketama founded the town. The account of the Loukkos gives its earlier name and discusses the settlement of the tribe in the valley.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q140667390"
+    },
+    "names": [
+      {
+        "t": "Ketâma",
+        "lang": "fr",
+        "s": 0
+      }
+    ],
+    "facts": [
+      {
+        "k": "Name of the town in the account of the Loukkos",
+        "v": "Souq Ketama",
+        "s": 0
+      },
+      {
+        "k": "Branch named around Ksar el-Kebir",
+        "v": "Danhadja",
+        "s": 0
+      },
+      {
+        "k": "Period of the account of the valley",
+        "v": "Eleventh century",
+        "s": 0
+      }
+    ]
+  },
+  {
+    "id": "group/ahlaf",
+    "kind": "tribe",
+    "label": "Ahlaf",
+    "desc": "A group of the Mdhakra on the plateau slopes of the Chaouia.",
+    "rel": [
+      [
+        "in_land",
+        "land/tamesna-and-chaouia",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/ahlaf",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.145"
+      },
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.146"
+      },
+      {
+        "id": "source/villes-et-tribus-du-maroc-vol-2",
+        "loc": "p.148"
+      }
+    ],
+    "tie": "The account describes the Ahlaf and the Mellila as moving to the forest for the winter. It leaves the date of the arrival of the Ahlaf in Tamesna open.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q131844247"
+    },
+    "names": [
+      {
+        "t": "Ahlâf",
+        "lang": "fr",
+        "s": 0
+      }
+    ],
+    "facts": [
+      {
+        "k": "Watercourses",
+        "v": "Katteds and Oued Daha",
+        "s": 0
+      },
+      {
+        "k": "Winter pasture",
+        "v": "About four months in the forest",
+        "s": 0
+      },
+      {
+        "k": "Location of limestone in the account",
+        "v": "Maggous",
+        "s": 1
+      }
+    ]
+  },
+  {
+    "id": "group/sraghna",
+    "kind": "tribe",
+    "label": "Sraghna",
+    "desc": "A tribe between Tadla and the Rehamna country, west of Demnate.",
+    "rel": [
+      [
+        "in_land",
+        "land/tadla-and-haouz",
+        {
+          "s": 0
+        }
+      ],
+      [
+        "related_to",
+        "place/demnate",
+        {
+          "s": 0
+        }
+      ]
+    ],
+    "src": [
+      {
+        "id": "source/marquis-de-segonzac-au-coeur-de-latlas",
+        "loc": "p.665"
+      },
+      {
+        "id": "source/marquis-de-segonzac-au-coeur-de-latlas",
+        "loc": "p.664"
+      }
+    ],
+    "tie": "Segonzac places the Rehamna to the west and the Glaoua to the east. He describes fighting and negotiations between Moulay Hafid and the Sraghna in January 1908.",
+    "imp": 3,
+    "ext": {
+      "wikidata": "Q140903753"
+    },
+    "names": [
+      {
+        "t": "Srarna",
+        "lang": "fr",
+        "s": 1
+      }
+    ],
+    "facts": [
+      {
+        "k": "Northern neighbours",
+        "v": "Beni Meskin and Tadla",
+        "s": 0
+      },
+      {
+        "k": "Usual allies in Segonzac’s account",
+        "v": "Zemran and Entifa",
+        "s": 1
+      },
+      {
+        "k": "Divisions described by Segonzac",
+        "v": "Five khoms",
+        "s": 1
+      }
+    ]
+  },
+  {
     "id": "group/ouled-said",
     "kind": "tribe",
     "label": "Ouled Saïd",
