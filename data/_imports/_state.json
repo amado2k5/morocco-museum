@@ -15,6 +15,7 @@
   "harvest_manifest-requests-cabinet.jsonl": "41cff33ac44b62e3",
   "harvest_manifest-requests-caf.jsonl": "8f8e79edaf4aec8e",
   "harvest_manifest-requests-ceuta-melilla.jsonl": "d28cd61d192ffc41",
+  "harvest_manifest-requests-dahir-1984.jsonl": "4c3b9f6881062b5d",
   "harvest_manifest-requests-dahir.jsonl": "5075fd7c03b526b1",
   "harvest_manifest-requests-dem-licence.jsonl": "38f439e7066b3319",
   "harvest_manifest-requests-doors.jsonl": "f9ec86a4ca00eb65",
@@ -168,7 +169,7 @@
    "gone": 0
   },
   "documents": {
-   "list": "1a8af0f8078111e6",
+   "list": "62f3f417263bbeb6",
    "new": 0,
    "changed": 0,
    "gone": 0
