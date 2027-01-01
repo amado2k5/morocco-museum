@@ -35,7 +35,7 @@ The map shows Volubilis. [Juba II](/person/juba-ii/) held court at Caesarea. {ci
 
 ## Snow in midsummer
 
-:: place place/toubkal
+:: place place/jbel-toubkal
 
 :: period period/roman-tingitana
 
